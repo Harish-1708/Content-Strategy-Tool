@@ -1430,7 +1430,7 @@
    "variant_count": 8,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50310763577630,
      "options": [
@@ -3975,7 +3975,7 @@
      "title": "Black / L-XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 39369897508945,
      "options": [
@@ -4260,7 +4260,7 @@
      "title": "Mauve / Large/Extra Large"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974375710,
      "options": [

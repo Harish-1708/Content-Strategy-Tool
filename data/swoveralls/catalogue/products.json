@@ -9579,7 +9579,7 @@
    "variant_count": 7,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": 110.0,
      "id": 53311680872559,
      "options": [
@@ -15153,7 +15153,7 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/F0C6R1K9LRJ-IMG_8538.jpg?v=1791138072",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/F0C6KC8A9V4-IMG_8532.jpg?v=1791138072"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "",
    "materials": "",
    "missing_expected": [
@@ -15182,7 +15182,7 @@
    "variant_count": 1,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 54156332105839,
      "options": [

@@ -277,7 +277,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 14917967904879,Swoveralls - Garden Party - Coming Soon!,52768781107311,2XL / Garden Party,Size=2XL; Color=Garden Party,SWPANTS-452-2XL,110.00,,false
 14917967904879,Swoveralls - Garden Party - Coming Soon!,52768781140079,3XL / Garden Party,Size=3XL; Color=Garden Party,SWPANTS-452-3XL,110.00,,false
 14917967904879,Swoveralls - Garden Party - Coming Soon!,52768781172847,4XL / Garden Party,Size=4XL; Color=Garden Party,SWPANTS-452-4XL,110.00,,false
-15114935926895,Swoveralls - GooBle Search,53311680872559,S / GooBle Search,Size=S; Color=GooBle Search,SWPANTSYGG-377-S,89.99,110.00,true
+15114935926895,Swoveralls - GooBle Search,53311680872559,S / GooBle Search,Size=S; Color=GooBle Search,SWPANTSYGG-377-S,89.99,110.00,false
 15114935926895,Swoveralls - GooBle Search,53311680905327,M / GooBle Search,Size=M; Color=GooBle Search,SWPANTSYGG-377-M,89.99,110.00,true
 15114935926895,Swoveralls - GooBle Search,53311680938095,L / GooBle Search,Size=L; Color=GooBle Search,SWPANTSYGG-377-L,89.99,110.00,true
 15114935926895,Swoveralls - GooBle Search,53311680970863,XL / GooBle Search,Size=XL; Color=GooBle Search,SWPANTSYGG-377-XL,89.99,110.00,false
@@ -448,7 +448,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15560986067055,The Free Your Waistband Beanie - Black,67613030908015,Black,Color=Black,GB521-B00003-006,36.00,,true
 15486915543151,The Free Your Waistband Beanie - Sunglow,54156342034543,Sunglow,Color=Sunglow,GB521-B00003-057,36.00,,true
 15486918590575,The Free Your Waistband Hat,54156349440111,Default Title,Title=Default Title,G217R-B00006,36.00,,true
-15486912757871,The Good At Naps Hat,54156332105839,Default Title,Title=Default Title,GB523-B00006,36.00,,true
+15486912757871,The Good At Naps Hat,54156332105839,Default Title,Title=Default Title,GB523-B00006,36.00,,false
 7934710153327,The Sidekick Tee - Fog Grey,43827118178415,S / Fog Grey,Size=S; Color=Fog Grey,23414SW-6AZ-SMALL,25.00,,false
 7934710153327,The Sidekick Tee - Fog Grey,43827118211183,M / Fog Grey,Size=M; Color=Fog Grey,23414SW-6AZ-MED,25.00,,false
 7934710153327,The Sidekick Tee - Fog Grey,43827118243951,L / Fog Grey,Size=L; Color=Fog Grey,23414SW-6AZ-LARGE,25.00,,false
