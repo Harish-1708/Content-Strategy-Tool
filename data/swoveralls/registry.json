@@ -20,7 +20,219 @@
  "14987685986415": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "the-sidekick-tee-read-the-room-mable",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "53021367894127": true,
+    "53021367959663": true,
+    "53021368025199": true,
+    "53021368090735": true,
+    "53021368156271": true,
+    "53021368221807": true
+   },
+   "body_text": "Limited Edition \"READ THE ROOM\" Print Every hero needs a sidekick. For your Swoveralls or Swovie Shorts, this is it. Made with 5.5oz 60/40 organic cotton/recycled poly, The Sidekick Tee is soft, breathable, and built to last. It is the only tee you’ll ever need whether you are rocking straps or going solo. Basic, no frills, just a perfect fit that works with everything. A small nod to the free waistband movement lives on the back, reminding everyone who does a double take that comfort is a way of life. Details 5.5oz 60/40 organic cotton/recycled poly, lived-in feel from day one Pairs perfectly with Swoveralls or Swovie Shorts and looks great on its own Classic crew neck, timeless fit Pre-shrunk to keep its shape wash after wash Subtle free waistband graphic on the back",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "3aa789e6e14af0e917f2b71a35694833609e4f677938231c713c9ce536d4745b",
+   "created_at": "2026-04-27T09:18:47-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 779
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "5.5oz 60/40 organic cotton/recycled poly, lived-in feel from day one",
+      "Pairs perfectly with Swoveralls or Swovie Shorts and looks great on its own",
+      "Classic crew neck, timeless fit",
+      "Pre-shrunk to keep its shape wash after wash",
+      "Subtle free waistband graphic on the back"
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 6
+     }
+    }
+   },
+   "family": "The Sidekick Tee in Marble Heather",
+   "flags": [],
+   "handle": "the-sidekick-tee-read-the-room-mable",
+   "images": [
+    {
+     "height": 1200,
+     "id": 42168451006575,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Color_Update.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Color_Update.jpg?v=1777285135",
+     "variant_ids": [],
+     "width": 896
+    },
+    {
+     "height": 1200,
+     "id": 42168451137647,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Update_Request_4.jpg",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Update_Request_4.jpg?v=1777285135",
+     "variant_ids": [],
+     "width": 896
+    },
+    {
+     "height": 2304,
+     "id": 45154845327471,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_marble.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_marble.jpg?v=1793799493",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 1200,
+     "id": 42168451104879,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Color_Update_1.jpg",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Color_Update_1.jpg?v=1777285138",
+     "variant_ids": [],
+     "width": 896
+    },
+    {
+     "height": 1536,
+     "id": 42374234669167,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/4_d661b33f-31c8-4273-b3a2-8e0a2c24f092.png",
+     "position": 5,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/4_d661b33f-31c8-4273-b3a2-8e0a2c24f092.png?v=1778594588",
+     "variant_ids": [],
+     "width": 1152
+    },
+    {
+     "height": 1200,
+     "id": 42168451170415,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Color_Update_2.jpg",
+     "position": 6,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Color_Update_2.jpg?v=1777285137",
+     "variant_ids": [],
+     "width": 896
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "14987685986415",
+   "product_type": "T-Shirt",
+   "published_at": "2026-07-14T10:11:52-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "All",
+    "full price",
+    "igg26_fashion_forward",
+    "image-tall",
+    "Shop",
+    "stock",
+    "swatch_group_sidekick_tees",
+    "t-shirt"
+   ],
+   "title": "The Sidekick Tee in Marble Heather - READ THE ROOM",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/the-sidekick-tee-read-the-room-mable",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53021367894127,
+     "options": {
+      "Color": "Marble Heather",
+      "Size": "S"
+     },
+     "price": 25.0,
+     "sku": "21459-257-S",
+     "title": "S / Marble Heather"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53021367959663,
+     "options": {
+      "Color": "Marble Heather",
+      "Size": "M"
+     },
+     "price": 25.0,
+     "sku": "21459-257-M",
+     "title": "M / Marble Heather"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53021368025199,
+     "options": {
+      "Color": "Marble Heather",
+      "Size": "L"
+     },
+     "price": 25.0,
+     "sku": "21459-257-L",
+     "title": "L / Marble Heather"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53021368090735,
+     "options": {
+      "Color": "Marble Heather",
+      "Size": "XL"
+     },
+     "price": 25.0,
+     "sku": "21459-257-XL",
+     "title": "XL / Marble Heather"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53021368156271,
+     "options": {
+      "Color": "Marble Heather",
+      "Size": "2XL"
+     },
+     "price": 25.0,
+     "sku": "21459-257-2XL",
+     "title": "2XL / Marble Heather"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53021368221807,
+     "options": {
+      "Color": "Marble Heather",
+      "Size": "3XL"
+     },
+     "price": 25.0,
+     "sku": "21459-257-3XL",
+     "title": "3XL / Marble Heather"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "The Sidekick Tee in Marble Heather - READ THE ROOM"
  },
  "15022560804975": {
@@ -230,85 +442,2571 @@
  "15462440829039": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-swoveralls-cloud-cream",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057950838895": true,
+    "54057950871663": true,
+    "54057950904431": true,
+    "54057950937199": true,
+    "54057950969967": true
+   },
+   "body_text": "The Swoveralls name on a heavyweight crew. The Sidekick Crew goes under your Swoveralls once it's cold enough for sleeves, and works on its own over a Sidekick Tee the rest of the time. Classic crew fit with room to layer. Wear it under Swoveralls with the straps over the top, or over a Sidekick Tee on its own. Heavyweight 9.7 oz fleece with rib knit cuffs and hem, and a garment-dyed finish that makes each one a little different.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "b731bb277bdfe89ce6c2b4880ad0d287a5dd7729fbb4f4497add65175e7dee58",
+   "created_at": "2026-08-18T10:54:23-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 433
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Crew - Swoveralls",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-crew-swoveralls-cloud-cream",
+   "images": [
+    {
+     "height": 1659,
+     "id": 45153411039343,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c0.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c0.jpg?v=1793795343",
+     "variant_ids": [],
+     "width": 1244
+    },
+    {
+     "height": 2416,
+     "id": 43971491889263,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Cream_Front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Cream_Front.png?v=1788883357",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154906538095,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_cream.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_cream.jpg?v=1793799581",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971491856495,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Cream_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Cream_back.png?v=1788883357",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462440829039",
+   "product_type": "Sweatshirt",
+   "published_at": "2026-09-08T14:48:13-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "inactive"
+   },
+   "status": "inactive",
+   "tags": [
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Crew - Swoveralls - Cloud Cream",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-crew-swoveralls-cloud-cream",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057950838895,
+     "options": {
+      "Color": "Cloud Cream",
+      "Size": "S"
+     },
+     "price": 50.0,
+     "sku": "195930434169",
+     "title": "S / Cloud Cream"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057950871663,
+     "options": {
+      "Color": "Cloud Cream",
+      "Size": "M"
+     },
+     "price": 50.0,
+     "sku": "195930434176",
+     "title": "M / Cloud Cream"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057950904431,
+     "options": {
+      "Color": "Cloud Cream",
+      "Size": "L"
+     },
+     "price": 50.0,
+     "sku": "195930434183",
+     "title": "L / Cloud Cream"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057950937199,
+     "options": {
+      "Color": "Cloud Cream",
+      "Size": "XL"
+     },
+     "price": 50.0,
+     "sku": "195930434190",
+     "title": "XL / Cloud Cream"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057950969967,
+     "options": {
+      "Color": "Cloud Cream",
+      "Size": "2XL"
+     },
+     "price": 50.0,
+     "sku": "195930434206",
+     "title": "2XL / Cloud Cream"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Swoveralls - Cloud Cream"
  },
  "15462440861807": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-swoveralls-olive-branch",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057951035503": true,
+    "54057951068271": true,
+    "54057951101039": true,
+    "54057951133807": true,
+    "54057951166575": true
+   },
+   "body_text": "The Swoveralls name on a heavyweight crew. The Sidekick Crew goes under your Swoveralls once it's cold enough for sleeves, and works on its own over a Sidekick Tee the rest of the time. Classic crew fit with room to layer. Wear it under Swoveralls with the straps over the top, or over a Sidekick Tee on its own. Heavyweight 9.7 oz fleece with rib knit cuffs and hem, and a garment-dyed finish that makes each one a little different.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "babb61cd47e576d15f62bde23385e75bdc37f6d298c435786bdd25e7262ed8a3",
+   "created_at": "2026-08-18T10:54:25-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 433
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Crew - Swoveralls",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-crew-swoveralls-olive-branch",
+   "images": [
+    {
+     "height": 1659,
+     "id": 45153412972655,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c1.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c1.jpg?v=1793795348",
+     "variant_ids": [],
+     "width": 1244
+    },
+    {
+     "height": 2416,
+     "id": 43971494445167,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Olive_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Olive_front.png?v=1788883430",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154908668015,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_olive.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_olive.jpg?v=1793799586",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971494576239,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Olive_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Olive_back.png?v=1788883430",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462440861807",
+   "product_type": "Sweatshirt",
+   "published_at": "2026-09-10T06:07:20-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "inactive"
+   },
+   "status": "inactive",
+   "tags": [
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Crew - Swoveralls - Olive Branch",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-crew-swoveralls-olive-branch",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951035503,
+     "options": {
+      "Color": "Olive Branch",
+      "Size": "S"
+     },
+     "price": 50.0,
+     "sku": "195930665792",
+     "title": "S / Olive Branch"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951068271,
+     "options": {
+      "Color": "Olive Branch",
+      "Size": "M"
+     },
+     "price": 50.0,
+     "sku": "195930665808",
+     "title": "M / Olive Branch"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951101039,
+     "options": {
+      "Color": "Olive Branch",
+      "Size": "L"
+     },
+     "price": 50.0,
+     "sku": "195930665815",
+     "title": "L / Olive Branch"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951133807,
+     "options": {
+      "Color": "Olive Branch",
+      "Size": "XL"
+     },
+     "price": 50.0,
+     "sku": "195930665822",
+     "title": "XL / Olive Branch"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951166575,
+     "options": {
+      "Color": "Olive Branch",
+      "Size": "2XL"
+     },
+     "price": 50.0,
+     "sku": "195930665839",
+     "title": "2XL / Olive Branch"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Swoveralls - Olive Branch"
  },
  "15462440927343": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-dancing-skeletons-salt-navy",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057951428719": true,
+    "54057951461487": true,
+    "54057951494255": true,
+    "54057951527023": true,
+    "54057951559791": true
+   },
+   "body_text": "The Dancing Skeletons print on a heavyweight crew. The Sidekick Crew goes under your Swoveralls once it's cold enough for sleeves, and works on its own over a Sidekick Tee the rest of the time. Classic crew fit with room to layer. Wear it under Swoveralls with the straps over the top, or over a Sidekick Tee on its own. Heavyweight 9.7 oz fleece with rib knit cuffs and hem, and a garment-dyed finish that makes each one a little different. Print-matching: this crew matches the Dancing Skeletons Swoveralls.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "7a6e4081ea839528fe411ab56a294be71ac1c73d6b4c4d47eb1a5c9b1c856db9",
+   "created_at": "2026-08-18T10:54:28-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 509
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Crew - Dancing Skeletons",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-crew-dancing-skeletons-salt-navy",
+   "images": [
+    {
+     "height": 1682,
+     "id": 45153414840431,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c2.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c2.jpg?v=1793795353",
+     "variant_ids": [],
+     "width": 1261
+    },
+    {
+     "height": 2416,
+     "id": 43971495788655,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Skeleton_navy-front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Skeleton_navy-front.png?v=1788883455",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154911092847,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_saltnavy.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_saltnavy.jpg?v=1793799591",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971496181871,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Skeleton_navy-back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Skeleton_navy-back.png?v=1788883456",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462440927343",
+   "product_type": "Sweatshirt",
+   "published_at": "2026-09-08T14:48:15-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "inactive"
+   },
+   "status": "inactive",
+   "tags": [
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Crew - Dancing Skeletons - Salt Navy",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-crew-dancing-skeletons-salt-navy",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951428719,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "S"
+     },
+     "price": 50.0,
+     "sku": "195930423279",
+     "title": "S / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951461487,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "M"
+     },
+     "price": 50.0,
+     "sku": "195930423286",
+     "title": "M / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951494255,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "L"
+     },
+     "price": 50.0,
+     "sku": "195930423293",
+     "title": "L / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951527023,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "XL"
+     },
+     "price": 50.0,
+     "sku": "195930423309",
+     "title": "XL / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951559791,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "2XL"
+     },
+     "price": 50.0,
+     "sku": "195930423316",
+     "title": "2XL / Salt Navy"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Dancing Skeletons - Salt Navy"
  },
  "15462440960111": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-trash-panda-salt-navy",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057951625327": true,
+    "54057951658095": true,
+    "54057951690863": true,
+    "54057951723631": true,
+    "54057951756399": true
+   },
+   "body_text": "The Trash Panda print on a heavyweight crew. The Sidekick Crew goes under your Swoveralls once it's cold enough for sleeves, and works on its own over a Sidekick Tee the rest of the time. Classic crew fit with room to layer. Wear it under Swoveralls with the straps over the top, or over a Sidekick Tee on its own. Heavyweight 9.7 oz fleece with rib knit cuffs and hem, and a garment-dyed finish that makes each one a little different. Print-matching: this crew matches the Trash Pandas Swoveralls.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "fe97d8c4630bcfb9244bd3d803f291958890b5940f60c766da4532d2c2db5373",
+   "created_at": "2026-08-18T10:54:30-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 498
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Crew - Trash Panda",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-crew-trash-panda-salt-navy",
+   "images": [
+    {
+     "height": 1613,
+     "id": 45153438105711,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c12.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c12.jpg?v=1793795399",
+     "variant_ids": [],
+     "width": 1209
+    },
+    {
+     "height": 2416,
+     "id": 43971494412399,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_Navy_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_Navy_front.png?v=1788883430",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154913845359,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_saltnavy_413a2ee8-e562-4b62-8eae-0fb97f6bc029.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_saltnavy_413a2ee8-e562-4b62-8eae-0fb97f6bc029.jpg?v=1793799596",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971494510703,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_Navy_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_Navy_back.png?v=1788883430",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462440960111",
+   "product_type": "Sweatshirt",
+   "published_at": "2026-09-08T14:48:17-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "inactive"
+   },
+   "status": "inactive",
+   "tags": [
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Crew - Trash Panda - Salt Navy",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-crew-trash-panda-salt-navy",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951625327,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "S"
+     },
+     "price": 50.0,
+     "sku": "195930423279",
+     "title": "S / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951658095,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "M"
+     },
+     "price": 50.0,
+     "sku": "195930423286",
+     "title": "M / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951690863,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "L"
+     },
+     "price": 50.0,
+     "sku": "195930423293",
+     "title": "L / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951723631,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "XL"
+     },
+     "price": 50.0,
+     "sku": "195930423309",
+     "title": "XL / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951756399,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "2XL"
+     },
+     "price": 50.0,
+     "sku": "195930423316",
+     "title": "2XL / Salt Navy"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Trash Panda - Salt Navy"
  },
  "15462440992879": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-free-the-waistband-fog-grey",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057951821935": true,
+    "54057951854703": true,
+    "54057951887471": true,
+    "54057951920239": true,
+    "54057951953007": true,
+    "54057951985775": true
+   },
+   "body_text": "The rallying cry, on a crewneck. The Sidekick Crew goes under your Swoveralls once it's cold enough for sleeves, and works on its own over a Sidekick Tee the rest of the time. Classic crew fit with room to layer. Wear it under Swoveralls with the straps over the top, or over a Sidekick Tee on its own. Heavyweight 9.7 oz fleece with rib knit cuffs and hem, and a garment-dyed finish that makes each one a little different.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "455c63c8bd127695b93fc7aac0255f8fe7107d3655bcaaf8b04fbf3a5679e9c1",
+   "created_at": "2026-08-18T10:54:31-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 423
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Crew - Free The Waistband",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-crew-free-the-waistband-fog-grey",
+   "images": [
+    {
+     "height": 1567,
+     "id": 45153418477679,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c3.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c3.jpg?v=1793795357",
+     "variant_ids": [],
+     "width": 1175
+    },
+    {
+     "height": 2416,
+     "id": 43971495755887,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FTW_gray_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FTW_gray_front.png?v=1788883455",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154916466799,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_fog.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_fog.jpg?v=1793799601",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971496214639,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FTW_gray_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FTW_gray_back.png?v=1788883456",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462440992879",
+   "product_type": "Sweatshirt",
+   "published_at": "2026-09-10T06:07:26-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "inactive"
+   },
+   "status": "inactive",
+   "tags": [
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Crew - Free The Waistband - Fog Grey",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-crew-free-the-waistband-fog-grey",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951821935,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "S"
+     },
+     "price": 50.0,
+     "sku": "195930423330",
+     "title": "S / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951854703,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "M"
+     },
+     "price": 50.0,
+     "sku": "195930423347",
+     "title": "M / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951887471,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "L"
+     },
+     "price": 50.0,
+     "sku": "195930423354",
+     "title": "L / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951920239,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "XL"
+     },
+     "price": 50.0,
+     "sku": "195930423361",
+     "title": "XL / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951953007,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "2XL"
+     },
+     "price": 50.0,
+     "sku": "195930423378",
+     "title": "2XL / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057951985775,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "3XL"
+     },
+     "price": 50.0,
+     "sku": "195930423385",
+     "title": "3XL / Fog Grey"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Free The Waistband - Fog Grey"
  },
  "15462441025647": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-dancing-skeletons-fog-grey",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057952051311": true,
+    "54057952084079": true,
+    "54057952116847": true,
+    "54057952149615": true,
+    "54057952182383": true,
+    "54057952215151": true
+   },
+   "body_text": "The Dancing Skeletons print on a heavyweight crew. The Sidekick Crew goes under your Swoveralls once it's cold enough for sleeves, and works on its own over a Sidekick Tee the rest of the time. Classic crew fit with room to layer. Wear it under Swoveralls with the straps over the top, or over a Sidekick Tee on its own. Heavyweight 9.7 oz fleece with rib knit cuffs and hem, and a garment-dyed finish that makes each one a little different. Print-matching: this crew matches the Dancing Skeletons Swoveralls.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "08007782724698c9daff6f0e3d3ef3e5abe1b116a85147f42b11cdb07eaf3fe0",
+   "created_at": "2026-08-18T10:54:33-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 509
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Crew - Dancing Skeletons",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-crew-dancing-skeletons-fog-grey",
+   "images": [
+    {
+     "height": 1682,
+     "id": 45153421688943,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c4.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c4.jpg?v=1793795362",
+     "variant_ids": [],
+     "width": 1261
+    },
+    {
+     "height": 2416,
+     "id": 43971495854191,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeleton_gray_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeleton_gray_front.png?v=1788883456",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154919121007,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_fog_7a419dd5-aa09-4a84-b84b-5142ec51bf59.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_fog_7a419dd5-aa09-4a84-b84b-5142ec51bf59.jpg?v=1793799605",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971496247407,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeleton_gray_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeleton_gray_back.png?v=1788883456",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462441025647",
+   "product_type": "Sweatshirt",
+   "published_at": "2026-09-08T14:48:18-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "inactive"
+   },
+   "status": "inactive",
+   "tags": [
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Crew - Dancing Skeletons - Fog Grey",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-crew-dancing-skeletons-fog-grey",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952051311,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "S"
+     },
+     "price": 50.0,
+     "sku": "195930423330",
+     "title": "S / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952084079,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "M"
+     },
+     "price": 50.0,
+     "sku": "195930423347",
+     "title": "M / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952116847,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "L"
+     },
+     "price": 50.0,
+     "sku": "195930423354",
+     "title": "L / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952149615,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "XL"
+     },
+     "price": 50.0,
+     "sku": "195930423361",
+     "title": "XL / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952182383,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "2XL"
+     },
+     "price": 50.0,
+     "sku": "195930423378",
+     "title": "2XL / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952215151,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "3XL"
+     },
+     "price": 50.0,
+     "sku": "195930423385",
+     "title": "3XL / Fog Grey"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Dancing Skeletons - Fog Grey"
  },
  "15462441058415": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-trash-panda-fog-grey",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057952280687": true,
+    "54057952313455": true,
+    "54057952346223": true,
+    "54057952378991": true,
+    "54057952411759": true,
+    "54057952444527": true
+   },
+   "body_text": "The Trash Panda print on a heavyweight crew. The Sidekick Crew goes under your Swoveralls once it's cold enough for sleeves, and works on its own over a Sidekick Tee the rest of the time. Classic crew fit with room to layer. Wear it under Swoveralls with the straps over the top, or over a Sidekick Tee on its own. Heavyweight 9.7 oz fleece with rib knit cuffs and hem, and a garment-dyed finish that makes each one a little different. Print-matching: this crew matches the Trash Pandas Swoveralls.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "fe1934bae90101ae104941253ac133185935de9c96d85dac7f32a19675675bc4",
+   "created_at": "2026-08-18T10:54:34-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 498
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Crew - Trash Panda",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-crew-trash-panda-fog-grey",
+   "images": [
+    {
+     "height": 1636,
+     "id": 45153426145391,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c5.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c5.jpg?v=1793795366",
+     "variant_ids": [],
+     "width": 1227
+    },
+    {
+     "height": 2416,
+     "id": 43971494477935,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_gray_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_gray_front.png?v=1788883430",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154921906287,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_fog_5e132365-5c18-4ddb-8913-7b20ffa1ec0b.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_crew_fog_5e132365-5c18-4ddb-8913-7b20ffa1ec0b.jpg?v=1793799610",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971494543471,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_gray_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_gray_back.png?v=1788883430",
+     "variant_ids": [],
+     "width": 1872
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462441058415",
+   "product_type": "Sweatshirt",
+   "published_at": "2026-09-08T14:48:19-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "inactive"
+   },
+   "status": "inactive",
+   "tags": [
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Crew - Trash Panda - Fog Grey",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-crew-trash-panda-fog-grey",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952280687,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "S"
+     },
+     "price": 50.0,
+     "sku": "195930423330",
+     "title": "S / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952313455,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "M"
+     },
+     "price": 50.0,
+     "sku": "195930423347",
+     "title": "M / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952346223,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "L"
+     },
+     "price": 50.0,
+     "sku": "195930423354",
+     "title": "L / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952378991,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "XL"
+     },
+     "price": 50.0,
+     "sku": "195930423361",
+     "title": "XL / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952411759,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "2XL"
+     },
+     "price": 50.0,
+     "sku": "195930423378",
+     "title": "2XL / Fog Grey"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952444527,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "3XL"
+     },
+     "price": 50.0,
+     "sku": "195930423385",
+     "title": "3XL / Fog Grey"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Trash Panda - Fog Grey"
  },
  "15462441091183": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-good-at-naps-salt-navy",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057952510063": true,
+    "54057952542831": true,
+    "54057952575599": true,
+    "54057952608367": true,
+    "54057952641135": true
+   },
+   "body_text": "Good at Naps, printed across the chest. It goes under your Swoveralls on weekends that are mostly couch, and it matches the Good at Naps Hat if you want the full set. Classic crew neck and a regular fit made for layering under the bib. Pre-shrunk, so it keeps its shape wash after wash. A small graphic sits on the back, which is the part people see when you're in Swoveralls. How to wear it: under Swoveralls with the straps up, under Swovie Shorts in summer, on its own on laundry day.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "d91ac910296b8d0837f13096efbca201dfd2b8f5ea094082ffb9dbde7cdc0d14",
+   "created_at": "2026-08-18T10:54:36-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 487
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Tee - Good at Naps",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-tee-good-at-naps-salt-navy",
+   "images": [
+    {
+     "height": 1728,
+     "id": 45153429160047,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c6.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c6.jpg?v=1793795371",
+     "variant_ids": [],
+     "width": 1296
+    },
+    {
+     "height": 2416,
+     "id": 43971495428207,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/GAN_navy_tee_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/GAN_navy_tee_front.png?v=1788883452",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154925281391,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_saltnavy_88be50b7-5fc8-449b-a5ac-3a88b35ec36f.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_saltnavy_88be50b7-5fc8-449b-a5ac-3a88b35ec36f.jpg?v=1793799616",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971495690351,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/GAN-Navy_tee_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/GAN-Navy_tee_back.png?v=1788883455",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462441091183",
+   "product_type": "T-Shirt",
+   "published_at": "2026-09-10T06:07:28-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "all",
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Tee - Good at Naps - Salt Navy",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-tee-good-at-naps-salt-navy",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952510063,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "S"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-S",
+     "title": "S / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952542831,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "M"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-M",
+     "title": "M / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952575599,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "L"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-L",
+     "title": "L / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952608367,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "XL"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-XL",
+     "title": "XL / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952641135,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "2XL"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-XXL",
+     "title": "2XL / Salt Navy"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Good at Naps - Salt Navy"
  },
  "15462441123951": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-dancing-skeletons-salt-navy",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057952706671": true,
+    "54057952739439": true,
+    "54057952772207": true,
+    "54057952804975": true,
+    "54057952837743": true
+   },
+   "body_text": "The Dancing Skeletons print, on the tee that goes under your Swoveralls. Wear it with the Dancing Skeletons Swoveralls if you're committing to the bit, or under a solid pair and let the shirt do the talking. Classic crew neck and a regular fit made for layering under the bib. Pre-shrunk, so it keeps its shape wash after wash. A small graphic sits on the back, which is the part people see when you're in Swoveralls. How to wear it: under Swoveralls with the straps up, under Swovie Shorts in summer, on its own on laundry day.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "cf50bb8ef2d166be29ead7a8ed27d34db5e8ae26254507077ef47b9b839a9d66",
+   "created_at": "2026-08-18T10:54:37-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 528
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Tee - Dancing Skeletons",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-tee-dancing-skeletons-salt-navy",
+   "images": [
+    {
+     "height": 1682,
+     "id": 45153430929519,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c7.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c7.jpg?v=1793795376",
+     "variant_ids": [],
+     "width": 1261
+    },
+    {
+     "height": 2416,
+     "id": 43971495526511,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeleton_navy_tee_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeleton_navy_tee_front.png?v=1788883452",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154928492655,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_saltnavy_b8899199-8dcc-4173-9418-fc1a122893d5.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_saltnavy_b8899199-8dcc-4173-9418-fc1a122893d5.jpg?v=1793799620",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971495624815,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeleton_navy_tee_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeleton_navy_tee_back.png?v=1788883454",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462441123951",
+   "product_type": "T-Shirt",
+   "published_at": "2026-09-08T14:48:20-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "all",
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Tee - Dancing Skeletons - Salt Navy",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-tee-dancing-skeletons-salt-navy",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952706671,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "S"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-S",
+     "title": "S / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952739439,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "M"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-M",
+     "title": "M / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952772207,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "L"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-L",
+     "title": "L / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952804975,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "XL"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-XL",
+     "title": "XL / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952837743,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "2XL"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-XXL",
+     "title": "2XL / Salt Navy"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Dancing Skeletons - Salt Navy"
  },
  "15462441156719": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-jimothy-salt-navy",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057952903279": true,
+    "54057952936047": true,
+    "54057952968815": true,
+    "54057953001583": true,
+    "54057953034351": true
+   },
+   "body_text": "Jimothy, the Pacific Northwest raccoon who won the internet's heart, on the tee that goes under your Swoveralls. Pair it with the Trash Pandas Swoveralls if you want to keep it in the family. Classic crew neck and a regular fit made for layering under the bib. Pre-shrunk, so it keeps its shape wash after wash. A small graphic sits on the back, which is the part people see when you're in Swoveralls. How to wear it: under Swoveralls with the straps up, under Swovie Shorts in summer, on its own on laundry day.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "17f1ca3fdf059fdf3a11daee32c1b00a9865004bf25c839f2dbd9573a8d4d9b6",
+   "created_at": "2026-08-18T10:54:39-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 512
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Tee - Jimothy",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-tee-jimothy-salt-navy",
+   "images": [
+    {
+     "height": 1682,
+     "id": 45153432764527,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c8.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c8.jpg?v=1793795380",
+     "variant_ids": [],
+     "width": 1261
+    },
+    {
+     "height": 2416,
+     "id": 43971494281327,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_navy_tee_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_navy_tee_front.png?v=1788883429",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154931998831,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_saltnavy_9c51dc90-d800-4443-bab9-21c0793e4815.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_saltnavy_9c51dc90-d800-4443-bab9-21c0793e4815.jpg?v=1793799625",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971494379631,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_navy_tee_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_navy_tee_back.png?v=1788883429",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462441156719",
+   "product_type": "T-Shirt",
+   "published_at": "2026-09-08T14:48:22-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "all",
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Tee - Jimothy - Salt Navy",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-tee-jimothy-salt-navy",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952903279,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "S"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-S",
+     "title": "S / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952936047,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "M"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-M",
+     "title": "M / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057952968815,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "L"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-L",
+     "title": "L / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953001583,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "XL"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-XL",
+     "title": "XL / Salt Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953034351,
+     "options": {
+      "Color": "Salt Navy",
+      "Size": "2XL"
+     },
+     "price": 25.0,
+     "sku": "23414-6AX-XXL",
+     "title": "2XL / Salt Navy"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Jimothy - Salt Navy"
  },
  "15462441189487": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-swoveralls-crystal-blue",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057953099887": true,
+    "54057953132655": true,
+    "54057953165423": true,
+    "54057953198191": true,
+    "54057953230959": true
+   },
+   "body_text": "The shirt we wear under our own Swoveralls, with the name on it for everyone who asks where you got them. Classic crew neck and a regular fit made for layering under the bib. Pre-shrunk, so it keeps its shape wash after wash. A small graphic sits on the back, which is the part people see when you're in Swoveralls. How to wear it: under Swoveralls with the straps up, under Swovie Shorts in summer, on its own on laundry day.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "05ff94b2c701d417a5ba8d4cff7eeb9bfbb2be180a7e8f6d11f2a098ac536545",
+   "created_at": "2026-08-18T10:54:41-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 426
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Tee - Swoveralls",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-tee-swoveralls-crystal-blue",
+   "images": [
+    {
+     "height": 1544,
+     "id": 45153439711343,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c13.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c13.jpg?v=1793795404",
+     "variant_ids": [],
+     "width": 1158
+    },
+    {
+     "height": 2416,
+     "id": 43971495329903,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls_blue_tee_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls_blue_tee_front.png?v=1788883449",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154936455279,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_crystal.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_crystal.jpg?v=1793799630",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971495362671,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls_blue_tee_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls_blue_tee_back.png?v=1788883450",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462441189487",
+   "product_type": "T-Shirt",
+   "published_at": "2026-09-08T14:48:23-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "all",
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Tee - Swoveralls - Crystal Blue",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-tee-swoveralls-crystal-blue",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953099887,
+     "options": {
+      "Color": "Crystal Blue",
+      "Size": "S"
+     },
+     "price": 25.0,
+     "sku": "195930424207",
+     "title": "S / Crystal Blue"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953132655,
+     "options": {
+      "Color": "Crystal Blue",
+      "Size": "M"
+     },
+     "price": 25.0,
+     "sku": "195930424214",
+     "title": "M / Crystal Blue"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953165423,
+     "options": {
+      "Color": "Crystal Blue",
+      "Size": "L"
+     },
+     "price": 25.0,
+     "sku": "195930424221",
+     "title": "L / Crystal Blue"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953198191,
+     "options": {
+      "Color": "Crystal Blue",
+      "Size": "XL"
+     },
+     "price": 25.0,
+     "sku": "195930424238",
+     "title": "XL / Crystal Blue"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953230959,
+     "options": {
+      "Color": "Crystal Blue",
+      "Size": "2XL"
+     },
+     "price": 25.0,
+     "sku": "195930424245",
+     "title": "2XL / Crystal Blue"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Swoveralls - Crystal Blue"
  },
  "15462441287791": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-swoveralls-ash-black",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057953755247": true,
+    "54057953788015": true,
+    "54057953820783": true,
+    "54057953853551": true,
+    "54057953886319": true,
+    "54057953919087": true
+   },
+   "body_text": "The shirt we wear under our own Swoveralls, with the name on it for everyone who asks where you got them. Classic crew neck and a regular fit made for layering under the bib. Pre-shrunk, so it keeps its shape wash after wash. A small graphic sits on the back, which is the part people see when you're in Swoveralls. How to wear it: under Swoveralls with the straps up, under Swovie Shorts in summer, on its own on laundry day.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "9fa1ce0288de0367ce03e2b8cdd5485eac3e127e0ba59089079af78f413d6f7a",
+   "created_at": "2026-08-18T10:54:44-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 426
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Tee - Swoveralls",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-tee-swoveralls-ash-black",
+   "images": [
+    {
+     "height": 1705,
+     "id": 45153433583727,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c9.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c9.jpg?v=1793795385",
+     "variant_ids": [],
+     "width": 1278
+    },
+    {
+     "height": 2416,
+     "id": 43971495395439,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls_black_tee_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls_black_tee_front.png?v=1788883451",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154945400943,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_ash.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_ash.jpg?v=1793799635",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971495657583,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls_black_tee_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls_black_tee_back.png?v=1788883454",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462441287791",
+   "product_type": "T-Shirt",
+   "published_at": "2026-09-08T14:48:24-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "all",
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Tee - Swoveralls - Ash Black",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-tee-swoveralls-ash-black",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953755247,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "S"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-S",
+     "title": "S / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953788015,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "M"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-M",
+     "title": "M / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953820783,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "L"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-L",
+     "title": "L / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953853551,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "XL"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-XL",
+     "title": "XL / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953886319,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "2XL"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-XXL",
+     "title": "2XL / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953919087,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "3XL"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-XXXL",
+     "title": "3XL / Ash Black"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Swoveralls - Ash Black"
  },
  "15462441320559": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-dancing-skeletons-ash-black",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057953984623": true,
+    "54057954017391": true,
+    "54057954050159": true,
+    "54057954082927": true,
+    "54057954115695": true,
+    "54057954148463": true
+   },
+   "body_text": "The Dancing Skeletons print, on the tee that goes under your Swoveralls. Wear it with the Dancing Skeletons Swoveralls if you're committing to the bit, or under a solid pair and let the shirt do the talking. Classic crew neck and a regular fit made for layering under the bib. Pre-shrunk, so it keeps its shape wash after wash. A small graphic sits on the back, which is the part people see when you're in Swoveralls. How to wear it: under Swoveralls with the straps up, under Swovie Shorts in summer, on its own on laundry day.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "a69e0313ca8c10c104cc0a58bd43c4c5acc8faf7eb9c16033fcbee60f38eb64d",
+   "created_at": "2026-08-18T10:54:45-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 528
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Tee - Dancing Skeletons",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-tee-dancing-skeletons-ash-black",
+   "images": [
+    {
+     "height": 1728,
+     "id": 45153434632303,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c10.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c10.jpg?v=1793795389",
+     "variant_ids": [],
+     "width": 1296
+    },
+    {
+     "height": 2416,
+     "id": 43971495460975,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeletons_black_tee_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeletons_black_tee_front.png?v=1788883452",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154951200879,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_ash_2051b459-7061-4922-966e-234ba2f5a41b.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_ash_2051b459-7061-4922-966e-234ba2f5a41b.jpg?v=1793799642",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971495723119,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeletons_black_tee_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/skeletons_black_tee_back.png?v=1788883455",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462441320559",
+   "product_type": "T-Shirt",
+   "published_at": "2026-09-08T14:48:25-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "all",
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Tee - Dancing Skeletons - Ash Black",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-tee-dancing-skeletons-ash-black",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057953984623,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "S"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-S",
+     "title": "S / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954017391,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "M"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-M",
+     "title": "M / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954050159,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "L"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-L",
+     "title": "L / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954082927,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "XL"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-XL",
+     "title": "XL / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954115695,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "2XL"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-XXL",
+     "title": "2XL / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954148463,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "3XL"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-XXXL",
+     "title": "3XL / Ash Black"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Dancing Skeletons - Ash Black"
  },
  "15462441353327": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-trash-panda-ash-black",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "54057954279535": true,
+    "54057954312303": true,
+    "54057954345071": true,
+    "54057954377839": true,
+    "54057954410607": true,
+    "54057954443375": true
+   },
+   "body_text": "The Trash Panda print, on the tee that goes under your Swoveralls. Pair it with the Trash Pandas Swoveralls for the full raccoon, or wear it under Midnight Black so the print gets the spotlight. Classic crew neck and a regular fit made for layering under the bib. Pre-shrunk, so it keeps its shape wash after wash. A small graphic sits on the back, which is the part people see when you're in Swoveralls. How to wear it: under Swoveralls with the straps up, under Swovie Shorts in summer, on its own on laundry day.",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "e983dee77b7a695b82bfe534374b9c0d8a94b21d45d0989c3fbe16a9c3448802",
+   "created_at": "2026-08-18T10:54:47-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 515
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    }
+   },
+   "family": "Sidekick Tee - Trash Panda",
+   "flags": [
+    "new"
+   ],
+   "handle": "sidekick-tee-trash-panda-ash-black",
+   "images": [
+    {
+     "height": 1659,
+     "id": 45153436401775,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c11.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c11.jpg?v=1793795394",
+     "variant_ids": [],
+     "width": 1244
+    },
+    {
+     "height": 2416,
+     "id": 43971494183023,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_black_tee_front.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_black_tee_front.png?v=1788883429",
+     "variant_ids": [],
+     "width": 1813
+    },
+    {
+     "height": 2304,
+     "id": 45154957164655,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_ash_1b6d8f80-bd1d-47ba-9336-ca8e6564dca9.jpg",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_ash_1b6d8f80-bd1d-47ba-9336-ca8e6564dca9.jpg?v=1793799645",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2416,
+     "id": 43971494346863,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_black_tee_back.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TP_black_tee_back.png?v=1788883430",
+     "variant_ids": [],
+     "width": 1813
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15462441353327",
+   "product_type": "T-Shirt",
+   "published_at": "2026-09-08T14:48:27-04:00",
+   "readiness": {
+    "missing_expected": [
+     "materials",
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "all",
+    "badge_NEW",
+    "Coastal Colors",
+    "DPS Custom",
+    "FW26",
+    "igg26_fashion_forward",
+    "New",
+    "POD",
+    "sidekick"
+   ],
+   "title": "Sidekick Tee - Trash Panda - Ash Black",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/sidekick-tee-trash-panda-ash-black",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954279535,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "S"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-S",
+     "title": "S / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954312303,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "M"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-M",
+     "title": "M / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954345071,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "L"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-L",
+     "title": "L / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954377839,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "XL"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-XL",
+     "title": "XL / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954410607,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "2XL"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-XXL",
+     "title": "2XL / Ash Black"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 54057954443375,
+     "options": {
+      "Color": "Ash Black",
+      "Size": "3XL"
+     },
+     "price": 25.0,
+     "sku": "23414-CV1-XXXL",
+     "title": "3XL / Ash Black"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Trash Panda - Ash Black"
  },
  "15486912757871": {
@@ -976,7 +3674,236 @@
  "7934710153327": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "the-sidekick-tee-copy-copy",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "43827118178415": false,
+    "43827118211183": false,
+    "43827118243951": false,
+    "43827118276719": false,
+    "43827118309487": false,
+    "43827118342255": false
+   },
+   "body_text": "Every hero needs a sidekick. For your Swoveralls or Swovie Shorts, this is it. Made from 100% ringspun cotton jersey, The Sidekick Tee is soft, breathable, and built to last. It is the only tee you’ll ever need whether you are rocking straps or going solo. Basic, no frills, just a perfect fit that works with everything. A small nod to the free waistband movement lives on the back, reminding everyone who does a double take that comfort is a way of life. Details 100% ringspun cotton jersey for a soft, lived-in feel from day one Pairs perfectly with Swoveralls or Swovie Shorts and looks great on its own Classic crew neck, timeless fit Pre-shrunk to keep its shape wash after wash Subtle free waistband graphic on the back",
+   "brand": "swoveralls",
+   "category": "merch",
+   "content_hash": "50b5b3c54df47dbc7f3f0798fd9a2ae2368943d9c498757c16232cc3484dc102",
+   "created_at": "2025-11-12T12:50:15-05:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 726
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "100% ringspun cotton jersey for a soft, lived-in feel from day one",
+      "Pairs perfectly with Swoveralls or Swovie Shorts and looks great on its own",
+      "Classic crew neck, timeless fit",
+      "Pre-shrunk to keep its shape wash after wash",
+      "Subtle free waistband graphic on the back"
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 6
+     }
+    },
+    "materials": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "consistent": true,
+      "items": [
+       {
+        "label": "ringspun cotton",
+        "material": "cotton",
+        "percent": 100
+       }
+      ],
+      "total": 100
+     }
+    }
+   },
+   "family": "The Sidekick Tee",
+   "flags": [
+    "new"
+   ],
+   "handle": "the-sidekick-tee-copy-copy",
+   "images": [
+    {
+     "height": 1000,
+     "id": 38425160777839,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/1_fb00b5dd-4935-4c95-9473-2cfaab67b287.png",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/1_fb00b5dd-4935-4c95-9473-2cfaab67b287.png?v=1762960356",
+     "variant_ids": [],
+     "width": 800
+    },
+    {
+     "height": 1000,
+     "id": 38425160941679,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/3_46873a72-9c19-4ae3-bea4-07b30c640023.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/3_46873a72-9c19-4ae3-bea4-07b30c640023.png?v=1762960356",
+     "variant_ids": [],
+     "width": 800
+    },
+    {
+     "height": 1000,
+     "id": 38425160876143,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/4_462b1098-7adc-47d4-8a21-8213c090b49e.png",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/4_462b1098-7adc-47d4-8a21-8213c090b49e.png?v=1762960356",
+     "variant_ids": [],
+     "width": 800
+    },
+    {
+     "height": 1000,
+     "id": 38425160843375,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/2_ca783948-c5f7-4b33-9d89-f9a4d93b4b76.png",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/2_ca783948-c5f7-4b33-9d89-f9a4d93b4b76.png?v=1762960356",
+     "variant_ids": [],
+     "width": 800
+    },
+    {
+     "height": 2304,
+     "id": 45154836480111,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_fog.jpg",
+     "position": 5,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_tee_fog.jpg?v=1793799472",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 1000,
+     "id": 38425160908911,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/5_0908fa0a-ca35-4566-bd98-2c39e9cd7249.png",
+     "position": 6,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/5_0908fa0a-ca35-4566-bd98-2c39e9cd7249.png?v=1762960356",
+     "variant_ids": [],
+     "width": 800
+    }
+   ],
+   "in_stock": false,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "7934710153327",
+   "product_type": "T-Shirt",
+   "published_at": "2025-11-25T14:35:50-05:00",
+   "readiness": {
+    "missing_expected": [
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "All",
+    "badge_NEW",
+    "full price",
+    "igg26_fashion_forward",
+    "image-tall",
+    "Shop",
+    "stock",
+    "swatch_group_sidekick_tees",
+    "t-shirt"
+   ],
+   "title": "The Sidekick Tee - Fog Grey",
+   "updated_at": "2026-11-28T15:01:42-05:00",
+   "url": "https://swoveralls.com/products/the-sidekick-tee-copy-copy",
+   "variants": [
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 43827118178415,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "S"
+     },
+     "price": 25.0,
+     "sku": "23414SW-6AZ-SMALL",
+     "title": "S / Fog Grey"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 43827118211183,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "M"
+     },
+     "price": 25.0,
+     "sku": "23414SW-6AZ-MED",
+     "title": "M / Fog Grey"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 43827118243951,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "L"
+     },
+     "price": 25.0,
+     "sku": "23414SW-6AZ-LARGE",
+     "title": "L / Fog Grey"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 43827118276719,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "XL"
+     },
+     "price": 25.0,
+     "sku": "23414SW-6AZ-XL",
+     "title": "XL / Fog Grey"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 43827118309487,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "2XL"
+     },
+     "price": 25.0,
+     "sku": "23414SW-6AZ-XXL",
+     "title": "2XL / Fog Grey"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 43827118342255,
+     "options": {
+      "Color": "Fog Grey",
+      "Size": "3XL"
+     },
+     "price": 25.0,
+     "sku": "23414SW-6AZ-XXXL",
+     "title": "3XL / Fog Grey"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-11-29T07:26:39Z",
   "title": "The Sidekick Tee - Fog Grey"
  },
  "7934710644847": {

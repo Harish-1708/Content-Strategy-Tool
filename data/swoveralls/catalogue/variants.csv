@@ -38,7 +38,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991425135,M / Bordeaux,Size=M; Color=Bordeaux,SWPANTSCORD-781-M,129.00,,false
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991457903,L / Bordeaux,Size=L; Color=Bordeaux,SWPANTSCORD-781-L,129.00,,true
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991490671,XL / Bordeaux,Size=XL; Color=Bordeaux,SWPANTSCORD-781-XL,129.00,,false
-15347005489263,Corduroy Swoveralls - Bordeaux,53755991523439,2XL / Bordeaux,Size=2XL; Color=Bordeaux,SWPANTSCORD-781-2XL,129.00,,true
+15347005489263,Corduroy Swoveralls - Bordeaux,53755991523439,2XL / Bordeaux,Size=2XL; Color=Bordeaux,SWPANTSCORD-781-2XL,129.00,,false
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991556207,3XL / Bordeaux,Size=3XL; Color=Bordeaux,SWPANTSCORD-781-3XL,129.00,,true
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991588975,4XL / Bordeaux,Size=4XL; Color=Bordeaux,SWPANTSCORD-781-4XL,129.00,,true
 15347005325423,Corduroy Swoveralls - Forest Green,53755990311023,S / Forest Green,Size=S; Color=Forest Green,SWPANTSCORD-002-S,129.00,,true
@@ -93,82 +93,6 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15114947264623,Kids Swoveralls - Navy,53311695192175,10/11Y / Navy,Size=10/11Y; Color=Navy,SWKIDS-NVY-10,49.00,,true
 15114947264623,Kids Swoveralls - Navy,53311840321647,12/13Y / Navy,Size=12/13Y; Color=Navy,SWKIDS-NVY-12,49.00,,true
 15561947578479,Personalization,67615825100911,Front bib,Title=Front bib,,9.00,,true
-15462441025647,Sidekick Crew - Dancing Skeletons - Fog Grey,54057952051311,S / Fog Grey,Size=S; Color=Fog Grey,195930423330,50.00,,true
-15462441025647,Sidekick Crew - Dancing Skeletons - Fog Grey,54057952084079,M / Fog Grey,Size=M; Color=Fog Grey,195930423347,50.00,,true
-15462441025647,Sidekick Crew - Dancing Skeletons - Fog Grey,54057952116847,L / Fog Grey,Size=L; Color=Fog Grey,195930423354,50.00,,true
-15462441025647,Sidekick Crew - Dancing Skeletons - Fog Grey,54057952149615,XL / Fog Grey,Size=XL; Color=Fog Grey,195930423361,50.00,,true
-15462441025647,Sidekick Crew - Dancing Skeletons - Fog Grey,54057952182383,2XL / Fog Grey,Size=2XL; Color=Fog Grey,195930423378,50.00,,true
-15462441025647,Sidekick Crew - Dancing Skeletons - Fog Grey,54057952215151,3XL / Fog Grey,Size=3XL; Color=Fog Grey,195930423385,50.00,,true
-15462440927343,Sidekick Crew - Dancing Skeletons - Salt Navy,54057951428719,S / Salt Navy,Size=S; Color=Salt Navy,195930423279,50.00,,true
-15462440927343,Sidekick Crew - Dancing Skeletons - Salt Navy,54057951461487,M / Salt Navy,Size=M; Color=Salt Navy,195930423286,50.00,,true
-15462440927343,Sidekick Crew - Dancing Skeletons - Salt Navy,54057951494255,L / Salt Navy,Size=L; Color=Salt Navy,195930423293,50.00,,true
-15462440927343,Sidekick Crew - Dancing Skeletons - Salt Navy,54057951527023,XL / Salt Navy,Size=XL; Color=Salt Navy,195930423309,50.00,,true
-15462440927343,Sidekick Crew - Dancing Skeletons - Salt Navy,54057951559791,2XL / Salt Navy,Size=2XL; Color=Salt Navy,195930423316,50.00,,true
-15462440992879,Sidekick Crew - Free The Waistband - Fog Grey,54057951821935,S / Fog Grey,Size=S; Color=Fog Grey,195930423330,50.00,,true
-15462440992879,Sidekick Crew - Free The Waistband - Fog Grey,54057951854703,M / Fog Grey,Size=M; Color=Fog Grey,195930423347,50.00,,true
-15462440992879,Sidekick Crew - Free The Waistband - Fog Grey,54057951887471,L / Fog Grey,Size=L; Color=Fog Grey,195930423354,50.00,,true
-15462440992879,Sidekick Crew - Free The Waistband - Fog Grey,54057951920239,XL / Fog Grey,Size=XL; Color=Fog Grey,195930423361,50.00,,true
-15462440992879,Sidekick Crew - Free The Waistband - Fog Grey,54057951953007,2XL / Fog Grey,Size=2XL; Color=Fog Grey,195930423378,50.00,,true
-15462440992879,Sidekick Crew - Free The Waistband - Fog Grey,54057951985775,3XL / Fog Grey,Size=3XL; Color=Fog Grey,195930423385,50.00,,true
-15462440829039,Sidekick Crew - Swoveralls - Cloud Cream,54057950838895,S / Cloud Cream,Size=S; Color=Cloud Cream,195930434169,50.00,,true
-15462440829039,Sidekick Crew - Swoveralls - Cloud Cream,54057950871663,M / Cloud Cream,Size=M; Color=Cloud Cream,195930434176,50.00,,true
-15462440829039,Sidekick Crew - Swoveralls - Cloud Cream,54057950904431,L / Cloud Cream,Size=L; Color=Cloud Cream,195930434183,50.00,,true
-15462440829039,Sidekick Crew - Swoveralls - Cloud Cream,54057950937199,XL / Cloud Cream,Size=XL; Color=Cloud Cream,195930434190,50.00,,true
-15462440829039,Sidekick Crew - Swoveralls - Cloud Cream,54057950969967,2XL / Cloud Cream,Size=2XL; Color=Cloud Cream,195930434206,50.00,,true
-15462440861807,Sidekick Crew - Swoveralls - Olive Branch,54057951035503,S / Olive Branch,Size=S; Color=Olive Branch,195930665792,50.00,,true
-15462440861807,Sidekick Crew - Swoveralls - Olive Branch,54057951068271,M / Olive Branch,Size=M; Color=Olive Branch,195930665808,50.00,,true
-15462440861807,Sidekick Crew - Swoveralls - Olive Branch,54057951101039,L / Olive Branch,Size=L; Color=Olive Branch,195930665815,50.00,,true
-15462440861807,Sidekick Crew - Swoveralls - Olive Branch,54057951133807,XL / Olive Branch,Size=XL; Color=Olive Branch,195930665822,50.00,,true
-15462440861807,Sidekick Crew - Swoveralls - Olive Branch,54057951166575,2XL / Olive Branch,Size=2XL; Color=Olive Branch,195930665839,50.00,,true
-15462441058415,Sidekick Crew - Trash Panda - Fog Grey,54057952280687,S / Fog Grey,Size=S; Color=Fog Grey,195930423330,50.00,,true
-15462441058415,Sidekick Crew - Trash Panda - Fog Grey,54057952313455,M / Fog Grey,Size=M; Color=Fog Grey,195930423347,50.00,,true
-15462441058415,Sidekick Crew - Trash Panda - Fog Grey,54057952346223,L / Fog Grey,Size=L; Color=Fog Grey,195930423354,50.00,,true
-15462441058415,Sidekick Crew - Trash Panda - Fog Grey,54057952378991,XL / Fog Grey,Size=XL; Color=Fog Grey,195930423361,50.00,,true
-15462441058415,Sidekick Crew - Trash Panda - Fog Grey,54057952411759,2XL / Fog Grey,Size=2XL; Color=Fog Grey,195930423378,50.00,,true
-15462441058415,Sidekick Crew - Trash Panda - Fog Grey,54057952444527,3XL / Fog Grey,Size=3XL; Color=Fog Grey,195930423385,50.00,,true
-15462440960111,Sidekick Crew - Trash Panda - Salt Navy,54057951625327,S / Salt Navy,Size=S; Color=Salt Navy,195930423279,50.00,,true
-15462440960111,Sidekick Crew - Trash Panda - Salt Navy,54057951658095,M / Salt Navy,Size=M; Color=Salt Navy,195930423286,50.00,,true
-15462440960111,Sidekick Crew - Trash Panda - Salt Navy,54057951690863,L / Salt Navy,Size=L; Color=Salt Navy,195930423293,50.00,,true
-15462440960111,Sidekick Crew - Trash Panda - Salt Navy,54057951723631,XL / Salt Navy,Size=XL; Color=Salt Navy,195930423309,50.00,,true
-15462440960111,Sidekick Crew - Trash Panda - Salt Navy,54057951756399,2XL / Salt Navy,Size=2XL; Color=Salt Navy,195930423316,50.00,,true
-15462441320559,Sidekick Tee - Dancing Skeletons - Ash Black,54057953984623,S / Ash Black,Size=S; Color=Ash Black,23414-CV1-S,25.00,,true
-15462441320559,Sidekick Tee - Dancing Skeletons - Ash Black,54057954017391,M / Ash Black,Size=M; Color=Ash Black,23414-CV1-M,25.00,,true
-15462441320559,Sidekick Tee - Dancing Skeletons - Ash Black,54057954050159,L / Ash Black,Size=L; Color=Ash Black,23414-CV1-L,25.00,,true
-15462441320559,Sidekick Tee - Dancing Skeletons - Ash Black,54057954082927,XL / Ash Black,Size=XL; Color=Ash Black,23414-CV1-XL,25.00,,true
-15462441320559,Sidekick Tee - Dancing Skeletons - Ash Black,54057954115695,2XL / Ash Black,Size=2XL; Color=Ash Black,23414-CV1-XXL,25.00,,true
-15462441320559,Sidekick Tee - Dancing Skeletons - Ash Black,54057954148463,3XL / Ash Black,Size=3XL; Color=Ash Black,23414-CV1-XXXL,25.00,,true
-15462441123951,Sidekick Tee - Dancing Skeletons - Salt Navy,54057952706671,S / Salt Navy,Size=S; Color=Salt Navy,23414-6AX-S,25.00,,true
-15462441123951,Sidekick Tee - Dancing Skeletons - Salt Navy,54057952739439,M / Salt Navy,Size=M; Color=Salt Navy,23414-6AX-M,25.00,,true
-15462441123951,Sidekick Tee - Dancing Skeletons - Salt Navy,54057952772207,L / Salt Navy,Size=L; Color=Salt Navy,23414-6AX-L,25.00,,true
-15462441123951,Sidekick Tee - Dancing Skeletons - Salt Navy,54057952804975,XL / Salt Navy,Size=XL; Color=Salt Navy,23414-6AX-XL,25.00,,true
-15462441123951,Sidekick Tee - Dancing Skeletons - Salt Navy,54057952837743,2XL / Salt Navy,Size=2XL; Color=Salt Navy,23414-6AX-XXL,25.00,,true
-15462441091183,Sidekick Tee - Good at Naps - Salt Navy,54057952510063,S / Salt Navy,Size=S; Color=Salt Navy,23414-6AX-S,25.00,,true
-15462441091183,Sidekick Tee - Good at Naps - Salt Navy,54057952542831,M / Salt Navy,Size=M; Color=Salt Navy,23414-6AX-M,25.00,,true
-15462441091183,Sidekick Tee - Good at Naps - Salt Navy,54057952575599,L / Salt Navy,Size=L; Color=Salt Navy,23414-6AX-L,25.00,,true
-15462441091183,Sidekick Tee - Good at Naps - Salt Navy,54057952608367,XL / Salt Navy,Size=XL; Color=Salt Navy,23414-6AX-XL,25.00,,true
-15462441091183,Sidekick Tee - Good at Naps - Salt Navy,54057952641135,2XL / Salt Navy,Size=2XL; Color=Salt Navy,23414-6AX-XXL,25.00,,true
-15462441156719,Sidekick Tee - Jimothy - Salt Navy,54057952903279,S / Salt Navy,Size=S; Color=Salt Navy,23414-6AX-S,25.00,,true
-15462441156719,Sidekick Tee - Jimothy - Salt Navy,54057952936047,M / Salt Navy,Size=M; Color=Salt Navy,23414-6AX-M,25.00,,true
-15462441156719,Sidekick Tee - Jimothy - Salt Navy,54057952968815,L / Salt Navy,Size=L; Color=Salt Navy,23414-6AX-L,25.00,,true
-15462441156719,Sidekick Tee - Jimothy - Salt Navy,54057953001583,XL / Salt Navy,Size=XL; Color=Salt Navy,23414-6AX-XL,25.00,,true
-15462441156719,Sidekick Tee - Jimothy - Salt Navy,54057953034351,2XL / Salt Navy,Size=2XL; Color=Salt Navy,23414-6AX-XXL,25.00,,true
-15462441287791,Sidekick Tee - Swoveralls - Ash Black,54057953755247,S / Ash Black,Size=S; Color=Ash Black,23414-CV1-S,25.00,,true
-15462441287791,Sidekick Tee - Swoveralls - Ash Black,54057953788015,M / Ash Black,Size=M; Color=Ash Black,23414-CV1-M,25.00,,true
-15462441287791,Sidekick Tee - Swoveralls - Ash Black,54057953820783,L / Ash Black,Size=L; Color=Ash Black,23414-CV1-L,25.00,,true
-15462441287791,Sidekick Tee - Swoveralls - Ash Black,54057953853551,XL / Ash Black,Size=XL; Color=Ash Black,23414-CV1-XL,25.00,,true
-15462441287791,Sidekick Tee - Swoveralls - Ash Black,54057953886319,2XL / Ash Black,Size=2XL; Color=Ash Black,23414-CV1-XXL,25.00,,true
-15462441287791,Sidekick Tee - Swoveralls - Ash Black,54057953919087,3XL / Ash Black,Size=3XL; Color=Ash Black,23414-CV1-XXXL,25.00,,true
-15462441189487,Sidekick Tee - Swoveralls - Crystal Blue,54057953099887,S / Crystal Blue,Size=S; Color=Crystal Blue,195930424207,25.00,,true
-15462441189487,Sidekick Tee - Swoveralls - Crystal Blue,54057953132655,M / Crystal Blue,Size=M; Color=Crystal Blue,195930424214,25.00,,true
-15462441189487,Sidekick Tee - Swoveralls - Crystal Blue,54057953165423,L / Crystal Blue,Size=L; Color=Crystal Blue,195930424221,25.00,,true
-15462441189487,Sidekick Tee - Swoveralls - Crystal Blue,54057953198191,XL / Crystal Blue,Size=XL; Color=Crystal Blue,195930424238,25.00,,true
-15462441189487,Sidekick Tee - Swoveralls - Crystal Blue,54057953230959,2XL / Crystal Blue,Size=2XL; Color=Crystal Blue,195930424245,25.00,,true
-15462441353327,Sidekick Tee - Trash Panda - Ash Black,54057954279535,S / Ash Black,Size=S; Color=Ash Black,23414-CV1-S,25.00,,true
-15462441353327,Sidekick Tee - Trash Panda - Ash Black,54057954312303,M / Ash Black,Size=M; Color=Ash Black,23414-CV1-M,25.00,,true
-15462441353327,Sidekick Tee - Trash Panda - Ash Black,54057954345071,L / Ash Black,Size=L; Color=Ash Black,23414-CV1-L,25.00,,true
-15462441353327,Sidekick Tee - Trash Panda - Ash Black,54057954377839,XL / Ash Black,Size=XL; Color=Ash Black,23414-CV1-XL,25.00,,true
-15462441353327,Sidekick Tee - Trash Panda - Ash Black,54057954410607,2XL / Ash Black,Size=2XL; Color=Ash Black,23414-CV1-XXL,25.00,,true
-15462441353327,Sidekick Tee - Trash Panda - Ash Black,54057954443375,3XL / Ash Black,Size=3XL; Color=Ash Black,23414-CV1-XXXL,25.00,,true
 15023423750255,Swoveralls -  Stripes Red/White,53166813413487,S / Red/White,Size=S; Color=Red/White,SWPANTS-RDW-S,95.99,110.00,false
 15023423750255,Swoveralls -  Stripes Red/White,53166813446255,M / Red/White,Size=M; Color=Red/White,SWPANTS-RDW-M,95.99,110.00,true
 15023423750255,Swoveralls -  Stripes Red/White,53166813479023,L / Red/White,Size=L; Color=Red/White,SWPANTS-RDW-L,95.99,110.00,true
@@ -449,16 +373,4 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15486915543151,The Free Your Waistband Beanie - Sunglow,54156342034543,Sunglow,Color=Sunglow,GB521-B00003-057,36.00,,true
 15486918590575,The Free Your Waistband Hat,54156349440111,Default Title,Title=Default Title,G217R-B00006,36.00,,true
 15486912757871,The Good At Naps Hat,54156332105839,Default Title,Title=Default Title,GB523-B00006,36.00,,false
-7934710153327,The Sidekick Tee - Fog Grey,43827118178415,S / Fog Grey,Size=S; Color=Fog Grey,23414SW-6AZ-SMALL,25.00,,false
-7934710153327,The Sidekick Tee - Fog Grey,43827118211183,M / Fog Grey,Size=M; Color=Fog Grey,23414SW-6AZ-MED,25.00,,false
-7934710153327,The Sidekick Tee - Fog Grey,43827118243951,L / Fog Grey,Size=L; Color=Fog Grey,23414SW-6AZ-LARGE,25.00,,false
-7934710153327,The Sidekick Tee - Fog Grey,43827118276719,XL / Fog Grey,Size=XL; Color=Fog Grey,23414SW-6AZ-XL,25.00,,false
-7934710153327,The Sidekick Tee - Fog Grey,43827118309487,2XL / Fog Grey,Size=2XL; Color=Fog Grey,23414SW-6AZ-XXL,25.00,,false
-7934710153327,The Sidekick Tee - Fog Grey,43827118342255,3XL / Fog Grey,Size=3XL; Color=Fog Grey,23414SW-6AZ-XXXL,25.00,,false
-14987685986415,The Sidekick Tee in Marble Heather - READ THE ROOM,53021367894127,S / Marble Heather,Size=S; Color=Marble Heather,21459-257-S,25.00,,true
-14987685986415,The Sidekick Tee in Marble Heather - READ THE ROOM,53021367959663,M / Marble Heather,Size=M; Color=Marble Heather,21459-257-M,25.00,,true
-14987685986415,The Sidekick Tee in Marble Heather - READ THE ROOM,53021368025199,L / Marble Heather,Size=L; Color=Marble Heather,21459-257-L,25.00,,true
-14987685986415,The Sidekick Tee in Marble Heather - READ THE ROOM,53021368090735,XL / Marble Heather,Size=XL; Color=Marble Heather,21459-257-XL,25.00,,true
-14987685986415,The Sidekick Tee in Marble Heather - READ THE ROOM,53021368156271,2XL / Marble Heather,Size=2XL; Color=Marble Heather,21459-257-2XL,25.00,,true
-14987685986415,The Sidekick Tee in Marble Heather - READ THE ROOM,53021368221807,3XL / Marble Heather,Size=3XL; Color=Marble Heather,21459-257-3XL,25.00,,true
 15114958995567,Yo Gabba Gabba! Sticker Patches by EcoStiks®,53311717015663,Yo Gabba Gabba!,Style=Yo Gabba Gabba!,YGGSTICKER-BLK-OS,12.00,,true
