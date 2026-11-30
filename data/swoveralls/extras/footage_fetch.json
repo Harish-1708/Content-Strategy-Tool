@@ -1,0 +1,58 @@
+{
+ "accounts": [
+  "instagram:swoveralls_",
+  "tiktok:swoveralls"
+ ],
+ "failures": [
+  {
+   "account": "instagram swoveralls_",
+   "at": "2026-11-30T17:02:40Z",
+   "why": "ERROR: [instagram:user] swoveralls_: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on th"
+  }
+ ],
+ "fetched": {
+  "tiktok:7697730128536800543": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7697730128536800543-swoveralls-dailyreminder-fyp.mp4",
+   "seconds": 11,
+   "size_mb": 1.2,
+   "url": "https://www.tiktok.com/@swoveralls/video/7697730128536800543"
+  },
+  "tiktok:7698424457131543839": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7698424457131543839-kinda-crazy-swoveralls-smallbusiness-fou.mp4",
+   "seconds": 23,
+   "size_mb": 2.9,
+   "url": "https://www.tiktok.com/@swoveralls/video/7698424457131543839"
+  },
+  "tiktok:7698439672913087774": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7698439672913087774-how-many-cans-of-spindrift-can-one-put-i.mp4",
+   "seconds": 214,
+   "size_mb": 56.2,
+   "url": "https://www.tiktok.com/@swoveralls/video/7698439672913087774"
+  },
+  "tiktok:7701754162253401375": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7701754162253401375-issa-me-swoveralls-fyp.mp4",
+   "seconds": 44,
+   "size_mb": 5.6,
+   "url": "https://www.tiktok.com/@swoveralls/video/7701754162253401375"
+  },
+  "tiktok:7702080394467855647": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7702080394467855647-weird-fan-video-comfy-swoveralls.mp4",
+   "seconds": 14,
+   "size_mb": 1.0,
+   "url": "https://www.tiktok.com/@swoveralls/video/7702080394467855647"
+  },
+  "tiktok:7702093131201695007": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7702093131201695007-swoveralls-fyp-dailyreminder.mp4",
+   "seconds": 11,
+   "size_mb": 2.9,
+   "url": "https://www.tiktok.com/@swoveralls/video/7702093131201695007"
+  }
+ },
+ "updated": "2026-11-30T17:02:40Z"
+}

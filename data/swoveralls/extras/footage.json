@@ -1,12 +1,152 @@
 {
- "clips": [],
- "count": 0,
+ "clips": [
+  {
+   "file_id": "1VTnHwWno7Zjjk9q6KkHyRA1hvSEo76GC",
+   "height": null,
+   "id": "FT-e86ca0",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7697730128536800543-swoveralls-dailyreminder-fyp.mp4",
+   "path": "own-public/tiktok",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 1.2,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "swoveralls",
+    "dailyreminder",
+    "fyp"
+   ],
+   "url": "https://drive.google.com/file/d/1VTnHwWno7Zjjk9q6KkHyRA1hvSEo76GC/view",
+   "width": null
+  },
+  {
+   "file_id": "1L9ujjltI9PFlR4DrVjYlkUZ8jd2hnHZx",
+   "height": null,
+   "id": "FT-1faa3f",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7698424457131543839-kinda-crazy-swoveralls-smallbusiness-fou.mp4",
+   "path": "own-public/tiktok",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 2.9,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "kinda",
+    "crazy",
+    "swoveralls",
+    "smallbusiness",
+    "fou"
+   ],
+   "url": "https://drive.google.com/file/d/1L9ujjltI9PFlR4DrVjYlkUZ8jd2hnHZx/view",
+   "width": null
+  },
+  {
+   "file_id": "1GoKUh4cnTcR0SuKTWK4HDR8MrFx-ityy",
+   "height": null,
+   "id": "FT-6bb9c3",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7698439672913087774-how-many-cans-of-spindrift-can-one-put-i.mp4",
+   "path": "own-public/tiktok",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 56.2,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "how",
+    "many",
+    "cans",
+    "spindrift",
+    "can",
+    "one",
+    "put"
+   ],
+   "url": "https://drive.google.com/file/d/1GoKUh4cnTcR0SuKTWK4HDR8MrFx-ityy/view",
+   "width": null
+  },
+  {
+   "file_id": "17yLssfVhmWc1lAwR3IOinjbrXaOkITiG",
+   "height": null,
+   "id": "FT-7fb5a8",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7701754162253401375-issa-me-swoveralls-fyp.mp4",
+   "path": "own-public/tiktok",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 5.6,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "issa",
+    "swoveralls",
+    "fyp"
+   ],
+   "url": "https://drive.google.com/file/d/17yLssfVhmWc1lAwR3IOinjbrXaOkITiG/view",
+   "width": null
+  },
+  {
+   "file_id": "19SYnjNu0Vg7QTEyEHUX1Dq5fM9bRiVxQ",
+   "height": 1280,
+   "id": "FT-a548a2",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7702080394467855647-weird-fan-video-comfy-swoveralls.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 14.2,
+   "shape": "vertical",
+   "size_mb": 1.0,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "weird",
+    "fan",
+    "comfy",
+    "swoveralls"
+   ],
+   "url": "https://drive.google.com/file/d/19SYnjNu0Vg7QTEyEHUX1Dq5fM9bRiVxQ/view",
+   "width": 720
+  },
+  {
+   "file_id": "1NeDoR-0QSogKAX-tvO5prE8f7to9VfU5",
+   "height": 1920,
+   "id": "FT-486ad9",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7702093131201695007-swoveralls-fyp-dailyreminder.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 12.0,
+   "shape": "vertical",
+   "size_mb": 2.9,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "swoveralls",
+    "fyp",
+    "dailyreminder"
+   ],
+   "url": "https://drive.google.com/file/d/1NeDoR-0QSogKAX-tvO5prE8f7to9VfU5/view",
+   "width": 1080
+  }
+ ],
+ "count": 6,
  "folder_id": "1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "folder_url": "https://drive.google.com/drive/folders/1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 0,
- "updated": "2026-11-27T09:03:58Z",
- "videos": 0,
- "without_length": 0
+ "total_seconds": 26.2,
+ "updated": "2026-11-30T17:02:40Z",
+ "videos": 6,
+ "without_length": 4
 }

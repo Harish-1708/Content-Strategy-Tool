@@ -1,0 +1,58 @@
+{
+ "accounts": [
+  "instagram:DEFISnacks",
+  "tiktok:defisnacks_"
+ ],
+ "failures": [
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-11-30T17:02:40Z",
+   "why": "ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the"
+  }
+ ],
+ "fetched": {
+  "tiktok:7671077248501402911": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7671077248501402911-sweet-meets-salty-and-it-s-a-whole-vibe-.mp4",
+   "seconds": 11,
+   "size_mb": 1.9,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7671077248501402911"
+  },
+  "tiktok:7678102996789497101": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7678102996789497101-work-hard-snack-hard-when-you-earn-your-.mp4",
+   "seconds": 4,
+   "size_mb": 0.9,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7678102996789497101"
+  },
+  "tiktok:7678515556705717517": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7678515556705717517-hardest-part-is-showing-up-real-people-r.mp4",
+   "seconds": 54,
+   "size_mb": 5.5,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7678515556705717517"
+  },
+  "tiktok:7679487183165705486": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7679487183165705486-ok-so-defi-won-t-make-you-muscle-up-but-.mp4",
+   "seconds": 18,
+   "size_mb": 2.3,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7679487183165705486"
+  },
+  "tiktok:7683188981541997838": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7683188981541997838-new-day-new-fun-defi-review-thank-you-al.mp4",
+   "seconds": 50,
+   "size_mb": 3.8,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7683188981541997838"
+  },
+  "tiktok:7696223889243901197": {
+   "at": "2026-11-30T17:02:40Z",
+   "name": "tiktok-7696223889243901197-dietitian-approved-chocolate-yup-we-got-.mp4",
+   "seconds": 84,
+   "size_mb": 9.8,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
+  }
+ },
+ "updated": "2026-11-30T17:02:40Z"
+}
