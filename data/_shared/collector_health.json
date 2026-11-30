@@ -663,7 +663,7 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 79,
+   "consecutive_successes": 87,
    "history": [
     {
      "at": "2026-11-10T09:20:48Z",
@@ -1497,6 +1497,62 @@
      "items": 1,
      "ms": 7457,
      "ok": true
+    },
+    {
+     "at": "2026-11-30T19:22:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 1569,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:22:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 17245,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:22:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 12175,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:10Z",
+     "code": "",
+     "items": 1,
+     "ms": 8708,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 6402,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 4938,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 17119,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:24:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 3458,
+     "ok": true
     }
    ],
    "last_error": {
@@ -1504,7 +1560,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast key1: timeout. Last error: The operation was aborted (cloud"
    },
-   "last_success": "2026-11-28T02:54:04Z",
+   "last_success": "2026-11-30T19:24:00Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -1558,7 +1614,7 @@
   "ai:cohere|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 76,
+   "consecutive_successes": 86,
    "history": [
     {
      "at": "2026-11-14T05:00:40Z",
@@ -2406,6 +2462,76 @@
      "items": 1,
      "ms": 2091,
      "ok": true
+    },
+    {
+     "at": "2026-11-30T19:22:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 9439,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:22:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 1489,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 965,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:18Z",
+     "code": "",
+     "items": 1,
+     "ms": 985,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:26Z",
+     "code": "",
+     "items": 1,
+     "ms": 759,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:32Z",
+     "code": "",
+     "items": 1,
+     "ms": 1011,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:56Z",
+     "code": "",
+     "items": 1,
+     "ms": 1118,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:57Z",
+     "code": "",
+     "items": 1,
+     "ms": 1035,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:24:04Z",
+     "code": "",
+     "items": 1,
+     "ms": 1277,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:24:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 855,
+     "ok": true
     }
    ],
    "last_error": {
@@ -2413,7 +2539,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: cohere/command-r-08-2024 key1: timeout. Last error: The operation was aborted (cohere, chat, 15s). Failover sto"
    },
-   "last_success": "2026-11-28T02:54:11Z",
+   "last_success": "2026-11-30T19:24:05Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cohere",
@@ -3654,8 +3780,8 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 10,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-14T05:00:40Z",
@@ -3852,14 +3978,42 @@
      "items": 1,
      "ms": 15535,
      "ok": true
+    },
+    {
+     "at": "2026-11-30T19:22:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 13130,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:06Z",
+     "code": "",
+     "items": 1,
+     "ms": 3027,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 4892,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T19:23:57Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-11-27T15:00:19Z",
-    "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: kilo/kilo-auto/free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). Failover stopped be"
+    "at": "2026-11-30T19:23:57Z",
+    "code": "RATE_LIMITED",
+    "message": "All models rate-limited after 1 attempt. Soonest cooldown reset ~2m. Attempt trail: kilo/kilo-auto/free key1: rate_limited. Last error: Kilo Gateway API error 429: Provider returned error. Failover stopped because no other route could take the request: 1 route checked (1 failed earlier this request)"
    },
-   "last_success": "2026-11-28T02:54:53Z",
+   "last_success": "2026-11-30T19:23:33Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
@@ -4815,8 +4969,8 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 42,
+   "consecutive_failures": 4,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-25T07:35:51Z",
@@ -5125,14 +5279,46 @@
      "items": 1,
      "ms": 12406,
      "ok": true
+    },
+    {
+     "at": "2026-11-30T19:22:38Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-11-30T19:23:06Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-11-30T19:23:57Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-11-30T19:24:05Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
-   "last_error": null,
+   "last_error": {
+    "at": "2026-11-30T19:24:05Z",
+    "code": "UPSTREAM_BROKEN",
+    "message": "unusable answer: the answer is not valid JSON"
+   },
    "last_success": "2026-11-28T02:54:13Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:pollinations",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:xkiro|gateway": {
    "acceptance": null,

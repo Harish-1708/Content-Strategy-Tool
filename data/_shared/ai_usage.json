@@ -4461,6 +4461,78 @@
     "tokens_in": 6041,
     "tokens_out": 26052
    }
+  },
+  "2026-11-30": {
+   "cloudflare": {
+    "by_lane": {
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 18134
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 71614,
+    "requests": 8,
+    "tokens_in": 17057,
+    "tokens_out": 1077
+   },
+   "cohere": {
+    "by_lane": {
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 994
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 2553
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 7,
+      "tokens": 2787
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 18933,
+    "requests": 10,
+    "tokens_in": 5174,
+    "tokens_out": 1160
+   },
+   "kilo": {
+    "by_lane": {
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 6870
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 1,
+    "latency_ms": 21049,
+    "requests": 4,
+    "tokens_in": 1290,
+    "tokens_out": 5580
+   },
+   "pollinations": {
+    "by_lane": {
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2375
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 4,
+    "latency_ms": 3852,
+    "requests": 4,
+    "tokens_in": 2375,
+    "tokens_out": 0
+   }
   }
  }
 }
