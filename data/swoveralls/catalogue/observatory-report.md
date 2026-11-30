@@ -1,76 +1,69 @@
 # Competitor observatory: Swoveralls
 
-Prepared 2026-11-23. Covers the last 7 days of public information read politely from 6 competitor site(s) (robots.txt obeyed). Everything below is an observation of what a site published, not a statement about why or how well it works.
+Prepared 2026-11-30. Covers the last 7 days of public information read politely from 6 competitor site(s) (robots.txt obeyed). Everything below is an observation of what a site published, not a statement about why or how well it works.
 
-## Alerts (11)
+## Alerts (4)
 
-- **Emmafy**, 2026-11-23: Starry – The Holographic Toiletry Bag went on sale: $29.97 (was $74.97, 60% off) *Next step: A rival started a sale. Check your offer and price positioning before its next push.*
-- **Emmafy**, 2026-11-23: New product: Belty – The Chunky Buckle Belt at $99.94 (in clothing, solo) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
-- **Emmafy**, 2026-11-23: 4 new products appeared together: Belty – The Chunky Buckle Belt, Denim Collar Sweatshirt, Coiny – The Quilted Card Pouch, Keyly – The Wristlet Keychain Wallet *Next step: A rival launched several products together. Check what it means for your own launch calendar.*
-- **Emmafy**, 2026-11-23: Wipey – The Cutest Wipes Bag went on sale: $19.97 (was $49.97, 60% off) *Next step: A rival started a sale. Check your offer and price positioning before its next push.*
-- **Emmafy**, 2026-11-23: Cardy – The Holds-Everything Wristlet Wallet went on sale: $39.97 (was $99.97, 60% off) *Next step: A rival started a sale. Check your offer and price positioning before its next push.*
-- **Emmafy**, 2026-11-23: New product: Denim Collar Sweatshirt at $59.90 (in clothing, solo) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
-- **Emmafy**, 2026-11-23: New product: Keyly – The Wristlet Keychain Wallet at $39.97 (in gofree-accessories, bags, gofree-and-wallet) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
-- **Emmafy**, 2026-11-23: Cute Cat Ear Plush Hat went on sale: $29.97 (was $74.97, 60% off) *Next step: A rival started a sale. Check your offer and price positioning before its next push.*
-- **Emmafy**, 2026-11-23: New product: Coiny – The Quilted Card Pouch at $29.97 (in gofree-and-wallet, wallets) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
-- **Free the Sheep**, 2026-11-23: Offers on https://freethesheep.com/: added 50% off, 75% off; ended 65% off *Next step: A rival changed its offer or banner. Compare with what you are running now.*
-- **The Oodie**, 2026-11-23: Offers on https://theoodie.com/: added 25% off, 31% off; ended last chance *Next step: A rival changed its offer or banner. Compare with what you are running now.*
+- **Emmafy**, 2026-11-30: Belty – The Chunky Buckle Belt went on sale: $49.97 (was $124.97, 60% off) *Next step: A rival started a sale. Check your offer and price positioning before its next push.*
+- **Emmafy**, 2026-11-30: New product: Glossy – The Hands-Free Shoulder Tote at $59.97 (in bags, gofree-and-wallet, totes-shoulder) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
+- **Emmafy**, 2026-11-30: New product: Toty – The Big Knit Tote at $59.97 (in bags, solo, totes-shoulder) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
+- **The Oodie**, 2026-11-30: Offers on https://theoodie.com/: added 33% off, last chance; ended 20% off, 25% off, 30% off, 31% off *Next step: A rival changed its offer or banner. Compare with what you are running now.*
 
 ## Competitors
 
 ### Emmafy (emmafy.com)
 
-Catalogue: 201 products in 27 collections, 30 on sale, 190 in stock.
-Changes: 20 page updated, 20 collection add, 15 new landing page, 9 collection remove, 6 price change, 6 collection reorder, 4 sale started, 4 product new, 3 variants changed, 2 tags change, 1 sitemap new products, 1 new drop, 1 discount depth change, 1 sitemap products updated, 1 sitemap removed products, 1 page changed.
-- 2026-11-23 [notable] Cute Cat Ear Plush Hat: $39.97 to $29.97 (-25.0%)
-- 2026-11-23 [notable] Shadey — The Cutest Aviator Sunglasses added to BOGO (position 20)
-- 2026-11-23 [notable] Statshy - Halloween Edition added to BOGO (position 40)
-- 2026-11-23 [major] Starry – The Holographic Toiletry Bag went on sale: $29.97 (was $74.97, 60% off)
-- 2026-11-23 [notable] On-the-Go - Sling Bag removed from BOGO
-- 2026-11-23 [notable] New page page: https://emmafy.com/pages/beary-lst7-p9mtho
-- 2026-11-23 [notable] New page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst1-5io4oi
-- 2026-11-23 [notable] New page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst2-mt-71k837
-- 2026-11-23 [notable] New page page: https://emmafy.com/pages/trivy-lst1-3bpv1w
-- 2026-11-23 [notable] Cardy – The Holds-Everything Wristlet Wallet: $99.94 to $39.97 (-60.0%)
-- 2026-11-23 [notable] Magny – The DIY Photo Magnets added to BOGO (position 41)
-- 2026-11-23 [notable] Blowy – The Fits-Everything Hair Tool Bag removed from BOGO
+Catalogue: 203 products in 27 collections, 30 on sale, 192 in stock.
+Changes: 20 page updated, 15 new landing page, 15 landing page removed, 6 collection reorder, 6 price change, 3 variants changed, 3 collection add, 3 collection remove, 2 product new, 2 tags change, 2 sale ended, 1 sale started, 1 discount depth change, 1 sitemap new products, 1 offer change, 1 product removed, 1 image change, 1 announcement change, 1 page changed, 1 sitemap products updated.
+- 2026-11-30 [notable] New page page: https://emmafy.com/pages/standy-lst10-hf-chl85z
+- 2026-11-30 [notable] Page page left the sitemap: https://emmafy.com/pages/glossy-lst10-pftrov
+- 2026-11-30 [notable] Page page left the sitemap: https://emmafy.com/pages/standy-lst10-chl85z
+- 2026-11-30 [notable] New page page: https://emmafy.com/pages/hooded-shacket-lst4-hf-kfg41l
+- 2026-11-30 [notable] Page page left the sitemap: https://emmafy.com/pages/hooded-shacket-lst3-e0tiur
+- 2026-11-30 [notable] Belty – The Chunky Buckle Belt: $99.94 to $49.97 (-50.0%)
+- 2026-11-30 [notable] Wipey – The Cutest Wipes Bag added to BOGO (position 29)
+- 2026-11-30 [major] Belty – The Chunky Buckle Belt went on sale: $49.97 (was $124.97, 60% off)
+- 2026-11-30 [notable] New page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst3-hf-a90111
+- 2026-11-30 [notable] Page page left the sitemap: https://emmafy.com/pages/bucky-lst10-y1xlol
+- 2026-11-30 [notable] Jelly – The Stadium-Approved Mini Bag: discount 60% to 70%
+- 2026-11-30 [notable] New page page: https://emmafy.com/pages/standy-lst8-7secrets-9deqgl
 
 ### Free the Sheep (freethesheep.com)
 
-Catalogue: 18 products in 52 collections, 14 on sale, 15 in stock.
-Changes: 20 page updated, 6 collection new, 6 new landing page, 2 collection remove, 1 stock out, 1 sitemap products updated, 1 announcement change, 1 offer change, 1 page changed.
-- 2026-11-23 [notable] New collection: Gifts for Gamers (7 products)
-- 2026-11-23 [notable] New collection page: https://freethesheep.com/collections/cozy-gifts-for-couples
-- 2026-11-23 [notable] Eden Blanket removed from Holiday Gifts for Him
-- 2026-11-23 [notable] Eden Blanket removed from Holiday Gifts for Her
-- 2026-11-23 [notable] Eden Blanket is sold out
-- 2026-11-23 [notable] New collection: Holiday Gifts Under $25 (3 products)
-- 2026-11-23 [notable] New collection page: https://freethesheep.com/collections/gifts-for-gamers
-- 2026-11-23 [notable] New collection page: https://freethesheep.com/collections/gifts-for-the-person-who-has-everything
-- 2026-11-23 [notable] New collection page: https://freethesheep.com/collections/holiday-gifts-under-25
-- 2026-11-23 [notable] Announcement bar changed on https://freethesheep.com/: now "Black Friday: Up to 75% Off Black Friday: Up to 75% Off"
-- 2026-11-23 [notable] New collection page: https://freethesheep.com/collections/the-obsidian-black-edit
-- 2026-11-23 [notable] New collection: Gifts for the Person Who Has Everything (8 products)
+Catalogue: 18 products in 53 collections, 14 on sale, 14 in stock.
+Changes: 20 page updated, 5 image change, 4 collection remove, 1 sitemap products updated, 1 collection new, 1 stock out, 1 new landing page, 1 page changed.
+- 2026-11-30 [notable] M87 Sound Guards removed from Holiday Gifts for Him
+- 2026-11-30 [notable] M87 Sound Guards removed from Holiday Gifts Under $50
+- 2026-11-30 [notable] M87 Sound Guards removed from Holiday Gifts for Her
+- 2026-11-30 [notable] New collection: Holiday Gifts Under $30 (6 products)
+- 2026-11-30 [notable] M87 Sound Guards is sold out
+- 2026-11-30 [notable] M87 Sound Guards removed from Holiday Gifts Under $100
+- 2026-11-30 [notable] New collection page: https://freethesheep.com/collections/holiday-gifts-under-30
 
 ### Kayarize (kayarize.com)
 
 Catalogue: 34 products in 15 collections, 6 on sale, 34 in stock.
-Changes: 18 page updated, 1 sitemap products updated.
+Changes: 20 page updated, 1 page title change, 1 sitemap products updated.
 
 ### Kortney and Karlee (kortneyandkarlee.com)
 
-Changes: 1 social bio changed.
+Changes: none in this period.
 
 ### Madepants (madepants.com)
 
-Catalogue: 298 products in 23 collections, 41 on sale, 298 in stock (the last reading was incomplete).
-Changes: 20 page updated, 1 sitemap new products, 1 sitemap removed products, 1 sitemap products updated, 1 offer change.
-- 2026-11-23 [notable] 6 new product page(s) in the sitemap
-- 2026-11-23 [notable] Offers on https://madepants.com/: added 11% off; ended 23% off
+Catalogue: 299 products in 23 collections, 42 on sale, 299 in stock (the last reading was incomplete).
+Changes: 20 page updated, 1 sitemap new products, 1 page changed, 1 sitemap products updated.
+- 2026-11-30 [notable] 3 new product page(s) in the sitemap
 
 ### The Oodie (theoodie.com)
 
-Catalogue: 474 products in 59 collections, 473 on sale, 432 in stock (the last reading was incomplete).
-Changes: 20 page updated, 1 announcement change, 1 page changed, 1 offer change, 1 sitemap products updated.
-- 2026-11-23 [notable] Announcement bar changed on https://theoodie.com/: now "ALL PJ'S HALF PRICE* | SHOP FLASH SALE"
-- 2026-11-23 [major] Offers on https://theoodie.com/: added 25% off, 31% off; ended last chance
+Catalogue: 476 products in 55 collections, 231 on sale, 422 in stock (the last reading was incomplete).
+Changes: 20 page updated, 5 new landing page, 1 sitemap new products, 1 sitemap products updated, 1 announcement change, 1 page changed, 1 offer change.
+- 2026-11-30 [notable] 2 new product page(s) in the sitemap
+- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/south-park
+- 2026-11-30 [notable] Announcement bar changed on https://theoodie.com/: now "GIFTS UNDER $60 | SHOP NOW"
+- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/lap-weighted-blankets
+- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/wwe
+- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/price-drop
+- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/trending-now-1
+- 2026-11-30 [major] Offers on https://theoodie.com/: added 33% off, last chance; ended 20% off, 25% off, 30% off, 31% off

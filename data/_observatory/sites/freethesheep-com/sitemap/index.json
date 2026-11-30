@@ -35,6 +35,15 @@
    "count": 106,
    "file": "20261123T153251Z.json.gz",
    "hash": "c106103e4dbc9b71e984"
+  },
+  {
+   "bytes": 1903,
+   "captured_at": "2026-11-30T16:28:07Z",
+   "complete": true,
+   "confirmed_at": "2026-11-30T16:28:07Z",
+   "count": 107,
+   "file": "20261130T162807Z.json.gz",
+   "hash": "54a6b9eccae42c54ff91"
   }
  ],
  "version": 1

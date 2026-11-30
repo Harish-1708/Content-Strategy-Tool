@@ -1,18 +1,13 @@
 {
  "catalogue": {
-  "missing": {
+  "missing": {},
+  "removed": {
    "10332532736086": {
-    "count": 1,
-    "first_missing_at": "2026-11-23T15:32:51Z",
-    "handle": "shelly-the-clear-hard-shell-cases",
-    "id": 10332532736086,
-    "price": 39.97,
-    "title": "Shelly \u2013 The Clear Hard Shell Cases",
-    "url": "https://emmafy.com/products/shelly-the-clear-hard-shell-cases"
+    "at": "2026-11-30T16:28:07Z",
+    "title": "Shelly \u2013 The Clear Hard Shell Cases"
    }
   },
-  "removed": {},
-  "updated_at": "2026-11-23T15:32:51Z"
+  "updated_at": "2026-11-30T16:28:07Z"
  },
  "shopify": {
   "checked_at": "2026-11-13T19:13:45Z",

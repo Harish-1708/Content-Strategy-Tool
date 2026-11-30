@@ -5702,8 +5702,8 @@
     "run": "3041c59e",
     "version": "4ef8430519b0"
    },
-   "consecutive_failures": 0,
-   "consecutive_successes": 7,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-10T08:40:20Z",
@@ -6614,14 +6614,133 @@
      "items": 5,
      "ms": 26996,
      "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 148,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 186,
+     "ok": false
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5152,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5137,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 176,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5359,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5321,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5178,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5653,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 828,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 5142,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 265,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5268,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5272,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 166,
+     "ok": false
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5143,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 5843,
+     "ok": null
     }
    ],
    "last_error": {
-    "at": "2026-11-23T15:32:51Z",
+    "at": "2026-11-30T16:28:07Z",
     "code": "UPSTREAM_BROKEN",
     "message": "https://theoodie.com/blogs/news.atom is a feed with no items"
    },
-   "last_success": "2026-11-28T03:34:40Z",
+   "last_success": "2026-11-30T16:28:07Z",
    "pause": null,
    "route": "feed",
    "source": "competitor_pages",
@@ -6839,8 +6958,8 @@
   },
   "competitor_pages|social_profile": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 27,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-13T19:13:45Z",
@@ -7170,14 +7289,63 @@
      "items": 1,
      "ms": 777,
      "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 7119,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 1197,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 1473,
+     "ok": null
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 7685,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 1085,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "PLATFORM_BLOCKED",
+     "items": 0,
+     "ms": 7724,
+     "ok": false
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "NOT_FOUND",
+     "items": 0,
+     "ms": 781,
+     "ok": null
     }
    ],
    "last_error": {
-    "at": "2026-11-14T02:25:41Z",
-    "code": "UPSTREAM_BROKEN",
-    "message": "the profile page came back with no readable text (60 characters: too little to be a page); and the search fallback: the search result for exactly TikTok 'freethesheepco' was found but its text shows no follower, like or post count, so there is nothing to record (nothing is estimated)"
+    "at": "2026-11-30T16:28:07Z",
+    "code": "PLATFORM_BLOCKED",
+    "message": "the profile page came back with no readable text (60 characters: a bot-check or puzzle page, not content); and the search fallback: the search result for exactly TikTok 'the_oodie' was found but its text shows no follower, like or post count, so there is nothing to record (nothing is estimated)"
    },
-   "last_success": "2026-11-23T15:32:51Z",
+   "last_success": "2026-11-30T16:28:07Z",
    "pause": null,
    "route": "social_profile",
    "source": "competitor_pages",
@@ -7194,7 +7362,7 @@
     "version": "4ef8430519b0"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 55,
+   "consecutive_successes": 61,
    "history": [
     {
      "at": "2026-11-10T08:40:20Z",
@@ -7580,10 +7748,52 @@
      "items": 1,
      "ms": 5434,
      "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 14275,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 15388,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 15802,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 7262,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 8666,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 10774,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-11-28T03:34:40Z",
+   "last_success": "2026-11-30T16:28:07Z",
    "pause": null,
    "route": "static_fetch",
    "source": "competitor_pages",
@@ -7600,7 +7810,7 @@
     "version": "4ef8430519b0"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 56,
+   "consecutive_successes": 61,
    "history": [
     {
      "at": "2026-11-10T08:40:20Z",
@@ -7993,10 +8203,45 @@
      "items": 7,
      "ms": 20839,
      "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 167376,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 103056,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 294872,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 185715,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 340422,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-11-28T03:34:40Z",
+   "last_success": "2026-11-30T16:28:07Z",
    "pause": null,
    "route": "public_json",
    "source": "competitor_stores",
@@ -8013,7 +8258,7 @@
     "version": "4ef8430519b0"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 56,
+   "consecutive_successes": 62,
    "history": [
     {
      "at": "2026-11-10T08:40:20Z",
@@ -8406,10 +8651,52 @@
      "items": 1,
      "ms": 15726,
      "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 35965,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 41059,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 133422,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 37438,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 35819,
+     "ok": true
+    },
+    {
+     "at": "2026-11-30T16:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 91683,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-11-28T03:34:40Z",
+   "last_success": "2026-11-30T16:28:07Z",
    "pause": null,
    "route": "sitemap",
    "source": "competitor_stores",
