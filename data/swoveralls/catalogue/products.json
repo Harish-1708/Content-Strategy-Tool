@@ -10227,7 +10227,7 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Untitleddesign-2026-09-09T123559.982.png?v=1788971770",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/2025_Customer_Design_Contest_Winner_Elizabeth_Brown.png?v=1789085944"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "",
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [
@@ -10354,7 +10354,7 @@
      "title": "2XL / Trash Pandas"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753488081007,
      "options": [
