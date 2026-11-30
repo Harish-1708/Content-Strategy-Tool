@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T14:29:00Z",
+ "at": "2026-11-30T17:16:58Z",
  "config": {
   "auto_update": true,
   "cost_guard_share": 0.1,
@@ -7,17 +7,12 @@
   "stale_days": 3
  },
  "discovered_passed": {
-  "openrouter": [
-   "baidu/ernie-5.5-flash-preview:free",
-   "liquid/lfm-3-1.7b:free",
-   "nvidia/nemotron-3.5-lightning:free",
-   "nvidia/nemotron-3.5-super-vl:free",
-   "particle-ai/particle-1:free",
-   "recursive/flint-v1.0:free"
-  ],
   "ovh": [
-   "Qwen3.5-397B-A17B",
-   "Qwen3.5-9B"
+   "DeepSeek-V4.1-Flash-1017",
+   "Meta-Llama-3_3-70B-Instruct",
+   "Olala-v1.0-mini-7A1B",
+   "Olala-v1.0-summarise",
+   "Qwen2.5-VL-72B-Instruct"
   ]
  },
  "flagged": [],
@@ -172,7 +167,7 @@
   },
   "bazaarlink": {
    "added_free": 0,
-   "count": 678,
+   "count": 679,
    "kind": "gateway",
    "pinned_not_listed": []
   },
@@ -228,8 +223,8 @@
    ]
   },
   "openrouter": {
-   "added_free": 6,
-   "count": 439,
+   "added_free": 0,
+   "count": 433,
    "kind": "direct",
    "pinned_not_listed": [
     "qwen/qwen3-coder:free",
@@ -244,13 +239,13 @@
   },
   "pollinations": {
    "added_free": 0,
-   "count": 678,
+   "count": 679,
    "kind": "gateway",
    "pinned_not_listed": []
   },
   "requesty": {
    "added_free": 0,
-   "count": 678,
+   "count": 679,
    "kind": "gateway",
    "pinned_not_listed": [
     "requesty/google/gemma-4-31b-it"
@@ -258,7 +253,7 @@
   },
   "xkiro": {
    "added_free": 0,
-   "count": 678,
+   "count": 679,
    "kind": "gateway",
    "pinned_not_listed": []
   },
@@ -335,7 +330,7 @@
     "aihorde/any": {
      "class": "",
      "error": "",
-     "ms": 3797,
+     "ms": 3743,
      "ok": true,
      "tokens": 8
     }
@@ -392,9 +387,9 @@
     "bazaarlink/auto:free": {
      "class": "",
      "error": "",
-     "ms": 2708,
+     "ms": 2563,
      "ok": true,
-     "tokens": 133
+     "tokens": 135
     }
    }
   },
@@ -403,7 +398,7 @@
     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
      "class": "",
      "error": "",
-     "ms": 223,
+     "ms": 550,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 44
@@ -415,7 +410,7 @@
     "command-a-03-2025": {
      "class": "",
      "error": "",
-     "ms": 270,
+     "ms": 250,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 9
@@ -423,7 +418,7 @@
     "command-a-reasoning-08-2025": {
      "class": "",
      "error": "",
-     "ms": 1221,
+     "ms": 993,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 105
@@ -431,7 +426,7 @@
     "command-r-08-2024": {
      "class": "",
      "error": "",
-     "ms": 228,
+     "ms": 867,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 9
@@ -439,7 +434,7 @@
     "command-r-plus-08-2024": {
      "class": "",
      "error": "",
-     "ms": 243,
+     "ms": 164,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 9
@@ -449,25 +444,25 @@
   "google": {
    "models": {
     "gemini-3.5-flash": {
-     "class": "",
-     "error": "",
-     "ms": 13060,
-     "ok": true,
-     "tokens": 9
+     "class": "error",
+     "error": "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: goog",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "gemma-4-26b-a4b-it": {
-     "class": "",
-     "error": "",
-     "ms": 1349,
-     "ok": true,
-     "tokens": 9
+     "class": "error",
+     "error": "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: goog",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "gemma-4-31b-it": {
-     "class": "",
-     "error": "",
-     "ms": 19757,
-     "ok": true,
-     "tokens": 9
+     "class": "error",
+     "error": "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: goog",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     }
    }
   },
@@ -476,7 +471,7 @@
     "openai/gpt-oss-120b": {
      "class": "",
      "error": "",
-     "ms": 367,
+     "ms": 313,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 117
@@ -484,7 +479,7 @@
     "openai/gpt-oss-20b": {
      "class": "",
      "error": "",
-     "ms": 234,
+     "ms": 167,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 109
@@ -496,18 +491,18 @@
     "kilo-auto/free": {
      "class": "",
      "error": "",
-     "ms": 1392,
+     "ms": 2847,
      "not_in_live_list": true,
      "ok": true,
-     "tokens": 80
+     "tokens": 39
     },
     "nvidia/nemotron-3.5-super-vl:free": {
      "class": "",
      "error": "",
-     "ms": 654,
+     "ms": 857,
      "not_in_live_list": true,
      "ok": true,
-     "tokens": 62
+     "tokens": 63
     }
    }
   },
@@ -546,95 +541,95 @@
     "baidu/ernie-5.5-flash-preview:free": {
      "class": "",
      "error": "",
-     "ms": 1579,
+     "ms": 1127,
      "ok": true,
-     "tokens": 76
+     "tokens": 149
     },
     "google/gemma-4-26b-a4b-it:free": {
      "class": "",
      "error": "",
-     "ms": 830,
+     "ms": 611,
      "ok": true,
-     "tokens": 9
+     "tokens": 66
     },
     "google/gemma-4-31b-it:free": {
      "class": "",
      "error": "",
-     "ms": 886,
+     "ms": 2030,
      "ok": true,
-     "tokens": 72
+     "tokens": 198
     },
     "liquid/lfm-3-1.7b:free": {
      "class": "",
      "error": "",
-     "ms": 1923,
+     "ms": 400,
      "ok": true,
-     "tokens": 167
+     "tokens": 76
     },
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
      "class": "",
      "error": "",
-     "ms": 1217,
+     "ms": 1001,
      "ok": true,
-     "tokens": 60
+     "tokens": 80
     },
     "nvidia/nemotron-3-ultra-550b-a55b:free": {
      "class": "",
      "error": "",
-     "ms": 1219,
+     "ms": 1974,
      "ok": true,
-     "tokens": 181
+     "tokens": 37
     },
     "nvidia/nemotron-3.5-lightning:free": {
      "class": "",
      "error": "",
-     "ms": 1341,
+     "ms": 1762,
      "ok": true,
-     "tokens": 40
+     "tokens": 41
     },
     "nvidia/nemotron-3.5-super-vl:free": {
      "class": "",
      "error": "",
-     "ms": 1266,
+     "ms": 1959,
      "ok": true,
-     "tokens": 40
+     "tokens": 198
     },
     "openrouter/free": {
      "class": "",
      "error": "",
-     "ms": 1458,
+     "ms": 342,
      "ok": true,
-     "tokens": 45
+     "tokens": 92
     },
     "particle-ai/particle-1:free": {
      "class": "",
      "error": "",
-     "ms": 900,
+     "ms": 1319,
      "ok": true,
-     "tokens": 40
+     "tokens": 145
     },
     "qwen/qwen3-coder:free": {
      "class": "",
      "error": "",
-     "ms": 378,
+     "ms": 648,
      "not_in_live_list": true,
      "ok": true,
-     "tokens": 9
+     "tokens": 57
     },
     "recursive/flint-v1.0:free": {
      "class": "",
      "error": "",
-     "ms": 943,
+     "ms": 705,
      "ok": true,
-     "tokens": 152
+     "tokens": 63
     },
     "z-ai/glm-4.5-air:free": {
      "class": "",
      "error": "",
-     "ms": 1689,
+     "ms": 509,
      "not_in_live_list": true,
      "ok": true,
-     "tokens": 141
+     "tokens": 75
     }
    }
   },
@@ -643,35 +638,35 @@
     "DeepSeek-V4.1-Flash-1017": {
      "class": "",
      "error": "",
-     "ms": 801,
+     "ms": 740,
      "ok": true,
      "tokens": 50
     },
     "Meta-Llama-3_3-70B-Instruct": {
-     "class": "rate_limited",
-     "error": "the provider answered 429: its free limit was reached",
-     "ms": 0,
-     "ok": false,
-     "tokens": 0
+     "class": "",
+     "error": "",
+     "ms": 490,
+     "ok": true,
+     "tokens": 44
     },
     "Mistral-Small-3.2-24B-Instruct-2506": {
      "class": "",
      "error": "",
-     "ms": 2072,
+     "ms": 762,
      "ok": true,
      "tokens": 12
     },
     "Olala-v1.0-mini-7A1B": {
      "class": "",
      "error": "",
-     "ms": 1138,
+     "ms": 1061,
      "ok": true,
-     "tokens": 355
+     "tokens": 362
     },
     "Olala-v1.0-summarise": {
      "class": "",
      "error": "",
-     "ms": 1316,
+     "ms": 1053,
      "ok": true,
      "tokens": 363
     },
@@ -685,51 +680,30 @@
     "Qwen2.5-VL-72B-Instruct": {
      "class": "",
      "error": "",
-     "ms": 697,
+     "ms": 10129,
      "ok": true,
      "tokens": 28
-    },
-    "Qwen3-Embedding-8B": {
-     "class": "dead",
-     "error": "The model `Qwen3-Embedding-8B` does not exist.",
-     "ms": 0,
-     "ok": false,
-     "tokens": 0
     },
     "Qwen3.5-397B-A17B": {
      "class": "",
      "error": "",
-     "ms": 1567,
+     "ms": 1820,
      "ok": true,
-     "tokens": 161
+     "tokens": 194
     },
     "Qwen3.5-9B": {
      "class": "",
      "error": "",
-     "ms": 1397,
+     "ms": 1449,
      "ok": true,
      "tokens": 113
     },
-    "Qwen3.6-27B": {
-     "class": "rate_limited",
-     "error": "the provider answered 429: its free limit was reached",
-     "ms": 0,
-     "ok": false,
-     "tokens": 0
-    },
-    "Qwen3.8-27B": {
-     "class": "rate_limited",
-     "error": "the provider answered 429: its free limit was reached",
-     "ms": 0,
-     "ok": false,
-     "tokens": 0
-    },
     "gpt-oss-20b": {
-     "class": "rate_limited",
-     "error": "the provider answered 429: its free limit was reached",
-     "ms": 0,
-     "ok": false,
-     "tokens": 0
+     "class": "",
+     "error": "",
+     "ms": 815,
+     "ok": true,
+     "tokens": 105
     }
    }
   },
@@ -738,14 +712,14 @@
     "pollinations/mistral": {
      "class": "",
      "error": "",
-     "ms": 591,
+     "ms": 422,
      "ok": true,
      "tokens": 75
     },
     "pollinations/openai-fast": {
      "class": "",
      "error": "",
-     "ms": 659,
+     "ms": 390,
      "ok": true,
      "tokens": 23
     }
@@ -756,7 +730,7 @@
     "requesty/google/gemma-4-31b-it": {
      "class": "",
      "error": "",
-     "ms": 1943,
+     "ms": 1884,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 43
@@ -779,23 +753,23 @@
     "glm-4.5-flash": {
      "class": "",
      "error": "",
-     "ms": 46820,
+     "ms": 4646,
      "ok": true,
-     "tokens": 170
+     "tokens": 160
     },
     "glm-4.6v-flash": {
      "class": "rate_limited",
-     "error": "All models rate-limited after 1 attempt. Soonest cooldown reset ~2m. Attempt trail: zhipu/glm-4.6v-flash key1: rate_limited. Last error: Zhipu AI API error 429: 该模型当前访问量过大，请您稍后再试. Failover stopped bec",
+     "error": "All models rate-limited after 1 attempt. Soonest cooldown reset ~61s. Attempt trail: zhipu/glm-4.6v-flash key1: rate_limited. Last error: Zhipu AI API error 429: 该模型当前访问量过大，请您稍后再试. Failover stopped be",
      "ms": 0,
      "ok": false,
      "tokens": 0
     },
     "glm-4.7-flash": {
-     "class": "rate_limited",
-     "error": "All models rate-limited after 1 attempt. Soonest cooldown reset ~88s. Attempt trail: zhipu/glm-4.7-flash key1: rate_limited. Last error: Zhipu AI API error 429: 该模型当前访问量过大，请您稍后再试. Failover stopped bec",
-     "ms": 0,
-     "ok": false,
-     "tokens": 0
+     "class": "",
+     "error": "",
+     "ms": 21472,
+     "ok": true,
+     "tokens": 131
     }
    }
   }
@@ -803,7 +777,6 @@
  "swaps": [
   "dropped dead anyapi/dots-studio/dots-3-note-preview:free (dead: Not Found)",
   "dropped dead nvidia/google/gemma-4-31b-it (dead: Every routed provider reports the model as not found or remo)",
-  "dropped dead ovh/Qwen3-Embedding-8B (dead: The model `Qwen3-Embedding-8B` does not exist.)",
   "dropped dead xkiro/xkiro/mistralai/mistral-large-2512 (dead: [xkiro/mistralai/mistral-large-2512] [404]: Model \"mistralai)"
  ]
 }
