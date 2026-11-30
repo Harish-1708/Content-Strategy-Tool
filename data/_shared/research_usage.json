@@ -21,7 +21,7 @@
   "exa_mcp": 35,
   "seed_judge_calls": 1,
   "serpapi": 46,
-  "serper_dev": 127,
+  "serper_dev": 136,
   "tavily": 46,
   "voice_apify_items": 508
  },
@@ -44,7 +44,7 @@
    "exa_mcp": 35,
    "seed_judge_calls": 1,
    "serpapi": 40,
-   "serper_dev": 88,
+   "serper_dev": 97,
    "tavily": 40,
    "voice_apify_items": 508
   }
