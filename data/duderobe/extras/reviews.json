@@ -41,12 +41,16 @@
    "topup_at": "2026-11-27T05:20:45Z"
   },
   "indoorcamo": {
-   "complete": false,
+   "app": "Judge.me",
+   "complete": true,
    "found": 998,
-   "note": "stopped at the page limit (600 pages)",
-   "pages": 600,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": ""
+   "id_source": "the page's own product number",
+   "note": "page 101 repeated reviews already read from this product: stopped",
+   "pages": 101,
+   "product_id": "9916033073438",
+   "read_at": "2026-11-30T16:23:18Z",
+   "shared_with": "",
+   "topup_at": "2026-11-30T16:23:18Z"
   },
   "just-chillin-tee-ash-black": {
    "complete": true,
@@ -81,12 +85,16 @@
    "topup_at": "2026-11-27T05:20:45Z"
   },
   "luxury-mens-hooded-bathrobe": {
-   "complete": false,
-   "found": 998,
-   "note": "stopped at the page limit (600 pages)",
-   "pages": 600,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": ""
+   "app": "Judge.me",
+   "complete": true,
+   "found": 10,
+   "id_source": "the page's own product number",
+   "note": "gives the same reviews as indoorcamo (a store-wide set, not this product's own): stopped after page 1",
+   "pages": 1,
+   "product_id": "1363889356843",
+   "read_at": "2026-11-30T16:23:18Z",
+   "shared_with": "indoorcamo",
+   "topup_at": "2026-11-30T16:23:18Z"
   },
   "one-second-flannel": {
    "complete": true,
@@ -161,12 +169,16 @@
    "topup_at": "2026-11-27T05:20:45Z"
   },
   "the-hef-luxury-smoking-robe-by-duderobe": {
-   "complete": false,
-   "found": 998,
-   "note": "stopped at the page limit (600 pages)",
-   "pages": 600,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": ""
+   "app": "Judge.me",
+   "complete": true,
+   "found": 10,
+   "id_source": "the page's own product number",
+   "note": "gives the same reviews as indoorcamo (a store-wide set, not this product's own): stopped after page 1",
+   "pages": 1,
+   "product_id": "9904126296350",
+   "read_at": "2026-11-30T16:23:18Z",
+   "shared_with": "indoorcamo",
+   "topup_at": "2026-11-30T16:23:18Z"
   },
   "the-mom-me-bundle": {
    "complete": true,
@@ -249,9 +261,42 @@
    "topup_at": "2026-11-27T05:20:45Z"
   }
  },
- "count": 1742,
+ "count": 1745,
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [
+  {
+   "body": "Not very cozy. Recommend against.",
+   "date": "2026-11-29",
+   "handle": "indoorcamo",
+   "id": "RV-f7e8a617",
+   "rating": 2,
+   "reviewer": "Ashley",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Amazing \n I bought one for my husband AND my boyfriend",
+   "date": "2026-11-28",
+   "handle": "indoorcamo",
+   "id": "RV-bb0133f0",
+   "rating": 5,
+   "reviewer": "Lindsey",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Pricey not soft on skin",
+   "date": "2026-11-28",
+   "handle": "indoorcamo",
+   "id": "RV-206c0c20",
+   "rating": 3,
+   "reviewer": "Joseph",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
   {
    "body": "Love the hood, the large pockets and the soft fabric",
    "date": "2026-11-27",
@@ -19419,5 +19464,5 @@
   "judge.me widget (all review pages)",
   "judge.me widget on the product page"
  ],
- "updated": "2026-11-27T05:20:45Z"
+ "updated": "2026-11-30T16:23:18Z"
 }
