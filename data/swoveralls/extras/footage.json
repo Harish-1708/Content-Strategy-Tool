@@ -1,15 +1,153 @@
 {
  "clips": [
   {
-   "file_id": "1VTnHwWno7Zjjk9q6KkHyRA1hvSEo76GC",
+   "file_id": "1LBPAJk1uTgvxiaycCprg4_MtJiolZyWB",
    "height": null,
+   "id": "FT-bae0e6",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7691676606292708638-sweatpants-overalls-swoveralls-fyp-daily.mp4",
+   "path": "own-public/tiktok",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 1.4,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "sweatpants",
+    "overalls",
+    "swoveralls",
+    "fyp",
+    "daily"
+   ],
+   "url": "https://drive.google.com/file/d/1LBPAJk1uTgvxiaycCprg4_MtJiolZyWB/view",
+   "width": null
+  },
+  {
+   "file_id": "18lfaRW0FArG4N9BdnXsLwXUpFi60pT1-",
+   "height": 1280,
+   "id": "FT-d6705f",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7691734389654408478-theraccoonranch-org.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 39.5,
+   "shape": "vertical",
+   "size_mb": 4.6,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "theraccoonranch",
+    "org"
+   ],
+   "url": "https://drive.google.com/file/d/18lfaRW0FArG4N9BdnXsLwXUpFi60pT1-/view",
+   "width": 720
+  },
+  {
+   "file_id": "10T5G64MvGFqUi-29-1wx_DEAx3hxrHRK",
+   "height": 1280,
+   "id": "FT-739405",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7691734451713215775-theraccoonranch-org-swoveralls.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 34.6,
+   "shape": "vertical",
+   "size_mb": 4.1,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "theraccoonranch",
+    "org",
+    "swoveralls"
+   ],
+   "url": "https://drive.google.com/file/d/10T5G64MvGFqUi-29-1wx_DEAx3hxrHRK/view",
+   "width": 720
+  },
+  {
+   "file_id": "1SEEiPH4eusV4IL1CO6C13mEnJcWff6YI",
+   "height": 1280,
+   "id": "FT-3ae354",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7692855216517025055-thank-you-but-they-re-called-swoveralls.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 10.7,
+   "shape": "vertical",
+   "size_mb": 0.6,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "thank",
+    "you",
+    "but",
+    "they",
+    "called",
+    "swoveralls"
+   ],
+   "url": "https://drive.google.com/file/d/1SEEiPH4eusV4IL1CO6C13mEnJcWff6YI/view",
+   "width": 720
+  },
+  {
+   "file_id": "19YJogv2TA5OH4XpbYrZg1ZJAvCc4PseZ",
+   "height": 1920,
+   "id": "FT-e01dfb",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7694039129486675231-nice-workout-in-my-swoveralls-fyp.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 26.6,
+   "shape": "vertical",
+   "size_mb": 6.4,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "nice",
+    "workout",
+    "swoveralls",
+    "fyp"
+   ],
+   "url": "https://drive.google.com/file/d/19YJogv2TA5OH4XpbYrZg1ZJAvCc4PseZ/view",
+   "width": 1080
+  },
+  {
+   "file_id": "1UA59o1GZl-u_mQZEUW8LrcGhsH-mKKuq",
+   "height": 1280,
+   "id": "FT-7a8e73",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7696310033126051103-butt-flap-swoveralls-anyone-swoveralls-b.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 72.8,
+   "shape": "vertical",
+   "size_mb": 8.3,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "butt",
+    "flap",
+    "swoveralls",
+    "anyone"
+   ],
+   "url": "https://drive.google.com/file/d/1UA59o1GZl-u_mQZEUW8LrcGhsH-mKKuq/view",
+   "width": 720
+  },
+  {
+   "file_id": "1VTnHwWno7Zjjk9q6KkHyRA1hvSEo76GC",
+   "height": 1280,
    "id": "FT-e86ca0",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7697730128536800543-swoveralls-dailyreminder-fyp.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 11.0,
+   "shape": "vertical",
    "size_mb": 1.2,
    "tags": [
     "own",
@@ -20,18 +158,18 @@
     "fyp"
    ],
    "url": "https://drive.google.com/file/d/1VTnHwWno7Zjjk9q6KkHyRA1hvSEo76GC/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "1L9ujjltI9PFlR4DrVjYlkUZ8jd2hnHZx",
-   "height": null,
+   "height": 1920,
    "id": "FT-1faa3f",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7698424457131543839-kinda-crazy-swoveralls-smallbusiness-fou.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 23.6,
+   "shape": "vertical",
    "size_mb": 2.9,
    "tags": [
     "own",
@@ -44,18 +182,18 @@
     "fou"
    ],
    "url": "https://drive.google.com/file/d/1L9ujjltI9PFlR4DrVjYlkUZ8jd2hnHZx/view",
-   "width": null
+   "width": 1080
   },
   {
    "file_id": "1GoKUh4cnTcR0SuKTWK4HDR8MrFx-ityy",
-   "height": null,
+   "height": 1280,
    "id": "FT-6bb9c3",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7698439672913087774-how-many-cans-of-spindrift-can-one-put-i.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 214.0,
+   "shape": "vertical",
    "size_mb": 56.2,
    "tags": [
     "own",
@@ -70,18 +208,18 @@
     "put"
    ],
    "url": "https://drive.google.com/file/d/1GoKUh4cnTcR0SuKTWK4HDR8MrFx-ityy/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "17yLssfVhmWc1lAwR3IOinjbrXaOkITiG",
-   "height": null,
+   "height": 1280,
    "id": "FT-7fb5a8",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7701754162253401375-issa-me-swoveralls-fyp.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 44.9,
+   "shape": "vertical",
    "size_mb": 5.6,
    "tags": [
     "own",
@@ -92,7 +230,7 @@
     "fyp"
    ],
    "url": "https://drive.google.com/file/d/17yLssfVhmWc1lAwR3IOinjbrXaOkITiG/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "19SYnjNu0Vg7QTEyEHUX1Dq5fM9bRiVxQ",
@@ -140,13 +278,13 @@
    "width": 1080
   }
  ],
- "count": 6,
+ "count": 12,
  "folder_id": "1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "folder_url": "https://drive.google.com/drive/folders/1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 26.2,
- "updated": "2026-11-30T17:02:40Z",
- "videos": 6,
- "without_length": 4
+ "total_seconds": 503.9,
+ "updated": "2026-11-30T19:00:45Z",
+ "videos": 12,
+ "without_length": 1
 }

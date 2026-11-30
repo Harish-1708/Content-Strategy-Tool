@@ -1,15 +1,163 @@
 {
  "clips": [
   {
-   "file_id": "1cl_9LDL3aGNkPTvn0auKRBP3R_FI5_tp",
+   "file_id": "1QCT8AS6-P5e3Q6VhLRscjm0IoyolYNSM",
    "height": null,
+   "id": "FT-bd2b99",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7667984228591602974-busy-women-don-t-have-time-for-snacks-th.mp4",
+   "path": "own-public/tiktok",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 6.0,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "busy",
+    "women",
+    "don",
+    "have",
+    "time",
+    "snacks"
+   ],
+   "url": "https://drive.google.com/file/d/1QCT8AS6-P5e3Q6VhLRscjm0IoyolYNSM/view",
+   "width": null
+  },
+  {
+   "file_id": "1Mi7jTpckwylYFDn18D3tOSQsDiw_amJA",
+   "height": 1280,
+   "id": "FT-c69c14",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7668429476740467981-watch-this-reaction-as-one-of-our-consum.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 19.8,
+   "shape": "vertical",
+   "size_mb": 3.5,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "watch",
+    "this",
+    "reaction",
+    "one",
+    "our",
+    "consum"
+   ],
+   "url": "https://drive.google.com/file/d/1Mi7jTpckwylYFDn18D3tOSQsDiw_amJA/view",
+   "width": 720
+  },
+  {
+   "file_id": "1HJBl0pgnU1Qg3c_DC2NJM6fO7RPHtMad",
+   "height": 1280,
+   "id": "FT-72b89f",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7668763178335030541-peanut-butter-milk-chocolate-crunch-need.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 40.1,
+   "shape": "vertical",
+   "size_mb": 3.4,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "peanut",
+    "butter",
+    "milk",
+    "chocolate",
+    "crunch",
+    "need"
+   ],
+   "url": "https://drive.google.com/file/d/1HJBl0pgnU1Qg3c_DC2NJM6fO7RPHtMad/view",
+   "width": 720
+  },
+  {
+   "file_id": "10_TaRXsUu6RPX1B20P8-yIITlRegtPxB",
+   "height": 1280,
+   "id": "FT-ff3213",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7669833734295719181-reps-done-refuel-time-watch-our-consumer.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 11.5,
+   "shape": "vertical",
+   "size_mb": 1.3,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "reps",
+    "done",
+    "refuel",
+    "time",
+    "watch",
+    "our",
+    "consumer"
+   ],
+   "url": "https://drive.google.com/file/d/10_TaRXsUu6RPX1B20P8-yIITlRegtPxB/view",
+   "width": 720
+  },
+  {
+   "file_id": "1gf38FA07kAuB78GuqUAogu7-NMq4s5fd",
+   "height": null,
+   "id": "FT-378b6e",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7670207061787036958-building-a-cpg-brand-as-a-female-founder.mp4",
+   "path": "own-public/tiktok",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 1.0,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "building",
+    "cpg",
+    "brand",
+    "female",
+    "founder"
+   ],
+   "url": "https://drive.google.com/file/d/1gf38FA07kAuB78GuqUAogu7-NMq4s5fd/view",
+   "width": null
+  },
+  {
+   "file_id": "1sMlcPuU9W96Gm5qjlvtEJYSSre2wT8pt",
+   "height": 1280,
+   "id": "FT-4c3d83",
+   "kind": "video",
+   "modified": "2026-11-30",
+   "name": "tiktok-7670621675590913310-taste-the-difference-real-ingredients-ma.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 20.1,
+   "shape": "vertical",
+   "size_mb": 2.6,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "taste",
+    "difference",
+    "real",
+    "ingredients"
+   ],
+   "url": "https://drive.google.com/file/d/1sMlcPuU9W96Gm5qjlvtEJYSSre2wT8pt/view",
+   "width": 720
+  },
+  {
+   "file_id": "1cl_9LDL3aGNkPTvn0auKRBP3R_FI5_tp",
+   "height": 1280,
    "id": "FT-dafd02",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7671077248501402911-sweet-meets-salty-and-it-s-a-whole-vibe-.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 11.1,
+   "shape": "vertical",
    "size_mb": 1.9,
    "tags": [
     "own",
@@ -22,18 +170,18 @@
     "vibe"
    ],
    "url": "https://drive.google.com/file/d/1cl_9LDL3aGNkPTvn0auKRBP3R_FI5_tp/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "1MDgRmTEEwimJbMXxxZ_Ob59-ok0azDRv",
-   "height": null,
+   "height": 1920,
    "id": "FT-800674",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7678102996789497101-work-hard-snack-hard-when-you-earn-your-.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 4.9,
+   "shape": "vertical",
    "size_mb": 0.9,
    "tags": [
     "own",
@@ -48,18 +196,18 @@
     "your"
    ],
    "url": "https://drive.google.com/file/d/1MDgRmTEEwimJbMXxxZ_Ob59-ok0azDRv/view",
-   "width": null
+   "width": 1080
   },
   {
    "file_id": "13Z6tk36rpxQJ06dIGlRaSSqtNiqr_PIF",
-   "height": null,
+   "height": 1920,
    "id": "FT-be136a",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7678515556705717517-hardest-part-is-showing-up-real-people-r.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 54.4,
+   "shape": "vertical",
    "size_mb": 5.5,
    "tags": [
     "own",
@@ -72,18 +220,18 @@
     "people"
    ],
    "url": "https://drive.google.com/file/d/13Z6tk36rpxQJ06dIGlRaSSqtNiqr_PIF/view",
-   "width": null
+   "width": 1080
   },
   {
    "file_id": "1aeIUcJMEcdDuNlZk6uZZZ2IeQVP4htO4",
-   "height": null,
+   "height": 1920,
    "id": "FT-9c9ca6",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7679487183165705486-ok-so-defi-won-t-make-you-muscle-up-but-.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 18.6,
+   "shape": "vertical",
    "size_mb": 2.3,
    "tags": [
     "own",
@@ -97,18 +245,18 @@
     "but"
    ],
    "url": "https://drive.google.com/file/d/1aeIUcJMEcdDuNlZk6uZZZ2IeQVP4htO4/view",
-   "width": null
+   "width": 1080
   },
   {
    "file_id": "1a00BwOSfthLKhW45iMeHaOxSTWgbe4U8",
-   "height": null,
+   "height": 1280,
    "id": "FT-02407f",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7683188981541997838-new-day-new-fun-defi-review-thank-you-al.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 50.1,
+   "shape": "vertical",
    "size_mb": 3.8,
    "tags": [
     "own",
@@ -122,7 +270,7 @@
     "you"
    ],
    "url": "https://drive.google.com/file/d/1a00BwOSfthLKhW45iMeHaOxSTWgbe4U8/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "18V8JTvzyHzC5biVPR3ZbSZ6bxI6EvZ3k",
@@ -149,13 +297,13 @@
    "width": 1080
   }
  ],
- "count": 6,
+ "count": 12,
  "folder_id": "1snKjvrdy69FZbJxaps7aqfVscSU1Rt-J",
  "folder_url": "https://drive.google.com/drive/folders/1snKjvrdy69FZbJxaps7aqfVscSU1Rt-J",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 84.6,
- "updated": "2026-11-30T17:02:40Z",
- "videos": 6,
- "without_length": 5
+ "total_seconds": 315.2,
+ "updated": "2026-11-30T19:00:45Z",
+ "videos": 12,
+ "without_length": 2
 }

@@ -6,11 +6,58 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-11-30T19:00:45Z",
+   "why": "ERROR: [instagram:user] DEFISnacks: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-11-30T17:02:40Z",
    "why": "ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the"
   }
  ],
  "fetched": {
+  "tiktok:7667984228591602974": {
+   "at": "2026-11-30T19:00:45Z",
+   "name": "tiktok-7667984228591602974-busy-women-don-t-have-time-for-snacks-th.mp4",
+   "seconds": 39,
+   "size_mb": 6.0,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7667984228591602974"
+  },
+  "tiktok:7668429476740467981": {
+   "at": "2026-11-30T19:00:45Z",
+   "name": "tiktok-7668429476740467981-watch-this-reaction-as-one-of-our-consum.mp4",
+   "seconds": 19,
+   "size_mb": 3.5,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7668429476740467981"
+  },
+  "tiktok:7668763178335030541": {
+   "at": "2026-11-30T19:00:45Z",
+   "name": "tiktok-7668763178335030541-peanut-butter-milk-chocolate-crunch-need.mp4",
+   "seconds": 40,
+   "size_mb": 3.4,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7668763178335030541"
+  },
+  "tiktok:7669833734295719181": {
+   "at": "2026-11-30T19:00:45Z",
+   "name": "tiktok-7669833734295719181-reps-done-refuel-time-watch-our-consumer.mp4",
+   "seconds": 11,
+   "size_mb": 1.3,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7669833734295719181"
+  },
+  "tiktok:7670207061787036958": {
+   "at": "2026-11-30T19:00:45Z",
+   "name": "tiktok-7670207061787036958-building-a-cpg-brand-as-a-female-founder.mp4",
+   "seconds": 60,
+   "size_mb": 1.0,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7670207061787036958"
+  },
+  "tiktok:7670621675590913310": {
+   "at": "2026-11-30T19:00:45Z",
+   "name": "tiktok-7670621675590913310-taste-the-difference-real-ingredients-ma.mp4",
+   "seconds": 20,
+   "size_mb": 2.6,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7670621675590913310"
+  },
   "tiktok:7671077248501402911": {
    "at": "2026-11-30T17:02:40Z",
    "name": "tiktok-7671077248501402911-sweet-meets-salty-and-it-s-a-whole-vibe-.mp4",
@@ -54,5 +101,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
   }
  },
- "updated": "2026-11-30T17:02:40Z"
+ "updated": "2026-11-30T19:00:45Z"
 }
