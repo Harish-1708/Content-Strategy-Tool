@@ -209,7 +209,7 @@ class Apify(Provider):
                 wait = int(retry_after) if str(retry_after or "").isdigit() else 2 ** attempt
                 self.sleep(min(wait, 30))
                 continue
-            raise ProviderError(f"{self.label}: HTTP {status}: {self._clean(text)[:200]}" + self._why_run_failed(body))
+            raise ProviderError(f"{self.label}: HTTP {status}: {self._clean(self._apify_reason(body, text))[:240]}" + self._why_run_failed(body))
         raise ProviderError(f"{self.label}: gave up after retries ({last})")
 
     def _why_run_failed(self, body):
@@ -251,7 +251,15 @@ class Apify(Provider):
             raise AuthError(f"{self.label} rejected the API key (HTTP {status})")
         if status in (402, 432, 433) or any(w in low for w in _QUOTA_WORDS):
             raise QuotaError(f"{self.label} is out of credits (HTTP {status})")
-        raise ProviderError(f"{self.label}: HTTP {status}: {self._clean(text)[:200]}")
+        raise ProviderError(f"{self.label}: HTTP {status}: {self._clean(self._apify_reason(body, text))[:240]}")
+
+    @staticmethod
+    def _apify_reason(body, text):
+        """Apify's own explanation of a refusal when it gave one ({"error": {"type": ..., "message": ...}}), else the raw text: an HTTP 400 on its own tells nothing (Acceptance #22 and #23 showed only 'HTTP 400' for the Reddit actor)."""
+        err = body.get("error") if isinstance(body, dict) else None
+        if isinstance(err, dict) and (err.get("message") or err.get("type")):
+            return f"{err.get('type') or 'error'}: {err.get('message') or ''}".strip()
+        return text
 
     def _poll_run(self, run_id, *, poll_interval, max_wait):
         """The run record once its status is terminal (SUCCEEDED, FAILED, ABORTED or TIMED-OUT), or

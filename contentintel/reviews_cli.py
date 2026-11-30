@@ -63,6 +63,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
     deadline = clock() + max(1, args.time_budget) * 60
     stats = {"products": 0, "pages": 0, "found": 0, "new": 0, "complete": 0, "notes": []}
     refused_in_a_row = 0
+    seen_in_run, app_counts = {}, {}                                                                   # review id -> the product it was first read from in THIS run; how many products name each review app
     for handle in todo:
         if clock() > deadline:
             stats["notes"].append(f"stopped at the time limit ({args.time_budget} minutes) with {len(todo) - stats['products']} product(s) still to read: the next run continues from there")
@@ -76,36 +77,56 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
         known = {r["id"] for r in R.load(store, slug).get("reviews", [])}
         first_reading = not (state.get(handle) or {}).get("complete")
         found = R.parse_widget(html, handle=handle, url=url)
-        info = R.shop_info(html)
-        pages, complete, note = 0, False, ""
-        if info["shop"] and info["product_id"]:
-            page = 1
-            while page <= MAX_PAGES:
-                status, text = get(R.page_url(info["shop"], info["product_id"], page, args.per_page))
+        reader, apps = R.reader_for(html, handle, url, args.per_page)
+        for app in apps:
+            app_counts[app] = app_counts.get(app, 0) + 1
+        pages, complete, note, shared_with = 0, False, "", ""
+        if reader:
+            address, n = reader["first"], 1
+            while n <= MAX_PAGES:
+                status, text = get(address)
                 sleep(max(0.0, args.pause))
                 if status != 200:
-                    note = f"Judge.me's page address answered {status or 'nothing'} on page {page}"
+                    note = f"{reader['app']}'s page address answered {status or 'nothing'} on page {n}"
                     break
-                got = R.parse_page(text, handle, url)
+                got = reader["parse"](text)
                 if not got:
                     complete = True                                                                  # an empty page: that was the last one
                     break
                 for r in got:
-                    r["handle"] = handle
+                    r["handle"], r["source"] = handle, reader["source"]
                 found += got
                 pages += 1
+                fresh = [r for r in got if r["id"] not in seen_in_run]
+                if not fresh:                                                                        # nothing this page gave is new to THIS run: the same reviews come back (a store-wide set shared by the products, or an address that ignores the page)
+                    owner = next((seen_in_run[r["id"]] for r in got if r["id"] in seen_in_run), handle)
+                    shared_with = owner if owner != handle else ""
+                    complete = True
+                    note = (f"gives the same reviews as {owner} (a store-wide set, not this product's own): stopped after page {n}" if owner != handle else f"page {n} repeated reviews already read from this product: stopped")
+                    break
+                for r in fresh:
+                    seen_in_run[r["id"]] = handle
                 if not first_reading and all(r["id"] in known for r in got):
                     complete = True                                                                  # a top-up has caught up with what is stored
                     break
-                page += 1
+                address, n = reader["next"](n + 1, text), n + 1
+                if not address:
+                    complete = True                                                                  # the app named no further page
+                    break
             else:
                 note = f"stopped at the page limit ({MAX_PAGES} pages)"
+        elif apps:
+            complete = True
+            note = f"the review app on this page is {', '.join(apps)}: there is no reader for it yet, so only the reviews drawn into the page itself were kept (name it to the developer to add one)"
         else:
             complete = True
-            note = "no Judge.me widget (shop and product number) was found on this product page: it has no reviews drawn, or the widget is not Judge.me's"
-        refused_in_a_row = refused_in_a_row + 1 if note.startswith("Judge.me's page address answered") else 0
-        added, total = R.merge(store, slug, found, "judge.me widget (all review pages)", now,
-                               progress={handle: {"complete": complete, "pages": pages, "found": len({r["id"] for r in found}), "note": note, "read_at": now, "topup_at": now if complete else (state.get(handle) or {}).get("topup_at", "")}})
+            note = "no review app was named in this product page's HTML (a plain read cannot see reviews that scripts draw after the page loads, nor a store with no reviews)"
+        for r in found:
+            seen_in_run.setdefault(r["id"], handle)
+        refused_in_a_row = refused_in_a_row + 1 if "page address answered" in note else 0
+        added, total = R.merge(store, slug, found, "judge.me widget (all review pages)" if not reader else reader["source"], now,
+                               progress={handle: {"complete": complete, "pages": pages, "found": len({r["id"] for r in found}), "note": note, "read_at": now, "topup_at": now if complete else (state.get(handle) or {}).get("topup_at", ""),
+                                                  "app": (reader or {}).get("app") or (apps[0] if apps else ""), "product_id": (reader or {}).get("product", ""), "id_source": (reader or {}).get("id_source", ""), "shared_with": shared_with}})
         state[handle] = R.load(store, slug)["collect"][handle]
         stats["products"] += 1
         stats["pages"] += pages
@@ -115,11 +136,13 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
         if note and not complete:
             stats["notes"].append(f"{handle}: {note}")
         if refused_in_a_row >= STOP_AFTER_REFUSALS:
-            stats["notes"].append(f"stopped: Judge.me's page address refused {STOP_AFTER_REFUSALS} products in a row, so the rest would be refused too (the first page of each product's reviews was still kept)")
+            stats["notes"].append(f"stopped: the review app's page address refused {STOP_AFTER_REFUSALS} products in a row, so the rest would be refused too (the first page of each product's reviews was still kept)")
             break
     total_now = len(R.load(store, slug).get("reviews", []))
     print(f"{slug}: read {stats['products']} of {len(todo)} product(s) ({stats['pages']} page(s) of reviews), found {stats['found']} review(s), {stats['new']} new; the store holds {total_now}; "
-          f"{stats['complete']} of {stats['products']} product(s) read in full" + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:8])))
+          f"{stats['complete']} of {stats['products']} product(s) read in full; review app(s) named by the product pages: " + (", ".join(f"{a} {c}" for a, c in sorted(app_counts.items(), key=lambda x: -x[1])) or "none")
+          + (f"; {sum(1 for e in R.load(store, slug)['collect'].values() if e.get('shared_with'))} product(s) share a store-wide set of reviews" if any(e.get("shared_with") for e in R.load(store, slug)["collect"].values()) else "")
+          + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:8])))
     return 1 if stats["products"] == 0 and stats["notes"] else 0
 
 

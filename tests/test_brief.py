@@ -1,6 +1,7 @@
 """Briefs from approved Idea Bank items only: selection, Claude's structured output, the exact rules checked by code, one repair
 pass, the optional bake-off, and the Word file (opened and read back for real)."""
 import io
+from pathlib import Path
 from types import SimpleNamespace
 import base64
 from dataclasses import replace
@@ -41,7 +42,7 @@ def store(tmp_path, swov):
 
 def concept(**over):
     base = {"name": "Comfort switch", "format": "30 second vertical video", "hook": "Sweatpants that secretly zip up into a full outfit", "script": "Show the zip, then the pockets.",
-            "visual_direction": "Natural light, one take.", "cta": "Try the comfort switch", "product": "swoveralls-navy", "references": ["IB-0001"]}
+            "visual_direction": "Natural light, one take.", "cta": "Try the comfort switch", "product": "swoveralls-navy", "references": ["IB-0001"], "never": ["never claim it replaces jeans"]}
     base.update(over)
     return base
 
@@ -410,7 +411,8 @@ def test_the_needs_review_section_lists_everything_a_person_must_still_decide(st
     v = [{"severity": "error", "where": "concept 1 hook", "rule": "banned_char", "message": "Contains em dash (1x)"}]
     doc, text, _ = read_docx(build(store, swov, ruleset, violations=v, notes=["one repair pass: 1 rule problem(s) left"]))
     assert "Needs review" in text and "[error] concept 1 hook: Contains em dash (1x)" in text and "Note: one repair pass: 1 rule problem(s) left" in text
-    assert "Open question: Concepts 1, 5 and 6 use 'overalls'" in text and "For a person to check: Never show the classic overalls look" in text
+    assert "Open question: Concepts 1, 5 and 6 use 'overalls'" not in text and "Open question: The Black, Dark Grey or Navy rule" not in text           # this brief has one concept and no video or static concepts of the kinds the questions name: they are left out
+    assert "2 open question(s) in the rules file name concepts or kinds of concept this brief does not have and were left out" in text and "For a person to check: Never show the classic overalls look" in text
 
 
 # ---- pictures from Drive --------------------------------------------------------------------------------------------------------------------
@@ -673,6 +675,12 @@ def test_a_script_given_as_a_list_of_lines_stays_lines_and_is_never_shown_as_a_p
     assert "plain text with one spoken or shown line per line" in BR.BRIEF_SYSTEM and "normal apostrophes in contractions" in BR.BRIEF_SYSTEM
 
 
+import yaml                                                                                                                                       # noqa: E402
+
+EXAMPLE_OFFERS = yaml.safe_load(Path("tests/fixtures/example_offers.yaml").read_text(encoding="utf-8"))                                      # example offers for the tests only: no real brand's rules are touched
+OFFER, NOT_ALLOWED = EXAMPLE_OFFERS["offers"][0], EXAMPLE_OFFERS["not_allowed"]
+
+
 class RoutedFake(FakeClaude):
     """A routed client that says how its calls were answered (as services.RoutedClaude does) and why the pool did not."""
     def __init__(self, route, notes=(), answers=()):
@@ -776,13 +784,13 @@ def test_code_fills_in_the_kind_the_recipient_the_one_offer_the_sizes_the_refere
     assert none == [] and brief["kind"] == "static" and brief["for"] == "Sarah Lopez" and brief["offer"] == "" and brief["offer_placement"] == ""
     assert [c["size"] for c in brief["concepts"]] == ["4:5 1080x1350", "4:5 1080x1350"] and brief["concepts"][0]["reference_links"] == [{"id": "IB-0001", "url": "https://www.instagram.com/p/abc/"}]
     assert brief["done_when"][0].startswith("All 2 concept(s) are made") and brief["done_when"][1] == "Every concept is delivered at its own size: 4:5 1080x1350" and brief["done_when"][-1].startswith("Each image keeps its layout")
-    allowed = SimpleNamespace(rules={"claim_rules": {"allowed_offers": ["Buy 2+, 30% off. No code needed."]}})
+    allowed = SimpleNamespace(rules={"claim_rules": {"allowed_offers": [OFFER]}})
     blank = BR.finish_brief(brief, "video", "", "", items, allowed)
     assert blank == [] and brief["offer"] == "" and brief["offer_placement"] == ""                                                              # the offer comes from the input each time: the rules' only allowed offer is NOT used by default
-    one = BR.finish_brief(brief, "video", "", "buy 2+, 30% off. no code needed.", items, allowed)
-    assert one == [] and brief["offer"] == "buy 2+, 30% off. no code needed." and brief["offer_placement"] == BR.OFFER_PLACEMENT["video"] and any("30% off" in d and "one place only" in d for d in brief["done_when"])          # checked against the guard list without regard to case
-    bad = BR.finish_brief(brief, "video", "", "50% off everything", items, allowed)
-    assert bad[0]["rule"] == "offer_not_allowed" and bad[0]["severity"] == "error" and "Buy 2+, 30% off. No code needed." in bad[0]["message"]
+    one = BR.finish_brief(brief, "video", "", OFFER.lower(), items, allowed)
+    assert one == [] and brief["offer"] == OFFER.lower() and brief["offer_placement"] == BR.OFFER_PLACEMENT["video"] and any("20% off" in d and "one place only" in d for d in brief["done_when"])          # checked against the guard list without regard to case
+    bad = BR.finish_brief(brief, "video", "", NOT_ALLOWED, items, allowed)
+    assert bad[0]["rule"] == "offer_not_allowed" and bad[0]["severity"] == "error" and OFFER in bad[0]["message"]
     nothing = BR.finish_brief(brief, "video", "", "free shipping", items, ruleset)
     assert "the rules allow no offer" in nothing[0]["message"]
     assert BR.finish_brief(brief, "weird", "", "", items, ruleset) == [] and brief["kind"] == "video"
@@ -796,13 +804,13 @@ def test_the_word_document_has_the_recipient_the_offer_an_at_a_glance_table_the_
     assert record["content"]["for"] == "Sarah" and record["content"]["kind"] == "video" and record["content"]["concepts"][0]["awareness"] == "Cold" and record["content"]["done_when"]
     blocked = [{"where": "concept 2 (Blocked one) script", "rule": "claims-gate", "severity": "error", "message": "BLOCKED: it fixes everything"}]
     meta = {"brief": "x", "id": "BR-0009", "created": "2026-11-26T00:00:00Z", "ask": "a test"}
-    content = dict(record["content"], offer="Buy 2+, 30% off. No code needed.", offer_placement="a sticker on the opening shot", held_back=[{"name": "Third", "reason": "over the limit of 2 concepts for one brief"}])
+    content = dict(record["content"], offer=OFFER, offer_placement="a sticker on the opening shot", held_back=[{"name": "Third", "reason": "over the limit of 2 concepts for one brief"}])
     data = BR.build_docx(content, swov, meta, [], {}, blocked, ruleset, [])
     import io
     d = docx_mod.Document(io.BytesIO(data))
     text = "\n".join(p.text for p in d.paragraphs)
     cells = " | ".join(c.text for t in d.tables for r in t.rows for c in r.cells)
-    assert "For: Sarah" in text and "Buy 2+, 30% off. No code needed.  (shown once, in this place: a sticker on the opening shot)" in text
+    assert "For: Sarah" in text and f"{OFFER}  (shown once, in this place: a sticker on the opening shot)" in text
     assert "At a glance" in text and "What it tests" in cells and "comfort without giving up style (Cold)" in cells and "Alt hook" in cells and "never say it replaces jeans; never show a price" in cells
     assert "Held back" in text and "Blocked one: the claims gate blocked a claim in it: BLOCKED: it fixes everything" in text and "Third: over the limit of 2 concepts for one brief" in text
     assert text.count("Concepts") >= 1 and "2. Blocked one" not in text and "1. Comfort switch" in text                                               # the blocked concept is not handed out to shoot
@@ -841,7 +849,7 @@ def test_the_validator_bank_warns_about_missing_production_fields_a_repeated_hoo
 
 
 def test_the_offer_is_only_what_the_brief_is_given_and_only_an_allowed_one_reaches_the_writer(store, swov, ruleset, usable):
-    allowed = "Buy 2+, 30% off. No code needed."
+    allowed = OFFER
     import dataclasses
     rules = dataclasses.replace(ruleset, rules={**ruleset.rules, "claim_rules": {**(ruleset.rules.get("claim_rules") or {}), "allowed_offers": [allowed]}})
     ok = claude_with(good_brief(), {"verdict": "pass", "problems": [], "checklist": {}})
@@ -851,7 +859,7 @@ def test_the_offer_is_only_what_the_brief_is_given_and_only_an_allowed_one_reach
     rec2 = make(store, swov, rules, {"claude-sonnet-5-5": none})
     assert rec2["content"]["offer"] == "" and "The ONE offer for this brief" not in none.json_calls[0][1]                                      # one allowed offer is not used unless it is given
     bad = claude_with(good_brief(), {"verdict": "pass", "problems": [], "checklist": {}})
-    rec3 = make(store, swov, rules, {"claude-sonnet-5-5": bad}, offer="50% off everything")
+    rec3 = make(store, swov, rules, {"claude-sonnet-5-5": bad}, offer=NOT_ALLOWED)
     assert "The ONE offer for this brief" not in bad.json_calls[0][1] and any(v["rule"] == "offer_not_allowed" for v in rec3["violations"]) and rec3["status"] == "needs review"   # an offer outside the guard list never reaches the writer and the brief is flagged
     assert "50%" not in " ".join(allowed_offers for allowed_offers in BR.allowed_offers(rules))
 

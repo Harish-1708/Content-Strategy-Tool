@@ -117,5 +117,116 @@ def test_the_drive_client_lists_a_whole_folder_tree_with_video_lengths_and_makes
 def test_the_footage_workflow_runs_weekly_and_scans_by_default_and_says_where_the_clips_go():
     wf = yaml.safe_load(Path(".github/workflows/footage.yml").read_text(encoding="utf-8"))
     text = Path(".github/workflows/footage.yml").read_text(encoding="utf-8")
-    assert wf[True]["schedule"] == [{"cron": "15 6 * * 1"}] and wf[True]["workflow_dispatch"]["inputs"]["action"]["default"] == "scan"
+    assert wf[True]["schedule"] == [{"cron": "15 6 * * 1"}] and wf[True]["workflow_dispatch"]["inputs"]["action"]["default"] == "fetch_and_scan"
     assert "<Idea Bank folder> / <Brand name> / Footage /" in text and "GOOGLE_SERVICE_ACCOUNT_JSON" in text and "IDEA_BANK_FOLDER_ID" in text and "add_each data/*/extras/footage.json" in text and "bash .github/scripts/push-with-retry.sh" in text
+
+
+# ---- the brand's own public videos are brought in automatically ---------------------------------------------------------------------------------------------------------------------------------------
+
+import json as _json
+
+from contentintel import footage_fetch as FF
+
+HOME = ('<footer><a href="https://www.instagram.com/swoveralls/">IG</a> <a href="https://www.instagram.com/p/ABC123/">post</a> <a href="https://www.tiktok.com/@swoveralls">TT</a> '
+        '<a href="https://www.youtube.com/@swoveralls">YT</a> <a href="https://www.instagram.com/swoveralls/">again</a> <a href="https://www.instagram.com/explore/">x</a></footer>')
+
+
+def test_the_brands_own_accounts_come_from_its_yaml_or_from_the_social_links_on_its_home_page():
+    found = FF.discover_accounts(HOME)
+    assert [(a["platform"], a["name"]) for a in found] == [("instagram", "swoveralls"), ("tiktok", "swoveralls"), ("youtube", "@swoveralls")]                  # a post, an explore page and a repeat are not accounts
+    assert found[0]["url"] == "https://www.instagram.com/swoveralls/" and found[1]["url"] == "https://www.tiktok.com/@swoveralls" and found[2]["url"] == "https://www.youtube.com/@swoveralls"
+    listed = FF.configured_accounts({"own_accounts": ["https://www.tiktok.com/@brandone", "https://example.com/nothing", "https://www.instagram.com/brandone/"]})
+    assert [(a["platform"], a["name"]) for a in listed] == [("tiktok", "brandone"), ("instagram", "brandone")] and FF.configured_accounts({}) == [] and FF.discover_accounts(None) == []
+
+
+class Done:
+    def __init__(self, out="", err="", code=0):
+        self.stdout, self.stderr, self.returncode = out, err, code
+
+
+def test_an_accounts_newest_posts_are_listed_by_yt_dlp_with_a_reason_when_nothing_comes_back():
+    lines = "\n".join(_json.dumps(r) for r in ({"id": "a1", "webpage_url": "https://www.tiktok.com/@s/video/a1", "title": "Zip demo!", "duration": 14.5}, {"id": "", "url": "x"}, {"id": "b2", "url": "https://www.tiktok.com/@s/video/b2", "title": ""})) + "\nnot json\n"
+    seen = []
+
+    def runner(cmd, **kw):
+        seen.append(cmd)
+        return Done(lines)
+    posts, why = FF.list_posts({"platform": "tiktok", "url": "https://www.tiktok.com/@s"}, runner)
+    assert why == "" and [p["id"] for p in posts] == ["a1", "b2"] and posts[0]["seconds"] == 14.5 and "--flat-playlist" in seen[0] and seen[0][-1] == "https://www.tiktok.com/@s" and "--playlist-end" in seen[0]
+    assert FF.list_posts({"url": "u"}, lambda c, **k: Done("", "ERROR: Sign in to confirm you're not a bot\n", 1))[1] == "ERROR: Sign in to confirm you're not a bot"
+    assert FF.list_posts({"url": "u"}, lambda c, **k: Done(""))[1] == "yt-dlp listed no posts" and FF.list_posts({"url": "u"}, lambda c, **k: (_ for _ in ()).throw(FileNotFoundError()))[1] == "yt-dlp is not installed"
+    assert FF.safe_name("tiktok", {"id": "a1", "title": "Zip demo!"}) == "tiktok-a1-zip-demo.mp4" and FF.safe_name("youtube", {"id": "z", "title": ""}) == "youtube-z.mp4"
+
+
+class UploadDrive(FakeDrive):
+    def __init__(self):
+        super().__init__([])
+        self.folders, self.uploads = [], []
+
+    def ensure_folder(self, parent, name):
+        self.folders.append((parent, name))
+        return f"{parent}/{name}"
+
+    def upload(self, parent, name, data, mime):
+        self.uploads.append((parent, name, len(data), mime))
+
+
+def fetch_world(tmp_path, posts, failing=()):
+    store = Store(tmp_path / "data")
+    drive = UploadDrive()
+    asked = []
+
+    def run_list(cmd, **kw):
+        plat = "instagram" if "instagram" in cmd[-1] else "tiktok" if "tiktok" in cmd[-1] else "youtube"
+        return Done("\n".join(_json.dumps({"id": p, "url": f"https://www.{plat}.com/x/{p}", "title": f"Clip {p}", "duration": 9}) for p in posts))
+
+    def download(url, dest, cookies, max_mb, timeout):
+        asked.append(url)
+        pid = url.rsplit("/", 1)[1]
+        if pid in failing:
+            return None, "ERROR: HTTP Error 403: Forbidden"
+        path = Path(dest) / "video.mp4"
+        path.write_bytes(b"x" * 2000)
+        return path, ""
+    return store, drive, asked, dict(run_list=run_list, download=download, get=lambda url: (200, HOME), sleep=lambda s: None)
+
+
+def test_new_own_videos_are_saved_into_the_footage_folder_once_with_a_cap_and_every_refusal_is_reported(tmp_path):
+    from contentintel.brands import load_brand
+    brand = load_brand("swoveralls", "brands")
+    store, drive, asked, deps = fetch_world(tmp_path, ["p1", "p2", "p3", "p4"], failing={"p2"})
+    lines, brought = FF.fetch_brand(brand, {}, store, drive, NOW, max_new=2, **deps)
+    out = "\n".join(lines)
+    assert brought == 2 and "own accounts found in the social links of the brand's home page: instagram swoveralls, tiktok swoveralls, youtube @swoveralls" in out
+    assert "instagram: 4 recent post(s), 4 not fetched yet" not in out and "instagram swoveralls: 4 recent post(s), 4 not fetched yet" in out
+    assert "instagram p2: not fetched (ERROR: HTTP Error 403: Forbidden)" in out and "stopped at 2 new clip(s) for this run; the next run continues" in out
+    assert [u[1] for u in drive.uploads] == ["instagram-p1-clip-p1.mp4", "instagram-p3-clip-p3.mp4"]
+    assert drive.uploads[0][0] == "FOLDER1/own-public/instagram" and drive.uploads[0][3] == "video/mp4" and drive.made == ["Swoveralls"]
+    ledger = FF.load(store, "swoveralls")
+    assert sorted(ledger["fetched"]) == ["instagram:p1", "instagram:p3"] and ledger["accounts"][0] == "instagram:swoveralls" and ledger["failures"][0]["post"] == "p2" and ledger["updated"] == NOW
+    store2, drive2, asked2, deps2 = fetch_world(tmp_path / "again", ["p1", "p2", "p3", "p4"])
+    store2.write_extra("swoveralls", "footage_fetch", ledger)
+    _lines, more = FF.fetch_brand(brand, {}, store2, drive2, NOW, max_new=20, **deps2)
+    assert "https://www.instagram.com/x/p1" not in asked2 and "https://www.instagram.com/x/p3" not in asked2                                               # a post already brought in is never fetched again
+    assert "https://www.instagram.com/x/p2" in asked2 and "https://www.tiktok.com/x/p1" in asked2 and more == 2 + 4 + 4 and len(FF.load(store2, "swoveralls")["fetched"]) == 12
+    none_lines, none = FF.fetch_brand(brand, {}, store, drive, NOW, **{**deps, "get": lambda url: (200, "<html></html>")})
+    assert none == 0 and "no own accounts to fetch from" in none_lines[0]
+    listed_lines, listed = FF.fetch_brand(brand, {"own_accounts": ["https://www.youtube.com/@brandone"]}, fetch_world(tmp_path / "yaml", ["v1"])[0], UploadDrive(), NOW, **fetch_world(tmp_path / "yaml2", ["v1"])[3])
+    assert "own accounts listed in brand.yaml (own_accounts): youtube @brandone" in "\n".join(listed_lines) and listed == 1
+
+
+def test_the_footage_command_fetches_then_scans_and_a_failing_fetch_never_stops_the_scan(tmp_path, capsys):
+    store, drive, asked, deps = fetch_world(tmp_path, ["q1"])
+    drive.files = FILES
+    args = SimpleNamespace(action="fetch_and_scan", brand="swoveralls", brands_dir="brands", max_new=3)
+    assert footage_cli.run_footage(args, store, NOW, drive=drive, fetch_deps=deps) == 0
+    out = capsys.readouterr().out
+    assert "brought in 3 new clip(s)" in out and "scanned Swoveralls/Footage: 4 clip(s)" in out and FT.load(store, "swoveralls")["count"] == 4
+    deps["get"] = lambda url: (_ for _ in ()).throw(RuntimeError("down"))
+    deps["run_list"] = lambda cmd, **k: (_ for _ in ()).throw(RuntimeError("boom"))
+    assert footage_cli.run_footage(args, store, NOW, drive=drive, fetch_deps=deps) == 0
+    assert "scanned Swoveralls/Footage" in capsys.readouterr().out
+    only = SimpleNamespace(action="fetch", brand="swoveralls", brands_dir="brands", max_new=1)
+    assert footage_cli.run_footage(only, store, NOW, drive=None, missing="IDEA_BANK_FOLDER_ID") == 1 and "cannot fetch" in capsys.readouterr().out
+    wf = Path(".github/workflows/footage.yml").read_text(encoding="utf-8")
+    assert "fetch_and_scan" in wf and "footage_fetch.json" in wf and "CLIPS ARRIVE BOTH WAYS" in wf and "own_accounts" in wf

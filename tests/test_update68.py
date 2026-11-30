@@ -285,7 +285,7 @@ def test_the_sabotage_runs_are_split_into_slices_that_cover_everything_once():
     import yaml
     wf = yaml.safe_load(Path(".github/workflows/tests.yml").read_text(encoding="utf-8"))
     jobs = wf["jobs"]
-    assert {"sabotage-updated", "sabotage-full-observatory", "sabotage-full-main"} <= set(jobs) and len(jobs["sabotage-updated"]["strategy"]["matrix"]["chunk"]) == 3
+    assert {"sabotage-updated", "sabotage-full-observatory", "sabotage-full-main"} <= set(jobs) and len(jobs["sabotage-updated"]["strategy"]["matrix"]["chunk"]) == 12                       # 12 slices since Sabotage #1306 (3 slices each ran past the six hour limit)
     assert len(jobs["sabotage-full-observatory"]["strategy"]["matrix"]["chunk"]) == 6 and len(jobs["sabotage-full-main"]["strategy"]["matrix"]["chunk"]) == 12
     assert all(j["timeout-minutes"] <= 345 for k, j in jobs.items() if k.startswith("sabotage"))                 # none comes near GitHub's six-hour limit
 

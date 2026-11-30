@@ -121,7 +121,12 @@ def brief_bank(brief, lib):
             out += slop_check(c.get(field), lib, f"{label} {field.replace('_', ' ')}")
     for field in ("title", "key_message"):
         out += slop_check(brief.get(field), lib, field)
+    if brief.get("kind") in HEADLINE_KINDS:                                            # a static or carousel "hook" is a headline: the 47 formulas describe SPOKEN hooks, so a headline is not faulted for matching none (BR-0004, BR-0005 and BR-0001 were)
+        out = [f for f in out if f["rule"] != "hook_no_formula"]
     return out
+
+
+HEADLINE_KINDS = ("static", "carousel")
 
 
 def summarise(findings):
@@ -192,7 +197,8 @@ REVIEW_SYSTEM = (
     "You are an independent reviewer of a creative brief. You did not write it and you have no stake in it. Check it against this checklist and answer ONLY with JSON: "
     "{\"verdict\": \"pass\" or \"revise\", \"problems\": [{\"where\": \"which concept and field\", \"issue\": \"what is wrong, in one sentence\"}], "
     "\"checklist\": {\"hook_confirms_the_ask\": true or false, \"one_idea_per_concept\": true or false, \"no_unverifiable_claim\": true or false, \"specific_not_vague\": true or false, \"creator_can_shoot_it\": true or false}}. "
-    "Say 'revise' when any checklist item is false or any problem is real. Do not praise. Do not rewrite the brief. Use only what the brief, the rules and the validator findings say.")
+    "Say 'revise' when any checklist item is false or any problem is real. Do not praise. Do not rewrite the brief. Use only what the brief, the rules and the validator findings say. "
+    "In a static or carousel brief the hook is a HEADLINE, not a spoken hook: do not fault it for matching no known spoken-hook formula.")
 
 
 def review_prompt(brief, findings, rules_note=""):

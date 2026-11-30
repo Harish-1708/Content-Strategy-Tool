@@ -1,19 +1,39 @@
 """`footage`: the footage inventory, built from the brand's Footage folder in Google Drive (see footage.py for where the clips go). scan = list the folder and save the inventory; status = what is saved."""
+from pathlib import Path
+
+import yaml
+
 from . import footage as FT
+from . import footage_fetch as FF
 from .brands import list_brand_slugs, load_brand
 
 
 def add_parsers(sub, common):
     p = sub.add_parser("footage", help="the footage inventory, built from <Idea Bank folder>/<brand>/Footage in Google Drive: scan it, or show what is saved")
     common(p)
-    p.add_argument("--action", choices=["scan", "status"], default="scan")
+    p.add_argument("--action", choices=["fetch_and_scan", "scan", "fetch", "status"], default="fetch_and_scan",
+                   help="fetch_and_scan (the default: bring in the brand's own public videos, then list the folder), scan (list the folder), fetch (only bring in the videos), status")
+    p.add_argument("--max-new", type=int, default=FF.MAX_NEW_DEFAULT, help="fetch: the most new clips to bring in per brand in one run")
     p.add_argument("--brand", default="all")
 
 
-def run_footage(args, store, now, drive=None, missing=""):
+def run_footage(args, store, now, drive=None, missing="", fetch_deps=None):
     slugs = list_brand_slugs(args.brands_dir) if args.brand == "all" else [args.brand]
     worst = 0
     for slug in slugs:
+        if args.action in ("fetch", "fetch_and_scan") and drive is not None and fetch_deps is not None:
+            brand = load_brand(slug, args.brands_dir)
+            raw = yaml.safe_load((Path(args.brands_dir) / slug / "brand.yaml").read_text(encoding="utf-8")) or {}
+            try:
+                lines, _n = FF.fetch_brand(brand, raw, store, drive, now, max_new=getattr(args, "max_new", FF.MAX_NEW_DEFAULT), **fetch_deps)
+            except Exception as exc:                                                       # noqa: BLE001 - the fetch is a bonus: a failure of it never stops the scan
+                lines = [f"{slug}: the fetch of the brand's own videos failed ({exc.__class__.__name__}: {str(exc)[:160]}); the scan goes on"]
+            print("\n".join(lines))
+        if args.action == "fetch":
+            if drive is None:
+                print(f"{slug}: cannot fetch: the {missing or 'Google Drive'} secret is not set in this workflow")
+                worst = 1
+            continue
         if args.action == "status":
             data = FT.load(store, slug)
             if not data.get("clips"):

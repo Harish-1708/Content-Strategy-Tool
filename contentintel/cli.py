@@ -322,7 +322,29 @@ def _sheets(args, store):
             print(f"::error::{slug}: Google Sheets update failed")
         else:
             print("\n".join(report.lines()))
+            if not args.dry_run:
+                print(_sync_approvals(next(b for b in brands if b.slug == slug), store, args))
     return worst
+
+
+def _sync_approvals(brand, store, args):
+    """Write the Use and Maybe marks the sheet holds into the repository's Idea Bank (each item's `approved`), so the repository agrees with the sheet right after a sheet update instead of waiting for the next Idea Bank run.
+    The sheet stays the source of truth at brief time (a brief reads it live); this only keeps the saved flag from lagging behind it. Never stops the sheet update."""
+    try:
+        marked, note = _decided(brand, store, args)
+        if marked is None:
+            return note or f"{brand.slug}: approvals not synced (the sheet could not be read)"
+        bank = ib_mod.normalise_bank(store.read_ideabank(brand.slug))
+        approved, changed = set(marked), 0
+        for idea_id, item in bank["items"].items():
+            want = idea_id in approved and ib_mod.state_of(item) == "kept"
+            if bool(item.get("approved")) != want:
+                item["approved"], changed = want, changed + 1
+        if changed:
+            store.write_ideabank(brand.slug, bank)
+        return f"{brand.slug}: approvals synced from the sheet: {changed} item(s) changed, {sum(1 for i in bank['items'].values() if i.get('approved'))} approved now"
+    except Exception as exc:                                                              # noqa: BLE001 - the sheet update itself already succeeded
+        return f"{brand.slug}: approvals not synced ({exc.__class__.__name__}: {str(exc)[:100]})"
 
 
 _DOCS_CONNECT = None            # tests replace this; None means a real connection to Google
@@ -708,13 +730,22 @@ def _brief(args, store):
         print(f"Error: {exc}")
         return 1
     print(f"Brief {record['id']} ({record['status']}): {record['title']}")
-    print(f"  built from {len(record['items'])} approved item(s); {len(record['violations'])} rule problem(s) left; written by {record.get('built_by', record['models'][0])}; reviewer: {(record.get('review') or {}).get('verdict', 'none')}" + (f"; revision {record['revision']} of {record['revision_of']}" if record.get("revision_of") else ""))
+    print(_brief_summary_line(record))
     print(f"  saved in the repository as data/{brand.slug}/briefs/{record['id']}.docx" + (f" and in Drive: {record['drive_link']}" if record["drive_link"] else ""))
     for note in record["notes"]:
         print(f"  note: {note}")
     for v in record["violations"]:
         print(f"  {v['severity']}: {v['where']}: {v['message']}")
     return 0
+
+
+def _brief_summary_line(record):
+    """The run's one-line summary of a brief: how many approved items it was built from, how many its concepts used and which were not, the problems left, who wrote it and the reviewer's verdict."""
+    unused = [i for i in record["items"] if i not in set(record.get("used_items", []))]
+    return (f"  built from {len(record['items'])} approved item(s), {len(record.get('used_items', []))} of them used by the {len((record.get('content') or {}).get('concepts', []))} concept(s)"
+            + (f" (not used: {', '.join(unused)}: the writer takes the items its concepts need, up to the concept limit)" if unused else "")
+            + f"; {len(record['violations'])} rule problem(s) left; written by {record.get('built_by', record['models'][0])}; reviewer: {(record.get('review') or {}).get('verdict', 'none')}"
+            + (f"; revision {record['revision']} of {record['revision_of']}" if record.get("revision_of") else ""))
 
 
 def _docs(args, store):
@@ -819,7 +850,10 @@ def _site_creds(browser_cfg, env):
         if "cookies" in browser_cfg["sites"][site].get("secrets", {}):
             shared, name = _shared_capture(site, env)
             if shared:
+                own, own_name = entry.get("cookies"), browser_cfg["sites"][site]["secrets"]["cookies"]
                 entry["cookies"], entry["cookies_from"] = shared, name
+                if own and own.strip() != shared.strip():                          # the site's own cookies secret stays as the fallback when the stored session capture meets the login wall
+                    entry["cookies_alt"], entry["cookies_alt_from"] = own, own_name
     return creds
 
 
@@ -1074,6 +1108,7 @@ def _evidence_cmd(args, store):
 
 
 _YTDLP_RUNNER = None            # tests replace this; None means a real yt-dlp
+_FOOTAGE_LISTER = None          # likewise for the footage fetch's listing of an account's posts
 YOUTUBE_PROBE = "https://www.youtube.com/watch?v=jNQXAC9IVRw"       # the first YouTube video ever uploaded: public, short, will not vanish
 
 
@@ -1405,8 +1440,15 @@ def main(argv=None):
         if args.cmd == "reviews":
             return reviews_mod.run_reviews(args, store, sync_mod.utc_now())
         if args.cmd == "footage":
-            drive, missing = _drive() if args.action == "scan" else (None, "")
-            return footage_mod.run_footage(args, store, sync_mod.utc_now(), drive=drive, missing=missing)
+            drive, missing = _drive() if args.action != "status" else (None, "")
+            deps = None
+            if args.action in ("fetch", "fetch_and_scan"):
+                import shutil
+                import subprocess
+                from . import research_tools as _rt
+                deps = {"run_list": _FOOTAGE_LISTER or subprocess.run, "download": _video_runner(None) or (lambda *a, **k: (None, "yt-dlp is not installed")),
+                        "get": lambda url: _rt.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30)} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, "")}
+            return footage_mod.run_footage(args, store, sync_mod.utc_now(), drive=drive, missing=missing, fetch_deps=deps)
         if args.cmd == "canon":
             return batch2_mod.run_canon(args, store, sync_mod.utc_now(), clients=lambda: _registry_clients(args, store))
         if args.cmd == "analytics":

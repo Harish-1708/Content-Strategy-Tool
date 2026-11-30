@@ -954,12 +954,31 @@ from update70_mutations import U73AA as _U73AA          # Update 73 v6: stills, 
 MUTATIONS.extend(_U73AA)
 from update70_mutations import U73AB as _U73AB          # Update 73 v6: the shared read gate
 MUTATIONS.extend(_U73AB)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+from update70_mutations import U73AC as _U73AC          # Update 73 v7
+MUTATIONS.extend(_U73AC)
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
-def run_tests(workdir):
+_TEST_TEXTS = {}
+
+
+def related_tests(workdir, rel):
+    """The test files that mention the module being broken (by its file name), most likely first: a break is almost always caught by the tests of the very module it is in, so they run FIRST and the first failure ends the check
+    (Sabotage #1306: three slices of every updated check ran past the six hour limit because each check walked a fixed list of files before it reached the right one)."""
+    stem = Path(rel).stem
+    if not _TEST_TEXTS:
+        for f in sorted(Path(ROOT).glob("tests/test_*.py")):
+            _TEST_TEXTS[f.name] = f.read_text(encoding="utf-8", errors="replace")
+    if rel.startswith("tests/") or len(stem) < 4:
+        return []
+    hits = [(text.count(stem), name) for name, text in _TEST_TEXTS.items() if stem in text]
+    hits.sort(key=lambda h: (-h[0], h[1]))
+    return [f"tests/{name}" for _n, name in hits[:12]]
+
+
+def run_tests(workdir, rel=""):
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
-    patterns = os.environ.get("SABOTAGE_TESTS", "").split() or [*TESTS, "tests/test_*.py"]                # the listed files FIRST (a break is usually caught there, quickly), then every other test file; SABOTAGE_TESTS narrows the run, for a slow machine
+    patterns = os.environ.get("SABOTAGE_TESTS", "").split() or [*(related_tests(workdir, rel) if rel else []), *TESTS, "tests/test_*.py"]                # the listed files FIRST (a break is usually caught there, quickly), then every other test file; SABOTAGE_TESTS narrows the run, for a slow machine
     if patterns == ["all"]:
         patterns = ["tests/test_*.py"]                                              # SABOTAGE_TESTS=all: every test file (slow: a check that nothing catches runs the whole suite)
     files = list(dict.fromkeys(str(p.relative_to(workdir)) for pat in patterns for p in sorted(workdir.glob(pat))))          # each file once, in order
@@ -986,7 +1005,7 @@ def one(mutation):
         if text.count(old) != 1:
             return mid, "BAD", f"the text to break was found {text.count(old)} times in {rel}", why
         target.write_text(text.replace(old, new), encoding="utf-8")
-        passed, tail = run_tests(work)
+        passed, tail = run_tests(work, rel)
         return mid, ("SURVIVED" if passed else "CAUGHT"), tail, why
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

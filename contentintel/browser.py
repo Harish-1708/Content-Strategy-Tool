@@ -384,6 +384,13 @@ def _short(exc):
 class PlaywrightBrowser:
     """The only code that talks to Playwright. Written from its documentation, not yet run live."""
 
+    def swap_cookies(self, cookies):
+        """Replace the browser's cookies with another capture's (a Playwright cookie list), in the same context: used once, when the preferred capture met the login wall and the other capture is to be tried."""
+        context = self.page.context
+        context.clear_cookies()
+        if cookies:
+            context.add_cookies(cookies)
+
     def __init__(self, page, debug_dir, pacing, hints, human=None):
         self.page = page
         self.debug_dir = Path(debug_dir)

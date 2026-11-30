@@ -247,7 +247,7 @@ def test_a_refusing_page_address_keeps_the_first_page_says_why_and_ends_the_run_
     reviews_cli.run_reviews(collect_args(), store, NOW, get=server.get, sleep=lambda s: None)
     out = capsys.readouterr().out
     data = R.load(store, "duderobe")
-    assert "Judge.me's page address answered 403 on page 1" in out and "stopped: Judge.me's page address refused 3 products in a row" in out and "the first page of each product's reviews was still kept" in out
+    assert "Judge.me's page address answered 403 on page 1" in out and "stopped: the review app's page address refused 3 products in a row" in out and "the first page of each product's reviews was still kept" in out
     assert data["count"] == 15 and not any(e["complete"] for e in data["collect"].values()) and len(data["collect"]) == 3                                  # 3 products x the 5 drawn into the page; none called complete, so the next run retries them
 
 
@@ -258,7 +258,7 @@ def test_a_product_page_with_no_widget_a_missing_page_and_the_page_limit_are_eac
     store = store_with_products(tmp_path, ["plain", "gone"])
     assert reviews_cli.run_reviews(collect_args(), store, NOW, get=server.get, sleep=lambda s: None) == 0
     out = capsys.readouterr().out
-    assert "gone: the product page answered 404" in out and R.load(store, "duderobe")["collect"]["plain"]["note"].startswith("no Judge.me widget") and R.load(store, "duderobe")["collect"]["plain"]["complete"] is True
+    assert "gone: the product page answered 404" in out and R.load(store, "duderobe")["collect"]["plain"]["note"].startswith("no review app was named") and R.load(store, "duderobe")["collect"]["plain"]["complete"] is True
     monkeypatch.setattr(reviews_cli, "MAX_PAGES", 2)
     big = FakeJudgeMe({"big": ("9", make_reviews("big", 60))})
     store2 = store_with_products(tmp_path / "two", ["big"])
@@ -271,7 +271,7 @@ def test_the_page_parser_reads_the_json_answer_or_bare_html_and_the_shop_and_pro
     html = "".join(block(r) for r in rows)
     assert [r["reviewer"] for r in R.parse_page(json.dumps({"html": html}), "h", "u")] == ["x person 0", "x person 1"] and len(R.parse_page(html, "h", "u")) == 2
     assert R.parse_page("{not json", "h", "u") == [] and R.parse_page(json.dumps({"html": ""}), "h", "u") == [] and R.parse_page("", "h", "u") == []
-    assert R.shop_info(PRODUCT_PAGE.format(pid="4455", reviews="")) == {"shop": "dude.myshopify.com", "product_id": "4455"} and R.shop_info("<html></html>") == {"shop": "", "product_id": ""}
+    assert R.shop_info(PRODUCT_PAGE.format(pid="4455", reviews="")) == {"shop": "dude.myshopify.com", "product_id": "4455", "id_source": "the widget's product number"} and R.shop_info("<html></html>") == {"shop": "", "product_id": "", "id_source": ""}
     assert R.page_url("a.myshopify.com", "7", 3, 10) == "https://judge.me/reviews/reviews_for_widget?url=a.myshopify.com&shop_domain=a.myshopify.com&platform=shopify&page=3&per_page=10&product_id=7"
 
 

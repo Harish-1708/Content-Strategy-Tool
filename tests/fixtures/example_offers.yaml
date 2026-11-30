@@ -1,0 +1,7 @@
+# EXAMPLE offers for the tests only. They are not any brand's real offer, and the tests never read or change a real brand's rules file for them:
+# the offer feature is tested with a ruleset built in the test (dataclasses.replace) whose allowed offers come from this file.
+offers:
+  - "Example offer: 20% off your first order. No code needed."
+  - "Example offer: Buy 2, get 1 free."
+  - "Example offer: Free shipping over $50."
+not_allowed: "Example offer: 90% off everything today"

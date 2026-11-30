@@ -159,12 +159,31 @@ _SHOP = (re.compile(r"Shopify\.shop\s*=\s*[\"']([^\"']+)[\"']"), re.compile(r"da
 _PRODUCT_ID = (re.compile(r"class=[\"'][^\"']*jdgm-[^\"']*[\"'][^>]*data-id=[\"'](\d+)[\"']"), re.compile(r"data-id=[\"'](\d+)[\"'][^>]*class=[\"'][^\"']*jdgm-"), re.compile(r"jdgm-[^>]*data-product-id=[\"'](\d+)[\"']"))
 
 
+_META_PRODUCT = (re.compile(r"ShopifyAnalytics\.meta\s*=\s*\{.{0,4000}?[\"']product[\"']\s*:\s*\{\s*[\"']id[\"']\s*:\s*(\d{6,})", re.S), re.compile(r"[\"']product[\"']\s*:\s*\{\s*[\"']id[\"']\s*:\s*(\d{6,})"),
+                 re.compile(r"[\"']productId[\"']\s*:\s*[\"']?(\d{6,})"), re.compile(r"meta\.product\s*=\s*\{[^}]{0,200}?[\"']id[\"']\s*:\s*(\d{6,})"))
+_WIDGET_ID = (("widget", re.compile(r"<[^>]*class=[\"'][^\"']*jdgm-review-widget[^\"']*[\"'][^>]*data-id=[\"'](\d+)[\"']|<[^>]*data-id=[\"'](\d+)[\"'][^>]*class=[\"'][^\"']*jdgm-review-widget")),
+              ("preview badge", re.compile(r"<[^>]*class=[\"'][^\"']*jdgm-prev-badge[^\"']*[\"'][^>]*data-id=[\"'](\d+)[\"']|<[^>]*data-id=[\"'](\d+)[\"'][^>]*class=[\"'][^\"']*jdgm-prev-badge")),
+              ("any Judge.me element", _PRODUCT_ID[0]), ("any Judge.me element", _PRODUCT_ID[1]), ("any Judge.me element", _PRODUCT_ID[2]))
+
+
+def page_product_id(html):
+    """The Shopify product number the page says it is about (its own analytics block), or ''. Judge.me's product number IS the Shopify product number."""
+    return next((m.group(1) for rx in _META_PRODUCT for m in [rx.search(html or "")] if m), "")
+
+
 def shop_info(html):
-    """{'shop': 'x.myshopify.com', 'product_id': '123'} as far as the product page says; a missing piece is ''. Judge.me's widget carries both in its own markup and settings."""
+    """{'shop': 'x.myshopify.com', 'product_id': '123', 'id_source': ...} as far as the product page says; a missing piece is ''. The product number is the page's OWN product (its analytics block), else the main review widget's, else a preview badge's:
+    taking the first Judge.me element on the page could name ANOTHER product (a featured or recommended one), which made eight DudeRobe products return the same 998 reviews (Reviews #1)."""
     html = html or ""
     shop = next((m.group(1) for rx in _SHOP for m in [rx.search(html)] if m), "")
-    pid = next((m.group(1) for rx in _PRODUCT_ID for m in [rx.search(html)] if m), "")
-    return {"shop": shop, "product_id": pid}
+    own = page_product_id(html)
+    if own:
+        return {"shop": shop, "product_id": own, "id_source": "the page's own product number"}
+    for label, rx in _WIDGET_ID:
+        m = rx.search(html)
+        if m:
+            return {"shop": shop, "product_id": next(g for g in m.groups() if g), "id_source": f"the {label}'s product number"}
+    return {"shop": shop, "product_id": "", "id_source": ""}
 
 
 def page_url(shop, product_id, page, per_page=10):
@@ -247,3 +266,95 @@ def check_quotes(brief, reviews):
 def attribution(review):
     """The line under a quote: who said it, when, where and how many stars."""
     return f"{review['reviewer'] or 'a customer'}, {review['date'] or 'no date'} ({review.get('source') or 'review'}, {review['rating']} stars, {review['id']})"
+
+
+# ---- which review app a shop uses, and readers for the ones with a public address ------------------------------------------------------------------------------------------------------------------------
+
+APP_MARKERS = (("Judge.me", ("jdgm", "judge.me")), ("Okendo", ("okendo", "oke-widget", "okereviews")), ("Yotpo", ("yotpo",)), ("Stamped", ("stamped.io", "stamped-main-widget", "stamped-reviews")), ("Loox", ("loox.io", "loox-reviews", "loox-rating")),
+               ("Junip", ("juniphq", "junip.co")), ("Reviews.io", ("reviews.io", "reviewsio")), ("Trustpilot", ("trustpilot",)), ("Fera", ("fera.ai",)), ("Ali Reviews", ("alireviews", "ali-reviews")), ("Rivyo", ("rivyo",)),
+               ("Shopify Product Reviews", ("shopify-product-reviews", "spr-reviews", "spr-badge")), ("Growave", ("growave",)), ("Kudobuzz", ("kudobuzz",)), ("Opinew", ("opinew",)), ("Ryviu", ("ryviu",)), ("Trustoo", ("trustoo",)),
+               ("Lipscore", ("lipscore",)), ("Air Reviews", ("airreviews", "air-reviews")))
+
+
+def apps_in(html):
+    """The review apps a product page's own HTML names (script addresses and widget class names are in the page even when the reviews are drawn later by scripts). In marker order."""
+    lower = str(html or "").lower()
+    return [name for name, marks in APP_MARKERS if any(m in lower for m in marks)]
+
+
+_UUID = r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+_OKE_SUB = (re.compile(r"[\"']subscriberId[\"']\s*:\s*[\"'](" + _UUID + r")[\"']"), re.compile(r"data-oke-[a-z-]*subscriber[a-z-]*=[\"'](" + _UUID + r")[\"']"), re.compile(r"okendo[^\"'\s]{0,60}?(" + _UUID + ")"))
+_OKE_PRODUCT = (re.compile(r"data-oke-reviews-product-id=[\"'](shopify-\d+)[\"']"), re.compile(r"[\"'](shopify-\d{6,})[\"']"))
+_YOTPO_KEY = re.compile(r"yotpo\.com/([A-Za-z0-9]{30,})/")
+_YOTPO_PID = (re.compile(r"data-yotpo-product-id=[\"'](\d+)[\"']"), re.compile(r"data-product-id=[\"'](\d+)[\"'][^>]*yotpo|yotpo[^>]*data-product-id=[\"'](\d+)[\"']"))
+
+
+def _first(rxs, html):
+    for rx in rxs:
+        m = rx.search(html or "")
+        if m:
+            return next(g for g in m.groups() if g)
+    return ""
+
+
+def parse_okendo(text, handle="", url=""):
+    """Reviews and the address of the next page from one answer of Okendo's public reviews address."""
+    import json as _json
+    try:
+        data = _json.loads(str(text or "") or "{}")
+    except ValueError:
+        return [], ""
+    if not isinstance(data, dict):
+        return [], ""
+    out = []
+    for r in data.get("reviews") or []:
+        if not isinstance(r, dict):
+            continue
+        who = (r.get("reviewer") or {}).get("displayName") if isinstance(r.get("reviewer"), dict) else ""
+        review = make_review(r.get("body"), rating=r.get("rating"), title=r.get("title"), reviewer=who or "", date=r.get("dateCreated"), handle=handle, source="okendo reviews address", url=url)
+        if review:
+            out.append(review)
+    nxt = str(data.get("nextUrl") or "")
+    return out, ("https://api.okendo.io/v1" + nxt if nxt.startswith("/") else nxt)
+
+
+def parse_yotpo(text, handle="", url=""):
+    import json as _json
+    try:
+        data = _json.loads(str(text or "") or "{}")
+    except ValueError:
+        return []
+    resp = data.get("response") if isinstance(data, dict) else None
+    out = []
+    for r in (resp or {}).get("reviews") or []:
+        if not isinstance(r, dict):
+            continue
+        who = (r.get("user") or {}).get("display_name") if isinstance(r.get("user"), dict) else ""
+        review = make_review(r.get("content"), rating=r.get("score"), title=r.get("title"), reviewer=who or "", date=r.get("created_at"), handle=handle, source="yotpo reviews address", url=url)
+        if review:
+            out.append(review)
+    return out
+
+
+def reader_for(html, handle, url, per_page=10):
+    """(reader, apps): the way to read ALL of this product's reviews, or None when no reader fits, and the review apps the page names. A reader is {'app', 'product', 'id_source', 'source', 'first' (address), 'next'(n, last answer) -> address or '', 'parse'(answer) -> reviews}.
+    Judge.me, Okendo and Yotpo have public addresses for a product's reviews; the others are only named."""
+    apps = apps_in(html)
+    info = shop_info(html)
+    if info["shop"] and info["product_id"]:
+        return {"app": "Judge.me", "product": info["product_id"], "id_source": info["id_source"], "source": "judge.me widget (all review pages)", "first": page_url(info["shop"], info["product_id"], 1, per_page),
+                "next": lambda n, last, s=info["shop"], p=info["product_id"]: page_url(s, p, n, per_page), "parse": lambda text: parse_page(text, handle, url)}, apps
+    sub, product = _first(_OKE_SUB, html), _first(_OKE_PRODUCT, html)
+    if "Okendo" in apps and sub and product:
+        state = {"next": ""}
+
+        def parse(text):
+            got, state["next"] = parse_okendo(text, handle, url)
+            return got
+        return {"app": "Okendo", "product": product, "id_source": "the page's Okendo product", "source": "okendo reviews address", "first": f"https://api.okendo.io/v1/stores/{sub}/products/{product}/reviews?limit=25&orderBy=date+desc",
+                "next": lambda n, last: state["next"], "parse": parse}, apps
+    key, pid = _first((_YOTPO_KEY,), html), _first(_YOTPO_PID, html) or page_product_id(html)
+    if "Yotpo" in apps and key and pid:
+        return {"app": "Yotpo", "product": pid, "id_source": "the page's Yotpo product", "source": "yotpo reviews address", "first": f"https://api-cdn.yotpo.com/v1/widget/{key}/products/{pid}/reviews.json?per_page={per_page}&page=1",
+                "next": lambda n, last, k=key, p=pid: f"https://api-cdn.yotpo.com/v1/widget/{k}/products/{p}/reviews.json?per_page={per_page}&page={n}", "parse": lambda text: parse_yotpo(text, handle, url)}, apps
+    return None, apps

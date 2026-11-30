@@ -72,8 +72,8 @@ def test_an_apify_skip_for_a_missing_key_names_every_key_looked_at_so_it_cannot_
 
 
 def test_the_brief_command_and_workflow_take_kind_for_and_offer_and_pass_them_on():
-    args = cli.build_parser().parse_args(["brief", "--brand", "swoveralls", "--brief", "x", "--ask", "a", "--kind", "static", "--for", "Sarah", "--offer", "Buy 2+, 30% off. No code needed."])
-    assert (args.kind, args.for_person, args.offer) == ("static", "Sarah", "Buy 2+, 30% off. No code needed.")
+    args = cli.build_parser().parse_args(["brief", "--brand", "swoveralls", "--brief", "x", "--ask", "a", "--kind", "static", "--for", "Sarah", "--offer", "Example offer: Buy 2, get 1 free."])
+    assert (args.kind, args.for_person, args.offer) == ("static", "Sarah", "Example offer: Buy 2, get 1 free.")
     assert cli.build_parser().parse_args(["brief", "--brand", "swoveralls", "--brief", "x", "--ask", "a"]).kind == ""
     with pytest.raises(SystemExit):
         cli.build_parser().parse_args(["brief", "--brand", "swoveralls", "--brief", "x", "--ask", "a", "--kind", "reels"])                      # only the four kinds exist

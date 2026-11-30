@@ -256,6 +256,8 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                             run_entities[it.get("entity") or ""] = run_entities.get(it.get("entity") or "", 0) + 1
             if which not in ("builtin", "none") and external.engine_notes and VOICE.failed_sources(status):
                 print(f"{slug}: some sources failed; the engine said: {external.engine_notes}")
+            if which not in ("builtin", "none") and status.get("youtube") in VOICE.FAILED:
+                print(f"{slug}: " + (VOICE.explain_youtube(external.engine_notes + " | " + external.engine_summary) or "youtube failed (the engine gave no reason)") + ("; it is left out of the asks after this one in this run" if "youtube" in getattr(external, "skipped", ()) else ""))
             if which not in ("builtin", "none") and external.engine_summary and "SCRAPECREATORS_API_KEY" in handed:
                 print(f"{slug}: the engine's own account of the keyed lanes: {external.engine_summary}")
             if external.sc_out_of_credits and "SCRAPECREATORS_API_KEY" in handed:

@@ -59,7 +59,7 @@ KINDS = ("video", "static", "carousel", "cuts")
 DEFAULT_SIZE = {"video": "9:16 1080x1920", "static": "4:5 1080x1350", "carousel": "4:5 1080x1350", "cuts": "9:16 1080x1920"}
 OFFER_PLACEMENT = {"video": "a sticker on the opening shot and again on the end card", "static": "an offer bar at the bottom of the image", "carousel": "the last card, with a small offer bar on the first", "cuts": "a sticker over the first cut and again on the end card"}
 FIELDS_ADDENDUM = (" Every concept ALSO carries these keys: \"alt_hook\" (a second, different hook to test against the first), \"angle\" (why someone would care, in a few words), \"awareness\" (exactly one of Unaware, Cold or Warm: how much "
-                   "the viewer already knows), \"tests\" (what this concept tests, in one short sentence), \"size\" (for example 9:16 1080x1920 or 4:5 1080x1350) and \"never\" (a short list of things this concept must never say or show, on top of the shared rules). "
+                   "the viewer already knows), \"tests\" (what this concept tests, in one short sentence), \"size\" (for example 9:16 1080x1920 or 4:5 1080x1350) and \"never\" (a short list of things this concept must never say or show, on top of the shared rules: EVERY concept of EVERY kind of brief, carousels included, must have at least two entries). "
                    "Give each concept a different angle and a different hook shape.")
 KIND_ADDENDA = {"video": "",
                 "static": " This brief is for STATIC images, not videos: every concept is one still image for a designer. \"hook\" is the headline, \"script\" holds the exact on-image copy and the layout, one element per line (headline, subline, call to action, where the offer goes), "
@@ -242,6 +242,11 @@ def clean_brief(raw, item_ids, handles, max_concepts):
              "donts": [text(d, 240) for d in raw.get("donts") or [] if text(d)][:10],
              "deliverables": [text(d, 240) for d in raw.get("deliverables") or [] if text(d)][:10],
              "notes_for_creators": text(raw.get("notes_for_creators"), 1500), "held_back": held_back}
+    bare = [c for c in brief["concepts"] if not c["never"]]
+    if bare and brief["donts"]:                                                        # a Never list the writer left empty (BR-0005: 0 of 8 carousel concepts had one) takes the brief's own Don'ts, so no concept goes out with no Never
+        for c in bare:
+            c["never"] = list(brief["donts"][:3])
+        notes.append(f"{len(bare)} concept(s) had no Never list: it was filled from the brief's own Don'ts")
     return brief, notes
 
 
@@ -462,7 +467,10 @@ def build_docx(brief, brand, meta, items, images, violations, ruleset, notes):
             doc.add_paragraph(f"Original: {item['url'] or 'no link'}")
             if item["drive_folder_url"]:
                 doc.add_paragraph(f"Saved files: {item['drive_folder_url']}")
-    review = [f"[{v['severity']}] {v['where']}: {v['message']}" for v in violations] + [f"Open question: {q}" for q in ruleset.open_questions]
+    asked, left_out = relevant_open_questions(ruleset.open_questions, brief)
+    review = [f"[{v['severity']}] {v['where']}: {v['message']}" for v in violations] + [f"Open question: {q}" for q in asked]
+    if left_out:
+        notes = list(notes) + [f"{len(left_out)} open question(s) in the rules file name concepts or kinds of concept this brief does not have and were left out"]
     review += [f"For a person to check: {r}" for r in ruleset.judgement_rules] + [f"Note: {n}" for n in notes]
     if review:
         doc.add_heading("Needs review", 1)
@@ -544,6 +552,25 @@ def gate_violations(brief, reg):
         for f in reg.gate(str(text))["findings"]:
             found.append({"where": where, "rule": "claims-gate", "severity": "error" if f["result"] == "BLOCKED" else "warning", "message": f"{f['result']}: \"{f['sentence'][:120]}\": {f['why']}"})
     return found
+
+
+_CONCEPT_NUMBERS = re.compile(r"[Cc]oncepts?\s*\(?\s*((?:\d+(?:\s*(?:,|and|to|-|\u2013)\s*)?)+)")
+
+
+def relevant_open_questions(questions, brief):
+    """(kept, dropped): the rules file's open questions that can be asked of THIS brief. A question that names concept numbers the brief does not have ('Concepts 1, 5 and 6' in a 5-concept brief), or a kind of concept it is not
+    ('the video concepts' in a static brief), is left out and listed as left out (BR-0004 printed questions about a Concept 6 and about video concepts that did not exist)."""
+    n, kind = len(brief.get("concepts", [])), brief.get("kind") or "video"
+    kept, dropped = [], []
+    for q in questions:
+        numbers = [int(x) for m in _CONCEPT_NUMBERS.finditer(q) for x in re.findall(r"\d+", m.group(1))]
+        low = q.lower()
+        about_kinds = {k for k in KINDS if f"{k} concept" in low}
+        if (numbers and max(numbers) > n) or (about_kinds - {kind}):                      # numbers past the brief's last concept, or a kind of concept this brief is not
+            dropped.append(q)
+        else:
+            kept.append(q)
+    return kept, dropped
 
 
 def allowed_offers(ruleset):

@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from urllib.parse import quote_plus
+from urllib.parse import quote, quote_plus
 
 from . import connections as CONN
 from . import contract as K
@@ -95,6 +95,20 @@ def normalise(report, topic, mode="research"):
     return _from_report(report, topic, mode), status
 
 
+SKIP_AFTER_FAILURE = ("youtube",)           # a source that failed in one ask is left out of the asks after it in the same run: YouTube failed on all 6 asks of Research tools #44, each time costing a call that could not work
+
+
+def explain_youtube(text):
+    """In words, why YouTube failed, from what the engine said: a real rate limit (HTTP 429) is a limit; a bot check is GitHub's address being refused. Neither is a broken route. '' when the text says nothing about YouTube."""
+    parts = [p.strip() for p in re.split(r"\s*\|\s*|\n", str(text or "")) if "youtube" in p.lower()]
+    if not parts:
+        return ""
+    low = " ".join(parts).lower()
+    kind = ("a bot check: YouTube refuses GitHub's data-centre addresses (the route itself is not broken; cookies for yt-dlp or a YouTube Data API key would be the way through)" if re.search(r"sign in to confirm|not a bot|captcha|bot check", low)
+            else "a real rate limit (HTTP 429): YouTube asked the runner to slow down" if re.search(r"429|too many requests|rate.?limit", low) else "an error the engine did not explain")
+    return f"youtube failed because of {kind}; the engine said: {scrub(' | '.join(parts), 240)}"
+
+
 def failed_sources(status):
     return sorted(k for k, v in (status or {}).items() if v in FAILED)
 
@@ -110,6 +124,7 @@ class ExternalLast30Days:
         self.engine_notes = ""                     # what the engine said about sources that failed, even when other sources answered
         self.sc_out_of_credits = False             # ScrapeCreators answered 402 'payment required': its credits are spent
         self.engine_summary = ""                   # its own account of the run: research quality, bonus sources (TikTok, Instagram) that were unavailable or returned nothing
+        self.skipped = set()                       # sources left out of the rest of this run because they failed (SKIP_AFTER_FAILURE)
         self.last_error = ""                       # why the repository's own route failed on the last call, in words (the platform's backup answers; this is what the run reports)
 
     def command(self, topic, mode, plan_path, peers=(), depth="quick"):
@@ -139,7 +154,7 @@ class ExternalLast30Days:
         with tempfile.TemporaryDirectory(prefix="l30-") as tmp:
             env["HOME"], env["LAST30DAYS_MEMORY_DIR"], env["XDG_CONFIG_HOME"] = tmp, "", tmp         # nothing is saved outside this folder; the engine's own config is never read
             plan = Path(tmp) / "plan.json"
-            lanes = DEFAULT_SOURCES + (KEYED_LANES if env.get("SCRAPECREATORS_API_KEY") else ())          # env holds the key only if the owner allows it
+            lanes = tuple(s for s in DEFAULT_SOURCES + (KEYED_LANES if env.get("SCRAPECREATORS_API_KEY") else ()) if s not in self.skipped)          # env holds the key only if the owner allows it; a source that failed earlier in this run is left out
             if "meta_ads" in lanes:                                                                         # the engine runs Meta Ads only when it is also opted in (a key alone is not enough)
                 env["INCLUDE_SOURCES"] = "meta_ads"
             plan.write_text(json.dumps(build_plan(topic, lanes)), encoding="utf-8")
@@ -167,6 +182,7 @@ class ExternalLast30Days:
         if report is None:
             raise K.Failure(K.UPSTREAM_BROKEN, "last30days printed no JSON report")
         items, status = normalise(report, topic, mode)
+        self.skipped |= {s for s in SKIP_AFTER_FAILURE if status.get(s) in FAILED}
         bad = failed_sources(status)
         if not items and bad and len(bad) == len(status):
             raise K.Failure(K.UPSTREAM_BROKEN, "every source last30days tried failed: " + ", ".join(f"{k} {status[k]}" for k in bad)
@@ -356,6 +372,7 @@ class ApifyVoice:
         self.max_cost = None if max_cost_usd is None else max(0.0, float(max_cost_usd))
         self.run_usd_cap = max(0.25, min(10.0, float(run_usd_cap)))               # the most one workflow run may COMMIT (the sum of the ceilings of its calls): items are capped, but many small calls would otherwise add up in money
         self.committed_usd = 0.0
+        self.reddit_failures = 0                                             # Reddit calls that failed in a row in this run: at REDDIT_BREAKER the actor is left alone
         self.asks_made = 0
         self.attempted = 0                                                   # calls actually made to Apify (an ask that every source refused makes none)
         self.normalize = normalize
@@ -410,28 +427,46 @@ class ApifyVoice:
                 notes.append(f"apify {source} for {topic!r}: not asked (Apify reports ${left:.2f} left on the best key this cycle, less than this call's ${self.ceiling(source):g} ceiling)")
                 continue
 
-            def payload_for(count):
+            def payload_for(count, alt=False):
                 if source == "reddit":
+                    if alt:                                                          # the same search as a search address, the form the actor's own page uses
+                        return {"startUrls": [{"url": f"https://www.reddit.com/search/?q={quote(topic)}&sort=top"}], "maxItems": count, "maxPostCount": count, "skipComments": True}
                     return {"searches": [topic], "searchPosts": True, "searchComments": False, "maxItems": count, "sort": "top"}
                 return {"searchQueries": [topic], "resultsPerPage": count} if source == "tiktok" else {"hashtags": [tag], "resultsType": "posts", "resultsLimit": count}
+            if source == "reddit" and self.reddit_failures >= REDDIT_BREAKER:
+                notes.append(f"apify reddit for {topic!r}: not asked (the Reddit actor already failed {self.reddit_failures} times in this run, so it is left alone for the rest of it)")
+                continue
             self.attempted += 1
+            calls = 1
+            refused = False
             self.committed_usd += self.ceiling(source)
             try:
                 try:
                     raw = self.apify.run(self.ACTORS[source], payload_for(n), max_items=n, max_cost_usd=self.ceiling(source))
-                except Exception as exc:                                          # noqa: BLE001 - one retry, and only for an actor run that timed out on Apify's side (a smaller ask finishes sooner)
-                    if "timed-out" not in str(exc).lower() or isinstance(exc, ApifyRunUnfinished) or n < 2:
-                        raise                                                   # an unfinished run may still be going server-side: starting it again would run, and charge, twice
-                    n = n // 2
-                    if self.committed_usd + self.ceiling(source) > self.run_usd_cap:
-                        notes.append(f"apify {source} for {topic!r}: the actor run timed out and a second try would pass this run's ${self.run_usd_cap:.2f} spending cap, so it was not made")
-                        raise
-                    self.committed_usd += self.ceiling(source)
-                    notes.append(f"apify {source} for {topic!r}: the actor run timed out on Apify's side; asking once more for {n}")
-                    raw = self.apify.run(self.ACTORS[source], payload_for(n), max_items=n, max_cost_usd=self.ceiling(source))
+                except Exception as exc:                                          # noqa: BLE001 - one retry: an actor run that timed out on Apify's side (a smaller ask finishes sooner), or a Reddit refusal of the input (HTTP 400: the other form of the same search)
+                    if source == "reddit" and "HTTP 400" in str(exc) and self.committed_usd + self.ceiling(source) <= self.run_usd_cap:
+                        notes.append(f"apify reddit for {topic!r}: the search form was refused ({scrub(str(exc), 160)}); asking once more as a search address")
+                        refused = True                                            # a call Apify refused at the door cost nothing: only the second call's ceiling stays committed
+                        raw = self.apify.run(self.ACTORS[source], payload_for(n, alt=True), max_items=n, max_cost_usd=self.ceiling(source))
+                    else:
+                        if "timed-out" not in str(exc).lower() or isinstance(exc, ApifyRunUnfinished) or n < 2:
+                            raise                                                   # an unfinished run may still be going server-side: starting it again would run, and charge, twice
+                        n = n // 2
+                        if self.committed_usd + self.ceiling(source) > self.run_usd_cap:
+                            notes.append(f"apify {source} for {topic!r}: the actor run timed out and a second try would pass this run's ${self.run_usd_cap:.2f} spending cap, so it was not made")
+                            raise
+                        self.committed_usd += self.ceiling(source)
+                        calls += 1
+                        notes.append(f"apify {source} for {topic!r}: the actor run timed out on Apify's side; asking once more for {n}")
+                        raw = self.apify.run(self.ACTORS[source], payload_for(n), max_items=n, max_cost_usd=self.ceiling(source))
             except Exception as exc:                                              # noqa: BLE001 - a provider's refusal, quota or outage is reported, never raised
-                notes.append(f"apify {source} for {topic!r}: {exc.__class__.__name__}: {scrub(str(exc), 200)}")
+                self.committed_usd -= calls * self.ceiling(source)                # a call that returned nothing is not money spent: its ceiling is given back, so a failing actor cannot eat the whole run's cap and block the asks after it
+                if source == "reddit":
+                    self.reddit_failures += 1
+                notes.append(f"apify {source} for {topic!r}: {exc.__class__.__name__}: {scrub(str(exc), 200)}" + (" (nothing was charged: the call returned no items)" if source == "reddit" else ""))
                 continue
+            if source == "reddit":
+                self.reddit_failures = 0
             if source == "reddit":
                 AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
             else:
@@ -453,8 +488,11 @@ class ApifyVoice:
             items += got
             notes.append(f"apify {source} for {topic!r}: asked for {n}, {len(raw)} item(s) read within a {self.ceiling(source):g} dollar ceiling, {len(got)} usable" + (f", {bad} unreadable" if bad else ""))
             if source == "reddit":
-                notes.append(f"apify reddit quality for {topic!r}: {reddit_quality(raw)}")
+                notes.append(f"apify reddit quality for {topic!r}: asked for {n}, {len(raw)} read, {len(got)} usable, at most ${calls * self.ceiling(source):.2f} spent (ceiling ${self.ceiling(source):g} a call, {calls} call(s) charged" + (", after the first form was refused" if refused else "") + f"); {reddit_quality(raw)}")
         return items, notes
+
+
+REDDIT_BREAKER = 2                           # a Reddit actor that fails this many times in a row is not asked again in the same run
 
 
 def reddit_wanted(status, lane=None):

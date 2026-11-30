@@ -299,6 +299,22 @@ class Exa(Provider):
                        date=i.get("publishedDate")) for n, i in enumerate(items, start=1) if i.get("url")]
 
 
+def _mcp_messages(raw):
+    """Every JSON message in an MCP answer, last first: the lines of a server-sent-event stream ('data: {...}', with or without the space), a bare JSON body, or several JSON objects one after another. An answer in none of these shapes gives none."""
+    text = str(raw or "").strip().lstrip("\ufeff")
+    candidates = [ln.split(":", 1)[1].strip() for ln in text.splitlines() if ln.lower().startswith("data:")]
+    candidates += [text] + [ln.strip() for ln in text.splitlines() if ln.strip().startswith("{")]
+    out = []
+    for c in reversed(candidates):
+        try:
+            obj = json.loads(c)
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            out.append(obj)
+    return out
+
+
 class ExaMcp(Provider):
     """Exa's free hosted search (no key; third-party service, public queries only). Ideas and the answer format follow Agent-Reach's web channel."""
     name = "exa_mcp"
@@ -309,16 +325,20 @@ class ExaMcp(Provider):
     def _clean(self, text):
         return str(text)                # there is no secret to hide, and "on" must not be replaced inside ordinary words
 
+    def _read_answer(self, raw):
+        """The JSON-RPC message of an answer (the one that carries a result or an error), or a ProviderError that says what the answer looked like: Acceptance #22 and #23 only said 'the answer could not be read'."""
+        for obj in _mcp_messages(raw):
+            if "result" in obj or "error" in obj:
+                return obj
+        began = " ".join(str(raw)[:140].split())
+        raise ProviderError(f"{self.label}: the answer could not be read ({len(str(raw))} characters, it began: {began!r})") from None
+
     def search(self, query, *, kind="web", num=10, country=None, recency=None, depth="basic"):
         body = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "web_search_exa", "arguments": {"query": query, "numResults": min(num, 10)}}}
         raw = self._call("POST", self.base, json_body=body, headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"})
         msg = raw
         if isinstance(raw, str):
-            payloads = [ln[5:].strip() for ln in raw.splitlines() if ln.startswith("data:")] or [raw]
-            try:
-                msg = json.loads(payloads[-1])
-            except ValueError:
-                raise ProviderError(f"{self.label}: the answer could not be read") from None
+            msg = self._read_answer(raw)
         if not isinstance(msg, dict):
             raise ProviderError(f"{self.label}: unexpected answer")
         if msg.get("error"):

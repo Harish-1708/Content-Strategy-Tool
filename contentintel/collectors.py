@@ -32,7 +32,7 @@ from . import contract
 from . import read_gate as RG
 from . import deepcheck
 from . import evidence as evidence_mod
-from .browser import AccountWarning, BrowserError, Challenge, LoginWall, describe_cookies, describe_form_facts, site_pacing, site_scrolls
+from .browser import AccountWarning, BrowserError, Challenge, LoginWall, describe_cookies, describe_form_facts, parse_cookies, site_pacing, site_scrolls
 from .providers import AuthError, ProviderConfigError, ProviderError, QuotaError
 from .safety import clean_text
 
@@ -936,6 +936,25 @@ def ensure_session(browser, site, site_cfg, creds):
     #   never: never — a stealth session is cookie-only, so a missing or expired cookie means "nothing was read", never a
     #   fresh login from a new device and IP. The identity's own flag says the same thing, and either one stops the login.
     # A site's login can still stop at a security check or a warning; both are caught below and the account is rested.
+    if state == "login_wall" and creds.get("cookies_alt") and not creds.get("_alt_tried") and hasattr(browser, "swap_cookies"):
+        creds["_alt_tried"] = True                                                      # the preferred capture met the login wall: the OTHER capture is tried once, in the same browser, before anything else
+        try:
+            browser.swap_cookies(parse_cookies(creds["cookies_alt"]))
+            browser.open(site_cfg["home"])
+            browser.wait(3)
+            check_warning(browser, site, site_cfg)
+            again = session_state(browser, site_cfg)
+        except (AccountWarning, Challenge):
+            raise
+        except Exception:                                                               # noqa: BLE001 - an unreadable or unusable other capture: the first verdict stands
+            again = state
+        if again == "ok":
+            print(f"{site}: the preferred capture ({cookies_name}) showed the login page; the other capture ({creds.get('cookies_alt_from', 'the other cookies secret')}) worked and was used for this read")
+            creds["cookies_from"], creds["cookies_alt_from"] = creds.get("cookies_alt_from"), creds.get("cookies_from")
+            cookies_name = creds["cookies_from"] or cookies_name
+            state = again
+        else:
+            creds["_alt_failed"] = True
     cookies_given = bool(creds.get("cookies"))
     password_ok = (not cookies_given) or (site_cfg.get("password_fallback", "no_cookies_only") == "when_cookies_fail" and state == "login_wall")
     if site_cfg.get("password_fallback") == "never":
@@ -965,7 +984,8 @@ def ensure_session(browser, site, site_cfg, creds):
         no_password = ""
         if creds.get("username") and creds.get("password"):
             no_password = (" No password login was tried: " + ("this site's setting says never" if site_cfg.get("password_fallback") == "never" else "the identity is cookie-only (the stealth layer's rule: a missing or refused session means nothing is read, never a fresh login from a new device and address)" if identity is not None and not identity.get("allow_login", True) else "it was not allowed here") + ".") if not password_ok else ""
-        raise LoginWall(f"{site}: the site showed its login page, so the session in {cookies_name} was not accepted from this runner. This cannot tell an expired session from one the site refuses from a datacenter address: "
+        both = f" The other capture ({creds.get('cookies_alt_from', 'the other cookies secret')}) was tried too and showed the login page as well." if creds.get("_alt_failed") else ""
+        raise LoginWall(f"{site}: the site showed its login page, so the session in {cookies_name} was not accepted from this runner.{both} This cannot tell an expired session from one the site refuses from a datacenter address: "
                         f"when the cookies are not expired by date (see the cookie facts), the second is likely, and the sessions check says whether the stored session itself is alive.{no_password}{cookie_facts(site, creds)}")
     if state == "unknown":
         browser.screenshot(f"unknown-state-{site}")
