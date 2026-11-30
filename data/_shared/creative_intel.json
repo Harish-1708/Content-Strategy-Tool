@@ -2,24 +2,24 @@
  "brands": {
   "defi_snacks": {
    "confidence": "high",
-   "kept_items": 63,
-   "tagged_with_a_formula": 15,
-   "winners": 20,
-   "with_signal": 63
+   "kept_items": 67,
+   "tagged_with_a_formula": 16,
+   "winners": 24,
+   "with_signal": 67
   },
   "duderobe": {
    "confidence": "high",
-   "kept_items": 54,
+   "kept_items": 53,
    "tagged_with_a_formula": 5,
    "winners": 20,
-   "with_signal": 54
+   "with_signal": 53
   },
   "swoveralls": {
    "confidence": "high",
-   "kept_items": 95,
-   "tagged_with_a_formula": 23,
-   "winners": 31,
-   "with_signal": 88
+   "kept_items": 106,
+   "tagged_with_a_formula": 24,
+   "winners": 34,
+   "with_signal": 99
   }
  },
  "cross_brand": {
@@ -68,10 +68,11 @@
   ],
   "note": "",
   "winning_in_several_brands": [
-   "ig:11"
+   "ig:11",
+   "ig:26"
   ]
  },
- "generated_at": "2026-11-26T04:26:27Z",
+ "generated_at": "2026-11-30T19:56:32Z",
  "weights": {
   "evidence": 0.1,
   "feasibility": 0.15,

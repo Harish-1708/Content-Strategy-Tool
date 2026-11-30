@@ -8,7 +8,7 @@
   "by_platform": {
    "instagram": [
     2,
-    21
+    20
    ],
    "meta_ads": [
     2,
@@ -19,8 +19,8 @@
     16
    ]
   },
-  "kept": 54,
-  "rate": 0.093,
+  "kept": 53,
+  "rate": 0.094,
   "tagged": 5,
   "untagged_sample": [
    {
@@ -103,10 +103,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-11-26T04:26:27Z",
+ "generated_at": "2026-11-30T19:56:32Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-11-26T04:26:26Z",
+  "checked_at": "2026-11-30T19:56:31Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -117,7 +117,7 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 5 of 54 kept item(s) (9%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks"
+  "the library names a formula for only 5 of 53 kept item(s) (9%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks"
  ],
  "opportunities": [
   {
@@ -129,12 +129,12 @@
     "evidence": 1.0,
     "feasibility": 0.5,
     "fit": 0.86,
-    "momentum": 0.833,
+    "momentum": 0.789,
     "originality": 0.8,
-    "strategic": 0.4
+    "strategic": 1.0
    },
    "platform": "instagram",
-   "score": 76.0,
+   "score": 81.1,
    "title": "Every year he says he doesn't want anything... until he gets this.",
    "unknown": [
     "feasibility"
@@ -149,12 +149,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.74,
-    "momentum": 0.933,
+    "momentum": 0.889,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.9,
+   "score": 75.0,
    "title": "The old dad aesthetic strikes again.",
    "unknown": [
     "originality"
@@ -169,12 +169,12 @@
     "evidence": 1.0,
     "feasibility": 0.6,
     "fit": 0.84,
-    "momentum": 0.967,
+    "momentum": 0.922,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.0,
+   "score": 74.1,
    "title": "THE SET YOU’LL NEVER WANT TO TAKE OFF",
    "unknown": [
     "originality"
@@ -189,33 +189,13 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.978,
+    "momentum": 0.933,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.0,
+   "score": 74.1,
    "title": "Cozy lounge set for loved ones",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "daniel.reith",
-   "id": "IB-0364",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.66,
-    "momentum": 0.956,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 73.9,
-   "title": "DADSTYLE - Sunday Fit",
    "unknown": [
     "originality"
    ]
@@ -261,6 +241,26 @@
   {
    "confidence": "medium",
    "formula": "",
+   "handle": "daniel.reith",
+   "id": "IB-0364",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.66,
+    "momentum": 0.911,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "instagram",
+   "score": 73.0,
+   "title": "DADSTYLE - Sunday Fit",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
    "handle": "The Mitten State",
    "id": "IB-0066",
    "parts": {
@@ -287,12 +287,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.64,
-    "momentum": 0.9,
+    "momentum": 0.856,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 72.2,
+   "score": 71.3,
    "title": "I’d like to thank all the school-gate mums...",
    "unknown": [
     "originality"
@@ -301,19 +301,19 @@
   {
    "confidence": "medium",
    "formula": "",
-   "handle": "prettypickedd",
-   "id": "IB-0361",
+   "handle": "Cozy Earth",
+   "id": "IB-0069",
    "parts": {
     "evidence": 1.0,
-    "feasibility": 0.6,
-    "fit": 0.72,
-    "momentum": 0.967,
+    "feasibility": 0.9,
+    "fit": 0.52,
+    "momentum": 1.0,
     "originality": 0.5,
     "strategic": 0.4
    },
-   "platform": "tiktok",
-   "score": 71.4,
-   "title": "I’m usually a small and I’m wearing a kids xl.",
+   "platform": "meta_ads",
+   "score": 70.6,
+   "title": "Kim Garcia",
    "unknown": [
     "originality"
    ]
@@ -321,10 +321,10 @@
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 54,
+  "kept_items": 53,
   "tagged_with_a_formula": 5,
   "winners": 20,
-  "with_signal": 54
+  "with_signal": 53
  },
  "weights": {
   "evidence": 0.1,
@@ -339,10 +339,10 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 21,
+   "group_n": 20,
    "handle": "imlollypopinsta",
    "id": "IB-0317",
-   "multiple": 4748.41,
+   "multiple": 5018.8,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DfUU7EohOCs/"
   },
@@ -383,10 +383,10 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 21,
+   "group_n": 20,
    "handle": "thebaldcomb.shop",
    "id": "IB-0250",
-   "multiple": 162.71,
+   "multiple": 171.98,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DZBOOOqzdzi/"
   },
@@ -405,12 +405,23 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 21,
+   "group_n": 20,
    "handle": "hohohome._",
    "id": "IB-0186",
-   "multiple": 26.4,
+   "multiple": 27.9,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/De4ykLsMmxJ/"
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 20,
+   "handle": "itsthemcfarlands",
+   "id": "IB-0254",
+   "multiple": 17.71,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/Ct-VrUTgm3T/"
   },
   {
    "confidence": "medium",
@@ -422,17 +433,6 @@
    "multiple": 17.15,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@cozykind.us/video/7692447725387910413"
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 21,
-   "handle": "itsthemcfarlands",
-   "id": "IB-0254",
-   "multiple": 16.76,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/Ct-VrUTgm3T/"
   },
   {
    "confidence": "medium",
