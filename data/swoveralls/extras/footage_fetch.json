@@ -1,9 +1,159 @@
 {
  "accounts": [
   "instagram:swoveralls_",
-  "tiktok:swoveralls"
+  "tiktok:swoveralls",
+  "youtube:@swoveralls"
  ],
  "failures": [
+  {
+   "account": "instagram swoveralls_",
+   "at": "2026-12-01T07:35:53Z",
+   "why": "ERROR: [instagram:user] swoveralls_: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "p25geZaJsm0",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "gFFXwIltiPc",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "nA5kno8d8JY",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "A2ZPeoIO8A4",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "CKdi3clBAOk",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "vICSg3PSY9w",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "gZNG-kasxys",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "m02hLan3ZMM",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "7DphJ6VhMKg",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "FPbOLNDafoY",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "KDuFYnZr-Hc",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "HBFKHOPCLXU",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "KlqTPvUJaG0",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "5km7QZYeiGM",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "G38v00fs7cU",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "7OoCajNfgpk",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "cvt4b0IbWIk",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "9H3eRuayDp0",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "Hi9dFA6tRgU",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "nUxHruYtABI",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "kJqB1Zo2DXM",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "z-bIdNH5Nb8",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "-7laIoCwhfE",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
+  {
+   "account": "youtube @swoveralls",
+   "at": "2026-12-01T07:35:53Z",
+   "post": "A1-8vx9rf4Q",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+  },
   {
    "account": "instagram swoveralls_",
    "at": "2026-12-01T04:37:52Z",
@@ -106,5 +256,5 @@
    "url": "https://www.tiktok.com/@swoveralls/video/7702093131201695007"
   }
  },
- "updated": "2026-12-01T04:37:52Z"
+ "updated": "2026-12-01T07:35:53Z"
 }

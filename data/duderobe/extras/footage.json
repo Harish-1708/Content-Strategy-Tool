@@ -1,12 +1,152 @@
 {
- "clips": [],
- "count": 0,
+ "clips": [
+  {
+   "file_id": "1HLVrEDWYve5JEH-fxyxcSKqnucsKCKkw",
+   "height": null,
+   "id": "FT-2facc8",
+   "kind": "video",
+   "modified": "2026-12-01",
+   "name": "tiktok-7423416092996980011-our-fall-deals-for-you-sale-is-here-don-.mp4",
+   "path": "own-public/tiktok",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 0.8,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "our",
+    "fall",
+    "deals",
+    "you",
+    "sale",
+    "here",
+    "don"
+   ],
+   "url": "https://drive.google.com/file/d/1HLVrEDWYve5JEH-fxyxcSKqnucsKCKkw/view",
+   "width": null
+  },
+  {
+   "file_id": "1l4l6dyvjKA1TaEMbc0_Nt0q3OKNOINXL",
+   "height": 1350,
+   "id": "FT-844ca0",
+   "kind": "video",
+   "modified": "2026-12-01",
+   "name": "tiktok-7423804193942637866-let-the-duderobe-transform-your-man-on-s.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 33.2,
+   "shape": "square",
+   "size_mb": 1.8,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "let",
+    "duderobe",
+    "transform",
+    "your",
+    "man"
+   ],
+   "url": "https://drive.google.com/file/d/1l4l6dyvjKA1TaEMbc0_Nt0q3OKNOINXL/view",
+   "width": 1080
+  },
+  {
+   "file_id": "1pXC_hdYSZQv_HNEQ44obQRugdf-nwbP-",
+   "height": 1024,
+   "id": "FT-62ecfc",
+   "kind": "video",
+   "modified": "2026-12-01",
+   "name": "tiktok-7426019283660049694-matching-his-hers-never-looked-so-comfy-.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 19.0,
+   "shape": "vertical",
+   "size_mb": 2.1,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "matching",
+    "his",
+    "hers",
+    "never",
+    "looked",
+    "comfy"
+   ],
+   "url": "https://drive.google.com/file/d/1pXC_hdYSZQv_HNEQ44obQRugdf-nwbP-/view",
+   "width": 576
+  },
+  {
+   "file_id": "1Xlfxn6NPJJxBlCI6kIr3w_VeG5-0SMdA",
+   "height": 1280,
+   "id": "FT-b0b99a",
+   "kind": "video",
+   "modified": "2026-12-01",
+   "name": "tiktok-7426455612759854378-it-s-beautiful-the-duderobe-fyp-duderobe.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 11.5,
+   "shape": "vertical",
+   "size_mb": 0.4,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "beautiful",
+    "duderobe",
+    "fyp"
+   ],
+   "url": "https://drive.google.com/file/d/1Xlfxn6NPJJxBlCI6kIr3w_VeG5-0SMdA/view",
+   "width": 720
+  },
+  {
+   "file_id": "1UpE9IQSERx4Y4IX2_ioAAMiWtsw4ZFwq",
+   "height": 1280,
+   "id": "FT-abadb9",
+   "kind": "video",
+   "modified": "2026-12-01",
+   "name": "tiktok-7429765915241221419-the-best-addiciton-is-an-addiction-to-du.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 6.9,
+   "shape": "vertical",
+   "size_mb": 0.1,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "best",
+    "addiciton",
+    "addiction"
+   ],
+   "url": "https://drive.google.com/file/d/1UpE9IQSERx4Y4IX2_ioAAMiWtsw4ZFwq/view",
+   "width": 720
+  },
+  {
+   "file_id": "15CjITXN8OKf5CVsUGzsdrSKAtyml-Mdp",
+   "height": 1280,
+   "id": "FT-ee4ea0",
+   "kind": "video",
+   "modified": "2026-12-01",
+   "name": "tiktok-7691028233315257631-duderobe.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 23.0,
+   "shape": "vertical",
+   "size_mb": 2.3,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "duderobe"
+   ],
+   "url": "https://drive.google.com/file/d/15CjITXN8OKf5CVsUGzsdrSKAtyml-Mdp/view",
+   "width": 720
+  }
+ ],
+ "count": 6,
  "folder_id": "1vzniEtAwrtWjSD4wosbV4SFwgpAEf77-",
  "folder_url": "https://drive.google.com/drive/folders/1vzniEtAwrtWjSD4wosbV4SFwgpAEf77-",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 0,
- "updated": "2026-12-01T04:37:52Z",
- "videos": 0,
- "without_length": 0
+ "total_seconds": 93.6,
+ "updated": "2026-12-01T07:35:53Z",
+ "videos": 6,
+ "without_length": 1
 }

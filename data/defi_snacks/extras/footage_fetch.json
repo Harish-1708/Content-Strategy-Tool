@@ -6,6 +6,11 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-01T07:35:53Z",
+   "why": "ERROR: [instagram:user] DEFISnacks: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-01T04:37:52Z",
    "why": "ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the"
   },
@@ -106,5 +111,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
   }
  },
- "updated": "2026-12-01T04:37:52Z"
+ "updated": "2026-12-01T07:35:53Z"
 }

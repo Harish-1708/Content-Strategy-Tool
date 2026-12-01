@@ -1,0 +1,59 @@
+{
+ "accounts": [
+  "instagram:duderobe",
+  "tiktok:duderobe",
+  "youtube:channel/UCa7KBRmRJ3hNlBj5SsOlmNw"
+ ],
+ "failures": [
+  {
+   "account": "instagram duderobe",
+   "at": "2026-12-01T07:35:53Z",
+   "why": "ERROR: [instagram:user] duderobe: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
+  }
+ ],
+ "fetched": {
+  "tiktok:7423416092996980011": {
+   "at": "2026-12-01T07:35:53Z",
+   "name": "tiktok-7423416092996980011-our-fall-deals-for-you-sale-is-here-don-.mp4",
+   "seconds": 7,
+   "size_mb": 0.8,
+   "url": "https://www.tiktok.com/@duderobe/video/7423416092996980011"
+  },
+  "tiktok:7423804193942637866": {
+   "at": "2026-12-01T07:35:53Z",
+   "name": "tiktok-7423804193942637866-let-the-duderobe-transform-your-man-on-s.mp4",
+   "seconds": 33,
+   "size_mb": 1.8,
+   "url": "https://www.tiktok.com/@duderobe/video/7423804193942637866"
+  },
+  "tiktok:7426019283660049694": {
+   "at": "2026-12-01T07:35:53Z",
+   "name": "tiktok-7426019283660049694-matching-his-hers-never-looked-so-comfy-.mp4",
+   "seconds": 19,
+   "size_mb": 2.1,
+   "url": "https://www.tiktok.com/@duderobe/video/7426019283660049694"
+  },
+  "tiktok:7426455612759854378": {
+   "at": "2026-12-01T07:35:53Z",
+   "name": "tiktok-7426455612759854378-it-s-beautiful-the-duderobe-fyp-duderobe.mp4",
+   "seconds": 11,
+   "size_mb": 0.4,
+   "url": "https://www.tiktok.com/@duderobe/video/7426455612759854378"
+  },
+  "tiktok:7429765915241221419": {
+   "at": "2026-12-01T07:35:53Z",
+   "name": "tiktok-7429765915241221419-the-best-addiciton-is-an-addiction-to-du.mp4",
+   "seconds": 6,
+   "size_mb": 0.1,
+   "url": "https://www.tiktok.com/@duderobe/video/7429765915241221419"
+  },
+  "tiktok:7691028233315257631": {
+   "at": "2026-12-01T07:35:53Z",
+   "name": "tiktok-7691028233315257631-duderobe.mp4",
+   "seconds": 23,
+   "size_mb": 2.3,
+   "url": "https://www.tiktok.com/@duderobe/video/7691028233315257631"
+  }
+ },
+ "updated": "2026-12-01T07:35:53Z"
+}
