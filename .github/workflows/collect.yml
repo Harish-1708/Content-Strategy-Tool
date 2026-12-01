@@ -220,9 +220,11 @@ jobs:
           REST_ACCOUNT: ${{ inputs.rest_account }}
           REST_DAYS: ${{ inputs.rest_days }}
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
+          INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
           INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
           TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
+          TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           TIKTOK_USERNAME: ${{ secrets.TIKTOK_USERNAME }}
           TIKTOK_PASSWORD: ${{ secrets.TIKTOK_PASSWORD }}
           GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
@@ -285,7 +287,9 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
+          INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
+          TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
         run: |
           set +e
           args=(--all)
