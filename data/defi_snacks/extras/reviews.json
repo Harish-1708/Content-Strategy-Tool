@@ -1,77 +1,93 @@
 {
  "collect": {
   "4-flavor-variety-pack": {
-   "app": "Judge.me",
-   "complete": false,
+   "app": "Okendo",
+   "complete": true,
    "found": 0,
-   "id_source": "the page's own product number",
-   "note": "Judge.me's page address answered 404 on page 1",
+   "id_source": "",
+   "note": "the review app on this page is Okendo, Yotpo: there is no reader for it yet, so only the reviews drawn into the page itself were kept (name it to the developer to add one)",
    "pages": 0,
-   "product_id": "9386378559726",
-   "read_at": "2026-11-30T16:57:30Z",
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
    "shared_with": "",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "build-your-own-variety-pack": {
-   "app": "Judge.me",
-   "complete": false,
+   "app": "Okendo",
+   "complete": true,
    "found": 0,
-   "id_source": "the page's own product number",
-   "note": "Judge.me's page address answered 404 on page 1",
+   "id_source": "",
+   "note": "the review app on this page is Okendo, Yotpo: there is no reader for it yet, so only the reviews drawn into the page itself were kept (name it to the developer to add one)",
    "pages": 0,
-   "product_id": "9356070289646",
-   "read_at": "2026-11-30T16:57:30Z",
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
    "shared_with": "",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "dark-chocolate-crispy-superfood-bite": {
-   "app": "Judge.me",
-   "complete": false,
+   "app": "Okendo",
+   "complete": true,
    "found": 0,
-   "id_source": "the page's own product number",
-   "note": "Judge.me's page address answered 404 on page 1",
+   "id_source": "",
+   "note": "the review app on this page is Okendo, Yotpo: there is no reader for it yet, so only the reviews drawn into the page itself were kept (name it to the developer to add one)",
    "pages": 0,
-   "product_id": "9330450465006",
-   "read_at": "2026-11-30T16:57:30Z",
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
    "shared_with": "",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "dark-chocolate-pink-himalayan-salt-crispy-superfood-bite": {
+   "app": "Okendo",
    "complete": true,
    "found": 0,
-   "note": "no Judge.me widget (shop and product number) was found on this product page: it has no reviews drawn, or the widget is not Judge.me's",
+   "id_source": "",
+   "note": "the review app on this page is Okendo, Yotpo: there is no reader for it yet, so only the reviews drawn into the page itself were kept (name it to the developer to add one)",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "milk-chocolate-crispy-superfood-bite": {
+   "app": "Okendo",
    "complete": true,
    "found": 0,
-   "note": "no Judge.me widget (shop and product number) was found on this product page: it has no reviews drawn, or the widget is not Judge.me's",
+   "id_source": "",
+   "note": "the review app on this page is Okendo, Yotpo: there is no reader for it yet, so only the reviews drawn into the page itself were kept (name it to the developer to add one)",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "milk-chocolate-peanut-butter-crunch-crispy-superfood-bite": {
+   "app": "Okendo",
    "complete": true,
    "found": 0,
-   "note": "no Judge.me widget (shop and product number) was found on this product page: it has no reviews drawn, or the widget is not Judge.me's",
+   "id_source": "",
+   "note": "the review app on this page is Okendo, Yotpo: there is no reader for it yet, so only the reviews drawn into the page itself were kept (name it to the developer to add one)",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "shipping-protection": {
+   "app": "Okendo",
    "complete": true,
    "found": 0,
-   "note": "no Judge.me widget (shop and product number) was found on this product page: it has no reviews drawn, or the widget is not Judge.me's",
+   "id_source": "",
+   "note": "the review app on this page is Okendo, Yotpo: there is no reader for it yet, so only the reviews drawn into the page itself were kept (name it to the developer to add one)",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   }
  },
  "count": 0,
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [],
  "sources": [],
- "updated": "2026-11-30T16:57:30Z"
+ "updated": "2026-12-01T07:27:54Z"
 }

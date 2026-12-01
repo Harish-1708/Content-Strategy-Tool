@@ -25,32 +25,40 @@
    "topup_at": "2026-11-27T05:20:45Z"
   },
   "duderobe-personalization": {
+   "app": "Judge.me",
    "complete": true,
    "found": 0,
-   "note": "no Judge.me widget (shop and product number) was found on this product page: it has no reviews drawn, or the widget is not Judge.me's",
+   "id_source": "",
+   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "gift-card-1": {
+   "app": "Judge.me",
    "complete": true,
-   "found": 0,
-   "note": "no Judge.me widget (shop and product number) was found on this product page: it has no reviews drawn, or the widget is not Judge.me's",
-   "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "found": 11,
+   "id_source": "the page's own product number",
+   "note": "",
+   "pages": 2,
+   "product_id": "7009053737041",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "indoorcamo": {
    "app": "Judge.me",
    "complete": true,
-   "found": 998,
+   "found": 20,
    "id_source": "the page's own product number",
-   "note": "page 101 repeated reviews already read from this product: stopped",
-   "pages": 101,
+   "note": "",
+   "pages": 2,
    "product_id": "9916033073438",
-   "read_at": "2026-11-30T16:23:18Z",
+   "read_at": "2026-12-01T07:27:54Z",
    "shared_with": "",
-   "topup_at": "2026-11-30T16:23:18Z"
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "just-chillin-tee-ash-black": {
    "complete": true,
@@ -77,12 +85,16 @@
    "topup_at": "2026-11-27T05:20:45Z"
   },
   "kids-hooded-bathrobe": {
+   "app": "Judge.me",
    "complete": true,
-   "found": 27,
+   "found": 10,
+   "id_source": "the page's own product number",
    "note": "",
-   "pages": 3,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "pages": 1,
+   "product_id": "8927175672094",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "luxury-mens-hooded-bathrobe": {
    "app": "Judge.me",
@@ -92,81 +104,117 @@
    "note": "gives the same reviews as indoorcamo (a store-wide set, not this product's own): stopped after page 1",
    "pages": 1,
    "product_id": "1363889356843",
-   "read_at": "2026-11-30T16:23:18Z",
+   "read_at": "2026-12-01T07:27:54Z",
    "shared_with": "indoorcamo",
-   "topup_at": "2026-11-30T16:23:18Z"
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "one-second-flannel": {
+   "app": "Judge.me",
    "complete": true,
    "found": 7,
+   "id_source": "the page's own product number",
    "note": "",
    "pages": 1,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "9984465994014",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "pants": {
+   "app": "Judge.me",
    "complete": true,
-   "found": 342,
-   "note": "",
-   "pages": 35,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
-  },
-  "reversible-hoodie-f25": {
-   "complete": true,
-   "found": 49,
-   "note": "",
-   "pages": 5,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
-  },
-  "shorts": {
-   "complete": true,
-   "found": 286,
-   "note": "",
-   "pages": 29,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
-  },
-  "the-brothrow": {
-   "complete": true,
-   "found": 7,
+   "found": 10,
+   "id_source": "the page's own product number",
    "note": "",
    "pages": 1,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "711287898155",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
+  },
+  "reversible-hoodie-f25": {
+   "app": "Judge.me",
+   "complete": true,
+   "found": 10,
+   "id_source": "the page's own product number",
+   "note": "",
+   "pages": 1,
+   "product_id": "9747382927646",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
+  },
+  "shorts": {
+   "app": "Judge.me",
+   "complete": true,
+   "found": 20,
+   "id_source": "the page's own product number",
+   "note": "",
+   "pages": 2,
+   "product_id": "711295500331",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
+  },
+  "the-brothrow": {
+   "app": "Judge.me",
+   "complete": true,
+   "found": 7,
+   "id_source": "the page's own product number",
+   "note": "",
+   "pages": 1,
+   "product_id": "10084653662494",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "the-couch-setup-bundle": {
+   "app": "Judge.me",
    "complete": true,
    "found": 0,
-   "note": "",
+   "id_source": "",
+   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "the-couple-bundle-1": {
+   "app": "Judge.me",
    "complete": true,
    "found": 0,
-   "note": "",
+   "id_source": "",
+   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "the-dad-littledude-bundle": {
+   "app": "Judge.me",
    "complete": true,
    "found": 0,
-   "note": "",
+   "id_source": "",
+   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "the-family-bundle-1": {
+   "app": "Judge.me",
    "complete": true,
    "found": 0,
-   "note": "",
+   "id_source": "",
+   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "the-hef-luxury-smoking-robe-by-duderobe": {
    "app": "Judge.me",
@@ -176,25 +224,33 @@
    "note": "gives the same reviews as indoorcamo (a store-wide set, not this product's own): stopped after page 1",
    "pages": 1,
    "product_id": "9904126296350",
-   "read_at": "2026-11-30T16:23:18Z",
+   "read_at": "2026-12-01T07:27:54Z",
    "shared_with": "indoorcamo",
-   "topup_at": "2026-11-30T16:23:18Z"
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "the-mom-me-bundle": {
+   "app": "Judge.me",
    "complete": true,
    "found": 0,
-   "note": "",
+   "id_source": "",
+   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "the-sherobe": {
+   "app": "Judge.me",
    "complete": true,
-   "found": 37,
+   "found": 20,
+   "id_source": "the page's own product number",
    "note": "",
-   "pages": 4,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "pages": 2,
+   "product_id": "10055698743582",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "the-ufc-duderobe-black": {
    "complete": false,
@@ -221,12 +277,16 @@
    "topup_at": ""
   },
   "the-whole-house-bundle": {
+   "app": "Judge.me",
    "complete": true,
    "found": 0,
-   "note": "",
+   "id_source": "",
+   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
    "pages": 0,
-   "read_at": "2026-11-27T05:20:45Z",
-   "topup_at": "2026-11-27T05:20:45Z"
+   "product_id": "",
+   "read_at": "2026-12-01T07:27:54Z",
+   "shared_with": "",
+   "topup_at": "2026-12-01T07:27:54Z"
   },
   "the-whole-outfit": {
    "complete": true,
@@ -261,9 +321,42 @@
    "topup_at": "2026-11-27T05:20:45Z"
   }
  },
- "count": 1745,
+ "count": 1760,
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [
+  {
+   "body": "Bought as a gift. Guessed on size as mine is 3 yrs old when there wasn’t a she robe. Trying to determine what size to get a friend was tough. She loves it! Being in New Jersey will be perfect for winter.",
+   "date": "2026-12-01",
+   "handle": "the-sherobe",
+   "id": "RV-ff9eef73",
+   "rating": 5,
+   "reviewer": "Kathryne",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/the-sherobe"
+  },
+  {
+   "body": "Exactly as advertised.. Well made and it is sooo warm.. I'd buy two..👊",
+   "date": "2026-12-01",
+   "handle": "indoorcamo",
+   "id": "RV-a9f28d57",
+   "rating": 5,
+   "reviewer": "Marc Moore",
+   "source": "judge.me widget on the product page",
+   "title": "Itself a Dude Robe!",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I ordered these under the “best sale of the season” and the next week they offered the same sale plus free pants!",
+   "date": "2026-12-01",
+   "handle": "indoorcamo",
+   "id": "RV-1b6bca66",
+   "rating": 1,
+   "reviewer": "Toni",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
   {
    "body": "Not very cozy. Recommend against.",
    "date": "2026-11-29",
@@ -516,6 +609,17 @@
    "source": "judge.me widget on the product page",
    "title": "Amazing blanket for",
    "url": "https://duderobe.com/products/the-brothrow"
+  },
+  {
+   "body": "Noticed that when i tightened the shorts with the drawstring, they were significantly less comfortable as previous pairs of DudeRobe shorts. So I compared the drawstring to an earlier pair. The one now is like a wire comparatively. Same width, just noticeably less plush. Shorts are very uncomfortable now when tightened compared to previous versions. Not sure I’ll buy from you all again — hard to justify the high price without better comfort.",
+   "date": "2026-11-14",
+   "handle": "shorts",
+   "id": "RV-fe9589db",
+   "rating": 2,
+   "reviewer": "Keith LaFoe",
+   "source": "judge.me widget on the product page",
+   "title": "Lesser quality",
+   "url": "https://duderobe.com/products/shorts"
   },
   {
    "body": "i just got this in the mail. It feels awesome.",
@@ -10352,6 +10456,17 @@
    "url": "https://duderobe.com/products/shorts"
   },
   {
+   "body": "DudeRobe offered a gift card to us since shipping issues prevented us from receiving our DudeRobe by Christmas.  As promised, the gift card was delivered electronically promptly.  My dude put that gift card to good use immediately, ordering more comfy DudeRobe product.  Thanks DudeRobe for being a stand up entity!",
+   "date": "2025-02-10",
+   "handle": "gift-card-1",
+   "id": "RV-61973a54",
+   "rating": 5,
+   "reviewer": "Cheryl",
+   "source": "judge.me widget (all review pages)",
+   "title": "DudeRobeGiftCard",
+   "url": "https://duderobe.com/products/gift-card-1"
+  },
+  {
    "body": "I purchased these robes for my three Grandsons that are away at college. They were given as Christmas gifts and they all three loved them. I also purchased one for my son, but I am betting his wife end up wearing it. :)",
    "date": "2025-02-10",
    "handle": "indoorcamo",
@@ -10528,6 +10643,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "Great product and great company that was very responsive and considerate",
+   "date": "2025-02-05",
+   "handle": "gift-card-1",
+   "id": "RV-97e5db80",
+   "rating": 5,
+   "reviewer": "ROSANNE WELDON",
+   "source": "judge.me widget (all review pages)",
+   "title": "Great Product",
+   "url": "https://duderobe.com/products/gift-card-1"
+  },
+  {
    "body": "Awesome customer service",
    "date": "2025-02-04",
    "handle": "pants",
@@ -10537,6 +10663,39 @@
    "source": "judge.me widget (all review pages)",
    "title": "⭐️⭐️⭐️⭐️⭐️",
    "url": "https://duderobe.com/products/pants"
+  },
+  {
+   "body": "I ordered two of these robes for Christmas gifts. And from both people, they have nothing but wonderful things to say about it!! it looks good. It feels good and the fact that the tie is attached is a plus.",
+   "date": "2025-02-04",
+   "handle": "gift-card-1",
+   "id": "RV-aa6347b5",
+   "rating": 5,
+   "reviewer": "rebecca Cutright",
+   "source": "judge.me widget (all review pages)",
+   "title": "Wonderful Robe",
+   "url": "https://duderobe.com/products/gift-card-1"
+  },
+  {
+   "body": "So comfy",
+   "date": "2025-02-04",
+   "handle": "gift-card-1",
+   "id": "RV-46ecb4f5",
+   "rating": 5,
+   "reviewer": "Terry DiCastro",
+   "source": "judge.me widget (all review pages)",
+   "title": "So comfy",
+   "url": "https://duderobe.com/products/gift-card-1"
+  },
+  {
+   "body": "My dude has been wearing it everyday he loves it. He did say he wished he had a little more overlap in the front but this may be his body build\n Had and issues with delivery missed the date they communicated the issue and corrected. Will buy again",
+   "date": "2025-02-03",
+   "handle": "gift-card-1",
+   "id": "RV-dbe2e32d",
+   "rating": 5,
+   "reviewer": "Roxanne Smith",
+   "source": "judge.me widget (all review pages)",
+   "title": "Robe",
+   "url": "https://duderobe.com/products/gift-card-1"
   },
   {
    "body": "The robe has a good feel to it, but the arm length is not great.  My husband is 6'3\", so a bigger guy.  We returned the L and got an XL because the L's sleeve length was too short.  The XL seems to have the same sleeve length.",
@@ -10715,6 +10874,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "I was so impressed with the gift card I received from duderobe due to delivery issues over Christmas. My first order did arrive and my husband really loved his gift. I used my gift card to order a robe for myself and added shorts to my husbands collection because he’s so impressed with the quality of the products. Thank you. Highly recommend!",
+   "date": "2025-01-29",
+   "handle": "gift-card-1",
+   "id": "RV-7e7bc248",
+   "rating": 5,
+   "reviewer": "N Welter",
+   "source": "judge.me widget (all review pages)",
+   "title": "Epic customer service",
+   "url": "https://duderobe.com/products/gift-card-1"
+  },
+  {
    "body": "I bought my fiancé’s son the Dude Robe for Christmas in 2023. I was trying to figure out what to buy him and saw your product on line. Well he absolutely loved it. This year I bought him the sweatpants, shorts and hoodie. Again a HOME RUN! So I decided his dad needed one too so I bought him the robe this year. He is old school and doesn’t wear robes but now when he when he goes to the pool he is sporting it and looks 10 years younger! We all love the DUDE ROBE. I would like one myself…maybe next year! Oh and thanks for delivery everything on time for Christmas! Denise Kramer",
    "date": "2025-01-29",
    "handle": "pants",
@@ -10724,6 +10894,17 @@
    "source": "judge.me widget (all review pages)",
    "title": "Son and Father",
    "url": "https://duderobe.com/products/pants"
+  },
+  {
+   "body": "It’s nice on the outside but the inside is rough",
+   "date": "2025-01-28",
+   "handle": "gift-card-1",
+   "id": "RV-fb991bdf",
+   "rating": 3,
+   "reviewer": "Dawn Kanishock",
+   "source": "judge.me widget (all review pages)",
+   "title": "Robe",
+   "url": "https://duderobe.com/products/gift-card-1"
   },
   {
    "body": "These are my son’s new favorites! I’ll have to buy more so he can alternate washing and wearing them 😂",
@@ -10759,6 +10940,17 @@
    "url": "https://duderobe.com/products/shorts"
   },
   {
+   "body": "When duderobe was unable, to get my items by Christmas they provided gift cards. I bought another dude robe.  Now my whole family owns them.  Thank you dude robe",
+   "date": "2025-01-28",
+   "handle": "gift-card-1",
+   "id": "RV-0e95cc55",
+   "rating": 5,
+   "reviewer": "star amoureux",
+   "source": "judge.me widget (all review pages)",
+   "title": "Super duper",
+   "url": "https://duderobe.com/products/gift-card-1"
+  },
+  {
    "body": "My guys - all love their robes! \n I had them monogrammed before I delivered the gifts - quality is a 10 👍🏻",
    "date": "2025-01-27",
    "handle": "indoorcamo",
@@ -10770,6 +10962,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "Used it for a robe for a friend. He loves it.",
+   "date": "2025-01-27",
+   "handle": "gift-card-1",
+   "id": "RV-c91f963c",
+   "rating": 5,
+   "reviewer": "Donna Mancuso",
+   "source": "judge.me widget (all review pages)",
+   "title": "Appreciated",
+   "url": "https://duderobe.com/products/gift-card-1"
+  },
+  {
    "body": "DudePants",
    "date": "2025-01-27",
    "handle": "pants",
@@ -10779,6 +10982,17 @@
    "source": "judge.me widget (all review pages)",
    "title": "",
    "url": "https://duderobe.com/products/pants"
+  },
+  {
+   "body": "My husband absolutely loves this robe !\n He started wearing a robe when we installed a hot tub , and his old robes were always too long for walking stairs . \n The sleeves got in the way. But the dude robe is on point and checks all the boxes of comfort, fit .and warmth. \n Well done!",
+   "date": "2025-01-27",
+   "handle": "gift-card-1",
+   "id": "RV-55dfe357",
+   "rating": 5,
+   "reviewer": "Shawna Lambert",
+   "source": "judge.me widget (all review pages)",
+   "title": "Perfect robe",
+   "url": "https://duderobe.com/products/gift-card-1"
   },
   {
    "body": "The DudeRobe - Luxury Hooded Bathrobe",
@@ -10801,6 +11015,17 @@
    "source": "judge.me widget (all review pages)",
    "title": "BEST ROBE EVER!!!",
    "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Received a gift card from DudeRobe because the robe I ordered for my husband did not arrive in time for Christmas. In my experience, all I’ve ever received from a vendor in that situation is a “we’re sorry”. I think DudeRobe went above and beyond! SO, I used it to order a robe for myself since my husband loves his so much and it arrived just in time for the cold snap we’re having in Florida. Very pleased with our robes and the customer service!",
+   "date": "2025-01-25",
+   "handle": "gift-card-1",
+   "id": "RV-f18e5e94",
+   "rating": 5,
+   "reviewer": "Carol Miller",
+   "source": "judge.me widget (all review pages)",
+   "title": "Very Much Appreciated",
+   "url": "https://duderobe.com/products/gift-card-1"
   },
   {
    "body": "Love the robe. And totally in love with the sweatshirts!!  Don’t hesitate!!  Just buy!!",
@@ -19464,5 +19689,5 @@
   "judge.me widget (all review pages)",
   "judge.me widget on the product page"
  ],
- "updated": "2026-11-30T16:23:18Z"
+ "updated": "2026-12-01T07:27:54Z"
 }
