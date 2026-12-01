@@ -11,9 +11,12 @@ import tempfile
 import time
 from pathlib import Path
 
-PLATFORMS = {"instagram": re.compile(r"https?://(?:www\.)?instagram\.com/([A-Za-z0-9_.]{2,30})/?(?=[\"'\s<>?#]|$)"),
-             "tiktok": re.compile(r"https?://(?:www\.)?tiktok\.com/@([A-Za-z0-9_.]{2,30})/?(?=[\"'\s<>?#]|$)"),
-             "youtube": re.compile(r"https?://(?:www\.)?youtube\.com/(@[A-Za-z0-9_.-]{2,40}|channel/[A-Za-z0-9_-]{10,40}|c/[A-Za-z0-9_.-]{2,40}|user/[A-Za-z0-9_.-]{2,40})/?(?=[\"'\s<>?#]|$)")}
+_HOST = r"(?<![A-Za-z0-9.-])(?:https?:)?(?://)?(?:www\.|m\.)?"
+_END = r"/?(?=[\"'\s<>?#&\\,)\]]|$)"
+PLATFORMS = {"instagram": re.compile(_HOST + r"instagram\.com/([A-Za-z0-9_.]{2,30})" + _END),
+             "tiktok": re.compile(_HOST + r"tiktok\.com/@([A-Za-z0-9_.]{2,30})" + _END),
+             "youtube": re.compile(_HOST + r"youtube\.com/(@[A-Za-z0-9_.-]{2,40}|channel/[A-Za-z0-9_-]{10,40}|c/[A-Za-z0-9_.-]{2,40}|user/[A-Za-z0-9_.-]{2,40})" + _END)}
+EXTRA_PAGES = ("/pages/contact", "/pages/contact-us", "/pages/about-us", "/pages/about", "/pages/faq")          # tried when the home page names no account (a footer drawn by scripts, or a page behind a redirect)
 NOT_ACCOUNTS = {"p", "reel", "reels", "explore", "accounts", "about", "stories", "tv", "share", "sharer", "intent"}
 MAX_NEW_DEFAULT = 6
 LIST_LIMIT = 12
@@ -27,8 +30,9 @@ def profile_url(platform, name):
 def discover_accounts(html):
     """The brand's own accounts named by social links in a page: [{'platform', 'name', 'url'}], each once. Share and post addresses are not accounts."""
     found, seen = [], set()
+    text = str(html or "").replace("\\/", "/").replace("&amp;", "&").replace("&#x2F;", "/")                  # links written escaped inside a script's JSON (https:\/\/...) or HTML-encoded are links too
     for platform, rx in PLATFORMS.items():
-        for m in rx.finditer(str(html or "")):
+        for m in rx.finditer(text):
             name = m.group(1)
             if name.lower() in NOT_ACCOUNTS or (platform, name.lower()) in seen:
                 continue
@@ -80,22 +84,59 @@ def load(store, slug):
     return store.read_extra(slug, "footage_fetch") or {"fetched": {}, "accounts": [], "failures": []}
 
 
-def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get, sleep=time.sleep, max_new=MAX_NEW_DEFAULT, max_mb=200, pause=8.0):
-    """Fetch what is new for one brand. Returns (lines to print, number of clips brought in)."""
+def _age_days(then, now):
+    from datetime import date
+    try:
+        return (date.fromisoformat(str(now)[:10]) - date.fromisoformat(str(then)[:10])).days
+    except ValueError:
+        return 10 ** 6
+
+
+def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get, sleep=time.sleep, max_new=MAX_NEW_DEFAULT, max_mb=200, pause=8.0, find_accounts=None, no_search_why=""):
+    """Fetch what is new for one brand. Returns (lines to print, number of clips brought in). `find_accounts(brand)` -> account_find's result is the last resort when the brand's own file and pages name no account: a search and a pool reviewer find and confirm them."""
+    from . import account_find as AF
     ledger = load(store, brand.slug)
     accounts = configured_accounts(brand_raw)
     source = "listed in brand.yaml (own_accounts)"
+    looked = []
     if not accounts and getattr(brand, "domain", ""):
-        try:
-            status, html = get(f"https://{brand.domain}/")
+        for path in ("/",) + EXTRA_PAGES:
+            try:
+                status, html = get(f"https://{brand.domain}{path}")
+            except Exception as exc:                                                       # noqa: BLE001
+                status, html = 0, ""
+                looked.append(f"{path} ({exc.__class__.__name__})")
+                continue
+            looked.append(f"{path} ({status})")
             accounts = discover_accounts(html) if status == 200 else []
-        except Exception:                                                                 # noqa: BLE001
-            accounts = []
-        source = "found in the social links of the brand's home page"
+            if accounts:
+                break
+        source = "found in the social links of the brand's " + ("home page" if looked[-1].startswith("/ ") else f"page {looked[-1].split(' ')[0]}")
     lines = []
+    search_lines = []
     if not accounts:
-        return [f"{brand.slug}: no own accounts to fetch from (none listed as own_accounts in brand.yaml and none found on the home page)"], 0
+        cached = ledger.get("found_accounts") or {}
+        fresh = _age_days(cached.get("at", ""), now) < (AF.CACHE_DAYS if cached.get("accounts") else 7) if cached else False
+        if fresh:
+            accounts = [a for a in cached.get("accounts", []) if a.get("platform") and a.get("name")]
+            source = f"found by search and confirmed by a reviewer on {str(cached['at'])[:10]} (remembered)"
+            search_lines = [f"rejected {r['platform']} {r['url']}: {r['why']}" for r in cached.get("rejected", [])] if not accounts else []
+        elif find_accounts is not None:
+            result = find_accounts(brand)
+            accounts = result["accounts"]
+            search_lines = AF.describe(result)
+            ledger["found_accounts"] = {"at": now, "accounts": [{k: a[k] for k in ("platform", "name", "url", "reason") if k in a} for a in accounts], "rejected": result["rejected"]}
+            source = f"found by searching for the brand ({result['searches']} search(es)) and confirmed one by one by a reviewer"
+        else:
+            search_lines = [f"no search was made: {no_search_why or 'no search or AI reviewer is available to this run'}"]
+    if not accounts:
+        ledger["updated"] = now
+        store.write_extra(brand.slug, "footage_fetch", ledger)
+        return ([f"{brand.slug}: no own accounts to fetch from: none are listed as own_accounts in brands/{brand.slug}/brand.yaml and no social link was found on " + (", ".join(looked) or "the shop") + "."]
+                + [f"{brand.slug}:   {ln}" for ln in search_lines]
+                + [f"{brand.slug}: nothing verified as the brand's own account, so none is used. To bring this brand's own videos in, add its profile addresses to brands/{brand.slug}/brand.yaml, for example   own_accounts: [\"https://www.tiktok.com/@{brand.slug}\", \"https://www.instagram.com/{brand.slug}/\"]"]), 0
     lines.append(f"{brand.slug}: own accounts {source}: " + ", ".join(f"{a['platform']} {a['name']}" for a in accounts))
+    lines += [f"{brand.slug}:   {ln}" for ln in search_lines]
     folder = drive.footage_folder(brand.name)
     brought, failures = 0, []
     for account in accounts:
@@ -132,6 +173,8 @@ def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get,
                 shutil.rmtree(tmp, ignore_errors=True)
             sleep(pause)
     ledger["accounts"] = [f"{a['platform']}:{a['name']}" for a in accounts]
+    for a in accounts:
+        a.setdefault("url", profile_url(a["platform"], a["name"]))
     ledger["failures"] = (failures + ledger.get("failures", []))[:30]
     ledger["updated"] = now
     store.write_extra(brand.slug, "footage_fetch", ledger)

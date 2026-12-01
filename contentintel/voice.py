@@ -27,7 +27,7 @@ SCRIPT = Path("skills") / "last30days" / "scripts" / "last30days.py"
 MODES = ("research", "competitors", "discover")
 KEEP = 2000                      # items kept per brand
 SUMMARY = 400
-FAILED = {"rate-limited", "auth-failed", "unreachable", "timeout", "schema-drift", "error", "payment-required"}
+FAILED = {"rate-limited", "auth-failed", "unreachable", "timeout", "schema-drift", "error", "payment-required", "bot-check"}
 # What the engine may read without any key; the owner's other keys (a GitHub token, a search key) are handed over only if the connection's secrets switch is on.
 DEFAULT_SOURCES = ("reddit", "hackernews", "youtube", "github", "polymarket", "digg", "bluesky", "devto")
 # Three lanes the engine runs through the ScrapeCreators service (100 free credits once, then paid from about 10 dollars a month). They are added to every query ONLY when the owner has set SCRAPECREATORS_API_KEY and the connection's secrets switch is on.
@@ -109,6 +109,13 @@ def explain_youtube(text):
     return f"youtube failed because of {kind}; the engine said: {scrub(' | '.join(parts), 240)}"
 
 
+def relabel_youtube(status, text):
+    """YouTube's status, in the same words as the explanation: when the engine said YouTube refused the runner with a bot check, the status reads 'bot-check', not the engine's blanket 'rate-limited' (Voice #45 printed both, and they disagreed)."""
+    if status.get("youtube") in FAILED and explain_youtube(text).startswith("youtube failed because of a bot check"):
+        return {**status, "youtube": "bot-check"}
+    return status
+
+
 def failed_sources(status):
     return sorted(k for k, v in (status or {}).items() if v in FAILED)
 
@@ -182,6 +189,7 @@ class ExternalLast30Days:
         if report is None:
             raise K.Failure(K.UPSTREAM_BROKEN, "last30days printed no JSON report")
         items, status = normalise(report, topic, mode)
+        status = relabel_youtube(status, f"{self.engine_notes} | {self.engine_summary}")
         self.skipped |= {s for s in SKIP_AFTER_FAILURE if status.get(s) in FAILED}
         bad = failed_sources(status)
         if not items and bad and len(bad) == len(status):
@@ -464,6 +472,8 @@ class ApifyVoice:
                 if source == "reddit":
                     self.reddit_failures += 1
                 notes.append(f"apify {source} for {topic!r}: {exc.__class__.__name__}: {scrub(str(exc), 200)}" + (" (nothing was charged: the call returned no items)" if source == "reddit" else ""))
+                if source == "reddit":                                                      # a failed ask still says what was attempted and spent, like the TikTok and Instagram lines
+                    notes.append(f"apify reddit quality for {topic!r}: asked for {n}, 0 read, 0 usable, $0.00 spent (ceiling ${self.ceiling(source):g} a call, {'2 calls made' if refused else '1 call made'}, none charged); 0 post(s)")
                 continue
             if source == "reddit":
                 self.reddit_failures = 0

@@ -337,24 +337,32 @@ def parse_yotpo(text, handle="", url=""):
 
 
 def reader_for(html, handle, url, per_page=10):
-    """(reader, apps): the way to read ALL of this product's reviews, or None when no reader fits, and the review apps the page names. A reader is {'app', 'product', 'id_source', 'source', 'first' (address), 'next'(n, last answer) -> address or '', 'parse'(answer) -> reviews}.
-    Judge.me, Okendo and Yotpo have public addresses for a product's reviews; the others are only named."""
+    """(the first reader that fits, apps) - see readers_for."""
+    readers, apps = readers_for(html, handle, url, per_page)
+    return (readers[0] if readers else None), apps
+
+
+def readers_for(html, handle, url, per_page=10):
+    """([readers], apps): every way to read this product's reviews that fits what the page NAMES, in the order the page names the apps, and the review apps the page names. A reader is {'app', 'product', 'id_source', 'source', 'first' (address),
+    'next'(n, last answer) -> address or '', 'parse'(answer) -> reviews}. Judge.me, Okendo and Yotpo have public addresses for a product's reviews; the others are only named. A reader is offered ONLY for an app the page names: every Shopify page
+    carries its own product number, so a Judge.me address could be built for any shop (it was, and answered 404 for shops that use Okendo and Yotpo). Several apps are often named on one page: the caller tries the readers in turn."""
     apps = apps_in(html)
+    out = {}
     info = shop_info(html)
-    if info["shop"] and info["product_id"]:
-        return {"app": "Judge.me", "product": info["product_id"], "id_source": info["id_source"], "source": "judge.me widget (all review pages)", "first": page_url(info["shop"], info["product_id"], 1, per_page),
-                "next": lambda n, last, s=info["shop"], p=info["product_id"]: page_url(s, p, n, per_page), "parse": lambda text: parse_page(text, handle, url)}, apps
-    sub, product = _first(_OKE_SUB, html), _first(_OKE_PRODUCT, html)
+    if info["shop"] and info["product_id"]:                                          # built for any Shopify page; it is OFFERED only when the page names Judge.me (the filter on `apps` at the end)
+        out["Judge.me"] = {"app": "Judge.me", "product": info["product_id"], "id_source": info["id_source"], "source": "judge.me widget (all review pages)", "first": page_url(info["shop"], info["product_id"], 1, per_page),
+                "next": lambda n, last, s=info["shop"], p=info["product_id"]: page_url(s, p, n, per_page), "parse": lambda text: parse_page(text, handle, url)}
+    sub, product = _first(_OKE_SUB, html), _first(_OKE_PRODUCT, html) or (f"shopify-{page_product_id(html)}" if page_product_id(html) else "")
     if "Okendo" in apps and sub and product:
         state = {"next": ""}
 
         def parse(text):
             got, state["next"] = parse_okendo(text, handle, url)
             return got
-        return {"app": "Okendo", "product": product, "id_source": "the page's Okendo product", "source": "okendo reviews address", "first": f"https://api.okendo.io/v1/stores/{sub}/products/{product}/reviews?limit=25&orderBy=date+desc",
-                "next": lambda n, last: state["next"], "parse": parse}, apps
+        out["Okendo"] = {"app": "Okendo", "product": product, "id_source": "the page's Okendo product", "source": "okendo reviews address", "first": f"https://api.okendo.io/v1/stores/{sub}/products/{product}/reviews?limit=25&orderBy=date+desc",
+                         "next": lambda n, last: state["next"], "parse": parse}
     key, pid = _first((_YOTPO_KEY,), html), _first(_YOTPO_PID, html) or page_product_id(html)
     if "Yotpo" in apps and key and pid:
-        return {"app": "Yotpo", "product": pid, "id_source": "the page's Yotpo product", "source": "yotpo reviews address", "first": f"https://api-cdn.yotpo.com/v1/widget/{key}/products/{pid}/reviews.json?per_page={per_page}&page=1",
-                "next": lambda n, last, k=key, p=pid: f"https://api-cdn.yotpo.com/v1/widget/{k}/products/{p}/reviews.json?per_page={per_page}&page={n}", "parse": lambda text: parse_yotpo(text, handle, url)}, apps
-    return None, apps
+        out["Yotpo"] = {"app": "Yotpo", "product": pid, "id_source": "the page's Yotpo product", "source": "yotpo reviews address", "first": f"https://api-cdn.yotpo.com/v1/widget/{key}/products/{pid}/reviews.json?per_page={per_page}&page=1",
+                        "next": lambda n, last, k=key, p=pid: f"https://api-cdn.yotpo.com/v1/widget/{k}/products/{p}/reviews.json?per_page={per_page}&page={n}", "parse": lambda text: parse_yotpo(text, handle, url)}
+    return [out[a] for a in apps if a in out], apps

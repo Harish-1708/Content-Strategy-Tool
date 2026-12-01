@@ -338,6 +338,29 @@ lanes:
     output: {format: json, schema: {type: object}}
     max_tokens: 700      # a yes/no verdict for at most 12 topics is about 150 tokens: the cap is the ENFORCED size of the answer (and of what the router reserves from a provider's allowance for the call)
 
+  account_verify_json:
+    description: "Footage fetch: is a social account found by search the brand's own official account? A small batched yes/no judgment per platform (a few candidates, answers remembered 30 days), the pool first and Claude last. RANKING NOT YET MEASURED: seeded from the measured leaders of the existing jobs; the next pool retest measures it."
+    max_data_class: internal
+    chain:
+      - {provider: openrouter, model: openrouter/free}
+      - {provider: zhipu, model: glm-4.7-flash}
+      - {provider: kilo, model: kilo-auto/free}
+      - {provider: ovh, model: Mistral-Small-3.2-24B-Instruct-2506}
+      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}
+      - {provider: anyapi, model: "nvidia/nemotron-3.5-lightning:free"}
+      - {provider: requesty, model: "requesty/google/gemma-4-31b-it"}
+      - {provider: pollinations, model: pollinations/openai-fast}
+      - {provider: bazaarlink, model: bazaarlink/auto:free}
+      - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+      - {provider: aihorde, model: aihorde/any}
+      - {provider: groq, model: openai/gpt-oss-120b}
+      - {provider: cohere, model: command-a-reasoning-08-2025}
+      - {provider: google, model: gemini-3.5-flash}
+      - {provider: nvidia, model: google/gemma-4-31b-it}
+    claude_fallback: true      # the module falls back to its own Claude client, under its own spending cap, when this lane (and the shared pool after it) has no answer
+    output: {format: json, schema: {type: object}}
+    max_tokens: 900      # one verdict per candidate account, a short reason each: the cap is the ENFORCED size of the answer (and of what the router reserves from a provider's allowance for the call)
+
   creator_chain_json:
     description: "Stage 6: a creator shortlist and a creator brief from the material. RANKING NOT YET MEASURED: seeded from the measured leaders of the existing jobs (the 2026-11-18 pool retest); the pool retest measures this job's own list."
     max_data_class: internal

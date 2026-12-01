@@ -83,7 +83,7 @@ U64 = [
     ('u64-scoring-gate', 'contentintel/ideabank.py', "{voice_block if echoed else ''}{ask}", '{voice_block}{ask}', 'the voice block is sent even when nothing echoes it'),
     ('u64-ov-licence-override', 'contentintel/openverse.py', 'licence_ok_for_ads=licence_ok_for_ads)', 'licence_ok_for_ads=True)', "the owner's licence choice is ignored"),
     ('u64-ov-commons-audio', 'contentintel/openverse.py', 'COMMONS_FILETYPE = {"images": "bitmap", "audio": "audio"}', 'COMMONS_FILETYPE = {"images": "bitmap", "audio": "bitmap"}', 'audio falls back to pictures'),
-    ('u64-rt-any-licence', 'contentintel/research_tools.py', 'licence_ok_for_ads=not args.any_licence)', 'licence_ok_for_ads=True)', 'the assets command ignores the licence flag'),
+    ('u64-rt-any-licence', 'contentintel/research_tools.py', 'licence_ok_for_ads=not args.any_licence,', 'licence_ok_for_ads=True,', 'the assets command ignores the licence flag'),
     ('u64-rt-seed-flag', 'contentintel/research_tools.py', '            if args.seed and args.mode == "discover":', '            if args.mode == "discover":', 'topics are seeded without being asked'),
     ('u64-rt-seed-dedupe', 'contentintel/research_tools.py', 'phrase not in {p.lower() for p in pool} and', 'True and', 'a seed is added twice'),
     ('u64-rt-seed-words', 'contentintel/research_tools.py', '.lower().split()[:4])', '.lower().split()[:9])', 'a long headline becomes a long keyword'),

@@ -59,6 +59,16 @@ def switch_check(rows, registry, environ):
     return bool(seen) and not on and not off, f"{len(rows)} rows, {len(on)} wrongly enabled{name(on)}, {len(off)} approved but off{name(off)}, {sum(1 for k in want if seen.get(k))} approved and on"
 
 
+KEYLESS_CHECK = "a key-less provider has the gateway's stored no-key row"
+
+
+def keyless_result(rows, registry):
+    """(name, ok, detail) of the key-less check, the way the smoke test records it: kept apart so a test can prove the result is passed on exactly as the check gave it, without the pinned gateway the full smoke test needs (and that
+    the sabotage jobs do not build: u60-keyless-check-not-enforced survived there for that reason)."""
+    ok, detail = keyless_check(rows, registry)
+    return KEYLESS_CHECK, ok, detail
+
+
 def keyless_check(rows, registry):
     """(ok, detail): every approved model of an enabled key-less provider (Kilo) must sit on a platform that holds the gateway's stored 'no-key' row, or the gateway answers 'no key configured for their
     platform' (live check #21, Kilo). Rows the gateway does not list are not judged."""
@@ -102,8 +112,7 @@ def run_smoke(gateway_dir, registry, lock, workdir, baseline):
         rows = side.admin_models(password)
         ok, detail = switch_check(rows, registry, environ)
         check("every baseline model outside the allowlist is switched off", ok, detail)
-        ok, detail = keyless_check(rows, registry)
-        check("a key-less provider has the gateway's stored no-key row", ok, detail)
+        check(*keyless_result(rows, registry))
         client = GatewayClient(side.base_url, key)
         done = client.complete({"provider": "custom", "model": "smoke-model", "gateway_model": "smoke-model"}, "", "say OK", 16, expect_platform="custom")
         check("a chat call is routed to the expected provider", done.text == "SMOKE-OK" and upstream.seen == ["smoke-model"], done.text)

@@ -125,7 +125,7 @@ def test_the_reviews_command_imports_collects_and_reports_what_it_did(tmp_path, 
 
 def test_the_reviews_workflow_runs_weekly_by_itself_collects_by_default_and_saves_with_the_helper():
     wf = yaml.safe_load(Path(".github/workflows/reviews.yml").read_text(encoding="utf-8"))
-    assert wf[True]["schedule"] == [{"cron": "30 6 * * 0"}] and wf["jobs"]["reviews"]["timeout-minutes"] == 200 and wf[True]["workflow_dispatch"]["inputs"]["force"]["default"] is False and wf[True]["workflow_dispatch"]["inputs"]["action"]["options"] == ["collect", "import", "status"] and wf[True]["workflow_dispatch"]["inputs"]["action"]["default"] == "collect"
+    assert wf[True]["schedule"] == [{"cron": "30 6 * * 0"}] and wf["jobs"]["reviews"]["timeout-minutes"] == 200 and wf[True]["workflow_dispatch"]["inputs"]["force"]["default"] is True and wf[True]["workflow_dispatch"]["inputs"]["action"]["options"] == ["collect", "import", "status"] and wf[True]["workflow_dispatch"]["inputs"]["action"]["default"] == "collect"
     text = Path(".github/workflows/reviews.yml").read_text(encoding="utf-8")
     assert "add_each data/*/extras/reviews.json" in text and "bash .github/scripts/push-with-retry.sh" in text and "--file" in text and "OPTIONAL: the Judge.me export file" in text and 'args+=(--force)' in text
 
@@ -225,7 +225,7 @@ def test_a_run_that_reaches_its_time_limit_keeps_what_it_read_and_the_next_run_c
     products = {f"p{n}": (str(100 + n), make_reviews(f"p{n}", 12)) for n in range(4)}
     server = FakeJudgeMe(products)
     store = store_with_products(tmp_path, list(products))
-    ticks = iter(range(0, 10 ** 6, 4000))                                                                                                              # the clock jumps 4000 s at each look
+    ticks = iter(range(0, 10 ** 6, 1500))                                                                                                              # the clock jumps 600 s at each look
     reviews_cli.run_reviews(collect_args(time_budget=150), store, NOW, get=server.get, sleep=lambda s: None, clock=lambda: next(ticks))
     out = capsys.readouterr().out
     first = R.load(store, "duderobe")
@@ -239,31 +239,40 @@ def test_a_run_that_reaches_its_time_limit_keeps_what_it_read_and_the_next_run_c
     assert not any(f"/products/{h}" in u for h in done for u in server.asked)                                                                          # the products already read in full are not read again
 
 
-def test_a_refusing_page_address_keeps_the_first_page_says_why_and_ends_the_run_after_three_refusals(tmp_path, capsys):
+def test_a_review_app_that_refuses_three_products_in_a_row_is_not_asked_again_in_the_run_but_the_run_goes_on_and_the_first_page_is_kept(tmp_path, capsys):
     products = {f"p{n}": (str(100 + n), make_reviews(f"p{n}", 12)) for n in range(5)}
     server = FakeJudgeMe(products)
     server.refuse = {"100", "101", "102", "103", "104"}
     store = store_with_products(tmp_path, list(products))
-    reviews_cli.run_reviews(collect_args(), store, NOW, get=server.get, sleep=lambda s: None)
+    assert reviews_cli.run_reviews(collect_args(), store, NOW, get=server.get, sleep=lambda s: None) == 0
     out = capsys.readouterr().out
     data = R.load(store, "duderobe")
-    assert "Judge.me's page address answered 403 on page 1" in out and "stopped: the review app's page address refused 3 products in a row" in out and "the first page of each product's reviews was still kept" in out
-    assert data["count"] == 15 and not any(e["complete"] for e in data["collect"].values()) and len(data["collect"]) == 3                                  # 3 products x the 5 drawn into the page; none called complete, so the next run retries them
+    assert "Judge.me's page address answered 403 on page 1" in data["collect"]["p0"]["note"] and "Judge.me's page address refused 3 products in a row without answering one, so it is not asked again in this run" in out
+    assert "Judge.me: not asked (it refused 3 products in a row in this run)" in data["collect"]["p3"]["note"] and len(data["collect"]) == 5                           # the run went on to the 4th and 5th product
+    assert data["count"] == 25 and not any(e["complete"] for e in data["collect"].values())                                                            # 5 products x the 5 reviews drawn into the page; none called complete, so the next run tries again
+    assert len([u for u in server.asked if "reviews_for_widget" in u]) == 3                                                                            # three refusals, then no more requests to that address
 
 
-def test_a_product_page_with_no_widget_a_missing_page_and_the_page_limit_are_each_said(tmp_path, capsys, monkeypatch):
+def test_a_product_page_with_no_widget_a_gone_product_and_the_time_limit_inside_a_product_are_each_said(tmp_path, capsys):
     server = FakeJudgeMe({"plain": ("1", [])})
     original = server.get
     server.get = lambda url: (200, "<html><body>no widget at all</body></html>") if url.endswith("/plain") else original(url)
     store = store_with_products(tmp_path, ["plain", "gone"])
     assert reviews_cli.run_reviews(collect_args(), store, NOW, get=server.get, sleep=lambda s: None) == 0
     out = capsys.readouterr().out
-    assert "gone: the product page answered 404" in out and R.load(store, "duderobe")["collect"]["plain"]["note"].startswith("no review app was named") and R.load(store, "duderobe")["collect"]["plain"]["complete"] is True
-    monkeypatch.setattr(reviews_cli, "MAX_PAGES", 2)
-    big = FakeJudgeMe({"big": ("9", make_reviews("big", 60))})
+    data = R.load(store, "duderobe")["collect"]
+    assert "gone: gone from the store (the page answered 404)" in out and "1 product(s) gone from the store" in out
+    assert data["gone"]["gone"] is True and data["gone"]["complete"] is True and "the store no longer has this product" in data["gone"]["note"] and data["gone"]["topup_at"] == NOW
+    assert data["plain"]["note"].startswith("no review app was named") and data["plain"]["complete"] is True
+    server.asked.clear()
+    reviews_cli.run_reviews(collect_args(), store, NOW, get=server.get, sleep=lambda s: None)
+    assert "up to date" in capsys.readouterr().out and server.asked == []                                                                                # a gone product is not asked about again until a top-up is due
+    big = FakeJudgeMe({"big": ("9", make_reviews("big", 400))})
     store2 = store_with_products(tmp_path / "two", ["big"])
-    reviews_cli.run_reviews(collect_args(), store2, NOW, get=big.get, sleep=lambda s: None)
-    assert "big: stopped at the page limit (2 pages)" in capsys.readouterr().out and R.load(store2, "duderobe")["collect"]["big"]["complete"] is False
+    ticks = iter(range(0, 10 ** 6, 40))
+    reviews_cli.run_reviews(collect_args(time_budget=5), store2, NOW, get=big.get, sleep=lambda s: None, clock=lambda: next(ticks))
+    note = R.load(store2, "duderobe")["collect"]["big"]
+    assert note["complete"] is False and note["note"].startswith("stopped at the run's time limit after page ") and 0 < note["pages"] < 40
 
 
 def test_the_page_parser_reads_the_json_answer_or_bare_html_and_the_shop_and_product_are_found_in_the_page():

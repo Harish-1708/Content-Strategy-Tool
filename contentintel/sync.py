@@ -84,6 +84,21 @@ def _record_check(store, slug, run_at, count, gate_status):
                                    "count": count, "gate_status": gate_status})
 
 
+def _stable_syncs(store, slug, count):
+    """How many of the most recent syncs, counting back without a gap, came back with exactly `count` products (the failed ones are recorded in failed_runs.jsonl): a count that stays put is a settled count."""
+    n = 0
+    try:
+        rows = [r for r in store.read_failed(slug) if r.get("status") != "baseline_reset"]
+    except Exception:                                                                                                        # noqa: BLE001 - no record: nothing is stable yet
+        return 0
+    for row in reversed(rows):
+        if row.get("count") == count:
+            n += 1
+        else:
+            break
+    return n
+
+
 def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
              sitemap_handles=None, now=None, health=None):
     """Run one sync for `brand`. Supply raw_products (e.g. from a saved file) or let it fetch."""
@@ -106,12 +121,14 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
     records, problems = normalize_all(raw_products, brand)
     latest = store.load_latest(brand.slug)
     baseline = store.load_baseline(brand.slug)
+    prev_handles = {r["handle"] for r in (latest["products"].values() if latest else [])}
     gate = check_completeness(
         len(records), meta, cfg=brand.gate,
         reference_count=latest["count"] if latest else None,
         baseline_count=baseline["count"] if baseline else None,
         feed_handles=[r["handle"] for r in records.values()],
-        sitemap_handles=sitemap_handles, problems=problems)
+        sitemap_handles=sitemap_handles, problems=problems,
+        removed_handles=sorted(prev_handles - {r["handle"] for r in records.values()}), stable_syncs=_stable_syncs(store, brand.slug, len(records)))
 
     if gate.status == "fail":
         return _blocked(brand, gate, now, store, meta, len(records))
@@ -157,6 +174,10 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
     if content_changed or stock_changed:
         store.promote_latest(brand.slug, snapshot)
         wrote.append("latest")
+    if gate.accepted_drop:                                  # the store really has fewer products: the baseline follows it, on the record, with nobody having to confirm anything
+        store.save_baseline(brand.slug, {"count": len(records), "confirmed_by": "automatic (the fetch was complete and the store's own data agrees)", "confirmed_at": now,
+                                         "snapshot": path or (latest or {}).get("snapshot", ""), "previous_count": baseline["count"] if baseline else None})
+        wrote.append("baseline")
     if store.save_registry(brand.slug, registry):
         wrote.append("registry")
     if store.append_changes(brand.slug, now, events):

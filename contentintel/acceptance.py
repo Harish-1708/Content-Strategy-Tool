@@ -133,7 +133,7 @@ def run_acceptance(probes, *, health, store, now, version, run_id, clock=time.mo
             items, passed, code, message = 0, False, err["code"], err["message"]
         ms = int((clock() - t0) * 1000)
         record = {"at": now, "run": run_id, "source": p.source, "action": p.action, "route": p.route, "items": items, "passed": passed,
-                  "code": code, "message": scrub(message, 300), "elapsed_ms": ms, "version": version,
+                  "code": code, "message": scrub(message, 700), "elapsed_ms": ms, "version": version,
                   "route_hash": health.route_hash(p.source, p.route), "platform": platform}
         health.record_acceptance(record)
         store.append_acceptance(record)

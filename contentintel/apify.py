@@ -261,6 +261,19 @@ class Apify(Provider):
             return f"{err.get('type') or 'error'}: {err.get('message') or ''}".strip()
         return text
 
+    def _log_tail(self, run_id):
+        """The most telling line of a failed run's own log (its last line mentioning an error, else its last line), read with one GET: Voice #45 and Acceptance #24 said only 'ended FAILED'. '' when the log cannot be read."""
+        try:
+            status, got, _retry = self.http("GET", f"{self.base}/actor-runs/{run_id}/log", params=None, json_body=None, headers=self._auth(), timeout=20)
+        except Exception:                                                                 # noqa: BLE001 - a diagnostic, never a new failure
+            return ""
+        if status != 200 or not isinstance(got, str):
+            return ""
+        lines = [re.sub(r"^\S+\s+\S+\s+", "", ln.strip()) if re.match(r"^\d{4}-\d\d-\d\d", ln.strip()) else ln.strip() for ln in got.splitlines() if ln.strip()]
+        errors = [ln for ln in lines if re.search(r"error|exception|failed|blocked|forbidden|denied|invalid|timeout", ln, re.I)]
+        pick = (errors or lines or [""])[-1]
+        return self._clean(pick)[:240]
+
     def _poll_run(self, run_id, *, poll_interval, max_wait):
         """The run record once its status is terminal (SUCCEEDED, FAILED, ABORTED or TIMED-OUT), or
         ApifyRunUnfinished when it is still going after max_wait: it may finish later, so the same
@@ -273,7 +286,10 @@ class Apify(Provider):
             if status == "SUCCEEDED":
                 return run
             if status in ("FAILED", "ABORTED", "TIMED-OUT"):
+                said = self._clean(str(run.get("statusMessage") or "").strip())[:200] if isinstance(run, dict) else ""
+                tail = self._log_tail(run_id) if status == "FAILED" else ""
                 raise ProviderError(f"{self.label}: the actor run {run_id} ended {status}"
+                                    + (f": the actor said: {said}" if said else "") + (f" (last error in its log: {tail})" if tail else (" (it gave no reason)" if status == "FAILED" and not said else ""))
                                     + ("; asking again for fewer items may finish sooner" if status == "TIMED-OUT" else ""))
             if time.monotonic() >= deadline:
                 raise ApifyRunUnfinished(f"{self.label}: the actor run {run_id} is still running after {max_wait:g} seconds; "

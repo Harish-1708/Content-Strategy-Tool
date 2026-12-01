@@ -417,7 +417,7 @@ def test_a_newer_push_cancels_the_older_runs_tests_and_the_updated_sabotage_is_s
     wf = yaml.safe_load(Path(".github/workflows/tests.yml").read_text(encoding="utf-8"))
     assert wf["concurrency"]["group"] == "tests-${{ github.event_name }}-${{ github.ref }}" and wf["concurrency"]["cancel-in-progress"] == "${{ github.event_name == 'push' || github.event_name == 'pull_request' }}"
     chunks = wf["jobs"]["sabotage-updated"]["strategy"]["matrix"]["chunk"]
-    assert chunks == [f"{n}/12" for n in range(1, 13)] and wf["jobs"]["sabotage-updated"]["timeout-minutes"] == 330
+    assert chunks == "${{ fromJSON(needs.sabotage-plan.outputs.chunks) }}" and wf["jobs"]["sabotage-updated"]["timeout-minutes"] == 330                           # the 12 slices (or a chosen batch of them) come from the plan job: see test_followup10
 
 
 def test_the_sabotage_runner_tries_the_tests_that_mention_the_broken_module_first():

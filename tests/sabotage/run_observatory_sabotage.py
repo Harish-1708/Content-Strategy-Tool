@@ -956,7 +956,9 @@ from update70_mutations import U73AB as _U73AB          # Update 73 v6: the shar
 MUTATIONS.extend(_U73AB)
 from update70_mutations import U73AC as _U73AC          # Update 73 v7
 MUTATIONS.extend(_U73AC)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+from update70_mutations import U73AD as _U73AD          # Update 73 v8
+MUTATIONS.extend(_U73AD)
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}
@@ -1021,6 +1023,23 @@ def select_chunk(items, chunk):
     return [m for k, m in enumerate(items) if k % n == i - 1]
 
 
+def summary_text(results, bad, chunk=""):
+    """The slice's result as a short Markdown block for the run page: which slice, how many caught of how many, and each one not caught with its kind (SURVIVED = the tests no longer catch it, BAD = the text to break is gone) and why."""
+    lines = [f"### Sabotage {('slice ' + chunk) if chunk else 'run'}: {len(results) - len(bad)} of {len(results)} caught" + ("" if bad else " (all)")]
+    for mid, status, _tail, why in sorted(bad):
+        lines.append(f"- **{status}** `{mid}`: {why}")
+    return "\n".join(lines) + "\n"
+
+
+def write_summary(results, bad):
+    """Appends summary_text to the run's step summary (GITHUB_STEP_SUMMARY) when there is one, so a slice's result is visible without opening every log."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(summary_text(results, bad, os.environ.get("SABOTAGE_CHUNK", "")))
+
+
 def main():
     try:
         from retargets69 import PARKED as _PARKED                                    # the first script's parked checks are named here too, so no run of either script hides them
@@ -1053,6 +1072,7 @@ def main():
                 print("          " + tail.replace("\n", "\n          ")[-300:], flush=True)
     bad = [r for r in results if r[1] != "CAUGHT"]
     print(f"\n{len(results) - len(bad)} of {len(results)} caught" + ("" if not bad else f"; NOT caught or broken: {', '.join(r[0] for r in bad)}"))
+    write_summary(results, bad)
     return 1 if bad else 0
 
 

@@ -8,7 +8,7 @@ U60 = [
     ('u60-rest-bool-trusted', 'contentintel/health.py', 'isinstance(rest_seconds, (int, float)) and not isinstance(rest_seconds, bool) and rest_seconds > 0', 'isinstance(rest_seconds, (int, float)) and rest_seconds > 0', 'True counts as one second of rest'),
     ('u60-kilo-no-key-row', 'contentintel/ai/gateway.py', 'keys.append({"platform": p.gateway_platform, "label": "actions", "enabled": True})', 'pass', 'a key-less provider gets no stored row (Kilo again)'),
     ('u60-keyless-check-empty', 'contentintel/ai/smoke.py', 'missing = sorted(k for k in wanted if k in seen and seen[k] < 1)', 'missing = []', 'the key-less check can never fail'),
-    ('u60-keyless-check-not-enforced', 'contentintel/ai/smoke.py', 'check("a key-less provider has the gateway\'s stored no-key row", ok, detail)', 'check("a key-less provider has the gateway\'s stored no-key row", True, detail)', 'the smoke test no longer enforces the key-less check'),
+    ('u60-keyless-check-not-enforced', 'contentintel/ai/smoke.py', '    return KEYLESS_CHECK, ok, detail', '    return KEYLESS_CHECK, True, detail', 'the smoke test no longer enforces the key-less check'),
     ('u60-reader-no-second-try', 'contentintel/observatory/social_profiles.py', 'if quality in RETRY_QUALITIES or undrawn:', 'if False:', 'a half-drawn page is not tried again'),
     ('u60-reader-same-wait', 'contentintel/observatory/social_profiles.py', 'wait_ms=max(2 * usual, 6000))', 'wait_ms=None)', 'the second try waits no longer than the first'),
     ('u60-reader-retries-bot-check', 'contentintel/observatory/social_profiles.py', 'RETRY_QUALITIES = ("too little", "script shell", "empty")', 'RETRY_QUALITIES = ("too little", "script shell", "empty", "challenge page")', 'a bot-check is asked for again'),

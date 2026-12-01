@@ -43,7 +43,7 @@ def test_a_wholly_failed_engine_run_carries_what_the_engine_itself_said(tmp_path
     ext = VOICE.ExternalLast30Days(SETTINGS, root=root, environ={}, runner=runner)
     with pytest.raises(K.Failure) as exc:
         ext.run("x")
-    assert "every source last30days tried failed: grounding unreachable, reddit unreachable, youtube unreachable" in exc.value.message
+    assert "every source last30days tried failed: grounding unreachable, reddit unreachable, youtube bot-check" in exc.value.message
     assert "The engine said:" in exc.value.message and "Sign in to confirm" in exc.value.message and "HTTP Error 403" in exc.value.message
     assert ext.last_error.startswith("UPSTREAM_BROKEN: every source")
     ok = Runner((FIX / "l30_research_mock_real.json").read_text())

@@ -26,6 +26,7 @@ class Site:
 
     def __init__(self, fixture):
         self.products = raw_products(fixture)
+        self.listed = None                                                    # what the store's own sitemap lists when it differs from what the feed returned (a feed that stopped early)
 
     def fetch(self, domain):
         return fetch_products(domain, FakeServer(self.products, page_size=30), sleep=NO_SLEEP)
@@ -66,7 +67,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(sync_mod, "fetch_products", site.fetch)
     monkeypatch.setattr(sync_mod, "utc_now", clock)
     monkeypatch.setattr(cli, "fetch_sitemap_handles",
-                        lambda domain: [p["handle"] for p in site.products])
+                        lambda domain: [p["handle"] for p in (site.listed if site.listed is not None else site.products)])
     data = tmp_path / "data"
 
     def run(*args):
@@ -144,6 +145,7 @@ def test_a_week_in_the_life_of_the_scheduled_sync(world, capsys):
 
     # Day 4: the store returns only its first page. Blocked, and nothing else is touched.
     full = list(site.products)
+    site.listed = full                                 # the store's sitemap still lists all 72: the feed stopped early, so the gate must not take the 30 as a real change
     site.products = full[:30]
     keep = tree(root, skip={"failed_runs.jsonl"})
     clock.next_day()
@@ -153,6 +155,7 @@ def test_a_week_in_the_life_of_the_scheduled_sync(world, capsys):
     assert run("status", "--brand", "swoveralls") == 2
 
     # Day 5: recovery.
+    site.listed = None
     site.products = full
     clock.next_day()
     assert sync_swov(run) == 0

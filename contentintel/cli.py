@@ -413,6 +413,27 @@ def _seed_judge_client(args, store):
     return client.for_job("seed_judge") if callable(getattr(client, "for_job", None)) else None
 
 
+def _account_finder(args, store):
+    """(find_accounts(brand) or None, why not): the last resort of the footage fetch when a brand's file and pages name no own account. Serper searches for the brand on each platform; the job's own routed AI client (the pool's ranked lane
+    account_verify_json first, Claude last) confirms each candidate is the brand's real official account (account_find.py). None, with the reason, when there is no Serper search or no AI client: the run then says so."""
+    from . import account_find as AF
+    try:
+        serper = _search_providers(args, "discovery").get("serper_dev")
+        if serper is None:
+            return None, "no Serper search is available to this run (SERPER_API_KEY is not set in this workflow, or search is switched off for discovery)"
+        csettings = collectors_mod.load_collector_settings(getattr(args, "research_config", "research.yaml"))
+        claude = _job_client(_routed(_claude(csettings), "idea_bank", args, store), "account_verify")
+    except Exception as exc:                                                                 # noqa: BLE001 - never stops the fetch: the run says why there was no search
+        return None, f"the search and reviewer could not be set up ({exc.__class__.__name__}: {str(exc)[:120]})"
+    if claude is None or not hasattr(claude, "json_task"):
+        return None, "no AI reviewer is available to confirm an account (the pool has no credential here and ANTHROPIC_API_KEY is not set)"
+
+    def search(query):
+        return [{"url": r.url, "title": r.title, "snippet": r.snippet} for r in serper.search(query, num=10)]
+    review = AF.make_review(claude)
+    return (lambda brand: AF.find_accounts(brand, search, review)), ""
+
+
 def _search_providers(args, purpose):
     """The search providers a purpose may use, under the owner's switches (services.search). If the settings cannot be read the providers are built as they always were."""
     hub = _hub_settings(args)
@@ -1443,11 +1464,12 @@ def main(argv=None):
             drive, missing = _drive() if args.action != "status" else (None, "")
             deps = None
             if args.action in ("fetch", "fetch_and_scan"):
+                finder, no_search_why = _account_finder(args, store)
                 import shutil
                 import subprocess
                 from . import research_tools as _rt
                 deps = {"run_list": _FOOTAGE_LISTER or subprocess.run, "download": _video_runner(None) or (lambda *a, **k: (None, "yt-dlp is not installed")),
-                        "get": lambda url: _rt.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30)} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, "")}
+                        "get": lambda url: _rt.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30), "find_accounts": finder, "no_search_why": no_search_why} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, ""), "find_accounts": finder, "no_search_why": no_search_why}
             return footage_mod.run_footage(args, store, sync_mod.utc_now(), drive=drive, missing=missing, fetch_deps=deps)
         if args.cmd == "canon":
             return batch2_mod.run_canon(args, store, sync_mod.utc_now(), clients=lambda: _registry_clients(args, store))

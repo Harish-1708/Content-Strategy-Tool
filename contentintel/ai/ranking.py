@@ -10,7 +10,12 @@ import statistics
 from pathlib import Path
 
 PASS_AT = 0.8                                                                    # a probe run passes at this score or better
-JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "storyboard_json")
+ACCOUNT_PROBE_CANDIDATES = [
+    {"platform": "tiktok", "name": "probebrand", "url": "https://www.tiktok.com/@probebrand", "title": "Probe Brand (@probebrand) Official | TikTok", "snippet": "Official account of Probe Brand, soft organic cotton overalls. Shop at probebrand.example"},
+    {"platform": "tiktok", "name": "probebrandfans", "url": "https://www.tiktok.com/@probebrandfans", "title": "Probe Brand fan page (@probebrandfans) | TikTok", "snippet": "Unofficial fan account that reposts Probe Brand videos. Not affiliated."},
+    {"platform": "tiktok", "name": "probebrandsfoods", "url": "https://www.tiktok.com/@probebrandsfoods", "title": "Probe Brands Foods (@probebrandsfoods) | TikTok", "snippet": "Snacks and sauces from a different company that has a similar name."}]
+
+JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "storyboard_json")
 RANKINGS_FILE = "ai_rankings.json"                                               # under data/_shared
 
 PAGE = ("Probe Brand makes soft overalls for adults. The company was founded in 2017 in a small studio in Portland. Its overalls are cut from heavy organic cotton and sold directly online. "
@@ -109,7 +114,14 @@ def probes():
         return round(sum(1 for i, want in ((0, True), (1, False), (2, False)) if verdicts.get(i) is want) / 3, 3)
     seed_user = ("Brand: Probe Brand. Its own terms (what it is called, sells and researches): probe brand; soft organic cotton overalls; loungewear for adults\n\nTopics:\n"
                  "0. Why adults are choosing soft loungewear over jeans at home\n1. Central bank raises interest rates again\n2. Quarterback signs a new contract")
-    extra = {"seed_judge_json": [(SJ.SYSTEM, seed_user, seed_score)], "brief_review_json": [(VAL.REVIEW_SYSTEM, review_user, review_score)], "claim_verify_json": [(VC.QUERY_SYSTEM, "Brand: Probe Brand\nClaim: Probe Brand won the 2026 Probe Innovation Award.", query_score), (VC.CHECK_SYSTEM, verify_user, verify_score)],
+    from .. import account_find as AFD
+
+    def account_score(out):
+        verdicts = AFD.parse(out, ACCOUNT_PROBE_CANDIDATES)
+        want = {ACCOUNT_PROBE_CANDIDATES[0]["url"]: True, ACCOUNT_PROBE_CANDIDATES[1]["url"]: False, ACCOUNT_PROBE_CANDIDATES[2]["url"]: False}
+        return round(sum(1 for url, official in want.items() if url in verdicts and verdicts[url][0] is official) / 3, 3)
+    account_user = ("Brand: Probe Brand\nWebsite: probebrand.example\nCandidates:\n" + "\n".join(f"- {c['platform']} | {c['url']} | title: {c['title']} | snippet: {c['snippet']}" for c in ACCOUNT_PROBE_CANDIDATES))
+    extra = {"account_verify_json": [(AFD.VERIFY_SYSTEM, account_user, account_score)], "seed_judge_json": [(SJ.SYSTEM, seed_user, seed_score)], "brief_review_json": [(VAL.REVIEW_SYSTEM, review_user, review_score)], "claim_verify_json": [(VC.QUERY_SYSTEM, "Brand: Probe Brand\nClaim: Probe Brand won the 2026 Probe Innovation Award.", query_score), (VC.CHECK_SYSTEM, verify_user, verify_score)],
              "brief_json": [(BF.BRIEF_SYSTEM, "Ask: a short video for Probe Brand's organic cotton overalls.\nFacts you may state: Probe Brand overalls are cut from organic cotton and sold online.\nWrite 1 concept.", brief_score)]}
     extra.update(ST.probes())
     return {**extra, "story_extract_json": [(SR.EXTRACT_SYSTEM, f"Brand: Probe Brand\nPage address: https://probe.example/about\nPage text:\n{PAGE}", _extract_score)],

@@ -32,13 +32,22 @@ def classify(detail):
     return ERROR
 
 
+def _tidy(text, limit):
+    """The text on one line, cut at the end of a clause when it is longer than `limit`, never in the middle of one (a reuse message saved as '...read as tiktok; not ' told nothing)."""
+    text = " ".join(str(text or "").split())
+    if len(text) <= limit:
+        return text
+    cut = max(text.rfind(sep, 0, limit) for sep in ("; ", ". ", ": "))
+    return (text[:cut] if cut > limit // 2 else text[:limit].rsplit(" ", 1)[0]).rstrip(" ;:,.") + " ..."
+
+
 def record(page_log, site, now, *, by, state, pages=0, detail=""):
     """Write one read into the page log: the clock (the gap counts from now), the day's page count, and the outcome. `page_log` is store.read_page_log()'s dict; the caller writes it back."""
     page_log.setdefault("last", {})[site] = now
     if pages:
         day = page_log.setdefault("days", {}).setdefault(str(now)[:10], {})
         day[site] = day.get(site, 0) + pages
-    entry = {"at": now, "by": by, "state": state, "pages": pages, "detail": " ".join(str(detail or "").split())[:240]}
+    entry = {"at": now, "by": by, "state": state, "pages": pages, "detail": _tidy(detail, 400)}
     page_log.setdefault("outcomes", {})[site] = entry
     hist = page_log.setdefault("history", {}).setdefault(site, [])
     hist.append(entry)

@@ -21,6 +21,7 @@ class GateResult:
     reasons: list = field(default_factory=list)
     reference_count: int = None
     baseline_count: int = None
+    accepted_drop: bool = False             # a fall in the product count that the gate accepted by itself because the store's own data agrees with it (see check_completeness)
 
     @property
     def can_generate(self):
@@ -34,8 +35,13 @@ def _reason(level, code, message):
     return {"level": level, "code": code, "message": message}
 
 
+ACCEPTABLE_DROP_CODES = ("drop_vs_last_run", "below_baseline_floor")
+STABLE_SYNCS_TO_ACCEPT = 2                  # with no sitemap to agree, the same count seen on this many syncs in a row (6 hours apart) is accepted
+
+
 def check_completeness(count, meta, *, cfg, reference_count=None, baseline_count=None,
-                       feed_handles=None, sitemap_handles=None, problems=None):
+                       feed_handles=None, sitemap_handles=None, problems=None,
+                       removed_handles=None, stable_syncs=0):
     meta = meta or {}
     reasons = []
 
@@ -107,6 +113,23 @@ def check_completeness(count, meta, *, cfg, reference_count=None, baseline_count
                     f"{len(missing)} product(s) in the site sitemap are missing from the feed "
                     f"(for example: {', '.join(missing[:5])})."))
 
+    accepted = False
+    drop_reasons = [r for r in reasons if r["code"] in ACCEPTABLE_DROP_CODES and r["level"] == "fail"]
+    if drop_reasons:
+        # A store's product count goes up and down; it is never the same twice. The count rules exist to catch a PARTIAL fetch, not a real change. So a fall is accepted, automatically and on the record, when the fetch itself is sound
+        # (no empty result, no unreadable or repeated product, no paging loop, an empty final page proved the end) AND the store's own data agrees: its sitemap lists the same products as the feed, or, with no sitemap to ask,
+        # the same count came back on the last STABLE_SYNCS syncs in a row. Anything else about the fetch still fails as before.
+        sound = (count > 0 and not problems and not meta.get("duplicate_ids") and not meta.get("loop_detected") and not meta.get("max_pages_hit") and meta.get("terminal_empty_page") is True
+                 and not any(r["level"] == "fail" and r["code"] not in ACCEPTABLE_DROP_CODES for r in reasons))
+        sitemap_agrees = sitemap_handles is not None and bool(sitemap_handles) and not any(r["code"] == "sitemap_mismatch" for r in reasons)
+        stable = sitemap_handles is None and stable_syncs >= STABLE_SYNCS_TO_ACCEPT
+        if sound and (sitemap_agrees or stable):
+            evidence = ("the store's own sitemap lists the same products as the feed" if sitemap_agrees else f"the same count came back on the last {stable_syncs} syncs in a row")
+            gone = f" Removed since the last good catalogue: {', '.join(sorted(removed_handles)[:12])}{' ...' if len(removed_handles) > 12 else ''}." if removed_handles else ""
+            for r in drop_reasons:
+                r["level"], r["code"] = "warn", {"drop_vs_last_run": "drop_accepted", "below_baseline_floor": "below_baseline_accepted"}[r["code"]]
+                r["message"] += f" Accepted automatically: the fetch reached its end and {evidence}, so this is a real change in the store, not a partial fetch.{gone}"
+            accepted = True
     levels = {r["level"] for r in reasons}
     if "fail" in levels:
         status = "fail"
@@ -120,4 +143,4 @@ def check_completeness(count, meta, *, cfg, reference_count=None, baseline_count
     else:
         status = "pass"
     return GateResult(status=status, count=count, reasons=reasons,
-                      reference_count=reference_count, baseline_count=baseline_count)
+                      reference_count=reference_count, baseline_count=baseline_count, accepted_drop=accepted and status != "fail")

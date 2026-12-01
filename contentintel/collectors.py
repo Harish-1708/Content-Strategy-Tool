@@ -985,6 +985,8 @@ def ensure_session(browser, site, site_cfg, creds):
         if creds.get("username") and creds.get("password"):
             no_password = (" No password login was tried: " + ("this site's setting says never" if site_cfg.get("password_fallback") == "never" else "the identity is cookie-only (the stealth layer's rule: a missing or refused session means nothing is read, never a fresh login from a new device and address)" if identity is not None and not identity.get("allow_login", True) else "it was not allowed here") + ".") if not password_ok else ""
         both = f" The other capture ({creds.get('cookies_alt_from', 'the other cookies secret')}) was tried too and showed the login page as well." if creds.get("_alt_failed") else ""
+        if not both and creds.get("cookies") and site in ("instagram", "tiktok") and not creds.get("cookies_alt"):
+            both = f" Only one capture was tried ({cookies_name}): no second capture was set in this step, so there was nothing to fall back to."
         raise LoginWall(f"{site}: the site showed its login page, so the session in {cookies_name} was not accepted from this runner.{both} This cannot tell an expired session from one the site refuses from a datacenter address: "
                         f"when the cookies are not expired by date (see the cookie facts), the second is likely, and the sessions check says whether the stored session itself is alive.{no_password}{cookie_facts(site, creds)}")
     if state == "unknown":
