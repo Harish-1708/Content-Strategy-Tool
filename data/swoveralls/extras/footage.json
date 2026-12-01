@@ -2,14 +2,14 @@
  "clips": [
   {
    "file_id": "1LBPAJk1uTgvxiaycCprg4_MtJiolZyWB",
-   "height": null,
+   "height": 1280,
    "id": "FT-bae0e6",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7691676606292708638-sweatpants-overalls-swoveralls-fyp-daily.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 11.6,
+   "shape": "vertical",
    "size_mb": 1.4,
    "tags": [
     "own",
@@ -22,7 +22,7 @@
     "daily"
    ],
    "url": "https://drive.google.com/file/d/1LBPAJk1uTgvxiaycCprg4_MtJiolZyWB/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "18lfaRW0FArG4N9BdnXsLwXUpFi60pT1-",
@@ -283,8 +283,8 @@
  "folder_url": "https://drive.google.com/drive/folders/1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 503.9,
- "updated": "2026-11-30T19:00:45Z",
+ "total_seconds": 515.5,
+ "updated": "2026-12-01T04:37:52Z",
  "videos": 12,
- "without_length": 1
+ "without_length": 0
 }

@@ -6,6 +6,11 @@
  "failures": [
   {
    "account": "instagram swoveralls_",
+   "at": "2026-12-01T04:37:52Z",
+   "why": "ERROR: [instagram:user] swoveralls_: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on th"
+  },
+  {
+   "account": "instagram swoveralls_",
    "at": "2026-11-30T19:00:45Z",
    "why": "ERROR: [instagram:user] swoveralls_: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
   },
@@ -101,5 +106,5 @@
    "url": "https://www.tiktok.com/@swoveralls/video/7702093131201695007"
   }
  },
- "updated": "2026-11-30T19:00:45Z"
+ "updated": "2026-12-01T04:37:52Z"
 }

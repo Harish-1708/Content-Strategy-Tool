@@ -2,14 +2,14 @@
  "clips": [
   {
    "file_id": "1QCT8AS6-P5e3Q6VhLRscjm0IoyolYNSM",
-   "height": null,
+   "height": 1920,
    "id": "FT-bd2b99",
    "kind": "video",
    "modified": "2026-11-30",
    "name": "tiktok-7667984228591602974-busy-women-don-t-have-time-for-snacks-th.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 39.5,
+   "shape": "vertical",
    "size_mb": 6.0,
    "tags": [
     "own",
@@ -23,7 +23,7 @@
     "snacks"
    ],
    "url": "https://drive.google.com/file/d/1QCT8AS6-P5e3Q6VhLRscjm0IoyolYNSM/view",
-   "width": null
+   "width": 1080
   },
   {
    "file_id": "1Mi7jTpckwylYFDn18D3tOSQsDiw_amJA",
@@ -109,7 +109,7 @@
    "modified": "2026-11-30",
    "name": "tiktok-7670207061787036958-building-a-cpg-brand-as-a-female-founder.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
+   "seconds": 60.0,
    "shape": "",
    "size_mb": 1.0,
    "tags": [
@@ -302,8 +302,8 @@
  "folder_url": "https://drive.google.com/drive/folders/1snKjvrdy69FZbJxaps7aqfVscSU1Rt-J",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 315.2,
- "updated": "2026-11-30T19:00:45Z",
+ "total_seconds": 414.7,
+ "updated": "2026-12-01T04:37:52Z",
  "videos": 12,
- "without_length": 2
+ "without_length": 0
 }
