@@ -177,7 +177,9 @@ jobs:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
+          INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
+          TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}          # the fallback picture source when Openverse and Commons return nothing usable
           OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
