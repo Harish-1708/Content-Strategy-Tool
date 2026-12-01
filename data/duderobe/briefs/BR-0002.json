@@ -1,0 +1,196 @@
+{
+ "ask": "Holiday gift carousel for DudeRobe and SheRobe, 8 frames, for Sam",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json)",
+ "content": {
+  "audience": "Men, women, and families looking for holiday gifts",
+  "concepts": [
+   {
+    "alt_hook": "The present that keeps on giving",
+    "angle": "Gift for dads who claim they want nothing",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "carousel 4:5",
+    "hook": "The gift he says he wants nothing for",
+    "name": "Dad's Gift Surprise",
+    "never": [
+     "Never mention price",
+     "Never use pastel colors"
+    ],
+    "product": "indoorcamo",
+    "quote": {
+     "attribution": "Marc Moore, 2026-12-01 (judge.me widget on the product page, 5 stars, RV-a9f28d57)",
+     "review_id": "RV-a9f28d57",
+     "text": "Exactly as advertised.. Well made and it is sooo warm.. I'd buy two..👊"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Slide 1: The gift he says he wants nothing for\nSlide 2: Dad unwraps the robe with a surprised look\nSlide 3: He puts on the hooded robe and smiles\nSlide 4: He pulls out a deep pocket to hold his phone\nSlide 5: He relaxes on the couch, the belt cinched snugly\nSlide 6: He looks at the camera and nods in approval\nSlide 7: A gift card appears on the screen with a soft glow\nSlide 8: 30% off offer bar on top, CTA Shop Now",
+    "size": "9:16 1080x1920",
+    "tests": "Does the hook resonate with dads who say they want nothing?",
+    "visual_direction": "Show the robe in a cozy living room setting with natural light, focus on the belt and pockets, use warm tones, avoid pastel colors"
+   },
+   {
+    "alt_hook": "The gift that turns his day",
+    "angle": "Gift for women buying for men",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "carousel 4:5",
+    "hook": "The present that makes her smile",
+    "name": "Her Gift to Him",
+    "never": [
+     "Never mention price",
+     "Never use pastel colors"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Kathryne, 2026-12-01 (judge.me widget on the product page, 5 stars, RV-ff9eef73)",
+     "review_id": "RV-ff9eef73",
+     "text": "Bought as a gift. Guessed on size as mine is 3 yrs old when there wasn't a she robe. Trying to determine what size to get a friend was tough. She loves it! Being in New Jersey will be perfect for winter."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Slide 1: The present that makes her smile\nSlide 2: She selects the robe from the gift box\nSlide 3: She hands the wrapped robe to her partner\nSlide 4: He unwraps the robe with a surprised grin\nSlide 5: He puts on the robe and looks comfortable\nSlide 6: She watches him and smiles warmly\nSlide 7: A gift card appears on the screen with a soft glow\nSlide 8: 30% off offer bar on top, CTA Shop Now",
+    "size": "9:16 1080x1920",
+    "tests": "Does the hook appeal to women looking for gifts?",
+    "visual_direction": "Show the couple in a living room, natural light, focus on the robe’s cuffs and belt, use warm tones, avoid pastel colors"
+   },
+   {
+    "alt_hook": "The present that fits the whole house",
+    "angle": "Gift for families",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "carousel 4:5",
+    "hook": "The gift that brings everyone together",
+    "name": "Family Bundle Surprise",
+    "never": [
+     "Never mention price",
+     "Never use pastel colors"
+    ],
+    "product": "the-whole-house-bundle",
+    "quote": {
+     "attribution": "Lindsey, 2026-11-28 (judge.me widget on the product page, 5 stars, RV-bb0133f0)",
+     "review_id": "RV-bb0133f0",
+     "text": "Amazing I bought one for my husband AND my boyfriend"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Slide 1: The gift that brings everyone together\nSlide 2: Family unwraps the bundle with excitement\nSlide 3: Kids wear the kids robe and run around\nSlide 4: Parents wear the adult robe and sit together\nSlide 5: Everyone shares a group photo in matching robes\nSlide 6: The family enjoys a cozy evening together\nSlide 7: A gift card appears on the screen with a soft glow\nSlide 8: 30% off offer bar on top, CTA Shop Now",
+    "size": "9:16 1080x1920",
+    "tests": "Does the hook resonate with families?",
+    "visual_direction": "Show the family in a living room, natural light, focus on matching colors, use warm tones, avoid pastel colors"
+   }
+  ],
+  "deliverables": [
+   "8-slide carousel for each concept, 9:16 1080x1920"
+  ],
+  "done_when": [
+   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "The offer is stated exactly as written (\"30% off\") and shown in one place only: the last card, with a small offer bar on the first",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each carousel has its cards in order, the hook on the first card and the call to action on the last"
+  ],
+  "donts": [
+   "Use exclamation marks",
+   "Use em dash",
+   "Use pastel colors",
+   "Show bathroom interior as primary setting",
+   "Show shirtless poses",
+   "Use faux bro humor",
+   "Use group-of-bros poses"
+  ],
+  "dos": [
+   "Use natural lighting",
+   "Highlight the belt and pockets",
+   "Keep text concise",
+   "Avoid pastel colors",
+   "Use warm tones"
+  ],
+  "for": "Sam",
+  "held_back": [],
+  "key_message": "DudeRobe and SheRobe are the ultimate gift for men who say they want nothing",
+  "kind": "carousel",
+  "notes_for_creators": "Follow brand guidelines, avoid banned words, keep script natural, no exclamation marks, no em dash, no pastel colors, no center-aligned long-form copy, no stock photo couples, no bathroom interior as primary setting, no shirtless reveal, no faux bro humor, no pastel colors, no serif italic type, no group-of-bros poses",
+  "objective": "Showcase DudeRobe and SheRobe as the perfect holiday gifts for various personas",
+  "offer": "30% off",
+  "offer_placement": "the last card, with a small offer bar on the first",
+  "title": "Holiday Gift Carousel Concepts",
+  "tone": "Friendly, practical, warm"
+ },
+ "created": "2026-12-01T08:13:49Z",
+ "drive_link": "https://drive.google.com/file/d/1SBmZQ_5SxW8luCl-O68dtK7NenigwKuA/view",
+ "id": "BR-0002",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "notes": [
+  "writer: the pool (lane brief_json)",
+  "one repair pass: 0 rule problem(s) left",
+  "validator bank: 0 error(s) and 1 warning(s) (slop_typographic)",
+  "independent review: revise; concept 2, visual direction: Typographic marks that read as AI-written: RIGHT SINGLE QUOTE"
+ ],
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": true,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [
+   {
+    "issue": "Typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
+    "where": "concept 2, visual direction"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "rules_digest": "cf93419e47a7",
+ "rules_version": 1,
+ "status": "needs review",
+ "title": "Holiday Gift Carousel Concepts",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [
+  {
+   "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
+   "rule": "slop_typographic",
+   "severity": "warning",
+   "where": "concept 2 (Her Gift to Him) visual direction"
+  }
+ ],
+ "violations": []
+}
