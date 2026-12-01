@@ -1,6 +1,7 @@
 {
- "confirmed_at": "2026-10-19T17:09:22Z",
- "confirmed_by": "Harish-1708",
- "count": 31,
- "snapshot": "/home/runner/work/Content-Strategy-Tool/Content-Strategy-Tool/data/duderobe/snapshots/20261019T170401Z.json"
+ "confirmed_at": "2026-12-01T07:20:26Z",
+ "confirmed_by": "automatic (the fetch was complete and the store's own data agrees)",
+ "count": 18,
+ "previous_count": 31,
+ "snapshot": "/home/runner/work/Content-Strategy-Tool/Content-Strategy-Tool/data/duderobe/snapshots/20261201T072026Z.json"
 }

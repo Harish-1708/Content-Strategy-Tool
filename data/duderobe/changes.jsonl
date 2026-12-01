@@ -82,3 +82,18 @@
 {"at": "2026-11-28T20:01:40Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Mauve / XXL/3XL"]}, "handle": "the-sherobe", "product_id": "10055698743582", "title": "The SheRobe", "type": "availability"}
 {"at": "2026-11-28T20:01:40Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Green Camo / XS"]}, "handle": "indoorcamo", "product_id": "9916033073438", "title": "IndoorCamo™ Limited Edition DudeRobe", "type": "availability"}
 {"at": "2026-11-28T20:01:40Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Black / 2XL-3XL"]}, "handle": "pants", "product_id": "711287898155", "title": "The Pants", "type": "availability"}
+{"at": "2026-12-01T07:20:26Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Blue Plaid / Medium"]}, "handle": "one-second-flannel", "product_id": "9984465994014", "title": "The 1-Second Flannel", "type": "availability"}
+{"at": "2026-12-01T07:20:26Z", "details": {"product": null, "variants_restocked": ["Black / 2XL-3XL"], "variants_sold_out": []}, "handle": "pants", "product_id": "711287898155", "title": "The Pants", "type": "availability"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "u-michigan-duderobe", "product_id": "10012139094302", "title": "University of Michigan DudeRobe", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "best-seat-in-the-house-tee-oxford-blue", "product_id": "15987017416990", "title": "DudeRobe Tee - Best Seat In The House - Oxford Blue", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "best-seat-in-the-house-tee-olive-branch", "product_id": "15987017482526", "title": "DudeRobe Tee - Best Seat In The House - Olive Branch", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "best-seat-in-the-house-tee-ash-black", "product_id": "15987017548062", "title": "DudeRobe Tee - Best Seat In The House - Ash Black", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "just-chillin-tee-oxford-blue", "product_id": "15987017646366", "title": "DudeRobe Tee - Just Chillin' - Oxford Blue", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "just-chillin-tee-olive-branch", "product_id": "15987017679134", "title": "DudeRobe Tee - Just Chillin' - Olive Branch", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "just-chillin-tee-ash-black", "product_id": "15987017744670", "title": "DudeRobe Tee - Just Chillin' - Ash Black", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "welcome-home-tee-hazy-days", "product_id": "15987538559262", "title": "DudeRobe Tee - Welcome Home - Hazy Days", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "the-whole-outfit", "product_id": "16084160708894", "title": "The Whole Outfit", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "the-ufc-duderobe-navy", "product_id": "9503606833438", "title": "UFC DudeRobe - Navy", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "the-ufc-duderobe-grey", "product_id": "9503607030046", "title": "UFC DudeRobe - Grey", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "the-ufc-duderobe-black", "product_id": "9503608013086", "title": "UFC DudeRobe - Black", "type": "suspected_removed"}
+{"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "usa-duderobe", "product_id": "9885198549278", "title": "The All-American (Dude)Robe", "type": "suspected_removed"}

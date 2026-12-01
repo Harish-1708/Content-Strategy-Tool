@@ -1,6 +1,6 @@
 {
- "count": 31,
- "gate_status": "pass",
- "run_at": "2026-11-28T20:01:40Z",
- "run_id": "4d12bc1f0527"
+ "count": 18,
+ "gate_status": "warn",
+ "run_at": "2026-12-01T07:20:26Z",
+ "run_id": "418d0a00361f"
 }

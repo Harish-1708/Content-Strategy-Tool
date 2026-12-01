@@ -6696,7 +6696,7 @@
      "title": "XXS / Forest Green"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 30250931847279,
      "options": [
@@ -12363,7 +12363,7 @@
      "title": "S / Navy"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 31721258975343,
      "options": [
