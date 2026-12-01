@@ -5,7 +5,7 @@ name: Footage
 #     <Idea Bank folder> / <Brand name> / Footage /      (subfolders are fine: their names become tags)
 # The tool creates that Footage folder itself the first time it looks. The scan downloads nothing: it reads each clip's length and shape from Drive.
 # CLIPS ARRIVE BOTH WAYS: your team uploads them, AND the tool brings in the brand's OWN public videos (TikTok, Instagram, YouTube) by itself with yt-dlp, up to 6 new clips per brand per run, into Footage/own-public/<platform>/.
-# The accounts are the own_accounts you list in brands/<slug>/brand.yaml, or else the social links found on the brand's home page. A platform that refuses (Instagram needs a login, YouTube may bot-check GitHub's addresses) is reported with its reason.
+# The accounts are the own_accounts you list in brands/<slug>/brand.yaml, or else the social links found on the brand's home page and contact pages, or else the tool SEARCHES for them (Serper) and a pool provider confirms each one is the brand's real official account (nothing is hardcoded). A platform that refuses (Instagram needs a login, YouTube may bot-check GitHub's addresses) is reported with its reason.
 # Runs by itself every Monday (fetch, then scan); start it by hand after you drop new clips in.
 on:
   schedule:
@@ -44,12 +44,17 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
 
+      - name: Set up the free provider pool (it confirms a brand's own accounts when its pages name none)
+        uses: ./.github/actions/ai-pool
+
       - name: Run it
         env:
           BRAND: ${{ inputs.brand }}
           ACTION: ${{ inputs.action }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set -o pipefail
           { echo "### Footage"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
