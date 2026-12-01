@@ -27,10 +27,10 @@ on:
         required: false
         default: ""
       force:
-        description: "collect: top up every product now, whatever the date of its last top-up"
+        description: "collect: top up every product now, whatever the date of its last top-up. A run you start by hand re-reads everything (the default); the scheduled Sunday run keeps the 28 day rule"
         required: false
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
