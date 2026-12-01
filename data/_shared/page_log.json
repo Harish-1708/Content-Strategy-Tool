@@ -58,6 +58,10 @@
   "2026-11-30": {
    "instagram": 1,
    "tiktok": 1
+  },
+  "2026-12-01": {
+   "instagram": 1,
+   "tiktok": 1
   }
  },
  "history": {
@@ -80,6 +84,13 @@
     "at": "2026-11-30T18:19:34Z",
     "by": "acceptance",
     "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_COOKIES was not accepted from this runner. This cannot tell an expired session from one the site refuses from a datacenter address: when the cookies are not expired by d",
+    "pages": 1,
+    "state": "login_wall"
+   },
+   {
+    "at": "2026-12-01T07:51:36Z",
+    "by": "acceptance",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_SESSION_B64 was not accepted from this runner. The other capture (INSTAGRAM_COOKIES) was tried too and showed the login page as well. This cannot tell an expired session from one the site refuses from a datacenter address ...",
     "pages": 1,
     "state": "login_wall"
    }
@@ -114,19 +125,26 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-01T07:51:36Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: samuelapaza60",
+    "pages": 1,
+    "state": "ok"
    }
   ]
  },
  "last": {
-  "instagram": "2026-11-30T18:19:34Z",
+  "instagram": "2026-12-01T07:51:36Z",
   "meta_ads": "2026-11-27T13:25:34Z",
-  "tiktok": "2026-11-30T18:19:34Z"
+  "tiktok": "2026-12-01T07:51:36Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-11-30T18:19:34Z",
+   "at": "2026-12-01T07:51:36Z",
    "by": "acceptance",
-   "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_COOKIES was not accepted from this runner. This cannot tell an expired session from one the site refuses from a datacenter address: when the cookies are not expired by d",
+   "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_SESSION_B64 was not accepted from this runner. The other capture (INSTAGRAM_COOKIES) was tried too and showed the login page as well. This cannot tell an expired session from one the site refuses from a datacenter address ...",
    "pages": 1,
    "state": "login_wall"
   },
@@ -138,9 +156,9 @@
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-11-30T18:19:34Z",
+   "at": "2026-12-01T07:51:36Z",
    "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: samuelapaza60",
    "pages": 1,
    "state": "ok"
   }
