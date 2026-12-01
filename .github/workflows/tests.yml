@@ -20,6 +20,10 @@ on:
         description: "Run EVERY sabotage check, split into 18 parallel slices (the first script has 1,884 checks and needs hours)"
         type: boolean
         default: false
+      chunks:
+        description: "Sabotage batches: which of the 12 slices of the UPDATED checks to run, for example 1/12,2/12,3/12,4/12 (blank = all 12). Run the next batch as a separate run so each batch banks its own result"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -94,14 +98,42 @@ jobs:
   #   sabotage       the UPDATED checks only (Update 57 on): the second script, in 3 slices
   #   sabotage_full  EVERY check: the first script in 12 slices and the second script in 6 slices
 
+  sabotage-plan:
+    if: ${{ inputs.sabotage && !inputs.sabotage_full }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+    steps:
+      - name: Which slices to run
+        id: plan
+        env:
+          CHUNKS: ${{ inputs.chunks }}
+        run: |
+          # Blank = all 12 slices of the updated checks. Otherwise the slices named (for example 1/12,2/12,3/12,4/12), so a batch can be run on its own and bank its result.
+          python3 - <<'PY'
+          import json, os, re, sys
+          raw = os.environ.get("CHUNKS", "").strip()
+          chunks = [f"{n}/12" for n in range(1, 13)] if not raw else [c.strip() for c in raw.split(",") if c.strip()]
+          bad = [c for c in chunks if not re.fullmatch(r"(?:[1-9]|1[0-2])/12", c)]
+          if bad:
+              print(f"::error::not a slice of the 12: {', '.join(bad)} (write them like 1/12,2/12,3/12,4/12)")
+              sys.exit(1)
+          chunks = sorted(dict.fromkeys(chunks), key=lambda c: int(c.split("/")[0]))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("chunks=" + json.dumps(chunks) + "\n")
+          print("slices to run:", ", ".join(chunks))
+          PY
+
   sabotage-updated:
+    needs: sabotage-plan
     if: ${{ inputs.sabotage && !inputs.sabotage_full }}          # the full run already contains the updated checks: not twice
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
-        chunk: ["1/12", "2/12", "3/12", "4/12", "5/12", "6/12", "7/12", "8/12", "9/12", "10/12", "11/12", "12/12"]          # 12 slices (it was 3, and every slice ran past the six hour limit: Sabotage #1306)
+        chunk: ${{ fromJSON(needs.sabotage-plan.outputs.chunks) }}          # 12 slices (it was 3, and every slice ran past the six hour limit: Sabotage #1306); the chunks input picks a batch of them
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
