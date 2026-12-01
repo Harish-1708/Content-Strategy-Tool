@@ -1398,7 +1398,7 @@
      "title": "M / Bordeaux"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755991457903,
      "options": [
@@ -1660,7 +1660,7 @@
      "title": "L / Forest Green"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755990409327,
      "options": [
@@ -9645,7 +9645,7 @@
      "title": "3XL / Jammers"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753433227375,
      "options": [
