@@ -254,8 +254,8 @@ jobs:
             plan)               args+=(--sources "${sources#,}" --dry-run) ;;
             seeds)              args+=(--seeds) ;;
             benchmarks)         args=(--find-pages) ;;
-            check)              args=(--check --sources "${sources#,}") ;;
-            recon)              args=(--recon --sources "${sources#,}") ;;
+            check)              args+=(--check --sources "${sources#,}") ;;
+            recon)              args+=(--recon --sources "${sources#,}") ;;
             test_deep_research) args=(--test-deep-research) ;;
             collect)            args+=(--sources "${sources#,}") ;;
             rest)               args=(--rest "${REST_ACCOUNT:-instagram}"); if [ -n "$REST_DAYS" ]; then args+=(--rest-days "$REST_DAYS"); fi ;;
@@ -285,7 +285,7 @@ jobs:
           APIFY_TOKEN_4: ${{ secrets.APIFY_TOKEN_4 }}
         run: |
           set +e
-          args=(--all)
+          args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Facebook Page posts"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           python -m contentintel facebook "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
