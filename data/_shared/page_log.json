@@ -64,9 +64,9 @@
    "tiktok": 1
   },
   "2026-12-02": {
-   "instagram": 1,
+   "instagram": 2,
    "meta_ads": 46,
-   "tiktok": 1
+   "tiktok": 2
   }
  },
  "history": {
@@ -105,6 +105,13 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: laylaskyeyes Got any plans for the day? :)",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-02T20:58:09Z",
+    "by": "acceptance",
+    "detail": "login unknown; 0 items (0 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 65/100; nothing could be read (run Recon to see what the site sends)",
+    "pages": 1,
+    "state": "error"
    }
   ],
   "meta_ads": [
@@ -200,21 +207,28 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: wldudw #ShortDramaReview #tiktok #fyp",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-02T20:58:09Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: borcuk.mast She Was Kidnapped at 15… But Her Escape Shocked Ev",
+    "pages": 1,
+    "state": "ok"
    }
   ]
  },
  "last": {
-  "instagram": "2026-12-02T04:29:39Z",
+  "instagram": "2026-12-02T20:58:09Z",
   "meta_ads": "2026-12-02T11:50:54Z",
-  "tiktok": "2026-12-02T04:29:39Z"
+  "tiktok": "2026-12-02T20:58:09Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-02T04:29:39Z",
+   "at": "2026-12-02T20:58:09Z",
    "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: laylaskyeyes Got any plans for the day? :)",
+   "detail": "login unknown; 0 items (0 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 65/100; nothing could be read (run Recon to see what the site sends)",
    "pages": 1,
-   "state": "ok"
+   "state": "error"
   },
   "meta_ads": {
    "at": "2026-12-02T11:50:54Z",
@@ -224,9 +238,9 @@
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-02T04:29:39Z",
+   "at": "2026-12-02T20:58:09Z",
    "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: wldudw #ShortDramaReview #tiktok #fyp",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: borcuk.mast She Was Kidnapped at 15… But Her Escape Shocked Ev",
    "pages": 1,
    "state": "ok"
   }
