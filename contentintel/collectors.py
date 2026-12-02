@@ -243,11 +243,13 @@ def parse_collect_config(data, where):
             raise CollectError(f"{where} ads.pages item {n} must be a https://www.facebook.com/... address")
         pages.append(item.strip())
     social = data.get("social") or {}
-    _keys(social, ("tiktok", "instagram"), f"{where} social")
+    _keys(social, ("tiktok", "instagram", "facebook"), f"{where} social")
     tiktok = social.get("tiktok") or {}
     _keys(tiktok, ("hashtags", "profiles", "searches"), f"{where} social.tiktok")
     instagram = social.get("instagram") or {}
     _keys(instagram, ("hashtags",), f"{where} social.instagram")
+    facebook = social.get("facebook") or {}
+    _keys(facebook, ("pages",), f"{where} social.facebook")
     auto_seeds = data.get("auto_seeds", True)
     if not isinstance(auto_seeds, bool):
         raise CollectError(f"{where} auto_seeds must be true or false")
@@ -272,6 +274,7 @@ def parse_collect_config(data, where):
                    "profiles": _strings(tiktok.get("profiles"), f"{where} social.tiktok.profiles"),
                    "searches": _strings(tiktok.get("searches"), f"{where} social.tiktok.searches")},
         "instagram": {"hashtags": _strings(instagram.get("hashtags"), f"{where} social.instagram.hashtags")},
+        "facebook": {"pages": _strings(facebook.get("pages"), f"{where} social.facebook.pages")},
         "deep_research": {"questions": _strings(deep.get("questions"), f"{where} deep_research.questions"),
                           "context": " ".join(context.split())[:2000]}}
 
@@ -915,6 +918,9 @@ def run_steps(browser, steps, creds):
             browser.wait(step["wait"])
 
 
+_STATE_WORDS = {"ok": "the site let it in", "login_wall": "the login page", "challenge": "a security check", "unknown": "a page it could not recognise"}
+
+
 def ensure_session(browser, site, site_cfg, creds):
     """Open the site and make sure the dummy account is logged in. Returns the state seen."""
     cookies_name = creds.get("cookies_from") or _secret_names(site_cfg).get("cookies", "the cookies secret")          # the secret the cookies really came from (the stored session capture when there is one)
@@ -937,6 +943,7 @@ def ensure_session(browser, site, site_cfg, creds):
     #   fresh login from a new device and IP. The identity's own flag says the same thing, and either one stops the login.
     # A site's login can still stop at a security check or a warning; both are caught below and the account is rested.
     handle = str(site_cfg.get("saved_profile") or "").strip()
+    chain = [f"{cookies_name} -> " + _STATE_WORDS.get(state, state)]                         # every link tried and what it gave, printed once below: the log names which one got the browser in
     if state == "login_wall" and handle and not creds.get("_profile_tried") and hasattr(browser, "click_saved_profile"):
         creds["_profile_tried"] = True                                                      # one click on the owner's own saved profile, once per run: no password is typed, no other profile is touched
         clicked = browser.click_saved_profile(handle)
@@ -948,10 +955,13 @@ def ensure_session(browser, site, site_cfg, creds):
                 print(f"{site}: the saved profile {handle} was clicked on the login page and the site let it in (no password typed); the rest of this run reads with that session")
                 creds["cookies_from"] = f"the saved profile {handle}"
                 state = after
+                chain.append(f"saved profile {handle} -> clicked, the site let it in")
             else:
                 creds["_profile_failed"] = f"The saved profile {handle} was clicked and the site still did not let it in (a password prompt is never filled in)."
+                chain.append(f"saved profile {handle} -> clicked, the site still showed " + _STATE_WORDS.get(after, after))
         else:
             creds["_profile_failed"] = f"The saved profile {handle} was not found on the login page, so nothing was clicked."
+            chain.append(f"saved profile {handle} -> not found on the login page, nothing clicked")
     for key, from_key in (("cookies_alt", "cookies_alt_from"), ("cookies_alt2", "cookies_alt2_from")):       # the existing captures, in order, after the stored session and the saved-profile click
         if not (state == "login_wall" and creds.get(key) and not creds.get(f"_{key}_tried")):
             continue
@@ -961,6 +971,7 @@ def ensure_session(browser, site, site_cfg, creds):
             creds["_alt_failed"] = True
             creds.setdefault("_alts_tried", []).append(label)
             print(f"{site}: the other capture ({label}) could not be tried: this browser cannot swap cookies, so the first verdict stands")           # said, never silent
+            chain.append(f"{label} -> could not be tried (this browser cannot swap cookies)")
             continue
         try:
             browser.swap_cookies(parse_cookies(creds[key]))
@@ -973,6 +984,7 @@ def ensure_session(browser, site, site_cfg, creds):
         except Exception:                                                               # noqa: BLE001 - an unreadable or unusable other capture: the first verdict stands
             again = state
         creds.setdefault("_alts_tried", []).append(label)
+        chain.append(f"{label} -> " + _STATE_WORDS.get(again, again))
         if again == "ok":
             print(f"{site}: the preferred capture ({cookies_name}) showed the login page; the other capture ({label}) worked and was used for this read")
             creds["cookies_from"], creds[from_key] = label, creds.get("cookies_from")
@@ -980,6 +992,7 @@ def ensure_session(browser, site, site_cfg, creds):
             state = again
         else:
             creds["_alt_failed"] = True
+    print(f"{site}: login chain: " + "; ".join(chain) + (f". Read with: {creds.get('cookies_from') or cookies_name}" if state == "ok" else ". No link got in: the read goes on logged out and says so"))
     cookies_given = bool(creds.get("cookies"))
     password_ok = (not cookies_given) or (site_cfg.get("password_fallback", "no_cookies_only") == "when_cookies_fail" and state == "login_wall")
     if site_cfg.get("password_fallback") == "never":

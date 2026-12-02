@@ -175,6 +175,6 @@ def confirm_removed(registry, product_id, by, now):
 
 def pending_removals(registry):
     return sorted(
-        ({"product_id": pid, "title": e["title"], "suspected_since": e.get("suspected_since")}
+        ({"product_id": pid, "title": e["title"], "handle": e.get("handle", ""), "suspected_since": e.get("suspected_since")}
          for pid, e in (registry or {}).items() if e["presence"] == "suspected_removed"),
         key=lambda x: x["product_id"])

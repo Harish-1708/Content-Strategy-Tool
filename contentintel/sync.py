@@ -298,7 +298,21 @@ def describe_event(ev):
     return ev["type"].replace("_", " ")
 
 
-def format_report(result):
+def probe_pending(domain, pending, get):
+    """What the store itself says about each suspected removal: its own /products/<handle>.json answers 404 or 410 (gone from the store), 200 (still served: it only dropped out of the feed, for example sold out or hidden from the
+    catalogue) or something else (unknown). {product_id: (word, status)}. A person still confirms a removal; this only tells which of the list are real. `get(url)` returns (status, text)."""
+    out = {}
+    for p in pending:
+        handle = p.get("handle") or ""
+        if not handle:
+            out[p["product_id"]] = ("unknown", 0)
+            continue
+        status, _text = get(f"https://{domain}/products/{handle}.json")
+        out[p["product_id"]] = (("gone from the store" if status in (404, 410) else "still served by the store (only missing from the feed)" if status == 200 else "unknown"), status)
+    return out
+
+
+def format_report(result, probes=None):
     g = result.gate
     lines = [f"Brand: {result.brand}", f"Catalogue sync: {result.state.upper()}",
              f"Products: {result.count} | Gate: {g.status}"]
@@ -323,7 +337,11 @@ def format_report(result):
     if result.pending_removals:
         lines.append("Suspected removals awaiting confirmation:")
         for p in result.pending_removals:
-            lines.append(f"  - {p['title']} (id {p['product_id']}, since {p['suspected_since']})")
+            said = (probes or {}).get(p["product_id"])
+            lines.append(f"  - {p['title']} (id {p['product_id']}, since {p['suspected_since']})" + (f": the store's own page says {said[0]}" + (f" ({said[1]})" if said[1] else "") if said else ""))
+        if probes:
+            tally = collections.Counter(w for w, _s in probes.values())
+            lines.append("  The store's own pages say: " + ", ".join(f"{n} {w}" for w, n in sorted(tally.items())) + ". Only a person confirms a removal (Catalogue admin > confirm-removed).")
     if result.readiness:
         lines.append("Product readiness: " + ", ".join(
             f"{n} {s.replace('_', ' ')}" for s, n in sorted(result.readiness.items())))

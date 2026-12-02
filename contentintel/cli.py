@@ -20,6 +20,10 @@ from . import batch3_cli as batch3_mod
 from . import intel_cli as intel_mod
 from . import read_gate as read_gate_mod
 from . import reviews_cli as reviews_mod
+from . import facebook_posts as facebook_mod
+from . import learning as learning_mod
+from . import velocity as velocity_mod
+from . import observatory_ideas as obs_ideas_mod
 from . import footage_cli as footage_mod
 from .claude_client import Claude
 from .contract import Failure, classify_message
@@ -204,6 +208,10 @@ def build_parser():
     batch3_mod.add_parsers(sub, _common)
     intel_mod.add_parsers(sub, _common)
     reviews_mod.add_parsers(sub, _common)
+    facebook_mod.add_parsers(sub, _common)
+    learning_mod.add_parsers(sub, _common)
+    velocity_mod.add_parsers(sub, _common)
+    obs_ideas_mod.add_parsers(sub, _common)
     footage_mod.add_parsers(sub, _common)
 
     p = sub.add_parser("health", help="show how each source and route is doing, and which ones have earned trust")
@@ -292,7 +300,11 @@ def _sync_one(args, slug, store):
     registry, ledger = _health(args, store)
     result = sync_mod.run_sync(brand, store, raw_products=raw, sitemap_handles=handles, health=ledger)
     _save_health(ledger, store, args)
-    print(sync_mod.format_report(result))
+    probes = None
+    if result.pending_removals:                                                                    # ask the store itself which of the suspected removals are real (Sync #118 listed 18 and 14 that read like variants)
+        from .research_tools import default_get
+        probes = sync_mod.probe_pending(brand.domain, result.pending_removals, lambda u: default_get(u, headers={"Accept": "application/json"}, timeout=20))
+    print(sync_mod.format_report(result, probes))
     if result.state == "warn":
         print(f"::warning::{slug}: sync finished with warnings")
     return EXIT[result.state]
@@ -876,6 +888,32 @@ def _shared_capture(site, env):
 
 
 LOGIN_SESSION_SECRET = "INSTAGRAM_LOGIN_SESSION"
+
+
+def footage_cookie_texts(env):
+    """([instagram, tiktok, youtube cookie texts], notes): the cookies yt-dlp is handed for the Footage route.
+
+    Footage #6 failed on all three brands with "Unable to extract data" while Instagram reads passed the same day: the route handed yt-dlp only the OLD INSTAGRAM_COOKIES capture, not the session the collectors actually
+    get in with. Now Instagram uses the same order as the collectors (the login session, then the stored session capture, then INSTAGRAM_COOKIES) and TikTok prefers its stored capture; ONE capture per site, never two
+    sessionids in one cookie file. The notes name which secret each site's cookies came from (never a value)."""
+    notes, texts = [], []
+    login, why = _login_session(env)
+    if why:
+        notes.append(why)
+    chain = [(LOGIN_SESSION_SECRET, login)] if login else []
+    for site in ("instagram", "tiktok"):
+        shared, name = _shared_capture(site, env)
+        own = (env.get({"instagram": "INSTAGRAM_COOKIES", "tiktok": "TIKTOK_COOKIES"}[site]) or "").strip()
+        options = (chain if site == "instagram" else []) + ([(name, shared)] if shared else []) + ([({"instagram": "INSTAGRAM_COOKIES", "tiktok": "TIKTOK_COOKIES"}[site], own)] if own else [])
+        if options:
+            texts.append(options[0][1])
+            notes.append(f"{site} cookies for yt-dlp: {options[0][0]}" + (f" (then {', '.join(n for n, _ in options[1:])} not used: one capture per site)" if len(options) > 1 else ""))
+        else:
+            texts.append("")
+            notes.append(f"{site}: no cookies are set, so yt-dlp goes without (Instagram refuses a client with none)")
+    youtube = (env.get("YOUTUBE_COOKIES") or "").strip()
+    texts.append(youtube)
+    return texts, notes
 
 
 def _login_session(env):
@@ -1510,8 +1548,16 @@ def main(argv=None):
             return batch3_mod.run_batch3(args, store, sync_mod.utc_now())
         if args.cmd == "intel":
             return intel_mod.run_intel(args, store, sync_mod.utc_now())
+        if args.cmd == "observatory-ideas":
+            return obs_ideas_mod.run_observatory_ideas(args, store, sync_mod.utc_now(), judge=lambda: _seed_judge_client(args, store))
+        if args.cmd == "velocity":
+            return velocity_mod.run_velocity(args, store, sync_mod.utc_now())
+        if args.cmd == "learn":
+            return learning_mod.run_learn(args, store, sync_mod.utc_now())
+        if args.cmd == "facebook":
+            return facebook_mod.run_facebook(args, store, sync_mod.utc_now())
         if args.cmd == "reviews":
-            return reviews_mod.run_reviews(args, store, sync_mod.utc_now())
+            return reviews_mod.run_reviews(args, store, sync_mod.utc_now(), sniff="auto")
         if args.cmd == "footage":
             drive, missing = _drive() if args.action != "status" else (None, "")
             deps = None
@@ -1523,7 +1569,9 @@ def main(argv=None):
                 from . import videofetch as _vf
                 import tempfile as _tf
                 jar = None
-                texts = [os.environ.get(n) for n in ("INSTAGRAM_COOKIES", "TIKTOK_COOKIES", "YOUTUBE_COOKIES")]
+                texts, cookie_notes = footage_cookie_texts(os.environ)
+                for line in cookie_notes:
+                    print(f"footage: {line}")
                 if any((t or "").strip() for t in texts):                                  # the cookies the other tools already hold, as the file yt-dlp reads: Instagram and YouTube refuse a client with none (429, 'Sign in to confirm you're not a bot')
                     jar = str(Path(_tf.mkdtemp(prefix="footage-cookies-")) / "cookies.txt")
                     _vf.cookie_file(texts, Path(jar))

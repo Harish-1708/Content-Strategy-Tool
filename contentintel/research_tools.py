@@ -359,7 +359,8 @@ def _apify_lane(args, store, now, environ, slugs=()):
     def budget_fn():                                                                                   # re-read before each call (a transient failure at set-up no longer switches the guard off for the run); the best single key, since a call runs on one key
         return apify_mod.best_key_left(client)
     lane = VOICE.ApifyVoice(client, ledger, per_run=_env_number(environ, "CONTENTINTEL_VOICE_APIFY_PER_RUN", 40 * keys, 1, 300, int), monthly=_env_number(environ, "CONTENTINTEL_VOICE_APIFY_MONTHLY", apify_budget_mod.items("voice", keys), 1, 2000, int),
-                            shared_cap=shared, max_cost_usd=cost, normalize=COL.normalize_items, budget_fn=budget_fn, run_usd_cap=_env_number(environ, "CONTENTINTEL_VOICE_APIFY_RUN_USD", 3.0, 0.25, 10.0, float), day=now[:10], keys=keys, daily=_env_number(environ, "CONTENTINTEL_VOICE_APIFY_DAILY", apify_budget_mod.plan(keys)["voice"]["per_day"], 0, 1000, int))
+                            shared_cap=shared, max_cost_usd=cost, normalize=COL.normalize_items, budget_fn=budget_fn, run_usd_cap=_env_number(environ, "CONTENTINTEL_VOICE_APIFY_RUN_USD", 3.0, 0.25, 10.0, float), day=now[:10], keys=keys, daily=_env_number(environ, "CONTENTINTEL_VOICE_APIFY_DAILY", apify_budget_mod.plan(keys)["voice"]["per_day"], 0, 1000, int), reddit_tokens=VOICE.reddit_session_tokens(environ))
+    print("Reddit through Apify: " + (f"a stored Reddit session is passed to the actor as its sessionToken ({len(lane.reddit_tokens)} candidate(s))" if lane.reddit_tokens else "no stored Reddit session (REDDIT_SESSION_B64) holds a reddit_session or token_v2 cookie, so the actor is asked without a sessionToken and will refuse searches"))
     for env_name, attr in (("CONTENTINTEL_VOICE_APIFY_PER_RUN", "per_run"), ("CONTENTINTEL_VOICE_APIFY_MONTHLY", "monthly")):      # an override outside the lane's bounds is changed: say so
         raw = (environ.get(env_name) or "").strip()
         if raw.isdigit() and int(raw) != getattr(lane, attr):
@@ -591,7 +592,7 @@ def _speech(path, tmp, runner, env, post, loader, data_dir, language="en"):
     except Exception as exc:                                                                 # noqa: BLE001 - a transcript that cannot be made is reported, never a crash
         why = getattr(exc, "message", str(exc))
         print(f"Speech: not captured: {why}")
-        return {"captured": False, "why": why[:400]}
+        return {"captured": False, "why": apify_mod.cut_at_word(why, 600)}
     print(f"Speech route: {out['backend']} ({out['seconds']} s)" + (f" after: {'; '.join(f'{b}: {w[:60]}' for b, w in out['tried'])}" if out["tried"] else "") + f": {out['text'][:600]}")
     return {"captured": True, "backend": out["backend"], "language": out["language"], "text": out["text"][:6000], "tried": out["tried"]}
 

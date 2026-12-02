@@ -1,0 +1,43 @@
+# BASELINE rules for DeFi Snacks briefs (the brand has no creative-brief document with a never-list yet, unlike DudeRobe's and Swoveralls').
+# Built ONLY from what the brand's own research already recorded as unconfirmed, blocked or conflicted (brands/defi_snacks/claims_seed.yaml, from Story-Bank-Material.md, 2026-11-16).
+# Nothing here is a brand decision: Harish adds or removes lines when DeFi's own never-list exists (open_questions says so). Rules belong to briefs made with this rule set.
+brief: defi-snacks-baseline
+brand: defi_snacks
+version: 1
+source: brands/defi_snacks/claims_seed.yaml (the claims the story-bank research could not stand behind)
+
+text_rules:
+  banned_chars:
+    - {char: "—", name: "em dash"}
+  banned_phrases:
+    # Awards and press that the research could not confirm (claims_seed: blocked / unverified / conflicted).
+    - {phrase: "Shelfies Award Winner", severity: error}           # blocked: Startup CPG confirms a 2025 Shelfie FINALIST only
+    - {phrase: "Shelfie winner", severity: error}
+    - {phrase: "Good Morning America", severity: error}            # blocked: seen only in the brand's own reel and release
+    - {phrase: "GMA", severity: error}
+    - {phrase: "Editor's Top Pick", severity: error}               # unverified: only in the brand's own materials
+    - {phrase: "RangeMe #3", severity: error}
+    - {phrase: "Sports Illustrated", severity: error}              # unverified quote
+    - {phrase: "Mintel", severity: warn}                        # conflicted year wording: see judgement_rules
+    - {phrase: "clinically proven", severity: error}
+    - {phrase: "guaranteed", severity: error}
+
+product_rules:
+  allowed_statuses: [active]
+
+claim_rules:
+  # No offer is allowed until the owner states one: any discount, code, free shipping or price in a brief is flagged.
+  allowed_offers: []
+
+judgement_rules:
+  - "Shelfies: say 'a 2025 Shelfie finalist' until a winners list confirms a win."
+  - "Mintel: only '2026 Mintel Most Innovative Product award (reported Nov 2026)'; the box video says 2025, so do not state a year of your own."
+  - "Never use revenue, sales or funding numbers: the only published figures are a competition bracket and a $1.5M funding TARGET, not results."
+  - "Never use the '16 permanent locations and 100 NYC retailer trials' figure: it is unconfirmed."
+  - "Buckwheat is a flower seed, not a grain or a wheat; say gluten-free only where the product page says so."
+  - "Do not state ingredients, allergens or nutrition beyond what the product page lists (the catalogue gate flags products without them)."
+  - "Customer quotes must be verbatim from the stored reviews; never invent or combine."
+
+open_questions:
+  - "Does DeFi have a creative brief with its own never-list (words, visuals, tone)? These rules are a baseline from the research gaps, not DeFi's decisions."
+  - "Which offers, if any, may a brief state?"

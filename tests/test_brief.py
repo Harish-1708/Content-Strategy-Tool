@@ -285,7 +285,7 @@ def test_a_failed_repair_keeps_the_first_version_and_says_so(store, swov, rulese
 
 def test_an_unusable_repair_keeps_the_first_version(store, swov, ruleset):
     (brief, violations, notes, calls), _ = write(store, swov, ruleset, claude_with(BAD, {"concepts": []}))
-    assert len(violations) == 2 and "the repair pass failed (the brief has no usable concepts)" in notes[0]
+    assert len(violations) == 2 and "the repair pass failed (the brief has no usable concepts" in notes[0]
 
 
 def test_with_no_call_left_for_a_repair_the_first_version_stands(store, swov, ruleset):

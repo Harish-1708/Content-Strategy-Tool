@@ -48,6 +48,18 @@ _QUOTA_WORDS = ("not enough credits", "run out of searches", "out of searches", 
                 "quota", "exceeds your plan", "out of credits", "plan's set")
 
 
+
+def cut_at_word(text, limit):
+    """text unchanged when it fits; else cut at the last word boundary before the limit with an ellipsis, so a long last-error line never ends mid-word."""
+    text = str(text or "")
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    if text[limit] not in " \t,;:.)" and " " in head:
+        head = head.rsplit(" ", 1)[0]
+    return head.rstrip(" ,;:") + " ..."
+
+
 class ApifyRunUnfinished(ProviderError):
     """The actor run did not finish and its items could not be fetched -- but it may still be going
     server-side. Never start the same ask again on this error: that would run, and charge, twice.
@@ -272,7 +284,7 @@ class Apify(Provider):
         lines = [re.sub(r"^\S+\s+\S+\s+", "", ln.strip()) if re.match(r"^\d{4}-\d\d-\d\d", ln.strip()) else ln.strip() for ln in got.splitlines() if ln.strip()]
         errors = [ln for ln in lines if re.search(r"error|exception|failed|blocked|forbidden|denied|invalid|timeout", ln, re.I)]
         pick = (errors or lines or [""])[-1]
-        return self._clean(pick)[:400]
+        return cut_at_word(self._clean(pick), 600)
 
     def _poll_run(self, run_id, *, poll_interval, max_wait):
         """The run record once its status is terminal (SUCCEEDED, FAILED, ABORTED or TIMED-OUT), or
@@ -286,7 +298,7 @@ class Apify(Provider):
             if status == "SUCCEEDED":
                 return run
             if status in ("FAILED", "ABORTED", "TIMED-OUT"):
-                said = self._clean(str(run.get("statusMessage") or "").strip())[:200] if isinstance(run, dict) else ""
+                said = cut_at_word(self._clean(str(run.get("statusMessage") or "").strip()), 300) if isinstance(run, dict) else ""
                 tail = self._log_tail(run_id) if status == "FAILED" else ""
                 raise ProviderError(f"{self.label}: the actor run {run_id} ended {status}"
                                     + (f": the actor said: {said}" if said else "") + (f" (last error in its log: {tail})" if tail else (" (it gave no reason)" if status == "FAILED" and not said else ""))

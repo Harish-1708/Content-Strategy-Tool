@@ -170,7 +170,7 @@ def test_a_missing_product_is_suspected_never_deleted(dude, base):
     assert registry2[pid]["suspected_since"] == T1
     assert registry2[pid]["last_record"]["title"] == "The BroThrow"      # history kept
     assert pending_removals(registry2) == [
-        {"product_id": pid, "title": "The BroThrow", "suspected_since": T1}]
+        {"product_id": pid, "title": "The BroThrow", "handle": registry2[pid]["handle"], "suspected_since": T1}]
 
 
 def test_a_still_missing_product_is_not_reported_again(dude, base):

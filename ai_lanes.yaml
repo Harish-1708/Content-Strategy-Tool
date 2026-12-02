@@ -262,7 +262,7 @@ lanes:
       - {provider: groq, model: openai/gpt-oss-120b}
       - {provider: cohere, model: command-a-reasoning-08-2025}
     claude_fallback: true      # Claude is the LAST route of this lane (after every ranked pool route), never second or third; it is counted against the spending cap
-    output: {format: json, schema: {type: object}}
+    output: {format: json, schema: {type: object, required: [concepts], properties: {concepts: {type: array, minItems: 1, items: {type: object, required: [hook], properties: {hook: {type: string, minLength: 3}}}}}}}
     max_tokens: 8000
 
   competitor_ideas_json:

@@ -191,8 +191,41 @@ def _num(value):
         return 0.0
 
 
+def _unwrap_brief(raw):
+    """A model sometimes wraps the brief ({"brief": {...}}, {"result": {...}}), gives the concepts under another name ("ideas") or returns the concept list alone: all read as the brief they are. Nothing is invented."""
+    for _ in range(3):
+        if isinstance(raw, list) and raw and all(isinstance(x, dict) for x in raw):
+            return {"concepts": raw}
+        if not isinstance(raw, dict):
+            return raw
+        if isinstance(raw.get("concepts"), list):
+            return raw
+        inner = next((raw[k] for k in ("brief", "creative_brief", "result", "output", "data", "response") if isinstance(raw.get(k), (dict, list))), None)
+        if inner is not None:
+            raw = inner
+            continue
+        alt = next((k for k in ("ideas", "creative_concepts", "concept_list") if isinstance(raw.get(k), list)), None)
+        if alt:
+            return {**raw, "concepts": raw[alt]}
+        return raw
+    return raw
+
+
+def _shape_of(raw):
+    """What the answer looked like, so a failure says why: its keys, how many concepts it held and how many had a hook."""
+    if not isinstance(raw, dict):
+        return f"the answer was a {type(raw).__name__}, not a JSON object"
+    concepts = raw.get("concepts")
+    if not isinstance(concepts, list):
+        return "the answer had no 'concepts' list (its keys: " + (", ".join(sorted(map(str, raw)))[:200] or "none") + ")"
+    dicts = [c for c in concepts if isinstance(c, dict)]
+    return f"'concepts' held {len(concepts)} entr{'y' if len(concepts) == 1 else 'ies'}, {len(dicts)} of them objects, {sum(1 for c in dicts if c.get('hook'))} with a hook"
+
+
+
 def clean_brief(raw, item_ids, handles, max_concepts):
     """A brief the rest of the code can rely on, and notes on what was fixed or dropped. Raises BriefError if it has no concepts."""
+    raw = _unwrap_brief(raw)
     if not isinstance(raw, dict):
         raise BriefError("the brief was not in the expected shape")
     notes, concepts = [], []
@@ -231,7 +264,7 @@ def clean_brief(raw, item_ids, handles, max_concepts):
                          "visual_direction": text(entry.get("visual_direction"), 800), "cta": text(entry.get("cta"), 200),
                          "product": product, "references": refs})
     if not concepts:
-        raise BriefError("the brief has no usable concepts")
+        raise BriefError("the brief has no usable concepts: " + _shape_of(raw))
     if len(concepts) > max_concepts:
         notes.append(f"kept the first {max_concepts} of {len(concepts)} concepts")
         held_back += [{"name": c["name"], "reason": f"over the limit of {max_concepts} concepts for one brief"} for c in concepts[max_concepts:]]
@@ -322,7 +355,18 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
         raw = claude.json_task(BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt, max_tokens=6000)
     except ProviderError as exc:
         raise BriefError(f"Claude could not write the brief: {exc}") from exc
-    brief, fixes = clean_brief(raw, ids, handles, settings.brief_max_concepts)
+    try:
+        brief, fixes = clean_brief(raw, ids, handles, settings.brief_max_concepts)
+    except BriefError as exc:
+        if "no usable concepts" not in str(exc) or calls >= settings.brief_max_calls or not budget.take():
+            raise
+        calls += 1                                                                                          # one re-ask that says what was wrong with the answer (Brief #13 failed here with no second chance)
+        try:
+            raw = claude.json_task(BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt + f"\n\nYour previous answer was rejected ({exc}). Reply with ONE JSON object whose top-level key \"concepts\" is a list of at least 3 concept objects, each with a non-empty \"hook\".", max_tokens=6000)
+        except ProviderError as err:
+            raise BriefError(f"Claude could not write the brief: {err}") from err
+        brief, fixes = clean_brief(raw, ids, handles, settings.brief_max_concepts)
+        fixes = ["the first answer had no usable concepts; one re-ask fixed it"] + fixes
     notes += fixes
     violations = check_brief(brief, ruleset, products, brand.claims)
     if errors_of(violations):
@@ -664,7 +708,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         try:
             brief, violations, model_notes, used = write_brief(client, brand, ask, items, products, ruleset, settings, budget, extras, revise=revise)
         except BriefError as exc:
-            notes.append(f"{model}: {exc}")
+            notes.append(f"{model}: {exc}" + "".join(f" [{n}]" for n in list(getattr(client, "notes", []))[seen_notes:][:4]))
             continue
         offer_findings = finish_brief(brief, kind, for_person, offer, items, ruleset)
         by_review = {r["id"]: r for r in stored_reviews}

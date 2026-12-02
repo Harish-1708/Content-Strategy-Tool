@@ -3,6 +3,7 @@ each product's reviews), status = what is stored. Nothing here writes to a brand
 import time
 from pathlib import Path
 
+from . import review_sniff as SN
 from . import reviews as R
 from .brands import list_brand_slugs, load_brand
 
@@ -19,6 +20,7 @@ def add_parsers(sub, common):
     p.add_argument("--time-budget", type=int, default=150, help="collect: minutes after which no new product is started (the next run continues)")
     p.add_argument("--topup-days", type=int, default=28, help="collect: a product read in full is topped up again after this many days")
     p.add_argument("--force", action="store_true", help="collect: top up every product now, whatever the date")
+    p.add_argument("--no-sniff", action="store_true", help="collect: do not open a product page in a browser to find the address its review widget calls (on by default; used only when no per-app reader answered)")
 
 
 def _slugs(args):
@@ -36,7 +38,10 @@ def _days_between(old, new):
         return 10 ** 6
 
 
-def collect_brand(slug, args, store, now, get, sleep, clock):
+SNIFF_GIVE_UP = 3                   # products in a row whose page, watched in a browser, called nothing that holds reviews: the browser is not used again in this run
+
+
+def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
     """Read the brand's reviews from the public review apps, ALL of them. Each product page names the review app(s) the shop uses (Judge.me, Okendo, Yotpo ...); every reader that fits is TRIED in turn until one answers with reviews (naming
     an app does not say which one holds them), then that app's own public pages are read one after another until an empty page or a page with nothing new to this run: there is no page limit, the data ends the reading (the run's time
     limit is the safety net: a run that reaches it is continued by the next one). A product already read in full is only topped up (newest pages until one holds nothing new) and only when its last top-up is older than --topup-days.
@@ -63,6 +68,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
     deadline = clock() + max(1, args.time_budget) * 60
     stats = {"products": 0, "pages": 0, "found": 0, "new": 0, "complete": 0, "gone": 0, "notes": []}
     seen_in_run, app_counts = {}, {}                                                                   # review id -> the product it was first read from in THIS run; how many products name each review app
+    sniff_misses, sniff_seen = 0, []                                                                   # products in a row the browser found no review list on; the hosts those pages called (named in the run's notes)
     refusals, worked, dead = {}, set(), set()                                                          # per review app: refusals in a row, apps that have answered, apps given up on in this run
     for handle in todo:
         if clock() > deadline:
@@ -74,8 +80,8 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
         if status in (404, 410):
             probe_status, _probe = get(f"https://{brand.domain}/products/{handle}.json")                                    # the store's own product data: the page address alone is not proof that the store dropped the product
             sleep(max(0.0, args.pause))
-            if probe_status == 200:
-                stats["notes"].append(f"{handle}: the product page answered {status} but the store's own product data still lists it: not marked gone, asked again next run")
+            if probe_status not in (404, 410):                                                                              # only a second 404/410 is proof: a 200 (still listed), a 500 or a 429 (the store was busy) leaves the product alone
+                stats["notes"].append(f"{handle}: the product page answered {status} but the store's own product data answered {probe_status or 'nothing'} (not 404 or 410): not marked gone, asked again next run")
                 continue
             R.merge(store, slug, [], "", now, progress={handle: {"complete": True, "gone": True, "pages": 0, "found": 0, "read_at": now, "topup_at": now, "app": "", "product_id": "", "id_source": "", "shared_with": "",
                                                                   "note": f"the product page answered {status} and the store's own product data answered {probe_status}: the store no longer has this product (the catalogue copy is older than the store)"}})
@@ -117,6 +123,33 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
             worked.add(app)
             chosen, answer, got = reader, text, first
             break
+        sniff_note = ""
+        if not chosen and sniff is not None and html:                                                      # no per-app reader answered: watch what the page itself asks for (review_sniff.py), whichever app serves the reviews
+            answers = sniff(url)
+            if answers is None:
+                stats["notes"].append("no browser is installed in this run, so the page's own review requests could not be watched (the Reviews workflow installs one)")
+                sniff = None
+            else:
+                best = SN.best_answer(answers, brand.domain)
+                if best:
+                    addr, first_text, _count = best
+                    reader = SN.build_reader(addr, SN.host_of(addr), handle)
+                    got = reader["parse"](first_text)
+                    chosen, answer = reader, first_text
+                    if reader["app"] not in worked:
+                        stats["notes"].append(f"the reviews on {handle} come from {SN.host_of(addr)} (found by watching the page's own requests)")
+                    worked.add(reader["app"])
+                    sniff_misses = 0
+                else:
+                    sniff_misses += 1
+                    hosts = SN.called_hosts(answers, brand.domain)
+                    for h in hosts:
+                        if h not in sniff_seen:
+                            sniff_seen.append(h)
+                    sniff_note = "watched in a browser, the page called " + (", ".join(hosts) if hosts else "no other host") + " and none of its JSON answers held a list of reviews"
+                    if sniff_misses >= SNIFF_GIVE_UP:
+                        stats["notes"].append(f"the browser found no review list on {SNIFF_GIVE_UP} products in a row, so it is not used again in this run; hosts the pages called: " + (", ".join(sniff_seen) or "none"))
+                        sniff = None
         if chosen:
             reader, n = chosen, 1
             while True:
@@ -156,14 +189,14 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
         elif readers:
             refused = any(("answered" in t) or ("not asked" in t) for t in tried)
             complete = not refused                                                                   # an app that refused is tried again next run; apps that simply hold no reviews are not
-            note = "; ".join(tried + gaps) + ("" if refused else ": this product has no reviews in the app")
+            note = "; ".join(tried + gaps + ([sniff_note] if sniff_note else [])) + ("" if refused else ": this product has no reviews in the app")
         elif apps:
             complete = True
             hints = "; ".join(f"{a}: " + (", ".join(h) if h else "no script or link names it") for a, h in R.app_hints(html, apps).items())
-            note = (f"the review app on this page is {', '.join(apps)}: " + ("; ".join(gaps) + "; " if gaps else "there is no reader for it yet; ") + f"only the reviews drawn into the page itself were kept. What the page shows of it: {hints}")
+            note = (f"the review app on this page is {', '.join(apps)}: " + ("; ".join(gaps) + "; " if gaps else "there is no reader for it yet; ") + f"only the reviews drawn into the page itself were kept. {sniff_note + ". " if sniff_note else ""}What the page shows of it: {hints}")
         else:
             complete = True
-            note = "no review app was named in this product page's HTML (a plain read cannot see reviews that scripts draw after the page loads, nor a store with no reviews)"
+            note = "no review app was named in this product page's HTML (a plain read cannot see reviews that scripts draw after the page loads, nor a store with no reviews)" + (f"; {sniff_note}" if sniff_note else "")
         for r in found:
             seen_in_run.setdefault(r["id"], handle)
         added, total = R.merge(store, slug, found, "judge.me widget (all review pages)" if not chosen else chosen["source"], now,
@@ -182,16 +215,21 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
     print(f"{slug}: read {stats['products']} of {len(todo)} product(s) ({stats['pages']} page(s) of reviews), found {stats['found']} review(s), {stats['new']} new; the store holds {total_now}; "
           f"{stats['complete']} of {stats['products']} product(s) read in full; review app(s) named by the product pages: " + (", ".join(f"{a} {c}" for a, c in sorted(app_counts.items(), key=lambda x: -x[1])) or "none")
           + (f"; app(s) that gave the reviews: {', '.join(sorted(worked))}" if worked else "")
+          + (f"; hosts the product pages called when watched in a browser (none held a review list): {', '.join(sniff_seen)}" if sniff_seen else "")
           + (f"; {stats['gone']} product(s) gone from the store" if stats["gone"] else "")
           + (f"; {sum(1 for e in collect.values() if e.get('shared_with'))} product(s) share a store-wide set of reviews" if any(e.get("shared_with") for e in collect.values()) else "")
           + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:10])))
     return 1 if stats["products"] == 0 and stats["notes"] and not stats["gone"] else 0
 
 
-def run_reviews(args, store, now, get=None, sleep=time.sleep, clock=time.monotonic):
+def run_reviews(args, store, now, get=None, sleep=time.sleep, clock=time.monotonic, sniff=None):
     if get is None:
         from .research_tools import default_get
         get = lambda url: default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30)          # noqa: E731
+    if sniff == "auto":                                                                                  # the command line asks for the browser; a caller that passes nothing (the tests) never starts one
+        sniff = None if getattr(args, "no_sniff", False) else SN.default_sniffer()
+        if sniff is None and not getattr(args, "no_sniff", False):
+            print("reviews: no browser is installed in this run, so a product page whose review app no reader fits cannot be watched for its own review requests")
     worst = 0
     for slug in _slugs(args):
         if args.action == "status":
@@ -216,5 +254,5 @@ def run_reviews(args, store, now, get=None, sleep=time.sleep, clock=time.monoton
             if not reviews:
                 worst = 1
         else:
-            worst = max(worst, collect_brand(slug, args, store, now, get, sleep, clock))
+            worst = max(worst, collect_brand(slug, args, store, now, get, sleep, clock, sniff))
     return worst

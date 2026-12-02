@@ -38,6 +38,14 @@ def test_the_shipped_pool_holds_every_approved_model_of_every_enabled_free_provi
     for r in POOL:
         per[r["provider"]] = per.get(r["provider"], 0) + 1
     assert per and sum(per.values()) == len(POOL)
+    expected = {}
+    for provider, _model in approved:
+        expected[provider] = expected.get(provider, 0) + 1
+    assert per == expected                                                                                   # the exact count of each provider (derived from the approved list less the clean-up's removals, so a model the daily health run drops does not break it)
+    order = [r["provider"] for r in POOL]
+    proven = ("groq", "openrouter", "cloudflare", "google", "cohere", "zhipu")                                # the proven providers come first, then the newer ones (the original first-10 check, kept without pinning names a daily clean-up may remove)
+    newest = ("anyapi", "xkiro", "pollinations", "bazaarlink", "ovh", "aihorde", "requesty")
+    assert order[0] == "groq" and all(p in proven for p in order[:12]) and all(i >= 12 for i, p in enumerate(order) if p in newest)
     assert ("kilo", "kilo-auto/free") in keys(POOL) and ("kilo", "nvidia/nemotron-3-super-120b-a12b:free") not in keys(POOL) and ("zhipu", "glm-4.6v-flash") in keys(POOL) and ("nvidia", "google/gemma-4-31b-it") not in keys(POOL) and ("nvidia", "meta/llama-4-maverick-17b-128e-instruct") not in keys(POOL)
 
 

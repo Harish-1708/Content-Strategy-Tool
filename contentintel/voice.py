@@ -372,8 +372,9 @@ class ApifyVoice:
     CEILINGS = {"tiktok": 0.50, "instagram": 0.25, "reddit": 0.25}                      # the least each actor accepts per call
     HARD_CEILING = 1.00                                                   # whatever an override says, a call can never be allowed more than this
 
-    def __init__(self, apify, ledger, *, per_run=40, monthly=60, shared_cap=100, max_cost_usd=None, normalize=None, budget_fn=None, run_usd_cap=3.0, day="", keys=4, daily=None):
+    def __init__(self, apify, ledger, *, per_run=40, monthly=60, shared_cap=100, max_cost_usd=None, normalize=None, budget_fn=None, run_usd_cap=3.0, day="", keys=4, daily=None, reddit_tokens=()):
         self.apify, self.ledger = apify, ledger
+        self.reddit_tokens = [t for t in dict.fromkeys(str(x) for x in reddit_tokens) if t]                  # the stored Reddit session's own cookie values the actor asks for (sessionToken), tried in order; never printed
         self.day, self.keys, self.daily = day, keys, daily                                      # with a day, the lane also keeps to its daily share of the month (apify_budget): no feature uses its month in two or three days
         self.per_run, self.monthly, self.shared_cap = (max(1, min(300, int(per_run))), max(1, min(2000, int(monthly))), max(0, min(10000, int(shared_cap))))          # clamped here too, not only by the caller
         self.budget_fn = budget_fn                                           # () -> dollars Apify says are left across all keys, or None when unknown
@@ -385,6 +386,12 @@ class ApifyVoice:
         self.attempted = 0                                                   # calls actually made to Apify (an ask that every source refused makes none)
         self.normalize = normalize
         self.spent_this_run = 0
+
+    def _hide(self, text):
+        """The text with any Reddit session token it echoes replaced, so a failure line can never carry one."""
+        for token in self.reddit_tokens:
+            text = text.replace(token, "[session token]")
+        return text
 
     def ceiling(self, source):
         """The cost ceiling for a call: the actor's own minimum, or an override clamped between that minimum and the hard ceiling (an override cannot go below what the actor accepts, nor above 1 dollar)."""
@@ -435,11 +442,12 @@ class ApifyVoice:
                 notes.append(f"apify {source} for {topic!r}: not asked (Apify reports ${left:.2f} left on the best key this cycle, less than this call's ${self.ceiling(source):g} ceiling)")
                 continue
 
-            def payload_for(count, alt=False):
+            def payload_for(count, alt=False, token=""):
                 if source == "reddit":
+                    extra = {"sessionToken": token} if token else {}                  # the actor wants a logged-in Reddit session for searches (Voice #47: "searches require a sessionToken" in both forms)
                     if alt:                                                          # the same search as a search address, the form the actor's own page uses
-                        return {"startUrls": [{"url": f"https://www.reddit.com/search/?q={quote(topic)}&sort=top"}], "maxItems": count, "maxPostCount": count, "skipComments": True}
-                    return {"searches": [topic], "searchPosts": True, "searchComments": False, "maxItems": count, "sort": "top"}
+                        return {"startUrls": [{"url": f"https://www.reddit.com/search/?q={quote(topic)}&sort=top"}], "maxItems": count, "maxPostCount": count, "skipComments": True, **extra}
+                    return {"searches": [topic], "searchPosts": True, "searchComments": False, "maxItems": count, "sort": "top", **extra}
                 return {"searchQueries": [topic], "resultsPerPage": count} if source == "tiktok" else {"hashtags": [tag], "resultsType": "posts", "resultsLimit": count}
             if source == "reddit" and self.reddit_failures >= REDDIT_BREAKER:
                 notes.append(f"apify reddit for {topic!r}: not asked (the Reddit actor already failed {self.reddit_failures} times in this run, so it is left alone for the rest of it)")
@@ -450,12 +458,12 @@ class ApifyVoice:
             self.committed_usd += self.ceiling(source)
             try:
                 try:
-                    raw = self.apify.run(self.ACTORS[source], payload_for(n), max_items=n, max_cost_usd=self.ceiling(source))
+                    raw = self.apify.run(self.ACTORS[source], payload_for(n, token=(self.reddit_tokens[0] if self.reddit_tokens else "")), max_items=n, max_cost_usd=self.ceiling(source))
                 except Exception as exc:                                          # noqa: BLE001 - one retry: an actor run that timed out on Apify's side (a smaller ask finishes sooner), or a Reddit refusal of the input (HTTP 400: the other form of the same search)
                     if source == "reddit" and ("HTTP 400" in str(exc) or "sessionToken" in str(exc) or "Invalid input" in str(exc)) and self.committed_usd + self.ceiling(source) <= self.run_usd_cap:
-                        notes.append(f"apify reddit for {topic!r}: the search form was refused ({scrub(str(exc), 160)}); asking once more as a search address")
+                        notes.append(f"apify reddit for {topic!r}: the search form was refused ({self._hide(scrub(str(exc), 160))}); asking once more as a search address")
                         refused = True                                            # a call Apify refused at the door cost nothing: only the second call's ceiling stays committed
-                        raw = self.apify.run(self.ACTORS[source], payload_for(n, alt=True), max_items=n, max_cost_usd=self.ceiling(source))
+                        raw = self.apify.run(self.ACTORS[source], payload_for(n, alt=True, token=(self.reddit_tokens[1] if len(self.reddit_tokens) > 1 else self.reddit_tokens[0] if self.reddit_tokens else "")), max_items=n, max_cost_usd=self.ceiling(source))
                     else:
                         if "timed-out" not in str(exc).lower() or isinstance(exc, ApifyRunUnfinished) or n < 2:
                             raise                                                   # an unfinished run may still be going server-side: starting it again would run, and charge, twice
@@ -471,7 +479,7 @@ class ApifyVoice:
                 self.committed_usd -= calls * self.ceiling(source)                # a call that returned nothing is not money spent: its ceiling is given back, so a failing actor cannot eat the whole run's cap and block the asks after it
                 if source == "reddit":
                     self.reddit_failures += 1
-                notes.append(f"apify {source} for {topic!r}: {exc.__class__.__name__}: {scrub(str(exc), 520)}" + (" (nothing was charged: the call returned no items)" if source == "reddit" else ""))
+                notes.append(f"apify {source} for {topic!r}: {exc.__class__.__name__}: {self._hide(scrub(str(exc), 520))}" + (" (nothing was charged: the call returned no items)" if source == "reddit" else ""))
                 if source == "reddit":                                                      # a failed ask still says what was attempted and spent, like the TikTok and Instagram lines
                     notes.append(f"apify reddit quality for {topic!r}: asked for {n}, 0 read, 0 usable, $0.00 spent (ceiling ${self.ceiling(source):g} a call, {'2 calls made' if refused else '1 call made'}, none charged); 0 post(s)")
                 continue
@@ -500,6 +508,29 @@ class ApifyVoice:
             if source == "reddit":
                 notes.append(f"apify reddit quality for {topic!r}: asked for {n}, {len(raw)} read, {len(got)} usable, at most ${calls * self.ceiling(source):.2f} spent (ceiling ${self.ceiling(source):g} a call, {calls} call(s) charged" + (", after the first form was refused" if refused else "") + f"); {reddit_quality(raw)}")
         return items, notes
+
+
+REDDIT_TOKEN_COOKIES = ("reddit_session", "token_v2")        # the cookies of a logged-in Reddit session the Apify actor can take as its sessionToken, in the order they are tried
+
+
+def reddit_session_tokens(environ):
+    """The sessionToken candidates held in the stored Reddit session (the REDDIT_SESSION_B64 secret the Sessions check already accepts): the values of its reddit_session and token_v2 cookies, [] when it is not set or holds neither.
+    Only the values are returned (never printed: every failure line is scrubbed); nothing new has to be pasted."""
+    raw = (environ.get("REDDIT_SESSION_B64") or "").strip()
+    if not raw:
+        return []
+    try:
+        from .sessions import decode_session
+        cookies = decode_session(raw).get("cookies") or []
+    except Exception:                                                                                  # noqa: BLE001 - an unreadable session is simply "no token": the Sessions check names the problem
+        return []
+    out = []
+    for name in REDDIT_TOKEN_COOKIES:
+        for c in cookies:
+            if c.get("name") == name and "reddit.com" in str(c.get("domain", "")) and str(c.get("value", "")).strip():
+                out.append(str(c["value"]).strip())
+                break
+    return out
 
 
 REDDIT_BREAKER = 2                           # a Reddit actor that fails this many times in a row is not asked again in the same run

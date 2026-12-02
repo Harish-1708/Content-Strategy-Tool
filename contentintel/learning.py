@@ -1,0 +1,279 @@
+"""Stage 6 learning machinery: results in, brand memory out, experiments judged, public engagement matched to ads.
+
+Built and tested on SAMPLE data (no brand has real results in the store yet): the day a real export is imported the same code runs on it. Nothing here names a brand, an angle or a product: every group name comes from the rows.
+
+ 1. Results import: an ads-manager export (CSV) becomes rows {ad, concept, angle, format, spend, impressions, clicks, purchases, revenue, date}, kept per brand and never added twice.
+ 2. Brand memory: rows grouped by angle / format / concept; a group is called a WINNER or a LOSER only when it has enough spend and impressions to say so, otherwise it is "too early" and says how much more is needed.
+ 3. Experiments: a plan (hypothesis, metric, variants, the sample each arm needs) and a verdict from a two-proportion test; never a winner declared on a small sample.
+ 4. Public engagement: each ad is matched to the organic post it came from where one exists (same Page, same words), own organic posts are listed with their reactions, comments and shares, and the COVERAGE (how many ads had a post) is stated.
+    It is a proxy: reactions, comments and shares are resonance, not conversion, and a dark post (an ad that never existed as a Page post) has no public counterpart at all. Both limits are written into every report."""
+import csv
+import difflib
+import io
+import math
+import re
+
+LIMITS = ("Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
+          "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.")
+MIN_SPEND = 100.0            # a group with less spend than this (in the export's currency) is "too early"
+MIN_IMPRESSIONS = 5000
+WIN_RATIO = 1.2              # a winner earns at least this much per unit of spend relative to the brand's overall
+LOSE_RATIO = 0.8
+MATCH_SIMILARITY = 0.8
+
+_ALIASES = {"ad": ("ad name", "ad", "name", "creative", "ad_name"),
+            "concept": ("concept", "creative concept", "idea"),
+            "angle": ("angle", "messaging angle", "theme"),
+            "format": ("format", "creative type", "ad format", "type"),
+            "spend": ("amount spent (usd)", "amount spent", "spend", "cost"),
+            "impressions": ("impressions",),
+            "clicks": ("link clicks", "clicks", "clicks (all)"),
+            "purchases": ("purchases", "results", "conversions"),
+            "revenue": ("purchase conversion value", "purchases conversion value", "revenue", "conversion value"),
+            "date": ("day", "date", "reporting starts"),
+            "post_url": ("post url", "post link", "effective object story id", "post id")}
+
+
+def _num(value):
+    text = re.sub(r"[^\d.\-]", "", str(value or "").replace(",", ""))
+    try:
+        return float(text) if text not in ("", "-", ".") else 0.0
+    except ValueError:
+        return 0.0
+
+
+def parse_results_csv(text):
+    """(rows, skipped): an ads-manager export. A row needs an ad name and some spend or impressions; anything else is counted as skipped, never guessed."""
+    reader = csv.DictReader(io.StringIO(text or ""))
+    low = {name: name.strip().lower() for name in (reader.fieldnames or [])}
+    pick = {}
+    for key, names in _ALIASES.items():
+        for original, lowered in low.items():
+            if lowered in names:
+                pick[key] = original
+                break
+    rows, skipped = [], 0
+    for raw in reader:
+        row = {k: (raw.get(pick[k]) or "").strip() if k in pick else "" for k in _ALIASES}
+        for k in ("spend", "impressions", "clicks", "purchases", "revenue"):
+            row[k] = _num(row[k])
+        if not row["ad"] or (row["spend"] <= 0 and row["impressions"] <= 0):
+            skipped += 1
+            continue
+        rows.append(row)
+    return rows, skipped
+
+
+def row_key(row):
+    return "|".join(str(row.get(k, "")) for k in ("ad", "date", "spend", "impressions"))
+
+
+def merge_results(existing, fresh):
+    """(all rows, how many were new): the same ad on the same day with the same figures is never added twice."""
+    have = {row_key(r) for r in existing}
+    added = [r for r in fresh if row_key(r) not in have]
+    return list(existing) + added, len(added)
+
+
+def load(store, slug):
+    return store.read_extra(slug, "learning") or {"results": [], "experiments": []}
+
+
+def save(store, slug, data, now):
+    data = dict(data)
+    data["updated"] = now
+    store.write_extra(slug, "learning", data)
+
+
+def _totals(rows):
+    t = {k: sum(r.get(k, 0.0) for r in rows) for k in ("spend", "impressions", "clicks", "purchases", "revenue")}
+    t["roas"] = t["revenue"] / t["spend"] if t["spend"] > 0 else 0.0
+    t["ctr"] = t["clicks"] / t["impressions"] if t["impressions"] > 0 else 0.0
+    t["cpa"] = t["spend"] / t["purchases"] if t["purchases"] > 0 else None
+    return t
+
+
+def brand_memory(results, min_spend=MIN_SPEND, min_impressions=MIN_IMPRESSIONS):
+    """What the results say, by dimension: [{dimension, name, ads, spend, roas, ctr, cpa, verdict, note}]. A verdict needs enough spend AND impressions; otherwise it is 'too early' with what is missing."""
+    overall = _totals(results)
+    out = []
+    for dim in ("angle", "format", "concept"):
+        groups = {}
+        for r in results:
+            name = (r.get(dim) or "").strip()
+            if name:
+                groups.setdefault(name, []).append(r)
+        for name, rows in sorted(groups.items()):
+            t = _totals(rows)
+            entry = {"dimension": dim, "name": name, "ads": len({r["ad"] for r in rows}), "spend": round(t["spend"], 2), "roas": round(t["roas"], 2),
+                     "ctr": round(t["ctr"], 4), "cpa": None if t["cpa"] is None else round(t["cpa"], 2)}
+            if t["spend"] < min_spend or t["impressions"] < min_impressions:
+                entry["verdict"] = "too early"
+                entry["note"] = f"needs {max(0.0, min_spend - t['spend']):.0f} more spend and {max(0, int(min_impressions - t['impressions']))} more impressions before it can be judged"
+            elif overall["roas"] > 0 and t["roas"] >= overall["roas"] * WIN_RATIO:
+                entry["verdict"] = "winner"
+                entry["note"] = f"returns {t['roas']:.2f} per unit spent against {overall['roas']:.2f} overall"
+            elif t["roas"] <= overall["roas"] * LOSE_RATIO:
+                entry["verdict"] = "loser"
+                entry["note"] = f"returns {t['roas']:.2f} per unit spent against {overall['roas']:.2f} overall"
+            else:
+                entry["verdict"] = "in line"
+                entry["note"] = f"returns {t['roas']:.2f} against {overall['roas']:.2f} overall: no clear difference"
+            out.append(entry)
+    return out
+
+
+def memory_lines(memory):
+    """The memory as plain lines a brief can read: winners and losers first, then what is still too early."""
+    order = {"winner": 0, "loser": 1, "in line": 2, "too early": 3}
+    return [f"{m['dimension']} '{m['name']}': {m['verdict']} ({m['ads']} ad(s), spend {m['spend']}): {m['note']}" for m in sorted(memory, key=lambda m: (order[m["verdict"]], m["dimension"], m["name"]))]
+
+
+# ---------------------------------------------------------------------------------------
+# experiments
+# ---------------------------------------------------------------------------------------
+
+def plan_experiment(name, hypothesis, metric, variants, baseline_rate, minimum_lift=0.2):
+    """A plan: the sample each arm needs to see a relative lift of `minimum_lift` over `baseline_rate` (80% power, 5% significance, the usual two-proportion approximation)."""
+    if len(variants) < 2 or len(set(variants)) != len(variants):
+        raise ValueError("an experiment needs at least two different variants")
+    if not 0 < baseline_rate < 1:
+        raise ValueError("baseline_rate must be between 0 and 1 (for example 0.02 for a 2% conversion rate)")
+    p1, p2 = baseline_rate, min(0.999, baseline_rate * (1 + minimum_lift))
+    pbar = (p1 + p2) / 2
+    n = ((1.96 * math.sqrt(2 * pbar * (1 - pbar)) + 0.84 * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2) / ((p2 - p1) ** 2)
+    return {"name": name, "hypothesis": hypothesis, "metric": metric, "variants": list(variants), "baseline_rate": baseline_rate,
+            "minimum_lift": minimum_lift, "per_arm": int(math.ceil(n)), "status": "planned"}
+
+
+def _p_value(z):
+    return math.erfc(abs(z) / math.sqrt(2))
+
+
+def evaluate_experiment(plan, counts):
+    """counts: {variant: (events, trials)}. Returns {verdict, detail, arms}: 'winner', 'no difference yet' or 'needs more data'; a winner needs every arm to have reached the planned sample AND p < 0.05 against the best other arm."""
+    arms = {v: counts.get(v, (0, 0)) for v in plan["variants"]}
+    rate = {v: (e / t if t else 0.0) for v, (e, t) in arms.items()}
+    short = [v for v, (_e, t) in arms.items() if t < plan["per_arm"]]
+    ranked = sorted(arms, key=lambda v: -rate[v])
+    top, nxt = ranked[0], ranked[1]
+    (e1, n1), (e2, n2) = arms[top], arms[nxt]
+    p = None
+    if n1 and n2:
+        pool = (e1 + e2) / (n1 + n2)
+        se = math.sqrt(pool * (1 - pool) * (1 / n1 + 1 / n2))
+        p = _p_value((rate[top] - rate[nxt]) / se) if se > 0 else 1.0
+    if short:
+        return {"verdict": "needs more data", "p_value": p, "arms": rate, "detail": f"{', '.join(short)} has not reached the planned {plan['per_arm']} per arm yet: no winner is declared on a small sample"}
+    if p is not None and p < 0.05:
+        return {"verdict": "winner", "winner": top, "p_value": round(p, 4), "arms": rate, "detail": f"{top} beat {nxt} ({rate[top]:.2%} against {rate[nxt]:.2%}, p={p:.3f})"}
+    return {"verdict": "no difference yet", "p_value": None if p is None else round(p, 4), "arms": rate, "detail": f"{top} leads {nxt} but the gap is within chance (p={p:.3f}); keep running or call it a tie"}
+
+
+# ---------------------------------------------------------------------------------------
+# public engagement
+# ---------------------------------------------------------------------------------------
+
+def _norm(text):
+    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", str(text or "").lower()).split())
+
+
+def _same_page(ad, post):
+    a = {str(ad.get(k) or "").lower() for k in ("page_id", "handle") if ad.get(k)}
+    b = {str(post.get(k) or "").lower() for k in ("page_id", "handle") if post.get(k)}
+    return bool(a & b)
+
+
+def match_ads_to_posts(ads, posts):
+    """([{ad, post, score}], coverage): an ad matches the Page post whose words it carries (same Page, text similarity >= 0.8, or the ad's own link is the post's address)."""
+    matches = []
+    for ad in ads:
+        best, score = None, 0.0
+        for post in posts:
+            if ad.get("url") and ad["url"] == post.get("url"):
+                best, score = post, 1.0
+                break
+            if not _same_page(ad, post) or not _norm(ad.get("text")) or not _norm(post.get("text")):
+                continue
+            s = difflib.SequenceMatcher(None, _norm(ad["text"]), _norm(post["text"])).ratio()
+            if s > score:
+                best, score = post, s
+        if best is not None and score >= MATCH_SIMILARITY:
+            matches.append({"ad": ad["item_id"], "post": best["item_id"], "score": round(score, 2),
+                            "reactions": best.get("likes"), "comments": best.get("comments"), "shares": best.get("shares")})
+    coverage = {"ads": len(ads), "matched": len(matches), "share": round(len(matches) / len(ads), 2) if ads else 0.0}
+    return matches, coverage
+
+
+def engagement_report(ads, posts, own_handles=()):
+    """Plain lines: the coverage first (with the two limits), then own organic posts by engagement. Engagement = reactions + comments + shares, reported as it is, never scaled into a conversion figure."""
+    matches, cov = match_ads_to_posts(ads, posts)
+    lines = [f"Public engagement matched to {cov['matched']} of {cov['ads']} ad(s) ({cov['share']:.0%} coverage); a proxy only."]
+    lines += list(LIMITS)
+    own = [p for p in posts if str(p.get("handle") or "").lower() in {h.lower() for h in own_handles}] if own_handles else []
+    for post in sorted(own, key=lambda p: -((p.get("likes") or 0) + (p.get("comments") or 0) + (p.get("shares") or 0)))[:10]:
+        lines.append(f"own post {post['item_id']}: {post.get('likes') or 0} reactions, {post.get('comments') or 0} comments, {post.get('shares') or 0} shares")
+    return lines, matches, cov
+
+
+# ---------------------------------------------------------------------------------------
+# command
+# ---------------------------------------------------------------------------------------
+
+def sample_rows():
+    """Invented figures that exercise every verdict (used by `learn --action sample` and the tests; never stored)."""
+    base = {"concept": "", "format": "video", "clicks": 0.0, "date": "2026-01-01", "post_url": ""}
+    rows = [dict(base, ad="A1", angle="proof", format="video", spend=400.0, impressions=40000.0, clicks=800.0, purchases=20.0, revenue=1600.0),
+            dict(base, ad="A2", angle="proof", format="image", spend=300.0, impressions=30000.0, clicks=500.0, purchases=12.0, revenue=1100.0),
+            dict(base, ad="B1", angle="comfort", format="video", spend=400.0, impressions=45000.0, clicks=450.0, purchases=6.0, revenue=420.0),
+            dict(base, ad="C1", angle="gift", format="image", spend=40.0, impressions=2000.0, clicks=20.0, purchases=1.0, revenue=60.0),
+            dict(base, ad="D1", angle="price", format="video", spend=300.0, impressions=30000.0, clicks=450.0, purchases=9.0, revenue=800.0)]
+    return rows
+
+
+def add_parsers(sub, common):
+    p = sub.add_parser("learn", help="Stage 6 learning: import ad results, show the brand memory (winners, losers, too early), plan and judge experiments, match public engagement to ads; 'sample' runs it all on invented figures")
+    common(p)
+    p.add_argument("--action", choices=["import", "memory", "engagement", "sample"], default="memory")
+    p.add_argument("--brand", default="")
+    p.add_argument("--file", default="", help="import: the ads-manager export (CSV); default imports/<brand>-ad-results.csv")
+
+
+def run_learn(args, store, now):
+    from pathlib import Path
+    if args.action == "sample":
+        rows = sample_rows()
+        for line in memory_lines(brand_memory(rows)):
+            print(line)
+        plan = plan_experiment("sample", "proof beats comfort", "purchase rate", ["proof", "comfort"], 0.02)
+        print(f"experiment plan: {plan['per_arm']} per arm to see a 20% lift over 2%")
+        print("experiment verdict:", evaluate_experiment(plan, {"proof": (60, 2000), "comfort": (40, 2000)})["verdict"], "(too few per arm)")
+        return 0
+    if not args.brand:
+        print("learn: name a brand with --brand")
+        return 1
+    data = load(store, args.brand)
+    if args.action == "import":
+        path = Path(args.file or f"imports/{args.brand}-ad-results.csv")
+        if not path.is_file():
+            print(f"{args.brand}: no results export at {path}: upload the ads-manager export (CSV) there or name another file")
+            return 1
+        rows, skipped = parse_results_csv(path.read_text(encoding="utf-8", errors="replace"))
+        data["results"], added = merge_results(data.get("results", []), rows)
+        save(store, args.brand, data, now)
+        print(f"{args.brand}: read {len(rows)} result row(s) from {path} ({skipped} skipped: no ad name or no spend), {added} new; the store holds {len(data['results'])}")
+        return 0 if rows else 1
+    if args.action == "memory":
+        if not data.get("results"):
+            print(f"{args.brand}: no results imported yet, so nothing has been learned (learn --action import)")
+            return 0
+        for line in memory_lines(brand_memory(data["results"])):
+            print(f"{args.brand}: {line}")
+        return 0
+    collected = [i for rec in store.read_collected(args.brand) for i in rec.get("items", [])]
+    ads = [i for i in collected if i.get("source") == "meta_ads"]
+    posts = [i for i in collected if i.get("source") in ("facebook", "instagram", "tiktok")]
+    lines, _matches, _cov = engagement_report(ads, posts)
+    for line in lines:
+        print(f"{args.brand}: {line}")
+    return 0

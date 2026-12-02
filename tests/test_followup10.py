@@ -471,7 +471,7 @@ def test_the_search_finds_candidates_the_reviewer_confirms_one_and_every_rejecti
     found = AF.find_accounts(DUDE, search_for({"tiktok": TT}), reviewer({"https://www.tiktok.com/@duderobe", "https://www.tiktok.com/@robefans99"}))
     assert [(a["platform"], a["name"], a["reason"]) for a in found["accounts"]] == [("tiktok", "duderobe", "verdict for duderobe")]
     why = {r["name"]: r["why"] for r in found["rejected"]}
-    assert why["robefans99"].startswith("its handle (robefans99) shares nothing with the brand's name or website") and why["duderobefanpage"] == "verdict for duderobefanpage"[:0] or why["duderobefanpage"] == "verdict for duderobefanpage"
+    assert why["robefans99"].startswith("its handle (robefans99) shares nothing with the brand's name or website") and why["duderobefanpage"] == "verdict for duderobefanpage"
     assert found["searches"] == 6 and found["errors"] == []
     text = "\n".join(AF.describe(found))
     assert "confirmed as the brand's own tiktok account: https://www.tiktok.com/@duderobe (verdict for duderobe)" in text and "rejected tiktok https://www.tiktok.com/@robefans99: its handle" in text
@@ -515,7 +515,6 @@ def test_when_the_pages_name_no_account_the_brand_is_searched_for_the_account_is
     assert calls == ["duderobe"] and "confirmed by a reviewer on 2026-12-02 (remembered)" in "\n".join(again)                                                # no second search inside 30 days
     FF.fetch_brand(DUDE, {}, store, drive, "2027-01-05T00:00:00Z", **deps)
     assert calls == ["duderobe", "duderobe"]                                                                                                            # after 30 days it is searched and confirmed again
-    store.write_extra("duderobe", "footage_fetch", {**FF.load(store, "duderobe"), "found_accounts": {"at": "2026-12-01T00:00:00Z", "accounts": [{"platform": "tiktok", "name": "x"}]}}) if False else None
 
 
 def test_when_nothing_is_confirmed_the_run_says_what_it_found_and_why_it_was_rejected_and_gives_the_own_accounts_line(tmp_path):

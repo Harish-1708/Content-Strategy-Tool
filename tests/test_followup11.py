@@ -39,7 +39,7 @@ def test_a_product_page_that_answers_404_is_marked_gone_only_when_the_stores_own
     server = PageStore(404, 200)                                                                       # the page address answers 404 but the store's product data still has the product
     reviews_cli.run_reviews(collect_args(), store, NOW, get=server.get, sleep=lambda s: None)
     out = capsys.readouterr().out
-    assert R.load(store, "duderobe").get("collect", {}) == {} and "the product page answered 404 but the store's own product data still lists it: not marked gone, asked again next run" in out
+    assert R.load(store, "duderobe").get("collect", {}) == {} and "the product page answered 404 but the store's own product data answered 200 (not 404 or 410): not marked gone, asked again next run" in out
     assert [u for u in server.asked if u.endswith(".json")] == ["https://duderobe.com/products/dead.json", "https://duderobe.com/products/live.json"]
     both = PageStore(404, 404)
     reviews_cli.run_reviews(collect_args(), store, NOW, get=both.get, sleep=lambda s: None)
@@ -112,7 +112,7 @@ def test_a_reddit_actor_that_wants_a_session_token_is_asked_again_as_a_search_ad
     first = next(n for n in notes if "the search form was refused" in n)
     assert "sessionToken" in first
     long = V.scrub("x" * 10, 520)
-    assert long == "x" * 10 and 'scrub(str(exc), 520)' in Path("contentintel/voice.py").read_text(encoding="utf-8") and "self._clean(pick)[:400]" in Path("contentintel/apify.py").read_text(encoding="utf-8")
+    assert long == "x" * 10 and 'scrub(str(exc), 520)' in Path("contentintel/voice.py").read_text(encoding="utf-8") and "cut_at_word(self._clean(pick), 600)" in Path("contentintel/apify.py").read_text(encoding="utf-8")
 
 
 def test_a_live_acceptance_message_is_cut_at_the_end_of_a_clause_never_mid_word():
@@ -367,7 +367,7 @@ def test_the_retargeted_checks_are_applied_and_the_retired_ones_are_gone():
     assert not ids & set(T.RETIRED) and "u73z-page-limit" not in {m[0] for m in RS.UPDATED_IDS_LIST} if hasattr(RS, "UPDATED_IDS_LIST") else True
 
 
-def test_every_sabotage_check_targets_text_that_exists_exactly_once_and_never_a_file_the_health_run_rewrites():
+def test_every_sabotage_check_targets_text_that_exists_exactly_once():
     sys.path.insert(0, "tests/sabotage")
     import run_observatory_sabotage as RS
     texts, bad = {}, []
