@@ -2,30 +2,38 @@
  "brand": "swoveralls",
  "coverage": {
   "by_field": {
-   "first sentence of the text": 2,
-   "hook_line": 22
+   "first sentence of the text": 5,
+   "hook_line": 20
   },
   "by_platform": {
+   "facebook": [
+    0,
+    2
+   ],
    "instagram": [
-    6,
-    27
+    7,
+    32
    ],
    "meta_ads": [
     3,
-    19
+    21
+   ],
+   "observatory": [
+    2,
+    2
    ],
    "tiktok": [
-    12,
-    46
+    11,
+    47
    ],
    "web": [
-    3,
-    14
+    2,
+    13
    ]
   },
-  "kept": 106,
-  "rate": 0.226,
-  "tagged": 24,
+  "kept": 117,
+  "rate": 0.214,
+  "tagged": 25,
   "untagged_sample": [
    {
     "id": "IB-0008",
@@ -74,7 +82,7 @@
    "confidence": "low",
    "formula": "ig:26",
    "items": 1,
-   "lift": 4.8,
+   "lift": 4.17,
    "name": "The Superlative",
    "note": "",
    "winners": 1
@@ -83,8 +91,17 @@
    "confidence": "low",
    "formula": "ig:17",
    "items": 1,
-   "lift": 4.8,
+   "lift": 4.17,
    "name": "Head To Head",
+   "note": "",
+   "winners": 1
+  },
+  {
+   "confidence": "low",
+   "formula": "ig:13",
+   "items": 1,
+   "lift": 4.17,
+   "name": "Before And After, On Screen",
    "note": "",
    "winners": 1
   },
@@ -92,7 +109,7 @@
    "confidence": "low",
    "formula": "ig:14",
    "items": 2,
-   "lift": 2.4,
+   "lift": 2.08,
    "name": "The Callout",
    "note": "",
    "winners": 1
@@ -100,20 +117,11 @@
   {
    "confidence": "medium",
    "formula": "ig:11",
-   "items": 13,
-   "lift": 0.74,
+   "items": 15,
+   "lift": 0.56,
    "name": "Numbered With A Favourite",
    "note": "",
    "winners": 2
-  },
-  {
-   "confidence": "low",
-   "formula": "ig:16",
-   "items": 3,
-   "lift": 0.0,
-   "name": "The Verbatim Question",
-   "note": "",
-   "winners": 0
   },
   {
    "confidence": "low",
@@ -126,10 +134,10 @@
   },
   {
    "confidence": "low",
-   "formula": "ig:13",
-   "items": 1,
+   "formula": "ig:16",
+   "items": 2,
    "lift": 0.0,
-   "name": "Before And After, On Screen",
+   "name": "The Verbatim Question",
    "note": "",
    "winners": 0
   },
@@ -143,10 +151,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-11-30T19:56:32Z",
+ "generated_at": "2026-12-02T20:12:50Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-11-30T19:56:31Z",
+  "checked_at": "2026-12-02T20:12:48Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -157,8 +165,8 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 24 of 106 kept item(s) (22%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
-  "7 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
+  "the library names a formula for only 25 of 117 kept item(s) (21%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "8 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
   {
@@ -170,12 +178,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.76,
-    "momentum": 0.867,
-    "originality": 0.917,
+    "momentum": 0.844,
+    "originality": 0.92,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 81.4,
+   "score": 81.0,
    "title": "Every Wednesday = free coffee when you rock Swoveralls",
    "unknown": []
   },
@@ -195,6 +203,46 @@
    "platform": "meta_ads",
    "score": 79.3,
    "title": "Overalls you'll want to live in",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "_.marcelove._",
+   "id": "IB-0935",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.8,
+    "momentum": 0.933,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "instagram",
+   "score": 77.7,
+   "title": "cozy autumn vibes",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "prrissccillaaaa",
+   "id": "IB-0907",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.76,
+    "momentum": 0.978,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "tiktok",
+   "score": 77.4,
+   "title": "Get cozy with Swoveralls",
    "unknown": [
     "originality"
    ]
@@ -228,12 +276,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.8,
-    "momentum": 0.9,
+    "momentum": 0.878,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 77.0,
+   "score": 76.6,
    "title": "Swoveralls for effortless style",
    "unknown": [
     "originality"
@@ -248,14 +296,34 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.75,
-    "momentum": 0.922,
-    "originality": 0.458,
+    "momentum": 0.9,
+    "originality": 0.4,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.3,
+   "score": 74.0,
    "title": "One piece, endless effortless looks",
    "unknown": []
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "gudiyausa1",
+   "id": "IB-0904",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.66,
+    "momentum": 0.956,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "tiktok",
+   "score": 73.9,
+   "title": "Stay cozy and stylish with Swoveralls",
+   "unknown": [
+    "originality"
+   ]
   },
   {
    "confidence": "high",
@@ -266,12 +334,12 @@
     "evidence": 1.0,
     "feasibility": 0.6,
     "fit": 0.66,
-    "momentum": 0.844,
-    "originality": 0.958,
+    "momentum": 0.822,
+    "originality": 0.96,
     "strategic": 0.4
    },
    "platform": "tiktok",
-   "score": 74.1,
+   "score": 73.6,
    "title": "be yourself",
    "unknown": []
   },
@@ -294,72 +362,14 @@
    "unknown": [
     "originality"
    ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "Madepants",
-   "id": "IB-0671",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.61,
-    "momentum": 1.0,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "meta_ads",
-   "score": 73.3,
-   "title": "Women's Plaid Wide-Leg Overalls",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "ig:17",
-   "handle": "babyk22__",
-   "id": "IB-0654",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.5,
-    "fit": 0.68,
-    "momentum": 0.833,
-    "originality": 0.958,
-    "strategic": 0.4
-   },
-   "platform": "tiktok",
-   "score": 72.9,
-   "title": "Mom vs Dad: who dresses me better?",
-   "unknown": [
-    "feasibility"
-   ]
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:11",
-   "handle": "crazywiglady",
-   "id": "IB-0720",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.65,
-    "momentum": 0.933,
-    "originality": 0.458,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 72.5,
-   "title": "65 and still loving my Swoveralls",
-   "unknown": []
   }
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 106,
-  "tagged_with_a_formula": 24,
-  "winners": 34,
-  "with_signal": 99
+  "kept_items": 117,
+  "tagged_with_a_formula": 25,
+  "winners": 39,
+  "with_signal": 109
  },
  "weights": {
   "evidence": 0.1,
@@ -385,10 +395,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 27,
+   "group_n": 32,
    "handle": "gracemweston",
    "id": "IB-0472",
-   "multiple": 5721.03,
+   "multiple": 6767.86,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfJWyf2vViC/"
   },
@@ -396,10 +406,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 27,
+   "group_n": 32,
    "handle": "flipdaddie",
    "id": "IB-0275",
-   "multiple": 4360.98,
+   "multiple": 5158.94,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DJruFhIx1bG/"
   },
@@ -407,10 +417,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 46,
+   "group_n": 47,
    "handle": "roamory",
    "id": "IB-0469",
-   "multiple": 374.23,
+   "multiple": 998.74,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@roamory/video/7690253230793641247"
   },
@@ -418,21 +428,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 27,
-   "handle": "madysenbrikell",
-   "id": "IB-0687",
-   "multiple": 185.4,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/DgGDLtgPm7o/"
-  },
-  {
-   "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 46,
+   "group_n": 47,
    "handle": "cosyvera",
    "id": "IB-0470",
-   "multiple": 180.98,
+   "multiple": 483.0,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@cosyvera/video/7635561389922323734"
   },
@@ -440,45 +439,56 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 27,
-   "handle": "k.ityee",
-   "id": "IB-0496",
-   "multiple": 72.93,
+   "group_n": 32,
+   "handle": "madysenbrikell",
+   "id": "IB-0687",
+   "multiple": 219.33,
    "platform": "instagram",
-   "url": "https://www.instagram.com/reel/DIWLzXOzv90/"
+   "url": "https://www.instagram.com/p/DgGDLtgPm7o/"
   },
   {
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 27,
-   "handle": "elisabethjoyco",
-   "id": "IB-0550",
-   "multiple": 68.32,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/reel/C0MynUmL9dy/"
-  },
-  {
-   "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 27,
-   "handle": "arshii.muse_07",
-   "id": "IB-0498",
-   "multiple": 55.03,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/reel/DcLWqOBJdjV/"
-  },
-  {
-   "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 46,
+   "group_n": 47,
    "handle": "steffyweffy28",
    "id": "IB-0537",
-   "multiple": 49.59,
+   "multiple": 132.33,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@steffyweffy28/video/7666632924782955783"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 47,
+   "handle": "planetunya",
+   "id": "IB-0650",
+   "multiple": 129.26,
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@planetunya/video/7682494506955967758"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 47,
+   "handle": "mariah.moreland",
+   "id": "IB-0587",
+   "multiple": 124.22,
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@mariah.moreland/video/7516720233227226398"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 32,
+   "handle": "k.ityee",
+   "id": "IB-0496",
+   "multiple": 86.27,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DIWLzXOzv90/"
   }
  ]
 }

@@ -2,28 +2,28 @@
  "brand": "defi_snacks",
  "coverage": {
   "by_field": {
-   "first sentence of the text": 4,
-   "hook_line": 10,
+   "first sentence of the text": 5,
+   "hook_line": 11,
    "text": 1,
    "title": 1
   },
   "by_platform": {
    "instagram": [
     4,
-    26
+    33
    ],
    "meta_ads": [
-    8,
-    24
+    9,
+    25
    ],
    "tiktok": [
-    4,
-    17
+    5,
+    23
    ]
   },
-  "kept": 67,
-  "rate": 0.239,
-  "tagged": 16,
+  "kept": 81,
+  "rate": 0.222,
+  "tagged": 18,
   "untagged_sample": [
    {
     "id": "IB-0011",
@@ -72,16 +72,16 @@
    "confidence": "low",
    "formula": "ig:26",
    "items": 1,
-   "lift": 2.29,
+   "lift": 2.57,
    "name": "The Superlative",
    "note": "",
    "winners": 1
   },
   {
-   "confidence": "low",
+   "confidence": "medium",
    "formula": "ig:16",
-   "items": 6,
-   "lift": 1.9,
+   "items": 8,
+   "lift": 1.61,
    "name": "The Verbatim Question",
    "note": "",
    "winners": 5
@@ -90,7 +90,7 @@
    "confidence": "low",
    "formula": "ig:11",
    "items": 5,
-   "lift": 0.46,
+   "lift": 0.51,
    "name": "Numbered With A Favourite",
    "note": "",
    "winners": 1
@@ -123,10 +123,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-11-30T19:56:32Z",
+ "generated_at": "2026-12-02T20:12:50Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-11-30T19:56:31Z",
+  "checked_at": "2026-12-02T20:12:48Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -137,7 +137,7 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 16 of 67 kept item(s) (23%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks"
+  "the library names a formula for only 18 of 81 kept item(s) (22%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks"
  ],
  "opportunities": [
   {
@@ -149,12 +149,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.844,
-    "originality": 0.938,
+    "momentum": 0.822,
+    "originality": 0.944,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 78.8,
+   "score": 78.5,
    "title": "snack time made easy",
    "unknown": []
   },
@@ -179,22 +179,24 @@
    ]
   },
   {
-   "confidence": "high",
-   "formula": "ig:16",
-   "handle": "SnackCrate",
-   "id": "IB-0271",
+   "confidence": "medium",
+   "formula": "",
+   "handle": "this_tribe_of_ours",
+   "id": "IB-0447",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
-    "fit": 0.63,
-    "momentum": 1.0,
-    "originality": 0.625,
+    "fit": 0.74,
+    "momentum": 0.944,
+    "originality": 0.5,
     "strategic": 0.4
    },
-   "platform": "meta_ads",
-   "score": 75.8,
-   "title": "Snacks You Can’t Find Locally",
-   "unknown": []
+   "platform": "instagram",
+   "score": 76.1,
+   "title": "Find your happy snack",
+   "unknown": [
+    "originality"
+   ]
   },
   {
    "confidence": "medium",
@@ -219,19 +221,19 @@
   {
    "confidence": "medium",
    "formula": "",
-   "handle": "judithcudworth",
-   "id": "IB-0372",
+   "handle": "dianasnourishedlife",
+   "id": "IB-0444",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
-    "fit": 0.72,
-    "momentum": 0.944,
+    "fit": 0.74,
+    "momentum": 0.922,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.5,
-   "title": "take your desserts to the next level",
+   "score": 75.6,
+   "title": "Get your protein fix",
    "unknown": [
     "originality"
    ]
@@ -245,32 +247,34 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.57,
-    "momentum": 0.889,
-    "originality": 0.875,
+    "momentum": 0.867,
+    "originality": 0.889,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.5,
+   "score": 75.3,
    "title": "Your bag’s new best friend",
    "unknown": []
   },
   {
-   "confidence": "high",
-   "formula": "ig:14",
-   "handle": "acadodistribution",
-   "id": "IB-0403",
+   "confidence": "medium",
+   "formula": "",
+   "handle": "easyrecipegram",
+   "id": "IB-0441",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
-    "fit": 0.56,
-    "momentum": 0.889,
-    "originality": 0.875,
+    "fit": 0.68,
+    "momentum": 0.989,
+    "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
    "score": 75.2,
-   "title": "snack on-the-go",
-   "unknown": []
+   "title": "Indulge in sweetness",
+   "unknown": [
+    "originality"
+   ]
   },
   {
    "confidence": "high",
@@ -282,61 +286,59 @@
     "feasibility": 0.9,
     "fit": 0.56,
     "momentum": 1.0,
-    "originality": 0.688,
+    "originality": 0.722,
     "strategic": 0.4
    },
    "platform": "meta_ads",
-   "score": 74.6,
+   "score": 75.1,
    "title": "One Jar Will NOT Be Enough...",
    "unknown": []
   },
   {
    "confidence": "medium",
    "formula": "",
-   "handle": "Ahead France",
-   "id": "IB-0071",
+   "handle": "judithcudworth",
+   "id": "IB-0372",
    "parts": {
     "evidence": 1.0,
-    "feasibility": 0.6,
+    "feasibility": 0.9,
     "fit": 0.72,
-    "momentum": 1.0,
+    "momentum": 0.922,
     "originality": 0.5,
     "strategic": 0.4
    },
-   "platform": "meta_ads",
-   "score": 72.1,
-   "title": "Team dark or team milk chocolate? Be honest.",
+   "platform": "instagram",
+   "score": 75.0,
+   "title": "take your desserts to the next level",
    "unknown": [
     "originality"
    ]
   },
   {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "SnackCrate",
-   "id": "IB-0269",
+   "confidence": "high",
+   "formula": "ig:14",
+   "handle": "acadodistribution",
+   "id": "IB-0403",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.56,
-    "momentum": 1.0,
-    "originality": 0.5,
+    "momentum": 0.867,
+    "originality": 0.889,
     "strategic": 0.4
    },
-   "platform": "meta_ads",
-   "score": 71.8,
-   "title": "120M+ Snacks Delivered So Far",
-   "unknown": [
-    "originality"
-   ]
+   "platform": "instagram",
+   "score": 75.0,
+   "title": "snack on-the-go",
+   "unknown": []
   }
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 67,
-  "tagged_with_a_formula": 16,
-  "winners": 24,
-  "with_signal": 67
+  "kept_items": 81,
+  "tagged_with_a_formula": 18,
+  "winners": 30,
+  "with_signal": 81
  },
  "weights": {
   "evidence": 0.1,
@@ -351,10 +353,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 33,
    "handle": "shweta_sakode",
    "id": "IB-0184",
-   "multiple": 6675.9,
+   "multiple": 9382.35,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DZKBNa_siN7/"
   },
@@ -362,10 +364,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 33,
    "handle": "inspo_by_rio_",
    "id": "IB-0228",
-   "multiple": 2137.23,
+   "multiple": 3003.68,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/Ch99qc1D_U_/"
   },
@@ -373,10 +375,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 33,
    "handle": "ann_aknows",
    "id": "IB-0227",
-   "multiple": 1296.02,
+   "multiple": 1821.43,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DcoGPvEOJs7/"
   },
@@ -384,10 +386,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 33,
    "handle": "sivanskitchen",
    "id": "IB-0302",
-   "multiple": 789.98,
+   "multiple": 1110.24,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DgJMbZ1Cp2J/"
   },
@@ -395,10 +397,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 33,
    "handle": "mealplans",
    "id": "IB-0307",
-   "multiple": 614.04,
+   "multiple": 862.97,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DZ7dBLSkbuZ/"
   },
@@ -406,21 +408,32 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 33,
    "handle": "flavourful.spoonss",
    "id": "IB-0310",
-   "multiple": 258.73,
+   "multiple": 363.62,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DeJykR_g18y/"
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 23,
+   "handle": "amauryguichon",
+   "id": "IB-0412",
+   "multiple": 131.84,
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@amauryguichon/video/7469820419839626538"
   },
   {
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 33,
    "handle": "things0fbeauty",
    "id": "IB-0314",
-   "multiple": 76.63,
+   "multiple": 107.7,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DbqHsXUsE2L/"
   },
@@ -428,7 +441,7 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 17,
+   "group_n": 23,
    "handle": "katiefanggg",
    "id": "IB-0328",
    "multiple": 54.19,
@@ -439,23 +452,12 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 17,
+   "group_n": 23,
    "handle": "balancedbyelii",
    "id": "IB-0181",
    "multiple": 52.37,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@balancedbyelii/video/7670267511157607702"
-  },
-  {
-   "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 26,
-   "handle": "nutridoo",
-   "id": "IB-0315",
-   "multiple": 25.29,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/reel/DZph9OnIkgD/"
   }
  ]
 }
