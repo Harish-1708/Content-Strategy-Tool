@@ -1,8 +1,104 @@
 {
  "note": "what the pool judge said about each discovered topic (could it help this brand), kept 30 days so a topic is never judged twice",
  "verdicts": {
+  "competitor noticed: emmafy": {
+   "at": "2026-12-02",
+   "yes": true
+  },
+  "competitor noticed: free the sheep": {
+   "at": "2026-12-02",
+   "yes": true
+  },
+  "competitor noticed: kayarize": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "competitor noticed: kortney and karlee": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "competitor noticed: madepants": {
+   "at": "2026-12-02",
+   "yes": true
+  },
+  "competitor noticed: must have finds": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "competitor noticed: skims": {
+   "at": "2026-12-02",
+   "yes": true
+  },
+  "competitor noticed: the oodie": {
+   "at": "2026-12-02",
+   "yes": true
+  },
+  "competitor noticed: tiktok.com": {
+   "at": "2026-12-02",
+   "yes": false
+  },
   "dario oss models": {
    "at": "2026-11-25",
+   "yes": false
+  },
+  "emmafy: 2 new product page(s) in the sitemap": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: belty – the chunky buckle belt went on sale: $49.97 (was $124.97, 60% off)": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: belty – the chunky buckle belt: $99.94 to $49.97 (-50.0%)": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: jelly – the stadium-approved mini bag: discount 60% to 70%": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst3-hf-a90111": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/hooded-shacket-lst4-hf-kfg41l": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/standy-lst10-hf-chl85z": {
+   "at": "2026-12-02",
+   "yes": true
+  },
+  "emmafy: new page page: https://emmafy.com/pages/standy-lst8-7secrets-9deqgl": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: offers on https://emmafy.com/: ended black friday": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: page page left the sitemap: https://emmafy.com/pages/barrely-lst5-p1xo6t": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: page page left the sitemap: https://emmafy.com/pages/bucky-lst10-y1xlol": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: page page left the sitemap: https://emmafy.com/pages/glossy-lst10-pftrov": {
+   "at": "2026-12-02",
+   "yes": true
+  },
+  "emmafy: page page left the sitemap: https://emmafy.com/pages/hooded-shacket-lst3-e0tiur": {
+   "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: page page left the sitemap: https://emmafy.com/pages/standy-lst10-chl85z": {
+   "at": "2026-12-02",
+   "yes": true
+  },
+  "emmafy: wipey – the cutest wipes bag added to bogo (position 29)": {
+   "at": "2026-12-02",
    "yes": false
   },
   "hurried announcement alessandro masullo grh": {

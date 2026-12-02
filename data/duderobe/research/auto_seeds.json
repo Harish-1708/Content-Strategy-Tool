@@ -1,53 +1,51 @@
 {
- "generated_at": "2026-11-25T09:08:31Z",
+ "generated_at": "2026-12-02T11:50:54Z",
  "model": "claude-sonnet-5-5",
- "profile": "Brand: DudeRobe (duderobe.com), a shopify store with 29 products on sale or coming soon.\nbottoms: 2 products, $61-$72. Families: The Pants, The Shorts.\nmerch: 7 products, $25. Families: DudeRobe Tee - Best Seat In The House, DudeRobe Tee - Just Chillin', DudeRobe Tee - Welcome Home.\nother: 11 products, $98-$339. Families: Dad & LittleDude, Mom & LittleDude, The 1-Second Flannel, The BroThrow, The Couch Setup, The Couple Bundle, The Family Bundle, The SheRobe, The Whole House, The Whole Outfit, University of Michigan DudeRobe. 7 on sale.\nrobes_and_tops: 9 products, $68-$134. Families: UFC DudeRobe, IndoorCamo™ Limited Edition DudeRobe, Kids DudeRobe, Reversible DudeHoodie, The All-American (Dude)Robe, The DudeRobe, The Hef — A “Smoking Jacket” Robe. 1 limited edition.\nMaterials seen: polyester, rayon, spandex.\nPocket claims: 2.\nAudiences hinted: her (1 products), him (8 products), kids (1 products), sports_fans (4 products), wellness (1 products).",
- "profile_hash": "8991113a83940213",
+ "profile": "Brand: DudeRobe (duderobe.com), a shopify store with 16 products on sale or coming soon.\nbottoms: 2 products, $61-$72. Families: The Pants, The Shorts.\nother: 9 products, $98-$339. Families: Dad & LittleDude, Mom & LittleDude, The 1-Second Flannel, The BroThrow, The Couch Setup, The Couple Bundle, The Family Bundle, The SheRobe, The Whole House. 6 on sale.\nrobes_and_tops: 5 products, $68-$134. Families: IndoorCamo™ Limited Edition DudeRobe, Kids DudeRobe, Reversible DudeHoodie, The DudeRobe, The Hef — A “Smoking Jacket” Robe. 1 limited edition.\nMaterials seen: polyester, rayon, spandex.\nPocket claims: 2.\nAudiences hinted: her (1 products), him (7 products), kids (1 products), wellness (1 products).",
+ "profile_hash": "5519bf92d240ce9f",
  "seeds": {
   "benchmarks": [
    "The Oodie",
    "Cozy Earth",
-   "Barefoot Dreams",
    "Chubbies",
+   "Barefoot Dreams",
    "Gymshark",
    "Liquid Death",
-   "Carpe",
-   "Sand Cloud"
+   "Sand Cloud",
+   "SHEIN"
   ],
-  "context": "DudeRobe is an online Shopify store offering 29 loungewear and robe products for men, women, kids, and families, priced between $25 and $339. The catalog includes bottoms, tees, robes, hoodies, and themed bundles such as family and couple sets. Materials used are polyester, rayon, and spandex, with most items featuring two pockets. The brand targets a mixed audience including sports fans, wellness enthusiasts, and family shoppers.",
+  "context": "DudeRobe is a Shopify store that sells 16 loungewear products, including robes, tops, bottoms, and family matching bundles. Prices range from $61 to $339 and the items are made from polyester, rayon, and spandex with pocket details. The brand targets men, women, kids, and wellness‑focused consumers, emphasizing comfort and coordinated family styles. Distinctive offerings include reversible hoodies, an indoor‑camo limited edition robe, and bundled family sets.",
   "instagram_hashtags": [
-   "robe",
    "loungewear",
    "cozyvibes",
-   "familybundle",
-   "comfortwear"
+   "familymatching",
+   "comfortwear",
+   "limitededition"
   ],
   "keywords": {
    "adjacent": [
     "cozy blankets",
-    "athleisure shorts"
+    "athleisure wear"
    ],
    "cross_industry": [
     "limited edition drops",
-    "humorous family ads",
-    "sports fan merchandise"
+    "bundle offers"
    ],
    "direct": [
-    "men's robes",
-    "women's loungewear",
-    "family lounge sets"
+    "loungewear robes",
+    "men lounge pants"
    ]
   },
   "questions": [
-   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could DudeRobe adapt them to its product range and brand voice?",
-   "What creative messaging and visual themes resonate most with DudeRobe’s core audiences (men, women, kids, sports fans, wellness) for loungewear and family bundles?"
+   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could DudeRobe adapt those creative strategies to its loungewear and family bundle product line while maintaining its brand voice?",
+   "What creative assets (e.g., video storytelling, carousel product demos, user‑generated content) resonate most with wellness‑focused and family audiences for comfort apparel, and how should DudeRobe prioritize them in its Meta ad campaigns?"
   ],
   "tiktok_hashtags": [
-   "robe",
    "loungewear",
    "cozyhome",
-   "familystyle",
-   "comfort"
+   "familyfashion",
+   "comfortstyle",
+   "robe"
   ]
  },
  "version": 2

@@ -1,7 +1,7 @@
 {
  "cursor": {
   "instagram": 65,
-  "meta_ads": 434,
+  "meta_ads": 480,
   "tiktok": 101
  },
  "days": {
@@ -65,6 +65,7 @@
   },
   "2026-12-02": {
    "instagram": 1,
+   "meta_ads": 46,
    "tiktok": 1
   }
  },
@@ -113,6 +114,55 @@
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-02T11:50:54Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-02T11:50:54Z",
+    "by": "collect",
+    "detail": "Collect read 9 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-02T11:50:54Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-02T11:50:54Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-02T11:50:54Z",
+    "by": "collect",
+    "detail": "Collect read 1 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-02T11:50:54Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-02T11:50:54Z",
+    "by": "collect",
+    "detail": "Collect read 8 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ],
   "tiktok": [
@@ -155,7 +205,7 @@
  },
  "last": {
   "instagram": "2026-12-02T04:29:39Z",
-  "meta_ads": "2026-11-27T13:25:34Z",
+  "meta_ads": "2026-12-02T11:50:54Z",
   "tiktok": "2026-12-02T04:29:39Z"
  },
  "outcomes": {
@@ -167,9 +217,9 @@
    "state": "ok"
   },
   "meta_ads": {
-   "at": "2026-11-27T13:25:34Z",
+   "at": "2026-12-02T11:50:54Z",
    "by": "collect",
-   "detail": "Collect read 7 page(s)",
+   "detail": "Collect read 8 page(s)",
    "pages": 0,
    "state": "ok"
   },

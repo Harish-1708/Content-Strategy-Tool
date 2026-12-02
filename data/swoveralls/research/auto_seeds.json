@@ -1,51 +1,51 @@
 {
- "generated_at": "2026-11-26T09:42:46Z",
+ "generated_at": "2026-12-02T11:50:54Z",
  "model": "claude-sonnet-5-5",
- "profile": "Brand: Swoveralls (swoveralls.com), a shopify store with 62 products on sale or coming soon.\ncore: 42 products, $89-$149. Families: Swoveralls, Swovie Shorts, Comfyalls, Corduroy Swoveralls, Grid Fleece Swoveralls. 27 limited edition, 24 new, 5 on sale.\nkids: 6 products, $43.99-$49. Families: Kids Swoveralls. 2 limited edition, 4 new, 2 on sale.\nmerch: 14 products, $25-$36. Families: Sidekick Tee - Dancing Skeletons, Sidekick Tee - Swoveralls, The Free Your Waistband Beanie, The Sidekick Tee, Sidekick Tee - Good at Naps, Sidekick Tee - Jimothy, Sidekick Tee - Trash Panda, The Free Your Waistband Hat, The Good At Naps Hat, The Sidekick Tee in Marble Heather. 13 new.\nMaterials seen: cotton, spandex, polyester.\nPocket claims: 5, 6, 7.\nAudiences hinted: kids (6 products).",
- "profile_hash": "7676b324b165d566",
+ "profile": "Brand: Swoveralls (swoveralls.com), a shopify store with 53 products on sale or coming soon.\ncore: 43 products, $59.99-$149. Families: Swoveralls, Swovie Shorts, Comfyalls, Corduroy Swoveralls, Grid Fleece Swoveralls. 27 limited edition, 24 new, 6 on sale.\nkids: 6 products, $43.99-$49. Families: Kids Swoveralls. 2 limited edition, 4 new, 2 on sale.\nmerch: 4 products, $36. Families: The Free Your Waistband Beanie, The Free Your Waistband Hat, The Good At Naps Hat. 4 new.\nMaterials seen: spandex, cotton, polyester.\nPocket claims: 5, 6, 7.\nAudiences hinted: kids (6 products).",
+ "profile_hash": "7a4b233271d87592",
  "seeds": {
   "benchmarks": [
    "Madepants",
-   "Shein",
-   "Allbirds ME",
-   "Lululemon",
    "Gymshark",
    "SKIMS",
+   "SHEIN",
    "The Oodie",
+   "lululemon",
+   "Allbirds ME",
    "Liquid Death"
   ],
-  "context": "Swoveralls sells a range of overalls, shorts, and matching merch such as tees and hats, with core adult items priced $89‑$149 and kids items $43.99‑$49. The catalog includes 27 limited‑edition adult pieces and 2 limited‑edition kids pieces, emphasizing multiple pockets (5‑7) and comfort fabrics like cotton, spandex, and polyester. Merchandise like the Sidekick Tee and beanies are priced $25‑$36. The brand targets both adults and children looking for casual, utility‑focused apparel.",
+  "context": "Swoveralls is an online Shopify store offering a range of overalls and jumpsuit‑style apparel for adults and kids. The core adult line includes 43 styles priced between $59.99 and $149, many featuring 5‑7 pockets and limited‑edition releases, while the kids line offers 6 styles at $43.99‑$49. The brand also sells complementary headwear accessories priced around $36 and uses spandex, cotton, and polyester materials.",
   "instagram_hashtags": [
    "overalls",
-   "cozyfashion",
-   "limitededition",
-   "familystyle",
+   "cozylook",
+   "kidsfashion",
+   "streetstyle",
    "comfortwear"
   ],
   "keywords": {
    "adjacent": [
-    "loungewear tees",
-    "cozy hats"
+    "cozy hats",
+    "kids loungewear"
    ],
    "cross_industry": [
-    "limited edition drops",
-    "pocket utility ads"
+    "pocket utility",
+    "limited edition hype"
    ],
    "direct": [
     "overalls",
-    "kids overalls"
+    "jumpsuits"
    ]
   },
   "questions": [
-   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could Swoveralls adapt those creative strategies to its utility‑focused, limited‑edition overalls line?",
-   "What messaging and creative themes most effectively highlight multi‑pocket functionality and family‑friendly sizing for both adult and kids overalls in paid social campaigns?"
+   "What ad hooks, formats, and creative angles are currently delivering the highest engagement and conversion rates for top consumer brands across any industry, and how could Swoveralls adapt those tactics to its overalls and accessories while maintaining its brand voice?",
+   "Which direct competitors (e.g., Madepants, Gymshark, SKIMS) are emphasizing pocket count, limited‑edition drops, or family‑focused messaging in their Meta ads, and what creative elements appear most effective for each approach?"
   ],
   "tiktok_hashtags": [
    "overalls",
    "cozyfashion",
+   "loungewear",
    "limitededition",
-   "familystyle",
-   "comfortwear"
+   "spandex"
   ]
  },
  "version": 2

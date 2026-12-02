@@ -282,6 +282,49 @@
    "source": "auto",
    "status": "resolved"
   },
+  "shein": {
+   "candidates": [
+    {
+     "ads": 4,
+     "likes": 8450417,
+     "name": "SHEIN CURVE",
+     "page_id": "1894913033945980"
+    },
+    {
+     "ads": 1,
+     "likes": 7818769,
+     "name": "SHEIN Mexico",
+     "page_id": "1980557928867086"
+    },
+    {
+     "ads": 2,
+     "likes": 4933377,
+     "name": "SHEIN MEN",
+     "page_id": "241728119797071"
+    },
+    {
+     "ads": 1,
+     "likes": 3172899,
+     "name": "SHEIN KIDS",
+     "page_id": "470423686753096"
+    },
+    {
+     "ads": 1,
+     "likes": 2902961,
+     "name": "SHEIN Brasil",
+     "page_id": "218726778785423"
+    }
+   ],
+   "checked_at": "2026-12-02T11:50:54Z",
+   "kind": "benchmark",
+   "name": "SHEIN",
+   "page_id": "",
+   "page_likes": 0,
+   "page_name": "",
+   "reason": "no page is named exactly this; the closest names are listed",
+   "source": "auto",
+   "status": "ambiguous"
+  },
   "snuggie": {
    "candidates": [
     {
