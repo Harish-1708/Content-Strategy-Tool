@@ -5,36 +5,36 @@
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, ct.pinterest.com, www.clarity.ms, www.googleadservices.com, www.defi-snacks.com, fast.a.klaviyo.com, static-forms.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-02T04:12:28Z",
+   "read_at": "2026-12-02T13:12:44Z",
    "shared_with": "",
-   "topup_at": "2026-12-02T04:12:28Z"
+   "topup_at": "2026-12-02T13:12:44Z"
   },
   "build-your-own-variety-pack": {
    "app": "Okendo",
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, otlp-http-production.shopifysvc.com, o58632.ingest.us.sentry.io, ct.pinterest.com, fast.a.klaviyo.com, www.clarity.ms, static-forms.klaviyo.com, www.defi-snacks.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-02T04:12:28Z",
+   "read_at": "2026-12-02T13:12:44Z",
    "shared_with": "",
-   "topup_at": "2026-12-02T04:12:28Z"
+   "topup_at": "2026-12-02T13:12:44Z"
   },
   "dark-chocolate-crispy-superfood-bite": {
    "app": "Okendo",
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, otlp-http-production.shopifysvc.com, ct.pinterest.com, www.clarity.ms, www.googleadservices.com, www.defi-snacks.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-02T04:12:28Z",
+   "read_at": "2026-12-02T13:12:44Z",
    "shared_with": "",
-   "topup_at": "2026-12-02T04:12:28Z"
+   "topup_at": "2026-12-02T13:12:44Z"
   },
   "dark-chocolate-pink-himalayan-salt-crispy-superfood-bite": {
    "app": "Okendo",
@@ -44,9 +44,9 @@
    "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-02T04:12:28Z",
+   "read_at": "2026-12-02T13:12:44Z",
    "shared_with": "",
-   "topup_at": "2026-12-02T04:12:28Z"
+   "topup_at": "2026-12-02T13:12:44Z"
   },
   "milk-chocolate-crispy-superfood-bite": {
    "app": "Okendo",
@@ -56,9 +56,9 @@
    "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-02T04:12:28Z",
+   "read_at": "2026-12-02T13:12:44Z",
    "shared_with": "",
-   "topup_at": "2026-12-02T04:12:28Z"
+   "topup_at": "2026-12-02T13:12:44Z"
   },
   "milk-chocolate-peanut-butter-crunch-crispy-superfood-bite": {
    "app": "Okendo",
@@ -68,9 +68,9 @@
    "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-02T04:12:28Z",
+   "read_at": "2026-12-02T13:12:44Z",
    "shared_with": "",
-   "topup_at": "2026-12-02T04:12:28Z"
+   "topup_at": "2026-12-02T13:12:44Z"
   },
   "shipping-protection": {
    "app": "Okendo",
@@ -80,14 +80,14 @@
    "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-02T04:12:28Z",
+   "read_at": "2026-12-02T13:12:44Z",
    "shared_with": "",
-   "topup_at": "2026-12-02T04:12:28Z"
+   "topup_at": "2026-12-02T13:12:44Z"
   }
  },
  "count": 0,
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [],
  "sources": [],
- "updated": "2026-12-02T04:12:28Z"
+ "updated": "2026-12-02T13:12:44Z"
 }
