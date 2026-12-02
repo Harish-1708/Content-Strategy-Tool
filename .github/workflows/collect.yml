@@ -254,8 +254,8 @@ jobs:
             plan)               args+=(--sources "${sources#,}" --dry-run) ;;
             seeds)              args+=(--seeds) ;;
             benchmarks)         args=(--find-pages) ;;
-            check)              args+=(--check --sources "${sources#,}") ;;
-            recon)              args+=(--recon --sources "${sources#,}") ;;
+            check)              args=(--check --sources "${sources#,}") ;;
+            recon)              args=(--recon --sources "${sources#,}") ;;
             test_deep_research) args=(--test-deep-research) ;;
             collect)            args+=(--sources "${sources#,}") ;;
             rest)               args=(--rest "${REST_ACCOUNT:-instagram}"); if [ -n "$REST_DAYS" ]; then args+=(--rest-days "$REST_DAYS"); fi ;;
