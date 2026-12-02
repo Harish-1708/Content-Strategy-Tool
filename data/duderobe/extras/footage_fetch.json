@@ -7,6 +7,101 @@
  "failures": [
   {
    "account": "instagram duderobe",
+   "at": "2026-12-02T19:03:12Z",
+   "why": "the browser read: the profile page held no post or reel links (private, empty, or not loaded); yt-dlp's listing: ERROR: [instagram:user] duderobe: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "onVDHeMFFck",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "z_HFvh1EuTo",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "AjnjjR8Ayf8",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "D5ScHSuU6x8",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "IHnNf5J-vlM",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "P-ssLk90EOo",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "F7ybnCvoVC0",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "LMZczVjuosw",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "4786pTu7aRI",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "UHrcnh5ZYZ0",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "QWoqCfc_HsA",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "dzyeE42qcjQ",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "3xXI3oaLoDI",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "xFwhUqyeW3A",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
+   "at": "2026-12-02T19:03:12Z",
+   "post": "Kw8kUC8D-FA",
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  },
+  {
+   "account": "instagram duderobe",
    "at": "2026-12-02T12:56:21Z",
    "why": "ERROR: [instagram:user] duderobe: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the l"
   },
@@ -87,28 +182,6 @@
    "at": "2026-12-02T12:56:21Z",
    "post": "3xXI3oaLoDI",
    "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
-  },
-  {
-   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
-   "at": "2026-12-02T12:56:21Z",
-   "post": "xFwhUqyeW3A",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
-  },
-  {
-   "account": "youtube channel/UCa7KBRmRJ3hNlBj5SsOlmNw",
-   "at": "2026-12-02T12:56:21Z",
-   "post": "Kw8kUC8D-FA",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
-  },
-  {
-   "account": "instagram duderobe",
-   "at": "2026-12-02T04:17:02Z",
-   "why": "ERROR: [instagram:user] duderobe: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the l"
-  },
-  {
-   "account": "instagram duderobe",
-   "at": "2026-12-01T07:35:53Z",
-   "why": "ERROR: [instagram:user] duderobe: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
   }
  ],
  "fetched": {
@@ -197,5 +270,5 @@
    "url": "https://www.tiktok.com/@duderobe/video/7691028233315257631"
   }
  },
- "updated": "2026-12-02T12:56:21Z"
+ "updated": "2026-12-02T19:03:12Z"
 }

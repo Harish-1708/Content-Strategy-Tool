@@ -7,179 +7,179 @@
  "failures": [
   {
    "account": "instagram swoveralls_",
-   "at": "2026-12-02T12:56:21Z",
-   "why": "ERROR: [instagram:user] swoveralls_: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on th"
+   "at": "2026-12-02T19:03:12Z",
+   "why": "the browser read: the profile page held no post or reel links (private, empty, or not loaded); yt-dlp's listing: ERROR: [instagram:user] swoveralls_: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "p25geZaJsm0",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "gFFXwIltiPc",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "nA5kno8d8JY",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "A2ZPeoIO8A4",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "CKdi3clBAOk",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "vICSg3PSY9w",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "gZNG-kasxys",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "m02hLan3ZMM",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "7DphJ6VhMKg",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "FPbOLNDafoY",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "KDuFYnZr-Hc",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "HBFKHOPCLXU",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "KlqTPvUJaG0",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "5km7QZYeiGM",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "G38v00fs7cU",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "7OoCajNfgpk",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "cvt4b0IbWIk",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "9H3eRuayDp0",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "Hi9dFA6tRgU",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "nUxHruYtABI",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "kJqB1Zo2DXM",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "z-bIdNH5Nb8",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "-7laIoCwhfE",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
+   "at": "2026-12-02T19:03:12Z",
    "post": "A1-8vx9rf4Q",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
+   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
   },
   {
    "account": "instagram swoveralls_",
-   "at": "2026-12-02T04:17:02Z",
+   "at": "2026-12-02T12:56:21Z",
    "why": "ERROR: [instagram:user] swoveralls_: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on th"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T04:17:02Z",
+   "at": "2026-12-02T12:56:21Z",
    "post": "p25geZaJsm0",
    "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T04:17:02Z",
+   "at": "2026-12-02T12:56:21Z",
    "post": "gFFXwIltiPc",
    "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T04:17:02Z",
+   "at": "2026-12-02T12:56:21Z",
    "post": "nA5kno8d8JY",
    "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
   },
   {
    "account": "youtube @swoveralls",
-   "at": "2026-12-02T04:17:02Z",
+   "at": "2026-12-02T12:56:21Z",
    "post": "A2ZPeoIO8A4",
    "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
   }
@@ -270,5 +270,5 @@
    "url": "https://www.tiktok.com/@swoveralls/video/7702093131201695007"
   }
  },
- "updated": "2026-12-02T12:56:21Z"
+ "updated": "2026-12-02T19:03:12Z"
 }

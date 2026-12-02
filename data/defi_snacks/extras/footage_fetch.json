@@ -6,6 +6,11 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-02T19:03:12Z",
+   "why": "the browser read: the profile page held no post or reel links (private, empty, or not loaded); yt-dlp's listing: ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-02T12:56:21Z",
    "why": "ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the"
   },
@@ -121,5 +126,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
   }
  },
- "updated": "2026-12-02T12:56:21Z"
+ "updated": "2026-12-02T19:03:12Z"
 }
