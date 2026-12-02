@@ -1,15 +1,15 @@
 {
- "measured_at": "2026-11-26T09:41:00Z",
+ "measured_at": "2026-12-02T21:33:01Z",
  "ranking": [
   "cloudflare_whisper",
-  "groq_whisper",
-  "faster_whisper"
+  "faster_whisper",
+  "groq_whisper"
  ],
  "rows": [
   {
    "backend": "groq_whisper",
    "ok": true,
-   "seconds": 0.3,
+   "seconds": 0.51,
    "wer": 0.273,
    "why": "",
    "heard": "This is a test of the transcription chain. 1, 2, 3."
@@ -17,7 +17,7 @@
   {
    "backend": "cloudflare_whisper",
    "ok": true,
-   "seconds": 1.19,
+   "seconds": 1.68,
    "wer": 0.0,
    "why": "",
    "heard": "This is a test of the transcription chain. One, two, three."
@@ -25,15 +25,15 @@
   {
    "backend": "faster_whisper",
    "ok": true,
-   "seconds": 8.31,
-   "wer": 0.273,
+   "seconds": 5.3,
+   "wer": 0.0,
    "why": "",
-   "heard": "This is a test of the transcription chain. 1, 2, 3."
+   "heard": "This is a test of the transcription chain. One, two, three."
   },
   {
    "backend": "vibevoice_asr",
    "ok": false,
-   "seconds": 5.89,
+   "seconds": 4.05,
    "wer": 0.545,
    "why": "it answered but got 55% of the spoken sentence's words wrong (more than 34% is refused): heard 'The subscription chain one, two, three.'",
    "heard": "The subscription chain one, two, three."
