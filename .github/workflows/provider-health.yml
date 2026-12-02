@@ -78,7 +78,7 @@ jobs:
           git config user.name "provider-health"
           git config user.email "provider-health@users.noreply.github.com"
           add_each() { for f in "$@"; do if [ -e "$f" ]; then git add -f "$f"; else echo "not written by this run (skipped): $f"; fi; done; }          # one path at a time: a single `git add` of several is refused whole when one is missing
-          add_each data/_shared/provider_health.json data/_shared/ai_rankings.json
+          add_each data/_shared/provider_health.json data/_shared/ai_rankings.json data/_shared/ai_model_dead.json ai_lanes.yaml ai_removed_models.json          # the model clean-up (contentintel/ai/lane_clean.py) writes only these three beside the health files
           if git diff --cached --quiet; then
             echo "No list changes to save."
           else

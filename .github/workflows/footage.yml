@@ -54,6 +54,9 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}          # the cookie file yt-dlp reads (Instagram refuses a client with none)
+          TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}          # optional: a youtube.com cookie export; without it YouTube may bot-check the runner
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set -o pipefail
