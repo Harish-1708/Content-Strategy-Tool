@@ -1,59 +1,22 @@
 {
  "brief": {
-  "audience": "Men, women, and families looking for holiday gifts",
+  "audience": "People buying gifts for partners, parents or friends who appreciate practical comfort – especially those who say they want nothing.",
   "concepts": [
    {
-    "alt_hook": "The present that keeps on giving",
-    "angle": "Gift for dads who claim they want nothing",
-    "awareness": "Warm",
-    "clips": [],
-    "cta": "Shop Now",
-    "format": "carousel 4:5",
-    "hook": "The gift he says he wants nothing for",
-    "name": "Dad's Gift Surprise",
-    "never": [
-     "Never mention price",
-     "Never use pastel colors"
-    ],
-    "product": "indoorcamo",
-    "quote": {
-     "attribution": "Marc Moore, 2026-12-01 (judge.me widget on the product page, 5 stars, RV-a9f28d57)",
-     "review_id": "RV-a9f28d57",
-     "text": "Exactly as advertised.. Well made and it is sooo warm.. I'd buy two..👊"
-    },
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "Slide 1: The gift he says he wants nothing for\nSlide 2: Dad unwraps the robe with a surprised look\nSlide 3: He puts on the hooded robe and smiles\nSlide 4: He pulls out a deep pocket to hold his phone\nSlide 5: He relaxes on the couch, the belt cinched snugly\nSlide 6: He looks at the camera and nods in approval\nSlide 7: A gift card appears on the screen with a soft glow\nSlide 8: 30% off offer bar on top, CTA Shop Now",
-    "size": "9:16 1080x1920",
-    "tests": "Does the hook resonate with dads who say they want nothing?",
-    "visual_direction": "Show the robe in a cozy living room setting with natural light, focus on the belt and pockets, use warm tones, avoid pastel colors"
-   },
-   {
-    "alt_hook": "The gift that turns his day",
-    "angle": "Gift for women buying for men",
+    "alt_hook": "When dad says “nothing”, give him comfort.",
+    "angle": "Solves the ‘nothing wanted’ gift dilemma for dads.",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Shop Now",
-    "format": "carousel 4:5",
-    "hook": "The present that makes her smile",
-    "name": "Her Gift to Him",
+    "cta": "Shop the DudeRobe",
+    "format": "carousel 4:5 1080x1350",
+    "hook": "He said he wants nothing, so we gave him this.",
+    "name": "Dad’s No‑Wish List Gift",
     "never": [
-     "Never mention price",
-     "Never use pastel colors"
+     "Never show a bathroom as the main setting.",
+     "Never use pastel colors."
     ],
-    "product": "the-sherobe",
-    "quote": {
-     "attribution": "Kathryne, 2026-12-01 (judge.me widget on the product page, 5 stars, RV-ff9eef73)",
-     "review_id": "RV-ff9eef73",
-     "text": "Bought as a gift. Guessed on size as mine is 3 yrs old when there wasn't a she robe. Trying to determine what size to get a friend was tough. She loves it! Being in New Jersey will be perfect for winter."
-    },
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {},
     "reference_links": [
      {
       "id": "IB-0341",
@@ -63,30 +26,26 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Slide 1: The present that makes her smile\nSlide 2: She selects the robe from the gift box\nSlide 3: She hands the wrapped robe to her partner\nSlide 4: He unwraps the robe with a surprised grin\nSlide 5: He puts on the robe and looks comfortable\nSlide 6: She watches him and smiles warmly\nSlide 7: A gift card appears on the screen with a soft glow\nSlide 8: 30% off offer bar on top, CTA Shop Now",
-    "size": "9:16 1080x1920",
-    "tests": "Does the hook appeal to women looking for gifts?",
-    "visual_direction": "Show the couple in a living room, natural light, focus on the robe’s cuffs and belt, use warm tones, avoid pastel colors"
+    "script": "Slide 1: Holiday deal.\nSlide 2: He said he wants nothing for Christmas.\nSlide 3: The DudeRobe – a hooded robe built for everyday comfort.\nSlide 4: Permanently attached belt, deep pockets and cuffed sleeves.\nSlide 5: \"Love the hood, the large pockets and the soft fabric\" – Shaunna Hood.\nSlide 6: As seen on Shark Tank – trusted quality.\nSlide 7: Perfect for dads who love practical gifts.\nSlide 8: 30% off.",
+    "size": "4:5 1080x1350",
+    "tests": "Hook resonance with dads who claim they want nothing.",
+    "visual_direction": "Show a dad in a living‑room setting, slipping into the robe, close‑ups of belt and pockets, warm lighting, brand colors only, no pastel or gradient backgrounds."
    },
    {
-    "alt_hook": "The present that fits the whole house",
-    "angle": "Gift for families",
+    "alt_hook": "She’ll thank you for the coziest gift.",
+    "angle": "Positions the SheRobe as a thoughtful, practical holiday surprise.",
     "awareness": "Unaware",
     "clips": [],
-    "cta": "Shop Now",
-    "format": "carousel 4:5",
-    "hook": "The gift that brings everyone together",
-    "name": "Family Bundle Surprise",
+    "cta": "Shop the SheRobe",
+    "format": "carousel 4:5 1080x1350",
+    "hook": "The perfect holiday surprise for her.",
+    "name": "SheRobe Holiday Surprise",
     "never": [
-     "Never mention price",
-     "Never use pastel colors"
+     "Never use a stock‑photo happy couple hand‑holding pose.",
+     "Never include any bathroom interior."
     ],
-    "product": "the-whole-house-bundle",
-    "quote": {
-     "attribution": "Lindsey, 2026-11-28 (judge.me widget on the product page, 5 stars, RV-bb0133f0)",
-     "review_id": "RV-bb0133f0",
-     "text": "Amazing I bought one for my husband AND my boyfriend"
-    },
+    "product": "the-sherobe",
+    "quote": {},
     "reference_links": [
      {
       "id": "IB-0341",
@@ -96,53 +55,115 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Slide 1: The gift that brings everyone together\nSlide 2: Family unwraps the bundle with excitement\nSlide 3: Kids wear the kids robe and run around\nSlide 4: Parents wear the adult robe and sit together\nSlide 5: Everyone shares a group photo in matching robes\nSlide 6: The family enjoys a cozy evening together\nSlide 7: A gift card appears on the screen with a soft glow\nSlide 8: 30% off offer bar on top, CTA Shop Now",
-    "size": "9:16 1080x1920",
-    "tests": "Does the hook resonate with families?",
-    "visual_direction": "Show the family in a living room, natural light, focus on matching colors, use warm tones, avoid pastel colors"
+    "script": "Slide 1: Holiday special.\nSlide 2: Looking for a gift that feels personal.\nSlide 3: Meet the SheRobe – a hooded robe designed for women.\nSlide 4: Soft fabric, deep pockets and a snug fit.\nSlide 5: \"Exactly as advertised.. Well made and it is sooo warm.. I'd buy two..👊\" – Marc Moore.\nSlide 6: As seen on Shark Tank.\nSlide 7: Ideal for anyone who loves practical style.\nSlide 8: 30% off.",
+    "size": "4:5 1080x1350",
+    "tests": "Effectiveness of the surprise angle for female gift‑receivers.",
+    "visual_direction": "Show a woman unwrapping the SheRobe by a fireplace, close‑ups of fabric texture, brand colors, no gradients, no soft lighting."
+   },
+   {
+    "alt_hook": "One gift, everyone smiles.",
+    "angle": "Highlights the convenience of a single gift covering the whole household.",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop the Family Bundle",
+    "format": "carousel 4:5 1080x1350",
+    "hook": "Wrap the whole family in comfort.",
+    "name": "Family Bundle Holiday Pack",
+    "never": [
+     "Never feature floppy sleeves as a focal point.",
+     "Never use faux‑bro language."
+    ],
+    "product": "the-family-bundle-1",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Slide 1: Family bundle deal.\nSlide 2: Want a gift that covers everyone.\nSlide 3: The Family Bundle – robes, shorts and pants for the whole crew.\nSlide 4: Includes the DudeRobe, the SheRobe, matching shorts and pants.\nSlide 5: \"Amazing I bought one for my husband AND my boyfriend\" – Lindsey.\nSlide 6: As seen on Shark Tank.\nSlide 7: Perfect for holiday gatherings and cozy evenings.\nSlide 8: 30% off.",
+    "size": "4:5 1080x1350",
+    "tests": "Interest in bundled gifting versus single items.",
+    "visual_direction": "Show a multi‑generational family lounging together in matching robes, bright indoor lighting, brand colors only, no pastel gradients."
    }
   ],
   "deliverables": [
-   "8-slide carousel for each concept, 9:16 1080x1920"
+   "Three 8‑frame Instagram carousel ads (4:5 1080x1350)."
   ],
   "done_when": [
    "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
-   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "Every concept is delivered at its own size: 4:5 1080x1350",
    "The offer is stated exactly as written (\"30% off\") and shown in one place only: the last card, with a small offer bar on the first",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each carousel has its cards in order, the hook on the first card and the call to action on the last"
   ],
   "donts": [
-   "Use exclamation marks",
-   "Use em dash",
-   "Use pastel colors",
-   "Show bathroom interior as primary setting",
-   "Show shirtless poses",
-   "Use faux bro humor",
-   "Use group-of-bros poses"
+   "Do not use em dash or exclamation points.",
+   "Do not mention prohibited terms.",
+   "Do not use pastel colors or gradients.",
+   "Do not include bathroom interiors as primary settings."
   ],
   "dos": [
-   "Use natural lighting",
-   "Highlight the belt and pockets",
-   "Keep text concise",
-   "Avoid pastel colors",
-   "Use warm tones"
+   "Use brand colors consistently.",
+   "Show the product features – belt, pockets, hood.",
+   "Include the exact 30% off wording on the final slide.",
+   "Quote reviews exactly as written."
   ],
   "for": "Sam",
   "held_back": [],
-  "key_message": "DudeRobe and SheRobe are the ultimate gift for men who say they want nothing",
+  "key_message": "A practical, cozy robe is the perfect holiday gift for anyone who claims they don’t need anything.",
   "kind": "carousel",
-  "notes_for_creators": "Follow brand guidelines, avoid banned words, keep script natural, no exclamation marks, no em dash, no pastel colors, no center-aligned long-form copy, no stock photo couples, no bathroom interior as primary setting, no shirtless reveal, no faux bro humor, no pastel colors, no serif italic type, no group-of-bros poses",
-  "objective": "Showcase DudeRobe and SheRobe as the perfect holiday gifts for various personas",
+  "notes_for_creators": "Keep the visual style bold and practical – focus on real‑life home settings, avoid studio white backgrounds. Use only the product handles provided. The offer bar appears on Slide 1, the full 30% off text appears on Slide 8. All copy must be plain text with one line per slide, no extra punctuation beyond periods.",
+  "objective": "Showcase DudeRobe and SheRobe as the go‑to holiday gifts, drive traffic to the site and increase conversions using a 30% off offer.",
   "offer": "30% off",
   "offer_placement": "the last card, with a small offer bar on the first",
-  "title": "Holiday Gift Carousel Concepts",
-  "tone": "Friendly, practical, warm"
+  "title": "Holiday Gift Carousel Campaign",
+  "tone": "Warm, sincere and lightly playful without forced bro humor."
  },
- "created": "2026-12-01T08:13:49Z",
- "id": "BR-0002",
+ "created": "2026-12-02T13:45:40Z",
+ "id": "BR-0003",
  "status": "needs review",
- "title": "Holiday Gift Carousel Concepts",
- "violations": []
+ "title": "Holiday Gift Carousel Campaign",
+ "violations": [
+  {
+   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
+   "rule": "claim_status",
+   "severity": "warn",
+   "where": "concept 1 (Dad’s No‑Wish List Gift) script"
+  },
+  {
+   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
+   "rule": "claim_status",
+   "severity": "warn",
+   "where": "concept 2 (SheRobe Holiday Surprise) script"
+  },
+  {
+   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
+   "rule": "claim_status",
+   "severity": "warn",
+   "where": "concept 3 (Family Bundle Holiday Pack) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"Slide 6: As seen on Shark Tank – trusted quality.\": the ledger says unverified: read 2026-11-27: \"Less than three months after the Kickstarter launched, with no product even in the country yet, I was standing in front of the Sharks on national television pitching what would become the most popular men’s hooded robe ever made.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 1 (Dad’s No‑Wish List Gift) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"Slide 6: As seen on Shark Tank.\": the ledger says unverified: read 2026-11-27: \"As seen in Shop the fan favorites! From our original Shark Tank-featured DudeRobe to our top-rated lounge pants, see why 300k+ dudes have upgraded their downtime.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 2 (SheRobe Holiday Surprise) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"Slide 6: As seen on Shark Tank.\": the ledger says unverified: read 2026-11-27: \"As seen in Shop the fan favorites! From our original Shark Tank-featured DudeRobe to our top-rated lounge pants, see why 300k+ dudes have upgraded their downtime.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 3 (Family Bundle Holiday Pack) script"
+  }
+ ]
 }
