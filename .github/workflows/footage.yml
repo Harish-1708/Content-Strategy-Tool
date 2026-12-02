@@ -44,6 +44,25 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
 
+      - name: Remember the downloaded browser
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements-browser.txt') }}
+
+      - name: Install the browser (yt-dlp cannot list an Instagram profile, so the profile's post links are read in a browser)
+        shell: bash
+        run: |
+          pip install -r requirements-browser.txt
+          for attempt in 1 2 3; do
+            if playwright install --with-deps chromium; then
+              exit 0
+            fi
+            echo "The browser download failed (try $attempt of 3); trying again in 20 seconds"
+            sleep 20
+          done
+          echo "::warning::The browser could not be downloaded: Instagram's profile cannot be listed and its clips are not fetched."
+
       - name: Use the newest yt-dlp (Instagram changes its pages often and an older one answers "Unable to extract data")
         run: |
           pip install --upgrade yt-dlp
