@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "at": "2026-12-02T22:00:12Z",
+   "routes": {
+    "comments": "apify failed: BAD_INPUT",
+    "download": "yt-dlp failed: PLATFORM_BLOCKED",
+    "facts": "yt-dlp failed: PLATFORM_BLOCKED"
+   },
+   "url": "https://www.youtube.com/watch?v=_zPpZsMCEmo"
+  },
+  {
    "at": "2026-11-24T15:24:42Z",
    "comments": [
     {
