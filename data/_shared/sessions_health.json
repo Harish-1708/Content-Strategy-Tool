@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-01T08:23:32Z",
+    "checked_at": "2026-12-02T04:38:47Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,12 +13,12 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-01T08:23:32Z",
-    "days_left": 346,
+    "checked_at": "2026-12-02T04:38:47Z",
+    "days_left": 345,
     "evidence": {
       "body_ids": [
         "splash-screen",
-        "mount_0_0_sY",
+        "mount_0_0_zp",
         "B:0",
         "B:1",
         "B:2",
@@ -68,7 +68,7 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 341,
+      "scripts": 395,
       "status": 200,
       "text_chars": 0,
       "title": "Facebook",
@@ -76,7 +76,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-11-12",
-    "proved_on": "2026-12-01T08:23:32Z",
+    "proved_on": "2026-12-02T04:38:47Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state",
     "state": "ACCEPTED",
@@ -84,7 +84,7 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-01T08:23:32Z",
+    "checked_at": "2026-12-02T04:38:47Z",
     "days_left": 351,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
@@ -99,8 +99,8 @@
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-01T08:23:32Z",
-    "days_left": 346,
+    "checked_at": "2026-12-02T04:38:47Z",
+    "days_left": 345,
     "evidence": {
       "body_ids": [],
       "cookies_back": [],
@@ -164,16 +164,16 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-01T08:23:32Z",
-    "days_left": 162,
+    "checked_at": "2026-12-02T04:38:47Z",
+    "days_left": 161,
     "evidence": {
       "body_ids": [
         "shreddit-skip-link",
         "t2_9kjs7vyo0",
-        "e1a57447-0c97-4782-9ed8-1b218d137a21",
-        "e1a57447-0c97-4782-9ed8-1b218d137a21",
         "hamburger-button-tooltip",
-        "navbar-menu-button"
+        "navbar-menu-button",
+        "reddit-logo",
+        "advertise-button"
       ],
       "cookies_back": [
         "FPGSID",
@@ -216,7 +216,7 @@
         "token_v2"
       ],
       "fetched_with": "browser",
-      "html_chars": 428000,
+      "html_chars": 428038,
       "html_truncated": false,
       "landed": "https://www.reddit.com/settings/",
       "logged_in_found": [
@@ -244,7 +244,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-05-12",
-    "proved_on": "2026-12-01T08:23:32Z",
+    "proved_on": "2026-12-02T04:38:47Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state",
     "state": "ACCEPTED",
@@ -252,14 +252,14 @@
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-01T08:23:32Z",
-    "days_left": 161,
+    "checked_at": "2026-12-02T04:38:47Z",
+    "days_left": 160,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2026-12-01T08:23:32Z",
+    "proved_on": "2026-12-02T04:38:47Z",
     "proved_via": "browser",
     "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1)",
     "state": "ACCEPTED",
@@ -267,16 +267,22 @@
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-01T08:23:32Z",
-    "days_left": 346,
+    "checked_at": "2026-12-02T04:38:47Z",
+    "days_left": 345,
     "evidence": {
       "body_ids": [
-        "challenge-error-text"
+        "react-root",
+        "layers",
+        "placeholder-4ust5",
+        "accessible-list-0",
+        "accessible-list-1",
+        "id__eyno2muyekw"
       ],
       "cookies_back": [
         "__cf_bm",
         "__cuid",
         "auth_token",
+        "cf_clearance",
         "ct0",
         "g_state",
         "gt",
@@ -301,44 +307,40 @@
         "twid"
       ],
       "fetched_with": "browser",
-      "html_chars": 47001,
+      "html_chars": 967988,
       "html_truncated": false,
       "landed": "https://x.com/home",
-      "logged_in_found": [],
-      "logged_in_missing": [
+      "logged_in_found": [
         "\"isloggedin\":true",
         "data-testid=\"sidebarcolumn\"",
         "/compose/post",
         "aria-label=\"home timeline\""
       ],
+      "logged_in_missing": [],
       "logged_in_text_found": [],
       "logged_in_text_missing": [],
       "logged_out_in_text": [],
       "logged_out_only_in_code": [],
       "login_word_in_address": "",
-      "noscript": "Enable JavaScript and cookies to continue",
+      "noscript": "body { -ms-overflow-style: scrollbar; overflow-y: scroll; overscroll-behavior-y: none; } .errorContainer { background-color: #FFF; color: #0F1419; max-width: 600px; margin: 0 auto; padding: 10%; font-",
       "password_field": false,
-      "scripts": 3,
-      "status": 403,
-      "text_chars": 1297,
-      "title": "Just a moment...",
+      "scripts": 13,
+      "status": 200,
+      "text_chars": 612,
+      "title": "Home / X",
       "visible_text_available": true,
-      "worker_error": "PLATFORM_BLOCKED: x.com still refused after 1 attempt(s) (a bot-check or challenge page was shown); marked failed and moved on"
+      "worker_error": ""
     },
     "expires_on": "2027-11-12",
-    "proved_on": "2026-11-30T18:47:44Z",
+    "proved_on": "2026-12-02T04:38:47Z",
     "proved_via": "browser",
-    "reason": "X (Twitter) showed a bot-check or challenge page to this runner, so the session itself could not be judged. This is the platform blocking the runner, not a bad session. The last-resort twscrape check could not judge it either: NoAccountError: No account available for queue UserByRestId; twscrape logged: Unknown error. Account timeouted for 15 minutes. Create issue please: https://github.com/vladkens/twscrape/issues If it mistake, you can unlock accounts with `twscrape reset_locks`. Err: HttpStatusError 403; username=session-check; queue=UserByRestId; backend=httpx; proxy=False. X has answered 403 to this runner's address on both routes (its web page and its profile interface) and has also accepted it (the check of 14 Nov 2026 reached x.com/home logged in), so it is intermittent: when it blocks, its session cannot be proved from GitHub's servers and only a different network address would change that",
-    "state": "BLOCKED",
-    "twscrape": {
-      "detail": "NoAccountError: No account available for queue UserByRestId; twscrape logged: Unknown error. Account timeouted for 15 minutes. Create issue please: https://github.com/vladkens/twscrape/issues If it mistake, you can unlock accounts with `twscrape reset_locks`. Err: HttpStatusError 403; username=session-check; queue=UserByRestId; backend=httpx; proxy=False",
-      "state": "unreachable"
-    },
+    "reason": "the platform's own page showed a logged-in state",
+    "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-01T08:23:32Z",
+    "checked_at": "2026-12-02T04:38:47Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
