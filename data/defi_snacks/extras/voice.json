@@ -2715,6 +2715,24 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 547,
+    "likes": 31790
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T02:11:41.000Z",
+   "source": "apify reddit",
+   "summary": "Images: https://external-preview.redd.it/MAIeuygmNGmyVfHO8s71cJs51Bb_zhvLKw5fx25w_KA.png?format=pjpg&amp;auto=webp&amp;s=94d9595e8fd6063fdcdbddbb66081012426a6658",
+   "title": "Never underestimate a bald dude in a robe.",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/",
+   "weight": 31790
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 11,
     "likes": 206,
     "shares": 7,
@@ -3033,6 +3051,24 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 346,
+    "likes": 16704
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T02:08:18.000Z",
+   "source": "apify reddit",
+   "summary": "Images: https://preview.redd.it/bn7ebzz2nmzb1.jpg?auto=webp&amp;s=b7008120c58969b5594fec148711cc4da16b408a",
+   "title": "A fave",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/",
+   "weight": 16704
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 16,
     "shares": 0,
@@ -3049,6 +3085,24 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@acoupleofsnacksugc2/video/7709248758600502542",
    "weight": 16700
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 392,
+    "likes": 16451
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-05-29T00:44:47.000Z",
+   "source": "apify reddit",
+   "summary": "Images: https://preview.redd.it/tiy14n4vkp2b1.jpg?auto=webp&amp;s=d8005fce171cb2c6c334b8b3ecbade418ea65885",
+   "title": "This fight only going down one way - what do y’all think?",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/lotrmemes/comments/13ug79a/this_fight_only_going_down_one_way_what_do_yall/",
+   "weight": 16451
   },
   {
    "cluster": "",
@@ -3919,6 +3973,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 2409
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T02:13:58.000Z",
+   "source": "apify reddit",
+   "summary": "The dude in his underwear at the end lol",
+   "title": "The dude in his underwear at the end lol",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl2htx8/",
+   "weight": 2409
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "corroboration_count": 1,
     "previously_surfaced_count": 0,
     "velocity_score": 2355.73
@@ -4562,6 +4633,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 1319
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-05-29T03:43:42.000Z",
+   "source": "apify reddit",
+   "summary": "“Dies - lives” lmao",
+   "title": "“Dies - lives” lmao",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/lotrmemes/comments/13ug79a/this_fight_only_going_down_one_way_what_do_yall/jm11iw4/",
+   "weight": 1319
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "corroboration_count": 1,
     "previously_surfaced_count": 0,
     "velocity_score": 1309.44
@@ -5029,6 +5117,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 1032
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T05:18:50.000Z",
+   "source": "apify reddit",
+   "summary": "this would be funny but like what happens after the hissing part? you just like... walk out? making noise or nah? it feels like the bit would fall flat unless you just like pretended to pass out until they buried you or something",
+   "title": "this would be funny but like what happens after the hissing part? you just like... walk out? making noise or nah? it fee",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8qyyr4/",
+   "weight": 1032
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 32,
     "likes": 42,
     "views": 1004
@@ -5363,6 +5468,23 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@m8ycie/video/7474112428922490143",
    "weight": 869
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 866
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T02:45:33.000Z",
+   "source": "apify reddit",
+   "summary": "Looks like amateur wrestling. Note the knee pads and people sitting in chairs outside of the roped off area.",
+   "title": "Looks like amateur wrestling. Note the knee pads and people sitting in chairs outside of the roped off area.",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl2lzvb/",
+   "weight": 866
   },
   {
    "cluster": "",
@@ -6341,6 +6463,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 453
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T07:51:09.000Z",
+   "source": "apify reddit",
+   "summary": "you scamper out on all fours and run into the woods",
+   "title": "you scamper out on all fours and run into the woods",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8rc3le/",
+   "weight": 453
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 13,
     "likes": 16,
     "shares": 0,
@@ -6376,6 +6515,23 @@
    "topic": "DudeRobe",
    "url": "https://www.instagram.com/p/DbYzrhhO-My/",
    "weight": 440
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 438
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T05:46:18.000Z",
+   "source": "apify reddit",
+   "summary": "I went to a church very very similar to the duggars Church. This wouldn't freak anyone out. They'd just think he's an asshole.",
+   "title": "I went to a church very very similar to the duggars Church. This wouldn't freak anyone out. They'd just think he's an as",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8r1onv/",
+   "weight": 438
   },
   {
    "cluster": "",
@@ -6496,6 +6652,23 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@virality_shop/video/7697164344882105613",
    "weight": 385
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 375
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-05-29T08:56:14.000Z",
+   "source": "apify reddit",
+   "summary": "[removed]",
+   "title": "[removed]",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/lotrmemes/comments/13ug79a/this_fight_only_going_down_one_way_what_do_yall/jm1ryk8/",
+   "weight": 375
   },
   {
    "cluster": "",
@@ -6877,6 +7050,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 249
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T02:54:13.000Z",
+   "source": "apify reddit",
+   "summary": "Who were also clapping",
+   "title": "Who were also clapping",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl2n4s9/",
+   "weight": 249
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 2,
     "shares": 0,
@@ -6913,6 +7103,23 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@katezianugc/video/7683566692403875086",
    "weight": 237
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 227
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T09:27:58.000Z",
+   "source": "apify reddit",
+   "summary": "That’s judo.",
+   "title": "That’s judo.",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl3oj0g/",
+   "weight": 227
   },
   {
    "cluster": "",
@@ -7012,6 +7219,40 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@alexis.codayugc/video/7693678654001401118",
    "weight": 203
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 195
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T12:52:39.000Z",
+   "source": "apify reddit",
+   "summary": "A Duggar or *Christieanus Rabbiticuss* is a species of Christian known for its large number of offspring and reality tv show. Their behaviour has been regarded as cult like and has included but not limited to the abuse of their own young.",
+   "title": "A Duggar or *Christieanus Rabbiticuss* is a species of Christian known for its large number of offspring and reality tv",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8s0trm/",
+   "weight": 195
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 173
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T13:12:21.000Z",
+   "source": "apify reddit",
+   "summary": "I do that daily anyways, it's called being Canadian",
+   "title": "I do that daily anyways, it's called being Canadian",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8s32fv/",
+   "weight": 173
   },
   {
    "cluster": "",
@@ -7156,6 +7397,57 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 120
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T08:22:01.000Z",
+   "source": "apify reddit",
+   "summary": "He was using Jujitsu. Strength is a part of it, but technique is far more important. See how he traps his victims' arms nice and high near the shoulder to get maximum leverage, then gets nice and low to use his body as a fulcrum? He even manages to use the first guy's forward momentum to throw him harder. Beautiful technique! Edit: guys, I'm not talking about bloody BJJ. I'm talking about the anci",
+   "title": "He was using Jujitsu. Strength is a part of it, but technique is far more important. See how he traps his victims' arms",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl3ju18/",
+   "weight": 120
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 115
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T08:01:09.000Z",
+   "source": "apify reddit",
+   "summary": "I thought you'd flee wailing in the ensuing chaos. Obviously?",
+   "title": "I thought you'd flee wailing in the ensuing chaos. Obviously?",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8rcv2i/",
+   "weight": 115
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 102
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T07:51:08.000Z",
+   "source": "apify reddit",
+   "summary": "[removed]",
+   "title": "[removed]",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl3hhas/",
+   "weight": 102
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 2,
     "likes": 6,
     "shares": 0,
@@ -7209,6 +7501,40 @@
    "topic": "DudeRobe",
    "url": "https://www.instagram.com/p/Dc6ypMfjUuZ/",
    "weight": 90
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 85
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T12:41:23.000Z",
+   "source": "apify reddit",
+   "summary": "The fuck is a Duggars?",
+   "title": "The fuck is a Duggars?",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8rzmfq/",
+   "weight": 85
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 80
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T09:32:09.000Z",
+   "source": "apify reddit",
+   "summary": "Thank fuck someone got it lol.",
+   "title": "Thank fuck someone got it lol.",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl3ote4/",
+   "weight": 80
   },
   {
    "cluster": "",
@@ -7269,11 +7595,28 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 71
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T09:06:08.000Z",
+   "source": "apify reddit",
+   "summary": "Yell \"checkmate atheists\" and take off while they're all wondering which one of the others is the atheists?",
+   "title": "Yell \"checkmate atheists\" and take off while they're all wondering which one of the others is the atheists?",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8rht28/",
+   "weight": 71
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "likes": 65
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -7304,6 +7647,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 49
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T09:36:47.000Z",
+   "source": "apify reddit",
+   "summary": "I wanted to say that then I got confused by talks of Jiujitsu. It's very clearly judo.",
+   "title": "I wanted to say that then I got confused by talks of Jiujitsu. It's very clearly judo.",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl3p576/",
+   "weight": 49
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 1,
     "shares": 1,
@@ -7328,7 +7688,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -7378,6 +7738,40 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 38
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T14:55:28.000Z",
+   "source": "apify reddit",
+   "summary": "r/fundiesnarkuncensored",
+   "title": "r/fundiesnarkuncensored",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8sggw8/",
+   "weight": 38
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 36
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T12:20:08.000Z",
+   "source": "apify reddit",
+   "summary": "It's both. Judo (柔道) stems from Daito-ryu Aiki Jujutsu（大東流合気柔術), as does Aikido (合気道). The core concepts are, to this day, remarkably similar. They are all, to put it simply, \"how to be lazy using physics and human physiology\". They all stem from feudal Japanese times when, if you'd spent your arrows and shattered your spear, sometimes, you needed a way to get the armoured guy in front of you on t",
+   "title": "It's both. Judo (柔道) stems from Daito-ryu Aiki Jujutsu（大東流合気柔術), as does Aikido (合気道). The core concepts are, to this da",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl41wmi/",
+   "weight": 36
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 7,
     "shares": 0,
@@ -7394,6 +7788,23 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@tyanderson2682/video/7711797275864960269",
    "weight": 36
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 35
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-16",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Recipe * 200g cottage cheese * 200g Greek yogurt * 2 tbsp pistachio * 2 tbsp sweetener (adjust to taste) * 1 egg * 1 tbsp cornflour Method: 1. Blend cottage cheese, yogurt, pistachio, sweetener, egg a",
+   "topic": "protein‑rich snack alternative",
+   "url": "https://www.instagram.com/p/DfzAwmXS_WQ/#c-6e2ee38e",
+   "weight": 35
   },
   {
    "cluster": "",
@@ -7584,11 +7995,28 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 10
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2023-11-11T15:19:52.000Z",
+   "source": "apify reddit",
+   "summary": "https://en.m.wikipedia.org/wiki/Jim_Bob_Duggar https://en.m.wikipedia.org/wiki/Josh_Duggar https://en.m.wikipedia.org/wiki/Shiny_Happy_People:_Duggar_Family_Secrets",
+   "title": "https://en.m.wikipedia.org/wiki/Jim_Bob_Duggar https://en.m.wikipedia.org/wiki/Josh_Duggar https://en.m.wikipedia.org/wi",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8sk15i/",
+   "weight": 10
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "likes": 9
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -7605,7 +8033,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -7694,7 +8122,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -7711,7 +8139,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -7719,6 +8147,23 @@
    "title": "I have seen this recipe before but yours looks much easier in the blender! Love it and need to make it soon!",
    "topic": "crunchy chocolate recipe",
    "url": "https://www.instagram.com/p/DgJMbZ1Cp2J/#c-f3d761d9",
+   "weight": 6
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 6
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "apify",
+   "published": "2021-11-18T12:02:23.000Z",
+   "source": "apify reddit",
+   "summary": "That's awesome. I love you yellow man.",
+   "title": "That's awesome. I love you yellow man.",
+   "topic": "DudeRobe",
+   "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl409fy/",
    "weight": 6
   },
   {
@@ -7778,6 +8223,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 4
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-16",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "How many calories? 🤍",
+   "topic": "protein‑rich snack alternative",
+   "url": "https://www.instagram.com/p/DfzAwmXS_WQ/#c-3d4bace4",
+   "weight": 4
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 4,
     "likes": 4
    },
@@ -7818,7 +8280,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -7835,7 +8297,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -7852,7 +8314,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -7869,7 +8331,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -7878,6 +8340,40 @@
    "topic": "crunchy chocolate recipe",
    "url": "https://www.instagram.com/p/DgJMbZ1Cp2J/#c-0d41387b",
    "weight": 3
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 2
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-10-24",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Almond butter link",
+   "topic": "wholesome desserts",
+   "url": "https://www.instagram.com/p/De38NtzqsJf/#c-a3d7a41d",
+   "weight": 2
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 2
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-10-24",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Almond butter link please and baking temperature?",
+   "topic": "wholesome desserts",
+   "url": "https://www.instagram.com/p/De38NtzqsJf/#c-aa17f2b5",
+   "weight": 2
   },
   {
    "cluster": "",
@@ -7922,7 +8418,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -7938,8 +8434,25 @@
     "likes": 2
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-20",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "How can I order this 😮",
+   "topic": "chocolate cake obsession",
+   "url": "https://www.instagram.com/p/Df9IhdRqn37/#c-d6ea1f78",
+   "weight": 2
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 2
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -7956,7 +8469,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -7972,8 +8485,25 @@
     "likes": 2
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "What i want?? Or what i need?? 😂",
+   "topic": "Christmas gift idea",
+   "url": "https://www.instagram.com/p/Dga6v0qORsU/#c-98abb411",
+   "weight": 2
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 2
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -7990,7 +8520,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -8006,8 +8536,59 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-20",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "All india nhi hai",
+   "topic": "chocolate cake obsession",
+   "url": "https://www.instagram.com/p/Df9IhdRqn37/#c-0e938352",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-10-24",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Avocado Brownie link please",
+   "topic": "wholesome desserts",
+   "url": "https://www.instagram.com/p/De38NtzqsJf/#c-b2e91146",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-16",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Can I just do Greek yogurt without the cottage cheese?",
+   "topic": "protein‑rich snack alternative",
+   "url": "https://www.instagram.com/p/DfzAwmXS_WQ/#c-7485e8b3",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -8024,7 +8605,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8041,7 +8622,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-12",
    "source": "instagram comment",
@@ -8058,7 +8639,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -8074,8 +8655,42 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-10-24",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Great post❤️❤️",
+   "topic": "wholesome desserts",
+   "url": "https://www.instagram.com/p/De38NtzqsJf/#c-f410b8b1",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-16",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Healthy and delicious! Love the pistachios 💚 #PoweredbyPistachios",
+   "topic": "protein‑rich snack alternative",
+   "url": "https://www.instagram.com/p/DfzAwmXS_WQ/#c-2c1c1f19",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-05-26",
    "source": "instagram comment",
@@ -8091,8 +8706,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-20",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "How can I order this",
+   "topic": "chocolate cake obsession",
+   "url": "https://www.instagram.com/p/Df9IhdRqn37/#c-17c94bbf",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-05-26",
    "source": "instagram comment",
@@ -8108,8 +8740,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "I love a crispy breads with cream cheese, chorizo, and Colby jack cheese. Yummers.",
+   "topic": "snack time",
+   "url": "https://www.instagram.com/p/DgbNLxvN4wx/#c-1299f574",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8126,7 +8775,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8143,7 +8792,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8160,7 +8809,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -8177,7 +8826,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8194,7 +8843,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -8210,8 +8859,42 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-16",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Oh I love pistachio!!! Although I do need a nice crust or at least some crumbled cookies on top , for a little crunch ☀️",
+   "topic": "protein‑rich snack alternative",
+   "url": "https://www.instagram.com/p/DfzAwmXS_WQ/#c-147de518",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Oh some peach jam !",
+   "topic": "snack time",
+   "url": "https://www.instagram.com/p/DgbNLxvN4wx/#c-c693067e",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-15",
    "source": "instagram comment",
@@ -8228,7 +8911,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8245,7 +8928,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -8262,7 +8945,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-09",
    "source": "instagram comment",
@@ -8279,7 +8962,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-05-26",
    "source": "instagram comment",
@@ -8296,7 +8979,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -8313,7 +8996,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-12",
    "source": "instagram comment",
@@ -8329,8 +9012,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-20",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "where to order thiss 😋",
+   "topic": "chocolate cake obsession",
+   "url": "https://www.instagram.com/p/Df9IhdRqn37/#c-3d8c9181",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8347,7 +9047,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-15",
    "source": "instagram comment",
@@ -8364,7 +9064,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -8381,7 +9081,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -8398,7 +9098,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -8415,7 +9115,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -8432,7 +9132,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -8464,7 +9164,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -8481,7 +9181,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -8528,7 +9228,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-23",
    "source": "instagram comment",
@@ -8545,7 +9245,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -8652,7 +9352,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -8669,7 +9369,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -8686,7 +9386,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -8694,6 +9394,51 @@
    "title": "Dont forget to pre heat the oven to 375 and then throw these babies in 😌",
    "topic": "Protein yogurt cookie recipe",
    "url": "https://www.instagram.com/p/DTy1244Dbr0/#c-bb63704f",
+   "weight": 0
+  },
+  {
+   "cluster": "Dude Robe The DudeRobe Navy L/XL NWT IN PACKAGE",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "research",
+   "published": "2026-11-16",
+   "source": "grounding",
+   "summary": "Find many great new & used options and get the best deals for Dude Robe The DudeRobe Navy L/XL NWT IN PACKAGE at the best online prices at eBay!",
+   "title": "Dude Robe The DudeRobe Navy L/XL NWT IN PACKAGE",
+   "topic": "DudeRobe",
+   "url": "https://www.ebay.com/itm/860146363252",
+   "weight": 0
+  },
+  {
+   "cluster": "Dude robe Other for Men on Sale up to 90% Off",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "research",
+   "published": "2026-11-17",
+   "source": "grounding",
+   "summary": "Brand new DudeRobe mens robe. Gray in size L/XL. NWT. $100 $115.",
+   "title": "Dude robe Other for Men on Sale up to 90% Off",
+   "topic": "DudeRobe",
+   "url": "https://poshmark.com/brand/Dude%20robe-Men-Other?srsltid=AY6E9635Q7P3WOu1oaOUJLfgFqk_iHIsfJjRA2PVk1ktQiVA3twieJfU",
+   "weight": 0
+  },
+  {
+   "cluster": "DudeRobe - Men's Hooded Robe - Navy L/XL",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "research",
+   "published": "2026-11-24",
+   "source": "grounding",
+   "summary": "Shop DudeRobe - Men's Hooded Robe - Navy L/XL at Target. Choose from Same Day Delivery, Drive Up or Order Pickup. Free standard shipping with $35 orders.",
+   "title": "DudeRobe - Men's Hooded Robe - Navy L/XL",
+   "topic": "DudeRobe",
+   "url": "https://www.target.com/p/duderobe-men-s-hooded-robe-navy-l-xl/-/A-1015476933",
    "weight": 0
   },
   {
@@ -8712,13 +9457,28 @@
    "weight": 0
   },
   {
+   "cluster": "DudeRobe Men's Robe Hooded TERRY Bath Robe for Men France",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "research",
+   "published": "2026-11-07",
+   "source": "grounding",
+   "summary": "Crafted from high-quality, absorbent cotton, the DudeRobe ensures a soft and comfortable experience, making it perfect for post-shower relaxation or lounging at ...",
+   "title": "DudeRobe Men's Robe Hooded TERRY Bath Robe for Men France",
+   "topic": "DudeRobe",
+   "url": "https://www.ubuy.fr/en/product/2QCTQ1RC-duderobe-mens-hooded-towel-lined-bathrobe-super-absorbent-luxury-robe-for-men?srsltid=AY6E961POR5vroUNVCD3VDTEdeOXUuTW9aX3vNpB9mIroPQCol7dvJva",
+   "weight": 0
+  },
+  {
    "cluster": "",
    "engagement": {
     "likes": 0
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-11",
    "source": "instagram comment",
@@ -8765,7 +9525,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "instagram comment",
@@ -8781,8 +9541,42 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Hot honey",
+   "topic": "snack time",
+   "url": "https://www.instagram.com/p/DgbNLxvN4wx/#c-4475c3f9",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Hot honey would be good!",
+   "topic": "snack time",
+   "url": "https://www.instagram.com/p/DgbNLxvN4wx/#c-5f462406",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-12",
    "source": "instagram comment",
@@ -8799,7 +9593,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -8816,7 +9610,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -8833,7 +9627,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -8850,7 +9644,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-08-05",
    "source": "instagram comment",
@@ -8867,7 +9661,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -8884,7 +9678,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -8901,7 +9695,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-09",
    "source": "instagram comment",
@@ -8918,7 +9712,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-04-19",
    "source": "instagram comment",
@@ -8935,7 +9729,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -8943,6 +9737,40 @@
    "title": "Mi- a venit foamee 😂😂",
    "topic": "Cheesy stuffed baguette recipe",
    "url": "https://www.instagram.com/p/De9tOPcFLha/#c-0c229f17",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Oh my goodness. You HAVE to try the olive tapenade from Trader Joe’s! I literally could eat the entire container in one sitting!! (Located near the vegetables in our store)",
+   "topic": "snack time",
+   "url": "https://www.instagram.com/p/DgbNLxvN4wx/#c-e18de384",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Or put honey on it",
+   "topic": "snack time",
+   "url": "https://www.instagram.com/p/DgbNLxvN4wx/#c-2a15226b",
    "weight": 0
   },
   {
@@ -8966,8 +9794,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-06",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Pls I'm so lazy jus send this to me",
+   "topic": "protein snacks",
+   "url": "https://www.instagram.com/p/DfaDy2PJ7gp/#c-d7aba0f3",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-11",
    "source": "instagram comment",
@@ -8984,7 +9829,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "instagram comment",
@@ -9016,7 +9861,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-09",
    "source": "instagram comment",
@@ -9047,8 +9892,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Smoked salmon",
+   "topic": "snack time",
+   "url": "https://www.instagram.com/p/DgbNLxvN4wx/#c-b2a44511",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2022-09-01",
    "source": "instagram comment",
@@ -9095,7 +9957,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -9112,7 +9974,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -9128,8 +9990,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "These are comments and there's nothing here.",
+   "topic": "chocolate crunch",
+   "url": "https://www.instagram.com/p/DgYq2doR4W-/#c-093718df",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -9146,7 +10025,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -9163,7 +10042,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -9195,7 +10074,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -9227,7 +10106,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -9244,7 +10123,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -9261,7 +10140,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -9277,8 +10156,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-10-24",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "healthy brownies, sweet potato brownies, avocado brownies, oat and banana brownies, healthy chocolate brownies, homemade brownies, wholesome baking, guilt-free treats, nutritious dessert ideas, refine",
+   "topic": "wholesome desserts",
+   "url": "https://www.instagram.com/p/De38NtzqsJf/#c-176b2a45",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -9295,7 +10191,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -9312,7 +10208,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -9329,7 +10225,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -9346,7 +10242,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -9362,8 +10258,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-02T13:33:10Z",
+   "last_seen": "2026-12-02T13:33:10Z",
+   "mode": "comments",
+   "published": "2026-11-16",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "👏👏👏👏👏will make it ❤️",
+   "topic": "protein‑rich snack alternative",
+   "url": "https://www.instagram.com/p/DfzAwmXS_WQ/#c-115241f4",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T13:33:10Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -9478,5 +10391,5 @@
    "weight": 1284
   }
  ],
- "updated": "2026-12-02T04:21:58Z"
+ "updated": "2026-12-02T13:33:10Z"
 }
