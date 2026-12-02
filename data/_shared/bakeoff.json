@@ -1,12 +1,12 @@
 {
- "at": "2026-11-24T14:39:34Z",
+ "at": "2026-12-02T20:21:06Z",
  "report": {
   "agent_browser": {
    "answered": 9,
    "checks": 9,
-   "gain": 0.967,
-   "median_seconds": 2.66,
-   "parity": 0.693,
+   "gain": 0.265,
+   "median_seconds": 2.53,
+   "parity": 0.996,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
@@ -14,8 +14,8 @@
   },
   "current": {
    "answered": 9,
-   "checks": 6,
-   "median_seconds": 0.47,
+   "checks": 9,
+   "median_seconds": 0.48,
    "ran": true,
    "tried": 9,
    "verdict": "BASELINE",
@@ -23,30 +23,30 @@
   },
   "lightpanda": {
    "answered": 9,
-   "checks": 6,
-   "gain": 0.0,
-   "median_seconds": 0.9,
-   "parity": 0.667,
+   "checks": 9,
+   "gain": 0.262,
+   "median_seconds": 1.69,
+   "parity": 0.997,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
    "why": ""
   },
   "obscura": {
-   "answered": 9,
+   "answered": 6,
    "checks": 6,
-   "gain": 0.067,
-   "median_seconds": 3.6,
-   "parity": 0.987,
+   "gain": 0.261,
+   "median_seconds": 19.2,
+   "parity": 0.664,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
-   "why": ""
+   "why": "exit 1, 0 characters: Fetching https://duderobe.com/...\n\u001b[2m2026-12-02T20:22:28.007301Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2mobscura_bro"
   }
  },
  "urls": [
-  "https://www.tiktok.com/@baderalsafar/video/7045970270649306415",
-  "https://www.youtube.com/results?search_query=swoveralls",
-  "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=overalls"
+  "https://defi-snacks.com/",
+  "https://duderobe.com/",
+  "https://swoveralls.com/"
  ]
 }
