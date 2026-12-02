@@ -936,10 +936,34 @@ def ensure_session(browser, site, site_cfg, creds):
     #   never: never — a stealth session is cookie-only, so a missing or expired cookie means "nothing was read", never a
     #   fresh login from a new device and IP. The identity's own flag says the same thing, and either one stops the login.
     # A site's login can still stop at a security check or a warning; both are caught below and the account is rested.
-    if state == "login_wall" and creds.get("cookies_alt") and not creds.get("_alt_tried") and hasattr(browser, "swap_cookies"):
-        creds["_alt_tried"] = True                                                      # the preferred capture met the login wall: the OTHER capture is tried once, in the same browser, before anything else
+    handle = str(site_cfg.get("saved_profile") or "").strip()
+    if state == "login_wall" and handle and not creds.get("_profile_tried") and hasattr(browser, "click_saved_profile"):
+        creds["_profile_tried"] = True                                                      # one click on the owner's own saved profile, once per run: no password is typed, no other profile is touched
+        clicked = browser.click_saved_profile(handle)
+        if clicked:
+            browser.wait(6)
+            check_warning(browser, site, site_cfg)
+            after = session_state(browser, site_cfg)
+            if after == "ok":
+                print(f"{site}: the saved profile {handle} was clicked on the login page and the site let it in (no password typed); the rest of this run reads with that session")
+                creds["cookies_from"] = f"the saved profile {handle}"
+                state = after
+            else:
+                creds["_profile_failed"] = f"The saved profile {handle} was clicked and the site still did not let it in (a password prompt is never filled in)."
+        else:
+            creds["_profile_failed"] = f"The saved profile {handle} was not found on the login page, so nothing was clicked."
+    for key, from_key in (("cookies_alt", "cookies_alt_from"), ("cookies_alt2", "cookies_alt2_from")):       # the existing captures, in order, after the stored session and the saved-profile click
+        if not (state == "login_wall" and creds.get(key) and not creds.get(f"_{key}_tried")):
+            continue
+        creds[f"_{key}_tried"] = True
+        label = creds.get(from_key, "the other cookies secret")
+        if not hasattr(browser, "swap_cookies"):
+            creds["_alt_failed"] = True
+            creds.setdefault("_alts_tried", []).append(label)
+            print(f"{site}: the other capture ({label}) could not be tried: this browser cannot swap cookies, so the first verdict stands")           # said, never silent
+            continue
         try:
-            browser.swap_cookies(parse_cookies(creds["cookies_alt"]))
+            browser.swap_cookies(parse_cookies(creds[key]))
             browser.open(site_cfg["home"])
             browser.wait(3)
             check_warning(browser, site, site_cfg)
@@ -948,9 +972,10 @@ def ensure_session(browser, site, site_cfg, creds):
             raise
         except Exception:                                                               # noqa: BLE001 - an unreadable or unusable other capture: the first verdict stands
             again = state
+        creds.setdefault("_alts_tried", []).append(label)
         if again == "ok":
-            print(f"{site}: the preferred capture ({cookies_name}) showed the login page; the other capture ({creds.get('cookies_alt_from', 'the other cookies secret')}) worked and was used for this read")
-            creds["cookies_from"], creds["cookies_alt_from"] = creds.get("cookies_alt_from"), creds.get("cookies_from")
+            print(f"{site}: the preferred capture ({cookies_name}) showed the login page; the other capture ({label}) worked and was used for this read")
+            creds["cookies_from"], creds[from_key] = label, creds.get("cookies_from")
             cookies_name = creds["cookies_from"] or cookies_name
             state = again
         else:
@@ -984,9 +1009,12 @@ def ensure_session(browser, site, site_cfg, creds):
         no_password = ""
         if creds.get("username") and creds.get("password"):
             no_password = (" No password login was tried: " + ("this site's setting says never" if site_cfg.get("password_fallback") == "never" else "the identity is cookie-only (the stealth layer's rule: a missing or refused session means nothing is read, never a fresh login from a new device and address)" if identity is not None and not identity.get("allow_login", True) else "it was not allowed here") + ".") if not password_ok else ""
-        both = f" The other capture ({creds.get('cookies_alt_from', 'the other cookies secret')}) was tried too and showed the login page as well." if creds.get("_alt_failed") else ""
+        tried = creds.get("_alts_tried") or []
+        both = (f" The other capture ({tried[0]}) was tried too and showed the login page as well." if len(tried) == 1 else f" The other captures ({' and '.join(tried)}) were tried too and showed the login page as well.") if creds.get("_alt_failed") and tried else ""
         if not both and creds.get("cookies") and site in ("instagram", "tiktok") and not creds.get("cookies_alt"):
             both = f" Only one capture was tried ({cookies_name}): no second capture was set in this step, so there was nothing to fall back to."
+        both += (" " + creds["_profile_failed"]) if creds.get("_profile_failed") else ""
+        both += (" " + creds["login_session_problem"] + ".") if creds.get("login_session_problem") else ""
         raise LoginWall(f"{site}: the site showed its login page, so the session in {cookies_name} was not accepted from this runner.{both} This cannot tell an expired session from one the site refuses from a datacenter address: "
                         f"when the cookies are not expired by date (see the cookie facts), the second is likely, and the sessions check says whether the stored session itself is alive.{no_password}{cookie_facts(site, creds)}")
     if state == "unknown":

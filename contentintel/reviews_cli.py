@@ -72,8 +72,13 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
         status, html = get(url)
         sleep(max(0.0, args.pause))
         if status in (404, 410):
+            probe_status, _probe = get(f"https://{brand.domain}/products/{handle}.json")                                    # the store's own product data: the page address alone is not proof that the store dropped the product
+            sleep(max(0.0, args.pause))
+            if probe_status == 200:
+                stats["notes"].append(f"{handle}: the product page answered {status} but the store's own product data still lists it: not marked gone, asked again next run")
+                continue
             R.merge(store, slug, [], "", now, progress={handle: {"complete": True, "gone": True, "pages": 0, "found": 0, "read_at": now, "topup_at": now, "app": "", "product_id": "", "id_source": "", "shared_with": "",
-                                                                  "note": f"the product page answered {status}: the store no longer has this product (the catalogue copy is older than the store)"}})
+                                                                  "note": f"the product page answered {status} and the store's own product data answered {probe_status}: the store no longer has this product (the catalogue copy is older than the store)"}})
             state[handle] = R.load(store, slug)["collect"][handle]
             stats["gone"] += 1
             stats["notes"].append(f"{handle}: gone from the store (the page answered {status})")
@@ -89,6 +94,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
             app_counts[app] = app_counts.get(app, 0) + 1
         pages, complete, note, shared_with = 0, False, "", ""
         chosen, tried = None, []
+        gaps = R.reader_gaps(html, apps, readers)
         for reader in readers:
             app = reader["app"]
             if app in dead:
@@ -150,10 +156,11 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
         elif readers:
             refused = any(("answered" in t) or ("not asked" in t) for t in tried)
             complete = not refused                                                                   # an app that refused is tried again next run; apps that simply hold no reviews are not
-            note = "; ".join(tried) + ("" if refused else ": this product has no reviews in the app")
+            note = "; ".join(tried + gaps) + ("" if refused else ": this product has no reviews in the app")
         elif apps:
             complete = True
-            note = f"the review app on this page is {', '.join(apps)}: there is no reader for it yet, so only the reviews drawn into the page itself were kept (name it to the developer to add one)"
+            hints = "; ".join(f"{a}: " + (", ".join(h) if h else "no script or link names it") for a, h in R.app_hints(html, apps).items())
+            note = (f"the review app on this page is {', '.join(apps)}: " + ("; ".join(gaps) + "; " if gaps else "there is no reader for it yet; ") + f"only the reviews drawn into the page itself were kept. What the page shows of it: {hints}")
         else:
             complete = True
             note = "no review app was named in this product page's HTML (a plain read cannot see reviews that scripts draw after the page loads, nor a store with no reviews)"
@@ -171,7 +178,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock):
         if note and not complete:
             stats["notes"].append(f"{handle}: {note}")
     total_now = len(R.load(store, slug).get("reviews", []))
-    collect = R.load(store, slug)["collect"]
+    collect = R.load(store, slug).get("collect", {})
     print(f"{slug}: read {stats['products']} of {len(todo)} product(s) ({stats['pages']} page(s) of reviews), found {stats['found']} review(s), {stats['new']} new; the store holds {total_now}; "
           f"{stats['complete']} of {stats['products']} product(s) read in full; review app(s) named by the product pages: " + (", ".join(f"{a} {c}" for a, c in sorted(app_counts.items(), key=lambda x: -x[1])) or "none")
           + (f"; app(s) that gave the reviews: {', '.join(sorted(worked))}" if worked else "")

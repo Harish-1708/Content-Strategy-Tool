@@ -92,9 +92,10 @@ def _age_days(then, now):
         return 10 ** 6
 
 
-def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get, sleep=time.sleep, max_new=MAX_NEW_DEFAULT, max_mb=200, pause=8.0, find_accounts=None, no_search_why=""):
+def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get, sleep=time.sleep, max_new=MAX_NEW_DEFAULT, max_mb=200, pause=8.0, find_accounts=None, no_search_why="", limited=None):
     """Fetch what is new for one brand. Returns (lines to print, number of clips brought in). `find_accounts(brand)` -> account_find's result is the last resort when the brand's own file and pages name no account: a search and a pool reviewer find and confirm them."""
     from . import account_find as AF
+    limited = limited if limited is not None else set()                                   # platforms that answered 'rate limited' earlier in this run (shared by the brands): left alone for the rest of it
     ledger = load(store, brand.slug)
     accounts = configured_accounts(brand_raw)
     source = "listed in brand.yaml (own_accounts)"
@@ -143,7 +144,12 @@ def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get,
         if brought >= max_new:
             lines.append(f"{brand.slug}: stopped at {max_new} new clip(s) for this run; the next run continues")
             break
+        if account["platform"] in limited:
+            lines.append(f"{brand.slug}: {account['platform']} {account['name']}: left for the next run ({account['platform']} already answered 'rate limited' in this run)")
+            continue
         posts, why = list_posts(account, run_list)
+        if not posts and ("429" in why or "rate" in why.lower()):
+            limited.add(account["platform"])
         if not posts:
             failures.append({"account": f"{account['platform']} {account['name']}", "at": now, "why": why})
             lines.append(f"{brand.slug}: {account['platform']} {account['name']}: nothing listed ({why})")
@@ -158,6 +164,11 @@ def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get,
             try:
                 path, reason = download(post["url"], tmp, None, max_mb, VIDEO_TIMEOUT)
                 if not path:
+                    if "429" in str(reason) or "rate-limit" in str(reason).lower() or "rate limit" in str(reason).lower():
+                        limited.add(account["platform"])
+                        lines.append(f"{brand.slug}:   {account['platform']} answered 'rate limited' (429): the rest of its posts are left for the next run")
+                        failures.append({"account": f"{account['platform']} {account['name']}", "post": post["id"], "at": now, "why": str(reason)[:200]})
+                        break
                     failures.append({"account": f"{account['platform']} {account['name']}", "post": post["id"], "at": now, "why": str(reason)[:200]})
                     lines.append(f"{brand.slug}:   {account['platform']} {post['id']}: not fetched ({str(reason)[:140]})")
                     continue

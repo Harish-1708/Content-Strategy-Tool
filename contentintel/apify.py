@@ -272,7 +272,7 @@ class Apify(Provider):
         lines = [re.sub(r"^\S+\s+\S+\s+", "", ln.strip()) if re.match(r"^\d{4}-\d\d-\d\d", ln.strip()) else ln.strip() for ln in got.splitlines() if ln.strip()]
         errors = [ln for ln in lines if re.search(r"error|exception|failed|blocked|forbidden|denied|invalid|timeout", ln, re.I)]
         pick = (errors or lines or [""])[-1]
-        return self._clean(pick)[:240]
+        return self._clean(pick)[:400]
 
     def _poll_run(self, run_id, *, poll_interval, max_wait):
         """The run record once its status is terminal (SUCCEEDED, FAILED, ABORTED or TIMED-OUT), or

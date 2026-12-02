@@ -67,7 +67,7 @@ _TYPES = {
     "deep_research_active_any": "strs", "signed_out_any": "strs", "link_contains": "strs", "prompt_box": "strs", "send": "strs",
     "start_research": "strs", "still_working_any": "strs", "done_any": "strs", "response": "strs",
     "deep_research_clicks": "strs_list", "login_steps": "steps", "wait": "wait", "password_fallback": "fallback",
-    "scroll_pause_seconds": "num", "deep_research_direct": "strs", "settle_images": "settle",
+    "scroll_pause_seconds": "num", "deep_research_direct": "strs", "settle_images": "settle", "saved_profile": "handle",
 }
 _REQUIRED = {
     "meta_ads": ["needs_login"],
@@ -106,6 +106,9 @@ def _check_value(kind, value, where):
     elif kind == "str":
         if not isinstance(value, str) or not value.startswith("https://"):
             raise BrowserError(f"{where} must be a https:// address, got {value!r}")
+    elif kind == "handle":
+        if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_.]{2,30}", value):
+            raise BrowserError(f"{where} must be an account name (letters, digits, dots and underscores), got {value!r}")
     elif kind == "num":
         _num(value, where)
     elif kind == "whole":
@@ -383,6 +386,17 @@ def _short(exc):
 
 class PlaywrightBrowser:
     """The only code that talks to Playwright. Written from its documentation, not yet run live."""
+
+    def click_saved_profile(self, handle):
+        """On the login chooser ('Log into Instagram' with the saved profiles), click the row whose visible name is EXACTLY `handle`, and nothing else: no other saved profile, no 'Use another profile', no password. True only when exactly one such row was found and clicked."""
+        try:
+            rows = self.page.get_by_text(handle, exact=True)
+            if rows.count() != 1:
+                return False
+            rows.first.click(timeout=8000)
+            return True
+        except Exception:                                                                    # noqa: BLE001 - not clickable: the caller says so
+            return False
 
     def swap_cookies(self, cookies):
         """Replace the browser's cookies with another capture's (a Playwright cookie list), in the same context: used once, when the preferred capture met the login wall and the other capture is to be tried."""

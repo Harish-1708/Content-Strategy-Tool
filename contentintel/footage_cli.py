@@ -20,12 +20,13 @@ def add_parsers(sub, common):
 def run_footage(args, store, now, drive=None, missing="", fetch_deps=None):
     slugs = list_brand_slugs(args.brands_dir) if args.brand == "all" else [args.brand]
     worst = 0
+    limited = set()                                                                       # platforms that answered 'rate limited' in this run, across the brands
     for slug in slugs:
         if args.action in ("fetch", "fetch_and_scan") and drive is not None and fetch_deps is not None:
             brand = load_brand(slug, args.brands_dir)
             raw = yaml.safe_load((Path(args.brands_dir) / slug / "brand.yaml").read_text(encoding="utf-8")) or {}
             try:
-                lines, _n = FF.fetch_brand(brand, raw, store, drive, now, max_new=getattr(args, "max_new", FF.MAX_NEW_DEFAULT), **fetch_deps)
+                lines, _n = FF.fetch_brand(brand, raw, store, drive, now, max_new=getattr(args, "max_new", FF.MAX_NEW_DEFAULT), limited=limited, **fetch_deps)
             except Exception as exc:                                                       # noqa: BLE001 - the fetch is a bonus: a failure of it never stops the scan
                 lines = [f"{slug}: the fetch of the brand's own videos failed ({exc.__class__.__name__}: {str(exc)[:160]}); the scan goes on"]
             print("\n".join(lines))

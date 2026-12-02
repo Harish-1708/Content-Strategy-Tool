@@ -327,7 +327,7 @@ def test_data_that_does_not_parse_or_breaks_the_golden_set_never_replaces_the_co
     def broken_regex(files):
         files["ig_hooks.json"]["hooks"][0]["match"] = "(unclosed"
     bad = F.refresh(make_remote(tmp_path, broken_regex), "2026-12-01T07:00:00Z", root=root)
-    assert bad["status"] == "refused" and "REFUSED" in bad["lines"][0] and "error" in bad["lines"][0]
+    assert bad["status"] == "refused" and "REFUSED" in bad["lines"][0] and "error" in bad["lines"][0].lower()
 
     def too_few(files):
         files["yt_hooks.json"]["hooks"] = files["yt_hooks.json"]["hooks"][:5]

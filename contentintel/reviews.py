@@ -12,6 +12,7 @@ reviews and makes that rule exact:
 import csv
 import hashlib
 import io
+import json
 import re
 from html.parser import HTMLParser
 
@@ -283,9 +284,9 @@ def apps_in(html):
 
 
 _UUID = r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
-_OKE_SUB = (re.compile(r"[\"']subscriberId[\"']\s*:\s*[\"'](" + _UUID + r")[\"']"), re.compile(r"data-oke-[a-z-]*subscriber[a-z-]*=[\"'](" + _UUID + r")[\"']"), re.compile(r"okendo[^\"'\s]{0,60}?(" + _UUID + ")"))
+_OKE_SUB = (re.compile(r"<meta[^>]+name=[\"']oke:subscriber_id[\"'][^>]+content=[\"'](" + _UUID + r")[\"']"), re.compile(r"<meta[^>]+content=[\"'](" + _UUID + r")[\"'][^>]+name=[\"']oke:subscriber_id[\"']"), re.compile(r"[\"']subscriberId[\"']\s*:\s*[\"'](" + _UUID + r")[\"']"), re.compile(r"data-oke-[a-z-]*subscriber[a-z-]*=[\"'](" + _UUID + r")[\"']"), re.compile(r"okendo[^\"'\s]{0,60}?(" + _UUID + ")"))
 _OKE_PRODUCT = (re.compile(r"data-oke-reviews-product-id=[\"'](shopify-\d+)[\"']"), re.compile(r"[\"'](shopify-\d{6,})[\"']"))
-_YOTPO_KEY = re.compile(r"yotpo\.com/([A-Za-z0-9]{30,})/")
+_YOTPO_KEY = re.compile(r"yotpo\.com/(?:v1/loader/|v1/widget/)?([A-Za-z0-9]{30,})(?:/|[\"'?])")
 _YOTPO_PID = (re.compile(r"data-yotpo-product-id=[\"'](\d+)[\"']"), re.compile(r"data-product-id=[\"'](\d+)[\"'][^>]*yotpo|yotpo[^>]*data-product-id=[\"'](\d+)[\"']"))
 
 
@@ -336,6 +337,52 @@ def parse_yotpo(text, handle="", url=""):
     return out
 
 
+def parse_yotpo_v3(text, handle="", url=""):
+    """Reviews from Yotpo's newer storefront answer: {"reviews": [{id, title, content, score, createdAt, user: {displayName}}], "pagination": {...}}."""
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return []
+    rows = data.get("reviews") if isinstance(data, dict) else None
+    out = []
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict):
+            continue
+        body = " ".join(str(row.get("content") or "").split())
+        who = ((row.get("user") or {}).get("displayName") if isinstance(row.get("user"), dict) else "") or "A customer"
+        when = str(row.get("createdAt") or row.get("created_at") or "")[:10]
+        if body:
+            out.append({"id": review_id(who, when, body), "who": who, "date": when, "title": " ".join(str(row.get("title") or "").split()), "body": body, "rating": int(row.get("score") or 0), "handle": handle, "url": url, "source": "yotpo storefront address"})
+    return out
+
+
+def app_hints(html, apps):
+    """What the page itself shows of each review app that has no reader, or whose reader could not be built: the first few script or link addresses naming it (host and path only), so a missing reader can be written from evidence."""
+    out = {}
+    for app in apps:
+        word = app.split()[0].lower().replace(".", "")
+        found = []
+        for m in re.finditer(r"(?:src|href)=[\"']([^\"']*" + re.escape(word) + r"[^\"']*)[\"']", str(html or ""), re.I):
+            addr = re.sub(r"^https?:", "", m.group(1)).split("?")[0][:110]
+            if addr not in found:
+                found.append(addr)
+        out[app] = found[:3]
+    return out
+
+
+def reader_gaps(html, apps, readers):
+    """Why a named review app with a reader in the code got none for THIS page: the identifier the reader needs is not in the page's HTML (nothing is asked then, and the note says what was missing)."""
+    have = {r["app"] for r in readers}
+    gaps = []
+    if "Okendo" in apps and "Okendo" not in have:
+        gaps.append("Okendo is named but its subscriber id is not in the page's HTML" if not _first(_OKE_SUB, html) else "Okendo is named but its product id is not in the page's HTML")
+    if "Yotpo" in apps and not any(a.startswith("Yotpo") for a in have):
+        gaps.append("Yotpo is named but its app key is not in the page's HTML" if not _YOTPO_KEY.search(str(html or "")) else "Yotpo is named but its product id is not in the page's HTML")
+    if "Judge.me" in apps and "Judge.me" not in have:
+        gaps.append("Judge.me is named but the shop or product number is not in the page's HTML")
+    return gaps
+
+
 def reader_for(html, handle, url, per_page=10):
     """(the first reader that fits, apps) - see readers_for."""
     readers, apps = readers_for(html, handle, url, per_page)
@@ -363,6 +410,8 @@ def readers_for(html, handle, url, per_page=10):
                          "next": lambda n, last: state["next"], "parse": parse}
     key, pid = _first((_YOTPO_KEY,), html), _first(_YOTPO_PID, html) or page_product_id(html)
     if "Yotpo" in apps and key and pid:
+        out["Yotpo (new widget)"] = {"app": "Yotpo (new widget)", "product": pid, "id_source": "the page's Yotpo product", "source": "yotpo storefront address", "first": f"https://api-cdn.yotpo.com/v3/storefront/store/{key}/product/{pid}/reviews?page=1&perPage=100",
+                                     "next": lambda n, last, k=key, p=pid: f"https://api-cdn.yotpo.com/v3/storefront/store/{k}/product/{p}/reviews?page={n}&perPage=100", "parse": lambda text: parse_yotpo_v3(text, handle, url)}
         out["Yotpo"] = {"app": "Yotpo", "product": pid, "id_source": "the page's Yotpo product", "source": "yotpo reviews address", "first": f"https://api-cdn.yotpo.com/v1/widget/{key}/products/{pid}/reviews.json?per_page={per_page}&page=1",
                         "next": lambda n, last, k=key, p=pid: f"https://api-cdn.yotpo.com/v1/widget/{k}/products/{p}/reviews.json?per_page={per_page}&page={n}", "parse": lambda text: parse_yotpo(text, handle, url)}
-    return [out[a] for a in apps if a in out], apps
+    return [out[k] for a in apps for k in ((a, f"{a} (new widget)") if a == "Yotpo" else (a,)) if k in out], apps

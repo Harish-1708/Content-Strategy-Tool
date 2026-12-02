@@ -103,7 +103,7 @@ def test_a_judge_me_reader_is_offered_only_when_the_page_names_judge_me_and_the_
     readers, apps = R.readers_for(only_okendo, "h", "u", 10)
     assert apps == ["Okendo"] and [r["app"] for r in readers] == ["Okendo"]                                                                            # a Shopify page always carries its own product number: that alone no longer makes a Judge.me reader
     both, names = R.readers_for(SHOP + OKENDO + YOTPO + JUDGE, "h", "u", 10)
-    assert names == ["Judge.me", "Okendo", "Yotpo"] and [r["app"] for r in both] == ["Judge.me", "Okendo", "Yotpo"]
+    assert names == ["Judge.me", "Okendo", "Yotpo"] and [r["app"] for r in both] == ["Judge.me", "Okendo", "Yotpo", "Yotpo (new widget)"]
     assert R.readers_for(SHOP + "<div class='stamped-main-widget'></div>", "h", "u", 10) == ([], ["Stamped"]) and R.readers_for("<html></html>", "h", "u", 10) == ([], [])
     okendo_from_page_number = R.readers_for(SHOP.replace('"gid":"g"', '"gid":"g"') + '<script src="https://cdn.okendo.io/x.js"></script><script>var c = {"subscriberId":"11111111-2222-3333-4444-555555555555"};</script>', "h", "u", 10)[0]
     assert okendo_from_page_number[0]["product"] == "shopify-4455667788" and "/products/shopify-4455667788/reviews" in okendo_from_page_number[0]["first"]            # the product comes from the page's own number when the widget does not name it
@@ -357,7 +357,7 @@ def test_a_long_outcome_detail_is_cut_at_the_end_of_a_clause_and_the_whole_reuse
     RG.record(log, "tiktok", "2026-12-01T18:19:00Z", by="acceptance", state=RG.OK, pages=1, detail=long * 2)
     row = RG.reuse_row("tiktok", "reuse", log["outcomes"]["tiktok"], {"min_hours_between_runs": 12}, "2026-12-01T18:43:00Z")
     assert row["detail"].startswith("proven by acceptance's read at 18:19 UTC (0.4 h ago): login ok;") and row["detail"].endswith("not read again (inside the 12 hour gap)") and 300 < len(row["detail"]) < 700
-    assert "scrub(message, 700)" in _Path("contentintel/acceptance.py").read_text(encoding="utf-8")                                                            # it used to keep only 300 characters
+    assert "_clause_cut(scrub(message, 5000), 700)" in _Path("contentintel/acceptance.py").read_text(encoding="utf-8")                                                            # it used to keep only 300 characters
 
 
 class OneCaptureBrowser:

@@ -1820,7 +1820,7 @@ def test_the_owners_internal_data_switch_takes_internal_data_off_one_provider_in
     internal = {(r["provider"], r["model"]): r for r in router.explain("trend_opportunity", "internal", "2026-11-14T10:00:00Z")}
     public = {(r["provider"], r["model"]): r for r in router.explain("trend_opportunity", "public", "2026-11-14T10:00:00Z")}
     key = ("nvidia", "google/gemma-4-31b-it")                                                             # NVIDIA's one model that answered live (the pool carries it into every lane)
-    assert internal[key]["reason"] == "not approved for internal data" and public[key]["reason"] == "no credentials or client available on this machine"      # Public still reaches it
+    assert key not in internal and key not in public                                                    # the model was cleaned out of the pool as dead (ai_removed_models.json): nothing of NVIDIA's is routed, and the provider's own switch is still asserted above and below
     settings["services"]["ai_internal_data"]["channels"]["nvidia"] = True
     router, *_rest, notes, finish = SVC.ai_stack(env.store, ledger, {}, settings=settings, **kw)
     assert router.registry.provider("nvidia").approved_classes == ("public", "internal")                    # turning it back on restores it

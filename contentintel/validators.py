@@ -55,6 +55,13 @@ def slop_check(text, lib, where="text"):
     return out
 
 
+def f_never_repeat(brief, c):
+    """True when the brief has two or more concepts and every concept carries exactly the same Never lines: the writer copied one list across them instead of writing each concept's own."""
+    concepts = [x for x in (brief.get("concepts") or []) if isinstance(x, dict)]
+    mine = tuple(sorted(str(n).strip().lower() for n in (c.get("never") or [])))
+    return len(concepts) >= 2 and bool(mine) and all(tuple(sorted(str(n).strip().lower() for n in (x.get("never") or []))) == mine for x in concepts)
+
+
 def hook_check(hook, lib, where="hook", platform="instagram"):
     """Findings for one hook: empty or far too long (errors), longer than a spoken hook (warning) and not any known formula (warning)."""
     out = []
@@ -115,6 +122,8 @@ def brief_bank(brief, lib):
             for field, rule, what in (("alt_hook", "missing_alt_hook", "an alt hook to test against the hook"), ("angle", "missing_angle", "an angle"), ("awareness", "missing_awareness", "an awareness level (Unaware, Cold or Warm)"), ("tests", "missing_tests", "a line on what it tests")):
                 if not str(c.get(field) or "").strip():
                     out.append(_finding(label, rule, "warning", f"the concept has no {what}"))
+            if f_never_repeat(brief, c):
+                out.append(_finding(label, "same_never_lines", "warning", "this concept's Never lines are the same as every other concept's: write the lines that apply to THIS concept's own claim, visual or tone"))
             if f_hook_shape_repeat(brief, c, lib):
                 out.append(_finding(label, "same_hook_shape", "warning", "this concept's hook uses the same formula as every other concept's: the reviewer faults a brief whose hooks all share one shape"))
         for field in ("name", "hook", "alt_hook", "script", "visual_direction", "cta", "angle", "tests"):

@@ -331,7 +331,7 @@ def test_the_ai_health_command_discovers_probes_decides_writes_two_files_and_the
     fakes["openrouter"] = Fake(models=["vendor/live-model:free", "vendor/paid-model"])
     monkeypatch.setattr(CM, "live_clients", lambda registry, environ, gateway_dir, workdir, notes: (fakes, None))
     msg = tmp_path / "msg.txt"
-    argv = ["ai", "health", "--live", "--data-dir", str(tmp_path / "data"), "--workdir", str(tmp_path / "work"), "--providers-config", str(ROOT / "ai_providers.yaml"), "--lanes-config", str(ROOT / "ai_lanes.yaml"),
+    argv = ["ai", "health", "--live", "--data-dir", str(tmp_path / "data"), "--workdir", str(tmp_path / "work"), "--providers-config", str(ROOT / "ai_providers.yaml"), "--lanes-config", str(ROOT / "tests" / "fixtures" / "ai_lanes_pre_cleanup.yaml"),
             "--sources-config", str(ROOT / "sources.yaml"), "--browser-config", str(ROOT / "browser.yaml"), "--tasks-config", str(ROOT / "ai_eval_tasks.yaml"), "--health-config", str(ROOT / "ai_health.yaml"), "--message-file", str(msg)]
     code = cli.main(argv)
     out = capsys.readouterr().out

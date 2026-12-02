@@ -803,3 +803,50 @@ U73AD = [
     ('u73ad-lane', 'contentintel/services.py', '"account_verify": "account_verify_json"', '"account_verify": "seed_judge_json"', 'the account check has no lane of its own'),
     ('u73ad-wf-pool', '.github/workflows/footage.yml', '        uses: ./.github/actions/ai-pool', '        run: echo skipped', 'the footage run has no free provider pool'),
 ]
+
+
+U73AE = [
+    ('u73ae-gone-probe', 'contentintel/reviews_cli.py', '            if probe_status == 200:', '            if False:', 'a product the store still serves is marked gone because its page answered 404'),
+    ('u73ae-yotpo-v3-next', 'contentintel/reviews.py', 'reviews?page={n}&perPage=100"', 'reviews?page=1&perPage=100"', 'every Yotpo storefront page asked for is the first'),
+    ('u73ae-gaps', 'contentintel/reviews.py', 'gaps.append("Okendo is named but its subscriber id is not in the page\'s HTML"', 'gaps.append("Okendo"', 'a missing Okendo identifier is not said'),
+    ('u73ae-hints', 'contentintel/reviews.py', '        out[app] = found[:3]', '        out[app] = found[:0]', 'what the page shows of an unreadable app is never kept'),
+    ('u73ae-reddit-token', 'contentintel/voice.py', ' or "sessionToken" in str(exc)', '', 'a Reddit actor that wants a session token is not asked again as a search address'),
+    ('u73ae-logtail', 'contentintel/apify.py', '        return self._clean(pick)[:400]', '        return self._clean(pick)[:40]', 'the actor\'s last error line is cut mid-word'),
+    ('u73ae-clause', 'contentintel/acceptance.py', '    return _tidy(text, limit)', '    return text[:limit]', 'a live message is cut at the character'),
+    ('u73ae-catalogue-all', 'contentintel/cli.py', '    return brand_arg if brand_arg and brand_arg != "all" else (slugs or [""])[0]', '    return brand_arg if brand_arg else (slugs or [""])[0]', 'a run for all brands asks for a brand called all'),
+    ('u73ae-never-validator', 'contentintel/validators.py', 'return len(concepts) >= 2 and bool(mine) and all(', 'return len(concepts) >= 2 and bool(mine) and any(', 'concepts that share only some Never lines are warned as copies'),
+    ('u73ae-never-prompt', 'contentintel/brief.py', 'written for THAT concept alone: its own claim, visual or tone, never one list copied across concepts; ', '', 'the writer is not told to tailor the Never lines'),
+    ('u73ae-saved-exact', 'contentintel/browser.py', 'rows = self.page.get_by_text(handle, exact=True)', 'rows = self.page.get_by_text(handle, exact=False)', 'a saved profile whose name only contains the handle is clicked'),
+    ('u73ae-saved-count', 'contentintel/browser.py', '            if rows.count() != 1:', '            if rows.count() < 1:', 'a login page with two rows of that name is clicked'),
+    ('u73ae-saved-once', 'contentintel/collectors.py', 'if state == "login_wall" and handle and not creds.get("_profile_tried") and hasattr(browser, "click_saved_profile"):', 'if state == "login_wall" and handle and hasattr(browser, "click_saved_profile"):', 'the saved profile is clicked again and again'),
+    ('u73ae-saved-msg', 'contentintel/collectors.py', 'a password prompt is never filled in', 'a password prompt is filled in', 'the message does not say no password is typed'),
+    ('u73ae-swap-missing', 'contentintel/collectors.py', '        print(f"{site}: the other capture ({creds.get(\'cookies_alt_from\', \'the other cookies secret\')}) could not be tried', '        (lambda *a: None)(f"{site}: the other capture ({creds.get(\'cookies_alt_from\', \'the other cookies secret\')}) could not be tried', 'a browser that cannot swap cookies fails silently'),
+    ('u73ae-limited-skip', 'contentintel/footage_fetch.py', '        if account["platform"] in limited:', '        if False:', 'a rate-limited platform is asked again for every account'),
+    ('u73ae-limited-429', 'contentintel/footage_fetch.py', 'if "429" in str(reason) or "rate-limit" in str(reason).lower()', 'if False or "rate-limit" in str(reason).lower()', 'a 429 on a download does not stop the platform'),
+    ('u73ae-clean-streak', 'contentintel/ai/lane_clean.py', 'STREAK_TO_REMOVE = 2', 'STREAK_TO_REMOVE = 1', 'a model is removed after one dead run'),
+    ('u73ae-clean-dead', 'contentintel/ai/lane_clean.py', ' or ("not available" in low and "every" in low) or ("not available" in low and "model" in low and "rate" not in low and "timeout" not in low)', '', 'a model every provider reports unavailable is not counted dead'),
+    ('u73ae-clean-reset', 'contentintel/ai/lane_clean.py', '        else:\n            out.pop(key, None)', '        else:\n            pass', 'a bad day does not break the row of dead runs'),
+    ('u73ae-clean-today', 'contentintel/ai/lane_clean.py', '            if entry["last"] != today:', '            if True:', 'two runs on one day count as two days'),
+    ('u73ae-clean-restore', 'contentintel/ai/lane_clean.py', '        if rec.get("ok"):\n            text = restore_entries', '        if True:\n            text = restore_entries', 'a removed model that still fails is put back'),
+    ('u73ae-clean-exact', 'contentintel/ai/lane_clean.py', 'if p == provider and m == model]\n    for i, _l, _p, _line in reversed(gone):', 'if m == model]\n    for i, _l, _p, _line in reversed(gone):', 'another provider\'s model of the same name is removed too'),
+    ('u73ae-clean-hook', 'contentintel/ai/commands.py', 'lc.clean(probes, router, cfg, now,', 'lc.clean({}, router, cfg, now,', 'the health run cleans with no probes'),
+    ('u73ae-clean-wf', '.github/workflows/provider-health.yml', 'ai_lanes.yaml ai_removed_models.json ', 'ai_lanes.yaml ', 'the removed list is not committed'),
+    ('u73ae-retire', 'tests/sabotage/retargets73.py', '    for lst in lists:\n        lst[:] = [(m[0], *RETARGET[m[0]], *m[4:]) if m[0] in RETARGET else m for m in lst if m[0] not in RETIRED]', '    for lst in lists:\n        lst[:] = [(m[0], *RETARGET[m[0]], *m[4:]) if m[0] in RETARGET else m for m in lst]', 'a retired check is still run'),
+]
+
+
+U73AF = [
+    ('u73af-login-first', 'contentintel/cli.py', '        if login:\n            existing = []', '        if False:\n            existing = []', 'the new login session is never put first'),
+    ('u73af-login-sessionid', 'contentintel/cli.py', '    if not any(c.get("name") == "sessionid" and str(c.get("value") or "").strip() for c in kept):', '    if False:', 'a login session with no sessionid is accepted'),
+    ('u73af-login-domain', 'contentintel/cli.py', 'kept = [c for c in cookies if isinstance(c, dict) and "instagram.com" in str(c.get("domain", ""))]', 'kept = [c for c in cookies if isinstance(c, dict)]', 'another site\'s cookies are kept in the login session'),
+    ('u73af-login-b64', 'contentintel/cli.py', '    for text in (raw, None):', '    for text in (raw,):', 'a base64 login session is not read'),
+    ('u73af-alt2', 'contentintel/cli.py', '            for i, (nm, tx) in enumerate(existing[:2]):', '            for i, (nm, tx) in enumerate(existing[:1]):', 'the second existing capture is dropped from the chain'),
+    ('u73af-alt2-loop', 'contentintel/collectors.py', '    for key, from_key in (("cookies_alt", "cookies_alt_from"), ("cookies_alt2", "cookies_alt2_from")):', '    for key, from_key in (("cookies_alt", "cookies_alt_from"),):', 'the second existing capture is never tried'),
+    ('u73af-problem-msg', 'contentintel/collectors.py', '        both += (" " + creds["login_session_problem"] + ".") if creds.get("login_session_problem") else ""', '        both += ""', 'an unusable login session is not said'),
+    ('u73af-tried-names', 'contentintel/collectors.py', '        creds.setdefault("_alts_tried", []).append(label)\n        if again == "ok":', '        if again == "ok":', 'the message does not name the captures tried'),
+    ('u73af-handle-type', 'contentintel/browser.py', '        if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_.]{2,30}", value):', '        if False:', 'a profile address is accepted as the saved profile name'),
+    ('u73af-clean-root', 'contentintel/ai/commands.py', 'if lanes_file.is_file() else', 'if True else', 'the health clean-up edits a lane file that is not there'),
+    ('u73af-wf-acc', '.github/workflows/acceptance.yml', 'secrets.INSTAGRAM_LOGIN_SESSION }}          # the new login session', 'secrets.INSTAGRAM_COOKIES }}          # the new login session', 'Acceptance never gets the new login session'),
+    ('u73af-wf-req', '.github/workflows/request.yml', 'secrets.INSTAGRAM_LOGIN_SESSION }}          # the new login session', 'secrets.INSTAGRAM_COOKIES }}          # the new login session', 'a request run never gets the new login session'),
+    ('u73af-secret-listed', 'contentintel/cli.py', 'EXTRA_SECRETS = (LOGIN_SESSION_SECRET, "ANTHROPIC_API_KEY",', 'EXTRA_SECRETS = ("ANTHROPIC_API_KEY",', 'the run does not say whether the login session secret is set'),
+]

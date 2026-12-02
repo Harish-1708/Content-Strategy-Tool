@@ -158,6 +158,12 @@ def _skipped_names(args, slug):
     return {bench.norm_name(n): str(n) for n, v in pages.items() if str(v).strip().lower() in bench.SKIP_WORDS} if isinstance(pages, dict) else {}
 
 
+def apify_usage_line(lane, led):
+    """The one line that ends a voice run's Apify account: what the month holds and, when every ask was refused, that no call was made at all."""
+    return (f"Apify usage after this run: voice {led.month_used('voice_apify_items'):g}/{lane.monthly} items this month, all Apify use {led.month_used('apify_items'):g}/{lane.shared_cap} (this run read {lane.spent_this_run}"
+            + ("; no call was made: every ask was refused, see the notes above" if not lane.attempted else "") + ").")
+
+
 def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, environ=None, clock=None, judge=None):
     import os
     import time
@@ -307,7 +313,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
             print(f"{slug}: audience voice now holds {len(kept.get('items', []))} item(s), {total_new} new this run." + (f"\n  Strongest in the saved voice (these are stored items, not only this run's):\n{top}" if top else ""))
     if apify_all[0] is not None and apify_all[0].asks_made:                              # once per run, after every brand, and only when something was asked
         lane, led = apify_all
-        print(f"Apify usage after this run: voice {led.month_used('voice_apify_items'):g}/{lane.monthly} items this month, all Apify use {led.month_used('apify_items'):g}/{lane.shared_cap} (this run read {lane.spent_this_run}" + ("; no call was made: every ask was refused, see the notes above" if not lane.attempted else "") + ").")
+        print(apify_usage_line(lane, led))
         for event in getattr(lane.apify, "events", []):
             print(f"Apify keys: {event}")
     return worst

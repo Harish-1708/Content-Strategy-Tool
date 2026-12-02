@@ -109,6 +109,12 @@ def build_probes(ctx, wanted=None):
     return probes
 
 
+def _clause_cut(text, limit):
+    """A live message kept to `limit` characters, cut at the end of a clause and never in the middle of a word (scrub() cuts at the character)."""
+    from .read_gate import _tidy
+    return _tidy(text, limit)
+
+
 def run_acceptance(probes, *, health, store, now, version, run_id, clock=time.monotonic, platform=None):
     """Run each probe once. Returns one result per probe; passed and failed ones are written to the ledger and the health ledger."""
     platform = platform or ("github-actions" if os.environ.get("GITHUB_ACTIONS") else "other")
@@ -133,7 +139,7 @@ def run_acceptance(probes, *, health, store, now, version, run_id, clock=time.mo
             items, passed, code, message = 0, False, err["code"], err["message"]
         ms = int((clock() - t0) * 1000)
         record = {"at": now, "run": run_id, "source": p.source, "action": p.action, "route": p.route, "items": items, "passed": passed,
-                  "code": code, "message": scrub(message, 700), "elapsed_ms": ms, "version": version,
+                  "code": code, "message": _clause_cut(scrub(message, 5000), 700), "elapsed_ms": ms, "version": version,
                   "route_hash": health.route_hash(p.source, p.route), "platform": platform}
         health.record_acceptance(record)
         store.append_acceptance(record)

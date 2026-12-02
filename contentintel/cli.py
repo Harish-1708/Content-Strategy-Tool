@@ -413,6 +413,18 @@ def _seed_judge_client(args, store):
     return client.for_job("seed_judge") if callable(getattr(client, "for_job", None)) else None
 
 
+def _print_apify_budget(apify, backend, out=print):
+    """The money Apify says is left, before any Apify call of this run: printed whenever Apify can be used (not for a browser-only run)."""
+    if apify is not None and backend != "browser":
+        for line in apify_budget_lines(apify):
+            out(line)
+
+
+def _catalogue_slug(brand_arg, slugs):
+    """The brand whose public catalogue the acceptance check tries: the one asked for, or the first brand when the run is for all of them ('all' is not a brand: there is no brands/all/brand.yaml)."""
+    return brand_arg if brand_arg and brand_arg != "all" else (slugs or [""])[0]
+
+
 def _account_finder(args, store):
     """(find_accounts(brand) or None, why not): the last resort of the footage fetch when a brand's file and pages name no own account. Serper searches for the brand on each platform; the job's own routed AI client (the pool's ranked lane
     account_verify_json first, Claude last) confirms each candidate is the brand's real official account (account_find.py). None, with the reason, when there is no Serper search or no AI client: the run then says so."""
@@ -863,6 +875,32 @@ def _shared_capture(site, env):
         return None, ""
 
 
+LOGIN_SESSION_SECRET = "INSTAGRAM_LOGIN_SESSION"
+
+
+def _login_session(env):
+    """(cookies as a JSON list, why not): the new Instagram login-session secret. It may hold the cookie export a browser extension gives (a JSON list), a Playwright storage state (a JSON object with "cookies"), or the base64 of either; only instagram.com
+    cookies are kept and it must carry a sessionid. (None, '') when the secret is not set; (None, reason) when it is set but unusable, so the run can say so."""
+    import base64
+    raw = (env.get(LOGIN_SESSION_SECRET) or "").strip()
+    if not raw:
+        return None, ""
+    data = None
+    for text in (raw, None):
+        try:
+            data = json.loads(text if text is not None else base64.b64decode(raw, validate=False).decode("utf-8"))
+            break
+        except (ValueError, UnicodeDecodeError):
+            continue
+    cookies = data.get("cookies") if isinstance(data, dict) else data
+    if not isinstance(cookies, list):
+        return None, f"{LOGIN_SESSION_SECRET} is set but is not a cookie export (a JSON list), a storage state (a JSON object with cookies) or the base64 of one"
+    kept = [c for c in cookies if isinstance(c, dict) and "instagram.com" in str(c.get("domain", ""))]
+    if not any(c.get("name") == "sessionid" and str(c.get("value") or "").strip() for c in kept):
+        return None, f"{LOGIN_SESSION_SECRET} is set but holds no instagram.com sessionid cookie (export it from a browser that is logged in to Instagram)"
+    return json.dumps(kept), ""
+
+
 def _site_creds(browser_cfg, env):
     """Each site's cookies / username / password, read from the secrets named in browser.yaml. For a site that also has a stored session capture, that capture is the cookies (see _shared_capture), and `cookies_from` names it."""
     creds = {site: {k: ((env.get(name) or "").strip() or None) for k, name in cfg.get("secrets", {}).items()}
@@ -875,6 +913,22 @@ def _site_creds(browser_cfg, env):
                 entry["cookies"], entry["cookies_from"] = shared, name
                 if own and own.strip() != shared.strip():                          # the site's own cookies secret stays as the fallback when the stored session capture meets the login wall
                     entry["cookies_alt"], entry["cookies_alt_from"] = own, own_name
+    if "instagram" in creds:                                                              # the chain: the new login session first, then (in ensure_session) the saved-profile click, then the existing captures
+        entry = creds["instagram"]
+        login, why = _login_session(env)
+        if why:
+            entry["login_session_problem"] = why
+        if login:
+            existing = []
+            if entry.get("cookies"):
+                existing.append((entry.get("cookies_from") or browser_cfg["sites"]["instagram"]["secrets"].get("cookies", "INSTAGRAM_COOKIES"), entry["cookies"]))
+            if entry.get("cookies_alt"):
+                existing.append((entry["cookies_alt_from"], entry["cookies_alt"]))
+            for k in ("cookies_alt", "cookies_alt_from", "cookies_alt2", "cookies_alt2_from"):
+                entry.pop(k, None)
+            entry["cookies"], entry["cookies_from"] = login, LOGIN_SESSION_SECRET
+            for i, (nm, tx) in enumerate(existing[:2]):
+                entry["cookies_alt" + ("" if i == 0 else "2")], entry["cookies_alt" + ("" if i == 0 else "2") + "_from"] = tx, nm
     return creds
 
 
@@ -885,7 +939,7 @@ def _real_factory(browser_cfg, creds, debug_dir):
     return factory
 
 
-EXTRA_SECRETS = ("ANTHROPIC_API_KEY", "APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4", "SERPER_API_KEY")
+EXTRA_SECRETS = (LOGIN_SESSION_SECRET, "ANTHROPIC_API_KEY", "APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4", "SERPER_API_KEY")
 
 
 def _secrets_status(browser_cfg, env):
@@ -924,9 +978,7 @@ def _collect(args, store):
         plain.for_purpose = lambda purpose: _routed(plain, purpose, args, store)
     claude = _routed(plain, "autoseeds", args, store)
     backend = collectors_mod.effective_backend(args.backend, settings)
-    if apify is not None and backend != "browser":
-        for line in apify_budget_lines(apify):                                         # the money Apify says is left, before any Apify call of this run
-            print(line)
+    _print_apify_budget(apify, backend)
     if not args.find_pages and not args.dry_run and not args.seeds and not args.check and not args.recon and not args.test_deep_research:
         print("Benchmark page finder: " + ("ON (Serper search, then a reviewer through our AI tools confirms the main official page)" if _page_finder_status(claude, args)[0] else "OFF: " + _page_finder_status(claude, args)[1]))
     print("Secrets this run can see (names only; values are never shown):")
@@ -1287,7 +1339,7 @@ def _acceptance_context(args, store, registry, now):
         return f"key accepted; {claude.model} answered"
 
     def catalogue_check():
-        slug = args.brand or (list_brand_slugs(args.brands_dir) or [""])[0]
+        slug = _catalogue_slug(args.brand, list_brand_slugs(args.brands_dir))
         if not slug:
             raise Failure(contract_mod.BAD_INPUT, "there is no brand to try the catalogue of")
         found = fetch_products(load_brand(slug, args.brands_dir).domain, max_pages=1, delay=0)
@@ -1468,7 +1520,15 @@ def main(argv=None):
                 import shutil
                 import subprocess
                 from . import research_tools as _rt
-                deps = {"run_list": _FOOTAGE_LISTER or subprocess.run, "download": _video_runner(None) or (lambda *a, **k: (None, "yt-dlp is not installed")),
+                from . import videofetch as _vf
+                import tempfile as _tf
+                jar = None
+                texts = [os.environ.get(n) for n in ("INSTAGRAM_COOKIES", "TIKTOK_COOKIES", "YOUTUBE_COOKIES")]
+                if any((t or "").strip() for t in texts):                                  # the cookies the other tools already hold, as the file yt-dlp reads: Instagram and YouTube refuse a client with none (429, 'Sign in to confirm you're not a bot')
+                    jar = str(Path(_tf.mkdtemp(prefix="footage-cookies-")) / "cookies.txt")
+                    _vf.cookie_file(texts, Path(jar))
+                base = _video_runner(None) or (lambda *a, **k: (None, "yt-dlp is not installed"))
+                deps = {"run_list": _FOOTAGE_LISTER or subprocess.run, "download": (lambda url, dest, cookies, max_mb, timeout: base(url, dest, jar, max_mb, timeout)),
                         "get": lambda url: _rt.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30), "find_accounts": finder, "no_search_why": no_search_why} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, ""), "find_accounts": finder, "no_search_why": no_search_why}
             return footage_mod.run_footage(args, store, sync_mod.utc_now(), drive=drive, missing=missing, fetch_deps=deps)
         if args.cmd == "canon":

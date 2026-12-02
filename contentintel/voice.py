@@ -452,7 +452,7 @@ class ApifyVoice:
                 try:
                     raw = self.apify.run(self.ACTORS[source], payload_for(n), max_items=n, max_cost_usd=self.ceiling(source))
                 except Exception as exc:                                          # noqa: BLE001 - one retry: an actor run that timed out on Apify's side (a smaller ask finishes sooner), or a Reddit refusal of the input (HTTP 400: the other form of the same search)
-                    if source == "reddit" and "HTTP 400" in str(exc) and self.committed_usd + self.ceiling(source) <= self.run_usd_cap:
+                    if source == "reddit" and ("HTTP 400" in str(exc) or "sessionToken" in str(exc) or "Invalid input" in str(exc)) and self.committed_usd + self.ceiling(source) <= self.run_usd_cap:
                         notes.append(f"apify reddit for {topic!r}: the search form was refused ({scrub(str(exc), 160)}); asking once more as a search address")
                         refused = True                                            # a call Apify refused at the door cost nothing: only the second call's ceiling stays committed
                         raw = self.apify.run(self.ACTORS[source], payload_for(n, alt=True), max_items=n, max_cost_usd=self.ceiling(source))
@@ -471,7 +471,7 @@ class ApifyVoice:
                 self.committed_usd -= calls * self.ceiling(source)                # a call that returned nothing is not money spent: its ceiling is given back, so a failing actor cannot eat the whole run's cap and block the asks after it
                 if source == "reddit":
                     self.reddit_failures += 1
-                notes.append(f"apify {source} for {topic!r}: {exc.__class__.__name__}: {scrub(str(exc), 200)}" + (" (nothing was charged: the call returned no items)" if source == "reddit" else ""))
+                notes.append(f"apify {source} for {topic!r}: {exc.__class__.__name__}: {scrub(str(exc), 520)}" + (" (nothing was charged: the call returned no items)" if source == "reddit" else ""))
                 if source == "reddit":                                                      # a failed ask still says what was attempted and spent, like the TikTok and Instagram lines
                     notes.append(f"apify reddit quality for {topic!r}: asked for {n}, 0 read, 0 usable, $0.00 spent (ceiling ${self.ceiling(source):g} a call, {'2 calls made' if refused else '1 call made'}, none charged); 0 post(s)")
                 continue

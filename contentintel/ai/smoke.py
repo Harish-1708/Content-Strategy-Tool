@@ -59,6 +59,21 @@ def switch_check(rows, registry, environ):
     return bool(seen) and not on and not off, f"{len(rows)} rows, {len(on)} wrongly enabled{name(on)}, {len(off)} approved but off{name(off)}, {sum(1 for k in want if seen.get(k))} approved and on"
 
 
+ADD_CHECK = "approved models the pinned catalogue lacks are added through the gateway's add-model call"
+SWITCH_CHECK = "every baseline model outside the allowlist is switched off"
+
+
+def prove_add(side, password, registry, environ):
+    """(name, ok, detail) of the add-model proof: the gateway's add-model call is made and its result recorded as it came back (a test can run it with a stand-in gateway; the full smoke test needs the pinned one)."""
+    added, add_problems = side.add_missing_models(password, registry, environ)
+    return ADD_CHECK, not add_problems, (f"{len(added)} added" + (": " + ", ".join(added) if added else "")) if not add_problems else "; ".join(add_problems)
+
+
+def switch_result(rows, registry, environ):
+    ok, detail = switch_check(rows, registry, environ)
+    return SWITCH_CHECK, ok, detail
+
+
 KEYLESS_CHECK = "a key-less provider has the gateway's stored no-key row"
 
 
@@ -107,11 +122,9 @@ def run_smoke(gateway_dir, registry, lock, workdir, baseline):
         check("a call with no key is refused (401)", status == 401, status)
         key = side.bootstrap(password)
         check("admin login and key retrieval work", bool(key), "key length %d (not shown)" % len(key))
-        added, add_problems = side.add_missing_models(password, registry, environ)
-        check("approved models the pinned catalogue lacks are added through the gateway's add-model call", not add_problems, (f"{len(added)} added" + (": " + ", ".join(added) if added else "")) if not add_problems else "; ".join(add_problems))
+        check(*prove_add(side, password, registry, environ))
         rows = side.admin_models(password)
-        ok, detail = switch_check(rows, registry, environ)
-        check("every baseline model outside the allowlist is switched off", ok, detail)
+        check(*switch_result(rows, registry, environ))
         check(*keyless_result(rows, registry))
         client = GatewayClient(side.base_url, key)
         done = client.complete({"provider": "custom", "model": "smoke-model", "gateway_model": "smoke-model"}, "", "say OK", 16, expect_platform="custom")

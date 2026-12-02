@@ -410,6 +410,16 @@ def _health(args, lanes, router, usage, review, health, store, now, mode, client
     result = ph.run_health(router, lanes, router.registry, probes=probes, discovered=discovered, now=now, cfg=cfg, health_path=shared / ph.HEALTH_FILE, rankings_path=shared / "ai_rankings.json",
                            claude_route=claude_route, live_lists=live_lists)
     written = ph.write(result, shared / ph.HEALTH_FILE, shared / "ai_rankings.json")
+    if cfg["auto_update"]:                                                                    # the same switch as the list updates: off = report only
+        from . import lane_clean as lc
+        root = Path(store.data_dir).resolve().parent                                          # the repository root: data/ sits directly under it; a run whose data folder is elsewhere (a test) has no lane file here and cleans nothing
+        lanes_file = Path(getattr(args, "lanes", None) or root / "ai_lanes.yaml")
+        cleaned = lc.clean(probes, router, cfg, now, lanes_path=lanes_file, dead_path=shared / "ai_model_dead.json", removed_path=root / "ai_removed_models.json") if lanes_file.is_file() else {"removed": [], "restored": [], "lines": ["  model clean-up skipped: no ai_lanes.yaml next to the data folder"], "written": []}
+        result["lines"] += cleaned["lines"]
+        written += cleaned["written"]
+        extra = lc.message_part(cleaned)
+        if extra:
+            result["message"] = (result["message"] + "; " + extra)[:240]
     for line in result["lines"]:
         print(line)
     print("AI health: wrote " + (", ".join(written) if written else "nothing"))

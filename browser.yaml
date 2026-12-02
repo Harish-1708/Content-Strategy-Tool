@@ -75,6 +75,7 @@ sites:
     needs_login: true
     secrets: {cookies: INSTAGRAM_COOKIES, username: INSTAGRAM_USERNAME, password: INSTAGRAM_PASSWORD}
     home: https://www.instagram.com/
+    saved_profile: harish_.1801        # the ONE saved profile the login page may be clicked for when both cookie captures meet the login wall: the owner's own account, matched by its exact name; no other profile is ever clicked and no password is ever typed
     password_fallback: when_cookies_fail   # applies ONLY when the stealth identity allows a login. With the stealth layer on (the default) the collectors are cookie-only and this never fires, by design; the one password login is the manual Sessions password backup (its own routine). A refused session says so in its message.
     settle_seconds: 20            # Instagram draws its grid slowly: wait this long after opening a page (the general default is 3; it was 10, and Acceptance #15 read the grid half drawn)
     scroll_pause_seconds: 10      # and this long after each scroll (it was 6), so more posts have loaded before the next read (Careful Mode's pacing, below, overrides it)

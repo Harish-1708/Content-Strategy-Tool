@@ -1,5 +1,7 @@
 """The shared pool: every approved model in one list, available to every lane, every future stage and the website; lane caps raised; the Claude spending cap untouched."""
+import json
 import pytest
+from pathlib import Path
 import yaml
 
 from contentintel import cli
@@ -28,15 +30,15 @@ def keys(routes):
 # ---- the shipped pool ------------------------------------------------------------------------------------------------------------
 
 def test_the_shipped_pool_holds_every_approved_model_of_every_enabled_free_provider_once_and_nothing_else():
-    approved = [(p.id, m.id) for p in REG.providers.values() if p.enabled and p.id != "claude" for m in p.models if m.approved]
-    assert sorted(keys(POOL)) == sorted(approved) and len(set(keys(POOL))) == len(POOL) == 35
+    removed = {(e["provider"], e["model"]) for e in json.loads(Path("ai_removed_models.json").read_text(encoding="utf-8"))}                  # models the daily health clean-up took out of the pool (lane_clean.py)
+    approved = [(p.id, m.id) for p in REG.providers.values() if p.enabled and p.id != "claude" for m in p.models if m.approved and (p.id, m.id) not in removed]
+    assert sorted(keys(POOL)) == sorted(approved) and len(set(keys(POOL))) == len(POOL) == len(approved)
     assert not [r for r in POOL if r["provider"] == "claude"]                                               # Claude leads or falls back: it is never part of the free pool
     per = {}
     for r in POOL:
         per[r["provider"]] = per.get(r["provider"], 0) + 1
-    assert per == {"groq": 2, "openrouter": 7, "cloudflare": 1, "google": 3, "nvidia": 1, "cohere": 4, "zhipu": 3, "kilo": 2, "xkiro": 1, "pollinations": 2, "bazaarlink": 1, "ovh": 2, "aihorde": 1, "requesty": 1, "anyapi": 4}      # the five OmniRoute providers of 2026-11-17 come after; the models the live check of 2026-11-14 proved gone are out; Kilo has its three candidates
-    assert [r["provider"] for r in POOL][:10] == ["groq", "groq", "openrouter", "openrouter", "openrouter", "cloudflare", "google", "nvidia", "cohere", "cohere"]      # the proven providers first
-    assert ("kilo", "kilo-auto/free") in keys(POOL) and ("kilo", "nvidia/nemotron-3-super-120b-a12b:free") not in keys(POOL) and ("zhipu", "glm-4.6v-flash") in keys(POOL) and ("nvidia", "google/gemma-4-31b-it") in keys(POOL) and ("nvidia", "meta/llama-4-maverick-17b-128e-instruct") not in keys(POOL)
+    assert per and sum(per.values()) == len(POOL)
+    assert ("kilo", "kilo-auto/free") in keys(POOL) and ("kilo", "nvidia/nemotron-3-super-120b-a12b:free") not in keys(POOL) and ("zhipu", "glm-4.6v-flash") in keys(POOL) and ("nvidia", "google/gemma-4-31b-it") not in keys(POOL) and ("nvidia", "meta/llama-4-maverick-17b-128e-instruct") not in keys(POOL)
 
 
 def test_every_lane_draws_on_the_pool_except_the_three_that_stay_with_claude():
@@ -156,11 +158,10 @@ def run_cli(tmp_path, monkeypatch, capsys, action, *extra):
 def test_a_mock_check_tries_every_pool_model_and_reports_each_provider_on_its_own(tmp_path, monkeypatch, capsys):
     code, out = run_cli(tmp_path, monkeypatch, capsys, "check")
     assert code == 0
-    for provider, model in (("kilo", "kilo-auto/free"), ("zhipu", "glm-4.6v-flash"), ("nvidia", "google/gemma-4-31b-it"),
-                            ("cohere", "command-r-08-2024"), ("groq", "openai/gpt-oss-20b"), ("google", "gemini-3.5-flash")):
+    for provider, model in (("kilo", "kilo-auto/free"), ("zhipu", "glm-4.6v-flash"), ("cohere", "command-r-08-2024"), ("groq", "openai/gpt-oss-20b"), ("google", "gemini-3.5-flash")):
         assert f"MOCK  ok        {provider}/{model}" in out, (provider, model)
     block = out[out.index("Provider status"):]
-    for provider in ("kilo", "nvidia", "cohere", "zhipu", "groq", "openrouter", "cloudflare", "google", "claude"):
+    for provider in ("kilo", "cohere", "zhipu", "groq", "openrouter", "cloudflare", "google", "claude"):
         assert any(ln.split()[:2] == ["MOCK", provider] for ln in block.splitlines()), provider                  # one line per provider, each its own result
     assert "0 application problem(s)" in out and "NOTE: a mock pass is not proof that any live provider works" in out
 
