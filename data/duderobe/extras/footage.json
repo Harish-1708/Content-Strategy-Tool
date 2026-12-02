@@ -1,15 +1,163 @@
 {
  "clips": [
   {
-   "file_id": "1HLVrEDWYve5JEH-fxyxcSKqnucsKCKkw",
+   "file_id": "1hXrV493d6_L_b1ce31emjV9OMlAf_tmK",
    "height": null,
+   "id": "FT-594d05",
+   "kind": "video",
+   "modified": "2026-12-02",
+   "name": "tiktok-7416410187902356778-out-with-your-old-robe-in-with-the-new-w.mp4",
+   "path": "own-public/tiktok",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 0.6,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "out",
+    "your",
+    "old",
+    "robe"
+   ],
+   "url": "https://drive.google.com/file/d/1hXrV493d6_L_b1ce31emjV9OMlAf_tmK/view",
+   "width": null
+  },
+  {
+   "file_id": "1oDdjCgQoRjr3Z8KjA-OFiqjGrmDMx8aA",
+   "height": 1280,
+   "id": "FT-c9d4f5",
+   "kind": "video",
+   "modified": "2026-12-02",
+   "name": "tiktok-7417929349548100910-you-aren-t-sad-you-just-need-a-duderobe-.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 8.3,
+   "shape": "vertical",
+   "size_mb": 0.8,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "you",
+    "aren",
+    "sad",
+    "just",
+    "need",
+    "duderobe"
+   ],
+   "url": "https://drive.google.com/file/d/1oDdjCgQoRjr3Z8KjA-OFiqjGrmDMx8aA/view",
+   "width": 720
+  },
+  {
+   "file_id": "1HoC4qoSFYSZHfVXJ444uOiAzTB0WrzRX",
+   "height": 1280,
+   "id": "FT-0fd2a5",
+   "kind": "video",
+   "modified": "2026-12-02",
+   "name": "tiktok-7418261975307668779-nothing-beats-the-new-robe-feeling-newro.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 7.1,
+   "shape": "vertical",
+   "size_mb": 0.4,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "nothing",
+    "beats",
+    "robe",
+    "feeling",
+    "newro"
+   ],
+   "url": "https://drive.google.com/file/d/1HoC4qoSFYSZHfVXJ444uOiAzTB0WrzRX/view",
+   "width": 720
+  },
+  {
+   "file_id": "1z_IWeg9sNafME7oh7u143IAFIm2micQd",
+   "height": 1920,
+   "id": "FT-700efe",
+   "kind": "video",
+   "modified": "2026-12-02",
+   "name": "tiktok-7419053086540320042-looking-for-comfort-there-s-only-one-ans.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 9.2,
+   "shape": "vertical",
+   "size_mb": 1.7,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "looking",
+    "comfort",
+    "there",
+    "only",
+    "one",
+    "ans"
+   ],
+   "url": "https://drive.google.com/file/d/1z_IWeg9sNafME7oh7u143IAFIm2micQd/view",
+   "width": 1080
+  },
+  {
+   "file_id": "1VSva_qJbJGe_nbVn6XF9pxgMntLktTvF",
+   "height": 1350,
+   "id": "FT-623d36",
+   "kind": "video",
+   "modified": "2026-12-02",
+   "name": "tiktok-7421264180474285358-don-t-be-like-this-dude-grab-your-dudero.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 33.8,
+   "shape": "square",
+   "size_mb": 2.3,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "don",
+    "like",
+    "this",
+    "dude",
+    "grab",
+    "your",
+    "dudero"
+   ],
+   "url": "https://drive.google.com/file/d/1VSva_qJbJGe_nbVn6XF9pxgMntLktTvF/view",
+   "width": 1080
+  },
+  {
+   "file_id": "1RmjvCuEXQyt2Jfe1KLZmcMqss81S5pqP",
+   "height": 1920,
+   "id": "FT-ec58d9",
+   "kind": "video",
+   "modified": "2026-12-02",
+   "name": "tiktok-7421583791489142059-get-a-sneak-peak-of-our-newest-content-c.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 43.5,
+   "shape": "vertical",
+   "size_mb": 3.9,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "get",
+    "sneak",
+    "peak",
+    "our",
+    "newest",
+    "content"
+   ],
+   "url": "https://drive.google.com/file/d/1RmjvCuEXQyt2Jfe1KLZmcMqss81S5pqP/view",
+   "width": 1080
+  },
+  {
+   "file_id": "1HLVrEDWYve5JEH-fxyxcSKqnucsKCKkw",
+   "height": 1920,
    "id": "FT-2facc8",
    "kind": "video",
    "modified": "2026-12-01",
    "name": "tiktok-7423416092996980011-our-fall-deals-for-you-sale-is-here-don-.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 7.3,
+   "shape": "vertical",
    "size_mb": 0.8,
    "tags": [
     "own",
@@ -24,7 +172,7 @@
     "don"
    ],
    "url": "https://drive.google.com/file/d/1HLVrEDWYve5JEH-fxyxcSKqnucsKCKkw/view",
-   "width": null
+   "width": 1080
   },
   {
    "file_id": "1l4l6dyvjKA1TaEMbc0_Nt0q3OKNOINXL",
@@ -140,13 +288,13 @@
    "width": 720
   }
  ],
- "count": 6,
+ "count": 12,
  "folder_id": "1vzniEtAwrtWjSD4wosbV4SFwgpAEf77-",
  "folder_url": "https://drive.google.com/drive/folders/1vzniEtAwrtWjSD4wosbV4SFwgpAEf77-",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 93.6,
- "updated": "2026-12-01T07:35:53Z",
- "videos": 6,
+ "total_seconds": 202.8,
+ "updated": "2026-12-02T04:17:02Z",
+ "videos": 12,
  "without_length": 1
 }

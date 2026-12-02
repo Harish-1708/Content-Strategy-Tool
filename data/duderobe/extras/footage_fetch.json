@@ -7,11 +7,58 @@
  "failures": [
   {
    "account": "instagram duderobe",
+   "at": "2026-12-02T04:17:02Z",
+   "why": "ERROR: [instagram:user] duderobe: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the l"
+  },
+  {
+   "account": "instagram duderobe",
    "at": "2026-12-01T07:35:53Z",
    "why": "ERROR: [instagram:user] duderobe: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
   }
  ],
  "fetched": {
+  "tiktok:7416410187902356778": {
+   "at": "2026-12-02T04:17:02Z",
+   "name": "tiktok-7416410187902356778-out-with-your-old-robe-in-with-the-new-w.mp4",
+   "seconds": 7,
+   "size_mb": 0.6,
+   "url": "https://www.tiktok.com/@duderobe/video/7416410187902356778"
+  },
+  "tiktok:7417929349548100910": {
+   "at": "2026-12-02T04:17:02Z",
+   "name": "tiktok-7417929349548100910-you-aren-t-sad-you-just-need-a-duderobe-.mp4",
+   "seconds": 8,
+   "size_mb": 0.8,
+   "url": "https://www.tiktok.com/@duderobe/video/7417929349548100910"
+  },
+  "tiktok:7418261975307668779": {
+   "at": "2026-12-02T04:17:02Z",
+   "name": "tiktok-7418261975307668779-nothing-beats-the-new-robe-feeling-newro.mp4",
+   "seconds": 7,
+   "size_mb": 0.4,
+   "url": "https://www.tiktok.com/@duderobe/video/7418261975307668779"
+  },
+  "tiktok:7419053086540320042": {
+   "at": "2026-12-02T04:17:02Z",
+   "name": "tiktok-7419053086540320042-looking-for-comfort-there-s-only-one-ans.mp4",
+   "seconds": 9,
+   "size_mb": 1.7,
+   "url": "https://www.tiktok.com/@duderobe/video/7419053086540320042"
+  },
+  "tiktok:7421264180474285358": {
+   "at": "2026-12-02T04:17:02Z",
+   "name": "tiktok-7421264180474285358-don-t-be-like-this-dude-grab-your-dudero.mp4",
+   "seconds": 33,
+   "size_mb": 2.3,
+   "url": "https://www.tiktok.com/@duderobe/video/7421264180474285358"
+  },
+  "tiktok:7421583791489142059": {
+   "at": "2026-12-02T04:17:02Z",
+   "name": "tiktok-7421583791489142059-get-a-sneak-peak-of-our-newest-content-c.mp4",
+   "seconds": 43,
+   "size_mb": 3.9,
+   "url": "https://www.tiktok.com/@duderobe/video/7421583791489142059"
+  },
   "tiktok:7423416092996980011": {
    "at": "2026-12-01T07:35:53Z",
    "name": "tiktok-7423416092996980011-our-fall-deals-for-you-sale-is-here-don-.mp4",
@@ -55,5 +102,5 @@
    "url": "https://www.tiktok.com/@duderobe/video/7691028233315257631"
   }
  },
- "updated": "2026-12-01T07:35:53Z"
+ "updated": "2026-12-02T04:17:02Z"
 }
