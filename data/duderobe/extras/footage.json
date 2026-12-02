@@ -2,14 +2,14 @@
  "clips": [
   {
    "file_id": "1hXrV493d6_L_b1ce31emjV9OMlAf_tmK",
-   "height": null,
+   "height": 1280,
    "id": "FT-594d05",
    "kind": "video",
    "modified": "2026-12-02",
    "name": "tiktok-7416410187902356778-out-with-your-old-robe-in-with-the-new-w.mp4",
    "path": "own-public/tiktok",
-   "seconds": null,
-   "shape": "",
+   "seconds": 7.2,
+   "shape": "vertical",
    "size_mb": 0.6,
    "tags": [
     "own",
@@ -21,7 +21,7 @@
     "robe"
    ],
    "url": "https://drive.google.com/file/d/1hXrV493d6_L_b1ce31emjV9OMlAf_tmK/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "1oDdjCgQoRjr3Z8KjA-OFiqjGrmDMx8aA",
@@ -293,8 +293,8 @@
  "folder_url": "https://drive.google.com/drive/folders/1vzniEtAwrtWjSD4wosbV4SFwgpAEf77-",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 202.8,
- "updated": "2026-12-02T04:17:02Z",
+ "total_seconds": 210.0,
+ "updated": "2026-12-02T12:56:21Z",
  "videos": 12,
- "without_length": 1
+ "without_length": 0
 }
