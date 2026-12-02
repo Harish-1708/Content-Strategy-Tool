@@ -684,7 +684,7 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 98,
+   "consecutive_successes": 108,
    "history": [
     {
      "at": "2026-11-10T09:20:48Z",
@@ -1651,6 +1651,76 @@
      "items": 1,
      "ms": 2437,
      "ok": true
+    },
+    {
+     "at": "2026-12-02T05:01:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 1962,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:01:16Z",
+     "code": "",
+     "items": 1,
+     "ms": 4275,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:01:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 10896,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 7296,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 2353,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:18Z",
+     "code": "",
+     "items": 1,
+     "ms": 3598,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:24Z",
+     "code": "",
+     "items": 1,
+     "ms": 2968,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 2269,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 2808,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 7123,
+     "ok": true
     }
    ],
    "last_error": {
@@ -1658,7 +1728,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast key1: timeout. Last error: The operation was aborted (cloud"
    },
-   "last_success": "2026-12-01T08:13:22Z",
+   "last_success": "2026-12-02T05:02:38Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -1712,7 +1782,7 @@
   "ai:cohere|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 16,
    "history": [
     {
      "at": "2026-11-14T05:00:40Z",
@@ -2700,6 +2770,111 @@
      "items": 1,
      "ms": 1167,
      "ok": true
+    },
+    {
+     "at": "2026-12-02T05:01:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 1388,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 1361,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:04Z",
+     "code": "",
+     "items": 1,
+     "ms": 1239,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 576,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 1333,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:17Z",
+     "code": "",
+     "items": 1,
+     "ms": 867,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:22Z",
+     "code": "",
+     "items": 1,
+     "ms": 896,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:23Z",
+     "code": "",
+     "items": 1,
+     "ms": 788,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 749,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:30Z",
+     "code": "",
+     "items": 1,
+     "ms": 717,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 1104,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 1136,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:37Z",
+     "code": "",
+     "items": 1,
+     "ms": 1452,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:46Z",
+     "code": "",
+     "items": 1,
+     "ms": 941,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T05:02:46Z",
+     "code": "",
+     "items": 1,
+     "ms": 1283,
+     "ok": true
     }
    ],
    "last_error": {
@@ -2707,7 +2882,7 @@
     "code": "RATE_LIMITED",
     "message": "All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~12s."
    },
-   "last_success": "2026-12-01T08:13:25Z",
+   "last_success": "2026-12-02T05:02:46Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cohere",
@@ -3058,7 +3233,7 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 2,
    "history": [
     {
      "at": "2026-11-10T08:54:44Z",
@@ -3822,6 +3997,13 @@
      "items": 1,
      "ms": 4602,
      "ok": true
+    },
+    {
+     "at": "2026-12-02T05:03:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 9654,
+     "ok": true
     }
    ],
    "last_error": {
@@ -3829,7 +4011,7 @@
     "code": "RATE_LIMITED",
     "message": "All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset."
    },
-   "last_success": "2026-12-01T08:14:14Z",
+   "last_success": "2026-12-02T05:03:07Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -5180,7 +5362,7 @@
   "ai:pollinations|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 5,
+   "consecutive_successes": 6,
    "history": [
     {
      "at": "2026-11-25T07:35:51Z",
@@ -5552,6 +5734,13 @@
      "items": 1,
      "ms": 22628,
      "ok": true
+    },
+    {
+     "at": "2026-12-02T05:01:21Z",
+     "code": "",
+     "items": 1,
+     "ms": 30286,
+     "ok": true
     }
    ],
    "last_error": {
@@ -5559,7 +5748,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-01T08:13:26Z",
+   "last_success": "2026-12-02T05:01:21Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:pollinations",
