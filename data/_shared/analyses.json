@@ -1,6 +1,146 @@
 {
  "items": [
   {
+   "at": "2026-12-02T22:04:40Z",
+   "comments": [
+    {
+     "author": "rubendiasfan",
+     "likes": 36,
+     "text": "Dream physic and outfit 🥹"
+    },
+    {
+     "author": "luca_gym25",
+     "likes": 10,
+     "text": "€80 - but it's worth it"
+    },
+    {
+     "author": "alexrichasf",
+     "likes": 4,
+     "text": "If I wear size s on Breathedivinity what size do your recommend on this"
+    },
+    {
+     "author": "_s21.2",
+     "likes": 2,
+     "text": "😎"
+    },
+    {
+     "author": "enzx.stetic",
+     "likes": 2,
+     "text": "What’s ur favorite color ?"
+    },
+    {
+     "author": "rraulett",
+     "likes": 1,
+     "text": "Pants size ?"
+    },
+    {
+     "author": "quentin.oz",
+     "likes": 1,
+     "text": "I ´d the White onyx vengeance !! Im soo happy"
+    },
+    {
+     "author": "21.8_01.07.25",
+     "likes": 1,
+     "text": "Where can it be found.?"
+    }
+   ],
+   "facts": {
+    "comments": 51,
+    "duration_s": 17,
+    "hashtags": [
+     "collection",
+     "fy",
+     "gym",
+     "fyp",
+     "explore"
+    ],
+    "likes": 8647,
+    "music": "Sᴏᴜɴᴅᴇʀ - Rude Boy X Black and Yellow mashup by Sounder",
+    "posted": "2026-10-29",
+    "reposts": 485,
+    "site": "TikTok",
+    "title": "Its VENGEANCE time! —————————— New gymshark drop code \"stetics\" . . ....",
+    "uploader": "pap1chulooooo",
+    "uploader_id": "6972128015103296518",
+    "url": "https://www.tiktok.com/@pap1chulooooo/video/7702101716082117921",
+    "views": 159900
+   },
+   "pace": {
+    "avg_shot_s": 1.34,
+    "cuts": 12,
+    "cuts_first_10s": 5,
+    "cuts_first_3s": 1,
+    "cuts_per_10s": 6.9,
+    "duration_s": 17.37,
+    "first_cut_s": 2.3,
+    "first_sound_s": 0.0,
+    "fps": 30.0,
+    "has_audio": true,
+    "height": 1350,
+    "longest_shot_s": 4.23,
+    "loudness_lufs": -17.0,
+    "loudness_range": 2.7,
+    "median_shot_s": 0.9,
+    "pace": "fast",
+    "shots": 13,
+    "vertical": true,
+    "width": 720
+   },
+   "routes": {
+    "comments": "apify (clockworks/tiktok-comments-scraper, at most 20 comments, call cost ceiling 0.5 dollars)",
+    "download": "yt-dlp",
+    "facts": "yt-dlp"
+   },
+   "speech": {
+    "backend": "cloudflare_whisper",
+    "captured": true,
+    "language": "en",
+    "text": "Take it, take it, baby, baby Take it, take it, love me, baby Come and move, boy, boy, can you get it up? Come and move, boy, boy, is she big enough? Take it, take it, baby, baby Take it, take it, love me, baby",
+    "tried": []
+   },
+   "style": {
+    "fingerprint": {
+     "brightness": 0.67,
+     "camera": "subject moves, camera still",
+     "contrast": 0.28,
+     "cuts_measured": 6,
+     "look": "bright, neutral, muted",
+     "palette": [
+      {
+       "hex": "#e4e3e0",
+       "share": 0.55
+      },
+      {
+       "hex": "#1b181a",
+       "share": 0.16
+      },
+      {
+       "hex": "#aaa8a5",
+       "share": 0.12
+      }
+     ],
+     "rhythm": "irregular",
+     "saturation": 0.09,
+     "shot_length_spread": 0.95,
+     "tension_peaks_s": [
+      6.8,
+      13.0,
+      16.5
+     ],
+     "warmth": 0.03
+    },
+    "motion": {
+     "cadence": "busy",
+     "mean_change": 0.0392,
+     "moving_share": 0.82,
+     "strongest_moments": 0.182
+    },
+    "motion_score": 65.7,
+    "seconds_measured": 17.2
+   },
+   "url": "https://www.tiktok.com/@pap1chulooooo/video/7702101716082117921"
+  },
+  {
    "at": "2026-12-02T22:00:12Z",
    "routes": {
     "comments": "apify failed: BAD_INPUT",

@@ -7,14 +7,15 @@
    "voice_apify_items": 134
   },
   "2026-12-02": {
+   "apify_analyze_comments_items": 8,
    "apify_reddit_backup_items": 50,
    "voice_apify_items": 134
   }
  },
  "lifetime": {
   "agent_reach_youtube": 44,
-  "apify_analyze_comments_items": 12,
-  "apify_items": 1493,
+  "apify_analyze_comments_items": 20,
+  "apify_items": 1501,
   "apify_reddit_backup_items": 50,
   "claude_calls": 16,
   "collected_items": 3539,
@@ -52,7 +53,8 @@
   },
   "2026-12": {
    "agent_reach_youtube": 8,
-   "apify_items": 534,
+   "apify_analyze_comments_items": 8,
+   "apify_items": 542,
    "apify_reddit_backup_items": 50,
    "claude_calls": 2,
    "collected_items": 207,
