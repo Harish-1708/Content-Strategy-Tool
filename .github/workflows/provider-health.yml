@@ -3,7 +3,7 @@ name: Provider health
 # The daily provider-model health run (ai_health.yaml, contentintel/ai/provider_health.py). Pinned model ids keep dying (AnyAPI qwen3.8, xKiro qwen3.6-plus, llm7, navy, nvidia timeouts): nobody can hand-edit the code
 # every time, so every day at 05:30 UTC this probes every enabled provider's models with ONE tiny call, discovers the live free models of providers that publish a list, scores them per job with the seven weights the router
 # uses, applies the guards (free only, probe-passed only, the cost guard, the capability guard, never the LAST working model of a job, at most max_swaps routes changed) and COMMITS the new ranked lists directly, with no
-# human gate. It touches ONLY data/_shared/provider_health.json and data/_shared/ai_rankings.json: no code, no other data file, no workflow, no setting. The owner's switch is `auto_update` in ai_health.yaml (default ON;
+# human gate. It touches ONLY five files: data/_shared/provider_health.json, data/_shared/ai_rankings.json, data/_shared/ai_model_dead.json, ai_lanes.yaml and ai_removed_models.json (the last three only for the dead-model clean-up): no code, no other data file, no workflow, no setting. The owner's switch is `auto_update` in ai_health.yaml (default ON;
 # off = the run only reports). The router uses the generated lists while they are fresh and falls back to the static lists and the last retest otherwise; one `git revert` of a commit undoes it.
 on:
   schedule:
@@ -71,7 +71,7 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
-      - name: Save the generated lists (these two files and nothing else)
+      - name: Save the generated lists (these five files and nothing else)
         if: always()
         shell: bash
         run: |

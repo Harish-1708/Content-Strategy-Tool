@@ -51,6 +51,10 @@ on:
         description: "Instagram posts (dummy account)"
         type: boolean
         default: true
+      use_facebook:
+        description: "Facebook Page posts of the brand and its competitors (the dummy account's stored session; Apify is the backup)"
+        type: boolean
+        default: true
       use_deep_research:
         description: "Gemini Deep Research (dummy Google account; 10+ minutes per report)"
         type: boolean
@@ -267,6 +271,28 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
+      - name: Collect Facebook Page posts
+        id: facebook
+        if: (inputs.mode == 'collect' || inputs.mode == '') && inputs.use_facebook != false
+        continue-on-error: true
+        shell: bash
+        env:
+          BRAND: ${{ inputs.brand }}
+          FACEBOOK_SESSION_B64: ${{ secrets.FACEBOOK_SESSION_B64 }}          # the stored session capture of the dummy account (no new secret: the Sessions workflow already keeps it); without it Apify is the only reader
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
+          APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
+          APIFY_TOKEN_4: ${{ secrets.APIFY_TOKEN_4 }}
+        run: |
+          set +e
+          args=(--all)
+          if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
+          { echo "### Facebook Page posts"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel facebook "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          code=${PIPESTATUS[0]}
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
       - name: Keep the pictures and page samples
         if: always()
         uses: actions/upload-artifact@v6
@@ -275,6 +301,40 @@ jobs:
           path: debug
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Bring Observatory findings into the Idea Bank
+        id: observatoryideas
+        if: inputs.mode == 'collect' || inputs.mode == ''
+        continue-on-error: true
+        shell: bash
+        env:
+          BRAND: ${{ inputs.brand }}
+        run: |
+          set +e
+          args=(--brand all)
+          if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
+          { echo "### Observatory findings"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel observatory-ideas "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          code=${PIPESTATUS[0]}
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Read trend velocity from the Observatory history
+        id: velocity
+        if: inputs.mode == 'collect' || inputs.mode == ''
+        continue-on-error: true
+        shell: bash
+        env:
+          BRAND: ${{ inputs.brand }}
+        run: |
+          set +e
+          args=(--brand all)
+          if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
+          { echo "### Trend velocity"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel velocity "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          code=${PIPESTATUS[0]}
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
 
       - name: Add new items to the Idea Bank
         id: ideabank

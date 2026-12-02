@@ -180,6 +180,7 @@ jobs:
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # the new login session (tried first, then the saved-profile click, then the captures above)
           TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
+          REDDIT_SESSION_B64: ${{ secrets.REDDIT_SESSION_B64 }}          # the stored Reddit session: its reddit_session cookie is the sessionToken the Reddit actor asks for
           TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}          # the fallback picture source when Openverse and Commons return nothing usable

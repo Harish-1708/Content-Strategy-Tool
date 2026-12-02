@@ -1,7 +1,7 @@
 name: Reviews
 
 # Customer reviews kept WORD FOR WORD, so a brief can quote a customer and be checked (never invented, combined or polished).
-#   collect  (the default, fully automatic) reads the Judge.me widget on each product page of the brand's own shop and then Judge.me's own public pages of reviews, page by page, ALL of them: the first reading of a product takes its whole
+#   collect  (the default, fully automatic) reads the review app each product page names (Judge.me, Okendo, Yotpo ...) and, when no reader fits, opens the page in a browser to find the address its review widget calls; it reads the Judge.me widget on each product page of the brand's own shop and then Judge.me's own public pages of reviews, page by page, ALL of them: the first reading of a product takes its whole
 #            history; after that a product is only topped up (the newest pages, until one holds nothing new) once its last top-up is 28 days old. Needs nothing from you.
 #   import   OPTIONAL: the Judge.me export file (Judge.me > Reviews > Export, uploaded to imports/<brand>-judgeme-reviews.csv), only if you ever want it
 #   status   what is stored, and how many products were read in full
@@ -52,6 +52,25 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
+
+      - name: Remember the downloaded browser
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements-browser.txt') }}
+
+      - name: Install the browser (to watch which address a product page's review widget calls)
+        shell: bash
+        run: |
+          pip install -r requirements-browser.txt
+          for attempt in 1 2 3; do
+            if playwright install --with-deps chromium; then
+              exit 0
+            fi
+            echo "The browser download failed (try $attempt of 3); trying again in 20 seconds"
+            sleep 20
+          done
+          echo "::warning::The browser could not be downloaded: Reviews still runs, but a store whose review app no reader fits is not read."
 
       - name: Run it
         env:

@@ -44,6 +44,11 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
 
+      - name: Use the newest yt-dlp (Instagram changes its pages often and an older one answers "Unable to extract data")
+        run: |
+          pip install --upgrade yt-dlp
+          yt-dlp --version
+
       - name: Set up the free provider pool (it confirms a brand's own accounts when its pages name none)
         uses: ./.github/actions/ai-pool
 
@@ -55,7 +60,10 @@ jobs:
           IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}          # the cookie file yt-dlp reads (Instagram refuses a client with none)
+          INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # the session the collectors actually get in with: tried first (Footage #6 used only the old capture above and yt-dlp could not extract)
+          INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture, tried second
           TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
+          TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}          # optional: a youtube.com cookie export; without it YouTube may bot-check the runner
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
