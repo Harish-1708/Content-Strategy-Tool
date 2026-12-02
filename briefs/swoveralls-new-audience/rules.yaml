@@ -34,5 +34,5 @@ judgement_rules:
   - "Check with John before commissioning new footage for Concept 2."
 
 open_questions:
-  - "Concepts 1, 5 and 6 use 'overalls' in the hook without 'sweatpants' before it. Does 'sweatpants before overalls' apply to every hook, or only where both words appear?"
-  - "The Black, Dark Grey or Navy rule is written under the static concepts (3 to 7). Does it also bind the video concepts?"
+  - "Does 'sweatpants before overalls' apply to every hook that uses 'overalls', or only where both words appear in the hook?"
+  - "The Black, Dark Grey or Navy rule is written for static images. Does it also bind videos?"

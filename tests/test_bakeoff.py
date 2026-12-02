@@ -86,7 +86,8 @@ def test_the_words_of_a_page_ignore_scripts_and_styles_and_the_report_says_what_
 
 
 def test_the_bakeoff_command_needs_public_addresses_from_the_owner_and_prints_the_report(tmp_path, capsys, monkeypatch):
-    args = cli.build_parser().parse_args(["stage", "--data-dir", str(tmp_path / "data"), "--action", "bakeoff"])
+    (tmp_path / "nobrands").mkdir()                                                                     # no brand, no address: the one case that still fails, and says so (with brands, the shop home pages are used: tests/test_followup14.py)
+    args = cli.build_parser().parse_args(["stage", "--data-dir", str(tmp_path / "data"), "--brands-dir", str(tmp_path / "nobrands"), "--action", "bakeoff"])
     assert SC.run_stage(args, Store(tmp_path / "data"), "2026-11-18T10:00:00Z") == 1 and "none is built into the tool" in capsys.readouterr().out
     args = cli.build_parser().parse_args(["stage", "--data-dir", str(tmp_path / "data"), "--action", "bakeoff", "--bakeoff-urls", "https://a.example, https://b.example"])
     runner = Runner({"curl": (PAGE, 0)})

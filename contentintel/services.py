@@ -322,6 +322,9 @@ def _builtin_agent_reach_client(settings, channel, purpose, *, environ, timeout=
     if channel == "github":                         # public REST API: no login, no browser (GITHUB_TOKEN, if set, only raises the rate limit)
         from . import github_reach
         return github_reach.GitHubPublic(token=(environ or {}).get("GITHUB_TOKEN", ""), timeout=timeout, environ=environ)
+    if channel in ("v2ex", "bilibili"):             # each site's public JSON API: no login, no browser
+        from . import agent_reach_public
+        return agent_reach_public.PublicSites(channel, timeout=timeout, environ=environ)
     if channel == "web":
         raise K.Failure(K.BAD_INPUT, "Agent-Reach's web channel is the platform's shared page readers: use SV.read_page (or the corpus read command)")
     from . import agent_reach_instagram as AR

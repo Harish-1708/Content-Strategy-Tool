@@ -50,6 +50,69 @@ def configured_accounts(brand_raw):
     return out
 
 
+def _whole(text, limit=600):
+    """A failure's own words, cut only at a word and only past 600 characters (Footage #7 cut yt-dlp's message at 200 characters, mid-sentence: "Confirm you are on the)")."""
+    from .apify import cut_at_word
+    return cut_at_word(str(text or "").strip(), limit)
+
+
+INSTAGRAM_POST = re.compile(r"/(reel|p|tv)/([A-Za-z0-9_-]{5,})")
+
+
+def instagram_post_links(account, cookie_text, limit=LIST_LIMIT, launcher=None):
+    """(posts, reason): the newest post and reel links on an Instagram profile, read by an ordinary Chromium that carries the same login session the collectors use.
+
+    Why (Footage #6 and #7): yt-dlp's Instagram PROFILE listing answers "Unable to extract data" even with the login session handed over, while single posts and reels download with that session. So the profile is read here, in a browser, for its post links, and yt-dlp is
+    only asked for each single post. `launcher` is for tests: a callable(profile_url) -> (links, page_text, final_url)."""
+    from .browser import parse_cookies
+    if launcher is None:
+        if not (cookie_text or "").strip():
+            return [], "no Instagram session is set, so the profile cannot be read in a browser"
+        try:
+            from playwright.sync_api import sync_playwright
+        except Exception:                                                                    # noqa: BLE001
+            return [], "no browser is installed in this run"
+        try:
+            cookies = [{"name": c["name"], "value": c["value"], "domain": c["domain"], "path": c.get("path", "/"), "secure": bool(c.get("secure")),
+                        **({"expires": int(c["expires"])} if c.get("expires", 0) and int(c["expires"]) > 0 else {})} for c in parse_cookies(cookie_text)]
+        except Exception as exc:                                                              # noqa: BLE001
+            return [], f"the Instagram session could not be read ({exc.__class__.__name__})"
+
+        def launcher(url):                                                                   # noqa: E306
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
+                try:
+                    context = browser.new_context(viewport={"width": 1366, "height": 900}, locale="en-US")
+                    context.add_cookies(cookies)
+                    page = context.new_page()
+                    page.set_default_timeout(30000)
+                    page.goto(url, wait_until="domcontentloaded")
+                    page.wait_for_timeout(5000)
+                    for _ in range(2):
+                        page.mouse.wheel(0, 1500)
+                        page.wait_for_timeout(1500)
+                    links = page.eval_on_selector_all("a[href]", "els => els.map(e => e.href)")
+                    return links, page.inner_text("body")[:2000], page.url
+                finally:
+                    browser.close()
+    try:
+        links, body, final = launcher(account["url"])
+    except Exception as exc:                                                                  # noqa: BLE001 - a failed read is said, never raised
+        return [], f"the browser could not read the profile ({exc.__class__.__name__}: {_whole(exc, 200)})"
+    if "/accounts/login" in (final or "") or (not links and "log in" in (body or "").lower()):
+        return [], "Instagram showed its login page: the stored session was not accepted"
+    posts, seen = [], set()
+    for kind_first in ("reel", "p", "tv"):                                                    # reels first: they are the videos
+        for href in links:
+            m = INSTAGRAM_POST.search(str(href))
+            if m and m.group(1) == kind_first and m.group(2) not in seen:
+                seen.add(m.group(2))
+                posts.append({"id": m.group(2), "url": f"https://www.instagram.com/{m.group(1)}/{m.group(2)}/", "title": "", "seconds": None})
+    if not posts:
+        return [], "the profile page held no post or reel links (private, empty, or not loaded)"
+    return posts[:limit], ""
+
+
 def list_posts(account, runner, limit=LIST_LIMIT, timeout=120):
     """(posts, reason): the account's newest posts as [{'id', 'url', 'title', 'seconds'}], by yt-dlp's listing (nothing downloaded). `reason` says why when nothing could be listed."""
     import json
@@ -71,7 +134,7 @@ def list_posts(account, runner, limit=LIST_LIMIT, timeout=120):
             posts.append({"id": vid, "url": url, "title": str(row.get("title") or "")[:80], "seconds": row.get("duration")})
     if not posts:
         last = [ln for ln in (done.stderr or "").strip().splitlines() if ln.strip()]
-        return [], (last[-1][:200] if last else "yt-dlp listed no posts")
+        return [], (_whole(last[-1]) if last else "yt-dlp listed no posts")
     return posts, ""
 
 
@@ -92,7 +155,7 @@ def _age_days(then, now):
         return 10 ** 6
 
 
-def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get, sleep=time.sleep, max_new=MAX_NEW_DEFAULT, max_mb=200, pause=8.0, find_accounts=None, no_search_why="", limited=None):
+def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get, sleep=time.sleep, max_new=MAX_NEW_DEFAULT, max_mb=200, pause=8.0, find_accounts=None, no_search_why="", limited=None, list_instagram=None):
     """Fetch what is new for one brand. Returns (lines to print, number of clips brought in). `find_accounts(brand)` -> account_find's result is the last resort when the brand's own file and pages name no account: a search and a pool reviewer find and confirm them."""
     from . import account_find as AF
     limited = limited if limited is not None else set()                                   # platforms that answered 'rate limited' earlier in this run (shared by the brands): left alone for the rest of it
@@ -147,7 +210,14 @@ def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get,
         if account["platform"] in limited:
             lines.append(f"{brand.slug}: {account['platform']} {account['name']}: left for the next run ({account['platform']} already answered 'rate limited' in this run)")
             continue
-        posts, why = list_posts(account, run_list)
+        posts, why = [], ""
+        if account["platform"] == "instagram" and list_instagram is not None:
+            posts, browser_why = list_instagram(account)
+            if not posts:
+                posts, ytdlp_why = list_posts(account, run_list)
+                why = f"the browser read: {browser_why}; yt-dlp's listing: {ytdlp_why}" if not posts else ""
+        else:
+            posts, why = list_posts(account, run_list)
         if not posts and ("429" in why or "rate" in why.lower()):
             limited.add(account["platform"])
         if not posts:
@@ -167,9 +237,9 @@ def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get,
                     if "429" in str(reason) or "rate-limit" in str(reason).lower() or "rate limit" in str(reason).lower():
                         limited.add(account["platform"])
                         lines.append(f"{brand.slug}:   {account['platform']} answered 'rate limited' (429): the rest of its posts are left for the next run")
-                        failures.append({"account": f"{account['platform']} {account['name']}", "post": post["id"], "at": now, "why": str(reason)[:200]})
+                        failures.append({"account": f"{account['platform']} {account['name']}", "post": post["id"], "at": now, "why": _whole(reason)})
                         break
-                    failures.append({"account": f"{account['platform']} {account['name']}", "post": post["id"], "at": now, "why": str(reason)[:200]})
+                    failures.append({"account": f"{account['platform']} {account['name']}", "post": post["id"], "at": now, "why": _whole(reason)})
                     lines.append(f"{brand.slug}:   {account['platform']} {post['id']}: not fetched ({str(reason)[:140]})")
                     continue
                 if parent is None:

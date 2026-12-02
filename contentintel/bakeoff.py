@@ -55,6 +55,21 @@ def run_engine(engine, url, *, runner=subprocess.run, clock=time.monotonic):
     return out, round(clock() - t0, 2), ""
 
 
+def brand_urls(brands_dir="brands"):
+    """The home page of each brand's own shop (from its brand file: the owner's own public sites), used when neither bakeoff.yaml nor the run names any address, so a bake-off dispatched with nothing typed in runs instead of failing on dispatch (Bake-off #14).
+    Nothing is built into the code: a brand with no shop address adds nothing."""
+    from .brands import list_brand_slugs, load_brand
+    out = []
+    for slug in list_brand_slugs(brands_dir):
+        try:
+            domain = (load_brand(slug, brands_dir).domain or "").strip()
+        except Exception:                                                                    # noqa: BLE001 - one unreadable brand file must not stop the others
+            continue
+        if domain:
+            out.append(f"https://{domain}/")
+    return out
+
+
 def run_bakeoff(config, *, runner=subprocess.run, clock=time.monotonic, urls=None):
     """{engine: {ran, why, answered, tried, median_seconds, parity, checks, verdict}} plus the gate verdict per candidate against 'current'."""
     urls = urls or config["urls"]

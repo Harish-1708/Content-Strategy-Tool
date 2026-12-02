@@ -93,6 +93,49 @@ class Store:
         _atomic_write(path, snapshot, compact=True)
         return path
 
+    SNAPSHOT_KEEP_NEWEST, SNAPSHOT_DAILY_DAYS, SNAPSHOT_WEEKLY_WEEKS, SNAPSHOT_MONTHLY_MONTHS = 10, 14, 12, 12
+
+    def prune_snapshots(self, slug, now):
+        """Catalogue snapshots are kept on a thinning schedule, so the repository does not grow by a file at every change for ever (18 files, 6.6 MB for one brand by December): the newest 10, every one under 14 days old, one a week for 12 weeks,
+        one a month for 12 months. A snapshot that pending.json or baseline.json names is never removed. Returns the file names removed."""
+        from datetime import datetime
+        folder = self.dir(slug, create=False) / "snapshots"
+        if not folder.is_dir():
+            return []
+        held = ""
+        for name in ("pending.json", "baseline.json", "latest.json"):
+            f = self.dir(slug, create=False) / name
+            if f.is_file():
+                held += f.read_text(encoding="utf-8", errors="replace")
+        try:
+            today = datetime.strptime(re.sub(r"[^0-9]", "", now)[:8], "%Y%m%d")
+        except ValueError:
+            return []
+        entries = []
+        for f in sorted(folder.glob("*.json")):
+            m = re.match(r"(\d{8})T?(\d{0,6})", f.name)
+            if m:
+                entries.append((f, datetime.strptime(m.group(1), "%Y%m%d")))
+        keep = {f for f, _d in entries[-self.SNAPSHOT_KEEP_NEWEST:]}
+        weeks, months = set(), set()
+        for f, d in reversed(entries):
+            age = (today - d).days
+            week, month = d.strftime("%G-W%V"), d.strftime("%Y-%m")
+            if age <= self.SNAPSHOT_DAILY_DAYS:
+                keep.add(f)
+            elif age <= self.SNAPSHOT_DAILY_DAYS + self.SNAPSHOT_WEEKLY_WEEKS * 7 and week not in weeks:
+                weeks.add(week)
+                keep.add(f)
+            elif age <= self.SNAPSHOT_MONTHLY_MONTHS * 31 and month not in months:
+                months.add(month)
+                keep.add(f)
+        removed = []
+        for f, _d in entries:
+            if f not in keep and f.name not in held and f.stem not in held:
+                f.unlink()
+                removed.append(f.name)
+        return removed
+
     def load_snapshot(self, path):
         return _read(Path(path))
 

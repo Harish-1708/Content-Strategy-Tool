@@ -361,7 +361,7 @@ def test_a_repair_pass_is_asked_to_remove_the_invented_claims_and_the_final_brie
     invented = good_brief(concepts=[concept(hook="Sweatpants for just $5", script="Say it is 100% vegan"), concept(name="Dad reacts", hook="Dad opens his sweatpants", references=["IB-0002"])])
     claude = claude_with(invented, good_brief())
     brief, violations, notes, calls = write(store, swov, ruleset, claude)
-    assert calls == 2 and violations == [] and "one repair pass: 0 rule problem(s) left" in notes
+    assert calls == 2 and violations == [] and "one repair pass: 0 rule error(s) and 0 warning(s) left" in notes
     system, user, _ = claude.json_calls[1]
     assert system == BR.REPAIR_SYSTEM and "price '$5' is not a catalogue price" in user and "(vegan) is not stated in the catalogue" in user and "Facts you may state" in user
 
@@ -445,10 +445,10 @@ def test_the_register_is_used_while_a_brief_is_written_and_repaired(store, swov,
     bad = good_brief(concepts=[concept(hook="Sweatpants that are Dad approved"), concept(name="Dad reacts", hook="Dad opens his sweatpants", references=["IB-0002"])])
     budget = IB.ClaudeBudget(store, NOW, 100)
     brief, violations, notes, calls = BR.write_brief(claude_with(bad, good_brief()), brand, "Father's Day", items_of(store), products_for(store, ruleset), ruleset, S, budget)
-    assert calls == 2 and violations == [] and "one repair pass: 0 rule problem(s) left" in notes
+    assert calls == 2 and violations == [] and "one repair pass: 0 rule error(s) and 0 warning(s) left" in notes
     budget = IB.ClaudeBudget(store, NOW, 100)
     brief, violations, notes, calls = BR.write_brief(claude_with(bad, bad), brand, "Father's Day", items_of(store), products_for(store, ruleset), ruleset, S, budget)
-    assert [v["rule"] for v in violations] == ["claim_status"] and "one repair pass: 1 rule problem(s) left" in notes
+    assert [v["rule"] for v in violations] == ["claim_status"] and "one repair pass: 1 rule error(s) and 0 warning(s) left" in notes
 
 
 def test_a_proof_a_result_or_an_endorsement_the_catalogue_itself_states_is_supported():

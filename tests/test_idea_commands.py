@@ -463,7 +463,7 @@ def test_a_brief_is_written_from_the_rows_marked_use_and_saved(ready, capsys):
     state["claude"].json_answers = [good_brief()]
     assert run(*brief_args("--ask", "Father's Day gifting")) == 0
     out = capsys.readouterr().out
-    assert "Brief BR-0001 (ready): Father's Day comfort" in out and "built from 1 approved item(s), 1 of them used by the 1 concept(s); 0 rule problem(s) left" in out
+    assert "Brief BR-0001 (ready): Father's Day comfort" in out and "built from 1 approved item(s), 1 of them used by the 1 concept(s); 0 rule error(s) and 0 warning(s) left" in out
     assert "saved in the repository as data/swoveralls/briefs/BR-0001.docx and in Drive: https://drive.google.com/file/d/" in out
     assert store.list_briefs("swoveralls")[0]["items"] == ["IB-0001"] and "BR-0001 - Father's Day comfort.docx" in " ".join(state["drive"].tree())
 

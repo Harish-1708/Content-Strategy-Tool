@@ -46,7 +46,8 @@ def _last_error(stderr):
     for line in reversed(str(stderr or "").strip().splitlines()):
         line = re.sub(r"^\s*(ERROR|WARNING):\s*(\[[^\]]+\]\s*)?([A-Za-z0-9_-]{6,}:\s+)?", "", line).strip()      # the label and the video id come first
         if line:
-            return line[:160]
+            from .apify import cut_at_word
+            return cut_at_word(line, 600)
     return "yt-dlp could not download it"
 
 

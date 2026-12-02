@@ -1,0 +1,7 @@
+# Facts stated by the Kelson team. Manual facts outrank the website.
+# Keys are product handles. Add audience, description, features, materials as you get them.
+# Example:
+#   products:
+#     some-product-handle:
+#       audience: adults
+products: {}

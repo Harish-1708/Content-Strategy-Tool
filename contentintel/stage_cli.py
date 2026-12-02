@@ -99,7 +99,11 @@ def run_stage(args, store, now, *, environ=None, post=None, loader=None, runner=
             return 1
         urls = [u.strip() for u in re.split(r"[,\s]+", args.bakeoff_urls) if u.strip()] or cfg["urls"]                # commas, spaces or new lines: a list typed one per line works too
         if not urls:
-            print("stage: bake-off: no public addresses: give them in bakeoff.yaml (urls) or with --bakeoff-urls; none is built into the tool")
+            urls = BO.brand_urls(args.brands_dir)                                                                         # nothing typed and bakeoff.yaml empty: the brands' own shop home pages
+            if urls:
+                print(f"stage: bake-off: no addresses given, so the brands' own shop home pages are used: {', '.join(urls)}")
+        if not urls:
+            print("stage: bake-off: no public addresses: give them in bakeoff.yaml (urls) or with --bakeoff-urls, or give a brand a shop address; none is built into the tool")
             return 1
         report = BO.run_bakeoff(cfg, urls=urls, runner=runner or subprocess.run)
         print(BO.format_report(report, urls))

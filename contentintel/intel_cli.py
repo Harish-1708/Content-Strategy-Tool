@@ -173,5 +173,7 @@ def run_intel(args, store, now, fetch=None, head=None):
         cross = F.cross_brand(reports)
         store.write_shared("creative_intel", {"generated_at": now, "weights": F.WEIGHTS, "cross_brand": cross, "brands": {r["brand"]: r["sample"] for r in reports}})
         print("cross-brand: " + (f"winning in several brands: {', '.join(cross['winning_in_several_brands']) or 'none'}; could transfer: " + (", ".join(f"{t['formula']} (wins in {'/'.join(t['wins_in'])}, unused in {'/'.join(t['unused_in'])})" for t in cross["could_transfer"]) or "none") if not cross["note"] else cross["note"]))
-        print("saved data/_shared/creative_intel.json")
+        for idea in cross.get("ideas", []):
+            print(f"cross-brand idea ({idea['kind']}): {idea['formula']} {idea['name']}: wins in {'/'.join(idea['wins_in'])}, not yet used in {'/'.join(idea['unused_in']) or 'none'}; adapt: {idea['adapt']}")
+        print("saved data/_shared/creative_intel.json (the cross-brand ideas are under cross_brand.ideas)")
     return 0

@@ -51,8 +51,8 @@ How to read the **Default** column. *On* means the capability is on by default: 
 | boss | search, read | both | OpenCLI | On | same. Low relevance (a Chinese job site) |
 | github | search, read | both | GitHub public REST API (`contentintel/github_reach.py::GitHubPublic`) | On | No login; 60 requests an hour per address without a token, more with `GITHUB_TOKEN` (the workflow passes the repository's own token; it is sent only to api.github.com) |
 | web | search, read | read | the platform's shared page readers (`contentintel/observatory/commands.py::_agentreach_web`) | On | Agent-Reach's web channel is Jina Reader and Exa, which are already shared services; search is the shared search providers |
-| bilibili | search, read, hot, subtitle | none | not connected | not applicable | Needs the separate bili-cli program; a Chinese video platform with no use for the brands served |
-| v2ex | hot, node, read, user | none | not connected | not applicable | A Chinese-language developer forum; no use for the brands served (its public API needs no login, so it can be added from `services_extra.yaml`) |
+| bilibili | search, read, hot, subtitle | hot, read | the site's public web API (`contentintel/agent_reach_public.py::PublicSites`) | On | No login; may refuse data-centre addresses (reported, not worked around). search is signed per request by the site's own scripts and subtitle needs a login: both left out |
+| v2ex | hot, node, read, user | all four | the site's public API (`contentintel/agent_reach_public.py::PublicSites`) | On | No login; low relevance (a Chinese-language developer forum) |
 | xueqiu | quote, search, hot_posts, hot_stocks | none | not connected | not applicable | Chinese stock quotes and chatter; most actions need a site session token |
 | xiaoyuzhou | transcribe | none | not connected | not applicable | Chinese podcasts transcribed with Groq's Whisper (a Groq key and ffmpeg); no use for the brands served |
 
@@ -60,10 +60,10 @@ How to read the **Default** column. *On* means the capability is on by default: 
 
 | Channel | Action | Inputs | Connected | Runs as | Needs | Why it is not connected |
 |---|---|---|---|---|---|---|
-| bilibili | search | query, limit | No | - | the bili-cli program (or the bilibili-api package) | it needs the separate bili-cli program that this platform does not install, and the platform's brands and languages have no use for it; add it as a service from services_extra.yaml if one ever does |
-| bilibili | read | target | No | - | the bili-cli program (or the bilibili-api package) | it needs the separate bili-cli program that this platform does not install, and the platform's brands and languages have no use for it; add it as a service from services_extra.yaml if one ever does |
-| bilibili | hot | limit | No | - | the bili-cli program (or the bilibili-api package) | it needs the separate bili-cli program that this platform does not install, and the platform's brands and languages have no use for it; add it as a service from services_extra.yaml if one ever does |
-| bilibili | subtitle | target | No | - | the bili-cli program (or the bilibili-api package) | it needs the separate bili-cli program that this platform does not install, and the platform's brands and languages have no use for it; add it as a service from services_extra.yaml if one ever does |
+| bilibili | search | query, limit | No | - | nothing (Bilibili's public web API, no login; it may refuse data-centre addresses) | Bilibili signs every search request with a rotating key (WBI) that only its own page scripts make; reading it would mean copying that signing, which is left out |
+| bilibili | read | target | Yes | the site's public API | nothing (Bilibili's public web API, no login; it may refuse data-centre addresses) | - |
+| bilibili | hot | limit | Yes | the site's public API | nothing (Bilibili's public web API, no login; it may refuse data-centre addresses) | - |
+| bilibili | subtitle | target | No | - | nothing (Bilibili's public web API, no login; it may refuse data-centre addresses) | Bilibili serves subtitles only to a logged-in account |
 | boss | search | query, city, limit | Yes | OpenCLI | OpenCLI with Node and Chrome, and a browser logged in to the site, on a machine you control; never a GitHub-hosted runner | - |
 | boss | read | target | Yes | OpenCLI | OpenCLI with Node and Chrome, and a browser logged in to the site, on a machine you control; never a GitHub-hosted runner | - |
 | facebook | search | query, limit | Yes | OpenCLI | OpenCLI with Node and Chrome, and a browser logged in to the site, on a machine you control; never a GitHub-hosted runner | - |
@@ -82,10 +82,10 @@ How to read the **Default** column. *On* means the capability is on by default: 
 | twitter | profile | username | Yes | OpenCLI | OpenCLI with Node and Chrome, and a browser logged in to the site, on a machine you control; never a GitHub-hosted runner | - |
 | twitter | tweets | username, limit | Yes | OpenCLI | OpenCLI with Node and Chrome, and a browser logged in to the site, on a machine you control; never a GitHub-hosted runner | - |
 | twitter | thread | target | Yes | OpenCLI | OpenCLI with Node and Chrome, and a browser logged in to the site, on a machine you control; never a GitHub-hosted runner | - |
-| v2ex | hot | limit | No | - | nothing (public API) | not connected because it has no use for the brands served; its public API needs no login, so it can be added later through services_extra.yaml |
-| v2ex | node | node_name, limit | No | - | nothing (public API) | not connected because it has no use for the brands served; its public API needs no login, so it can be added later through services_extra.yaml |
-| v2ex | read | target | No | - | nothing (public API) | not connected because it has no use for the brands served; its public API needs no login, so it can be added later through services_extra.yaml |
-| v2ex | user | username | No | - | nothing (public API) | not connected because it has no use for the brands served; its public API needs no login, so it can be added later through services_extra.yaml |
+| v2ex | hot | limit | Yes | the site's public API | nothing (V2EX's public API, no login) | - |
+| v2ex | node | node_name, limit | Yes | the site's public API | nothing (V2EX's public API, no login) | - |
+| v2ex | read | target | Yes | the site's public API | nothing (V2EX's public API, no login) | - |
+| v2ex | user | username | Yes | the site's public API | nothing (V2EX's public API, no login) | - |
 | web | search | query, limit | No | - | nothing extra: served by the platform's shared page readers and search providers | use the shared search providers (the research command); Agent-Reach's web search is Exa, which is one of them |
 | web | read | target | Yes | shared page readers | nothing extra: served by the platform's shared page readers and search providers | - |
 | xiaohongshu | search | query, limit | Yes | OpenCLI | OpenCLI with Node and Chrome, and a browser logged in to the site, on a machine you control; never a GitHub-hosted runner | - |

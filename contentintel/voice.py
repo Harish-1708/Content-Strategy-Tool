@@ -20,7 +20,7 @@ from urllib.parse import quote, quote_plus
 
 from . import connections as CONN
 from . import contract as K
-from .apify import ApifyRunUnfinished, reddit_held, reddit_lane
+from .apify import ApifyRunUnfinished, reddit_fallback_actor, reddit_held, reddit_lane, token_refused
 from .safety import scrub
 
 SCRIPT = Path("skills") / "last30days" / "scripts" / "last30days.py"
@@ -381,6 +381,7 @@ class ApifyVoice:
         self.max_cost = None if max_cost_usd is None else max(0.0, float(max_cost_usd))
         self.run_usd_cap = max(0.25, min(10.0, float(run_usd_cap)))               # the most one workflow run may COMMIT (the sum of the ceilings of its calls): items are capped, but many small calls would otherwise add up in money
         self.committed_usd = 0.0
+        self.reddit_token_expired = False                                    # the stored Reddit session was refused in this run: the no-login actor is used for the rest of it
         self.reddit_failures = 0                                             # Reddit calls that failed in a row in this run: at REDDIT_BREAKER the actor is left alone
         self.asks_made = 0
         self.attempted = 0                                                   # calls actually made to Apify (an ask that every source refused makes none)
@@ -409,6 +410,24 @@ class ApifyVoice:
 
     def room(self):
         return max(0, min(self.day_room(), self.per_run - self.spent_this_run, self.monthly - self.ledger.month_used("voice_apify_items"), self.shared_cap - self.ledger.month_used("apify_items")))
+
+    def _no_login_reddit(self, topic, n, exc, notes):
+        """When the stored Reddit session token was refused or has expired, ask the no-login actor once (apify.reddit_fallback_actor) and say so plainly; None when the failure is not a refused login, the fallback is off, or it fails too (the other brands and sources carry on)."""
+        if not token_refused(exc) or not self.reddit_tokens and "sessiontoken" not in str(exc).lower():
+            return None
+        self.reddit_token_expired = True
+        actor = reddit_fallback_actor()
+        notes.append(f"reddit: the stored Reddit session token was refused ({self._hide(scrub(str(exc), 120))}); it has probably expired: refresh REDDIT_SESSION_B64 in the Sessions workflow. Every other source and brand is still tried"
+                     + (f"; asking the no-login actor {actor} once instead" if actor else "; no no-login fallback is configured"))
+        if not actor or self.committed_usd + self.ceiling("reddit") > self.run_usd_cap:
+            return None
+        try:
+            raw = self.apify.run(actor, {"startUrls": [{"url": f"https://www.reddit.com/search/?q={quote(topic)}&sort=top"}], "maxItems": n, "maxPostCount": n, "skipComments": True}, max_items=n, max_cost_usd=self.ceiling("reddit"))
+        except Exception as exc2:                                                 # noqa: BLE001
+            notes.append(f"reddit: the no-login actor {actor} failed too: {exc2.__class__.__name__}: {self._hide(scrub(str(exc2), 200))}")
+            return None
+        notes.append(f"reddit: the no-login actor {actor} returned {len(raw)} post(s) for {topic!r}")
+        return raw
 
     def run(self, topic, share=None, entity="", reddit_backup=False):
         """(items, notes). `share` limits the items this one ask may read (competitors mode splits the run's allowance between the competitors; the brand itself is not asked). Raises nothing: a refusal or a missing allowance is a note."""
@@ -476,6 +495,15 @@ class ApifyVoice:
                         notes.append(f"apify {source} for {topic!r}: the actor run timed out on Apify's side; asking once more for {n}")
                         raw = self.apify.run(self.ACTORS[source], payload_for(n), max_items=n, max_cost_usd=self.ceiling(source))
             except Exception as exc:                                              # noqa: BLE001 - a provider's refusal, quota or outage is reported, never raised
+                raw = self._no_login_reddit(topic, n, exc, notes) if source == "reddit" else None
+                if raw is not None:
+                    self.reddit_failures = 0
+                    AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
+                    self.spent_this_run += len(raw)
+                    read_here += len(raw)
+                    items += [_item("reddit", r.get("title"), r.get("url") or r.get("link") or "", r.get("body") or r.get("text") or "", {"score": r.get("upVotes") or r.get("score") or 0, "num_comments": r.get("numberOfComments") or r.get("numComments") or 0}, "", "", topic, "research", "")
+                              for r in raw if isinstance(r, dict) and (r.get("title") or r.get("body"))]
+                    continue
                 self.committed_usd -= calls * self.ceiling(source)                # a call that returned nothing is not money spent: its ceiling is given back, so a failing actor cannot eat the whole run's cap and block the asks after it
                 if source == "reddit":
                     self.reddit_failures += 1

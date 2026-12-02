@@ -25,6 +25,7 @@ from . import learning as learning_mod
 from . import velocity as velocity_mod
 from . import observatory_ideas as obs_ideas_mod
 from . import footage_cli as footage_mod
+from . import footage_fetch as footage_fetch_mod
 from .claude_client import Claude
 from .contract import Failure, classify_message
 from . import contract as contract_mod
@@ -789,7 +790,7 @@ def _brief_summary_line(record):
     unused = [i for i in record["items"] if i not in set(record.get("used_items", []))]
     return (f"  built from {len(record['items'])} approved item(s), {len(record.get('used_items', []))} of them used by the {len((record.get('content') or {}).get('concepts', []))} concept(s)"
             + (f" (not used: {', '.join(unused)}: the writer takes the items its concepts need, up to the concept limit)" if unused else "")
-            + f"; {len(record['violations'])} rule problem(s) left; written by {record.get('built_by', record['models'][0])}; reviewer: {(record.get('review') or {}).get('verdict', 'none')}"
+            + f"; {brief_mod._left_text(record['violations'])}; written by {record.get('built_by', record['models'][0])}; reviewer: {(record.get('review') or {}).get('verdict', 'none')}"
             + (f"; revision {record['revision']} of {record['revision_of']}" if record.get("revision_of") else ""))
 
 
@@ -1577,7 +1578,8 @@ def main(argv=None):
                     _vf.cookie_file(texts, Path(jar))
                 base = _video_runner(None) or (lambda *a, **k: (None, "yt-dlp is not installed"))
                 deps = {"run_list": _FOOTAGE_LISTER or subprocess.run, "download": (lambda url, dest, cookies, max_mb, timeout: base(url, dest, jar, max_mb, timeout)),
-                        "get": lambda url: _rt.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30), "find_accounts": finder, "no_search_why": no_search_why} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, ""), "find_accounts": finder, "no_search_why": no_search_why}
+                        "get": lambda url: _rt.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30), "find_accounts": finder, "no_search_why": no_search_why,
+                        "list_instagram": lambda account: footage_fetch_mod.instagram_post_links(account, texts[0])} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, ""), "find_accounts": finder, "no_search_why": no_search_why}
             return footage_mod.run_footage(args, store, sync_mod.utc_now(), drive=drive, missing=missing, fetch_deps=deps)
         if args.cmd == "canon":
             return batch2_mod.run_canon(args, store, sync_mod.utc_now(), clients=lambda: _registry_clients(args, store))

@@ -167,7 +167,8 @@ def test_a_store_whose_pages_name_no_app_is_read_through_the_address_its_widget_
     assert [u for u in server.asked if u.startswith(server.API)] == [server.API + f"?page={n}&per=5" for n in (2, 3, 4)]
 
 
-def test_without_a_browser_or_with_nothing_in_the_page_the_run_says_so_and_goes_on(tmp_path, capsys):
+def test_without_a_browser_or_with_nothing_in_the_page_the_run_says_so_and_goes_on(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(reviews_cli, "SNIFF_GIVE_UP", 3)                                                  # the shipped value is 8 (tests/test_followup14.py); the rule itself is the same at any number
     store = store_with_products(tmp_path, ["a", "b", "c", "d"])
     server = SniffStore()
     calls = []
@@ -270,7 +271,7 @@ def test_the_reddit_actor_is_asked_with_the_session_token_in_both_forms_and_a_fa
     lv = lane(Refusing())
     lv.reddit_tokens = ["SESSIONVALUE", "JWT.second"]
     _items, notes = lv.run("overalls", reddit_backup=True)
-    reddit = [p for p in seen if "searches" in p or "startUrls" in p]
+    reddit = [p for p in seen if ("searches" in p or "startUrls" in p) and "sessionToken" in p]               # (a third, token-free ask is the no-login fallback: tests/test_followup14.py)
     assert reddit[0]["sessionToken"] == "SESSIONVALUE" and reddit[1]["sessionToken"] == "JWT.second" and len(reddit) == 2
     assert not any("SESSIONVALUE" in n or "JWT.second" in n for n in notes) and any("[session token]" in n for n in notes)
 

@@ -93,7 +93,7 @@ def test_each_connected_opencli_action_becomes_the_command_agent_reach_itself_ru
 
 @pytest.mark.parametrize("channel, action, values, message", [
     ("xueqiu", "quote", {"symbol": "x"}, "not connected here: stock quotes"),
-    ("bilibili", "search", {"query": "x"}, "bili-cli"),
+    ("bilibili", "search", {"query": "x"}, "WBI"),
     ("twitter", "read", {"target": "x"}, "has no connected action 'read'"),
     ("youtube", "transcribe", {"target": "x"}, "Whisper"),
     ("linkedin", "jobs", {}, "needs query"),

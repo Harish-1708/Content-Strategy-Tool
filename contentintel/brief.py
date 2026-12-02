@@ -380,7 +380,7 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
                 if len(errors_of(again)) <= len(errors_of(violations)):
                     brief, violations = fixed, again
                     notes += more
-                    notes.append(f"one repair pass: {len(errors_of(violations))} rule problem(s) left")
+                    notes.append(f"one repair pass: {_left_text(violations)}")
                 else:
                     notes.append("the repair made the brief worse and was not used")
             except (ProviderError, BriefError) as exc:
@@ -388,6 +388,12 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
         else:
             notes.append("no Claude call was left for a repair pass")
     return brief, violations, notes, calls
+
+
+def _left_text(violations):
+    """What is left after the checks, counted the same way everywhere (the repair note, the run's one-line summary): errors and warnings apart, so two lines about one brief can never disagree (Brief #14: "6 rule problem(s) left" beside "0 rule problem(s) left")."""
+    errors = len(errors_of(violations))
+    return f"{errors} rule error(s) and {len(violations) - errors} warning(s) left"
 
 
 def pick_best(candidates, judge, budget, models):

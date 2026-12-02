@@ -267,7 +267,7 @@ def test_a_brief_that_passes_is_one_call_and_no_repair(store, swov, ruleset):
 def test_rule_breaking_is_sent_back_once_and_the_fixed_brief_is_used(store, swov, ruleset):
     claude = claude_with(BAD, good_brief())
     (brief, violations, notes, calls), budget = write(store, swov, ruleset, claude)
-    assert violations == [] and calls == 2 and notes == ["one repair pass: 0 rule problem(s) left"] and brief["concepts"][0]["hook"] == "Sweatpants that secretly zip up into a full outfit"
+    assert violations == [] and calls == 2 and notes == ["one repair pass: 0 rule error(s) and 0 warning(s) left"] and brief["concepts"][0]["hook"] == "Sweatpants that secretly zip up into a full outfit"
     system, user, _ = claude.json_calls[1]
     assert "Problems to fix:\n- concept 1 (Comfort switch) hook: Contains em dash (1x)" in user and "exclamation point" in user and "Rules:" in user and "Brief:" in user and "keeping everything else word for word" in system
 
@@ -409,10 +409,10 @@ def test_a_brief_that_cites_no_ideas_has_no_gallery(store, swov, ruleset):
 
 def test_the_needs_review_section_lists_everything_a_person_must_still_decide(store, swov, ruleset):
     v = [{"severity": "error", "where": "concept 1 hook", "rule": "banned_char", "message": "Contains em dash (1x)"}]
-    doc, text, _ = read_docx(build(store, swov, ruleset, violations=v, notes=["one repair pass: 1 rule problem(s) left"]))
-    assert "Needs review" in text and "[error] concept 1 hook: Contains em dash (1x)" in text and "Note: one repair pass: 1 rule problem(s) left" in text
-    assert "Open question: Concepts 1, 5 and 6 use 'overalls'" not in text and "Open question: The Black, Dark Grey or Navy rule" not in text           # this brief has one concept and no video or static concepts of the kinds the questions name: they are left out
-    assert "2 open question(s) in the rules file name concepts or kinds of concept this brief does not have and were left out" in text and "For a person to check: Never show the classic overalls look" in text
+    doc, text, _ = read_docx(build(store, swov, ruleset, violations=v, notes=["one repair pass: 1 rule error(s) and 0 warning(s) left"]))
+    assert "Needs review" in text and "[error] concept 1 hook: Contains em dash (1x)" in text and "Note: one repair pass: 1 rule error(s) and 0 warning(s) left" in text
+    assert "Open question: Does 'sweatpants before overalls' apply to every hook" in text and "Open question: The Black, Dark Grey or Navy rule is written for static images" in text         # follow-up 12 item 45: the rules file's questions name no concept this brief might lack, so none is left out and the "left out" note never appears
+    assert "open question(s) in the rules file name concepts" not in text and "For a person to check: Never show the classic overalls look" in text
 
 
 # ---- pictures from Drive --------------------------------------------------------------------------------------------------------------------

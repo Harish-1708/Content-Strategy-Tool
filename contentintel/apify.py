@@ -168,6 +168,31 @@ def reddit_lane(path="research.yaml"):
         return "always"
 
 
+REDDIT_NO_LOGIN_ACTOR = "trudax/reddit-scraper"
+
+
+def reddit_fallback_actor(path="research.yaml"):
+    """The Apify actor asked for Reddit when the stored session token is refused (expired): one that takes a search address and no login. research.yaml apify.reddit_fallback_actor; 'off' or false switches it off (returns ''). Default trudax/reddit-scraper.
+    Not proven live: Reddit through Apify is held by the owner, so this is only ever asked when the hold is lifted."""
+    try:
+        import yaml
+        raw = _apify_section(yaml.safe_load(open(path, encoding="utf-8"))).get("reddit_fallback_actor", REDDIT_NO_LOGIN_ACTOR)
+        if raw is False or str(raw).strip().lower() in ("off", "none", ""):
+            return ""
+        return str(raw).strip()
+    except Exception:                                                                    # noqa: BLE001
+        return REDDIT_NO_LOGIN_ACTOR
+
+
+TOKEN_REFUSED = ("sessiontoken", "session token", "expired", "unauthorized", "unauthorised", "401", "403", "log in", "login")
+
+
+def token_refused(text):
+    """True when an actor failure reads like a refused or expired Reddit login rather than a quota or outage."""
+    low = str(text).lower()
+    return any(k in low for k in TOKEN_REFUSED)
+
+
 def reddit_held(path="research.yaml"):
     """True while the owner has Reddit on hold (research.yaml apify.reddit_hold, default TRUE). Reddit refuses Apify's datacenter addresses and its residential proxy costs about 8 dollars a GB, which would use the 20 dollar month up too fast, so no Apify Reddit call is made until the owner lifts the hold."""
     try:

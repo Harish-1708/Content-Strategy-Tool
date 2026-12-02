@@ -298,8 +298,19 @@ def cross_brand(reports):
     brands = {r["brand"] for r in reports}
     shared = sorted(f for f, b in win.items() if len(b) >= 2)
     transfer = [{"formula": f, "wins_in": sorted(b), "unused_in": sorted(brands - used.get(f, set()))} for f, b in sorted(win.items()) if len(b) == 1 and brands - used.get(f, set())]
-    return {"brands": sorted(brands), "winning_in_several_brands": shared, "could_transfer": transfer,
+    names = {f["formula"]: f.get("name", "") for rep in reports for f in rep["formulas"]}
+    proof = {}
+    for rep in reports:
+        for w in rep.get("winners", []):
+            if w.get("formula"):
+                proof.setdefault(w["formula"], {}).setdefault(rep["brand"], []).append(w["id"])
+    ideas = ([{"kind": "wins in several brands", "formula": f, "name": names.get(f, ""), "wins_in": sorted(win[f]), "unused_in": sorted(brands - used.get(f, set())), "winning_items": proof.get(f, {}), "adapt": CROSS_ADAPT} for f in shared]
+             + [{"kind": "could transfer", "formula": t["formula"], "name": names.get(t["formula"], ""), "wins_in": t["wins_in"], "unused_in": t["unused_in"], "winning_items": proof.get(t["formula"], {}), "adapt": CROSS_ADAPT} for t in transfer])
+    return {"brands": sorted(brands), "winning_in_several_brands": shared, "could_transfer": transfer, "ideas": ideas,
             "note": "" if len(reports) >= 2 else "cross-brand needs at least two brands' reports"}
+
+
+CROSS_ADAPT = "keep the formula's structure; write the hook in the target brand's own voice, products and proven claims (its rules file and the claims gate still apply); the winning items are the examples to study, never to copy"
 
 
 def render(report):

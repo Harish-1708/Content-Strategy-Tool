@@ -237,9 +237,9 @@ from contentintel import ideabank as IB
 def test_the_brief_summary_says_how_many_approved_items_were_used_and_which_were_not():
     rec = {"items": ["IB-0001", "IB-0002", "IB-0003", "IB-0004"], "used_items": ["IB-0001", "IB-0003"], "content": {"concepts": [{}, {}]}, "violations": [], "built_by": "the pool (lane brief_json)", "models": ["m"], "review": {"verdict": "revise"}}
     assert cli._brief_summary_line(rec) == ("  built from 4 approved item(s), 2 of them used by the 2 concept(s) (not used: IB-0002, IB-0004: the writer takes the items its concepts need, up to the concept limit); "
-                                            "0 rule problem(s) left; written by the pool (lane brief_json); reviewer: revise")
+                                            "0 rule error(s) and 0 warning(s) left; written by the pool (lane brief_json); reviewer: revise")
     all_used = dict(rec, items=["IB-0001"], used_items=["IB-0001"], content={"concepts": [{}]}, revision_of="BR-0001", revision=2)
-    assert cli._brief_summary_line(all_used) == "  built from 1 approved item(s), 1 of them used by the 1 concept(s); 0 rule problem(s) left; written by the pool (lane brief_json); reviewer: revise; revision 2 of BR-0001"
+    assert cli._brief_summary_line(all_used) == "  built from 1 approved item(s), 1 of them used by the 1 concept(s); 0 rule error(s) and 0 warning(s) left; written by the pool (lane brief_json); reviewer: revise; revision 2 of BR-0001"
 
 
 def test_a_sheet_update_writes_the_sheets_use_marks_into_the_repositorys_idea_bank_so_the_saved_flag_does_not_lag(tmp_path, monkeypatch):

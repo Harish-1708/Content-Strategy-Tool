@@ -1,0 +1,16 @@
+# Which free tiers in OmniRoute's catalogue are the provider's OWN (follow-up 12 item 15: "official free tiers only").
+# official: true  = the company that makes or runs the models offers the free tier on its own API or site.
+# official: false = a reseller, router, aggregator or community proxy in front of someone else's models.
+# A provider missing from this file, or with official: null, is "unconfirmed" and is hidden by `pool` unless you run it with --all-providers (hidden ones are counted, never lost).
+# This file is the OWNER'S judgement, written from the provider names and what each is publicly known to be; nothing here was checked by a sign-up or a live call (the build sandbox cannot reach these sites).
+# Edit it in GitHub: change a line when you have read the provider's own page.
+providers:
+  morph:        {official: true,  why: "Morph's own API"}
+  arcee-ai:     {official: true,  why: "Arcee AI's own API"}
+  liquid:       {official: true,  why: "Liquid AI's own endpoint"}
+  sparkdesk:    {official: true,  why: "iFlytek's own Spark service (a Chinese-language login)"}
+  huggingchat:  {official: true,  why: "Hugging Face's own chat product (a consumer app, not an API: read its terms)"}
+  bytez:        {official: false, why: "a hub that hosts other makers' models"}
+  inference-net: {official: false, why: "a marketplace of third-party GPU capacity"}
+  tokenharbor:  {official: null,  why: "not known: check who runs it"}
+  uncloseai:    {official: null,  why: "not known: looks like a community proxy; check who runs it"}

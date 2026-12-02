@@ -22,6 +22,7 @@ from . import motion_prompts as MOTION
 from . import openverse as OPENVERSE
 from . import apify as apify_mod
 from . import apify_budget as apify_budget_mod
+from . import motion_style as MSTYLE
 from . import pace as PACE
 from . import providers as providers_mod
 from . import seed_judge as SJ
@@ -101,6 +102,7 @@ def add_parsers(sub, common):
     p = sub.add_parser("pool", help="free AI capacity worth adding to the pool, read from OmniRoute's catalogue as data (changes nothing)")
     common(p)
     p.add_argument("--gateway-dir", default="")
+    p.add_argument("--all-providers", action="store_true", help="also list candidates that ai/official_free_tiers.yaml does not confirm as the provider's own free tier (the default shows official free tiers only)")
 
     p = sub.add_parser("assets", help="licence-safe pictures or sounds for a query (Openverse, with Wikimedia Commons as the backup)")
     common(p)
@@ -553,6 +555,13 @@ def run_analyze(args, now="", *, runner=subprocess.run, store=None, environ=None
                 record["pace"] = {k: v for k, v in profile.items() if k != "cut_times"}
             except PACE.PaceError as exc:
                 print(f"Pace: not measured: {exc}")
+            try:                                                                    # the Motion Score and the Style Fingerprint (motion_style.py): how much it moves and how it looks
+                style = MSTYLE.analyse(path, runner)
+                print("Style: " + MSTYLE.describe(style))
+                print(json.dumps(style, indent=1))
+                record["style"] = style
+            except (MSTYLE.StyleError, OSError, AttributeError, TypeError, ValueError) as exc:
+                print(f"Style: not measured: {exc}")
         if path and want_speech:
             lang = (getattr(args, "speech_language", "") or facts.get("language") or "en")           # the language the speech is expected in: the owner's setting, else the video's own, else English (every brand here is English): a transcript in another script is thrown away
             record["speech"] = _speech(path, tmp, runner, env, post, loader, getattr(args, "data_dir", "data"), lang)
@@ -619,7 +628,10 @@ def run_pool(args, *, gateway_dir=None):
     if not entries:
         print("Pool candidates: " + where)
         return 0
-    print("\n".join(POOL.render(POOL.candidates(entries, providers, gw), where)))
+    groups = POOL.mark(POOL.candidates(entries, providers, gw), POOL.load_official(), POOL.load_cleared())
+    if not getattr(args, "all_providers", False):
+        groups = POOL.official_only(groups)                                                  # official free tiers only, by default: the owner's file says which are the provider's own
+    print("\n".join(POOL.render(groups, where)))
     print("Nothing was changed. To add a provider, approve it in ai_providers.yaml (and give the gateway its key); the catalogue is a researched list, not a promise.")
     return 0
 

@@ -122,11 +122,62 @@ def candidates(entries, providers, gateway=None):
     return groups
 
 
+OFFICIAL_FILE = Path("ai") / "official_free_tiers.yaml"
+CLEARED_FILE = Path("ai") / "terms_cleared.yaml"
+CLEAR_STEPS = ("Open the provider's own terms of service and its free-tier page (not the catalogue's summary).",
+               "Answer three questions in writing: may the free API tier be used from an automated tool for a personal or non-commercial project; does it train on prompts or keep them; may the access be routed through another gateway.",
+               "Test one real call with a key you made yourself (the pool retest exercises failover).",
+               "Record the answers in ai/terms_cleared.yaml (provider: {on: date, url: the terms page, answers: ...}); the list then shows the verdict as cleared by you and the provider may be approved in ai_providers.yaml.")
+
+
+def load_official(path=None):
+    """{provider: {'official': True/False/None, 'why': text}} from ai/official_free_tiers.yaml (the owner's file; missing means nothing is known official)."""
+    import yaml
+    try:
+        data = yaml.safe_load(Path(path or OFFICIAL_FILE).read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    return {_norm(k): {"official": v.get("official") if isinstance(v, dict) else None, "why": str((v or {}).get("why", "")) if isinstance(v, dict) else ""} for k, v in (data.get("providers") or {}).items()}
+
+
+def load_cleared(path=None):
+    import yaml
+    try:
+        data = yaml.safe_load(Path(path or CLEARED_FILE).read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    return {_norm(k): v for k, v in data.items() if isinstance(v, dict) and v.get("on") and v.get("url")}
+
+
+def mark(groups, official=None, cleared=None):
+    """Adds `official` ('yes', 'no' or 'unconfirmed') and `cleared` (the owner's record or None) to every candidate. Nothing is removed."""
+    official, cleared = official or {}, cleared or {}
+    for key in ("recommended", "avoid"):
+        for s in groups.get(key) or []:
+            o = official.get(_norm(s["provider"]), {})
+            s["official"] = "yes" if o.get("official") is True else "no" if o.get("official") is False else "unconfirmed"
+            s["official_why"] = o.get("why", "")
+            s["cleared"] = cleared.get(_norm(s["provider"]))
+    return groups
+
+
+def official_only(groups):
+    """The candidates the owner's file confirms as the provider's OWN free tier (the company that makes or runs the models, on its own API), with an owner clearance or a terms verdict of ok. Hidden ones are counted, never lost."""
+    out = dict(groups)
+    kept = [s for s in groups.get("recommended") or [] if s.get("official") == "yes"]
+    out["hidden_not_official"] = len(groups.get("recommended") or []) - len(kept)
+    out["recommended"] = kept
+    out["avoid"] = []
+    return out
+
+
 def render(groups, where):
     lines = [f"Free-tier candidates for the AI pool, read from {where}.",
              "The catalogue has no 'official provider' field; its terms verdict is the only judgement it gives, so each candidate shows it. Check a provider's own terms before approving it."]
-    ok = [s for s in groups.get("recommended") or [] if s["tos"] == ["ok"]]
-    other = [s for s in groups.get("recommended") or [] if s["tos"] != ["ok"]]
+    ok = [s for s in groups.get("recommended") or [] if s["tos"] == ["ok"] or s.get("cleared")]
+    other = [s for s in groups.get("recommended") or [] if not (s["tos"] == ["ok"] or s.get("cleared"))]
+    if groups.get("hidden_not_official"):
+        lines.append(f"Official free tiers only: {groups['hidden_not_official']} candidate(s) not confirmed as the provider's own free tier are hidden (rerun without --official-only to see them).")
     groups = dict(groups, recommended=ok + other)
     labels = (("recommended", f"Candidates (recurring or keyless free tier; the catalogue's terms verdict is not 'avoid'): {len(ok)} with verdict ok first, then {len(other)} with caution, ambiguous or unknown"),
               ("avoid", "Listed, not recommended: the catalogue's own terms verdict is 'avoid' (the owner decides)"),
@@ -136,7 +187,14 @@ def render(groups, where):
         lines.append(f"{title}: {len(rows)}" if key != "recommended" else title)
         if key in ("recommended", "avoid"):
             for s in rows:
-                flags = [f"{s['monthly_tokens']:,} tokens a month" if s["monthly_tokens"] else "uncapped or keyless", f"terms: {'/'.join(s['tos'])}"]
+                flags = [f"{s['monthly_tokens']:,} tokens a month" if s["monthly_tokens"] else "uncapped or keyless", f"terms: {'/'.join(s['tos'])}" + (f", cleared by you on {s['cleared']['on']}" if s.get("cleared") else "")]
+                if "official" in s:
+                    flags.append(f"official free tier: {s['official']}" + (f" ({s['official_why']})" if s.get("official_why") else ""))
                 flags += (["hard stop, never bills"] if s["hard_stop"] else []) + (["may train on prompts"] if s["trains_on_prompts"] else []) + (["needs a regional identity check"] if s["gated"] else [])
                 lines.append(f"  - {s['provider']}: {s['models']} model(s) such as {', '.join(s['examples'])}; " + "; ".join(flags))
+                if key == "recommended" and s["tos"] != ["ok"] and not s.get("cleared"):
+                    lines.append(f"      what clears the '{'/'.join(s['tos'])}' verdict: see the steps below")
+    if any(s["tos"] != ["ok"] and not s.get("cleared") for s in groups.get("recommended") or []):
+        lines.append("What clears a caution, ambiguous or unknown verdict (the same steps for each provider; only the owner can clear one):")
+        lines += [f"  {n}. {step}" for n, step in enumerate(CLEAR_STEPS, 1)]
     return lines

@@ -289,6 +289,7 @@ def add_parsers(sub, common):
     p = sub.add_parser("facebook", help="read the brand's own and its competitors' public Facebook Page posts into the collected store (the Idea Bank then scores them); the browser carries the stored FACEBOOK_SESSION_B64, Apify is the backup")
     common(p)
     p.add_argument("--brand", default="all")
+    p.add_argument("--all", dest="all_brands", action="store_true", help="every brand (the same as --brand all; kept so an older workflow line still works)")
     p.add_argument("--backend", choices=["auto", "browser", "apify"], default="auto")
     p.add_argument("--per-page", type=int, default=PER_PAGE, help="the most posts kept per Page")
 
@@ -315,7 +316,8 @@ def run_facebook(args, store, now, environ=None, launcher=None, apify=None):
     if why:
         print(f"facebook: {why}")
     worst, run_id = 0, secrets.token_hex(4)
-    for slug in list_brand_slugs(args.brands_dir) if args.brand == "all" else [args.brand]:
+    every = args.brand == "all" or getattr(args, "all_brands", False)
+    for slug in list_brand_slugs(args.brands_dir) if every else [args.brand]:
         brand = load_brand(slug, args.brands_dir)
         cfg = research_mod.load_brand_research(brand, root=args.brands_dir)["collect"]
         state = bench.clean_state(store.read_benchmarks(slug))

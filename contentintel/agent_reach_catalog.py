@@ -58,14 +58,14 @@ CHANNELS = {
             "relevance": "high, and already covered: Agent-Reach's web channel is Jina Reader and Exa, which the platform has as shared services",
             "actions": {"read": _a(["target"])},
             "unconnected_actions": {"search": "use the shared search providers (the research command); Agent-Reach's web search is Exa, which is one of them"}},
-    "bilibili": {"level": "default", "integration": "none", "needs": "the bili-cli program (or the bilibili-api package)", "site": "",
-                 "relevance": "none for the brands served: a Chinese video platform",
-                 "why": "it needs the separate bili-cli program that this platform does not install, and the platform's brands and languages have no use for it; add it as a service from services_extra.yaml if one ever does",
-                 "actions": {}},
-    "v2ex": {"level": "default", "integration": "none", "needs": "nothing (public API)", "site": "",
-             "relevance": "none for the brands served: a Chinese-language developer forum",
-             "why": "not connected because it has no use for the brands served; its public API needs no login, so it can be added later through services_extra.yaml",
-             "actions": {}},
+    "bilibili": {"level": "default", "integration": "public", "needs": "nothing (Bilibili's public web API, no login; it may refuse data-centre addresses)", "site": "",
+                 "relevance": "low unless a brand sells to Chinese-language audiences: the popular list and a video's page data",
+                 "actions": {"hot": _a([]), "read": _a(["target"])},
+                 "unconnected_actions": {"search": "Bilibili signs every search request with a rotating key (WBI) that only its own page scripts make; reading it would mean copying that signing, which is left out",
+                                         "subtitle": "Bilibili serves subtitles only to a logged-in account"}},
+    "v2ex": {"level": "default", "integration": "public", "needs": "nothing (V2EX's public API, no login)", "site": "",
+             "relevance": "low unless a brand's customers read Chinese developer forums: hot topics, a node's topics, a topic with its replies, a member",
+             "actions": {"hot": _a([]), "node": _a(["node_name"]), "read": _a(["target"]), "user": _a(["username"])}},
     "xueqiu": {"level": "optional", "integration": "none", "needs": "a Xueqiu web session token for most actions", "site": "",
                "relevance": "none for the brands served: Chinese stock quotes and investor posts",
                "why": "stock quotes and investor chatter on a Chinese exchange have no use for the brands served, and most actions need a site session token",
@@ -93,7 +93,7 @@ DECLARED = {
     "xueqiu": {"quote": ("symbol",), "search": ("query", "limit"), "hot_posts": ("limit",), "hot_stocks": ("limit",)},
     "youtube": {"read": ("target",), "search": ("query", "limit"), "subtitle": ("target", "lang"), "transcribe": ("target",)},
 }
-RUNS_AS = {"opencli": "OpenCLI", "ytdlp": "yt-dlp", "github": "GitHub public API", "shared": "shared page readers"}
+RUNS_AS = {"opencli": "OpenCLI", "ytdlp": "yt-dlp", "github": "GitHub public API", "shared": "shared page readers", "public": "the site's public API"}
 
 
 def action_rows():

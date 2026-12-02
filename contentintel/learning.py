@@ -133,6 +133,12 @@ def memory_lines(memory):
 # experiments
 # ---------------------------------------------------------------------------------------
 
+# Skill #6 (ad-test-designer, aaron-marketing-skills at the pinned commit) is the METHOD: one variable per variant, a falsifiable hypothesis, baseline, minimum lift, alpha 0.05, power 0.8, no winner on a small sample.
+# Its numbers come from its own stdlib script (scripts/connectors/experiment.py), which this tool's stage policy does not run (external_skills.yaml: the repository's scripts are not run), so the same two formulas are written here and
+# held to the script's output by tests/test_followup14.py: p = 0.013112663265155922 for 60/3000 against 90/3000, and 21,109 per arm for a 2% baseline with a 0.4-point lift.
+Z_ALPHA, Z_POWER = 1.959963984540054, 0.8416212335729143          # the exact two-sided 5% and 80%-power normal quantiles (1.96 and 0.84 were rounded and gave 21,085)
+
+
 def plan_experiment(name, hypothesis, metric, variants, baseline_rate, minimum_lift=0.2):
     """A plan: the sample each arm needs to see a relative lift of `minimum_lift` over `baseline_rate` (80% power, 5% significance, the usual two-proportion approximation)."""
     if len(variants) < 2 or len(set(variants)) != len(variants):
@@ -141,7 +147,7 @@ def plan_experiment(name, hypothesis, metric, variants, baseline_rate, minimum_l
         raise ValueError("baseline_rate must be between 0 and 1 (for example 0.02 for a 2% conversion rate)")
     p1, p2 = baseline_rate, min(0.999, baseline_rate * (1 + minimum_lift))
     pbar = (p1 + p2) / 2
-    n = ((1.96 * math.sqrt(2 * pbar * (1 - pbar)) + 0.84 * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2) / ((p2 - p1) ** 2)
+    n = ((Z_ALPHA * math.sqrt(2 * pbar * (1 - pbar)) + Z_POWER * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2) / ((p2 - p1) ** 2)
     return {"name": name, "hypothesis": hypothesis, "metric": metric, "variants": list(variants), "baseline_rate": baseline_rate,
             "minimum_lift": minimum_lift, "per_arm": int(math.ceil(n)), "status": "planned"}
 

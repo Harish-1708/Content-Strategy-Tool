@@ -38,7 +38,7 @@ def _days_between(old, new):
         return 10 ** 6
 
 
-SNIFF_GIVE_UP = 3                   # products in a row whose page, watched in a browser, called nothing that holds reviews: the browser is not used again in this run
+SNIFF_GIVE_UP = 8                   # products in a row whose page, watched in a browser (buttons pressed, rendered page read), held no reviews: the browser is not used again in this run. 3 was too few: a store whose first products are gift cards or samples with no reviews stopped the browser before it reached a product that has some; 8 costs at most ~3 minutes of wasted watching and any success resets the count
 
 
 def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
@@ -135,6 +135,15 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                     addr, first_text, _count = best
                     reader = SN.build_reader(addr, SN.host_of(addr), handle)
                     got = reader["parse"](first_text)
+                    if not addr.startswith(SN.DOM_ADDRESS):                                        # every page the "SEE MORE REVIEWS" presses made the widget ask for, once each
+                        merged = SN.merge_answers(answers, addr, handle=handle, source=reader["source"])
+                        if len(merged) > len(got):
+                            got = merged
+                            reader["next"] = lambda n, answer: None                                # the browser already asked for the later pages itself
+                            stats["notes"].append(f"{handle}: pressing the page's more-reviews button gave {len(merged)} reviews (the first answer held {len(SN.parse_generic(first_text))})")
+                        total = SN.claimed_total(first_text)
+                        if total and total > len(got):
+                            stats["notes"].append(f"{handle}: the review app says {total} reviews, {len(got)} were read from the page")
                     chosen, answer = reader, first_text
                     if reader["app"] not in worked:
                         stats["notes"].append(f"the reviews on {handle} come from {SN.host_of(addr)} (found by watching the page's own requests)")

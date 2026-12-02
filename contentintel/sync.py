@@ -171,6 +171,9 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
     if content_changed:
         path = str(store.save_snapshot(brand.slug, snapshot))
         wrote.append("snapshot")
+        gone = store.prune_snapshots(brand.slug, now)                                     # thin the old ones (never one that pending or baseline names)
+        if gone:
+            wrote.append(f"pruned {len(gone)} old snapshot(s)")
     if content_changed or stock_changed:
         store.promote_latest(brand.slug, snapshot)
         wrote.append("latest")

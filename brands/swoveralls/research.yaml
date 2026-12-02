@@ -56,6 +56,9 @@ ads:
 #     profiles: []           # accounts to follow, for example a rival's
 #   instagram:
 #     hashtags: []
+#   facebook:
+#     pages:                  # Pages whose public posts you want in the Idea Bank (a rival's or an inspiring brand's: the brand's OWN posts are left out of the bank on purpose).
+#       - https://www.facebook.com/PAGE_NAME_HERE      # competitor Pages the Ad Library resolves are read too, with no line here
 # deep_research:
 #   context: >               # normally written for you from the catalogue; add facts only you know
 #     Anything the catalogue cannot say, for example the audience or the goal of this quarter.

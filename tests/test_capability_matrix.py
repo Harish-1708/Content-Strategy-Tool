@@ -60,7 +60,7 @@ def test_the_per_action_table_is_exactly_what_the_catalogue_says_and_names_every
     block = DOC.split("### Every action of every channel", 1)[1].split("\n## ", 1)[0]
     rows = [tuple(c.strip() for c in line.strip().strip("|").split("|")) for line in block.splitlines() if line.startswith("|") and not line.startswith("|---") and not line.startswith("| Channel")]
     assert rows == [tuple(r) for r in CAT.action_rows()] and len(rows) == 40
-    assert sum(1 for r in rows if r[3] == "Yes") == 25 and all(r[6] != "-" for r in rows if r[3] == "No")                   # every action left out has its reason
+    assert sum(1 for r in rows if r[3] == "Yes") == 31 and all(r[6] != "-" for r in rows if r[3] == "No")                   # every action left out has its reason
 
 
 def test_the_scrapling_matrix_lists_the_features_that_were_asked_about_and_the_provider_switches_are_documented():
