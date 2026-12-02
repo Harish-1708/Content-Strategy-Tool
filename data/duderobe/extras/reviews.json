@@ -29,24 +29,24 @@
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "gift-card-1": {
    "app": "Judge.me",
    "complete": true,
-   "found": 11,
+   "found": 10,
    "id_source": "the page's own product number",
    "note": "",
-   "pages": 2,
+   "pages": 1,
    "product_id": "7009053737041",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "indoorcamo": {
    "app": "Judge.me",
@@ -56,9 +56,9 @@
    "note": "",
    "pages": 2,
    "product_id": "9916033073438",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "just-chillin-tee-ash-black": {
    "complete": true,
@@ -92,9 +92,9 @@
    "note": "",
    "pages": 1,
    "product_id": "8927175672094",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "luxury-mens-hooded-bathrobe": {
    "app": "Judge.me",
@@ -104,9 +104,9 @@
    "note": "gives the same reviews as indoorcamo (a store-wide set, not this product's own): stopped after page 1",
    "pages": 1,
    "product_id": "1363889356843",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "indoorcamo",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "one-second-flannel": {
    "app": "Judge.me",
@@ -116,9 +116,9 @@
    "note": "",
    "pages": 1,
    "product_id": "9984465994014",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "pants": {
    "app": "Judge.me",
@@ -128,9 +128,9 @@
    "note": "",
    "pages": 1,
    "product_id": "711287898155",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "reversible-hoodie-f25": {
    "app": "Judge.me",
@@ -140,21 +140,21 @@
    "note": "",
    "pages": 1,
    "product_id": "9747382927646",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "shorts": {
    "app": "Judge.me",
    "complete": true,
-   "found": 20,
+   "found": 10,
    "id_source": "the page's own product number",
    "note": "",
-   "pages": 2,
+   "pages": 1,
    "product_id": "711295500331",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-brothrow": {
    "app": "Judge.me",
@@ -164,57 +164,57 @@
    "note": "",
    "pages": 1,
    "product_id": "10084653662494",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-couch-setup-bundle": {
    "app": "Judge.me",
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-couple-bundle-1": {
    "app": "Judge.me",
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-dad-littledude-bundle": {
    "app": "Judge.me",
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-family-bundle-1": {
    "app": "Judge.me",
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-hef-luxury-smoking-robe-by-duderobe": {
    "app": "Judge.me",
@@ -224,33 +224,33 @@
    "note": "gives the same reviews as indoorcamo (a store-wide set, not this product's own): stopped after page 1",
    "pages": 1,
    "product_id": "9904126296350",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "indoorcamo",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-mom-me-bundle": {
    "app": "Judge.me",
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-sherobe": {
    "app": "Judge.me",
    "complete": true,
-   "found": 20,
+   "found": 10,
    "id_source": "the page's own product number",
    "note": "",
-   "pages": 2,
+   "pages": 1,
    "product_id": "10055698743582",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-ufc-duderobe-black": {
    "complete": false,
@@ -281,12 +281,12 @@
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-01T07:27:54Z",
+   "read_at": "2026-12-02T04:12:28Z",
    "shared_with": "",
-   "topup_at": "2026-12-01T07:27:54Z"
+   "topup_at": "2026-12-02T04:12:28Z"
   },
   "the-whole-outfit": {
    "complete": true,
@@ -321,9 +321,20 @@
    "topup_at": "2026-11-27T05:20:45Z"
   }
  },
- "count": 1760,
+ "count": 1761,
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [
+  {
+   "body": "Purchase is a gift for my son.  I opened the packages when they arrived and was impressed with the quality.  Robe was very wrinkled but I think that’s just because of it being folded to fit in the bag.  The pants and shorts were fine.  I think\n my son will like the shirts, pants and robe.",
+   "date": "2026-12-02",
+   "handle": "indoorcamo",
+   "id": "RV-b9831567",
+   "rating": 5,
+   "reviewer": "Diane Clerici",
+   "source": "judge.me widget on the product page",
+   "title": "Happy with Purchase",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
   {
    "body": "Bought as a gift. Guessed on size as mine is 3 yrs old when there wasn’t a she robe. Trying to determine what size to get a friend was tough. She loves it! Being in New Jersey will be perfect for winter.",
    "date": "2026-12-01",
@@ -19689,5 +19700,5 @@
   "judge.me widget (all review pages)",
   "judge.me widget on the product page"
  ],
- "updated": "2026-12-01T07:27:54Z"
+ "updated": "2026-12-02T04:12:28Z"
 }
