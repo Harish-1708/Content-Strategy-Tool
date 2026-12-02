@@ -2048,7 +2048,7 @@
   "ai:cohere|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 2,
+   "consecutive_successes": 3,
    "history": [
     {
      "at": "2026-11-14T05:00:40Z",
@@ -3295,6 +3295,13 @@
      "items": 1,
      "ms": 1833,
      "ok": true
+    },
+    {
+     "at": "2026-12-02T19:55:41Z",
+     "code": "",
+     "items": 1,
+     "ms": 2371,
+     "ok": true
     }
    ],
    "last_error": {
@@ -3302,7 +3309,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: cohere/command-a-03-2025 key1: timeout. Last error: The operation was aborted (cohere, chat, 15s). Failover sto"
    },
-   "last_success": "2026-12-02T18:38:39Z",
+   "last_success": "2026-12-02T19:55:41Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cohere",
