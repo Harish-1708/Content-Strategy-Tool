@@ -684,7 +684,7 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 9,
+   "consecutive_successes": 3,
    "history": [
     {
      "at": "2026-11-10T09:20:48Z",
@@ -1917,14 +1917,84 @@
      "items": 1,
      "ms": 2002,
      "ok": true
+    },
+    {
+     "at": "2026-12-02T18:33:14Z",
+     "code": "",
+     "items": 1,
+     "ms": 1297,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T18:39:21Z",
+     "code": "",
+     "items": 1,
+     "ms": 13942,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T18:39:35Z",
+     "code": "",
+     "items": 1,
+     "ms": 3669,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T18:41:45Z",
+     "code": "",
+     "items": 1,
+     "ms": 15714,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T18:42:01Z",
+     "code": "",
+     "items": 1,
+     "ms": 14867,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T18:42:16Z",
+     "code": "",
+     "items": 1,
+     "ms": 8866,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T18:42:25Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-02T18:45:24Z",
+     "code": "",
+     "items": 1,
+     "ms": 18311,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T18:45:42Z",
+     "code": "",
+     "items": 1,
+     "ms": 27092,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T18:46:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 4480,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-02T12:43:15Z",
+    "at": "2026-12-02T18:42:25Z",
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast key1: timeout. Last error: The operation was aborted (cloud"
    },
-   "last_success": "2026-12-02T13:45:38Z",
+   "last_success": "2026-12-02T18:46:09Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -1977,8 +2047,8 @@
   },
   "ai:cohere|gateway": {
    "acceptance": null,
-   "consecutive_failures": 6,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 2,
    "history": [
     {
      "at": "2026-11-14T05:00:40Z",
@@ -3211,6 +3281,20 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-02T18:38:29Z",
+     "code": "",
+     "items": 1,
+     "ms": 9172,
+     "ok": true
+    },
+    {
+     "at": "2026-12-02T18:38:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 1833,
+     "ok": true
     }
    ],
    "last_error": {
@@ -3218,11 +3302,11 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: cohere/command-a-03-2025 key1: timeout. Last error: The operation was aborted (cohere, chat, 15s). Failover sto"
    },
-   "last_success": "2026-12-02T13:45:06Z",
+   "last_success": "2026-12-02T18:38:39Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cohere",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:github|gateway": {
    "acceptance": null,
@@ -3569,7 +3653,7 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 2,
    "history": [
     {
      "at": "2026-11-10T08:54:44Z",
@@ -4452,6 +4536,13 @@
      "items": 1,
      "ms": 7915,
      "ok": true
+    },
+    {
+     "at": "2026-12-02T18:42:25Z",
+     "code": "",
+     "items": 1,
+     "ms": 3485,
+     "ok": true
     }
    ],
    "last_error": {
@@ -4459,7 +4550,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-02T13:49:26Z",
+   "last_success": "2026-12-02T18:42:25Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -6448,7 +6539,7 @@
   },
   "ai:zhipu|gateway": {
    "acceptance": null,
-   "consecutive_failures": 12,
+   "consecutive_failures": 13,
    "consecutive_successes": 0,
    "history": [
     {
@@ -6730,12 +6821,19 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-02T18:42:25Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-02T12:28:58Z",
-    "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: zhipu/glm-4.7-flash key1: timeout. Last error: The operation was aborted (zhipu, chat, 60s). Failover stopped b"
+    "at": "2026-12-02T18:42:25Z",
+    "code": "RATE_LIMITED",
+    "message": "All models rate-limited after 1 attempt. Soonest cooldown reset ~89s. Attempt trail: zhipu/glm-4.7-flash key1: rate_limited. Last error: Zhipu AI API error 429: 该模型当前访问量过大，请您稍后再试. Failover stopped because no other route could take the request: 1 route checked (1 failed earlier this request). Soonest"
    },
    "last_success": "2026-11-25T18:30:00Z",
    "pause": null,

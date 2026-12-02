@@ -285,45 +285,43 @@
   "shein": {
    "candidates": [
     {
-     "ads": 4,
-     "likes": 8450417,
-     "name": "SHEIN CURVE",
-     "page_id": "1894913033945980"
+     "ads": 0,
+     "likes": 0,
+     "name": "SHEIN (@SHEINOFFICIAL)",
+     "page_id": "",
+     "url": "https://www.facebook.com/SHEINOFFICIAL"
     },
     {
-     "ads": 1,
-     "likes": 7818769,
-     "name": "SHEIN Mexico",
-     "page_id": "1980557928867086"
+     "ads": 0,
+     "likes": 0,
+     "name": "SHEIN United States (@SHEINUS)",
+     "page_id": "",
+     "url": "https://www.facebook.com/SHEINUS"
     },
     {
-     "ads": 2,
-     "likes": 4933377,
-     "name": "SHEIN MEN",
-     "page_id": "241728119797071"
+     "ads": 0,
+     "likes": 0,
+     "name": "SHEIN Australia (@SHEINAustralia)",
+     "page_id": "",
+     "url": "https://www.facebook.com/SHEINAustralia"
     },
     {
-     "ads": 1,
-     "likes": 3172899,
-     "name": "SHEIN KIDS",
-     "page_id": "470423686753096"
-    },
-    {
-     "ads": 1,
-     "likes": 2902961,
-     "name": "SHEIN Brasil",
-     "page_id": "218726778785423"
+     "ads": 0,
+     "likes": 0,
+     "name": "SHEIN Philippines (@SHEINPhilippinesOfficial)",
+     "page_id": "",
+     "url": "https://www.facebook.com/SHEINPhilippinesOfficial"
     }
    ],
-   "checked_at": "2026-12-02T11:50:54Z",
+   "checked_at": "2026-12-02T18:33:03Z",
    "kind": "benchmark",
    "name": "SHEIN",
-   "page_id": "",
+   "page_id": "100064280965738",
    "page_likes": 0,
-   "page_name": "",
-   "reason": "no page is named exactly this; the closest names are listed",
-   "source": "auto",
-   "status": "ambiguous"
+   "page_name": "SHEIN (@SHEINOFFICIAL)",
+   "reason": "found with Serper and confirmed as the main official page by the AI reviewer: It has the most followers and a general description without any regional indicators. (https://www.facebook.com/SHEINOFFICIAL)",
+   "source": "serper_review",
+   "status": "resolved"
   },
   "snuggie": {
    "candidates": [
