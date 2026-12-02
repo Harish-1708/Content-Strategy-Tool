@@ -506,11 +506,11 @@
     "comments": 57,
     "likes": 4406,
     "shares": 193,
-    "views": 856000
+    "views": 856200
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-04-24T08:24:58Z",
    "source": "apify tiktok",
@@ -518,7 +518,7 @@
    "title": "#mensrobe #robe #mensfashion #loungewear #menstyle",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@joshyydeals/video/7632238583302180127",
-   "weight": 856000
+   "weight": 856200
   },
   {
    "cluster": "",
@@ -783,6 +783,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 75,
+    "likes": 1773,
+    "shares": 204,
+    "views": 473300
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-09-09T19:38:07Z",
+   "source": "apify tiktok",
+   "summary": "Super comfortable men’s plush feeling flannel fleece robe. #Men’sRobe #FlannelFleece #CasualMornings #Bathrobe #Men’sHygiene @Elegant Comfort",
+   "title": "Super comfortable men’s plush feeling flannel fleece robe. #Men’sRobe #FlannelFleece #CasualMornings #Bathrobe #Men’sHyg",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@ttokco/video/7548175931291094303",
+   "weight": 473300
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 40,
     "likes": 2001,
     "views": 460612
@@ -798,6 +818,26 @@
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/Dfn_CqcR4hG/",
    "weight": 460612
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 49,
+    "likes": 1420,
+    "shares": 269,
+    "views": 444300
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-07-29T01:29:40Z",
+   "source": "apify tiktok",
+   "summary": "NY Threads Velour Men’s Deep Robe with deep pockets for the fall and winter season#christmas#fall#winter#robes #ootd @NY Threads",
+   "title": "NY Threads Velour Men’s Deep Robe with deep pockets for the fall and winter season#christmas#fall#winter#robes #ootd @NY",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@nursenelms/video/7667755954871553293",
+   "weight": 444300
   },
   {
    "cluster": "",
@@ -916,6 +956,26 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@play_joy25/video/7542865672733248790",
    "weight": 400500
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 35,
+    "likes": 797,
+    "shares": 84,
+    "views": 397000
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-02-18T17:22:43Z",
+   "source": "apify tiktok",
+   "summary": "Men’s robe #tiktokshopcreatorpicks",
+   "title": "Men’s robe #tiktokshopcreatorpicks",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@1milmonths/video/7608256798214163743",
+   "weight": 397000
   },
   {
    "cluster": "",
@@ -1198,11 +1258,11 @@
     "comments": 5,
     "likes": 535,
     "shares": 79,
-    "views": 250800
+    "views": 251400
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-04-08T12:54:38Z",
    "source": "apify tiktok",
@@ -1210,7 +1270,7 @@
    "title": "Men’s robe #robe #mensrobe",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@1milmonths/video/7626370988308958495",
-   "weight": 250800
+   "weight": 251400
   },
   {
    "cluster": "",
@@ -1381,7 +1441,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-05-18T18:00:47Z",
    "source": "apify tiktok",
@@ -1693,14 +1753,14 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 14,
+    "comments": 15,
     "likes": 280,
     "shares": 138,
-    "views": 117600
+    "views": 117700
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2025-11-18T06:00:48Z",
    "source": "apify tiktok",
@@ -1708,7 +1768,7 @@
    "title": "Ladies… if you want a gift he’ll actually use every day, this DudeRobe is it. Soft, towel-lined, and men are obsessed wi",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@wfhudd/video/7573941129096252685",
-   "weight": 117600
+   "weight": 117700
   },
   {
    "cluster": "",
@@ -2900,7 +2960,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2024-11-05T18:16:33Z",
    "source": "apify tiktok",
@@ -2996,11 +3056,11 @@
     "comments": 0,
     "likes": 31,
     "shares": 33,
-    "views": 16000
+    "views": 16100
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-05-17T03:05:07Z",
    "source": "apify tiktok",
@@ -3008,7 +3068,7 @@
    "title": "Men's Long Sleeve Sleeprobe Pajama, Ice Silk Casual Bathrobe, Spring Autumn Winter Home Wear, Pure Color Nightwear, Esse",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@user8206182427288/video/7640691358231022862",
-   "weight": 16000
+   "weight": 16100
   },
   {
    "cluster": "",
@@ -3099,7 +3159,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-06-18T09:55:00Z",
    "source": "apify tiktok",
@@ -3350,6 +3410,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 23,
+    "shares": 2,
+    "views": 7064
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2022-02-23T20:32:17Z",
+   "source": "apify tiktok",
+   "summary": "Robe guy, but make it cool 💁♀️ #duderobe #barstoolguy #sportsguys #sportsfanedition",
+   "title": "Robe guy, but make it cool 💁♀️ #duderobe #barstoolguy #sportsguys #sportsfanedition",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@duderobe/video/7068005785795710254",
+   "weight": 7064
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 14,
     "likes": 224,
     "shares": 3,
@@ -3416,7 +3496,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2024-11-24T00:27:52Z",
    "source": "apify tiktok",
@@ -3465,6 +3545,25 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@lakexixi_mx/video/7711686122207743252",
    "weight": 4821
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
+    "likes": 15,
+    "views": 4676
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-29T21:34:52.000Z",
+   "source": "apify instagram",
+   "summary": "the only bathrobe for robe & non-robe guys: a premium luxury men's comfy and absorbent poly/cotton bath robe with an extra pocket made for guys today, with its hoodie styling. engineered for comfort, fit and softness - the duderobe is stylish and cozy. it's the perfect robe for lounging by the fire or by the pool. it's the ideal mid-weight robe that will not weigh you down. as seen on shark tank: ",
+   "title": "the only bathrobe for robe & non-robe guys: a premium luxury men's comfy and absorbent poly/cotton bath robe with an ext",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/DgVzqWlFRP6/",
+   "weight": 4676
   },
   {
    "cluster": "",
@@ -3782,6 +3881,44 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 3,
+    "likes": 46,
+    "views": 2648
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-12-15T23:39:21.000Z",
+   "source": "apify instagram",
+   "summary": "Millions of dudes suffer from bad loungewear. This campaign made the case for better robes with @duderobe 🤌🏼💧 #MarketingPeopleLove #saveadude",
+   "title": "Millions of dudes suffer from bad loungewear. This campaign made the case for better robes with @duderobe 🤌🏼💧 #Marketing",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/DSTYVLtkg42/",
+   "weight": 2648
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
+    "likes": 11,
+    "views": 2424
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-10-08T01:50:29.000Z",
+   "source": "apify instagram",
+   "summary": "Guys, I can’t even explain how much I love this robe! It’s called the @duderobe and it’s seriously the perfect gift for any man in your life. 🙌 Father, brother, husband, son. Trust me, they’ll all love it. I wear mine all the time. 💪🛁 #DeckedOutDad #GiftForHim #ChristmasGiftIdeas #DadLife #DudeRobe",
+   "title": "Guys, I can’t even explain how much I love this robe! It’s called the @duderobe and it’s seriously the perfect gift for",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/DPh8lxJkjUg/",
+   "weight": 2424
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "corroboration_count": 1,
     "previously_surfaced_count": 0,
     "velocity_score": 2355.73
@@ -3844,11 +3981,11 @@
     "comments": 0,
     "likes": 15,
     "shares": 0,
-    "views": 2299
+    "views": 2309
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-07-14T20:28:32Z",
    "source": "apify tiktok",
@@ -3856,7 +3993,7 @@
    "title": "A robe that actually works for men. #tiktokshopsummersale #robes #bigandtall #duderobe",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@cheneyconcepts/video/7662475477365378317",
-   "weight": 2299
+   "weight": 2309
   },
   {
    "cluster": "",
@@ -4171,6 +4308,25 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 3,
+    "likes": 44,
+    "views": 1664
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-02-03T18:31:20.000Z",
+   "source": "apify instagram",
+   "summary": "We got to interview the CEO of @duderobe, Howie Busch, and learned how THE DUDE ROBE made robes cool for dudes. Check it out!",
+   "title": "We got to interview the CEO of @duderobe, Howie Busch, and learned how THE DUDE ROBE made robes cool for dudes. Check it",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/DFnuy9bvgqY/",
+   "weight": 1664
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 2,
     "likes": 176,
     "shares": 2,
@@ -4193,11 +4349,11 @@
    "engagement": {
     "comments": 1,
     "likes": 14,
-    "views": 1648
+    "views": 1650
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2024-07-29T12:59:34.000Z",
    "source": "apify instagram",
@@ -4205,7 +4361,7 @@
    "title": "WFH Mondays are heaven on earth, made even better with the DudeRobe and DudePants set. Who says you can't have productiv",
    "topic": "DudeRobe",
    "url": "https://www.instagram.com/p/C-AelVfCCVv/",
-   "weight": 1648
+   "weight": 1650
   },
   {
    "cluster": "",
@@ -4270,11 +4426,11 @@
    "engagement": {
     "comments": 2,
     "likes": 35,
-    "views": 1520
+    "views": 1521
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-07-29T12:00:05.000Z",
    "source": "apify instagram",
@@ -4282,7 +4438,27 @@
    "title": "Finally got AJ something from the Tik Tok Shop!!! 🤭🖤 #Robe #DudeRobe @duderobe",
    "topic": "DudeRobe",
    "url": "https://www.instagram.com/p/DbYENb0hU0k/",
-   "weight": 1520
+   "weight": 1521
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 4,
+    "shares": 0,
+    "views": 1509
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-10T22:31:15Z",
+   "source": "apify tiktok",
+   "summary": "This robe is so comfortable and stylish #robe #winterishere #winterfashion #mensrobe #duderobe",
+   "title": "This robe is so comfortable and stylish #robe #winterishere #winterfashion #mensrobe #duderobe",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@tonyfindsstuff/video/7672534129572842783",
+   "weight": 1509
   },
   {
    "cluster": "",
@@ -4327,6 +4503,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 1,
+    "shares": 2,
+    "views": 1426
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-07-14T05:09:35Z",
+   "source": "apify tiktok",
+   "summary": "Look like you own the weekend—without leaving the couch. This men’s long robe brings hotel-level comfort home with a sharp color block neckline, adjustable waist belt, and deep pockets for your phone and essentials. Soft knit fabric keeps you comfy and breathable from chilly mornings to late-night Netflix. Swipe to pick your color and upgrade your at-home style. #mensrobe #loungewear #homecomfort ",
+   "title": "Look like you own the weekend—without leaving the couch. This men’s long robe brings hotel-level comfort home with a sha",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@yohostore/video/7662246336191876365",
+   "weight": 1426
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 7,
     "likes": 46,
     "shares": 2,
@@ -4343,26 +4539,6 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@foodieclan1/video/7630855796519226646",
    "weight": 1394
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 0,
-    "likes": 1,
-    "shares": 2,
-    "views": 1393
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2026-07-14T05:09:35Z",
-   "source": "apify tiktok",
-   "summary": "Look like you own the weekend—without leaving the couch. This men’s long robe brings hotel-level comfort home with a sharp color block neckline, adjustable waist belt, and deep pockets for your phone and essentials. Soft knit fabric keeps you comfy and breathable from chilly mornings to late-night Netflix. Swipe to pick your color and upgrade your at-home style. #mensrobe #loungewear #homecomfort ",
-   "title": "Look like you own the weekend—without leaving the couch. This men’s long robe brings hotel-level comfort home with a sha",
-   "topic": "DudeRobe",
-   "url": "https://www.tiktok.com/@yohostore/video/7662246336191876365",
-   "weight": 1393
   },
   {
    "cluster": "",
@@ -4401,6 +4577,26 @@
    "topic": "",
    "url": "",
    "weight": 1309
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 3,
+    "shares": 0,
+    "views": 1302
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-05-29T12:48:03Z",
+   "source": "apify tiktok",
+   "summary": "A men’s robe that was made with style and luxury #duderobe#mensrobe#tiktokshopmemorialday#dealsforyoudays#bestrobes @DudeRobe",
+   "title": "A men’s robe that was made with style and luxury #duderobe#mensrobe#tiktokshopmemorialday#dealsforyoudays#bestrobes @Dud",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@kimsbargaindeals/video/7645294628568075534",
+   "weight": 1302
   },
   {
    "cluster": "",
@@ -4462,6 +4658,25 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 18,
+    "views": 1264
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-10-22T12:32:31.000Z",
+   "source": "apify instagram",
+   "summary": "DudeRobe Mens Premium Hooded Hoodie Robe - Belt-Equipped (Stays On), Cuffed Long Sleeve, Pocketed Menswear Loungewear for After the Shower, All Seasons Body Coverage Men’s Robes#menswear #loungewear #robe #duderobe #casual",
+   "title": "DudeRobe Mens Premium Hooded Hoodie Robe - Belt-Equipped (Stays On), Cuffed Long Sleeve, Pocketed Menswear Loungewear fo",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/Dey_PeNxh5t/",
+   "weight": 1264
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "corroboration_count": 1,
     "previously_surfaced_count": 0,
     "velocity_score": 1263.0
@@ -4500,6 +4715,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 2,
+    "likes": 4,
+    "shares": 3,
+    "views": 1247
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-05-31T15:14:12Z",
+   "source": "apify tiktok",
+   "summary": "The Dude Robe #DudeRobe #BathRobe #ShowerTok #SummerVibes #DealsForYouDays",
+   "title": "The Dude Robe #DudeRobe #BathRobe #ShowerTok #SummerVibes #DealsForYouDays",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@btiner916/video/7646074408053919006",
+   "weight": 1247
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "corroboration_count": 1,
     "previously_surfaced_count": 0,
     "velocity_score": 1242.03
@@ -4515,6 +4750,26 @@
    "topic": "",
    "url": "",
    "weight": 1242
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
+    "likes": 4,
+    "shares": 5,
+    "views": 1239
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-07-23T04:30:30Z",
+   "source": "apify tiktok",
+   "summary": "The comfort of a robe with the familiar feel of your favorite hoodie. Perfect for the shower and lounging #DudeRobe #robe #mens #giftsforhim #bathrobe @DudeRobe",
+   "title": "The comfort of a robe with the familiar feel of your favorite hoodie. Perfect for the shower and lounging #DudeRobe #rob",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@bc2onbass/video/7665576026814139662",
+   "weight": 1239
   },
   {
    "cluster": "",
@@ -4538,32 +4793,13 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 0,
-    "likes": 18,
-    "views": 1229
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2026-10-22T12:32:31.000Z",
-   "source": "apify instagram",
-   "summary": "DudeRobe Mens Premium Hooded Hoodie Robe - Belt-Equipped (Stays On), Cuffed Long Sleeve, Pocketed Menswear Loungewear for After the Shower, All Seasons Body Coverage Men’s Robes#menswear #loungewear #robe #duderobe #casual",
-   "title": "DudeRobe Mens Premium Hooded Hoodie Robe - Belt-Equipped (Stays On), Cuffed Long Sleeve, Pocketed Menswear Loungewear fo",
-   "topic": "DudeRobe",
-   "url": "https://www.instagram.com/p/Dey_PeNxh5t/",
-   "weight": 1229
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "comments": 1,
     "likes": 25,
     "views": 1217
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2024-01-29T11:35:56.000Z",
    "source": "apify instagram",
@@ -4597,12 +4833,32 @@
    "cluster": "",
    "engagement": {
     "comments": 0,
+    "likes": 18,
+    "shares": 0,
+    "views": 1095
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-07-10T21:02:11Z",
+   "source": "apify tiktok",
+   "summary": "Get your man a @DudeRobe #duderobe #robe #bathrobe #mensrobe #dealsforyoudays",
+   "title": "Get your man a @DudeRobe #duderobe #robe #bathrobe #mensrobe #dealsforyoudays",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@danirenebeauty/video/7661007478871592206",
+   "weight": 1095
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
     "likes": 9,
-    "views": 1089
+    "views": 1090
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2025-11-26T16:48:46.000Z",
    "source": "apify instagram",
@@ -4610,7 +4866,47 @@
    "title": "I’m obsessed!!!! So excited to have found a robe my husband can feel comfortable in! 🫶🏼💫 Their whole website is 30% off",
    "topic": "DudeRobe",
    "url": "https://www.instagram.com/p/DRhuOuxgO7c/",
+   "weight": 1090
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 4,
+    "shares": 0,
+    "views": 1089
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-06-19T21:34:52Z",
+   "source": "apify tiktok",
+   "summary": "You’re going to love this hoodie robe!! #robe #robes #duderobe #tiktokshopdealsforyoudays #summerwins",
+   "title": "You’re going to love this hoodie robe!! #robe #robes #duderobe #tiktokshopdealsforyoudays #summerwins",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@sammij5555/video/7653223157473611039",
    "weight": 1089
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 118,
+    "likes": 131,
+    "shares": 136,
+    "views": 1082
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-07-06T17:16:16Z",
+   "source": "apify tiktok",
+   "summary": "The DudeRobe - Premium Hoodie Robe for Men - Comfy Loungewear #fyp #foryoupage #fypシ #creatorsearchinsights #1000millionviewsviralvideo",
+   "title": "The DudeRobe - Premium Hoodie Robe for Men - Comfy Loungewear #fyp #foryoupage #fypシ #creatorsearchinsights #1000million",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@roshan_lama56/video/7659465011252727071",
+   "weight": 1082
   },
   {
    "cluster": "",
@@ -4630,6 +4926,26 @@
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/Ddo8gtDuaab/",
    "weight": 1080
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 2,
+    "shares": 0,
+    "views": 1073
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-06-19T21:29:59Z",
+   "source": "apify tiktok",
+   "summary": "A ROBE THATS A HOODIE!!! #robe #robes #duderobe #tiktokshopdealsforyoudays #summerwins",
+   "title": "A ROBE THATS A HOODIE!!! #robe #robes #duderobe #tiktokshopdealsforyoudays #summerwins",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@sammij5555/video/7653221896170802462",
+   "weight": 1073
   },
   {
    "cluster": "",
@@ -4735,11 +5051,11 @@
     "comments": 0,
     "likes": 9,
     "shares": 4,
-    "views": 999
+    "views": 1004
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-06-10T16:21:01Z",
    "source": "apify tiktok",
@@ -4747,7 +5063,7 @@
    "title": "Luxury hooded bathrobe for dudes. #Men'sRobe #Bathrobe #LuxuryRobe #GiftForHim #FathersDay @DudeRobe",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@ttokco/video/7649802534147738910",
-   "weight": 999
+   "weight": 1004
   },
   {
    "cluster": "",
@@ -4792,6 +5108,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 1,
+    "likes": 3,
+    "shares": 1,
+    "views": 983
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-05-26T21:34:33Z",
+   "source": "apify tiktok",
+   "summary": "A robe for the guys! #theduderobe #duderobe #fathersday #fathersdaygift #mensrobe",
+   "title": "A robe for the guys! #theduderobe #duderobe #fathersday #fathersdaygift #mensrobe",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@linzugc/video/7644317021567552798",
+   "weight": 983
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 3,
     "likes": 15,
     "shares": 1,
@@ -4827,6 +5163,26 @@
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/Df28kYPKbCp/",
    "weight": 938
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
+    "likes": 24,
+    "shares": 0,
+    "views": 937
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-05-16T18:19:34Z",
+   "source": "apify tiktok",
+   "summary": "If your Dad has shown up for you, show up for your Dad! AND The Dude Robe has a HOOD so it’s good for Dads, Husbands, Boyfriends, Brothers…#hoodie #robe #fathersdaygiftideas #tiktokshopfathersday #weekendwarriors @DudeRobe",
+   "title": "If your Dad has shown up for you, show up for your Dad! AND The Dude Robe has a HOOD so it’s good for Dads, Husbands, Bo",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@girlwithashibainu/video/7640555912964427039",
+   "weight": 937
   },
   {
    "cluster": "",
@@ -4891,6 +5247,46 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 1,
+    "likes": 18,
+    "shares": 0,
+    "views": 895
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-29T06:00:00Z",
+   "source": "apify tiktok",
+   "summary": "The robe with the towel built in. At a black-tie rooftop party, a tuxedoed waiter offers him a folded towel on a silver tray, and he politely waves it off and pats his DudeRobe. He doesn't need it, because his robe already is one. This one's AI and all in fun, but that's exactly how it works. The DudeRobe is a hoodie on the outside and a towel on the inside. Step out of the pool, the hot tub, or t",
+   "title": "The robe with the towel built in. At a black-tie rooftop party, a tuxedoed waiter offers him a folded towel on a silver",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@mrjacsdeluca/video/7712326724901686541",
+   "weight": 895
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 26,
+    "likes": 363,
+    "shares": 63,
+    "views": 888
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-08T03:01:52Z",
+   "source": "apify tiktok",
+   "summary": "#duderobe #mensrobe #robe #tiktokshopblackfriday #tiktokshopcreatorpicks @DudeRobe",
+   "title": "#duderobe #mensrobe #robe #tiktokshopblackfriday #tiktokshopcreatorpicks @DudeRobe",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@sheriecewebbcampb/video/7705630425615437070",
+   "weight": 888
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 8,
     "shares": 0,
@@ -4932,6 +5328,86 @@
    "cluster": "",
    "engagement": {
     "comments": 1,
+    "likes": 4,
+    "shares": 0,
+    "views": 869
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-08T04:40:49Z",
+   "source": "apify tiktok",
+   "summary": "Duderobe a bathroom robe thats in hoodie form soft great material and different color options#bathrobe #robe #duderobe #bathroomessentials #tiktok",
+   "title": "Duderobe a bathroom robe thats in hoodie form soft great material and different color options#bathrobe #robe #duderobe #",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@dragonqueen6485/video/7671492970738175246",
+   "weight": 869
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
+    "likes": 8,
+    "shares": 0,
+    "views": 869
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-02-22T05:34:12Z",
+   "source": "apify tiktok",
+   "summary": "my fav thing i’ve gifted him hehehe #duderobe #mensrobe #robeformen #menselfcare #selfcaremen #husband #myhoney #fyp #giftformen #mensbirthdayideas #mensgiftguide #giftsformen #viraltrend #viral #trend #us",
+   "title": "my fav thing i’ve gifted him hehehe #duderobe #mensrobe #robeformen #menselfcare #selfcaremen #husband #myhoney #fyp #gi",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@m8ycie/video/7474112428922490143",
+   "weight": 869
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 1,
+    "shares": 0,
+    "views": 855
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-06-01T03:03:33Z",
+   "source": "apify tiktok",
+   "summary": "The dude robe is so comfortable #duderobe",
+   "title": "The dude robe is so comfortable #duderobe",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@mattzdealz/video/7646257250650148127",
+   "weight": 855
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 1,
+    "shares": 0,
+    "views": 813
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-22T17:37:41Z",
+   "source": "apify tiktok",
+   "summary": "it’s SO nice!!! #giftsforhim #duderobe #mensrobe #fypシ",
+   "title": "it’s SO nice!!! #giftsforhim #duderobe #mensrobe #fypシ",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@sincerely_sab/video/7676911469128158478",
+   "weight": 813
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
     "likes": 21,
     "shares": 3,
     "views": 810
@@ -4947,6 +5423,26 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@amymarsh2/video/7675829276792409358",
    "weight": 810
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 2,
+    "shares": 0,
+    "views": 807
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-12T22:31:41Z",
+   "source": "apify tiktok",
+   "summary": "This hoodie with a robe has a perfect masculine essence 🙌🏽💯 #duderobe #robe #bathrobe #mensfashionwear #mensfashion",
+   "title": "This hoodie with a robe has a perfect masculine essence 🙌🏽💯 #duderobe #robe #bathrobe #mensfashionwear #mensfashion",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@the.ice.giant.official/video/7673276391441386783",
+   "weight": 807
   },
   {
    "cluster": "",
@@ -5011,6 +5507,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 6,
+    "shares": 0,
+    "views": 778
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-05-18T16:30:27Z",
+   "source": "apify tiktok",
+   "summary": "Wasn’t expecting to like this as much as I do! #robe #fathersday #duderobe #menswear",
+   "title": "Wasn’t expecting to like this as much as I do! #robe #fathersday #duderobe #menswear",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@hiddensteals/video/7641270011574635806",
+   "weight": 778
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 1,
     "likes": 7,
     "shares": 0,
@@ -5071,6 +5587,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 2,
+    "likes": 13,
+    "shares": 1,
+    "views": 767
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-08T20:00:00Z",
+   "source": "apify tiktok",
+   "summary": "Stay at home papi typeeee. #robe #dudes #duderobe #loungewear",
+   "title": "Stay at home papi typeeee. #robe #dudes #duderobe #loungewear",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@cartoonconnoisseur/video/7671542640843705614",
+   "weight": 767
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 10,
     "likes": 7,
     "shares": 3,
@@ -5111,6 +5647,86 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 8,
+    "shares": 0,
+    "views": 758
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-05-20T22:20:48Z",
+   "source": "apify tiktok",
+   "summary": "If you've never had a robe, You are missing out #duderobe #mens #fashion #robe",
+   "title": "If you've never had a robe, You are missing out #duderobe #mens #fashion #robe",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@skaggz3701_stiffy/video/7642102401918422286",
+   "weight": 758
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
+    "likes": 3,
+    "shares": 1,
+    "views": 750
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-05-20T14:59:00Z",
+   "source": "apify tiktok",
+   "summary": "Dude Robe perfect for Dad Mode on Fathers Day! #tiktokshopcreatorpicks #summervibes #dealsforyoudays #TiktokShopMemorialDay #weeklydeals",
+   "title": "Dude Robe perfect for Dad Mode on Fathers Day! #tiktokshopcreatorpicks #summervibes #dealsforyoudays #TiktokShopMemorial",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@minadworkwife/video/7641771821448088845",
+   "weight": 750
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 2,
+    "likes": 1,
+    "shares": 0,
+    "views": 743
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-01T15:50:42Z",
+   "source": "apify tiktok",
+   "summary": "A Robe built like a hoodie! #tiktokshopcreatorpicks #robe #bathrobe #duderobe #mensgifts",
+   "title": "A Robe built like a hoodie! #tiktokshopcreatorpicks #robe #bathrobe #duderobe #mensgifts",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@shopwithstephenie/video/7669079295435754766",
+   "weight": 743
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 1,
+    "shares": 0,
+    "views": 743
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-06-23T15:49:36Z",
+   "source": "apify tiktok",
+   "summary": "Upgrade your at home comfort with @DudeRobe . 🛁🔥 Whether you’re winding down after a long day, or enjoying a lazy weekend, this robe delivers comfort, style, and that premium feel every guy deserves. One of those TikTok Shop finds you’ll actually use every single day. #creatorsearchinsights #bestrobes #DudeRobes #tiktokshopdealsforyoudays #MensEssentials",
+   "title": "Upgrade your at home comfort with @DudeRobe . 🛁🔥 Whether you’re winding down after a long day, or enjoying a lazy weeken",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@_itsmodastyle/video/7654618490938182942",
+   "weight": 743
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 7,
     "likes": 28,
     "views": 741
@@ -5126,6 +5742,26 @@
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/Df5bWCDPf-R/",
    "weight": 741
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 7,
+    "likes": 9,
+    "shares": 3,
+    "views": 729
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-01T02:51:38Z",
+   "source": "apify tiktok",
+   "summary": "If you have a dude or are a dude that needs a robe, this might be the one. Its light weight and soft so it wont weigh you down and if you arent a dude, they also come in xsm- #fashionaddict #tiktokfashion #duderobe",
+   "title": "If you have a dude or are a dude that needs a robe, this might be the one. Its light weight and soft so it wont weigh yo",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@dianashepard55/video/7668890341642145038",
+   "weight": 729
   },
   {
    "cluster": "",
@@ -5153,11 +5789,11 @@
     "comments": 0,
     "likes": 5,
     "shares": 4,
-    "views": 709
+    "views": 714
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-06-07T20:50:21Z",
    "source": "apify tiktok",
@@ -5165,7 +5801,27 @@
    "title": "My wife loved it so much she ordered one for her!!! @DudeRobe #duderobe #housecoat #mensstyle #menssleepwear #dealsforyo",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@dp_vibez/video/7648758650504219918",
-   "weight": 709
+   "weight": 714
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 4,
+    "shares": 0,
+    "views": 708
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-07-30T01:30:01Z",
+   "source": "apify tiktok",
+   "summary": "@DudeRobe has robes for dudes, better sleeves, nothing flopping around... and it's comfortable. #dude #men #tiktokshopcreatorpicks #dealsforyoudays #summerwins",
+   "title": "@DudeRobe has robes for dudes, better sleeves, nothing flopping around... and it's comfortable. #dude #men #tiktokshopcr",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@justda99/video/7668067694846987534",
+   "weight": 708
   },
   {
    "cluster": "",
@@ -5296,7 +5952,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-08-04T06:09:00Z",
    "source": "apify tiktok",
@@ -5328,6 +5984,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 1,
+    "shares": 0,
+    "views": 606
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-07-25T02:37:58Z",
+   "source": "apify tiktok",
+   "summary": "Get your dude a robe. #duderobe #mensrobe #bathrobe #tiktokshopcreatorpicks",
+   "title": "Get your dude a robe. #duderobe #mensrobe #bathrobe #tiktokshopcreatorpicks",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@familyfavoritefinds/video/7666289274391645454",
+   "weight": 606
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 1,
     "likes": 3,
     "shares": 0,
@@ -5335,7 +6011,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-08-02T13:07:11Z",
    "source": "apify tiktok",
@@ -5364,6 +6040,26 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@bown.of.london/video/7660020549556374806",
    "weight": 585
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 3,
+    "likes": 12,
+    "shares": 0,
+    "views": 573
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-02T13:05:01Z",
+   "source": "apify tiktok",
+   "summary": "Who said I can’t have The DudeRobe 😒😂 #duderobe #robe #hoodedrobe #bathrobe #loungewear",
+   "title": "Who said I can’t have The DudeRobe 😒😂 #duderobe #robe #hoodedrobe #bathrobe #loungewear",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@mzcee_cee/video/7669419432577404191",
+   "weight": 573
   },
   {
    "cluster": "",
@@ -5404,6 +6100,45 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@john_goliadvocate82/video/7650306522882329869",
    "weight": 550
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 7,
+    "views": 529
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2021-03-18T22:25:45.000Z",
+   "source": "apify instagram",
+   "summary": "Love this @duderobe Click the Link in bio for 20% off. #duderobe",
+   "title": "Love this @duderobe Click the Link in bio for 20% off. #duderobe",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/CMk6ZkTAsD8/",
+   "weight": 529
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 4,
+    "shares": 5,
+    "views": 521
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-17T10:03:10Z",
+   "source": "apify tiktok",
+   "summary": "Men’s Premium Hoodie Robe. Great gift idea 🎁 #theduderobe #duderobe #mensrobe #mensgift #mensgifts",
+   "title": "Men’s Premium Hoodie Robe. Great gift idea 🎁 #theduderobe #duderobe #mensrobe #mensgift #mensgifts",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@ttsgirly/video/7674938548801391886",
+   "weight": 521
   },
   {
    "cluster": "",
@@ -5468,6 +6203,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 6,
+    "shares": 1,
+    "views": 488
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-11-29T15:37:07Z",
+   "source": "apify tiktok",
+   "summary": "Snag the guys in your life a robe for this holiday season!@DudeRobe #tiktokshopcybermonday #BFCM #tiktokshopholidayhaul #tiktokshopcreatorpicks #tiktokshopblackfriday",
+   "title": "Snag the guys in your life a robe for this holiday season!@DudeRobe #tiktokshopcybermonday #BFCM #tiktokshopholidayhaul",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@sarahblue1974/video/7578171587908750605",
+   "weight": 488
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 5,
     "likes": 6,
     "shares": 2,
@@ -5503,6 +6258,45 @@
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/DeJ26LBKi6s/",
    "weight": 485
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 11,
+    "shares": 0,
+    "views": 485
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-09T11:09:12Z",
+   "source": "apify tiktok",
+   "summary": "comfy too this robe is sooo nice #duderobe #ufc #fightnight #mma #viral",
+   "title": "comfy too this robe is sooo nice #duderobe #ufc #fightnight #mma #viral",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@nickcalisthenic/video/7671987097770724621",
+   "weight": 485
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 2,
+    "likes": 9,
+    "views": 480
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-07-17T22:53:36.000Z",
+   "source": "apify instagram",
+   "summary": "ok but i’ll be living in the sweatshirt robe anytime i’m home!! this thing is AMAZING!! #duderobe #sherobe #fallmusthave #cozyvibes #stayathomemom",
+   "title": "ok but i’ll be living in the sweatshirt robe anytime i’m home!! this thing is AMAZING!! #duderobe #sherobe #fallmusthave",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/Da6VECzp4I9/",
+   "weight": 480
   },
   {
    "cluster": "",
@@ -5547,6 +6341,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 13,
+    "likes": 16,
+    "shares": 0,
+    "views": 447
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-06-12T01:09:44Z",
+   "source": "apify tiktok",
+   "summary": "For the guys who take comfort seriously—The DudeRobe is cozy, warm, and perfect for relaxing all day😍 @DudeRobe #duderobe #menrobe #robe #comfy #fyp",
+   "title": "For the guys who take comfort seriously—The DudeRobe is cozy, warm, and perfect for relaxing all day😍 @DudeRobe #duderob",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@mallikachhetri13/video/7650309865348418847",
+   "weight": 447
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 3,
     "views": 440
@@ -5582,6 +6396,66 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@yyds19860629/video/7674112327398051094",
    "weight": 430
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
+    "likes": 5,
+    "shares": 3,
+    "views": 429
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-09-23T17:16:06Z",
+   "source": "apify tiktok",
+   "summary": "A robe for dudes #duderobe @DudeRobe",
+   "title": "A robe for dudes #duderobe @DudeRobe",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@familyfavoritefinds/video/7688780679840025886",
+   "weight": 429
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 18,
+    "likes": 230,
+    "shares": 36,
+    "views": 428
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-12-01T03:27:14Z",
+   "source": "apify tiktok",
+   "summary": "#duderobe #mensrobe #robe #tiktokshopblackfriday #tiktokshopcreatorpicks @DudeRobe",
+   "title": "#duderobe #mensrobe #robe #tiktokshopblackfriday #tiktokshopcreatorpicks @DudeRobe",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@sheriecewebbcampb/video/7714171893129022733",
+   "weight": 428
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
+    "likes": 13,
+    "shares": 0,
+    "views": 397
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-29T12:00:00Z",
+   "source": "apify tiktok",
+   "summary": "When the boss says everyone's back in the office but you've had the same uniform since 2020 🙌 The DudeRobe is a hoodie outside and a towel inside, so it's the comfiest thing in any room. Easy gift for the guy who still hasn't recovered from working at home. Click the link in the video. @duderobe #duderobe #hoodedrobe #workfromhome #giftsformen #tiktokshop",
+   "title": "When the boss says everyone's back in the office but you've had the same uniform since 2020 🙌 The DudeRobe is a hoodie o",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@mrjacsdeluca/video/7713441077629308190",
+   "weight": 397
   },
   {
    "cluster": "",
@@ -5626,26 +6500,6 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 1,
-    "likes": 11,
-    "shares": 0,
-    "views": 380
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2026-11-29T12:00:00Z",
-   "source": "apify tiktok",
-   "summary": "When the boss says everyone's back in the office but you've had the same uniform since 2020 🙌 The DudeRobe is a hoodie outside and a towel inside, so it's the comfiest thing in any room. Easy gift for the guy who still hasn't recovered from working at home. Click the link in the video. @duderobe #duderobe #hoodedrobe #workfromhome #giftsformen #tiktokshop",
-   "title": "When the boss says everyone's back in the office but you've had the same uniform since 2020 🙌 The DudeRobe is a hoodie o",
-   "topic": "DudeRobe",
-   "url": "https://www.tiktok.com/@mrjacsdeluca/video/7713441077629308190",
-   "weight": 380
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "comments": 6,
     "likes": 11,
     "shares": 2,
@@ -5662,6 +6516,25 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@itzkaitlynbee/video/7657020546114276621",
    "weight": 346
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 5,
+    "views": 335
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-08-18T01:36:11.000Z",
+   "source": "apify instagram",
+   "summary": "Get yourself a @duderobe & you won’t regret it! WAWD @ checkout for 20% off! Take it everywhere!!",
+   "title": "Get yourself a @duderobe & you won’t regret it! WAWD @ checkout for 20% off! Take it everywhere!!",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/DNemamKyqRd/",
+   "weight": 335
   },
   {
    "cluster": "",
@@ -5689,11 +6562,11 @@
     "comments": 0,
     "likes": 7,
     "shares": 0,
-    "views": 318
+    "views": 319
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-09-08T18:38:00Z",
    "source": "apify tiktok",
@@ -5701,7 +6574,47 @@
    "title": "the softest robe ive ever felt #duderobe #ufc #fightnight #hoodedrobe #tiktokshopbacktoschool",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@ohiofarmerjake/video/7683235506804641055",
-   "weight": 318
+   "weight": 319
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 6,
+    "shares": 0,
+    "views": 316
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-02-25T23:16:39Z",
+   "source": "apify tiktok",
+   "summary": "This is the perfect Father’s Day gift! The dude robe has every detail that a man would want: a hoodie, a belt that’s attached, inside pockets, and more!@DudeRobe #fyp #tiktokshoploveatfirstfind #tiktokshopspringglowup #tiktokshoprestock #spotlightfinds #robe",
+   "title": "This is the perfect Father’s Day gift! The dude robe has every detail that a man would want: a hoodie, a belt that’s att",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@sarahblue1974/video/7475499532529225006",
+   "weight": 316
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 4,
+    "shares": 0,
+    "views": 312
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-28T23:00:00Z",
+   "source": "apify tiktok",
+   "summary": "'Twas the night before Christmas, and Santa went comfy all the way. The elf held out his famous red coat, and Santa waved it off for a DudeRobe instead. This one's AI and all in fun, but honestly, can you blame him? The DudeRobe is a hoodie on the outside and a towel on the inside. It dries you off fast after a shower and keeps you warm and cozy for hours, even on a snowy night at the North Pole. ",
+   "title": "'Twas the night before Christmas, and Santa went comfy all the way. The elf held out his famous red coat, and Santa wave",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@mrjacsdeluca/video/7712324259627994398",
+   "weight": 312
   },
   {
    "cluster": "",
@@ -5713,7 +6626,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-11-22T14:06:33Z",
    "source": "apify tiktok",
@@ -5727,33 +6640,13 @@
    "cluster": "",
    "engagement": {
     "comments": 0,
-    "likes": 3,
+    "likes": 1,
     "shares": 0,
-    "views": 307
+    "views": 306
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2026-11-28T23:00:00Z",
-   "source": "apify tiktok",
-   "summary": "'Twas the night before Christmas, and Santa went comfy all the way. The elf held out his famous red coat, and Santa waved it off for a DudeRobe instead. This one's AI and all in fun, but honestly, can you blame him? The DudeRobe is a hoodie on the outside and a towel on the inside. It dries you off fast after a shower and keeps you warm and cozy for hours, even on a snowy night at the North Pole. ",
-   "title": "'Twas the night before Christmas, and Santa went comfy all the way. The elf held out his famous red coat, and Santa wave",
-   "topic": "DudeRobe",
-   "url": "https://www.tiktok.com/@mrjacsdeluca/video/7712324259627994398",
-   "weight": 307
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 0,
-    "likes": 0,
-    "shares": 0,
-    "views": 302
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-11-28T15:00:00Z",
    "source": "apify tiktok",
@@ -5761,7 +6654,27 @@
    "title": "Suits are for middle management. The CEO runs the quarterly meeting barefoot in a DudeRobe, the graph's going straight u",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@mrjacsdeluca/video/7712322230838955295",
-   "weight": 302
+   "weight": 306
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 4,
+    "shares": 1,
+    "views": 287
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-30T00:00:00Z",
+   "source": "apify tiktok",
+   "summary": "Certified masterpiece. The DudeRobe looks like a regular hoodie on the outside, but the inside is lined with soft, absorbent towel fabric, so you can throw it on straight out of the shower and skip the towel entirely. It has an oversized hood for your wet hair, deep front pockets for your phone, and a tie waist that keeps it secure while you walk around the house. Some art belongs on a wall. This ",
+   "title": "Certified masterpiece. The DudeRobe looks like a regular hoodie on the outside, but the inside is lined with soft, absor",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@mrjacsdeluca/video/7713442944858066206",
+   "weight": 287
   },
   {
    "cluster": "",
@@ -5786,14 +6699,34 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 1,
+    "likes": 8,
+    "shares": 0,
+    "views": 284
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-20T18:03:54Z",
+   "source": "apify tiktok",
+   "summary": "#duderobe #tiktokshopblackfriday #tiktokcybermonday #tiktokshopcreatorpick #cybermonday",
+   "title": "#duderobe #tiktokshopblackfriday #tiktokcybermonday #tiktokshopcreatorpick #cybermonday",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@buyitfromseven/video/7710315932031241486",
+   "weight": 284
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 4,
     "likes": 5,
     "shares": 1,
-    "views": 279
+    "views": 282
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-11-27T17:25:01Z",
    "source": "apify tiktok",
@@ -5801,38 +6734,18 @@
    "title": "@DudeRobe is a great Christmas gift idea for him. #BlackFridayDeals #DiscoverYourGift #bfcm #TikTokShopBlackFriday #dude",
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@mikkigenx/video/7712903411674385678",
-   "weight": 279
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 0,
-    "likes": 3,
-    "shares": 1,
-    "views": 276
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2026-11-30T00:00:00Z",
-   "source": "apify tiktok",
-   "summary": "Certified masterpiece. The DudeRobe looks like a regular hoodie on the outside, but the inside is lined with soft, absorbent towel fabric, so you can throw it on straight out of the shower and skip the towel entirely. It has an oversized hood for your wet hair, deep front pockets for your phone, and a tie waist that keeps it secure while you walk around the house. Some art belongs on a wall. This ",
-   "title": "Certified masterpiece. The DudeRobe looks like a regular hoodie on the outside, but the inside is lined with soft, absor",
-   "topic": "DudeRobe",
-   "url": "https://www.tiktok.com/@mrjacsdeluca/video/7713442944858066206",
-   "weight": 276
+   "weight": 282
   },
   {
    "cluster": "",
    "engagement": {
     "comments": 0,
     "likes": 0,
-    "views": 262
+    "views": 263
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-10-04T17:13:24.000Z",
    "source": "apify instagram",
@@ -5840,7 +6753,7 @@
    "title": "Luxury Hooded Bathrobe #bathrobe #robe #duderobe #tiktokshopmemorialday #SummerVibes",
    "topic": "DudeRobe",
    "url": "https://www.instagram.com/p/DeFJJG3DVf1/",
-   "weight": 262
+   "weight": 263
   },
   {
    "cluster": "",
@@ -5965,6 +6878,26 @@
    "cluster": "",
    "engagement": {
     "comments": 0,
+    "likes": 2,
+    "shares": 0,
+    "views": 244
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-15T19:29:08Z",
+   "source": "apify tiktok",
+   "summary": "Thanks @DudeRobe my fiance loves the robe! It is so cozy and warm! #bathrobe #duderobe #menmusthaves #cozyvibes #robe",
+   "title": "Thanks @DudeRobe my fiance loves the robe! It is so cozy and warm! #bathrobe #duderobe #menmusthaves #cozyvibes #robe",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@anitiktokshopfinds/video/7674342631270272286",
+   "weight": 244
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
     "likes": 8,
     "shares": 1,
     "views": 237
@@ -6079,26 +7012,6 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@alexis.codayugc/video/7693678654001401118",
    "weight": 203
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 3,
-    "likes": 99,
-    "shares": 16,
-    "views": 202
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2026-12-01T03:27:14Z",
-   "source": "apify tiktok",
-   "summary": "#duderobe #mensrobe #robe #tiktokshopblackfriday #tiktokshopcreatorpicks @DudeRobe",
-   "title": "#duderobe #mensrobe #robe #tiktokshopblackfriday #tiktokshopcreatorpicks @DudeRobe",
-   "topic": "DudeRobe",
-   "url": "https://www.tiktok.com/@sheriecewebbcampb/video/7714171893129022733",
-   "weight": 202
   },
   {
    "cluster": "",
@@ -6243,6 +7156,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 2,
+    "likes": 6,
+    "shares": 0,
+    "views": 102
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-07-28T23:33:12Z",
+   "source": "apify tiktok",
+   "summary": "“Let him wear the robe twice before you claim it sis!” #mensrobe #duderobe #him #boyfriends #husband",
+   "title": "“Let him wear the robe twice before you claim it sis!” #mensrobe #duderobe #him #boyfriends #husband",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@aleria_chooseyou/video/7667725921230621966",
+   "weight": 102
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 7,
     "likes": 98
    },
@@ -6280,6 +7213,24 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 1,
+    "likes": 76
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-12-30T12:34:40.000Z",
+   "source": "apify instagram",
+   "summary": "Waylon and I rockin our new @duderobe that @maryjanebischoff got us for Christmas! These things are awesome!!! #saveadude",
+   "title": "Waylon and I rockin our new @duderobe that @maryjanebischoff got us for Christmas! These things are awesome!!! #saveadud",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/DS40WGzDS9s/",
+   "weight": 76
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 4,
     "shares": 1,
@@ -6287,7 +7238,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-11-27T00:00:00Z",
    "source": "apify tiktok",
@@ -6305,7 +7256,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2021-02-21T13:30:47.000Z",
    "source": "apify instagram",
@@ -6322,7 +7273,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -6336,37 +7287,19 @@
    "cluster": "",
    "engagement": {
     "comments": 3,
-    "likes": 46
+    "likes": 60
    },
    "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
-   "published": "2025-12-15T23:39:21.000Z",
+   "published": "2018-12-25T14:01:45.000Z",
    "source": "apify instagram",
-   "summary": "Millions of dudes suffer from bad loungewear. This campaign made the case for better robes with @duderobe 🤌🏼💧 #MarketingPeopleLove #saveadude",
-   "title": "Millions of dudes suffer from bad loungewear. This campaign made the case for better robes with @duderobe 🤌🏼💧 #Marketing",
+   "summary": "Panel featuring trio of @sharktankabc survivors from @keenhomeinc @cheekd @duderobe interviewed by @apstartup at recent @njtw @meetup will be covered in my upcoming article https://buff.ly/2Lxqgiv in @njtechweekly. . . #njtech #sharktank #entrepreneurlife #entrepreneur @robert_herjavec @mcuban @kevinolearytv @cnbc @thesharkdaymond @barbaracorcoran @lorigreinershark #keenhome #cheekd #duderobe @kic",
+   "title": "Panel featuring trio of @sharktankabc survivors from @keenhomeinc @cheekd @duderobe interviewed by @apstartup at recent",
    "topic": "DudeRobe",
-   "url": "https://www.instagram.com/p/DSTYVLtkg42/",
-   "weight": 46
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 3,
-    "likes": 44
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2025-02-03T18:31:20.000Z",
-   "source": "apify instagram",
-   "summary": "We got to interview the CEO of @duderobe, Howie Busch, and learned how THE DUDE ROBE made robes cool for dudes. Check it out!",
-   "title": "We got to interview the CEO of @duderobe, Howie Busch, and learned how THE DUDE ROBE made robes cool for dudes. Check it",
-   "topic": "DudeRobe",
-   "url": "https://www.instagram.com/p/DFnuy9bvgqY/",
-   "weight": 44
+   "url": "https://www.instagram.com/p/Br0BuRHHzLI/",
+   "weight": 60
   },
   {
    "cluster": "",
@@ -6395,7 +7328,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -6408,6 +7341,43 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 2,
+    "likes": 39
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2024-06-16T14:04:51.000Z",
+   "source": "apify instagram",
+   "summary": "* 𝗛𝗮𝗽𝗽𝘆 𝙁𝙖𝙧𝙩𝙚𝙧'𝙨 𝗗𝗮𝘆 * This big guy does a bang up job with this little guy 😎 @creamy_shitz #dadsday #fathersday #duderobe #robelikeadude #sherifffiske",
+   "title": "* 𝗛𝗮𝗽𝗽𝘆 𝙁𝙖𝙧𝙩𝙚𝙧'𝙨 𝗗𝗮𝘆 * This big guy does a bang up job with this little guy 😎 @creamy_shitz #dadsday #fathersday #dudero",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/C8R364hMJDz/",
+   "weight": 39
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 2,
+    "views": 39
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-07T17:49:21.000Z",
+   "source": "apify instagram",
+   "summary": "Comfy Loungewear for Men. Robe like a Dude 💙 @DudeRobe #duderobe #backtoschoolshopping #tiktoksummerdeals #tiktokshopsummersale #bathrobe",
+   "title": "Comfy Loungewear for Men. Robe like a Dude 💙 @DudeRobe #duderobe #backtoschoolshopping #tiktoksummerdeals #tiktokshopsum",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/Dbv3IsSTrSg/",
+   "weight": 39
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 7,
     "shares": 0,
@@ -6415,7 +7385,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-11-24T17:52:42Z",
    "source": "apify tiktok",
@@ -6424,6 +7394,46 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@tyanderson2682/video/7711797275864960269",
    "weight": 36
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 1,
+    "likes": 2,
+    "shares": 1,
+    "views": 29
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-26T22:17:26Z",
+   "source": "apify tiktok",
+   "summary": "#fyp #musteatinmycity #viralvideo #TikTokShopBlackFriday #tiktokshop @DudeRobe",
+   "title": "#fyp #musteatinmycity #viralvideo #TikTokShopBlackFriday #tiktokshop @DudeRobe",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@_beyourself243/video/7712607776647826719",
+   "weight": 29
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 12,
+    "likes": 7,
+    "shares": 2,
+    "views": 28
+   },
+   "entity": "",
+   "first_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-28T11:06:45Z",
+   "source": "apify tiktok",
+   "summary": "@DudeRobe #bathrobe #mensrobe #discoveryourgift #mensgift #giftguide",
+   "title": "@DudeRobe #bathrobe #mensrobe #discoveryourgift #mensgift #giftguide",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@amomandmuchmoreheather/video/7713011116175002911",
+   "weight": 28
   },
   {
    "cluster": "",
@@ -6446,22 +7456,74 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 12,
-    "likes": 7,
-    "shares": 2,
-    "views": 26
+    "comments": 2,
+    "likes": 24
    },
    "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
-   "published": "2026-11-28T11:06:45Z",
-   "source": "apify tiktok",
-   "summary": "@DudeRobe #bathrobe #mensrobe #discoveryourgift #mensgift #giftguide",
-   "title": "@DudeRobe #bathrobe #mensrobe #discoveryourgift #mensgift #giftguide",
+   "published": "2025-03-12T04:37:18.000Z",
+   "source": "apify instagram",
+   "summary": "Dude. #duderobe",
+   "title": "Dude. #duderobe",
    "topic": "DudeRobe",
-   "url": "https://www.tiktok.com/@amomandmuchmoreheather/video/7713011116175002911",
-   "weight": 26
+   "url": "https://www.instagram.com/p/DHFgzdisQdN/",
+   "weight": 24
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 2,
+    "likes": 23
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2019-03-05T19:31:18.000Z",
+   "source": "apify instagram",
+   "summary": "#NewEpisodeAlert 🎧 @howiebusch joined @danizoldan & @halleratyou in the Dark Horse studio to talk fundraising, product development processes, and what it took to pitch @DudeRobe on @SharkTankABC. Head to our bio to find the full episode! ✌ #duderobe #inventor #founder #darkhorse #sharktank #business",
+   "title": "#NewEpisodeAlert 🎧 @howiebusch joined @danizoldan & @halleratyou in the Dark Horse studio to talk fundraising, product d",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/Buo2z_gHZC9/",
+   "weight": 23
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 23
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-04-01T16:45:23.000Z",
+   "source": "apify instagram",
+   "summary": "MEN's ROBES! #mensrobe#mensrobes#mensnightwear#duderobe",
+   "title": "MEN's ROBES! #mensrobe#mensrobes#mensnightwear#duderobe",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/DWmJCujDiAH/",
+   "weight": 23
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 19
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2020-03-30T04:04:31.000Z",
+   "source": "apify instagram",
+   "summary": "We are at a point of great convergence with customer service, sales and marketing so little things like what @duderobe does goes a long way. #thankyou #duderobe #robe #towel #fusion #personalized #customerservice #customerforlife #dude #vip #entrepreneur",
+   "title": "We are at a point of great convergence with customer service, sales and marketing so little things like what @duderobe d",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/B-V_1U3BnwL/",
+   "weight": 19
   },
   {
    "cluster": "",
@@ -6471,7 +7533,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2025-09-24T17:30:37.000Z",
    "source": "apify instagram",
@@ -6484,12 +7546,32 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 0,
+    "shares": 0,
+    "views": 15
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-08-05T12:34:04Z",
+   "source": "apify tiktok",
+   "summary": "@Mr.D i need a shoppable video for this product this is a robe for guys this robe comes with a hoodie inside pocket 2 side pockets and a soft cloth inside.I want this video in English show everything about the robe call to action should be click the cart to stay warm while you get the newspaper #aicast #duderobe #mensrobe #fyp #morningrobe",
+   "title": "@Mr.D i need a shoppable video for this product this is a robe for guys this robe comes with a hoodie inside pocket 2 si",
+   "topic": "DudeRobe",
+   "url": "https://www.tiktok.com/@mikecain10/video/7670524803324988686",
+   "weight": 15
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 2,
     "likes": 15
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2025-02-25T14:31:08.000Z",
    "source": "apify instagram",
@@ -6502,29 +7584,11 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 1,
-    "likes": 11
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2025-10-08T01:50:29.000Z",
-   "source": "apify instagram",
-   "summary": "Guys, I can’t even explain how much I love this robe! It’s called the @duderobe and it’s seriously the perfect gift for any man in your life. 🙌 Father, brother, husband, son. Trust me, they’ll all love it. I wear mine all the time. 💪🛁 #DeckedOutDad #GiftForHim #ChristmasGiftIdeas #DadLife #DudeRobe",
-   "title": "Guys, I can’t even explain how much I love this robe! It’s called the @duderobe and it’s seriously the perfect gift for",
-   "topic": "DudeRobe",
-   "url": "https://www.instagram.com/p/DPh8lxJkjUg/",
-   "weight": 11
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "likes": 9
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -6537,29 +7601,11 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 2,
-    "likes": 9
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2026-07-17T22:53:36.000Z",
-   "source": "apify instagram",
-   "summary": "ok but i’ll be living in the sweatshirt robe anytime i’m home!! this thing is AMAZING!! #duderobe #sherobe #fallmusthave #cozyvibes #stayathomemom",
-   "title": "ok but i’ll be living in the sweatshirt robe anytime i’m home!! this thing is AMAZING!! #duderobe #sherobe #fallmusthave",
-   "topic": "DudeRobe",
-   "url": "https://www.instagram.com/p/Da6VECzp4I9/",
-   "weight": 9
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "likes": 8
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -6568,6 +7614,24 @@
    "topic": "Healthier version of candy dessert",
    "url": "https://www.instagram.com/p/DfOpSmQzDsC/#c-828fc200",
    "weight": 8
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 7
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2024-08-14T10:54:48.000Z",
+   "source": "apify instagram",
+   "summary": "Already rocking a long-lasting DudeRobe? 🕶️ Here’s how to make it last even longer! Follow these simple tips to keep your robe in top shape—because epic chill sessions should never be cut short. 😎🙅♂️ Cruise over to www.duderobe.com and keep the chill rolling! #DudeRobe #careguide #robelikeadude #robesformen #giftsforhim",
+   "title": "Already rocking a long-lasting DudeRobe? 🕶️ Here’s how to make it last even longer! Follow these simple tips to keep you",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/C-pdEniyhIY/",
+   "weight": 7
   },
   {
    "cluster": "",
@@ -6590,12 +7654,30 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 3,
+    "likes": 7
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-11-05T00:00:38.000Z",
+   "source": "apify instagram",
+   "summary": "Thank you so much, @duderobe, for the generous giftcard! We purchased The Pants and two reversible DudeHoodies. (I’m glad we got two!) They are velvety soft and comfortable. We truly appreciate your kindness!",
+   "title": "Thank you so much, @duderobe, for the generous giftcard! We purchased The Pants and two reversible DudeHoodies. (I’m gla",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/DfVrkJhuu9m/",
+   "weight": 7
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 7
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-02-14T15:01:10.000Z",
    "source": "apify instagram",
@@ -6612,7 +7694,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -6629,7 +7711,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -6637,24 +7719,6 @@
    "title": "I have seen this recipe before but yours looks much easier in the blender! Love it and need to make it soon!",
    "topic": "crunchy chocolate recipe",
    "url": "https://www.instagram.com/p/DgJMbZ1Cp2J/#c-f3d761d9",
-   "weight": 6
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 1,
-    "likes": 6
-   },
-   "entity": "",
-   "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
-   "mode": "apify",
-   "published": "2026-11-29T21:34:52.000Z",
-   "source": "apify instagram",
-   "summary": "the only bathrobe for robe & non-robe guys: a premium luxury men's comfy and absorbent poly/cotton bath robe with an extra pocket made for guys today, with its hoodie styling. engineered for comfort, fit and softness - the duderobe is stylish and cozy. it's the perfect robe for lounging by the fire or by the pool. it's the ideal mid-weight robe that will not weigh you down. as seen on shark tank: ",
-   "title": "the only bathrobe for robe & non-robe guys: a premium luxury men's comfy and absorbent poly/cotton bath robe with an ext",
-   "topic": "DudeRobe",
-   "url": "https://www.instagram.com/p/DgVzqWlFRP6/",
    "weight": 6
   },
   {
@@ -6674,6 +7738,24 @@
    "topic": "DudeRobe",
    "url": "https://www.instagram.com/p/DWeI7NpCa1n/",
    "weight": 5
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 4
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2025-11-28T06:40:31.000Z",
+   "source": "apify instagram",
+   "summary": "Black Friday called… said it’s time to upgrade your lounge life. 30% off sitewide all month. Only at www.duderobe.com #DudeRobe #Robe #Sale #BlackFriday #BlackFridaySale",
+   "title": "Black Friday called… said it’s time to upgrade your lounge life. 30% off sitewide all month. Only at www.duderobe.com #D",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/DRlyYSzCT6F/",
+   "weight": 4
   },
   {
    "cluster": "",
@@ -6701,7 +7783,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "apify",
    "published": "2026-10-14T21:02:49.000Z",
    "source": "apify instagram",
@@ -6736,7 +7818,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -6753,7 +7835,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -6770,7 +7852,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -6787,7 +7869,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -6796,6 +7878,24 @@
    "topic": "crunchy chocolate recipe",
    "url": "https://www.instagram.com/p/DgJMbZ1Cp2J/#c-0d41387b",
    "weight": 3
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 2
+   },
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "apify",
+   "published": "2026-12-01T21:27:02.000Z",
+   "source": "apify instagram",
+   "summary": "Christmas, All Wrapped Up for Him. 🎁 Shopping for the guy who has everything? Meet DudeRobe — not your average bathrobe. With the comfort of his favorite hoodie and a super-absorbent towel lining, this modern take on the classic robe is made for slow Sunday mornings, post-shower lounging and cozy nights at home. Complete with a comfortable hood, hidden stash pocket, permanently attached belt and s",
+   "title": "Christmas, All Wrapped Up for Him. 🎁 Shopping for the guy who has everything? Meet DudeRobe — not your average bathrobe.",
+   "topic": "DudeRobe",
+   "url": "https://www.instagram.com/p/Dga8XYaDS95/",
+   "weight": 2
   },
   {
    "cluster": "",
@@ -6822,7 +7922,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -6839,7 +7939,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -6856,7 +7956,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -6873,7 +7973,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -6890,7 +7990,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -6907,7 +8007,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -6924,7 +8024,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -6941,7 +8041,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-12",
    "source": "instagram comment",
@@ -6958,7 +8058,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -6975,7 +8075,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-05-26",
    "source": "instagram comment",
@@ -6992,7 +8092,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-05-26",
    "source": "instagram comment",
@@ -7009,7 +8109,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -7026,7 +8126,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -7043,7 +8143,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -7060,7 +8160,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -7077,7 +8177,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -7094,7 +8194,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -7111,7 +8211,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-15",
    "source": "instagram comment",
@@ -7128,7 +8228,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -7145,7 +8245,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -7162,7 +8262,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-09",
    "source": "instagram comment",
@@ -7179,7 +8279,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-05-26",
    "source": "instagram comment",
@@ -7196,7 +8296,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -7213,7 +8313,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-12",
    "source": "instagram comment",
@@ -7230,7 +8330,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -7247,7 +8347,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-15",
    "source": "instagram comment",
@@ -7264,7 +8364,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -7281,7 +8381,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -7298,7 +8398,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -7315,7 +8415,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -7332,7 +8432,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -7364,7 +8464,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -7381,7 +8481,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -7407,13 +8507,28 @@
    "weight": 0
   },
   {
+   "cluster": "Best Seat In The House Tee in Ash Black",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "research",
+   "published": "2026-11-02",
+   "source": "grounding",
+   "summary": "The House Tee from DudeRobe in Ash Black. Soft cotton crew, printed to order. Made for lounging, and great under a DudeRobe. $17.50 Regular price $25.00 30% ...",
+   "title": "Best Seat In The House Tee in Ash Black",
+   "topic": "DudeRobe",
+   "url": "https://duderobe.com/products/best-seat-in-the-house-tee-ash-black?srsltid=AY6E963TKw7ev6H7sGrPCqGYKowAl6SqoIqSttkgjZhDeQePeAwMYOAj",
+   "weight": 0
+  },
+  {
    "cluster": "",
    "engagement": {
     "likes": 0
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-23",
    "source": "instagram comment",
@@ -7430,7 +8545,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -7537,7 +8652,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -7554,7 +8669,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -7571,7 +8686,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -7586,7 +8701,7 @@
    "engagement": {},
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "research",
    "published": "2026-12-01",
    "source": "grounding",
@@ -7603,7 +8718,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-11",
    "source": "instagram comment",
@@ -7650,7 +8765,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "instagram comment",
@@ -7667,7 +8782,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-12",
    "source": "instagram comment",
@@ -7684,7 +8799,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -7701,7 +8816,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -7718,7 +8833,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -7735,7 +8850,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-08-05",
    "source": "instagram comment",
@@ -7752,7 +8867,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -7769,7 +8884,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -7786,7 +8901,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-09",
    "source": "instagram comment",
@@ -7803,7 +8918,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-04-19",
    "source": "instagram comment",
@@ -7820,7 +8935,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -7852,7 +8967,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-11",
    "source": "instagram comment",
@@ -7869,7 +8984,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "instagram comment",
@@ -7901,7 +9016,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-09",
    "source": "instagram comment",
@@ -7933,7 +9048,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2022-09-01",
    "source": "instagram comment",
@@ -7948,7 +9063,7 @@
    "engagement": {},
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "research",
    "published": "2026-11-05",
    "source": "grounding",
@@ -7980,7 +9095,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -7997,7 +9112,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -8014,7 +9129,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -8031,7 +9146,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -8048,7 +9163,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -8080,7 +9195,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -8091,13 +9206,28 @@
    "weight": 0
   },
   {
+   "cluster": "What to gift the guy who's impossible to shop for? This is irresistible",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-02T04:21:58Z",
+   "last_seen": "2026-12-02T04:21:58Z",
+   "mode": "research",
+   "published": "2026-11-23",
+   "source": "grounding",
+   "summary": "Stuck on what to get him? Upgrade his off-duty look with the DudeRobe. The hooded bathrobe has non-floppy sleeves and is 30% off for Black Friday.",
+   "title": "What to gift the guy who's impossible to shop for? This is irresistible",
+   "topic": "DudeRobe",
+   "url": "https://nypost.com/2026/11/23/shopping/forget-socks-the-duderobe-is-the-ultimate-holiday-gift-for-picky-guys-and-its-30-off/",
+   "weight": 0
+  },
+  {
    "cluster": "",
    "engagement": {
     "likes": 0
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -8114,7 +9244,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -8131,7 +9261,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -8148,7 +9278,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -8165,7 +9295,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -8182,7 +9312,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -8199,7 +9329,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -8216,7 +9346,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -8233,7 +9363,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -8248,7 +9378,7 @@
    "engagement": {},
    "entity": "",
    "first_seen": "2026-12-01T07:44:02Z",
-   "last_seen": "2026-12-01T07:44:02Z",
+   "last_seen": "2026-12-02T04:21:58Z",
    "mode": "research",
    "published": "",
    "source": "grounding",
@@ -8348,5 +9478,5 @@
    "weight": 1284
   }
  ],
- "updated": "2026-12-01T07:44:02Z"
+ "updated": "2026-12-02T04:21:58Z"
 }
