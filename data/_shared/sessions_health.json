@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T09:17:51Z",
+    "checked_at": "2026-12-03T10:53:21Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,16 +13,16 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T09:17:51Z",
+    "checked_at": "2026-12-03T10:53:21Z",
     "days_left": 364,
     "evidence": {
       "body_ids": [
         "splash-screen",
-        "mount_0_0_6w",
+        "mount_0_0_D7",
         "B:0",
         "B:1",
-        "B:2",
-        "right_rail_container"
+        "right_rail_container",
+        "B:2"
       ],
       "cookies_back": [
         "c_user",
@@ -45,8 +45,8 @@
         "xs"
       ],
       "fetched_with": "browser",
-      "html_chars": 2000000,
-      "html_truncated": true,
+      "html_chars": 1238936,
+      "html_truncated": false,
       "landed": "https://www.facebook.com/",
       "logged_in_found": [
         "logout"
@@ -62,7 +62,7 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 376,
+      "scripts": 308,
       "status": 200,
       "text_chars": 0,
       "title": "Facebook",
@@ -70,7 +70,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-12-03",
-    "proved_on": "2026-12-03T09:17:51Z",
+    "proved_on": "2026-12-03T10:53:21Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state",
     "state": "ACCEPTED",
@@ -78,14 +78,14 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T09:17:51Z",
+    "checked_at": "2026-12-03T10:53:21Z",
     "days_left": 364,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
     },
     "expires_on": "2027-12-03",
-    "proved_on": "2026-12-03T09:17:51Z",
+    "proved_on": "2026-12-03T10:53:21Z",
     "proved_via": "browser",
     "reason": "the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1)",
     "state": "ACCEPTED",
@@ -93,7 +93,7 @@
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T09:17:51Z",
+    "checked_at": "2026-12-03T10:53:21Z",
     "days_left": 343,
     "evidence": {
       "body_ids": [],
@@ -158,16 +158,16 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T09:17:51Z",
+    "checked_at": "2026-12-03T10:53:21Z",
     "days_left": 180,
     "evidence": {
       "body_ids": [
         "shreddit-skip-link",
         "t2_2s8r268yb6",
-        "abe2c0c3-3c0a-420d-8ceb-d45f4a09f873",
-        "abe2c0c3-3c0a-420d-8ceb-d45f4a09f873",
         "hamburger-button-tooltip",
-        "navbar-menu-button"
+        "navbar-menu-button",
+        "reddit-logo",
+        "advertise-button"
       ],
       "cookies_back": [
         "FPID",
@@ -214,7 +214,7 @@
         "token_v2"
       ],
       "fetched_with": "browser",
-      "html_chars": 427881,
+      "html_chars": 428373,
       "html_truncated": false,
       "landed": "https://www.reddit.com/settings/",
       "logged_in_found": [
@@ -242,7 +242,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2026-12-03T09:17:51Z",
+    "proved_on": "2026-12-03T10:53:21Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state",
     "state": "ACCEPTED",
@@ -250,14 +250,14 @@
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T09:17:51Z",
+    "checked_at": "2026-12-03T10:53:21Z",
     "days_left": 159,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2026-12-03T09:17:51Z",
+    "proved_on": "2026-12-03T10:53:21Z",
     "proved_via": "browser",
     "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1)",
     "state": "ACCEPTED",
@@ -265,18 +265,14 @@
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T09:17:51Z",
+    "checked_at": "2026-12-03T10:53:21Z",
     "days_left": 343,
     "evidence": {
       "body_ids": [
-        "react-root",
-        "layers",
-        "placeholder-c2ett",
-        "accessible-list-1",
-        "accessible-list-0",
-        "id__ahudlkp1xo7"
+        "challenge-error-text"
       ],
       "cookies_back": [
+        "__cf_bm",
         "__cuid",
         "auth_token",
         "ct0",
@@ -303,40 +299,44 @@
         "twid"
       ],
       "fetched_with": "browser",
-      "html_chars": 977550,
+      "html_chars": 47022,
       "html_truncated": false,
       "landed": "https://x.com/home",
-      "logged_in_found": [
+      "logged_in_found": [],
+      "logged_in_missing": [
         "\"isloggedin\":true",
         "data-testid=\"sidebarcolumn\"",
         "/compose/post",
         "aria-label=\"home timeline\""
       ],
-      "logged_in_missing": [],
       "logged_in_text_found": [],
       "logged_in_text_missing": [],
       "logged_out_in_text": [],
       "logged_out_only_in_code": [],
       "login_word_in_address": "",
-      "noscript": "body { -ms-overflow-style: scrollbar; overflow-y: scroll; overscroll-behavior-y: none; } .errorContainer { background-color: #FFF; color: #0F1419; max-width: 600px; margin: 0 auto; padding: 10%; font-",
+      "noscript": "Enable JavaScript and cookies to continue",
       "password_field": false,
-      "scripts": 13,
-      "status": 200,
-      "text_chars": 718,
-      "title": "Home / X",
+      "scripts": 3,
+      "status": 403,
+      "text_chars": 1297,
+      "title": "Just a moment...",
       "visible_text_available": true,
-      "worker_error": ""
+      "worker_error": "PLATFORM_BLOCKED: x.com still refused after 1 attempt(s) (a bot-check or challenge page was shown); marked failed and moved on"
     },
     "expires_on": "2027-11-12",
     "proved_on": "2026-12-03T09:17:51Z",
     "proved_via": "browser",
-    "reason": "the platform's own page showed a logged-in state",
-    "state": "ACCEPTED",
+    "reason": "X (Twitter) showed a bot-check or challenge page to this runner, so the session itself could not be judged. This is the platform blocking the runner, not a bad session. The last-resort twscrape check could not judge it either: NoAccountError: No account available for queue UserByRestId; twscrape logged: Unknown error. Account timeouted for 15 minutes. Create issue please: https://github.com/vladkens/twscrape/issues If it mistake, you can unlock accounts with `twscrape reset_locks`. Err: HttpStatusError 403; username=session-check; queue=UserByRestId; backend=httpx; proxy=False. X has answered 403 to this runner's address on both routes (its web page and its profile interface) and has also accepted it (the check of 14 Nov 2026 reached x.com/home logged in), so it is intermittent: when it blocks, its session cannot be proved from GitHub's servers and only a different network address would change that",
+    "state": "BLOCKED",
+    "twscrape": {
+      "detail": "NoAccountError: No account available for queue UserByRestId; twscrape logged: Unknown error. Account timeouted for 15 minutes. Create issue please: https://github.com/vladkens/twscrape/issues If it mistake, you can unlock accounts with `twscrape reset_locks`. Err: HttpStatusError 403; username=session-check; queue=UserByRestId; backend=httpx; proxy=False",
+      "state": "unreachable"
+    },
     "unconfirmed_streak": 0
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T09:17:51Z",
+    "checked_at": "2026-12-03T10:53:21Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
