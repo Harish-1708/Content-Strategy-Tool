@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T10:53:21Z",
+    "checked_at": "2026-12-03T15:28:48Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,15 +13,15 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T10:53:21Z",
+    "checked_at": "2026-12-03T15:28:48Z",
     "days_left": 364,
     "evidence": {
       "body_ids": [
         "splash-screen",
-        "mount_0_0_D7",
+        "mount_0_0_8I",
         "B:0",
-        "B:1",
         "right_rail_container",
+        "B:1",
         "B:2"
       ],
       "cookies_back": [
@@ -45,8 +45,8 @@
         "xs"
       ],
       "fetched_with": "browser",
-      "html_chars": 1238936,
-      "html_truncated": false,
+      "html_chars": 2000000,
+      "html_truncated": true,
       "landed": "https://www.facebook.com/",
       "logged_in_found": [
         "logout"
@@ -62,7 +62,7 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 308,
+      "scripts": 340,
       "status": 200,
       "text_chars": 0,
       "title": "Facebook",
@@ -70,7 +70,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-12-03",
-    "proved_on": "2026-12-03T10:53:21Z",
+    "proved_on": "2026-12-03T15:28:48Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state",
     "state": "ACCEPTED",
@@ -78,14 +78,14 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T10:53:21Z",
+    "checked_at": "2026-12-03T15:28:48Z",
     "days_left": 364,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
     },
     "expires_on": "2027-12-03",
-    "proved_on": "2026-12-03T10:53:21Z",
+    "proved_on": "2026-12-03T15:28:48Z",
     "proved_via": "browser",
     "reason": "the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1)",
     "state": "ACCEPTED",
@@ -93,7 +93,7 @@
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T10:53:21Z",
+    "checked_at": "2026-12-03T15:28:48Z",
     "days_left": 343,
     "evidence": {
       "body_ids": [],
@@ -158,7 +158,7 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T10:53:21Z",
+    "checked_at": "2026-12-03T15:28:48Z",
     "days_left": 180,
     "evidence": {
       "body_ids": [
@@ -214,7 +214,7 @@
         "token_v2"
       ],
       "fetched_with": "browser",
-      "html_chars": 428373,
+      "html_chars": 428420,
       "html_truncated": false,
       "landed": "https://www.reddit.com/settings/",
       "logged_in_found": [
@@ -242,7 +242,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2026-12-03T10:53:21Z",
+    "proved_on": "2026-12-03T15:28:48Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state",
     "state": "ACCEPTED",
@@ -250,14 +250,14 @@
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T10:53:21Z",
-    "days_left": 159,
+    "checked_at": "2026-12-03T15:28:48Z",
+    "days_left": 158,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2026-12-03T10:53:21Z",
+    "proved_on": "2026-12-03T15:28:48Z",
     "proved_via": "browser",
     "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1)",
     "state": "ACCEPTED",
@@ -265,7 +265,7 @@
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T10:53:21Z",
+    "checked_at": "2026-12-03T15:28:48Z",
     "days_left": 343,
     "evidence": {
       "body_ids": [
@@ -336,7 +336,7 @@
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-03T10:53:21Z",
+    "checked_at": "2026-12-03T15:28:48Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
