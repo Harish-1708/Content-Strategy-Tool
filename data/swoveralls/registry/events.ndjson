@@ -313,3 +313,7 @@
 {"actor": "owner", "at": "2026-12-03T04:38:08Z", "decision": "approved", "id": "canon-0001", "kind": "canon_decided", "n": 313, "note": "", "prev": "4dec8be07dca2711"}
 {"actor": "owner", "at": "2026-12-03T04:38:08Z", "decision": "approved", "id": "canon-0007", "kind": "canon_decided", "n": 314, "note": "", "prev": "f9af8d7c1527784f"}
 {"actor": "owner", "at": "2026-12-03T04:38:08Z", "decision": "approved", "id": "canon-0008", "kind": "canon_decided", "n": 315, "note": "", "prev": "690f1656957a71d1"}
+{"actor": "owner", "at": "2026-12-03T04:47:51Z", "decision": "approved", "id": "canon-0002", "kind": "canon_decided", "n": 316, "note": "", "prev": "7c6f515e180b859d"}
+{"actor": "owner", "at": "2026-12-03T04:47:51Z", "decision": "approved", "id": "canon-0003", "kind": "canon_decided", "n": 317, "note": "", "prev": "20b9a43d4f53364b"}
+{"actor": "owner", "at": "2026-12-03T04:47:51Z", "decision": "approved", "id": "canon-0004", "kind": "canon_decided", "n": 318, "note": "", "prev": "afbc1cbb27246de4"}
+{"actor": "owner", "at": "2026-12-03T04:47:51Z", "decision": "approved", "id": "canon-0006", "kind": "canon_decided", "n": 319, "note": "", "prev": "35cda17dd937ba6a"}
