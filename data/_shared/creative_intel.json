@@ -2,24 +2,24 @@
  "brands": {
   "defi_snacks": {
    "confidence": "high",
-   "kept_items": 81,
-   "tagged_with_a_formula": 18,
+   "kept_items": 89,
+   "tagged_with_a_formula": 19,
    "winners": 30,
    "with_signal": 81
   },
   "duderobe": {
    "confidence": "high",
-   "kept_items": 62,
-   "tagged_with_a_formula": 6,
-   "winners": 22,
-   "with_signal": 62
+   "kept_items": 64,
+   "tagged_with_a_formula": 9,
+   "winners": 20,
+   "with_signal": 58
   },
   "swoveralls": {
    "confidence": "high",
-   "kept_items": 117,
-   "tagged_with_a_formula": 25,
+   "kept_items": 122,
+   "tagged_with_a_formula": 26,
    "winners": 39,
-   "with_signal": 109
+   "with_signal": 111
   }
  },
  "cross_brand": {
@@ -41,20 +41,10 @@
    {
     "formula": "ig:13",
     "unused_in": [
-     "defi_snacks",
-     "duderobe"
+     "defi_snacks"
     ],
     "wins_in": [
      "swoveralls"
-    ]
-   },
-   {
-    "formula": "ig:16",
-    "unused_in": [
-     "duderobe"
-    ],
-    "wins_in": [
-     "defi_snacks"
     ]
    },
    {
@@ -65,27 +55,28 @@
     "wins_in": [
      "swoveralls"
     ]
-   },
-   {
-    "formula": "ig:2",
-    "unused_in": [
-     "defi_snacks"
-    ],
-    "wins_in": [
-     "duderobe"
-    ]
    }
   ],
   "ideas": [
    {
     "adapt": "keep the formula's structure; write the hook in the target brand's own voice, products and proven claims (its rules file and the claims gate still apply); the winning items are the examples to study, never to copy",
+    "adapt_by_brand": {
+     "duderobe": "For DudeRobe: keep the structure of ig:11 Numbered With A Favourite (it wins in defi_snacks/swoveralls); write the hook about The SheRobe, The BroThrow, Mom & LittleDude, in DudeRobe's own voice and rules file, with only claims DudeRobe's claim registry has verified; study the winning items of defi_snacks/swoveralls, never copy them"
+    },
     "formula": "ig:11",
     "kind": "wins in several brands",
     "name": "Numbered With A Favourite",
     "unused_in": [
      "duderobe"
     ],
-    "winning_items": {},
+    "winning_items": {
+     "defi_snacks": [
+      "IB-0045"
+     ],
+     "swoveralls": [
+      "IB-0724"
+     ]
+    },
     "wins_in": [
      "defi_snacks",
      "swoveralls"
@@ -93,11 +84,16 @@
    },
    {
     "adapt": "keep the formula's structure; write the hook in the target brand's own voice, products and proven claims (its rules file and the claims gate still apply); the winning items are the examples to study, never to copy",
+    "adapt_by_brand": {},
     "formula": "ig:26",
     "kind": "wins in several brands",
     "name": "The Superlative",
     "unused_in": [],
-    "winning_items": {},
+    "winning_items": {
+     "defi_snacks": [
+      "IB-0319"
+     ]
+    },
     "wins_in": [
      "defi_snacks",
      "swoveralls"
@@ -105,46 +101,49 @@
    },
    {
     "adapt": "keep the formula's structure; write the hook in the target brand's own voice, products and proven claims (its rules file and the claims gate still apply); the winning items are the examples to study, never to copy",
+    "adapt_by_brand": {
+     "swoveralls": "For Swoveralls: keep the structure of ig:10 If This, Then Watch (it wins in duderobe); write the hook about Swoveralls - Garden Party - Coming Soon!, Swovie Shorts - Garden Party - Coming Soon!, Swovie Shorts - Color Riot, in Swoveralls's own voice and rules file, with only claims Swoveralls's claim registry has verified; study the winning items of duderobe, never copy them"
+    },
     "formula": "ig:10",
     "kind": "could transfer",
     "name": "If This, Then Watch",
     "unused_in": [
      "swoveralls"
     ],
-    "winning_items": {},
+    "winning_items": {
+     "duderobe": [
+      "IB-0311"
+     ]
+    },
     "wins_in": [
      "duderobe"
     ]
    },
    {
     "adapt": "keep the formula's structure; write the hook in the target brand's own voice, products and proven claims (its rules file and the claims gate still apply); the winning items are the examples to study, never to copy",
+    "adapt_by_brand": {
+     "defi_snacks": "For Defi Snacks: keep the structure of ig:13 Before And After, On Screen (it wins in swoveralls); write the hook about Melting Insurance, Dark Chocolate Crispy Superfood Bite, Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them"
+    },
     "formula": "ig:13",
     "kind": "could transfer",
     "name": "Before And After, On Screen",
     "unused_in": [
-     "defi_snacks",
-     "duderobe"
+     "defi_snacks"
     ],
-    "winning_items": {},
+    "winning_items": {
+     "swoveralls": [
+      "IB-0803"
+     ]
+    },
     "wins_in": [
      "swoveralls"
     ]
    },
    {
     "adapt": "keep the formula's structure; write the hook in the target brand's own voice, products and proven claims (its rules file and the claims gate still apply); the winning items are the examples to study, never to copy",
-    "formula": "ig:16",
-    "kind": "could transfer",
-    "name": "The Verbatim Question",
-    "unused_in": [
-     "duderobe"
-    ],
-    "winning_items": {},
-    "wins_in": [
-     "defi_snacks"
-    ]
-   },
-   {
-    "adapt": "keep the formula's structure; write the hook in the target brand's own voice, products and proven claims (its rules file and the claims gate still apply); the winning items are the examples to study, never to copy",
+    "adapt_by_brand": {
+     "duderobe": "For DudeRobe: keep the structure of ig:17 Head To Head (it wins in swoveralls); write the hook about The SheRobe, The BroThrow, Mom & LittleDude, in DudeRobe's own voice and rules file, with only claims DudeRobe's claim registry has verified; study the winning items of swoveralls, never copy them"
+    },
     "formula": "ig:17",
     "kind": "could transfer",
     "name": "Head To Head",
@@ -155,23 +154,6 @@
     "wins_in": [
      "swoveralls"
     ]
-   },
-   {
-    "adapt": "keep the formula's structure; write the hook in the target brand's own voice, products and proven claims (its rules file and the claims gate still apply); the winning items are the examples to study, never to copy",
-    "formula": "ig:2",
-    "kind": "could transfer",
-    "name": "Negative Command",
-    "unused_in": [
-     "defi_snacks"
-    ],
-    "winning_items": {
-     "duderobe": [
-      "IB-0097"
-     ]
-    },
-    "wins_in": [
-     "duderobe"
-    ]
    }
   ],
   "note": "",
@@ -180,7 +162,7 @@
    "ig:26"
   ]
  },
- "generated_at": "2026-12-02T20:12:50Z",
+ "generated_at": "2026-12-03T13:31:37Z",
  "weights": {
   "evidence": 0.1,
   "feasibility": 0.15,

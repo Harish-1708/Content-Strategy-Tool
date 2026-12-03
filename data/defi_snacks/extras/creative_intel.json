@@ -3,11 +3,15 @@
  "coverage": {
   "by_field": {
    "first sentence of the text": 5,
-   "hook_line": 11,
+   "hook_line": 12,
    "text": 1,
    "title": 1
   },
   "by_platform": {
+   "facebook": [
+    1,
+    8
+   ],
    "instagram": [
     4,
     33
@@ -21,9 +25,9 @@
     23
    ]
   },
-  "kept": 81,
-  "rate": 0.222,
-  "tagged": 18,
+  "kept": 89,
+  "rate": 0.213,
+  "tagged": 19,
   "untagged_sample": [
    {
     "id": "IB-0011",
@@ -72,7 +76,7 @@
    "confidence": "low",
    "formula": "ig:26",
    "items": 1,
-   "lift": 2.57,
+   "lift": 2.71,
    "name": "The Superlative",
    "note": "",
    "winners": 1
@@ -81,7 +85,7 @@
    "confidence": "medium",
    "formula": "ig:16",
    "items": 8,
-   "lift": 1.61,
+   "lift": 1.7,
    "name": "The Verbatim Question",
    "note": "",
    "winners": 5
@@ -90,7 +94,7 @@
    "confidence": "low",
    "formula": "ig:11",
    "items": 5,
-   "lift": 0.51,
+   "lift": 0.54,
    "name": "Numbered With A Favourite",
    "note": "",
    "winners": 1
@@ -121,12 +125,21 @@
    "name": "Head To Head",
    "note": "",
    "winners": 0
+  },
+  {
+   "confidence": "low",
+   "formula": "ig:2",
+   "items": 1,
+   "lift": 0.0,
+   "name": "Negative Command",
+   "note": "",
+   "winners": 0
   }
  ],
- "generated_at": "2026-12-02T20:12:50Z",
+ "generated_at": "2026-12-03T13:31:37Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-02T20:12:48Z",
+  "checked_at": "2026-12-03T13:31:35Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -137,7 +150,8 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 18 of 81 kept item(s) (22%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks"
+  "the library names a formula for only 19 of 89 kept item(s) (21%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "8 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
   {
@@ -149,12 +163,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.822,
-    "originality": 0.944,
+    "momentum": 0.811,
+    "originality": 0.947,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 78.5,
+   "score": 78.3,
    "title": "snack time made easy",
    "unknown": []
   },
@@ -187,12 +201,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.74,
-    "momentum": 0.944,
+    "momentum": 0.933,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 76.1,
+   "score": 75.9,
    "title": "Find your happy snack",
    "unknown": [
     "originality"
@@ -219,6 +233,24 @@
    ]
   },
   {
+   "confidence": "high",
+   "formula": "ig:11",
+   "handle": "American Spoon",
+   "id": "IB-0045",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.56,
+    "momentum": 1.0,
+    "originality": 0.737,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 75.4,
+   "title": "One Jar Will NOT Be Enough...",
+   "unknown": []
+  },
+  {
    "confidence": "medium",
    "formula": "",
    "handle": "dianasnourishedlife",
@@ -227,16 +259,34 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.74,
-    "momentum": 0.922,
+    "momentum": 0.911,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.6,
+   "score": 75.4,
    "title": "Get your protein fix",
    "unknown": [
     "originality"
    ]
+  },
+  {
+   "confidence": "high",
+   "formula": "ig:16",
+   "handle": "SnackCrate",
+   "id": "IB-0271",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.63,
+    "momentum": 1.0,
+    "originality": 0.579,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 75.1,
+   "title": "Snacks You Can’t Find Locally",
+   "unknown": []
   },
   {
    "confidence": "high",
@@ -247,12 +297,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.57,
-    "momentum": 0.867,
-    "originality": 0.889,
+    "momentum": 0.856,
+    "originality": 0.895,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.3,
+   "score": 75.1,
    "title": "Your bag’s new best friend",
    "unknown": []
   },
@@ -265,34 +315,16 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.989,
+    "momentum": 0.978,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.2,
+   "score": 75.0,
    "title": "Indulge in sweetness",
    "unknown": [
     "originality"
    ]
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:11",
-   "handle": "American Spoon",
-   "id": "IB-0045",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.56,
-    "momentum": 1.0,
-    "originality": 0.722,
-    "strategic": 0.4
-   },
-   "platform": "meta_ads",
-   "score": 75.1,
-   "title": "One Jar Will NOT Be Enough...",
-   "unknown": []
   },
   {
    "confidence": "medium",
@@ -303,40 +335,22 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.72,
-    "momentum": 0.922,
+    "momentum": 0.911,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.0,
+   "score": 74.8,
    "title": "take your desserts to the next level",
    "unknown": [
     "originality"
    ]
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:14",
-   "handle": "acadodistribution",
-   "id": "IB-0403",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.56,
-    "momentum": 0.867,
-    "originality": 0.889,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 75.0,
-   "title": "snack on-the-go",
-   "unknown": []
   }
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 81,
-  "tagged_with_a_formula": 18,
+  "kept_items": 89,
+  "tagged_with_a_formula": 19,
   "winners": 30,
   "with_signal": 81
  },

@@ -2,30 +2,30 @@
  "brand": "duderobe",
  "coverage": {
   "by_field": {
-   "first sentence of the text": 1,
-   "hook_line": 5
+   "first sentence of the text": 2,
+   "hook_line": 7
   },
   "by_platform": {
    "facebook": [
-    0,
-    2
+    3,
+    7
    ],
    "instagram": [
     2,
-    24
+    23
    ],
    "meta_ads": [
     2,
-    19
+    18
    ],
    "tiktok": [
     2,
-    17
+    16
    ]
   },
-  "kept": 62,
-  "rate": 0.097,
-  "tagged": 6,
+  "kept": 64,
+  "rate": 0.141,
+  "tagged": 9,
   "untagged_sample": [
    {
     "id": "IB-0004",
@@ -43,11 +43,6 @@
     "text": "Gift for him? Green-screen over a DudeRobe: 'the robe he'll actually wear every day.'"
    },
    {
-    "id": "IB-0019",
-    "platform": "tiktok",
-    "text": "Verified gift for the men in your life: open on a real customer message about their DudeRobe."
-   },
-   {
     "id": "IB-0048",
     "platform": "meta_ads",
     "text": "Love the robe? Now wear that comfort all day with The Pants."
@@ -58,14 +53,19 @@
     "text": "Retire the worn-out gym shorts. The DudeRobe is what you wear when the day's done."
    },
    {
-    "id": "IB-0059",
-    "platform": "meta_ads",
-    "text": "New drop for the proud: The All-American (Dude)Robe is here."
-   },
-   {
     "id": "IB-0066",
     "platform": "meta_ads",
     "text": "Born here, moved here, or just love it here? This one's for you."
+   },
+   {
+    "id": "IB-0069",
+    "platform": "meta_ads",
+    "text": "Maximum comfort. Minimum effort. Zero pants required."
+   },
+   {
+    "id": "IB-0088",
+    "platform": "tiktok",
+    "text": "Looks like [theme] on the outside. Feels like a hug on the inside."
    }
   ]
  },
@@ -74,43 +74,61 @@
    "confidence": "low",
    "formula": "ig:2",
    "items": 2,
-   "lift": null,
+   "lift": 2.25,
    "name": "Negative Command",
-   "note": "lift needs at least 8 tagged items and one winner (this brand has 6 tagged, 2 winner(s))",
+   "note": "",
    "winners": 1
   },
   {
    "confidence": "low",
    "formula": "ig:10",
    "items": 2,
-   "lift": null,
+   "lift": 2.25,
    "name": "If This, Then Watch",
-   "note": "lift needs at least 8 tagged items and one winner (this brand has 6 tagged, 2 winner(s))",
+   "note": "",
    "winners": 1
   },
   {
    "confidence": "low",
    "formula": "ig:26",
-   "items": 1,
-   "lift": null,
+   "items": 2,
+   "lift": 0.0,
    "name": "The Superlative",
-   "note": "lift needs at least 8 tagged items and one winner (this brand has 6 tagged, 2 winner(s))",
+   "note": "",
    "winners": 0
   },
   {
    "confidence": "low",
    "formula": "ig:14",
    "items": 1,
-   "lift": null,
+   "lift": 0.0,
    "name": "The Callout",
-   "note": "lift needs at least 8 tagged items and one winner (this brand has 6 tagged, 2 winner(s))",
+   "note": "",
+   "winners": 0
+  },
+  {
+   "confidence": "low",
+   "formula": "ig:16",
+   "items": 1,
+   "lift": 0.0,
+   "name": "The Verbatim Question",
+   "note": "",
+   "winners": 0
+  },
+  {
+   "confidence": "low",
+   "formula": "ig:13",
+   "items": 1,
+   "lift": 0.0,
+   "name": "Before And After, On Screen",
+   "note": "",
    "winners": 0
   }
  ],
- "generated_at": "2026-12-02T20:12:50Z",
+ "generated_at": "2026-12-03T13:31:37Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-02T20:12:48Z",
+  "checked_at": "2026-12-03T13:31:35Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -121,7 +139,8 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 6 of 62 kept item(s) (9%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks"
+  "the library names a formula for only 9 of 64 kept item(s) (14%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "6 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
   {
@@ -133,12 +152,12 @@
     "evidence": 1.0,
     "feasibility": 0.5,
     "fit": 0.86,
-    "momentum": 0.767,
-    "originality": 0.833,
+    "momentum": 0.756,
+    "originality": 0.889,
     "strategic": 1.0
    },
    "platform": "instagram",
-   "score": 81.1,
+   "score": 81.8,
    "title": "Every year he says he doesn't want anything... until he gets this.",
    "unknown": [
     "feasibility"
@@ -153,12 +172,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.84,
-    "momentum": 0.9,
+    "momentum": 0.889,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 78.2,
+   "score": 78.0,
    "title": "treat yourself to DudeRobe",
    "unknown": [
     "originality"
@@ -185,6 +204,24 @@
    ]
   },
   {
+   "confidence": "high",
+   "formula": "ig:10",
+   "handle": "Savvyy",
+   "id": "IB-0311",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.6,
+    "fit": 0.7,
+    "momentum": 1.0,
+    "originality": 0.778,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 75.7,
+   "title": "Chat with us",
+   "unknown": []
+  },
+  {
    "confidence": "medium",
    "formula": "",
    "handle": "fantomcomfort",
@@ -193,12 +230,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 1.0,
+    "momentum": 0.989,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.4,
+   "score": 75.2,
    "title": "stay warm with DudeRobe",
    "unknown": [
     "originality"
@@ -213,12 +250,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.967,
+    "momentum": 0.956,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.7,
+   "score": 74.5,
    "title": "DudeRobe changed my life",
    "unknown": [
     "originality"
@@ -233,12 +270,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.74,
-    "momentum": 0.867,
+    "momentum": 0.856,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.5,
+   "score": 74.3,
    "title": "The old dad aesthetic strikes again.",
    "unknown": [
     "originality"
@@ -253,34 +290,16 @@
     "evidence": 1.0,
     "feasibility": 0.6,
     "fit": 0.79,
-    "momentum": 1.0,
+    "momentum": 0.989,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "tiktok",
-   "score": 74.2,
+   "score": 74.0,
    "title": "Winter loungewear you’ll never want to take off.",
    "unknown": [
     "originality"
    ]
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:10",
-   "handle": "Savvyy",
-   "id": "IB-0311",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.6,
-    "fit": 0.7,
-    "momentum": 1.0,
-    "originality": 0.667,
-    "strategic": 0.4
-   },
-   "platform": "meta_ads",
-   "score": 74.0,
-   "title": "Chat with us",
-   "unknown": []
   },
   {
    "confidence": "medium",
@@ -291,12 +310,12 @@
     "evidence": 1.0,
     "feasibility": 0.6,
     "fit": 0.84,
-    "momentum": 0.9,
+    "momentum": 0.889,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 73.7,
+   "score": 73.5,
    "title": "THE SET YOU’LL NEVER WANT TO TAKE OFF",
    "unknown": [
     "originality"
@@ -311,12 +330,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.911,
+    "momentum": 0.9,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 73.6,
+   "score": 73.4,
    "title": "Cozy lounge set for loved ones",
    "unknown": [
     "originality"
@@ -325,10 +344,10 @@
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 62,
-  "tagged_with_a_formula": 6,
-  "winners": 22,
-  "with_signal": 62
+  "kept_items": 64,
+  "tagged_with_a_formula": 9,
+  "winners": 20,
+  "with_signal": 58
  },
  "weights": {
   "evidence": 0.1,
@@ -343,10 +362,10 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 24,
+   "group_n": 23,
    "handle": "imlollypopinsta",
    "id": "IB-0317",
-   "multiple": 6106.09,
+   "multiple": 5321.86,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DfUU7EohOCs/"
   },
@@ -354,10 +373,10 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 17,
+   "group_n": 16,
    "handle": "indy.vreuls",
    "id": "IB-0149",
-   "multiple": 417.25,
+   "multiple": 464.45,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@indy.vreuls/video/7700646585952226592"
   },
@@ -365,10 +384,10 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 17,
+   "group_n": 16,
    "handle": "drewfromladue",
    "id": "IB-0018",
-   "multiple": 258.04,
+   "multiple": 287.24,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@drewfromladue/video/7301428398822395166"
   },
@@ -376,32 +395,10 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 24,
-   "handle": "slowghiblivibes",
-   "id": "IB-0420",
-   "multiple": 223.38,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/DgU7Guds1RO/"
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 24,
-   "handle": "thebaldcomb.shop",
-   "id": "IB-0250",
-   "multiple": 209.23,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/DZBOOOqzdzi/"
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 17,
+   "group_n": 16,
    "handle": "thecozygrump.us",
    "id": "IB-0088",
-   "multiple": 192.6,
+   "multiple": 214.39,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@thecozygrump.us/video/7683408259264335125"
   },
@@ -409,21 +406,32 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 17,
-   "handle": "sideofstef",
-   "id": "IB-0019",
-   "multiple": 118.52,
-   "platform": "tiktok",
-   "url": "https://www.tiktok.com/@sideofstef/video/7690688440761093389"
+   "group_n": 23,
+   "handle": "slowghiblivibes",
+   "id": "IB-0420",
+   "multiple": 194.69,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DgU7Guds1RO/"
   },
   {
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 24,
+   "group_n": 23,
+   "handle": "thebaldcomb.shop",
+   "id": "IB-0250",
+   "multiple": 182.36,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DZBOOOqzdzi/"
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 23,
    "handle": "hohohome._",
    "id": "IB-0186",
-   "multiple": 33.94,
+   "multiple": 29.58,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/De4ykLsMmxJ/"
   },
@@ -431,10 +439,10 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 24,
+   "group_n": 23,
    "handle": "itsthemcfarlands",
    "id": "IB-0254",
-   "multiple": 21.55,
+   "multiple": 18.78,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/Ct-VrUTgm3T/"
   },
@@ -442,12 +450,23 @@
    "confidence": "medium",
    "formula": "ig:2",
    "formula_name": "Negative Command",
-   "group_n": 17,
+   "group_n": 16,
    "handle": "cozykind.us",
    "id": "IB-0097",
-   "multiple": 12.8,
+   "multiple": 14.25,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@cozykind.us/video/7692447725387910413"
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 18,
+   "handle": "SnoozeBand",
+   "id": "IB-0292",
+   "multiple": 9.02,
+   "platform": "meta_ads",
+   "url": "https://www.facebook.com/ads/library/?id=669350799413688"
   }
  ]
 }

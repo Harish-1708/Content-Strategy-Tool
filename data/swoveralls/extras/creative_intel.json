@@ -3,12 +3,12 @@
  "coverage": {
   "by_field": {
    "first sentence of the text": 5,
-   "hook_line": 20
+   "hook_line": 21
   },
   "by_platform": {
    "facebook": [
     0,
-    2
+    5
    ],
    "instagram": [
     7,
@@ -22,6 +22,10 @@
     2,
     2
    ],
+   "reddit": [
+    1,
+    2
+   ],
    "tiktok": [
     11,
     47
@@ -31,9 +35,9 @@
     13
    ]
   },
-  "kept": 117,
-  "rate": 0.214,
-  "tagged": 25,
+  "kept": 122,
+  "rate": 0.213,
+  "tagged": 26,
   "untagged_sample": [
    {
     "id": "IB-0008",
@@ -82,7 +86,7 @@
    "confidence": "low",
    "formula": "ig:26",
    "items": 1,
-   "lift": 4.17,
+   "lift": 4.33,
    "name": "The Superlative",
    "note": "",
    "winners": 1
@@ -91,7 +95,7 @@
    "confidence": "low",
    "formula": "ig:17",
    "items": 1,
-   "lift": 4.17,
+   "lift": 4.33,
    "name": "Head To Head",
    "note": "",
    "winners": 1
@@ -100,7 +104,7 @@
    "confidence": "low",
    "formula": "ig:13",
    "items": 1,
-   "lift": 4.17,
+   "lift": 4.33,
    "name": "Before And After, On Screen",
    "note": "",
    "winners": 1
@@ -109,7 +113,7 @@
    "confidence": "low",
    "formula": "ig:14",
    "items": 2,
-   "lift": 2.08,
+   "lift": 2.17,
    "name": "The Callout",
    "note": "",
    "winners": 1
@@ -118,7 +122,7 @@
    "confidence": "medium",
    "formula": "ig:11",
    "items": 15,
-   "lift": 0.56,
+   "lift": 0.58,
    "name": "Numbered With A Favourite",
    "note": "",
    "winners": 2
@@ -126,7 +130,7 @@
   {
    "confidence": "low",
    "formula": "ig:2",
-   "items": 2,
+   "items": 3,
    "lift": 0.0,
    "name": "Negative Command",
    "note": "",
@@ -151,10 +155,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-02T20:12:50Z",
+ "generated_at": "2026-12-03T13:31:37Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-02T20:12:48Z",
+  "checked_at": "2026-12-03T13:31:35Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -165,8 +169,8 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 25 of 117 kept item(s) (21%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
-  "8 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
+  "the library names a formula for only 26 of 122 kept item(s) (21%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "11 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
   {
@@ -178,12 +182,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.76,
-    "momentum": 0.844,
-    "originality": 0.92,
+    "momentum": 0.833,
+    "originality": 0.923,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 81.0,
+   "score": 80.8,
    "title": "Every Wednesday = free coffee when you rock Swoveralls",
    "unknown": []
   },
@@ -216,33 +220,13 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.8,
-    "momentum": 0.933,
+    "momentum": 0.922,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 77.7,
-   "title": "cozy autumn vibes",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "prrissccillaaaa",
-   "id": "IB-0907",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.76,
-    "momentum": 0.978,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "tiktok",
    "score": 77.4,
-   "title": "Get cozy with Swoveralls",
+   "title": "cozy autumn vibes",
    "unknown": [
     "originality"
    ]
@@ -270,18 +254,38 @@
   {
    "confidence": "medium",
    "formula": "",
+   "handle": "prrissccillaaaa",
+   "id": "IB-0907",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.76,
+    "momentum": 0.967,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "tiktok",
+   "score": 77.1,
+   "title": "Get cozy with Swoveralls",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
    "handle": "0s_ai_ly",
    "id": "IB-0741",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.8,
-    "momentum": 0.878,
+    "momentum": 0.867,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 76.6,
+   "score": 76.3,
    "title": "Swoveralls for effortless style",
    "unknown": [
     "originality"
@@ -296,12 +300,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.75,
-    "momentum": 0.9,
-    "originality": 0.4,
+    "momentum": 0.889,
+    "originality": 0.423,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.0,
+   "score": 74.1,
    "title": "One piece, endless effortless looks",
    "unknown": []
   },
@@ -314,12 +318,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.66,
-    "momentum": 0.956,
+    "momentum": 0.944,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "tiktok",
-   "score": 73.9,
+   "score": 73.7,
    "title": "Stay cozy and stylish with Swoveralls",
    "unknown": [
     "originality"
@@ -334,12 +338,12 @@
     "evidence": 1.0,
     "feasibility": 0.6,
     "fit": 0.66,
-    "momentum": 0.822,
-    "originality": 0.96,
+    "momentum": 0.811,
+    "originality": 0.962,
     "strategic": 0.4
    },
    "platform": "tiktok",
-   "score": 73.6,
+   "score": 73.5,
    "title": "be yourself",
    "unknown": []
   },
@@ -366,10 +370,10 @@
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 117,
-  "tagged_with_a_formula": 25,
+  "kept_items": 122,
+  "tagged_with_a_formula": 26,
   "winners": 39,
-  "with_signal": 109
+  "with_signal": 111
  },
  "weights": {
   "evidence": 0.1,
