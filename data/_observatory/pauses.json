@@ -1,7 +1,31 @@
 {
+ "allbirds.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
+ "barefootdreams.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
+ "bootyliciousmuffins.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
  "cotopaxi.com": {
   "delay": 5,
   "updated": "2026-11-11T04:34:22Z"
+ },
+ "cozyearth.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
+ "defi-snacks.tenereteam.com": {
+  "delay": 40,
+  "updated": "2026-12-03T17:05:16Z"
+ },
+ "distacart.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
  },
  "emmafy.com": {
   "delay": 5,
@@ -15,9 +39,17 @@
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
  },
+ "howdysnax.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
  "kayarize.com": {
   "delay": 5,
   "updated": "2026-11-11T04:34:22Z"
+ },
+ "kityee.com.sg": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
  },
  "kortneyandkarlee.com": {
   "delay": 5,
@@ -31,20 +63,52 @@
   "delay": 5,
   "updated": "2026-11-30T16:28:07Z"
  },
+ "peanutbutter.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
+ "rsquare.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
  "skims.com": {
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
+ },
+ "snackcrate.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
+ "spoon.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
  },
  "swoveralls.tenereteam.com": {
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
  },
+ "themittenstate.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
  "theoodie.com": {
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
  },
+ "www.barefootdreams.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
  "www.madepants.com": {
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
+ },
+ "www.peanutbutter.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
+ },
+ "www.snackcrate.com": {
+  "delay": 5,
+  "updated": "2026-12-03T17:05:16Z"
  }
 }

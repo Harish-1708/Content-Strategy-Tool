@@ -4796,6 +4796,11 @@
    },
    "cloudflare": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 27,
+      "tokens": 15052
+     },
      "general_json": {
       "cost_usd": 0.0,
       "requests": 11,
@@ -4804,13 +4809,18 @@
     },
     "cost_usd": 0.0,
     "failures": 11,
-    "latency_ms": 0,
-    "requests": 11,
-    "tokens_in": 0,
-    "tokens_out": 0
+    "latency_ms": 71700,
+    "requests": 38,
+    "tokens_in": 12426,
+    "tokens_out": 2626
    },
    "cohere": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
      "general_json": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -4833,9 +4843,9 @@
      }
     },
     "cost_usd": 0.0,
-    "failures": 13,
+    "failures": 15,
     "latency_ms": 0,
-    "requests": 13,
+    "requests": 15,
     "tokens_in": 0,
     "tokens_out": 0
    },
@@ -4866,6 +4876,11 @@
       "requests": 2,
       "tokens": 5840
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 31,
+      "tokens": 18441
+     },
      "general_json": {
       "cost_usd": 0.0,
       "requests": 28,
@@ -4883,11 +4898,11 @@
      }
     },
     "cost_usd": 0.0,
-    "failures": 18,
-    "latency_ms": 73471,
-    "requests": 37,
-    "tokens_in": 37013,
-    "tokens_out": 40322
+    "failures": 28,
+    "latency_ms": 93084,
+    "requests": 68,
+    "tokens_in": 47457,
+    "tokens_out": 48319
    },
    "kilo": {
     "by_lane": {
