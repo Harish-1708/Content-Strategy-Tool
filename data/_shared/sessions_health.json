@@ -13,26 +13,23 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-02T21:11:14Z",
-    "days_left": 344,
+    "checked_at": "2026-12-03T04:57:41Z",
+    "days_left": 364,
     "evidence": {
       "body_ids": [
-        "mount_0_0_Yf",
-        "caa_nav_list_cell_no_js__R_mal6neappb6am_",
-        "caa_nav_list_cell_no_js__R_qal6neappb6am_",
-        "caa_nav_list_cell_no_js__R_ual6neappb6am_",
-        "caa_button_no_script__R_26t6neappb6am_",
-        "ssr-finished-successfully"
+        "splash-screen",
+        "u_0_1_CZ",
+        "u_0_2_Mi",
+        "mount_0_0_OZ",
+        "B:0",
+        "right_rail_container"
       ],
       "cookies_back": [
         "c_user",
         "datr",
         "dpr",
         "fr",
-        "locale",
         "presence",
-        "ps_l",
-        "ps_n",
         "sb",
         "wd",
         "xs"
@@ -42,46 +39,41 @@
         "datr",
         "dpr",
         "fr",
-        "locale",
         "presence",
-        "ps_l",
-        "ps_n",
         "sb",
         "wd",
         "xs"
       ],
       "fetched_with": "browser",
-      "html_chars": 401314,
-      "html_truncated": false,
+      "html_chars": 2000000,
+      "html_truncated": true,
       "landed": "https://www.facebook.com/",
-      "logged_in_found": [],
+      "logged_in_found": [
+        "logout"
+      ],
       "logged_in_missing": [
         "\"is_logged_in\":true",
-        "/me/",
-        "logout"
+        "/me/"
       ],
       "logged_in_text_found": [],
       "logged_in_text_missing": [],
-      "logged_out_in_text": [
-        "log in to facebook",
-        "create new account"
-      ],
+      "logged_out_in_text": [],
       "logged_out_only_in_code": [],
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 109,
+      "scripts": 346,
       "status": 200,
-      "text_chars": 477,
-      "title": "Facebook \u2013 log in or sign up",
-      "visible_text_available": true,
+      "text_chars": 0,
+      "title": "Facebook",
+      "visible_text_available": false,
       "worker_error": ""
     },
-    "expires_on": "2027-11-12",
-    "proved_on": "",
-    "proved_via": "",
-    "reason": "the page shows the logged-out state: the stored session was not accepted; capture a new one",
-    "state": "REJECTED",
+    "expires_on": "2027-12-03",
+    "proved_on": "2026-12-03T04:57:41Z",
+    "proved_via": "browser",
+    "reason": "the platform's own page showed a logged-in state",
+    "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "instagram": {
