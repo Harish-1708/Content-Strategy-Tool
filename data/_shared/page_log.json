@@ -5,10 +5,6 @@
   "tiktok": 101
  },
  "days": {
-  "2026-10-27": {
-   "meta_ads": 24,
-   "tiktok": 9
-  },
   "2026-10-28": {
    "instagram": 4,
    "meta_ads": 38,
@@ -67,6 +63,10 @@
    "instagram": 2,
    "meta_ads": 46,
    "tiktok": 2
+  },
+  "2026-12-03": {
+   "instagram": 1,
+   "tiktok": 1
   }
  },
  "history": {
@@ -112,6 +112,13 @@
     "detail": "login unknown; 0 items (0 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 65/100; nothing could be read (run Recon to see what the site sends)",
     "pages": 1,
     "state": "error"
+   },
+   {
+    "at": "2026-12-03T09:08:05Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 55/100: laylaskyeyes Got any plans for the day? :)",
+    "pages": 1,
+    "state": "ok"
    }
   ],
   "meta_ads": [
@@ -214,21 +221,28 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: borcuk.mast She Was Kidnapped at 15… But Her Escape Shocked Ev",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-03T09:08:05Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: realrecipeshacks On Thursday,October 16th,when CBS permieres the ne",
+    "pages": 1,
+    "state": "ok"
    }
   ]
  },
  "last": {
-  "instagram": "2026-12-02T20:58:09Z",
+  "instagram": "2026-12-03T09:08:05Z",
   "meta_ads": "2026-12-02T11:50:54Z",
-  "tiktok": "2026-12-02T20:58:09Z"
+  "tiktok": "2026-12-03T09:08:05Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-02T20:58:09Z",
+   "at": "2026-12-03T09:08:05Z",
    "by": "acceptance",
-   "detail": "login unknown; 0 items (0 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 65/100; nothing could be read (run Recon to see what the site sends)",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 55/100: laylaskyeyes Got any plans for the day? :)",
    "pages": 1,
-   "state": "error"
+   "state": "ok"
   },
   "meta_ads": {
    "at": "2026-12-02T11:50:54Z",
@@ -238,9 +252,9 @@
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-02T20:58:09Z",
+   "at": "2026-12-03T09:08:05Z",
    "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: borcuk.mast She Was Kidnapped at 15… But Her Escape Shocked Ev",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: realrecipeshacks On Thursday,October 16th,when CBS permieres the ne",
    "pages": 1,
    "state": "ok"
   }
