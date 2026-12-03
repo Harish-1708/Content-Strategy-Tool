@@ -6,6 +6,18 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-03T11:16:25Z",
+   "post": "Dfp5V7wlF36",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-03T11:16:25Z",
+   "post": "DgBkvCkGx1G",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-02T19:03:12Z",
    "why": "the browser read: the profile page held no post or reel links (private, empty, or not loaded); yt-dlp's listing: ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
   },
@@ -41,6 +53,48 @@
   }
  ],
  "fetched": {
+  "instagram:Df28kYPKbCp": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-Df28kYPKbCp.mp4",
+   "seconds": null,
+   "size_mb": 11.8,
+   "url": "https://www.instagram.com/p/Df28kYPKbCp/"
+  },
+  "instagram:Df2VCP9Bcy_": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-Df2VCP9Bcy_.mp4",
+   "seconds": null,
+   "size_mb": 7.2,
+   "url": "https://www.instagram.com/p/Df2VCP9Bcy_/"
+  },
+  "instagram:Df2hilksSfV": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-Df2hilksSfV.mp4",
+   "seconds": null,
+   "size_mb": 8.3,
+   "url": "https://www.instagram.com/p/Df2hilksSfV/"
+  },
+  "instagram:DfQM7QdNwTA": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-DfQM7QdNwTA.mp4",
+   "seconds": null,
+   "size_mb": 4.4,
+   "url": "https://www.instagram.com/p/DfQM7QdNwTA/"
+  },
+  "instagram:DfnGrOYhBuN": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-DfnGrOYhBuN.mp4",
+   "seconds": null,
+   "size_mb": 5.7,
+   "url": "https://www.instagram.com/p/DfnGrOYhBuN/"
+  },
+  "instagram:DfnMeTRtrQ2": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-DfnMeTRtrQ2.mp4",
+   "seconds": null,
+   "size_mb": 9.3,
+   "url": "https://www.instagram.com/p/DfnMeTRtrQ2/"
+  },
   "tiktok:7667984228591602974": {
    "at": "2026-11-30T19:00:45Z",
    "name": "tiktok-7667984228591602974-busy-women-don-t-have-time-for-snacks-th.mp4",
@@ -126,5 +180,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
   }
  },
- "updated": "2026-12-02T19:03:12Z"
+ "updated": "2026-12-03T11:16:25Z"
 }

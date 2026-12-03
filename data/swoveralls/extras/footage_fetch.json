@@ -7,6 +7,18 @@
  "failures": [
   {
    "account": "instagram swoveralls_",
+   "at": "2026-12-03T11:16:25Z",
+   "post": "Df7PaNbli0H",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram swoveralls_",
+   "at": "2026-12-03T11:16:25Z",
+   "post": "DfBB7EWFPsD",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram swoveralls_",
    "at": "2026-12-02T19:03:12Z",
    "why": "the browser read: the profile page held no post or reel links (private, empty, or not loaded); yt-dlp's listing: ERROR: [instagram:user] swoveralls_: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
   },
@@ -170,21 +182,51 @@
    "at": "2026-12-02T12:56:21Z",
    "post": "gFFXwIltiPc",
    "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
-  },
-  {
-   "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
-   "post": "nA5kno8d8JY",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
-  },
-  {
-   "account": "youtube @swoveralls",
-   "at": "2026-12-02T12:56:21Z",
-   "post": "A2ZPeoIO8A4",
-   "why": "Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/y"
   }
  ],
  "fetched": {
+  "instagram:Det8G-GRjQE": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-Det8G-GRjQE.mp4",
+   "seconds": null,
+   "size_mb": 4.8,
+   "url": "https://www.instagram.com/p/Det8G-GRjQE/"
+  },
+  "instagram:Df5MBXNA-03": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-Df5MBXNA-03.mp4",
+   "seconds": null,
+   "size_mb": 11.2,
+   "url": "https://www.instagram.com/p/Df5MBXNA-03/"
+  },
+  "instagram:DfDBu62MFe-": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-DfDBu62MFe-.mp4",
+   "seconds": null,
+   "size_mb": 2.4,
+   "url": "https://www.instagram.com/p/DfDBu62MFe-/"
+  },
+  "instagram:Dfn21vehxfy": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-Dfn21vehxfy.mp4",
+   "seconds": null,
+   "size_mb": 2.3,
+   "url": "https://www.instagram.com/p/Dfn21vehxfy/"
+  },
+  "instagram:DfsATU2t1qX": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-DfsATU2t1qX.mp4",
+   "seconds": null,
+   "size_mb": 4.5,
+   "url": "https://www.instagram.com/p/DfsATU2t1qX/"
+  },
+  "instagram:DgLcGH0KlG3": {
+   "at": "2026-12-03T11:16:25Z",
+   "name": "instagram-DgLcGH0KlG3.mp4",
+   "seconds": null,
+   "size_mb": 14.4,
+   "url": "https://www.instagram.com/p/DgLcGH0KlG3/"
+  },
   "tiktok:7691676606292708638": {
    "at": "2026-11-30T19:00:45Z",
    "name": "tiktok-7691676606292708638-sweatpants-overalls-swoveralls-fyp-daily.mp4",
@@ -270,5 +312,5 @@
    "url": "https://www.tiktok.com/@swoveralls/video/7702093131201695007"
   }
  },
- "updated": "2026-12-02T19:03:12Z"
+ "updated": "2026-12-03T11:16:25Z"
 }

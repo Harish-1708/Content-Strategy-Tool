@@ -1,6 +1,127 @@
 {
  "clips": [
   {
+   "file_id": "1d9Mtf2Yd_I7386OMKCmH1bM_6YPR6HdX",
+   "height": 1280,
+   "id": "FT-48db5d",
+   "kind": "video",
+   "modified": "2026-12-03",
+   "name": "instagram-Det8G-GRjQE.mp4",
+   "path": "own-public/instagram",
+   "seconds": 30.6,
+   "shape": "vertical",
+   "size_mb": 4.8,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "det8g",
+    "grjqe"
+   ],
+   "url": "https://drive.google.com/file/d/1d9Mtf2Yd_I7386OMKCmH1bM_6YPR6HdX/view",
+   "width": 720
+  },
+  {
+   "file_id": "1QHcbWGxOGCVYkpKXvNFT2nj4cLeRhwsv",
+   "height": 1280,
+   "id": "FT-b5abd6",
+   "kind": "video",
+   "modified": "2026-12-03",
+   "name": "instagram-Df5MBXNA-03.mp4",
+   "path": "own-public/instagram",
+   "seconds": 43.8,
+   "shape": "vertical",
+   "size_mb": 11.2,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "df5mbxna"
+   ],
+   "url": "https://drive.google.com/file/d/1QHcbWGxOGCVYkpKXvNFT2nj4cLeRhwsv/view",
+   "width": 720
+  },
+  {
+   "file_id": "18iwoB6WS2VEPFZ0IbOzCrlrZjsBbgmyb",
+   "height": 1280,
+   "id": "FT-ba8e20",
+   "kind": "video",
+   "modified": "2026-12-03",
+   "name": "instagram-DfDBu62MFe-.mp4",
+   "path": "own-public/instagram",
+   "seconds": 9.5,
+   "shape": "vertical",
+   "size_mb": 2.4,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dfdbu62mfe"
+   ],
+   "url": "https://drive.google.com/file/d/18iwoB6WS2VEPFZ0IbOzCrlrZjsBbgmyb/view",
+   "width": 720
+  },
+  {
+   "file_id": "1TErcXLfkP7u1e3ebSC0OlNgg6_1MMVDJ",
+   "height": null,
+   "id": "FT-3cf268",
+   "kind": "video",
+   "modified": "2026-12-03",
+   "name": "instagram-Dfn21vehxfy.mp4",
+   "path": "own-public/instagram",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 2.3,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dfn21vehxfy"
+   ],
+   "url": "https://drive.google.com/file/d/1TErcXLfkP7u1e3ebSC0OlNgg6_1MMVDJ/view",
+   "width": null
+  },
+  {
+   "file_id": "11e7Ll1x0tPvF6csrv-2-a5k-kblpmATW",
+   "height": 1280,
+   "id": "FT-f7373d",
+   "kind": "video",
+   "modified": "2026-12-03",
+   "name": "instagram-DfsATU2t1qX.mp4",
+   "path": "own-public/instagram",
+   "seconds": 14.3,
+   "shape": "vertical",
+   "size_mb": 4.5,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dfsatu2t1qx"
+   ],
+   "url": "https://drive.google.com/file/d/11e7Ll1x0tPvF6csrv-2-a5k-kblpmATW/view",
+   "width": 720
+  },
+  {
+   "file_id": "1R38WjdS6QTFCoPHltprYgLB0vwuwZDFp",
+   "height": 1280,
+   "id": "FT-f02c4f",
+   "kind": "video",
+   "modified": "2026-12-03",
+   "name": "instagram-DgLcGH0KlG3.mp4",
+   "path": "own-public/instagram",
+   "seconds": 55.7,
+   "shape": "vertical",
+   "size_mb": 14.4,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dglcgh0klg3"
+   ],
+   "url": "https://drive.google.com/file/d/1R38WjdS6QTFCoPHltprYgLB0vwuwZDFp/view",
+   "width": 720
+  },
+  {
    "file_id": "1LBPAJk1uTgvxiaycCprg4_MtJiolZyWB",
    "height": 1280,
    "id": "FT-bae0e6",
@@ -278,13 +399,13 @@
    "width": 1080
   }
  ],
- "count": 12,
+ "count": 18,
  "folder_id": "1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "folder_url": "https://drive.google.com/drive/folders/1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 515.5,
- "updated": "2026-12-02T19:03:12Z",
- "videos": 12,
- "without_length": 0
+ "total_seconds": 669.4,
+ "updated": "2026-12-03T11:16:25Z",
+ "videos": 18,
+ "without_length": 1
 }

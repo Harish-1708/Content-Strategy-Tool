@@ -1,6 +1,66 @@
 {
  "clips": [
   {
+   "file_id": "1T7MFwOcico9CteJ1CUsIDboou0JvPxJm",
+   "height": 1280,
+   "id": "FT-aed6a5",
+   "kind": "video",
+   "modified": "2026-12-03",
+   "name": "instagram-DY5DrRQxXxk.mp4",
+   "path": "own-public/instagram",
+   "seconds": 54.2,
+   "shape": "vertical",
+   "size_mb": 12.4,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dy5drrqxxxk"
+   ],
+   "url": "https://drive.google.com/file/d/1T7MFwOcico9CteJ1CUsIDboou0JvPxJm/view",
+   "width": 720
+  },
+  {
+   "file_id": "1Ymct_w-dY8YDFELrX1pbL7rsv-cMc8Mh",
+   "height": 634,
+   "id": "FT-335c78",
+   "kind": "video",
+   "modified": "2026-12-03",
+   "name": "instagram-Dd9ciwqyqqm.mp4",
+   "path": "own-public/instagram",
+   "seconds": 26.0,
+   "shape": "vertical",
+   "size_mb": 1.2,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dd9ciwqyqqm"
+   ],
+   "url": "https://drive.google.com/file/d/1Ymct_w-dY8YDFELrX1pbL7rsv-cMc8Mh/view",
+   "width": 356
+  },
+  {
+   "file_id": "1RrXPAT7g2d8-y7G-ekyr8LVfUvwigU5T",
+   "height": 1280,
+   "id": "FT-b3dbe9",
+   "kind": "video",
+   "modified": "2026-12-03",
+   "name": "instagram-DfITJsrSnyo.mp4",
+   "path": "own-public/instagram",
+   "seconds": 19.0,
+   "shape": "vertical",
+   "size_mb": 4.9,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dfitjsrsnyo"
+   ],
+   "url": "https://drive.google.com/file/d/1RrXPAT7g2d8-y7G-ekyr8LVfUvwigU5T/view",
+   "width": 720
+  },
+  {
    "file_id": "1hXrV493d6_L_b1ce31emjV9OMlAf_tmK",
    "height": 1280,
    "id": "FT-594d05",
@@ -288,13 +348,13 @@
    "width": 720
   }
  ],
- "count": 12,
+ "count": 15,
  "folder_id": "1vzniEtAwrtWjSD4wosbV4SFwgpAEf77-",
  "folder_url": "https://drive.google.com/drive/folders/1vzniEtAwrtWjSD4wosbV4SFwgpAEf77-",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 210.0,
- "updated": "2026-12-02T19:03:12Z",
- "videos": 12,
+ "total_seconds": 309.2,
+ "updated": "2026-12-03T11:16:25Z",
+ "videos": 15,
  "without_length": 0
 }
