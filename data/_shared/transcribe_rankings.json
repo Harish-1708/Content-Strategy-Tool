@@ -1,15 +1,15 @@
 {
- "measured_at": "2026-12-02T21:33:01Z",
+ "measured_at": "2026-12-03T16:10:38Z",
  "ranking": [
   "cloudflare_whisper",
-  "faster_whisper",
-  "groq_whisper"
+  "groq_whisper",
+  "faster_whisper"
  ],
  "rows": [
   {
    "backend": "groq_whisper",
    "ok": true,
-   "seconds": 0.51,
+   "seconds": 0.4,
    "wer": 0.273,
    "why": "",
    "heard": "This is a test of the transcription chain. 1, 2, 3."
@@ -17,7 +17,7 @@
   {
    "backend": "cloudflare_whisper",
    "ok": true,
-   "seconds": 1.68,
+   "seconds": 2.65,
    "wer": 0.0,
    "why": "",
    "heard": "This is a test of the transcription chain. One, two, three."
@@ -25,18 +25,17 @@
   {
    "backend": "faster_whisper",
    "ok": true,
-   "seconds": 5.3,
-   "wer": 0.0,
+   "seconds": 8.46,
+   "wer": 0.273,
    "why": "",
-   "heard": "This is a test of the transcription chain. One, two, three."
+   "heard": "This is a test of the transcription chain. 1, 2, 3."
   },
   {
    "backend": "vibevoice_asr",
    "ok": false,
-   "seconds": 4.05,
-   "wer": 0.545,
-   "why": "it answered but got 55% of the spoken sentence's words wrong (more than 34% is refused): heard 'The subscription chain one, two, three.'",
-   "heard": "The subscription chain one, two, three."
+   "seconds": 0.08,
+   "why": "no backend could transcribe it: vibevoice_asr: UPSTREAM_BROKEN: VibeVoice exited -4 with 0 characters: ========================================\n VibeASR.cpp - Standalone ASR Inference\n================",
+   "heard": ""
   }
  ]
 }
