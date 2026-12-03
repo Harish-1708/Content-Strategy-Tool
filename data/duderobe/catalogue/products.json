@@ -100,7 +100,7 @@
    "handle": "gift-card-1",
    "image_count": 1,
    "images": [
-    "https://cdn.shopify.com/s/files/1/2696/9530/products/duderobe-gift-card-as-seen-on-shark-tank-choice-no-fees-email-delivery.jpg?v=1763403074"
+    "https://cdn.shopify.com/s/files/1/2696/9530/files/dudecember-giftcard-square.jpg?v=1796246924"
    ],
    "in_stock": true,
    "ingredients": "",
@@ -114,7 +114,7 @@
    "pocket_claims": "",
    "price_max": 500.0,
    "price_min": 50.0,
-   "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/products/duderobe-gift-card-as-seen-on-shark-tank-choice-no-fees-email-delivery.jpg?v=1763403074",
+   "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/dudecember-giftcard-square.jpg?v=1796246924",
    "product_id": "7009053737041",
    "readiness": "excluded",
    "status": "excluded",
@@ -449,7 +449,7 @@
      "title": "Desert Camo / L-XL"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 50310722715934,
      "options": [
@@ -886,7 +886,7 @@
    "variant_count": 18,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 49738913382686,
      "options": [
@@ -2160,7 +2160,7 @@
      "title": "Sage Green / L-XL"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 59869788733726,
      "options": [
@@ -2918,7 +2918,7 @@
      "title": "Mauve / Large/Extra Large"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 50751974375710,
      "options": [

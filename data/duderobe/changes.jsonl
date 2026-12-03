@@ -97,3 +97,8 @@
 {"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "the-ufc-duderobe-grey", "product_id": "9503607030046", "title": "UFC DudeRobe - Grey", "type": "suspected_removed"}
 {"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "the-ufc-duderobe-black", "product_id": "9503608013086", "title": "UFC DudeRobe - Black", "type": "suspected_removed"}
 {"at": "2026-12-01T07:20:26Z", "details": {}, "handle": "usa-duderobe", "product_id": "9885198549278", "title": "The All-American (Dude)Robe", "type": "suspected_removed"}
+{"at": "2026-12-03T05:00:08Z", "details": {"product": null, "variants_restocked": ["Mauve / XXL/3XL"], "variants_sold_out": []}, "handle": "the-sherobe", "product_id": "10055698743582", "title": "The SheRobe", "type": "availability"}
+{"at": "2026-12-03T05:00:08Z", "details": {"product": null, "variants_restocked": ["Desert Camo / 2XL-3XL"], "variants_sold_out": []}, "handle": "indoorcamo", "product_id": "9916033073438", "title": "IndoorCamo™ Limited Edition DudeRobe", "type": "availability"}
+{"at": "2026-12-03T05:00:08Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Navy / S"]}, "handle": "reversible-hoodie-f25", "product_id": "9747382927646", "title": "Reversible DudeHoodie", "type": "availability"}
+{"at": "2026-12-03T05:00:08Z", "details": {"images": {"added": 1, "removed": 1}}, "handle": "gift-card-1", "product_id": "7009053737041", "title": "Gift Card", "type": "changed"}
+{"at": "2026-12-03T05:00:08Z", "details": {"product": null, "variants_restocked": ["Sage Green / 2XL-3XL"], "variants_sold_out": []}, "handle": "luxury-mens-hooded-bathrobe", "product_id": "1363889356843", "title": "The DudeRobe", "type": "availability"}

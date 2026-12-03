@@ -15,7 +15,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310763610398,Desert Camo / XS,Color=Desert Camo; Size=XS,ROBE1-CAO-XS,134.00,,true
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722683166,Desert Camo / S-M,Color=Desert Camo; Size=S-M,ROBE1-341-S/M,134.00,,true
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722650398,Desert Camo / L-XL,Color=Desert Camo; Size=L-XL,ROBE1-341-L/XL,134.00,,true
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722715934,Desert Camo / 2XL-3XL,Color=Desert Camo; Size=2XL-3XL,ROBE1-341-2XL/3XL,134.00,,false
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722715934,Desert Camo / 2XL-3XL,Color=Desert Camo; Size=2XL-3XL,ROBE1-341-2XL/3XL,134.00,,true
 8927175672094,Kids DudeRobe,47471190147358,Navy / Youth (5-9 Year Old),Color=Navy; Size=Youth (5-9 Year Old),ROBEYOUTH-NAVY-OS,68.00,,true
 8927175672094,Kids DudeRobe,47532988760350,Navy / XS (10-15 Year Old),Color=Navy; Size=XS (10-15 Year Old),ROBE1-NAVY-XS,68.00,,false
 8927175672094,Kids DudeRobe,47471189983518,Grey / Youth (5-9 Year Old),Color=Grey; Size=Youth (5-9 Year Old),ROBEYOUTH-GRAY-OS,68.00,,true
@@ -24,7 +24,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 8927175672094,Kids DudeRobe,47532988793118,Black / XS (10-15 Year Old),Color=Black; Size=XS (10-15 Year Old),ROBE1-BLACK-XS,68.00,,false
 10109410443550,Mom & LittleDude,51861463105822,Default Title,Title=Default Title,,175.00,196.00,true
 15945149186334,Personalization,60146552209694,Default Title,Title=Default Title,,9.00,,true
-9747382927646,Reversible DudeHoodie,49738913382686,Navy / S,Color=Navy; Size=S,F25HOODIE-NAVY-S,98.00,,true
+9747382927646,Reversible DudeHoodie,49738913382686,Navy / S,Color=Navy; Size=S,F25HOODIE-NAVY-S,98.00,,false
 9747382927646,Reversible DudeHoodie,49738913415454,Navy / M,Color=Navy; Size=M,F25HOODIE-NAVY-M,98.00,,true
 9747382927646,Reversible DudeHoodie,49738913448222,Navy / L,Color=Navy; Size=L,F25HOODIE-NAVY-L,98.00,,true
 9747382927646,Reversible DudeHoodie,49738913480990,Navy / XL,Color=Navy; Size=XL,F25HOODIE-NAVY-XL,98.00,,true
@@ -74,7 +74,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 1363889356843,The DudeRobe,59869788635422,Sage Green / XS,Color=Sage Green; Size=XS,ROBE1-100-XS,128.00,,false
 1363889356843,The DudeRobe,59869788668190,Sage Green / S-M,Color=Sage Green; Size=S-M,ROBE1-SGE-S/M,128.00,,true
 1363889356843,The DudeRobe,59869788700958,Sage Green / L-XL,Color=Sage Green; Size=L-XL,ROBE1-SGE-L/XL,128.00,,true
-1363889356843,The DudeRobe,59869788733726,Sage Green / 2XL-3XL,Color=Sage Green; Size=2XL-3XL,ROBE1-SGE-2XL/3XL,128.00,,false
+1363889356843,The DudeRobe,59869788733726,Sage Green / 2XL-3XL,Color=Sage Green; Size=2XL-3XL,ROBE1-SGE-2XL/3XL,128.00,,true
 15972926488862,The Family Bundle,60245613117726,Default Title,Title=Default Title,,269.00,324.00,true
 9904126296350,The Hef — A “Smoking Jacket” Robe,50310736380190,XS / Burgundy,Size=XS; Color=Burgundy,ROBE1-701-XS,134.00,,true
 9904126296350,The Hef — A “Smoking Jacket” Robe,50283802722590,S-M / Burgundy,Size=S-M; Color=Burgundy,ROBE1-BUR-S/M,134.00,,true
@@ -100,7 +100,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 10055698743582,The SheRobe,50751974277406,Mauve / Extra Small,Color=Mauve; Size=Extra Small,SHEROBE-MVE-XS,128.00,,true
 10055698743582,The SheRobe,50751974310174,Mauve / Small/Medium,Color=Mauve; Size=Small/Medium,SHEROBE-MVE-S/M,128.00,,true
 10055698743582,The SheRobe,50751974342942,Mauve / Large/Extra Large,Color=Mauve; Size=Large/Extra Large,SHEROBE-MVE-L/XL,128.00,,true
-10055698743582,The SheRobe,50751974375710,Mauve / XXL/3XL,Color=Mauve; Size=XXL/3XL,SHEROBE-MVE-2XL/3XL,128.00,,false
+10055698743582,The SheRobe,50751974375710,Mauve / XXL/3XL,Color=Mauve; Size=XXL/3XL,SHEROBE-MVE-2XL/3XL,128.00,,true
 711295500331,The Shorts,31947526275153,Navy / S/M,Color=Navy; Size=S/M,SHORT1-NAVY-S/M,61.00,,true
 711295500331,The Shorts,39363708616785,Black / S/M,Color=Black; Size=S/M,SHORT1-BLACK-S/M,61.00,,true
 711295500331,The Shorts,39363710058577,Black / L/XL,Color=Black; Size=L/XL,SHORT1-BLACK-L/XL,61.00,,true

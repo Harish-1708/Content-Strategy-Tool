@@ -4411,7 +4411,7 @@
      "title": "M / Boobies"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753477202031,
      "options": [
@@ -4429,7 +4429,7 @@
      "title": "L / Boobies"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753477234799,
      "options": [
@@ -5752,7 +5752,7 @@
    "audience_hints": [],
    "audience_stated": "",
    "category": "core",
-   "description": "Limited Edition Dino Print in Forest Green Meet the comfiest overalls on earth. Swoveralls combine sweatpants and overalls into one ridiculously comfy masterpiece. Made from butter-soft fabric with the perfect amount of stretch, they feature six pockets (including a hidden zip one), jogger cuffs that stay put, and a no-waistband design for all-day freedom. Great for concerts, dog walks, naps, travel, and everything in between. Super soft fabric blend Inside-bib, secret front pocket with zipper closure Deep front bib and side pockets Jogger Pant Cuff Adjustable Straps Zipper fly Unisex Sizing 95% organic cotton, 5% spandex",
+   "description": "Limited Edition Dino Print in Forest Green Meet the comfiest overalls on earth. Swoveralls combine sweatpants and overalls into one ridiculously comfy masterpiece. Made from butter-soft fabric with the perfect amount of stretch, they feature seven pockets (including an invisible side zip pocket), jogger cuffs that stay put, and a no-waistband design for all-day freedom. Great for concerts, dog walks, naps, travel, and everything in between. Pocket number seven. An invisible zip pocket on the left hip. It fits an iPhone 18 or 18 Pro. Hidden adjustable drawstring. Leave it untied and you will not know it is there. Cinch it when you want a little more structure. The waistband stays free. Fine-detail buttons. Swoveralls, the TGF flag and Free the Waistband, engraved on every one. Super soft fabric blend Deep front bib and side pockets Jogger cuffs, adjustable straps, zipper fly Unisex sizing 95% organic cotton, 5% spandex",
    "excluded": false,
    "excluded_reason": null,
    "fact_conflicts": [],
@@ -5761,20 +5761,20 @@
      "source": "catalogue_description",
      "status": "stated",
      "value": {
-      "chars": 629
+      "chars": 931
      }
     },
     "features": {
      "source": "catalogue_description",
      "status": "stated",
      "value": [
+      "Pocket number seven. An invisible zip pocket on the left hip. It fits an iPhone 18 or 18 Pro.",
+      "Hidden adjustable drawstring. Leave it untied and you will not know it is there. Cinch it when you want a little more structure. The waistband stays free.",
+      "Fine-detail buttons. Swoveralls, the TGF flag and Free the Waistband, engraved on every one.",
       "Super soft fabric blend",
-      "Inside-bib, secret front pocket with zipper closure",
       "Deep front bib and side pockets",
-      "Jogger Pant Cuff",
-      "Adjustable Straps",
-      "Zipper fly",
-      "Unisex Sizing",
+      "Jogger cuffs, adjustable straps, zipper fly",
+      "Unisex sizing",
       "95% organic cotton, 5% spandex"
      ]
     },
@@ -5782,7 +5782,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 8
+      "count": 9
      }
     },
     "materials": {
@@ -5810,8 +5810,8 @@
      "status": "stated",
      "value": [
       {
-       "count": 6,
-       "phrase": "six pockets"
+       "count": 7,
+       "phrase": "seven pockets"
       }
      ]
     }
@@ -5822,13 +5822,14 @@
     "new"
    ],
    "handle": "swoveralls-dino-forest-green",
-   "image_count": 8,
+   "image_count": 9,
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/v4-01_on-model-man_1d4c7ff2-96a4-4bb7-8519-6e08403afc51.jpg?v=1795173097",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/v4-02_flat-lay_4d2f6eb3-6016-4322-b9e5-9c35f33923f0.jpg?v=1795173097",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/v4-03_fabric-closeup_17d86025-8ee9-4c4f-97d3-0c4abfc5ec63.jpg?v=1795173097",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/v4-06_legs-and-cuffs-flat_2a03bc54-c9ee-4581-9d5f-053f525288bb.jpg?v=1795173097",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/v4-07_on-model-woman_986295d0-ba47-4e87-af54-4a7abe771871.jpg?v=1795173097",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-dino-zip-callout-3x4.jpg?v=1796246008",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-dino-button-callout-3x4.jpg?v=1796246008",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-dino-draw-callout-3x4.jpg?v=1796246008",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/v4-08_on-model-legs_f3fb1af2-1916-46e5-84d6-499c5af04d01.jpg?v=1795173097",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Comparison_Chart_Us_vs_them_68f80fd8-6b4e-4b89-b5cb-073d0f8a11d2.jpg?v=1795173097",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Size_Guide_Chart_78670e3b-8709-46ac-af02-6a0ff74e83c0.png?v=1795173097"
@@ -5839,7 +5840,7 @@
    "missing_expected": [],
    "missing_required": [],
    "on_sale": false,
-   "pocket_claims": "6",
+   "pocket_claims": "7",
    "price_max": 110.0,
    "price_min": 110.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/v4-01_on-model-man_1d4c7ff2-96a4-4bb7-8519-6e08403afc51.jpg?v=1795173097",
@@ -6017,7 +6018,7 @@
    "audience_hints": [],
    "audience_stated": "",
    "category": "core",
-   "description": "Limited Edition Dino Print in Navy Meet the comfiest overalls on earth. Swoveralls combine sweatpants and overalls into one ridiculously comfy masterpiece. Made from butter-soft fabric with the perfect amount of stretch, they feature six pockets (including a hidden zip one), jogger cuffs that stay put, and a no-waistband design for all-day freedom. Great for concerts, dog walks, naps, travel, and everything in between. Super soft fabric blend Inside-bib, secret front pocket with zipper closure Deep front bib and side pockets Jogger Pant Cuff Adjustable Straps Zipper fly Unisex Sizing 95% organic cotton, 5% spandex",
+   "description": "Limited Edition Dino Print in Navy Meet the comfiest overalls on earth. Swoveralls combine sweatpants and overalls into one ridiculously comfy masterpiece. Made from butter-soft fabric with the perfect amount of stretch, they feature seven pockets (including an invisible side zip pocket), jogger cuffs that stay put, and a no-waistband design for all-day freedom. Great for concerts, dog walks, naps, travel, and everything in between. Pocket number seven. An invisible zip pocket on the left hip. It fits an iPhone 18 or 18 Pro. Hidden adjustable drawstring. Leave it untied and you will not know it is there. Cinch it when you want a little more structure. The waistband stays free. Fine-detail buttons. Swoveralls, the TGF flag and Free the Waistband, engraved on every one. Super soft fabric blend Deep front bib and side pockets Jogger cuffs, adjustable straps, zipper fly Unisex sizing 95% organic cotton, 5% spandex",
    "excluded": false,
    "excluded_reason": null,
    "fact_conflicts": [],
@@ -6026,20 +6027,20 @@
      "source": "catalogue_description",
      "status": "stated",
      "value": {
-      "chars": 621
+      "chars": 923
      }
     },
     "features": {
      "source": "catalogue_description",
      "status": "stated",
      "value": [
+      "Pocket number seven. An invisible zip pocket on the left hip. It fits an iPhone 18 or 18 Pro.",
+      "Hidden adjustable drawstring. Leave it untied and you will not know it is there. Cinch it when you want a little more structure. The waistband stays free.",
+      "Fine-detail buttons. Swoveralls, the TGF flag and Free the Waistband, engraved on every one.",
       "Super soft fabric blend",
-      "Inside-bib, secret front pocket with zipper closure",
       "Deep front bib and side pockets",
-      "Jogger Pant Cuff",
-      "Adjustable Straps",
-      "Zipper fly",
-      "Unisex Sizing",
+      "Jogger cuffs, adjustable straps, zipper fly",
+      "Unisex sizing",
       "95% organic cotton, 5% spandex"
      ]
     },
@@ -6047,7 +6048,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 8
+      "count": 11
      }
     },
     "materials": {
@@ -6075,8 +6076,8 @@
      "status": "stated",
      "value": [
       {
-       "count": 6,
-       "phrase": "six pockets"
+       "count": 7,
+       "phrase": "seven pockets"
       }
      ]
     }
@@ -6087,11 +6088,14 @@
     "new"
    ],
    "handle": "swoveralls-dino-print",
-   "image_count": 8,
+   "image_count": 11,
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g6_a63f42a6-2b52-43b3-b1e1-e3c1e09987a0.jpg?v=1795136304",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Dinosaur_Print_Extension_1_81b4a1cf-a515-400e-9613-f7a0bb5e761c.jpg?v=1795136305",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Dinosaur_Fabric_Close-Up.jpg?v=1795136304",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-navy-zip-callout-3x4.jpg?v=1796250207",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-navy-button-callout-3x4.jpg?v=1796250207",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-navy-draw-callout-3x4.jpg?v=1796250207",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Dinosaur_Bib_Panel_d668df34-4a4e-4b79-a471-3ae9cbfe0968.jpg?v=1795136304",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Remove_Button_Design_babdb99a-ed97-46b2-8369-d514ccf2939d.jpg?v=1795136304",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Dino_Print_Close-up.jpg?v=1795136305",
@@ -6104,7 +6108,7 @@
    "missing_expected": [],
    "missing_required": [],
    "on_sale": false,
-   "pocket_claims": "6",
+   "pocket_claims": "7",
    "price_max": 110.0,
    "price_min": 110.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g6_a63f42a6-2b52-43b3-b1e1-e3c1e09987a0.jpg?v=1795136304",
@@ -6355,7 +6359,7 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FLORA-Image33-4bc502ab.png?v=1767635833",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FLORA-CasualSwoverallsPose-e484bb52.png?v=1767635833"
    ],
-   "in_stock": false,
+   "in_stock": true,
    "ingredients": "",
    "materials": "cotton 65%; polyester 31%; spandex 4%",
    "missing_expected": [
@@ -6390,7 +6394,7 @@
    "variant_count": 9,
    "variants": [
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 43949671448687,
      "options": [
@@ -7502,7 +7506,7 @@
      "title": "M / GooBle Search"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": 110.0,
      "id": 53311680938095,
      "options": [
@@ -10808,7 +10812,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 10
+      "count": 11
      }
     },
     "materials": {
@@ -10843,9 +10847,10 @@
     "new"
    ],
    "handle": "swovie-shorts-color-riot",
-   "image_count": 10,
+   "image_count": 11,
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/sh4.jpg?v=1793796462",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/27db62cd-17d8-4d47-90a4-4b5d16158763_4f2de477-338a-4c91-bd64-afda8da3a246.jpg?v=1796237198",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/ColorfulOveralls.jpg?v=1777041136",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/RainbowFabricChange_bea52f5b-74f2-4d2c-a949-68cf68674aeb.jpg?v=1774984702",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/ImageRequestHumor.jpg?v=1780999697",
@@ -10856,7 +10861,7 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Comparison_Chart_Us_vs_them.png?v=1778533306",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Size_Guide_Chart.png?v=1778533325"
    ],
-   "in_stock": false,
+   "in_stock": true,
    "ingredients": "",
    "materials": "cotton 65%; polyester 31%; spandex 4%",
    "missing_expected": [
@@ -10865,17 +10870,18 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 99.99,
-   "price_min": 99.99,
+   "price_max": 89.0,
+   "price_min": 89.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/sh4.jpg?v=1793796462",
    "product_id": "14938100531311",
    "readiness": "ready",
-   "status": "coming_soon",
+   "status": "active",
    "tags": [
     "Active",
     "ag-shorts",
+    "ag-unassigned",
     "All",
-    "badge_Coming Soon",
+    "badge_NEW",
     "color-family:BLUE",
     "igg26_fashion_forward",
     "InventoryCheck",
@@ -10884,7 +10890,7 @@
     "Shop",
     "Swovie Shorts"
    ],
-   "title": "Swovie Shorts - Color Riot - Coming Soon!",
+   "title": "Swovie Shorts - Color Riot",
    "url": "https://swoveralls.com/products/swovie-shorts-color-riot",
    "variant_count": 9,
    "variants": [
@@ -10902,8 +10908,8 @@
        "value": "Color Riot"
       }
      ],
-     "price": 99.99,
-     "sku": "SWSHORTS-RWP-XXS",
+     "price": 89.0,
+     "sku": "SWSHORTS2-RWP-XXS",
      "title": "XXS / Color Riot"
     },
     {
@@ -10920,12 +10926,12 @@
        "value": "Color Riot"
       }
      ],
-     "price": 99.99,
-     "sku": "SWSHORTS-RWP-XS",
+     "price": 89.0,
+     "sku": "SWSHORTS2-RWP-XS",
      "title": "XS / Color Riot"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 52831692456047,
      "options": [
@@ -10938,12 +10944,12 @@
        "value": "Color Riot"
       }
      ],
-     "price": 99.99,
-     "sku": "SWSHORTS-RWP-S",
+     "price": 89.0,
+     "sku": "SWSHORTS2-RWP-S",
      "title": "S / Color Riot"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 52831692488815,
      "options": [
@@ -10956,12 +10962,12 @@
        "value": "Color Riot"
       }
      ],
-     "price": 99.99,
-     "sku": "SWSHORTS-RWP-M",
+     "price": 89.0,
+     "sku": "SWSHORTS2-RWP-M",
      "title": "M / Color Riot"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 52831692521583,
      "options": [
@@ -10974,12 +10980,12 @@
        "value": "Color Riot"
       }
      ],
-     "price": 99.99,
-     "sku": "SWSHORTS-RWP-L",
+     "price": 89.0,
+     "sku": "SWSHORTS2-RWP-L",
      "title": "L / Color Riot"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 52831692554351,
      "options": [
@@ -10992,12 +10998,12 @@
        "value": "Color Riot"
       }
      ],
-     "price": 99.99,
-     "sku": "SWSHORTS-RWP-XL",
+     "price": 89.0,
+     "sku": "SWSHORTS2-RWP-XL",
      "title": "XL / Color Riot"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 52831692587119,
      "options": [
@@ -11010,12 +11016,12 @@
        "value": "Color Riot"
       }
      ],
-     "price": 99.99,
-     "sku": "SWSHORTS-RWP-2XL",
+     "price": 89.0,
+     "sku": "SWSHORTS2-RWP-2XL",
      "title": "2XL / Color Riot"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 52831692619887,
      "options": [
@@ -11028,12 +11034,12 @@
        "value": "Color Riot"
       }
      ],
-     "price": 99.99,
-     "sku": "SWSHORTS-RWP-3XL",
+     "price": 89.0,
+     "sku": "SWSHORTS2-RWP-3XL",
      "title": "3XL / Color Riot"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 52831692652655,
      "options": [
@@ -11046,8 +11052,8 @@
        "value": "Color Riot"
       }
      ],
-     "price": 99.99,
-     "sku": "SWSHORTS-RWP-4XL",
+     "price": 89.0,
+     "sku": "SWSHORTS2-RWP-4XL",
      "title": "4XL / Color Riot"
     }
    ]
@@ -11134,8 +11140,8 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g4.jpg?v=1793794192",
    "product_id": "4483781623919",
    "readiness": "ready",
@@ -11177,7 +11183,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XXS-DGRY",
      "title": "XXS / Dark Athletic Grey"
     },
@@ -11195,7 +11201,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XS-DGRY",
      "title": "XS / Dark Athletic Grey"
     },
@@ -11213,7 +11219,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-S-DGRY",
      "title": "S / Dark Athletic Grey"
     },
@@ -11231,7 +11237,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-MED-DGRY",
      "title": "M / Dark Athletic Grey"
     },
@@ -11249,7 +11255,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-LRG-DGRY",
      "title": "L / Dark Athletic Grey"
     },
@@ -11267,7 +11273,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XL-DGRY",
      "title": "XL / Dark Athletic Grey"
     },
@@ -11285,7 +11291,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-2XL-DGRY",
      "title": "2XL / Dark Athletic Grey"
     },
@@ -11303,7 +11309,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-3XL-DGRY",
      "title": "3XL / Dark Athletic Grey"
     },
@@ -11321,7 +11327,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-4XL-DGRY",
      "title": "4XL / Dark Athletic Grey"
     }
@@ -11409,8 +11415,8 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g5.jpg?v=1793794198",
    "product_id": "7208669970543",
    "readiness": "ready",
@@ -11450,7 +11456,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XXS-FGRN",
      "title": "XXS / Forest Green"
     },
@@ -11468,7 +11474,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XS-FGRN",
      "title": "XS / Forest Green"
     },
@@ -11486,7 +11492,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-S-FGRN",
      "title": "S / Forest Green"
     },
@@ -11504,7 +11510,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-M-FGRN",
      "title": "M / Forest Green"
     },
@@ -11522,7 +11528,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-L-FGRN",
      "title": "L / Forest Green"
     },
@@ -11540,7 +11546,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XL-FGRN",
      "title": "XL / Forest Green"
     },
@@ -11558,7 +11564,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-2XL-FGRN",
      "title": "2XL / Forest Green"
     },
@@ -11576,7 +11582,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-3XL-FGRN",
      "title": "3XL / Forest Green"
     },
@@ -11594,7 +11600,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-4XL-FGRN",
      "title": "4XL / Forest Green"
     }
@@ -11688,8 +11694,8 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 98.0,
-   "price_min": 98.0,
+   "price_max": 89.0,
+   "price_min": 89.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/sh5.jpg?v=1793796466",
    "product_id": "14917967970415",
    "readiness": "ready",
@@ -11727,7 +11733,7 @@
        "value": "Garden Party"
       }
      ],
-     "price": 98.0,
+     "price": 89.0,
      "sku": "SWSHORTS-452-XXS",
      "title": "XXS / Garden Party"
     },
@@ -11745,7 +11751,7 @@
        "value": "Garden Party"
       }
      ],
-     "price": 98.0,
+     "price": 89.0,
      "sku": "SWSHORTS-452-XS",
      "title": "XS / Garden Party"
     },
@@ -11763,7 +11769,7 @@
        "value": "Garden Party"
       }
      ],
-     "price": 98.0,
+     "price": 89.0,
      "sku": "SWSHORTS-452-S",
      "title": "S / Garden Party"
     },
@@ -11781,7 +11787,7 @@
        "value": "Garden Party"
       }
      ],
-     "price": 98.0,
+     "price": 89.0,
      "sku": "SWSHORTS-452-M",
      "title": "M / Garden Party"
     },
@@ -11799,7 +11805,7 @@
        "value": "Garden Party"
       }
      ],
-     "price": 98.0,
+     "price": 89.0,
      "sku": "SWSHORTS-452-L",
      "title": "L / Garden Party"
     },
@@ -11817,7 +11823,7 @@
        "value": "Garden Party"
       }
      ],
-     "price": 98.0,
+     "price": 89.0,
      "sku": "SWSHORTS-452-XL",
      "title": "XL / Garden Party"
     },
@@ -11835,7 +11841,7 @@
        "value": "Garden Party"
       }
      ],
-     "price": 98.0,
+     "price": 89.0,
      "sku": "SWSHORTS-452-2XL",
      "title": "2XL / Garden Party"
     },
@@ -11853,7 +11859,7 @@
        "value": "Garden Party"
       }
      ],
-     "price": 98.0,
+     "price": 89.0,
      "sku": "SWSHORTS-452-3XL",
      "title": "3XL / Garden Party"
     },
@@ -11871,7 +11877,7 @@
        "value": "Garden Party"
       }
      ],
-     "price": 98.0,
+     "price": 89.0,
      "sku": "SWSHORTS-452-4XL",
      "title": "4XL / Garden Party"
     }
@@ -11961,8 +11967,8 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/sh3.jpg?v=1793796457",
    "product_id": "4483784441967",
    "readiness": "ready",
@@ -12004,7 +12010,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XXS-HGRY",
      "title": "XXS / Light Heather Grey"
     },
@@ -12022,7 +12028,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XS-HGRY",
      "title": "XS / Light Heather Grey"
     },
@@ -12040,7 +12046,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-S-HGRY",
      "title": "S / Light Heather Grey"
     },
@@ -12058,7 +12064,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-MED-HGRY",
      "title": "M / Light Heather Grey"
     },
@@ -12076,7 +12082,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-LRG-HGRY",
      "title": "L / Light Heather Grey"
     },
@@ -12094,7 +12100,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XL-HGRY",
      "title": "XL / Light Heather Grey"
     },
@@ -12112,7 +12118,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-2XL-HGRY",
      "title": "2XL / Light Heather Grey"
     },
@@ -12130,7 +12136,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-3XL-HGRY",
      "title": "3XL / Light Heather Grey"
     },
@@ -12148,7 +12154,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-4XL-HGRY",
      "title": "4XL / Light Heather Grey"
     }
@@ -12237,8 +12243,8 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/sh1.jpg?v=1793796450",
    "product_id": "4483733913711",
    "readiness": "ready",
@@ -12279,7 +12285,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XXS-BLK",
      "title": "XXS / Midnight Black"
     },
@@ -12297,7 +12303,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XS-BLK",
      "title": "XS / Midnight Black"
     },
@@ -12315,7 +12321,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-S-BLK",
      "title": "S / Midnight Black"
     },
@@ -12333,7 +12339,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-MED-BLK",
      "title": "M / Midnight Black"
     },
@@ -12351,7 +12357,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-LRG-BLK",
      "title": "L / Midnight Black"
     },
@@ -12369,7 +12375,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XL-BLK",
      "title": "XL / Midnight Black"
     },
@@ -12387,7 +12393,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-2XL-BLK",
      "title": "2XL / Midnight Black"
     },
@@ -12405,7 +12411,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-3XL-BLK",
      "title": "3XL / Midnight Black"
     },
@@ -12423,7 +12429,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-4XL-BLK",
      "title": "4XL / Midnight Black"
     }
@@ -12513,8 +12519,8 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/sh2.jpg?v=1793796455",
    "product_id": "4483773431919",
    "readiness": "ready",
@@ -12557,7 +12563,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XXS-NVY",
      "title": "XXS / Navy"
     },
@@ -12575,7 +12581,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XS-NVY",
      "title": "XS / Navy"
     },
@@ -12593,7 +12599,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-S-NVY",
      "title": "S / Navy"
     },
@@ -12611,7 +12617,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-MED-NVY",
      "title": "M / Navy"
     },
@@ -12629,7 +12635,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-LRG-NVY",
      "title": "L / Navy"
     },
@@ -12647,7 +12653,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-XL-NVY",
      "title": "XL / Navy"
     },
@@ -12665,7 +12671,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-2XL-NVY",
      "title": "2XL / Navy"
     },
@@ -12683,7 +12689,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-3XL-NVY",
      "title": "3XL / Navy"
     },
@@ -12701,7 +12707,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "S20-4XL-NVY",
      "title": "4XL / Navy"
     }
