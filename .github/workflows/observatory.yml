@@ -58,9 +58,9 @@ on:
         required: false
         default: ""
       ar_channel:
-        description: "agentreach: the Agent-Reach channel. youtube, github and web run anywhere; the others need OpenCLI and a logged-in browser on a machine you control, never a hosted runner"
+        description: "agentreach: the Agent-Reach channel. youtube, github, web, v2ex and bilibili run anywhere (v2ex and bilibili through their public APIs, no login; Bilibili may refuse data-centre addresses and the run says so); the others need OpenCLI and a logged-in browser on a machine you control, never a hosted runner"
         type: choice
-        options: [instagram, reddit, youtube, twitter, facebook, linkedin, xiaohongshu, boss, github, web]
+        options: [instagram, reddit, youtube, twitter, facebook, linkedin, xiaohongshu, boss, github, web, v2ex, bilibili]
         default: youtube
       engine:
         description: "corpus read, deepread, channelpages: the page reader (central: whatever the Controls say for that purpose)"

@@ -158,6 +158,7 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # the same optional secret the Observatory and Research runs pass: Acceptance #29 asked Jina's reader WITHOUT it and got a 401 (Follow-up 13 item 7)
           EXA_MCP: "on"
           AGENT_REACH_SEARCH: "on"
           AGENT_REACH_URL: ${{ secrets.AGENT_REACH_URL }}

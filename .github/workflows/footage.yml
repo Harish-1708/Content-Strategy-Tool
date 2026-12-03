@@ -83,6 +83,10 @@ jobs:
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture, tried second
           TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
           TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}          # Apify's profile read is the route that presents no login session
+          APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
+          APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
+          APIFY_TOKEN_4: ${{ secrets.APIFY_TOKEN_4 }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}          # optional: a youtube.com cookie export; without it YouTube may bot-check the runner
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
@@ -99,7 +103,7 @@ jobs:
           git config user.name "footage"
           git config user.email "footage@users.noreply.github.com"
           add_each() { for f in "$@"; do if [ -e "$f" ]; then git add -f "$f"; else echo "not written by this run (skipped): $f"; fi; done; }          # one path at a time: a single add of several is refused whole when one is missing
-          add_each data/*/extras/footage.json data/*/extras/footage_fetch.json
+          add_each data/*/extras/footage.json data/*/extras/footage_fetch.json data/_shared/page_log.json          # the page log: a read of Instagram by this run counts for the 12 hour gap Collect and Acceptance keep
           if git diff --cached --quiet; then
             echo "NOTHING TO SAVE: no footage.json was written or changed by this run"
           else

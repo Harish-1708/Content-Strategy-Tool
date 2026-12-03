@@ -1,0 +1,86 @@
+name: MoneyPrinterTurbo in the job (drafts, no outside host)
+
+# Runs MoneyPrinterTurbo INSIDE this GitHub job (a pinned copy, started on 127.0.0.1) and asks it for draft videos from the saved brief. No Cloud Run, no other host, no new secret
+# (PIXABAY_API_KEY already exists). The video is a DRAFT file kept as a workflow artifact for 7 days. There is NO publish path: nothing is posted anywhere.
+# Voice: MoneyPrinterTurbo's free edge-tts. The script comes from the brief, so no language-model key is needed. Status: BUILT, NOT PROVEN until the first run (see the log lines "mpt-job:").
+on:
+  workflow_dispatch:
+    inputs:
+      brand:
+        description: "a brand slug"
+        required: true
+        type: string
+      action:
+        description: "mpt-drafts (every concept of the last ready brief), mpt-hooks, or openmontage (the scored pipeline: script check, stock corpus, renderer choice, render, gate)"
+        required: false
+        default: "mpt-drafts"
+        type: choice
+        options: [mpt-drafts, mpt-hooks, openmontage]
+      concept:
+        description: "mpt-hooks: the concept number"
+        required: false
+        default: "1"
+      hooks:
+        description: "mpt-hooks: extra opening lines separated by |"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  mpt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MPT_REF: 5c6f14f370ec2aa606c02ee8e0c38603f81aeced          # pinned: the version this was built against
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Get MoneyPrinterTurbo (pinned) and its requirements
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
+          git clone -q https://github.com/harry0703/MoneyPrinterTurbo /tmp/mpt
+          git -C /tmp/mpt checkout -q "$MPT_REF"
+          pip install -q -r /tmp/mpt/requirements.txt
+      - name: Configure and start it on 127.0.0.1
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          cd /tmp/mpt
+          cp config.example.toml config.toml
+          python - <<'PY'
+          import os, re
+          p = "config.toml"
+          s = open(p).read()
+          s = re.sub(r'^video_source\s*=.*$', 'video_source = "pixabay"', s, flags=re.M)
+          s = re.sub(r'^pixabay_api_keys\s*=.*$', 'pixabay_api_keys = ["%s"]' % os.environ.get("PIXABAY_API_KEY", ""), s, flags=re.M)
+          open(p, "w").write(s)
+          PY
+          nohup python main.py > /tmp/mpt.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8080/api/v1/ping >/dev/null 2>&1 && echo "mpt-job: up after $i s" && exit 0; curl -s http://127.0.0.1:8080/docs >/dev/null 2>&1 && echo "mpt-job: up (docs) after $i s" && exit 0; sleep 1; done
+          echo "mpt-job: MoneyPrinterTurbo did not start"; tail -40 /tmp/mpt.log; exit 1
+      - name: Make the drafts
+        env:
+          MPT_URL: http://127.0.0.1:8080
+          MPT_IN_JOB: "1"
+          BRAND: ${{ inputs.brand }}
+          ACTION: ${{ inputs.action }}
+          CONCEPT: ${{ inputs.concept }}
+          HOOKS: ${{ inputs.hooks }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python -m contentintel batch3 --action "$ACTION" --brand "$BRAND" --concept "${CONCEPT:-1}" --hooks "$HOOKS"
+      - name: Keep the drafts and the server log (7 days; not published anywhere)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: mpt-drafts
+          path: |
+            data/_drafts/
+            /tmp/mpt.log
+          if-no-files-found: ignore
+          retention-days: 7
