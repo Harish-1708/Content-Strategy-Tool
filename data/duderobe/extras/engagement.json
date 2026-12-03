@@ -1,0 +1,11 @@
+{
+ "ads": 616,
+ "at": "2026-12-03T09:52:51Z",
+ "lines": [
+  "Public engagement matched to 0 of 616 ad(s) (0% coverage); a proxy only.",
+  "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
+  "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
+ ],
+ "matched": 0,
+ "share": 0.0
+}

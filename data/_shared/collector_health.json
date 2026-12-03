@@ -746,16 +746,9 @@
   },
   "ai:cloudflare|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 13,
+   "consecutive_failures": 5,
+   "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-11-10T09:20:48Z",
-     "code": "",
-     "items": 1,
-     "ms": 347,
-     "ok": true
-    },
     {
      "at": "2026-11-11T04:24:24Z",
      "code": "",
@@ -2120,22 +2113,57 @@
      "items": 1,
      "ms": 1219,
      "ok": true
+    },
+    {
+     "at": "2026-12-03T10:00:06Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:05:02Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:02Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:34:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-02T18:42:25Z",
-    "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast key1: timeout. Last error: The operation was aborted (cloud"
+    "at": "2026-12-03T10:34:28Z",
+    "code": "RATE_LIMITED",
+    "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
    },
    "last_success": "2026-12-02T20:01:51Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:cloudflare|model:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "acceptance": null,
-   "consecutive_failures": 4,
+   "consecutive_failures": 10,
    "consecutive_successes": 0,
    "history": [
     {
@@ -2165,12 +2193,54 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T09:59:02Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:11:43Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:12:49Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:16:10Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-11-25T10:14:15Z",
+    "at": "2026-12-03T10:17:05Z",
     "code": "RATE_LIMITED",
-    "message": "All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~10m."
+    "message": "2 keys are paused by provider free limits, and the first comes back in about 6 minutes. Add keys from more providers in Keys."
    },
    "last_success": "",
    "pause": null,
@@ -2180,7 +2250,7 @@
   },
   "ai:cohere|gateway": {
    "acceptance": null,
-   "consecutive_failures": 3,
+   "consecutive_failures": 6,
    "consecutive_successes": 0,
    "history": [
     {
@@ -3561,12 +3631,33 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T09:53:03Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-02T20:02:13Z",
-    "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: cohere/command-a-03-2025 key1: timeout. Last error: The operation was aborted (cohere, chat, 15s). Failover sto"
+    "at": "2026-12-03T10:24:55Z",
+    "code": "RATE_LIMITED",
+    "message": "3 keys are paused by provider free limits, and the first comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-reasoning-08-2025'; use \"auto\" to allow other models."
    },
    "last_success": "2026-12-02T20:01:49Z",
    "pause": null,
@@ -3775,8 +3866,8 @@
   },
   "ai:google|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-11-10T09:17:16Z",
@@ -3903,14 +3994,63 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T09:53:04Z",
+     "code": "",
+     "items": 1,
+     "ms": 662,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 4921,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 690,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-11-25T18:25:39Z",
-    "code": "RATE_LIMITED",
-    "message": "All models rate-limited after 1 attempt. Soonest cooldown reset ~44s. Attempt trail: google/gemini-3.5-flash key1: daily_quota_exhausted. Last error: Google API error 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: [redac"
+    "at": "2026-12-03T10:24:55Z",
+    "code": "UPSTREAM_BROKEN",
+    "message": "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: google/gemma-4-31b-it key1: upstream_error. Last error: Google API error 503: This model is currently exp"
    },
-   "last_success": "2026-11-25T10:14:15Z",
+   "last_success": "2026-12-03T10:24:55Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:google",
@@ -3919,7 +4059,7 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 3,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-11-10T08:54:44Z",
@@ -4816,14 +4956,168 @@
      "items": 1,
      "ms": 7153,
      "ok": true
+    },
+    {
+     "at": "2026-12-03T09:53:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 667,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T09:53:04Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-03T09:53:04Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-03T09:55:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 6254,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T09:55:12Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T09:55:12Z",
+     "code": "",
+     "items": 1,
+     "ms": 3277,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T09:59:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 5319,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:00:06Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:05:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 5650,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:05:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 1650,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:05:10Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:11:43Z",
+     "code": "",
+     "items": 1,
+     "ms": 6479,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:12:49Z",
+     "code": "",
+     "items": 1,
+     "ms": 4816,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:15:59Z",
+     "code": "",
+     "items": 1,
+     "ms": 6259,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:16:06Z",
+     "code": "",
+     "items": 1,
+     "ms": 2395,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:16:08Z",
+     "code": "",
+     "items": 1,
+     "ms": 2006,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:23:53Z",
+     "code": "",
+     "items": 1,
+     "ms": 8551,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:24:02Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:34:23Z",
+     "code": "",
+     "items": 1,
+     "ms": 5022,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:34:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:37:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 7033,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-02T13:49:26Z",
-    "code": "UPSTREAM_BROKEN",
-    "message": "unusable answer: the answer is not valid JSON"
+    "at": "2026-12-03T10:34:28Z",
+    "code": "RATE_LIMITED",
+    "message": "3 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-02T20:02:13Z",
+   "last_success": "2026-12-03T10:37:02Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -4831,7 +5125,7 @@
   },
   "ai:groq|model:openai/gpt-oss-120b": {
    "acceptance": null,
-   "consecutive_failures": 12,
+   "consecutive_failures": 18,
    "consecutive_successes": 0,
    "history": [
     {
@@ -4917,12 +5211,54 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T10:12:49Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:16:06Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:16:08Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:16:10Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-02T12:35:28Z",
+    "at": "2026-12-03T10:17:05Z",
     "code": "RATE_LIMITED",
-    "message": "All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~4m."
+    "message": "2 keys are paused by provider free limits, and the first comes back in about 6 minutes. Add keys from more providers in Keys."
    },
    "last_success": "",
    "pause": null,
@@ -4932,7 +5268,7 @@
   },
   "ai:groq|model:openai/gpt-oss-20b": {
    "acceptance": null,
-   "consecutive_failures": 5,
+   "consecutive_failures": 8,
    "consecutive_successes": 0,
    "history": [
     {
@@ -4969,12 +5305,33 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T10:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:16:10Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-02T12:35:28Z",
+    "at": "2026-12-03T10:17:05Z",
     "code": "RATE_LIMITED",
-    "message": "All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~4m."
+    "message": "2 keys are paused by provider free limits, and the first comes back in about 6 minutes. Add keys from more providers in Keys."
    },
    "last_success": "",
    "pause": null,
@@ -4984,7 +5341,7 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 3,
+   "consecutive_failures": 9,
    "consecutive_successes": 0,
    "history": [
     {
@@ -5259,12 +5616,54 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T09:53:04Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T09:53:04Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-02T20:02:13Z",
+    "at": "2026-12-03T10:24:55Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request; retry, or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). "
+    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
    },
    "last_success": "2026-12-02T13:42:37Z",
    "pause": null,
@@ -5862,8 +6261,8 @@
   },
   "ai:openrouter|gateway": {
    "acceptance": null,
-   "consecutive_failures": 3,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-11-10T09:13:15Z",
@@ -6228,14 +6627,140 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T09:55:15Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T09:55:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 109332,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:00:06Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:00:06Z",
+     "code": "",
+     "items": 1,
+     "ms": 108055,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:05:10Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:05:10Z",
+     "code": "",
+     "items": 1,
+     "ms": 51544,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:12:54Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:12:54Z",
+     "code": "",
+     "items": 1,
+     "ms": 100845,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:16:10Z",
+     "code": "",
+     "items": 1,
+     "ms": 54575,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 52803,
+     "ok": true
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:34:28Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:34:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 54041,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-02T12:15:18Z",
+    "at": "2026-12-03T10:34:28Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is empty"
    },
-   "last_success": "2026-11-27T13:32:51Z",
+   "last_success": "2026-12-03T10:34:28Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:openrouter",
@@ -6243,7 +6768,7 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "consecutive_successes": 0,
    "history": [
     {
@@ -6672,17 +7197,55 @@
      "items": 0,
      "ms": 0,
      "ok": null
+    },
+    {
+     "at": "2026-12-03T09:53:04Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-03T09:53:04Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-02T13:45:06Z",
+    "at": "2026-12-03T09:53:04Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "[pollinations/openai-fast] [500]: Oh snap, something went wrong on our end. We're on it! (reset after 5s)"
+    "message": "unusable answer: the answer is not valid JSON"
    },
    "last_success": "2026-12-02T13:44:23Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:pollinations",
+   "state": "healthy"
+  },
+  "ai:requesty|gateway": {
+   "acceptance": null,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
+   "history": [
+    {
+     "at": "2026-12-03T09:53:04Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    }
+   ],
+   "last_error": {
+    "at": "2026-12-03T09:53:04Z",
+    "code": "UPSTREAM_BROKEN",
+    "message": "the gateway's answer had no message"
+   },
+   "last_success": "",
+   "pause": null,
+   "route": "gateway",
+   "source": "ai:requesty",
    "state": "healthy"
   },
   "ai:xkiro|gateway": {
@@ -6826,7 +7389,7 @@
   },
   "ai:zhipu|gateway": {
    "acceptance": null,
-   "consecutive_failures": 13,
+   "consecutive_failures": 24,
    "consecutive_successes": 0,
    "history": [
     {
@@ -7115,12 +7678,89 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T09:55:15Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T09:59:02Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:00:06Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:05:02Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:11:43Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:02Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:24:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:34:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-02T18:42:25Z",
+    "at": "2026-12-03T10:34:28Z",
     "code": "RATE_LIMITED",
-    "message": "All models rate-limited after 1 attempt. Soonest cooldown reset ~89s. Attempt trail: zhipu/glm-4.7-flash key1: rate_limited. Last error: Zhipu AI API error 429: 该模型当前访问量过大，请您稍后再试. Failover stopped because no other route could take the request: 1 route checked (1 failed earlier this request). Soonest"
+    "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys. This request pinned model 'glm-4.7-flash'; use \"auto\" to allow other models."
    },
    "last_success": "2026-11-25T18:30:00Z",
    "pause": null,
@@ -7130,7 +7770,7 @@
   },
   "ai:zhipu|model:glm-4.7-flash": {
    "acceptance": null,
-   "consecutive_failures": 5,
+   "consecutive_failures": 8,
    "consecutive_successes": 0,
    "history": [
     {
@@ -7167,12 +7807,33 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T10:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:16:10Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-03T10:17:05Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-11-25T10:14:15Z",
+    "at": "2026-12-03T10:17:05Z",
     "code": "RATE_LIMITED",
-    "message": "All models exhausted: 1 route checked (1 rate-limited or on cooldown). Add more API keys or wait for rate limits to reset. Soonest reset ~10m."
+    "message": "2 keys are paused by provider free limits, and the first comes back in about 6 minutes. Add keys from more providers in Keys."
    },
    "last_success": "",
    "pause": null,
