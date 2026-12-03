@@ -98,5 +98,88 @@
   "lanes": [
    "pool"
   ]
+ },
+ {
+  "provider": "xkiro",
+  "model": "xkiro/mistralai/mistral-large-2512",
+  "date": "2026-12-03",
+  "reason": "[xkiro/mistralai/mistral-large-2512] [404]: Model \"mistralai/mistral-large-2512\" does not exist. (reset after 2m)",
+  "runs_dead": 2,
+  "places": [
+   {
+    "label": "claim_verify_json",
+    "position": 7,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "brief_json",
+    "position": 5,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "competitor_ideas_json",
+    "position": 4,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "brief_review_json",
+    "position": 4,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "seed_judge_json",
+    "position": 4,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "account_verify_json",
+    "position": 4,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "creator_chain_json",
+    "position": 2,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "listen_learn_json",
+    "position": 0,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "voice_creative_json",
+    "position": 12,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "seo_lens_json",
+    "position": 11,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "storyboard_json",
+    "position": 10,
+    "line": "      - {provider: xkiro, model: xkiro/mistralai/mistral-large-2512}"
+   },
+   {
+    "label": "pool",
+    "position": 22,
+    "line": "  - {provider: xkiro, model: \"xkiro/mistralai/mistral-large-2512\"}"
+   }
+  ],
+  "lanes": [
+   "account_verify_json",
+   "brief_json",
+   "brief_review_json",
+   "claim_verify_json",
+   "competitor_ideas_json",
+   "creator_chain_json",
+   "listen_learn_json",
+   "pool",
+   "seed_judge_json",
+   "seo_lens_json",
+   "storyboard_json",
+   "voice_creative_json"
+  ]
  }
 ]

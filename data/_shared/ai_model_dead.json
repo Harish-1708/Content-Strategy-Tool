@@ -1,7 +1,12 @@
 {
- "xkiro/xkiro/mistralai/mistral-large-2512": {
-  "last": "2026-12-02",
-  "reason": "[xkiro/mistralai/mistral-large-2512] [404]: Model \"mistralai/mistral-large-2512\" does not exist. (reset after 2m)",
+ "anyapi/recursive/flint-v1.0:free": {
+  "last": "2026-12-03",
+  "reason": "Not Found",
+  "streak": 1
+ },
+ "ovh/Qwen3-Embedding-8B": {
+  "last": "2026-12-03",
+  "reason": "The model `Qwen3-Embedding-8B` does not exist.",
   "streak": 1
  }
 }
