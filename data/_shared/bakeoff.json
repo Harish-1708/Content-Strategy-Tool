@@ -1,12 +1,12 @@
 {
- "at": "2026-12-02T20:21:06Z",
+ "at": "2026-12-03T13:39:13Z",
  "report": {
   "agent_browser": {
    "answered": 9,
    "checks": 9,
-   "gain": 0.265,
-   "median_seconds": 2.53,
-   "parity": 0.996,
+   "gain": 0.278,
+   "median_seconds": 2.04,
+   "parity": 0.982,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
@@ -15,7 +15,7 @@
   "current": {
    "answered": 9,
    "checks": 9,
-   "median_seconds": 0.48,
+   "median_seconds": 0.43,
    "ran": true,
    "tried": 9,
    "verdict": "BASELINE",
@@ -24,24 +24,24 @@
   "lightpanda": {
    "answered": 9,
    "checks": 9,
-   "gain": 0.262,
-   "median_seconds": 1.69,
-   "parity": 0.997,
+   "gain": 0.267,
+   "median_seconds": 1.58,
+   "parity": 0.987,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
    "why": ""
   },
   "obscura": {
-   "answered": 6,
-   "checks": 6,
-   "gain": 0.261,
-   "median_seconds": 19.2,
-   "parity": 0.664,
+   "answered": 9,
+   "checks": 9,
+   "gain": 0.277,
+   "median_seconds": 26.58,
+   "parity": 0.982,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
-   "why": "exit 1, 0 characters: Fetching https://duderobe.com/...\n\u001b[2m2026-12-02T20:22:28.007301Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2mobscura_bro"
+   "why": ""
   }
  },
  "urls": [
