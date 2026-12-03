@@ -5,6 +5,10 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "anthropic openai": {
+   "at": "2026-12-03",
+   "yes": false
+  },
   "audible removes": {
    "at": "2026-12-02",
    "yes": false
@@ -31,6 +35,10 @@
   },
   "nvidia reinstates jensen huang as ceo": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "nvidia spacex": {
+   "at": "2026-12-03",
    "yes": false
   },
   "trust people talk": {

@@ -2250,16 +2250,9 @@
   },
   "ai:cohere|gateway": {
    "acceptance": null,
-   "consecutive_failures": 6,
+   "consecutive_failures": 7,
    "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-11-14T05:00:40Z",
-     "code": "",
-     "items": 1,
-     "ms": 377,
-     "ok": true
-    },
     {
      "at": "2026-11-14T05:00:40Z",
      "code": "",
@@ -3652,12 +3645,19 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T12:29:19Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-03T10:24:55Z",
+    "at": "2026-12-03T12:29:19Z",
     "code": "RATE_LIMITED",
-    "message": "3 keys are paused by provider free limits, and the first comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-reasoning-08-2025'; use \"auto\" to allow other models."
+    "message": "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-03-2025'; use \"auto\" to allow other models."
    },
    "last_success": "2026-12-02T20:01:49Z",
    "pause": null,
@@ -4059,7 +4059,7 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 2,
    "history": [
     {
      "at": "2026-11-10T08:54:44Z",
@@ -5110,6 +5110,13 @@
      "items": 1,
      "ms": 7033,
      "ok": true
+    },
+    {
+     "at": "2026-12-03T12:29:19Z",
+     "code": "",
+     "items": 1,
+     "ms": 589,
+     "ok": true
     }
    ],
    "last_error": {
@@ -5117,7 +5124,7 @@
     "code": "RATE_LIMITED",
     "message": "3 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-03T10:37:02Z",
+   "last_success": "2026-12-03T12:29:19Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -7211,6 +7218,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-03T12:29:19Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
     }
    ],
    "last_error": {

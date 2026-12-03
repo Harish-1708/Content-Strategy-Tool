@@ -4803,14 +4803,14 @@
      },
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 1,
+      "requests": 2,
       "tokens": 0
      }
     },
     "cost_usd": 0.0,
-    "failures": 3,
+    "failures": 4,
     "latency_ms": 0,
-    "requests": 3,
+    "requests": 4,
     "tokens_in": 0,
     "tokens_out": 0
    },
@@ -4843,16 +4843,16 @@
      },
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens": 950
+      "requests": 4,
+      "tokens": 1540
      }
     },
     "cost_usd": 0.0,
     "failures": 17,
-    "latency_ms": 65378,
-    "requests": 31,
-    "tokens_in": 30730,
-    "tokens_out": 35655
+    "latency_ms": 65967,
+    "requests": 32,
+    "tokens_in": 30994,
+    "tokens_out": 35981
    },
    "kilo": {
     "by_lane": {
@@ -4893,14 +4893,14 @@
     "by_lane": {
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 2,
+      "requests": 3,
       "tokens": 670
      }
     },
     "cost_usd": 0.0,
-    "failures": 2,
+    "failures": 3,
     "latency_ms": 567,
-    "requests": 2,
+    "requests": 3,
     "tokens_in": 670,
     "tokens_out": 0
    },
