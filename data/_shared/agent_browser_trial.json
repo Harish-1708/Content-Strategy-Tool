@@ -1,0 +1,14 @@
+{
+ "runs": [
+  {
+   "at": "2026-12-03T16:53:32Z",
+   "site": "instagram",
+   "url": "",
+   "gate": "stopped: the shared gate says reuse (last read 2026-12-03T09:08 by acceptance)",
+   "steps": [],
+   "state": "NOT RUN",
+   "html_chars": 0,
+   "note": "stopped: the shared gate says reuse (last read 2026-12-03T09:08 by acceptance)"
+  }
+ ]
+}
