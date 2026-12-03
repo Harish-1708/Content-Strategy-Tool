@@ -108,7 +108,9 @@ class JinaReader:
             raise K.Failure(K.RATE_LIMITED, "the reader's free limit was reached; it rests before the next use", retry_after=polite.parse_retry_after(got.get("retry-after")))
         if status in (401, 402, 403) and self.api_key:
             raise K.Failure(K.NEED_SETUP, f"the reader rejected the API key ({status})")
-        if status in (401, 402, 403):
+        if status == 401:
+            raise K.Failure(K.NEED_SETUP, "the reader refused a request that carried no API key (401): Jina's reader asks for its free API key, so set the JINA_API_KEY secret (a free key from jina.ai, no card) or choose another reader; this run sent no key")
+        if status in (402, 403):
             raise K.Failure(K.RATE_LIMITED if status == 402 else K.PLATFORM_BLOCKED, f"the reader refused the request ({status})")
         if status >= 500:
             raise K.Failure(K.UPSTREAM_BROKEN, f"the reader answered {status}")

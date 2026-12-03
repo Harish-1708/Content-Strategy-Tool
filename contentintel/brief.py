@@ -396,6 +396,26 @@ def _left_text(violations):
     return f"{errors} rule error(s) and {len(violations) - errors} warning(s) left"
 
 
+def checks_text(record):
+    """The whole picture of what the checks left, in one sentence the run summary, the notes and the JSON all agree with (Follow-up 13 item 5: Brief #15's header said "0 rule error(s) and 0 warning(s) left" while the validator bank counted a warning, the reviewer said revise and the status was needs review: three different checkers, one of them named in the header and the others not).
+    Rule and claim checks, the validator bank and the independent reviewer are each named with their own counts; the status is explained by which of them asked for review."""
+    bank = record.get("validator_findings") or []
+    b_err = sum(1 for f in bank if f.get("severity") == "error")
+    b_rules = sorted({f.get("rule", "") for f in bank if f.get("rule")})
+    review = record.get("review") or {}
+    problems = len(review.get("problems") or [])
+    why = []
+    if errors_of(record.get("violations") or []):
+        why.append("a rule or claim error")
+    if b_err:
+        why.append("a validator-bank error")
+    if review.get("verdict") == "revise":
+        why.append("the reviewer asked for a revision")
+    return (f"{_left_text(record.get('violations') or [])} (rules and claims); validator bank: {b_err} error(s) and {len(bank) - b_err} warning(s)" + (f" ({', '.join(b_rules)})" if b_rules else "")
+            + f"; reviewer: {review.get('verdict', 'none')}" + (f" ({problems} problem(s), the same finding as the validator bank when they name the same text)" if problems else "")
+            + (f"; status {record['status']}" + (f" because of {', '.join(why)}" if why else "") if record.get("status") else ""))
+
+
 def pick_best(candidates, judge, budget, models):
     """The best of several briefs. candidates: [{model, brief, violations, ...}]. Returns (index of winner, notes)."""
     if len(candidates) == 1:
@@ -517,10 +537,12 @@ def build_docx(brief, brand, meta, items, images, violations, ruleset, notes):
             doc.add_paragraph(f"Original: {item['url'] or 'no link'}")
             if item["drive_folder_url"]:
                 doc.add_paragraph(f"Saved files: {item['drive_folder_url']}")
-    asked, left_out = relevant_open_questions(ruleset.open_questions, brief)
+    asked, left_out, off_topic = split_open_questions(ruleset.open_questions, brief)
     review = [f"[{v['severity']}] {v['where']}: {v['message']}" for v in violations] + [f"Open question: {q}" for q in asked]
     if left_out:
         notes = list(notes) + [f"{len(left_out)} open question(s) in the rules file name concepts or kinds of concept this brief does not have and were left out"]
+    if off_topic:
+        notes = list(notes) + [f"{len(off_topic)} brand-level open question(s) in the rules file are about a subject this brief does not contain and were left out (they are asked of a brief that does)"]
     review += [f"For a person to check: {r}" for r in ruleset.judgement_rules] + [f"Note: {n}" for n in notes]
     if review:
         doc.add_heading("Needs review", 1)
@@ -607,20 +629,35 @@ def gate_violations(brief, reg):
 _CONCEPT_NUMBERS = re.compile(r"[Cc]oncepts?\s*\(?\s*((?:\d+(?:\s*(?:,|and|to|-|\u2013)\s*)?)+)")
 
 
+def _question_text(q):
+    return str(q.get("text") if isinstance(q, dict) else q)
+
+
+def split_open_questions(questions, brief):
+    """(kept, dropped_by_shape, dropped_by_topic), all as plain text. A question is either a line of text or {text, only_if: [words]}: the second kind is a brand-level question about one subject (a licence, a held-back idea) and is asked only of a brief whose own text mentions one of those words (Follow-up 13 item 6: BR-0004, a Dad's-gift carousel, carried a Shark Tank licence question and a UFC/giveaway/press question although its one concept names neither). Numbers past the brief's last concept and kinds of concept the brief is not are dropped as before."""
+    n, kind = len(brief.get("concepts", [])), brief.get("kind") or "video"
+    body = json.dumps({"concepts": brief.get("concepts", []), "audience": brief.get("audience", ""), "title": brief.get("title", "")}, ensure_ascii=False).lower()
+    kept, by_shape, by_topic = [], [], []
+    for q in questions:
+        text = _question_text(q)
+        numbers = [int(x) for m in _CONCEPT_NUMBERS.finditer(text) for x in re.findall(r"\d+", m.group(1))]
+        low = text.lower()
+        about_kinds = {k for k in KINDS if f"{k} concept" in low}
+        words = [str(w).lower() for w in (q.get("only_if") or [])] if isinstance(q, dict) else []
+        if (numbers and max(numbers) > n) or (about_kinds - {kind}):                      # numbers past the brief's last concept, or a kind of concept this brief is not
+            by_shape.append(text)
+        elif words and not any(w in body for w in words):
+            by_topic.append(text)
+        else:
+            kept.append(text)
+    return kept, by_shape, by_topic
+
+
 def relevant_open_questions(questions, brief):
     """(kept, dropped): the rules file's open questions that can be asked of THIS brief. A question that names concept numbers the brief does not have ('Concepts 1, 5 and 6' in a 5-concept brief), or a kind of concept it is not
-    ('the video concepts' in a static brief), is left out and listed as left out (BR-0004 printed questions about a Concept 6 and about video concepts that did not exist)."""
-    n, kind = len(brief.get("concepts", [])), brief.get("kind") or "video"
-    kept, dropped = [], []
-    for q in questions:
-        numbers = [int(x) for m in _CONCEPT_NUMBERS.finditer(q) for x in re.findall(r"\d+", m.group(1))]
-        low = q.lower()
-        about_kinds = {k for k in KINDS if f"{k} concept" in low}
-        if (numbers and max(numbers) > n) or (about_kinds - {kind}):                      # numbers past the brief's last concept, or a kind of concept this brief is not
-            dropped.append(q)
-        else:
-            kept.append(q)
-    return kept, dropped
+    ('the video concepts' in a static brief), is left out and listed as left out (BR-0004 printed questions about a Concept 6 and about video concepts that did not exist). Questions with only_if words are judged by split_open_questions: here they count as dropped when their subject is absent."""
+    kept, by_shape, by_topic = split_open_questions(questions, brief)
+    return kept, by_shape + by_topic
 
 
 def allowed_offers(ruleset):

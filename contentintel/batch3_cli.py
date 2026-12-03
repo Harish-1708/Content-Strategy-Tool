@@ -16,7 +16,7 @@ from .brands import list_brand_slugs
 def add_parsers(sub, common):
     p = sub.add_parser("batch3", help="forecasting (TimesFM), the CLIP stock corpus, MoneyPrinterTurbo drafts (off until a host is ready) and the Concat gate")
     common(p)
-    p.add_argument("--action", choices=["forecast", "stock-index", "stock-search", "mpt-drafts", "mpt-hooks", "mpt-status", "concat-discover", "concat-gate", "concat-auto"], required=True)
+    p.add_argument("--action", choices=["forecast", "stock-index", "stock-search", "mpt-drafts", "mpt-hooks", "mpt-status", "openmontage", "concat-discover", "concat-gate", "concat-auto"], required=True)
     p.add_argument("--brand", default="all")
     p.add_argument("--query", default="", help="stock-search: the script line or idea to find a picture for")
     p.add_argument("--hooks", default="", help="mpt-hooks: other opening lines, separated by |")
@@ -204,7 +204,54 @@ def run_concat(args, store, now, *, runner=subprocess.run, probe=OM.probe_video)
     return 0 if result["verdict"] == "GO" or (result["verdict"] == "NOT RUN" and args.action != "concat-auto") else 1
 
 
+def run_openmontage(args, store, now, *, environ=None, **kw):
+    """OPENMONTAGE AS A PIPELINE: script check -> stock corpus -> a SCORED choice of renderer -> render -> the quality gate, every step in one manifest (data/<brand>/extras/openmontage_run.json). It uses the pieces already built
+    (openmontage.choose/score, StockCorpus, Manifest, quality_gate) and renders through MoneyPrinterTurbo: on a host (MPT_URL) or inside the job (workflows/mpt-job.yml). With no renderer reachable it stops after the scored choice and says so.
+    It never publishes: no step does."""
+    environ = environ if environ is not None else os.environ
+    cfg = MPT.load_config(args.mpt_config)
+    try:
+        MPT.ensure_on(cfg, environ)
+        reachable = True
+    except MPT.MptOff as exc:
+        reachable, why = False, str(exc)
+    code = 0
+    for slug in _slugs(args):
+        last = store.read_extra(slug, "last_brief")
+        run = OM.Manifest(f"openmontage-{slug}-{now[:10]}", Path(args.data_dir) / slug / "extras" / "openmontage_run.json", now)
+        step = run.start("script check", "brief", {"brand": slug})
+        ok_script = bool(last and last.get("status") == "ready" and not [v for v in (last.get("violations") or []) if v.get("severity") == "error"])
+        run.finish(step, output="ready" if ok_script else "not ready", ok=ok_script, note="" if ok_script else "no brief, or its status is not 'ready', or it has an error violation: nothing is rendered from it")
+        corpus = OM.StockCorpus(Path(args.data_dir) / slug / "extras" / "stock_corpus.json")
+        step = run.start("stock corpus", "stock_corpus", {"items": len(corpus.items)})
+        run.finish(step, output=f"{len(corpus.items)} indexed picture(s)", ok=True, note="the corpus is searched by the stock-search action; the renderer takes its own stock footage (Pixabay/Pexels)")
+        candidates = [{"name": "MoneyPrinterTurbo", "healthy": reachable, "quality": 0.6, "headroom": 1.0, "reliability": 0.8, "latency_s": 40, "cost_usd": 0.0, "capability": 1.0, "terms": 1.0},
+                      {"name": "stock slideshow (not built)", "healthy": False, "quality": 0.3}]
+        best, ranking = OM.choose(candidates)
+        step = run.start("choose renderer", "score", {"candidates": [c["name"] for c in candidates]})
+        run.finish(step, output=best["name"] if best else "none", ok=best is not None, note="; ".join(f"{r['name']} {r['score']}" for r in ranking))
+        print(f"openmontage: {slug}: renderer ranking: " + "; ".join(f"{r['name']} {r['score']}" + ("" if r.get("healthy", True) else " (not reachable)") for r in ranking))
+        if not ok_script or best is None:
+            print(f"openmontage: {slug}: stopped before rendering: " + ("the brief is not ready" if not ok_script else why))
+            run.close(now)
+            code = code or 1
+            continue
+        run.close(now)
+        sub = argparse_copy(args, "mpt-drafts")
+        code = code or run_mpt(sub, store, now, environ=environ, **{k: v for k, v in kw.items() if k in ("http", "fetch", "probe", "sleep", "getter")})
+    return code
+
+
+def argparse_copy(args, action):
+    import copy
+    new = copy.copy(args)
+    new.action = action
+    return new
+
+
 def run_batch3(args, store, now, **kw):
+    if args.action == "openmontage":
+        return run_openmontage(args, store, now, **{k: v for k, v in kw.items() if k in ("environ", "http", "fetch", "probe", "sleep", "getter")})
     if args.action == "forecast":
         return run_forecast(args, store, now, **{k: v for k, v in kw.items() if k == "model_loader"})
     if args.action in ("stock-index", "stock-search"):

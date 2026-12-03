@@ -158,6 +158,9 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
             store.save_pending(brand.slug, {"snapshot": path, "count": len(records),
                                             "created_at": now})
             wrote = ["snapshot", "pending"]
+            gone = store.prune_snapshots(brand.slug, now)                                 # the first-save path prunes too (Follow-up 13 item 19): a catalogue waiting for its baseline can change again and again, and each change adds a file; pending.json's own snapshot is never removed
+            if gone:
+                wrote.append(f"pruned {len(gone)} old snapshot(s)")
         return SyncResult(state="needs_baseline", gate=gate, snapshot_path=path,
                           wrote=wrote, **common)
 

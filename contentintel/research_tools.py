@@ -615,6 +615,20 @@ def _save_analysis(store, slug, record):
     body = {"note": "video analyses: facts, comment text, speech and pace, with the route each came by", "items": items[:100]}
     (store.write_shared("analyses", body) if shared else store.write_extra(slug, "analyses", body))
     print("Analysis saved: " + ("data/_shared/analyses.json" if shared else f"data/{slug}/extras/analyses.json") + f" ({len(items)} kept)")
+    print("Saved record, in one line (what the file now holds; if any other line of this run's log or any summary of it differs, the file is the record): " + record_digest(record))
+
+
+def record_digest(record):
+    """One line made from the record that was just saved, never from anything else: address, uploader, posted, length, size, likes, comments, views, cuts and shots, Motion Score, comments captured, speech. Follow-up 13 item 9: Analyze #57's summary and its saved entry disagreed on nearly every number; the saved entry is the record, and this line says what it holds so a summary can be checked against it in one look."""
+    facts, pace = record.get("facts") or {}, record.get("pace") or {}
+    style = record.get("style") or {}
+    size = f"{pace.get('width')}x{pace.get('height')}" if pace.get("width") else "size not measured"
+    speech = record.get("speech") or {}
+    return (f"{record.get('url')} | uploader {facts.get('uploader', 'unknown')} | posted {facts.get('posted', 'unknown')} | {facts.get('duration_s', pace.get('duration_s', '?'))} s | {size} | "
+            f"likes {facts.get('likes', '?')} | comments {facts.get('comments', '?')} | views {facts.get('views', '?')} | "
+            + (f"{pace.get('cuts')} cut(s) in {pace.get('shots')} shot(s), average shot {pace.get('avg_shot_s')} s" if pace else "pace not measured")
+            + f" | Motion Score {style.get('motion_score', 'not measured')} | {len(record.get('comments') or [])} comment text(s) captured | speech "
+            + ("captured via " + str(speech.get("backend")) if speech.get("captured") else "not captured"))
 
 
 def run_pool(args, *, gateway_dir=None):

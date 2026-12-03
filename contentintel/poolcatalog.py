@@ -167,7 +167,9 @@ def official_only(groups):
     kept = [s for s in groups.get("recommended") or [] if s.get("official") == "yes"]
     out["hidden_not_official"] = len(groups.get("recommended") or []) - len(kept)
     out["recommended"] = kept
-    out["avoid"] = []
+    avoided = groups.get("avoid") or []
+    out["avoid"] = [s for s in avoided if s.get("official") == "yes"]                 # an official provider whose own terms verdict is 'avoid' stays visible: hiding it would hide the warning with it. The others are counted as hidden, not dropped silently.
+    out["hidden_not_official"] += len(avoided) - len(out["avoid"])
     return out
 
 
@@ -177,7 +179,7 @@ def render(groups, where):
     ok = [s for s in groups.get("recommended") or [] if s["tos"] == ["ok"] or s.get("cleared")]
     other = [s for s in groups.get("recommended") or [] if not (s["tos"] == ["ok"] or s.get("cleared"))]
     if groups.get("hidden_not_official"):
-        lines.append(f"Official free tiers only: {groups['hidden_not_official']} candidate(s) not confirmed as the provider's own free tier are hidden (rerun without --official-only to see them).")
+        lines.append(f"Official free tiers only: {groups['hidden_not_official']} candidate(s) not confirmed as the provider's own free tier are hidden (rerun with --all-providers to see them).")
     groups = dict(groups, recommended=ok + other)
     labels = (("recommended", f"Candidates (recurring or keyless free tier; the catalogue's terms verdict is not 'avoid'): {len(ok)} with verdict ok first, then {len(other)} with caution, ambiguous or unknown"),
               ("avoid", "Listed, not recommended: the catalogue's own terms verdict is 'avoid' (the owner decides)"),

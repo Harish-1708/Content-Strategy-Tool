@@ -30,7 +30,7 @@ from .videofetch import classify_failure, cookie_file, platform_of, video_page
 from .export import price_range
 from .providers import ProviderError
 
-KINDS = {"meta_ads": "ad", "instagram": "social post", "tiktok": "social post", "facebook": "social post", "observatory": "competitor finding", "web": "web result"}
+KINDS = {"meta_ads": "ad", "instagram": "social post", "tiktok": "social post", "facebook": "social post", "reddit": "social post", "observatory": "competitor finding", "web": "web result"}
 DECISION_USE = {"use", "yes", "y", "approved", "approve", "✓", "✔", "✅"}
 DECISION_MAYBE = {"maybe", "?", "unsure"}
 DECISION_SKIP = {"skip", "no", "n", "reject", "rejected", "pass"}
@@ -46,7 +46,7 @@ class IdeaBankError(Exception):
 @dataclass(frozen=True)
 class IdeaBankSettings:
     enabled: bool = True
-    sources: tuple = ("meta_ads", "instagram", "tiktok", "facebook", "observatory")
+    sources: tuple = ("meta_ads", "instagram", "tiktok", "facebook", "reddit", "observatory")
     max_new_per_run: int = 60
     score_batch: int = 8
     max_scoring_calls: int = 16
@@ -88,7 +88,7 @@ _IDEABANK_KEYS = {"enabled", "sources", "max_new_per_run", "score_batch", "max_s
                     "enrich_calls_per_run", "enrich_batch", "cover_lookups_per_run"}
 _PLANNER_KEYS = {"max_keywords", "max_hashtags", "max_queries", "max_questions", "max_pages"}
 _BRIEF_KEYS = {"models", "max_concepts", "max_calls", "images_per_item"}
-_SOURCES = ("meta_ads", "instagram", "tiktok", "facebook", "observatory")
+_SOURCES = ("meta_ads", "instagram", "tiktok", "facebook", "reddit", "observatory")
 
 
 def _whole(value, where, minimum=0):

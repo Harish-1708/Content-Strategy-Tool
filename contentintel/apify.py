@@ -168,11 +168,11 @@ def reddit_lane(path="research.yaml"):
         return "always"
 
 
-REDDIT_NO_LOGIN_ACTOR = "trudax/reddit-scraper"
+REDDIT_NO_LOGIN_ACTOR = "trudax/reddit-scraper-lite"
 
 
 def reddit_fallback_actor(path="research.yaml"):
-    """The Apify actor asked for Reddit when the stored session token is refused (expired): one that takes a search address and no login. research.yaml apify.reddit_fallback_actor; 'off' or false switches it off (returns ''). Default trudax/reddit-scraper.
+    """The Apify actor asked for Reddit when the stored session token is refused (expired): one that takes a search address and no login. research.yaml apify.reddit_fallback_actor; 'off' or false switches it off (returns ''). Default trudax/reddit-scraper-lite (the full trudax/reddit-scraper answered "Invalid input" live in Voice #49).
     Not proven live: Reddit through Apify is held by the owner, so this is only ever asked when the hold is lifted."""
     try:
         import yaml
@@ -246,7 +246,7 @@ class Apify(Provider):
                 wait = int(retry_after) if str(retry_after or "").isdigit() else 2 ** attempt
                 self.sleep(min(wait, 30))
                 continue
-            raise ProviderError(f"{self.label}: HTTP {status}: {self._clean(self._apify_reason(body, text))[:240]}" + self._why_run_failed(body))
+            raise ProviderError(f"{self.label}: HTTP {status}: {self._clean(self._apify_reason(body, text))[:120]}" + self._why_run_failed(body))
         raise ProviderError(f"{self.label}: gave up after retries ({last})")
 
     def _why_run_failed(self, body):
@@ -262,7 +262,10 @@ class Apify(Provider):
             status, got, _retry = self.http("GET", f"{self.base}/actor-runs/{run_id}", params=None, json_body=None, headers=self._auth(), timeout=20)
             data = (got.get("data") if isinstance(got, dict) else None) or {}
             said = str(data.get("statusMessage") or "").strip()
-            return f" (run {run_id} {data.get('status', '')}: the actor said: {self._clean(said)[:240]})" if said else f" (run {run_id}: the actor gave no reason)"
+            tail = self._log_tail(run_id) if str(data.get("status", "")) == "FAILED" or not said else ""
+            if said:
+                return f" (run {run_id} {data.get('status', '')}: the actor said: {self._clean(said)[:240]})" + (f" (last error in its log: {tail})" if tail else "")
+            return f" (run {run_id}: the actor gave no status message" + (f"; last error in its log: {tail})" if tail else ")")
         except Exception:                                                                 # noqa: BLE001
             return f" (run {run_id}; its status message could not be read)"
 

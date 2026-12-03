@@ -345,8 +345,10 @@ def test_the_health_command_runs_the_clean_up_only_when_auto_update_is_on_and_pu
 def test_the_two_dead_models_are_out_of_every_chain_and_on_the_removed_list_and_restoring_them_gives_back_the_old_file():
     lanes = Path("ai_lanes.yaml").read_text(encoding="utf-8")
     removed = json.loads(Path("ai_removed_models.json").read_text(encoding="utf-8"))
-    assert sorted((e["provider"], e["model"]) for e in removed) == [("anyapi", "dots-studio/dots-3-note-preview:free"), ("nvidia", "google/gemma-4-31b-it")]
-    assert "provider: nvidia, model: google/gemma-4-31b-it" not in lanes and "dots-3-note-preview" not in lanes and all(e["places"] and e["reason"] for e in removed)
+    first_two = {("anyapi", "dots-studio/dots-3-note-preview:free"), ("nvidia", "google/gemma-4-31b-it")}                       # the two the first clean-up removed; later daily clean-ups add more entries (xkiro, 2026-12-03) and the list only grows
+    assert first_two <= {(e["provider"], e["model"]) for e in removed}
+    removed_all, removed = removed, [e for e in removed if (e["provider"], e["model"]) in first_two]
+    assert "provider: nvidia, model: google/gemma-4-31b-it" not in lanes and "dots-3-note-preview" not in lanes and all(e["places"] and e["reason"] for e in removed_all)
     assert "account_verify_json" in lanes and sum(len(e["places"]) for e in removed) == 13
     back = lanes
     for e in reversed(removed):

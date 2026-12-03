@@ -243,13 +243,15 @@ def parse_collect_config(data, where):
             raise CollectError(f"{where} ads.pages item {n} must be a https://www.facebook.com/... address")
         pages.append(item.strip())
     social = data.get("social") or {}
-    _keys(social, ("tiktok", "instagram", "facebook"), f"{where} social")
+    _keys(social, ("tiktok", "instagram", "facebook", "reddit"), f"{where} social")
     tiktok = social.get("tiktok") or {}
     _keys(tiktok, ("hashtags", "profiles", "searches"), f"{where} social.tiktok")
     instagram = social.get("instagram") or {}
     _keys(instagram, ("hashtags",), f"{where} social.instagram")
     facebook = social.get("facebook") or {}
     _keys(facebook, ("pages",), f"{where} social.facebook")
+    reddit = social.get("reddit") or {}
+    _keys(reddit, ("searches", "subreddits"), f"{where} social.reddit")
     auto_seeds = data.get("auto_seeds", True)
     if not isinstance(auto_seeds, bool):
         raise CollectError(f"{where} auto_seeds must be true or false")
@@ -275,6 +277,8 @@ def parse_collect_config(data, where):
                    "searches": _strings(tiktok.get("searches"), f"{where} social.tiktok.searches")},
         "instagram": {"hashtags": _strings(instagram.get("hashtags"), f"{where} social.instagram.hashtags")},
         "facebook": {"pages": _strings(facebook.get("pages"), f"{where} social.facebook.pages")},
+        "reddit": {"searches": _strings(reddit.get("searches"), f"{where} social.reddit.searches"),
+                   "subreddits": _strings(reddit.get("subreddits"), f"{where} social.reddit.subreddits")},
         "deep_research": {"questions": _strings(deep.get("questions"), f"{where} deep_research.questions"),
                           "context": " ".join(context.split())[:2000]}}
 

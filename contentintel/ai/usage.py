@@ -169,3 +169,51 @@ def billing_lines(report, registry=None):
             jobs = ", ".join(f"{lane} {lb['requests']}" for lane, lb in sorted(r["lanes"].items(), key=lambda kv: -kv[1]["requests"])[:5])
             lines.append(f"  {pid}: {r['requests']} request(s){cap}, {r['tokens']} tokens, ${r['cost_usd']:.4f}" + (f" | by job: {jobs}" if jobs else ""))
     return lines
+
+
+RECONCILE_TOLERANCE = 0.05                    # ArcReel's rule: the ledger's cost may differ from the price list's by at most 5%
+
+
+def reconcile(usage, registry, now, tolerance=RECONCILE_TOLERANCE):
+    """THE 5% RECONCILE GATE. For each provider with calls this month: the cost the LEDGER recorded against the cost the PRICE LIST (the registry's price per million tokens) gives for the same tokens, and, inside the ledger, the
+    provider's cost against the sum of its jobs' costs. Returns {month, tolerance, rows, ok, checked}; a row is 'ok', 'MISMATCH' (more than the tolerance apart) or 'cannot check' (a paid provider whose models are priced one by one: the ledger keeps tokens per
+    provider, not per model, so one price cannot be applied). A free provider must be recorded at exactly $0. Nothing is changed by the check; a mismatch is reported, never corrected silently."""
+    tokens, cost, lane_cost = {}, {}, {}
+    for day, providers in usage.data["days"].items():
+        if day[:7] != now[:7]:
+            continue
+        for pid, b in providers.items():
+            t = tokens.setdefault(pid, [0, 0])
+            t[0] += b["tokens_in"]
+            t[1] += b["tokens_out"]
+            cost[pid] = cost.get(pid, 0.0) + b["cost_usd"]
+            lane_cost[pid] = lane_cost.get(pid, 0.0) + sum(lb["cost_usd"] for lb in b.get("by_lane", {}).values())
+    rows = []
+    for pid in sorted(tokens):
+        ledger = round(cost[pid], 6)
+        row = {"provider": pid, "tokens_in": tokens[pid][0], "tokens_out": tokens[pid][1], "ledger_usd": ledger, "lanes_usd": round(lane_cost[pid], 6), "expected_usd": None, "status": "ok", "why": ""}
+        provider = registry.providers.get(pid) if hasattr(registry, "providers") else None
+        if provider is None:
+            row.update(status="cannot check", why="the provider is not in the registry now (a removed provider): no price list to compare with")
+        elif not provider.paid:
+            row["expected_usd"] = 0.0
+            if ledger != 0.0:
+                row.update(status="MISMATCH", why=f"a free provider is recorded at ${ledger:.6f}, the price list says $0")
+        elif not provider.price_per_million:
+            row.update(status="cannot check", why="priced model by model; the ledger keeps tokens per provider, not per model")
+        else:
+            expected = round((tokens[pid][0] * provider.price_per_million.get("input", 0) + tokens[pid][1] * provider.price_per_million.get("output", 0)) / 1_000_000, 6)
+            row["expected_usd"] = expected
+            if abs(ledger - expected) > tolerance * max(ledger, expected, 1e-9):
+                row.update(status="MISMATCH", why=f"the ledger says ${ledger:.6f}, the price list gives ${expected:.6f} for the same tokens (more than {int(tolerance * 100)}% apart)")
+        if row["status"] == "ok" and abs(ledger - row["lanes_usd"]) > tolerance * max(ledger, row["lanes_usd"], 1e-9):
+            row.update(status="MISMATCH", why=f"the provider total ${ledger:.6f} and the sum of its jobs ${row['lanes_usd']:.6f} are more than {int(tolerance * 100)}% apart")
+        rows.append(row)
+    return {"month": now[:7], "tolerance": tolerance, "rows": rows, "checked": sum(1 for r in rows if r["status"] != "cannot check"), "ok": not any(r["status"] == "MISMATCH" for r in rows)}
+
+
+def reconcile_lines(report):
+    bad = [r for r in report["rows"] if r["status"] == "MISMATCH"]
+    lines = [f"Reconcile gate ({report['month']}, within {int(report['tolerance'] * 100)}%): " + ("PASSED" if report["ok"] else f"FAILED for {len(bad)} provider(s)") + f"; {report['checked']} of {len(report['rows'])} provider(s) could be checked"]
+    lines += [f"  {r['provider']}: {r['status']}" + (f": {r['why']}" if r["why"] else "") for r in report["rows"] if r["status"] != "ok"]
+    return lines

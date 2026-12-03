@@ -413,13 +413,30 @@ class Registry:
         """Apply the Decision column of the two tabs (rows as read back from the sheet). Returns {applied, ignored}: a decision that is blank, unknown or not allowed is ignored and named."""
         applied, ignored, settled = 0, [], {"canon": [], "claims": []}                   # settled: the rows whose Decision is now reflected in their status (the sheet clears those cells)
         for row in (canon_rows or [])[1:]:
-            entry_id, decision = str(row[0]), str(row[-1]).strip().lower()
+            entry_id, decision = str(row[0]), str(row[1]).strip().lower()
+            sheet_text = row[2] if len(row) > 2 else None
+            current = self.state()["canon"].get(entry_id)
+            edited = bool(current and sheet_text is not None and " ".join(str(sheet_text).split()) and " ".join(str(sheet_text).split()) != " ".join(current["text"].split()))
+            if edited and not decision:
+                ignored.append(f"{entry_id}: its Text was edited in the sheet, but the edit is only taken with Decision = approve (the owner approves every text)")
+                continue
             if not decision:
                 continue
             word = {"approve": "approved", "approved": "approved", "reject": "rejected", "rejected": "rejected"}.get(decision)
             try:
                 if not word:
                     raise CanonError(f"{decision!r} is not approve or reject")
+                if edited and word == "approved" and any(e["section"] == current["section"] and e["status"] == "approved" and " ".join(e["text"].split()) == " ".join(str(sheet_text).split()) for e in self.state()["canon"].values()):
+                    settled["canon"].append(entry_id)                                  # this very text is already the approved one (the Decision cell was not cleared yet): applied once, never twice
+                    continue
+                if edited and word == "approved":                                    # THE TEXT PATH: the owner edited the text and approved it: the edited text becomes a NEW canon entry (owner-authored, source says so), approved at once; it replaces the section's earlier approved text.
+                    n = 1 + max([int(x) for x in re.findall(r"canon-(\d+)", self.path.read_text(encoding="utf-8") if self.path.is_file() else "")] or [0])
+                    new_id = f"canon-{n:04d}"
+                    self.append("canon_proposed", OWNER, at, id=new_id, section=current["section"], text=" ".join(str(sheet_text).split()), source=f"owner's edit of {entry_id} in the sheet", source_sha="", note=f"replaces the text of {entry_id}", needs=[], claims_used=[])
+                    self.decide_canon(new_id, "approved", OWNER, at, note=f"the owner's edited text of {entry_id}")
+                    applied += 1
+                    settled["canon"].append(entry_id)
+                    continue
                 if self.state()["canon"].get(entry_id, {}).get("status") == word:
                     settled["canon"].append(entry_id)
                     continue                                                        # the Decision cell still shows what was already applied: nothing to do
@@ -429,7 +446,7 @@ class Registry:
             except CanonError as exc:
                 ignored.append(f"{entry_id}: {exc}")
         for row in (claim_rows or [])[1:]:
-            cid, decision = str(row[0]), str(row[-1]).strip().lower()
+            cid, decision = str(row[0]), str(row[1]).strip().lower()
             if not decision:
                 continue
             try:
@@ -557,7 +574,10 @@ def rows_from_sheet(values):
     if "id" not in header or decision_at is None:
         return []
     i, d = header.index("id"), decision_at
-    return [["id", "decision"]] + [[str(r[i]) if i < len(r) else "", str(r[d]) if d < len(r) else ""] for r in values[1:]]
+    if "text" not in header:
+        return [["id", "decision"]] + [[str(r[i]) if i < len(r) else "", str(r[d]) if d < len(r) else ""] for r in values[1:]]
+    t = header.index("text")                                                                 # the canon tab: the owner's text edits travel with the decisions
+    return [["id", "decision", "text"]] + [[str(r[i]) if i < len(r) else "", str(r[d]) if d < len(r) else "", str(r[t]) if t < len(r) else None] for r in values[1:]]
 
 
 def load_seed(path):

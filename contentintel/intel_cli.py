@@ -170,10 +170,22 @@ def run_intel(args, store, now, fetch=None, head=None):
             store.write_extra(slug, "creative_intel", rep)
             print(f"{slug}: saved data/{slug}/extras/creative_intel.json")
     if args.action == "report":
-        cross = F.cross_brand(reports)
+        info = {}
+        for rep in reports:
+            try:
+                from . import brands as BR
+                b = BR.load_brand(rep["brand"], getattr(args, "brands_dir", "brands"))
+                latest = store.load_latest(rep["brand"]) if hasattr(store, "load_latest") else None
+                titles = [str(p.get("title") or "") for p in ((latest or {}).get("products") or {}).values()][:3] if isinstance(((latest or {}).get("products")), dict) else []
+                info[rep["brand"]] = {"name": getattr(b, "name", "") or rep["brand"], "sells": ", ".join(t for t in titles if t)}
+            except Exception:
+                info[rep["brand"]] = {"name": rep["brand"], "sells": ""}
+        cross = F.cross_brand(reports, info)
         store.write_shared("creative_intel", {"generated_at": now, "weights": F.WEIGHTS, "cross_brand": cross, "brands": {r["brand"]: r["sample"] for r in reports}})
         print("cross-brand: " + (f"winning in several brands: {', '.join(cross['winning_in_several_brands']) or 'none'}; could transfer: " + (", ".join(f"{t['formula']} (wins in {'/'.join(t['wins_in'])}, unused in {'/'.join(t['unused_in'])})" for t in cross["could_transfer"]) or "none") if not cross["note"] else cross["note"]))
         for idea in cross.get("ideas", []):
             print(f"cross-brand idea ({idea['kind']}): {idea['formula']} {idea['name']}: wins in {'/'.join(idea['wins_in'])}, not yet used in {'/'.join(idea['unused_in']) or 'none'}; adapt: {idea['adapt']}")
+            for target, line in (idea.get('adapt_by_brand') or {}).items():
+                print(f"    {line}")
         print("saved data/_shared/creative_intel.json (the cross-brand ideas are under cross_brand.ideas)")
     return 0

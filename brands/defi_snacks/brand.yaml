@@ -22,3 +22,10 @@ facts:
   expected: [allergens, nutrition_facts, images]
 
 gate: {}
+
+# Pages of the shop that hold reviews written into the page itself (not in any product page): the Reviews run opens them in a browser and reads the rendered page.
+# DeFi's wall ("REAL PEOPLE. REAL RESULTS.", section #defi-reviews, 30 reviews) is on one of these; add the exact path when you know it.
+review_pages: ["/", "/pages/reviews"]
+
+# Where this brand's Idea Bank images and videos go in Google Drive (the same layout as the other brands: one folder per item inside it). The folder must be shared with the service account.
+drive_folder_id: "1snKjvrdy69FZbJxaps7aqfVscSU1Rt-J"

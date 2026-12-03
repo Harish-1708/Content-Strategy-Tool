@@ -132,7 +132,42 @@ def verify_claim(reg, name, claim, *, search, get, claude, now, report, max_page
     report.setdefault("log", []).append({"id": cid, "text": claim["text"][:120], "queries": queries, "found": len(urls), "read": read_urls, "outcome": outcome,
                                          "supports": [(s["url"], s["medium"], "close" if s["close"] else "far", s["risk"]) for s in supports], "contradicts": [(c["url"], c["medium"]) for c in contradicts]})
     reg.record_evidence(cid, supports, contradicts, outcome, now, recheck=recheck)                       # always recorded, so a claim that was checked is not checked again and the owner can see what was found
+    if outcome == "conflicted" and contradicts and not (max_calls and report["calls"] >= max_calls):
+        propose_correction(reg, claim, contradicts, judge=judge, now=now, report=report)               # THE CORRECTION LOOP: a wrong claim was caught, so look for the right version and offer it
     return outcome
+
+
+CORRECT_SYSTEM = ("A claim about a brand was contradicted by a public source. Write the CORRECTED claim: one short factual sentence that says only what the source's quotation supports. "
+                  "Answer JSON only: {\"corrected\": \"the corrected claim, or empty if the quotation does not give a clear correct version\", \"quote\": \"the exact words of the quotation it rests on\"}. "
+                  "Use only the quotation: no extra facts, no superlatives, no numbers that are not in it.")
+
+
+def propose_correction(reg, claim, contradicts, *, judge, now, report):
+    """For a claim a source contradicted: ask for the correct version, from the contradicting quotation ONLY, and add it as a NEW UNVERIFIED claim that names the one it corrects. The owner still decides (nothing here
+    is verified or approved); the wrong claim stays as it is (conflicted). The correction is kept only when the quotation it names really is one of the contradicting quotations and every number in it appears there."""
+    import re as _re
+    best = contradicts[0]
+    try:
+        report["calls"] += 1
+        got = judge.json_task(CORRECT_SYSTEM, f"Claim (wrong): {claim['text']}\nSource quotation: {best['quote']}", 300) or {}
+    except Exception as exc:                                                             # noqa: BLE001
+        report["errors"] += 1
+        report["notes"].append(f"{claim['id']}: the corrected version could not be written ({SR._why(exc)})")
+        return None
+    text, quote = " ".join(str(got.get("corrected") or "").split()), " ".join(str(got.get("quote") or "").split())
+    if not text or text.lower() == claim["text"].strip().lower():
+        report["notes"].append(f"{claim['id']}: the source gives no clear correct version; nothing was proposed")
+        return None
+    if " ".join(best["quote"].split()).lower().find(quote.lower()) < 0 or len(quote) < 15:
+        report["notes"].append(f"{claim['id']}: the proposed correction did not rest on the source's own words; it was dropped")
+        return None
+    source_numbers = set(_re.findall(r"\d[\d,.]*", best["quote"]))
+    if any(n not in source_numbers for n in _re.findall(r"\d[\d,.]*", text)):
+        report["notes"].append(f"{claim['id']}: the proposed correction has a number the source does not: it was dropped")
+        return None
+    new_id = reg.add_claim(text, claim["category"], "unverified", best["url"], f"PROPOSED CORRECTION of {claim['id']} (a source contradicted it): the source says: \"{quote[:200]}\". The owner decides.", C.TOOL, now)
+    report.setdefault("corrections", []).append({"wrong": claim["id"], "proposed": new_id, "source": best["url"]})
+    return new_id
 
 
 def log_lines(report, prefix="canon:   "):

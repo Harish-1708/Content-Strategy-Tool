@@ -59,6 +59,32 @@ def _whole(text, limit=600):
 INSTAGRAM_POST = re.compile(r"/(reel|p|tv)/([A-Za-z0-9_-]{5,})")
 
 
+INSTAGRAM_PAGE_WHY = {
+    "locked": "Instagram showed its ACCOUNT-LOCKED recovery screen (\"We locked your account\"): the stored login is locked until its owner recovers the account; nothing was read and the session must not be presented again until then",
+    "challenge": "Instagram showed a security check (challenge): nothing was read and the session must not be presented again until the check is cleared",
+    "login_wall": "Instagram showed its login page: the stored session was not accepted",
+    "private": "the profile is private or its posts are hidden from this login",
+    "not_found": "Instagram says this profile does not exist",
+}
+
+
+def page_state(body, final_url=""):
+    """What an Instagram page is, from its text and address: locked, challenge, login_wall, private, not_found or '' (a normal profile). Follow-up 13 item 2: the account-locked screen holds no 'log in' words, so Footage #8 called it 'private, empty, or not loaded'."""
+    text = " ".join(str(body or "").lower().split())
+    url = str(final_url or "").lower()
+    if any(w in text for w in ("we locked your account", "choose a way to recover", "your account has been locked", "locked your account to protect")):
+        return "locked"
+    if "/challenge" in url or any(w in text for w in ("confirm it's you", "confirm its you", "suspicious login attempt", "we detected unusual activity", "security check", "enter the code we sent", "checkpoint")):
+        return "challenge"
+    if "/accounts/login" in url or "log in" in text or "log into instagram" in text or "sign up for instagram" in text:
+        return "login_wall"
+    if "this account is private" in text or "this account is private." in text:
+        return "private"
+    if "sorry, this page isn't available" in text or "page isn't available" in text:
+        return "not_found"
+    return ""
+
+
 def instagram_post_links(account, cookie_text, limit=LIST_LIMIT, launcher=None):
     """(posts, reason): the newest post and reel links on an Instagram profile, read by an ordinary Chromium that carries the same login session the collectors use.
 
@@ -92,15 +118,17 @@ def instagram_post_links(account, cookie_text, limit=LIST_LIMIT, launcher=None):
                         page.mouse.wheel(0, 1500)
                         page.wait_for_timeout(1500)
                     links = page.eval_on_selector_all("a[href]", "els => els.map(e => e.href)")
-                    return links, page.inner_text("body")[:2000], page.url
+                    return links, page.inner_text("body")[:3000], page.url
                 finally:
                     browser.close()
     try:
         links, body, final = launcher(account["url"])
     except Exception as exc:                                                                  # noqa: BLE001 - a failed read is said, never raised
         return [], f"the browser could not read the profile ({exc.__class__.__name__}: {_whole(exc, 200)})"
-    if "/accounts/login" in (final or "") or (not links and "log in" in (body or "").lower()):
-        return [], "Instagram showed its login page: the stored session was not accepted"
+    state = page_state(body, final)
+    has_posts = any(INSTAGRAM_POST.search(str(h)) for h in links)
+    if state in ("locked", "challenge") or "/accounts/login" in (final or "") or (state == "login_wall" and not has_posts):
+        return [], INSTAGRAM_PAGE_WHY[state] + (f' (the page said: "{_whole(" ".join((body or "").split()), 160)}")' if (body or "").strip() else "")
     posts, seen = [], set()
     for kind_first in ("reel", "p", "tv"):                                                    # reels first: they are the videos
         for href in links:
@@ -109,7 +137,8 @@ def instagram_post_links(account, cookie_text, limit=LIST_LIMIT, launcher=None):
                 seen.add(m.group(2))
                 posts.append({"id": m.group(2), "url": f"https://www.instagram.com/{m.group(1)}/{m.group(2)}/", "title": "", "seconds": None})
     if not posts:
-        return [], "the profile page held no post or reel links (private, empty, or not loaded)"
+        why = INSTAGRAM_PAGE_WHY.get(state) or "the profile page held no post or reel links (private, empty, or not loaded)"
+        return [], why + (f' (the page said: "{_whole(" ".join((body or "").split()), 160)}")' if (body or "").strip() else "")
     return posts[:limit], ""
 
 
@@ -155,7 +184,7 @@ def _age_days(then, now):
         return 10 ** 6
 
 
-def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get, sleep=time.sleep, max_new=MAX_NEW_DEFAULT, max_mb=200, pause=8.0, find_accounts=None, no_search_why="", limited=None, list_instagram=None):
+def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get, sleep=time.sleep, max_new=MAX_NEW_DEFAULT, max_mb=200, pause=8.0, find_accounts=None, no_search_why="", limited=None, list_instagram=None, list_instagram_apify=None):
     """Fetch what is new for one brand. Returns (lines to print, number of clips brought in). `find_accounts(brand)` -> account_find's result is the last resort when the brand's own file and pages name no account: a search and a pool reviewer find and confirm them."""
     from . import account_find as AF
     limited = limited if limited is not None else set()                                   # platforms that answered 'rate limited' earlier in this run (shared by the brands): left alone for the rest of it
@@ -213,9 +242,17 @@ def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get,
         posts, why = [], ""
         if account["platform"] == "instagram" and list_instagram is not None:
             posts, browser_why = list_instagram(account)
+            if not posts and ("LOCKED" in browser_why or "security check" in browser_why):        # a locked or challenged account is left completely alone for the rest of the run: no download, no listing, no second presentation of the session
+                limited.add("instagram")
+                failures.append({"account": f"instagram {account['name']}", "at": now, "why": browser_why})
+                lines.append(f"{brand.slug}: instagram {account['name']}: nothing listed ({browser_why}); Instagram is left alone for the rest of this run")
+                continue
+            apify_why = ""
+            if not posts and list_instagram_apify is not None:
+                posts, apify_why = list_instagram_apify(account)
             if not posts:
                 posts, ytdlp_why = list_posts(account, run_list)
-                why = f"the browser read: {browser_why}; yt-dlp's listing: {ytdlp_why}" if not posts else ""
+                why = f"the browser read: {browser_why}; " + (f"Apify's profile read: {apify_why}; " if apify_why else "") + f"yt-dlp's listing: {ytdlp_why}" if not posts else ""
         else:
             posts, why = list_posts(account, run_list)
         if not posts and ("429" in why or "rate" in why.lower()):
@@ -261,3 +298,78 @@ def fetch_brand(brand, brand_raw, store, drive, now, *, run_list, download, get,
     store.write_extra(brand.slug, "footage_fetch", ledger)
     lines.append(f"{brand.slug}: brought in {brought} new clip(s); {len(ledger['fetched'])} fetched in all" + (f"; {len(failures)} refused or failed (reasons above)" if failures else ""))
     return lines, brought
+
+
+def guarded_instagram_lister(store, now, cookie_text, site_cfg, *, health_path="data/_shared/sessions_health.json", launcher=None, reader=None):
+    """The Instagram profile reader behind the same safeguards Collect and Acceptance use (Follow-up 13 items 1 and 2).
+
+    v11 gave Footage a browser read of every Instagram profile on every run, with no gap and no look at the Sessions verdict; Footage #8 ran 14.4 hours after the Sessions check had said REJECTED for Instagram, and the account
+    was found locked at Acceptance #29 two hours later. Now a profile is read only when (1) the last Sessions check for Instagram did not say REJECTED (no verdict at all is allowed: it was never checked), (2) the shared read gate (read_gate.decide: the
+    12 hour gap and the daily page cap) allows a read, and (3) nothing in this run has already found the account locked or challenged. Every read is written to the page log, so Collect and Acceptance count it. Returns lister(account) -> (posts, reason)."""
+    import json
+    from pathlib import Path
+    from . import read_gate as RG
+    reader = reader or instagram_post_links
+    mem = {"gate": None, "pages": 0, "stop": ""}
+
+    def verdict():
+        try:
+            return str((json.loads(Path(health_path).read_text(encoding="utf-8")).get("instagram") or {}).get("state") or "")
+        except (OSError, ValueError):
+            return ""
+
+    def lister(account):
+        if mem["stop"]:
+            return [], mem["stop"]
+        if mem["gate"] is None:
+            state = verdict()
+            page_log = store.read_page_log()
+            action, outcome = RG.decide(page_log, "instagram", site_cfg, now)
+            if state == "REJECTED":
+                mem["gate"] = "stop"
+                mem["stop"] = "the last Sessions check said Instagram REJECTED the stored session, so the session was not presented in a browser (refresh INSTAGRAM_SESSION_B64 in the Sessions workflow)"
+            elif action != "read":
+                mem["gate"] = "stop"
+                mem["stop"] = f"careful mode: Instagram was last read at {str((outcome or {}).get('at', ''))[11:16] or '?'} UTC by {(outcome or {}).get('by', 'an earlier run')} ({'inside the ' + format(site_cfg.get('min_hours_between_runs'), 'g') + ' hour gap' if action == 'reuse' else 'the day page cap is used'}), so the profile was not read in a browser this run"
+            else:
+                mem["gate"] = "read"
+            if mem["gate"] == "stop":
+                return [], mem["stop"]
+        posts, why = reader(account, cookie_text, launcher=launcher) if launcher else reader(account, cookie_text)
+        mem["pages"] += 1
+        page_log = store.read_page_log()
+        outcome_state = RG.OK if posts else RG.classify(why) if why else RG.ERROR
+        if not posts and ("LOCKED" in why or "security check" in why):
+            outcome_state = RG.WARNING if "LOCKED" in why else RG.CHALLENGE
+            mem["stop"] = why
+        RG.record(page_log, "instagram", now, by="footage", state=outcome_state, pages=1, detail=why or f"{len(posts)} post link(s)")
+        store.write_page_log(page_log)
+        return posts, why
+
+    lister.stopped = lambda: bool(mem["stop"])                                   # True once the gate, a REJECTED verdict or a lock stopped the browser reads: downloads then carry no Instagram login either
+    return lister
+
+
+def apify_instagram_lister(apify, limit=LIST_LIMIT, max_accounts=3, ceiling_usd=0.25):
+    """Post links from Apify's Instagram scraper (no login session is presented, so no account is put at risk): lister(account) -> (posts, reason). At most max_accounts profiles per run, one call each, never retried. Unproven live (Follow-up 13 item 2): the answer's shape is read defensively and a surprise is a plain reason, not an error."""
+    used = {"n": 0}
+
+    def lister(account):
+        if apify is None:
+            return [], "no APIFY_TOKEN"
+        if used["n"] >= max_accounts:
+            return [], f"Apify's profile read is limited to {max_accounts} profile(s) a run"
+        used["n"] += 1
+        try:
+            raw = apify.run("apify/instagram-scraper", {"directUrls": [account["url"]], "resultsType": "posts", "resultsLimit": limit}, max_items=limit, max_cost_usd=ceiling_usd)
+        except Exception as exc:                                                              # noqa: BLE001
+            return [], f"{exc.__class__.__name__}: {_whole(exc, 240)}"
+        posts, seen = [], set()
+        for row in raw if isinstance(raw, list) else []:
+            m = INSTAGRAM_POST.search(str((row or {}).get("url") or "")) if isinstance(row, dict) else None
+            if m and m.group(2) not in seen:
+                seen.add(m.group(2))
+                posts.append({"id": m.group(2), "url": f"https://www.instagram.com/{m.group(1)}/{m.group(2)}/", "title": "", "seconds": None})
+        return (posts[:limit], "") if posts else ([], "Apify returned no post links for the profile")
+
+    return lister

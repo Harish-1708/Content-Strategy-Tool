@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 from .. import contract
 from ..contract import Failure
+from . import structured
 
 
 @dataclass
@@ -65,13 +66,21 @@ class GatewayClient:
         if not str(base_url).startswith(("http://127.0.0.1", "http://localhost", "http://[::1]")):
             raise ValueError("the gateway must be reached on localhost; it is never exposed as a public address")
         self.base_url, self.api_key, self.http, self.clock = str(base_url).rstrip("/"), api_key, http or default_http, clock
+        self.refused = set()
 
     def complete(self, route, system, prompt, max_tokens, timeout=90, expect_platform=None, lane=None):
         messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
         t0 = self.clock()
+        request = {"model": route.get("gateway_model") or route["model"], "messages": messages, "max_tokens": max_tokens, "temperature": 0}
+        fmt = structured.response_format_for(route.get("provider"), lane, self.refused)
+        if fmt:
+            request["response_format"] = fmt
         try:
-            status, body, headers = self.http("POST", self.base_url + "/v1/chat/completions", headers={"Authorization": "Bearer " + self.api_key, "Content-Type": "application/json"},
-                                              body={"model": route.get("gateway_model") or route["model"], "messages": messages, "max_tokens": max_tokens, "temperature": 0}, timeout=timeout)
+            status, body, headers = self.http("POST", self.base_url + "/v1/chat/completions", headers={"Authorization": "Bearer " + self.api_key, "Content-Type": "application/json"}, body=request, timeout=timeout)
+            if fmt and status in (400, 422) and structured.refusal(str((body or {}).get("error") if isinstance(body, dict) else body)):
+                self.refused.add(route.get("provider"))                       # the provider does not take a response format: ask again without it, and remember
+                request.pop("response_format")
+                status, body, headers = self.http("POST", self.base_url + "/v1/chat/completions", headers={"Authorization": "Bearer " + self.api_key, "Content-Type": "application/json"}, body=request, timeout=timeout)
         except Exception as exc:          # a network error, a timeout, a refused connection: classified, never raised raw
             raise Failure(contract.classify_exception(exc)["code"], f"the gateway could not be reached: {exc}") from None
         ms = int((self.clock() - t0) * 1000)
@@ -119,6 +128,7 @@ class DirectClient:
             if host == retired_host or host.endswith("." + retired_host):
                 raise Failure(contract.PROVIDER_RETIRED, why)
         self.base_url, self.token, self.http, self.clock = str(base_url).rstrip("/"), token, http or default_http, clock
+        self.refused = set()
 
     def _clean(self, text):
         return str(text).replace(self.token, "***") if self.token else str(text)
@@ -140,11 +150,19 @@ class DirectClient:
         messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
         headers = self._headers()
         body = self._body(route, messages, max_tokens)
+        fmt = structured.response_format_for(route.get("provider"), lane, self.refused)
+        if fmt:
+            body["response_format"] = fmt
         url = self.base_url + "/chat/completions"
         t0 = self.clock()
         try:
             for hop in range(2):
                 status, answer, reply = self.http("POST", url, headers=headers, body=body, timeout=timeout)
+                if fmt and status in (400, 422) and structured.refusal(str((answer or {}).get("error") if isinstance(answer, dict) else answer)):
+                    self.refused.add(route.get("provider"))                   # refused: ask again without it, and remember
+                    body.pop("response_format", None)
+                    fmt = None
+                    status, answer, reply = self.http("POST", url, headers=headers, body=body, timeout=timeout)
                 where = reply.get("Location") or reply.get("location") or ""
                 if status in (307, 308) and hop == 0 and self._same_host(where):          # the same request, to the same host: safe to repeat once
                     url = where

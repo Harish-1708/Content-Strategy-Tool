@@ -21,6 +21,8 @@ from . import intel_cli as intel_mod
 from . import read_gate as read_gate_mod
 from . import reviews_cli as reviews_mod
 from . import facebook_posts as facebook_mod
+from . import reddit_posts as reddit_mod
+from . import agent_browser_trial as abtrial_mod
 from . import learning as learning_mod
 from . import velocity as velocity_mod
 from . import observatory_ideas as obs_ideas_mod
@@ -210,6 +212,8 @@ def build_parser():
     intel_mod.add_parsers(sub, _common)
     reviews_mod.add_parsers(sub, _common)
     facebook_mod.add_parsers(sub, _common)
+    reddit_mod.add_parsers(sub, _common)
+    abtrial_mod.add_parsers(sub, _common)
     learning_mod.add_parsers(sub, _common)
     velocity_mod.add_parsers(sub, _common)
     obs_ideas_mod.add_parsers(sub, _common)
@@ -468,6 +472,21 @@ def _search_providers(args, purpose):
     return services.search_providers(hub, purpose, os.environ)
 
 
+def _brand_drive_folders(brands_dir="brands"):
+    """{brand name: Drive folder id} for every brand whose brand.yaml names one (drive_folder_id): the images go into THAT folder, the same way as the other brands' folders."""
+    import yaml
+    out = {}
+    for path in sorted(Path(brands_dir).glob("*/brand.yaml")):
+        try:
+            raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            continue
+        fid = drive_mod.parse_folder_id(str(raw.get("drive_folder_id") or ""))
+        if fid and raw.get("name"):
+            out[str(raw["name"])] = fid
+    return out
+
+
 def _drive():
     """A Drive client for the Idea Bank folder, or None (with the reason) when the secrets are not set."""
     key, raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", ""), os.environ.get("IDEA_BANK_FOLDER_ID", "")
@@ -475,7 +494,9 @@ def _drive():
     if not folder or not key.strip():
         return None, "IDEA_BANK_FOLDER_ID" if not folder else "GOOGLE_SERVICE_ACCOUNT_JSON"
     session, email = (_DRIVE_CONNECT or drive_mod.connect)(key)
-    return drive_mod.DriveClient(session, folder, email), ""
+    client = drive_mod.DriveClient(session, folder, email)
+    client.brand_folders = _brand_drive_folders()
+    return client, ""
 
 
 def _page_finder(claude, args):
@@ -790,7 +811,7 @@ def _brief_summary_line(record):
     unused = [i for i in record["items"] if i not in set(record.get("used_items", []))]
     return (f"  built from {len(record['items'])} approved item(s), {len(record.get('used_items', []))} of them used by the {len((record.get('content') or {}).get('concepts', []))} concept(s)"
             + (f" (not used: {', '.join(unused)}: the writer takes the items its concepts need, up to the concept limit)" if unused else "")
-            + f"; {brief_mod._left_text(record['violations'])}; written by {record.get('built_by', record['models'][0])}; reviewer: {(record.get('review') or {}).get('verdict', 'none')}"
+            + f"; {brief_mod.checks_text(record)}; written by {record.get('built_by', record['models'][0])}"
             + (f"; revision {record['revision']} of {record['revision_of']}" if record.get("revision_of") else ""))
 
 
@@ -1557,6 +1578,10 @@ def main(argv=None):
             return learning_mod.run_learn(args, store, sync_mod.utc_now())
         if args.cmd == "facebook":
             return facebook_mod.run_facebook(args, store, sync_mod.utc_now())
+        if args.cmd == "reddit":
+            return reddit_mod.run_reddit(args, store, sync_mod.utc_now())
+        if args.cmd == "agent-browser-trial":
+            return abtrial_mod.run_cli(args, store, sync_mod.utc_now())
         if args.cmd == "reviews":
             return reviews_mod.run_reviews(args, store, sync_mod.utc_now(), sniff="auto")
         if args.cmd == "footage":
@@ -1577,9 +1602,11 @@ def main(argv=None):
                     jar = str(Path(_tf.mkdtemp(prefix="footage-cookies-")) / "cookies.txt")
                     _vf.cookie_file(texts, Path(jar))
                 base = _video_runner(None) or (lambda *a, **k: (None, "yt-dlp is not installed"))
-                deps = {"run_list": _FOOTAGE_LISTER or subprocess.run, "download": (lambda url, dest, cookies, max_mb, timeout: base(url, dest, jar, max_mb, timeout)),
+                ig_lister = footage_fetch_mod.guarded_instagram_lister(store, sync_mod.utc_now(), texts[0], browser_mod.load_browser_settings(getattr(args, "browser_config", "browser.yaml"))["sites"]["instagram"])
+                deps = {"run_list": _FOOTAGE_LISTER or subprocess.run, "download": (lambda url, dest, cookies, max_mb, timeout: base(url, dest, None if ("instagram.com" in url and ig_lister.stopped()) else jar, max_mb, timeout)),
                         "get": lambda url: _rt.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30), "find_accounts": finder, "no_search_why": no_search_why,
-                        "list_instagram": lambda account: footage_fetch_mod.instagram_post_links(account, texts[0])} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, ""), "find_accounts": finder, "no_search_why": no_search_why}
+                        "list_instagram": ig_lister,
+                        "list_instagram_apify": footage_fetch_mod.apify_instagram_lister(apify_mod.build_apify(os.environ))} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, ""), "find_accounts": finder, "no_search_why": no_search_why}
             return footage_mod.run_footage(args, store, sync_mod.utc_now(), drive=drive, missing=missing, fetch_deps=deps)
         if args.cmd == "canon":
             return batch2_mod.run_canon(args, store, sync_mod.utc_now(), clients=lambda: _registry_clients(args, store))

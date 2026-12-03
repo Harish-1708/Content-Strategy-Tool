@@ -37,5 +37,8 @@ judgement_rules:
   - "Use 3,200+ five-star reviews; do not use 3,700+ without confirmation."
 
 open_questions:
-  - "Shark Tank line: license obtained, usage guidelines still to come."
-  - "The UFC idea and the held-back giveaway and press ideas need confirmation before build."
+  # A question with only_if is a brand-level question about ONE subject: it is printed in a brief only when that brief's own text mentions one of the words (Follow-up 13 item 6: BR-0004 carried both below although it names neither).
+  - text: "Shark Tank line: license obtained, usage guidelines still to come."
+    only_if: ["shark tank"]
+  - text: "The UFC idea and the held-back giveaway and press ideas need confirmation before build."
+    only_if: ["ufc", "giveaway", "press"]

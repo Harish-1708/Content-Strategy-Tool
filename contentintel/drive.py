@@ -126,6 +126,7 @@ class DriveClient:
     def __init__(self, session, root_id, email, sleep=None):
         self.session, self.root_id, self.email = session, root_id, email
         self.sleep = sleep or _SLEEP
+        self.brand_folders = {}                      # brand name -> the Drive folder id the owner named in brand.yaml (drive_folder_id); a brand without one gets its folder by name under the root, as before
 
     def _send(self, method, url, plain=False, **kw):
         for attempt in range(3):
@@ -164,6 +165,8 @@ class DriveClient:
         return made["id"]
 
     def brand_folder(self, brand_name):
+        if getattr(self, "brand_folders", {}).get(brand_name):
+            return self.brand_folders[brand_name]
         return self.ensure_folder(self.root_id, brand_name)
 
     def item_folder(self, brand_folder_id, idea_id, topic):

@@ -20,6 +20,7 @@ from urllib.parse import quote, quote_plus
 
 from . import connections as CONN
 from . import contract as K
+from . import reddit_archive
 from .apify import ApifyRunUnfinished, reddit_fallback_actor, reddit_held, reddit_lane, token_refused
 from .safety import scrub
 
@@ -381,6 +382,8 @@ class ApifyVoice:
         self.max_cost = None if max_cost_usd is None else max(0.0, float(max_cost_usd))
         self.run_usd_cap = max(0.25, min(10.0, float(run_usd_cap)))               # the most one workflow run may COMMIT (the sum of the ceilings of its calls): items are capped, but many small calls would otherwise add up in money
         self.committed_usd = 0.0
+        self.reddit_fallback_tried = False                                  # the no-login actor is asked at most once per run: it failed live twice in Voice #49
+        self.archive_http = None                                              # tests pass a fake; None = the real HTTPS call
         self.reddit_token_expired = False                                    # the stored Reddit session was refused in this run: the no-login actor is used for the rest of it
         self.reddit_failures = 0                                             # Reddit calls that failed in a row in this run: at REDDIT_BREAKER the actor is left alone
         self.asks_made = 0
@@ -412,22 +415,28 @@ class ApifyVoice:
         return max(0, min(self.day_room(), self.per_run - self.spent_this_run, self.monthly - self.ledger.month_used("voice_apify_items"), self.shared_cap - self.ledger.month_used("apify_items")))
 
     def _no_login_reddit(self, topic, n, exc, notes):
-        """When the stored Reddit session token was refused or has expired, ask the no-login actor once (apify.reddit_fallback_actor) and say so plainly; None when the failure is not a refused login, the fallback is off, or it fails too (the other brands and sources carry on)."""
-        if not token_refused(exc) or not self.reddit_tokens and "sessiontoken" not in str(exc).lower():
-            return None
-        self.reddit_token_expired = True
-        actor = reddit_fallback_actor()
-        notes.append(f"reddit: the stored Reddit session token was refused ({self._hide(scrub(str(exc), 120))}); it has probably expired: refresh REDDIT_SESSION_B64 in the Sessions workflow. Every other source and brand is still tried"
-                     + (f"; asking the no-login actor {actor} once instead" if actor else "; no no-login fallback is configured"))
-        if not actor or self.committed_usd + self.ceiling("reddit") > self.run_usd_cap:
-            return None
-        try:
-            raw = self.apify.run(actor, {"startUrls": [{"url": f"https://www.reddit.com/search/?q={quote(topic)}&sort=top"}], "maxItems": n, "maxPostCount": n, "skipComments": True}, max_items=n, max_cost_usd=self.ceiling("reddit"))
-        except Exception as exc2:                                                 # noqa: BLE001
-            notes.append(f"reddit: the no-login actor {actor} failed too: {exc2.__class__.__name__}: {self._hide(scrub(str(exc2), 200))}")
-            return None
-        notes.append(f"reddit: the no-login actor {actor} returned {len(raw)} post(s) for {topic!r}")
-        return raw
+        """When the Reddit actor call failed, say why in plain words and try the routes that need no login: (1) when the stored session token was refused (expired), the no-login actor once (apify.reddit_fallback_actor); (2) the public Reddit archive (reddit_archive.py: no login, no proxy, no Apify money). None when nothing answered (the other brands and sources carry on).
+        Follow-up 13 item 4: Voice #49's fallback failed with 'Invalid input' and Acceptance #30's with 'run-failed': both Trudax actors default to Apify's residential proxy (on hold), so the archive is asked next instead of the same actor again."""
+        expired = token_refused(exc) and (bool(self.reddit_tokens) or "sessiontoken" in str(exc).lower())
+        actor = reddit_fallback_actor() if expired else ""
+        if expired:
+            self.reddit_token_expired = True
+            notes.append(f"reddit: the stored Reddit session token was refused ({self._hide(scrub(str(exc), 120))}); it has probably expired: refresh REDDIT_SESSION_B64 in the Sessions workflow. Every other source and brand is still tried"
+                         + (f"; asking the no-login actor {actor} once instead" if actor else "; no no-login actor is configured"))
+        else:
+            notes.append(f"reddit: the Reddit actor failed ({self._hide(scrub(str(exc), 160))}); the public Reddit archive is asked instead")
+        if actor and self.committed_usd + self.ceiling("reddit") <= self.run_usd_cap and not self.reddit_fallback_tried:
+            self.reddit_fallback_tried = True
+            try:
+                raw = self.apify.run(actor, {"searches": [topic], "searchPosts": True, "searchComments": False, "skipComments": True, "maxItems": n, "maxPostCount": n, "sort": "top"}, max_items=n, max_cost_usd=self.ceiling("reddit"))
+                notes.append(f"reddit: the no-login actor {actor} returned {len(raw)} post(s) for {topic!r}")
+                if raw:
+                    return raw
+            except Exception as exc2:                                             # noqa: BLE001
+                notes.append(f"reddit: the no-login actor {actor} failed too: {exc2.__class__.__name__}: {self._hide(scrub(str(exc2), 300))}; asking the public Reddit archive")
+        rows, said = reddit_archive.search(topic, n, http=self.archive_http)
+        notes.append(f"reddit: {said}")
+        return rows or None
 
     def run(self, topic, share=None, entity="", reddit_backup=False):
         """(items, notes). `share` limits the items this one ask may read (competitors mode splits the run's allowance between the competitors; the brand itself is not asked). Raises nothing: a refusal or a missing allowance is a note."""

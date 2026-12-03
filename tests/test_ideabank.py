@@ -108,7 +108,7 @@ def test_every_setting_can_be_changed(tmp_path):
     ("ideabank", "enabled", "yes", "must be true or false"), ("ideabank", "save_videos", 1, "must be true or false"),
     ("ideabank", "score_batch", 0, "at least 1"), ("ideabank", "max_new_per_run", -3, "at least 1"), ("ideabank", "image_max_mb", 1.5, "whole number"),
     ("ideabank", "max_scoring_calls", True, "whole number"), ("ideabank", "claude_monthly_calls", "300", "whole number"),
-    ("ideabank", "sources", ["reddit"], "must be a list of: meta_ads, instagram, tiktok, facebook, observatory"), ("ideabank", "sources", [], "must be a list of"),
+    ("ideabank", "sources", ["myspace"], "must be a list of: meta_ads, instagram, tiktok, facebook, reddit, observatory"), ("ideabank", "sources", [], "must be a list of"),
     ("ideabank", "sources", "tiktok", "must be a list of"), ("planner", "max_queries", 0, "at least 1"),
     ("brief", "models", [], "list of model names"), ("brief", "models", [""], "list of model names"), ("brief", "models", "m", "list of model names"),
     ("brief", "max_concepts", 0, "at least 1"), ("brief", "images_per_item", -1, "at least 0")])

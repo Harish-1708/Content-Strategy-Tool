@@ -183,7 +183,7 @@ def test_the_owner_decisions_in_the_sheet_are_read_by_column_name_applied_once_a
     r = seeded(tmp_path)
     cid = r.propose_canon("positioning", "Positioning v1", "skill-a", "11" * 32, AT)
     claim = next(iter(r.state()["claims"]))
-    canon_values = [["Notes", "Decision", "id", "text"], ["", "approve", cid, "x"], ["", "", "canon-9999", "y"], ["", "maybe", "canon-0002", "z"]]
+    canon_values = [["Notes", "Decision", "id", "text"], ["", "approve", cid, "Positioning v1"], ["", "", "canon-9999", "y"], ["", "maybe", "canon-0002", "z"]]
     claim_values = [["id", "claim", "Decision", "Notes"], [claim, "c", "verified", ""], ["cl-nope", "c", "blocked", ""], [claim, "c", "", ""]]
     done = r.owner_decisions(C.rows_from_sheet(canon_values), C.rows_from_sheet(claim_values), at=AT)
     assert done["applied"] == 2 and len(done["ignored"]) == 2 and any("'maybe' is not approve or reject" in i for i in done["ignored"]) and any("cl-nope" in i for i in done["ignored"])

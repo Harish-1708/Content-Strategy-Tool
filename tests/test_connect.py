@@ -105,7 +105,12 @@ def test_the_eight_omniroute_providers_are_mapped_with_the_providers_own_ids_rec
         assert reg.providers[pid].omniroute == {"provider": OMNI[pid]} and reg.providers[pid].enabled is False
     for pid, omni_id in {k: v for k, v in OMNI.items() if k not in ("sambanova", "nara", "airforce", "bluesminds", "llm7", "navy")}.items():
         p = reg.providers[pid]
-        approved = [m.id for m in p.models if m.approved]
+        removed = {r["model"] for r in json.load(open("ai_removed_models.json", encoding="utf-8"))}                  # a model the daily provider-health clean-up took out of the lanes (dead twice in a row) is not expected in the pool any more
+        gone = [m.id for m in p.models if m.approved and m.id in removed]
+        approved = [m.id for m in p.models if m.approved and m.id not in removed]
+        if gone and not approved:                                                                          # xkiro, 2026-12-03: its only approved model died twice and was removed; the provider stays registered, idle, with the removal on record
+            assert p.omniroute == {"provider": omni_id} and not [r for r in pool if r["provider"] == pid], pid
+            continue
         assert p.omniroute == {"provider": omni_id} and p.enabled and p.terms["status"] == "upstream_documented" and p.terms["date"] in ("2026-11-17", "2026-11-19") and "not verified" in p.terms["trains_on_data"]
         assert approved and all(m.startswith(omni_id + "/") for m in approved) and p.credential_env and set(approved) <= {r["model"] for r in pool if r["provider"] == pid}, pid
         assert set(p.approved_classes) == {"public", "internal"} and p.override["approved_by"] == "Harish"                                 # under the owner's standing decision of 2026-11-03

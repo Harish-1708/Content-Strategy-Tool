@@ -1,0 +1,159 @@
+"""Reddit as a Collect source (Follow-up 13 item 29: the owner lifted the hold on 2026-12-02).
+
+What it collects: public Reddit posts about what each brand sells, from searches written in the brand's
+research.yaml (social.reddit.searches, social.reddit.subreddits) or, when nothing is written, from the brand's own
+ad keywords. The posts are saved as collected rows with source "reddit"; the Idea Bank then scores them like any other
+social post, and every idea names its source.
+
+Routes, in order, each failing into the next with a plain note (never an exception):
+1. the Apify Reddit actor with the stored Reddit session's token (REDDIT_SESSION_B64; capped by the same Apify money
+   caps as everything else: 25 cents a call, at most MAX_ACTOR_CALLS a run);
+2. the public Reddit archive (reddit_archive.py): no login, no proxy, no Apify money.
+The residential proxy stays on hold: nothing here asks for it. After one failed actor call the actor is left alone for
+the rest of the run (it failed live in Voice #49 and Acceptance #30), so a broken actor costs one call, not forty.
+"""
+import re
+import secrets
+
+from . import collectors as C
+from . import reddit_archive as archive
+
+SOURCE = "reddit"
+ACTOR = "trudax/reddit-scraper-lite"
+PER_QUERY = 10
+MAX_QUERIES = 4
+MAX_ACTOR_CALLS = 3
+ACTOR_CEILING_USD = 0.25
+
+
+def queries_for(cfg, brand_name=""):
+    """[(query, subreddit)] for one brand: its social.reddit.searches (each once, across all Reddit), then each of its social.reddit.subreddits with the brand's first search or its first ad keyword, then, when nothing is written, its ad keywords. At most MAX_QUERIES, each pair once."""
+    reddit = cfg.get("reddit") or {}
+    searches = [s for s in reddit.get("searches", []) if s]
+    subs = [re.sub(r"^/?r/", "", s) for s in reddit.get("subreddits", []) if s]
+    keywords = [k for k in (cfg.get("ads") or {}).get("keywords", []) if k]
+    out = [(s, "") for s in searches]
+    base = (searches or keywords or [brand_name])[0] if (searches or keywords or brand_name) else ""
+    out += [(base, s) for s in subs if base]
+    if not out:
+        out = [(k, "") for k in keywords]
+    seen, kept = set(), []
+    for pair in out:
+        if pair not in seen:
+            seen.add(pair)
+            kept.append(pair)
+    return kept[:MAX_QUERIES]
+
+
+def normalize_post(d, term=""):
+    """One collected row from an actor row or an archive row, or None without an id or words."""
+    if not isinstance(d, dict):
+        return None
+    url = str(d.get("url") or d.get("link") or d.get("permalink") or "")
+    if url.startswith("/"):
+        url = "https://www.reddit.com" + url
+    ident = str(d.get("id") or d.get("parsedId") or "").strip()
+    if not ident:
+        m = re.search(r"/comments/([a-z0-9]+)", url)
+        ident = m.group(1) if m else ""
+    title = str(d.get("title") or "").strip()
+    text = str(d.get("body") or d.get("text") or d.get("selftext") or "").strip()
+    if text in ("[removed]", "[deleted]"):
+        text = ""
+    if not ident or not (title or text):
+        return None
+    sub = str(d.get("subreddit") or d.get("communityName") or d.get("parsedCommunityName") or "").strip()
+    return C._row(SOURCE, ident, handle=re.sub(r"^r/", "", sub), title=title, text=text or title,
+                  url=url if url.startswith("http") else f"https://www.reddit.com/comments/{ident}/",
+                  posted_at=C._iso(d.get("createdAt") or d.get("created_utc") or d.get("createdAtISO")),
+                  likes=C._first_number(d.get("score"), d.get("upVotes")),
+                  comments=C._first_number(d.get("numComments"), d.get("numberOfComments"), d.get("num_comments")),
+                  found_via=term)
+
+
+def _read_with_actor(apify, token, query, subreddit, n):
+    payload = {"searches": [query], "searchPosts": True, "searchComments": False, "skipComments": True,
+               "maxItems": n, "maxPostCount": n, "sort": "top"}
+    if subreddit:
+        payload["searchCommunityName"] = subreddit
+    if token:
+        payload["sessionToken"] = token
+    return apify.run(ACTOR, payload, max_items=n, max_cost_usd=ACTOR_CEILING_USD)
+
+
+def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), archive_http=None, per_query=PER_QUERY, actor_state=None):
+    """(saved_new, notes) for one brand. Nothing to search for: a plain line saying what to add. `actor_state` is shared by all brands of one run, so one broken actor call stops the actor for the whole run."""
+    pairs = queries_for(cfg, getattr(brand, "name", "") or brand.slug)
+    if not pairs:
+        return 0, [f"{brand.slug}: no Reddit searches: add social.reddit.searches (and social.reddit.subreddits) to its research.yaml"]
+    known = {i.get("item_id") for rec in store.read_collected(brand.slug) for i in rec.get("items", [])}
+    notes, new, total, via_used = [], 0, 0, set()
+    state = actor_state if actor_state is not None else {}
+    for query, sub in pairs:
+        rows, via = [], ""
+        if apify is not None and not state.get("dead") and state.get("calls", 0) < MAX_ACTOR_CALLS:
+            state["calls"] = state.get("calls", 0) + 1
+            try:
+                raw = _read_with_actor(apify, tokens[0] if tokens else "", query, sub, per_query)
+                rows = [r for r in (normalize_post(d, query) for d in raw if isinstance(d, dict)) if r]
+                via = "apify"
+                notes.append(f"{brand.slug}: the Reddit actor returned {len(raw)} item(s) for {query!r}{' in r/' + sub if sub else ''}, {len(rows)} usable")
+            except Exception as exc:                                                    # noqa: BLE001 - a refusal or an outage is a note, then the archive
+                state["dead"] = True
+                notes.append(f"{brand.slug}: the Reddit actor failed ({exc.__class__.__name__}: {str(exc)[:300]}); it is left alone for the rest of this run and the public archive is used")
+        elif apify is None and not state.get("said_no_apify"):
+            state["said_no_apify"] = True
+            notes.append("no APIFY_TOKEN: the Reddit actor was not used; the public archive is the only route")
+        if not rows:
+            found, said = archive.search(query, per_query, subreddit=sub, http=archive_http)
+            rows = [r for r in (normalize_post(d, query) for d in found) if r]
+            via = "archive"
+            notes.append(f"{brand.slug}: {said}{' in r/' + sub if sub else ''}")
+        fresh = [r for r in rows if r["item_id"] not in known]
+        known.update(r["item_id"] for r in rows)
+        total += len(rows)
+        new += len(fresh)
+        via_used.add(via)
+        if rows:
+            store.append_collected(brand.slug, {"at": now, "run": run_id, "source": SOURCE, "key": C._key(SOURCE, [query, sub]),
+                                                "seeds": {"searches": [query], "subreddits": [sub] if sub else []}, "via": via,
+                                                "from_site_data": len(rows), "from_links": 0, "items": rows})
+    notes.append(f"{brand.slug}: {total} Reddit post(s) read from {len(pairs)} search(es), {new} new")
+    return new, notes
+
+
+def add_parsers(sub, common):
+    p = sub.add_parser("reddit", help="collect public Reddit posts about what each brand sells into the collected store (the Idea Bank then scores them): the Apify Reddit actor with the stored session first, the public archive after it; no login is hidden and no proxy is bought")
+    common(p)
+    p.add_argument("--brand", default="all")
+    p.add_argument("--all", dest="all_brands", action="store_true", help="every brand (the same as --brand all)")
+    p.add_argument("--per-query", type=int, default=PER_QUERY, help="the most posts kept per search")
+
+
+def run_reddit(args, store, now, environ=None, apify=None, archive_http=None):
+    """Exit code 0 when every brand was read or had nothing configured, 1 when a brand had searches but no post could be read."""
+    import os
+    from . import research as research_mod
+    from .apify import build_apify, reddit_held
+    from .brands import list_brand_slugs, load_brand
+    from .voice import reddit_session_tokens
+    environ = os.environ if environ is None else environ
+    if reddit_held():
+        print("reddit: on hold (research.yaml apify.reddit_hold is true): nothing was collected")
+        return 0
+    if apify is None:
+        apify = build_apify(environ)
+    tokens = reddit_session_tokens(environ)
+    print("reddit: " + (f"{len(tokens)} stored session token(s) are tried first" if tokens else "no stored Reddit session (REDDIT_SESSION_B64) holds a usable cookie; the actor is asked without a sessionToken and may refuse; the public archive follows"))
+    actor_state = {}
+    worst, run_id = 0, secrets.token_hex(4)
+    every = args.brand == "all" or getattr(args, "all_brands", False)
+    for slug in list_brand_slugs(args.brands_dir) if every else [args.brand]:
+        brand = load_brand(slug, args.brands_dir)
+        cfg = research_mod.load_brand_research(brand, root=args.brands_dir)["collect"]
+        new, notes = collect_brand(brand, cfg, store, now, run_id, apify=apify, tokens=tokens, archive_http=archive_http, per_query=args.per_query, actor_state=actor_state)
+        for line in notes:
+            print(f"reddit: {line}")
+        if any(n.startswith(f"{slug}: 0 Reddit post(s)") for n in notes):
+            worst = 1
+    return worst

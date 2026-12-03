@@ -41,6 +41,53 @@ def _days_between(old, new):
 SNIFF_GIVE_UP = 8                   # products in a row whose page, watched in a browser (buttons pressed, rendered page read), held no reviews: the browser is not used again in this run. 3 was too few: a store whose first products are gift cards or samples with no reviews stopped the browser before it reached a product that has some; 8 costs at most ~3 minutes of wasted watching and any success resets the count
 
 
+SITE_PAGES_DEFAULT = ("/", "/pages/reviews", "/pages/testimonials", "/pages/customer-reviews")      # pages that carry a brand's own review wall when no product page holds any
+
+
+def site_review_pages(brands_dir, slug):
+    """(configured, [paths]): brand.yaml's review_pages (pages of the shop that hold reviews written into the page itself, such as DeFi's #defi-reviews wall) when it names some, else the defaults (used only when the products gave no review at all)."""
+    import yaml
+    try:
+        raw = yaml.safe_load(open(Path(brands_dir) / slug / "brand.yaml", encoding="utf-8")) or {}
+    except (OSError, ValueError, yaml.YAMLError):
+        raw = {}
+    named = [str(x) for x in (raw.get("review_pages") or []) if str(x).startswith("/")]
+    return bool(named), (named or list(SITE_PAGES_DEFAULT))
+
+
+def _site_pages_pass(slug, brand, args, store, now, sniff, stats):
+    """Follow-up 13 item 3c: DeFi's reviews ("REAL PEOPLE. REAL RESULTS.", section #defi-reviews) are written into a page of the shop, not into any product page, so reading products found 0 of them. After the products, the shop's review pages are opened in the browser and the rendered page is read through the same parser. Only for a brand whose review_pages names pages, or whose products gave no review at all."""
+    if sniff is None:
+        return stats
+    configured, paths = site_review_pages(args.brands_dir, slug)
+    stored_from_products = [r for r in R.load(store, slug).get("reviews", []) if not str(r.get("handle", "")).startswith("site:")]
+    if not configured and stored_from_products:
+        return stats
+    for path in paths:
+        handle = "site:" + path
+        url = f"https://{brand.domain}{path}"
+        try:
+            answers = sniff(url)
+        except Exception as exc:                                                                     # noqa: BLE001 - a diagnostic, never a failure
+            stats["notes"].append(f"{handle}: the browser could not open it ({exc.__class__.__name__})")
+            continue
+        best = SN.best_answer(answers or [], brand.domain)
+        if not best:
+            stats["notes"].append(f"{handle}: no review list in the rendered page or its requests")
+            continue
+        addr, first_text, _count = best
+        reader = SN.build_reader(addr, SN.host_of(addr), handle)
+        rows = reader["parse"](first_text) if addr.startswith(SN.DOM_ADDRESS) else (SN.merge_answers(answers, addr, handle=handle, source=reader["source"]) or reader["parse"](first_text))
+        for r in rows:
+            r["handle"], r["source"] = handle, reader["source"]
+        added, _total = R.merge(store, slug, rows, reader["source"], now,
+                                progress={handle: {"complete": True, "pages": 1, "found": len({r["id"] for r in rows}), "note": f"the shop page {path} holds its reviews in the page itself", "read_at": now, "topup_at": now, "app": reader["app"], "product_id": "", "id_source": "", "shared_with": ""}})
+        stats["found"] += len({r["id"] for r in rows})
+        stats["new"] += added
+        stats["notes"].append(f"{handle}: {len(rows)} review(s) read from the rendered shop page, {added} new")
+    return stats
+
+
 def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
     """Read the brand's reviews from the public review apps, ALL of them. Each product page names the review app(s) the shop uses (Judge.me, Okendo, Yotpo ...); every reader that fits is TRIED in turn until one answers with reviews (naming
     an app does not say which one holds them), then that app's own public pages are read one after another until an empty page or a page with nothing new to this run: there is no page limit, the data ends the reading (the run's time
@@ -206,11 +253,46 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
         else:
             complete = True
             note = "no review app was named in this product page's HTML (a plain read cannot see reviews that scripts draw after the page loads, nor a store with no reviews)" + (f"; {sniff_note}" if sniff_note else "")
+        # Follow-up 13 item 3b: six Swoveralls products (a sample sale, a personalisation add-on, two beanies, a hat, a patch set) were retried on every run and never "read in full": no app held a review list for them in any run. A product that no reader and no browser
+        # watch has found a single review on, on this run and on the run before, is recorded as read in full with no reviews (the next top-up, days later, looks once more), so the run says plainly which products hold none instead of calling them unread forever.
+        attempts = (state.get(handle) or {}).get("attempts", 0) + 1 if (not chosen and not found) else 0
+        if not chosen and not found and not complete and attempts >= 2:
+            complete = True
+            note = (note + "; " if note else "") + f"read on {attempts} runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)"
+        # Follow-up 13 item 3: the button loop used to be reachable ONLY when no per-app reader answered, so a product served by the app's own API (30 Swoveralls products, 15 reviews each, "stopped after page 1") never met the browser and its
+        # "SEE MORE REVIEWS" button. Now a product whose app reader stopped at one full page, or whose set is shared store-wide, is also watched in the browser, and the browser's own pages replace the short read when they hold more.
+        if chosen and sniff is not None and html and not (state.get(handle) or {}).get("browser_checked") or (chosen and sniff is not None and html and args.force):
+            distinct = {r["id"] for r in found}
+            if shared_with or (pages <= 1 and len(distinct) >= 10):
+                answers = sniff(url)
+                if answers:
+                    best = SN.best_answer(answers, brand.domain)
+                    if best:
+                        addr, first_text, _count = best
+                        b_reader = SN.build_reader(addr, SN.host_of(addr), handle)
+                        merged = SN.merge_answers(answers, addr, handle=handle, source=b_reader["source"]) if not addr.startswith(SN.DOM_ADDRESS) else b_reader["parse"](first_text)
+                        if len({r["id"] for r in merged}) > len(distinct) or (shared_with and merged):
+                            stats["notes"].append(f"{handle}: the app's own address gave {len(distinct)} review(s){' (a store-wide set)' if shared_with else ''}; watching the page in a browser and pressing its more-reviews button gave {len(merged)}: the browser's reviews are kept")
+                            found, shared_with, complete, note = [dict(r, handle=handle, source=b_reader["source"]) for r in merged], "", True, ""
+                            pages = max(pages, 2)
+                            claimed = SN.claimed_total(first_text)
+                            if claimed:
+                                answer = first_text
+                elif answers is None:
+                    sniff = None
+        claimed = SN.claimed_total(answer) if (chosen and answer) else None
+        if claimed:
+            stats["claimed"] = stats.get("claimed", 0) + 1
+            have = len({r["id"] for r in found})
+            if claimed > have:
+                stats.setdefault("short", []).append(f"{handle} ({have} read of {claimed})")
+                complete = False if not shared_with else complete
+                note = (note + "; " if note else "") + f"the review app says {claimed} reviews, {have} were read"
         for r in found:
             seen_in_run.setdefault(r["id"], handle)
         added, total = R.merge(store, slug, found, "judge.me widget (all review pages)" if not chosen else chosen["source"], now,
                                progress={handle: {"complete": complete, "pages": pages, "found": len({r["id"] for r in found}), "note": note, "read_at": now, "topup_at": now if complete else (state.get(handle) or {}).get("topup_at", ""),
-                                                  "app": (chosen or {}).get("app") or (apps[0] if apps else ""), "product_id": (chosen or {}).get("product", ""), "id_source": (chosen or {}).get("id_source", ""), "shared_with": shared_with}})
+                                                  "app": (chosen or {}).get("app") or (apps[0] if apps else ""), "product_id": (chosen or {}).get("product", ""), "id_source": (chosen or {}).get("id_source", ""), "shared_with": shared_with, "attempts": attempts, "browser_checked": bool(sniff is not None) or bool((state.get(handle) or {}).get("browser_checked")), "claimed_total": claimed or 0}})
         state[handle] = R.load(store, slug)["collect"][handle]
         stats["products"] += 1
         stats["pages"] += pages
@@ -219,6 +301,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
         stats["complete"] += 1 if complete else 0
         if note and not complete:
             stats["notes"].append(f"{handle}: {note}")
+    stats = _site_pages_pass(slug, brand, args, store, now, sniff, stats)
     total_now = len(R.load(store, slug).get("reviews", []))
     collect = R.load(store, slug).get("collect", {})
     print(f"{slug}: read {stats['products']} of {len(todo)} product(s) ({stats['pages']} page(s) of reviews), found {stats['found']} review(s), {stats['new']} new; the store holds {total_now}; "
@@ -226,6 +309,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
           + (f"; app(s) that gave the reviews: {', '.join(sorted(worked))}" if worked else "")
           + (f"; hosts the product pages called when watched in a browser (none held a review list): {', '.join(sniff_seen)}" if sniff_seen else "")
           + (f"; {stats['gone']} product(s) gone from the store" if stats["gone"] else "")
+          + (f"; the review app stated a total for {stats['claimed']} product(s), {len(stats.get('short', []))} read short of it" + (": " + ", ".join(stats["short"][:8]) if stats.get("short") else "") if stats.get("claimed") else "; no review app stated a total for any product (nothing to compare the reads with)")
           + (f"; {sum(1 for e in collect.values() if e.get('shared_with'))} product(s) share a store-wide set of reviews" if any(e.get("shared_with") for e in collect.values()) else "")
           + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:10])))
     return 1 if stats["products"] == 0 and stats["notes"] and not stats["gone"] else 0

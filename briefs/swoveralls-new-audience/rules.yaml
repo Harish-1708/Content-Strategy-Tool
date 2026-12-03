@@ -34,5 +34,7 @@ judgement_rules:
   - "Check with John before commissioning new footage for Concept 2."
 
 open_questions:
-  - "Does 'sweatpants before overalls' apply to every hook that uses 'overalls', or only where both words appear in the hook?"
-  - "The Black, Dark Grey or Navy rule is written for static images. Does it also bind videos?"
+  - text: "Does 'sweatpants before overalls' apply to every hook that uses 'overalls', or only where both words appear in the hook?"
+    only_if: ["overalls"]
+  - text: "The Black, Dark Grey or Navy rule is written for static images. Does it also bind videos?"
+    only_if: ["black", "dark grey", "navy"]

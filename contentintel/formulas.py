@@ -286,7 +286,7 @@ def build_report(slug, bank, lib, now, top=20):
             "coverage": cov, "winners": win[:top], "formulas": formulas[:top], "opportunities": opps[:top], "weights": WEIGHTS, "notes": notes}
 
 
-def cross_brand(reports):
+def cross_brand(reports, brand_info=None):
     """Which formulas win in more than one brand, and which win in one brand while another brand's kept items never use them (a transferable idea). Needs at least two reports."""
     win = {}
     used = {}
@@ -304,8 +304,37 @@ def cross_brand(reports):
         for w in rep.get("winners", []):
             if w.get("formula"):
                 proof.setdefault(w["formula"], {}).setdefault(rep["brand"], []).append(w["id"])
-    ideas = ([{"kind": "wins in several brands", "formula": f, "name": names.get(f, ""), "wins_in": sorted(win[f]), "unused_in": sorted(brands - used.get(f, set())), "winning_items": proof.get(f, {}), "adapt": CROSS_ADAPT} for f in shared]
-             + [{"kind": "could transfer", "formula": t["formula"], "name": names.get(t["formula"], ""), "wins_in": t["wins_in"], "unused_in": t["unused_in"], "winning_items": proof.get(t["formula"], {}), "adapt": CROSS_ADAPT} for t in transfer])
+    best = {}                                                                         # where a formula wins in a brand by the formula report but no item cleared the winner bar, the best-scoring items that use it are the examples
+    for rep in reports:
+        for o in rep.get("opportunities", []):
+            if o.get("formula") and o["id"] not in proof.get(o["formula"], {}).get(rep["brand"], []):
+                best.setdefault(o["formula"], {}).setdefault(rep["brand"], []).append(o["id"])
+    info = brand_info or {}
+
+    def examples(f, wins_in):
+        out = {b: list(proof.get(f, {}).get(b, [])) for b in wins_in}
+        for b in wins_in:
+            if not out[b]:
+                out[b] = best.get(f, {}).get(b, [])[:3]                              # filled from the brand's best-scoring items with this formula, never left empty when the brand has any
+        return {b: v for b, v in out.items() if v}
+
+    def adapt_for(f, name, wins_in, targets):
+        """ONE note per target brand (not one fixed sentence): its name, what it sells and its voice file, with the winning brand's examples named."""
+        out = {}
+        for t in targets:
+            b = info.get(t) or {}
+            label = b.get("name") or t
+            sells = b.get("sells") or ""
+            out[t] = (f"For {label}: keep the structure of {f} {name}".rstrip() + f" (it wins in {'/'.join(wins_in)}); write the hook about " + (sells if sells else "this brand's own products")
+                      + f", in {label}'s own voice and rules file, with only claims {label}'s claim registry has verified; study the winning items of {'/'.join(wins_in)}, never copy them")
+        return out
+
+    def idea(kind, f, wins_in, unused):
+        return {"kind": kind, "formula": f, "name": names.get(f, ""), "wins_in": sorted(wins_in), "unused_in": unused, "winning_items": examples(f, sorted(wins_in)),
+                "adapt": CROSS_ADAPT, "adapt_by_brand": adapt_for(f, names.get(f, ""), sorted(wins_in), unused)}
+
+    ideas = ([idea("wins in several brands", f, win[f], sorted(brands - used.get(f, set()))) for f in shared]
+             + [idea("could transfer", t["formula"], t["wins_in"], t["unused_in"]) for t in transfer])
     return {"brands": sorted(brands), "winning_in_several_brands": shared, "could_transfer": transfer, "ideas": ideas,
             "note": "" if len(reports) >= 2 else "cross-brand needs at least two brands' reports"}
 

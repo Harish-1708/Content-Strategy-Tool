@@ -21,7 +21,7 @@ DEFAULT_GATE = {
     "sitemap_fail_missing": 0.25,
 }
 
-_TOP_KEYS = {"slug", "name", "platform", "domain", "category_schema",
+_TOP_KEYS = {"review_pages", "drive_folder_id", "slug", "name", "platform", "domain", "category_schema",
              "catalogue", "facts", "gate"}
 _CATALOGUE_KEYS = {"exclude", "active_tag", "status_rules", "flags",
                    "category_by_type", "category_by_audience", "audience", "family"}

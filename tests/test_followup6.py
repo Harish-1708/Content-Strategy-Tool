@@ -142,7 +142,7 @@ def test_a_failed_apify_run_says_why_in_the_actors_own_words():
         return 200, {"data": {"status": "FAILED", "statusMessage": "Reddit blocked the request from a datacenter address"}}, None
     with pytest.raises(Exception) as e:
         AP.Apify("tok", http=http, sleep=lambda s: None)._call_sync("trudax/reddit-scraper-lite", {}, max_items=1, max_cost_usd=0.25, timeout=30)
-    assert "HTTP 400" in str(e.value) and "the actor said: Reddit blocked the request from a datacenter address" in str(e.value) and calls == ["POST", "GET"]
+    assert "HTTP 400" in str(e.value) and "the actor said: Reddit blocked the request from a datacenter address" in str(e.value) and calls == ["POST", "GET", "GET"]          # the second read fetches the log tail of the failed run (v12)
     def dead(method, url, params=None, json_body=None, headers=None, timeout=30):
         if method == "POST":
             return 400, {"error": {"message": "Actor run did not succeed (run ID: AbCdEf0123456789x)"}}, None

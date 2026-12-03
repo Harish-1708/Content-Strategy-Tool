@@ -370,6 +370,7 @@ def run_canon(args, store, now, *, clients=None):
             # The OTHER kind of conflict: a claim that verify-claims marked CONFLICTED because a source contradicted it. It has no `conflicts_with` link to another claim (so the pair check above never sees it): it is
             # re-checked by running the public-source check on it again, which can now find the contradiction gone, a close source, or the conflict confirmed. Skills #45 re-checked nothing for want of this.
             by_evidence = [cid for cid, c in reg.state()["claims"].items() if c["status"] == "conflicted" and not c.get("owner_decided") and (c.get("evidence") or {}).get("contradicts")]
+            verifier, not_rechecked_ids = None, []
             if by_evidence:
                 _c2, search2, get2 = clients() if clients else (None, None, None)
                 verifier, vrep = _claim_verifier(reg, slug, args, claude, search2, get2, now, announce=True, extra_waiting=len(by_evidence))
@@ -379,12 +380,15 @@ def run_canon(args, store, now, *, clients=None):
                     verifier(by_evidence)
                     after = [reg.state()["claims"][c]["status"] for c in by_evidence]
                     outcomes = [vrep["outcomes"].get(c, "not checked") for c in by_evidence]
+                    not_rechecked_ids = [c for c, o in zip(by_evidence, outcomes) if o == "not checked"]
                     print(f"canon: {slug}: {len(by_evidence)} claim(s) conflicted by a source were re-checked from public sources: {after.count('verified')} now VERIFIED, {after.count('unverified')} now UNVERIFIED, {after.count('conflicted')} still CONFLICTED; "
                           f"what the new check found: {outcomes.count('verified')} verified, {outcomes.count('unverified')} no source and no contradiction, {outcomes.count('conflicted')} contradicted again, {outcomes.count('not checked')} not checked; {vrep['calls']} AI call(s).")
                     for line in recheck_explanations(slug, reg.state()["claims"], by_evidence, outcomes, after):
                         print(line)
                     route_report(slug, claude, "evidence-conflict re-check")
             end_states = reg.state()["claims"]
+            if by_evidence and verifier is not None:                          # the tally says HOW MANY were really re-checked, and names the ones that were not (Reclassify #56: 3 of 22 were not re-checked yet were counted as "stayed")
+                print(f"canon: {slug}: of {len(by_evidence)} source-conflicted claim(s), {len(by_evidence) - len(not_rechecked_ids)} were re-checked this run and {len(not_rechecked_ids)} were NOT re-checked" + (f" ({', '.join(not_rechecked_ids)}): they keep their old status, which is not a result" if not_rechecked_ids else ""))
             if start_conflicted:
                 moved = {s: sorted(c for c in start_conflicted if end_states[c]["status"] == s) for s in ("verified", "unverified", "conflicted")}
                 print(f"canon: {slug}: reclassify result, both kinds of conflict together: {len(start_conflicted)} claim(s) were CONFLICTED at the start; now {len(moved['verified'])} VERIFIED, {len(moved['unverified'])} taken back to UNVERIFIED"

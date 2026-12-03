@@ -258,6 +258,15 @@ def run_learn(args, store, now):
     if not args.brand:
         print("learn: name a brand with --brand")
         return 1
+    if args.brand == "all":                                                      # the Collect workflow's engagement step: every brand, saved
+        from .brands import list_brand_slugs
+        import copy
+        code = 0
+        for slug in list_brand_slugs(args.brands_dir):
+            sub = copy.copy(args)
+            sub.brand = slug
+            code = max(code, run_learn(sub, store, now))
+        return code
     data = load(store, args.brand)
     if args.action == "import":
         path = Path(args.file or f"imports/{args.brand}-ad-results.csv")
@@ -279,7 +288,9 @@ def run_learn(args, store, now):
     collected = [i for rec in store.read_collected(args.brand) for i in rec.get("items", [])]
     ads = [i for i in collected if i.get("source") == "meta_ads"]
     posts = [i for i in collected if i.get("source") in ("facebook", "instagram", "tiktok")]
-    lines, _matches, _cov = engagement_report(ads, posts)
+    lines, matches, cov = engagement_report(ads, posts)
     for line in lines:
         print(f"{args.brand}: {line}")
+    store.write_extra(args.brand, "engagement", {"at": now, "ads": cov.get("ads"), "matched": cov.get("matched"), "share": cov.get("share"), "lines": lines[:40]})
+    print(f"{args.brand}: saved to data/{args.brand}/extras/engagement.json")
     return 0

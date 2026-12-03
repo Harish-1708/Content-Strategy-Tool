@@ -84,6 +84,9 @@ def check_stock_keys(environ, getter=default_get_json):
 
 def ensure_on(cfg, environ):
     """The base URL of the host, or MptOff with the reason. Both the owner's switch and a host address are needed."""
+    url = (environ.get("MPT_URL") or "").strip().rstrip("/")
+    if environ.get("MPT_IN_JOB") == "1" and re.match(r"^http://(127\.0\.0\.1|localhost):\d+$", url):                  # the in-job route (mpt-job.yml): MoneyPrinterTurbo runs INSIDE the GitHub job on this machine; no outside host. Only a loopback address qualifies.
+        return url
     if not cfg["enabled"]:
         raise MptOff("MoneyPrinterTurbo is OFF (mpt.yaml: enabled: false): it stays off until the owner says a host is ready")
     url = (environ.get("MPT_URL") or "").strip().rstrip("/")

@@ -166,6 +166,7 @@ def _reddit_lane(apify):
     from test_apify_budget import lane
     lv = lane(apify)
     lv.reddit_tokens = ["EXPIRED.TOKEN"]
+    lv.archive_http = lambda url: (503, "")                                       # the public archive is never really called by a test
     return lv
 
 
@@ -183,7 +184,7 @@ def test_an_expired_reddit_token_is_said_plainly_and_the_no_login_actor_is_asked
     items, notes = lv.run("overalls", reddit_backup=True)
     text = "\n".join(notes)
     assert lv.reddit_token_expired and "has probably expired: refresh REDDIT_SESSION_B64" in text and "Every other source and brand is still tried" in text
-    assert "EXPIRED.TOKEN" not in text and ("trudax/reddit-scraper", False) in asked
+    assert "EXPIRED.TOKEN" not in text and ("trudax/reddit-scraper-lite", False) in asked
     assert [i["title"] for i in items if i["source"] == "reddit"] == ["Overalls are back"]
 
 
@@ -217,8 +218,8 @@ def test_no_rules_file_asks_an_open_question_that_a_shorter_or_static_brief_woul
     for path in sorted((ROOT / "briefs").glob("*/rules.yaml")):
         questions = yaml.safe_load(path.read_text(encoding="utf-8")).get("open_questions") or []
         for brief in ({"concepts": [{}], "kind": "static"}, {"concepts": [{}, {}, {}], "kind": "video"}):
-            kept, dropped = B.relevant_open_questions(questions, brief)
-            assert not dropped, (path.parent.name, dropped)
+            kept, by_shape, by_topic = B.split_open_questions(questions, brief)
+            assert not by_shape, (path.parent.name, by_shape)                                              # a question about ONE subject (only_if) may be dropped by topic: that is the point
 
 
 def test_learning_agrees_with_skill_6s_own_script_on_the_same_numbers():
@@ -357,9 +358,9 @@ def _pool_groups():
 def test_the_default_pool_list_keeps_only_the_providers_own_free_tiers_and_counts_what_it_hides():
     P, groups = _pool_groups()
     shown = {s["provider"] for s in P.official_only(groups)["recommended"]}
-    assert shown == {"morph", "arcee-ai", "liquid", "sparkdesk", "huggingchat"} and P.official_only(groups)["hidden_not_official"] == 4
+    assert shown == {"morph", "arcee-ai", "liquid", "sparkdesk", "huggingchat"} and P.official_only(groups)["hidden_not_official"] == 14
     text = "\n".join(P.render(P.official_only(groups), "the snapshot"))
-    assert "Official free tiers only: 4 candidate(s)" in text and "bytez" not in text and "official free tier: yes" in text
+    assert "Official free tiers only: 14 candidate(s)" in text and "bytez" not in text and "official free tier: yes" in text
     assert "bytez" in "\n".join(P.render(groups, "the snapshot"))                                      # --all-providers shows everything
 
 

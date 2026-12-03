@@ -264,7 +264,17 @@ def run_ai(args, store, health, now):
         from . import pricing as pricing_mod
         for line in pricing_mod.lines(registry):
             print(line)
-        return 0
+        from . import structured as structured_mod
+        for line in structured_mod.report():
+            print(line)
+        rec = usage_mod.reconcile(usage, registry, now)
+        for line in usage_mod.reconcile_lines(rec):
+            print(line)
+        try:
+            store.write_shared("ai_reconcile", {"at": now, **rec})                                  # the recorded result of the gate
+        except (OSError, AttributeError):
+            pass
+        return 0 if rec["ok"] else 1
     if action == "review":
         q = review_mod.ReviewQueue(Path(store.data_dir) / "_shared" / "ai_review.json")
         if args.approve or args.reject:
