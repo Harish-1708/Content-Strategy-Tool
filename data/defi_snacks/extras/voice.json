@@ -23,14 +23,14 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 11500,
-    "likes": 523300,
-    "shares": 178000,
-    "views": 11800000
+    "comments": 11600,
+    "likes": 527500,
+    "shares": 179300,
+    "views": 11900000
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-09-10T10:31:25Z",
    "source": "apify tiktok",
@@ -38,7 +38,7 @@
    "title": "Sour candy challenge 😀😀😀#funny #funnyvideo #scared #scary #foyou",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@thn.nguyn2016/video/7683852257804242189",
-   "weight": 11800000
+   "weight": 11900000
   },
   {
    "cluster": "",
@@ -50,7 +50,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-02-01T23:09:55Z",
    "source": "apify tiktok",
@@ -90,7 +90,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2024-02-01T14:06:00Z",
    "source": "apify tiktok",
@@ -123,6 +123,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 251,
+    "likes": 4147,
+    "shares": 84,
+    "views": 5400000
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-07-29T17:00:12Z",
+   "source": "apify tiktok",
+   "summary": "Whose lunch are you taking?! 😂🍇 Team Mom, Team Lilly, or Team Londyn? One thing we all agreed on? @Welch’s Fruit Snacks They’re made with real fruit as the main ingredient and are now free from artificial dyes! #WelchsFruitSnacksPartner #mom #twins #lunchbox #challenge",
+   "title": "Whose lunch are you taking?! 😂🍇 Team Mom, Team Lilly, or Team Londyn? One thing we all agreed on? @Welch’s Fruit Snacks",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@getcarriedawayy/video/7667995749791190302",
+   "weight": 5400000
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 7309,
     "likes": 574100,
     "shares": 124700,
@@ -150,7 +170,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2024-03-27T14:34:09Z",
    "source": "apify tiktok",
@@ -170,7 +190,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-02-05T23:01:50Z",
    "source": "apify tiktok",
@@ -223,6 +243,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 1983,
+    "likes": 278800,
+    "shares": 24700,
+    "views": 2600000
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-05-07T10:54:49Z",
+   "source": "apify tiktok",
+   "summary": "Looks like we’ll be eating at different tables tonight!🫢 #trending #funny",
+   "title": "Looks like we’ll be eating at different tables tonight!🫢 #trending #funny",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@themaak_/video/7637101545817001229",
+   "weight": 2600000
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 347,
     "likes": 271100,
     "shares": 2624,
@@ -230,7 +270,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-10-13T01:27:55Z",
    "source": "apify tiktok",
@@ -310,7 +350,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-01-02T04:11:52Z",
    "source": "apify tiktok",
@@ -370,7 +410,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2021-12-04T12:54:51Z",
    "source": "apify tiktok",
@@ -383,14 +423,14 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 1211,
-    "likes": 58600,
-    "shares": 502,
-    "views": 1500000
+    "comments": 1352,
+    "likes": 69900,
+    "shares": 649,
+    "views": 1800000
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-31T13:43:06Z",
    "source": "apify tiktok",
@@ -398,7 +438,26 @@
    "title": "This or That snack box edition! #snackbox #snacklebox #snacks #coupleschallenge #game",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@elliotandjess/video/7702827046090640662",
-   "weight": 1500000
+   "weight": 1800000
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 530,
+    "likes": 27773,
+    "views": 1256124
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-26T22:06:18.000Z",
+   "source": "apify instagram",
+   "summary": "A full table, a sink full of dishes, and everyone I love under one roof. I wouldn’t have it any other way. 🤎🦃 Are you hosting Thanksgiving this year or heading to someone else’s table? @defisnacks",
+   "title": "A full table, a sink full of dishes, and everyone I love under one roof. I wouldn’t have it any other way. 🤎🦃 Are you ho",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DgOI1_KJ9OD/",
+   "weight": 1256124
   },
   {
    "cluster": "",
@@ -463,14 +522,34 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 451,
+    "likes": 16100,
+    "shares": 302,
+    "views": 1100000
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-30T14:41:13Z",
+   "source": "apify tiktok",
+   "summary": "圧倒的にTikTokの方が美味かった",
+   "title": "圧倒的にTikTokの方が美味かった",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@koh_daddy/video/7702470936162766098",
+   "weight": 1100000
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 156,
     "likes": 86100,
-    "shares": 3705,
-    "views": 989100
+    "shares": 3707,
+    "views": 989400
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-10-21T00:30:34Z",
    "source": "apify tiktok",
@@ -478,7 +557,27 @@
    "title": "qué elegirían? 👻 #snackschallenge #movienightsnacks #movienight @Daniela calle @poché",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@calleypoche/video/7563465845096107294",
-   "weight": 989100
+   "weight": 989400
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 210,
+    "likes": 114500,
+    "shares": 7512,
+    "views": 933300
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-06-18T21:18:23Z",
+   "source": "apify tiktok",
+   "summary": "#snackswap #challenge #food #drake",
+   "title": "#snackswap #challenge #food #drake",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@k.mforever7/video/7652847881199570196",
+   "weight": 933300
   },
   {
    "cluster": "",
@@ -563,14 +662,14 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 91,
-    "likes": 5057,
-    "shares": 1692,
-    "views": 818200
+    "comments": 89,
+    "likes": 5203,
+    "shares": 1766,
+    "views": 838600
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-12-13T08:23:03Z",
    "source": "apify tiktok",
@@ -578,7 +677,7 @@
    "title": "The Ultimate Chip Territory Game! High Stakes Dice & Dot Challenge It's a high-stakes strategy game where you play for y",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@azassukoujiro/video/7583255117764381973",
-   "weight": 818200
+   "weight": 838600
   },
   {
    "cluster": "",
@@ -663,6 +762,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 472,
+    "likes": 6480,
+    "shares": 354,
+    "views": 606500
+   },
+   "entity": "",
+   "first_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-31T05:44:29Z",
+   "source": "apify tiktok",
+   "summary": "ASMR Paw patrol snacks challenge!🐾#asmr #mukbang #asmrtiktoks #satisfying #snacks",
+   "title": "ASMR Paw patrol snacks challenge!🐾#asmr #mukbang #asmrtiktoks #satisfying #snacks",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@the.hungry.bite/video/7702703612111211807",
+   "weight": 606500
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 109,
     "likes": 11100,
     "shares": 14200,
@@ -703,22 +822,22 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 453,
-    "likes": 6184,
-    "shares": 332,
-    "views": 572900
+    "comments": 117,
+    "likes": 15300,
+    "shares": 363,
+    "views": 514100
    },
    "entity": "",
-   "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
-   "published": "2026-10-31T05:44:29Z",
+   "published": "2025-04-07T20:25:53Z",
    "source": "apify tiktok",
-   "summary": "ASMR Paw patrol snacks challenge!🐾#asmr #mukbang #asmrtiktoks #satisfying #snacks",
-   "title": "ASMR Paw patrol snacks challenge!🐾#asmr #mukbang #asmrtiktoks #satisfying #snacks",
+   "summary": "Grab the chocolate snack challenge ✨ Ultimate Snack Game Challenge with Family! The ending 🤣#snackchallenge #familyfun #challenge #twins #twinchallenge #fyp",
+   "title": "Grab the chocolate snack challenge ✨ Ultimate Snack Game Challenge with Family! The ending 🤣#snackchallenge #familyfun #",
    "topic": "Defi Snacks",
-   "url": "https://www.tiktok.com/@the.hungry.bite/video/7702703612111211807",
-   "weight": 572900
+   "url": "https://www.tiktok.com/@mummy_and_themunirtwins/video/7490670136303570198",
+   "weight": 514100
   },
   {
    "cluster": "",
@@ -900,14 +1019,14 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 564,
-    "likes": 19500,
-    "shares": 336,
-    "views": 409800
+    "comments": 566,
+    "likes": 19600,
+    "shares": 338,
+    "views": 411500
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-29T15:06:14Z",
    "source": "apify tiktok",
@@ -915,19 +1034,19 @@
    "title": "This or That snack box edition! #snackbox #snacklebox #game #snacks #coupleschallenge",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@elliotandjess/video/7702106293045120278",
-   "weight": 409800
+   "weight": 411500
   },
   {
    "cluster": "",
    "engagement": {
-    "comments": 174,
-    "likes": 17500,
-    "shares": 456,
-    "views": 404900
+    "comments": 176,
+    "likes": 17700,
+    "shares": 457,
+    "views": 407600
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-21T13:37:25Z",
    "source": "apify tiktok",
@@ -935,7 +1054,7 @@
    "title": "This or This snackle box edition! 🍬 #snacklebox #snackbox #game #snacks #coupleschallenge",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@elliotandjess/video/7699114737170238742",
-   "weight": 404900
+   "weight": 407600
   },
   {
    "cluster": "",
@@ -943,11 +1062,11 @@
     "comments": 98,
     "likes": 2879,
     "shares": 132,
-    "views": 400500
+    "views": 400600
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-08-26T12:11:14Z",
    "source": "apify tiktok",
@@ -955,7 +1074,7 @@
    "title": "Snack Dice Challenge 🎲🍿🔥 Who’s brave enough for the spicy one? 😂 Roll the dice 🎲 Eat the chip 🍟 But beware… one’s extra",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@play_joy25/video/7542865672733248790",
-   "weight": 400500
+   "weight": 400600
   },
   {
    "cluster": "",
@@ -1001,12 +1120,12 @@
    "engagement": {
     "comments": 25,
     "likes": 16500,
-    "shares": 842,
-    "views": 382800
+    "shares": 843,
+    "views": 383000
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-04-25T17:37:07Z",
    "source": "apify tiktok",
@@ -1014,7 +1133,7 @@
    "title": "Target date night snack challenge🍿 #couple #challenge",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@jimbo.h/video/7632752258614168854",
-   "weight": 382800
+   "weight": 383000
   },
   {
    "cluster": "",
@@ -1081,12 +1200,12 @@
    "engagement": {
     "comments": 70,
     "likes": 20500,
-    "shares": 2196,
-    "views": 336900
+    "shares": 2197,
+    "views": 337100
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-10-21T13:18:33Z",
    "source": "apify tiktok",
@@ -1094,7 +1213,7 @@
    "title": "We fight like actual sisters now 😂 this was so much fun #snackchallenge #movienight #sisterinlaw #funnytiktok",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@maryam.amaria/video/7563663791704067350",
-   "weight": 336900
+   "weight": 337100
   },
   {
    "cluster": "",
@@ -1157,6 +1276,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 108,
+    "likes": 8399,
+    "shares": 168,
+    "views": 311300
+   },
+   "entity": "",
+   "first_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-30T14:32:57Z",
+   "source": "apify tiktok",
+   "summary": "This or That snack box edition 😝 #snackbox #snacklebox #snacks #game #coupleschallenge",
+   "title": "This or That snack box edition 😝 #snackbox #snacklebox #snacks #game #coupleschallenge",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@elliotandjess/video/7702468803967454486",
+   "weight": 311300
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 151,
     "likes": 3839,
     "shares": 107,
@@ -1177,34 +1316,14 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 112,
-    "likes": 7898,
-    "shares": 158,
-    "views": 294600
-   },
-   "entity": "",
-   "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-18T14:29:55Z",
-   "mode": "apify",
-   "published": "2026-10-30T14:32:57Z",
-   "source": "apify tiktok",
-   "summary": "This or That snack box edition 😝 #snackbox #snacklebox #snacks #game #coupleschallenge",
-   "title": "This or That snack box edition 😝 #snackbox #snacklebox #snacks #game #coupleschallenge",
-   "topic": "Defi Snacks",
-   "url": "https://www.tiktok.com/@elliotandjess/video/7702468803967454486",
-   "weight": 294600
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 434,
+    "comments": 435,
     "likes": 17100,
-    "shares": 2415,
-    "views": 286800
+    "shares": 2416,
+    "views": 287200
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-03-02T11:45:00Z",
    "source": "apify tiktok",
@@ -1212,7 +1331,7 @@
    "title": "#snackchallenge #friendship #girlies #fypシ゚ @Lilly @Sadie ♥️",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@letty135b/video/7477176826851347717",
-   "weight": 286800
+   "weight": 287200
   },
   {
    "cluster": "",
@@ -1295,6 +1414,25 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 13,
+    "likes": 1216,
+    "views": 236399
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2025-07-31T19:21:14.000Z",
+   "source": "apify instagram",
+   "summary": "Time’s almost up. This is your last shot to Predict The Mountain by @defisnacks Don’t just watch the Games — win something from them. Pick right. Climb the leaderboard. Claim the prize. ⏳ Deadline’s closing. 📲 Play now in the HEAT 1 app. #Heat1App #DefiSnacks #CrossFitGames",
+   "title": "Time’s almost up. This is your last shot to Predict The Mountain by @defisnacks Don’t just watch the Games — win somethi",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DMyJ1tqxsuK/",
+   "weight": 236399
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 50,
     "likes": 34700,
     "shares": 718,
@@ -1311,6 +1449,26 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@caiti_mackenzie/video/7561227707434994975",
    "weight": 215100
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 293,
+    "likes": 7026,
+    "shares": 3326,
+    "views": 209100
+   },
+   "entity": "",
+   "first_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-27T03:32:10Z",
+   "source": "apify tiktok",
+   "summary": "A full table, a sink full of dishes, and everyone I love under one roof. I wouldn’t have it any other way. 🤎🦃 Are you hosting Thanksgiving this year or heading to someone else’s table? @DEFI Snacks",
+   "title": "A full table, a sink full of dishes, and everyone I love under one roof. I wouldn’t have it any other way. 🤎🦃 Are you ho",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@shelly_menopause_reset/video/7712688893421718815",
+   "weight": 209100
   },
   {
    "cluster": "",
@@ -1573,6 +1731,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 50,
+    "likes": 4707,
+    "shares": 329,
+    "views": 145900
+   },
+   "entity": "",
+   "first_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-05-21T18:15:31Z",
+   "source": "apify tiktok",
+   "summary": "I definitely had the better picks 😂 #couple #challenge",
+   "title": "I definitely had the better picks 😂 #couple #challenge",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@jimbo.h/video/7642410370870578454",
+   "weight": 145900
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 39,
     "likes": 3166,
     "shares": 184,
@@ -1593,22 +1771,22 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 50,
-    "likes": 4680,
-    "shares": 311,
-    "views": 143900
+    "comments": 61,
+    "likes": 4620,
+    "shares": 707,
+    "views": 142300
    },
    "entity": "",
-   "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-18T14:29:55Z",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
-   "published": "2026-05-21T18:15:31Z",
+   "published": "2025-11-02T19:20:09Z",
    "source": "apify tiktok",
-   "summary": "I definitely had the better picks 😂 #couple #challenge",
-   "title": "I definitely had the better picks 😂 #couple #challenge",
+   "summary": "MOVIE NIGHT SNACK CHALLENGE ✨🍬🍿 this trend is soo much fun!! comment below who’s snacks you think won 🤭✨ #viraltrend #movienight #hangoutideas #viralchallenge #snackchallenge",
+   "title": "MOVIE NIGHT SNACK CHALLENGE ✨🍬🍿 this trend is soo much fun!! comment below who’s snacks you think won 🤭✨ #viraltrend #mo",
    "topic": "Defi Snacks",
-   "url": "https://www.tiktok.com/@jimbo.h/video/7642410370870578454",
-   "weight": 143900
+   "url": "https://www.tiktok.com/@tatiannaareizaga/video/7568209890137722167",
+   "weight": 142300
   },
   {
    "cluster": "",
@@ -1629,6 +1807,26 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@aifruitstories54/video/7699961987194752286",
    "weight": 140600
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 48,
+    "likes": 7654,
+    "shares": 155,
+    "views": 136700
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-09-12T18:55:12Z",
+   "source": "apify tiktok",
+   "summary": "who’s snack choices were better? 👀😋 #challenge #couple #ellaandbenn #shopping",
+   "title": "who’s snack choices were better? 👀😋 #challenge #couple #ellaandbenn #shopping",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@ellaandbenn/video/7684724299881630998",
+   "weight": 136700
   },
   {
    "cluster": "",
@@ -1733,14 +1931,33 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 51,
-    "likes": 4908,
-    "shares": 284,
-    "views": 120300
+    "comments": 52,
+    "likes": 550,
+    "views": 123824
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-01T01:39:56.000Z",
+   "source": "apify instagram",
+   "summary": "🍫 @defisnacks #refusetochoose #protein #chocolate #milkchocolate #sports",
+   "title": "🍫 @defisnacks #refusetochoose #protein #chocolate #milkchocolate #sports",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DfLTP0cyFcO/",
+   "weight": 123824
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 51,
+    "likes": 4933,
+    "shares": 287,
+    "views": 121300
+   },
+   "entity": "",
+   "first_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-11-12T16:53:22Z",
    "source": "apify tiktok",
@@ -1748,7 +1965,7 @@
    "title": "#FoodTok #SnackTok #MovieNight #snacktime #FoodChallenge #FoodDebate #mukbang",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@wealthnews02/video/7707329111311584534",
-   "weight": 120300
+   "weight": 121300
   },
   {
    "cluster": "",
@@ -1769,6 +1986,26 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@wfhudd/video/7573941129096252685",
    "weight": 117700
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 75,
+    "likes": 1612,
+    "shares": 67,
+    "views": 111900
+   },
+   "entity": "",
+   "first_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-04T10:36:21Z",
+   "source": "apify tiktok",
+   "summary": "ASMR Emoji snacks challenge!😋#asmr #mukbang #asmrtiktoks #satisfying #snacks",
+   "title": "ASMR Emoji snacks challenge!😋#asmr #mukbang #asmrtiktoks #satisfying #snacks",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@the.hungry.bite/video/7704263235804892446",
+   "weight": 111900
   },
   {
    "cluster": "",
@@ -1819,7 +2056,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-31T16:01:27.000Z",
    "source": "apify instagram",
@@ -1890,13 +2127,33 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 1775,
+    "shares": 313,
+    "views": 95700
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-02T06:37:31Z",
+   "source": "apify tiktok",
+   "summary": "Office Snacks Challenge 😜 #Round2 #tiktoksa🇿🇦 #viraltiktok #snacksfordays😜 #officethings",
+   "title": "Office Snacks Challenge 😜 #Round2 #tiktoksa🇿🇦 #viraltiktok #snacksfordays😜 #officethings",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@eurie007/video/7691955888264924437",
+   "weight": 95700
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 68,
-    "likes": 787,
-    "views": 93663
+    "likes": 780,
+    "views": 93665
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-08T00:26:41.000Z",
    "source": "apify instagram",
@@ -1904,27 +2161,7 @@
    "title": "Found DEFI Snacks at Walmart and had to try them 👀 @defisnacks 🍫 Crispy, chocolatey, and packed with protein. #refusetoc",
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/DeNkP4Tp7jM/",
-   "weight": 93663
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 69,
-    "likes": 1362,
-    "shares": 58,
-    "views": 92500
-   },
-   "entity": "",
-   "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
-   "mode": "apify",
-   "published": "2026-11-04T10:36:21Z",
-   "source": "apify tiktok",
-   "summary": "ASMR Emoji snacks challenge!😋#asmr #mukbang #asmrtiktoks #satisfying #snacks",
-   "title": "ASMR Emoji snacks challenge!😋#asmr #mukbang #asmrtiktoks #satisfying #snacks",
-   "topic": "Defi Snacks",
-   "url": "https://www.tiktok.com/@the.hungry.bite/video/7704263235804892446",
-   "weight": 92500
+   "weight": 93665
   },
   {
    "cluster": "",
@@ -2010,12 +2247,12 @@
    "cluster": "",
    "engagement": {
     "comments": 1,
-    "likes": 157,
-    "views": 86254
+    "likes": 152,
+    "views": 86259
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-22T00:07:38.000Z",
    "source": "apify instagram",
@@ -2023,18 +2260,18 @@
    "title": "#refusetochoose #protein #chocolate @defisnacks #ad",
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/DexqGImpol-/",
-   "weight": 86254
+   "weight": 86259
   },
   {
    "cluster": "",
    "engagement": {
     "comments": 3,
-    "likes": 287,
-    "views": 84572
+    "likes": 246,
+    "views": 84576
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-11-24T21:55:26.000Z",
    "source": "apify instagram",
@@ -2042,7 +2279,7 @@
    "title": "#ad I train hard, but I still make room for chocolate. DEFI is made with real chocolate, has 25g protein per bag, and gi",
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/DgGN5lpy8c3/",
-   "weight": 84572
+   "weight": 84576
   },
   {
    "cluster": "",
@@ -2125,6 +2362,25 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 2,
+    "likes": 4749,
+    "views": 79495
+   },
+   "entity": "",
+   "first_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-08T00:41:45.000Z",
+   "source": "apify instagram",
+   "summary": "Tired of the same old protein bars? 👀🍫 I found my new favorite snack! 💗 @defisnacks has the perfect combination of real chocolate, a satisfying crunch, and protein! Whether I’m at work, heading to the gym, or just craving something sweet, these are my new go-to! And the best part? Just two pieces leave me feeling satisfied! 🤎 #DEFISnacks #SnackSwap #OnTheGoSnacks",
+   "title": "Tired of the same old protein bars? 👀🍫 I found my new favorite snack! 💗 @defisnacks has the perfect combination of real",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DfdfexHB3bT/",
+   "weight": 79495
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 14,
     "likes": 3647,
     "shares": 234,
@@ -2146,12 +2402,12 @@
    "cluster": "",
    "engagement": {
     "comments": 17,
-    "likes": 341,
-    "views": 77912
+    "likes": 333,
+    "views": 77915
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-11-12T22:44:56.000Z",
    "source": "apify instagram",
@@ -2159,7 +2415,7 @@
    "title": "#ad As a mom of two, a walk is one of my favorite ways to unwind—and I like bringing a little chocolate break along. DEF",
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/DfpccGtOk1R/",
-   "weight": 77912
+   "weight": 77915
   },
   {
    "cluster": "",
@@ -2180,6 +2436,25 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@theaesthetic.3/video/7560849993356021022",
    "weight": 76400
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 46,
+    "likes": 338,
+    "views": 74675
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-13T21:03:49.000Z",
+   "source": "apify instagram",
+   "summary": "#ad Chocolate + a little salty crunch 🍫✨ DEFI Dark Chocolate Pink Himalayan Sea Salt bites a snack to add to your next grocery list! 🛒 Check the store locator to find them near you. @defisnacks #refusetochoose #protein #chocolate",
+   "title": "#ad Chocolate + a little salty crunch 🍫✨ DEFI Dark Chocolate Pink Himalayan Sea Salt bites a snack to add to your next g",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DecjuigN43P/",
+   "weight": 74675
   },
   {
    "cluster": "",
@@ -2224,32 +2499,13 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 52,
-    "likes": 680,
-    "views": 68039
-   },
-   "entity": "",
-   "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
-   "mode": "apify",
-   "published": "2026-11-01T01:39:56.000Z",
-   "source": "apify instagram",
-   "summary": "🍫 @defisnacks #refusetochoose #protein #chocolate #milkchocolate #sports",
-   "title": "🍫 @defisnacks #refusetochoose #protein #chocolate #milkchocolate #sports",
-   "topic": "Defi Snacks",
-   "url": "https://www.instagram.com/p/DfLTP0cyFcO/",
-   "weight": 68039
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "comments": 2,
     "likes": 4607,
     "views": 67320
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-11-15T07:52:41.000Z",
    "source": "apify instagram",
@@ -2278,25 +2534,6 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@kay.leigh.mae/video/7432742928105278753",
    "weight": 67100
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 2,
-    "likes": 5614,
-    "views": 67037
-   },
-   "entity": "",
-   "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
-   "mode": "apify",
-   "published": "2026-11-08T00:41:45.000Z",
-   "source": "apify instagram",
-   "summary": "Tired of the same old protein bars? 👀🍫 I found my new favorite snack! 💗 @defisnacks has the perfect combination of real chocolate, a satisfying crunch, and protein! Whether I’m at work, heading to the gym, or just craving something sweet, these are my new go-to! And the best part? Just two pieces leave me feeling satisfied! 🤎 #DEFISnacks #SnackSwap #OnTheGoSnacks",
-   "title": "Tired of the same old protein bars? 👀🍫 I found my new favorite snack! 💗 @defisnacks has the perfect combination of real",
-   "topic": "Defi Snacks",
-   "url": "https://www.instagram.com/p/DfdfexHB3bT/",
-   "weight": 67037
   },
   {
    "cluster": "",
@@ -2396,6 +2633,45 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@esbritannyandsofia/video/7558977289078328631",
    "weight": 60500
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 25,
+    "likes": -1,
+    "views": 60311
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-30T21:35:25.000Z",
+   "source": "apify instagram",
+   "summary": "A little walk in the rain followed by a chocolate moment! 🌧️🍫 Trying DEFI Snacks dark chocolate for the first time, and that first bite says it all! Rich chocolate flavor, real chocolate, and protein too. Why choose when you can enjoy both? 🤎 Have you tried DEFI Snacks yet? @defisnacks #refusetochoose #protein #chocolate #DEFISnacks #DarkChocolate FirstBite ChocolateLovers TasteTest SnackTime Choc",
+   "title": "A little walk in the rain followed by a chocolate moment! 🌧️🍫 Trying DEFI Snacks dark chocolate for the first time, and",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DfIjyUZhCVo/",
+   "weight": 60311
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 8,
+    "likes": 2457,
+    "shares": 47,
+    "views": 57900
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-12-02T15:08:35Z",
+   "source": "apify tiktok",
+   "summary": "What’s December without a stokvel exchange?🤭😭😂 #coloursnackchallange #stokvel #stokvelchallenge #teachersoftiktok #rainbowsnackchallenge",
+   "title": "What’s December without a stokvel exchange?🤭😭😂 #coloursnackchallange #stokvel #stokvelchallenge #teachersoftiktok #rainb",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@miss_ntsinde/video/7714723801325473044",
+   "weight": 57900
   },
   {
    "cluster": "",
@@ -2565,7 +2841,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-09-03T13:02:50Z",
    "source": "apify tiktok",
@@ -2625,7 +2901,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-01-07T07:20:43Z",
    "source": "apify tiktok",
@@ -2663,7 +2939,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-29T22:22:05.000Z",
    "source": "apify instagram",
@@ -2740,7 +3016,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-04-08T04:26:19Z",
    "source": "apify tiktok",
@@ -2779,7 +3055,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-11-03T02:23:19.000Z",
    "source": "apify instagram",
@@ -2818,7 +3094,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-11-01T20:09:00.000Z",
    "source": "apify instagram",
@@ -2827,26 +3103,6 @@
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/DfNjPA0h6U7/",
    "weight": 29525
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 16,
-    "likes": 660,
-    "shares": 294,
-    "views": 29200
-   },
-   "entity": "",
-   "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
-   "mode": "apify",
-   "published": "2026-11-27T03:32:10Z",
-   "source": "apify tiktok",
-   "summary": "A full table, a sink full of dishes, and everyone I love under one roof. I wouldn’t have it any other way. 🤎🦃 Are you hosting Thanksgiving this year or heading to someone else’s table? @DEFI Snacks",
-   "title": "A full table, a sink full of dishes, and everyone I love under one roof. I wouldn’t have it any other way. 🤎🦃 Are you ho",
-   "topic": "Defi Snacks",
-   "url": "https://www.tiktok.com/@shelly_menopause_reset/video/7712688893421718815",
-   "weight": 29200
   },
   {
    "cluster": "",
@@ -2878,7 +3134,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-04-10T09:14:22Z",
    "source": "apify tiktok",
@@ -2892,13 +3148,13 @@
    "cluster": "",
    "engagement": {
     "comments": 5,
-    "likes": 209,
+    "likes": 211,
     "shares": 44,
-    "views": 27500
+    "views": 27900
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2025-09-04T16:44:58Z",
    "source": "apify tiktok",
@@ -2906,7 +3162,7 @@
    "title": "Watch this incredible moment when a brave participant takes on the ultimate snack challenge at a shopping mall. The game",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@xiungxia88/video/7546275976636894472",
-   "weight": 27500
+   "weight": 27900
   },
   {
    "cluster": "",
@@ -3107,6 +3363,25 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 8,
+    "likes": 427,
+    "views": 16205
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-07T22:07:51.000Z",
+   "source": "apify instagram",
+   "summary": "🍫✨ Probando el chocolate de proteína defi y tengo que decirles algo… ¡me encantó! 😍 Lo mejor de todo es que no está dulce 🙌🏽🤎. Tiene ese sabor a chocolate que me gusta, pero sin quedar empalagoso. Perfecto para disfrutarlo y agregar un poquito de proteína a tu día 💪🏽✨ #refusetochoose #protein #chocolate @defisnacks",
+   "title": "🍫✨ Probando el chocolate de proteína defi y tengo que decirles algo… ¡me encantó! 😍 Lo mejor de todo es que no está dulc",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DeNZCfYK5Q5/",
+   "weight": 16205
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 31,
     "shares": 33,
@@ -3286,6 +3561,46 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 7,
+    "likes": 428,
+    "shares": 4,
+    "views": 12200
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-11T05:18:07Z",
+   "source": "apify tiktok",
+   "summary": "this is so much harder when you know how many snacks he eats 😭💀 #snacks #challenge #coupleschallenge @fruit riot @Little Debbie®",
+   "title": "this is so much harder when you know how many snacks he eats 😭💀 #snacks #challenge #coupleschallenge @fruit riot @Little",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@makenzie.marshall/video/7695275119526137118",
+   "weight": 12200
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 10,
+    "likes": 243,
+    "shares": 7,
+    "views": 10900
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-03T06:02:29Z",
+   "source": "apify tiktok",
+   "summary": "Ultimate 24-Hour Extreme Challenge: Surviving The World's Craziest Tests! 🥵🔥 #ExtremeChallenge #FoodChallenge #DIY #CrazyVsReal #ViralVideo",
+   "title": "Ultimate 24-Hour Extreme Challenge: Surviving The World's Craziest Tests! 🥵🔥 #ExtremeChallenge #FoodChallenge #DIY #Craz",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@bite.craze0/video/7703821535773035798",
+   "weight": 10900
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 1,
     "likes": 132,
     "shares": 43,
@@ -3348,11 +3663,11 @@
    "engagement": {
     "comments": 4,
     "likes": 74,
-    "views": 9115
+    "views": 9128
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-17T14:01:15.000Z",
    "source": "apify instagram",
@@ -3360,7 +3675,7 @@
    "title": "#refusetochoose #protein #chocolate @defisnacks",
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/DemRZiKxnNN/",
-   "weight": 9115
+   "weight": 9128
   },
   {
    "cluster": "",
@@ -3385,6 +3700,80 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 1625,
+    "likes": 8316
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T02:56:03.000Z",
+   "source": "apify reddit",
+   "summary": "Thumbnail: https://b.thumbs.redditmedia.com/H-B0iQ8Tk1xFTq4o1-t7ui05HZJ-3uHCh5kuRrIJxQw.jpg",
+   "title": "He defied safety protocols and encouraged his children to do the same. Instead of laughing about “identity killers” on children, his family has to worry about a real killer and why daddy isn’t coming ",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/",
+   "weight": 8316
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 284,
+    "likes": 8262
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-02T19:34:10.000Z",
+   "source": "apify reddit",
+   "summary": "Welcome To Demon School! Iruma Kun",
+   "title": "Wanted to share a favorite moment frmom my favorite manga.... no matter how frusturatingit was.",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/",
+   "weight": 8262
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 400,
+    "likes": 8049
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-01-25T05:32:22.000Z",
+   "source": "apify reddit",
+   "summary": "**I am NOT the Original Poster. That is** [SlenderSelkie](https://www.reddit.com/user/SlenderSelkie/). They posted in r/TwoXChromosomes Previous BORU is [here](https://www.reddit.com/r/BestofRedditorUpdates/comments/1ki9sf6/dad_hates_my_house_and_apparently_expects_me_to/). **New Update marked with \\*\\*\\*\\*\\*.** Thanks to u/helper_robot for letting me know about the update! # Do NOT comment on Ori",
+   "title": "New Update: Dad hates my house and apparently expects me to take in my brother’s children at some point?",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1qmafmp/new_update_dad_hates_my_house_and_apparently/",
+   "weight": 8049
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 2,
+    "likes": 129,
+    "shares": 25,
+    "views": 7917
+   },
+   "entity": "",
+   "first_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2025-11-06T23:39:56Z",
+   "source": "apify tiktok",
+   "summary": "Choose your snacks #movienightchallenge #snacks #snackchallenge #wantwant #foodchallenge #game #myfriends #fyp #trend",
+   "title": "Choose your snacks #movienightchallenge #snacks #snackchallenge #wantwant #foodchallenge #game #myfriends #fyp #trend",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@want_wantgroup/video/7569761272124722462",
+   "weight": 7917
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "corroboration_count": 1,
     "previously_surfaced_count": 0,
     "velocity_score": 7857.37
@@ -3400,26 +3789,6 @@
    "topic": "",
    "url": "",
    "weight": 7857
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 2,
-    "likes": 129,
-    "shares": 25,
-    "views": 7854
-   },
-   "entity": "",
-   "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
-   "mode": "apify",
-   "published": "2025-11-06T23:39:56Z",
-   "source": "apify tiktok",
-   "summary": "Choose your snacks #movienightchallenge #snacks #snackchallenge #wantwant #foodchallenge #game #myfriends #fyp #trend",
-   "title": "Choose your snacks #movienightchallenge #snacks #snackchallenge #wantwant #foodchallenge #game #myfriends #fyp #trend",
-   "topic": "Defi Snacks",
-   "url": "https://www.tiktok.com/@want_wantgroup/video/7569761272124722462",
-   "weight": 7854
   },
   {
    "cluster": "",
@@ -3500,6 +3869,26 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@elliotandjess/video/7708674816756206870",
    "weight": 6487
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 4,
+    "likes": 134,
+    "shares": 22,
+    "views": 6364
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-09-24T06:11:02Z",
+   "source": "apify tiktok",
+   "summary": "#snack #snacksharing #exchange #snackchallenge #work",
+   "title": "#snack #snacksharing #exchange #snackchallenge #work",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@frede_star1/video/7688980390475730196",
+   "weight": 6364
   },
   {
    "cluster": "",
@@ -3702,6 +4091,25 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 18,
+    "likes": 15,
+    "views": 4392
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-12-03T01:21:41.000Z",
+   "source": "apify instagram",
+   "summary": "Comment CROCKPOT and we’ll send you all 5 high-protein crockpot recipes for FREE! 🍲❤️ If dinner is where your good intentions usually fall apart, make it a little easier on yourself. These are simple, high-protein meals you can prep ahead, toss in the crockpot, and have ready when the evening gets busy. Simple ingredients. Easy dinners. One less thing to think about at 5 p.m. 🙌 Save this for later",
+   "title": "Comment CROCKPOT and we’ll send you all 5 high-protein crockpot recipes for FREE! 🍲❤️ If dinner is where your good inten",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/Dgd760uRI3x/",
+   "weight": 4392
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "corroboration_count": 1,
     "previously_surfaced_count": 0,
     "velocity_score": 3759.0
@@ -3748,7 +4156,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-08-26T01:59:32Z",
    "source": "apify tiktok",
@@ -3835,6 +4243,23 @@
    "topic": "",
    "url": "",
    "weight": 3109
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 3046
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T03:01:25.000Z",
+   "source": "apify reddit",
+   "summary": "&gt;One of our own agents... medical expenses he's bound to have Wow, when your company health insurance is GoFundMe... 😑",
+   "title": "&gt;One of our own agents... medical expenses he's bound to have Wow, when your company health insurance is GoFundMe...",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hx9f1qu/",
+   "weight": 3046
   },
   {
    "cluster": "",
@@ -3954,6 +4379,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 2527
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-01-25T05:49:43.000Z",
+   "source": "apify reddit",
+   "summary": "[removed]",
+   "title": "[removed]",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1qmafmp/new_update_dad_hates_my_house_and_apparently/o1kk7ax/",
+   "weight": 2527
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 1,
     "likes": 11,
     "views": 2424
@@ -4032,11 +4474,11 @@
     "comments": 3,
     "likes": 14,
     "shares": 5,
-    "views": 2320
+    "views": 2322
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2024-03-20T10:06:49Z",
    "source": "apify tiktok",
@@ -4044,7 +4486,7 @@
    "title": "🌟oserez-vous affronter cette explosion de salée intense? Testez vos limite et vivez une expérience gustative inoubliable",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@shoptagourmandise/video/7348384926863019296",
-   "weight": 2320
+   "weight": 2322
   },
   {
    "cluster": "",
@@ -4088,6 +4530,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 31,
+    "shares": 0,
+    "views": 2224
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-01-10T16:34:39Z",
+   "source": "apify tiktok",
+   "summary": "✨✨ When you focus on how you treat your body and what you put in your body, everything changes ⚡️⚡️⚡️ stay focused! Even chocolate and dessert can work harder for you 🍫⚡️🍫 #DEFISnacks #chocolate #protein #goals #selfcare",
+   "title": "✨✨ When you focus on how you treat your body and what you put in your body, everything changes ⚡️⚡️⚡️ stay focused! Even",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@defisnacks_/video/7593772070400445751",
+   "weight": 2224
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "corroboration_count": 1,
     "previously_surfaced_count": 0,
     "velocity_score": 2190.26
@@ -4103,6 +4565,42 @@
    "topic": "",
    "url": "",
    "weight": 2190
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 11,
+    "likes": 61,
+    "views": 2184
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-19T19:10:55.000Z",
+   "source": "apify instagram",
+   "summary": "Always making magic (and a mess) behind the scenes. Can’t wait to show you what we’ve been cookin up with @defisnacks & @tcshadowlight 🩵🖤✨",
+   "title": "Always making magic (and a mess) behind the scenes. Can’t wait to show you what we’ve been cookin up with @defisnacks &",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/Df7zCyIgqqM/",
+   "weight": 2184
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 2172
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T03:08:05.000Z",
+   "source": "apify reddit",
+   "summary": "He was a founder so he had only himself to blame for crap insurance",
+   "title": "He was a founder so he had only himself to blame for crap insurance",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hx9fwu3/",
+   "weight": 2172
   },
   {
    "cluster": "",
@@ -4297,6 +4795,25 @@
    "topic": "Defi Snacks",
    "url": "https://www.instagram.com/p/DfiYSKFv6tA/",
    "weight": 1843
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 50,
+    "views": 1735
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-29T14:18:43.000Z",
+   "source": "apify instagram",
+   "summary": "My new favorite chocolate. #refusetochoose #protein #chocolate @defisnacks",
+   "title": "My new favorite chocolate. #refusetochoose #protein #chocolate @defisnacks",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DfFM1NMxlTd/",
+   "weight": 1735
   },
   {
    "cluster": "",
@@ -4597,11 +5114,11 @@
     "comments": 7,
     "likes": 46,
     "shares": 2,
-    "views": 1394
+    "views": 1400
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-04-20T14:57:54Z",
    "source": "apify tiktok",
@@ -4609,7 +5126,7 @@
    "title": "Red snacks challenge #creatorsearchinsights #grabchallenge #nohandchallenge #snackschallenge #funfamilygame",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@foodieclan1/video/7630855796519226646",
-   "weight": 1394
+   "weight": 1400
   },
   {
    "cluster": "",
@@ -4685,6 +5202,23 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@kimsbargaindeals/video/7645294628568075534",
    "weight": 1302
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1301
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T03:37:29.000Z",
+   "source": "apify reddit",
+   "summary": "Health insurance????? Nah, don't need that. Covid vaccine????? Nah, not getting that. Dies of Covid with no health insurance bankrupting his family. This was easily preventable. The sad part is that this guy was actually proud of snubbing those safety measures. And it seems like the whole family switched tunes very quickly when the consequences hit them. It's like removing the seatbelts and airbag",
+   "title": "Health insurance????? Nah, don't need that. Covid vaccine????? Nah, not getting that. Dies of Covid with no health insur",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hx9je6f/",
+   "weight": 1301
   },
   {
    "cluster": "",
@@ -4900,6 +5434,25 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 11,
+    "likes": 46,
+    "views": 1206
+   },
+   "entity": "",
+   "first_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-17T22:00:21.000Z",
+   "source": "apify instagram",
+   "summary": "this was buss 😋 @defisnacks #kroger #protein #chocolate #foodreview #health",
+   "title": "this was buss 😋 @defisnacks #kroger #protein #chocolate #foodreview #health",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/Df28kYPKbCp/",
+   "weight": 1206
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 3,
     "shares": 0,
@@ -5045,7 +5598,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-08-13T06:20:12Z",
    "source": "apify tiktok",
@@ -5084,7 +5637,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-09-06T00:08:44Z",
    "source": "apify tiktok",
@@ -5176,11 +5729,11 @@
     "comments": 12,
     "likes": 20,
     "shares": 2,
-    "views": 995
+    "views": 996
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-06T03:47:36Z",
    "source": "apify tiktok",
@@ -5188,7 +5741,7 @@
    "title": "For the chocolate & peanut butter people who still want their protein 😮💨 DEFI Milk Chocolate Peanut Butter Crunch. #TikT",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@thejoyinthings/video/7693396415577345310",
-   "weight": 995
+   "weight": 996
   },
   {
    "cluster": "",
@@ -5249,25 +5802,6 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@cullencantfocus/video/7699548636820114719",
    "weight": 958
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 11,
-    "likes": 39,
-    "views": 938
-   },
-   "entity": "",
-   "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-18T14:29:55Z",
-   "mode": "apify",
-   "published": "2026-11-17T22:00:21.000Z",
-   "source": "apify instagram",
-   "summary": "this was buss 😋 @defisnacks #kroger #protein #chocolate #foodreview #health",
-   "title": "this was buss 😋 @defisnacks #kroger #protein #chocolate #foodreview #health",
-   "topic": "Defi Snacks",
-   "url": "https://www.instagram.com/p/Df28kYPKbCp/",
-   "weight": 938
   },
   {
    "cluster": "",
@@ -5392,6 +5926,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 12,
+    "likes": 15,
+    "shares": 0,
+    "views": 880
+   },
+   "entity": "",
+   "first_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-02T01:57:38Z",
+   "source": "apify tiktok",
+   "summary": "These are so high in protein? @DEFI Snacks #defisnacks #proteinchocolate #tiktokshopfalldealsforyou #AuthenTik #tiktokshopcreatorpicks",
+   "title": "These are so high in protein? @DEFI Snacks #defisnacks #proteinchocolate #tiktokshopfalldealsforyou #AuthenTik #tiktoksh",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@tonitonitoni000/video/7691883752150011149",
+   "weight": 880
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 8,
     "shares": 0,
@@ -5399,7 +5953,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-09-25T22:25:32Z",
    "source": "apify tiktok",
@@ -5408,26 +5962,6 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@kelleyd1979/video/7689602559878745374",
    "weight": 878
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 12,
-    "likes": 15,
-    "shares": 0,
-    "views": 874
-   },
-   "entity": "",
-   "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
-   "mode": "apify",
-   "published": "2026-10-02T01:57:38Z",
-   "source": "apify tiktok",
-   "summary": "These are so high in protein? @DEFI Snacks #defisnacks #proteinchocolate #tiktokshopfalldealsforyou #AuthenTik #tiktokshopcreatorpicks",
-   "title": "These are so high in protein? @DEFI Snacks #defisnacks #proteinchocolate #tiktokshopfalldealsforyou #AuthenTik #tiktoksh",
-   "topic": "Defi Snacks",
-   "url": "https://www.tiktok.com/@tonitonitoni000/video/7691883752150011149",
-   "weight": 874
   },
   {
    "cluster": "",
@@ -5509,6 +6043,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 3,
+    "likes": 97,
+    "shares": 0,
+    "views": 834
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-12-03T02:33:16Z",
+   "source": "apify tiktok",
+   "summary": "And he drank tf outta my choice so periodttt 💅🏼 #fyp #snackchallenge #movienight #foryourpage #besties",
+   "title": "And he drank tf outta my choice so periodttt 💅🏼 #fyp #snackchallenge #movienight #foryourpage #besties",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@igeestatus/video/7714900245011762463",
+   "weight": 834
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 1,
     "shares": 0,
@@ -5536,7 +6090,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-18T14:29:55Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-08-19T19:38:17Z",
    "source": "apify tiktok",
@@ -5592,11 +6146,11 @@
     "comments": 0,
     "likes": 2,
     "shares": 0,
-    "views": 795
+    "views": 796
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-12T07:46:19Z",
    "source": "apify tiktok",
@@ -5604,7 +6158,7 @@
    "title": "Transformez les courses en mini-date : choisissez un snack inconnu pour l’autre, composez un dîner avec une seule couleu",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@lila.petit5/video/7695684490991127830",
-   "weight": 795
+   "weight": 796
   },
   {
    "cluster": "",
@@ -5625,6 +6179,26 @@
    "topic": "DudeRobe",
    "url": "https://www.tiktok.com/@officialabdoul42/video/7683898608147500309",
    "weight": 783
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 7,
+    "shares": 0,
+    "views": 782
+   },
+   "entity": "",
+   "first_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-09-28T03:36:02Z",
+   "source": "apify tiktok",
+   "summary": "Sweet tooth ✔️ Protein goals ✔️ Female-led, real dark chocolate, gluten-free 🍫 First bite and I'm sold.@DEFI Snacks #refusetochoose #protein #chocolate #ad",
+   "title": "Sweet tooth ✔️ Protein goals ✔️ Female-led, real dark chocolate, gluten-free 🍫 First bite and I'm sold.@DEFI Snacks #ref",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@thehuttcreative/video/7690424747531783454",
+   "weight": 782
   },
   {
    "cluster": "",
@@ -5656,7 +6230,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-08-17T22:00:48Z",
    "source": "apify tiktok",
@@ -5745,26 +6319,6 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@alchemistvibes369/video/7680923391875960095",
    "weight": 761
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "comments": 0,
-    "likes": 7,
-    "shares": 0,
-    "views": 759
-   },
-   "entity": "",
-   "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
-   "mode": "apify",
-   "published": "2026-09-28T03:36:02Z",
-   "source": "apify tiktok",
-   "summary": "Sweet tooth ✔️ Protein goals ✔️ Female-led, real dark chocolate, gluten-free 🍫 First bite and I'm sold.@DEFI Snacks #refusetochoose #protein #chocolate #ad",
-   "title": "Sweet tooth ✔️ Protein goals ✔️ Female-led, real dark chocolate, gluten-free 🍫 First bite and I'm sold.@DEFI Snacks #ref",
-   "topic": "Defi Snacks",
-   "url": "https://www.tiktok.com/@thehuttcreative/video/7690424747531783454",
-   "weight": 759
   },
   {
    "cluster": "",
@@ -5988,6 +6542,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 652
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-02T19:44:36.000Z",
+   "source": "apify reddit",
+   "summary": "JP protags will do anything but kiss a girl... ![gif](giphy|qmfpjpAT2fJRK)",
+   "title": "JP protags will do anything but kiss a girl... ![gif](giphy|qmfpjpAT2fJRK)",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s1l2x2jmxy8/",
+   "weight": 652
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 0,
     "shares": 0,
@@ -6146,6 +6717,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 587
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T04:48:45.000Z",
+   "source": "apify reddit",
+   "summary": "&gt;That family learned an important lesson I think. I would be surprised if they did tbh.",
+   "title": "&gt;That family learned an important lesson I think. I would be surprised if they did tbh.",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hx9qwyg/",
+   "weight": 587
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 0,
     "shares": 0,
@@ -6272,7 +6860,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-09-05T15:00:26Z",
    "source": "apify tiktok",
@@ -6371,7 +6959,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-06T13:11:47.000Z",
    "source": "apify instagram",
@@ -6596,6 +7184,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 0,
+    "likes": 7,
+    "shares": 0,
+    "views": 405
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-16T05:36:09Z",
+   "source": "apify tiktok",
+   "summary": "She Made GIANT Snacks for 30 Days! #GiantFood #FoodChallenge #Takis #Doritos #Cheetos",
+   "title": "She Made GIANT Snacks for 30 Days! #GiantFood #FoodChallenge #Takis #Doritos #Cheetos",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@snip.pro/video/7708638797495389453",
+   "weight": 405
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 1,
     "likes": 13,
     "shares": 0,
@@ -6619,11 +7227,11 @@
     "comments": 0,
     "likes": 23,
     "shares": 1,
-    "views": 394
+    "views": 396
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-06T17:45:43Z",
    "source": "apify tiktok",
@@ -6631,7 +7239,7 @@
    "title": "🍫 Trying High-Protein Chocolate Snacks! 💪🏾 | Dark Chocolate & Pink Himalayan Salt 💪🏾 25–26g Protein in Every Bag?! 🍫 | C",
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@lowfilmstudio/video/7693612309360463118",
-   "weight": 394
+   "weight": 396
   },
   {
    "cluster": "",
@@ -6693,6 +7301,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 6,
+    "likes": 7,
+    "shares": 2,
+    "views": 335
+   },
+   "entity": "",
+   "first_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-09-05T02:23:13Z",
+   "source": "apify tiktok",
+   "summary": "25g+ of protein per bag?! 👀🍫 Tried @DEFI Snacks Dark Chocolate Pink Himalayan Salt Crispy Superfood Bites for the first time and I’m officially hooked. Crunchy, chocolatey, sweet + salty and made with real dark chocolate + sprouted buckwheat 🙌🏼 #defisnacks #proteinsnack #highproteinsnacks #healthysnack #snacks",
+   "title": "25g+ of protein per bag?! 👀🍫 Tried @DEFI Snacks Dark Chocolate Pink Himalayan Salt Crispy Superfood Bites for the first",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@alexia.moves/video/7681871062480506142",
+   "weight": 335
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 5,
     "views": 335
@@ -6712,22 +7340,19 @@
   {
    "cluster": "",
    "engagement": {
-    "comments": 6,
-    "likes": 7,
-    "shares": 2,
-    "views": 333
+    "likes": 323
    },
    "entity": "",
-   "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
-   "published": "2026-09-05T02:23:13Z",
-   "source": "apify tiktok",
-   "summary": "25g+ of protein per bag?! 👀🍫 Tried @DEFI Snacks Dark Chocolate Pink Himalayan Salt Crispy Superfood Bites for the first time and I’m officially hooked. Crunchy, chocolatey, sweet + salty and made with real dark chocolate + sprouted buckwheat 🙌🏼 #defisnacks #proteinsnack #highproteinsnacks #healthysnack #snacks",
-   "title": "25g+ of protein per bag?! 👀🍫 Tried @DEFI Snacks Dark Chocolate Pink Himalayan Salt Crispy Superfood Bites for the first",
+   "published": "2022-02-17T06:05:27.000Z",
+   "source": "apify reddit",
+   "summary": "At least the now widow was pro-vaccine so those two kids won't be double orphaned by Covid-19. What a damn shame their father utterly failed them.",
+   "title": "At least the now widow was pro-vaccine so those two kids won't be double orphaned by Covid-19. What a damn shame their f",
    "topic": "Defi Snacks",
-   "url": "https://www.tiktok.com/@alexia.moves/video/7681871062480506142",
-   "weight": 333
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hx9ycbr/",
+   "weight": 323
   },
   {
    "cluster": "",
@@ -7094,7 +7719,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-09-09T16:03:40Z",
    "source": "apify tiktok",
@@ -7131,7 +7756,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-03-01T23:35:42Z",
    "source": "apify tiktok",
@@ -7210,7 +7835,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-11-30T18:00:36Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-10-06T22:02:55Z",
    "source": "apify tiktok",
@@ -7219,6 +7844,24 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@alexis.codayugc/video/7693678654001401118",
    "weight": 203
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 198,
+    "likes": 90
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-03-18T14:10:49.000Z",
+   "source": "apify instagram",
+   "summary": "🍫🍫🍫 GIVEAWAY CLOSED Protein, fiber and premium chocolate were all the rage at #ExpoWest this year. Defi Snacks checks all the boxes in a delicious way! DEFI Crispy Superfood Bites are #glutenfree and non-GMO. Each 1 oz serving contains 6 to 7g of protein and 1 to 2g of fiber. In addition to dark or milk chocolate, they contain buckwheat, casein and whey protein. DEFI Crispy Superfood Bites come in",
+   "title": "🍫🍫🍫 GIVEAWAY CLOSED Protein, fiber and premium chocolate were all the rage at #ExpoWest this year. Defi Snacks checks al",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DWB08BrDWly/",
+   "weight": 198
   },
   {
    "cluster": "",
@@ -7257,6 +7900,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 4,
+    "likes": 2,
+    "shares": 0,
+    "views": 171
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-04-25T16:19:31Z",
+   "source": "apify tiktok",
+   "summary": "Come talk to us! Right in time, we kick off our pre-seed round May 1st! #fundraising #cpg #brand #preseed #nyc",
+   "title": "Come talk to us! Right in time, we kick off our pre-seed round May 1st! #fundraising #cpg #brand #preseed #nyc",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@defisnacks_/video/7632732182196260110",
+   "weight": 171
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 2,
     "likes": 9,
     "shares": 0,
@@ -7278,6 +7941,46 @@
    "cluster": "",
    "engagement": {
     "comments": 0,
+    "likes": 6,
+    "shares": 0,
+    "views": 166
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-03-25T13:48:43Z",
+   "source": "apify tiktok",
+   "summary": "NO! And it’s a fairly ignorant question from someone that normally doesn’t get CPG or basics of marketing! But if were to entertain that question: Because females are badass and I’m a female, and most chocolate shoppers are female… and oh yes, men like females (well some males), and female empowerment is not just a thing that women are into 😉😘 P.S. research supports it! It’s not just our opinion 🍫",
+   "title": "NO! And it’s a fairly ignorant question from someone that normally doesn’t get CPG or basics of marketing! But if were t",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@defisnacks_/video/7621189488957525261",
+   "weight": 166
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 2,
+    "likes": 4,
+    "shares": 0,
+    "views": 162
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-04-08T03:13:02Z",
+   "source": "apify tiktok",
+   "summary": "DEFI Snacks has been named a Mintel’s Most Innovative 2026 winner. 🤩⚡️✨ I need a moment to say that out loud — because this one hits different. For over 15 years, I sat on the other side of this. At Mars, at Johnson & Johnson, at Haleon (formerly GSK Consumer) and at others — I opened Mintel market research reports to find white spaces, build selling stories, and make the case for innovation on be",
+   "title": "DEFI Snacks has been named a Mintel’s Most Innovative 2026 winner. 🤩⚡️✨ I need a moment to say that out loud — because t",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@defisnacks_/video/7626221119241997582",
+   "weight": 162
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
     "likes": 4,
     "shares": 1,
     "views": 161
@@ -7293,6 +7996,61 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@tampa1984/video/7692682370486488334",
    "weight": 161
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 2,
+    "views": 150
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-28T16:36:23.000Z",
+   "source": "apify instagram",
+   "summary": "Ricos y saludables son los chocolates @defisnacks #refusetochoose #protein #chocolate",
+   "title": "Ricos y saludables son los chocolates @defisnacks #refusetochoose #protein #chocolate",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DgSslT0RyzD/",
+   "weight": 150
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 149
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-02T23:33:32.000Z",
+   "source": "apify reddit",
+   "summary": "I hate using this vocab, but it's crazy how they make Japanese protagonists this much of a beta.",
+   "title": "I hate using this vocab, but it's crazy how they make Japanese protagonists this much of a beta.",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s1vaidqjexx/",
+   "weight": 149
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 7,
+    "views": 145
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-12-01T00:45:27.000Z",
+   "source": "apify instagram",
+   "summary": "Gifted PR 🎁 Unbox my DEFI Snacks package with me! Inside were two bags of Crispy Superfood Bites. The blue bag is milk chocolate, and the purple bag is dark chocolate. 🍫 Which one should I try first? Thank you, @defisnacks for sending me both flavors! 💕 #GiftedPR #DEFISnacks #PRUnboxing #ChocolateSnacks #BlindCreator",
+   "title": "Gifted PR 🎁 Unbox my DEFI Snacks package with me! Inside were two bags of Crispy Superfood Bites. The blue bag is milk c",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/Df6Jv2ptQJ4/",
+   "weight": 145
   },
   {
    "cluster": "",
@@ -7357,6 +8115,26 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 2,
+    "likes": 6,
+    "shares": 0,
+    "views": 142
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-01-09T16:53:12Z",
+   "source": "apify tiktok",
+   "summary": "🍫⚡️🥜 Craving a guilt-free treat? Dive into DEFI Snacks’ Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite – rich premium velvety Peruvian milk chocolate meets creamy peanut butter, crunchy sprouted buckwheat, and a touch of Pink Himalayan Sea Salt for that irresistible sweet-salty kick! Packed with 26g protein per bag, it’s the ultimate energizing snack for fitness lovers. ⭐️ Also try our ",
+   "title": "🍫⚡️🥜 Craving a guilt-free treat? Dive into DEFI Snacks’ Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite – rich",
+   "topic": "Defi Snacks",
+   "url": "https://www.tiktok.com/@defisnacks_/video/7593405624583589134",
+   "weight": 142
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 0,
     "likes": 4,
     "shares": 1,
@@ -7384,7 +8162,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "apify",
    "published": "2026-02-01T19:22:11Z",
    "source": "apify tiktok",
@@ -7393,6 +8171,25 @@
    "topic": "Defi Snacks",
    "url": "https://www.tiktok.com/@defisnacks_/video/7601979140144762126",
    "weight": 127
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 0,
+    "likes": 2,
+    "views": 122
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-19T04:51:07.000Z",
+   "source": "apify instagram",
+   "summary": "Gifted PR 🎁 I tried both flavors of DEFI Snacks’ Crispy Superfood Bites, and milk chocolate was my favorite, of course! 🍫 Milk chocolate gets a 10/10. Dark chocolate gets a 3/10 because it was too bitter for me. Are you team milk chocolate or team dark chocolate? Thank you, @defisnacks for gifting me both flavors! 💕 #GiftedPR #DEFISnacks #ChocolateTasteTest #SnackReview #BlindCreator",
+   "title": "Gifted PR 🎁 I tried both flavors of DEFI Snacks’ Crispy Superfood Bites, and milk chocolate was my favorite, of course!",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/Df6QxY3NzLn/",
+   "weight": 122
   },
   {
    "cluster": "",
@@ -7427,6 +8224,23 @@
    "topic": "DudeRobe",
    "url": "https://www.reddit.com/r/tumblr/comments/17sk8no/a_fave/k8rcv2i/",
    "weight": 115
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 112
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T09:17:52.000Z",
+   "source": "apify reddit",
+   "summary": "I've seen that happen before a few times. It's like the shock of losing a loved one breaks them out of their insanity. But then, after a few more weeks of right-wing \"news\", propaganda opinion hosts, facebook , hate and conspiracy websites; they're back to their old ways. These people use their amygdala way too much. And their frontal lobes way too little.",
+   "title": "I've seen that happen before a few times. It's like the shock of losing a loved one breaks them out of their insanity. B",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hxadnum/",
+   "weight": 112
   },
   {
    "cluster": "",
@@ -7501,6 +8315,23 @@
    "topic": "DudeRobe",
    "url": "https://www.instagram.com/p/Dc6ypMfjUuZ/",
    "weight": 90
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 88
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T07:56:55.000Z",
+   "source": "apify reddit",
+   "summary": "Nah, give them a week or two and it’ll be the hospitals fault somehow.",
+   "title": "Nah, give them a week or two and it’ll be the hospitals fault somehow.",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hxa7n3h/",
+   "weight": 88
   },
   {
    "cluster": "",
@@ -7612,11 +8443,28 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 67
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-03T00:29:15.000Z",
+   "source": "apify reddit",
+   "summary": "They're either betas or they're crazed predators who dream of molesting multiple little girls simultaneously. Sometimes they're both at the same time",
+   "title": "They're either betas or they're crazed predators who dream of molesting multiple little girls simultaneously. Sometimes",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s1xrz2yom74/",
+   "weight": 67
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "likes": 65
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -7647,6 +8495,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 52
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T13:57:01.000Z",
+   "source": "apify reddit",
+   "summary": "I saw this a lot with other cancer moms. After their children died, their grief turned to anger at the doctors and the hospital for \"poisoning\" their children. The Facebook support groups turned into echo chamers full of insane ramblings about the evils of modern medicine. Grieving people are rarely rational. Maybe after several years some will snap out of it but likely not. Now imagine the guilt ",
+   "title": "I saw this a lot with other cancer moms. After their children died, their grief turned to anger at the doctors and the h",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hxb3aw1/",
+   "weight": 52
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "likes": 49
    },
    "entity": "",
@@ -7660,6 +8525,23 @@
    "topic": "DudeRobe",
    "url": "https://www.reddit.com/r/nextfuckinglevel/comments/qwf3f0/never_underestimate_a_bald_dude_in_a_robe/hl3p576/",
    "weight": 49
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 45
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-03T11:01:27.000Z",
+   "source": "apify reddit",
+   "summary": "Somehow all editors and publishers are convinced the moment they actually admit to liking each other the series is over and no one will care about it anymore. They think baiting everyone with almost romance over and over is the magic formula.",
+   "title": "Somehow all editors and publishers are convinced the moment they actually admit to liking each other the series is over",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s2pz3nsm99f/",
+   "weight": 45
   },
   {
    "cluster": "",
@@ -7688,7 +8570,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -7796,7 +8678,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -7805,6 +8687,42 @@
    "topic": "protein‑rich snack alternative",
    "url": "https://www.instagram.com/p/DfzAwmXS_WQ/#c-6e2ee38e",
    "weight": 35
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 14,
+    "likes": 32
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-09-10T16:54:26.000Z",
+   "source": "apify instagram",
+   "summary": "Pilates, girlhood & chocolate with 25g of protein… yeah, we’re doing things differently around here 💖 DEFI is officially the post-Pilates snack I didn’t know I needed✨ #Defisnacks #25gramsofprotein #pilates #girlhood #girlsnack",
+   "title": "Pilates, girlhood & chocolate with 25g of protein… yeah, we’re doing things differently around here 💖 DEFI is officially",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DdHTiVgT0Da/",
+   "weight": 32
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 32,
+    "likes": 25
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-10-31T01:52:14.000Z",
+   "source": "apify instagram",
+   "summary": "store run for a chocolate treat with protein and fiber . @defisnacks #refusetochoose #protein #chocolate",
+   "title": "store run for a chocolate treat with protein and fiber . @defisnacks #refusetochoose #protein #chocolate",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DfIKVk8oDe8/",
+   "weight": 32
   },
   {
    "cluster": "",
@@ -7867,6 +8785,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 25
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T14:53:23.000Z",
+   "source": "apify reddit",
+   "summary": "Sometimes it's also pride. Check the old antivaxxer subs (I.e.: subs *about* antivaxxers, not subs *for* them), and you'd see posts from moms whose kid predictably died from a preventable illness claiming they still made the right choice. They, and the Trumpists now, put their whole identity into this, and now find themselves in the Sunk Cost phase, where they think that if they let go now, even i",
+   "title": "Sometimes it's also pride. Check the old antivaxxer subs (I.e.: subs *about* antivaxxers, not subs *for* them), and you'",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hxbb1ye/",
+   "weight": 25
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 2,
     "likes": 24
    },
@@ -7917,6 +8852,75 @@
    "topic": "DudeRobe",
    "url": "https://www.instagram.com/p/DWmJCujDiAH/",
    "weight": 23
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "comments": 7,
+    "likes": 23
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-09-18T13:05:09.000Z",
+   "source": "apify instagram",
+   "summary": "Okay, I just had to try these because they look SO good! 🤎 I’m not even kidding… these taste like a Nestlé Crunch bar! That crispy, crunchy chocolate combo is SO good 😍🍫 And the best part? They have 26 grams of protein per bag, so they’re giving you that delicious chocolate treat while packing in the protein. I could literally sit here and eat this entire bag… they are THAT good! 😂🤎 Definitely goi",
+   "title": "Okay, I just had to try these because they look SO good! 🤎 I’m not even kidding… these taste like a Nestlé Crunch bar! T",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/Ddbf6DlJi52/",
+   "weight": 23
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 23
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-03T14:57:45.000Z",
+   "source": "apify reddit",
+   "summary": "This is the most correct answer. Market research shows that couples and relationships have less draw than pre relationships. Then there is massive increase in sale of the book when the relationship gets cannon. It is also keep choices open so every girl has a chances",
+   "title": "This is the most correct answer. Market research shows that couples and relationships have less draw than pre relationsh",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s30iiie1mxx/",
+   "weight": 23
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 21
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-03T01:35:32.000Z",
+   "source": "apify reddit",
+   "summary": "😭don’t remind me",
+   "title": "😭don’t remind me",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s20qegmx8pt/",
+   "weight": 21
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 20
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2022-02-17T13:01:29.000Z",
+   "source": "apify reddit",
+   "summary": "[removed]",
+   "title": "[removed]",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/HermanCainAward/comments/sue21h/he_defied_safety_protocols_and_encouraged_his/hxawltt/",
+   "weight": 20
   },
   {
    "cluster": "",
@@ -7995,6 +8999,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 11
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-04T00:31:25.000Z",
+   "source": "apify reddit",
+   "summary": "This is unfortunately true. It's also why I struggle to find series with good romance because I want a series where they get together about halfway through and build their relationship for the rest of the series.",
+   "title": "This is unfortunately true. It's also why I struggle to find series with good romance because I want a series where they",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s3q3nwlcyu9/",
+   "weight": 11
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "likes": 10
    },
    "entity": "",
@@ -8016,7 +9037,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -8033,7 +9054,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -8082,6 +9103,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 7
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-04T05:34:11.000Z",
+   "source": "apify reddit",
+   "summary": "I noticed that a lot of authors fumbled or switched gear for their post confession stories, like adding more unnecessary dramas or completely sidelining romantic plot. I think series with dating from the start is better BUT only if its not romance focus, otherwise they would just become boring SoL with occasional forced romantic dramas",
+   "title": "I noticed that a lot of authors fumbled or switched gear for their post confession stories, like adding more unnecessary",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s43lsssx4df/",
+   "weight": 7
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 3,
     "likes": 7
    },
@@ -8122,7 +9160,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -8139,7 +9177,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -8227,7 +9265,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8280,7 +9318,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -8297,7 +9335,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -8314,7 +9352,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -8331,7 +9369,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-25",
    "source": "instagram comment",
@@ -8348,7 +9386,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-24",
    "source": "instagram comment",
@@ -8365,7 +9403,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-24",
    "source": "instagram comment",
@@ -8418,7 +9456,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -8435,7 +9473,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -8452,7 +9490,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -8469,7 +9507,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -8482,11 +9520,28 @@
   {
    "cluster": "",
    "engagement": {
+    "comments": 2
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-06-16T19:32:46.000Z",
+   "source": "apify instagram",
+   "summary": "We’re headed to the @specialtyfoodassociation Fancy Food Show— find us at Booth 4817 in the @naturally_newyork @naturally_network section, try some of our award winning protein chocolate superfood bites, and let’s talk 🍫⚡😎💕 #defisnacks #chocolate #protein #cpg #fancyfoodshow",
+   "title": "We’re headed to the @specialtyfoodassociation Fancy Food Show— find us at Booth 4817 in the @naturally_newyork @naturall",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DZqJrOxt8N2/",
+   "weight": 2
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "likes": 2
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-12-01",
    "source": "instagram comment",
@@ -8503,7 +9558,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -8519,8 +9574,25 @@
     "likes": 2
    },
    "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-04T14:45:53.000Z",
+   "source": "apify reddit",
+   "summary": "Yes it needs to be a subplot.",
+   "title": "Yes it needs to be a subplot.",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s4s7oa6uh5w/",
+   "weight": 2
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 2
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -8536,8 +9608,42 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-01-25T05:32:23.000Z",
+   "source": "apify reddit",
+   "summary": "#Do not comment on the original posts Please read our [**sub rules**](https://www.reddit.com/r/BestofRedditorUpdates/wiki/subrules). Rule-breaking may result in a ban without notice. If there is an issue with this post (flair, formatting, quality), reply to this comment or your comment may be removed in general discussion. **CHECK FLAIR** For concluded-only updates, use the [CONCLUDED](https://www",
+   "title": "#Do not comment on the original posts Please read our [**sub rules**](https://www.reddit.com/r/BestofRedditorUpdates/wik",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1qmafmp/new_update_dad_hates_my_house_and_apparently/o1khmvb/",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "apify",
+   "published": "2026-11-02T19:34:11.000Z",
+   "source": "apify reddit",
+   "summary": "**Welcome to r/manga_manwa_manhua!** Thank you for submitting and visiting post. Our only request while you comment: Be kind to the human on the other side of the screen. Let's keep this a place where people can talk about manga, manhwa, and manhua. Disagreements are fine, but please keep things respectful. Check out our **[Sub Discord](https://discord.gg/wWUtWEMtVg)**. May your reading pile grow ",
+   "title": "**Welcome to r/manga_manwa_manhua!** Thank you for submitting and visiting post. Our only request while you comment: Be",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/Manga_Manwa_Manhua/comments/1xm722a/wanted_to_share_a_favorite_moment_frmom_my/19s1km6jhd6qs/",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -8554,7 +9660,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-24",
    "source": "instagram comment",
@@ -8571,7 +9677,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8588,7 +9694,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -8605,7 +9711,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8622,7 +9728,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-12",
    "source": "instagram comment",
@@ -8639,7 +9745,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -8656,7 +9762,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-24",
    "source": "instagram comment",
@@ -8673,7 +9779,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8690,7 +9796,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-05-26",
    "source": "instagram comment",
@@ -8707,7 +9813,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -8724,7 +9830,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-05-26",
    "source": "instagram comment",
@@ -8741,7 +9847,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-12-01",
    "source": "instagram comment",
@@ -8758,7 +9864,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8775,7 +9881,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8792,7 +9898,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8809,7 +9915,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -8826,7 +9932,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8843,7 +9949,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -8860,7 +9966,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8877,7 +9983,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-12-01",
    "source": "instagram comment",
@@ -8894,7 +10000,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-15",
    "source": "instagram comment",
@@ -8911,7 +10017,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -8928,7 +10034,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -8945,7 +10051,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-09",
    "source": "instagram comment",
@@ -8962,7 +10068,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-05-26",
    "source": "instagram comment",
@@ -8979,7 +10085,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-06",
    "source": "instagram comment",
@@ -8996,7 +10102,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-12",
    "source": "instagram comment",
@@ -9013,7 +10119,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -9030,7 +10136,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -9047,7 +10153,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-15",
    "source": "instagram comment",
@@ -9064,7 +10170,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-06-16",
    "source": "instagram comment",
@@ -9081,7 +10187,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -9098,7 +10204,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -9115,7 +10221,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -9132,7 +10238,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -9164,7 +10270,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -9181,7 +10287,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -9228,7 +10334,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-23",
    "source": "instagram comment",
@@ -9245,7 +10351,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -9260,7 +10366,7 @@
    "engagement": {},
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "research",
    "published": "",
    "source": "grounding",
@@ -9283,6 +10389,21 @@
    "title": "DEFI Snacks #refusetochoose #protein #chocolate | Nastya",
    "topic": "Defi Snacks",
    "url": "https://www.facebook.com/61573922597139/videos/defi-snacks-refusetochoose-protein-chocolate/1437658434584451/",
+   "weight": 0
+  },
+  {
+   "cluster": "DEFI Snacks Gifted PR Taste Test | Milk Chocolate vs. Dark Chocolate Crispy Superfood Bites",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "research",
+   "published": "",
+   "source": "grounding",
+   "summary": "DEFI Snacks Gifted PR Taste Test | Milk Chocolate vs. Dark Chocolate Crispy Superfood Bites",
+   "title": "DEFI Snacks Gifted PR Taste Test | Milk Chocolate vs. Dark Chocolate Crispy Superfood Bites",
+   "topic": "Defi Snacks",
+   "url": "https://www.youtube.com/shorts/GF7_jMqfkoc",
    "weight": 0
   },
   {
@@ -9320,7 +10441,7 @@
    "engagement": {},
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-11-27T13:56:38Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "research",
    "published": "",
    "source": "grounding",
@@ -9352,7 +10473,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -9369,7 +10490,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -9386,7 +10507,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -9478,7 +10599,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-11",
    "source": "instagram comment",
@@ -9519,13 +10640,28 @@
    "weight": 0
   },
   {
+   "cluster": "Gifted PR 🎁 Unbox my DEFI Snacks package with me! Inside were two bags of Crispy ...",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-03T12:17:51Z",
+   "mode": "research",
+   "published": "",
+   "source": "grounding",
+   "summary": "I found my new favorite snack! @defisnacks has the perfect combination of real chocolate, a satisfying crunch, and protein! Whether I'm at work, heading to ...",
+   "title": "Gifted PR 🎁 Unbox my DEFI Snacks package with me! Inside were two bags of Crispy ...",
+   "topic": "Defi Snacks",
+   "url": "https://www.instagram.com/p/DgOXTxCjzqh/",
+   "weight": 0
+  },
+  {
    "cluster": "",
    "engagement": {
     "likes": 0
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "instagram comment",
@@ -9542,7 +10678,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-12-01",
    "source": "instagram comment",
@@ -9559,7 +10695,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-12-01",
    "source": "instagram comment",
@@ -9576,7 +10712,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-12",
    "source": "instagram comment",
@@ -9593,7 +10729,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -9610,7 +10746,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -9627,7 +10763,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -9644,7 +10780,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-08-05",
    "source": "instagram comment",
@@ -9661,7 +10797,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -9678,7 +10814,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -9695,7 +10831,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-09",
    "source": "instagram comment",
@@ -9712,7 +10848,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-04-19",
    "source": "instagram comment",
@@ -9729,7 +10865,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -9746,7 +10882,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-12-01",
    "source": "instagram comment",
@@ -9763,7 +10899,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-12-01",
    "source": "instagram comment",
@@ -9795,7 +10931,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -9812,7 +10948,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-11",
    "source": "instagram comment",
@@ -9829,7 +10965,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "instagram comment",
@@ -9861,7 +10997,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-09",
    "source": "instagram comment",
@@ -9876,7 +11012,7 @@
    "engagement": {},
    "entity": "",
    "first_seen": "2026-11-30T18:00:36Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "research",
    "published": "",
    "source": "grounding",
@@ -9893,7 +11029,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-12-01",
    "source": "instagram comment",
@@ -9910,7 +11046,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2022-09-01",
    "source": "instagram comment",
@@ -9957,7 +11093,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -9974,7 +11110,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -9991,7 +11127,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-12-01",
    "source": "instagram comment",
@@ -10008,7 +11144,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-01-22",
    "source": "instagram comment",
@@ -10025,7 +11161,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-08-23",
    "source": "instagram comment",
@@ -10042,7 +11178,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -10074,7 +11210,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -10106,7 +11242,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -10123,7 +11259,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-02",
    "source": "instagram comment",
@@ -10140,7 +11276,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -10157,7 +11293,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-24",
    "source": "instagram comment",
@@ -10174,7 +11310,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-09-16",
    "source": "instagram comment",
@@ -10191,7 +11327,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -10208,7 +11344,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -10225,7 +11361,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-26",
    "source": "instagram comment",
@@ -10242,7 +11378,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-10-05",
    "source": "instagram comment",
@@ -10259,7 +11395,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -10276,7 +11412,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-18T14:29:55Z",
-   "last_seen": "2026-12-02T19:45:49Z",
+   "last_seen": "2026-12-03T12:17:51Z",
    "mode": "comments",
    "published": "2026-08-29",
    "source": "instagram comment",
@@ -10309,5 +11445,5 @@
   "Food Emoji Challenge (Part 13) What should I eat next? 😅 #baderalsafar #food #foodemoji #challenge #satisfying #snacks #",
   "Extreme Gigantic Spicy Snacks! 🥵 #fyp #viral #spicy #challenge"
  ],
- "updated": "2026-12-02T19:55:31Z"
+ "updated": "2026-12-03T12:17:51Z"
 }
