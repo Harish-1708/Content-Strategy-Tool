@@ -16,6 +16,11 @@ on:
         default: "mpt-drafts"
         type: choice
         options: [mpt-drafts, mpt-hooks, openmontage]
+      brief_id:
+        description: "the brief to make drafts from, for example BR-0005 (empty: the brand's latest brief)"
+        required: false
+        default: ""
+        type: string
       concept:
         description: "mpt-hooks: the concept number"
         required: false
@@ -26,7 +31,11 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write          # F14 item 22: the drafts record and the manifest are SAVED to the repository (data/<brand>/extras/mpt_drafts.json, mpt_manifest.json): before, the job only kept the video files, so the next run and the Idea Bank never knew a draft existed
+
+concurrency:
+  group: catalogue-data
+  cancel-in-progress: false
 
 jobs:
   mpt:
@@ -45,7 +54,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
           git clone -q https://github.com/harry0703/MoneyPrinterTurbo /tmp/mpt
           git -C /tmp/mpt checkout -q "$MPT_REF"
-          pip install -q -r /tmp/mpt/requirements.txt
+          pip install -q -r /tmp/mpt/requirements.txt -c .github/mpt-constraints.txt          # F14 item 22: the three lines MPT leaves open ("av<19", PyJWT, filelock) are pinned in OUR file, so the same versions are installed on every run
+          pip freeze > /tmp/mpt-installed.txt && echo "mpt-job: $(wc -l < /tmp/mpt-installed.txt) packages installed (the list is kept with the log)"
       - name: Configure and start it on 127.0.0.1
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -71,9 +81,31 @@ jobs:
           ACTION: ${{ inputs.action }}
           CONCEPT: ${{ inputs.concept }}
           HOOKS: ${{ inputs.hooks }}
+          BRIEF_ID: ${{ inputs.brief_id }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
-          python -m contentintel batch3 --action "$ACTION" --brand "$BRAND" --concept "${CONCEPT:-1}" --hooks "$HOOKS"
+          python -m contentintel batch3 --action "$ACTION" --brand "$BRAND" --concept "${CONCEPT:-1}" --hooks "$HOOKS" --brief-id "$BRIEF_ID"
+      - name: Save the drafts record and the manifest
+        if: always()
+        run: |
+          git config user.name "mpt-job"
+          git config user.email "mpt-job@users.noreply.github.com"
+          add_each() { for f in "$@"; do if [ -e "$f" ]; then git add -f "$f"; else echo "not written by this run (skipped): $f"; fi; done; }
+          add_each data/*/extras/mpt_drafts.json data/*/extras/mpt_manifest.json
+          if git diff --cached --quiet; then
+            echo "NOTHING TO SAVE: this run wrote no drafts record"
+          else
+            git commit -m "MPT drafts record $(date -u +%Y-%m-%dT%H:%MZ)"
+            bash .github/scripts/push-with-retry.sh
+          fi
+      - name: Keep the unsaved data (only when the save failed)
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unsaved-data
+          path: unsaved-data/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Keep the drafts and the server log (7 days; not published anywhere)
         if: always()
         uses: actions/upload-artifact@v6
@@ -82,5 +114,6 @@ jobs:
           path: |
             data/_drafts/
             /tmp/mpt.log
+            /tmp/mpt-installed.txt
           if-no-files-found: ignore
           retention-days: 7

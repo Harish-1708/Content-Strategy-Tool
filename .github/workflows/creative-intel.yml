@@ -67,13 +67,24 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
+      - name: AI usage, price check and strict-JSON table (no model call)
+        if: github.event_name == 'schedule' || inputs.action == 'report'
+        continue-on-error: true          # F14 item 10: the reconcile gate (ledger against the price list, 5%) runs every Monday and its result is saved; a mismatch shows as a red step but never stops the report
+        run: |
+          set -o pipefail
+          { echo "### AI usage and the reconcile gate"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          code=0
+          python -m contentintel ai usage 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
       - name: Save the data
         if: always()
         run: |
           git config user.name "creative-intel"
           git config user.email "creative-intel@users.noreply.github.com"
           add_each() { for f in "$@"; do if [ -e "$f" ]; then git add -f "$f"; else echo "not written by this run (skipped): $f"; fi; done; }          # one path at a time: a single add of several is refused whole when one is missing
-          add_each data/*/extras/creative_intel.json data/_shared/creative_intel.json contentintel/data/formulas/ig_hooks.json contentintel/data/formulas/yt_hooks.json contentintel/data/formulas/slop.json contentintel/data/formulas/VERSION.json
+          add_each data/*/extras/creative_intel.json data/_shared/creative_intel.json data/_shared/ai_reconcile.json contentintel/data/formulas/ig_hooks.json contentintel/data/formulas/yt_hooks.json contentintel/data/formulas/slop.json contentintel/data/formulas/VERSION.json
           if git diff --cached --quiet; then
             echo "NOTHING TO SAVE: no creative_intel.json or formula library file was written or changed by this run"
           else
