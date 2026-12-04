@@ -42,6 +42,26 @@
    "width": 720
   },
   {
+   "file_id": "19yGDGc2z9yo610WXXCIEXiUTrDT_NatK",
+   "height": null,
+   "id": "FT-74820e",
+   "kind": "video",
+   "modified": "2026-12-04",
+   "name": "instagram-DfC2QIxND1s.mp4",
+   "path": "own-public/instagram",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 17.1,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dfc2qixnd1s"
+   ],
+   "url": "https://drive.google.com/file/d/19yGDGc2z9yo610WXXCIEXiUTrDT_NatK/view",
+   "width": null
+  },
+  {
    "file_id": "18iwoB6WS2VEPFZ0IbOzCrlrZjsBbgmyb",
    "height": 1280,
    "id": "FT-ba8e20",
@@ -63,14 +83,14 @@
   },
   {
    "file_id": "1TErcXLfkP7u1e3ebSC0OlNgg6_1MMVDJ",
-   "height": null,
+   "height": 1280,
    "id": "FT-3cf268",
    "kind": "video",
    "modified": "2026-12-03",
    "name": "instagram-Dfn21vehxfy.mp4",
    "path": "own-public/instagram",
-   "seconds": null,
-   "shape": "",
+   "seconds": 11.7,
+   "shape": "vertical",
    "size_mb": 2.3,
    "tags": [
     "own",
@@ -79,7 +99,7 @@
     "dfn21vehxfy"
    ],
    "url": "https://drive.google.com/file/d/1TErcXLfkP7u1e3ebSC0OlNgg6_1MMVDJ/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "11e7Ll1x0tPvF6csrv-2-a5k-kblpmATW",
@@ -102,6 +122,26 @@
    "width": 720
   },
   {
+   "file_id": "18goHVXcZLoO-XFPDse-UFE9zsKIxw5X1",
+   "height": 718,
+   "id": "FT-bdd9d8",
+   "kind": "video",
+   "modified": "2026-12-04",
+   "name": "instagram-DfsMWDeNNup.mp4",
+   "path": "own-public/instagram",
+   "seconds": 38.1,
+   "shape": "horizontal",
+   "size_mb": 14.6,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dfsmwdennup"
+   ],
+   "url": "https://drive.google.com/file/d/18goHVXcZLoO-XFPDse-UFE9zsKIxw5X1/view",
+   "width": 1276
+  },
+  {
    "file_id": "1R38WjdS6QTFCoPHltprYgLB0vwuwZDFp",
    "height": 1280,
    "id": "FT-f02c4f",
@@ -119,6 +159,26 @@
     "dglcgh0klg3"
    ],
    "url": "https://drive.google.com/file/d/1R38WjdS6QTFCoPHltprYgLB0vwuwZDFp/view",
+   "width": 720
+  },
+  {
+   "file_id": "1Ean-_iE_KjXUs2BjJeWYLB5iTJxSHTK7",
+   "height": 1280,
+   "id": "FT-693524",
+   "kind": "video",
+   "modified": "2026-12-04",
+   "name": "instagram-DgLoLICSZiA.mp4",
+   "path": "own-public/instagram",
+   "seconds": 34.9,
+   "shape": "vertical",
+   "size_mb": 9.9,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dglolicszia"
+   ],
+   "url": "https://drive.google.com/file/d/1Ean-_iE_KjXUs2BjJeWYLB5iTJxSHTK7/view",
    "width": 720
   },
   {
@@ -399,13 +459,13 @@
    "width": 1080
   }
  ],
- "count": 18,
+ "count": 21,
  "folder_id": "1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "folder_url": "https://drive.google.com/drive/folders/1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 669.4,
- "updated": "2026-12-03T11:16:25Z",
- "videos": 18,
+ "total_seconds": 754.1,
+ "updated": "2026-12-04T09:13:11Z",
+ "videos": 21,
  "without_length": 1
 }

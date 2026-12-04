@@ -2,14 +2,14 @@
  "clips": [
   {
    "file_id": "1EtMxuh2ujuwDzpZsHxkkWiFWy6I0sen7",
-   "height": null,
+   "height": 1280,
    "id": "FT-1c7f3e",
    "kind": "video",
    "modified": "2026-12-03",
    "name": "instagram-Df28kYPKbCp.mp4",
    "path": "own-public/instagram",
-   "seconds": null,
-   "shape": "",
+   "seconds": 64.0,
+   "shape": "vertical",
    "size_mb": 11.8,
    "tags": [
     "own",
@@ -18,7 +18,7 @@
     "df28kypkbcp"
    ],
    "url": "https://drive.google.com/file/d/1EtMxuh2ujuwDzpZsHxkkWiFWy6I0sen7/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "1ppoxH9XywdtteA6WFrQPjmB9iW9lCEDI",
@@ -81,6 +81,26 @@
    "width": 720
   },
   {
+   "file_id": "1YhWBQ5n0GHVnkUsk5z5zBSZzfILM1uJh",
+   "height": null,
+   "id": "FT-05dc9d",
+   "kind": "video",
+   "modified": "2026-12-04",
+   "name": "instagram-DfiPANLPTdc.mp4",
+   "path": "own-public/instagram",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 5.3,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dfipanlptdc"
+   ],
+   "url": "https://drive.google.com/file/d/1YhWBQ5n0GHVnkUsk5z5zBSZzfILM1uJh/view",
+   "width": null
+  },
+  {
    "file_id": "1M7jIvx1kWvt__54CKLc7WS4MprHQsCU7",
    "height": 1280,
    "id": "FT-7f8199",
@@ -119,15 +139,35 @@
    ],
    "url": "https://drive.google.com/file/d/1apDoLT2vohV_8DBBOMLjKlAgh87Ccc53/view",
    "width": 720
+  },
+  {
+   "file_id": "1dD-pE88dH1j6CnJ7t7ttoNzlakLxUQ-S",
+   "height": null,
+   "id": "FT-aae6e1",
+   "kind": "video",
+   "modified": "2026-12-04",
+   "name": "instagram-DfpmNrthB9o.mp4",
+   "path": "own-public/instagram",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 3.2,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dfpmnrthb9o"
+   ],
+   "url": "https://drive.google.com/file/d/1dD-pE88dH1j6CnJ7t7ttoNzlakLxUQ-S/view",
+   "width": null
   }
  ],
- "count": 6,
+ "count": 8,
  "folder_id": "1S1nbgv63plj_j0LK0H6-qPXac2zHHj0g",
  "folder_url": "https://drive.google.com/drive/folders/1S1nbgv63plj_j0LK0H6-qPXac2zHHj0g",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 153.0,
- "updated": "2026-12-03T11:16:25Z",
- "videos": 6,
- "without_length": 1
+ "total_seconds": 217.0,
+ "updated": "2026-12-04T09:13:11Z",
+ "videos": 8,
+ "without_length": 2
 }

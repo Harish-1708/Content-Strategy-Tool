@@ -6,6 +6,30 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-04T09:13:11Z",
+   "post": "DgBkvCkGx1G",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-04T09:13:11Z",
+   "post": "Df3aDSCNXFT",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-04T09:13:11Z",
+   "post": "Dfp5V7wlF36",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-04T09:13:11Z",
+   "post": "DgEY-xgsqBy",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-03T11:16:25Z",
    "post": "Dfp5V7wlF36",
    "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
@@ -81,6 +105,13 @@
    "size_mb": 4.4,
    "url": "https://www.instagram.com/p/DfQM7QdNwTA/"
   },
+  "instagram:DfiPANLPTdc": {
+   "at": "2026-12-04T09:13:11Z",
+   "name": "instagram-DfiPANLPTdc.mp4",
+   "seconds": null,
+   "size_mb": 5.3,
+   "url": "https://www.instagram.com/p/DfiPANLPTdc/"
+  },
   "instagram:DfnGrOYhBuN": {
    "at": "2026-12-03T11:16:25Z",
    "name": "instagram-DfnGrOYhBuN.mp4",
@@ -94,6 +125,13 @@
    "seconds": null,
    "size_mb": 9.3,
    "url": "https://www.instagram.com/p/DfnMeTRtrQ2/"
+  },
+  "instagram:DfpmNrthB9o": {
+   "at": "2026-12-04T09:13:11Z",
+   "name": "instagram-DfpmNrthB9o.mp4",
+   "seconds": null,
+   "size_mb": 3.2,
+   "url": "https://www.instagram.com/p/DfpmNrthB9o/"
   },
   "tiktok:7667984228591602974": {
    "at": "2026-11-30T19:00:45Z",
@@ -180,5 +218,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
   }
  },
- "updated": "2026-12-03T11:16:25Z"
+ "updated": "2026-12-04T09:13:11Z"
 }
