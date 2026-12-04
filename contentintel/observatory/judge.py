@@ -117,14 +117,15 @@ def _auto_decide(router, brand, cand, entities, verdict, now):
         return ""
     if is_the_brand_itself(brand, cand):
         return f"{cand['key']}: this is the brand itself: left for a person, never decided by the judge"
-    if verdict["confidence"] < AUTO_DECIDE_CONFIDENCE:
-        return ""
     second = router.run(LANE, data_class=DATA_CLASS, instructions=instructions(brand, [cand]), context=context_for([cand], entities), system=SYSTEM, now=now, item_ids=[cand["key"]],
-                        exclude_providers=(verdict.get("provider", ""),))
+                        exclude_providers=(verdict.get("provider", ""),))                        # F15 item 1: EVERY waiting verdict gets a second provider, not only a firm one: a low-confidence first answer is exactly where a second opinion is worth most
     got = parse_verdicts(second.get("output"), {cand["key"]}).get(cand["key"]) if second.get("status") in ("ok", "needs_review") else None
     if not got:
-        return f"{cand['key']}: no second provider could confirm it ({second.get('reason', second.get('status'))}): left for a person"
+        return f"{cand['key']}: no second provider could be asked ({second.get('reason', second.get('status'))}): left for a person"
     route2 = second.get("route") or {}
+    verdict["second"] = {"provider": route2.get("provider", ""), "model": route2.get("model", ""), "relevant": got["relevant"], "confidence": got["confidence"], "agrees": got["relevant"] == verdict["relevant"]}
+    if verdict["confidence"] < AUTO_DECIDE_CONFIDENCE:
+        return f"{cand['key']}: first answer {verdict['confidence']:.2f} (below {AUTO_DECIDE_CONFIDENCE:.1f}); second opinion from {route2.get('provider', '?')}: {'agrees' if verdict['second']['agrees'] else 'disagrees'} at {got['confidence']:.2f}: left for a person, with both answers shown"
     if got["relevant"] != verdict["relevant"] or got["confidence"] < AUTO_DECIDE_CONFIDENCE:
         return f"{cand['key']}: the second provider ({route2.get('provider', '?')}, confidence {got['confidence']:.2f}) did not agree firmly: left for a person"
     word = "approved" if verdict["relevant"] else "rejected"
@@ -199,4 +200,6 @@ def summary(c):
     if v.get("auto") and v.get("review") == "approved":
         tag = f"approved automatically by two providers ({', '.join(v['auto']['providers'])}), a person can still change it"
     by = f" ({v['provider']}/{v['model']})" if v.get("provider") else ""
-    return f"AI{by}: {v.get('suitability', '')}, confidence {v.get('confidence', 0):.2f}, {tag}. {v.get('reason', '')}".strip()
+    sec = v.get("second")
+    more = f" Second opinion ({sec['provider']}/{sec['model']}): {'agrees' if sec['agrees'] else 'disagrees'}, confidence {sec['confidence']:.2f}." if sec else ""
+    return f"AI{by}: {v.get('suitability', '')}, confidence {v.get('confidence', 0):.2f}, {tag}. {v.get('reason', '')}{more}".strip()

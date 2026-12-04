@@ -140,9 +140,10 @@ def test_a_corrected_claim_is_proposed_unverified_and_only_from_the_sources_own_
     got = r.state()["claims"][new]
     assert new and got["status"] == "unverified" and "PROPOSED CORRECTION" in got["reason"] and r.state()["claims"][cid]["status"] == "unverified"
     bad = VC.propose_correction(r, claim, contra, judge=_Judge({"corrected": "The brand has 9,999 reviews", "quote": "9,999 reviews"}), now=AT, report=rep)
-    assert bad is None and any("did not rest on the source" in n or "number the source does not" in n for n in rep["notes"])
+    badtext = r.state()["claims"][bad]["text"]                                                                  # v14: no correction is kept, but the owner gets an OPEN QUESTION that carries no number of its own
+    assert badtext.startswith("Open question:") and "9,999" not in badtext and rep["corrections"][-1]["kind"] == "open question" and any("offered as an open question" in n for n in rep["notes"])
     nothing = VC.propose_correction(r, claim, contra, judge=_Judge({"corrected": "", "quote": ""}), now=AT, report=rep)
-    assert nothing is None
+    assert r.state()["claims"][nothing]["text"].startswith("Open question:")
 
 
 # ---- MoneyPrinterTurbo in the job, agent-browser trial, DeFi Drive folder -------------------------------------------------------------------

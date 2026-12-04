@@ -130,6 +130,15 @@ def run_stock(args, store, now, *, embedders=OM.clip_embedders, fetch=_fetch):
     return code
 
 
+def brief_content(record):
+    """F15 item 21: the brief's concepts, from either shape of record. The 'last_brief' extra keeps them under "brief" (a dict); a numbered record (BR-0005.json, read with --brief-id) keeps them under "content" and keeps the
+    rules folder name as a STRING under "brief" ("duderobe-swipe-to-robe"), which crashed jobs_from_brief with "'str' object has no attribute 'get'"."""
+    for key in ("content", "brief"):
+        if isinstance((record or {}).get(key), dict):
+            return record[key]
+    return {}
+
+
 def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None, probe=OM.probe_video, sleep=None, getter=None):
     environ = environ if environ is not None else os.environ
     cfg = MPT.load_config(args.mpt_config)
@@ -161,11 +170,12 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
         if not last:
             print(f"mpt: {slug}: no brief has been written yet")
             continue
+        content = brief_content(last)
         try:
             if args.action == "mpt-drafts":
-                jobs = MPT.jobs_from_brief(last.get("brief") or {}, cfg, status=last.get("status", ""), violations=last.get("violations") or [], brand=slug, source=MPT.stock_source(cfg, environ))
+                jobs = MPT.jobs_from_brief(content, cfg, status=last.get("status", ""), violations=last.get("violations") or [], brand=slug, source=MPT.stock_source(cfg, environ))
             else:
-                concept = (last.get("brief") or {}).get("concepts", [])[max(0, args.concept - 1):][:1]
+                concept = (content.get("concepts") or [])[max(0, args.concept - 1):][:1]
                 if not concept:
                     raise MPT.MptError(f"the brief has no concept {args.concept}")
                 if last.get("status") != "ready":

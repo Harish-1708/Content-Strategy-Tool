@@ -72,7 +72,9 @@ def brand_reading(store, slug, snaps, now):
         times = [e["at"] for e in snaps.read_events(site["id"]) if e.get("type") not in ("baseline_recorded", "events_truncated") and e.get("at")]
         all_times += times
         per_site[site.get("name") or site["id"]] = reading(weekly_counts(times, now))
-    return reading(weekly_counts(all_times, now)), per_site
+    total = reading(weekly_counts(all_times, now))
+    total["sites"], total["events"] = len(per_site), len(all_times)                  # F15 item 18: "0 weeks" never said WHY: no watched sites, sites with no recorded events, or events older than the window
+    return total, per_site
 
 
 def add_parsers(sub, common):
@@ -88,6 +90,7 @@ def run_velocity(args, store, now):
     for slug in list_brand_slugs(args.brands_dir) if args.brand == "all" else [args.brand]:
         total, per_site = brand_reading(store, slug, snaps, now)
         print(f"{slug}: {total['note']} (momentum score {total['score']})")
+        print(f"  read from {total.get('sites', 0)} watched site(s) and {total.get('events', 0)} recorded event(s)" + ("; no site is watched for this brand, so there is no history to read" if not total.get("sites") else "; the sites have no recorded events yet (the Observatory records one when a page changes)" if not total.get("events") else ""))
         for name, r in sorted(per_site.items()):
             print(f"  {name}: {r['note']}")
         store.write_extra(slug, "velocity", {"note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist", "updated": now,

@@ -96,7 +96,10 @@ def check(board, lib, *, rules=None, claim_gate=None):
     if claim_gate is not None:
         concept = {"name": board["concept"], "hook": next((s["spoken"] for s in board["shots"] if s["role"] == "hook"), ""), "script": " ".join(s["spoken"] for s in board["shots"] if s["role"] == "beat"),
                    "visual_direction": " ".join(s["visual"] for s in board["shots"]), "cta": next((s["spoken"] for s in board["shots"] if s["role"] == "cta"), "")}
-        out += claim_gate({"concepts": [concept]})
+        for f in claim_gate({"concepts": [concept]}):                              # F15 item 7: the gate sees ONE concept and names it "concept 1"; the finding names the real one
+            f = dict(f)
+            f["where"] = re.sub(r"^concept 1\b", f"concept {board['concept_no']}", str(f.get("where", "")))
+            out.append(f)
     for n in board["notes"]:
         out.append({"where": "storyboard", "rule": "length", "severity": "warning", "message": n})
     return out

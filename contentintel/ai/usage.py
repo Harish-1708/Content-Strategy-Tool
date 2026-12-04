@@ -182,8 +182,8 @@ RECONCILE_TOLERANCE = 0.05                    # ArcReel's rule: the ledger's cos
 
 def reconcile(usage, registry, now, tolerance=RECONCILE_TOLERANCE):
     """THE 5% RECONCILE GATE. For each provider with calls this month: the cost the LEDGER recorded against the cost the PRICE LIST (the registry's price per million tokens) gives for the same tokens, and, inside the ledger, the
-    provider's cost against the sum of its jobs' costs. Returns {month, tolerance, rows, ok, checked}; a row is 'ok', 'MISMATCH' (more than the tolerance apart) or 'cannot check' (a paid provider whose models are priced one by one: the ledger keeps tokens per
-    provider, not per model, so one price cannot be applied). A free provider must be recorded at exactly $0. Nothing is changed by the check; a mismatch is reported, never corrected silently."""
+    provider's cost against the sum of its jobs' costs. Returns {month, tolerance, rows, ok, checked}; a row is 'ok', 'MISMATCH' (more than the tolerance apart) or 'cannot check' (only a provider that is no longer in the registry, or a model-priced provider with no per-model record yet: calls recorded before the ledger kept tokens per model). Since v13 a provider priced model by model IS checked
+    per model, with the registry's own price_for(model). The split with ai/pricing.py is intended: pricing.py is the CATALOGUE (what each route would cost, its card status and limits, for the billing view), this function is the 5% GATE on what was recorded. A free provider must be recorded at exactly $0. Nothing is changed by the check; a mismatch is reported, never corrected silently."""
     tokens, cost, lane_cost, model_tokens, uncovered = {}, {}, {}, {}, {}
     for day, providers in usage.data["days"].items():
         if day[:7] != now[:7]:

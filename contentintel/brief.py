@@ -832,6 +832,11 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
               + [c["model"] for c in candidates if c is not won], "notes": notes, "drive_link": "", "title": won["brief"]["title"],
               "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"],
               "built_by": won.get("built_by", won["model"]), "revision": ((revise_of or {}).get("revision") or 0) + 1 if revise_of else 0, "revision_of": (revise_of or {}).get("id", "")}
+    stray = [i for i in record["used_items"] if i not in set(record["items"])]
+    if stray:                                                                      # F15 item 6: items/used_items reconciliation: a concept may only cite items of the approved list the brief was built from
+        record["used_items"] = [i for i in record["used_items"] if i in set(record["items"])]
+        record["notes"].append(f"{len(stray)} cited item(s) were not in the approved list and are not counted as used: {', '.join(stray[:6])}")
+    record["notes"] = [(f"one repair pass: {checks_text(record)} (the same sentence the summary line gives, after the validator bank and the reviewer ran)" if n.startswith("one repair pass:") else n) for n in record["notes"]]          # F15 item 6
     try:
         store.write_extra(brand.slug, "last_brief", {"id": record["id"], "title": record["title"], "status": record["status"], "created": now, "violations": record["violations"], "brief": won["brief"]})     # the storyboard stage and the draft-video step read the latest brief from here
     except OSError:

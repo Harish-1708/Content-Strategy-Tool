@@ -73,6 +73,64 @@ def normalize_post(d, term=""):
                   found_via=term)
 
 
+def _title_key(row):
+    return re.sub(r"[^a-z0-9]+", " ", f"{row.get('handle', '')} {row.get('title', '')}".lower()).strip()
+
+
+def _split_relevant(rows, query, brand_words):
+    from . import voice as VOICE
+    keep = [r for r in rows if VOICE.on_topic(r, query, brand_words)]
+    return keep, [r for r in rows if r not in keep]
+
+
+def _drop_repeats(rows, seen_titles):
+    """The same post (same community and title) is kept once: PullPush returned one post four times under different ids. Returns (kept, how many were dropped)."""
+    out, dropped = [], 0
+    for r in rows:
+        key = _title_key(r)
+        if key in seen_titles:
+            dropped += 1
+            continue
+        seen_titles.add(key)
+        out.append(r)
+    return out, dropped
+
+
+def clean_saved(store, brand, now):
+    """F15 item 3: what is ALREADY saved. Reddit rows that fail the relevance test, and repeats of a post, are taken out of data/<brand>/research/collected.jsonl and kept (with the reason) in data/<brand>/extras/reddit_dropped.json,
+    so nothing is lost and nothing off-topic stays in the collected data. Returns (rows removed, a note)."""
+    from . import voice as VOICE
+    records = store.read_collected(brand.slug)
+    mine = [r for r in records if r.get("source") == SOURCE]
+    if not mine:
+        return 0, ""
+    words = tuple(VOICE.topic_words(getattr(brand, "name", "") or ""))
+    seen, dropped, changed = set(), [], False
+    for rec in records:
+        if rec.get("source") != SOURCE:
+            continue
+        query = " ".join((rec.get("seeds") or {}).get("searches") or [])
+        keep = []
+        for item in rec.get("items", []):
+            key = _title_key(item)
+            if not VOICE.on_topic(item, query, words):
+                dropped.append({"why": "off-topic", "query": query, "item": item})
+            elif key in seen:
+                dropped.append({"why": "repeat", "query": query, "item": item})
+            else:
+                seen.add(key)
+                keep.append(item)
+        if len(keep) != len(rec.get("items", [])):
+            changed = True
+            rec["items"] = keep
+    if not dropped:
+        return 0, ""
+    store.write_extra(brand.slug, "reddit_dropped", {"at": now, "dropped": (store.read_extra(brand.slug, "reddit_dropped") or {}).get("dropped", []) + dropped})
+    if changed:
+        store.rewrite_collected(brand.slug, [r for r in records if r.get("items") or r.get("source") != SOURCE])
+    return len(dropped), f"{brand.slug}: {len(dropped)} saved Reddit row(s) removed from the collected data (off-topic or repeated); they are kept, with the reason, in the Reddit dropped record"
+
+
 def _read_with_actor(apify, token, query, subreddit, n):
     payload = {"searches": [query], "searchPosts": True, "searchComments": False, "skipComments": True,
                "maxItems": n, "maxPostCount": n, "sort": "top"}
@@ -89,7 +147,8 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
     if not pairs:
         return 0, [f"{brand.slug}: no Reddit searches: add social.reddit.searches (and social.reddit.subreddits) to its research.yaml"]
     known = {i.get("item_id") for rec in store.read_collected(brand.slug) for i in rec.get("items", [])}
-    notes, new, total, via_used = [], 0, 0, set()
+    notes, new, total, via_used, saved_records = [], 0, 0, set(), 0
+    seen_titles = {_title_key(i) for rec in store.read_collected(brand.slug) if rec.get("source") == SOURCE for i in rec.get("items", [])}
     state = actor_state if actor_state is not None else {}
     for query, sub in pairs:
         rows, via = [], ""
@@ -111,16 +170,24 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
             rows = [r for r in (normalize_post(d, query) for d in found) if r]
             via = "archive"
             notes.append(f"{brand.slug}: {said}{' in r/' + sub if sub else ''}")
+        from . import voice as VOICE
+        brand_words = tuple(VOICE.topic_words(getattr(brand, "name", "") or ""))
+        before = len(rows)
+        rows, off_topic = _split_relevant(rows, query, brand_words)                       # F15 item 3: the same relevance test as Voice, on EVERY route (actor or archive) and in this lane
+        rows, repeats = _drop_repeats(rows, seen_titles)
+        if off_topic or repeats:
+            notes.append(f"{brand.slug}: {before} post(s) for {query!r}: {len(off_topic)} off-topic dropped" + (f" (e.g. {'; '.join(r['title'][:50] for r in off_topic[:2])})" if off_topic else "") + (f", {repeats} repeated post(s) dropped" if repeats else ""))
         fresh = [r for r in rows if r["item_id"] not in known]
         known.update(r["item_id"] for r in rows)
         total += len(rows)
         new += len(fresh)
         via_used.add(via)
         if rows:
+            saved_records += 1
             store.append_collected(brand.slug, {"at": now, "run": run_id, "source": SOURCE, "key": C._key(SOURCE, [query, sub]),
                                                 "seeds": {"searches": [query], "subreddits": [sub] if sub else []}, "via": via,
                                                 "from_site_data": len(rows), "from_links": 0, "items": rows})
-    notes.append(f"{brand.slug}: {total} Reddit post(s) read from {len(pairs)} search(es), {new} new")
+    notes.append(f"{brand.slug}: {total} Reddit post(s) kept from {len(pairs)} search(es) and saved as {saved_records} record(s); {new} of them new to the store")           # F15 item 16: one wording for "kept", "saved" and "new", all counted from what was written
     return new, notes
 
 
@@ -154,6 +221,9 @@ def run_reddit(args, store, now, environ=None, apify=None, archive_http=None):
         brand = load_brand(slug, args.brands_dir)
         cfg = research_mod.load_brand_research(brand, root=args.brands_dir)["collect"]
         new, notes = collect_brand(brand, cfg, store, now, run_id, apify=apify, tokens=tokens, archive_http=archive_http, per_query=args.per_query, actor_state=actor_state)
+        removed, clean_note = clean_saved(store, brand, now)
+        if clean_note:
+            notes.append(clean_note)
         for line in notes:
             print(f"reddit: {line}")
         if any(n.startswith(f"{slug}: 0 Reddit post(s)") for n in notes):

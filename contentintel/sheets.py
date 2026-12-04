@@ -107,6 +107,12 @@ def load_sheet_config(path, known_slugs):
         if value is not None and not isinstance(value, str):
             raise SheetsError(f"{path}: the id for {slug!r} must be text")
         out[slug] = _extract_id(value) or None
+    seen = {}
+    for slug, sid in out.items():                                                   # F15 item 17: two brands on one spreadsheet would show one link for all of them in the summary and mix their rows
+        if sid and sid in seen:
+            raise SheetsError(f"{path}: {slug!r} and {seen[sid]!r} name the same spreadsheet ({sid}); each brand needs its own")
+        if sid:
+            seen[sid] = slug
     return out
 
 
@@ -513,7 +519,7 @@ def resolve_spreadsheet(client, brand, store, config, emails, report, dry_run, b
             info = {"spreadsheet_id": sheet_id, "url": sp.url, "created_by_tool": False}
             if not dry_run:
                 store.save_sheet_info(brand.slug, info)
-        report.url = sp.url
+        report.url = f"https://docs.google.com/spreadsheets/d/{sp.id}"                  # F15 item 17: the link is built from THIS brand's own opened spreadsheet id, never from a shared value
         if info.get("created_by_tool") and not dry_run:
             _ensure_shared(sp, store, brand.slug, emails, info)
         return sp

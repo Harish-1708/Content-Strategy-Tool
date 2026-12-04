@@ -142,32 +142,77 @@ CORRECT_SYSTEM = ("A claim about a brand was contradicted by a public source. Wr
                   "Use only the quotation: no extra facts, no superlatives, no numbers that are not in it.")
 
 
-def propose_correction(reg, claim, contradicts, *, judge, now, report):
-    """For a claim a source contradicted: ask for the correct version, from the contradicting quotation ONLY, and add it as a NEW UNVERIFIED claim that names the one it corrects. The owner still decides (nothing here
-    is verified or approved); the wrong claim stays as it is (conflicted). The correction is kept only when the quotation it names really is one of the contradicting quotations and every number in it appears there."""
+OPEN_SYSTEM = ("A claim about a brand was contradicted by a public source, and the source does not give a clear correct version. Reword the claim as ONE short open question the owner can check, or as a cautious bet "
+               "that starts with 'Possibly' and names what the source says. Answer JSON only: {\"open_question\": \"the question or bet\"}. No new facts, no numbers that are not in the quotation.")
+
+
+def _correction_from(quote_entry, claim, judge, report):
+    """(text, quote, why): the corrected claim from ONE contradicting quotation, or why none came. Calls the model once."""
     import re as _re
-    best = contradicts[0]
     try:
         report["calls"] += 1
-        got = judge.json_task(CORRECT_SYSTEM, f"Claim (wrong): {claim['text']}\nSource quotation: {best['quote']}", 300) or {}
+        got = judge.json_task(CORRECT_SYSTEM, f"Claim (wrong): {claim['text']}\nSource quotation: {quote_entry['quote']}", 300) or {}
     except Exception as exc:                                                             # noqa: BLE001
         report["errors"] += 1
-        report["notes"].append(f"{claim['id']}: the corrected version could not be written ({SR._why(exc)})")
-        return None
+        return "", "", f"the corrected version could not be written ({SR._why(exc)})"
     text, quote = " ".join(str(got.get("corrected") or "").split()), " ".join(str(got.get("quote") or "").split())
     if not text or text.lower() == claim["text"].strip().lower():
-        report["notes"].append(f"{claim['id']}: the source gives no clear correct version; nothing was proposed")
-        return None
-    if " ".join(best["quote"].split()).lower().find(quote.lower()) < 0 or len(quote) < 15:
-        report["notes"].append(f"{claim['id']}: the proposed correction did not rest on the source's own words; it was dropped")
-        return None
-    source_numbers = set(_re.findall(r"\d[\d,.]*", best["quote"]))
-    if any(n not in source_numbers for n in _re.findall(r"\d[\d,.]*", text)):
-        report["notes"].append(f"{claim['id']}: the proposed correction has a number the source does not: it was dropped")
-        return None
-    new_id = reg.add_claim(text, claim["category"], "unverified", best["url"], f"PROPOSED CORRECTION of {claim['id']} (a source contradicted it): the source says: \"{quote[:200]}\". The owner decides.", C.TOOL, now)
-    report.setdefault("corrections", []).append({"wrong": claim["id"], "proposed": new_id, "source": best["url"]})
+        return "", "", "the source gives no clear correct version"
+    if " ".join(quote_entry["quote"].split()).lower().find(quote.lower()) < 0 or len(quote) < 15:
+        return "", "", "the proposed correction did not rest on the source's own words"
+    numbers = lambda t: {n.rstrip(",.") for n in _re.findall(r"\d[\d,.]*", t)}                    # noqa: E731  "2019." at the end of a sentence is the number 2019 (it was compared with its full stop)
+    if numbers(text) - numbers(quote_entry["quote"]):
+        return "", "", "the proposed correction has a number the source does not"
+    return text, quote, ""
+
+
+def propose_correction(reg, claim, contradicts, *, judge, now, report, max_quotes=3):
+    """For a claim a source contradicted, offer what the owner needs to decide, never verified, never approved (the wrong claim stays conflicted):
+    (b) EVERY contradicting quotation is tried in turn (up to `max_quotes`), not only the first (F15 item 2b);
+    (a) when none gives a clear correct version, the claim is reworded as an OPEN QUESTION or a cautious bet, so a conflict never ends with nothing for the owner (canon-0003 and canon-0004 needed this);
+    (c) when the wrong claim's sentence sits in a canon text, a CORRECTED CANON PROPOSAL for that section is added too (the owner approves or rejects it like any other), as well as the new registry claim;
+    (d) report['corrections'] lists each one so the run prints them."""
+    reasons, text, quote, best = [], "", "", contradicts[0]
+    for entry in contradicts[:max_quotes]:
+        text, quote, why = _correction_from(entry, claim, judge, report)
+        if text:
+            best = entry
+            break
+        reasons.append(why)
+    kind = "corrected claim"
+    if not text:
+        report["notes"].append(f"{claim['id']}: no corrected version from {len(reasons)} contradicting quotation(s) ({'; '.join(dict.fromkeys(reasons))}); it is offered as an open question instead")
+        try:
+            report["calls"] += 1
+            got = judge.json_task(OPEN_SYSTEM, f"Claim (wrong): {claim['text']}\nSource quotation: {best['quote']}", 300) or {}
+            text = " ".join(str(got.get("open_question") or "").split())
+        except Exception as exc:                                                         # noqa: BLE001
+            report["errors"] += 1
+            text = ""
+            report["notes"].append(f"{claim['id']}: the open question could not be written ({SR._why(exc)}); the plain form is used")
+        import re as _re
+        allowed = {n.rstrip(",.") for n in _re.findall(r"\d[\d,.]*", claim["text"] + " " + best["quote"])}
+        if text and {n.rstrip(",.") for n in _re.findall(r"\d[\d,.]*", text)} - allowed:
+            text = ""                                                                  # an open question may not bring a number of its own
+        if not text:
+            text = f"Open question: is it true that {claim['text'].strip().rstrip('.')}? A source says: \"{' '.join(best['quote'].split())[:160]}\""
+        quote, kind = " ".join(best["quote"].split())[:200], "open question"
+    new_id = reg.add_claim(text, claim["category"], "unverified", best["url"],
+                           f"PROPOSED {'CORRECTION' if kind == 'corrected claim' else 'OPEN QUESTION'} of {claim['id']} (a source contradicted it): the source says: \"{quote[:200]}\". The owner decides.", C.TOOL, now)
+    entry = {"wrong": claim["id"], "proposed": new_id, "source": best["url"], "kind": kind}
+    if kind == "corrected claim":
+        old = _norm(claim["text"])
+        for cid, canon in sorted(reg.state()["canon"].items()):
+            if canon["status"] in ("approved", "proposed") and old and old in _norm(canon["text"]):
+                fixed = canon["text"].replace(claim["text"].strip(), text) if claim["text"].strip() in canon["text"] else canon["text"] + f"\n(Correction proposed: {text})"
+                entry["canon"] = reg.propose_canon(canon["section"], fixed, best["url"], "", now, note=f"PROPOSED CORRECTION: {claim['id']} was contradicted by a source; this text carries the corrected claim {new_id}. The owner decides.")
+                break
+    report.setdefault("corrections", []).append(entry)
     return new_id
+
+
+def _norm(text):
+    return " ".join(str(text or "").lower().split())
 
 
 def log_lines(report, prefix="canon:   "):

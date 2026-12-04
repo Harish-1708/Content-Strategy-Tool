@@ -186,8 +186,9 @@ def run_intel(args, store, now, fetch=None, head=None):
         store.write_shared("creative_intel", {"generated_at": now, "weights": F.WEIGHTS, "cross_brand": cross, "brands": {r["brand"]: r["sample"] for r in reports}})
         print("cross-brand: " + (f"winning in several brands: {', '.join(cross['winning_in_several_brands']) or 'none'}; could transfer: " + (", ".join(f"{t['formula']} (wins in {'/'.join(t['wins_in'])}, unused in {'/'.join(t['unused_in'])})" for t in cross["could_transfer"]) or "none") if not cross["note"] else cross["note"]))
         for idea in cross.get("ideas", []):
-            print(f"cross-brand idea ({idea['kind']}): {idea['formula']} {idea['name']}: wins in {'/'.join(idea['wins_in'])}, not yet used in {'/'.join(idea['unused_in']) or 'none'}; adapt: {idea['adapt']}")
+            print(f"cross-brand idea ({idea['kind']}): {idea['formula']} {idea['name']}: wins in {'/'.join(idea['wins_in'])}, {('not yet used in ' + '/'.join(idea['unused_in'])) if idea['unused_in'] else 'already used in every brand'}; adapt: {idea['adapt']}")
             for target, line in (idea.get('adapt_by_brand') or {}).items():
-                print(f"    {line}")
+                if line != idea["adapt"]:
+                    print(f"    {line}")
         print("saved data/_shared/creative_intel.json (the cross-brand ideas are under cross_brand.ideas)")
     return 0

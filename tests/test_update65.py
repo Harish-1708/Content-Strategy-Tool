@@ -193,7 +193,7 @@ def test_every_workflow_that_measures_or_tests_pace_installs_ffmpeg_and_analyze_
     for name in ("collect.yml", "tests.yml", "research-tools.yml"):
         text = Path(".github/workflows") / name
         body = text.read_text(encoding="utf-8")
-        assert "sudo apt-get install -y -qq ffmpeg" in body, name
+        assert "sudo apt-get install -y -qq --no-install-recommends -o Acquire::Retries=1 -o Acquire::http::Timeout=20 ffmpeg" in body, name
     tools = Path(".github/workflows/research-tools.yml").read_text(encoding="utf-8")
     assert "analyze) args=(analyze); if [ -n \"$VIDEO_URL\" ]; then args+=(--url \"$VIDEO_URL\" --comments --pace); fi ;;" in tools and "if: inputs.tool == 'analyze'" in tools
     assert cli.build_parser().parse_args(["analyze", "--url", "u", "--pace"]).pace is True and cli.build_parser().parse_args(["analyze", "--url", "u"]).pace is False
@@ -630,7 +630,7 @@ def test_every_ffmpeg_install_step_fails_the_run_when_the_install_fails():
         assert len(steps) == (4 if name == "tests.yml" else 1), name          # tests.yml: the main job and the three sabotage jobs (Update 68)
         for step in steps:                                                                                                          # EVERY copy, not only the first (the three sabotage jobs carry one each)
             run = step["run"]
-            assert "sudo apt-get install -y -qq ffmpeg" in run and "for attempt in 1 2 3" in run and "|| true" not in run and "|| echo" not in run, name       # nothing is swallowed
+            assert "sudo apt-get install -y -qq --no-install-recommends -o Acquire::Retries=1 -o Acquire::http::Timeout=20 ffmpeg" in run and "for attempt in 1 2 3" in run and "|| true" not in run and "|| echo" not in run, name       # nothing is swallowed
             assert run.rstrip().endswith("ffprobe -version | head -1") and "ffmpeg -version | head -1" in run and "FAILS" in step["name"], name           # no binary: the step (and the run) fails
             assert "command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null" in run and "exit 1" in run, name                  # the explicit check that stops the run
         if name == "research-tools.yml":

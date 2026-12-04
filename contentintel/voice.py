@@ -420,7 +420,7 @@ class ApifyVoice:
         """When the Reddit actor call failed, say why in plain words and try the routes that need no login: (1) when the stored session token was refused (expired), the no-login actor once (apify.reddit_fallback_actor); (2) the public Reddit archive (reddit_archive.py: no login, no proxy, no Apify money). None when nothing answered (the other brands and sources carry on).
         Follow-up 13 item 4: Voice #49's fallback failed with 'Invalid input' and Acceptance #30's with 'run-failed': both Trudax actors default to Apify's residential proxy (on hold), so the archive is asked next instead of the same actor again."""
         expired = token_refused(exc) and (bool(self.reddit_tokens) or "sessiontoken" in str(exc).lower())
-        actor = reddit_fallback_actor() if expired else ""
+        actor = reddit_fallback_actor() if (self.reddit_tokens or reddit_fallback_actor() != self.ACTORS["reddit"]) else ""                                       # F15 item 11: asked once per run after ANY failure of the logged-in actor (a refused token, "Invalid input", a run that failed, an outage), not only an expired token
         if expired:
             self.reddit_token_expired = True
             notes.append(f"reddit: the stored Reddit session token was refused ({self._hide(scrub(str(exc), 120))}); it has probably expired: refresh REDDIT_SESSION_B64 in the Sessions workflow. Every other source and brand is still tried"
@@ -454,6 +454,23 @@ class ApifyVoice:
             notes.append(f"reddit: {len(dropped)} of {len(rows)} post(s) for {topic!r} were off-topic and dropped" + (f" ({', '.join(names[:4])}{', ...' if len(names) > 4 else ''})" if names else ""))
         return kept
 
+    def _archive_instead(self, topic, notes, items):
+        """F15 item 4: the free public archive for a Reddit ask the ACTOR could not make (no allowance, the run's money cap, the best key's balance, or an open breaker). It costs no Apify money, so none of those stop it; only the
+        Reddit share (per ask and per run) does. Returns how many posts were added."""
+        room = min(REDDIT_PER_ASK, max(0, max(REDDIT_PER_ASK, self.per_run // REDDIT_RUN_SHARE) - self.reddit_used))
+        if room < 1:
+            notes.append(f"reddit: the public archive was not asked for {topic!r} (this run already read its share of Reddit posts)")
+            return 0
+        rows, said = reddit_archive.search(topic, room, http=self.archive_http)
+        notes.append(f"reddit: {said}")
+        raw = self._relevant_reddit(rows, topic, notes)[:room]
+        if raw:
+            from . import apify_budget as AB
+            AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
+            self.reddit_used += len(raw)
+            items += self._reddit_items(raw, topic)
+        return len(raw)
+
     def _reddit_items(self, raw, topic):
         return [_item("reddit", r.get("title"), r.get("url") or r.get("link") or "", r.get("body") or r.get("text") or "", {"score": r.get("upVotes") or r.get("score") or 0, "num_comments": r.get("numberOfComments") or r.get("numComments") or 0}, "", "", topic, "research", "")
                 for r in raw if isinstance(r, dict) and (r.get("title") or r.get("body"))]
@@ -478,16 +495,22 @@ class ApifyVoice:
             if n < 1:
                 notes.append(f"apify {source} for {topic!r}: no allowance left (this ask {budget}, this run {self.spent_this_run}/{self.per_run}, voice this month {self.ledger.month_used('voice_apify_items'):g}/{self.monthly}, "
                              f"Apify this month {self.ledger.month_used('apify_items'):g}/{self.shared_cap})")
+                if source == "reddit":
+                    read_here += self._archive_instead(topic, notes, items)
                 continue
             if source == "instagram" and not tag:                                   # decided before any money is looked at: nothing to ask, nothing to read
                 notes.append(f"apify instagram for {topic!r}: not asked (the topic has no letters or digits to make a hashtag from)")
                 continue
             if self.committed_usd + self.ceiling(source) > self.run_usd_cap:
                 notes.append(f"apify {source} for {topic!r}: not asked (this run has already committed ${self.committed_usd:.2f} of its ${self.run_usd_cap:.2f} spending cap; a call's ceiling is what it can cost at most)")
+                if source == "reddit":
+                    read_here += self._archive_instead(topic, notes, items)
                 continue
             left = self.budget_fn() if self.budget_fn is not None else None          # the best single key's money: a call runs on ONE key
             if left is not None and left < self.ceiling(source):
                 notes.append(f"apify {source} for {topic!r}: not asked (Apify reports ${left:.2f} left on the best key this cycle, less than this call's ${self.ceiling(source):g} ceiling)")
+                if source == "reddit":
+                    read_here += self._archive_instead(topic, notes, items)
                 continue
 
             def payload_for(count, alt=False, token=""):
@@ -499,15 +522,7 @@ class ApifyVoice:
                 return {"searchQueries": [topic], "resultsPerPage": count} if source == "tiktok" else {"hashtags": [tag], "resultsType": "posts", "resultsLimit": count}
             if source == "reddit" and self.reddit_failures >= REDDIT_BREAKER:
                 notes.append(f"apify reddit for {topic!r}: not asked (the Reddit actor already failed {self.reddit_failures} times in this run, so it is left alone for the rest of it); the public Reddit archive is still asked")
-                rows, said = reddit_archive.search(topic, n, http=self.archive_http)                # F14 item 5: the breaker only stops the ACTOR; the free archive is still tried for every later topic
-                notes.append(f"reddit: {said}")
-                raw = self._relevant_reddit(rows, topic, notes)
-                if raw:
-                    AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
-                    self.reddit_used += len(raw)
-                    self.spent_this_run += len(raw)
-                    read_here += len(raw)
-                    items += self._reddit_items(raw, topic)
+                read_here += self._archive_instead(topic, notes, items)                       # F14 item 5, F15 item 4
                 continue
             self.attempted += 1
             calls = 1
@@ -563,7 +578,7 @@ class ApifyVoice:
             read_here += len(raw)
             if source == "reddit":
                 rows, bad = [{"title": r.get("title") or "", "text": r.get("body") or r.get("text") or "", "url": r.get("url") or r.get("link") or "", "likes": r.get("upVotes") or r.get("score"),
-                              "comments": r.get("numberOfComments") or r.get("numComments"), "posted_at": r.get("createdAt") or ""} for r in raw if isinstance(r, dict)], 0
+                              "comments": r.get("numberOfComments") or r.get("numComments"), "posted_at": r.get("createdAt") or ""} for r in self._relevant_reddit(raw, topic, notes)], 0      # F15 item 3: the actor's own answer is filtered too (DeFi's came back with Burger King and AITA posts)
             else:
                 rows, bad = self.normalize(source, raw) if self.normalize else ([], len(raw))
             got = [i for i in (_row_item(r, f"apify {source}", topic) for r in rows) if i]
@@ -611,10 +626,15 @@ def topic_words(topic):
 
 
 def on_topic(row, topic, extra=()):
-    """Whether a Reddit post is about the topic: a WHOLE word of the topic (or of the brand words `extra`) appears in its title or text (Voice #58: r/HermanCainAward posts for an overalls search)."""
-    text = " ".join(str(row.get(k) or "") for k in ("title", "body", "text", "parsedCommunityName")).lower()
+    """Whether a Reddit post is about the topic: a brand word (`extra`) appears as a WHOLE word in its title, text or community, or at least half of the topic's words do (rounded up: 1 of 1, 1 of 2, 2 of 3, 2 of 4).
+    F15 item 3: one generic word was enough before ("snack" let a Starbucks post through a 'healthy chocolate snack' search); Voice #58 was r/HermanCainAward for an overalls search."""
+    text = " ".join(str(row.get(k) or "") for k in ("title", "body", "text", "parsedCommunityName", "handle")).lower()
     words = set(re.findall(r"[a-z0-9]+", text))
-    return any(w in words or (w.endswith("s") and w[:-1] in words) or (w + "s") in words for w in list(topic_words(topic)) + list(extra))
+    seen = lambda w: w in words or (w.endswith("s") and w[:-1] in words) or (w + "s") in words           # noqa: E731
+    if any(seen(w) for w in extra):
+        return True
+    mine = list(topic_words(topic))
+    return bool(mine) and sum(1 for w in mine if seen(w)) >= -(-len(mine) // 2)
 
 
 def reddit_wanted(status, lane=None):

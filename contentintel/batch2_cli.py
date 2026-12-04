@@ -166,6 +166,9 @@ def _outcome_tail(vreport):
         parts.append(f"{outcomes.count('unverified')} with no source close to the fact left UNVERIFIED for you to decide (a blocked one is no longer blocked)")
     if outcomes.count("conflicted"):
         parts.append(f"{outcomes.count('conflicted')} blocked because sources contradict")
+    fixes = vreport.get("corrections") or []
+    if fixes:                                                                       # F15 item 2(d): the corrections were collected in the report and never printed
+        parts.append(f"{len(fixes)} correction(s) proposed for the owner (never verified): " + "; ".join(f"{f['wrong']} -> {f['proposed']} ({f.get('kind', 'corrected claim')}" + (f", canon {f['canon']}" if f.get("canon") else "") + ")" for f in fixes[:8]))
     return ("; " + "; ".join(parts)) if parts else ""
 
 
@@ -393,6 +396,11 @@ def run_canon(args, store, now, *, clients=None):
             end_states = reg.state()["claims"]
             if by_evidence and verifier is not None:                          # the tally says HOW MANY were really re-checked, and names the ones that were not (Reclassify #56: 3 of 22 were not re-checked yet were counted as "stayed")
                 print(f"canon: {slug}: of {len(by_evidence)} source-conflicted claim(s), {len(by_evidence) - len(not_rechecked_ids)} were re-checked this run and {len(not_rechecked_ids)} were NOT re-checked" + (f" ({', '.join(not_rechecked_ids)}): they keep their old status, which is not a result" if not_rechecked_ids else ""))
+            if not by_evidence:                                               # F15 item 8: the pair-only case (DeFi) printed no tally line for the source kind at all
+                print(f"canon: {slug}: of 0 source-conflicted claim(s), 0 were re-checked this run and 0 were NOT re-checked (no claim was conflicted by a source, so the public-source check had nothing to do; the pair check above is the whole re-check)")
+            skipped_pairs = sorted(cid for cid, c in claims.items() if c["status"] == "conflicted" and cid not in {t for t, _o in todo} and c.get("conflicts_with") and cid not in by_evidence)
+            if skipped_pairs:                                                 # F15 item 8: a pair-kind claim the pair check did not re-check (no public source link, or a decided one) is NAMED, with why, not left out of the tally
+                print(f"canon: {slug}: {len(skipped_pairs)} pair-conflicted claim(s) were NOT re-checked ({', '.join(skipped_pairs[:10])}): each has no public source link, or an owner decision, so the pair check leaves it alone; it keeps its old status, which is not a result")
             if by_evidence and verifier is None:
                 print(f"canon: {slug}: {len(by_evidence)} source-conflicted claim(s) were NOT re-checked: no verifier could be set up in this run ({', '.join(by_evidence[:10])}); they keep their old status, which is not a result")
             if not start_conflicted:

@@ -336,6 +336,8 @@ def cross_brand(reports, brand_info=None):
     def adapt_for(f, name, wins_in, targets):
         """ONE note per target brand (not one fixed sentence): its name, what it sells and its voice file, with the winning brand's examples named."""
         out = {}
+        if not targets:                                                           # F15 item 22: ig:26 had nobody left to adapt it for: the note was blank and the print said "not yet used in none"
+            return {"-": f"Every brand that has data already uses {f} {name}".rstrip() + f" (it wins in {'/'.join(wins_in)}): nothing to adapt; compare how each brand's version performs and keep the stronger one"}
         for t in targets:
             b = info.get(t) or {}
             label = b.get("name") or t
@@ -351,6 +353,12 @@ def cross_brand(reports, brand_info=None):
 
     ideas = ([idea("wins in several brands", f, win[f], sorted(brands - used.get(f, set()))) for f in shared]
              + [idea("could transfer", t["formula"], t["wins_in"], t["unused_in"]) for t in transfer])
+    seen_ideas, unique = set(), []
+    for it in ideas:                                                                 # F15 item 22: each idea once (they were printed twice)
+        if (it["formula"], it["kind"]) not in seen_ideas:
+            seen_ideas.add((it["formula"], it["kind"]))
+            unique.append(it)
+    ideas = unique
     return {"brands": sorted(brands), "winning_in_several_brands": shared, "could_transfer": transfer, "ideas": ideas,
             "note": "" if len(reports) >= 2 else "cross-brand needs at least two brands' reports"}
 

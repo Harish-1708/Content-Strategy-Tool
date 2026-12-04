@@ -219,6 +219,15 @@ class Store:
         with open(path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
 
+    def rewrite_collected(self, slug, records):
+        path = self._research_file(slug, "collected.jsonl")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8") as fh:
+            for record in records:
+                fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+        tmp.replace(path)
+
     def read_collected(self, slug):
         path = self._research_file(slug, "collected.jsonl")
         if not path.is_file():

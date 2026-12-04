@@ -338,6 +338,12 @@ def guarded_instagram_lister(store, now, cookie_text, site_cfg, *, health_path="
                 return [], mem["stop"]
         if mem["pages"] >= PROFILE_CAP:
             return [], f"careful mode: {PROFILE_CAP} Instagram profile(s) were already opened in this run (the per-run profile cap), so '{account}' waits for the next run"
+        cap = site_cfg.get("max_pages_per_day")
+        page_log = store.read_page_log()
+        used_today = ((page_log.get("days") or {}).get(str(now)[:10]) or {}).get("instagram", 0)
+        if cap and used_today >= cap:                                         # F15 item 5: the day's page cap is checked before EVERY profile (it was decided once per run, so 3 profiles could pass a cap of 4 that Collect and Acceptance had already used)
+            mem["stop"] = f"careful mode: Instagram's {cap} page(s) for today are used ({used_today} read), so '{account}' and the profiles after it wait for tomorrow"
+            return [], mem["stop"]
         posts, why = reader(account, cookie_text, launcher=launcher) if launcher else reader(account, cookie_text)
         mem["pages"] += 1
         page_log = store.read_page_log()
