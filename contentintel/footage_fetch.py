@@ -311,6 +311,7 @@ def guarded_instagram_lister(store, now, cookie_text, site_cfg, *, health_path="
     from . import read_gate as RG
     reader = reader or instagram_post_links
     mem = {"gate": None, "pages": 0, "stop": ""}
+    PROFILE_CAP = int(site_cfg.get("max_profiles_per_run", 3) or 3)       # F14 item 41: at most this many profiles are opened in one run (the daily page cap also counts them)
 
     def verdict():
         try:
@@ -325,9 +326,9 @@ def guarded_instagram_lister(store, now, cookie_text, site_cfg, *, health_path="
             state = verdict()
             page_log = store.read_page_log()
             action, outcome = RG.decide(page_log, "instagram", site_cfg, now)
-            if state == "REJECTED":
+            if state in ("REJECTED", "EXPIRED"):                                   # F14 item 41: an EXPIRED verdict is as final as a REJECTED one: the dead session is not presented again
                 mem["gate"] = "stop"
-                mem["stop"] = "the last Sessions check said Instagram REJECTED the stored session, so the session was not presented in a browser (refresh INSTAGRAM_SESSION_B64 in the Sessions workflow)"
+                mem["stop"] = f"the last Sessions check said Instagram {state} the stored session, so the session was not presented in a browser (refresh INSTAGRAM_SESSION_B64 in the Sessions workflow)"
             elif action != "read":
                 mem["gate"] = "stop"
                 mem["stop"] = f"careful mode: Instagram was last read at {str((outcome or {}).get('at', ''))[11:16] or '?'} UTC by {(outcome or {}).get('by', 'an earlier run')} ({'inside the ' + format(site_cfg.get('min_hours_between_runs'), 'g') + ' hour gap' if action == 'reuse' else 'the day page cap is used'}), so the profile was not read in a browser this run"
@@ -335,6 +336,8 @@ def guarded_instagram_lister(store, now, cookie_text, site_cfg, *, health_path="
                 mem["gate"] = "read"
             if mem["gate"] == "stop":
                 return [], mem["stop"]
+        if mem["pages"] >= PROFILE_CAP:
+            return [], f"careful mode: {PROFILE_CAP} Instagram profile(s) were already opened in this run (the per-run profile cap), so '{account}' waits for the next run"
         posts, why = reader(account, cookie_text, launcher=launcher) if launcher else reader(account, cookie_text)
         mem["pages"] += 1
         page_log = store.read_page_log()

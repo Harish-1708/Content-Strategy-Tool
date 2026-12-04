@@ -74,7 +74,7 @@ def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage
     lane_ok(item, terms) -> bool is the shared-word test (tier 1). judge_for() -> a client or None, called only when tier 2 has something left to ask. `calls_left` is a one-item list shared by every topic of a run, so the per-run
     limit holds across topics; `usage` is the research ledger (month counters). `cache` is updated in place with the new verdicts.
     Returns {'priority': [...], 'judged': [...], 'dropped': n, 'unjudged': n, 'cached': n, 'calls': n, 'why': ''}."""
-    out = {"priority": [], "judged": [], "dropped": 0, "unjudged": 0, "cached": 0, "calls": 0, "why": ""}
+    out = {"priority": [], "judged": [], "dropped": 0, "unjudged": 0, "cached": 0, "calls": 0, "why": "", "judge": ""}
     rest = []
     for it in items:
         (out["priority"] if lane_ok(it, terms) else rest).append(it)
@@ -114,6 +114,7 @@ def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage
             usage.charge(COUNTER, 1)
         try:
             verdicts = judge_batch(judge, context, chunk)
+            out["judge"] = str(getattr(judge, "last_route", "") or "") or out["judge"]                  # F14 item 13: the summary names who judged (provider/model, or claude)
         except Exception as exc:                                                            # noqa: BLE001
             out["unjudged"] += len(waiting) - start
             out["why"] = f"the pool had no answer ({type(exc).__name__}: {str(exc)[:100]})"

@@ -283,6 +283,39 @@ def clean_brief(raw, item_ids, handles, max_concepts):
     return brief, notes
 
 
+_TYPO = None
+
+
+def normalise_typography(brief):
+    """F14 item 14: the slop_typographic warning fired on every brief because models write curly quotes and long dashes. The marks are swapped for the plain ones from the slop list (formulas data) in every text the
+    writer wrote; a customer quote is never touched (it must stay word for word). Returns how many marks were swapped."""
+    global _TYPO
+    if _TYPO is None:
+        try:
+            _TYPO = [(t["from"], t.get("to", "")) for t in (FORMULAS.load_library().slop or {}).get("typographic", []) if t.get("from")]
+        except Exception:                                                                    # noqa: BLE001 - no library: nothing swapped
+            _TYPO = []
+    count = [0]
+
+    def fix(value, key=""):
+        if isinstance(value, str):
+            for src, dst in _TYPO:
+                count[0] += value.count(src)
+                value = value.replace(src, dst)
+            return value
+        if isinstance(value, list):
+            return [fix(v) for v in value]
+        if isinstance(value, dict):
+            return {k: (v if k == "quote" else fix(v, k)) for k, v in value.items()}
+        return value
+    if not _TYPO:
+        return 0
+    fixed = fix(brief)
+    brief.clear()
+    brief.update(fixed)
+    return count[0]
+
+
 def check_brief(brief, ruleset, products, claims=()):
     """Every rule broken by the brief, as [{where, rule, severity, message}]. Exact rules only: this is code, not opinion."""
     found = []
@@ -380,7 +413,7 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
                 if len(errors_of(again)) <= len(errors_of(violations)):
                     brief, violations = fixed, again
                     notes += more
-                    notes.append(f"one repair pass: {_left_text(violations)}")
+                    notes.append(f"one repair pass: {_left_text(violations)} (rules and claims only; the validator bank and the reviewer run after the repair and are counted in the summary line)")
                 else:
                     notes.append("the repair made the brief worse and was not used")
             except (ProviderError, BriefError) as exc:
@@ -646,7 +679,7 @@ def split_open_questions(questions, brief):
         words = [str(w).lower() for w in (q.get("only_if") or [])] if isinstance(q, dict) else []
         if (numbers and max(numbers) > n) or (about_kinds - {kind}):                      # numbers past the brief's last concept, or a kind of concept this brief is not
             by_shape.append(text)
-        elif words and not any(w in body for w in words):
+        elif words and not any(re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", body) for w in words):      # F14 item 14: whole words only ("ip" is not found inside "ship")
             by_topic.append(text)
         else:
             kept.append(text)
@@ -776,12 +809,16 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     if canon_reg is not None:
         won["violations"] = list(won["violations"]) + gate_violations(won["brief"], canon_reg)                 # every claim in the brief goes through the gate
     notes = list(canon_notes) + notes + won["notes"] + judged                                           # the canon note is part of a brief that was written, never of the reason none was
-    library = FORMULAS.load_library(CONN.external_dir())                                                    # Stage 5: the validator bank (exact checks) and the independent reviewer, on the brief that won
+    library = FORMULAS.load_library(CONN.external_dir(), brand=brand.slug)                                                    # Stage 5: the validator bank (exact checks) and the independent reviewer, on the brief that won
+    swapped = normalise_typography(won["brief"])                                          # after the rule and claim checks (a banned character is still found and repaired there), before the bank counts what is left
+    if swapped:
+        notes.append(f"{swapped} typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written")
     bank_findings = VALIDATORS.brief_bank(won["brief"], library)
     if bank_findings:
         stats = VALIDATORS.summarise(bank_findings)
         notes.append(f"validator bank: {stats['errors']} error(s) and {stats['warnings']} warning(s) ({', '.join(stats['rules'])})")
-    review = VALIDATORS.review(won["brief"], bank_findings, SR.for_job(claude_for(settings.brief_models[0]), "brief_review"), rules_note=_rules_text(ruleset))
+    review = VALIDATORS.review(won["brief"], bank_findings, SR.for_job(claude_for(settings.brief_models[0]), "brief_review"), rules_note=_rules_text(ruleset),
+                              backup=(claude_for(settings.brief_models[-1]) if len(settings.brief_models) > 1 and settings.brief_models[-1] != settings.brief_models[0] else None))
     notes.append(f"independent review: {review['verdict']}" + ("".join(f"; {p['where']}: {p['issue']}" for p in review["problems"][:4]) if review["problems"] else "") + (f" ({review['why']})" if review.get("why") else ""))
     rules_version, rules_before = VALIDATORS.note_rules_version(store, brand.slug, ruleset.digest, now)
     if rules_before:

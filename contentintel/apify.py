@@ -193,6 +193,22 @@ def token_refused(text):
     return any(k in low for k in TOKEN_REFUSED)
 
 
+def _asks_for_residential_proxy(node):
+    """True when any part of an actor input names the RESIDENTIAL proxy group (in apifyProxyGroups, proxyGroups or a proxy 'type'), however deeply it is nested."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            low = str(key).lower()
+            if low in ("apifyproxygroups", "proxygroups") and any("residential" in str(g).lower() for g in (value if isinstance(value, (list, tuple)) else [value])):
+                return True
+            if low in ("proxytype", "type") and "residential" in str(value).lower():
+                return True
+            if _asks_for_residential_proxy(value):
+                return True
+    elif isinstance(node, (list, tuple)):
+        return any(_asks_for_residential_proxy(v) for v in node)
+    return False
+
+
 def reddit_held(path="research.yaml"):
     """True while the owner has Reddit on hold (research.yaml apify.reddit_hold, default TRUE). Reddit refuses Apify's datacenter addresses and its residential proxy costs about 8 dollars a GB, which would use the 20 dollar month up too fast, so no Apify Reddit call is made until the owner lifts the hold."""
     try:
@@ -422,6 +438,8 @@ class Apify(Provider):
             raise ValueError(f"{self.label}: max_wait must be positive, got {max_wait!r}")
         poll_interval = DEFAULT_POLL_INTERVAL if poll_interval is None else poll_interval
         max_wait = DEFAULT_MAX_WAIT if max_wait is None else max_wait
+        if _asks_for_residential_proxy(payload):                                       # F14 item 10: the standing rule "never a residential proxy" is enforced HERE, for every caller, not only where a caller happens to be careful
+            raise ValueError(f"{self.label}: the request asks for Apify's residential proxy, which is held (about 8 dollars a GB would use the month's allowance in a day): no run was started")
         self.forget_usage()                                                          # the call is about to spend money: the next reading must be a fresh one
         try:
             merged, seen_ids = [], set()

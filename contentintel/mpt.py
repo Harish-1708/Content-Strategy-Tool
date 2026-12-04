@@ -174,6 +174,33 @@ def hook_variants(concept, hooks, cfg, brand="", source="pixabay"):
     return out
 
 
+def video_urls(client, task, video):
+    """F14 item 22: MPT answers with a path as often as with a full address (the job that failed in Actions was given a relative task path, "unknown url type"). Every way it can be read, best first: the address as given when it is
+    complete; otherwise the server's own address plus the path; then MPT's task folder (/tasks/<task id>/<file>) on the same server."""
+    video = str(video).strip()
+    if video.startswith(("http://", "https://")):
+        return [video]
+    base = str(getattr(client, "base", "") or "").rstrip("/")
+    name = video.replace("\\", "/").rsplit("/", 1)[-1]
+    out = [f"{base}/{video.lstrip('/')}"]
+    out += [f"{base}/tasks/{task}/{name}", f"{base}/api/v1/download/{task}/{name}"]
+    return list(dict.fromkeys(u for u in out if base))
+
+
+def _fetch_first(client, task, video, fetch):
+    """The first address that answers; the last error is raised as an MptError that names every address tried."""
+    errors = []
+    for url in video_urls(client, task, video):
+        try:
+            data = fetch(url)
+            if data:
+                return data
+            errors.append(f"{url}: empty answer")
+        except Exception as exc:                                                         # noqa: BLE001 - try the next address
+            errors.append(f"{url}: {exc.__class__.__name__}: {str(exc)[:60]}")
+    raise MptError("the video could not be downloaded from any address MPT's answer points to: " + "; ".join(errors)[:300])
+
+
 def render(client, jobs, cfg, *, manifest=None, outdir=None, fetch=None, probe=None, gate=None):
     """Make each job and keep the result: [{label, task_id, videos, path, measured, passed, failures}]. With a manifest each step is recorded; with `fetch`, `probe` and `gate` the video is downloaded, measured and checked."""
     from . import openmontage as OM
@@ -188,7 +215,7 @@ def render(client, jobs, cfg, *, manifest=None, outdir=None, fetch=None, probe=N
             if done["videos"] and outdir and fetch:
                 path = Path(outdir) / f"{re.sub(r'[^a-z0-9]+', '-', label.lower()).strip('-')}-{task[:8]}.mp4"
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(fetch(done["videos"][0]))
+                path.write_bytes(_fetch_first(client, task, done["videos"][0], fetch))
                 entry["path"] = str(path)
                 if probe and gate is not None:
                     entry["measured"] = probe(path)

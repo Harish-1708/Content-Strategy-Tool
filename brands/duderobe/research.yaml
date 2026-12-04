@@ -49,3 +49,9 @@ auto:
 #   context: >               # normally written for you from the catalogue; add facts only you know
 #     Anything the catalogue cannot say, for example the audience or the goal of this quarter.
 #   questions: []            # extra questions; each one is a Deep Research report (10+ minutes)
+
+# ---- Reddit (read by Actions > Collect: the Apify actor with the stored token first, then the public archive) ----
+social:
+  reddit:
+    searches: ["hooded bathrobe", "hoodie robe gift"]
+    subreddits: [GiftIdeas, BuyItForLife]

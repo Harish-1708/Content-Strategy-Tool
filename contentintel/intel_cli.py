@@ -110,7 +110,9 @@ def run_storyboard(args, store, now, finder=None):
         board["findings"], board["styleframes"] = findings, got
         errors = [f for f in findings if f["severity"] == "error"]
         board["status"] = "blocked" if errors else "ok"                                   # one blocked concept is flagged and left out of the ready ones; it never stops the others from being storyboarded and saved
-        print(f"{args.brand}: {record['id']} concept {no} ({board['concept']}): {len(board['shots'])} shot(s), {board['total_seconds']} s of {board['target_seconds']} s, {got} styleframe(s)" + (" (stills off)" if not finder else "") + f", {len(errors)} error(s), {len(findings) - len(errors)} warning(s)")
+        print(f"{args.brand}: {record['id']} concept {no}{'' if board['concept'] == f'Concept {no}' else ' (' + board['concept'] + ')'}: {len(board['shots'])} shot(s), {board['total_seconds']} s of {board['target_seconds']} s, {got} styleframe(s)" + (" (stills off)" if not finder else "") + f", {len(errors)} error(s), {len(findings) - len(errors)} warning(s)")
+        for f in findings:
+            f["where"] = f"concept {no}: {f['where']}" if not str(f["where"]).startswith("concept ") else f["where"]            # F14 item 18: every finding names ITS concept, so a run of several boards never shows two "shot 1" lines with no owner
         for f in findings[:8]:
             print(f"  {f['severity']}: {f['where']}: {f['message']}")
         boards.append(board)

@@ -82,11 +82,11 @@ def test_the_reddit_actor_is_asked_only_as_a_backup_when_the_public_reddit_searc
     lb = lane(b)
     items, notes = lb.run("overalls", reddit_backup=True)
     reddit = [c for c in b.calls if c[0] == "trudax/reddit-scraper-lite"]
-    assert len(reddit) == 1 and reddit[0][1] == {"searches": ["overalls"], "searchPosts": True, "searchComments": False, "maxItems": 25, "sort": "top"} and reddit[0][3] == 0.25
-    assert [i for i in items if i["source"] == "apify reddit"] and any("apify reddit for 'overalls': asked for 25, 25 item(s) read" in n for n in notes)
+    assert len(reddit) == 1 and reddit[0][1] == {"searches": ["overalls"], "searchPosts": True, "searchComments": False, "maxItems": 10, "sort": "top"} and reddit[0][3] == 0.25
+    assert [i for i in items if i["source"] == "apify reddit"] and any("apify reddit for 'overalls': asked for 10, 10 item(s) read" in n for n in notes)
     quality = [n for n in notes if n.startswith("apify reddit quality for 'overalls': ")]
-    assert len(quality) == 1 and "asked for 25, 25 read, 25 usable, at most $0.25 spent (ceiling $0.25 a call, 1 call(s) charged); 25 post(s): " in quality[0] and " with a score, " in quality[0] and " with a comment count, " in quality[0] and " with text, " in quality[0] and " with a community" in quality[0]          # every Reddit read says how good it was
-    assert lb.ledger.month_used("apify_reddit_backup_items") == 25 and lb.ledger.month_used("voice_apify_items") == 0 and lb.committed_usd == pytest.approx(0.25 + 0.5 + 0.25)           # its own counter, its own dollars
+    assert len(quality) == 1 and "asked for 10, 10 read, 10 usable, at most $0.25 spent (ceiling $0.25 a call, 1 call(s) charged); 10 post(s): " in quality[0] and " with a score, " in quality[0] and " with a comment count, " in quality[0] and " with text, " in quality[0] and " with a community" in quality[0]          # every Reddit read says how good it was
+    assert lb.ledger.month_used("apify_reddit_backup_items") == 10 and lb.ledger.month_used("voice_apify_items") == 0 and lb.committed_usd == pytest.approx(0.25 + 0.5 + 0.25)           # its own counter, its own dollars
 
 
 def test_the_voice_lane_keeps_to_its_daily_share_and_the_sessions_page_read_to_its_own():

@@ -49,6 +49,11 @@ def run_footage(args, store, now, drive=None, missing="", fetch_deps=None):
         brand = load_brand(slug, args.brands_dir)
         folder = drive.footage_folder(brand.name)                                          # made now when it is not there yet
         clips, ignored = FT.build_inventory(drive.list_tree(folder))
+        before = {c["id"]: c for c in (FT.load(store, slug).get("clips") or []) if isinstance(c, dict) and c.get("id")}
+        gone = [before[i] for i in before if i not in {c["id"] for c in clips}]
+        if gone:                                                                           # F14 item 2: a rescan that LOSES clips says which ones and why that can happen, instead of the count just dropping (DeFi went from N to N-12 with no word)
+            print(f"{slug}: {len(gone)} clip(s) of the last inventory are NOT in the Drive folder now: " + ", ".join(f"{c['name']} ({c['id']})" for c in gone[:12]) + (f" and {len(gone) - 12} more" if len(gone) > 12 else "")
+                  + ". Drive is the truth: they were moved, renamed into another folder, trashed, or the footage folder id changed (the folder scanned now is https://drive.google.com/drive/folders/" + str(folder) + "). Put them back and scan again if that was not meant.")
         FT.save(store, slug, clips, ignored, folder, now)
         videos = [c for c in clips if c["kind"] == "video"]
         print(f"{slug}: scanned {brand.name}/Footage: {len(clips)} clip(s) ({len(videos)} video, {sum(c['seconds'] or 0 for c in videos):g} s in all), {sum(1 for c in videos if not c['seconds'])} video(s) with no length read by Drive yet, "

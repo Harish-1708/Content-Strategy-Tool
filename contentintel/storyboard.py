@@ -74,7 +74,7 @@ def build(concept, *, brief_id="", concept_no=1):
                      + (f"add beats to the script, or name a shorter format such as {int(round(total / 5.0) * 5) or 5} second" if total < target else "cut beats from the script, or name a longer format") + ")")
     if not beats:
         notes.append("the script has no sentences: the storyboard holds only the hook and the call to action")
-    return {"brief": brief_id, "concept_no": concept_no, "concept": str(concept.get("name") or ""), "format": str(concept.get("format") or ""), "target_seconds": target, "aspect": "9:16",
+    return {"brief": brief_id, "concept_no": concept_no, "concept": str(concept.get("name") or "").strip() or f"Concept {concept_no}", "format": str(concept.get("format") or ""), "target_seconds": target, "aspect": "9:16",
             "shots": shots, "total_seconds": total, "notes": notes}
 
 

@@ -411,14 +411,16 @@ class Registry:
 
     def owner_decisions(self, canon_rows=None, claim_rows=None, at=""):
         """Apply the Decision column of the two tabs (rows as read back from the sheet). Returns {applied, ignored}: a decision that is blank, unknown or not allowed is ignored and named."""
-        applied, ignored, settled = 0, [], {"canon": [], "claims": []}                   # settled: the rows whose Decision is now reflected in their status (the sheet clears those cells)
+        applied, ignored, settled = 0, [], {"canon": [], "claims": []}
+        pending = {}                                                                     # F14 item 29: Text edits the owner made in the sheet but has not approved yet: the sheet rewrite must leave their text in the cell                   # settled: the rows whose Decision is now reflected in their status (the sheet clears those cells)
         for row in (canon_rows or [])[1:]:
             entry_id, decision = str(row[0]), str(row[1]).strip().lower()
             sheet_text = row[2] if len(row) > 2 else None
             current = self.state()["canon"].get(entry_id)
             edited = bool(current and sheet_text is not None and " ".join(str(sheet_text).split()) and " ".join(str(sheet_text).split()) != " ".join(current["text"].split()))
             if edited and not decision:
-                ignored.append(f"{entry_id}: its Text was edited in the sheet, but the edit is only taken with Decision = approve (the owner approves every text)")
+                ignored.append(f"{entry_id}: its Text was edited in the sheet, but the edit is only taken with Decision = approve (the owner approves every text); the edited text stays in the cell until it is approved or put back")
+                pending[entry_id] = " ".join(str(sheet_text).split())
                 continue
             if not decision:
                 continue
@@ -458,7 +460,7 @@ class Registry:
                 settled["claims"].append(cid)
             except CanonError as exc:
                 ignored.append(f"{cid}: {exc}")
-        return {"applied": applied, "ignored": ignored, "settled": settled}
+        return {"applied": applied, "ignored": ignored, "settled": settled, "pending_text": pending}
 
 
 # ---- the story bank: split per brand and the Gaps sections turned into ledger seeds ----------------------------
@@ -553,14 +555,14 @@ CANON_COLUMNS = ["id", "section", "text", "status", "source", "proposed_at", "ga
 CLAIM_COLUMNS = ["id", "claim", "category", "status", "source", "reason"]
 
 
-def sheet_tabs(data_root, brand):
+def sheet_tabs(data_root, brand, pending_text=None):
     """The Canon and Claims tab definitions for the sheet sync (the same shape as the other tabs): [] while the brand has no registry events. The Decision and Notes columns belong to the owner."""
     reg = Registry(data_root, brand)
     state = reg.state()
     if not state["canon"] and not state["claims"]:
         return []
     return [{"title": CANON_TAB, "columns": CANON_COLUMNS, "key_col": "id", "starter_manual": ["Decision", "Notes"],
-             "rows_by_key": {e["id"]: {"id": e["id"], "section": e["section"], "text": e["text"], "status": e["status"], "source": e["source"], "proposed_at": e["proposed_at"], "gate_note": e.get("gate_note", "")} for e in state["canon"].values()}},
+             "rows_by_key": {e["id"]: {"id": e["id"], "section": e["section"], "text": (pending_text or {}).get(e["id"]) or e["text"], "status": e["status"], "source": e["source"], "proposed_at": e["proposed_at"], "gate_note": e.get("gate_note", "")} for e in state["canon"].values()}},
             {"title": CLAIMS_TAB, "columns": CLAIM_COLUMNS, "key_col": "id", "starter_manual": ["Decision", "Notes"],
              "rows_by_key": {c["id"]: {"id": c["id"], "claim": c["text"], "category": c["category"], "status": c["status"], "source": c["source"], "reason": c["reason"]} for c in state["claims"].values()}}]
 

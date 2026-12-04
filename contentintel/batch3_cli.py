@@ -20,6 +20,7 @@ def add_parsers(sub, common):
     p.add_argument("--brand", default="all")
     p.add_argument("--query", default="", help="stock-search: the script line or idea to find a picture for")
     p.add_argument("--hooks", default="", help="mpt-hooks: other opening lines, separated by |")
+    p.add_argument("--brief-id", dest="brief_id", default="", help="mpt-drafts and mpt-hooks: the brief to use, for example BR-0005 (empty: the brand's latest brief)")
     p.add_argument("--concept", type=int, default=1, help="mpt-hooks: which concept of the latest brief (1 = the first)")
     p.add_argument("--prove-load", action=argparse_bool(), default=True, help="forecast: load the model and forecast a built-in test series even when there is too little history for a backtest, so the install, the weights download and the call are proven (ON by default)")
     p.add_argument("--backtest", action=argparse_bool(), default=True, help="forecast: run the backtest gate before trusting the model (ON by default)")
@@ -150,6 +151,13 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
     code = 0
     for slug in _slugs(args):
         last = store.read_extra(slug, "last_brief")
+        wanted = (getattr(args, "brief_id", "") or "").strip().upper()
+        if wanted:
+            last = next((b for b in store.list_briefs(slug) if b.get("id") == wanted), None)
+            if not last:
+                print(f"mpt: {slug}: there is no brief {wanted} for this brand")
+                code = 1
+                continue
         if not last:
             print(f"mpt: {slug}: no brief has been written yet")
             continue
@@ -225,7 +233,11 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         corpus = OM.StockCorpus(Path(args.data_dir) / slug / "extras" / "stock_corpus.json")
         step = run.start("stock corpus", "stock_corpus", {"items": len(corpus.items)})
         run.finish(step, output=f"{len(corpus.items)} indexed picture(s)", ok=True, note="the corpus is searched by the stock-search action; the renderer takes its own stock footage (Pixabay/Pexels)")
-        candidates = [{"name": "MoneyPrinterTurbo", "healthy": reachable, "quality": 0.6, "headroom": 1.0, "reliability": 0.8, "latency_s": 40, "cost_usd": 0.0, "capability": 1.0, "terms": 1.0},
+        history = [d for d in ((store.read_extra(slug, "mpt_drafts") or {}).get("drafts") or [])[:20] if isinstance(d, dict)]      # F14 item 37: the candidate's numbers come from what its own past drafts did, not from constants
+        made = [d for d in history if not d.get("error")]
+        reliability = round(len(made) / len(history), 2) if history else 0.8
+        quality = round(sum(1 for d in made if d.get("passed") is not False) / len(made), 2) if made else 0.6
+        candidates = [{"name": "MoneyPrinterTurbo", "healthy": reachable, "quality": quality, "headroom": 1.0, "reliability": reliability, "latency_s": 40, "cost_usd": 0.0, "capability": 1.0, "terms": 1.0},
                       {"name": "stock slideshow (not built)", "healthy": False, "quality": 0.3}]
         best, ranking = OM.choose(candidates)
         step = run.start("choose renderer", "score", {"candidates": [c["name"] for c in candidates]})
@@ -236,9 +248,16 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
             run.close(now)
             code = code or 1
             continue
+        sub = argparse_copy(args, "mpt-drafts")                                                       # the manifest stays OPEN across the render (F14 item 37: it was closed before the render, so the render and the gate were never in it)
+        step = run.start("render", "moneyprinterturbo", {"brief": (last or {}).get("id", "")})
+        rc = run_mpt(sub, store, now, environ=environ, **{k: v for k, v in kw.items() if k in ("http", "fetch", "probe", "sleep", "getter")})
+        drafts = [d for d in ((store.read_extra(slug, "mpt_drafts") or {}).get("drafts") or []) if d.get("at") == now]
+        run.finish(step, output=f"{len([d for d in drafts if not d.get('error')])} draft(s) made, {len([d for d in drafts if d.get('error')])} failed", ok=rc == 0 and bool(drafts), note="" if rc == 0 else "the render step reported a problem")
+        step = run.start("quality gate", "quality_gate", {"drafts": len(drafts)})
+        failed_gate = [d for d in drafts if d.get("passed") is False]
+        run.finish(step, output=f"{len([d for d in drafts if d.get('passed')])} passed, {len(failed_gate)} failed", ok=not failed_gate and bool(drafts), note="; ".join(f"{d.get('label')}: {', '.join(d.get('failures') or [])}" for d in failed_gate)[:300])
         run.close(now)
-        sub = argparse_copy(args, "mpt-drafts")
-        code = code or run_mpt(sub, store, now, environ=environ, **{k: v for k, v in kw.items() if k in ("http", "fetch", "probe", "sleep", "getter")})
+        code = code or rc
     return code
 
 

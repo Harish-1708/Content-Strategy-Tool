@@ -668,6 +668,7 @@ class RoutedClaude:
     def __init__(self, inner, purpose, stack_factory, now_fn):
         self.inner, self.purpose, self._factory, self._now = inner, purpose, stack_factory, now_fn
         self._stack, self.calls, self.notes = None, [], []
+        self.last_route = ""                          # F14 item 13: who answered the last JSON call ("groq/llama-3.3", or "claude"), so a summary can name its judge
 
     def __getattr__(self, name):                    # model, check, answer, prepare_prompt and anything else Claude offers
         return getattr(self.inner, name)
@@ -720,10 +721,13 @@ class RoutedClaude:
         res = self._ask(lane, system, user)
         if res and isinstance(res.get("output"), (dict, list)) and res["output"]:
             self.calls.append("gateway")
+            route = res.get("route") or {}
+            self.last_route = f"{route.get('provider', '?')}/{route.get('model', '?')}"
             return res["output"]
         if res:                                                                                  # the pool answered but not with usable JSON: said, not silent (which model wrote a brief was a guess in Brief #2)
             self.notes.append(f"AI Gateway answered {self.purpose} on lane {lane} ({res.get('provider', '?')} {res.get('model', '')}, {res.get('status', '?')}) but the answer was not a usable JSON object; Claude was used")
         self.calls.append("claude")
+        self.last_route = f"claude/{getattr(self.inner, 'model', '')}".rstrip("/")
         return self.inner.json_task(system, user, max_tokens)
 
     def json_task_with_images(self, system, user, images, max_tokens=None):

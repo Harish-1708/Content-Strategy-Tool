@@ -77,7 +77,7 @@ def _read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def load_library(external_root=None, data_root=None):
+def load_library(external_root=None, data_root=None, brand="", brands_dir="brands"):
     """The formula library: a newer checkout of the two skill repositories when one is present in the external folder, else the snapshots in contentintel/data/formulas. Says which."""
     found = {}
     if external_root:
@@ -90,6 +90,18 @@ def load_library(external_root=None, data_root=None):
                     pass
     base = Path(data_root) if data_root else DATA
     overrides = _read(base / "overrides.json") if (base / "overrides.json").is_file() else {}
+    mine = Path(brands_dir) / brand / "formula_overrides.json" if brand else None
+    if mine and mine.is_file():                                                       # F14 item 34: a brand's own patterns (brands/<slug>/formula_overrides.json, same shape as overrides.json) are ADDED to ours and the library's: its voice may use a hook shape the others do not
+        try:
+            extra = _read(mine)
+            for platform in ("instagram", "youtube"):
+                for key, entry in (extra.get(platform) or {}).items():
+                    into = overrides.setdefault(platform, {}).setdefault(key, {})
+                    into["add"] = list(into.get("add", [])) + list(entry.get("add", []))
+                    if entry.get("replace") and not into.get("replace"):
+                        into["replace"] = entry["replace"]
+        except (OSError, ValueError, AttributeError):
+            pass
     data = {"ig": found.get("ig") or _read(base / "ig_hooks.json"), "yt": found.get("yt") or _read(base / "yt_hooks.json"), "slop": found.get("slop") or _read(base / "slop.json")}
     source = "external checkout: " + ", ".join(sorted(found)) if found else "snapshot in contentintel/data/formulas"
     if found and len(found) < 3:
@@ -283,7 +295,7 @@ def build_report(slug, bank, lib, now, top=20):
         notes.append(f"the formula library copy was last checked {'never' if age is None else f'{age} days ago'}: run Creative intelligence > refresh-library")
     return {"brand": slug, "generated_at": now, "library": {"source": lib.source, **lib.counts, "version": {k: v["commit"][:10] for k, v in read_version().get("files", {}).items()}, "checked_at": read_version().get("checked_at", ""), "age_days": age},
             "sample": {"kept_items": len(kept), "with_signal": with_signal, "tagged_with_a_formula": n_tagged, "winners": len(win), "confidence": confidence_of(len(kept))},
-            "coverage": cov, "winners": win[:top], "formulas": formulas[:top], "opportunities": opps[:top], "weights": WEIGHTS, "notes": notes}
+            "coverage": cov, "winners": win[:top], "formulas": formulas[:top], "opportunities": opps[:top], "formula_items": {fid: [o["id"] for o in opps if o["formula"] == fid][:5] for fid in sorted({o["formula"] for o in opps if o["formula"]})}, "weights": WEIGHTS, "notes": notes}
 
 
 def cross_brand(reports, brand_info=None):
@@ -309,6 +321,9 @@ def cross_brand(reports, brand_info=None):
         for o in rep.get("opportunities", []):
             if o.get("formula") and o["id"] not in proof.get(o["formula"], {}).get(rep["brand"], []):
                 best.setdefault(o["formula"], {}).setdefault(rep["brand"], []).append(o["id"])
+        for fid, ids in (rep.get("formula_items") or {}).items():                    # F14 item 15: the report's top-N opportunity list can miss every item of a formula; the full per-formula list (best five by score) fills the gap
+            have = best.setdefault(fid, {}).setdefault(rep["brand"], [])
+            have += [i for i in ids if i not in have and i not in proof.get(fid, {}).get(rep["brand"], [])]
     info = brand_info or {}
 
     def examples(f, wins_in):
@@ -330,16 +345,14 @@ def cross_brand(reports, brand_info=None):
         return out
 
     def idea(kind, f, wins_in, unused):
+        adapt_by = adapt_for(f, names.get(f, ""), sorted(wins_in), unused)
         return {"kind": kind, "formula": f, "name": names.get(f, ""), "wins_in": sorted(wins_in), "unused_in": unused, "winning_items": examples(f, sorted(wins_in)),
-                "adapt": CROSS_ADAPT, "adapt_by_brand": adapt_for(f, names.get(f, ""), sorted(wins_in), unused)}
+                "adapt": " ".join(adapt_by.values()), "adapt_by_brand": adapt_by}
 
     ideas = ([idea("wins in several brands", f, win[f], sorted(brands - used.get(f, set()))) for f in shared]
              + [idea("could transfer", t["formula"], t["wins_in"], t["unused_in"]) for t in transfer])
     return {"brands": sorted(brands), "winning_in_several_brands": shared, "could_transfer": transfer, "ideas": ideas,
             "note": "" if len(reports) >= 2 else "cross-brand needs at least two brands' reports"}
-
-
-CROSS_ADAPT = "keep the formula's structure; write the hook in the target brand's own voice, products and proven claims (its rules file and the claims gate still apply); the winning items are the examples to study, never to copy"
 
 
 def render(report):

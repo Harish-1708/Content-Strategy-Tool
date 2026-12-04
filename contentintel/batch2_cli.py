@@ -355,15 +355,19 @@ def run_canon(args, store, now, *, clients=None):
             relations = SR.classify_pairs(claude, slug, [(claims[o]["text"] + " " + (claims[o].get("reason") or ""), claims[c]["text"]) for c, o in todo], report=report, fallback="contradicts", max_calls=args.max_calls or None)
             real = {c for (c, _o), r in zip(todo, relations) if r == "contradicts"}                # no answer: it stays a conflict, the owner decides
             taken_back = kept = 0
+            kept_ids, taken_ids = [], []
             for cid in dict.fromkeys(c for c, _o in todo):
                 if cid in real:
                     kept += 1
+                    kept_ids.append(cid)
                 else:
                     reg.reconsider_conflict(cid, now, "re-checked: the two statements are about different things or say the same thing; not a conflict")
                     taken_back += 1
+                    taken_ids.append(cid)
             for note in report["notes"]:
                 print(f"canon:   note: {note}")
-            print(f"canon: {slug}: conflicts re-checked: {kept} kept as real conflicts, {taken_back} taken back to UNVERIFIED (the link and the old claim are untouched; nothing deleted); {report['calls']} AI call(s)")
+            print(f"canon: {slug}: conflicts re-checked: {kept} kept as real conflicts, {taken_back} taken back to UNVERIFIED (the link and the old claim are untouched; nothing deleted); {report['calls']} AI call(s)"
+                  + (f"; pair conflicts kept: {', '.join(kept_ids)}" if kept_ids else "") + (f"; pair conflicts taken back: {', '.join(taken_ids)}" if taken_ids else ""))          # F14 item 19: the pair-kind claims are named, as the source-kind ones are
             route_report(slug, claude, "conflict re-check")
             if report["errors"] and not (kept or taken_back):
                 worst = max(worst, 1)
@@ -389,6 +393,10 @@ def run_canon(args, store, now, *, clients=None):
             end_states = reg.state()["claims"]
             if by_evidence and verifier is not None:                          # the tally says HOW MANY were really re-checked, and names the ones that were not (Reclassify #56: 3 of 22 were not re-checked yet were counted as "stayed")
                 print(f"canon: {slug}: of {len(by_evidence)} source-conflicted claim(s), {len(by_evidence) - len(not_rechecked_ids)} were re-checked this run and {len(not_rechecked_ids)} were NOT re-checked" + (f" ({', '.join(not_rechecked_ids)}): they keep their old status, which is not a result" if not_rechecked_ids else ""))
+            if by_evidence and verifier is None:
+                print(f"canon: {slug}: {len(by_evidence)} source-conflicted claim(s) were NOT re-checked: no verifier could be set up in this run ({', '.join(by_evidence[:10])}); they keep their old status, which is not a result")
+            if not start_conflicted:
+                print(f"canon: {slug}: reclassify result: no claim was CONFLICTED at the start, so there was nothing to re-check ({sum(1 for c in end_states.values() if c['status'] == 'verified')} verified, {sum(1 for c in end_states.values() if c['status'] == 'unverified')} unverified, {len(end_states)} claims in all)")
             if start_conflicted:
                 moved = {s: sorted(c for c in start_conflicted if end_states[c]["status"] == s) for s in ("verified", "unverified", "conflicted")}
                 print(f"canon: {slug}: reclassify result, both kinds of conflict together: {len(start_conflicted)} claim(s) were CONFLICTED at the start; now {len(moved['verified'])} VERIFIED, {len(moved['unverified'])} taken back to UNVERIFIED"

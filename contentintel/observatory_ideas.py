@@ -59,7 +59,7 @@ def bring_in(store, brand, snaps, now, run_id, terms, lane_ok, judge_for, usage=
         store.append_collected(brand.slug, {"at": now, "run": run_id, "source": SOURCE, "key": C._key(SOURCE, ["observatory"]), "seeds": {"observatory": len(items)},
                                             "via": "observatory", "from_site_data": len(fresh), "from_links": 0, "items": fresh})
     line = (f"{brand.slug}: {len(items)} Observatory finding(s): {len(two['priority'])} priority (shares a word with the brand's own terms), {len(two['judged'])} judged useful by the pool, "
-            f"{two['dropped']} dropped, {two['unjudged']} left for the next run" + (f" ({two['why']})" if two["why"] else "") + f"; {len(fresh)} new item(s) saved for the Idea Bank")
+            f"{two['dropped']} dropped, {two['unjudged']} left for the next run" + (f" ({two['why']})" if two["why"] else "") + (f"; judge: {two['judge']}" if two.get("judge") else "") + f"; {len(fresh)} new item(s) saved for the Idea Bank")
     return len(fresh), [line]
 
 

@@ -112,6 +112,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
         newest = max((e.get("topup_at", "") for e in state.values()), default="")
         print(f"{slug}: up to date: all {len(handles)} product(s) were read in full and topped up on {newest[:10] or 'an earlier run'}; the next top-up is due {args.topup_days} days after that")
         return 0
+    sniff_all = sniff                                                                                    # the browser as handed in: the shop pages (DeFi) are opened with it even after the product pages made the run give up on it
     deadline = clock() + max(1, args.time_budget) * 60
     stats = {"products": 0, "pages": 0, "found": 0, "new": 0, "complete": 0, "gone": 0, "notes": []}
     seen_in_run, app_counts = {}, {}                                                                   # review id -> the product it was first read from in THIS run; how many products name each review app
@@ -171,11 +172,14 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
             chosen, answer, got = reader, text, first
             break
         sniff_note = ""
+        browser_ran = False                                                                                  # set only when the browser was really used for THIS product
         if not chosen and sniff is not None and html:                                                      # no per-app reader answered: watch what the page itself asks for (review_sniff.py), whichever app serves the reviews
             answers = sniff(url)
+            browser_ran = answers is not None
             if answers is None:
                 stats["notes"].append("no browser is installed in this run, so the page's own review requests could not be watched (the Reviews workflow installs one)")
                 sniff = None
+                sniff_all = None                                                                         # no browser at all: the shop pages cannot be opened either
             else:
                 best = SN.best_answer(answers, brand.domain)
                 if best:
@@ -204,8 +208,10 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                             sniff_seen.append(h)
                     sniff_note = "watched in a browser, the page called " + (", ".join(hosts) if hosts else "no other host") + " and none of its JSON answers held a list of reviews"
                     if sniff_misses >= SNIFF_GIVE_UP:
-                        stats["notes"].append(f"the browser found no review list on {SNIFF_GIVE_UP} products in a row, so it is not used again in this run; hosts the pages called: " + (", ".join(sniff_seen) or "none"))
+                        stats["notes"].append(f"the browser found no review list on {SNIFF_GIVE_UP} products in a row, so it is not used again for products in this run (the shop's own review pages are still opened); hosts the pages called: " + (", ".join(sniff_seen) or "none"))
                         sniff = None
+        first_claim = SN.claimed_total(answer) if (chosen and answer) else None                              # the app's stated total is read from the FIRST page (the last page's text may hold none)
+        known_for_handle = {r["id"] for r in R.load(store, slug).get("reviews", []) if r.get("handle") == handle}
         if chosen:
             reader, n = chosen, 1
             while True:
@@ -222,8 +228,8 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                     break
                 for r in fresh:
                     seen_in_run[r["id"]] = handle
-                if not first_reading and all(r["id"] in known for r in got):
-                    complete = True                                                                  # a top-up has caught up with what is stored
+                if not first_reading and all(r["id"] in known for r in got) and (len({k for k in known_for_handle}) > len(got) or (first_claim and first_claim <= len(known_for_handle))):
+                    complete = True                                                                  # a top-up has caught up with what is stored: only when MORE than this one page is stored for the product, or the app's stated total is already stored (F14 item 3: DudeRobe products stored 10 once, every top-up saw "page 1 all known" and never read page 2, so "10 of 342" stayed)
                     break
                 if clock() > deadline:
                     note = f"stopped at the run's time limit after page {n}: the next run continues"
@@ -265,6 +271,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
             distinct = {r["id"] for r in found}
             if shared_with or (pages <= 1 and len(distinct) >= 10):
                 answers = sniff(url)
+                browser_ran = browser_ran or answers is not None
                 if answers:
                     best = SN.best_answer(answers, brand.domain)
                     if best:
@@ -280,7 +287,8 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                                 answer = first_text
                 elif answers is None:
                     sniff = None
-        claimed = SN.claimed_total(answer) if (chosen and answer) else None
+                    sniff_all = None
+        claimed = (first_claim or (SN.claimed_total(answer) if (chosen and answer) else None)) if chosen else None
         if claimed:
             stats["claimed"] = stats.get("claimed", 0) + 1
             have = len({r["id"] for r in found})
@@ -288,11 +296,13 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                 stats.setdefault("short", []).append(f"{handle} ({have} read of {claimed})")
                 complete = False if not shared_with else complete
                 note = (note + "; " if note else "") + f"the review app says {claimed} reviews, {have} were read"
+                if complete:
+                    stats["notes"].append(f"{handle}: the review app says {claimed} reviews, {have} were read" + (" (a store-wide set shared by the products)" if shared_with else ""))          # F14 item 3: printed even when the product is called complete
         for r in found:
             seen_in_run.setdefault(r["id"], handle)
         added, total = R.merge(store, slug, found, "judge.me widget (all review pages)" if not chosen else chosen["source"], now,
                                progress={handle: {"complete": complete, "pages": pages, "found": len({r["id"] for r in found}), "note": note, "read_at": now, "topup_at": now if complete else (state.get(handle) or {}).get("topup_at", ""),
-                                                  "app": (chosen or {}).get("app") or (apps[0] if apps else ""), "product_id": (chosen or {}).get("product", ""), "id_source": (chosen or {}).get("id_source", ""), "shared_with": shared_with, "attempts": attempts, "browser_checked": bool(sniff is not None) or bool((state.get(handle) or {}).get("browser_checked")), "claimed_total": claimed or 0}})
+                                                  "app": (chosen or {}).get("app") or (apps[0] if apps else ""), "product_id": (chosen or {}).get("product", ""), "id_source": (chosen or {}).get("id_source", ""), "shared_with": shared_with, "attempts": attempts, "browser_checked": bool(browser_ran or (state.get(handle) or {}).get("browser_checked")) or bool((state.get(handle) or {}).get("browser_checked")), "claimed_total": claimed or 0}})
         state[handle] = R.load(store, slug)["collect"][handle]
         stats["products"] += 1
         stats["pages"] += pages
@@ -301,7 +311,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
         stats["complete"] += 1 if complete else 0
         if note and not complete:
             stats["notes"].append(f"{handle}: {note}")
-    stats = _site_pages_pass(slug, brand, args, store, now, sniff, stats)
+    stats = _site_pages_pass(slug, brand, args, store, now, sniff_all, stats)
     total_now = len(R.load(store, slug).get("reviews", []))
     collect = R.load(store, slug).get("collect", {})
     print(f"{slug}: read {stats['products']} of {len(todo)} product(s) ({stats['pages']} page(s) of reviews), found {stats['found']} review(s), {stats['new']} new; the store holds {total_now}; "

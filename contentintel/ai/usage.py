@@ -42,6 +42,12 @@ class UsageLedger:
         b["tokens_out"] += int(tokens_out)
         b["cost_usd"] = round(b["cost_usd"] + cost, 6)
         b["latency_ms"] += int(latency_ms)
+        if model:                                                                       # F14 item 10: tokens and cost per MODEL too, so a paid provider priced model by model can be reconciled against the price list (it was always "cannot check")
+            mb = b.setdefault("by_model", {}).setdefault(str(model), {"requests": 0, "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0})
+            mb["requests"] += 1
+            mb["tokens_in"] += int(tokens_in)
+            mb["tokens_out"] += int(tokens_out)
+            mb["cost_usd"] = round(mb["cost_usd"] + cost, 6)
         lane_b = b["by_lane"].setdefault(lane, {"requests": 0, "tokens": 0, "cost_usd": 0.0})
         lane_b["requests"] += 1
         lane_b["tokens"] += int(tokens_in) + int(tokens_out)
@@ -178,7 +184,7 @@ def reconcile(usage, registry, now, tolerance=RECONCILE_TOLERANCE):
     """THE 5% RECONCILE GATE. For each provider with calls this month: the cost the LEDGER recorded against the cost the PRICE LIST (the registry's price per million tokens) gives for the same tokens, and, inside the ledger, the
     provider's cost against the sum of its jobs' costs. Returns {month, tolerance, rows, ok, checked}; a row is 'ok', 'MISMATCH' (more than the tolerance apart) or 'cannot check' (a paid provider whose models are priced one by one: the ledger keeps tokens per
     provider, not per model, so one price cannot be applied). A free provider must be recorded at exactly $0. Nothing is changed by the check; a mismatch is reported, never corrected silently."""
-    tokens, cost, lane_cost = {}, {}, {}
+    tokens, cost, lane_cost, model_tokens, uncovered = {}, {}, {}, {}, {}
     for day, providers in usage.data["days"].items():
         if day[:7] != now[:7]:
             continue
@@ -188,6 +194,13 @@ def reconcile(usage, registry, now, tolerance=RECONCILE_TOLERANCE):
             t[1] += b["tokens_out"]
             cost[pid] = cost.get(pid, 0.0) + b["cost_usd"]
             lane_cost[pid] = lane_cost.get(pid, 0.0) + sum(lb["cost_usd"] for lb in b.get("by_lane", {}).values())
+            for mid, mb in (b.get("by_model") or {}).items():
+                m = model_tokens.setdefault(pid, {}).setdefault(mid, [0, 0, 0.0])
+                m[0] += mb["tokens_in"]
+                m[1] += mb["tokens_out"]
+                m[2] += mb["cost_usd"]
+            covered = sum(mb["tokens_in"] + mb["tokens_out"] for mb in (b.get("by_model") or {}).values())
+            uncovered[pid] = uncovered.get(pid, 0) + max(0, b["tokens_in"] + b["tokens_out"] - covered)
     rows = []
     for pid in sorted(tokens):
         ledger = round(cost[pid], 6)
@@ -200,7 +213,17 @@ def reconcile(usage, registry, now, tolerance=RECONCILE_TOLERANCE):
             if ledger != 0.0:
                 row.update(status="MISMATCH", why=f"a free provider is recorded at ${ledger:.6f}, the price list says $0")
         elif not provider.price_per_million:
-            row.update(status="cannot check", why="priced model by model; the ledger keeps tokens per provider, not per model")
+            per_model = model_tokens.get(pid) or {}
+            if not per_model:
+                row.update(status="cannot check", why="priced model by model and no per-model record yet (calls recorded before the ledger kept tokens per model)")
+            else:
+                expected = round(sum((t[0] * provider.price_for(mid).get("input", 0) + t[1] * provider.price_for(mid).get("output", 0)) / 1_000_000 for mid, t in per_model.items()), 6)
+                recorded = round(sum(t[2] for t in per_model.values()), 6)
+                row["expected_usd"] = expected
+                if abs(recorded - expected) > tolerance * max(recorded, expected, 1e-9):
+                    row.update(status="MISMATCH", why=f"per model, the ledger says ${recorded:.6f} and the price list gives ${expected:.6f} for the same tokens (more than {int(tolerance * 100)}% apart; {len(per_model)} model(s) checked)")
+                elif uncovered.get(pid):
+                    row["why"] = f"checked per model ({len(per_model)} model(s)); {uncovered[pid]} token(s) recorded before the per-model record are not part of this check"
         else:
             expected = round((tokens[pid][0] * provider.price_per_million.get("input", 0) + tokens[pid][1] * provider.price_per_million.get("output", 0)) / 1_000_000, 6)
             row["expected_usd"] = expected

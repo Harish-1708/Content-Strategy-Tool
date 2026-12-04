@@ -21,6 +21,11 @@ SUPPORT = {
     "github": ("json_schema", "retired by GitHub on 30 July 2026: never called"),
 }
 OBJECT_SCHEMA = {"name": "answer", "strict": False, "schema": {"type": "object"}}
+LANE_SCHEMAS = {                                          # F14 item 14: the JSON lanes whose shape is fixed by their own prompt send THAT shape (required fields and their types), not just "an object"; the lane's own checks stay in force
+    "brief_json": {"name": "brief", "strict": False, "schema": {"type": "object", "required": ["title", "concepts"], "properties": {"title": {"type": "string"}, "concepts": {"type": "array", "items": {"type": "object"}}}}},
+    "brief_review_json": {"name": "review", "strict": False, "schema": {"type": "object", "required": ["verdict"], "properties": {"verdict": {"type": "string", "enum": ["pass", "revise"]}, "problems": {"type": "array", "items": {"type": "object"}}}}},
+    "conflict_check_json": {"name": "relations", "strict": False, "schema": {"type": "object", "required": ["relations"], "properties": {"relations": {"type": "array", "items": {"type": "object"}}}}},
+}
 REFUSED = re.compile(r"response_format|json_schema|json mode|json_object|structured output", re.I)
 
 
@@ -33,7 +38,7 @@ def response_format_for(provider, lane, refused=()):
     if not is_json_lane(lane) or provider in refused or provider not in SUPPORT or provider == "github":
         return None
     kind = SUPPORT[provider][0]
-    return {"type": "json_schema", "json_schema": OBJECT_SCHEMA} if kind == "json_schema" else {"type": "json_object"}
+    return {"type": "json_schema", "json_schema": LANE_SCHEMAS.get(str(lane), OBJECT_SCHEMA)} if kind == "json_schema" else {"type": "json_object"}
 
 
 def refusal(message):
@@ -47,6 +52,7 @@ def report():
     for pid, (kind, note) in sorted(SUPPORT.items()):
         if pid != "github":
             lines.append(f"  {pid}: {kind} ({note})")
+    lines.append("  schemas sent to the json_schema providers: " + ", ".join(sorted(LANE_SCHEMAS)) + " (their own required fields); every other JSON lane sends a plain object")
     lines.append("  every other provider: not asked (support unknown); its answers are checked and retried by validate.py, as before")
     lines.append("  a provider that refuses the field is asked again without it, once, and not asked again in the run")
     return lines

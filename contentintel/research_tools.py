@@ -237,7 +237,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 if two["calls"]:
                     store.save_usage(judge_usage.usage)                                   # spent is spent: saved before anything else can fail
                     SJ.save_cache(store, slug, judge_cache)
-                print(f"{slug}: {len(to_merge)} discovered item(s) are about this brand's world and were saved; of the {other_all} that are not: {len(two['priority'])} share a word with the brand's own terms (priority), {len(two['judged'])} were judged useful to the brand by a pool model ({two['cached']} from earlier judgments), {two['dropped']} were judged not useful and dropped, {two['unjudged']} could not be judged this run" + (f" ({two['why']})" if two["why"] else "") + f"; {two['calls']} judge call(s); the lane keeps at most {TRENDING_CAP}, topics only, never audience voice")
+                print(f"{slug}: {len(to_merge)} discovered item(s) are about this brand's world and were saved; of the {other_all} that are not: {len(two['priority'])} share a word with the brand's own terms (priority), {len(two['judged'])} were judged useful to the brand by a pool model ({two['cached']} from earlier judgments), {two['dropped']} were judged not useful and dropped, {two['unjudged']} could not be judged this run" + (f" ({two['why']})" if two["why"] else "") + f"; {two['calls']} judge call(s)" + (f" (judge: {two['judge']})" if two.get("judge") else "") + f"; the lane keeps at most {TRENDING_CAP}, topics only, never audience voice")
                 tier_of = {SJ.key_of(o): "priority" for o in two["priority"]} | {SJ.key_of(o): "judged" for o in two["judged"]}
                 other = two["priority"] + two["judged"]
                 trending_lane = [x for x in trending_lane if x.get("tier") == "judged" or _lane_ok(x, terms)]          # an old lane is cleaned by the same rule (what the judge said yes to earlier stays)
@@ -253,6 +253,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 asks = [(topic, "")] if args.mode == "research" else [(p, p) for p in peers]                # competitors: each competitor, never the brand itself (research mode covers the brand)
                 for idx, (ask, entity) in enumerate(asks):
                     share = None if args.mode == "research" else max(2, apify_lane.room() // (len(asks) - idx))          # what is left is split between the competitors still to ask: nothing is stranded when one reads less
+                    apify_lane.brand_words = tuple(VOICE.topic_words(brand.name))                  # a Reddit post that names the brand is on-topic whatever the search words were
                     extra, notes = apify_lane.run(ask, share=share, entity=entity, reddit_backup=VOICE.reddit_wanted(status))          # Reddit's Apify actor: research.yaml apify.reddit_lane (always by default; backup = only when the public search failed)
                     store.save_usage(ledger.usage)                                         # saved after every ask: spent is spent, whatever happens next
                     for note in notes:
@@ -292,7 +293,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 names = {"api": "official Reddit API", "agent_reach": "stored session through Agent-Reach", "unknown": "route not recorded"}
                 print(f"{slug}: {len(posts)} Reddit post(s) the platform already collected were added to the voice ({fresh_r} new); read through: " + ", ".join(f"{names.get(k, k)} {v}" for k, v in sorted(via.items())))
             else:
-                print(f"{slug}: no Reddit posts are collected yet: Reddit refuses the runner's public read, so run Actions > Observatory > reddit (official API once Reddit approves the app, or the stored dummy-account session through Agent-Reach) and the next voice run adds them")
+                print(f"{slug}: no Reddit posts are collected yet: Reddit refuses the runner's public read, so add social.reddit.searches (and social.reddit.subreddits) for this brand in research.yaml and run Collect (the Reddit source uses the Apify actor and the public archive), or run Actions > Observatory > reddit; the next voice run adds the posts")
             comments = VOICE.comment_items((store.read_ideabank(slug) or {}).get("items"))
             if comments:
                 kept, fresh_c = VOICE.merge(kept, comments, now)

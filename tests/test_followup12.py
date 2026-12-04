@@ -178,7 +178,7 @@ def test_without_a_browser_or_with_nothing_in_the_page_the_run_says_so_and_goes_
         return [("https://widgets.example.net/a.json", '{"x": 1}')]
     reviews_cli.run_reviews(collect_args(), store, NOW, get=server.get, sleep=lambda s: None, sniff=empty)
     out = capsys.readouterr().out
-    assert len(calls) == 3 and "found no review list on 3 products in a row, so it is not used again in this run; hosts the pages called: widgets.example.net" in out
+    assert len([c for c in calls if "/products/" in c]) == 3 and "found no review list on 3 products in a row, so it is not used again for products in this run (the shop's own review pages are still opened); hosts the pages called: widgets.example.net" in out
     assert "hosts the product pages called when watched in a browser (none held a review list): widgets.example.net" in out
     assert "watched in a browser, the page called widgets.example.net and none of its JSON answers held a list of reviews" in R.load(store, "duderobe")["collect"]["a"]["note"]
     store2 = store_with_products(tmp_path / "two", ["a"])

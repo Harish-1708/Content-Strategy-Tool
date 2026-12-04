@@ -7,6 +7,9 @@ import json
 from pathlib import Path
 
 
+AUTO_PREFIX = "auto-judge"          # a decision whose decided_by starts with this was made by the judge (two providers agreeing); a person can still flip it
+
+
 class ReviewQueue:
     def __init__(self, path):
         self.path = Path(path)
@@ -39,7 +42,9 @@ class ReviewQueue:
         item = self.data["items"].get(rid)
         if item is None:
             raise KeyError(f"no review item {rid}")
-        if item["decision"]:
+        if item["decision"] and not str(item["decided_by"]).startswith(AUTO_PREFIX):
             raise ValueError(f"{rid} was already {item['decision']} by {item['decided_by']}; a decision is not overwritten")
+        if item["decision"]:                                                      # F14 item 43: only a decision the judge made by itself can be flipped, and by a person: the earlier one is kept in the item
+            item.setdefault("overridden", []).append({k: item[k] for k in ("decision", "decided_by", "decided_at", "note")})
         item.update({"decision": decision, "decided_by": who, "decided_at": now, "note": note})
         return item

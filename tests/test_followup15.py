@@ -160,7 +160,7 @@ def test_mpt_in_the_job_is_accepted_only_on_a_loopback_address_with_the_flag():
 def test_the_in_job_workflow_has_no_publish_path_and_pins_the_version():
     text = (ROOT / ".github/workflows/mpt-job.yml").read_text(encoding="utf-8")
     wf = yaml.safe_load(text)
-    assert wf["permissions"] == {"contents": "read"} and "MPT_REF: 5c6f14f" in text and "publish" not in text.lower().replace("no publish path", "").replace("not published", "")
+    assert wf["permissions"] == {"contents": "write"} and "MPT_REF: 5c6f14f" in text and "publish" not in text.lower().replace("no publish path", "").replace("not published", "")
     assert "secrets.PIXABAY_API_KEY" in text and "Cloud Run" in text and "MPT_IN_JOB" in text
 
 

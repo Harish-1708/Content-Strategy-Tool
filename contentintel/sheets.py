@@ -267,7 +267,7 @@ def _canon_tabs(brand, store, now, report):
     """The Canon and Claims tabs (the registries, Batch 2): none before the brand has registry events. Never stops the rest of the sheet."""
     try:
         from . import canon
-        return canon.sheet_tabs(store.data_dir, brand.slug)
+        return canon.sheet_tabs(store.data_dir, brand.slug, pending_text=getattr(report, "pending_canon_text", None))
     except Exception as exc:
         report.notes.append(f"Canon and Claims tabs skipped: {exc}")
         return []
@@ -291,6 +291,7 @@ def _read_canon_decisions(spreadsheet, brand, store, now, report, dry_run):
             report.notes.append(f"Canon and Claims decisions: {max(0, len(canon_rows) - 1)} + {max(0, len(claim_rows) - 1)} row(s) seen (dry run: none applied)")
             return
         done = canon.Registry(store.data_dir, brand.slug).owner_decisions(canon_rows, claim_rows, at=now)
+        report.pending_canon_text = done.get("pending_text") or {}                                 # kept for the rewrite of the Canon tab that follows
         cleared, clear_note = 0, ""
         try:
             for title, key in ((canon.CANON_TAB, "canon"), (canon.CLAIMS_TAB, "claims")):                # a decision that is now reflected in the Status column is cleared from the Decision cell

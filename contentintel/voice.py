@@ -385,6 +385,8 @@ class ApifyVoice:
         self.reddit_fallback_tried = False                                  # the no-login actor is asked at most once per run: it failed live twice in Voice #49
         self.archive_http = None                                              # tests pass a fake; None = the real HTTPS call
         self.reddit_token_expired = False                                    # the stored Reddit session was refused in this run: the no-login actor is used for the rest of it
+        self.reddit_used = 0                                                 # posts the Reddit backups read in this run (capped at a share of the run's allowance)
+        self.brand_words = ()                                               # extra whole words that make a Reddit post on-topic (the brand's own names)
         self.reddit_failures = 0                                             # Reddit calls that failed in a row in this run: at REDDIT_BREAKER the actor is left alone
         self.asks_made = 0
         self.attempted = 0                                                   # calls actually made to Apify (an ask that every source refused makes none)
@@ -438,6 +440,24 @@ class ApifyVoice:
         notes.append(f"reddit: {said}")
         return rows or None
 
+    def _relevant_reddit(self, rows, topic, notes):
+        """Only the posts that are about the topic; the rest is dropped and counted (communities named), never kept as a 'backup item'."""
+        rows = [r for r in (rows or []) if isinstance(r, dict)]
+        kept = [r for r in rows if on_topic(r, topic, self.brand_words)]
+        dropped = [r for r in rows if r not in kept]
+        if dropped:
+            names = []
+            for r in dropped:
+                c = str(r.get("communityName") or r.get("parsedCommunityName") or r.get("subreddit") or "").strip()
+                if c and c not in names:
+                    names.append(c)
+            notes.append(f"reddit: {len(dropped)} of {len(rows)} post(s) for {topic!r} were off-topic and dropped" + (f" ({', '.join(names[:4])}{', ...' if len(names) > 4 else ''})" if names else ""))
+        return kept
+
+    def _reddit_items(self, raw, topic):
+        return [_item("reddit", r.get("title"), r.get("url") or r.get("link") or "", r.get("body") or r.get("text") or "", {"score": r.get("upVotes") or r.get("score") or 0, "num_comments": r.get("numberOfComments") or r.get("numComments") or 0}, "", "", topic, "research", "")
+                for r in raw if isinstance(r, dict) and (r.get("title") or r.get("body"))]
+
     def run(self, topic, share=None, entity="", reddit_backup=False):
         """(items, notes). `share` limits the items this one ask may read (competitors mode splits the run's allowance between the competitors; the brand itself is not asked). Raises nothing: a refusal or a missing allowance is a note."""
         items, notes = [], []
@@ -452,7 +472,7 @@ class ApifyVoice:
                 notes.append(f"apify reddit for {topic!r}: not asked (Reddit through Apify is on hold by the owner's decision: its residential proxy costs about 8 dollars a GB)")
                 continue
             if source == "reddit":
-                n = min(AB.room("reddit_backup", self.ledger, self.day or "0", self.keys), 25, self.per_run - self.spent_this_run)
+                n = min(AB.room("reddit_backup", self.ledger, self.day or "0", self.keys), REDDIT_PER_ASK, self.per_run - self.spent_this_run, max(0, max(REDDIT_PER_ASK, self.per_run // REDDIT_RUN_SHARE) - self.reddit_used))
             if source == "tiktok":
                 n = n // 2 if budget >= 2 else 0
             if n < 1:
@@ -478,7 +498,16 @@ class ApifyVoice:
                     return {"searches": [topic], "searchPosts": True, "searchComments": False, "maxItems": count, "sort": "top", **extra}
                 return {"searchQueries": [topic], "resultsPerPage": count} if source == "tiktok" else {"hashtags": [tag], "resultsType": "posts", "resultsLimit": count}
             if source == "reddit" and self.reddit_failures >= REDDIT_BREAKER:
-                notes.append(f"apify reddit for {topic!r}: not asked (the Reddit actor already failed {self.reddit_failures} times in this run, so it is left alone for the rest of it)")
+                notes.append(f"apify reddit for {topic!r}: not asked (the Reddit actor already failed {self.reddit_failures} times in this run, so it is left alone for the rest of it); the public Reddit archive is still asked")
+                rows, said = reddit_archive.search(topic, n, http=self.archive_http)                # F14 item 5: the breaker only stops the ACTOR; the free archive is still tried for every later topic
+                notes.append(f"reddit: {said}")
+                raw = self._relevant_reddit(rows, topic, notes)
+                if raw:
+                    AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
+                    self.reddit_used += len(raw)
+                    self.spent_this_run += len(raw)
+                    read_here += len(raw)
+                    items += self._reddit_items(raw, topic)
                 continue
             self.attempted += 1
             calls = 1
@@ -506,12 +535,13 @@ class ApifyVoice:
             except Exception as exc:                                              # noqa: BLE001 - a provider's refusal, quota or outage is reported, never raised
                 raw = self._no_login_reddit(topic, n, exc, notes) if source == "reddit" else None
                 if raw is not None:
+                    raw = self._relevant_reddit(raw, topic, notes)
                     self.reddit_failures = 0
                     AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
+                    self.reddit_used += len(raw)
                     self.spent_this_run += len(raw)
                     read_here += len(raw)
-                    items += [_item("reddit", r.get("title"), r.get("url") or r.get("link") or "", r.get("body") or r.get("text") or "", {"score": r.get("upVotes") or r.get("score") or 0, "num_comments": r.get("numberOfComments") or r.get("numComments") or 0}, "", "", topic, "research", "")
-                              for r in raw if isinstance(r, dict) and (r.get("title") or r.get("body"))]
+                    items += self._reddit_items(raw, topic)
                     continue
                 self.committed_usd -= calls * self.ceiling(source)                # a call that returned nothing is not money spent: its ceiling is given back, so a failing actor cannot eat the whole run's cap and block the asks after it
                 if source == "reddit":
@@ -571,6 +601,20 @@ def reddit_session_tokens(environ):
 
 
 REDDIT_BREAKER = 2                           # a Reddit actor that fails this many times in a row is not asked again in the same run
+REDDIT_PER_ASK = 10                          # Voice #58: one off-topic haul used the whole run's allowance (160/160): a Reddit backup ask reads at most this many posts
+REDDIT_RUN_SHARE = 4                         # ... and Reddit backups together use at most 1/REDDIT_RUN_SHARE of the run's allowance, so one brand's haul can never zero the other brands' asks
+
+
+def topic_words(topic):
+    """The words of a topic that a post must mention (whole words, 3+ letters, lower case)."""
+    return [w for w in re.findall(r"[a-z0-9]+", str(topic or "").lower()) if len(w) >= 3]
+
+
+def on_topic(row, topic, extra=()):
+    """Whether a Reddit post is about the topic: a WHOLE word of the topic (or of the brand words `extra`) appears in its title or text (Voice #58: r/HermanCainAward posts for an overalls search)."""
+    text = " ".join(str(row.get(k) or "") for k in ("title", "body", "text", "parsedCommunityName")).lower()
+    words = set(re.findall(r"[a-z0-9]+", text))
+    return any(w in words or (w.endswith("s") and w[:-1] in words) or (w + "s") in words for w in list(topic_words(topic)) + list(extra))
 
 
 def reddit_wanted(status, lane=None):

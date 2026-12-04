@@ -21,9 +21,10 @@ class BrokenReddit(Apify):
 def test_a_failing_reddit_actor_gives_its_ceiling_back_asks_once_more_as_a_search_address_and_is_left_alone_after_two_failures():
     a = BrokenReddit()
     lv = lane(a)
+    lv.archive_http = lambda url, timeout=25: (503, "")                          # the public archive is down too: nothing real is read
     items, notes = lv.run("overalls", reddit_backup=True)
     reddit = [c for c in a.calls if c[0] == "trudax/reddit-scraper-lite"]
-    assert len(reddit) == 2 and "searches" in reddit[0][1] and reddit[1][1] == {"startUrls": [{"url": "https://www.reddit.com/search/?q=overalls&sort=top"}], "maxItems": 25, "maxPostCount": 25, "skipComments": True}
+    assert len(reddit) == 2 and "searches" in reddit[0][1] and reddit[1][1] == {"startUrls": [{"url": "https://www.reddit.com/search/?q=overalls&sort=top"}], "maxItems": 10, "maxPostCount": 10, "skipComments": True}
     assert any("the search form was refused" in n and "invalid-input: Input is not valid" in n and "asking once more as a search address" in n for n in notes)
     assert any(n.startswith("apify reddit for 'overalls': ProviderError: Apify: HTTP 400: invalid-input") and n.endswith("(nothing was charged: the call returned no items)") for n in notes)
     others = lv.ceiling("tiktok") + lv.ceiling("instagram")
@@ -50,7 +51,7 @@ def test_a_reddit_search_refused_as_a_search_form_succeeds_as_a_search_address_a
     items, notes = lv.run("overalls", reddit_backup=True)
     assert [i for i in items if i["source"] == "apify reddit"] and lv.reddit_failures == 0
     quality = next(n for n in notes if n.startswith("apify reddit quality for 'overalls': "))
-    assert "asked for 25, 25 read, 25 usable, at most $0.25 spent (ceiling $0.25 a call, 1 call(s) charged, after the first form was refused); 25 post(s): " in quality     # the refused call cost nothing
+    assert "asked for 10, 10 read, 10 usable, at most $0.25 spent (ceiling $0.25 a call, 1 call(s) charged, after the first form was refused); 10 post(s): " in quality     # the refused call cost nothing
     assert lv.committed_usd == pytest.approx(lv.ceiling("tiktok") + lv.ceiling("instagram") + 0.25)
 
 

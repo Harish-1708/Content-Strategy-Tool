@@ -37,6 +37,8 @@ def queries_for(cfg, brand_name=""):
     out += [(base, s) for s in subs if base]
     if not out:
         out = [(k, "") for k in keywords]
+    if not out and brand_name:
+        out = [(brand_name, "")]                                                              # F14 item 8: a brand with no searches and no ad keywords is still searched by its own name
     seen, kept = set(), []
     for pair in out:
         if pair not in seen:

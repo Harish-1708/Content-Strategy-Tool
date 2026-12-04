@@ -744,11 +744,15 @@ def verdict(key, relevant=True, confidence=0.9, suitability="direct", **kw):
 class FakeRouter:
     """Stands in for the AI layer: records what it was asked and answers with the scripted verdicts, queueing each answer for review as the real lane does."""
 
-    def __init__(self, review, answers=None, status="needs_review"):
-        self.review, self.answers, self.status, self.calls = review, answers, status, []
+    def __init__(self, review, answers=None, status="needs_review", second=None):
+        self.review, self.answers, self.status, self.calls, self.second = review, answers, status, [], second          # second: the answers of a second provider (None: no second provider is available)
 
-    def run(self, lane, *, data_class, instructions, context=(), now, system="", item_ids=()):
-        self.calls.append({"lane": lane, "data_class": data_class, "instructions": instructions, "context": list(context), "system": system, "item_ids": list(item_ids)})
+    def run(self, lane, *, data_class, instructions, context=(), now, system="", item_ids=(), exclude_providers=()):
+        self.calls.append({"lane": lane, "data_class": data_class, "instructions": instructions, "context": list(context), "system": system, "item_ids": list(item_ids), "exclude": list(exclude_providers)})
+        if exclude_providers:
+            if self.second is None:
+                return {"status": "deferred", "reason": "no second provider answered", "route": None, "output": None, "review_id": ""}
+            return {"status": "ok", "output": {"competitors": self.second}, "route": {"provider": "cerebras", "model": "qwen"}, "review_id": "", "reason": ""}
         if self.status not in ("ok", "needs_review"):
             return {"status": self.status, "reason": "no route produced a usable answer", "route": None, "output": None, "review_id": ""}
         out = {"competitors": self.answers if self.answers is not None else [verdict(k) for k in item_ids]}
@@ -797,11 +801,11 @@ def test_discovery_records_each_verdict_with_who_gave_it_and_marks_it_awaiting_r
     code, out = judged("discover", "--no-lookup", "--no-probe")
     c = cand(judged, "elev8foods")
     assert code == 0 and c["ai"]["review"] == "pending" and c["ai"]["review_id"].startswith("AR-") and c["ai"]["provider"] == "groq" and c["ai"]["confidence"] == 0.9
-    assert "AI judge: 2 verdict(s), each awaiting your review" in out and len(judged.router.calls) == 2
-    assert sorted(c["item_ids"][0] for c in judged.router.calls) == ["elev8foods", "howdysnax"] and all(len(c["item_ids"]) == 1 for c in judged.router.calls)
+    assert "AI judge: 2 verdict(s), each awaiting your review" in out and len([c for c in judged.router.calls if not c["exclude"]]) == 2
+    assert sorted(c["item_ids"][0] for c in judged.router.calls if not c["exclude"]) == ["elev8foods", "howdysnax"] and all(len(c["item_ids"]) == 1 for c in judged.router.calls)
     assert cand(judged, "elev8foods")["ai"]["review_id"] != cand(judged, "howdysnax")["ai"]["review_id"]          # each verdict has its own review item
     judged("discover", "--no-lookup", "--no-probe")
-    assert len(judged.router.calls) == 2                                                       # a candidate that already has a verdict is not asked about again
+    assert len([c for c in judged.router.calls if not c["exclude"]]) == 2                                                       # a candidate that already has a verdict is not asked about again
 
 
 def test_no_answer_from_the_ai_layer_means_no_verdict_and_discovery_carries_on(judged):
@@ -869,7 +873,7 @@ def test_judge_list_shows_pending_verdicts_and_approve_and_reject_record_a_perso
     c = cand(judged, "howdysnax")
     assert not c.get("ai") and c["ai_rejected"]["review"] == "rejected"
     judged("discover", "--no-lookup", "--no-probe")
-    assert len(judged.router.calls) == 2                                                       # neither an approved nor a rejected verdict is asked for again
+    assert len([c for c in judged.router.calls if not c["exclude"]]) == 2                                                       # neither an approved nor a rejected verdict is asked for again
 
 
 def test_deciding_twice_or_on_something_unknown_is_refused_clearly(judged):
@@ -895,7 +899,7 @@ def test_judge_run_judges_the_current_candidates_now_and_the_sheet_shows_the_ver
     sheets.update_brand_sheet(brands[SLUG], judged.store, sp, T2)
     header, rows = read(sp.worksheet("Competitors"))
     by = {r["site_id"]: r for r in rows}
-    assert "Decision" in header and "AI: direct, confidence 0.90, awaiting your review" in by["candidate:howdysnax"]["note"]
+    assert "Decision" in header and "AI (groq/llama): direct, confidence 0.90, awaiting your review" in by["candidate:howdysnax"]["note"]
 
 
 # ---- Reddit through both routes, by the command line ------------------------------------------------------------------------------------------

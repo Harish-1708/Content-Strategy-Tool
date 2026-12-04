@@ -232,10 +232,20 @@ def parse_review(out):
     return {"verdict": verdict, "problems": problems, "checklist": checklist}
 
 
-def review(brief, findings, judge, rules_note=""):
+def review(brief, findings, judge, rules_note="", backup=None):
     """Ask the independent reviewer (a pool model through its own lane). Returns parse_review's dict, or {'verdict': 'unavailable', 'why': ...} when the model could not answer: a brief is never blocked by a reviewer that was down."""
-    try:
-        out = judge.json_task(REVIEW_SYSTEM, review_prompt(brief, findings, rules_note), 700)
-    except Exception as exc:                                                         # noqa: BLE001
-        return {"verdict": "unavailable", "problems": [], "checklist": {}, "why": f"{type(exc).__name__}: {str(exc)[:160]}"}
-    return parse_review(out)
+    prompt = review_prompt(brief, findings, rules_note)
+    tried = []
+    for limit, client in ((700, judge), (1800, judge), (1800, backup)):
+        if client is None:
+            continue
+        try:
+            out = client.json_task(REVIEW_SYSTEM, prompt, limit)
+        except Exception as exc:                                                     # noqa: BLE001
+            tried.append(f"{type(exc).__name__}: {str(exc)[:120]}")
+            continue
+        got = parse_review(out)
+        if tried:
+            got["why"] = f"answered on attempt {len(tried) + 1} after: " + "; ".join(tried)      # F14 item 14: BR-0005's reviewer failed once with "the answer had no text" (a reasoning model spent a 700 token allowance); it is asked again with a longer allowance, then a second reviewer
+        return got
+    return {"verdict": "unavailable", "problems": [], "checklist": {}, "why": " | ".join(tried)[:300]}

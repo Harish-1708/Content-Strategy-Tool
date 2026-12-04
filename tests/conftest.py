@@ -49,6 +49,8 @@ def tests_never_touch_the_real_tools(monkeypatch):
     monkeypatch.setattr(cli, "_SHEETS_CONNECT", _no_real_google)
     monkeypatch.setattr(cli, "_YTDLP_RUNNER", _no_real_ytdlp)
     monkeypatch.setattr(cli, "_YT_API_GET", _no_real_ytdlp)
+    from contentintel import reddit_archive as _ra
+    monkeypatch.setattr(_ra, "_default_http", lambda url, timeout=25: (_ for _ in ()).throw(OSError("no real Reddit archive in tests")))          # F14 item 1: on GitHub the real PullPush answered and two Reddit tests got real posts
     real = sheets_mod.load_sheet_config
     monkeypatch.setattr(sheets_mod, "load_sheet_config", lambda path, slugs: real(FIXTURES / "sheets_blank.yaml", slugs) if path == "sheets.yaml" else real(path, slugs))
 

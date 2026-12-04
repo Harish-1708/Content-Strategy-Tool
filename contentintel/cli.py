@@ -808,8 +808,10 @@ def _brief(args, store):
 
 def _brief_summary_line(record):
     """The run's one-line summary of a brief: how many approved items it was built from, how many its concepts used and which were not, the problems left, who wrote it and the reviewer's verdict."""
-    unused = [i for i in record["items"] if i not in set(record.get("used_items", []))]
-    return (f"  built from {len(record['items'])} approved item(s), {len(record.get('used_items', []))} of them used by the {len((record.get('content') or {}).get('concepts', []))} concept(s)"
+    used_ids = set(record.get("used_items", []))
+    unused = [i for i in record["items"] if i not in used_ids]
+    used_n = len([i for i in record["items"] if i in used_ids])                                  # F14 item 14: "used" counts only items of the approved list, so used + not used always equals the items
+    return (f"  built from {len(record['items'])} approved item(s), {used_n} of them used by the {len((record.get('content') or {}).get('concepts', []))} concept(s)"
             + (f" (not used: {', '.join(unused)}: the writer takes the items its concepts need, up to the concept limit)" if unused else "")
             + f"; {brief_mod.checks_text(record)}; written by {record.get('built_by', record['models'][0])}"
             + (f"; revision {record['revision']} of {record['revision_of']}" if record.get("revision_of") else ""))

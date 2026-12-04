@@ -157,7 +157,7 @@ class Router:
 
     # ---- running --------------------------------------------------------------------------------------------------------------------
 
-    def run(self, lane_name, *, data_class, instructions, context=(), now, system="", item_ids=()):
+    def run(self, lane_name, *, data_class, instructions, context=(), now, system="", item_ids=(), exclude_providers=()):
         lane = self.lanes[lane_name]
         dc.validate(data_class)
         base = {"lane": lane_name, "data_class": data_class, "attempts": [], "skipped": [], "route": None, "output": None, "text": "", "review_id": ""}
@@ -166,6 +166,9 @@ class Router:
         prompt = build_prompt(instructions, context)
         paced = []
         for route in self._routes(lane, now):
+            if route["provider"] in exclude_providers:                  # a second opinion is never asked of the provider that gave the first one
+                base["skipped"].append({"provider": route["provider"], "reason": "not asked: it gave the first opinion"})
+                continue
             ok, why = self._eligible(lane, route, data_class, now, est_in=max(1, len(prompt) // 3))
             if not ok:
                 base["skipped"].append({"provider": route["provider"], "reason": why})

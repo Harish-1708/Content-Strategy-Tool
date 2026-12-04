@@ -281,9 +281,10 @@ from test_apify_budget import lane
 
 def test_a_failed_reddit_ask_still_prints_a_quality_line_with_what_was_asked_read_and_spent():
     lv = lane(BrokenReddit())
+    lv.archive_http = lambda url, timeout=25: (503, "")
     _items, notes = lv.run("overalls", reddit_backup=True)
     line = next(n for n in notes if n.startswith("apify reddit quality for 'overalls': "))
-    assert line == "apify reddit quality for 'overalls': asked for 25, 0 read, 0 usable, $0.00 spent (ceiling $0.25 a call, 2 calls made, none charged); 0 post(s)"
+    assert line == "apify reddit quality for 'overalls': asked for 10, 0 read, 0 usable, $0.00 spent (ceiling $0.25 a call, 2 calls made, none charged); 0 post(s)"
     assert sum(1 for n in notes if n.startswith("apify reddit quality for")) == 1                                                                         # one line for the ask, failure or not
 
 
