@@ -55,6 +55,15 @@
    "velocity": null,
    "weeks": 3
   },
+  "SKIMS": {
+   "direction": "unknown",
+   "enough": false,
+   "momentum": null,
+   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "score": 0.5,
+   "velocity": null,
+   "weeks": 0
+  },
   "The Oodie": {
    "direction": "unknown",
    "enough": false,
@@ -65,5 +74,5 @@
    "weeks": 3
   }
  },
- "updated": "2026-12-03T09:53:54Z"
+ "updated": "2026-12-04T06:49:12Z"
 }

@@ -782,92 +782,8 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 27,
+   "consecutive_successes": 39,
    "history": [
-    {
-     "at": "2026-11-25T18:25:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 15029,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:25:39Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-11-25T18:31:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 13785,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:31:18Z",
-     "code": "",
-     "items": 1,
-     "ms": 21543,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:31:40Z",
-     "code": "",
-     "items": 1,
-     "ms": 15574,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:31:55Z",
-     "code": "",
-     "items": 1,
-     "ms": 7372,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:32:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 3893,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:34:21Z",
-     "code": "",
-     "items": 1,
-     "ms": 16938,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:34:39Z",
-     "code": "",
-     "items": 1,
-     "ms": 13567,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:34:53Z",
-     "code": "",
-     "items": 1,
-     "ms": 16123,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:35:09Z",
-     "code": "",
-     "items": 1,
-     "ms": 16836,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T18:35:26Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-11-26T09:51:29Z",
      "code": "",
@@ -2183,6 +2099,90 @@
      "items": 1,
      "ms": 5431,
      "ok": true
+    },
+    {
+     "at": "2026-12-04T06:59:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 769,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T06:59:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 752,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T06:59:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 766,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T06:59:41Z",
+     "code": "",
+     "items": 1,
+     "ms": 593,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T06:59:42Z",
+     "code": "",
+     "items": 1,
+     "ms": 1466,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T07:00:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 705,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T07:00:01Z",
+     "code": "",
+     "items": 1,
+     "ms": 729,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T07:00:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 1105,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T07:00:14Z",
+     "code": "",
+     "items": 1,
+     "ms": 1003,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T07:00:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 837,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T07:00:16Z",
+     "code": "",
+     "items": 1,
+     "ms": 574,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T07:00:17Z",
+     "code": "",
+     "items": 1,
+     "ms": 1766,
+     "ok": true
     }
    ],
    "last_error": {
@@ -2190,7 +2190,7 @@
     "code": "RATE_LIMITED",
     "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-03T17:05:16Z",
+   "last_success": "2026-12-04T07:00:17Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -5456,14 +5456,63 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-04T06:39:37Z",
+     "code": "",
+     "items": 1,
+     "ms": 994,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T06:48:34Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-04T06:48:34Z",
+     "code": "",
+     "items": 1,
+     "ms": 823,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T06:48:36Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-04T06:49:50Z",
+     "code": "",
+     "items": 1,
+     "ms": 4939,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T06:49:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 7488,
+     "ok": true
+    },
+    {
+     "at": "2026-12-04T06:59:38Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-03T17:05:16Z",
+    "at": "2026-12-04T06:59:38Z",
     "code": "RATE_LIMITED",
-    "message": "1 key is paused by provider free limits and comes back in under a minute. Add keys from more providers in Keys."
+    "message": "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-03T17:05:16Z",
+   "last_success": "2026-12-04T06:49:55Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -5687,8 +5736,8 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 4,
+   "consecutive_failures": 2,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-14T05:00:40Z",
@@ -6053,12 +6102,26 @@
      "items": 1,
      "ms": 40382,
      "ok": true
+    },
+    {
+     "at": "2026-12-04T06:48:36Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-04T06:48:36Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-03T13:15:34Z",
+    "at": "2026-12-04T06:48:36Z",
     "code": "RATE_LIMITED",
-    "message": "2 keys are paused by provider free limits, and the first comes back in about 1 minute. Add keys from more providers in Keys."
+    "message": "2 keys are paused by provider free limits and come back in about 1 minute. Add keys from more providers in Keys. This request pinned model 'kilo-auto/free'; use \"auto\" to allow other models."
    },
    "last_success": "2026-12-03T13:19:58Z",
    "pause": null,
@@ -6656,8 +6719,8 @@
   },
   "ai:openrouter|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_failures": 3,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-10T09:13:15Z",
@@ -7148,10 +7211,31 @@
      "items": 1,
      "ms": 54041,
      "ok": true
+    },
+    {
+     "at": "2026-12-04T06:49:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-04T06:49:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-04T06:49:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-03T10:34:28Z",
+    "at": "2026-12-04T06:49:55Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is empty"
    },
@@ -7163,7 +7247,7 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "consecutive_successes": 0,
    "history": [
     {
@@ -7683,10 +7767,24 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-04T06:48:36Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-04T06:48:36Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-03T13:19:17Z",
+    "at": "2026-12-04T06:48:36Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -7699,7 +7797,7 @@
   "ai:requesty|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 2,
    "history": [
     {
      "at": "2026-12-03T09:53:04Z",
@@ -7770,6 +7868,13 @@
      "items": 1,
      "ms": 43608,
      "ok": true
+    },
+    {
+     "at": "2026-12-04T06:48:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 17971,
+     "ok": true
     }
    ],
    "last_error": {
@@ -7777,7 +7882,7 @@
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-03T13:15:34Z",
+   "last_success": "2026-12-04T06:48:36Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:requesty",
@@ -7924,7 +8029,7 @@
   },
   "ai:zhipu|gateway": {
    "acceptance": null,
-   "consecutive_failures": 24,
+   "consecutive_failures": 26,
    "consecutive_successes": 0,
    "history": [
     {
@@ -8290,12 +8395,26 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-04T06:49:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-04T06:59:38Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-03T10:34:28Z",
+    "at": "2026-12-04T06:59:38Z",
     "code": "RATE_LIMITED",
-    "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys. This request pinned model 'glm-4.7-flash'; use \"auto\" to allow other models."
+    "message": "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.7-flash'; use \"auto\" to allow other models."
    },
    "last_success": "2026-11-25T18:30:00Z",
    "pause": null,
