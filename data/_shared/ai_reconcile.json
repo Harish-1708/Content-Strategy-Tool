@@ -1,0 +1,109 @@
+{
+ "at": "2026-12-04T09:10:27Z",
+ "checked": 10,
+ "month": "2026-12",
+ "ok": true,
+ "rows": [
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "bazaarlink",
+   "status": "ok",
+   "tokens_in": 5736,
+   "tokens_out": 13104,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "cloudflare",
+   "status": "ok",
+   "tokens_in": 195980,
+   "tokens_out": 31131,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "cohere",
+   "status": "ok",
+   "tokens_in": 21582,
+   "tokens_out": 5427,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "google",
+   "status": "ok",
+   "tokens_in": 5623,
+   "tokens_out": 18,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "groq",
+   "status": "ok",
+   "tokens_in": 107643,
+   "tokens_out": 133588,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "kilo",
+   "status": "ok",
+   "tokens_in": 12891,
+   "tokens_out": 36983,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "openrouter",
+   "status": "ok",
+   "tokens_in": 57859,
+   "tokens_out": 160051,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "pollinations",
+   "status": "ok",
+   "tokens_in": 16460,
+   "tokens_out": 48232,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "requesty",
+   "status": "ok",
+   "tokens_in": 12846,
+   "tokens_out": 13635,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "zhipu",
+   "status": "ok",
+   "tokens_in": 1863,
+   "tokens_out": 8000,
+   "why": ""
+  }
+ ],
+ "tolerance": 0.05
+}

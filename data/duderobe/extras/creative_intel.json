@@ -69,6 +69,29 @@
    }
   ]
  },
+ "formula_items": {
+  "ig:10": [
+   "IB-0311",
+   "IB-0193"
+  ],
+  "ig:13": [
+   "IB-0505"
+  ],
+  "ig:14": [
+   "IB-0341"
+  ],
+  "ig:16": [
+   "IB-0495"
+  ],
+  "ig:2": [
+   "IB-0440",
+   "IB-0097"
+  ],
+  "ig:26": [
+   "IB-0483",
+   "IB-0316"
+  ]
+ },
  "formulas": [
   {
    "confidence": "low",
@@ -125,10 +148,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-03T13:31:37Z",
+ "generated_at": "2026-12-04T09:10:26Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-03T13:31:35Z",
+  "checked_at": "2026-12-04T09:10:25Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -152,12 +175,12 @@
     "evidence": 1.0,
     "feasibility": 0.5,
     "fit": 0.86,
-    "momentum": 0.756,
+    "momentum": 0.744,
     "originality": 0.889,
     "strategic": 1.0
    },
    "platform": "instagram",
-   "score": 81.8,
+   "score": 81.5,
    "title": "Every year he says he doesn't want anything... until he gets this.",
    "unknown": [
     "feasibility"
@@ -172,12 +195,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.84,
-    "momentum": 0.889,
+    "momentum": 0.878,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 78.0,
+   "score": 77.8,
    "title": "treat yourself to DudeRobe",
    "unknown": [
     "originality"
@@ -230,12 +253,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.989,
+    "momentum": 0.978,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.2,
+   "score": 75.0,
    "title": "stay warm with DudeRobe",
    "unknown": [
     "originality"
@@ -250,12 +273,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.956,
+    "momentum": 0.944,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.5,
+   "score": 74.3,
    "title": "DudeRobe changed my life",
    "unknown": [
     "originality"
@@ -270,12 +293,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.74,
-    "momentum": 0.856,
+    "momentum": 0.844,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.3,
+   "score": 74.1,
    "title": "The old dad aesthetic strikes again.",
    "unknown": [
     "originality"
@@ -290,13 +313,33 @@
     "evidence": 1.0,
     "feasibility": 0.6,
     "fit": 0.79,
-    "momentum": 0.989,
+    "momentum": 0.978,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "tiktok",
-   "score": 74.0,
+   "score": 73.8,
    "title": "Winter loungewear you’ll never want to take off.",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "SnoozeBand",
+   "id": "IB-0292",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.61,
+    "momentum": 1.0,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 73.3,
+   "title": "SnoozeBand",
    "unknown": [
     "originality"
    ]
@@ -310,33 +353,13 @@
     "evidence": 1.0,
     "feasibility": 0.6,
     "fit": 0.84,
-    "momentum": 0.889,
+    "momentum": 0.878,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 73.5,
+   "score": 73.3,
    "title": "THE SET YOU’LL NEVER WANT TO TAKE OFF",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "undrgoods",
-   "id": "IB-0383",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.68,
-    "momentum": 0.9,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 73.4,
-   "title": "Cozy lounge set for loved ones",
    "unknown": [
     "originality"
    ]

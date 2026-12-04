@@ -81,6 +81,40 @@
    }
   ]
  },
+ "formula_items": {
+  "ig:11": [
+   "IB-0724",
+   "IB-0889",
+   "IB-0720",
+   "IB-0758",
+   "IB-0053"
+  ],
+  "ig:13": [
+   "IB-0803"
+  ],
+  "ig:14": [
+   "IB-0721",
+   "IB-0610"
+  ],
+  "ig:16": [
+   "IB-0755",
+   "IB-0717"
+  ],
+  "ig:17": [
+   "IB-0654"
+  ],
+  "ig:18": [
+   "IB-0835"
+  ],
+  "ig:2": [
+   "IB-0409",
+   "IB-0946",
+   "IB-0845"
+  ],
+  "ig:26": [
+   "IB-0652"
+  ]
+ },
  "formulas": [
   {
    "confidence": "low",
@@ -155,10 +189,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-03T13:31:37Z",
+ "generated_at": "2026-12-04T09:10:26Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-03T13:31:35Z",
+  "checked_at": "2026-12-04T09:10:25Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -182,12 +216,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.76,
-    "momentum": 0.833,
+    "momentum": 0.822,
     "originality": 0.923,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 80.8,
+   "score": 80.6,
    "title": "Every Wednesday = free coffee when you rock Swoveralls",
    "unknown": []
   },
@@ -207,26 +241,6 @@
    "platform": "meta_ads",
    "score": 79.3,
    "title": "Overalls you'll want to live in",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "_.marcelove._",
-   "id": "IB-0935",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.8,
-    "momentum": 0.922,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 77.4,
-   "title": "cozy autumn vibes",
    "unknown": [
     "originality"
    ]
@@ -254,18 +268,38 @@
   {
    "confidence": "medium",
    "formula": "",
+   "handle": "_.marcelove._",
+   "id": "IB-0935",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.8,
+    "momentum": 0.911,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "instagram",
+   "score": 77.2,
+   "title": "cozy autumn vibes",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
    "handle": "prrissccillaaaa",
    "id": "IB-0907",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.76,
-    "momentum": 0.967,
+    "momentum": 0.956,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "tiktok",
-   "score": 77.1,
+   "score": 76.9,
    "title": "Get cozy with Swoveralls",
    "unknown": [
     "originality"
@@ -280,12 +314,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.8,
-    "momentum": 0.867,
+    "momentum": 0.856,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 76.3,
+   "score": 76.1,
    "title": "Swoveralls for effortless style",
    "unknown": [
     "originality"
@@ -300,12 +334,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.75,
-    "momentum": 0.889,
+    "momentum": 0.878,
     "originality": 0.423,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.1,
+   "score": 73.9,
    "title": "One piece, endless effortless looks",
    "unknown": []
   },
@@ -318,34 +352,16 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.66,
-    "momentum": 0.944,
+    "momentum": 0.933,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "tiktok",
-   "score": 73.7,
+   "score": 73.5,
    "title": "Stay cozy and stylish with Swoveralls",
    "unknown": [
     "originality"
    ]
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:13",
-   "handle": "transfans1",
-   "id": "IB-0803",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.6,
-    "fit": 0.66,
-    "momentum": 0.811,
-    "originality": 0.962,
-    "strategic": 0.4
-   },
-   "platform": "tiktok",
-   "score": 73.5,
-   "title": "be yourself",
-   "unknown": []
   },
   {
    "confidence": "medium",
@@ -363,6 +379,26 @@
    "platform": "meta_ads",
    "score": 73.3,
    "title": "You walk in their prayers",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "Madepants",
+   "id": "IB-0671",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.61,
+    "momentum": 1.0,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 73.3,
+   "title": "Women's Plaid Wide-Leg Overalls",
    "unknown": [
     "originality"
    ]

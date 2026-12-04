@@ -20,13 +20,17 @@
     9,
     25
    ],
+   "reddit": [
+    0,
+    3
+   ],
    "tiktok": [
     5,
     23
    ]
   },
-  "kept": 89,
-  "rate": 0.213,
+  "kept": 92,
+  "rate": 0.207,
   "tagged": 19,
   "untagged_sample": [
    {
@@ -69,6 +73,38 @@
     "platform": "meta_ads",
     "text": "Tastes like a peanut butter cup. Crunches like a snack."
    }
+  ]
+ },
+ "formula_items": {
+  "ig:10": [
+   "IB-0038"
+  ],
+  "ig:11": [
+   "IB-0045",
+   "IB-0261",
+   "IB-0254",
+   "IB-0218",
+   "IB-0241"
+  ],
+  "ig:14": [
+   "IB-0381",
+   "IB-0403"
+  ],
+  "ig:16": [
+   "IB-0271",
+   "IB-0268",
+   "IB-0270",
+   "IB-0007",
+   "IB-0409"
+  ],
+  "ig:17": [
+   "IB-0041"
+  ],
+  "ig:2": [
+   "IB-0490"
+  ],
+  "ig:26": [
+   "IB-0319"
   ]
  },
  "formulas": [
@@ -136,10 +172,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-03T13:31:37Z",
+ "generated_at": "2026-12-04T09:10:26Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-03T13:31:35Z",
+  "checked_at": "2026-12-04T09:10:25Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -150,28 +186,10 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 19 of 89 kept item(s) (21%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "the library names a formula for only 19 of 92 kept item(s) (20%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
   "8 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
-  {
-   "confidence": "high",
-   "formula": "ig:26",
-   "handle": "imomincanada",
-   "id": "IB-0319",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.68,
-    "momentum": 0.811,
-    "originality": 0.947,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 78.3,
-   "title": "snack time made easy",
-   "unknown": []
-  },
   {
    "confidence": "medium",
    "formula": "",
@@ -193,24 +211,22 @@
    ]
   },
   {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "this_tribe_of_ours",
-   "id": "IB-0447",
+   "confidence": "high",
+   "formula": "ig:26",
+   "handle": "imomincanada",
+   "id": "IB-0319",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
-    "fit": 0.74,
-    "momentum": 0.933,
-    "originality": 0.5,
+    "fit": 0.68,
+    "momentum": 0.8,
+    "originality": 0.947,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.9,
-   "title": "Find your happy snack",
-   "unknown": [
-    "originality"
-   ]
+   "score": 78.1,
+   "title": "snack time made easy",
+   "unknown": []
   },
   {
    "confidence": "medium",
@@ -228,6 +244,26 @@
    "platform": "meta_ads",
    "score": 75.7,
    "title": "Real Olive Oil Mayo",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "this_tribe_of_ours",
+   "id": "IB-0447",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.74,
+    "momentum": 0.922,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "instagram",
+   "score": 75.6,
+   "title": "Find your happy snack",
    "unknown": [
     "originality"
    ]
@@ -259,12 +295,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.74,
-    "momentum": 0.911,
+    "momentum": 0.9,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.4,
+   "score": 75.2,
    "title": "Get your protein fix",
    "unknown": [
     "originality"
@@ -297,12 +333,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.57,
-    "momentum": 0.856,
+    "momentum": 0.844,
     "originality": 0.895,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.1,
+   "score": 74.9,
    "title": "Your bag’s new best friend",
    "unknown": []
   },
@@ -315,12 +351,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.978,
+    "momentum": 0.967,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.0,
+   "score": 74.7,
    "title": "Indulge in sweetness",
    "unknown": [
     "originality"
@@ -335,12 +371,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.72,
-    "momentum": 0.911,
+    "momentum": 0.9,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.8,
+   "score": 74.6,
    "title": "take your desserts to the next level",
    "unknown": [
     "originality"
@@ -349,10 +385,10 @@
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 89,
+  "kept_items": 92,
   "tagged_with_a_formula": 19,
   "winners": 30,
-  "with_signal": 81
+  "with_signal": 84
  },
  "weights": {
   "evidence": 0.1,
