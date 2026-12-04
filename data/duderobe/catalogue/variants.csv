@@ -69,7 +69,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 1363889356843,The DudeRobe,31947194761297,Grey / 2XL-3XL,Color=Grey; Size=2XL-3XL,ROBE1-GRAY-2XL/3XL,128.00,,true
 1363889356843,The DudeRobe,47315796820254,Black / XS,Color=Black; Size=XS,ROBE1-BLACK-XS,128.00,,false
 1363889356843,The DudeRobe,39307874697297,Black / S-M,Color=Black; Size=S-M,ROBE1-Black-S/M,128.00,,true
-1363889356843,The DudeRobe,39307876466769,Black / L-XL,Color=Black; Size=L-XL,ROBE1-Black-L/XL,128.00,,true
+1363889356843,The DudeRobe,39307876466769,Black / L-XL,Color=Black; Size=L-XL,ROBE1-Black-L/XL,128.00,,false
 1363889356843,The DudeRobe,39307877875793,Black / 2XL-3XL,Color=Black; Size=2XL-3XL,ROBE1-BLACK-2XL/3XL,128.00,,true
 1363889356843,The DudeRobe,59869788635422,Sage Green / XS,Color=Sage Green; Size=XS,ROBE1-100-XS,128.00,,false
 1363889356843,The DudeRobe,59869788668190,Sage Green / S-M,Color=Sage Green; Size=S-M,ROBE1-SGE-S/M,128.00,,true

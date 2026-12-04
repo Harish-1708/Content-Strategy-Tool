@@ -102,3 +102,4 @@
 {"at": "2026-12-03T05:00:08Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Navy / S"]}, "handle": "reversible-hoodie-f25", "product_id": "9747382927646", "title": "Reversible DudeHoodie", "type": "availability"}
 {"at": "2026-12-03T05:00:08Z", "details": {"images": {"added": 1, "removed": 1}}, "handle": "gift-card-1", "product_id": "7009053737041", "title": "Gift Card", "type": "changed"}
 {"at": "2026-12-03T05:00:08Z", "details": {"product": null, "variants_restocked": ["Sage Green / 2XL-3XL"], "variants_sold_out": []}, "handle": "luxury-mens-hooded-bathrobe", "product_id": "1363889356843", "title": "The DudeRobe", "type": "availability"}
+{"at": "2026-12-04T08:22:29Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Black / L-XL"]}, "handle": "luxury-mens-hooded-bathrobe", "product_id": "1363889356843", "title": "The DudeRobe", "type": "availability"}
