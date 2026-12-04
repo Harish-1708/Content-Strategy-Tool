@@ -5757,8 +5757,8 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-11-14T05:00:40Z",
@@ -6137,6 +6137,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-04T07:26:25Z",
+     "code": "",
+     "items": 1,
+     "ms": 5536,
+     "ok": true
     }
    ],
    "last_error": {
@@ -6144,7 +6151,7 @@
     "code": "RATE_LIMITED",
     "message": "2 keys are paused by provider free limits and come back in about 1 minute. Add keys from more providers in Keys. This request pinned model 'kilo-auto/free'; use \"auto\" to allow other models."
    },
-   "last_success": "2026-12-03T13:19:58Z",
+   "last_success": "2026-12-04T07:26:25Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
@@ -7268,7 +7275,7 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "consecutive_successes": 0,
    "history": [
     {
@@ -7802,10 +7809,24 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-04T07:26:25Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-04T07:26:25Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-04T06:48:36Z",
+    "at": "2026-12-04T07:26:25Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -7813,7 +7834,7 @@
    "pause": null,
    "route": "gateway",
    "source": "ai:pollinations",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:requesty|gateway": {
    "acceptance": null,
