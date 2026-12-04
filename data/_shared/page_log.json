@@ -5,11 +5,6 @@
   "tiktok": 101
  },
  "days": {
-  "2026-10-28": {
-   "instagram": 4,
-   "meta_ads": 38,
-   "tiktok": 34
-  },
   "2026-11-04": {
    "instagram": 16,
    "meta_ads": 45,
@@ -67,6 +62,9 @@
   "2026-12-03": {
    "instagram": 1,
    "tiktok": 1
+  },
+  "2026-12-04": {
+   "instagram": 1
   }
  },
  "history": {
@@ -117,6 +115,13 @@
     "at": "2026-12-03T09:08:05Z",
     "by": "acceptance",
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 55/100: laylaskyeyes Got any plans for the day? :)",
+    "pages": 1,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-04T02:51:30Z",
+    "by": "agent-browser trial",
+    "detail": "1792700 characters of page",
     "pages": 1,
     "state": "ok"
    }
@@ -232,15 +237,15 @@
   ]
  },
  "last": {
-  "instagram": "2026-12-03T09:08:05Z",
+  "instagram": "2026-12-04T02:51:30Z",
   "meta_ads": "2026-12-02T11:50:54Z",
   "tiktok": "2026-12-03T09:08:05Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-03T09:08:05Z",
-   "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 55/100: laylaskyeyes Got any plans for the day? :)",
+   "at": "2026-12-04T02:51:30Z",
+   "by": "agent-browser trial",
+   "detail": "1792700 characters of page",
    "pages": 1,
    "state": "ok"
   },

@@ -1,6 +1,43 @@
 {
  "runs": [
   {
+   "at": "2026-12-04T02:51:30Z",
+   "site": "instagram",
+   "url": "https://www.instagram.com/",
+   "gate": "allowed",
+   "steps": [
+    {
+     "cmd": "agent-browser state --help",
+     "code": 0,
+     "out_chars": 1810
+    },
+    {
+     "cmd": "agent-browser state load <state file>",
+     "code": 0,
+     "out_chars": 74
+    },
+    {
+     "cmd": "agent-browser open https://www.instagram.com/",
+     "code": 0,
+     "out_chars": 40
+    },
+    {
+     "cmd": "agent-browser get html html",
+     "code": 0,
+     "out_chars": 1792700
+    },
+    {
+     "cmd": "agent-browser close",
+     "code": 0,
+     "out_chars": 16
+    }
+   ],
+   "state": "READ",
+   "html_chars": 1792700,
+   "note": "read 1792700 characters with the session",
+   "state_help": "agent-browser state - Manage browser state\n\nUsage: agent-browser state <operation> [args]\n\nSave, restore, list, and manage browser state (cookies, localStorage, sessionStorage).\nUnknown flags are rejected. To pass a path or filename that starts with `-`,\nput flags before `--`; values after `--` are positional.\n\nOperations:\n  save <path>                        Save current state, overwriting the file\n  load <path>                        Load state from file (origins that redirect\n                                     elsewhere are skipped and listed)\n  list                               List sav"
+  },
+  {
    "at": "2026-12-04T02:27:21Z",
    "site": "instagram",
    "url": "",
