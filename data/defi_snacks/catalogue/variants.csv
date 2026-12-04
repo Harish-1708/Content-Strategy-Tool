@@ -1,10 +1,18 @@
 product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_price,available
+9386378559726,4-Flavor Variety Pack,48294477463790,4-Pack,Pack=4-Pack,,64.17,,true
+9386378559726,4-Flavor Variety Pack,48294477627630,8-Pack,Pack=8-Pack,,84.77,,true
+9386378559726,4-Flavor Variety Pack,48294477660398,12-Pack,Pack=12-Pack,,111.80,,true
 9356070289646,Build Your Own: Variety Pack,48243184435438,Default Title,Title=Default Title,,64.17,,true
-9330450465006,Dark Chocolate Crispy Superfood Bite,48201601810670,3-pack,Packs=3-pack,,59.91,,true
+9330450465006,Dark Chocolate Crispy Superfood Bite,48201601810670,3-pack,Packs=3-pack,,59.91,,false
 9330450465006,Dark Chocolate Crispy Superfood Bite,48201601843438,6-pack,Packs=6-pack,,76.26,,true
 9330450465006,Dark Chocolate Crispy Superfood Bite,48201601876206,9-pack,Packs=9-pack,,97.60,,true
 9330450465006,Dark Chocolate Crispy Superfood Bite,48201601908974,12-pack,Packs=12-pack,,111.80,,true
+9346472542446,Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite,48226751480046,3-Pack,Packs=3-Pack,,59.91,,true
+9346472542446,Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite,48226751512814,6-Pack,Packs=6-Pack,,76.26,,true
+9346472542446,Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite,48226751545582,9-Pack,Packs=9-Pack,,97.60,,true
+9346472542446,Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite,48226751578350,12-Pack,Packs=12-Pack,,111.80,,true
 8528380625134,DEFI Dark Chocolate Crispy Superfood Bite,45375439175918,Default Title,Title=Default Title,superfood-bite-dark-choc,14.99,,true
+8581550932206,DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite,45517285163246,Default Title,Title=Default Title,superfood-bite-pink-himalayan,14.99,,true
 8581558010094,DEFI Milk Chocolate Crispy Superfood Bite,45517292568814,Default Title,Title=Default Title,superfood-bite-milk-choc,14.99,,true
 8862332616942,DEFI Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite,46606142734574,Default Title,Title=Default Title,superfood-bite-peanut-butter,14.99,,true
 8742645301486,Melting Insurance,46099204604142,0TN,Tiers=0TN,0102,4.99,,true

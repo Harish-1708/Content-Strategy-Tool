@@ -1,6 +1,6 @@
 {
  "brand": "swoveralls",
- "count": 57,
+ "count": 59,
  "products": [
   {
    "allergens": "",
@@ -5942,7 +5942,7 @@
      "title": "L / Dino Forest Green"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 67789203767407,
      "options": [
@@ -13088,6 +13088,486 @@
      "price": 36.0,
      "sku": "GB523-B00006",
      "title": "Default Title"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "core",
+   "description": "Limited Edition \"Topo\" Print Thick fleece Swoveralls with a fuzzy sherpa-style inside, printed with the contour lines of a topo map. Made for people who love the mountains, and for people who love looking at them from the couch. Limited edition. Once they're gone, they're gone. 285 GSM thick fleece, fuzzy sherpa-style inside 100% recycled polyester Deep front bib pocket, plus a hidden zip pocket inside the bib Side pockets and two back pockets Zipper fly Rib jogger cuffs Adjustable straps Unisex sizing, S to 4XL",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 517
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "285 GSM thick fleece, fuzzy sherpa-style inside",
+      "100% recycled polyester",
+      "Deep front bib pocket, plus a hidden zip pocket inside the bib",
+      "Side pockets and two back pockets",
+      "Zipper fly",
+      "Rib jogger cuffs",
+      "Adjustable straps",
+      "Unisex sizing, S to 4XL"
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 6
+     }
+    },
+    "materials": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "consistent": true,
+      "items": [
+       {
+        "label": "recycled polyester",
+        "material": "polyester",
+        "percent": 100
+       }
+      ],
+      "total": 100
+     }
+    },
+    "pocket_claims": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      {
+       "count": 2,
+       "phrase": "two back pockets"
+      }
+     ]
+    }
+   },
+   "family": "Thick Fleece Swoveralls",
+   "flags": [
+    "limited_edition",
+    "new"
+   ],
+   "handle": "supercomf-topo",
+   "image_count": 6,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g41_707b6701-d280-4f19-9d3c-7b928c3f7b0b.jpg?v=1793795643",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/f_topo.jpg?v=1793799576",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/thick-fleece-topo-inside-cuff.jpg?v=1794592839",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_topo.jpg?v=1793799577",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/thick-fleece-topo-inside-legs.jpg?v=1794592840",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g42_f1fd871e-e820-47b0-ad04-c8b3dd7fedb4.jpg?v=1793795644"
+   ],
+   "in_stock": true,
+   "ingredients": "",
+   "materials": "polyester 100%",
+   "missing_expected": [],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "2",
+   "price_max": 129.0,
+   "price_min": 129.0,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g41_707b6701-d280-4f19-9d3c-7b928c3f7b0b.jpg?v=1793795643",
+   "product_id": "15347017515119",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "Active",
+    "ag-le-prints",
+    "All",
+    "badge_NEW",
+    "color-family:",
+    "color-family:GREEN",
+    "full price",
+    "InventoryCheck",
+    "LimitedSW",
+    "New",
+    "Shop",
+    "swatch_group_swoveralls",
+    "swoveralls"
+   ],
+   "title": "Thick Fleece Swoveralls - Topo",
+   "url": "https://swoveralls.com/products/supercomf-topo",
+   "variant_count": 7,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756013346927,
+     "options": [
+      {
+       "name": "Size",
+       "value": "S"
+      },
+      {
+       "name": "Color",
+       "value": "Topo"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-GGF-S",
+     "title": "S / Topo"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756013379695,
+     "options": [
+      {
+       "name": "Size",
+       "value": "M"
+      },
+      {
+       "name": "Color",
+       "value": "Topo"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-GGF-M",
+     "title": "M / Topo"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756013412463,
+     "options": [
+      {
+       "name": "Size",
+       "value": "L"
+      },
+      {
+       "name": "Color",
+       "value": "Topo"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-GGF-L",
+     "title": "L / Topo"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756013445231,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XL"
+      },
+      {
+       "name": "Color",
+       "value": "Topo"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-GGF-XL",
+     "title": "XL / Topo"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756013477999,
+     "options": [
+      {
+       "name": "Size",
+       "value": "2XL"
+      },
+      {
+       "name": "Color",
+       "value": "Topo"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-GGF-2XL",
+     "title": "2XL / Topo"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756013510767,
+     "options": [
+      {
+       "name": "Size",
+       "value": "3XL"
+      },
+      {
+       "name": "Color",
+       "value": "Topo"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-GGF-3XL",
+     "title": "3XL / Topo"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756013543535,
+     "options": [
+      {
+       "name": "Size",
+       "value": "4XL"
+      },
+      {
+       "name": "Color",
+       "value": "Topo"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-GGF-4XL",
+     "title": "4XL / Topo"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "core",
+   "description": "Limited Edition \"Winter Peaks\" Print, designed by Rachel Poulin Thick fleece Swoveralls, brushed soft on the inside, for the coldest days of the year. The Winter Peaks print was designed by Rachel Poulin of Let Me Repeat Myself, a Swoveralls customer since the preorder days. From Rachel: “Winter Peaks is a part of my ‘Happy Holidays’ SAYIT Mini Collection (one of four SAYIT Mini Collections alongside Happy Birthday, Thank You and Congratulations), and is inspired by my love of stationery as a form of creative connection. It was important that all of my Happy Holidays prints were holiday-inclusive; it’s always been the excitement of everyone celebrating and slowing down together in December that’s felt special to me. Being from Maine, I feel like I’ve had a lifetime of cozy inspiration to pull from! Winter Peaks in this super thick fleece is meant to be a warm and festive escape from the sofa to the slopes!” Limited edition. Once they're gone, they're gone. 285 GSM thick fleece, brushed soft on the inside 100% recycled polyester Deep front bib pocket, plus a hidden zip pocket inside the bib Side pockets and two back pockets Zipper fly Rib jogger cuffs Adjustable straps Unisex sizing, S to 4XL Meet the artist “I’m Rachel Poulin, and Let Me Repeat Myself is my lettering and pattern design studio! I’ve been a Swoveralls fan since the preorder days, and my favorite throwback pairs are the Tie Dye Swovie Shorts and Donut Trip Swoveralls. As someone who’s navigated autoimmune, ADHD and other health diagnoses as an adult, Swoveralls’ size and fit flexibility was always a HUGE draw for me. I loved the waistband-free vibe and inclusive company priorities, and I knew they’d be at the top of my ‘who I want to work with’ list as I started creating my own work!” “I currently live in LA with my rescue Pug, Birdie, and in addition to my LMRM collections, I’ve worked in branding and corporate graphic design, art direction and illustration for almost two decades. Originally from Maine, I received graphic design and fine art degrees from RIT in upstate New York, and started my career in New York City before ultimately landing in LA. When I’m not drawing lines on things, and also frequently WHILE I’m working, you can find me watching reality tv and horror movies, and most recently working on designing organizational tools to help myself and hopefully others with ADHD!” Meet Rachel and see the whole Thick Fleece collection",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 2445
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "285 GSM thick fleece, brushed soft on the inside",
+      "100% recycled polyester",
+      "Deep front bib pocket, plus a hidden zip pocket inside the bib",
+      "Side pockets and two back pockets",
+      "Zipper fly",
+      "Rib jogger cuffs",
+      "Adjustable straps",
+      "Unisex sizing, S to 4XL"
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 8
+     }
+    },
+    "materials": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "consistent": true,
+      "items": [
+       {
+        "label": "recycled polyester",
+        "material": "polyester",
+        "percent": 100
+       }
+      ],
+      "total": 100
+     }
+    },
+    "pocket_claims": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      {
+       "count": 2,
+       "phrase": "two back pockets"
+      }
+     ]
+    }
+   },
+   "family": "Thick Fleece Swoveralls",
+   "flags": [
+    "limited_edition",
+    "new"
+   ],
+   "handle": "supercomf-winter-fleece",
+   "image_count": 8,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g39_33cb1ee6-1837-46b6-a36f-8f3c8719a1b3.jpg?v=1793795637",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/f_wp.jpg?v=1793799569",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/thick-fleece-winter-peaks-inside-cuff.jpg?v=1794592838",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_wp.jpg?v=1793799571",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/thick-fleece-winter-peaks-inside-legs.jpg?v=1794592841",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/rachel-poulin-winter-peaks-artist.jpg?v=1794592838",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/rachel-poulin-winter-peaks-full-body.jpg?v=1794592838",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g40_9978b076-259f-4b94-914d-f45518261d8e.jpg?v=1793795637"
+   ],
+   "in_stock": true,
+   "ingredients": "",
+   "materials": "polyester 100%",
+   "missing_expected": [],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "2",
+   "price_max": 129.0,
+   "price_min": 129.0,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g39_33cb1ee6-1837-46b6-a36f-8f3c8719a1b3.jpg?v=1793795637",
+   "product_id": "15347016433775",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "Active",
+    "ag-le-prints",
+    "All",
+    "badge_NEW",
+    "color-family:",
+    "color-family:BLUE",
+    "full price",
+    "InventoryCheck",
+    "LimitedSW",
+    "New",
+    "Shop",
+    "swatch_group_swoveralls",
+    "swoveralls"
+   ],
+   "title": "Thick Fleece Swoveralls - Winter Peaks (designed by Rachel Poulin)",
+   "url": "https://swoveralls.com/products/supercomf-winter-fleece",
+   "variant_count": 7,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756011774063,
+     "options": [
+      {
+       "name": "Size",
+       "value": "S"
+      },
+      {
+       "name": "Color",
+       "value": "Winter Peaks"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-5BW-S",
+     "title": "S / Winter Peaks"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756011806831,
+     "options": [
+      {
+       "name": "Size",
+       "value": "M"
+      },
+      {
+       "name": "Color",
+       "value": "Winter Peaks"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-5BW-M",
+     "title": "M / Winter Peaks"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756011839599,
+     "options": [
+      {
+       "name": "Size",
+       "value": "L"
+      },
+      {
+       "name": "Color",
+       "value": "Winter Peaks"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-5BW-L",
+     "title": "L / Winter Peaks"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756011872367,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XL"
+      },
+      {
+       "name": "Color",
+       "value": "Winter Peaks"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-5BW-XL",
+     "title": "XL / Winter Peaks"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756011905135,
+     "options": [
+      {
+       "name": "Size",
+       "value": "2XL"
+      },
+      {
+       "name": "Color",
+       "value": "Winter Peaks"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-5BW-2XL",
+     "title": "2XL / Winter Peaks"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756011937903,
+     "options": [
+      {
+       "name": "Size",
+       "value": "3XL"
+      },
+      {
+       "name": "Color",
+       "value": "Winter Peaks"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-5BW-3XL",
+     "title": "3XL / Winter Peaks"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 53756011970671,
+     "options": [
+      {
+       "name": "Size",
+       "value": "4XL"
+      },
+      {
+       "name": "Color",
+       "value": "Winter Peaks"
+      }
+     ],
+     "price": 129.0,
+     "sku": "SWPANTSWNF-5BW-4XL",
+     "title": "4XL / Winter Peaks"
     }
    ]
   },

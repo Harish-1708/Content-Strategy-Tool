@@ -162,7 +162,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15607981703279,Swoveralls - Dino Forest Green,67789203669103,S / Dino Forest Green,Size=S; Color=Dino Forest Green,SWPANTS2-GNJ-S,110.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203701871,M / Dino Forest Green,Size=M; Color=Dino Forest Green,SWPANTS2-GNJ-M,110.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203734639,L / Dino Forest Green,Size=L; Color=Dino Forest Green,SWPANTS2-GNJ-L,110.00,,true
-15607981703279,Swoveralls - Dino Forest Green,67789203767407,XL / Dino Forest Green,Size=XL; Color=Dino Forest Green,SWPANTS2-GNJ-XL,110.00,,true
+15607981703279,Swoveralls - Dino Forest Green,67789203767407,XL / Dino Forest Green,Size=XL; Color=Dino Forest Green,SWPANTS2-GNJ-XL,110.00,,false
 15607981703279,Swoveralls - Dino Forest Green,67789203800175,2XL / Dino Forest Green,Size=2XL; Color=Dino Forest Green,SWPANTS2-GNJ-2XL,110.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203832943,3XL / Dino Forest Green,Size=3XL; Color=Dino Forest Green,SWPANTS2-GNJ-3XL,110.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203865711,4XL / Dino Forest Green,Size=4XL; Color=Dino Forest Green,SWPANTS2-GNJ-4XL,110.00,,true
@@ -380,4 +380,18 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15486915543151,The Free Your Waistband Beanie - Sunglow,54156342034543,Sunglow,Color=Sunglow,GB521-B00003-057,36.00,,true
 15486918590575,The Free Your Waistband Hat,54156349440111,Default Title,Title=Default Title,G217R-B00006,36.00,,true
 15486912757871,The Good At Naps Hat,54156332105839,Default Title,Title=Default Title,GB523-B00006,36.00,,false
+15347017515119,Thick Fleece Swoveralls - Topo,53756013346927,S / Topo,Size=S; Color=Topo,SWPANTSWNF-GGF-S,129.00,,true
+15347017515119,Thick Fleece Swoveralls - Topo,53756013379695,M / Topo,Size=M; Color=Topo,SWPANTSWNF-GGF-M,129.00,,true
+15347017515119,Thick Fleece Swoveralls - Topo,53756013412463,L / Topo,Size=L; Color=Topo,SWPANTSWNF-GGF-L,129.00,,true
+15347017515119,Thick Fleece Swoveralls - Topo,53756013445231,XL / Topo,Size=XL; Color=Topo,SWPANTSWNF-GGF-XL,129.00,,true
+15347017515119,Thick Fleece Swoveralls - Topo,53756013477999,2XL / Topo,Size=2XL; Color=Topo,SWPANTSWNF-GGF-2XL,129.00,,true
+15347017515119,Thick Fleece Swoveralls - Topo,53756013510767,3XL / Topo,Size=3XL; Color=Topo,SWPANTSWNF-GGF-3XL,129.00,,true
+15347017515119,Thick Fleece Swoveralls - Topo,53756013543535,4XL / Topo,Size=4XL; Color=Topo,SWPANTSWNF-GGF-4XL,129.00,,true
+15347016433775,Thick Fleece Swoveralls - Winter Peaks (designed by Rachel Poulin),53756011774063,S / Winter Peaks,Size=S; Color=Winter Peaks,SWPANTSWNF-5BW-S,129.00,,true
+15347016433775,Thick Fleece Swoveralls - Winter Peaks (designed by Rachel Poulin),53756011806831,M / Winter Peaks,Size=M; Color=Winter Peaks,SWPANTSWNF-5BW-M,129.00,,true
+15347016433775,Thick Fleece Swoveralls - Winter Peaks (designed by Rachel Poulin),53756011839599,L / Winter Peaks,Size=L; Color=Winter Peaks,SWPANTSWNF-5BW-L,129.00,,true
+15347016433775,Thick Fleece Swoveralls - Winter Peaks (designed by Rachel Poulin),53756011872367,XL / Winter Peaks,Size=XL; Color=Winter Peaks,SWPANTSWNF-5BW-XL,129.00,,true
+15347016433775,Thick Fleece Swoveralls - Winter Peaks (designed by Rachel Poulin),53756011905135,2XL / Winter Peaks,Size=2XL; Color=Winter Peaks,SWPANTSWNF-5BW-2XL,129.00,,true
+15347016433775,Thick Fleece Swoveralls - Winter Peaks (designed by Rachel Poulin),53756011937903,3XL / Winter Peaks,Size=3XL; Color=Winter Peaks,SWPANTSWNF-5BW-3XL,129.00,,true
+15347016433775,Thick Fleece Swoveralls - Winter Peaks (designed by Rachel Poulin),53756011970671,4XL / Winter Peaks,Size=4XL; Color=Winter Peaks,SWPANTSWNF-5BW-4XL,129.00,,true
 15114958995567,Yo Gabba Gabba! Sticker Patches by EcoStiks®,53311717015663,Yo Gabba Gabba!,Style=Yo Gabba Gabba!,YGGSTICKER-BLK-OS,12.00,,true
