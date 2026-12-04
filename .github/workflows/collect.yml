@@ -176,7 +176,8 @@ jobs:
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break
+            command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null && break   # F15 item 28: already on the runner: nothing to install (the step took 18m 46s in Footage #10)
+            timeout 240 sudo apt-get update -qq -o Acquire::Retries=1 -o Acquire::http::Timeout=20 && timeout 300 sudo apt-get install -y -qq --no-install-recommends -o Acquire::Retries=1 -o Acquire::http::Timeout=20 ffmpeg && break
             echo "ffmpeg install attempt $attempt failed"
             sleep 5
           done
