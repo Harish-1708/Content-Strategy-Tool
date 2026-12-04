@@ -64,7 +64,8 @@
    "tiktok": 1
   },
   "2026-12-04": {
-   "instagram": 1
+   "instagram": 1,
+   "tiktok": 1
   }
  },
  "history": {
@@ -233,13 +234,20 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: realrecipeshacks On Thursday,October 16th,when CBS permieres the ne",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-04T07:07:42Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: fun.clip238 #BalliBotMagos #TredingReels #TredingReels #ForYou",
+    "pages": 1,
+    "state": "ok"
    }
   ]
  },
  "last": {
   "instagram": "2026-12-04T02:51:30Z",
   "meta_ads": "2026-12-02T11:50:54Z",
-  "tiktok": "2026-12-03T09:08:05Z"
+  "tiktok": "2026-12-04T07:07:42Z"
  },
  "outcomes": {
   "instagram": {
@@ -257,9 +265,9 @@
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-03T09:08:05Z",
+   "at": "2026-12-04T07:07:42Z",
    "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: realrecipeshacks On Thursday,October 16th,when CBS permieres the ne",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: fun.clip238 #BalliBotMagos #TredingReels #TredingReels #ForYou",
    "pages": 1,
    "state": "ok"
   }
