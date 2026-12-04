@@ -1,6 +1,33 @@
 {
  "runs": [
   {
+   "at": "2026-12-04T02:27:21Z",
+   "site": "instagram",
+   "url": "",
+   "gate": "allowed",
+   "steps": [
+    {
+     "cmd": "agent-browser state --help",
+     "code": 0,
+     "out_chars": 1810
+    },
+    {
+     "cmd": "agent-browser state load <state file>",
+     "code": 0,
+     "out_chars": 74
+    },
+    {
+     "cmd": "agent-browser open ",
+     "code": 1,
+     "out_chars": 59
+    }
+   ],
+   "state": "FAILED",
+   "html_chars": 0,
+   "note": "agent-browser could not open the page: ✗ CDP error (Page.navigate): Cannot navigate to invalid URL",
+   "state_help": "agent-browser state - Manage browser state\n\nUsage: agent-browser state <operation> [args]\n\nSave, restore, list, and manage browser state (cookies, localStorage, sessionStorage).\nUnknown flags are rejected. To pass a path or filename that starts with `-`,\nput flags before `--`; values after `--` are positional.\n\nOperations:\n  save <path>                        Save current state, overwriting the file\n  load <path>                        Load state from file (origins that redirect\n                                     elsewhere are skipped and listed)\n  list                               List sav"
+  },
+  {
    "at": "2026-12-03T16:53:32Z",
    "site": "instagram",
    "url": "",
