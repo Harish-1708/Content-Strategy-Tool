@@ -9,17 +9,17 @@
   },
   "duderobe": {
    "confidence": "high",
-   "kept_items": 64,
+   "kept_items": 65,
    "tagged_with_a_formula": 9,
-   "winners": 20,
-   "with_signal": 58
+   "winners": 21,
+   "with_signal": 59
   },
   "swoveralls": {
    "confidence": "high",
-   "kept_items": 122,
+   "kept_items": 124,
    "tagged_with_a_formula": 26,
-   "winners": 39,
-   "with_signal": 111
+   "winners": 41,
+   "with_signal": 113
   }
  },
  "cross_brand": {
@@ -87,8 +87,10 @@
     ]
    },
    {
-    "adapt": "",
-    "adapt_by_brand": {},
+    "adapt": "Every brand that has data already uses ig:26 The Superlative (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+    "adapt_by_brand": {
+     "-": "Every brand that has data already uses ig:26 The Superlative (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one"
+    },
     "formula": "ig:26",
     "kind": "wins in several brands",
     "name": "The Superlative",
@@ -128,9 +130,9 @@
     ]
    },
    {
-    "adapt": "For Defi Snacks: keep the structure of ig:13 Before And After, On Screen (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them",
+    "adapt": "For Defi Snacks: keep the structure of ig:13 Before And After, On Screen (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them",
     "adapt_by_brand": {
-     "defi_snacks": "For Defi Snacks: keep the structure of ig:13 Before And After, On Screen (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them"
+     "defi_snacks": "For Defi Snacks: keep the structure of ig:13 Before And After, On Screen (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them"
     },
     "formula": "ig:13",
     "kind": "could transfer",
@@ -174,7 +176,7 @@
    "ig:26"
   ]
  },
- "generated_at": "2026-12-04T09:10:26Z",
+ "generated_at": "2026-12-05T04:19:00Z",
  "weights": {
   "evidence": 0.1,
   "feasibility": 0.15,

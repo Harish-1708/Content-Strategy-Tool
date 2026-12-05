@@ -172,10 +172,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-04T09:10:26Z",
+ "generated_at": "2026-12-05T04:19:00Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-04T09:10:25Z",
+  "checked_at": "2026-12-05T04:18:59Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -219,12 +219,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.8,
+    "momentum": 0.789,
     "originality": 0.947,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 78.1,
+   "score": 77.9,
    "title": "snack time made easy",
    "unknown": []
   },
@@ -244,26 +244,6 @@
    "platform": "meta_ads",
    "score": 75.7,
    "title": "Real Olive Oil Mayo",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "this_tribe_of_ours",
-   "id": "IB-0447",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.74,
-    "momentum": 0.922,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 75.6,
-   "title": "Find your happy snack",
    "unknown": [
     "originality"
    ]
@@ -289,19 +269,19 @@
   {
    "confidence": "medium",
    "formula": "",
-   "handle": "dianasnourishedlife",
-   "id": "IB-0444",
+   "handle": "this_tribe_of_ours",
+   "id": "IB-0447",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.74,
-    "momentum": 0.9,
+    "momentum": 0.911,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.2,
-   "title": "Get your protein fix",
+   "score": 75.4,
+   "title": "Find your happy snack",
    "unknown": [
     "originality"
    ]
@@ -325,6 +305,26 @@
    "unknown": []
   },
   {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "dianasnourishedlife",
+   "id": "IB-0444",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.74,
+    "momentum": 0.889,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "instagram",
+   "score": 75.0,
+   "title": "Get your protein fix",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
    "confidence": "high",
    "formula": "ig:14",
    "handle": "beaniescoffeett",
@@ -333,12 +333,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.57,
-    "momentum": 0.844,
+    "momentum": 0.833,
     "originality": 0.895,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.9,
+   "score": 74.7,
    "title": "Your bag’s new best friend",
    "unknown": []
   },
@@ -351,12 +351,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.967,
+    "momentum": 0.956,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.7,
+   "score": 74.5,
    "title": "Indulge in sweetness",
    "unknown": [
     "originality"
@@ -371,12 +371,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.72,
-    "momentum": 0.9,
+    "momentum": 0.889,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.6,
+   "score": 74.4,
    "title": "take your desserts to the next level",
    "unknown": [
     "originality"
