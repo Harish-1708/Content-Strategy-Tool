@@ -97,11 +97,6 @@
  "freellmapi": {
   "attempts": [
    {
-    "at": "2026-11-30T19:20:59Z",
-    "ms": 0,
-    "ok": true
-   },
-   {
     "at": "2026-11-30T20:13:26Z",
     "ms": 0,
     "ok": true
@@ -295,35 +290,20 @@
     "at": "2026-12-05T03:18:49Z",
     "ms": 0,
     "ok": true
+   },
+   {
+    "at": "2026-12-05T04:14:40Z",
+    "ms": 0,
+    "ok": true
    }
   ],
   "builtin_used": 0,
   "last_error": null,
-  "last_success": "2026-12-05T03:18:49Z",
+  "last_success": "2026-12-05T04:14:40Z",
   "v": 2
  },
  "last30days": {
   "attempts": [
-   {
-    "at": "2026-11-30T18:00:36Z",
-    "ms": 4815,
-    "ok": true
-   },
-   {
-    "at": "2026-11-30T18:00:36Z",
-    "ms": 6600,
-    "ok": true
-   },
-   {
-    "at": "2026-12-01T07:44:00Z",
-    "ms": 0,
-    "ok": true
-   },
-   {
-    "at": "2026-12-01T07:44:02Z",
-    "ms": 17731,
-    "ok": true
-   },
    {
     "at": "2026-12-01T07:44:02Z",
     "ms": 6951,
@@ -503,6 +483,26 @@
     "at": "2026-12-04T07:26:15Z",
     "ms": 1552,
     "ok": true
+   },
+   {
+    "at": "2026-12-05T04:15:16Z",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "at": "2026-12-05T04:15:18Z",
+    "ms": 2742,
+    "ok": true
+   },
+   {
+    "at": "2026-12-05T04:15:18Z",
+    "ms": 1607,
+    "ok": true
+   },
+   {
+    "at": "2026-12-05T04:15:18Z",
+    "ms": 1531,
+    "ok": true
    }
   ],
   "builtin_used": 5,
@@ -511,7 +511,7 @@
    "code": "UPSTREAM_BROKEN",
    "message": "last30days stopped (2): /opt/hostedtoolcache/Python/3.12.16/x64/bin/python: can't open file '/home/runner/work/Content-Strategy-Tool/Content-Strategy-Tool/external/last30days/external/last30days/skills/last30days/scripts/last30days.py': [Errno 2] No such file or directory\n"
   },
-  "last_success": "2026-12-04T07:26:15Z",
+  "last_success": "2026-12-05T04:15:18Z",
   "v": 2
  },
  "omniroute_catalog": {
