@@ -43,14 +43,14 @@
   },
   {
    "file_id": "19yGDGc2z9yo610WXXCIEXiUTrDT_NatK",
-   "height": null,
+   "height": 1280,
    "id": "FT-74820e",
    "kind": "video",
    "modified": "2026-12-04",
    "name": "instagram-DfC2QIxND1s.mp4",
    "path": "own-public/instagram",
-   "seconds": null,
-   "shape": "",
+   "seconds": 44.9,
+   "shape": "vertical",
    "size_mb": 17.1,
    "tags": [
     "own",
@@ -59,7 +59,7 @@
     "dfc2qixnd1s"
    ],
    "url": "https://drive.google.com/file/d/19yGDGc2z9yo610WXXCIEXiUTrDT_NatK/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "18iwoB6WS2VEPFZ0IbOzCrlrZjsBbgmyb",
@@ -457,15 +457,39 @@
    ],
    "url": "https://drive.google.com/file/d/1NeDoR-0QSogKAX-tvO5prE8f7to9VfU5/view",
    "width": 1080
+  },
+  {
+   "file_id": "13lvwuDDQitHWitk4i8Igyvgiv311NA1J",
+   "height": 1280,
+   "id": "FT-8dc8f0",
+   "kind": "video",
+   "modified": "2026-12-05",
+   "name": "tiktok-7715477733228301598-introducing-thick-fleece-swoverallls-swo.mp4",
+   "path": "own-public/tiktok",
+   "seconds": 37.7,
+   "shape": "vertical",
+   "size_mb": 3.9,
+   "tags": [
+    "own",
+    "public",
+    "tiktok",
+    "introducing",
+    "thick",
+    "fleece",
+    "swoverallls",
+    "swo"
+   ],
+   "url": "https://drive.google.com/file/d/13lvwuDDQitHWitk4i8Igyvgiv311NA1J/view",
+   "width": 720
   }
  ],
- "count": 21,
+ "count": 22,
  "folder_id": "1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "folder_url": "https://drive.google.com/drive/folders/1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 754.1,
- "updated": "2026-12-04T09:13:11Z",
- "videos": 21,
- "without_length": 1
+ "total_seconds": 836.7,
+ "updated": "2026-12-05T06:00:43Z",
+ "videos": 22,
+ "without_length": 0
 }

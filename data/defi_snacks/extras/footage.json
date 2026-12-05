@@ -82,14 +82,14 @@
   },
   {
    "file_id": "1YhWBQ5n0GHVnkUsk5z5zBSZzfILM1uJh",
-   "height": null,
+   "height": 1280,
    "id": "FT-05dc9d",
    "kind": "video",
    "modified": "2026-12-04",
    "name": "instagram-DfiPANLPTdc.mp4",
    "path": "own-public/instagram",
-   "seconds": null,
-   "shape": "",
+   "seconds": 24.0,
+   "shape": "vertical",
    "size_mb": 5.3,
    "tags": [
     "own",
@@ -98,7 +98,7 @@
     "dfipanlptdc"
    ],
    "url": "https://drive.google.com/file/d/1YhWBQ5n0GHVnkUsk5z5zBSZzfILM1uJh/view",
-   "width": null
+   "width": 720
   },
   {
    "file_id": "1M7jIvx1kWvt__54CKLc7WS4MprHQsCU7",
@@ -142,14 +142,14 @@
   },
   {
    "file_id": "1dD-pE88dH1j6CnJ7t7ttoNzlakLxUQ-S",
-   "height": null,
+   "height": 1280,
    "id": "FT-aae6e1",
    "kind": "video",
    "modified": "2026-12-04",
    "name": "instagram-DfpmNrthB9o.mp4",
    "path": "own-public/instagram",
-   "seconds": null,
-   "shape": "",
+   "seconds": 28.2,
+   "shape": "vertical",
    "size_mb": 3.2,
    "tags": [
     "own",
@@ -158,16 +158,36 @@
     "dfpmnrthb9o"
    ],
    "url": "https://drive.google.com/file/d/1dD-pE88dH1j6CnJ7t7ttoNzlakLxUQ-S/view",
+   "width": 720
+  },
+  {
+   "file_id": "1N-j-RLCheuKwEQFOCfsVQkgeP-77SjOV",
+   "height": null,
+   "id": "FT-a931f6",
+   "kind": "video",
+   "modified": "2026-12-05",
+   "name": "instagram-Dgi4s72CGF2.mp4",
+   "path": "own-public/instagram",
+   "seconds": null,
+   "shape": "",
+   "size_mb": 7.1,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dgi4s72cgf2"
+   ],
+   "url": "https://drive.google.com/file/d/1N-j-RLCheuKwEQFOCfsVQkgeP-77SjOV/view",
    "width": null
   }
  ],
- "count": 8,
+ "count": 9,
  "folder_id": "1S1nbgv63plj_j0LK0H6-qPXac2zHHj0g",
  "folder_url": "https://drive.google.com/drive/folders/1S1nbgv63plj_j0LK0H6-qPXac2zHHj0g",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 217.0,
- "updated": "2026-12-04T09:13:11Z",
- "videos": 8,
- "without_length": 2
+ "total_seconds": 269.2,
+ "updated": "2026-12-05T06:00:43Z",
+ "videos": 9,
+ "without_length": 1
 }

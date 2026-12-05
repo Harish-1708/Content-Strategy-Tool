@@ -6,6 +6,30 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-05T06:00:43Z",
+   "post": "Df3aDSCNXFT",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-05T06:00:43Z",
+   "post": "DgEY-xgsqBy",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-05T06:00:43Z",
+   "post": "Dfp5V7wlF36",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-05T06:00:43Z",
+   "post": "DgBkvCkGx1G",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-04T09:13:11Z",
    "post": "DgBkvCkGx1G",
    "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
@@ -133,6 +157,13 @@
    "size_mb": 3.2,
    "url": "https://www.instagram.com/p/DfpmNrthB9o/"
   },
+  "instagram:Dgi4s72CGF2": {
+   "at": "2026-12-05T06:00:43Z",
+   "name": "instagram-Dgi4s72CGF2.mp4",
+   "seconds": null,
+   "size_mb": 7.1,
+   "url": "https://www.instagram.com/p/Dgi4s72CGF2/"
+  },
   "tiktok:7667984228591602974": {
    "at": "2026-11-30T19:00:45Z",
    "name": "tiktok-7667984228591602974-busy-women-don-t-have-time-for-snacks-th.mp4",
@@ -218,5 +249,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
   }
  },
- "updated": "2026-12-04T09:13:11Z"
+ "updated": "2026-12-05T06:00:43Z"
 }
