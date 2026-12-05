@@ -1,53 +1,53 @@
 {
- "generated_at": "2026-11-25T09:08:31Z",
+ "generated_at": "2026-12-05T03:19:52Z",
  "model": "claude-sonnet-5-5",
- "profile": "Brand: Defi Snacks (defi-snacks.com), a shopify store with 6 products on sale or coming soon.\nother: 6 products, $59.91-$111.8. Families: 4-Flavor Variety Pack, Build Your Own: Variety Pack, Dark Chocolate Crispy Superfood Bite, Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, Milk Chocolate Crispy Superfood Bite, Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite.\nAllergens mentioned: Milk, Milk and Peanuts.",
- "profile_hash": "9fdbe707a0f28ed6",
+ "profile": "Brand: Defi Snacks (defi-snacks.com), a shopify store with 10 products on sale or coming soon.\nother: 10 products, $14.99-$111.8. Families: 4-Flavor Variety Pack, Build Your Own: Variety Pack, Dark Chocolate Crispy Superfood Bite, Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite, Milk Chocolate Crispy Superfood Bite, Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite.\nAllergens mentioned: Milk, Milk and Peanuts.",
+ "profile_hash": "0f00181f98372ac2",
  "seeds": {
   "benchmarks": [
-   "Graza",
    "Liquid Death",
    "SnackCrate",
    "Chobani",
+   "Purposefuel Foods",
+   "Graza",
    "Tropical Smoothie Cafe",
-   "Whirlpool",
-   "Meta for Business",
-   "Bitsmith Agency, LLC"
+   "KIND Snacks",
+   "RXBAR"
   ],
-  "context": "Defi Snacks sells six premium crispy superfood snack bites, including dark and milk chocolate varieties with flavors like pink Himalayan salt and peanut butter crunch. Prices range from $59.91 to $111.80, with family‑size variety packs and a build‑your‑own option. The products are marketed to health‑conscious snackers and families seeking indulgent yet nutrient‑dense treats. All products contain milk, and some contain peanuts.",
+  "context": "Defi Snacks is a Shopify store that sells ten chocolate‑covered crispy superfood snack varieties, with prices ranging from $14.99 to $111.80. The lineup includes dark and milk chocolate bites flavored with pink Himalayan salt, peanut butter crunch, and other superfood ingredients, offered as individual items, variety packs, or a customizable “Build Your Own” pack. The brand emphasizes premium, functional indulgence and lists milk and peanuts as allergens. Its audience is health‑conscious snackers seeking high‑quality, flavorful treats.",
   "instagram_hashtags": [
-   "snacktime",
-   "wellnessbites",
-   "chocolatecrunch",
-   "varietypack",
-   "guiltfree"
+   "superfood",
+   "chocolatelove",
+   "snackgoals",
+   "wellness",
+   "crunchy"
   ],
   "keywords": {
    "adjacent": [
-    "protein snack bars",
-    "nut butter snacks"
+    "protein bars",
+    "healthy trail mix"
    ],
    "cross_industry": [
-    "storytelling video ads",
-    "user generated content",
-    "limited edition launch teasers"
+    "limited edition drops",
+    "subscription snack box",
+    "influencer wellness storytelling"
    ],
    "direct": [
-    "superfood snack bites",
-    "healthy chocolate snacks",
-    "crisp chocolate superfood"
+    "chocolate superfood snacks",
+    "crispy protein bites",
+    "premium snack packs"
    ]
   },
   "questions": [
-   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could Defi Snacks adapt those creative strategies to its superfood chocolate snack line and brand voice?",
-   "What audience targeting and messaging tactics are most effective for premium health‑focused snack brands, and how can Defi Snacks differentiate its ads while appealing to families and wellness‑oriented consumers?"
+   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could Defi Snacks adapt those creative strategies to its premium superfood snack positioning?",
+   "What messaging and visual themes resonate most with health‑focused snack buyers when comparing single‑serve versus variety‑pack offerings?"
   ],
   "tiktok_hashtags": [
-   "superfoodsnack",
-   "crunchylicious",
-   "healthyindulgence",
-   "snackbox",
-   "chocolatelove"
+   "superfood",
+   "chocolatesnack",
+   "healthysnack",
+   "snacktime",
+   "proteinbites"
   ]
  },
  "version": 2

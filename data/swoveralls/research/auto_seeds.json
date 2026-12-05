@@ -1,51 +1,53 @@
 {
- "generated_at": "2026-12-02T11:50:54Z",
+ "generated_at": "2026-12-05T03:19:52Z",
  "model": "claude-sonnet-5-5",
- "profile": "Brand: Swoveralls (swoveralls.com), a shopify store with 53 products on sale or coming soon.\ncore: 43 products, $59.99-$149. Families: Swoveralls, Swovie Shorts, Comfyalls, Corduroy Swoveralls, Grid Fleece Swoveralls. 27 limited edition, 24 new, 6 on sale.\nkids: 6 products, $43.99-$49. Families: Kids Swoveralls. 2 limited edition, 4 new, 2 on sale.\nmerch: 4 products, $36. Families: The Free Your Waistband Beanie, The Free Your Waistband Hat, The Good At Naps Hat. 4 new.\nMaterials seen: spandex, cotton, polyester.\nPocket claims: 5, 6, 7.\nAudiences hinted: kids (6 products).",
- "profile_hash": "7a4b233271d87592",
+ "profile": "Brand: Swoveralls (swoveralls.com), a shopify store with 55 products on sale or coming soon.\ncore: 45 products, $59.99-$149. Families: Swoveralls, Swovie Shorts, Comfyalls, Corduroy Swoveralls, Grid Fleece Swoveralls, Thick Fleece Swoveralls. 29 limited edition, 26 new, 6 on sale.\nkids: 6 products, $43.99-$49. Families: Kids Swoveralls. 2 limited edition, 4 new, 2 on sale.\nmerch: 4 products, $36. Families: The Free Your Waistband Beanie, The Free Your Waistband Hat, The Good At Naps Hat. 4 new.\nMaterials seen: spandex, cotton, polyester.\nPocket claims: 2, 5, 6, 7.\nAudiences hinted: kids (6 products).",
+ "profile_hash": "721c52e6a93fc2c2",
  "seeds": {
   "benchmarks": [
-   "Madepants",
    "Gymshark",
-   "SKIMS",
-   "SHEIN",
    "The Oodie",
+   "SKIMS",
+   "Madepants",
    "lululemon",
-   "Allbirds ME",
-   "Liquid Death"
+   "Allbirds",
+   "Liquid Death",
+   "Dollar Shave Club"
   ],
-  "context": "Swoveralls is an online Shopify store offering a range of overalls and jumpsuit‑style apparel for adults and kids. The core adult line includes 43 styles priced between $59.99 and $149, many featuring 5‑7 pockets and limited‑edition releases, while the kids line offers 6 styles at $43.99‑$49. The brand also sells complementary headwear accessories priced around $36 and uses spandex, cotton, and polyester materials.",
+  "context": "Swoveralls is a Shopify store offering 55 products, primarily adult overalls ranging from $59.99 to $149 and a kids line priced $43.99 to $49. The catalog includes 45 adult styles such as Swovie Shorts, Corduroy and fleece variants, many with multiple pocket counts and limited‑edition releases. Materials include spandex, cotton and polyester, and the brand also sells four accessory hats.",
   "instagram_hashtags": [
-   "overalls",
-   "cozylook",
+   "overallsstyle",
+   "comfortwear",
    "kidsfashion",
-   "streetstyle",
-   "comfortwear"
+   "fleece",
+   "spandex"
   ],
   "keywords": {
    "adjacent": [
     "cozy hats",
-    "kids loungewear"
+    "athleisure shorts"
    ],
    "cross_industry": [
+    "limited edition drops",
     "pocket utility",
-    "limited edition hype"
+    "family matching outfits"
    ],
    "direct": [
     "overalls",
-    "jumpsuits"
+    "jumpsuits",
+    "loungewear overalls"
    ]
   },
   "questions": [
    "What ad hooks, formats, and creative angles are currently delivering the highest engagement and conversion rates for top consumer brands across any industry, and how could Swoveralls adapt those tactics to its overalls and accessories while maintaining its brand voice?",
-   "Which direct competitors (e.g., Madepants, Gymshark, SKIMS) are emphasizing pocket count, limited‑edition drops, or family‑focused messaging in their Meta ads, and what creative elements appear most effective for each approach?"
+   "Which messaging and visual themes resonate most with adult and kids audiences for comfort‑focused apparel like overalls, and what competitor insights (e.g., Madepants, The Oodie) reveal about effective positioning of limited‑edition and pocket‑rich designs?"
   ],
   "tiktok_hashtags": [
-   "overalls",
+   "swoveralls",
    "cozyfashion",
    "loungewear",
-   "limitededition",
-   "spandex"
+   "familystyle",
+   "limitededition"
   ]
  },
  "version": 2

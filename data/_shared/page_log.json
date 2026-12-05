@@ -1,15 +1,10 @@
 {
  "cursor": {
-  "instagram": 65,
-  "meta_ads": 480,
-  "tiktok": 101
+  "instagram": 67,
+  "meta_ads": 529,
+  "tiktok": 103
  },
  "days": {
-  "2026-11-04": {
-   "instagram": 16,
-   "meta_ads": 45,
-   "tiktok": 32
-  },
   "2026-11-14": {
    "instagram": 27,
    "meta_ads": 100,
@@ -66,6 +61,11 @@
   "2026-12-04": {
    "instagram": 1,
    "tiktok": 1
+  },
+  "2026-12-05": {
+   "instagram": 2,
+   "meta_ads": 49,
+   "tiktok": 2
   }
  },
  "history": {
@@ -125,51 +125,16 @@
     "detail": "1792700 characters of page",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ],
   "meta_ads": [
-   {
-    "at": "2026-11-27T13:25:34Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-02T11:50:54Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-02T11:50:54Z",
-    "by": "collect",
-    "detail": "Collect read 9 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-02T11:50:54Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-02T11:50:54Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-02T11:50:54Z",
-    "by": "collect",
-    "detail": "Collect read 1 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
    {
     "at": "2026-12-02T11:50:54Z",
     "by": "collect",
@@ -181,6 +146,62 @@
     "at": "2026-12-02T11:50:54Z",
     "by": "collect",
     "detail": "Collect read 8 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 9 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 1 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 6 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 10 page(s)",
     "pages": 0,
     "state": "ok"
    }
@@ -241,34 +262,41 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: fun.clip238 #BalliBotMagos #TredingReels #TredingReels #ForYou",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-05T03:19:52Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ]
  },
  "last": {
-  "instagram": "2026-12-04T02:51:30Z",
-  "meta_ads": "2026-12-02T11:50:54Z",
-  "tiktok": "2026-12-04T07:07:42Z"
+  "instagram": "2026-12-05T03:19:52Z",
+  "meta_ads": "2026-12-05T03:19:52Z",
+  "tiktok": "2026-12-05T03:19:52Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-04T02:51:30Z",
-   "by": "agent-browser trial",
-   "detail": "1792700 characters of page",
-   "pages": 1,
+   "at": "2026-12-05T03:19:52Z",
+   "by": "collect",
+   "detail": "Collect read 2 page(s)",
+   "pages": 0,
    "state": "ok"
   },
   "meta_ads": {
-   "at": "2026-12-02T11:50:54Z",
+   "at": "2026-12-05T03:19:52Z",
    "by": "collect",
-   "detail": "Collect read 8 page(s)",
+   "detail": "Collect read 10 page(s)",
    "pages": 0,
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-04T07:07:42Z",
-   "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: fun.clip238 #BalliBotMagos #TredingReels #TredingReels #ForYou",
-   "pages": 1,
+   "at": "2026-12-05T03:19:52Z",
+   "by": "collect",
+   "detail": "Collect read 2 page(s)",
+   "pages": 0,
    "state": "ok"
   }
  }

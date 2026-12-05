@@ -126,6 +126,49 @@
    "source": "serper_review",
    "status": "resolved"
   },
+  "kindsnacks": {
+   "candidates": [
+    {
+     "ads": 1,
+     "likes": 3532235,
+     "name": "Animal EDventure Park & Safari",
+     "page_id": "490920167597553"
+    },
+    {
+     "ads": 1,
+     "likes": 590459,
+     "name": "Supreme Furniture",
+     "page_id": "123889575068575"
+    },
+    {
+     "ads": 1,
+     "likes": 218772,
+     "name": "Staples Canada",
+     "page_id": "153792241300033"
+    },
+    {
+     "ads": 1,
+     "likes": 36647,
+     "name": "Made by Nacho",
+     "page_id": "103295151579784"
+    },
+    {
+     "ads": 1,
+     "likes": 34083,
+     "name": "Mason Genie",
+     "page_id": "217625884765402"
+    }
+   ],
+   "checked_at": "2026-12-05T03:19:52Z",
+   "kind": "benchmark",
+   "name": "KIND Snacks",
+   "page_id": "",
+   "page_likes": 0,
+   "page_name": "",
+   "reason": "other advertisers turned up, but none has a name like this one",
+   "source": "auto",
+   "status": "unresolved"
+  },
   "lilyssweets": {
    "candidates": [
     {
@@ -277,6 +320,25 @@
    "page_name": "Olipop (@drinkolipop)",
    "reason": "found with Serper and confirmed as the main official page by the AI reviewer: The page is named Olipop (@drinkolipop), and its snippet describes the brand's own high-fiber, low-sugar soda with no regional marker, so it is the primary official page. (https://www.facebook.com/drinkolipop)",
    "source": "serper_review",
+   "status": "resolved"
+  },
+  "purposefuelfoods": {
+   "candidates": [
+    {
+     "ads": 3,
+     "likes": 47,
+     "name": "Purposefuel Foods",
+     "page_id": "108793830738831"
+    }
+   ],
+   "checked_at": "2026-12-05T03:19:52Z",
+   "kind": "benchmark",
+   "name": "Purposefuel Foods",
+   "page_id": "108793830738831",
+   "page_likes": 47,
+   "page_name": "Purposefuel Foods",
+   "reason": "the only advertiser page named exactly this",
+   "source": "auto",
    "status": "resolved"
   },
   "rxbar": {

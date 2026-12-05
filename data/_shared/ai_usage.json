@@ -5217,6 +5217,145 @@
     "tokens_in": 0,
     "tokens_out": 0
    }
+  },
+  "2026-12-05": {
+   "cloudflare": {
+    "by_lane": {
+     "general_json": {
+      "cost_usd": 0.0,
+      "requests": 30,
+      "tokens": 74392
+     }
+    },
+    "by_model": {
+     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+      "cost_usd": 0.0,
+      "requests": 30,
+      "tokens_in": 74242,
+      "tokens_out": 150
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 26103,
+    "requests": 30,
+    "tokens_in": 74242,
+    "tokens_out": 150
+   },
+   "groq": {
+    "by_lane": {
+     "general_json": {
+      "cost_usd": 0.0,
+      "requests": 11,
+      "tokens": 20646
+     },
+     "general_text": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 4085
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1919
+     }
+    },
+    "by_model": {
+     "openai/gpt-oss-120b": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens_in": 9302,
+      "tokens_out": 10188
+     },
+     "openai/gpt-oss-20b": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens_in": 3390,
+      "tokens_out": 3770
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 7,
+    "latency_ms": 29206,
+    "requests": 15,
+    "tokens_in": 12692,
+    "tokens_out": 13958
+   },
+   "openrouter": {
+    "by_lane": {
+     "general_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 8771
+     }
+    },
+    "by_model": {
+     "openrouter/free": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 2643,
+      "tokens_out": 6128
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 28833,
+    "requests": 1,
+    "tokens_in": 2643,
+    "tokens_out": 6128
+   },
+   "pollinations": {
+    "by_lane": {
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 427
+     }
+    },
+    "by_model": {
+     "pollinations/mistral": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 427,
+      "tokens_out": 0
+     },
+     "pollinations/openai-fast": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 2,
+    "latency_ms": 380,
+    "requests": 2,
+    "tokens_in": 427,
+    "tokens_out": 0
+   },
+   "zhipu": {
+    "by_lane": {
+     "general_json": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens": 0
+     }
+    },
+    "by_model": {
+     "glm-4.7-flash": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 5,
+    "latency_ms": 0,
+    "requests": 5,
+    "tokens_in": 0,
+    "tokens_out": 0
+   }
   }
  }
 }
