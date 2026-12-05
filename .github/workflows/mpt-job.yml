@@ -1,7 +1,7 @@
 name: MoneyPrinterTurbo in the job (drafts, no outside host)
 
 # Runs MoneyPrinterTurbo INSIDE this GitHub job (a pinned copy, started on 127.0.0.1) and asks it for draft videos from the saved brief. No Cloud Run, no other host, no new secret
-# (PIXABAY_API_KEY already exists). The video is a DRAFT file kept as a workflow artifact for 7 days. There is NO publish path: nothing is posted anywhere.
+# (PIXABAY_API_KEY already exists). The video is a DRAFT file kept as a workflow artifact for 7 days AND copied to the brand's Drive folder (Drafts), which does not expire (F16). There is NO publish path: nothing is posted anywhere.
 # Voice: MoneyPrinterTurbo's free edge-tts. The script comes from the brief, so no language-model key is needed. Status: BUILT, NOT PROVEN until the first run (see the log lines "mpt-job:").
 on:
   workflow_dispatch:
@@ -51,7 +51,11 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Get MoneyPrinterTurbo (pinned) and its requirements
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
+          # F16 item 14(c): skip the install when the runner already has the tools (ubuntu-latest ships ffmpeg and ImageMagick), and never wait for apt more than 5 minutes (the trial install took 18m 46s)
+          if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null && command -v convert >/dev/null; then echo "mpt-job: ffmpeg and ImageMagick are already installed"; else
+            timeout 240 sudo apt-get update -qq -o Acquire::Retries=1 -o Acquire::http::Timeout=20
+            timeout 300 sudo apt-get install -y -qq --no-install-recommends -o Acquire::Retries=1 -o Acquire::http::Timeout=20 ffmpeg imagemagick
+          fi
           git clone -q https://github.com/harry0703/MoneyPrinterTurbo /tmp/mpt
           git -C /tmp/mpt checkout -q "$MPT_REF"
           pip install -q -r /tmp/mpt/requirements.txt -c .github/mpt-constraints.txt          # F14 item 22: the three lines MPT leaves open ("av<19", PyJWT, filelock) are pinned in OUR file, so the same versions are installed on every run
@@ -83,6 +87,8 @@ jobs:
           HOOKS: ${{ inputs.hooks }}
           BRIEF_ID: ${{ inputs.brief_id }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
         run: |
           python -m contentintel batch3 --action "$ACTION" --brand "$BRAND" --concept "${CONCEPT:-1}" --hooks "$HOOKS" --brief-id "$BRIEF_ID"
       - name: Save the drafts record and the manifest

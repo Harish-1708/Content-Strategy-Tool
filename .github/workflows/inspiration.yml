@@ -1,0 +1,94 @@
+name: Inspiration
+
+# F16 N4: the INSPIRATION lane. Ideas from OUTSIDE the brands' own corner (the owner's shared references in inspiration.yaml, public archive queries, posts the brand filter set aside) are judged on creative MECHANISM
+# (format, hook, structure, emotion, music feel), never on brand words, and adapted to EVERY brand folder. Proposals only: nothing is canon, posted or sent. Brand-agnostic: a new brand needs no change.
+# ON by default: it also runs by itself every Monday at 08:00 UTC, after the Monday creative-intelligence run (07:00) has refreshed the formula library. Free pool first (its own ranked lane inspiration_json), Claude last.
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogue-data
+  cancel-in-progress: false
+
+jobs:
+  inspiration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FREEAPI_ENCRYPTION_KEY: ${{ secrets.FREEAPI_ENCRYPTION_KEY }}
+      FREEAPI_ADMIN_PASSWORD: ${{ secrets.FREEAPI_ADMIN_PASSWORD }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+      OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+      COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+      NARA_API_KEY: ${{ secrets.NARA_API_KEY }}
+      XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY }}
+      LLM7_API_KEY: ${{ secrets.LLM7_API_KEY }}
+      SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+      POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+      REQUESTY_API_KEY: ${{ secrets.REQUESTY_API_KEY }}
+      ANYAPI_API_KEY: ${{ secrets.ANYAPI_API_KEY }}
+      NAVY_API_KEY: ${{ secrets.NAVY_API_KEY }}
+      API_AIRFORCE_API_KEY: ${{ secrets.API_AIRFORCE_API_KEY }}
+      BLUESMINDS_API_KEY: ${{ secrets.BLUESMINDS_API_KEY }}
+      BAZAARLINK_API_KEY: ${{ secrets.BAZAARLINK_API_KEY }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+
+      - name: Set up the free provider pool
+        uses: ./.github/actions/ai-pool
+
+      - name: Find, judge and adapt
+        shell: bash
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set +e
+          { echo "### Inspiration"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action inspire --brand all 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          code=${PIPESTATUS[0]}
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Save the data
+        if: always()
+        run: |
+          git config user.name "inspiration"
+          git config user.email "inspiration@users.noreply.github.com"
+          add_each() { for f in "$@"; do if [ -e "$f" ]; then git add -f "$f"; else echo "not written by this run (skipped): $f"; fi; done; }
+          add_each data/_shared/inspiration.json data/_shared/ai_usage.json data/_shared/ai_review.json
+          if git diff --cached --quiet; then
+            echo "NOTHING TO SAVE: the inspiration lane wrote nothing new"
+          else
+            git commit -m "Inspiration $(date -u +%Y-%m-%dT%H:%MZ)"
+            bash .github/scripts/push-with-retry.sh
+          fi
+
+      - name: Keep the unsaved data (only when the save failed)
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unsaved-data
+          path: unsaved-data/
+          if-no-files-found: ignore
+          retention-days: 14

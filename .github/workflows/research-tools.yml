@@ -150,10 +150,12 @@ jobs:
         run: |
           set +e
           tag=$(python -c "import json;print(json.load(open('ai/gateway.lock.json'))['gateway']['tag'])")
-          if git clone --depth 1 --branch "$tag" https://github.com/tashfeenahmed/freellmapi gateway-src 2>&1 | tail -1; then
+          # F16 item 14(b): this is where the line comes from (a workflow step, not the pool module). It said NOTHING about why the clone failed; the reason (git's own last lines and its exit code) is now part of the line.
+          out=$(git clone --depth 1 --branch "$tag" https://github.com/tashfeenahmed/freellmapi gateway-src 2>&1); rc=$?
+          if [ "$rc" -eq 0 ]; then
             echo "Gateway source $tag read: its own provider list is used." | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            echo "Gateway source could not be read: the built-in list of its providers is used instead." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "Gateway source could not be read: the built-in list of its providers is used instead. (tag $tag; git exit $rc: $(echo "$out" | tail -2 | tr '\n' ' ' | cut -c1-220))" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Run the tool
