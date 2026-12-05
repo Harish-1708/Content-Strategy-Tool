@@ -1,0 +1,22 @@
+{
+  "instagram": {
+    "11": {
+      "add": [
+        "\\b(?:\\d+|three|four|five|six|seven|eight|nine|ten)\\s+(?:ways|reasons|things|ideas|tips|recipes)\\s+to\\b",
+        "^\\s*the \\d+-(?:ingredient|minute|step|second)s?\\b"
+      ]
+    },
+    "16": {
+      "add": [
+        "^\\s*[\"“']?tired of\\b[^?]{3,110}\\?"
+      ]
+    },
+    "18": {
+      "add": [
+        "^\\s*turn the sound on\\b",
+        "^\\s*watch\\b[^.!?]{0,40}\\bcome together\\b"
+      ]
+    }
+  },
+  "youtube": {}
+}

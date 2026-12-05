@@ -49,7 +49,7 @@ class IdeaBankSettings:
     sources: tuple = ("meta_ads", "instagram", "tiktok", "facebook", "reddit", "observatory")
     max_new_per_run: int = 60
     score_batch: int = 8
-    max_scoring_calls: int = 16
+    max_scoring_calls: int = 30
     save_assets: bool = True
     save_videos: bool = True
     image_max_mb: int = 15

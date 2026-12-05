@@ -1,0 +1,20 @@
+# The INSPIRATION lane (Follow-up 16, N4): ideas from OUTSIDE the brands' own corner, judged on creative MECHANISM and adapted to every brand. ON by default. Nothing in it names a brand.
+enabled: true
+# A reference is kept when its mechanism could be reused by a brand: 0 to 1 (the judge's own score).
+min_fit: 0.6
+per_query: 8
+max_judged: 24
+# Mechanism queries for the public Reddit archive (free, no login). Generic on purpose: a mechanism, not a subject. Add your own.
+queries:
+  - "POV nostalgia montage"
+  - "satisfying unboxing reveal"
+  - "day in the life reel format"
+  - "viral hook that stops the scroll"
+  - "storytime reel format"
+# Occasions and seasons are searched as "<occasion> nostalgia montage" and "<occasion> POV": add any (summer, back to school, rainy day, festival, weekend ...).
+occasions: [christmas, summer, back to school, rainy day, new year]
+# References the owner shares (a link with a note, or a pasted description). The 90s Christmas reel is the first example: an IDEA to learn from, not to copy.
+inbox:
+  - url: "https://www.instagram.com/reels/DgbAJY-vDkS/"
+    title: "POV: one more christmas in the 90s (nostalgia montage reel)"
+    note: "A POV nostalgia hook over the first seconds, then a fast montage of small warm 90s moments (ice-skating, N64 by the tree, a corded phone, family dinner, a CRT with Rudolph, a slow dance by the fireplace), one Christmas song throughout, a VHS home-video look. The pattern, not Christmas: a POV nostalgia hook, a montage of small warm moments, one song underneath."

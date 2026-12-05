@@ -1,0 +1,35 @@
+{
+  "instagram": {
+    "11": {
+      "add": [
+        "\\b(?:three|four|five|six|seven|eight|nine|ten)\\s+(?:ways|reasons|things|ideas|tips|styles|looks)\\s+to\\b"
+      ]
+    },
+    "14": {
+      "add": [
+        "^\\s*for (?:the )?dads?\\b"
+      ]
+    },
+    "16": {
+      "add": [
+        "^\\s*[\"“']?am i\\b[^?]{3,110}\\?"
+      ]
+    },
+    "18": {
+      "add": [
+        "\\bwatch (?:dad'?s|his|her|their) face\\b"
+      ]
+    },
+    "26": {
+      "add": [
+        "^\\s*(?:the\\s+)?(?:coziest|comfiest|softest)\\s+\\w+"
+      ]
+    },
+    "4": {
+      "add": [
+        "\\binstead of\\b[^.!?]{0,30}\\bwear\\b"
+      ]
+    }
+  },
+  "youtube": {}
+}

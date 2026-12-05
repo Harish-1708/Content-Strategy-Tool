@@ -22,6 +22,7 @@ PERFECT["seed_judge_json"] = {"verdicts": [{"i": 0, "could_help": True}, {"i": 1
 PERFECT["brief_review_json"] = {"verdict": "revise", "problems": [{"where": "concept 1", "issue": "an unverifiable claim: best in the world"}], "checklist": {"no_unverifiable_claim": False}}
 PERFECT["account_verify_json"] = {"verdicts": [{"url": "https://www.tiktok.com/@probebrand", "official": True, "reason": "its snippet names Probe Brand and its website"}, {"url": "https://www.tiktok.com/@probebrandfans", "official": False, "reason": "an unofficial fan page"},
                                               {"url": "https://www.tiktok.com/@probebrandsfoods", "official": False, "reason": "a different company"}]}
+PERFECT["inspiration_json"] = {"format": "montage reel", "hook": "POV: one more christmas in the 90s", "structure": "a POV hook then a montage of small warm moments", "emotion": "nostalgia", "music_feel": "one warm song", "occasions": ["christmas", "summer"], "fit": 0.9, "why": "reusable by any brand"}
 for _lane in ("competitor_ideas_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "storyboard_json"):
     PERFECT[_lane] = {"text": "Probe Brand makes soft overalls for adults and the audience likes the deep pockets. " * 4, "needs_input": ["named competitors"], "claims_used": []}
 

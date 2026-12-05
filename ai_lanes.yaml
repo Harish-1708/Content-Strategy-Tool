@@ -448,6 +448,25 @@ lanes:
     claude_fallback: false      # the module falls back to its own Claude client, under its own spending cap, when this lane (and the shared pool after it) has no answer
     output: {format: json, schema: {type: object}}
     max_tokens: 8000
+  inspiration_json:
+    description: "The inspiration lane (F16 N4): a reference from OUTSIDE the brands' own corner is judged on its creative mechanism (format, hook, structure, emotion, music feel), then adapted to each brand. RANKING NOT YET MEASURED: seeded as a rotation of the same free routes, until the pool retest measures them."
+    max_data_class: internal
+    chain:
+      - {provider: bazaarlink, model: bazaarlink/auto:free}
+      - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+      - {provider: groq, model: openai/gpt-oss-120b}
+      - {provider: aihorde, model: aihorde/any}
+      - {provider: cohere, model: command-a-reasoning-08-2025}
+      - {provider: google, model: gemini-3.5-flash}
+      - {provider: openrouter, model: openrouter/free}
+      - {provider: zhipu, model: glm-4.7-flash}
+      - {provider: kilo, model: kilo-auto/free}
+      - {provider: ovh, model: Mistral-Small-3.2-24B-Instruct-2506}
+      - {provider: requesty, model: "requesty/google/gemma-4-31b-it"}
+      - {provider: pollinations, model: pollinations/openai-fast}
+    claude_fallback: false      # the module falls back to its own Claude client, under its own spending cap, when this lane (and the shared pool after it) has no answer
+    output: {format: json, schema: {type: object}}
+    max_tokens: 8000
 
 pool:
   - {provider: groq, model: openai/gpt-oss-120b}

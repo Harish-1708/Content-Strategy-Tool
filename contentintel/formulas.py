@@ -337,7 +337,8 @@ def cross_brand(reports, brand_info=None):
         """ONE note per target brand (not one fixed sentence): its name, what it sells and its voice file, with the winning brand's examples named."""
         out = {}
         if not targets:                                                           # F15 item 22: ig:26 had nobody left to adapt it for: the note was blank and the print said "not yet used in none"
-            return {"-": f"Every brand that has data already uses {f} {name}".rstrip() + f" (it wins in {'/'.join(wins_in)}): nothing to adapt; compare how each brand's version performs and keep the stronger one"}
+            note = f"Every brand that has data already uses {f} {name}".rstrip() + f" (it wins in {'/'.join(wins_in)}): nothing to adapt; compare how each brand's version performs and keep the stronger one"
+            return {b: note for b in (sorted(info) or sorted(wins_in))}                                  # F16 N13: keyed by each brand's own slug, never a catch-all "-"
         for t in targets:
             b = info.get(t) or {}
             label = b.get("name") or t
@@ -349,7 +350,7 @@ def cross_brand(reports, brand_info=None):
     def idea(kind, f, wins_in, unused):
         adapt_by = adapt_for(f, names.get(f, ""), sorted(wins_in), unused)
         return {"kind": kind, "formula": f, "name": names.get(f, ""), "wins_in": sorted(wins_in), "unused_in": unused, "winning_items": examples(f, sorted(wins_in)),
-                "adapt": " ".join(adapt_by.values()), "adapt_by_brand": adapt_by}
+                "adapt": " ".join(dict.fromkeys(adapt_by.values())), "adapt_by_brand": adapt_by}
 
     ideas = ([idea("wins in several brands", f, win[f], sorted(brands - used.get(f, set()))) for f in shared]
              + [idea("could transfer", t["formula"], t["wins_in"], t["unused_in"]) for t in transfer])

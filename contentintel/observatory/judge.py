@@ -203,3 +203,14 @@ def summary(c):
     sec = v.get("second")
     more = f" Second opinion ({sec['provider']}/{sec['model']}): {'agrees' if sec['agrees'] else 'disagrees'}, confidence {sec['confidence']:.2f}." if sec else ""
     return f"AI{by}: {v.get('suitability', '')}, confidence {v.get('confidence', 0):.2f}, {tag}. {v.get('reason', '')}{more}".strip()
+
+
+def counts_line(verdicts):
+    """F16 N6: one sentence that counts the verdicts a person must still decide apart from those two providers already decided (the old line said every verdict was awaiting review).
+    The brand-itself entries are never decided by the judge, so they wait too."""
+    vs = [v for v in (verdicts or {}).values() if isinstance(v, dict)]
+    auto = [v for v in vs if v.get("auto")]
+    waiting = len(vs) - len(auto)
+    approved = sum(1 for v in auto if (v["auto"] or {}).get("decided") == "approved")
+    text = f"{len(vs)} verdict(s): {len(auto)} decided by two agreeing providers ({approved} approved, {len(auto) - approved} rejected; a person's decision replaces theirs), {waiting} awaiting your review"
+    return text

@@ -801,7 +801,7 @@ def test_discovery_records_each_verdict_with_who_gave_it_and_marks_it_awaiting_r
     code, out = judged("discover", "--no-lookup", "--no-probe")
     c = cand(judged, "elev8foods")
     assert code == 0 and c["ai"]["review"] == "pending" and c["ai"]["review_id"].startswith("AR-") and c["ai"]["provider"] == "groq" and c["ai"]["confidence"] == 0.9
-    assert "AI judge: 2 verdict(s), each awaiting your review" in out and len([c for c in judged.router.calls if not c["exclude"]]) == 2
+    assert "AI judge: 2 verdict(s): 0 decided by two agreeing providers (0 approved, 0 rejected; a person's decision replaces theirs), 2 awaiting your review" in out and len([c for c in judged.router.calls if not c["exclude"]]) == 2
     assert sorted(c["item_ids"][0] for c in judged.router.calls if not c["exclude"]) == ["elev8foods", "howdysnax"] and all(len(c["item_ids"]) == 1 for c in judged.router.calls)
     assert cand(judged, "elev8foods")["ai"]["review_id"] != cand(judged, "howdysnax")["ai"]["review_id"]          # each verdict has its own review item
     judged("discover", "--no-lookup", "--no-probe")
@@ -894,7 +894,7 @@ def test_a_rejected_verdict_stops_blocking_and_an_approved_one_keeps_blocking():
 def test_judge_run_judges_the_current_candidates_now_and_the_sheet_shows_the_verdict_beside_the_persons_decision(judged, brands):
     from contentintel import sheets
     code, out = judged("judge", "--what", "run")
-    assert code == 0 and "2 verdict(s) recorded, each awaiting your review" in out
+    assert code == 0 and "2 verdict(s): 0 decided by two agreeing providers (0 approved, 0 rejected; a person's decision replaces theirs), 2 awaiting your review" in out
     sp = FakeSpreadsheet("sid")
     sheets.update_brand_sheet(brands[SLUG], judged.store, sp, T2)
     header, rows = read(sp.worksheet("Competitors"))

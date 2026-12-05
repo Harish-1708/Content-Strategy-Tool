@@ -8,7 +8,7 @@ It is built to share the pool, not drain it. The judge is asked at most CALLS_PE
 a topic is never judged twice, a month's calls are counted and capped, and there is NO fallback to Claude for this job: when the pool has no answer the items stay unjudged (dropped for this run, never assumed useful, never cached, asked
 again next time). The router's own pacing, rests and shared usage ledger apply to the call exactly as they do to every other feature.
 """
-CALLS_PER_RUN = 2
+CALLS_PER_RUN = 6                                               # F16 N9: was 2 (Voice #59, #63, #64 left 7 to 8 of 10 topics unjudged per brand); one call is one batch of ITEMS_PER_CALL topics on the free pool, so 6 covers 3 brands x 10 topics with room to spare
 ITEMS_PER_CALL = 12
 CACHE_DAYS = 30
 CACHE_MAX = 300

@@ -58,14 +58,15 @@ def test_an_answer_that_misses_a_topic_never_counts_as_yes_and_is_not_remembered
 
 
 def test_the_judge_is_asked_in_small_batches_within_a_run_limit_and_a_month_limit_and_never_twice_for_the_same_topic():
-    items = [item(f"Cozy topic number {i}") for i in range(30)]
+    items = [item(f"Cozy topic number {i}") for i in range(SJ.CALLS_PER_RUN * SJ.ITEMS_PER_CALL + 6)]
     j, cache, calls = Judge(), {}, [SJ.CALLS_PER_RUN]
     ledger = R.Ledger({}, "2026-11")
     out, _ = go(items, j, cache, calls, ledger)
-    assert out["calls"] == 2 and len(j.calls) == 2 and len(out["judged"]) == 24 and out["unjudged"] == 6 and "run's limit of 2" in out["why"] and calls == [0]          # 12 a call, two calls: 24 judged, 6 left
-    assert ledger.month_used(SJ.COUNTER) == 2 and len(cache) == 24
-    again, asked = go(items[:24], j, cache, [SJ.CALLS_PER_RUN], ledger)
-    assert again["calls"] == 0 and again["cached"] == 24 and len(again["judged"]) == 24 and asked == [] and len(j.calls) == 2                       # remembered: no call at all
+    full_run = SJ.CALLS_PER_RUN * SJ.ITEMS_PER_CALL
+    assert out["calls"] == SJ.CALLS_PER_RUN and len(j.calls) == SJ.CALLS_PER_RUN and len(out["judged"]) == full_run and out["unjudged"] == 6 and f"run's limit of {SJ.CALLS_PER_RUN}" in out["why"] and calls == [0]          # 12 a call: the limit's worth judged, 6 left
+    assert ledger.month_used(SJ.COUNTER) == SJ.CALLS_PER_RUN and len(cache) == full_run
+    again, asked = go(items[:full_run], j, cache, [SJ.CALLS_PER_RUN], ledger)
+    assert again["calls"] == 0 and again["cached"] == full_run and len(again["judged"]) == full_run and asked == [] and len(j.calls) == SJ.CALLS_PER_RUN                       # remembered: no call at all
     full = R.Ledger({}, "2026-11")
     full.charge(SJ.COUNTER, SJ.MONTH_CALL_CAP)
     capped, asked2 = go([item("Cozy fresh topic")], Judge(), {}, [2], full)

@@ -3,10 +3,12 @@ host is ready, never publishes) and concat (the Concat go/no-go gate on GitHub A
 import json
 import os
 import subprocess
+import tempfile
 import urllib.request
 from pathlib import Path
 
 from . import concat_gate as CG
+from . import draft_media as DM
 from . import forecast as FC
 from . import mpt as MPT
 from . import openmontage as OM
@@ -139,6 +141,15 @@ def brief_content(record):
     return {}
 
 
+def _catalogue(args, slug):
+    path = Path(args.data_dir) / slug / "catalogue" / "products.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {str(i): p for i, p in enumerate(data)}
+
+
 def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None, probe=OM.probe_video, sleep=None, getter=None):
     environ = environ if environ is not None else os.environ
     cfg = MPT.load_config(args.mpt_config)
@@ -171,24 +182,61 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
             print(f"mpt: {slug}: no brief has been written yet")
             continue
         content = brief_content(last)
+        brief_id = str(last.get("id") or "")
+        blocked = DM.blocked_concepts(store, slug, brief_id)                                      # F16 N5-4: the storyboard gate decides before anything is rendered
+        seo, stamp = DM.seo_terms(store, slug, now)                                               # F16 N2/N3: read afresh on every run
+        print(f"mpt: {slug}: " + DM.freshness_note(stamp, cfg["terms_max_age_days"]))
+        local_ok = (environ.get("MPT_IN_JOB") == "1") and cfg["brand_pictures"]                  # local pictures only work when MPT runs on THIS machine
+        products = list((_catalogue(args, slug) or {}).values()) if local_ok else []
+        notes, skipped = [], []
+        fetch_fn = fetch or (lambda u: urllib.request.urlopen(u, timeout=60).read())             # noqa: S310
+
+        def prepare(n, concept):
+            board = DM.board_for(store, slug, brief_id, n)
+            out = {"terms": DM.terms_for(concept, seo, board)}
+            if local_ok:
+                pics, miss = DM.fetch_pictures(DM.brand_pictures(board, products), Path(tempfile.gettempdir()) / "mpt-materials" / slug / f"concept-{n}", fetch_fn)
+                fill = []
+                if len(pics) >= 2 and cfg["ai_filler_images"]:
+                    prompt = f"{concept.get('visual_direction', '')[:160]}, cosy atmosphere, no text, no logo, no faces"
+                    fp, _m = DM.fetch_pictures([(DM.ai_filler_url(prompt), "pollinations")] * int(cfg["ai_filler_images"]), Path(tempfile.gettempdir()) / "mpt-materials" / slug / f"concept-{n}-filler", fetch_fn, limit=int(cfg["ai_filler_images"]))
+                    fill = fp
+                notes.append(f"concept {n}: {len(pics)} brand picture(s)" + (f" + {len(fill)} AI filler (Pollinations, drafts only)" if fill else "") + (f"; not downloaded: {'; '.join(miss[:2])}" if miss else "") + ("" if len(pics) >= 2 else "; fewer than 2 own pictures, so stock footage is used"))
+                if len(pics) >= 2:
+                    out["materials"] = DM.materials_for(pics, fill)
+            return out
         try:
             if args.action == "mpt-drafts":
-                jobs = MPT.jobs_from_brief(content, cfg, status=last.get("status", ""), violations=last.get("violations") or [], brand=slug, source=MPT.stock_source(cfg, environ))
+                jobs = MPT.jobs_from_brief(content, cfg, status=last.get("status", ""), violations=last.get("violations") or [], brand=slug, source=MPT.stock_source(cfg, environ), blocked=blocked, skipped=skipped, prepare=prepare)
             else:
                 concept = (content.get("concepts") or [])[max(0, args.concept - 1):][:1]
                 if not concept:
                     raise MPT.MptError(f"the brief has no concept {args.concept}")
                 if last.get("status") != "ready":
                     raise MPT.MptError("the brief is not executable: its status is not 'ready'")
-                jobs = MPT.hook_variants(concept[0], [h for h in args.hooks.split("|")], cfg, brand=slug, source=MPT.stock_source(cfg, environ))
+                if args.concept in blocked:
+                    raise MPT.MptError(f"concept {args.concept} is BLOCKED by the storyboard gate ({blocked[args.concept]}): it is not rendered")
+                ex = prepare(args.concept, concept[0])
+                jobs = MPT.hook_variants(concept[0], [h for h in args.hooks.split("|")], cfg, brand=slug, source=MPT.stock_source(cfg, environ), terms=ex["terms"], materials=ex.get("materials"))
         except MPT.MptError as exc:
             print(f"mpt: {slug}: {exc}")
             code = 1
             continue
+        for label, why in skipped:
+            print(f"mpt: {slug}: {label}: NOT rendered: the storyboard gate blocked it ({why})")
+        for line in notes:
+            print(f"mpt: {slug}: {line}")
         manifest = OM.Manifest(f"mpt-{slug}-{now[:10]}", Path(args.data_dir) / slug / "extras" / "mpt_manifest.json", now)
         gate = {"min_duration_s": 5, "has_audio": True, "min_bytes": 50_000}
         results = MPT.render(client, jobs, cfg, manifest=manifest, outdir=Path(args.data_dir) / "_drafts" / slug, fetch=fetch or (lambda u: urllib.request.urlopen(u, timeout=120).read()), probe=probe, gate=gate)   # noqa: S310
         manifest.close(now)
+        links, drive_note = {}, ""
+        if cfg["keep_in_drive"] and any(r.get("path") for r in results):
+            drive_note = _keep_drafts(slug, args, results, now, links)
+            print(f"mpt: {slug}: {drive_note}")
+        for r in results:
+            if r["label"] in links:
+                r["drive_link"] = links[r["label"]]
         kept = store.read_extra(slug, "mpt_drafts") or {"drafts": []}
         kept["drafts"] = ([{"at": now, **{k: v for k, v in r.items() if k != "measured"}, "measured": r.get("measured")} for r in results] + kept["drafts"])[:60]
         store.write_extra(slug, "mpt_drafts", kept)
@@ -196,6 +244,26 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
             print(f"mpt: {slug}: {r['label']}: " + (f"error: {r['error']}" if r.get("error") else f"task {r.get('task_id')} done" + (f", {'passed' if r.get('passed') else 'FAILED'} the quality gate" + ("" if r.get("passed") else f" ({'; '.join(r.get('failures', []))})") if "passed" in r else "")))
         code = code or (1 if any(r.get("error") or r.get("passed") is False for r in results) else 0)
     return code
+
+
+def _keep_drafts(slug, args, results, now, links):
+    """F16 item 13: copy the finished drafts to the brand's Drive folder (Drafts). Says what happened; never raises."""
+    from . import cli as CLI
+    from . import drive as D
+    try:
+        client, missing = CLI._drive()
+    except D.DriveError as exc:
+        return f"the drafts were NOT copied to Drive ({str(exc)[:120]}); they stay in the run artifact for 7 days"
+    if client is None:
+        return f"the drafts were NOT copied to Drive: the {missing} secret is not set; they stay in the run artifact for 7 days"
+    try:
+        from .brands import load_brand
+        name = load_brand(slug, args.brands_dir).name
+    except Exception:                                                                       # noqa: BLE001
+        name = slug
+    got, errors = DM.keep_in_drive(client, name, results, lambda p: Path(p).read_bytes(), now)
+    links.update(got)
+    return f"{len(got)} draft(s) kept in Drive ({name} / Drafts)" + (f"; NOT kept: {'; '.join(f'{k}: {v}' for k, v in errors.items())}" if errors else "")
 
 
 def run_concat(args, store, now, *, runner=subprocess.run, probe=OM.probe_video):

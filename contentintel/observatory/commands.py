@@ -546,7 +546,7 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
         elif hasattr(usage, "save"):
             usage.save()
             review.save()
-        return verdicts, [n.replace("APPLICATION: ", "AI layer: ") for n in notes] + jnotes + ([f"AI judge: {len(verdicts)} verdict(s), each awaiting your review"] if verdicts else [])
+        return verdicts, [n.replace("APPLICATION: ", "AI layer: ") for n in notes] + jnotes + ([f"AI judge: {judge_mod.counts_line(verdicts)}"] if verdicts else [])
     except Exception as exc:                                                    # noqa: BLE001  (the judge is an extra; discovery must go on without it)
         return {}, [f"AI judge skipped: {exc.__class__.__name__}: {str(exc)[:160]}"]
     finally:
@@ -566,7 +566,7 @@ def _judge_command(args, store, ledger, settings, brands, now):
             judged, notes = _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now)
             discovery.merge(book, entities, scores, settings, now, judged=judged)           # creates any candidate that is new and attaches the verdicts the way discover does
             report.write_discovery(store, brand.slug, book, now)
-            print(f"{brand.name}: {len(judged)} verdict(s) recorded, each awaiting your review")
+            print(f"{brand.name}: {judge_mod.counts_line(judged)}")
             for note in notes:
                 print(f"  note: {note}")
             continue

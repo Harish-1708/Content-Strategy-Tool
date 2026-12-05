@@ -241,6 +241,16 @@ class BuiltinVoice:
                 status["reddit"] = "ok"
             except K.Failure as exc:
                 status["reddit"] = "rate-limited" if exc.code == K.RATE_LIMITED else "auth-failed" if exc.code == K.PLATFORM_BLOCKED else "unreachable"
+                if exc.code in (K.PLATFORM_BLOCKED, K.RATE_LIMITED, K.UPSTREAM_BROKEN):
+                    # F16 N10: "auth-failed" here is Reddit's public search refusing a datacentre address (HTTP 403), NOT the stored session (this reader never uses it; the session is for the Apify actor).
+                    # The free public archive needs no login and no address of ours: asked instead, so the status reads ok through the archive.
+                    rows, _said = reddit_archive.search(entity, 15, http=getattr(self, "archive_http", None))
+                    posts = [r for r in rows if on_topic(r, topic if mode != "competitors" else entity)]
+                    for r in posts:
+                        items.append(_item("reddit", r.get("title"), r.get("url"), r.get("body"), {"score": r.get("score") or 0, "num_comments": r.get("numComments") or 0}, str(r.get("createdAt") or "")[:10],
+                                           r.get("subreddit") and "r/" + r["subreddit"] or "", topic, mode, entity if mode == "competitors" else ""))
+                    if posts:
+                        status["reddit"] = "ok (public archive: the site's own search refused this address)"
         if not items and all(v != "ok" for v in status.values()):
             raise K.Failure(K.UPSTREAM_BROKEN, "the backup reader could not reach Hacker News or Reddit")
         return items, status
@@ -417,7 +427,7 @@ class ApifyVoice:
         return max(0, min(self.day_room(), self.per_run - self.spent_this_run, self.monthly - self.ledger.month_used("voice_apify_items"), self.shared_cap - self.ledger.month_used("apify_items")))
 
     def _no_login_reddit(self, topic, n, exc, notes):
-        """When the Reddit actor call failed, say why in plain words and try the routes that need no login: (1) when the stored session token was refused (expired), the no-login actor once (apify.reddit_fallback_actor); (2) the public Reddit archive (reddit_archive.py: no login, no proxy, no Apify money). None when nothing answered (the other brands and sources carry on).
+        """When the Reddit actor call failed, say why in plain words and try the routes that need no login: (1) the no-login actor once per run after ANY failure of the logged-in actor (a refused or expired token, 'Invalid input', a failed run, an outage; apify.reddit_fallback_actor); (2) the public Reddit archive (reddit_archive.py: no login, no proxy, no Apify money). None when nothing answered (the other brands and sources carry on).
         Follow-up 13 item 4: Voice #49's fallback failed with 'Invalid input' and Acceptance #30's with 'run-failed': both Trudax actors default to Apify's residential proxy (on hold), so the archive is asked next instead of the same actor again."""
         expired = token_refused(exc) and (bool(self.reddit_tokens) or "sessiontoken" in str(exc).lower())
         actor = reddit_fallback_actor() if (self.reddit_tokens or reddit_fallback_actor() != self.ACTORS["reddit"]) else ""                                       # F15 item 11: asked once per run after ANY failure of the logged-in actor (a refused token, "Invalid input", a run that failed, an outage), not only an expired token
@@ -468,6 +478,7 @@ class ApifyVoice:
             from . import apify_budget as AB
             AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
             self.reddit_used += len(raw)
+            self.spent_this_run += len(raw)                                                # F16 item 4: archive posts count against the run's allowance, as the old breaker branch did
             items += self._reddit_items(raw, topic)
         return len(raw)
 
@@ -487,6 +498,7 @@ class ApifyVoice:
             n = min(self.room(), budget - read_here)
             if source == "reddit" and reddit_held():
                 notes.append(f"apify reddit for {topic!r}: not asked (Reddit through Apify is on hold by the owner's decision: its residential proxy costs about 8 dollars a GB)")
+                read_here += self._archive_instead(topic, notes, items)                        # F16 item 4: the hold is about APIFY money; the free archive costs none, so it is still asked
                 continue
             if source == "reddit":
                 n = min(AB.room("reddit_backup", self.ledger, self.day or "0", self.keys), REDDIT_PER_ASK, self.per_run - self.spent_this_run, max(0, max(REDDIT_PER_ASK, self.per_run // REDDIT_RUN_SHARE) - self.reddit_used))

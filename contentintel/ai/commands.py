@@ -179,20 +179,22 @@ def _start_omniroute(registry, environ, clients, workdir, notes):
         return None
     side = om.OmniRouteSidecar(omni_dir)
     try:
-        side.start(gw.free_port(), Path(workdir) / "omniroute-data", Path(workdir) / "omniroute.log")
+        unique = secrets.token_hex(4)                                                    # F16 item 10: a data folder no earlier start (another brand's, or this job's first try) can have touched
+        side.start(gw.free_port(), Path(workdir) / f"omniroute-data-{unique}", Path(workdir) / f"omniroute-{unique}.log")
         side.wait_ready()
         try:
             key = side.bootstrap()
         except om.OmniRouteError as exc:
             if "refused the login" not in str(exc):
                 raise
-            notes.append("NOTE: " + str(exc)[:240] + "; starting OmniRoute again with a new password and new folders")
+            notes.append("NOTE: " + str(exc)[:240] + "; starting OmniRoute again with a new password and new folders" + ((" | its log: " + getattr(side, "log_tail", lambda: "")()[:500]) if getattr(side, "log_tail", None) else ""))
             side.restart_fresh()
             key = side.bootstrap()
         client = om.OmniRouteClient(side.base_url, key)
     except om.OmniRouteError as exc:
         tail = getattr(side, "log_tail", lambda: "")()
-        notes.append("APPLICATION: OmniRoute could not be started: " + str(exc)[:300] + ((" | its log: " + tail) if tail else ""))
+        started = "refused the login" in str(exc)                                        # F16 item 10: it DID start (its own log says "running"), then refused the login: not "could not be started"
+        notes.append("APPLICATION: OmniRoute " + ("started but refused its login twice (a new password and new folders each time): " if started else "could not be started: ") + str(exc)[:300] + ((" | its log: " + tail) if tail else ""))
         side.stop()
         return None
     for p in ready:                                                                      # one provider OmniRoute does not accept never takes the others down with it

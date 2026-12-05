@@ -400,7 +400,10 @@ def run_canon(args, store, now, *, clients=None):
                 print(f"canon: {slug}: of 0 source-conflicted claim(s), 0 were re-checked this run and 0 were NOT re-checked (no claim was conflicted by a source, so the public-source check had nothing to do; the pair check above is the whole re-check)")
             skipped_pairs = sorted(cid for cid, c in claims.items() if c["status"] == "conflicted" and cid not in {t for t, _o in todo} and c.get("conflicts_with") and cid not in by_evidence)
             if skipped_pairs:                                                 # F15 item 8: a pair-kind claim the pair check did not re-check (no public source link, or a decided one) is NAMED, with why, not left out of the tally
-                print(f"canon: {slug}: {len(skipped_pairs)} pair-conflicted claim(s) were NOT re-checked ({', '.join(skipped_pairs[:10])}): each has no public source link, or an owner decision, so the pair check leaves it alone; it keeps its old status, which is not a result")
+                print(f"canon: {slug}: {len(skipped_pairs)} pair-conflicted claim(s) were NOT re-checked ({', '.join(skipped_pairs)}): each has no public source link, or an owner decision, so the pair check leaves it alone; it keeps its old status, which is not a result")
+            orphans = sorted(cid for cid, c in claims.items() if c["status"] == "conflicted" and not c.get("conflicts_with") and cid not in by_evidence)
+            if orphans:                                                       # F16 Part 4 #8: a conflicted claim with neither a pair partner nor a source link was in NO tally
+                print(f"canon: {slug}: {len(orphans)} conflicted claim(s) have neither a pair partner nor a public source link, so neither check can re-check them ({', '.join(orphans)}); they keep their status, which is not a result")
             if by_evidence and verifier is None:
                 print(f"canon: {slug}: {len(by_evidence)} source-conflicted claim(s) were NOT re-checked: no verifier could be set up in this run ({', '.join(by_evidence[:10])}); they keep their old status, which is not a result")
             if not start_conflicted:

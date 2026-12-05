@@ -2,6 +2,7 @@
 size and confidence; report also saves data/<brand>/extras/creative_intel.json and the cross-brand view data/_shared/creative_intel.json. golden runs the golden set against the validator bank (exit 1 when it fails);
 gate runs the same bank, the same sample brief and the same golden set for every brand with no brand-specific code (the Defi gate)."""
 import argparse
+import json
 from pathlib import Path
 
 import yaml
@@ -16,7 +17,7 @@ from .brands import list_brand_slugs
 def add_parsers(sub, common):
     p = sub.add_parser("intel", help="Stage 4 creative intelligence (formulas, winners, opportunities, cross-brand) and the Stage 5 golden set and brand gate; no model is called")
     common(p)
-    p.add_argument("--action", choices=["formulas", "winners", "opportunities", "report", "golden", "gate", "refresh-library", "storyboard"], required=True)
+    p.add_argument("--action", choices=["formulas", "winners", "opportunities", "report", "golden", "gate", "refresh-library", "storyboard", "inspire"], required=True)
     p.add_argument("--brand", default="all")
     p.add_argument("--top", type=int, default=10, help="how many winners / opportunities to print")
     p.add_argument("--brief-id", default="", help="storyboard: the brief record to use (BR-0001...); the latest when empty")
@@ -128,7 +129,43 @@ def run_storyboard(args, store, now, finder=None):
     return worst
 
 
+def run_inspiration(args, store, now, client=None, archive=None):
+    """F16 N4: the inspiration lane. References from outside the brands' own corner (the owner's inbox, public archive queries, posts the brand filter set aside) are judged on creative MECHANISM and adapted to EVERY brand
+    folder; saved as data/_shared/inspiration.json (proposals only). Brand-agnostic: the brand list is the folders under brands/."""
+    from . import inspiration as INS
+    from . import reddit_archive as RA
+    cfg = INS.load_config(getattr(args, "inspiration_config", INS.CONFIG))
+    if not cfg["enabled"]:
+        print("inspiration: switched off in inspiration.yaml")
+        return 0
+    slugs = list_brand_slugs(args.brands_dir)
+    brands = [INS.brand_input(slug, args.data_dir, args.brands_dir) for slug in slugs]
+    refs, notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)))
+    print(f"inspiration: {len(refs)} reference(s) to judge from {len({r['source'] for r in refs})} source kind(s); {len(brands)} brand(s) to adapt for")
+    for n in notes[:6]:
+        print(f"inspiration: {n}")
+    if client is None:
+        from . import cli as CLI
+        client = CLI._job_client(CLI._routed(CLI._claude(__import__("contentintel.collectors", fromlist=["x"]).load_collector_settings(args.research_config)), "planning", args, store), "inspiration")
+    if client is None:
+        print("inspiration: no model is available in this run (no free provider credential and no Claude key), so nothing was judged")
+        return 1
+    path = Path(args.data_dir) / INS.SHARED
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = {}
+    record, lines = INS.run(cfg, client, refs, brands, now, previous=previous)
+    for line in lines:
+        print(line)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+    return 0
+
+
 def run_intel(args, store, now, fetch=None, head=None):
+    if args.action == "inspire":
+        return run_inspiration(args, store, now)
     if args.action == "storyboard":
         return run_storyboard(args, store, now)
     if args.action == "refresh-library":

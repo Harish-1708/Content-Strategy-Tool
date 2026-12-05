@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 CONFIG = "mpt.yaml"
-DEFAULTS = {"enabled": False, "stock_source": "auto", "aspect": "9:16", "voice": "en-US-JennyNeural-Female", "clip_seconds": 4, "max_hooks": 3, "timeout_seconds": 900, "poll_seconds": 10}
+DEFAULTS = {"enabled": False, "brand_pictures": True, "ai_filler_images": 2, "terms_max_age_days": 14, "keep_in_drive": True, "stock_source": "auto", "aspect": "9:16", "voice": "en-US-JennyNeural-Female", "clip_seconds": 4, "max_hooks": 3, "timeout_seconds": 900, "poll_seconds": 10}
 
 
 class MptOff(Exception):
@@ -144,33 +144,50 @@ def terms_from(text, limit=6):
     return ", ".join(list(dict.fromkeys(words))[:limit])
 
 
-def params_for(concept, cfg, *, hook=None, brand="", source="pixabay"):
-    """The MPT request for one concept (a draft). `hook` replaces the opening line of the script (an A/B variant). Nothing in it asks MPT to publish: it has no such field."""
-    script = " ".join(str(concept.get("script") or "").split())
+def params_for(concept, cfg, *, hook=None, brand="", source="pixabay", terms="", materials=None, motion="zoom"):
+    """The MPT request for one concept (a draft). `hook` replaces the opening line of the script (an A/B variant). Nothing in it asks MPT to publish: it has no such field.
+    F16: the script is the VALUES of the concept's card (draft_media.clean_script: no "Headline:" labels, plain apostrophes), the footage terms are phrases (draft_media.terms_for), and with `materials` the picture
+    source is the brand's own pictures on disk (video_source "local") instead of stock."""
+    from . import draft_media as DM
+    script = DM.clean_script(concept)
     if hook:
         rest = script.split(". ", 1)[1] if ". " in script else ""
-        script = (hook.strip().rstrip(".") + ". " + rest).strip()
+        script = (DM.plain(hook).strip().rstrip(".") + ". " + rest).strip()
     if not script:
         raise MptError(f"the concept {concept.get('name', '')!r} has no script")
-    return {"video_subject": str(concept.get("name") or brand or "draft")[:100], "video_script": script, "video_terms": terms_from(concept.get("visual_direction") or script),
-            "video_aspect": cfg["aspect"], "video_clip_duration": cfg["clip_seconds"], "voice_name": cfg["voice"], "video_count": 1, "subtitle_enabled": True, "video_source": source}
+    params = {"video_subject": str(concept.get("name") or brand or "draft")[:100], "video_script": script, "video_terms": terms or terms_from(concept.get("visual_direction") or script),
+              "video_aspect": cfg["aspect"], "video_clip_duration": cfg["clip_seconds"], "voice_name": cfg["voice"], "video_count": 1, "subtitle_enabled": True, "video_source": source}
+    if materials:
+        params.update(video_source="local", video_materials=materials, image_motion=motion)
+    return params
 
 
-def jobs_from_brief(brief, cfg, *, status="ready", violations=(), brand="", source="pixabay"):
+def jobs_from_brief(brief, cfg, *, status="ready", violations=(), brand="", source="pixabay", blocked=None, skipped=None, prepare=None):
     """EXECUTABLE BRIEFS: [(label, params)] for a brief that is fit to execute. A brief that needs review, or has any error violation (a blocked claim, a broken rule), is refused with the reason: a draft video
-    is never made from a brief a person has not cleared."""
+    is never made from a brief a person has not cleared. `blocked` {concept number: reason} (the storyboard gate): those concepts are NOT rendered and are listed in `skipped` (F16 N5-4). `prepare(n, concept)` gives
+    {terms, materials} for a concept."""
     errors = [v for v in violations if v.get("severity") == "error"]
     if status != "ready" or errors:
         why = "; ".join(f"{v.get('where', '')}: {v.get('message', '')}"[:100] for v in errors[:3]) or f"its status is {status!r}, not 'ready'"
         raise MptError("the brief is not executable: " + why)
-    return [(f"concept {n}", params_for(c, cfg, brand=brand, source=source)) for n, c in enumerate(brief.get("concepts", []), 1) if c.get("script")]
+    jobs = []
+    for n, c in enumerate(brief.get("concepts", []), 1):
+        if not c.get("script"):
+            continue
+        if blocked and n in blocked:
+            if skipped is not None:
+                skipped.append((f"concept {n}", blocked[n]))
+            continue
+        extra = (prepare(n, c) if prepare else {}) or {}
+        jobs.append((f"concept {n}", params_for(c, cfg, brand=brand, source=source, terms=extra.get("terms", ""), materials=extra.get("materials"))))
+    return jobs
 
 
-def hook_variants(concept, hooks, cfg, brand="", source="pixabay"):
+def hook_variants(concept, hooks, cfg, brand="", source="pixabay", terms="", materials=None):
     """HOOK A/B RENDERS: [(label, params)], the same concept with each hook as its opening line: A is the concept's own, then B, C... (at most max_hooks in all)."""
-    out = [("A (the concept's own hook)", params_for(concept, cfg, brand=brand, source=source))]
+    out = [("A (the concept's own hook)", params_for(concept, cfg, brand=brand, source=source, terms=terms, materials=materials))]
     for i, hook in enumerate([h for h in hooks if str(h).strip()][: cfg["max_hooks"] - 1], 1):
-        out.append((f"{chr(65 + i)} ({str(hook).strip()[:40]})", params_for(concept, cfg, hook=str(hook), brand=brand, source=source)))
+        out.append((f"{chr(65 + i)} ({str(hook).strip()[:40]})", params_for(concept, cfg, hook=str(hook), brand=brand, source=source, terms=terms, materials=materials)))
     return out
 
 

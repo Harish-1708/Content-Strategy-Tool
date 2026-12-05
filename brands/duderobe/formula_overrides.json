@@ -1,0 +1,26 @@
+{
+  "instagram": {
+    "14": {
+      "add": [
+        "^\\s*for (?:good )?boyfriends?\\b"
+      ]
+    },
+    "24": {
+      "add": [
+        "\\bmeet the\\b"
+      ]
+    },
+    "26": {
+      "add": [
+        "^\\s*(?:the\\s+)?(?:perfect|maximum)\\s+\\w+",
+        "\\bultimate\\s+(?:robes?|collections?|comfort|loungewear|bathrobes?)\\b"
+      ]
+    },
+    "5": {
+      "add": [
+        "\\bused to mean\\b"
+      ]
+    }
+  },
+  "youtube": {}
+}
