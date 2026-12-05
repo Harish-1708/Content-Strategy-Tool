@@ -12,7 +12,7 @@
    ],
    "instagram": [
     2,
-    23
+    26
    ],
    "meta_ads": [
     2,
@@ -23,8 +23,8 @@
     17
    ]
   },
-  "kept": 65,
-  "rate": 0.138,
+  "kept": 68,
+  "rate": 0.132,
   "tagged": 9,
   "untagged_sample": [
    {
@@ -148,10 +148,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-05T04:19:00Z",
+ "generated_at": "2026-12-05T19:00:20Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-05T04:18:59Z",
+  "checked_at": "2026-12-05T19:00:19Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -162,7 +162,7 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 9 of 65 kept item(s) (13%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "the library names a formula for only 9 of 68 kept item(s) (13%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
   "6 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
@@ -247,6 +247,46 @@
   {
    "confidence": "medium",
    "formula": "",
+   "handle": "zanoon.boutique",
+   "id": "IB-0656",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.68,
+    "momentum": 0.989,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "instagram",
+   "score": 75.2,
+   "title": "Comfort for you and your little one",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "ogl_move",
+   "id": "IB-0659",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.67,
+    "momentum": 1.0,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "instagram",
+   "score": 75.1,
+   "title": "Look polished, feel cozy",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
    "handle": "fantomcomfort",
    "id": "IB-0460",
    "parts": {
@@ -323,54 +363,14 @@
    "unknown": [
     "originality"
    ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "SnoozeBand",
-   "id": "IB-0292",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.61,
-    "momentum": 1.0,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "meta_ads",
-   "score": 73.3,
-   "title": "SnoozeBand",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "mirta_loncar",
-   "id": "IB-0357",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.6,
-    "fit": 0.84,
-    "momentum": 0.867,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 73.0,
-   "title": "THE SET YOU’LL NEVER WANT TO TAKE OFF",
-   "unknown": [
-    "originality"
-   ]
   }
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 65,
+  "kept_items": 68,
   "tagged_with_a_formula": 9,
-  "winners": 21,
-  "with_signal": 59
+  "winners": 22,
+  "with_signal": 62
  },
  "weights": {
   "evidence": 0.1,
@@ -382,13 +382,13 @@
  },
  "winners": [
   {
-   "confidence": "medium",
+   "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 23,
+   "group_n": 26,
    "handle": "imlollypopinsta",
    "id": "IB-0317",
-   "multiple": 5321.86,
+   "multiple": 9827.38,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DfUU7EohOCs/"
   },
@@ -402,6 +402,28 @@
    "multiple": 417.25,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@indy.vreuls/video/7700646585952226592"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 26,
+   "handle": "slowghiblivibes",
+   "id": "IB-0420",
+   "multiple": 359.51,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DgU7Guds1RO/"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 26,
+   "handle": "thebaldcomb.shop",
+   "id": "IB-0250",
+   "multiple": 336.75,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DZBOOOqzdzi/"
   },
   {
    "confidence": "medium",
@@ -418,17 +440,6 @@
    "confidence": "medium",
    "formula": "",
    "formula_name": "",
-   "group_n": 23,
-   "handle": "slowghiblivibes",
-   "id": "IB-0420",
-   "multiple": 194.69,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/DgU7Guds1RO/"
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "formula_name": "",
    "group_n": 17,
    "handle": "thecozygrump.us",
    "id": "IB-0088",
@@ -437,37 +448,37 @@
    "url": "https://www.tiktok.com/@thecozygrump.us/video/7683408259264335125"
   },
   {
-   "confidence": "medium",
+   "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 23,
-   "handle": "thebaldcomb.shop",
-   "id": "IB-0250",
-   "multiple": 182.36,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/DZBOOOqzdzi/"
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 23,
+   "group_n": 26,
    "handle": "hohohome._",
    "id": "IB-0186",
-   "multiple": 29.58,
+   "multiple": 54.63,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/De4ykLsMmxJ/"
   },
   {
-   "confidence": "medium",
+   "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 23,
+   "group_n": 26,
    "handle": "itsthemcfarlands",
    "id": "IB-0254",
-   "multiple": 18.78,
+   "multiple": 34.69,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/Ct-VrUTgm3T/"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 26,
+   "handle": "michaeltjacob",
+   "id": "IB-0256",
+   "multiple": 15.83,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DerofXcPAWd/"
   },
   {
    "confidence": "medium",
@@ -479,17 +490,6 @@
    "multiple": 12.8,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@cozykind.us/video/7692447725387910413"
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 18,
-   "handle": "SnoozeBand",
-   "id": "IB-0292",
-   "multiple": 9.02,
-   "platform": "meta_ads",
-   "url": "https://www.facebook.com/ads/library/?id=669350799413688"
   }
  ]
 }

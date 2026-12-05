@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T04:19:01Z",
+ "at": "2026-12-05T19:00:21Z",
  "checked": 10,
  "month": "2026-12",
  "ok": true,
@@ -10,8 +10,8 @@
    "ledger_usd": 0.0,
    "provider": "bazaarlink",
    "status": "ok",
-   "tokens_in": 5736,
-   "tokens_out": 13104,
+   "tokens_in": 14936,
+   "tokens_out": 24435,
    "why": ""
   },
   {
@@ -20,8 +20,8 @@
    "ledger_usd": 0.0,
    "provider": "cloudflare",
    "status": "ok",
-   "tokens_in": 270222,
-   "tokens_out": 31281,
+   "tokens_in": 402952,
+   "tokens_out": 34829,
    "why": ""
   },
   {
@@ -50,8 +50,8 @@
    "ledger_usd": 0.0,
    "provider": "groq",
    "status": "ok",
-   "tokens_in": 120335,
-   "tokens_out": 147546,
+   "tokens_in": 147239,
+   "tokens_out": 168945,
    "why": ""
   },
   {
@@ -60,8 +60,8 @@
    "ledger_usd": 0.0,
    "provider": "kilo",
    "status": "ok",
-   "tokens_in": 13307,
-   "tokens_out": 38383,
+   "tokens_in": 25347,
+   "tokens_out": 60758,
    "why": ""
   },
   {
@@ -70,8 +70,8 @@
    "ledger_usd": 0.0,
    "provider": "openrouter",
    "status": "ok",
-   "tokens_in": 60502,
-   "tokens_out": 166179,
+   "tokens_in": 64727,
+   "tokens_out": 175706,
    "why": ""
   },
   {
@@ -80,8 +80,8 @@
    "ledger_usd": 0.0,
    "provider": "pollinations",
    "status": "ok",
-   "tokens_in": 17202,
-   "tokens_out": 48232,
+   "tokens_in": 19204,
+   "tokens_out": 58448,
    "why": ""
   },
   {
@@ -90,8 +90,8 @@
    "ledger_usd": 0.0,
    "provider": "requesty",
    "status": "ok",
-   "tokens_in": 13016,
-   "tokens_out": 13912,
+   "tokens_in": 15740,
+   "tokens_out": 17373,
    "why": ""
   },
   {

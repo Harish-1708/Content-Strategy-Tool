@@ -2,17 +2,17 @@
  "brands": {
   "defi_snacks": {
    "confidence": "high",
-   "kept_items": 92,
-   "tagged_with_a_formula": 19,
-   "winners": 30,
-   "with_signal": 84
+   "kept_items": 97,
+   "tagged_with_a_formula": 20,
+   "winners": 23,
+   "with_signal": 89
   },
   "duderobe": {
    "confidence": "high",
-   "kept_items": 65,
+   "kept_items": 68,
    "tagged_with_a_formula": 9,
-   "winners": 21,
-   "with_signal": 59
+   "winners": 22,
+   "with_signal": 62
   },
   "swoveralls": {
    "confidence": "high",
@@ -89,7 +89,9 @@
    {
     "adapt": "Every brand that has data already uses ig:26 The Superlative (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
     "adapt_by_brand": {
-     "-": "Every brand that has data already uses ig:26 The Superlative (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one"
+     "defi_snacks": "Every brand that has data already uses ig:26 The Superlative (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+     "duderobe": "Every brand that has data already uses ig:26 The Superlative (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+     "swoveralls": "Every brand that has data already uses ig:26 The Superlative (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one"
     },
     "formula": "ig:26",
     "kind": "wins in several brands",
@@ -97,7 +99,8 @@
     "unused_in": [],
     "winning_items": {
      "defi_snacks": [
-      "IB-0319"
+      "IB-0319",
+      "IB-0651"
      ],
      "swoveralls": [
       "IB-0652"
@@ -176,7 +179,7 @@
    "ig:26"
   ]
  },
- "generated_at": "2026-12-05T04:19:00Z",
+ "generated_at": "2026-12-05T19:00:20Z",
  "weights": {
   "evidence": 0.1,
   "feasibility": 0.15,

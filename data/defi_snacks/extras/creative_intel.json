@@ -5,7 +5,7 @@
    "first sentence of the text": 5,
    "hook_line": 12,
    "text": 1,
-   "title": 1
+   "title": 2
   },
   "by_platform": {
    "facebook": [
@@ -17,8 +17,8 @@
     33
    ],
    "meta_ads": [
-    9,
-    25
+    10,
+    30
    ],
    "reddit": [
     0,
@@ -29,9 +29,9 @@
     23
    ]
   },
-  "kept": 92,
-  "rate": 0.207,
-  "tagged": 19,
+  "kept": 97,
+  "rate": 0.206,
+  "tagged": 20,
   "untagged_sample": [
    {
     "id": "IB-0011",
@@ -104,16 +104,26 @@
    "IB-0490"
   ],
   "ig:26": [
-   "IB-0319"
+   "IB-0319",
+   "IB-0651"
   ]
  },
  "formulas": [
   {
    "confidence": "low",
    "formula": "ig:26",
-   "items": 1,
-   "lift": 2.71,
+   "items": 2,
+   "lift": 3.33,
    "name": "The Superlative",
+   "note": "",
+   "winners": 1
+  },
+  {
+   "confidence": "low",
+   "formula": "ig:11",
+   "items": 5,
+   "lift": 1.33,
+   "name": "Numbered With A Favourite",
    "note": "",
    "winners": 1
   },
@@ -121,17 +131,8 @@
    "confidence": "medium",
    "formula": "ig:16",
    "items": 8,
-   "lift": 1.7,
+   "lift": 0.83,
    "name": "The Verbatim Question",
-   "note": "",
-   "winners": 5
-  },
-  {
-   "confidence": "low",
-   "formula": "ig:11",
-   "items": 5,
-   "lift": 0.54,
-   "name": "Numbered With A Favourite",
    "note": "",
    "winners": 1
   },
@@ -172,10 +173,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-05T04:19:00Z",
+ "generated_at": "2026-12-05T19:00:20Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-05T04:18:59Z",
+  "checked_at": "2026-12-05T19:00:19Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -186,7 +187,7 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 19 of 92 kept item(s) (20%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "the library names a formula for only 20 of 97 kept item(s) (20%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
   "8 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
@@ -220,13 +221,33 @@
     "feasibility": 0.9,
     "fit": 0.68,
     "momentum": 0.789,
-    "originality": 0.947,
+    "originality": 0.9,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 77.9,
+   "score": 77.2,
    "title": "snack time made easy",
    "unknown": []
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "The Whole Truth Foods",
+   "id": "IB-0654",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.73,
+    "momentum": 1.0,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 76.9,
+   "title": "Buy 12g Healthy Protein Bar Online | The Whole Truth Foods",
+   "unknown": [
+    "originality"
+   ]
   },
   {
    "confidence": "medium",
@@ -258,12 +279,30 @@
     "feasibility": 0.9,
     "fit": 0.56,
     "momentum": 1.0,
-    "originality": 0.737,
+    "originality": 0.75,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 75.6,
+   "title": "One Jar Will NOT Be Enough...",
+   "unknown": []
+  },
+  {
+   "confidence": "high",
+   "formula": "ig:16",
+   "handle": "SnackCrate",
+   "id": "IB-0271",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.63,
+    "momentum": 1.0,
+    "originality": 0.6,
     "strategic": 0.4
    },
    "platform": "meta_ads",
    "score": 75.4,
-   "title": "One Jar Will NOT Be Enough...",
+   "title": "Snacks You Can’t Find Locally",
    "unknown": []
   },
   {
@@ -287,22 +326,24 @@
    ]
   },
   {
-   "confidence": "high",
-   "formula": "ig:16",
-   "handle": "SnackCrate",
-   "id": "IB-0271",
+   "confidence": "medium",
+   "formula": "",
+   "handle": "Liquid Youth Nutrition",
+   "id": "IB-0653",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
-    "fit": 0.63,
+    "fit": 0.68,
     "momentum": 1.0,
-    "originality": 0.579,
+    "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "meta_ads",
-   "score": 75.1,
-   "title": "Snacks You Can’t Find Locally",
-   "unknown": []
+   "score": 75.4,
+   "title": "Buy one, get one on us at a store near you.",
+   "unknown": [
+    "originality"
+   ]
   },
   {
    "confidence": "medium",
@@ -334,61 +375,21 @@
     "feasibility": 0.9,
     "fit": 0.57,
     "momentum": 0.833,
-    "originality": 0.895,
+    "originality": 0.9,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 74.7,
+   "score": 74.8,
    "title": "Your bag’s new best friend",
    "unknown": []
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "easyrecipegram",
-   "id": "IB-0441",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.68,
-    "momentum": 0.956,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 74.5,
-   "title": "Indulge in sweetness",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "judithcudworth",
-   "id": "IB-0372",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.72,
-    "momentum": 0.889,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 74.4,
-   "title": "take your desserts to the next level",
-   "unknown": [
-    "originality"
-   ]
   }
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 92,
-  "tagged_with_a_formula": 19,
-  "winners": 30,
-  "with_signal": 84
+  "kept_items": 97,
+  "tagged_with_a_formula": 20,
+  "winners": 23,
+  "with_signal": 89
  },
  "weights": {
   "evidence": 0.1,
