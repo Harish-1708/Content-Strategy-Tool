@@ -5221,6 +5221,11 @@
   "2026-12-05": {
    "cloudflare": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 33,
+      "tokens": 18616
+     },
      "general_json": {
       "cost_usd": 0.0,
       "requests": 30,
@@ -5230,20 +5235,48 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 30,
-      "tokens_in": 74242,
-      "tokens_out": 150
+      "requests": 63,
+      "tokens_in": 89549,
+      "tokens_out": 3459
      }
     },
     "cost_usd": 0.0,
     "failures": 0,
-    "latency_ms": 26103,
-    "requests": 30,
-    "tokens_in": 74242,
-    "tokens_out": 150
+    "latency_ms": 100866,
+    "requests": 63,
+    "tokens_in": 89549,
+    "tokens_out": 3459
+   },
+   "cohere": {
+    "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens": 0
+     }
+    },
+    "by_model": {
+     "command-a-03-2025": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 5,
+    "latency_ms": 0,
+    "requests": 5,
+    "tokens_in": 0,
+    "tokens_out": 0
    },
    "groq": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 25,
+      "tokens": 18565
+     },
      "general_json": {
       "cost_usd": 0.0,
       "requests": 11,
@@ -5263,9 +5296,9 @@
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 10,
-      "tokens_in": 9302,
-      "tokens_out": 10188
+      "requests": 35,
+      "tokens_in": 20219,
+      "tokens_out": 17836
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
@@ -5275,11 +5308,11 @@
      }
     },
     "cost_usd": 0.0,
-    "failures": 7,
-    "latency_ms": 29206,
-    "requests": 15,
-    "tokens_in": 12692,
-    "tokens_out": 13958
+    "failures": 10,
+    "latency_ms": 50713,
+    "requests": 40,
+    "tokens_in": 23609,
+    "tokens_out": 21606
    },
    "kilo": {
     "by_lane": {
@@ -5312,6 +5345,11 @@
    },
    "openrouter": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 9,
+      "tokens": 13752
+     },
      "general_json": {
       "cost_usd": 0.0,
       "requests": 1,
@@ -5321,17 +5359,17 @@
     "by_model": {
      "openrouter/free": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens_in": 2643,
-      "tokens_out": 6128
+      "requests": 10,
+      "tokens_in": 6868,
+      "tokens_out": 15655
      }
     },
     "cost_usd": 0.0,
     "failures": 0,
-    "latency_ms": 28833,
-    "requests": 1,
-    "tokens_in": 2643,
-    "tokens_out": 6128
+    "latency_ms": 293360,
+    "requests": 10,
+    "tokens_in": 6868,
+    "tokens_out": 15655
    },
    "pollinations": {
     "by_lane": {

@@ -1,7 +1,15 @@
 {
+ "ahead.africa": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
  "allbirds.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
+ },
+ "balanced.org": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
  },
  "barefootdreams.com": {
   "delay": 5,
@@ -11,6 +19,18 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "business.meta.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
+ "callie.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
+ "chubbiesshorts.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
  "cotopaxi.com": {
   "delay": 5,
   "updated": "2026-11-11T04:34:22Z"
@@ -19,9 +39,13 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "cuddleclones.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
  "defi-snacks.tenereteam.com": {
-  "delay": 40,
-  "updated": "2026-12-03T17:05:16Z"
+  "delay": 60,
+  "updated": "2026-12-05T05:01:11Z"
  },
  "distacart.com": {
   "delay": 5,
@@ -34,6 +58,14 @@
  "freethesheep.com": {
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
+ },
+ "grapesfromcalifornia.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
+ "graza.co": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
  },
  "gymshark.com": {
   "delay": 5,
@@ -63,9 +95,21 @@
   "delay": 5,
   "updated": "2026-11-30T16:28:07Z"
  },
+ "markable.ai": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
+ "mycarpe.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
  "peanutbutter.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
+ },
+ "rocketreach.co": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
  },
  "rsquare.com": {
   "delay": 5,
@@ -95,13 +139,41 @@
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
  },
+ "www.balanced.org": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
  "www.barefootdreams.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "www.callie.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
+ "www.chubbiesshorts.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
+ "www.grapesfromcalifornia.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
+ "www.graza.co": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
+ "www.howdysnax.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
+ },
  "www.madepants.com": {
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
+ },
+ "www.markable.ai": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
  },
  "www.peanutbutter.com": {
   "delay": 5,
@@ -110,5 +182,9 @@
  "www.snackcrate.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
+ },
+ "xsuit.com": {
+  "delay": 5,
+  "updated": "2026-12-05T05:01:11Z"
  }
 }
