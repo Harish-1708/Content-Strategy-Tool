@@ -13,37 +13,37 @@
      "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 1 (hook) spoken"
+     "where": "concept 1: shot 1 (hook) spoken"
     },
     {
      "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 1 (hook) on screen"
+     "where": "concept 1: shot 1 (hook) on screen"
     },
     {
      "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 2 (beat) spoken"
+     "where": "concept 1: shot 2 (beat) spoken"
     },
     {
      "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 2 (beat) on screen"
+     "where": "concept 1: shot 2 (beat) on screen"
     },
     {
      "message": "typographic marks that read as AI-written: EN DASH",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 3 (beat) spoken"
+     "where": "concept 1: shot 3 (beat) spoken"
     },
     {
      "message": "typographic marks that read as AI-written: EN DASH",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 7 (cta) spoken"
+     "where": "concept 1: shot 7 (cta) spoken"
     },
     {
      "message": "NEEDS_REVIEW: \"Headline: The gift she’ll actually use this season Subline: Mom & LittleDude bundle – cozy robes for her and the little \": the ledger says unverified: University of Michigan robe launch date: undated; product page exists.",
@@ -190,19 +190,19 @@
      "message": "typographic marks that read as AI-written: EN DASH, RIGHT SINGLE QUOTE",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 3 (beat) spoken"
+     "where": "concept 2: shot 3 (beat) spoken"
     },
     {
      "message": "typographic marks that read as AI-written: EN DASH",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 7 (cta) spoken"
+     "where": "concept 2: shot 7 (cta) spoken"
     },
     {
      "message": "BLOCKED: \"Headline: Let Mom pick her perfect comfort Subline: DudeRobe gift card – the choice she’ll love Offer: 30% off any amoun\": the ledger says conflicted: sources disagree: 1 support it and 1 contradict it (duderobe.com): the owner decides",
      "rule": "claims-gate",
      "severity": "error",
-     "where": "concept 1 (Gift Card Freedom) script"
+     "where": "concept 2 (Gift Card Freedom) script"
     }
    ],
    "format": "static image 1:1",
@@ -343,25 +343,25 @@
      "message": "typographic marks that read as AI-written: EN DASH, RIGHT SINGLE QUOTE",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 3 (beat) spoken"
+     "where": "concept 3: shot 3 (beat) spoken"
     },
     {
      "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 3 (beat) on screen"
+     "where": "concept 3: shot 3 (beat) on screen"
     },
     {
      "message": "typographic marks that read as AI-written: EN DASH",
      "rule": "slop_typographic",
      "severity": "warning",
-     "where": "shot 7 (cta) spoken"
+     "where": "concept 3: shot 7 (cta) spoken"
     },
     {
      "message": "NEEDS_REVIEW: \"Headline: When he says he wants nothing, give him this Subline: Luxury men’s hooded bathrobe – practical comfort he’ll w\": the ledger says unverified: University of Michigan robe launch date: undated; product page exists.",
      "rule": "claims-gate",
      "severity": "warning",
-     "where": "concept 1 (The ‘Nothing’ Gift for Him) script"
+     "where": "concept 3 (The ‘Nothing’ Gift for Him) script"
     }
    ],
    "format": "static image 9:16",
@@ -494,7 +494,7 @@
   }
  ],
  "brief": "BR-0005",
- "generated_at": "2026-12-03T13:48:05Z",
+ "generated_at": "2026-12-05T07:32:47Z",
  "library": "snapshot in contentintel/data/formulas",
  "ready": [
   1,
