@@ -1,7 +1,98 @@
 {
  "brand": "defi_snacks",
- "count": 11,
+ "count": 15,
  "products": [
+  {
+   "allergens": "",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "",
+   "description": "Pre-order: ships starting January 15, 2027. Why not have it all? Real organic premium cacao, organic sprouted buckwheat, and a protein so unique you'll think you're drinking the future in a cup. Three flavors, so you never have to choose. Gluten free, organic & Non-GMO ingredients. Organic premium cacao. Real decadent cacao you actually crave, with the same taste-first obsession that goes into our chocolates. Organic sprouted buckwheat. A clean crunch of goodness, sprouted for a lighter, nuttier base. SOLEIN®, protein from air. A complete protein with all nine essential amino acids, grown in Finland from air, water and electricity. It brings soluble fiber and still lets chocolate taste like chocolate. How to enjoy. One sachet a day, or two after a workout to maximize protein and carbs. Mix with water or your beverage of choice, or stir it into a smoothie or shake. 3 packs, one of each flavor: 42 single-serve sachets in all. Dark Chocolate Pink Himalayan Salt - DEFI Chocolate Protein Superfood Shake 13g protein per packet. 14 single-serve sachets per pack: 14 x 1.55 oz (44 g). Net Wt. 21.73 oz (616 g). INGREDIENTS: Air-Cultured Protein, Organic Cane Sugar, Organic Cacao Powder, Organic Alkalized Cacao Powder, Organic Honey Powder, Non-GMO Milled Flaxseed, Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Natural Organic Flavors. Bourbon Flavored Vanilla Chocolate - DEFI Chocolate Protein Superfood Shake 14g protein per packet. 14 single-serve sachets per pack: 14 x 1.51 oz (43 g). Net Wt. 21.24 oz (602 g). INGREDIENTS: Air-Cultured Protein, Organic Maple Sugar (100% Pure Maple Syrup), Organic Cacao Powder, Organic Alkalized Cacao Powder, Non-GMO Milled Flaxseed, Natural and Natural Organic Flavors, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Organic Ground Vanilla Bean. Matcha Chocolate - DEFI Chocolate Protein Superfood Shake 13g protein per packet. 14 single-serve sachets per pack: 14 x 1.37 oz (39 g). Net Wt. 19.26 oz (546 g). INGREDIENTS: Air-Cultured Protein, Organic Cane Sugar, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Matcha Green Tea Powder, Natural Organic Flavors, Organic Sprouted Buckwheat Flour, Organic Cacao Powder, Pink Himalayan Salt.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 2368
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    },
+    "ingredients": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Air-Cultured Protein, Organic Cane Sugar, Organic Cacao Powder, Organic Alkalized Cacao Powder, Organic Honey Powder, Non-GMO Milled Flaxseed, Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Natural Organic Flavors.\nBourbon Flavored Vanilla Chocolate - DEFI Chocolate Protein Superfood Shake\n14g protein per packet. 14 single-serve sachets per pack: 14 x 1.51 oz (43 g). Net Wt. 21.24 oz (602 g)",
+      "Air-Cultured Protein, Organic Maple Sugar (100% Pure Maple Syrup), Organic Cacao Powder, Organic Alkalized Cacao Powder, Non-GMO Milled Flaxseed, Natural and Natural Organic Flavors, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Organic Ground Vanilla Bean.\nMatcha Chocolate - DEFI Chocolate Protein Superfood Shake\n13g protein per packet. 14 single-serve sachets per pack: 14 x 1.37 oz (39 g). Net Wt. 19.26 oz (546 g)",
+      "Air-Cultured Protein, Organic Cane Sugar, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Matcha Green Tea Powder, Natural Organic Flavors, Organic Sprouted Buckwheat Flour, Organic Cacao Powder, Pink Himalayan Salt"
+     ]
+    },
+    "nutrition_facts": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": "13g protein"
+    }
+   },
+   "family": "3-Flavor Protein Superfood Shake Variety Pack",
+   "flags": [
+    "on_sale"
+   ],
+   "handle": "3-flavor-protein-superfood-shake-variety-pack",
+   "image_count": 4,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/3-flavor-protein-superfood-shake-variety-pack-hero-v4.jpg?v=1796445141",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/dark-chocolate-pink-himalayan-salt-protein-superfood-shake-front.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/bourbon-flavored-vanilla-chocolate-protein-superfood-shake-front.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/matcha-chocolate-protein-superfood-shake-front.jpg?v=1796444681"
+   ],
+   "in_stock": true,
+   "ingredients": "Air-Cultured Protein, Organic Cane Sugar, Organic Cacao Powder, Organic Alkalized Cacao Powder, Organic Honey Powder, Non-GMO Milled Flaxseed, Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Natural Organic Flavors.\nBourbon Flavored Vanilla Chocolate - DEFI Chocolate Protein Superfood Shake\n14g protein per packet. 14 single-serve sachets per pack: 14 x 1.51 oz (43 g). Net Wt. 21.24 oz (602 g) || Air-Cultured Protein, Organic Maple Sugar (100% Pure Maple Syrup), Organic Cacao Powder, Organic Alkalized Cacao Powder, Non-GMO Milled Flaxseed, Natural and Natural Organic Flavors, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Organic Ground Vanilla Bean.\nMatcha Chocolate - DEFI Chocolate Protein Superfood Shake\n13g protein per packet. 14 single-serve sachets per pack: 14 x 1.37 oz (39 g). Net Wt. 19.26 oz (546 g) || Air-Cultured Protein, Organic Cane Sugar, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Matcha Green Tea Powder, Natural Organic Flavors, Organic Sprouted Buckwheat Flour, Organic Cacao Powder, Pink Himalayan Salt",
+   "materials": "",
+   "missing_expected": [
+    "allergens"
+   ],
+   "missing_required": [],
+   "on_sale": true,
+   "pocket_claims": "",
+   "price_max": 209.99,
+   "price_min": 209.99,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/3-flavor-protein-superfood-shake-variety-pack-hero-v4.jpg?v=1796445141",
+   "product_id": "9700067213550",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "preorder-ships-2027-01-15",
+    "remove-preorder-note-when-stocked",
+    "shake-retail"
+   ],
+   "title": "3-Flavor Protein Superfood Shake Variety Pack",
+   "url": "https://defi-snacks.com/products/3-flavor-protein-superfood-shake-variety-pack",
+   "variant_count": 1,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": 239.97,
+     "id": 50323569869038,
+     "options": [
+      {
+       "name": "Title",
+       "value": "Default Title"
+      }
+     ],
+     "price": 209.99,
+     "sku": "8VAR14DAYX3",
+     "title": "Default Title"
+    }
+   ]
+  },
   {
    "allergens": "Milk; Milk and Peanuts",
    "audience_hints": [],
@@ -31,7 +122,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 15
+      "count": 14
      }
     },
     "ingredients": {
@@ -48,7 +139,7 @@
    "family": "4-Flavor Variety Pack",
    "flags": [],
    "handle": "4-flavor-variety-pack",
-   "image_count": 15,
+   "image_count": 14,
    "images": [
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Assets_1.png?v=1783959872",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DCPHSAward.png?v=1783597214",
@@ -63,7 +154,6 @@
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/MC_Award.png?v=1783677887",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Milk_Chocolate_Pouch_Back_Mockup.png?v=1749226885",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_milk_nft.png?v=1749226885",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3238.jpg?v=1796283842",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMRunning_2748.jpg?v=1796283841"
    ],
    "in_stock": true,
@@ -131,6 +221,108 @@
    ]
   },
   {
+   "allergens": "",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "",
+   "description": "Pre-order: ships starting January 15, 2027. Bourbon Flavored Vanilla Chocolate - DEFI Chocolate Protein Superfood Shake Real organic premium cacao with ground vanilla bean and maple sugar. Organic sprouted buckwheat. And SOLEIN®, a protein grown from air and so unique you'll think you're drinking the future in a cup. 14g protein per packet. No fake fats. No fake sugars. Gluten free, organic & Non-GMO ingredients. Organic premium cacao. Real decadent cacao you actually crave, with the same taste-first obsession that goes into our chocolates. Organic sprouted buckwheat. A clean crunch of goodness, sprouted for a lighter, nuttier base. SOLEIN®, protein from air. A complete protein with all nine essential amino acids, grown in Finland from air, water and electricity. It brings soluble fiber and still lets chocolate taste like chocolate. How to enjoy. One sachet a day, or two after a workout to maximize protein and carbs (28g protein from two packets). Mix with water or your beverage of choice, or stir it into a smoothie or shake. 14g protein per packet. 14 single-serve sachets per pack: 14 x 1.51 oz (43 g). Net Wt. 21.24 oz (602 g). INGREDIENTS: Air-Cultured Protein, Organic Maple Sugar (100% Pure Maple Syrup), Organic Cacao Powder, Organic Alkalized Cacao Powder, Non-GMO Milled Flaxseed, Natural and Natural Organic Flavors, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Organic Ground Vanilla Bean.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 1526
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 5
+     }
+    },
+    "ingredients": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Air-Cultured Protein, Organic Maple Sugar (100% Pure Maple Syrup), Organic Cacao Powder, Organic Alkalized Cacao Powder, Non-GMO Milled Flaxseed, Natural and Natural Organic Flavors, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Organic Ground Vanilla Bean"
+     ]
+    },
+    "nutrition_facts": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": "14g protein"
+    }
+   },
+   "family": "Bourbon Flavored Vanilla Chocolate Protein Superfood Shake",
+   "flags": [],
+   "handle": "bourbon-flavored-vanilla-chocolate-protein-superfood-shake",
+   "image_count": 5,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/bourbon-flavored-vanilla-chocolate-protein-superfood-shake-front.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/bourbon-flavored-vanilla-chocolate-protein-superfood-shake-back.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/bourbon-flavored-vanilla-chocolate-protein-superfood-shake-nutrition-facts.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/bourbon-flavored-vanilla-chocolate-protein-superfood-shake-sachet.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/bourbon-flavored-vanilla-chocolate-protein-superfood-shake-sachets.jpg?v=1796444881"
+   ],
+   "in_stock": true,
+   "ingredients": "Air-Cultured Protein, Organic Maple Sugar (100% Pure Maple Syrup), Organic Cacao Powder, Organic Alkalized Cacao Powder, Non-GMO Milled Flaxseed, Natural and Natural Organic Flavors, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Organic Ground Vanilla Bean",
+   "materials": "",
+   "missing_expected": [
+    "allergens"
+   ],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 159.98,
+   "price_min": 79.99,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/bourbon-flavored-vanilla-chocolate-protein-superfood-shake-front.jpg?v=1796444681",
+   "product_id": "9700066820334",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "preorder-ships-2027-01-15",
+    "remove-preorder-note-when-stocked",
+    "shake-retail"
+   ],
+   "title": "Bourbon Flavored Vanilla Chocolate Protein Superfood Shake",
+   "url": "https://defi-snacks.com/products/bourbon-flavored-vanilla-chocolate-protein-superfood-shake",
+   "variant_count": 2,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50323569377518,
+     "options": [
+      {
+       "name": "Size",
+       "value": "14-Day Supply (14 sachets)"
+      }
+     ],
+     "price": 79.99,
+     "sku": "6VB14DAY",
+     "title": "14-Day Supply (14 sachets)"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50324095795438,
+     "options": [
+      {
+       "name": "Size",
+       "value": "28-Day Supply (2 bags, 28 sachets)"
+      }
+     ],
+     "price": 159.98,
+     "sku": "6VB28DAY",
+     "title": "28-Day Supply (2 bags, 28 sachets)"
+    }
+   ]
+  },
+  {
    "allergens": "Milk; Milk and Peanuts",
    "audience_hints": [],
    "audience_stated": "",
@@ -159,7 +351,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 14
+      "count": 13
      }
     },
     "ingredients": {
@@ -176,7 +368,7 @@
    "family": "Build Your Own: Variety Pack",
    "flags": [],
    "handle": "build-your-own-variety-pack",
-   "image_count": 14,
+   "image_count": 13,
    "images": [
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFIBundle4Flavors.png?v=1783591914",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Front_Mockup_UPDATEDNOSEA.png?v=1783591797",
@@ -190,8 +382,7 @@
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_dark_nft.png?v=1749226602",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Front_Mockup.png?v=1749226357",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Back_Mockup.png?v=1749226357",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_peanut_nft.png?v=1749226387",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3238.jpg?v=1796283842"
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_peanut_nft.png?v=1749226387"
    ],
    "in_stock": true,
    "ingredients": "Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder, Pink Himalayan Sea Salt || Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Casein Protein Powder, Whey Crisps (whey protein, tapioca starch), Dry Roasted Peanuts, Peanut Butter Powder, Pink Himalayan Sea Salt || Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder || Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder",
@@ -384,7 +575,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 6
+      "count": 4
      }
     },
     "ingredients": {
@@ -398,13 +589,11 @@
    "family": "Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite",
    "flags": [],
    "handle": "dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
-   "image_count": 6,
+   "image_count": 4,
    "images": [
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DCPHS_Award.png?v=1786466745",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Back_Mockup.png?v=1749226725",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_salt_nft.png?v=1749226602",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/HS_Lifestyle_Judith_Shot.jpg?v=1796283842",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3174.jpg?v=1796283842",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3284.jpg?v=1796283842"
    ],
    "in_stock": true,
@@ -482,6 +671,108 @@
      "price": 111.8,
      "sku": null,
      "title": "12-Pack"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "",
+   "description": "Pre-order: ships starting January 15, 2027. Dark Chocolate Pink Himalayan Salt - DEFI Chocolate Protein Superfood Shake Real organic premium cacao, finished with pink Himalayan salt and a touch of honey. Organic sprouted buckwheat. And SOLEIN®, a protein grown from air and so unique you'll think you're drinking the future in a cup. 13g protein per packet. No fake fats. No fake sugars. Gluten free, organic & Non-GMO ingredients. Organic premium cacao. Real decadent cacao you actually crave, with the same taste-first obsession that goes into our chocolates. Organic sprouted buckwheat. A clean crunch of goodness, sprouted for a lighter, nuttier base. SOLEIN®, protein from air. A complete protein with all nine essential amino acids, grown in Finland from air, water and electricity. It brings soluble fiber and still lets chocolate taste like chocolate. How to enjoy. One sachet a day, or two after a workout to maximize protein and carbs (26g protein from two packets). Mix with water or your beverage of choice, or stir it into a smoothie or shake. 13g protein per packet. 14 single-serve sachets per pack: 14 x 1.55 oz (44 g). Net Wt. 21.73 oz (616 g). INGREDIENTS: Air-Cultured Protein, Organic Cane Sugar, Organic Cacao Powder, Organic Alkalized Cacao Powder, Organic Honey Powder, Non-GMO Milled Flaxseed, Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Natural Organic Flavors.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 1397
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 5
+     }
+    },
+    "ingredients": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Air-Cultured Protein, Organic Cane Sugar, Organic Cacao Powder, Organic Alkalized Cacao Powder, Organic Honey Powder, Non-GMO Milled Flaxseed, Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Natural Organic Flavors"
+     ]
+    },
+    "nutrition_facts": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": "13g protein"
+    }
+   },
+   "family": "Dark Chocolate Pink Himalayan Salt Protein Superfood Shake",
+   "flags": [],
+   "handle": "dark-chocolate-pink-himalayan-salt-protein-superfood-shake",
+   "image_count": 5,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/dark-chocolate-pink-himalayan-salt-protein-superfood-shake-front.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/dark-chocolate-pink-himalayan-salt-protein-superfood-shake-back.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/dark-chocolate-pink-himalayan-salt-protein-superfood-shake-nutrition-facts.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/dark-chocolate-pink-himalayan-salt-protein-superfood-shake-sachet.jpg?v=1796445141",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/dark-chocolate-pink-himalayan-salt-protein-superfood-shake-sachets.jpg?v=1796445140"
+   ],
+   "in_stock": true,
+   "ingredients": "Air-Cultured Protein, Organic Cane Sugar, Organic Cacao Powder, Organic Alkalized Cacao Powder, Organic Honey Powder, Non-GMO Milled Flaxseed, Organic Sprouted Buckwheat Flour, Pink Himalayan Salt, Natural Organic Flavors",
+   "materials": "",
+   "missing_expected": [
+    "allergens"
+   ],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 159.98,
+   "price_min": 79.99,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/dark-chocolate-pink-himalayan-salt-protein-superfood-shake-front.jpg?v=1796444681",
+   "product_id": "9700066754798",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "preorder-ships-2027-01-15",
+    "remove-preorder-note-when-stocked",
+    "shake-retail"
+   ],
+   "title": "Dark Chocolate Pink Himalayan Salt Protein Superfood Shake",
+   "url": "https://defi-snacks.com/products/dark-chocolate-pink-himalayan-salt-protein-superfood-shake",
+   "variant_count": 2,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50323569311982,
+     "options": [
+      {
+       "name": "Size",
+       "value": "14-Day Supply (14 sachets)"
+      }
+     ],
+     "price": 79.99,
+     "sku": "5DCS14DAY",
+     "title": "14-Day Supply (14 sachets)"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50324095828206,
+     "options": [
+      {
+       "name": "Size",
+       "value": "28-Day Supply (2 bags, 28 sachets)"
+      }
+     ],
+     "price": 159.98,
+     "sku": "5DCS28DAY",
+     "title": "28-Day Supply (2 bags, 28 sachets)"
     }
    ]
   },
@@ -598,7 +889,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 6
+      "count": 4
      }
     },
     "ingredients": {
@@ -612,13 +903,11 @@
    "family": "DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite",
    "flags": [],
    "handle": "defi-dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
-   "image_count": 6,
+   "image_count": 4,
    "images": [
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Front_Mockup_UPDATEDNOSEA.png?v=1783591797",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Back_Mockup.png?v=1749226725",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_salt_nft.png?v=1749226602",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/HS_Lifestyle_Judith_Shot.jpg?v=1796283842",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3174.jpg?v=1796283842",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3284.jpg?v=1796283842"
    ],
    "in_stock": true,
@@ -685,7 +974,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 4
+      "count": 3
      }
     },
     "ingredients": {
@@ -699,12 +988,11 @@
    "family": "DEFI Milk Chocolate Crispy Superfood Bite",
    "flags": [],
    "handle": "defi-milk-chocolate-crispy-superfood-bite",
-   "image_count": 4,
+   "image_count": 3,
    "images": [
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Milk_Chocolate_Pouch_Front_Mockup.png?v=1749226885",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Milk_Chocolate_Pouch_Back_Mockup.png?v=1749226885",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_milk_nft.png?v=1749226885",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/Stack_2555.jpg?v=1796283842"
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_milk_nft.png?v=1749226885"
    ],
    "in_stock": true,
    "ingredients": "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder",
@@ -770,7 +1058,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 5
+      "count": 3
      }
     },
     "ingredients": {
@@ -784,13 +1072,11 @@
    "family": "DEFI Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite",
    "flags": [],
    "handle": "defi-milk-chocolate-peanut-butter-crunch-crispy-superfood-bite",
-   "image_count": 5,
+   "image_count": 3,
    "images": [
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Front_Mockup.png?v=1749226357",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Back_Mockup.png?v=1749226357",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_peanut_nft.png?v=1749226387",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/MCPB_2411.jpg?v=1796283841",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3238.jpg?v=1796283842"
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_peanut_nft.png?v=1749226387"
    ],
    "in_stock": true,
    "ingredients": "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Casein Protein Powder, Whey Crisps (whey protein, tapioca starch), Dry Roasted Peanuts, Peanut Butter Powder, Pink Himalayan Sea Salt",
@@ -825,6 +1111,108 @@
      "price": 14.99,
      "sku": "superfood-bite-peanut-butter",
      "title": "Default Title"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "",
+   "description": "Pre-order: ships starting January 15, 2027. Matcha Chocolate - DEFI Chocolate Protein Superfood Shake Real organic premium cacao meets organic matcha green tea. Organic sprouted buckwheat. And SOLEIN®, a protein grown from air and so unique you'll think you're drinking the future in a cup. 13g protein per packet. No fake fats. No fake sugars. Gluten free, organic & Non-GMO ingredients. Organic premium cacao. Real decadent cacao you actually crave, with the same taste-first obsession that goes into our chocolates. Organic sprouted buckwheat. A clean crunch of goodness, sprouted for a lighter, nuttier base. SOLEIN®, protein from air. A complete protein with all nine essential amino acids, grown in Finland from air, water and electricity. It brings soluble fiber and still lets chocolate taste like chocolate. How to enjoy. One sachet a day, or two after a workout to maximize protein and carbs (26g protein from two packets). Mix with water or your beverage of choice, or stir it into a smoothie or shake. 13g protein per packet. 14 single-serve sachets per pack: 14 x 1.37 oz (39 g). Net Wt. 19.26 oz (546 g). INGREDIENTS: Air-Cultured Protein, Organic Cane Sugar, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Matcha Green Tea Powder, Natural Organic Flavors, Organic Sprouted Buckwheat Flour, Organic Cacao Powder, Pink Himalayan Salt.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 1408
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 5
+     }
+    },
+    "ingredients": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Air-Cultured Protein, Organic Cane Sugar, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Matcha Green Tea Powder, Natural Organic Flavors, Organic Sprouted Buckwheat Flour, Organic Cacao Powder, Pink Himalayan Salt"
+     ]
+    },
+    "nutrition_facts": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": "13g protein"
+    }
+   },
+   "family": "Matcha Chocolate Protein Superfood Shake",
+   "flags": [],
+   "handle": "matcha-chocolate-protein-superfood-shake",
+   "image_count": 5,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/matcha-chocolate-protein-superfood-shake-front.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/matcha-chocolate-protein-superfood-shake-back.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/matcha-chocolate-protein-superfood-shake-nutrition-facts.jpg?v=1796444681",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/matcha-chocolate-protein-superfood-shake-sachet.jpg?v=1796445141",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/matcha-chocolate-protein-superfood-shake-sachets.jpg?v=1796445141"
+   ],
+   "in_stock": true,
+   "ingredients": "Air-Cultured Protein, Organic Cane Sugar, Organic MCT Oil Powder (Organic Coconut-Derived Medium Chain Triglycerides, Organic Acacia Powder), Organic Matcha Green Tea Powder, Natural Organic Flavors, Organic Sprouted Buckwheat Flour, Organic Cacao Powder, Pink Himalayan Salt",
+   "materials": "",
+   "missing_expected": [
+    "allergens"
+   ],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 159.98,
+   "price_min": 79.99,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/matcha-chocolate-protein-superfood-shake-front.jpg?v=1796444681",
+   "product_id": "9700066885870",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "preorder-ships-2027-01-15",
+    "remove-preorder-note-when-stocked",
+    "shake-retail"
+   ],
+   "title": "Matcha Chocolate Protein Superfood Shake",
+   "url": "https://defi-snacks.com/products/matcha-chocolate-protein-superfood-shake",
+   "variant_count": 2,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50323569443054,
+     "options": [
+      {
+       "name": "Size",
+       "value": "14-Day Supply (14 sachets)"
+      }
+     ],
+     "price": 79.99,
+     "sku": "7MAT14DAY",
+     "title": "14-Day Supply (14 sachets)"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50324095697134,
+     "options": [
+      {
+       "name": "Size",
+       "value": "28-Day Supply (2 bags, 28 sachets)"
+      }
+     ],
+     "price": 159.98,
+     "sku": "7MAT28DAY",
+     "title": "28-Day Supply (2 bags, 28 sachets)"
     }
    ]
   },
@@ -921,7 +1309,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 4
+      "count": 3
      }
     },
     "ingredients": {
@@ -935,12 +1323,11 @@
    "family": "Milk Chocolate Crispy Superfood Bite",
    "flags": [],
    "handle": "milk-chocolate-crispy-superfood-bite",
-   "image_count": 4,
+   "image_count": 3,
    "images": [
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/MC_Award_37bc2b6f-97ed-41d7-83a4-d74e38980041.png?v=1786466744",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Milk_Chocolate_Pouch_Back_Mockup.png?v=1749226885",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_milk_nft.png?v=1749226885",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/Stack_2555.jpg?v=1796283842"
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_milk_nft.png?v=1749226885"
    ],
    "in_stock": true,
    "ingredients": "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder",
@@ -1048,7 +1435,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 5
+      "count": 3
      }
     },
     "ingredients": {
@@ -1062,13 +1449,11 @@
    "family": "Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite",
    "flags": [],
    "handle": "milk-chocolate-peanut-butter-crunch-crispy-superfood-bite",
-   "image_count": 5,
+   "image_count": 3,
    "images": [
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/MCPBC_Award.png?v=1786466745",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Back_Mockup.png?v=1749226357",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_peanut_nft.png?v=1749226387",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/MCPB_2411.jpg?v=1796283841",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3238.jpg?v=1796283842"
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_peanut_nft.png?v=1749226387"
    ],
    "in_stock": true,
    "ingredients": "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Casein Protein Powder, Whey Crisps (whey protein, tapioca starch), Dry Roasted Peanuts, Peanut Butter Powder, Pink Himalayan Sea Salt",

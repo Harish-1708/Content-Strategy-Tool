@@ -14176,29 +14176,8 @@
     "version": "743c8abc6667"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 23,
+   "consecutive_successes": 26,
    "history": [
-    {
-     "at": "2026-11-07T05:57:55Z",
-     "code": "",
-     "items": 7,
-     "ms": 0,
-     "ok": true
-    },
-    {
-     "at": "2026-11-07T05:57:56Z",
-     "code": "",
-     "items": 30,
-     "ms": 0,
-     "ok": true
-    },
-    {
-     "at": "2026-11-07T05:57:57Z",
-     "code": "",
-     "items": 72,
-     "ms": 0,
-     "ok": true
-    },
     {
      "at": "2026-11-07T13:00:15Z",
      "code": "",
@@ -15577,6 +15556,27 @@
      "items": 59,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-05T07:45:08Z",
+     "code": "",
+     "items": 15,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:45:09Z",
+     "code": "",
+     "items": 18,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:45:13Z",
+     "code": "",
+     "items": 59,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -15584,7 +15584,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "No brand profile at brands/all/brand.yaml"
    },
-   "last_success": "2026-12-04T20:50:43Z",
+   "last_success": "2026-12-05T07:45:13Z",
    "pause": null,
    "route": "public_json",
    "source": "shopify_catalogue",
