@@ -1,53 +1,52 @@
 {
- "generated_at": "2026-12-05T03:19:52Z",
+ "generated_at": "2026-12-05T13:26:23Z",
  "model": "claude-sonnet-5-5",
- "profile": "Brand: Defi Snacks (defi-snacks.com), a shopify store with 10 products on sale or coming soon.\nother: 10 products, $14.99-$111.8. Families: 4-Flavor Variety Pack, Build Your Own: Variety Pack, Dark Chocolate Crispy Superfood Bite, Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite, Milk Chocolate Crispy Superfood Bite, Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite.\nAllergens mentioned: Milk, Milk and Peanuts.",
- "profile_hash": "0f00181f98372ac2",
+ "profile": "Brand: Defi Snacks (defi-snacks.com), a shopify store with 14 products on sale or coming soon.\nother: 14 products, $14.99-$209.99. Families: 3-Flavor Protein Superfood Shake Variety Pack, 4-Flavor Variety Pack, Bourbon Flavored Vanilla Chocolate Protein Superfood Shake, Build Your Own: Variety Pack, Dark Chocolate Crispy Superfood Bite, Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, Dark Chocolate Pink Himalayan Salt Protein Superfood Shake, DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite, Matcha Chocolate Protein Superfood Shake. 1 on sale.\nAllergens mentioned: Milk, Milk and Peanuts.",
+ "profile_hash": "041a97f5a1e3a7ba",
  "seeds": {
   "benchmarks": [
    "Liquid Death",
    "SnackCrate",
-   "Chobani",
-   "Purposefuel Foods",
-   "Graza",
+   "Hungryroot",
    "Tropical Smoothie Cafe",
-   "KIND Snacks",
-   "RXBAR"
+   "Purposefuel Foods",
+   "Nike",
+   "Apple",
+   "Coca-Cola"
   ],
-  "context": "Defi Snacks is a Shopify store that sells ten chocolate‑covered crispy superfood snack varieties, with prices ranging from $14.99 to $111.80. The lineup includes dark and milk chocolate bites flavored with pink Himalayan salt, peanut butter crunch, and other superfood ingredients, offered as individual items, variety packs, or a customizable “Build Your Own” pack. The brand emphasizes premium, functional indulgence and lists milk and peanuts as allergens. Its audience is health‑conscious snackers seeking high‑quality, flavorful treats.",
+  "context": "Defi Snacks sells protein‑rich superfood shakes and crispy bite‑size snacks. Prices range from $14.99 to $209.99 across 14 SKU’s. Products include flavored varieties such as bourbon vanilla chocolate, matcha chocolate, and dark chocolate with pink Himalayan salt. The brand highlights high‑protein, superfood ingredients and offers build‑your‑own variety packs for families.",
   "instagram_hashtags": [
+   "protein",
    "superfood",
-   "chocolatelove",
-   "snackgoals",
+   "snack",
    "wellness",
-   "crunchy"
+   "fitfood"
   ],
   "keywords": {
    "adjacent": [
-    "protein bars",
-    "healthy trail mix"
+    "meal replacement",
+    "functional beverage"
    ],
    "cross_industry": [
-    "limited edition drops",
-    "subscription snack box",
-    "influencer wellness storytelling"
+    "limited edition flavor",
+    "premium gifting"
    ],
    "direct": [
-    "chocolate superfood snacks",
-    "crispy protein bites",
-    "premium snack packs"
+    "protein superfood shake",
+    "cocoa protein bite",
+    "high protein snack"
    ]
   },
   "questions": [
-   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could Defi Snacks adapt those creative strategies to its premium superfood snack positioning?",
-   "What messaging and visual themes resonate most with health‑focused snack buyers when comparing single‑serve versus variety‑pack offerings?"
+   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could Defi Snacks adapt those creative strategies to its protein superfood product line and brand voice?",
+   "What are the most effective creative themes and messaging used by direct competitors in the protein shake and high‑protein snack space on Meta platforms?"
   ],
   "tiktok_hashtags": [
+   "protein",
    "superfood",
-   "chocolatesnack",
-   "healthysnack",
-   "snacktime",
-   "proteinbites"
+   "snack",
+   "keto",
+   "lowcarb"
   ]
  },
  "version": 2

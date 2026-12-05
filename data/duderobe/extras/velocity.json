@@ -6,13 +6,31 @@
   "momentum": 0.932,
   "note": "steady: 54 event(s) in the last 2 weeks against 58 in the 2 before, over 4 week(s) of history",
   "score": 0.472,
-  "sites": 3,
-  "velocity": 2.4,
+  "sites": 6,
+  "velocity": -1.4,
   "weeks": 4
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
  "sites": {
   "Barefoot Dreams": {
+   "direction": "unknown",
+   "enough": false,
+   "momentum": null,
+   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "score": 0.5,
+   "velocity": null,
+   "weeks": 0
+  },
+  "Carpe": {
+   "direction": "unknown",
+   "enough": false,
+   "momentum": null,
+   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "score": 0.5,
+   "velocity": null,
+   "weeks": 0
+  },
+  "Chubbies": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
@@ -30,15 +48,24 @@
    "velocity": null,
    "weeks": 0
   },
+  "The Mitten State": {
+   "direction": "unknown",
+   "enough": false,
+   "momentum": null,
+   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "score": 0.5,
+   "velocity": null,
+   "weeks": 0
+  },
   "The Oodie": {
    "direction": "steady",
    "enough": true,
    "momentum": 0.932,
    "note": "steady: 54 event(s) in the last 2 weeks against 58 in the 2 before, over 4 week(s) of history",
    "score": 0.472,
-   "velocity": 2.4,
+   "velocity": -1.4,
    "weeks": 4
   }
  },
- "updated": "2026-12-05T03:53:28Z"
+ "updated": "2026-12-05T13:56:57Z"
 }

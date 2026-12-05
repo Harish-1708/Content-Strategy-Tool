@@ -1,5 +1,48 @@
 {
  "items": {
+  "apple": {
+   "candidates": [
+    {
+     "ads": 1,
+     "likes": 41933459,
+     "name": "AliExpress",
+     "page_id": "430909280317152"
+    },
+    {
+     "ads": 1,
+     "likes": 39489605,
+     "name": "Nike",
+     "page_id": "15087023444"
+    },
+    {
+     "ads": 3,
+     "likes": 28946866,
+     "name": "Alibaba.com",
+     "page_id": "22437985072"
+    },
+    {
+     "ads": 2,
+     "likes": 1198360,
+     "name": "Amazon.com.br",
+     "page_id": "110087709157562"
+    },
+    {
+     "ads": 1,
+     "likes": 829636,
+     "name": "Bigbasket",
+     "page_id": "139311472851666"
+    }
+   ],
+   "checked_at": "2026-12-05T13:26:23Z",
+   "kind": "benchmark",
+   "name": "Apple",
+   "page_id": "",
+   "page_likes": 0,
+   "page_name": "",
+   "reason": "other advertisers turned up, but none has a name like this one",
+   "source": "auto",
+   "status": "unresolved"
+  },
   "bitsmithagency": {
    "candidates": [
     {
@@ -126,48 +169,58 @@
    "source": "serper_review",
    "status": "resolved"
   },
+  "hungryroot": {
+   "candidates": [
+    {
+     "ads": 11,
+     "likes": 404764,
+     "name": "Hungryroot",
+     "page_id": "780375105369159"
+    }
+   ],
+   "checked_at": "2026-12-05T13:26:23Z",
+   "kind": "benchmark",
+   "name": "Hungryroot",
+   "page_id": "780375105369159",
+   "page_likes": 404764,
+   "page_name": "Hungryroot",
+   "reason": "the only advertiser page named exactly this",
+   "source": "auto",
+   "status": "resolved"
+  },
   "kindsnacks": {
    "candidates": [
     {
-     "ads": 1,
-     "likes": 3532235,
-     "name": "Animal EDventure Park & Safari",
-     "page_id": "490920167597553"
+     "ads": 0,
+     "likes": 0,
+     "name": "KIND Snacks | New York NY",
+     "page_id": "",
+     "url": "https://www.facebook.com/KINDSnacks"
     },
     {
-     "ads": 1,
-     "likes": 590459,
-     "name": "Supreme Furniture",
-     "page_id": "123889575068575"
+     "ads": 0,
+     "likes": 0,
+     "name": "KIND Snacks (@KINDSnacksIRE)",
+     "page_id": "",
+     "url": "https://www.facebook.com/KINDSnacksIRE"
     },
     {
-     "ads": 1,
-     "likes": 218772,
-     "name": "Staples Canada",
-     "page_id": "153792241300033"
-    },
-    {
-     "ads": 1,
-     "likes": 36647,
-     "name": "Made by Nacho",
-     "page_id": "103295151579784"
-    },
-    {
-     "ads": 1,
-     "likes": 34083,
-     "name": "Mason Genie",
-     "page_id": "217625884765402"
+     "ads": 0,
+     "likes": 0,
+     "name": "KIND Snacks AU (@KINDSnacksAU)",
+     "page_id": "",
+     "url": "https://www.facebook.com/KINDSnacksAU"
     }
    ],
-   "checked_at": "2026-12-05T03:19:52Z",
+   "checked_at": "2026-12-05T13:26:23Z",
    "kind": "benchmark",
    "name": "KIND Snacks",
-   "page_id": "",
+   "page_id": "100064818367636",
    "page_likes": 0,
-   "page_name": "",
-   "reason": "other advertisers turned up, but none has a name like this one",
-   "source": "auto",
-   "status": "unresolved"
+   "page_name": "KIND Snacks | New York NY",
+   "reason": "found with Serper and confirmed as the main official page by the AI reviewer: Global page with brand name only, no regional qualifier, matching official brand presence (https://www.facebook.com/KINDSnacks)",
+   "source": "serper_review",
+   "status": "resolved"
   },
   "lilyssweets": {
    "candidates": [
@@ -298,6 +351,37 @@
    "page_id": "74100576336",
    "page_likes": 20507951,
    "page_name": "Meta for Business",
+   "reason": "the only advertiser page named exactly this",
+   "source": "auto",
+   "status": "resolved"
+  },
+  "nike": {
+   "candidates": [
+    {
+     "ads": 7,
+     "likes": 39489605,
+     "name": "Nike",
+     "page_id": "15087023444"
+    },
+    {
+     "ads": 2,
+     "likes": 8560,
+     "name": "Fash.Fed",
+     "page_id": "100407898787970"
+    },
+    {
+     "ads": 1,
+     "likes": 655,
+     "name": "Nike Run Club",
+     "page_id": "65604112975"
+    }
+   ],
+   "checked_at": "2026-12-05T13:26:23Z",
+   "kind": "benchmark",
+   "name": "Nike",
+   "page_id": "15087023444",
+   "page_likes": 39489605,
+   "page_name": "Nike",
    "reason": "the only advertiser page named exactly this",
    "source": "auto",
    "status": "resolved"

@@ -5251,24 +5251,24 @@
      },
      "general_json": {
       "cost_usd": 0.0,
-      "requests": 30,
-      "tokens": 74392
+      "requests": 77,
+      "tokens": 192054
      }
     },
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 63,
-      "tokens_in": 89549,
-      "tokens_out": 3459
+      "requests": 110,
+      "tokens_in": 206972,
+      "tokens_out": 3698
      }
     },
     "cost_usd": 0.0,
     "failures": 0,
-    "latency_ms": 100866,
-    "requests": 63,
-    "tokens_in": 89549,
-    "tokens_out": 3459
+    "latency_ms": 141152,
+    "requests": 110,
+    "tokens_in": 206972,
+    "tokens_out": 3698
    },
    "cohere": {
     "by_lane": {
@@ -5307,18 +5307,18 @@
      },
      "general_json": {
       "cost_usd": 0.0,
-      "requests": 11,
-      "tokens": 20646
+      "requests": 14,
+      "tokens": 32619
      },
      "general_text": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens": 4085
+      "requests": 3,
+      "tokens": 5904
      },
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens": 1919
+      "requests": 4,
+      "tokens": 3659
      },
      "story_review_json": {
       "cost_usd": 0.0,
@@ -5329,23 +5329,23 @@
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 36,
-      "tokens_in": 26422,
-      "tokens_out": 19911
+      "requests": 40,
+      "tokens_in": 32914,
+      "tokens_out": 27211
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 9,
-      "tokens_in": 6025,
-      "tokens_out": 7063
+      "requests": 11,
+      "tokens_in": 6682,
+      "tokens_out": 8146
      }
     },
     "cost_usd": 0.0,
     "failures": 11,
-    "latency_ms": 59422,
-    "requests": 45,
-    "tokens_in": 32447,
-    "tokens_out": 26974
+    "latency_ms": 78656,
+    "requests": 51,
+    "tokens_in": 39596,
+    "tokens_out": 35357
    },
    "kilo": {
     "by_lane": {

@@ -1,6 +1,26 @@
 {
  "note": "what the pool judge said about each discovered topic (could it help this brand), kept 30 days so a topic is never judged twice",
  "verdicts": {
+  "competitor noticed: 0s_ai_ly": {
+   "at": "2026-12-05",
+   "yes": false
+  },
+  "competitor noticed: _.marcelove._": {
+   "at": "2026-12-05",
+   "yes": false
+  },
+  "competitor noticed: callie gifts": {
+   "at": "2026-12-05",
+   "yes": false
+  },
+  "competitor noticed: chiprooma": {
+   "at": "2026-12-05",
+   "yes": false
+  },
+  "competitor noticed: currentlychristie": {
+   "at": "2026-12-05",
+   "yes": false
+  },
   "competitor noticed: emmafy": {
    "at": "2026-12-02",
    "yes": true
@@ -8,6 +28,10 @@
   "competitor noticed: free the sheep": {
    "at": "2026-12-02",
    "yes": true
+  },
+  "competitor noticed: k.ityee": {
+   "at": "2026-12-05",
+   "yes": false
   },
   "competitor noticed: kayarize": {
    "at": "2026-12-02",
@@ -17,17 +41,41 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "competitor noticed: lifeprotips": {
+   "at": "2026-12-05",
+   "yes": false
+  },
+  "competitor noticed: lululemon": {
+   "at": "2026-12-05",
+   "yes": true
+  },
   "competitor noticed: madepants": {
    "at": "2026-12-02",
    "yes": true
+  },
+  "competitor noticed: markable creators ads": {
+   "at": "2026-12-05",
+   "yes": false
   },
   "competitor noticed: must have finds": {
    "at": "2026-12-02",
    "yes": false
   },
+  "competitor noticed: nattymctatty1981": {
+   "at": "2026-12-05",
+   "yes": false
+  },
+  "competitor noticed: prettypickedd": {
+   "at": "2026-12-05",
+   "yes": false
+  },
   "competitor noticed: skims": {
    "at": "2026-12-02",
    "yes": true
+  },
+  "competitor noticed: taympala": {
+   "at": "2026-12-05",
+   "yes": false
   },
   "competitor noticed: the oodie": {
    "at": "2026-12-02",
