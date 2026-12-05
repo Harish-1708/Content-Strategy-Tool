@@ -1,0 +1,145 @@
+{
+ "ask": "Create a static ad brief for DudeRobe as a holiday gift for mums, using the approved Idea Bank items",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json)",
+ "content": {
+  "audience": "Women shopping for gifts for their mothers or for themselves, ages 25‑55, holiday shoppers",
+  "concepts": [
+   {
+    "alt_hook": "Wrap Mom in comfort she can't resist",
+    "angle": "",
+    "awareness": "",
+    "clips": [],
+    "cta": "Shop the Mom & LittleDude bundle now",
+    "format": "static image 4:5",
+    "hook": "The gift she'll actually use this season",
+    "name": "Mom & LittleDude Bundle Gift",
+    "never": [
+     "Use pastel colors or gradients",
+     "Include bathroom interiors",
+     "Use exclamation points or em dashes"
+    ],
+    "product": "the-mom-me-bundle",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: The gift she'll actually use this season\nSubline: Mom & LittleDude bundle - cozy robes for her and the little one\nOffer: 30% off this holiday\nCTA: Shop the Mom & LittleDude bundle now",
+    "size": "4:5 1080x1350",
+    "tests": "",
+    "visual_direction": "Warm living‑room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
+   }
+  ],
+  "deliverables": [
+   "High‑resolution static images for Instagram feed and stories",
+   "Copy files with exact on‑image text",
+   "Brand asset package"
+  ],
+  "done_when": [
+   "All 1 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 4:5 1080x1350",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each image keeps its layout: headline, subline, call to action, offer in its place"
+  ],
+  "donts": [
+   "Use pastel colors or gradients",
+   "Include bathroom interiors",
+   "Use exclamation points or em dashes",
+   "Add bro‑style humor"
+  ],
+  "dos": [
+   "Use warm holiday lighting",
+   "Show product details clearly",
+   "Include the 30% off offer",
+   "Focus on practical comfort"
+  ],
+  "for": "",
+  "held_back": [],
+  "key_message": "DudeRobe offers practical, comfortable gifts that moms will use every day",
+  "kind": "static",
+  "notes_for_creators": "",
+  "objective": "Drive awareness and sales of DudeRobe gift options for mothers during the holiday season",
+  "offer": "",
+  "offer_placement": "",
+  "title": "Holiday Gift Guide for Mums - DudeRobe",
+  "tone": "Warm, sincere, and slightly playful"
+ },
+ "created": "2026-12-05T19:21:22Z",
+ "drive_link": "https://drive.google.com/file/d/1DOWMKzEuVaSLSy6icl1Ad5Mk8EszCtdH/view",
+ "id": "BR-0008",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "notes": [
+  "writer: the pool (lane brief_json)",
+  "1 concept(s) had no Never list: it was filled from the brief's own Don'ts",
+  "4 typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written",
+  "validator bank: 0 error(s) and 3 warning(s) (missing_angle, missing_awareness, missing_tests)",
+  "independent review: revise; Concept 1 (Mom & LittleDude Bundle Gift) - angle: The concept lacks a defined marketing angle to differentiate the bundle.; Concept 1 (Mom & LittleDude Bundle Gift) - awareness level: The concept does not specify the audience awareness level (Unaware, Cold or Warm) for testing.; Concept 1 (Mom & LittleDude Bundle Gift) - tests: There is no line stating what the concept is testing (e.g., awareness, consideration, conversion)."
+ ],
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": true,
+   "no_unverifiable_claim": false,
+   "one_idea_per_concept": true,
+   "specific_not_vague": false
+  },
+  "problems": [
+   {
+    "issue": "The concept lacks a defined marketing angle to differentiate the bundle.",
+    "where": "Concept 1 (Mom & LittleDude Bundle Gift) - angle"
+   },
+   {
+    "issue": "The concept does not specify the audience awareness level (Unaware, Cold or Warm) for testing.",
+    "where": "Concept 1 (Mom & LittleDude Bundle Gift) - awareness level"
+   },
+   {
+    "issue": "There is no line stating what the concept is testing (e.g., awareness, consideration, conversion).",
+    "where": "Concept 1 (Mom & LittleDude Bundle Gift) - tests"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 1,
+ "revision_of": "BR-0005",
+ "rules_digest": "cf93419e47a7",
+ "rules_version": 1,
+ "status": "needs review",
+ "title": "Holiday Gift Guide for Mums - DudeRobe",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [
+  {
+   "message": "the concept has no an angle",
+   "rule": "missing_angle",
+   "severity": "warning",
+   "where": "concept 1 (Mom & LittleDude Bundle Gift)"
+  },
+  {
+   "message": "the concept has no an awareness level (Unaware, Cold or Warm)",
+   "rule": "missing_awareness",
+   "severity": "warning",
+   "where": "concept 1 (Mom & LittleDude Bundle Gift)"
+  },
+  {
+   "message": "the concept has no a line on what it tests",
+   "rule": "missing_tests",
+   "severity": "warning",
+   "where": "concept 1 (Mom & LittleDude Bundle Gift)"
+  }
+ ],
+ "violations": []
+}

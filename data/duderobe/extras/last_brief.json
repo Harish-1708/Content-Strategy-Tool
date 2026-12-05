@@ -1,19 +1,20 @@
 {
  "brief": {
-  "audience": "Women shopping for gifts for their mothers or for themselves, ages 25-55, holiday shoppers",
+  "audience": "Women shopping for gifts for their mothers or for themselves, ages 25‑55, holiday shoppers",
   "concepts": [
    {
     "alt_hook": "Wrap Mom in comfort she can't resist",
-    "angle": "Practical comfort for busy moms",
-    "awareness": "Cold",
+    "angle": "A ready-made holiday gift for moms who want practical comfort they'll use daily",
+    "awareness": "Warm",
     "clips": [],
     "cta": "Shop the Mom & LittleDude bundle now",
     "format": "static image 4:5",
     "hook": "The gift she'll actually use this season",
     "name": "Mom & LittleDude Bundle Gift",
     "never": [
-     "no bathroom setting",
-     "no pastel colors"
+     "Use pastel colors or gradients",
+     "Include bathroom interiors",
+     "Use exclamation points or em dashes"
     ],
     "product": "the-mom-me-bundle",
     "quote": {},
@@ -28,66 +29,8 @@
     ],
     "script": "Headline: The gift she'll actually use this season\nSubline: Mom & LittleDude bundle - cozy robes for her and the little one\nOffer: 30% off this holiday\nCTA: Shop the Mom & LittleDude bundle now",
     "size": "4:5 1080x1350",
-    "tests": "Hook resonance with holiday shoppers",
+    "tests": "Tests if bundling a mom and child robe increases holiday gift consideration.",
     "visual_direction": "Warm living-room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
-   },
-   {
-    "alt_hook": "Give her the freedom to choose",
-    "angle": "Flexibility for the mom who knows what she wants",
-    "awareness": "Unaware",
-    "clips": [],
-    "cta": "Buy a gift card today",
-    "format": "static image 1:1",
-    "hook": "Let Mom pick her perfect comfort",
-    "name": "Gift Card Freedom",
-    "never": [
-     "no bathroom setting",
-     "no pastel colors"
-    ],
-    "product": "the-mom-me-bundle",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "Headline: Let Mom pick her perfect comfort\nSubline: DudeRobe gift card - the choice she'll love\nOffer: 30% off any amount\nCTA: Buy a gift card today",
-    "size": "1:1 1080x1080",
-    "tests": "Preference for gift card vs bundle",
-    "visual_direction": "Close-up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
-   },
-   {
-    "alt_hook": "Give the gift of comfort and style",
-    "angle": "Solves the common gift dilemma for moms",
-    "awareness": "Warm",
-    "clips": [],
-    "cta": "Shop the SheRobe now",
-    "format": "static image 9:16",
-    "hook": "When you want to give her the best",
-    "name": "SheRobe Gift for Her",
-    "never": [
-     "no bro humor",
-     "no bathroom setting"
-    ],
-    "product": "the-sherobe",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "Headline: When you want to give her the best\nSubline: SheRobe - the ultimate comfort gift for mom\nOffer: 30% off this holiday\nCTA: Shop the SheRobe now",
-    "size": "9:16 1080x1920",
-    "tests": "Effectiveness of SheRobe messaging",
-    "visual_direction": "Woman in a modern living room wearing the SheRobe, holding a cup of coffee, holiday wreath subtly in background"
    }
   ],
   "deliverables": [
@@ -96,8 +39,8 @@
    "Brand asset package"
   ],
   "done_when": [
-   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
-   "Every concept is delivered at its own size: 4:5 1080x1350, 1:1 1080x1080, 9:16 1080x1920",
+   "All 1 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 4:5 1080x1350",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each image keeps its layout: headline, subline, call to action, offer in its place"
@@ -111,22 +54,22 @@
   "dos": [
    "Use warm holiday lighting",
    "Show product details clearly",
-   "Include the 30% off offer and Shark Tank badge",
+   "Include the 30% off offer",
    "Focus on practical comfort"
   ],
   "for": "",
   "held_back": [],
   "key_message": "DudeRobe offers practical, comfortable gifts that moms will use every day",
   "kind": "static",
-  "notes_for_creators": "All copy must match the script exactly, line by line. Keep typography bold and legible, avoid centered long paragraphs. Use brand colors only, no gradients. Ensure the product is clearly visible and the holiday theme is evident.",
+  "notes_for_creators": "",
   "objective": "Drive awareness and sales of DudeRobe gift options for mothers during the holiday season",
   "offer": "",
   "offer_placement": "",
   "title": "Holiday Gift Guide for Mums - DudeRobe",
   "tone": "Warm, sincere, and slightly playful"
  },
- "created": "2026-12-05T07:16:29Z",
- "id": "BR-0007",
+ "created": "2026-12-05T19:21:22Z",
+ "id": "BR-0009",
  "status": "ready",
  "title": "Holiday Gift Guide for Mums - DudeRobe",
  "violations": []

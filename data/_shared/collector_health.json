@@ -629,7 +629,7 @@
   },
   "ai:aihorde|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "consecutive_successes": 0,
    "history": [
     {
@@ -645,10 +645,17 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-05T19:21:34Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-11-27T15:03:31Z",
+    "at": "2026-12-05T19:21:34Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -656,12 +663,12 @@
    "pause": null,
    "route": "gateway",
    "source": "ai:aihorde",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:bazaarlink|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 4,
+   "consecutive_successes": 5,
    "history": [
     {
      "at": "2026-11-26T04:47:17Z",
@@ -697,6 +704,13 @@
      "items": 1,
      "ms": 44039,
      "ok": true
+    },
+    {
+     "at": "2026-12-05T19:12:06Z",
+     "code": "",
+     "items": 1,
+     "ms": 84897,
+     "ok": true
     }
    ],
    "last_error": {
@@ -704,7 +718,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is empty"
    },
-   "last_success": "2026-12-05T07:13:15Z",
+   "last_success": "2026-12-05T19:12:06Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:bazaarlink",
@@ -4181,15 +4195,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 8,
+   "consecutive_successes": 9,
    "history": [
-    {
-     "at": "2026-11-18T16:50:35Z",
-     "code": "",
-     "items": 1,
-     "ms": 3546,
-     "ok": true
-    },
     {
      "at": "2026-11-18T16:50:42Z",
      "code": "",
@@ -5582,6 +5589,13 @@
      "items": 1,
      "ms": 8813,
      "ok": true
+    },
+    {
+     "at": "2026-12-05T19:21:34Z",
+     "code": "",
+     "items": 1,
+     "ms": 8608,
+     "ok": true
     }
    ],
    "last_error": {
@@ -5589,7 +5603,7 @@
     "code": "RATE_LIMITED",
     "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-05T13:59:23Z",
+   "last_success": "2026-12-05T19:21:34Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -5848,7 +5862,7 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "consecutive_successes": 0,
    "history": [
     {
@@ -6277,14 +6291,133 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-05T19:13:30Z",
+     "code": "",
+     "items": 1,
+     "ms": 13947,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:13:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 26407,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:14:18Z",
+     "code": "",
+     "items": 1,
+     "ms": 32388,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:15:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 16337,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:15:18Z",
+     "code": "",
+     "items": 1,
+     "ms": 20395,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:15:46Z",
+     "code": "",
+     "items": 1,
+     "ms": 17166,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:16:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 29199,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:16:56Z",
+     "code": "",
+     "items": 1,
+     "ms": 15466,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:17:12Z",
+     "code": "",
+     "items": 1,
+     "ms": 18962,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:17:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 51912,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:18:44Z",
+     "code": "",
+     "items": 1,
+     "ms": 25014,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:19:30Z",
+     "code": "",
+     "items": 1,
+     "ms": 15648,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:19:45Z",
+     "code": "",
+     "items": 1,
+     "ms": 5744,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:20:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 24023,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:20:26Z",
+     "code": "",
+     "items": 1,
+     "ms": 38412,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:21:34Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-05T19:21:34Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-05T07:13:15Z",
+    "at": "2026-12-05T19:21:34Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-05T07:08:23Z",
+   "last_success": "2026-12-05T19:20:26Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
@@ -7478,8 +7611,8 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 4,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-25T07:35:51Z",
@@ -8082,14 +8215,84 @@
      "items": 1,
      "ms": 6232,
      "ok": true
+    },
+    {
+     "at": "2026-12-05T19:13:44Z",
+     "code": "",
+     "items": 1,
+     "ms": 6787,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:14:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 10778,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:15:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 7127,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:16:32Z",
+     "code": "",
+     "items": 1,
+     "ms": 23509,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:17:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 20499,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:19:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 18686,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:19:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 10724,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:21:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 17079,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T19:21:34Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-05T19:21:34Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-05T04:15:30Z",
+    "at": "2026-12-05T19:21:34Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-05T15:01:21Z",
+   "last_success": "2026-12-05T19:21:05Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:pollinations",

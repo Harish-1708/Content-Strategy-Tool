@@ -1,0 +1,110 @@
+{
+ "ask": "Create a static ad brief for DudeRobe as a holiday gift for mums, using the approved Idea Bank items",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json)",
+ "content": {
+  "audience": "Women shopping for gifts for their mothers or for themselves, ages 25‑55, holiday shoppers",
+  "concepts": [
+   {
+    "alt_hook": "Wrap Mom in comfort she can't resist",
+    "angle": "A ready-made holiday gift for moms who want practical comfort they'll use daily",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop the Mom & LittleDude bundle now",
+    "format": "static image 4:5",
+    "hook": "The gift she'll actually use this season",
+    "name": "Mom & LittleDude Bundle Gift",
+    "never": [
+     "Use pastel colors or gradients",
+     "Include bathroom interiors",
+     "Use exclamation points or em dashes"
+    ],
+    "product": "the-mom-me-bundle",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: The gift she'll actually use this season\nSubline: Mom & LittleDude bundle - cozy robes for her and the little one\nOffer: 30% off this holiday\nCTA: Shop the Mom & LittleDude bundle now",
+    "size": "4:5 1080x1350",
+    "tests": "Tests if bundling a mom and child robe increases holiday gift consideration.",
+    "visual_direction": "Warm living-room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
+   }
+  ],
+  "deliverables": [
+   "High-resolution static images for Instagram feed and stories",
+   "Copy files with exact on-image text",
+   "Brand asset package"
+  ],
+  "done_when": [
+   "All 1 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 4:5 1080x1350",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each image keeps its layout: headline, subline, call to action, offer in its place"
+  ],
+  "donts": [
+   "Use pastel colors or gradients",
+   "Include bathroom interiors",
+   "Use exclamation points or em dashes",
+   "Add bro-style humor"
+  ],
+  "dos": [
+   "Use warm holiday lighting",
+   "Show product details clearly",
+   "Include the 30% off offer",
+   "Focus on practical comfort"
+  ],
+  "for": "",
+  "held_back": [],
+  "key_message": "DudeRobe offers practical, comfortable gifts that moms will use every day",
+  "kind": "static",
+  "notes_for_creators": "",
+  "objective": "Drive awareness and sales of DudeRobe gift options for mothers during the holiday season",
+  "offer": "",
+  "offer_placement": "",
+  "title": "Holiday Gift Guide for Mums - DudeRobe",
+  "tone": "Warm, sincere, and slightly playful"
+ },
+ "created": "2026-12-05T19:21:22Z",
+ "drive_link": "https://drive.google.com/file/d/1KSt5BkdOMbca5gdWk_7DmkN8byuli_8t/view",
+ "id": "BR-0009",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "notes": [
+  "writer: the pool (lane brief_json)",
+  "independent review: pass"
+ ],
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": true,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [],
+  "verdict": "pass"
+ },
+ "revision": 2,
+ "revision_of": "BR-0008",
+ "rules_digest": "cf93419e47a7",
+ "rules_version": 1,
+ "status": "ready",
+ "title": "Holiday Gift Guide for Mums - DudeRobe",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [],
+ "violations": []
+}
