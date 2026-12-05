@@ -661,7 +661,7 @@
   "ai:bazaarlink|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 2,
+   "consecutive_successes": 4,
    "history": [
     {
      "at": "2026-11-26T04:47:17Z",
@@ -683,6 +683,20 @@
      "items": 1,
      "ms": 36643,
      "ok": true
+    },
+    {
+     "at": "2026-12-05T07:12:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 45097,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:13:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 44039,
+     "ok": true
     }
    ],
    "last_error": {
@@ -690,7 +704,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is empty"
    },
-   "last_success": "2026-12-03T13:16:30Z",
+   "last_success": "2026-12-05T07:13:15Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:bazaarlink",
@@ -4167,43 +4181,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 2,
    "history": [
-    {
-     "at": "2026-11-15T09:37:31Z",
-     "code": "",
-     "items": 1,
-     "ms": 260,
-     "ok": true
-    },
-    {
-     "at": "2026-11-18T14:07:52Z",
-     "code": "",
-     "items": 1,
-     "ms": 521,
-     "ok": true
-    },
-    {
-     "at": "2026-11-18T14:15:13Z",
-     "code": "",
-     "items": 1,
-     "ms": 4090,
-     "ok": true
-    },
-    {
-     "at": "2026-11-18T14:15:18Z",
-     "code": "",
-     "items": 1,
-     "ms": 4457,
-     "ok": true
-    },
-    {
-     "at": "2026-11-18T14:15:30Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-11-18T14:15:30Z",
      "code": "",
@@ -5568,14 +5547,49 @@
      "items": 1,
      "ms": 1059,
      "ok": true
+    },
+    {
+     "at": "2026-12-05T07:13:14Z",
+     "code": "",
+     "items": 1,
+     "ms": 585,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:16:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 306,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:16:52Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-05T07:16:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 4860,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:16:57Z",
+     "code": "",
+     "items": 1,
+     "ms": 2958,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-05T05:01:11Z",
+    "at": "2026-12-05T07:16:52Z",
     "code": "RATE_LIMITED",
-    "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
+    "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-05T05:01:11Z",
+   "last_success": "2026-12-05T07:16:57Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -5834,7 +5848,7 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
+   "consecutive_failures": 1,
    "consecutive_successes": 0,
    "history": [
     {
@@ -6235,14 +6249,42 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-05T07:07:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 32981,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:07:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 46336,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:08:23Z",
+     "code": "",
+     "items": 1,
+     "ms": 24111,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:13:15Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-05T04:15:30Z",
+    "at": "2026-12-05T07:13:15Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-04T07:26:25Z",
+   "last_success": "2026-12-05T07:08:23Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
@@ -7436,8 +7478,8 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 5,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 3,
    "history": [
     {
      "at": "2026-11-25T07:35:51Z",
@@ -8012,6 +8054,27 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-05T07:08:47Z",
+     "code": "",
+     "items": 1,
+     "ms": 21009,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:12:17Z",
+     "code": "",
+     "items": 1,
+     "ms": 7450,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:16:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 18934,
+     "ok": true
     }
    ],
    "last_error": {
@@ -8019,16 +8082,16 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-03T13:18:41Z",
+   "last_success": "2026-12-05T07:16:09Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:pollinations",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:requesty|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 3,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-12-03T09:53:04Z",
@@ -8113,14 +8176,49 @@
      "items": 1,
      "ms": 8465,
      "ok": true
+    },
+    {
+     "at": "2026-12-05T07:08:47Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-05T07:10:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 9685,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:10:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 52106,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:11:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 37325,
+     "ok": true
+    },
+    {
+     "at": "2026-12-05T07:13:15Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-03T13:11:59Z",
+    "at": "2026-12-05T07:13:15Z",
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-05T04:15:30Z",
+   "last_success": "2026-12-05T07:11:40Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:requesty",

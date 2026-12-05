@@ -1,15 +1,15 @@
 {
  "brief": {
-  "audience": "Women shopping for gifts for their mothers or for themselves, ages 25‑55, holiday shoppers",
+  "audience": "Women shopping for gifts for their mothers or for themselves, ages 25-55, holiday shoppers",
   "concepts": [
    {
-    "alt_hook": "Wrap Mom in comfort she can’t resist",
+    "alt_hook": "Wrap Mom in comfort she can't resist",
     "angle": "Practical comfort for busy moms",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Shop the Mom & LittleDude bundle – 30% off",
+    "cta": "Shop the Mom & LittleDude bundle now",
     "format": "static image 4:5",
-    "hook": "The gift she’ll actually use this season",
+    "hook": "The gift she'll actually use this season",
     "name": "Mom & LittleDude Bundle Gift",
     "never": [
      "no bathroom setting",
@@ -26,23 +26,52 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Headline: The gift she’ll actually use this season\nSubline: Mom & LittleDude bundle – cozy robes for her and the little one\nOffer: 30% off this holiday\nBadge: As seen on Shark Tank\nCTA: Shop the Mom & LittleDude bundle now",
+    "script": "Headline: The gift she'll actually use this season\nSubline: Mom & LittleDude bundle - cozy robes for her and the little one\nOffer: 30% off this holiday\nCTA: Shop the Mom & LittleDude bundle now",
     "size": "4:5 1080x1350",
     "tests": "Hook resonance with holiday shoppers",
-    "visual_direction": "Warm living‑room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
+    "visual_direction": "Warm living-room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
    },
    {
     "alt_hook": "Give her the freedom to choose",
     "angle": "Flexibility for the mom who knows what she wants",
     "awareness": "Unaware",
     "clips": [],
-    "cta": "Buy a gift card – 30% off",
+    "cta": "Buy a gift card today",
     "format": "static image 1:1",
     "hook": "Let Mom pick her perfect comfort",
     "name": "Gift Card Freedom",
     "never": [
      "no bathroom setting",
      "no pastel colors"
+    ],
+    "product": "the-mom-me-bundle",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Let Mom pick her perfect comfort\nSubline: DudeRobe gift card - the choice she'll love\nOffer: 30% off any amount\nCTA: Buy a gift card today",
+    "size": "1:1 1080x1080",
+    "tests": "Preference for gift card vs bundle",
+    "visual_direction": "Close-up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
+   },
+   {
+    "alt_hook": "Give the gift of comfort and style",
+    "angle": "Solves the common gift dilemma for moms",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop the SheRobe now",
+    "format": "static image 9:16",
+    "hook": "When you want to give her the best",
+    "name": "SheRobe Gift for Her",
+    "never": [
+     "no bro humor",
+     "no bathroom setting"
     ],
     "product": "the-sherobe",
     "quote": {},
@@ -55,44 +84,15 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Headline: Let Mom pick her perfect comfort\nSubline: DudeRobe gift card – the choice she’ll love\nOffer: 30% off any amount\nBadge: As seen on Shark Tank\nCTA: Buy a gift card today",
-    "size": "1:1 1080x1080",
-    "tests": "Preference for gift card vs bundle",
-    "visual_direction": "Close‑up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
-   },
-   {
-    "alt_hook": "The gift for the man who says he wants nothing",
-    "angle": "Solves the common ‘nothing’ gift dilemma",
-    "awareness": "Warm",
-    "clips": [],
-    "cta": "Shop the robe – 30% off",
-    "format": "static image 9:16",
-    "hook": "When he says he wants nothing, give him this",
-    "name": "The ‘Nothing’ Gift for Him",
-    "never": [
-     "no bro humor",
-     "no bathroom setting"
-    ],
-    "product": "luxury-mens-hooded-bathrobe",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "Headline: When he says he wants nothing, give him this\nSubline: Luxury men’s hooded bathrobe – practical comfort he’ll wear daily\nOffer: 30% off this holiday\nBadge: As seen on Shark Tank\nCTA: Shop the robe now",
+    "script": "Headline: When you want to give her the best\nSubline: SheRobe - the ultimate comfort gift for mom\nOffer: 30% off this holiday\nCTA: Shop the SheRobe now",
     "size": "9:16 1080x1920",
-    "tests": "Effectiveness of ‘nothing’ messaging",
-    "visual_direction": "Man in a modern living room wearing the luxury‑mens‑hooded‑bathrobe, holding a coffee mug, holiday wreath subtly in background"
+    "tests": "Effectiveness of SheRobe messaging",
+    "visual_direction": "Woman in a modern living room wearing the SheRobe, holding a cup of coffee, holiday wreath subtly in background"
    }
   ],
   "deliverables": [
-   "High‑resolution static images for Instagram feed and stories",
-   "Copy files with exact on‑image text",
+   "High-resolution static images for Instagram feed and stories",
+   "Copy files with exact on-image text",
    "Brand asset package"
   ],
   "done_when": [
@@ -106,7 +106,7 @@
    "Use pastel colors or gradients",
    "Include bathroom interiors",
    "Use exclamation points or em dashes",
-   "Add bro‑style humor"
+   "Add bro-style humor"
   ],
   "dos": [
    "Use warm holiday lighting",
@@ -122,49 +122,12 @@
   "objective": "Drive awareness and sales of DudeRobe gift options for mothers during the holiday season",
   "offer": "",
   "offer_placement": "",
-  "title": "Holiday Gift Guide for Mums – DudeRobe",
+  "title": "Holiday Gift Guide for Mums - DudeRobe",
   "tone": "Warm, sincere, and slightly playful"
  },
- "created": "2026-12-03T13:18:51Z",
- "id": "BR-0005",
+ "created": "2026-12-05T07:16:29Z",
+ "id": "BR-0007",
  "status": "ready",
- "title": "Holiday Gift Guide for Mums – DudeRobe",
- "violations": [
-  {
-   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
-   "rule": "claim_status",
-   "severity": "warn",
-   "where": "concept 1 (Mom & LittleDude Bundle Gift) script"
-  },
-  {
-   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
-   "rule": "claim_status",
-   "severity": "warn",
-   "where": "concept 2 (Gift Card Freedom) script"
-  },
-  {
-   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
-   "rule": "claim_status",
-   "severity": "warn",
-   "where": "concept 3 (The ‘Nothing’ Gift for Him) script"
-  },
-  {
-   "message": "NEEDS_REVIEW: \"Badge: As seen on Shark Tank\": the ledger says unverified: read 2026-11-27: \"As seen in Shop the fan favorites! From our original Shark Tank-featured DudeRobe to our top-rated lounge pants, see why 300k+ dudes have upgraded their downtime.\"",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 1 (Mom & LittleDude Bundle Gift) script"
-  },
-  {
-   "message": "NEEDS_REVIEW: \"Badge: As seen on Shark Tank\": the ledger says unverified: read 2026-11-27: \"As seen in Shop the fan favorites! From our original Shark Tank-featured DudeRobe to our top-rated lounge pants, see why 300k+ dudes have upgraded their downtime.\"",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 2 (Gift Card Freedom) script"
-  },
-  {
-   "message": "NEEDS_REVIEW: \"Badge: As seen on Shark Tank\": the ledger says unverified: read 2026-11-27: \"As seen in Shop the fan favorites! From our original Shark Tank-featured DudeRobe to our top-rated lounge pants, see why 300k+ dudes have upgraded their downtime.\"",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 3 (The ‘Nothing’ Gift for Him) script"
-  }
- ]
+ "title": "Holiday Gift Guide for Mums - DudeRobe",
+ "violations": []
 }
