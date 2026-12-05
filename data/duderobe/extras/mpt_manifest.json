@@ -1,0 +1,45 @@
+{
+ "cost_usd": 0.0,
+ "ended": "2026-12-05T04:40:35Z",
+ "run": "mpt-duderobe-2026-12-05",
+ "started": "2026-12-05T04:40:35Z",
+ "status": "complete",
+ "steps": [
+  {
+   "cost_usd": 0.0,
+   "gate": [],
+   "input_hash": "c6c416878d3dcc29",
+   "note": "",
+   "output": "data/_drafts/duderobe/concept-1-75f7beea.mp4",
+   "provider": "",
+   "seconds": 90.182,
+   "status": "ok",
+   "step": "concept 1",
+   "tool": "moneyprinterturbo"
+  },
+  {
+   "cost_usd": 0.0,
+   "gate": [],
+   "input_hash": "97cf4d2a91b11b40",
+   "note": "",
+   "output": "data/_drafts/duderobe/concept-2-0842f6b0.mp4",
+   "provider": "",
+   "seconds": 60.101,
+   "status": "ok",
+   "step": "concept 2",
+   "tool": "moneyprinterturbo"
+  },
+  {
+   "cost_usd": 0.0,
+   "gate": [],
+   "input_hash": "720103bf9537777e",
+   "note": "",
+   "output": "data/_drafts/duderobe/concept-3-049da0c4.mp4",
+   "provider": "",
+   "seconds": 80.149,
+   "status": "ok",
+   "step": "concept 3",
+   "tool": "moneyprinterturbo"
+  }
+ ]
+}

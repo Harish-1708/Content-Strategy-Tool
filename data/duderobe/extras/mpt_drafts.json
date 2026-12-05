@@ -1,0 +1,58 @@
+{
+ "drafts": [
+  {
+   "at": "2026-12-05T04:40:35Z",
+   "failures": [],
+   "label": "concept 1",
+   "measured": {
+    "bytes": 9337860,
+    "duration_s": 14.4,
+    "has_audio": true,
+    "height": 1920,
+    "width": 1080
+   },
+   "passed": true,
+   "path": "data/_drafts/duderobe/concept-1-75f7beea.mp4",
+   "task_id": "75f7beea-ed60-4888-a84d-9aad9324d8a0",
+   "videos": [
+    "/tasks/75f7beea-ed60-4888-a84d-9aad9324d8a0/final-1.mp4"
+   ]
+  },
+  {
+   "at": "2026-12-05T04:40:35Z",
+   "failures": [],
+   "label": "concept 2",
+   "measured": {
+    "bytes": 3496532,
+    "duration_s": 12.1,
+    "has_audio": true,
+    "height": 1920,
+    "width": 1080
+   },
+   "passed": true,
+   "path": "data/_drafts/duderobe/concept-2-0842f6b0.mp4",
+   "task_id": "0842f6b0-5322-446f-a8e9-86cf54ab6149",
+   "videos": [
+    "/tasks/0842f6b0-5322-446f-a8e9-86cf54ab6149/final-1.mp4"
+   ]
+  },
+  {
+   "at": "2026-12-05T04:40:35Z",
+   "failures": [],
+   "label": "concept 3",
+   "measured": {
+    "bytes": 8120396,
+    "duration_s": 13.77,
+    "has_audio": true,
+    "height": 1920,
+    "width": 1080
+   },
+   "passed": true,
+   "path": "data/_drafts/duderobe/concept-3-049da0c4.mp4",
+   "task_id": "049da0c4-5fe6-43d5-9fea-67d7167916c3",
+   "videos": [
+    "/tasks/049da0c4-5fe6-43d5-9fea-67d7167916c3/final-1.mp4"
+   ]
+  }
+ ]
+}
