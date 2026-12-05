@@ -5423,8 +5423,8 @@
      },
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens": 742
+      "requests": 5,
+      "tokens": 1382
      },
      "story_review_json": {
       "cost_usd": 0.0,
@@ -5441,17 +5441,17 @@
      },
      "pollinations/openai-fast": {
       "cost_usd": 0.0,
-      "requests": 5,
-      "tokens_in": 1837,
-      "tokens_out": 9741
+      "requests": 6,
+      "tokens_in": 2002,
+      "tokens_out": 10216
      }
     },
     "cost_usd": 0.0,
     "failures": 4,
-    "latency_ms": 48166,
-    "requests": 7,
-    "tokens_in": 2579,
-    "tokens_out": 9741
+    "latency_ms": 54398,
+    "requests": 8,
+    "tokens_in": 2744,
+    "tokens_out": 10216
    },
    "requesty": {
     "by_lane": {

@@ -7479,7 +7479,7 @@
   "ai:pollinations|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 3,
+   "consecutive_successes": 4,
    "history": [
     {
      "at": "2026-11-25T07:35:51Z",
@@ -8075,6 +8075,13 @@
      "items": 1,
      "ms": 18934,
      "ok": true
+    },
+    {
+     "at": "2026-12-05T15:01:21Z",
+     "code": "",
+     "items": 1,
+     "ms": 6232,
+     "ok": true
     }
    ],
    "last_error": {
@@ -8082,7 +8089,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-05T07:16:09Z",
+   "last_success": "2026-12-05T15:01:21Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:pollinations",
