@@ -4576,7 +4576,7 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Detail_Shot.png?v=1788481874",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Redesign-3.png?v=1788481874"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "",
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [
@@ -4632,7 +4632,7 @@
      "title": "S / Buffalo Plaid"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753141952623,
      "options": [
