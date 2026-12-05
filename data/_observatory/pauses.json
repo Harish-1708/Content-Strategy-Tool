@@ -27,6 +27,10 @@
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
  },
+ "chaindrugreview.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
  "chubbiesshorts.com": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
@@ -75,6 +79,10 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "hungryroot.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
  "kayarize.com": {
   "delay": 5,
   "updated": "2026-11-11T04:34:22Z"
@@ -99,13 +107,25 @@
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
  },
+ "mealplans.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
  "mycarpe.com": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
  },
+ "pandapilot.app": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
  "peanutbutter.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
+ },
+ "purposefuelfoods.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
  },
  "rocketreach.co": {
   "delay": 5,
@@ -115,6 +135,10 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "savvyy.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
  "skims.com": {
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
@@ -122,6 +146,10 @@
  "snackcrate.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
+ },
+ "snoozeband.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
  },
  "spoon.com": {
   "delay": 5,
@@ -138,6 +166,18 @@
  "theoodie.com": {
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
+ },
+ "thesnkrdaddy.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
+ "threads.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
+ "troovyfoods.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
  },
  "www.balanced.org": {
   "delay": 5,
@@ -167,6 +207,10 @@
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
  },
+ "www.hungryroot.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
  "www.madepants.com": {
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
@@ -175,6 +219,10 @@
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
  },
+ "www.mealplans.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
  "www.peanutbutter.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
@@ -182,6 +230,14 @@
  "www.snackcrate.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
+ },
+ "www.snoozeband.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
+ },
+ "www.threads.com": {
+  "delay": 5,
+  "updated": "2026-12-05T19:28:38Z"
  },
  "xsuit.com": {
   "delay": 5,
