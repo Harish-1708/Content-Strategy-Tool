@@ -4195,197 +4195,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 2,
+   "consecutive_successes": 6,
    "history": [
-    {
-     "at": "2026-11-18T16:50:42Z",
-     "code": "",
-     "items": 1,
-     "ms": 2460,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T07:35:49Z",
-     "code": "",
-     "items": 1,
-     "ms": 1465,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T07:36:09Z",
-     "code": "",
-     "items": 1,
-     "ms": 1110,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T07:36:52Z",
-     "code": "",
-     "items": 1,
-     "ms": 1029,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T07:37:00Z",
-     "code": "",
-     "items": 1,
-     "ms": 883,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T07:37:09Z",
-     "code": "",
-     "items": 1,
-     "ms": 1084,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T07:37:21Z",
-     "code": "",
-     "items": 1,
-     "ms": 940,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T07:37:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 1328,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T09:08:39Z",
-     "code": "",
-     "items": 1,
-     "ms": 2568,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T09:23:15Z",
-     "code": "",
-     "items": 1,
-     "ms": 2583,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T09:40:25Z",
-     "code": "",
-     "items": 1,
-     "ms": 7177,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T09:40:32Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-11-25T09:40:32Z",
-     "code": "",
-     "items": 1,
-     "ms": 3908,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T09:40:36Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-11-25T09:46:00Z",
-     "code": "",
-     "items": 1,
-     "ms": 5698,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T09:46:06Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-11-25T09:55:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 6406,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T09:55:54Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-11-25T09:55:54Z",
-     "code": "",
-     "items": 1,
-     "ms": 3531,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T09:55:57Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-11-25T09:55:57Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-11-25T09:57:54Z",
-     "code": "",
-     "items": 1,
-     "ms": 8166,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T09:58:02Z",
-     "code": "",
-     "items": 1,
-     "ms": 5281,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T10:03:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 4958,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T10:03:32Z",
-     "code": "",
-     "items": 1,
-     "ms": 2842,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T10:05:57Z",
-     "code": "",
-     "items": 1,
-     "ms": 5841,
-     "ok": true
-    },
-    {
-     "at": "2026-11-25T10:06:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 5695,
-     "ok": true
-    },
     {
      "at": "2026-11-25T10:09:28Z",
      "code": "",
@@ -5757,6 +5568,34 @@
      "items": 1,
      "ms": 726,
      "ok": true
+    },
+    {
+     "at": "2026-12-06T14:01:25Z",
+     "code": "",
+     "items": 1,
+     "ms": 2485,
+     "ok": true
+    },
+    {
+     "at": "2026-12-06T14:01:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 652,
+     "ok": true
+    },
+    {
+     "at": "2026-12-06T14:32:22Z",
+     "code": "",
+     "items": 1,
+     "ms": 765,
+     "ok": true
+    },
+    {
+     "at": "2026-12-06T14:32:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 782,
+     "ok": true
     }
    ],
    "last_error": {
@@ -5764,7 +5603,7 @@
     "code": "RATE_LIMITED",
     "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-05T19:28:38Z",
+   "last_success": "2026-12-06T14:32:31Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -7779,7 +7618,7 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "consecutive_successes": 0,
    "history": [
     {
@@ -8453,10 +8292,24 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-06T14:32:22Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-06T14:32:22Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-05T19:21:34Z",
+    "at": "2026-12-06T14:32:22Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },

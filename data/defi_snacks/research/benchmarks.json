@@ -3,45 +3,36 @@
   "apple": {
    "candidates": [
     {
-     "ads": 1,
-     "likes": 41933459,
-     "name": "AliExpress",
-     "page_id": "430909280317152"
+     "ads": 0,
+     "likes": 0,
+     "name": "Apple",
+     "page_id": "",
+     "url": "https://www.facebook.com/apple"
     },
     {
-     "ads": 1,
-     "likes": 39489605,
-     "name": "Nike",
-     "page_id": "15087023444"
+     "ads": 0,
+     "likes": 0,
+     "name": "Apple Store",
+     "page_id": "",
+     "url": "https://www.facebook.com/apple.store"
     },
     {
-     "ads": 3,
-     "likes": 28946866,
-     "name": "Alibaba.com",
-     "page_id": "22437985072"
-    },
-    {
-     "ads": 2,
-     "likes": 1198360,
-     "name": "Amazon.com.br",
-     "page_id": "110087709157562"
-    },
-    {
-     "ads": 1,
-     "likes": 829636,
-     "name": "Bigbasket",
-     "page_id": "139311472851666"
+     "ads": 0,
+     "likes": 0,
+     "name": "Apple TV (@appletv)",
+     "page_id": "",
+     "url": "https://www.facebook.com/appletv"
     }
    ],
-   "checked_at": "2026-12-05T13:26:23Z",
+   "checked_at": "2026-12-06T14:01:16Z",
    "kind": "benchmark",
    "name": "Apple",
-   "page_id": "",
+   "page_id": "100064606995009",
    "page_likes": 0,
-   "page_name": "",
-   "reason": "other advertisers turned up, but none has a name like this one",
-   "source": "auto",
-   "status": "unresolved"
+   "page_name": "Apple",
+   "reason": "found with Serper and confirmed as the main official page by the AI reviewer: This is Apple’s official global Facebook page, not a regional or subsidiary page. (https://www.facebook.com/apple)",
+   "source": "serper_review",
+   "status": "resolved"
   },
   "bitsmithagency": {
    "candidates": [
@@ -464,6 +455,25 @@
    "source": "auto",
    "status": "resolved"
   },
+  "troovyfoods": {
+   "candidates": [
+    {
+     "ads": 10,
+     "likes": 68528,
+     "name": "Troovy Foods",
+     "page_id": "106457868854572"
+    }
+   ],
+   "checked_at": "2026-12-06T14:01:16Z",
+   "kind": "benchmark",
+   "name": "Troovy Foods",
+   "page_id": "106457868854572",
+   "page_likes": 68528,
+   "page_name": "Troovy Foods",
+   "reason": "the only advertiser page named exactly this",
+   "source": "auto",
+   "status": "resolved"
+  },
   "tropicalsmoothiecafe": {
    "candidates": [
     {
@@ -516,6 +526,25 @@
    "page_id": "152290218141343",
    "page_likes": 1341859,
    "page_name": "Whirlpool",
+   "reason": "the only advertiser page named exactly this",
+   "source": "auto",
+   "status": "resolved"
+  },
+  "wholetruthfoods": {
+   "candidates": [
+    {
+     "ads": 10,
+     "likes": 13792,
+     "name": "The Whole Truth Foods",
+     "page_id": "108531977179455"
+    }
+   ],
+   "checked_at": "2026-12-06T14:01:16Z",
+   "kind": "benchmark",
+   "name": "The Whole Truth Foods",
+   "page_id": "108531977179455",
+   "page_likes": 13792,
+   "page_name": "The Whole Truth Foods",
    "reason": "the only advertiser page named exactly this",
    "source": "auto",
    "status": "resolved"

@@ -1,8 +1,9 @@
 {
- "ads": 1202,
- "at": "2026-12-05T13:53:29Z",
+ "ads": 1261,
+ "at": "2026-12-06T14:31:11Z",
  "lines": [
-  "Public engagement matched to 0 of 1202 ad(s) (0% coverage); a proxy only.",
+  "Public engagement matched to 0 of 1261 ad(s) (0% coverage); a proxy only.",
+  "Why: 520 of the 1261 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],

@@ -77,9 +77,21 @@
    "at": "2026-12-05",
    "yes": false
   },
+  "competitor noticed: prrissccillaaaa": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "competitor noticed: rsquaredbakery": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "competitor noticed: skims": {
    "at": "2026-12-02",
    "yes": true
+  },
+  "competitor noticed: styledbyweezee": {
+   "at": "2026-12-06",
+   "yes": false
   },
   "competitor noticed: taympala": {
    "at": "2026-12-05",
@@ -93,6 +105,10 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "competitor noticed: whatsinlivscart": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "dario oss models": {
    "at": "2026-11-25",
    "yes": false
@@ -101,8 +117,20 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "emmafy: 4 new product page(s) in the sitemap": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: 4 new products appeared together: belty – the chunky buckle belt, denim collar sweatshirt, coiny – the quilted card pouch, keyly – the wristlet keychain": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "emmafy: announcement bar changed on https://emmafy.com/: now \"cyber week - up to 70% off\"": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: beary – the warmest bear hat added to bogo (position 14)": {
+   "at": "2026-12-06",
    "yes": false
   },
   "emmafy: belty – the chunky buckle belt went on sale: $49.97 (was $124.97, 60% off)": {
@@ -117,12 +145,32 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "emmafy: clutchy - halloween edition added to bogo (position 42)": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "emmafy: cupholder - crossbody bag removed from bogo": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: cute cat ear plush hat went on sale: $29.97 (was $74.97, 60% off)": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "emmafy: cute cat ear plush hat: $39.97 to $29.97 (-25.0%)": {
    "at": "2026-12-03",
    "yes": false
   },
   "emmafy: denim collar sweatshirt: $59.90 to $49.90 (-16.7%)": {
    "at": "2026-12-03",
+   "yes": false
+  },
+  "emmafy: glossy - the wipe-clean tote bag added to best sellers (position 1)": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: gofree - halloween edition added to bogo (position 19)": {
+   "at": "2026-12-06",
    "yes": false
   },
   "emmafy: golden initial - bag charm: $14.97 to $17.97 (+20.0%)": {
@@ -133,12 +181,20 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "emmafy: jewelcase - jewelry travel organizer case removed from bogo": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "emmafy: keyly – the wristlet keychain wallet: $39.97 to $29.97 (-25.0%)": {
    "at": "2026-12-02",
    "yes": false
   },
   "emmafy: new page page: https://emmafy.com/pages/barrely-lst5-hf-p1xo6t": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/beary-lst6-29sedw": {
+   "at": "2026-12-06",
    "yes": false
   },
   "emmafy: new page page: https://emmafy.com/pages/beary-lst7-mt-p9mtho": {
@@ -153,6 +209,14 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "emmafy: new page page: https://emmafy.com/pages/beary-lst8-sns9wv": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/bf-clothing-lst1-vgpzqy": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "emmafy: new page page: https://emmafy.com/pages/bucky-lst10-hf-y1xlol": {
    "at": "2026-12-02",
    "yes": false
@@ -161,8 +225,24 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "emmafy: new page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst1-5io4oi": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst2-mt-71k837": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst3-a90111": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "emmafy: new page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst3-hf-a90111": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst4-rakh2n": {
+   "at": "2026-12-06",
    "yes": false
   },
   "emmafy: new page page: https://emmafy.com/pages/glossy-lst10-hf-pftrov": {
@@ -173,12 +253,28 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "emmafy: new page page: https://emmafy.com/pages/hooded-shacket-lst2-iobowy": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/hooded-shacket-lst3-e0tiur": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "emmafy: new page page: https://emmafy.com/pages/hooded-shacket-lst3-mt-e0tiur": {
    "at": "2026-12-03",
    "yes": false
   },
   "emmafy: new page page: https://emmafy.com/pages/hooded-shacket-lst4-hf-kfg41l": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/hooded-shacket-lst4-kfg41l": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/packly-lst1-vhqqo6": {
+   "at": "2026-12-06",
    "yes": false
   },
   "emmafy: new page page: https://emmafy.com/pages/standy-lst10-hf-chl85z": {
@@ -193,6 +289,10 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "emmafy: new page page: https://emmafy.com/pages/winter-clothing-lst1-p5u0wm": {
+   "at": "2026-12-06",
+   "yes": true
+  },
   "emmafy: new page page: https://emmafy.com/pages/xmas-shacket-lst7-mt-ovj3c7": {
    "at": "2026-12-02",
    "yes": false
@@ -201,8 +301,24 @@
    "at": "2026-12-03",
    "yes": false
   },
+  "emmafy: new product: belty – the chunky buckle belt at $99.94 (in clothing, solo)": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: new product: coiny – the quilted card pouch at $29.97 (in gofree-and-wallet, wallets)": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: new product: denim collar sweatshirt at $59.90 (in clothing, solo)": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "emmafy: new product: glossy – the hands-free shoulder tote at $59.97 (in bags, gofree-and-wallet, totes-shoulder)": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: new product: keyly – the wristlet keychain wallet at $39.97 (in gofree-accessories, bags, gofree-and-wallet)": {
+   "at": "2026-12-06",
    "yes": false
   },
   "emmafy: new product: toty – the big knit tote at $59.97 (in bags, solo, totes-shoulder)": {
@@ -277,29 +393,157 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "emmafy: plaidy – the everyday crossbody bag: discount 50% to 60%": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "emmafy: removed: shelly – the clear hard shell cases (missing since 2026-11-23)": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: rfid blocking passport wallet removed from bogo": {
+   "at": "2026-12-06",
    "yes": false
   },
   "emmafy: shadey — the cutest aviator sunglasses added to bogo (position 20)": {
    "at": "2026-12-03",
    "yes": false
   },
+  "emmafy: slouchy – the coziest boot socks (5 pairs) added to bogo (position 34)": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "emmafy: starry – the holographic toiletry bag removed from bogo": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "emmafy: starry – the holographic toiletry bag went on sale: $29.97 (was $74.97, 60% off)": {
    "at": "2026-12-03",
+   "yes": false
+  },
+  "emmafy: starry – the holographic toiletry bag: $39.97 to $29.97 (-25.0%)": {
+   "at": "2026-12-06",
    "yes": false
   },
   "emmafy: statshy - halloween edition added to bogo (position 40)": {
    "at": "2026-12-03",
    "yes": false
   },
+  "emmafy: tooly – the travel hair tool pouch: $29.97 to $24.97 (-16.7%)": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: travelsmart - the roomiest carry-on bag added to bogo (position 13)": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "emmafy: vaulty – the large capacity rfid blocking wallet removed from bogo": {
+   "at": "2026-12-06",
+   "yes": true
+  },
   "emmafy: wipey – the cutest wipes bag added to bogo (position 29)": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: wipey – the cutest wipes bag went on sale: $19.97 (was $49.97, 60% off)": {
+   "at": "2026-12-06",
    "yes": false
   },
   "emmafy: wipey – the cutest wipes bag: $19.97 to $29.97 (+50.1%)": {
    "at": "2026-12-02",
    "yes": false
+  },
+  "emmafy: wipey – the cutest wipes bag: $24.97 to $19.97 (-20.0%)": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: announcement bar changed on https://freethesheep.com/: now \"black friday: up to 75% off black friday: up to 75% off\"": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: eden blanket is sold out": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: eden blanket removed from holiday gifts for her": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: eden blanket removed from holiday gifts for him": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: m87 sound guards is sold out": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: m87 sound guards removed from holiday gifts for her": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: m87 sound guards removed from holiday gifts for him": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: m87 sound guards removed from holiday gifts under $100": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: m87 sound guards removed from holiday gifts under $50": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: new collection page: https://freethesheep.com/collections/cozy-gifts-for-couples": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: new collection page: https://freethesheep.com/collections/gifts-for-gamers": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: new collection page: https://freethesheep.com/collections/gifts-for-the-person-who-has-everything": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: new collection page: https://freethesheep.com/collections/holiday-gifts-under-25": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: new collection page: https://freethesheep.com/collections/holiday-gifts-under-30": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: new collection page: https://freethesheep.com/collections/the-obsidian-black-edit": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: new collection: cozy gifts for couples (8 products)": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: new collection: gifts for gamers (7 products)": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: new collection: gifts for people who are always cold (7 products)": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: new collection: gifts for the person who has everything (8 products)": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: new collection: holiday gifts under $25 (3 products)": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "free the sheep: new collection: holiday gifts under $30 (6 products)": {
+   "at": "2026-12-06",
+   "yes": false
+  },
+  "free the sheep: offers on https://freethesheep.com/: added 50% off, 75% off; ended 65% off": {
+   "at": "2026-12-06",
+   "yes": true
   },
   "holy": {
    "at": "2026-12-05",

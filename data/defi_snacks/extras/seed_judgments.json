@@ -45,6 +45,10 @@
    "at": "2026-12-04",
    "yes": true
   },
+  "competitor noticed: daily.healthy.supp": {
+   "at": "2026-12-06",
+   "yes": true
+  },
   "competitor noticed: defisnacks_": {
    "at": "2026-12-04",
    "yes": true
@@ -59,6 +63,14 @@
   },
   "competitor noticed: eryn carroll": {
    "at": "2026-12-04",
+   "yes": true
+  },
+  "competitor noticed: flavourful.spoonss": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "competitor noticed: graingang.in": {
+   "at": "2026-12-06",
    "yes": true
   },
   "competitor noticed: grapes from california": {
@@ -77,6 +89,14 @@
    "at": "2026-12-04",
    "yes": true
   },
+  "competitor noticed: hungryroot": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "competitor noticed: judithcudworth": {
+   "at": "2026-12-06",
+   "yes": true
+  },
   "competitor noticed: kiddikind": {
    "at": "2026-12-04",
    "yes": true
@@ -85,8 +105,20 @@
    "at": "2026-12-04",
    "yes": true
   },
+  "competitor noticed: liquid youth nutrition": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "competitor noticed: mealplans": {
+   "at": "2026-12-06",
+   "yes": true
+  },
   "competitor noticed: muse": {
    "at": "2026-12-04",
+   "yes": true
+  },
+  "competitor noticed: nanatastycom": {
+   "at": "2026-12-06",
    "yes": true
   },
   "competitor noticed: nutridoo": {
@@ -105,20 +137,44 @@
    "at": "2026-12-05",
    "yes": true
   },
+  "competitor noticed: sarahsplates": {
+   "at": "2026-12-06",
+   "yes": true
+  },
   "competitor noticed: skippy peanut butter": {
    "at": "2026-12-04",
+   "yes": true
+  },
+  "competitor noticed: stars + honey": {
+   "at": "2026-12-06",
    "yes": true
   },
   "competitor noticed: sunfeast farmlite": {
    "at": "2026-12-04",
    "yes": true
   },
+  "competitor noticed: the whole truth foods": {
+   "at": "2026-12-06",
+   "yes": true
+  },
   "competitor noticed: thehealthycrunch.co": {
    "at": "2026-12-04",
    "yes": true
   },
+  "competitor noticed: thesouthfactory": {
+   "at": "2026-12-06",
+   "yes": true
+  },
+  "competitor noticed: things0fbeauty": {
+   "at": "2026-12-06",
+   "yes": false
+  },
   "competitor noticed: this_tribe_of_ours": {
    "at": "2026-12-04",
+   "yes": true
+  },
+  "competitor noticed: troovyfoods": {
+   "at": "2026-12-06",
    "yes": true
   },
   "competitor noticed: vegansupply": {
