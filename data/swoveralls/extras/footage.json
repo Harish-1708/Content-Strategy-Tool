@@ -162,6 +162,27 @@
    "width": 720
   },
   {
+   "file_id": "1RDFVZSXMCCxa5mGXOUBzy88WHH50UT-B",
+   "height": 1280,
+   "id": "FT-78b9a1",
+   "kind": "video",
+   "modified": "2026-12-06",
+   "name": "instagram-DgLlr_wszkU.mp4",
+   "path": "own-public/instagram",
+   "seconds": 32.7,
+   "shape": "vertical",
+   "size_mb": 4.2,
+   "tags": [
+    "own",
+    "public",
+    "instagram",
+    "dgllr",
+    "wszku"
+   ],
+   "url": "https://drive.google.com/file/d/1RDFVZSXMCCxa5mGXOUBzy88WHH50UT-B/view",
+   "width": 720
+  },
+  {
    "file_id": "1Ean-_iE_KjXUs2BjJeWYLB5iTJxSHTK7",
    "height": 1280,
    "id": "FT-693524",
@@ -483,13 +504,13 @@
    "width": 720
   }
  ],
- "count": 22,
+ "count": 23,
  "folder_id": "1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "folder_url": "https://drive.google.com/drive/folders/1GtILpzdtECr3Xayquukvck8raVGgMfGO",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 836.7,
- "updated": "2026-12-05T06:00:43Z",
- "videos": 22,
+ "total_seconds": 869.4,
+ "updated": "2026-12-06T02:36:15Z",
+ "videos": 23,
  "without_length": 0
 }

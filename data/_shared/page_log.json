@@ -5,11 +5,6 @@
   "tiktok": 103
  },
  "days": {
-  "2026-11-14": {
-   "instagram": 27,
-   "meta_ads": 100,
-   "tiktok": 74
-  },
   "2026-11-15": {
    "instagram": 16,
    "meta_ads": 57,
@@ -66,24 +61,13 @@
    "instagram": 2,
    "meta_ads": 97,
    "tiktok": 2
+  },
+  "2026-12-06": {
+   "instagram": 3
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-11-27T09:09:14Z",
-    "by": "acceptance",
-    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_COOKIES was not accepted from this runner. This cannot tell an expired session from one the site refuses from a datacenter address: when the cookies are not expired by d",
-    "pages": 1,
-    "state": "login_wall"
-   },
-   {
-    "at": "2026-11-28T03:34:40Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 55/100: iamannasweet On Fridays We Wear Overalls! 🎨👭",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-11-30T18:19:34Z",
     "by": "acceptance",
@@ -132,6 +116,27 @@
     "detail": "Collect read 2 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-06T02:36:15Z",
+    "by": "footage",
+    "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
+    "pages": 1,
+    "state": "error"
+   },
+   {
+    "at": "2026-12-06T02:36:15Z",
+    "by": "footage",
+    "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
+    "pages": 1,
+    "state": "error"
+   },
+   {
+    "at": "2026-12-06T02:36:15Z",
+    "by": "footage",
+    "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
+    "pages": 1,
+    "state": "error"
    }
   ],
   "meta_ads": [
@@ -273,17 +278,17 @@
   ]
  },
  "last": {
-  "instagram": "2026-12-05T03:19:52Z",
+  "instagram": "2026-12-06T02:36:15Z",
   "meta_ads": "2026-12-05T13:26:23Z",
   "tiktok": "2026-12-05T03:19:52Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-05T03:19:52Z",
-   "by": "collect",
-   "detail": "Collect read 2 page(s)",
-   "pages": 0,
-   "state": "ok"
+   "at": "2026-12-06T02:36:15Z",
+   "by": "footage",
+   "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
+   "pages": 1,
+   "state": "error"
   },
   "meta_ads": {
    "at": "2026-12-05T13:26:23Z",

@@ -162,14 +162,14 @@
   },
   {
    "file_id": "1N-j-RLCheuKwEQFOCfsVQkgeP-77SjOV",
-   "height": null,
+   "height": 1280,
    "id": "FT-a931f6",
    "kind": "video",
    "modified": "2026-12-05",
    "name": "instagram-Dgi4s72CGF2.mp4",
    "path": "own-public/instagram",
-   "seconds": null,
-   "shape": "",
+   "seconds": 29.9,
+   "shape": "vertical",
    "size_mb": 7.1,
    "tags": [
     "own",
@@ -178,7 +178,7 @@
     "dgi4s72cgf2"
    ],
    "url": "https://drive.google.com/file/d/1N-j-RLCheuKwEQFOCfsVQkgeP-77SjOV/view",
-   "width": null
+   "width": 720
   }
  ],
  "count": 9,
@@ -186,8 +186,8 @@
  "folder_url": "https://drive.google.com/drive/folders/1S1nbgv63plj_j0LK0H6-qPXac2zHHj0g",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 269.2,
- "updated": "2026-12-05T06:00:43Z",
+ "total_seconds": 299.1,
+ "updated": "2026-12-06T02:36:15Z",
  "videos": 9,
- "without_length": 1
+ "without_length": 0
 }

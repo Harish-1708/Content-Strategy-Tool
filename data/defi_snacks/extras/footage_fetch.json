@@ -6,6 +6,30 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-06T02:36:15Z",
+   "post": "DgEY-xgsqBy",
+   "why": "Video info extraction failed: HTTP Error 401: Unauthorized (caused by <HTTPError 401: Unauthorized>)"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-06T02:36:15Z",
+   "post": "DgBkvCkGx1G",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-06T02:36:15Z",
+   "post": "Df3aDSCNXFT",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-06T02:36:15Z",
+   "post": "Dfp5V7wlF36",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-05T06:00:43Z",
    "post": "Df3aDSCNXFT",
    "why": "There is no video in this post"
@@ -249,5 +273,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
   }
  },
- "updated": "2026-12-05T06:00:43Z"
+ "updated": "2026-12-06T02:36:15Z"
 }
