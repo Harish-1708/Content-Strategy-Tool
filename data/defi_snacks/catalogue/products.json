@@ -1,7 +1,134 @@
 {
  "brand": "defi_snacks",
- "count": 15,
+ "count": 18,
  "products": [
+  {
+   "allergens": "Milk; Milk and Peanuts",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "",
+   "description": "Pre-order: ships starting January 31, 2027. It's like bark and a chocolate chip cookie had a baby. Fully chocolate, all the way through. Break it for your enjoyment, or don't. Perfect on the go. Two flavors, so you never have to choose. How to enjoy. One patty a day. Each one is individually wrapped, so it goes wherever you do. Gluten free. Half of each flavor. 6-Pack: 6 patties (3 of each). 12-Pack: 12 patties (6 of each). 24-Pack: 24 patties (12 of each). Individually wrapped patties: 1.6 oz (45 g) each. Dark Chocolate Pink Himalayan Salt - 11g protein per patty Dark chocolate. Pink salt. Refuse to choose. Real decadent dark chocolate with a hit of mineral-rich pink Himalayan salt that makes the chocolate pop. INGREDIENTS: Dark Chocolate (chocolate liquor, cane sugar, cocoa butter, sunflower lecithin, vanilla bean), Sprouted Organic Buckwheat, Whey Crisp (whey protein isolate, tapioca starch, sunflower lecithin, sunflower oil, calcium carbonate), Micellar Casein Protein Powder, Cocoa Butter, Pink Himalayan Salt. Contains Milk. Milk Chocolate Peanut Butter & Pink Himalayan Salt - 10g protein per patty Chocolate meets peanut butter. Backbone included. Real decadent milk chocolate with crunchy roasted peanuts for bold flavor, finished with a hit of pink Himalayan salt. INGREDIENTS: Milk Chocolate (cane sugar, whole milk powder, cocoa butter, chocolate liquor, sunflower lecithin, vanilla bean), Whey Crisp (whey protein isolate, tapioca starch), Micellar Casein Protein Powder, Sprouted Organic Buckwheat, Chopped Roasted Peanuts, Cocoa Butter, Ground Roasted Peanuts, Pink Himalayan Salt. Contains Milk and Peanuts. Produced in a facility that processes nuts, milk, sesame, eggs, wheat, peanuts, soy.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "allergens": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Milk",
+      "Milk and Peanuts"
+     ]
+    },
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 1722
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 9
+     }
+    },
+    "ingredients": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Dark Chocolate (chocolate liquor, cane sugar, cocoa butter, sunflower lecithin, vanilla bean), Sprouted Organic Buckwheat, Whey Crisp (whey protein isolate, tapioca starch, sunflower lecithin, sunflower oil, calcium carbonate), Micellar Casein Protein Powder, Cocoa Butter, Pink Himalayan Salt",
+      "Milk Chocolate (cane sugar, whole milk powder, cocoa butter, chocolate liquor, sunflower lecithin, vanilla bean), Whey Crisp (whey protein isolate, tapioca starch), Micellar Casein Protein Powder, Sprouted Organic Buckwheat, Chopped Roasted Peanuts, Cocoa Butter, Ground Roasted Peanuts, Pink Himalayan Salt"
+     ]
+    },
+    "nutrition_facts": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": "11g protein"
+    }
+   },
+   "family": "2-Flavor Crispy Superfood Patty Variety Pack",
+   "flags": [],
+   "handle": "2-flavor-crispy-superfood-patty-variety-pack",
+   "image_count": 9,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-patty-variety-2-flavor.jpg?v=1796508677",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-dcs-patty-card.jpg?v=1796508676",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-mcpb-patty-card.jpg?v=1796508676",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-dcs-patty-back.png?v=1796506906",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-mcpb-patty-back.png?v=1796506906",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-dcs-patty-nutrition-facts.png?v=1796506905",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-mcpb-patty-nutrition-facts.png?v=1796506905",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-dcs-patty-caddie.jpg?v=1796506905",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-mcpb-patty-caddie.png?v=1796506906"
+   ],
+   "in_stock": true,
+   "ingredients": "Dark Chocolate (chocolate liquor, cane sugar, cocoa butter, sunflower lecithin, vanilla bean), Sprouted Organic Buckwheat, Whey Crisp (whey protein isolate, tapioca starch, sunflower lecithin, sunflower oil, calcium carbonate), Micellar Casein Protein Powder, Cocoa Butter, Pink Himalayan Salt || Milk Chocolate (cane sugar, whole milk powder, cocoa butter, chocolate liquor, sunflower lecithin, vanilla bean), Whey Crisp (whey protein isolate, tapioca starch), Micellar Casein Protein Powder, Sprouted Organic Buckwheat, Chopped Roasted Peanuts, Cocoa Butter, Ground Roasted Peanuts, Pink Himalayan Salt",
+   "materials": "",
+   "missing_expected": [],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 107.76,
+   "price_min": 38.94,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-patty-variety-2-flavor.jpg?v=1796508677",
+   "product_id": "9702123176174",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "patty-retail",
+    "preorder-ships-2027-01-31",
+    "remove-preorder-note-when-stocked"
+   ],
+   "title": "2-Flavor Crispy Superfood Patty Variety Pack",
+   "url": "https://defi-snacks.com/products/2-flavor-crispy-superfood-patty-variety-pack",
+   "variant_count": 3,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50336614875374,
+     "options": [
+      {
+       "name": "Packs",
+       "value": "6-Pack"
+      }
+     ],
+     "price": 38.94,
+     "sku": "11VARPTY6PK",
+     "title": "6-Pack"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50336015384814,
+     "options": [
+      {
+       "name": "Packs",
+       "value": "12-Pack"
+      }
+     ],
+     "price": 71.88,
+     "sku": "11VARPTY14DAY",
+     "title": "12-Pack"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50336015417582,
+     "options": [
+      {
+       "name": "Packs",
+       "value": "24-Pack"
+      }
+     ],
+     "price": 107.76,
+     "sku": "11VARPTY28DAY",
+     "title": "24-Pack"
+    }
+   ]
+  },
   {
    "allergens": "",
    "audience_hints": [],
@@ -671,6 +798,126 @@
      "price": 111.8,
      "sku": null,
      "title": "12-Pack"
+    }
+   ]
+  },
+  {
+   "allergens": "Milk",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "",
+   "description": "Pre-order: ships starting January 31, 2027. Dark Chocolate Pink Himalayan Salt - DEFI Crispy Superfood Patty It's like bark and a chocolate chip cookie had a baby. Fully chocolate, all the way through. Break it for your enjoyment, or don't. Perfect on the go. Dark chocolate. Pink salt. Refuse to choose. Real decadent dark chocolate with a hit of mineral-rich pink Himalayan salt that makes the chocolate pop. 11g protein per patty. Clean whey and casein protein, a combination of fast and slow absorbing, plus sprouted organic buckwheat for that clean crunch of goodness. How to enjoy. One patty a day. Each one is individually wrapped, so it goes wherever you do. Gluten free. Individually wrapped patties: 1.6 oz (45 g) each. 6-Pack: 6 patties. 12-Pack: 12 patties. 24-Pack: 24 patties. INGREDIENTS: Dark Chocolate (chocolate liquor, cane sugar, cocoa butter, sunflower lecithin, vanilla bean), Sprouted Organic Buckwheat, Whey Crisp (whey protein isolate, tapioca starch, sunflower lecithin, sunflower oil, calcium carbonate), Micellar Casein Protein Powder, Cocoa Butter, Pink Himalayan Salt. Contains Milk. Produced in a facility that processes nuts, milk, sesame, eggs, wheat, peanuts, soy.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "allergens": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Milk"
+     ]
+    },
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 1198
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    },
+    "ingredients": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Dark Chocolate (chocolate liquor, cane sugar, cocoa butter, sunflower lecithin, vanilla bean), Sprouted Organic Buckwheat, Whey Crisp (whey protein isolate, tapioca starch, sunflower lecithin, sunflower oil, calcium carbonate), Micellar Casein Protein Powder, Cocoa Butter, Pink Himalayan Salt"
+     ]
+    },
+    "nutrition_facts": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": "11g protein"
+    }
+   },
+   "family": "Dark Chocolate Pink Himalayan Salt Crispy Superfood Patty",
+   "flags": [],
+   "handle": "dark-chocolate-pink-himalayan-salt-crispy-superfood-patty",
+   "image_count": 4,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-dcs-patty-card.jpg?v=1796508676",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-dcs-patty-back.png?v=1796506906",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-dcs-patty-nutrition-facts.png?v=1796506905",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-dcs-patty-caddie.jpg?v=1796506905"
+   ],
+   "in_stock": true,
+   "ingredients": "Dark Chocolate (chocolate liquor, cane sugar, cocoa butter, sunflower lecithin, vanilla bean), Sprouted Organic Buckwheat, Whey Crisp (whey protein isolate, tapioca starch, sunflower lecithin, sunflower oil, calcium carbonate), Micellar Casein Protein Powder, Cocoa Butter, Pink Himalayan Salt",
+   "materials": "",
+   "missing_expected": [],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 107.76,
+   "price_min": 38.94,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-dcs-patty-card.jpg?v=1796508676",
+   "product_id": "9702122881262",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "patty-retail",
+    "preorder-ships-2027-01-31",
+    "remove-preorder-note-when-stocked"
+   ],
+   "title": "Dark Chocolate Pink Himalayan Salt Crispy Superfood Patty",
+   "url": "https://defi-snacks.com/products/dark-chocolate-pink-himalayan-salt-crispy-superfood-patty",
+   "variant_count": 3,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50336012599534,
+     "options": [
+      {
+       "name": "Packs",
+       "value": "6-Pack"
+      }
+     ],
+     "price": 38.94,
+     "sku": "9DCSPTY7DAY",
+     "title": "6-Pack"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50336012632302,
+     "options": [
+      {
+       "name": "Packs",
+       "value": "12-Pack"
+      }
+     ],
+     "price": 71.88,
+     "sku": "9DCSPTY14DAY",
+     "title": "12-Pack"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50336012665070,
+     "options": [
+      {
+       "name": "Packs",
+       "value": "24-Pack"
+      }
+     ],
+     "price": 107.76,
+     "sku": "9DCSPTY28DAY",
+     "title": "24-Pack"
     }
    ]
   },
@@ -1404,6 +1651,126 @@
      "price": 111.8,
      "sku": null,
      "title": "12-Pack"
+    }
+   ]
+  },
+  {
+   "allergens": "Milk and Peanuts",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "",
+   "description": "Pre-order: ships starting January 31, 2027. Milk Chocolate Peanut Butter & Pink Himalayan Salt - DEFI Crispy Superfood Patty It's like bark and a chocolate chip cookie had a baby. Fully chocolate, all the way through. Break it for your enjoyment, or don't. Perfect on the go. Chocolate meets peanut butter. Backbone included. Real decadent milk chocolate with crunchy roasted peanuts for bold flavor, finished with a hit of pink Himalayan salt. 10g protein per patty. Clean whey and casein protein, a combination of fast and slow absorbing, plus sprouted organic buckwheat for that clean crunch of goodness. How to enjoy. One patty a day. Each one is individually wrapped, so it goes wherever you do. Gluten free. Individually wrapped patties: 1.6 oz (45 g) each. 6-Pack: 6 patties. 12-Pack: 12 patties. 24-Pack: 24 patties. INGREDIENTS: Milk Chocolate (cane sugar, whole milk powder, cocoa butter, chocolate liquor, sunflower lecithin, vanilla bean), Whey Crisp (whey protein isolate, tapioca starch), Micellar Casein Protein Powder, Sprouted Organic Buckwheat, Chopped Roasted Peanuts, Cocoa Butter, Ground Roasted Peanuts, Pink Himalayan Salt. Contains Milk and Peanuts. Produced in a facility that processes nuts, milk, sesame, eggs, wheat, peanuts, soy.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "allergens": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Milk and Peanuts"
+     ]
+    },
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 1258
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    },
+    "ingredients": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Milk Chocolate (cane sugar, whole milk powder, cocoa butter, chocolate liquor, sunflower lecithin, vanilla bean), Whey Crisp (whey protein isolate, tapioca starch), Micellar Casein Protein Powder, Sprouted Organic Buckwheat, Chopped Roasted Peanuts, Cocoa Butter, Ground Roasted Peanuts, Pink Himalayan Salt"
+     ]
+    },
+    "nutrition_facts": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": "10g protein"
+    }
+   },
+   "family": "Milk Chocolate Peanut Butter & Pink Himalayan Salt Crispy Superfood Patty",
+   "flags": [],
+   "handle": "milk-chocolate-peanut-butter-pink-himalayan-salt-crispy-superfood-patty",
+   "image_count": 4,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-mcpb-patty-card.jpg?v=1796508676",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-mcpb-patty-back.png?v=1796506906",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-mcpb-patty-nutrition-facts.png?v=1796506905",
+    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-mcpb-patty-caddie.png?v=1796506906"
+   ],
+   "in_stock": true,
+   "ingredients": "Milk Chocolate (cane sugar, whole milk powder, cocoa butter, chocolate liquor, sunflower lecithin, vanilla bean), Whey Crisp (whey protein isolate, tapioca starch), Micellar Casein Protein Powder, Sprouted Organic Buckwheat, Chopped Roasted Peanuts, Cocoa Butter, Ground Roasted Peanuts, Pink Himalayan Salt",
+   "materials": "",
+   "missing_expected": [],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 107.76,
+   "price_min": 38.94,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi-mcpb-patty-card.jpg?v=1796508676",
+   "product_id": "9702123012334",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "patty-retail",
+    "preorder-ships-2027-01-31",
+    "remove-preorder-note-when-stocked"
+   ],
+   "title": "Milk Chocolate Peanut Butter & Pink Himalayan Salt Crispy Superfood Patty",
+   "url": "https://defi-snacks.com/products/milk-chocolate-peanut-butter-pink-himalayan-salt-crispy-superfood-patty",
+   "variant_count": 3,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50336013713646,
+     "options": [
+      {
+       "name": "Packs",
+       "value": "6-Pack"
+      }
+     ],
+     "price": 38.94,
+     "sku": "10MCPBPTY7DAY",
+     "title": "6-Pack"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50336013746414,
+     "options": [
+      {
+       "name": "Packs",
+       "value": "12-Pack"
+      }
+     ],
+     "price": 71.88,
+     "sku": "10MCPBPTY14DAY",
+     "title": "12-Pack"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 50336013779182,
+     "options": [
+      {
+       "name": "Packs",
+       "value": "24-Pack"
+      }
+     ],
+     "price": 107.76,
+     "sku": "10MCPBPTY28DAY",
+     "title": "24-Pack"
     }
    ]
   },

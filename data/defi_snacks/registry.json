@@ -88,5 +88,23 @@
   "handle": "3-flavor-protein-superfood-shake-variety-pack",
   "presence": "present",
   "title": "3-Flavor Protein Superfood Shake Variety Pack"
+ },
+ "9702122881262": {
+  "first_seen": "2026-12-06T07:31:37Z",
+  "handle": "dark-chocolate-pink-himalayan-salt-crispy-superfood-patty",
+  "presence": "present",
+  "title": "Dark Chocolate Pink Himalayan Salt Crispy Superfood Patty"
+ },
+ "9702123012334": {
+  "first_seen": "2026-12-06T07:31:37Z",
+  "handle": "milk-chocolate-peanut-butter-pink-himalayan-salt-crispy-superfood-patty",
+  "presence": "present",
+  "title": "Milk Chocolate Peanut Butter & Pink Himalayan Salt Crispy Superfood Patty"
+ },
+ "9702123176174": {
+  "first_seen": "2026-12-06T07:31:37Z",
+  "handle": "2-flavor-crispy-superfood-patty-variety-pack",
+  "presence": "present",
+  "title": "2-Flavor Crispy Superfood Patty Variety Pack"
  }
 }

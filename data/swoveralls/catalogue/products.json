@@ -1606,7 +1606,7 @@
    "variant_count": 7,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755990311023,
      "options": [
@@ -5960,7 +5960,7 @@
      "title": "XL / Dino Forest Green"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 67789203800175,
      "options": [
