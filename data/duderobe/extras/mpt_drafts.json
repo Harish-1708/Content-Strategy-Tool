@@ -1,6 +1,24 @@
 {
  "drafts": [
   {
+   "at": "2026-12-06T09:24:42Z",
+   "error": "MPT failed the job (HTTP 200, state -1): {'status': 200, 'message': 'success', 'data': {'task_id': '05ce3693-a635-4bb1-b2a5-f3970fbfbdc7', 'state': -1, 'progress': 40, 'videos': [], 'combined_videos':",
+   "label": "concept 1",
+   "measured": null
+  },
+  {
+   "at": "2026-12-06T09:24:42Z",
+   "error": "MPT failed the job (HTTP 200, state -1): {'status': 200, 'message': 'success', 'data': {'task_id': '9d61122d-5473-438b-afc8-89702f550eaf', 'state': -1, 'progress': 40, 'videos': [], 'combined_videos':",
+   "label": "concept 2",
+   "measured": null
+  },
+  {
+   "at": "2026-12-06T09:24:42Z",
+   "error": "MPT failed the job (HTTP 200, state -1): {'status': 200, 'message': 'success', 'data': {'task_id': '4090b5a5-7873-42e7-943c-44fef8e1b935', 'state': -1, 'progress': 40, 'videos': [], 'combined_videos':",
+   "label": "concept 3",
+   "measured": null
+  },
+  {
    "at": "2026-12-05T04:40:35Z",
    "failures": [],
    "label": "concept 1",
