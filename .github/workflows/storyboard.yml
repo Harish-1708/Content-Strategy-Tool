@@ -23,6 +23,11 @@ on:
         required: false
         type: boolean
         default: true
+      render:
+        description: "render each ready storyboard to a silent draft clip (ffmpeg; no model, no credits); the clips are kept as a run artifact"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -45,23 +50,37 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
 
+      - name: ffmpeg (for the draft clips)
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
       - name: Build it
         env:
           BRAND: ${{ inputs.brand }}
           BRIEF_ID: ${{ inputs.brief_id }}
           CONCEPT: ${{ inputs.concept }}
           STILLS: ${{ inputs.stills }}
+          RENDER: ${{ inputs.render }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
           OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
         run: |
           set -o pipefail
           flag="--stills"; [ "$STILLS" = "false" ] && flag="--no-stills"
+          [ "$RENDER" = "false" ] && flag="$flag --no-render"
           { echo "### Storyboard"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
           python -m contentintel intel --action storyboard --brand "$BRAND" --brief-id "$BRIEF_ID" --concept "${CONCEPT:-0}" $flag 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
+
+      - name: Keep the draft clips
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: storyboard-clips
+          path: out/storyboard/
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Save the data
         if: always()
