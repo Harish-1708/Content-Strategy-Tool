@@ -11,9 +11,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "comfyalls-bca": {
    "app": "the rendered page (embedded reviews)",
@@ -26,9 +26,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "comfyalls-forest-green-1": {
    "app": "the rendered page (embedded reviews)",
@@ -41,9 +41,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "comfyalls-midnight-black-1": {
    "app": "the rendered page (embedded reviews)",
@@ -56,9 +56,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "comfyalls-navy-1": {
    "app": "the rendered page (embedded reviews)",
@@ -71,9 +71,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "corduroy-swoveralls-bordeaux": {
    "app": "the rendered page (embedded reviews)",
@@ -86,9 +86,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "corduroy-swoveralls-forest-green-1": {
    "app": "the rendered page (embedded reviews)",
@@ -101,24 +101,24 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "corduroy-swoveralls-forest-green-sample-sale": {
    "app": "Judge.me",
-   "attempts": 2,
+   "attempts": 3,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me's page address answered 404 on page 1; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, kp-9dfa-api.klickly.com, b.applovin.com, api-v2.getripple.ai, otlp-http-production.shopifysvc.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com and none of its JSON answers held a list of reviews; read on 2 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, kp-9dfa-api.klickly.com, otlp-http-production.shopifysvc.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, app.consentmo.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews; read on 3 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "grid-fleece-swoveralls-glacier-navy": {
    "app": "the rendered page (embedded reviews)",
@@ -131,9 +131,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "grid-fleece-swoveralls-moss": {
    "app": "the rendered page (embedded reviews)",
@@ -146,9 +146,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "kids-swoveralls-forest-green-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -161,9 +161,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "kids-swoveralls-gooble-search": {
    "app": "apid.juniphq.com (found from the page)",
@@ -176,9 +176,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "kids-swoveralls-kammy-kubes": {
    "app": "apid.juniphq.com (found from the page)",
@@ -191,9 +191,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "kids-swoveralls-light-heather-grey-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -206,9 +206,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "kids-swoveralls-midnight-black-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -221,9 +221,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "kids-swoveralls-navy-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -236,9 +236,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "sidekick-crew-dancing-skeletons-fog-grey": {
    "complete": true,
@@ -352,6 +352,36 @@
    "read_at": "2026-11-27T05:20:45Z",
    "topup_at": "2026-11-27T05:20:45Z"
   },
+  "supercomf-topo": {
+   "app": "Judge.me",
+   "attempts": 1,
+   "browser_checked": true,
+   "claimed_total": 0,
+   "complete": false,
+   "found": 0,
+   "id_source": "",
+   "note": "Judge.me's page address answered 404 on page 1; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, kp-9dfa-api.klickly.com, shop.app, d1y4yqugo2tfyu.cloudfront.net, app.consentmo.com, api.loopreturns.com, otlp-http-production.shopifysvc.com, api.juniphq.com and none of its JSON answers held a list of reviews",
+   "pages": 0,
+   "product_id": "",
+   "read_at": "2026-12-06T03:13:04Z",
+   "shared_with": "",
+   "topup_at": ""
+  },
+  "supercomf-winter-fleece": {
+   "app": "Judge.me",
+   "attempts": 1,
+   "browser_checked": true,
+   "claimed_total": 0,
+   "complete": false,
+   "found": 0,
+   "id_source": "",
+   "note": "Judge.me's page address answered 404 on page 1; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, kp-9dfa-api.klickly.com, otlp-http-production.shopifysvc.com, shop.app, d1y4yqugo2tfyu.cloudfront.net, api.loopreturns.com, api.juniphq.com, app.consentmo.com and none of its JSON answers held a list of reviews",
+   "pages": 0,
+   "product_id": "",
+   "read_at": "2026-12-06T03:13:04Z",
+   "shared_with": "",
+   "topup_at": ""
+  },
   "swoveralls-black-white-stripes": {
    "app": "apid.juniphq.com (found from the page)",
    "attempts": 0,
@@ -363,9 +393,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-blue-white-stripe": {
    "app": "apid.juniphq.com (found from the page)",
@@ -378,9 +408,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-boobies": {
    "app": "apid.juniphq.com (found from the page)",
@@ -393,9 +423,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-buffalo-plaid": {
    "app": "apid.juniphq.com (found from the page)",
@@ -408,9 +438,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-campfire": {
    "app": "apid.juniphq.com (found from the page)",
@@ -423,9 +453,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-cat": {
    "app": "apid.juniphq.com (found from the page)",
@@ -438,9 +468,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-cosmic": {
    "app": "apid.juniphq.com (found from the page)",
@@ -453,9 +483,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-dancing-skeletons": {
    "app": "apid.juniphq.com (found from the page)",
@@ -468,9 +498,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-dark-athletic-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -483,9 +513,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-dino-forest-green": {
    "app": "the rendered page (embedded reviews)",
@@ -498,9 +528,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-dino-print": {
    "app": "the rendered page (embedded reviews)",
@@ -513,9 +543,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-dog-days": {
    "app": "apid.juniphq.com (found from the page)",
@@ -528,9 +558,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-duck-camo-2": {
    "app": "apid.juniphq.com (found from the page)",
@@ -543,9 +573,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-forest-green": {
    "app": "apid.juniphq.com (found from the page)",
@@ -558,9 +588,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-garden-party": {
    "app": "apid.juniphq.com (found from the page)",
@@ -573,9 +603,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-gift-card": {
    "app": "the rendered page (embedded reviews)",
@@ -588,9 +618,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-gooble-search": {
    "app": "apid.juniphq.com (found from the page)",
@@ -603,9 +633,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-heather-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -618,9 +648,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-kammy-kubes": {
    "app": "apid.juniphq.com (found from the page)",
@@ -633,9 +663,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-midnight-black": {
    "app": "apid.juniphq.com (found from the page)",
@@ -648,9 +678,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-nasa": {
    "app": "apid.juniphq.com (found from the page)",
@@ -663,9 +693,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-navy": {
    "app": "apid.juniphq.com (found from the page)",
@@ -678,9 +708,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-navy-gold-stripe": {
    "app": "apid.juniphq.com (found from the page)",
@@ -693,9 +723,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-nightshade-plum": {
    "app": "apid.juniphq.com (found from the page)",
@@ -708,9 +738,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-otter-romp": {
    "app": "apid.juniphq.com (found from the page)",
@@ -723,24 +753,24 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-personalization": {
    "app": "Judge.me",
-   "attempts": 2,
+   "attempts": 3,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me's page address answered 404 on page 1; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, b.applovin.com, kp-9dfa-api.klickly.com, otlp-http-production.shopifysvc.com, api-v2.getripple.ai, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com and none of its JSON answers held a list of reviews; read on 2 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, saasler-impact.herokuapp.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, otlp-http-production.shopifysvc.com, app.consentmo.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews; read on 3 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-red-white-stripe": {
    "app": "apid.juniphq.com (found from the page)",
@@ -753,9 +783,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-something-90s": {
    "app": "apid.juniphq.com (found from the page)",
@@ -768,9 +798,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swoveralls-trash-pandas": {
    "app": "apid.juniphq.com (found from the page)",
@@ -783,9 +813,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swovie-shorts-color-riot": {
    "app": "apid.juniphq.com (found from the page)",
@@ -798,9 +828,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swovie-shorts-dark-athletic-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -813,9 +843,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swovie-shorts-forest-green": {
    "app": "apid.juniphq.com (found from the page)",
@@ -828,9 +858,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swovie-shorts-garden-party": {
    "app": "apid.juniphq.com (found from the page)",
@@ -843,9 +873,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swovie-shorts-light-heather-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -858,9 +888,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swovie-shorts-midnight-black": {
    "app": "apid.juniphq.com (found from the page)",
@@ -873,9 +903,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "swovie-shorts-navy": {
    "app": "apid.juniphq.com (found from the page)",
@@ -888,39 +918,39 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "the-free-your-waistband-beanie-black": {
    "app": "Judge.me",
-   "attempts": 2,
+   "attempts": 3,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me's page address answered 404 on page 1; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, saasler-impact.herokuapp.com, b.applovin.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, app.consentmo.com, otlp-http-production.shopifysvc.com and none of its JSON answers held a list of reviews; read on 2 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, kp-9dfa-api.klickly.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, app.consentmo.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews; read on 3 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "the-free-your-waistband-beanie-sunglow": {
    "app": "Judge.me",
-   "attempts": 2,
+   "attempts": 3,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, saasler-impact.herokuapp.com, d1y4yqugo2tfyu.cloudfront.net, b.applovin.com, shop.app, api.loopreturns.com, otlp-http-production.shopifysvc.com, app.consentmo.com and none of its JSON answers held a list of reviews; read on 2 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, kp-9dfa-api.klickly.com, shop.app, d1y4yqugo2tfyu.cloudfront.net, app.consentmo.com, api.loopreturns.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews; read on 3 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "the-free-your-waistband-hat": {
    "app": "the rendered page (embedded reviews)",
@@ -933,24 +963,24 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "the-good-at-naps-hat": {
    "app": "Judge.me",
-   "attempts": 2,
+   "attempts": 3,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, kp-9dfa-api.klickly.com, b.applovin.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, otlp-http-production.shopifysvc.com, app.consentmo.com and none of its JSON answers held a list of reviews; read on 2 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, saasler-impact.herokuapp.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, app.consentmo.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews; read on 3 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   },
   "the-sidekick-tee-copy-copy": {
    "complete": true,
@@ -978,21 +1008,21 @@
   },
   "yo-gabba-gabba-patches-by-ecostiks": {
    "app": "Judge.me",
-   "attempts": 2,
+   "attempts": 3,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, b.applovin.com, kp-9dfa-api.klickly.com, api-v2.getripple.ai, shop.app, d1y4yqugo2tfyu.cloudfront.net, api.loopreturns.com, app.consentmo.com and none of its JSON answers held a list of reviews; read on 2 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called saasler-impact.herokuapp.com, kp-9dfa-api.klickly.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, otlp-http-production.shopifysvc.com, app.consentmo.com, api.juniphq.com and none of its JSON answers held a list of reviews; read on 3 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-04T07:36:40Z",
+   "read_at": "2026-12-06T03:13:04Z",
    "shared_with": "",
-   "topup_at": "2026-12-04T07:36:40Z"
+   "topup_at": "2026-12-06T03:13:04Z"
   }
  },
- "count": 163,
+ "count": 191,
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [
   {
@@ -1035,6 +1065,39 @@
    "id": "RV-bc95e87b",
    "rating": 5,
    "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Customer Reviews 4.71 24 reviews 5 4 3 2 1 Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large WRITE A REVIEW Sort & Filter Sort by Featured Most recent Oldest Highest rated Lowest rated Most helpful All Female Male Gender Neutral Trans Non-Binary Prefer not to say Gender Identity All XXS XS S M L XL 2XL 3XL 4XL 5XL Usual Sweatpant Size Rating All 1 star 2 stars 3 stars 4 stars 5 stars With media SS Seth S Verified Buyer Gender Identity: Male Usual Sweatpant Size: L I recommend this product a day ago Yup! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I ordered more! Review left on: Comfyalls - Midnight Black - L / Midnight Black Was this review helpful? 0 0 NM Naysan M Verified Buyer Gender Identity: Male Usual Sweatpant Size: XL I recommend this product 3 days ago Great purchase! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Fits great, and is super comfortable Review left on: Comfyalls - Forest Green - XL / Forest Green Was this review helpful? 0 0 NM Naysan M Verified Buyer Gender Identity: Male Usual Sweatpant Size: XL I recommend this product 5 days ago Recommend! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Very comfy, and people compliment it every time I wear it! Review left on: Comfyalls - Something 90s - 2XL / Jammers Was this review helpful? 0 0 SG Steve G Verified Buyer Gender Identity: Male Usual Sweatpant Size: 4XL I recommend this product 16 days ago New uniform for guy that no longer works Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large As an old retired guy, these are awesome. Comfortable, roomy (not easy to fit a 6'5\" 285 guy) - and the pockets come in handy when doing fix up work around the house Review left on: Comfyalls - Midnight Black - 4XL / Midnight Black Was this review helpful? 0 0 KB Katherine B Verified Buyer Gender Identity: Female Usual Sweatpant Size: L I recommend this product 28 days ago Great to have a... Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Great to have a cool weather option come up with this one does seem more housebound. That being said, love the pattern, love the fabric, it cinches at the waist nicely, but not tightly at all when the zipper has no sticking issues. Review left on: Comfyalls - Boobies - L / Boobies Was this review helpful? 0 0 SEE MORE REVIEWS Reviewed on",
+   "date": "a day ago",
+   "handle": "comfyalls-90s",
+   "id": "RV-ba9ab7b3",
+   "rating": 5,
+   "reviewer": "Seth S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Great to have a cool weather option come up with this one does seem more housebound. That being said, love the pattern, love the fabric, it cinches at the waist nicely, but not tightly at all when the zipper has no sticking issues.",
+   "date": "a day ago",
+   "handle": "comfyalls-90s",
+   "id": "RV-ad34092d",
+   "rating": 5,
+   "reviewer": "Seth S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I ordered more!",
+   "date": "a day ago",
+   "handle": "comfyalls-90s",
+   "id": "RV-97bc82b0",
+   "rating": 5,
+   "reviewer": "Seth S",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
@@ -1128,6 +1191,17 @@
    "url": "dom://the-rendered-page/#reviews"
   },
   {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I LOVE LOVE these overalls. I wore them one time and immediately ordered the burgundy pair also. If the corduroy came in more colors, I’d buy those too. They’re super soft, warm, stretchy, comfy and cute. Seriously - worth every penny",
+   "date": "8 days ago",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-fd92a266",
+   "rating": 5,
+   "reviewer": "Michele S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Customer Reviews 4.87 15 reviews 5 4 3 2 1 Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large WRITE A REVIEW Sort & Filter Sort by Featured Most recent Oldest Highest rated Lowest rated Most helpful All Female Male Gender Neutral Trans Non-Binary Prefer not to say Gender Identity All XXS XS S M L XL 2XL 3XL 4XL 5XL Usual Sweatpant Size Rating All 1 star 2 stars 3 stars 4 stars 5 stars With media FL Fogell L Verified Buyer Gender Identity: Male Usual Sweatpant Size: L I recommend this product 8 days ago AMAZING Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I love my Swoveralls!! They are extremely soft and very comfortable!! Review left on: Corduroy Swoveralls - Bordeaux - L / Bordeaux Was this review helpful? 0 0 HI Holly I Verified Buyer Gender Identity: Female Usual Sweatpant Size: 2XL I recommend this product 9 days ago Color! Cozy! Comfy! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Color! Cozy! Comfy! Review left on: Corduroy Swoveralls - Bordeaux - 2XL / Bordeaux Was this review helpful? 0 0 JK Jill K Verified Buyer Gender Identity: Female Usual Sweatpant Size: M I recommend this product 12 days ago These are even better than promised! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I wear overalls every day. I have several types by different manufacturers. I admit to being a sucker for corduroy. I bought these not expecting to LOVE THEM like I do. The material is even softer than promised. The fit is so freaking comfortable. I think Swoveralls are my new favorite brand! Review left on: Corduroy Swoveralls - Bordeaux - M / Bordeaux Was this review helpful? 0 0 RM Ramon M Verified Buyer Gender Identity: Male Usual Sweatpant Size: L I recommend this product 17 days ago Very soft and comfortable. Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Very soft and comfortable. A great fit. Well tailored for something so casual. Review left on: Corduroy Swoveralls - Bordeaux - L / Bordeaux Was this review helpful? 0 0 DD Danielle D Verified Buyer Gender Identity: Female Usual Sweatpant Size: XL I recommend this product 18 days ago My New Favorite for Winter! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large These sweaters are so cozyN I put them on and didn't want to take them off. Review left on: Corduroy Swoveralls - Bordeaux - XL / Bordeaux Was this review helpful? 0 0 SEE MORE REVIEWS Reviewed on",
    "date": "8 days ago",
    "handle": "corduroy-swoveralls-bordeaux",
@@ -1216,6 +1290,17 @@
    "url": "dom://the-rendered-page/#reviews"
   },
   {
+   "body": "Customer Reviews 5 1 review 5 4 3 2 1 Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large WRITE A REVIEW Sort & Filter Sort by Featured Most recent Oldest Highest rated Lowest rated Most helpful All Female Male Gender Neutral Trans Non-Binary Prefer not to say Gender Identity All XXS XS S M L XL 2XL 3XL 4XL 5XL Usual Sweatpant Size Rating All 1 star 2 stars 3 stars 4 stars 5 stars With media DO Dylan O Verified Buyer Gender Identity: Male Usual Sweatpant Size: XL I recommend this product 7 days ago Love them! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Just got mine and I absolutely love them! Very comfy, and fits well! Will definitely be buying more soon! Review left on: Swoveralls - Dino Forest Green - 2XL / Dino Forest Green Was this review helpful? 1 0 Reviewed on",
+   "date": "7 days ago",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-d05e3d4f",
+   "rating": 5,
+   "reviewer": "Dylan O",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I love my Swoveralls!! They are extremely soft and very comfortable!!",
    "date": "7 days ago",
    "handle": "corduroy-swoveralls-bordeaux",
@@ -1266,6 +1351,17 @@
    "id": "RV-20853be9",
    "rating": 5,
    "reviewer": "Fogell L",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Just got mine and I absolutely love them! Very comfy, and fits well! Will definitely be buying more soon!",
+   "date": "7 days ago",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-069884f8",
+   "rating": 5,
+   "reviewer": "Dylan O",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
@@ -1359,6 +1455,17 @@
    "url": "dom://the-rendered-page/#reviews"
   },
   {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I hadn't realized that the fuzzy grids face each other, so the outer texture is dimpled, but smooth. I like it! Super comfy, very light-weight but warm. I like having the cinched ankles - when I'm running hot (hello menopause), I push the ankles to the top of my calves to make it more of a capri length. :-)",
+   "date": "5 days ago",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-b6f87801",
+   "rating": 5,
+   "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Best EVER!!! Wow these are amazing 🤩",
    "date": "5 days ago",
    "handle": "corduroy-swoveralls-forest-green-1",
@@ -1381,6 +1488,17 @@
    "url": "dom://the-rendered-page/#reviews"
   },
   {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large My third pair of swoveralls, but first in the fleece. Just as comfy, and extra warm and cozy. Big fan.",
+   "date": "5 days ago",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-6412b2f0",
+   "rating": 5,
+   "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I LOVE LOVE these overalls. I wore them one time and immediately ordered the burgundy pair also. If the corduroy came in more colors, I’d buy those too. They’re super soft, warm, stretchy, comfy and cute. Seriously - worth every penny",
    "date": "5 days ago",
    "handle": "corduroy-swoveralls-forest-green-1",
@@ -1398,6 +1516,28 @@
    "id": "RV-44b1f6dc",
    "rating": 5,
    "reviewer": "Dylan O",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Very comfy, and people compliment it every time I wear it!",
+   "date": "5 days ago",
+   "handle": "comfyalls-90s",
+   "id": "RV-3db22d60",
+   "rating": 5,
+   "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Customer Reviews 4.72 18 reviews 5 4 3 2 1 Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large WRITE A REVIEW Sort & Filter Sort by Featured Most recent Oldest Highest rated Lowest rated Most helpful All Female Male Gender Neutral Trans Non-Binary Prefer not to say Gender Identity All XXS XS S M L XL 2XL 3XL 4XL 5XL Usual Sweatpant Size Rating All 1 star 2 stars 3 stars 4 stars 5 stars With media NM Naysan M Verified Buyer Gender Identity: Male Usual Sweatpant Size: XL I recommend this product 5 days ago Warm and Comfy! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large My third pair of swoveralls, but first in the fleece. Just as comfy, and extra warm and cozy. Big fan. Review left on: Grid Fleece Swoveralls - Moss - 2XL / Moss Was this review helpful? 0 0 AA Amanda A Verified Buyer Gender Identity: Female Usual Sweatpant Size: 2XL I recommend this product 10 days ago The comfort of these!!!... Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large The comfort of these!!! It’s like a hug that’s warm but not hot! I’m tall and constantly on the search for pants that are long enough… and overalls are iffy with a long torso too. Followed the sizing guide and they don’t bind, ride up, or give me a wedgie. ❤️ Review left on: Grid Fleece Swoveralls - Glacier Navy - 2XL / Glacier Navy Was this review helpful? 0 0 CJ Caroline J Verified Buyer Gender Identity: Female Usual Sweatpant Size: S I recommend this product 10 days ago Love ‘em Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Comfy and warm. Not “old fashioned, dumpy”. Nicely finished and fit well Review left on: Grid Fleece Swoveralls - Glacier Navy - S / Glacier Navy Was this review helpful? 0 0 WW Wendy F W Verified Buyer Gender Identity: Gender Neutral Usual Sweatpant Size: M I recommend this product 17 days ago Comfy, lighter than you think, warm and wonderful Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I hadn't realized that the fuzzy grids face each other, so the outer texture is dimpled, but smooth. I like it! Super comfy, very light-weight but warm. I like having the cinched ankles - when I'm running hot (hello menopause), I push the ankles to the top of my calves to make it more of a capri length. :-) Review left on: Grid Fleece Swoveralls - Moss - M / Moss Was this review helpful? 0 0 AM Anthony M Verified Buyer Gender Identity: Male Usual Sweatpant Size: 2XL I recommend this product 24 days ago Nice and warm… Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Nice and warm with all the comforts of the normal pair! Review left on: Grid Fleece Swoveralls - Glacier Navy - 2XL / Glacier Navy Was this review helpful? 0 0 SEE MORE REVIEWS Reviewed on",
+   "date": "5 days ago",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-123b380e",
+   "rating": 5,
+   "reviewer": "Naysan M",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
@@ -1486,6 +1626,17 @@
    "id": "RV-1f26a910",
    "rating": 5,
    "reviewer": "Craige S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Fits great, and is super comfortable",
+   "date": "3 days ago",
+   "handle": "comfyalls-90s",
+   "id": "RV-f47388c2",
+   "rating": 5,
+   "reviewer": "Naysan M",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
@@ -1629,6 +1780,61 @@
    "id": "RV-c1dbbcd4",
    "rating": 5,
    "reviewer": "Stephanie C",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Nice and warm with all the comforts of the normal pair!",
+   "date": "24 days ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-9b9d8b37",
+   "rating": 5,
+   "reviewer": "Anthony M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I have many pairs of Swoveralls, so when they came out with corduroy, I was so excited. I love corduroy. I was crushed when they came and I tried them on. I ordered the same size I always do, but these are uncomfortably tight. They are tight around my thighs, tight around my waist, and the straps are shorter. I hate the way they swish around my ankles. Will be returning the unopened pair, and don... Read more",
+   "date": "23 hours a",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-f64f51b5",
+   "rating": 5,
+   "reviewer": "Albert G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Customer Reviews 4.62 13 reviews 5 4 3 2 1 Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large WRITE A REVIEW Sort & Filter Sort by Featured Most recent Oldest Highest rated Lowest rated Most helpful All Female Male Gender Neutral Trans Non-Binary Prefer not to say Gender Identity All XXS XS S M L XL 2XL 3XL 4XL 5XL Usual Sweatpant Size Rating All 1 star 2 stars 3 stars 4 stars 5 stars With media AG Albert G Verified Buyer Gender Identity: Male Usual Sweatpant Size: M I recommend this product 23 hours ago Fitting. Material. Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Fitting. Material. Review left on: Corduroy Swoveralls - Forest Green - L / Forest Green Was this review helpful? 0 0 MD Michael D Verified Buyer Gender Identity: Male Usual Sweatpant Size: 2XL I recommend this product 23 hours ago Simply Awesome Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large My second pair of Swoveralls. I thought my first pair (Athletic Gray) was the most comfortable garment I’d ever owned. Nope. These corduroy ones are THE BOMB. Well worth the price, which can’t be said for much anymore. Review left on: Corduroy Swoveralls - Forest Green - 2XL / Forest Green Was this review helpful? 0 0 KC kelley c Verified Buyer Gender Identity: Female Usual Sweatpant Size: L I recommend this product 2 days ago sooooo comfy Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large sooooo comfy Review left on: Corduroy Swoveralls - Forest Green - L / Forest Green Was this review helpful? 0 0 MS MONA S Verified Buyer Gender Identity: Female Usual Sweatpant Size: 3XL 6 days ago So Many Pairs I Love, But Not the Corduroy, The Fit is Awful Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I have many pairs of Swoveralls, so when they came out with corduroy, I was so excited. I love corduroy. I was crushed when they came and I tried them on. I ordered the same size I always do, but these are uncomfortably tight. They are tight around my thighs, tight around my waist, and the straps are shorter. I hate the way they swish around my ankles. Will be returning the unopened pair, and don... Read more Review left on: Corduroy Swoveralls - Forest Green - 3XL / Forest Green Was this review helpful? 0 0 MS Michele S Verified Buyer Gender Identity: Female Usual Sweatpant Size: L I recommend this product 8 days ago I love love these overalls Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I LOVE LOVE these overalls. I wore them one time and immediately ordered the burgundy pair also. If the corduroy came in more colors, I’d buy those too. They’re super soft, warm, stretchy, comfy and cute. Seriously - worth every penny Review left on: Corduroy Swoveralls - Forest Green - L / Forest Green Was this review helpful? 0 0 SEE MORE REVIEWS Reviewed on",
+   "date": "23 hours a",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-ac5d61c5",
+   "rating": 5,
+   "reviewer": "Albert G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large My second pair of Swoveralls. I thought my first pair (Athletic Gray) was the most comfortable garment I’d ever owned. Nope. These corduroy ones are THE BOMB. Well worth the price, which can’t be said for much anymore.",
+   "date": "23 hours a",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-a2390b70",
+   "rating": 5,
+   "reviewer": "Michael D",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Fitting. Material.",
+   "date": "23 hours a",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-1ece8197",
+   "rating": 5,
+   "reviewer": "Albert G",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
@@ -2547,12 +2753,34 @@
    "url": "dom://the-rendered-page/#reviews"
   },
   {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large These sweaters are so cozyN I put them on and didn't want to take them off.",
+   "date": "20 days ag",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-1c62e990",
+   "rating": 5,
+   "reviewer": "Danielle D",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Very comfy, and people compliment it every time I wear it!",
    "date": "2 days ago",
    "handle": "comfyalls-90s",
    "id": "RV-d1ddfed8",
    "rating": 5,
    "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large sooooo comfy",
+   "date": "2 days ago",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-c3300488",
+   "rating": 5,
+   "reviewer": "kelley c",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
@@ -2586,6 +2814,17 @@
    "id": "RV-17e43068",
    "rating": 5,
    "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Very soft and comfortable. A great fit. Well tailored for something so casual.",
+   "date": "19 days ag",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-20ae2ffb",
+   "rating": 5,
+   "reviewer": "Ramon M",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
@@ -2674,6 +2913,39 @@
    "id": "RV-a4ba4e00",
    "rating": 5,
    "reviewer": "Ramon M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large As an old retired guy, these are awesome. Comfortable, roomy (not easy to fit a 6'5\" 285 guy) - and the pockets come in handy when doing fix up work around the house",
+   "date": "16 days ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-6d1778d7",
+   "rating": 5,
+   "reviewer": "Steve G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I get compliments every time I wear these! They are super comfy and they easily became one of my favorite outfits!",
+   "date": "15 days ag",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-cd0b5cea",
+   "rating": 5,
+   "reviewer": "Lindsay P",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Customer Reviews 5 1 review 5 4 3 2 1 Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large WRITE A REVIEW Sort & Filter Sort by Featured Most recent Oldest Highest rated Lowest rated Most helpful All Female Male Gender Neutral Trans Non-Binary Prefer not to say Gender Identity All XXS XS S M L XL 2XL 3XL 4XL 5XL Usual Sweatpant Size Rating All 1 star 2 stars 3 stars 4 stars 5 stars With media LP Lindsay P Gender Identity: Female Usual Sweatpant Size: L I recommend this product 15 days ago I get compliments every... Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I get compliments every time I wear these! They are super comfy and they easily became one of my favorite outfits! Was this review helpful? 0 0 Reviewed on",
+   "date": "15 days ag",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-779cf1ae",
+   "rating": 5,
+   "reviewer": "Lindsay P",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
@@ -2787,11 +3059,77 @@
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Color! Cozy! Comfy!",
+   "date": "11 days ag",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-f9230cc9",
+   "rating": 5,
+   "reviewer": "Holly I",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I love my Swoveralls!! They are extremely soft and very comfortable!!",
+   "date": "10 days ag",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-d5ad90ab",
+   "rating": 5,
+   "reviewer": "Fogell L",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Comfy and warm. Not “old fashioned, dumpy”. Nicely finished and fit well",
+   "date": "10 days ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-b7cf2d67",
+   "rating": 5,
+   "reviewer": "Caroline J",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I wear overalls every day. I have several types by different manufacturers. I admit to being a sucker for corduroy. I bought these not expecting to LOVE THEM like I do. The material is even softer than promised. The fit is so freaking comfortable. I think Swoveralls are my new favorite brand!",
+   "date": "10 days ag",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-4439b129",
+   "rating": 5,
+   "reviewer": "Fogell L",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Customer Reviews 4.87 15 reviews 5 4 3 2 1 Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large WRITE A REVIEW Sort & Filter Sort by Featured Most recent Oldest Highest rated Lowest rated Most helpful All Female Male Gender Neutral Trans Non-Binary Prefer not to say Gender Identity All XXS XS S M L XL 2XL 3XL 4XL 5XL Usual Sweatpant Size Rating All 1 star 2 stars 3 stars 4 stars 5 stars With media FL Fogell L Verified Buyer Gender Identity: Male Usual Sweatpant Size: L I recommend this product 10 days ago AMAZING Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I love my Swoveralls!! They are extremely soft and very comfortable!! Review left on: Corduroy Swoveralls - Bordeaux - L / Bordeaux Was this review helpful? 0 0 HI Holly I Verified Buyer Gender Identity: Female Usual Sweatpant Size: 2XL I recommend this product 11 days ago Color! Cozy! Comfy! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Color! Cozy! Comfy! Review left on: Corduroy Swoveralls - Bordeaux - 2XL / Bordeaux Was this review helpful? 0 0 JK Jill K Verified Buyer Gender Identity: Female Usual Sweatpant Size: M I recommend this product 13 days ago These are even better than promised! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large I wear overalls every day. I have several types by different manufacturers. I admit to being a sucker for corduroy. I bought these not expecting to LOVE THEM like I do. The material is even softer than promised. The fit is so freaking comfortable. I think Swoveralls are my new favorite brand! Review left on: Corduroy Swoveralls - Bordeaux - M / Bordeaux Was this review helpful? 0 0 RM Ramon M Verified Buyer Gender Identity: Male Usual Sweatpant Size: L I recommend this product 19 days ago Very soft and comfortable. Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large Very soft and comfortable. A great fit. Well tailored for something so casual. Review left on: Corduroy Swoveralls - Bordeaux - L / Bordeaux Was this review helpful? 0 0 DD Danielle D Verified Buyer Gender Identity: Female Usual Sweatpant Size: XL I recommend this product 20 days ago My New Favorite for Winter! Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large These sweaters are so cozyN I put them on and didn't want to take them off. Review left on: Corduroy Swoveralls - Bordeaux - XL / Bordeaux Was this review helpful? 0 0 SEE MORE REVIEWS Reviewed on",
+   "date": "10 days ag",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-31cc3ac6",
+   "rating": 5,
+   "reviewer": "Fogell L",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large The comfort of these!!! It’s like a hug that’s warm but not hot! I’m tall and constantly on the search for pants that are long enough… and overalls are iffy with a long torso too. Followed the sizing guide and they don’t bind, ride up, or give me a wedgie. ❤️",
+   "date": "10 days ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-061646a4",
+   "rating": 5,
+   "reviewer": "Amanda A",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   }
  ],
  "sources": [
   "apid.juniphq.com (found by watching the product page's own requests)",
   "the rendered product page itself (reviews written into the page, no app request)"
  ],
- "updated": "2026-12-04T07:36:40Z"
+ "updated": "2026-12-06T03:13:04Z"
 }
