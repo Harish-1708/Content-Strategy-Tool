@@ -1,67 +1,22 @@
 {
- "blocked": [
-  2
- ],
+ "blocked": [],
  "boards": [
   {
    "aspect": "9:16",
-   "brief": "BR-0005",
+   "brief": "BR-0009",
    "concept": "Mom & LittleDude Bundle Gift",
    "concept_no": 1,
-   "findings": [
-    {
-     "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 1: shot 1 (hook) spoken"
-    },
-    {
-     "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 1: shot 1 (hook) on screen"
-    },
-    {
-     "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 1: shot 2 (beat) spoken"
-    },
-    {
-     "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 1: shot 2 (beat) on screen"
-    },
-    {
-     "message": "typographic marks that read as AI-written: EN DASH",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 1: shot 3 (beat) spoken"
-    },
-    {
-     "message": "typographic marks that read as AI-written: EN DASH",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 1: shot 7 (cta) spoken"
-    },
-    {
-     "message": "NEEDS_REVIEW: \"Headline: The gift she’ll actually use this season Subline: Mom & LittleDude bundle – cozy robes for her and the little \": the ledger says unverified: University of Michigan robe launch date: undated; product page exists.",
-     "rule": "claims-gate",
-     "severity": "warning",
-     "where": "concept 1 (Mom & LittleDude Bundle Gift) script"
-    }
-   ],
+   "findings": [],
    "format": "static image 4:5",
    "notes": [],
    "shots": [
     {
      "n": 1,
-     "on_screen": "The gift she’ll actually use this",
+     "on_screen": "The gift she'll actually use this",
      "product": "the-mom-me-bundle",
      "role": "hook",
      "seconds": 2.8,
-     "spoken": "The gift she’ll actually use this season",
+     "spoken": "The gift she'll actually use this season",
      "still": {
       "credit": "DudeRobe",
       "license": "brand-own",
@@ -69,16 +24,16 @@
       "title": "The SheRobe (picture 1)",
       "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/hcXnnwXkf8KqI8bbKwX4.jpg?v=1775236337"
      },
-     "still_query": "the-mom-me-bundle warm living room scene holiday lights wearing sherobe child ma",
-     "visual": "Warm living‑room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
+     "still_query": "the-mom-me-bundle warm living-room scene holiday lights wearing sherobe child ma",
+     "visual": "Warm living-room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
     },
     {
      "n": 2,
-     "on_screen": "Headline The gift she’ll actually use",
+     "on_screen": "Headline The gift she'll actually use",
      "product": "the-mom-me-bundle",
      "role": "beat",
-     "seconds": 4.8,
-     "spoken": "Headline: The gift she’ll actually use this season",
+     "seconds": 5.6,
+     "spoken": "Headline: The gift she'll actually use this season",
      "still": {
       "credit": "DudeRobe",
       "license": "brand-own",
@@ -86,16 +41,16 @@
       "title": "The SheRobe (picture 2)",
       "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/rVbnH5w3L6Ggt2pTdzUZ.jpg?v=1775236353"
      },
-     "still_query": "the-mom-me-bundle warm living room scene holiday lights wearing sherobe child ma",
-     "visual": "Warm living‑room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
+     "still_query": "the-mom-me-bundle warm living-room scene holiday lights wearing sherobe child ma",
+     "visual": "Warm living-room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
     },
     {
      "n": 3,
-     "on_screen": "Subline Mom LittleDude bundle cozy robes",
+     "on_screen": "Subline Mom LittleDude bundle - cozy",
      "product": "the-mom-me-bundle",
      "role": "beat",
-     "seconds": 7.3,
-     "spoken": "Subline: Mom & LittleDude bundle – cozy robes for her and the little one",
+     "seconds": 8.0,
+     "spoken": "Subline: Mom & LittleDude bundle - cozy robes for her and the little one",
      "still": {
       "credit": "DudeRobe",
       "license": "brand-own",
@@ -103,15 +58,15 @@
       "title": "Mom & LittleDude (picture 1)",
       "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/mom-and-littledude-bundle.png?v=1792387968"
      },
-     "still_query": "the-mom-me-bundle warm living room scene holiday lights wearing sherobe child ma",
-     "visual": "Warm living‑room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
+     "still_query": "the-mom-me-bundle warm living-room scene holiday lights wearing sherobe child ma",
+     "visual": "Warm living-room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
     },
     {
      "n": 4,
      "on_screen": "Offer 30% off this holiday",
      "product": "the-mom-me-bundle",
      "role": "beat",
-     "seconds": 3.0,
+     "seconds": 3.5,
      "spoken": "Offer: 30% off this holiday",
      "still": {
       "credit": "DudeRobe",
@@ -120,32 +75,15 @@
       "title": "The SheRobe (picture 3)",
       "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/uEIV9oKdfH2XnvLLzwyA.jpg?v=1775236377"
      },
-     "still_query": "the-mom-me-bundle warm living room scene holiday lights wearing sherobe child ma",
-     "visual": "Warm living‑room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
+     "still_query": "the-mom-me-bundle warm living-room scene holiday lights wearing sherobe child ma",
+     "visual": "Warm living-room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
     },
     {
      "n": 5,
-     "on_screen": "Badge As seen on Shark Tank",
-     "product": "the-mom-me-bundle",
-     "role": "beat",
-     "seconds": 3.6,
-     "spoken": "Badge: As seen on Shark Tank",
-     "still": {
-      "credit": "DudeRobe",
-      "license": "brand-own",
-      "source": "catalogue image",
-      "title": "The SheRobe (picture 4)",
-      "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/cgXklvrP6bE6BKYgV14l.jpg?v=1775236407"
-     },
-     "still_query": "the-mom-me-bundle warm living room scene holiday lights wearing sherobe child ma",
-     "visual": "Warm living‑room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
-    },
-    {
-     "n": 6,
      "on_screen": "CTA Shop the Mom LittleDude bundle",
      "product": "the-mom-me-bundle",
      "role": "beat",
-     "seconds": 4.2,
+     "seconds": 4.9,
      "spoken": "CTA: Shop the Mom & LittleDude bundle now",
      "still": {
       "credit": "duderobe.com (the brand's own site)",
@@ -154,16 +92,16 @@
       "title": "The SheRobe",
       "url": "https://duderobe.com/cdn/shop/t/175/assets/cv1-card-the-sherobe_600x.png?v=145320975899437634911793479137"
      },
-     "still_query": "the-mom-me-bundle warm living room scene holiday lights wearing sherobe child ma",
-     "visual": "Warm living‑room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
+     "still_query": "the-mom-me-bundle warm living-room scene holiday lights wearing sherobe child ma",
+     "visual": "Warm living-room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
     },
     {
-     "n": 7,
-     "on_screen": "Shop the Mom LittleDude bundle 30%",
+     "n": 6,
+     "on_screen": "Shop the Mom LittleDude bundle now",
      "product": "the-mom-me-bundle",
      "role": "cta",
      "seconds": 4.2,
-     "spoken": "Shop the Mom & LittleDude bundle – 30% off",
+     "spoken": "Shop the Mom & LittleDude bundle now",
      "still": {
       "credit": "duderobe.com (the brand's own site)",
       "license": "brand-own",
@@ -171,334 +109,21 @@
       "title": "Gift bundles",
       "url": "https://duderobe.com/cdn/shop/files/family-bundle.png?v=1792387969&amp;width=800"
      },
-     "still_query": "the-mom-me-bundle warm living room scene holiday lights wearing sherobe child ma",
-     "visual": "Warm living‑room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
+     "still_query": "the-mom-me-bundle warm living-room scene holiday lights wearing sherobe child ma",
+     "visual": "Warm living-room scene with holiday lights, mom wearing the SheRobe and child in matching mini robe, both smiling, product bundle displayed on a nearby chair"
     }
    ],
    "status": "ok",
-   "styleframes": 7,
+   "styleframes": 6,
    "target_seconds": 30,
-   "total_seconds": 29.9
-  },
-  {
-   "aspect": "9:16",
-   "brief": "BR-0005",
-   "concept": "Gift Card Freedom",
-   "concept_no": 2,
-   "findings": [
-    {
-     "message": "typographic marks that read as AI-written: EN DASH, RIGHT SINGLE QUOTE",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 2: shot 3 (beat) spoken"
-    },
-    {
-     "message": "typographic marks that read as AI-written: EN DASH",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 2: shot 7 (cta) spoken"
-    },
-    {
-     "message": "BLOCKED: \"Headline: Let Mom pick her perfect comfort Subline: DudeRobe gift card – the choice she’ll love Offer: 30% off any amoun\": the ledger says conflicted: sources disagree: 1 support it and 1 contradict it (duderobe.com): the owner decides",
-     "rule": "claims-gate",
-     "severity": "error",
-     "where": "concept 2 (Gift Card Freedom) script"
-    }
-   ],
-   "format": "static image 1:1",
-   "notes": [],
-   "shots": [
-    {
-     "n": 1,
-     "on_screen": "Let Mom pick her perfect comfort",
-     "product": "the-sherobe",
-     "role": "hook",
-     "seconds": 2.4,
-     "spoken": "Let Mom pick her perfect comfort",
-     "still": {
-      "credit": "DudeRobe",
-      "license": "brand-own",
-      "source": "catalogue image",
-      "title": "Gift Card (picture 1)",
-      "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/dudecember-giftcard-square.jpg?v=1796246924"
-     },
-     "still_query": "the-sherobe sleek gift card festive table holiday ornaments blurred background h",
-     "visual": "Close‑up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
-    },
-    {
-     "n": 2,
-     "on_screen": "Headline Let Mom pick her perfect",
-     "product": "the-sherobe",
-     "role": "beat",
-     "seconds": 5.1,
-     "spoken": "Headline: Let Mom pick her perfect comfort",
-     "still": {
-      "credit": "duderobe.com (the brand's own site)",
-      "license": "brand-own",
-      "source": "brand site",
-      "title": "The DudeRobe",
-      "url": "https://duderobe.com/cdn/shop/t/175/assets/cv1-card-luxury-mens-hooded-bathrobe_600x.png?v=161240758599314558411793479135"
-     },
-     "still_query": "the-sherobe sleek gift card festive table holiday ornaments blurred background h",
-     "visual": "Close‑up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
-    },
-    {
-     "n": 3,
-     "on_screen": "Subline DudeRobe gift card the choice",
-     "product": "the-sherobe",
-     "role": "beat",
-     "seconds": 5.8,
-     "spoken": "Subline: DudeRobe gift card – the choice she’ll love",
-     "still": {
-      "credit": "duderobe.com (the brand's own site)",
-      "license": "brand-own",
-      "source": "brand site",
-      "title": "The SheRobe",
-      "url": "https://duderobe.com/cdn/shop/t/175/assets/cv1-card-the-sherobe_600x.png?v=145320975899437634911793479137"
-     },
-     "still_query": "the-sherobe sleek gift card festive table holiday ornaments blurred background h",
-     "visual": "Close‑up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
-    },
-    {
-     "n": 4,
-     "on_screen": "Offer 30% off any amount",
-     "product": "the-sherobe",
-     "role": "beat",
-     "seconds": 3.6,
-     "spoken": "Offer: 30% off any amount",
-     "still": {
-      "credit": "duderobe.com (the brand's own site)",
-      "license": "brand-own",
-      "source": "brand site",
-      "title": "Gift bundles",
-      "url": "https://duderobe.com/cdn/shop/files/family-bundle.png?v=1792387969&amp;width=800"
-     },
-     "still_query": "the-sherobe sleek gift card festive table holiday ornaments blurred background h",
-     "visual": "Close‑up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
-    },
-    {
-     "n": 5,
-     "on_screen": "Badge As seen on Shark Tank",
-     "product": "the-sherobe",
-     "role": "beat",
-     "seconds": 4.4,
-     "spoken": "Badge: As seen on Shark Tank",
-     "still": {
-      "credit": "duderobe.com (the brand's own site)",
-      "license": "brand-own",
-      "source": "brand site",
-      "title": "Gift card",
-      "url": "https://duderobe.com/cdn/shop/files/dudecember-giftcard-square.jpg?v=1796246924&amp;width=800"
-     },
-     "still_query": "the-sherobe sleek gift card festive table holiday ornaments blurred background h",
-     "visual": "Close‑up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
-    },
-    {
-     "n": 6,
-     "on_screen": "CTA Buy a gift card today",
-     "product": "the-sherobe",
-     "role": "beat",
-     "seconds": 4.4,
-     "spoken": "CTA: Buy a gift card today",
-     "still": {
-      "credit": "duderobe.com (the brand's own site)",
-      "license": "brand-own",
-      "source": "brand site",
-      "title": "The DudeRobe",
-      "url": "https://duderobe.com/cdn/shop/files/duderobe-mens-hooded-bathrobe-gift-modern-loungewear-chill-style.png?v=1776157397&width=400"
-     },
-     "still_query": "the-sherobe sleek gift card festive table holiday ornaments blurred background h",
-     "visual": "Close‑up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
-    },
-    {
-     "n": 7,
-     "on_screen": "Buy a gift card 30% off",
-     "product": "the-sherobe",
-     "role": "cta",
-     "seconds": 4.4,
-     "spoken": "Buy a gift card – 30% off",
-     "still": {
-      "credit": "generated image (Pollinations): a stand-in, not a photograph of the product",
-      "license": "generated for this shot",
-      "source": "generated",
-      "title": "Close‑up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up",
-      "url": "https://image.pollinations.ai/prompt/Close%E2%80%91up%20of%20a%20sleek%20gift%20card%20on%20a%20festive%20table%2C%20holiday%20ornaments%20blurred%20in%20background%2C%20hand%20reaching%20to%20pick%20it%20up.%20Gift%20Card.%20Natural%20light%2C%20candid%20photograph%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.?width=720&height=1280&nologo=true&seed=7"
-     },
-     "still_query": "the-sherobe sleek gift card festive table holiday ornaments blurred background h",
-     "visual": "Close‑up of a sleek gift card on a festive table, holiday ornaments blurred in background, hand reaching to pick it up"
-    }
-   ],
-   "status": "blocked",
-   "styleframes": 7,
-   "target_seconds": 30,
-   "total_seconds": 30.1
-  },
-  {
-   "aspect": "9:16",
-   "brief": "BR-0005",
-   "concept": "The ‘Nothing’ Gift for Him",
-   "concept_no": 3,
-   "findings": [
-    {
-     "message": "typographic marks that read as AI-written: EN DASH, RIGHT SINGLE QUOTE",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 3: shot 3 (beat) spoken"
-    },
-    {
-     "message": "typographic marks that read as AI-written: RIGHT SINGLE QUOTE",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 3: shot 3 (beat) on screen"
-    },
-    {
-     "message": "typographic marks that read as AI-written: EN DASH",
-     "rule": "slop_typographic",
-     "severity": "warning",
-     "where": "concept 3: shot 7 (cta) spoken"
-    },
-    {
-     "message": "NEEDS_REVIEW: \"Headline: When he says he wants nothing, give him this Subline: Luxury men’s hooded bathrobe – practical comfort he’ll w\": the ledger says unverified: University of Michigan robe launch date: undated; product page exists.",
-     "rule": "claims-gate",
-     "severity": "warning",
-     "where": "concept 3 (The ‘Nothing’ Gift for Him) script"
-    }
-   ],
-   "format": "static image 9:16",
-   "notes": [],
-   "shots": [
-    {
-     "n": 1,
-     "on_screen": "When he says he wants nothing",
-     "product": "luxury-mens-hooded-bathrobe",
-     "role": "hook",
-     "seconds": 3.0,
-     "spoken": "When he says he wants nothing, give him this",
-     "still": {
-      "credit": "DudeRobe",
-      "license": "brand-own",
-      "source": "catalogue image",
-      "title": "The DudeRobe (picture 1)",
-      "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/duderobe-mens-hooded-bathrobe-best-seller-modern-lounge-wear-shark-tank.png?v=1776157749"
-     },
-     "still_query": "luxury-mens-hooded-bathrobe modern living room wearing luxury mens hooded bathro",
-     "visual": "Man in a modern living room wearing the luxury‑mens‑hooded‑bathrobe, holding a coffee mug, holiday wreath subtly in background"
-    },
-    {
-     "n": 2,
-     "on_screen": "Headline When he says he wants",
-     "product": "luxury-mens-hooded-bathrobe",
-     "role": "beat",
-     "seconds": 6.6,
-     "spoken": "Headline: When he says he wants nothing, give him this",
-     "still": {
-      "credit": "DudeRobe",
-      "license": "brand-own",
-      "source": "catalogue image",
-      "title": "The DudeRobe (picture 2)",
-      "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/duderobe-mens-hooded-bathrobe-best-seller-modern-lounge-wear-shark-tank_7378f3f9-813b-4646-b805-07550a26adbc.png?v=1781174861"
-     },
-     "still_query": "luxury-mens-hooded-bathrobe modern living room wearing luxury mens hooded bathro",
-     "visual": "Man in a modern living room wearing the luxury‑mens‑hooded‑bathrobe, holding a coffee mug, holiday wreath subtly in background"
-    },
-    {
-     "n": 3,
-     "on_screen": "Subline Luxury men’s hooded bathrobe practical",
-     "product": "luxury-mens-hooded-bathrobe",
-     "role": "beat",
-     "seconds": 6.6,
-     "spoken": "Subline: Luxury men’s hooded bathrobe – practical comfort he’ll wear daily",
-     "still": {
-      "credit": "DudeRobe",
-      "license": "brand-own",
-      "source": "catalogue image",
-      "title": "The DudeRobe (picture 3)",
-      "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/mens-hooded-bathrobe-review-family-happy-in-duderobe.png?v=1776158592"
-     },
-     "still_query": "luxury-mens-hooded-bathrobe modern living room wearing luxury mens hooded bathro",
-     "visual": "Man in a modern living room wearing the luxury‑mens‑hooded‑bathrobe, holding a coffee mug, holiday wreath subtly in background"
-    },
-    {
-     "n": 4,
-     "on_screen": "Offer 30% off this holiday",
-     "product": "luxury-mens-hooded-bathrobe",
-     "role": "beat",
-     "seconds": 3.3,
-     "spoken": "Offer: 30% off this holiday",
-     "still": {
-      "credit": "DudeRobe",
-      "license": "brand-own",
-      "source": "catalogue image",
-      "title": "The DudeRobe (picture 4)",
-      "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/duderobe-mens-hooded-bathrobe-best-seller-grey-black-blue.png?v=1776157397"
-     },
-     "still_query": "luxury-mens-hooded-bathrobe modern living room wearing luxury mens hooded bathro",
-     "visual": "Man in a modern living room wearing the luxury‑mens‑hooded‑bathrobe, holding a coffee mug, holiday wreath subtly in background"
-    },
-    {
-     "n": 5,
-     "on_screen": "Badge As seen on Shark Tank",
-     "product": "luxury-mens-hooded-bathrobe",
-     "role": "beat",
-     "seconds": 4.0,
-     "spoken": "Badge: As seen on Shark Tank",
-     "still": {
-      "credit": "DudeRobe",
-      "license": "brand-own",
-      "source": "catalogue image",
-      "title": "The DudeRobe (picture 5)",
-      "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/duderobe-mens-hooded-bathrobe-gift-modern-loungewear-chill-style.png?v=1776157397"
-     },
-     "still_query": "luxury-mens-hooded-bathrobe modern living room wearing luxury mens hooded bathro",
-     "visual": "Man in a modern living room wearing the luxury‑mens‑hooded‑bathrobe, holding a coffee mug, holiday wreath subtly in background"
-    },
-    {
-     "n": 6,
-     "on_screen": "CTA Shop the robe now",
-     "product": "luxury-mens-hooded-bathrobe",
-     "role": "beat",
-     "seconds": 3.3,
-     "spoken": "CTA: Shop the robe now",
-     "still": {
-      "credit": "DudeRobe",
-      "license": "brand-own",
-      "source": "catalogue image",
-      "title": "The DudeRobe (picture 6)",
-      "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/duderobe-mens-hooded-bathrobe-best-seller-modern-robes-shark-tank.png?v=1776157397"
-     },
-     "still_query": "luxury-mens-hooded-bathrobe modern living room wearing luxury mens hooded bathro",
-     "visual": "Man in a modern living room wearing the luxury‑mens‑hooded‑bathrobe, holding a coffee mug, holiday wreath subtly in background"
-    },
-    {
-     "n": 7,
-     "on_screen": "Shop the robe 30% off",
-     "product": "luxury-mens-hooded-bathrobe",
-     "role": "cta",
-     "seconds": 3.3,
-     "spoken": "Shop the robe – 30% off",
-     "still": {
-      "credit": "DudeRobe",
-      "license": "brand-own",
-      "source": "catalogue image",
-      "title": "The DudeRobe (picture 7)",
-      "url": "https://cdn.shopify.com/s/files/1/2696/9530/files/mens-hooded-bathrobe-duderobe-modern-twist-best-mens-robe-guy-lifestyle-obsessed.png?v=1776157397"
-     },
-     "still_query": "luxury-mens-hooded-bathrobe modern living room wearing luxury mens hooded bathro",
-     "visual": "Man in a modern living room wearing the luxury‑mens‑hooded‑bathrobe, holding a coffee mug, holiday wreath subtly in background"
-    }
-   ],
-   "status": "ok",
-   "styleframes": 7,
-   "target_seconds": 30,
-   "total_seconds": 30.1
+   "total_seconds": 29.0
   }
  ],
- "brief": "BR-0005",
- "generated_at": "2026-12-05T07:32:47Z",
+ "brief": "BR-0009",
+ "generated_at": "2026-12-06T09:20:43Z",
  "library": "snapshot in contentintel/data/formulas",
  "ready": [
-  1,
-  3
+  1
  ],
  "rules_version": 1
 }
