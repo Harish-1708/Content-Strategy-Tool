@@ -15,7 +15,7 @@ ACCOUNT_PROBE_CANDIDATES = [
     {"platform": "tiktok", "name": "probebrandfans", "url": "https://www.tiktok.com/@probebrandfans", "title": "Probe Brand fan page (@probebrandfans) | TikTok", "snippet": "Unofficial fan account that reposts Probe Brand videos. Not affiliated."},
     {"platform": "tiktok", "name": "probebrandsfoods", "url": "https://www.tiktok.com/@probebrandsfoods", "title": "Probe Brands Foods (@probebrandsfoods) | TikTok", "snippet": "Snacks and sauces from a different company that has a similar name."}]
 
-JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "storyboard_json", "inspiration_json")
+JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "storyboard_json", "inspiration_json", "idea_score_json")
 RANKINGS_FILE = "ai_rankings.json"                                               # under data/_shared
 
 PAGE = ("Probe Brand makes soft overalls for adults. The company was founded in 2017 in a small studio in Portland. Its overalls are cut from heavy organic cotton and sold directly online. "
@@ -130,6 +130,12 @@ def probes():
         mech = INS.parse_mechanism(out)
         return 0.0 if not mech else round(0.5 + (0.5 if mech["fit"] >= 0.6 else 0.0), 3)
     extra["inspiration_json"] = [(__import__("contentintel.inspiration", fromlist=["x"]).MECH_SYSTEM, "Reference (inbox): POV: one more christmas in the 90s\nA POV nostalgia hook over four seconds, then a fast montage of small warm 90s moments over one song.", inspiration_score)]
+    from .. import ideabank as IBK
+
+    def idea_score_probe(out):                                       # F17 M3: a real scoring answer scores 1; an empty object or an answer with no usable item scores 0
+        items = out.get("items") if isinstance(out, dict) else None
+        return 0.0 if not items else round(min(1.0, len(IBK.clean_scores(out, {"p1", "p2"})) / 2), 3)
+    extra["idea_score_json"] = [(IBK.SCORE_SYSTEM, "Brand: Probe Brand (probe.example).\n\nItems:\n- p1: Cozy robe unboxing with a POV hook, 60 days running\n- p2: 20% off everything code SAVE20", idea_score_probe)]
     return {**extra, "story_extract_json": [(SR.EXTRACT_SYSTEM, f"Brand: Probe Brand\nPage address: https://probe.example/about\nPage text:\n{PAGE}", _extract_score)],
             "story_review_json": [(SR.REVIEW_SYSTEM, f"Brand: Probe Brand\nSource: https://probe.example/about\n{items}", _review_score)],
             "conflict_check_json": [(SR.RELATION_SYSTEM, f"Brand: Probe Brand\n{pairs}", _conflict_score)],

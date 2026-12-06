@@ -179,7 +179,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
     if not slugs or slugs == [None]:
         print("Error: choose --brand NAME or --all")
         return 1
-    judge_calls = [SJ.CALLS_PER_RUN]                                                      # one count for the whole run, across every brand and topic
+    judge_calls_by = {}                                                                   # F17 item 19: one allowance per brand (a shared one let the first brand starve the rest); the monthly counter still caps the total
     handed = [n for n in CONN.CONNECTIONS["last30days"]["secrets"] if n in CONN.external_env(settings, "last30days", environ)]
     print("Keys the engine is given (names only, never values): " + (", ".join(handed) if handed else "none")
           + f". SCRAPECREATORS_API_KEY is {'set in this run' if environ.get('SCRAPECREATORS_API_KEY') else 'NOT set in this run'}"
@@ -227,13 +227,18 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 worst = max(worst, 0)
                 print(f"{slug}: {args.mode} {topic or 'trending'!r}: {exc.code}: {exc.message}" + (f" (the last30days engine had also failed: {external.last_error})" if external.last_error else ""))
                 items, status, which = [], {}, "none"                                  # the Apify lane still runs below: one reader failing does not silence the other
+            if args.mode == "discover" and status.get("reddit") in VOICE.FAILED:                # F17 N10: the engine's own Reddit read failed: the free public archive is asked for the brand's market phrases, and the line says so
+                got, note = VOICE.archive_discover(_seed_keywords(args, store, slug), http=getattr(builtin, "archive_http", None))
+                items = list(items) + got
+                status = {**status, "reddit": f"{status['reddit']} -> {note}" if got else f"{status['reddit']} (the public archive had nothing on-topic either)"}
+                print(f"{slug}: discover: Reddit read failed ({status['reddit'].split(' ->')[0]}); {note}")
             to_merge = items
             if args.mode == "discover":                                   # only what is about THIS brand's world is saved as audience voice; the rest feeds a small capped trending lane (topics for the seed suggestions), never the voice
                 from . import assets_find as AF2
                 terms = AF2.terms_from_files(getattr(args, "brands_dir", "brands"), slug, store, include_competitors=True)
                 to_merge, other = _split_discover(items, terms)
                 other_all = len(other)
-                two = SJ.run(slug, other, terms, _lane_ok, judge or (lambda: None), judge_cache, now, calls_left=judge_calls, usage=judge_usage)          # tier 1: shares a word with the brand's own terms (priority, no model); tier 2: a pool model judges whether the rest could help the brand
+                two = SJ.run(slug, other, terms, _lane_ok, judge or (lambda: None), judge_cache, now, calls_left=judge_calls_by.setdefault(slug, [SJ.CALLS_PER_RUN]), usage=judge_usage)          # tier 1: shares a word with the brand's own terms (priority, no model); tier 2: a pool model judges whether the rest could help the brand
                 if two["calls"]:
                     store.save_usage(judge_usage.usage)                                   # spent is spent: saved before anything else can fail
                     SJ.save_cache(store, slug, judge_cache)

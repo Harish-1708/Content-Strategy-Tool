@@ -148,10 +148,14 @@ def run_acceptance(probes, *, health, store, now, version, run_id, clock=time.mo
     return results
 
 
+READER_NAMES = {("competitor_pages", "reader"): " [Jina Reader]"}
+
+
 def format_results(results):
     lines = ["Acceptance: one small live call per route (passed routes become healthy; skipped ones stay unverified)"]
     for r in results:
         label = f"{r['source']} / {r['route']} / {r['action']}"
+        label += READER_NAMES.get((r["source"], r["route"]), "")                           # F17 item 20: the route is called `reader` in every line, so a search for 'jina' never found it although it ran and passed in #32 and #33
         tail = (f"{r['items']} item(s) in {r['elapsed_ms']} ms" if r["status"] == "passed"
                 else f"{r['code']}: {r['detail']}" if r["status"] == "failed" else r["detail"])
         lines.append(f"  {label:<52} {r['status'].upper():<8} {tail}"[:230])

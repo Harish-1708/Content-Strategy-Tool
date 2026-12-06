@@ -289,10 +289,17 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                     sniff = None
                     sniff_all = None
         claimed = (first_claim or (SN.claimed_total(answer) if (chosen and answer) else None)) if chosen else None
+        claim_owner = stats.setdefault("claim_owner", {}).setdefault(claimed, handle) if claimed else handle
+        if claimed and claim_owner != handle and claimed >= 100 and complete:                       # F17 item 23: luxury-mens-hooded-bathrobe and the-hef were told 2466, the same number indoorcamo was: one store-wide count shown for several products is not their own total
+            note = (note + "; " if note else "") + f"the app's total ({claimed}) is the same one it gave {claim_owner}: a store-wide count, not this product's own, so it is not held against this product"
+            claimed = None
         if claimed:
             stats["claimed"] = stats.get("claimed", 0) + 1
-            have = len({r["id"] for r in found})
-            if claimed > have:
+            have = len({r["id"] for r in found} | known_for_handle)                          # F17 item 23: what is HELD for the product, not only what this run's page read (a top-up reads page 1 = 10; pants held 338 of 342, shorts 283 of 287, and were reported "10 read" and never complete)
+            text_less = max(3, claimed // 50)                                                # the app also counts star-only ratings with no text, which make_review drops (no body = nothing to quote): a gap this small is those, said so in the note
+            if claimed > have and claimed - have <= text_less and complete:                  # only a read that ended on its own (last page, or caught up): a stop for time or an error is never excused
+                note = (note + "; " if note else "") + f"{have} reviews with text are held of the app's {claimed} (the other {claimed - have} are ratings with no text, which are not kept)"
+            elif claimed > have:
                 stats.setdefault("short", []).append(f"{handle} ({have} read of {claimed})")
                 complete = False if not shared_with else complete
                 note = (note + "; " if note else "") + f"the review app says {claimed} reviews, {have} were read"
@@ -319,7 +326,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
           + (f"; app(s) that gave the reviews: {', '.join(sorted(worked))}" if worked else "")
           + (f"; hosts the product pages called when watched in a browser (none held a review list): {', '.join(sniff_seen)}" if sniff_seen else "")
           + (f"; {stats['gone']} product(s) gone from the store" if stats["gone"] else "")
-          + (f"; the review app stated a total for {stats['claimed']} product(s), {len(stats.get('short', []))} read short of it" + (": " + ", ".join(stats["short"][:8]) if stats.get("short") else "") if stats.get("claimed") else "; no review app stated a total for any product (nothing to compare the reads with)")
+          + (f"; the review app stated a total for {stats['claimed']} product(s), {len(stats.get('short', []))} read short of it" + (": " + ", ".join(stats["short"][:12]) + (f" and {len(stats['short']) - 12} more" if len(stats["short"]) > 12 else "") if stats.get("short") else "") if stats.get("claimed") else "; no review app stated a total for any product (nothing to compare the reads with)")
           + (f"; {sum(1 for e in collect.values() if e.get('shared_with'))} product(s) share a store-wide set of reviews" if any(e.get("shared_with") for e in collect.values()) else "")
           + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:10])))
     return 1 if stats["products"] == 0 and stats["notes"] and not stats["gone"] else 0

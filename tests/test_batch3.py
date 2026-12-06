@@ -379,7 +379,7 @@ def test_the_concat_workflow_is_a_notice_only_because_concat_is_dropped_and_the_
     assert "lightpanda-x86_64-linux" in stage and "obscura-x86_64-linux.tar.gz" in stage and "microsoft/VibeASR.cpp" in stage and "vibeasr-lm-i2_s-embed-q6_k.gguf" in stage and "asr_infer" in stage and "npm install -g agent-browser" in stage
     import yaml
     bake = yaml.safe_load(Path("bakeoff.yaml").read_text(encoding="utf-8"))["engines"]
-    assert bake["lightpanda"]["command"] == "lightpanda fetch --dump html --log-level warn {url}" and bake["obscura"]["command"] == "obscura fetch {url} --dump html" and "stealth" not in bake["obscura"]["command"]
+    assert bake["lightpanda"]["command"] == "lightpanda fetch --dump html --log-level warn {url}" and bake["obscura"]["command"] == "obscura fetch {url} --dump html --timeout 15 --wait 2" and "stealth" not in bake["obscura"]["command"]
 
 
 def test_timesfm_is_version_3_with_no_fallback_to_an_older_one():

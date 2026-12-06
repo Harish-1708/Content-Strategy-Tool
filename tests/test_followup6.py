@@ -157,7 +157,7 @@ def test_reddit_stays_on_hold_everywhere_it_would_spend_apify_money(monkeypatch)
     with pytest.raises(K.Failure) as f:
         SL.apify_rows("reddit", "https://www.reddit.com/r/overalls/", client=SimpleNamespace(run=lambda *a, **k: pytest.fail("no Apify call while Reddit is on hold")))
     assert f.value.code == K.NEED_SETUP and "on hold" in str(f.value)
-    assert SL.APIFY_PAGE_ACTORS["reddit"][1]("https://www.reddit.com/r/x/", 1) == {"startUrls": [{"url": "https://www.reddit.com/r/x/"}], "maxItems": 1, "maxPostCount": 1, "skipComments": True}   # no proxy field: the residential proxy is about 8 dollars a GB
+    assert SL.APIFY_PAGE_ACTORS["reddit"][1]("https://www.reddit.com/r/x/", 1) == {"searches": ["x"], "searchPosts": True, "searchComments": False, "skipComments": True, "maxItems": 1, "maxPostCount": 1, "sort": "top", "searchCommunityName": "x"}   # F17 item 12: the actor takes searches, not startUrls; no proxy field: the residential proxy is about 8 dollars a GB
     assert "proxy" not in str(__import__("contentintel.voice", fromlist=["x"]).__dict__.get("REDDIT_PROXY", ""))
     assert "apify" in Path("research.yaml").read_text(encoding="utf-8") and "reddit_hold: false" in Path("research.yaml").read_text(encoding="utf-8")
     assert "on hold by the owner's decision" in Path("contentintel/cli.py").read_text(encoding="utf-8")                                              # the hold can still be switched back on

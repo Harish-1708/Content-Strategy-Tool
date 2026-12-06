@@ -24,6 +24,7 @@ OBJECT_SCHEMA = {"name": "answer", "strict": False, "schema": {"type": "object"}
 LANE_SCHEMAS = {                                          # F14 item 14: the JSON lanes whose shape is fixed by their own prompt send THAT shape (required fields and their types), not just "an object"; the lane's own checks stay in force
     "brief_json": {"name": "brief", "strict": False, "schema": {"type": "object", "required": ["title", "concepts"], "properties": {"title": {"type": "string"}, "concepts": {"type": "array", "items": {"type": "object"}}}}},
     "brief_review_json": {"name": "review", "strict": False, "schema": {"type": "object", "required": ["verdict"], "properties": {"verdict": {"type": "string", "enum": ["pass", "revise"]}, "problems": {"type": "array", "items": {"type": "object"}}}}},
+    "idea_score_json": {"name": "scores", "strict": False, "schema": {"type": "object", "required": ["items"], "properties": {"items": {"type": "array", "items": {"type": "object", "required": ["id", "summary"]}}}}},
     "conflict_check_json": {"name": "relations", "strict": False, "schema": {"type": "object", "required": ["relations"], "properties": {"relations": {"type": "array", "items": {"type": "object"}}}}},
 }
 REFUSED = re.compile(r"response_format|json_schema|json mode|json_object|structured output", re.I)

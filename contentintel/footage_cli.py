@@ -51,9 +51,19 @@ def run_footage(args, store, now, drive=None, missing="", fetch_deps=None):
         clips, ignored = FT.build_inventory(drive.list_tree(folder))
         before = {c["id"]: c for c in (FT.load(store, slug).get("clips") or []) if isinstance(c, dict) and c.get("id")}
         gone = [before[i] for i in before if i not in {c["id"] for c in clips}]
+        if getattr(drive, "incomplete", False):
+            print(f"{slug}: Drive said this folder listing may be INCOMPLETE (incompleteSearch): some clips may be missing from it")
+        restored, still_gone = [], []
+        for c in gone:                                                                     # F17 item 25: a clip the listing did not return is looked up BY ITS ID: still alive under the Footage folder = kept (the 12 DeFi TikTok clips were alive in Footage/own-public/tiktok the whole time)
+            alive = drive.in_tree(c["file_id"], folder) if hasattr(drive, "in_tree") else None
+            (restored if alive is True else still_gone).append((c, alive))
+        if restored:
+            clips = sorted(clips + [dict(c, note="kept: found by its id under the Footage folder though the listing did not return it") for c, _a in restored], key=lambda c: (c["path"], c["name"]))
+            print(f"{slug}: {len(restored)} clip(s) the folder listing did not return were found by their id, still in the Footage folder, and are KEPT: " + ", ".join(c["name"][:40] for c, _a in restored[:12]))
+        gone = [c for c, _a in still_gone]
         if gone:                                                                           # F14 item 2: a rescan that LOSES clips says which ones and why that can happen, instead of the count just dropping (DeFi went from N to N-12 with no word)
             print(f"{slug}: {len(gone)} clip(s) of the last inventory are NOT in the Drive folder now: " + ", ".join(f"{c['name']} ({c['id']})" for c in gone[:12]) + (f" and {len(gone) - 12} more" if len(gone) > 12 else "")
-                  + ". Drive is the truth: they were moved, renamed into another folder, trashed, or the footage folder id changed (the folder scanned now is https://drive.google.com/drive/folders/" + str(folder) + "). Put them back and scan again if that was not meant.")
+                  + ". " + "; ".join(f"{c['name'][:30]}: " + ("trashed or moved out of the Footage folder" if a is False else "Drive could not say") for c, a in still_gone[:3]) + ". Drive is the truth: they were moved, renamed into another folder, trashed, or the footage folder id changed (the folder scanned now is https://drive.google.com/drive/folders/" + str(folder) + "). Put them back and scan again if that was not meant.")
         FT.save(store, slug, clips, ignored, folder, now)
         videos = [c for c in clips if c["kind"] == "video"]
         print(f"{slug}: scanned {brand.name}/Footage: {len(clips)} clip(s) ({len(videos)} video, {sum(c['seconds'] or 0 for c in videos):g} s in all), {sum(1 for c in videos if not c['seconds'])} video(s) with no length read by Drive yet, "

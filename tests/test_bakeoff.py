@@ -63,7 +63,7 @@ def test_a_slow_candidate_and_one_that_meets_a_security_check_are_no_go_and_a_mi
 
 def test_the_config_is_validated_and_the_shipped_file_names_the_candidates_but_builds_in_no_address():
     shipped = BO.load_config("bakeoff.yaml")
-    assert shipped["urls"] == [] and {"current", "lightpanda", "obscura", "agent_browser"} <= set(shipped["engines"]) and shipped["engines"]["obscura"]["command"] == "obscura fetch {url} --dump html" and shipped["engines"]["agent_browser"]["command"] == "sh -c 'agent-browser open {url} >/dev/null && agent-browser get html html'"
+    assert shipped["urls"] == [] and {"current", "lightpanda", "obscura", "agent_browser"} <= set(shipped["engines"]) and shipped["engines"]["obscura"]["command"] == "obscura fetch {url} --dump html --timeout 15 --wait 2" and shipped["engines"]["agent_browser"]["command"] == "sh -c 'agent-browser open {url} >/dev/null && agent-browser get html html'"
     text = Path("bakeoff.yaml").read_text(encoding="utf-8").lower()
     assert "no login" in text and "stealth" in text                                                                    # the rule is written next to the engines
     bad = Path("bad.yaml")

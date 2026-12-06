@@ -13,8 +13,8 @@ engines:
     command: "lightpanda fetch --dump html --log-level warn {url}"      # installed by the workflow from the project's nightly release (README: `./lightpanda fetch --dump html <url>`); telemetry is switched off in the workflow
     timeout: 60
   obscura:
-    label: Obscura (headless browser)
-    command: "obscura fetch {url} --dump html"      # installed by the workflow from the project's latest release (README: `obscura fetch <url> --dump html`); the stealth feature is NOT used: public pages only, no stealth
+    label: Obscura (headless browser)   # F17 14(d): bake-off #24 timed it at a median 26.58 s on pages the other engines read in 0.4-2 s. Its own help says --timeout defaults to 30 s and --wait-until defaults to "load": a page whose load never goes quiet is waited for until that 30 s. --timeout 15 --wait 2 bounds both; the next bake-off shows whether the median falls (not measurable here: the sandbox cannot reach the shops)
+    command: "obscura fetch {url} --dump html --timeout 15 --wait 2"      # installed by the workflow from the project's latest release (README: `obscura fetch <url> --dump html`); the stealth feature is NOT used: public pages only, no stealth
     timeout: 60
   agent_browser:
     label: agent-browser, public pages only (its logged-in sessions trial is separate and comes later, under the session caps)

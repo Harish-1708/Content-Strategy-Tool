@@ -256,6 +256,21 @@ class BuiltinVoice:
         return items, status
 
 
+def archive_discover(seeds, *, per_query=10, http=None, max_queries=3):
+    """(items, note) F17 N10: Reddit posts for the brand's own market phrases from the free public archive (no login, no address of ours), used when the discover engine reports its Reddit read as FAILED
+    (Voice discover #65: 'reddit auth-failed' for all three brands, reported by the last30days engine itself: the earlier fallback sat in the backup reader, which never runs when the engine answers).
+    Only a post that is about the phrase is kept (the same whole-word test as every other Reddit path)."""
+    items, said = [], []
+    for phrase in list(seeds)[:max_queries]:
+        rows, note = reddit_archive.search(phrase, per_query, http=http)
+        said.append(note)
+        for r in rows:
+            if on_topic(r, phrase):
+                items.append(_item("reddit", r.get("title"), r.get("url"), r.get("body"), {"score": r.get("score") or 0, "num_comments": r.get("numComments") or 0}, str(r.get("createdAt") or "")[:10],
+                                   r.get("subreddit") and "r/" + r["subreddit"] or "", phrase, "discover", ""))
+    return items, f"public archive: {len(items)} on-topic post(s) from {min(len(seeds), max_queries)} phrase(s)"
+
+
 def gather(settings, topic, *, mode="research", peers=(), depth="quick", now="", external=None, builtin=None, ledger=None):
     """(items, source status, which route answered). The owner's route and switch decide the order (contentintel/connections.py); a failed route is recorded and the other is tried."""
     if mode not in MODES:

@@ -77,6 +77,25 @@ class OmniRouteSidecar:
         self._opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
         return self.start(port, Path(str(data_dir) + f"-retry{self._attempt}"), log_path).wait_ready()
 
+    def reset_password_and_restart(self, runner=subprocess.run):
+        """F17 item 10, third and last start: with the server stopped, set the management password straight in OmniRoute's own database with its shipped reset tool (`bin/reset-password.mjs --password-stdin`, the data folder it was started with), then start it again on that same folder. A stored password that is not the one the start was given (whatever put it there) can no longer lock the run out. Returns self, ready."""
+        port, data_dir, log_path = self._launch
+        self.stop()
+        launcher = entry_point(self.dir)
+        tool = Path(launcher).parent / "reset-password.mjs"
+        if not tool.is_file():
+            raise OmniRouteError("OmniRoute's reset-password tool is not in this install, so the password could not be set directly")
+        self.password = secrets.token_urlsafe(24)
+        env = {k: v for k, v in os.environ.items() if k in ("PATH", "TMPDIR", "LANG", "NODE_OPTIONS")}
+        home = Path(data_dir).parent / (Path(data_dir).name + "-home")
+        env.update({"HOME": str(home), "DATA_DIR": str(data_dir)})
+        done = runner(["node", str(tool), "--password-stdin"], input=self.password, env=env, cwd=str(Path(data_dir).parent / (Path(data_dir).name + "-cwd")), capture_output=True, text=True, timeout=60)
+        if done.returncode != 0:
+            said = ((done.stdout or "") + (done.stderr or "")).replace(self.password, "[hidden]").strip().replace("\n", " | ")[-300:]
+            raise OmniRouteError(f"OmniRoute's reset-password tool failed (exit {done.returncode}): {said}")
+        self._opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+        return self.start(port, data_dir, log_path).wait_ready()
+
     def _request(self, method, path, body=None, headers=None, timeout=20):
         data = json.dumps(body).encode("utf-8") if body is not None else None
         req = urllib.request.Request(self.base_url + path, data=data, method=method, headers={"Content-Type": "application/json", **(headers or {})})

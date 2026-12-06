@@ -79,11 +79,12 @@ def run_observatory_ideas(args, store, now, judge=None):
     from .research_tools import _lane_ok
     snaps = SnapshotStore(args.data_dir)
     usage = research_mod.Ledger(store.load_usage(), now[:7])
-    calls_left, run_id, total = [SJ.CALLS_PER_RUN], secrets.token_hex(4), 0
+    run_id, total = secrets.token_hex(4), 0
+    allowance = {}                                                                          # F17 item 19: ONE allowance PER BRAND. A single list shared by all three let the first brand use every call, so the others brought in 0 findings that run (Collect #81)
     for slug in list_brand_slugs(args.brands_dir) if args.brand == "all" else [args.brand]:
         brand = load_brand(slug, args.brands_dir)
         terms = AF.terms_from_files(args.brands_dir, slug, store, include_competitors=True)
-        added, lines = bring_in(store, brand, snaps, now, run_id, terms, _lane_ok, judge or (lambda: None), usage=usage, calls_left=calls_left, days=args.days)
+        added, lines = bring_in(store, brand, snaps, now, run_id, terms, _lane_ok, judge or (lambda: None), usage=usage, calls_left=allowance.setdefault(slug, [SJ.CALLS_PER_RUN]), days=args.days)
         total += added
         for line in lines:
             print(line)

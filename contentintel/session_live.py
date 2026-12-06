@@ -738,9 +738,20 @@ def discovery_rows(url, environ, providers=None):
     return kept
 
 
+def _reddit_payload(url, n):
+    """F17 item 12: the actor input that WORKS live. Collect #83 got 10 usable posts per query with the `searches` shape (reddit_posts._read_with_actor); the `startUrls` shape this probe used made the actor run FAIL (Acceptance #32 and #33: 'HTTP 400 run-failed'). A community address is read as a search inside that community."""
+    import re
+    m = re.search(r"reddit\.com/r/([A-Za-z0-9_]+)", str(url))
+    sub = m.group(1) if m else ""
+    payload = {"searches": [sub or "reddit"], "searchPosts": True, "searchComments": False, "skipComments": True, "maxItems": n, "maxPostCount": n, "sort": "top"}
+    if sub:
+        payload["searchCommunityName"] = sub
+    return payload
+
+
 APIFY_PAGE_ACTORS = {"instagram": ("apify/instagram-scraper", lambda url, n: {"directUrls": [url], "resultsType": "posts", "resultsLimit": n}),
                      "tiktok": ("clockworks/tiktok-scraper", lambda url, n: {"postURLs": [url], "resultsPerPage": n}),
-                     "reddit": ("trudax/reddit-scraper-lite", lambda url, n: {"startUrls": [{"url": url}], "maxItems": n, "maxPostCount": n, "skipComments": True}),
+                     "reddit": ("trudax/reddit-scraper-lite", lambda url, n: _reddit_payload(url, n)),
                      "x": ("khadinakbar/x-tweet-scraper", lambda url, n: {"handles": [_x_handle(url)], "maxTweetsPerQuery": n}),
                      "linkedin": ("harvestapi/linkedin-company-posts", lambda url, n: {"targetUrls": [url], "maxPosts": n}),
                      "default": ("apify/website-content-crawler", lambda url, n: {"startUrls": [{"url": url}], "maxCrawlPages": 1, "maxCrawlDepth": 0})}

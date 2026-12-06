@@ -964,6 +964,14 @@ def clean_scores(raw, wanted_ids):
     return out
 
 
+def _shape_of(raw):
+    """What a scoring answer looked like, in a few words, so an unusable batch can be diagnosed from the run summary alone (F17 M3)."""
+    if isinstance(raw, dict):
+        items = raw.get("items")
+        return f"an object with keys {sorted(raw)[:4]}" + (f" and {len(items)} item(s)" if isinstance(items, list) else "") if raw else "an EMPTY object"
+    return f"a list of {len(raw)}" if isinstance(raw, list) else f"a {type(raw).__name__}"
+
+
 def needs_scoring(item):
     """Not scored yet, or scored under an older rubric (so the bank is judged by one standard). Removed items are never scored again."""
     return item["state"] != "removed" and (item["score"] is None or item.get("scoring_version", 1) < SCORING_VERSION)
@@ -978,6 +986,7 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
     voice_block = ("\nWhat audiences say right now (real posts, with engagement): " + " ".join(VOICE.prompt_lines(voice, 8).split("\n- ")).strip("- ")) if voice else ""
     ask = (f"\nRequest: {request['text']}" + (f" (occasion: {request['occasion']})" if request.get("occasion") else "")
            + (f"\nFormats wanted: {', '.join(request['formats'])}" if request.get("formats") else "")) if request else ""
+    scorer = claude.for_job("idea_score") if callable(getattr(claude, "for_job", None)) else claude        # F17 M3: its own ranked lane, which requires a real items list
     scored, lines, calls = 0, [], 0
     for start in range(0, len(todo), settings.score_batch):
         if calls >= settings.max_scoring_calls:
@@ -991,7 +1000,8 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
         echoed = voice_block and any(VOICE.evidence_for(voice, f"{bank['items'][i].get('title', '')} {bank['items'][i].get('text', '')}", 1) for i in batch)
         user = f"{context}{voice_block if echoed else ''}{ask}\n\nItems:\n" + "\n".join(_item_line(bank["items"][i], voice) for i in batch)          # the block is sent only when an item in this batch echoes it: otherwise the prompt is the old one
         try:
-            got = clean_scores(claude.json_task(SCORE_SYSTEM, user, max_tokens=2500), set(batch))
+            raw = scorer.json_task(SCORE_SYSTEM, user, max_tokens=2500)
+            got = clean_scores(raw, set(batch))
         except ProviderError as exc:
             lines.append(f"{len(batch)} item(s) not scored: {exc}")
             continue
@@ -1012,7 +1022,7 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
             scored += 1
         _note_voice(bank, list(got), voice)
         if len(got) < len(batch):
-            lines.append(f"{len(batch) - len(got)} item(s) in a batch came back unusable and stay unscored")
+            lines.append(f"{len(batch) - len(got)} item(s) in a batch came back unusable and stay unscored ({_shape_of(raw)}; answered by {getattr(claude, 'last_route', '') or 'unknown'})")
     return scored, lines
 
 

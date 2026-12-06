@@ -184,10 +184,18 @@ def _norm(text):
     return " ".join(re.sub(r"[^a-z0-9 ]+", " ", str(text or "").lower()).split())
 
 
+def _page_keys(row):
+    """The names a Page goes by, compared as plain letters and digits: an ad says 'DEFI Snacks' or a Page id, a TikTok post says 'defisnacks_' (F17 item 24: 0 of 839, 736 and 1202 ads matched because 'defisnacks_' never equals 'Defi Snacks')."""
+    keys = set()
+    for k in ("page_id", "handle", "page_name", "advertiser", "author"):
+        v = re.sub(r"[^a-z0-9]+", "", str(row.get(k) or "").lower())
+        if v:
+            keys.add(v)
+    return keys
+
+
 def _same_page(ad, post):
-    a = {str(ad.get(k) or "").lower() for k in ("page_id", "handle") if ad.get(k)}
-    b = {str(post.get(k) or "").lower() for k in ("page_id", "handle") if post.get(k)}
-    return bool(a & b)
+    return bool(_page_keys(ad) & _page_keys(post))
 
 
 def match_ads_to_posts(ads, posts):
@@ -215,6 +223,9 @@ def engagement_report(ads, posts, own_handles=()):
     """Plain lines: the coverage first (with the two limits), then own organic posts by engagement. Engagement = reactions + comments + shares, reported as it is, never scaled into a conversion figure."""
     matches, cov = match_ads_to_posts(ads, posts)
     lines = [f"Public engagement matched to {cov['matched']} of {cov['ads']} ad(s) ({cov['share']:.0%} coverage); a proxy only."]
+    same = sum(1 for a in ads if any(_same_page(a, p) for p in posts))
+    if cov["ads"] and not cov["matched"]:                                           # F17 item 24: the 0% is explained from the data, not left as a bare number
+        lines.append(f"Why: {same} of the {cov['ads']} ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.")
     lines += list(LIMITS)
     own = [p for p in posts if str(p.get("handle") or "").lower() in {h.lower() for h in own_handles}] if own_handles else []
     for post in sorted(own, key=lambda p: -((p.get("likes") or 0) + (p.get("comments") or 0) + (p.get("shares") or 0)))[:10]:
@@ -240,9 +251,10 @@ def sample_rows():
 def add_parsers(sub, common):
     p = sub.add_parser("learn", help="Stage 6 learning: import ad results, show the brand memory (winners, losers, too early), plan and judge experiments, match public engagement to ads; 'sample' runs it all on invented figures")
     common(p)
-    p.add_argument("--action", choices=["import", "memory", "engagement", "sample"], default="memory")
+    p.add_argument("--action", choices=["import", "memory", "engagement", "retention", "sample"], default="memory")
     p.add_argument("--brand", default="")
-    p.add_argument("--file", default="", help="import: the ads-manager export (CSV); default imports/<brand>-ad-results.csv")
+    p.add_argument("--file", default="", help="import: the ads-manager export (CSV); default imports/<brand>-ad-results.csv; retention: YouTube Studio's audience-retention CSV")
+    p.add_argument("--seconds", type=float, default=0.0, help="retention: the video's length in seconds (so the hook is read at 5 s)")
 
 
 def run_learn(args, store, now):
@@ -285,6 +297,18 @@ def run_learn(args, store, now):
         for line in memory_lines(brand_memory(data["results"])):
             print(f"{args.brand}: {line}")
         return 0
+    if args.action == "retention":                                                  # F17 item 33: the retention reader (Stage 6): an uploaded Studio CSV, no login
+        from . import youtube_lint
+        path = Path(args.file or f"imports/{args.brand}-youtube-retention.csv")
+        if not path.is_file():
+            print(f"{args.brand}: no retention export at {path}: in YouTube Studio open the video > Analytics > Engagement > Audience retention > download the CSV, and upload it there or name another file")
+            return 1
+        got = youtube_lint.read_retention(path.read_text(encoding="utf-8", errors="replace"), getattr(args, "seconds", 0.0))
+        for line in got["lines"]:
+            print(f"{args.brand}: {line}")
+        if got.get("points", 0) >= 3:
+            store.write_extra(args.brand, "youtube_retention", dict({k: v for k, v in got.items() if k != "lines"}, at=now, file=path.name, lines=got["lines"]))
+        return 0 if got.get("points", 0) >= 3 else 1
     collected = [i for rec in store.read_collected(args.brand) for i in rec.get("items", [])]
     ads = [i for i in collected if i.get("source") == "meta_ads"]
     posts = [i for i in collected if i.get("source") in ("facebook", "instagram", "tiktok")]

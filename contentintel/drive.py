@@ -200,6 +200,8 @@ class DriveClient:
             if token:
                 params["pageToken"] = token
             body = self._json("GET", API, params=params)
+            if body.get("incompleteSearch"):                                                  # F17 item 25: Drive says some results may be missing (it does this on all-drives searches); never silent
+                self.incomplete = True
             for f in body.get("files") or []:
                 if f.get("mimeType") == FOLDER:
                     folders.append(f)
@@ -216,6 +218,26 @@ class DriveClient:
                 break
             out += self.list_tree(sub_folder["id"], max_files - len(out), _path + (sub_folder["name"],))
         return out[:max_files]
+
+    def in_tree(self, file_id, root_id, max_hops=8):
+        """True when the file is alive (not trashed) and sits somewhere under `root_id`; False when trashed or moved elsewhere; None when Drive cannot say. Walks the parents upward, one request each (F17 item 25)."""
+        try:
+            cur = file_id
+            for _ in range(max_hops):
+                info = self._json("GET", f"{API}/{cur}", params={"fields": "id,trashed,parents", "supportsAllDrives": "true"})
+                if info.get("trashed"):
+                    return False
+                if cur != file_id and cur == root_id:
+                    return True
+                parents = info.get("parents") or []
+                if not parents:
+                    return False
+                if root_id in parents:
+                    return True
+                cur = parents[0]
+            return None
+        except Exception:                                                                    # noqa: BLE001 - not knowing is None, never a crash
+            return None
 
     def footage_folder(self, brand_name):
         """The brand's Footage folder (made now when it is not there yet): <Idea Bank folder>/<brand>/Footage."""

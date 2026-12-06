@@ -109,6 +109,34 @@ def load_library(external_root=None, data_root=None, brand="", brands_dir="brand
     return Library(data["ig"], data["yt"], data["slop"], source, overrides)
 
 
+OVERRIDE_STALE_DAYS = 90        # F17 N3: the brand's own patterns are curated by hand (nothing re-derives them from winners by itself); a file not reviewed for this many days is called stale in the run's own line
+
+
+def override_staleness(path, today=None):
+    """'' when the override file's "reviewed" date (YYYY-MM-DD, a top-level key the loader ignores) is within OVERRIDE_STALE_DAYS; else a plain sentence saying it is stale, or undated."""
+    import datetime as _dt
+    try:
+        reviewed = str(_read(path).get("reviewed") or "")[:10]
+    except (OSError, ValueError, AttributeError):
+        return ""
+    if not reviewed:
+        return " NOT DATED: add a top-level \"reviewed\": \"YYYY-MM-DD\" so staleness can be told"
+    try:
+        age = ((today or _dt.date.today()) - _dt.date.fromisoformat(reviewed)).days
+    except ValueError:
+        return f" its reviewed date ({reviewed}) is not a date"
+    return f" STALE: reviewed {age} days ago (over {OVERRIDE_STALE_DAYS}): the patterns are curated by hand, review them against the latest winners" if age > OVERRIDE_STALE_DAYS else ""
+
+
+def override_count(lib, slug, brands_dir="brands", today=None):
+    """One plain line saying how many of this brand's own patterns the library holds (F17 14(a)): so a run shows at once whether brands/<slug>/formula_overrides.json was read."""
+    path = Path(brands_dir) / slug / "formula_overrides.json"
+    total = sum(len((entry or {}).get("add", [])) for platform in ("instagram", "youtube") for entry in ((lib.overrides or {}).get(platform) or {}).values())
+    if not path.is_file():
+        return f"formula overrides: no brands/{slug}/formula_overrides.json (none added)"
+    return f"formula overrides: {total} pattern(s) in the library from brands/{slug}/formula_overrides.json and the shared overrides;" + (override_staleness(path, today) or " reviewed within the last 90 days")
+
+
 def hook_line(text):
     """The first sentence or line of a text: the part a viewer takes in first."""
     text = " ".join(str(text or "").split())

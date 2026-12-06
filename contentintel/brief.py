@@ -81,6 +81,16 @@ JUDGE_SYSTEM = (
 _CONCEPT_TEXT = ("hook", "script", "visual_direction", "cta")
 
 
+def reconcile_used_items(record):
+    """F15 item 6 / F17 Part 4 #1: a concept may only cite items of the approved list the brief was built from. Any cited item outside `items` is REMOVED from `used_items` and named in a note. Returns the removed ids."""
+    allowed = set(record["items"])
+    stray = [i for i in record["used_items"] if i not in allowed]
+    if stray:
+        record["used_items"] = [i for i in record["used_items"] if i in allowed]
+        record["notes"].append(f"{len(stray)} cited item(s) were not in the approved list and are not counted as used: {', '.join(stray[:6])}")
+    return stray
+
+
 def approved_items(bank, decisions, include_maybe=False, request_id=""):
     """The Idea Bank items a person approved, oldest first. Items with no decision are never used."""
     wanted = {"use", "maybe"} if include_maybe else {"use"}
@@ -360,6 +370,10 @@ def check_brief(brief, ruleset, products, claims=()):
         evidence = claimcheck.evidence_for([record]) if record else everything
         for field in ("name", "hook", "script", "visual_direction", "cta"):
             add(f"{label} {field.replace('_', ' ')}", claimcheck.check_text(concept[field], evidence, claims, claim_rules))
+    from . import youtube_lint                                                                                       # F17 item 33: a concept for YouTube is also linted (warnings only: nothing is blocked by it)
+    for n, concept in enumerate(brief["concepts"], start=1):
+        for f in youtube_lint.lint_concept(concept):
+            found.append({"where": f"concept {n} ({concept['name']}) YouTube", "rule": f["rule"], "severity": f["severity"], "message": f["message"]})
     return found
 
 
@@ -832,10 +846,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
               + [c["model"] for c in candidates if c is not won], "notes": notes, "drive_link": "", "title": won["brief"]["title"],
               "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"],
               "built_by": won.get("built_by", won["model"]), "revision": ((revise_of or {}).get("revision") or 0) + 1 if revise_of else 0, "revision_of": (revise_of or {}).get("id", "")}
-    stray = [i for i in record["used_items"] if i not in set(record["items"])]
-    if stray:                                                                      # F15 item 6: items/used_items reconciliation: a concept may only cite items of the approved list the brief was built from
-        record["used_items"] = [i for i in record["used_items"] if i in set(record["items"])]
-        record["notes"].append(f"{len(stray)} cited item(s) were not in the approved list and are not counted as used: {', '.join(stray[:6])}")
+    reconcile_used_items(record)
     record["notes"] = [(f"one repair pass: {checks_text(record)} (the same sentence the summary line gives, after the validator bank and the reviewer ran)" if n.startswith("one repair pass:") else n) for n in record["notes"]]          # F15 item 6
     try:
         store.write_extra(brand.slug, "last_brief", {"id": record["id"], "title": record["title"], "status": record["status"], "created": now, "violations": record["violations"], "brief": won["brief"]})     # the storyboard stage and the draft-video step read the latest brief from here

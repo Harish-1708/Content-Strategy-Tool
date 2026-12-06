@@ -122,8 +122,10 @@ def brand_pictures(board, products=(), limit=8):
             seen.add(url)
             out.append((url, still.get("credit") or "brand"))
     for p in products:
+        if not isinstance(p, dict) or p.get("excluded"):                                   # a stray non-product entry or a product the catalogue excluded is never a draft picture
+            continue
         for url in ([p.get("primary_image")] + list(p.get("images") or [])):
-            if url and url not in seen:
+            if url and isinstance(url, str) and url not in seen:
                 seen.add(url)
                 out.append((url, "catalogue"))
     return out[:limit]

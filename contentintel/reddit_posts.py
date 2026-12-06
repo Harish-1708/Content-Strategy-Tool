@@ -147,7 +147,7 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
     if not pairs:
         return 0, [f"{brand.slug}: no Reddit searches: add social.reddit.searches (and social.reddit.subreddits) to its research.yaml"]
     known = {i.get("item_id") for rec in store.read_collected(brand.slug) for i in rec.get("items", [])}
-    notes, new, total, via_used, saved_records = [], 0, 0, set(), 0
+    notes, new, total, via_used, saved_records, read = [], 0, 0, set(), 0, 0
     seen_titles = {_title_key(i) for rec in store.read_collected(brand.slug) if rec.get("source") == SOURCE for i in rec.get("items", [])}
     state = actor_state if actor_state is not None else {}
     for query, sub in pairs:
@@ -173,6 +173,7 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
         from . import voice as VOICE
         brand_words = tuple(VOICE.topic_words(getattr(brand, "name", "") or ""))
         before = len(rows)
+        read += before                                                                  # F17 N11: posts that were READ, before the relevance filter
         rows, off_topic = _split_relevant(rows, query, brand_words)                       # F15 item 3: the same relevance test as Voice, on EVERY route (actor or archive) and in this lane
         rows, repeats = _drop_repeats(rows, seen_titles)
         if off_topic or repeats:
@@ -187,6 +188,7 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
             store.append_collected(brand.slug, {"at": now, "run": run_id, "source": SOURCE, "key": C._key(SOURCE, [query, sub]),
                                                 "seeds": {"searches": [query], "subreddits": [sub] if sub else []}, "via": via,
                                                 "from_site_data": len(rows), "from_links": 0, "items": rows})
+    notes.append(f"{brand.slug}: {read} post(s) were read before the relevance filter")
     notes.append(f"{brand.slug}: {total} Reddit post(s) kept from {len(pairs)} search(es) and saved as {saved_records} record(s); {new} of them new to the store")           # F15 item 16: one wording for "kept", "saved" and "new", all counted from what was written
     return new, notes
 
@@ -200,7 +202,7 @@ def add_parsers(sub, common):
 
 
 def run_reddit(args, store, now, environ=None, apify=None, archive_http=None):
-    """Exit code 0 when every brand was read or had nothing configured, 1 when a brand had searches but no post could be read."""
+    """Exit code 0 when every brand was read or had nothing configured, 1 when a brand had searches but no post could be READ (posts read and all dropped by the relevance filter is exit 0)."""
     import os
     from . import research as research_mod
     from .apify import build_apify, reddit_held
@@ -226,6 +228,6 @@ def run_reddit(args, store, now, environ=None, apify=None, archive_http=None):
             notes.append(clean_note)
         for line in notes:
             print(f"reddit: {line}")
-        if any(n.startswith(f"{slug}: 0 Reddit post(s)") for n in notes):
-            worst = 1
+        if any(n.startswith(f"{slug}: 0 Reddit post(s)") for n in notes) and any(n == f"{slug}: 0 post(s) were read before the relevance filter" for n in notes):
+            worst = 1                                                                 # F17 N11: the step fails only when NOTHING could be read; reading posts and keeping none (the filter dropped them all) is the filter working, not a failure (it made every Collect show '1 error')
     return worst

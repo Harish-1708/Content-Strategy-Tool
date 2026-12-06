@@ -189,7 +189,14 @@ def _start_omniroute(registry, environ, clients, workdir, notes):
                 raise
             notes.append("NOTE: " + str(exc)[:240] + "; starting OmniRoute again with a new password and new folders" + ((" | its log: " + getattr(side, "log_tail", lambda: "")()[:500]) if getattr(side, "log_tail", None) else ""))
             side.restart_fresh()
-            key = side.bootstrap()
+            try:
+                key = side.bootstrap()
+            except om.OmniRouteError as exc2:                                              # F17 item 10: the second refusal (the 12-05 Observatory run had both refused) goes to OmniRoute's own reset tool: the password is set in its database directly, then it starts again
+                if "refused the login" not in str(exc2) or not hasattr(side, "reset_password_and_restart"):
+                    raise
+                notes.append("NOTE: refused again with a new password and new folders; setting the password with OmniRoute's own reset-password tool and starting it a third time")
+                side.reset_password_and_restart()
+                key = side.bootstrap()
         client = om.OmniRouteClient(side.base_url, key)
     except om.OmniRouteError as exc:
         tail = getattr(side, "log_tail", lambda: "")()

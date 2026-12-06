@@ -214,7 +214,7 @@ def test_a_stage_with_no_collected_data_reads_the_audience_voice_instead_and_say
     assert rep[0]["result"] == "proposed" and "no collected data yet, so the voice data was read instead" in rep[0]["detail"]
     assert "These overalls changed my wardrobe" in model.prompts[0] and "the brand has no collected yet" not in rep[0]["detail"]
     empty, _m, _s2 = run("competitor_ideas", tmp_path / "none", [GOOD], store=Store(tmp_path / "none-data"))
-    assert "the brand has no collected yet" in empty[0]["detail"]                                                                       # with no voice either, it still says what is missing
+    assert "no collected yet" in empty[0]["detail"]                                                                       # with no voice either, it still says what is missing
 
 
 def test_a_refusal_or_a_section_with_too_few_items_is_never_proposed_or_saved_or_marked_ok(tmp_path):

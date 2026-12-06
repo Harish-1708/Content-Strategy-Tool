@@ -19,9 +19,11 @@ def add_parsers(sub, common):
     common(p)
     p.add_argument("--action", choices=["formulas", "winners", "opportunities", "report", "golden", "gate", "refresh-library", "storyboard", "inspire"], required=True)
     p.add_argument("--brand", default="all")
+    p.add_argument("--research-config", default="research.yaml", help="inspire: the research settings the judge client is built from")
     p.add_argument("--top", type=int, default=10, help="how many winners / opportunities to print")
     p.add_argument("--brief-id", default="", help="storyboard: the brief record to use (BR-0001...); the latest when empty")
     p.add_argument("--concept", type=int, default=0, help="storyboard: which concept of the brief (1 = the first); all of them when 0")
+    p.add_argument("--render", action=argparse.BooleanOptionalAction, default=True, help="storyboard: render each ready storyboard to a silent draft clip with ffmpeg (Stage 7 layer 2; no model, no credits; ON by default)")
     p.add_argument("--stills", action=argparse.BooleanOptionalAction, default=True, help="storyboard: find a styleframe (a licensed still) for every shot (ON by default)")
 
 
@@ -74,7 +76,7 @@ def _default_finder(args, store):
     return STL.build_finder(brand, latest.get("products") or {}, aspect_of=lambda board: (board or {}).get("aspect", "9:16"), get=lambda url: RT.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30))
 
 
-def run_storyboard(args, store, now, finder=None):
+def run_storyboard(args, store, now, finder=None, render_fetch=None, render_runner=None):
     """Stage 7 layer 1 for one brand: a storyboard per concept of a brief, checked and given styleframes; saved as data/<brand>/extras/storyboard.json and storyboard.html."""
     from . import brief as BR
     from . import canon as canon_mod
@@ -101,7 +103,7 @@ def run_storyboard(args, store, now, finder=None):
     ruleset = rules_mod.load_ruleset(rules_path) if rules_path.is_file() else None
     reg = canon_mod.Registry(store.data_dir, args.brand)
     gate = (lambda b: BR.gate_violations(b, reg)) if (reg.state()["canon"] or reg.state()["claims"]) else None
-    lib = F.load_library(CONN.external_dir())
+    lib = F.load_library(CONN.external_dir(), brand=args.brand, brands_dir=getattr(args, "brands_dir", "brands"))          # this brand's own patterns count in its storyboard check too
     finder = finder or (_default_finder(args, store) if args.stills else None)
     boards = []
     for no, concept in concepts:
@@ -126,7 +128,38 @@ def run_storyboard(args, store, now, finder=None):
     html_path.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text("\n<hr>\n".join(SB.render_html(b, b["findings"]) for b in boards), encoding="utf-8")
     print(f"{args.brand}: saved data/{args.brand}/extras/storyboard.json and storyboard.html")
+    if getattr(args, "render", True) and any(b["status"] == "ok" for b in boards):                       # F17 item 26: Stage 7 layer 2, the clips
+        worst = max(worst, _render_clips(args, boards, render_fetch, render_runner))
     return worst
+
+
+def _render_clips(args, boards, fetch=None, runner=None):
+    """Each ready storyboard to out/storyboard/<brand>/concept-N.mp4 (the workflow uploads that folder as a run artifact; nothing is committed). A missing ffmpeg or a failed render is said, never silent."""
+    import shutil
+    import subprocess
+    import urllib.request
+    from . import storyboard_render as SR
+    if runner is None and not shutil.which("ffmpeg"):
+        print(f"{args.brand}: clips NOT rendered: ffmpeg is not installed here (the Storyboard workflow installs it)")
+        return 1
+    def default_fetch(url):
+        if not url.startswith("https://"):
+            raise ValueError("only https pictures are read")
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "KelsonResearchBot/1.0"}), timeout=30) as resp:   # noqa: S310
+            return resp.read(8 * 1024 * 1024)
+    outdir = Path(getattr(args, "render_dir", "out/storyboard")) / args.brand
+    bad = 0
+    for b in boards:
+        if b["status"] != "ok":
+            continue
+        try:
+            r = SR.render_board(b, outdir, fetch or default_fetch, runner=runner or subprocess.run)
+            real = SR.probe_seconds(r["video"]) if runner is None else None
+            print(f"{args.brand}: concept {b['concept_no']} clip: {r['shots']} shot(s), {r['with_still']} with a licensed still, {r['seconds']} s planned" + (f", {real} s measured in the file" if real else "") + f" -> {r['video']}" + (" | " + "; ".join(r["notes"][:4]) if r["notes"] else ""))
+        except SR.RenderError as exc:
+            bad = 1
+            print(f"{args.brand}: concept {b['concept_no']} clip NOT rendered: {exc}")
+    return bad
 
 
 def run_inspiration(args, store, now, client=None, archive=None):
@@ -146,7 +179,7 @@ def run_inspiration(args, store, now, client=None, archive=None):
         print(f"inspiration: {n}")
     if client is None:
         from . import cli as CLI
-        client = CLI._job_client(CLI._routed(CLI._claude(__import__("contentintel.collectors", fromlist=["x"]).load_collector_settings(args.research_config)), "planning", args, store), "inspiration")
+        client = CLI._job_client(CLI._routed(CLI._claude(__import__("contentintel.collectors", fromlist=["x"]).load_collector_settings(getattr(args, "research_config", "research.yaml"))), "planning", args, store), "inspiration")
     if client is None:
         print("inspiration: no model is available in this run (no free provider credential and no Claude key), so nothing was judged")
         return 1
@@ -201,7 +234,9 @@ def run_intel(args, store, now, fetch=None, head=None):
     reports = []
     for slug in _slugs(args):
         bank = store.read_ideabank(slug) or {"items": {}}
-        rep = F.build_report(slug, bank, lib, now, top=max(1, args.top))
+        blib = F.load_library(CONN.external_dir(), brand=slug, brands_dir=getattr(args, "brands_dir", "brands"))          # F17 14(a): THIS brand's own patterns (brands/<slug>/formula_overrides.json); the one shared library above never read them, so coverage did not lift
+        print(f"{slug}: {F.override_count(blib, slug, getattr(args, 'brands_dir', 'brands'))}")
+        rep = F.build_report(slug, bank, blib, now, top=max(1, args.top))
         reports.append(rep)
         for line in F.render(rep):
             print(line)

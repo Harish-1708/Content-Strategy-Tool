@@ -468,6 +468,19 @@ lanes:
     output: {format: json, schema: {type: object}}
     max_tokens: 8000
 
+  idea_score_json:
+    description: "Idea Bank scoring (F17 M3): a batch of items scored for fit and idea strength. It had been sharing general_json, where Cloudflare answered with an empty object that passed the plain-object check (61 output tokens for 12 requests on 2026-12-04) and every batch came back unusable. This lane REQUIRES a non-empty items list with an id and a summary on each. RANKING NOT YET MEASURED: seeded with general_json's chain until the pool retest measures it."
+    max_data_class: internal
+    chain:
+      - {provider: groq, model: openai/gpt-oss-120b}
+      - {provider: zhipu, model: glm-4.7-flash}
+      - {provider: mistral, model: mistral-small-latest}
+      - {provider: openrouter, model: "openrouter/free"}
+      - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+    claude_fallback: false
+    output: {format: json, schema: {type: object, required: [items], properties: {items: {type: array, minItems: 1, items: {type: object, required: [id, summary]}}}}}
+    max_tokens: 8000
+
 pool:
   - {provider: groq, model: openai/gpt-oss-120b}
   - {provider: groq, model: openai/gpt-oss-20b}

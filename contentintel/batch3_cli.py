@@ -147,7 +147,11 @@ def _catalogue(args, slug):
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    return data if isinstance(data, dict) else {str(i): p for i, p in enumerate(data)}
+    if isinstance(data, dict) and isinstance(data.get("products"), list):                    # the real file is a wrapper {brand, count, products: [...], schema}, not {id: product} (F17 M2)
+        data = data["products"]
+    if isinstance(data, dict):
+        return {k: v for k, v in data.items() if isinstance(v, dict)}
+    return {str(p.get("handle") or i): p for i, p in enumerate(data) if isinstance(p, dict)}
 
 
 def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None, probe=OM.probe_video, sleep=None, getter=None):
@@ -316,7 +320,7 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         reliability = round(len(made) / len(history), 2) if history else 0.8
         quality = round(sum(1 for d in made if d.get("passed") is not False) / len(made), 2) if made else 0.6
         candidates = [{"name": "MoneyPrinterTurbo", "healthy": reachable, "quality": quality, "headroom": 1.0, "reliability": reliability, "latency_s": 40, "cost_usd": 0.0, "capability": 1.0, "terms": 1.0},
-                      {"name": "stock slideshow (not built)", "healthy": False, "quality": 0.3}]
+                      _slideshow_candidate(store, slug, corpus)]                                        # F17 item 13: a real second renderer (Stage 7 layer 2), scored on what it has: ffmpeg here, the storyboard's stills, the indexed corpus
         best, ranking = OM.choose(candidates)
         step = run.start("choose renderer", "score", {"candidates": [c["name"] for c in candidates]})
         run.finish(step, output=best["name"] if best else "none", ok=best is not None, note="; ".join(f"{r['name']} {r['score']}" for r in ranking))
@@ -325,6 +329,11 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
             print(f"openmontage: {slug}: stopped before rendering: " + ("the brief is not ready" if not ok_script else why))
             run.close(now)
             code = code or 1
+            continue
+        if best["name"].startswith("storyboard slideshow"):                                                 # MoneyPrinterTurbo is not reachable and the scored choice is the slideshow: it renders, it does not stop
+            rc = _render_slideshow(slug, store, run, kw.get("runner"), kw.get("fetch"))
+            run.close(now)
+            code = code or rc
             continue
         sub = argparse_copy(args, "mpt-drafts")                                                       # the manifest stays OPEN across the render (F14 item 37: it was closed before the render, so the render and the gate were never in it)
         step = run.start("render", "moneyprinterturbo", {"brief": (last or {}).get("id", "")})
@@ -337,6 +346,38 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         run.close(now)
         code = code or rc
     return code
+
+
+def _slideshow_candidate(store, slug, corpus):
+    """The silent storyboard slideshow as a scored candidate. Healthy only with ffmpeg here AND at least one ready storyboard; its capability grows with the share of shots that have a licensed still and with how many pictures the corpus holds (silent: it never reaches MoneyPrinterTurbo's 1.0, which voices the draft)."""
+    import shutil
+    boards = [b for b in ((store.read_extra(slug, "storyboard") or {}).get("boards") or []) if isinstance(b, dict) and b.get("status") == "ok"]
+    shots = [s for b in boards for s in (b.get("shots") or [])]
+    cover = round(sum(1 for s in shots if (s.get("still") or {}).get("url")) / len(shots), 2) if shots else 0.0
+    held = min(1.0, len(corpus.items) / 20)
+    return {"name": "storyboard slideshow (ffmpeg, silent)", "healthy": bool(shutil.which("ffmpeg")) and bool(boards), "quality": round(0.5 + 0.2 * cover, 2), "headroom": 1.0, "reliability": 0.9, "latency_s": 20, "cost_usd": 0.0,
+            "capability": round(0.4 + 0.4 * cover + 0.2 * held, 2), "terms": 1.0}
+
+
+def _render_slideshow(slug, store, run, runner=None, fetch=None):
+    import subprocess
+    from . import storyboard_render as SR
+    boards = [b for b in ((store.read_extra(slug, "storyboard") or {}).get("boards") or []) if isinstance(b, dict) and b.get("status") == "ok"]
+    step = run.start("render", "storyboard slideshow", {"boards": len(boards)})
+    outdir, made, bad = Path("out") / "storyboard" / slug, [], []
+    for b in boards:
+        try:
+            r = SR.render_board(b, outdir, fetch or _fetch, runner=runner or subprocess.run)
+            made.append(r)
+        except SR.RenderError as exc:
+            bad.append(str(exc))
+    run.finish(step, output=f"{len(made)} clip(s) made, {len(bad)} failed", ok=bool(made) and not bad, note="; ".join(bad)[:300])
+    step = run.start("quality gate", "clip length", {"clips": len(made)})
+    lengths = [SR.probe_seconds(r["video"]) for r in made] if runner is None else [r["seconds"] for r in made]
+    whole = [x for x in lengths if x]
+    run.finish(step, output=f"{len(whole)} of {len(made)} clip(s) have a readable length", ok=len(whole) == len(made) and bool(made), note="")
+    print(f"openmontage: {slug}: MoneyPrinterTurbo was not the scored choice, so the storyboard slideshow rendered {len(made)} silent clip(s) to {outdir}" + (f"; {len(bad)} failed: {bad[0][:120]}" if bad else ""))
+    return 0 if made and not bad else 1
 
 
 def argparse_copy(args, action):

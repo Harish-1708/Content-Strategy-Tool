@@ -18,9 +18,9 @@ SYSTEM = FD.SYSTEM
 
 STAGES = {
     "competitor_ideas": {
-        "title": "Stage 4: competitor-to-ideas", "job": "competitor_ideas", "lane": "competitor_ideas_json", "inputs": ("collected",), "fallback": {"collected": "voice"},
+        "title": "Stage 4: competitor-to-ideas", "job": "competitor_ideas", "lane": "competitor_ideas_json", "inputs": ("competitors", "bank", "collected"), "fallback": {"collected": "voice"},
         "sections": (("idea_candidates", "influencer/target/competitor-tracker",
-                      "From what competitors are doing (their collected ads and posts below) write 5 to 8 ORIGINAL idea candidates for THIS brand. For each: a title, the angle, why it should work for this brand's audience, and which "
+                      "From what competitors are doing (the COMPETITORS list, the BANK of kept and scored competitor items, and the collected ads and posts below) write 5 to 8 ORIGINAL idea candidates for THIS brand. Ignore any collected ad that is clearly not in this brand's world. For each: a title, the angle, why it should work for this brand's audience, and which "
                       "competitor item it responds to (by its number). Never copy a competitor's wording, claim, offer or price."),),
     },
     "creator_chain": {
@@ -125,6 +125,23 @@ def gather(store, slug, kinds):
     out = {}
     if "collected" in kinds:
         out["collected"] = _items_text(store.read_collected(slug)[-200:] if hasattr(store, "read_collected") else [])             # unwrapped: the ads and posts inside each collected record
+    if "bank" in kinds:                                                                       # F17 item 28: the Idea Bank's KEPT items, best score first: already on-topic, filtered and scored (the oldest 9,000 characters of the raw collected records were unrelated October ads, so the model had nothing to work from)
+        bank = (store.read_ideabank(slug) if hasattr(store, "read_ideabank") else None) or {}
+        kept = sorted((i for i in (bank.get("items") or {}).values() if isinstance(i, dict) and i.get("state", "kept") == "kept" and (i.get("score") or 0) > 0), key=lambda i: -(i.get("score") or 0))[:40]
+        out["bank"] = _items_text([{"source": i.get("platform") or "", "title": i.get("title") or "", "text": i.get("summary") or i.get("text") or "", "handle": i.get("handle") or ""} for i in kept], 6000)
+    if "competitors" in kinds:                                                                # the competitors the Observatory watches or the brand approved (name and site), so the ideas are about THEM
+        try:
+            from .observatory import report
+            sites = list(report.read_brand_sites(store, slug)) + list(report.discovered_competitors(store, slug))
+        except Exception:                                                                    # noqa: BLE001 - no Observatory data yet is an empty list, never a crash
+            sites = []
+        seen, rows = set(), []
+        for s_ in sites:
+            key = str(s_.get("domain") or s_.get("id") or "")
+            if key and key not in seen:
+                seen.add(key)
+                rows.append({"source": "competitor", "title": str(s_.get("name") or key), "text": key})
+        out["competitors"] = _items_text(rows, 1500)
     if "brief" in kinds:
         last = store.read_extra(slug, "last_brief") if hasattr(store, "read_extra") else None
         brief = (last or {}).get("brief") or {}
