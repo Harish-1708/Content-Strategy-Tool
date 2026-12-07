@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "forecast, stock-index, stock-search, mpt-status or openmontage (the pipeline stops after its scored choice here: no renderer runs in this workflow; use MoneyPrinterTurbo in the job for the render)"
+        description: "forecast, stock-index, stock-search, mpt-status or openmontage (the scored choice; when MoneyPrinterTurbo is not the winner the storyboard slideshow renders here and its clips are kept as the artifact storyboard-clips; MoneyPrinterTurbo itself renders in the MPT job)"
         required: true
         type: choice
         options: [forecast, stock-index, stock-search, mpt-status, openmontage]
@@ -56,6 +56,10 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install sentence-transformers pillow
 
+      - name: ffmpeg (for the storyboard slideshow clips)
+        if: inputs.action == 'openmontage'
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
       - name: Run it
         env:
           ACTION: ${{ inputs.action }}
@@ -87,6 +91,15 @@ jobs:
             git status --porcelain | head -40
             bash .github/scripts/push-with-retry.sh
           fi
+
+      - name: Keep the slideshow clips (14 days; not published anywhere)
+        if: always() && inputs.action == 'openmontage'
+        uses: actions/upload-artifact@v6
+        with:
+          name: storyboard-clips
+          path: out/storyboard/
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Keep the unsaved data (only when the save failed)
         if: failure()
