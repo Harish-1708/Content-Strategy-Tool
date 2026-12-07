@@ -3,7 +3,8 @@
  "coverage": {
   "by_field": {
    "first sentence of the text": 5,
-   "hook_line": 21
+   "hook_line": 29,
+   "title": 1
   },
   "by_platform": {
    "facebook": [
@@ -11,7 +12,7 @@
     5
    ],
    "instagram": [
-    7,
+    10,
     33
    ],
    "meta_ads": [
@@ -27,17 +28,17 @@
     2
    ],
    "tiktok": [
-    11,
+    14,
     48
    ],
    "web": [
-    2,
+    5,
     13
    ]
   },
   "kept": 124,
-  "rate": 0.21,
-  "tagged": 26,
+  "rate": 0.282,
+  "tagged": 35,
   "untagged_sample": [
    {
     "id": "IB-0008",
@@ -94,16 +95,21 @@
   ],
   "ig:14": [
    "IB-0721",
-   "IB-0610"
+   "IB-0428",
+   "IB-0389",
+   "IB-0280",
+   "IB-0254"
   ],
   "ig:16": [
    "IB-0755",
-   "IB-0717"
+   "IB-0717",
+   "IB-0537"
   ],
   "ig:17": [
    "IB-0654"
   ],
   "ig:18": [
+   "IB-0412",
    "IB-0835"
   ],
   "ig:2": [
@@ -112,16 +118,29 @@
    "IB-0845"
   ],
   "ig:26": [
+   "IB-0823",
    "IB-0652"
+  ],
+  "ig:4": [
+   "IB-0556"
   ]
  },
  "formulas": [
   {
    "confidence": "low",
    "formula": "ig:26",
-   "items": 1,
-   "lift": 4.33,
+   "items": 2,
+   "lift": 2.92,
    "name": "The Superlative",
+   "note": "",
+   "winners": 2
+  },
+  {
+   "confidence": "low",
+   "formula": "ig:4",
+   "items": 1,
+   "lift": 2.92,
+   "name": "The Replacement",
    "note": "",
    "winners": 1
   },
@@ -129,7 +148,7 @@
    "confidence": "low",
    "formula": "ig:17",
    "items": 1,
-   "lift": 4.33,
+   "lift": 2.92,
    "name": "Head To Head",
    "note": "",
    "winners": 1
@@ -138,28 +157,46 @@
    "confidence": "low",
    "formula": "ig:13",
    "items": 1,
-   "lift": 4.33,
+   "lift": 2.92,
    "name": "Before And After, On Screen",
    "note": "",
    "winners": 1
   },
   {
    "confidence": "low",
-   "formula": "ig:14",
+   "formula": "ig:18",
    "items": 2,
-   "lift": 2.17,
+   "lift": 1.46,
+   "name": "Cold Open Demo",
+   "note": "",
+   "winners": 1
+  },
+  {
+   "confidence": "low",
+   "formula": "ig:14",
+   "items": 6,
+   "lift": 0.97,
    "name": "The Callout",
+   "note": "",
+   "winners": 2
+  },
+  {
+   "confidence": "low",
+   "formula": "ig:16",
+   "items": 3,
+   "lift": 0.97,
+   "name": "The Verbatim Question",
    "note": "",
    "winners": 1
   },
   {
    "confidence": "medium",
    "formula": "ig:11",
-   "items": 15,
-   "lift": 0.58,
+   "items": 16,
+   "lift": 0.55,
    "name": "Numbered With A Favourite",
    "note": "",
-   "winners": 2
+   "winners": 3
   },
   {
    "confidence": "low",
@@ -169,30 +206,12 @@
    "name": "Negative Command",
    "note": "",
    "winners": 0
-  },
-  {
-   "confidence": "low",
-   "formula": "ig:16",
-   "items": 2,
-   "lift": 0.0,
-   "name": "The Verbatim Question",
-   "note": "",
-   "winners": 0
-  },
-  {
-   "confidence": "low",
-   "formula": "ig:18",
-   "items": 1,
-   "lift": 0.0,
-   "name": "Cold Open Demo",
-   "note": "",
-   "winners": 0
   }
  ],
- "generated_at": "2026-12-05T19:00:20Z",
+ "generated_at": "2026-12-07T03:21:18Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-05T19:00:19Z",
+  "checked_at": "2026-12-07T03:21:17Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -203,28 +222,10 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 26 of 124 kept item(s) (21%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "the library names a formula for only 35 of 124 kept item(s) (28%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
   "11 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
-  {
-   "confidence": "high",
-   "formula": "ig:14",
-   "handle": "rsquaredbakery",
-   "id": "IB-0721",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.76,
-    "momentum": 0.811,
-    "originality": 0.923,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 80.4,
-   "title": "Every Wednesday = free coffee when you rock Swoveralls",
-   "unknown": []
-  },
   {
    "confidence": "medium",
    "formula": "",
@@ -254,16 +255,34 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.84,
-    "momentum": 0.956,
+    "momentum": 0.933,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 79.3,
+   "score": 78.9,
    "title": "Feeling my best in these overalls",
    "unknown": [
     "originality"
    ]
+  },
+  {
+   "confidence": "high",
+   "formula": "ig:14",
+   "handle": "rsquaredbakery",
+   "id": "IB-0721",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.76,
+    "momentum": 0.789,
+    "originality": 0.829,
+    "strategic": 0.4
+   },
+   "platform": "instagram",
+   "score": 78.5,
+   "title": "Every Wednesday = free coffee when you rock Swoveralls",
+   "unknown": []
   },
   {
    "confidence": "medium",
@@ -294,12 +313,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.8,
-    "momentum": 0.9,
+    "momentum": 0.878,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 77.0,
+   "score": 76.6,
    "title": "cozy autumn vibes",
    "unknown": [
     "originality"
@@ -314,12 +333,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.76,
-    "momentum": 0.944,
+    "momentum": 0.922,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "tiktok",
-   "score": 76.7,
+   "score": 76.2,
    "title": "Get cozy with Swoveralls",
    "unknown": [
     "originality"
@@ -334,12 +353,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.8,
-    "momentum": 0.844,
+    "momentum": 0.822,
     "originality": 0.5,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 75.9,
+   "score": 75.4,
    "title": "Swoveralls for effortless style",
    "unknown": [
     "originality"
@@ -354,12 +373,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.75,
-    "momentum": 0.867,
-    "originality": 0.423,
+    "momentum": 0.844,
+    "originality": 0.543,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 73.7,
+   "score": 75.0,
    "title": "One piece, endless effortless looks",
    "unknown": []
   },
@@ -407,7 +426,7 @@
  "sample": {
   "confidence": "high",
   "kept_items": 124,
-  "tagged_with_a_formula": 26,
+  "tagged_with_a_formula": 35,
   "winners": 41,
   "with_signal": 113
  },
@@ -422,8 +441,8 @@
  "winners": [
   {
    "confidence": "low",
-   "formula": "",
-   "formula_name": "",
+   "formula": "ig:18",
+   "formula_name": "Cold Open Demo",
    "group_n": 7,
    "handle": "tiktok.com",
    "id": "IB-0412",
@@ -499,8 +518,8 @@
   },
   {
    "confidence": "high",
-   "formula": "",
-   "formula_name": "",
+   "formula": "ig:16",
+   "formula_name": "The Verbatim Question",
    "group_n": 48,
    "handle": "steffyweffy28",
    "id": "IB-0537",

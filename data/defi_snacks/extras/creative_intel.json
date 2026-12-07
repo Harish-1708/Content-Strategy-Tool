@@ -2,42 +2,41 @@
  "brand": "defi_snacks",
  "coverage": {
   "by_field": {
-   "first sentence of the text": 5,
-   "hook_line": 12,
+   "first sentence of the text": 24,
+   "hook_line": 32,
    "text": 1,
-   "title": 2
+   "title": 3
   },
   "by_platform": {
    "facebook": [
-    1,
-    8
+    2,
+    9
    ],
    "instagram": [
-    4,
-    33
+    12,
+    46
    ],
    "meta_ads": [
-    10,
-    30
+    16,
+    40
+   ],
+   "observatory": [
+    18,
+    18
    ],
    "reddit": [
-    0,
-    3
+    2,
+    4
    ],
    "tiktok": [
-    5,
-    23
+    10,
+    32
    ]
   },
-  "kept": 97,
-  "rate": 0.206,
-  "tagged": 20,
+  "kept": 149,
+  "rate": 0.403,
+  "tagged": 60,
   "untagged_sample": [
-   {
-    "id": "IB-0011",
-    "platform": "meta_ads",
-    "text": "Tired of the same old snack bars? Try something crispy and chocolatey."
-   },
    {
     "id": "IB-0015",
     "platform": "meta_ads",
@@ -72,6 +71,11 @@
     "id": "IB-0074",
     "platform": "meta_ads",
     "text": "Tastes like a peanut butter cup. Crunches like a snack."
+   },
+   {
+    "id": "IB-0093",
+    "platform": "tiktok",
+    "text": "Gym bag snack check: which bite are you grabbing?"
    }
   ]
  },
@@ -80,70 +84,89 @@
    "IB-0038"
   ],
   "ig:11": [
+   "IB-0708",
+   "IB-0660",
    "IB-0045",
-   "IB-0261",
-   "IB-0254",
-   "IB-0218",
-   "IB-0241"
+   "IB-0683",
+   "IB-0526"
   ],
   "ig:14": [
    "IB-0381",
-   "IB-0403"
+   "IB-0403",
+   "IB-0606",
+   "IB-0557"
   ],
   "ig:16": [
    "IB-0271",
+   "IB-0711",
    "IB-0268",
    "IB-0270",
-   "IB-0007",
-   "IB-0409"
+   "IB-0728"
   ],
   "ig:17": [
    "IB-0041"
+  ],
+  "ig:18": [
+   "IB-0302",
+   "IB-0225",
+   "IB-0323"
   ],
   "ig:2": [
    "IB-0490"
   ],
   "ig:26": [
    "IB-0319",
-   "IB-0651"
+   "IB-0643",
+   "IB-0651",
+   "IB-0520",
+   "IB-0725"
   ]
  },
  "formulas": [
   {
    "confidence": "low",
-   "formula": "ig:26",
-   "items": 2,
-   "lift": 3.33,
-   "name": "The Superlative",
+   "formula": "ig:18",
+   "items": 3,
+   "lift": 3.64,
+   "name": "Cold Open Demo",
    "note": "",
-   "winners": 1
+   "winners": 2
   },
   {
    "confidence": "low",
-   "formula": "ig:11",
+   "formula": "ig:26",
    "items": 5,
-   "lift": 1.33,
-   "name": "Numbered With A Favourite",
+   "lift": 2.18,
+   "name": "The Superlative",
    "note": "",
-   "winners": 1
-  },
-  {
-   "confidence": "medium",
-   "formula": "ig:16",
-   "items": 8,
-   "lift": 0.83,
-   "name": "The Verbatim Question",
-   "note": "",
-   "winners": 1
+   "winners": 2
   },
   {
    "confidence": "low",
    "formula": "ig:14",
-   "items": 2,
-   "lift": 0.0,
+   "items": 4,
+   "lift": 1.36,
    "name": "The Callout",
    "note": "",
-   "winners": 0
+   "winners": 1
+  },
+  {
+   "confidence": "high",
+   "formula": "ig:11",
+   "items": 28,
+   "lift": 0.78,
+   "name": "Numbered With A Favourite",
+   "note": "",
+   "winners": 4
+  },
+  {
+   "confidence": "medium",
+   "formula": "ig:16",
+   "items": 17,
+   "lift": 0.64,
+   "name": "The Verbatim Question",
+   "note": "",
+   "winners": 2
   },
   {
    "confidence": "low",
@@ -173,10 +196,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-05T19:00:20Z",
+ "generated_at": "2026-12-07T03:21:18Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-05T19:00:19Z",
+  "checked_at": "2026-12-07T03:21:17Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -187,8 +210,8 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 20 of 97 kept item(s) (20%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
-  "8 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
+  "the library names a formula for only 60 of 149 kept item(s) (40%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "27 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
   {
@@ -213,6 +236,24 @@
   },
   {
    "confidence": "high",
+   "formula": "ig:16",
+   "handle": "SnackCrate",
+   "id": "IB-0271",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.63,
+    "momentum": 1.0,
+    "originality": 0.717,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 77.2,
+   "title": "Snacks You Can’t Find Locally",
+   "unknown": []
+  },
+  {
+   "confidence": "high",
    "formula": "ig:26",
    "handle": "imomincanada",
    "id": "IB-0319",
@@ -220,12 +261,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.68,
-    "momentum": 0.789,
-    "originality": 0.9,
+    "momentum": 0.767,
+    "originality": 0.917,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 77.2,
+   "score": 77.0,
    "title": "snack time made easy",
    "unknown": []
   },
@@ -250,6 +291,62 @@
    ]
   },
   {
+   "confidence": "high",
+   "formula": "ig:16",
+   "handle": "Shop FlavCity",
+   "id": "IB-0711",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.6,
+    "fit": 0.76,
+    "momentum": 1.0,
+    "originality": 0.717,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 76.6,
+   "title": "Flip the Label, Feel Good",
+   "unknown": []
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "nicole.dawna",
+   "id": "IB-0613",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.76,
+    "momentum": 0.933,
+    "originality": 0.5,
+    "strategic": 0.4
+   },
+   "platform": "instagram",
+   "score": 76.5,
+   "title": "25g protein, no cheat.",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "high",
+   "formula": "ig:26",
+   "handle": "Hungryroot",
+   "id": "IB-0643",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.5,
+    "momentum": 1.0,
+    "originality": 0.917,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 76.3,
+   "title": "The Easiest Way to Eat Healthy",
+   "unknown": []
+  },
+  {
    "confidence": "medium",
    "formula": "",
    "handle": "Graza",
@@ -265,62 +362,6 @@
    "platform": "meta_ads",
    "score": 75.7,
    "title": "Real Olive Oil Mayo",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:11",
-   "handle": "American Spoon",
-   "id": "IB-0045",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.56,
-    "momentum": 1.0,
-    "originality": 0.75,
-    "strategic": 0.4
-   },
-   "platform": "meta_ads",
-   "score": 75.6,
-   "title": "One Jar Will NOT Be Enough...",
-   "unknown": []
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:16",
-   "handle": "SnackCrate",
-   "id": "IB-0271",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.63,
-    "momentum": 1.0,
-    "originality": 0.6,
-    "strategic": 0.4
-   },
-   "platform": "meta_ads",
-   "score": 75.4,
-   "title": "Snacks You Can’t Find Locally",
-   "unknown": []
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "this_tribe_of_ours",
-   "id": "IB-0447",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.74,
-    "momentum": 0.911,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 75.4,
-   "title": "Find your happy snack",
    "unknown": [
     "originality"
    ]
@@ -348,8 +389,8 @@
   {
    "confidence": "medium",
    "formula": "",
-   "handle": "dianasnourishedlife",
-   "id": "IB-0444",
+   "handle": "this_tribe_of_ours",
+   "id": "IB-0447",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
@@ -360,36 +401,18 @@
    },
    "platform": "instagram",
    "score": 75.0,
-   "title": "Get your protein fix",
+   "title": "Find your happy snack",
    "unknown": [
     "originality"
    ]
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:14",
-   "handle": "beaniescoffeett",
-   "id": "IB-0381",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.57,
-    "momentum": 0.833,
-    "originality": 0.9,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 74.8,
-   "title": "Your bag’s new best friend",
-   "unknown": []
   }
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 97,
-  "tagged_with_a_formula": 20,
-  "winners": 23,
-  "with_signal": 89
+  "kept_items": 149,
+  "tagged_with_a_formula": 60,
+  "winners": 31,
+  "with_signal": 122
  },
  "weights": {
   "evidence": 0.1,
@@ -404,111 +427,111 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 33,
+   "group_n": 46,
+   "handle": "lowcarb.yum",
+   "id": "IB-0664",
+   "multiple": 5008.06,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DgdxAk-BxUM/"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 46,
+   "handle": "juliabouvierr",
+   "id": "IB-0595",
+   "multiple": 4284.25,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DVY6_ZBCmzg/"
+  },
+  {
+   "confidence": "high",
+   "formula": "ig:11",
+   "formula_name": "Numbered With A Favourite",
+   "group_n": 46,
    "handle": "shweta_sakode",
    "id": "IB-0184",
-   "multiple": 9382.35,
+   "multiple": 1519.24,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DZKBNa_siN7/"
   },
   {
    "confidence": "high",
+   "formula": "ig:26",
+   "formula_name": "The Superlative",
+   "group_n": 46,
+   "handle": "pirirosebell",
+   "id": "IB-0725",
+   "multiple": 1048.83,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DdntS0iT_60/"
+  },
+  {
+   "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 33,
+   "group_n": 46,
+   "handle": "minna.asmr",
+   "id": "IB-0601",
+   "multiple": 683.52,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DfO6X8Qtvou/"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 46,
+   "handle": "proteinplatekitchen",
+   "id": "IB-0671",
+   "multiple": 676.0,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DfWka2AtSUL/"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 46,
    "handle": "inspo_by_rio_",
    "id": "IB-0228",
-   "multiple": 3003.68,
+   "multiple": 486.37,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/Ch99qc1D_U_/"
   },
   {
    "confidence": "high",
+   "formula": "ig:16",
+   "formula_name": "The Verbatim Question",
+   "group_n": 46,
+   "handle": "powerplate_101",
+   "id": "IB-0734",
+   "multiple": 384.07,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/De3nZLJNoEy/"
+  },
+  {
+   "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 33,
+   "group_n": 46,
    "handle": "ann_aknows",
    "id": "IB-0227",
-   "multiple": 1821.43,
+   "multiple": 294.94,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DcoGPvEOJs7/"
   },
   {
    "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 33,
+   "formula": "ig:18",
+   "formula_name": "Cold Open Demo",
+   "group_n": 46,
    "handle": "sivanskitchen",
    "id": "IB-0302",
-   "multiple": 1110.24,
+   "multiple": 179.78,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DgJMbZ1Cp2J/"
-  },
-  {
-   "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 33,
-   "handle": "mealplans",
-   "id": "IB-0307",
-   "multiple": 862.97,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/DZ7dBLSkbuZ/"
-  },
-  {
-   "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 33,
-   "handle": "flavourful.spoonss",
-   "id": "IB-0310",
-   "multiple": 363.62,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/reel/DeJykR_g18y/"
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 23,
-   "handle": "amauryguichon",
-   "id": "IB-0412",
-   "multiple": 131.84,
-   "platform": "tiktok",
-   "url": "https://www.tiktok.com/@amauryguichon/video/7469820419839626538"
-  },
-  {
-   "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 33,
-   "handle": "things0fbeauty",
-   "id": "IB-0314",
-   "multiple": 107.7,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/reel/DbqHsXUsE2L/"
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 23,
-   "handle": "katiefanggg",
-   "id": "IB-0328",
-   "multiple": 54.19,
-   "platform": "tiktok",
-   "url": "https://www.tiktok.com/@katiefanggg/video/7663592908829756692"
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 23,
-   "handle": "balancedbyelii",
-   "id": "IB-0181",
-   "multiple": 52.37,
-   "platform": "tiktok",
-   "url": "https://www.tiktok.com/@balancedbyelii/video/7670267511157607702"
   }
  ]
 }
