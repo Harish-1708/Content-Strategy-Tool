@@ -182,14 +182,14 @@
   },
   {
    "file_id": "1LL0Ns6UEaYbG8bY_RI0ZdpQW18md5nYt",
-   "height": null,
+   "height": 1280,
    "id": "FT-29d915",
    "kind": "video",
    "modified": "2026-12-07",
    "name": "instagram-DgnUllWRSws.mp4",
    "path": "own-public/instagram",
-   "seconds": null,
-   "shape": "",
+   "seconds": 27.2,
+   "shape": "vertical",
    "size_mb": 5.8,
    "tags": [
     "own",
@@ -198,7 +198,7 @@
     "dgnullwrsws"
    ],
    "url": "https://drive.google.com/file/d/1LL0Ns6UEaYbG8bY_RI0ZdpQW18md5nYt/view",
-   "width": null
+   "width": 720
   }
  ],
  "count": 10,
@@ -206,8 +206,8 @@
  "folder_url": "https://drive.google.com/drive/folders/1S1nbgv63plj_j0LK0H6-qPXac2zHHj0g",
  "ignored_files": 0,
  "note": "built by the tool from the brand's Footage folder in Google Drive (nothing is listed by hand)",
- "total_seconds": 299.1,
- "updated": "2026-12-07T03:09:05Z",
+ "total_seconds": 326.3,
+ "updated": "2026-12-07T11:23:47Z",
  "videos": 10,
- "without_length": 1
+ "without_length": 0
 }
