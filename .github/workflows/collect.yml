@@ -128,7 +128,7 @@ jobs:
     needs: guard
     if: ${{ always() && (github.event_name != 'schedule' || needs.guard.outputs.run == 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # F18 M7: no timeout-minutes here on purpose (the owner removed our 2-hour cap; GitHub's own 360-minute limit applies). Scoring is bounded by max_scoring_seconds per brand instead.
     env:
       FREEAPI_ENCRYPTION_KEY: ${{ secrets.FREEAPI_ENCRYPTION_KEY }}
       FREEAPI_ADMIN_PASSWORD: ${{ secrets.FREEAPI_ADMIN_PASSWORD }}
