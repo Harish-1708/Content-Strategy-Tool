@@ -20158,71 +20158,8 @@
     "version": "743c8abc6667"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 179,
+   "consecutive_successes": 188,
    "history": [
-    {
-     "at": "2026-11-10T09:49:03Z",
-     "code": "",
-     "items": 10,
-     "ms": 0,
-     "ok": true
-    },
-    {
-     "at": "2026-11-10T09:49:03Z",
-     "code": "",
-     "items": 9,
-     "ms": 0,
-     "ok": true
-    },
-    {
-     "at": "2026-11-10T09:49:03Z",
-     "code": "",
-     "items": 8,
-     "ms": 0,
-     "ok": true
-    },
-    {
-     "at": "2026-11-10T09:49:03Z",
-     "code": "",
-     "items": 9,
-     "ms": 0,
-     "ok": true
-    },
-    {
-     "at": "2026-11-10T09:49:03Z",
-     "code": "",
-     "items": 8,
-     "ms": 0,
-     "ok": true
-    },
-    {
-     "at": "2026-11-10T14:31:26Z",
-     "code": "",
-     "items": 3,
-     "ms": 2713,
-     "ok": true
-    },
-    {
-     "at": "2026-11-10T14:31:26Z",
-     "code": "",
-     "items": 10,
-     "ms": 0,
-     "ok": true
-    },
-    {
-     "at": "2026-11-11T04:02:54Z",
-     "code": "",
-     "items": 3,
-     "ms": 2198,
-     "ok": true
-    },
-    {
-     "at": "2026-11-11T04:02:54Z",
-     "code": "",
-     "items": 10,
-     "ms": 0,
-     "ok": true
-    },
     {
      "at": "2026-11-11T04:34:22Z",
      "code": "",
@@ -21559,6 +21496,69 @@
      "items": 10,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-07T20:45:56Z",
+     "code": "",
+     "items": 10,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-07T20:45:56Z",
+     "code": "",
+     "items": 9,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-07T20:45:56Z",
+     "code": "",
+     "items": 10,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-07T20:45:56Z",
+     "code": "",
+     "items": 10,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-07T20:45:56Z",
+     "code": "",
+     "items": 9,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-07T20:45:56Z",
+     "code": "",
+     "items": 9,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-07T20:45:56Z",
+     "code": "",
+     "items": 9,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-07T20:45:56Z",
+     "code": "",
+     "items": 8,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-07T20:45:56Z",
+     "code": "",
+     "items": 9,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -21566,7 +21566,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "answered, but nothing usable came back"
    },
-   "last_success": "2026-12-07T12:25:10Z",
+   "last_success": "2026-12-07T20:45:56Z",
    "pause": null,
    "route": "serper_dev",
    "source": "web_search",
