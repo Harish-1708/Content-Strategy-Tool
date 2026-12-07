@@ -5793,24 +5793,24 @@
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 77,
-      "tokens": 34797
+      "requests": 161,
+      "tokens": 70723
      }
     },
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 102,
-      "tokens_in": 47943,
-      "tokens_out": 12998
+      "requests": 186,
+      "tokens_in": 72804,
+      "tokens_out": 24063
      }
     },
     "cost_usd": 0.0,
     "failures": 2,
-    "latency_ms": 436929,
-    "requests": 102,
-    "tokens_in": 47943,
-    "tokens_out": 12998
+    "latency_ms": 787464,
+    "requests": 186,
+    "tokens_in": 72804,
+    "tokens_out": 24063
    },
    "cohere": {
     "by_lane": {
