@@ -5778,8 +5778,8 @@
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 12,
-      "tokens": 6594
+      "requests": 20,
+      "tokens": 10843
      },
      "general_json": {
       "cost_usd": 0.0,
@@ -5800,23 +5800,23 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 94,
-      "tokens_in": 44457,
-      "tokens_out": 12235
+      "requests": 102,
+      "tokens_in": 47943,
+      "tokens_out": 12998
      }
     },
     "cost_usd": 0.0,
     "failures": 2,
-    "latency_ms": 411216,
-    "requests": 94,
-    "tokens_in": 44457,
-    "tokens_out": 12235
+    "latency_ms": 436929,
+    "requests": 102,
+    "tokens_in": 47943,
+    "tokens_out": 12998
    },
    "cohere": {
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 2,
+      "requests": 5,
       "tokens": 0
      },
      "idea_score_json": {
@@ -5828,7 +5828,7 @@
     "by_model": {
      "command-a-03-2025": {
       "cost_usd": 0.0,
-      "requests": 4,
+      "requests": 7,
       "tokens_in": 0,
       "tokens_out": 0
      },
@@ -5852,9 +5852,9 @@
      }
     },
     "cost_usd": 0.0,
-    "failures": 10,
+    "failures": 13,
     "latency_ms": 0,
-    "requests": 10,
+    "requests": 13,
     "tokens_in": 0,
     "tokens_out": 0
    },
@@ -5897,8 +5897,8 @@
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 9,
-      "tokens": 6834
+      "requests": 17,
+      "tokens": 13069
      },
      "general_json": {
       "cost_usd": 0.0,
@@ -5919,9 +5919,9 @@
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 26,
-      "tokens_in": 28628,
-      "tokens_out": 28109
+      "requests": 34,
+      "tokens_in": 32395,
+      "tokens_out": 30577
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
@@ -5932,10 +5932,10 @@
     },
     "cost_usd": 0.0,
     "failures": 22,
-    "latency_ms": 111601,
-    "requests": 58,
-    "tokens_in": 61396,
-    "tokens_out": 65371
+    "latency_ms": 119898,
+    "requests": 66,
+    "tokens_in": 65163,
+    "tokens_out": 67839
    },
    "kilo": {
     "by_lane": {

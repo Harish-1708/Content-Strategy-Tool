@@ -95,9 +95,17 @@
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
  },
+ "judithcudworth.dr-leonardo.com": {
+  "delay": 5,
+  "updated": "2026-12-07T12:25:10Z"
+ },
  "kayarize.com": {
   "delay": 5,
   "updated": "2026-11-11T04:34:22Z"
+ },
+ "kiddikind.com": {
+  "delay": 5,
+  "updated": "2026-12-07T12:25:10Z"
  },
  "kityee.com.sg": {
   "delay": 5,
@@ -223,6 +231,10 @@
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
  },
+ "vegansupply.ca": {
+  "delay": 5,
+  "updated": "2026-12-07T12:25:10Z"
+ },
  "www.balanced.org": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
@@ -283,8 +295,16 @@
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
  },
+ "www.zomato.com": {
+  "delay": 60,
+  "updated": "2026-12-07T12:25:10Z"
+ },
  "xsuit.com": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
+ },
+ "zomato.com": {
+  "delay": 5,
+  "updated": "2026-12-07T12:25:10Z"
  }
 }
