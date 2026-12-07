@@ -112,6 +112,11 @@ jobs:
           path: unsaved-data/
           if-no-files-found: ignore
           retention-days: 14
+      - name: Print the MPT server log (only when the job failed)
+        if: failure()
+        run: |
+          echo "--- the last 80 lines of the MoneyPrinterTurbo server's own log (/tmp/mpt.log):"
+          tail -n 80 /tmp/mpt.log 2>/dev/null || echo "(no /tmp/mpt.log on this runner)"
       - name: Keep the drafts and the server log (7 days; not published anywhere)
         if: always()
         uses: actions/upload-artifact@v6
