@@ -35,7 +35,7 @@
    ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "barefootdreams",
-   "instagram_checked_at": "2026-12-05T19:28:38Z",
+   "instagram_checked_at": "2026-12-07T02:35:48Z",
    "instagram_confidence": 0.96,
    "instagram_evidence": [
     {
@@ -50,12 +50,12 @@
     }
    ],
    "key": "barefootdreams",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Barefoot Dreams",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 72)",
     "it is one of the brand's benchmark names",
-    "an ad of theirs has run 397 days (longevity is a proxy for what works, not a measurement)",
+    "an ad of theirs has run 398 days (longevity is a proxy for what works, not a measurement)",
     "3 variants of an ad were found",
     "it appears in a research search",
     "it shows up in several places: benchmarks, facebook, meta_ads, observatory, web_search",
@@ -65,10 +65,10 @@
    "shopify": true,
    "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
-    "ads": 64.0,
+    "ads": 68.0,
     "benchmark": 1,
     "kept_items": 1.0,
-    "max_days": 397.0,
+    "max_days": 398.0,
     "max_variants": 3.0,
     "posts": 0.0,
     "relevance_sum": 72.0,
@@ -119,28 +119,28 @@
    ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "chubbies",
-   "instagram_checked_at": "2026-12-05T19:28:38Z",
+   "instagram_checked_at": "2026-12-07T02:35:48Z",
    "instagram_confidence": 0.0,
    "instagram_evidence": [],
    "key": "chubbies",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Chubbies",
    "reasons": [
     "3 of its items were judged relevant for this brand (average relevance 61)",
     "it is one of the brand's benchmark names",
     "an ad of theirs has run 214 days (longevity is a proxy for what works, not a measurement)",
-    "4 variants of an ad were found",
+    "5 variants of an ad were found",
     "it shows up in several places: benchmarks, facebook, meta_ads, observatory"
    ],
    "score": 100,
    "shopify": true,
    "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
-    "ads": 43.0,
+    "ads": 49.0,
     "benchmark": 1,
     "kept_items": 3.0,
     "max_days": 214.0,
-    "max_variants": 4.0,
+    "max_variants": 5.0,
     "posts": 0.0,
     "relevance_sum": 182.0,
     "removed_items": 13.0
@@ -189,7 +189,7 @@
    ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
-   "instagram_checked_at": "2026-12-05T19:28:38Z",
+   "instagram_checked_at": "2026-12-07T02:35:48Z",
    "instagram_confidence": 0.6,
    "instagram_evidence": [
     {
@@ -210,7 +210,7 @@
     "handle": "cozyearth"
    },
    "key": "cozyearth",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Cozy Earth",
    "reasons": [
     "5 of its items were judged relevant for this brand (average relevance 61)",
@@ -225,7 +225,7 @@
    "shopify": true,
    "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
-    "ads": 55.0,
+    "ads": 60.0,
     "benchmark": 1,
     "kept_items": 5.0,
     "max_days": 231.0,
@@ -279,7 +279,7 @@
    ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "the_oodie",
-   "instagram_checked_at": "2026-12-05T19:28:38Z",
+   "instagram_checked_at": "2026-12-07T02:35:48Z",
    "instagram_confidence": 0.96,
    "instagram_evidence": [
     {
@@ -294,12 +294,12 @@
     }
    ],
    "key": "theoodie",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "The Oodie",
    "reasons": [
     "3 of its items were judged relevant for this brand (average relevance 65)",
     "it is one of the brand's benchmark names",
-    "an ad of theirs has run 174 days (longevity is a proxy for what works, not a measurement)",
+    "an ad of theirs has run 175 days (longevity is a proxy for what works, not a measurement)",
     "4 variants of an ad were found",
     "it appears in a research search",
     "it shows up in several places: benchmarks, meta_ads, observatory, web_search"
@@ -308,10 +308,10 @@
    "shopify": true,
    "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
-    "ads": 72.0,
+    "ads": 78.0,
     "benchmark": 1,
     "kept_items": 3.0,
-    "max_days": 174.0,
+    "max_days": 175.0,
     "max_variants": 4.0,
     "posts": 0.0,
     "relevance_sum": 195.0,
@@ -361,7 +361,7 @@
    ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mycarpe",
-   "instagram_checked_at": "2026-12-05T19:28:38Z",
+   "instagram_checked_at": "2026-12-07T02:35:48Z",
    "instagram_confidence": 0.6,
    "instagram_evidence": [
     {
@@ -382,7 +382,7 @@
     "handle": "mycarpe"
    },
    "key": "carpe",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Carpe",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 54)",
@@ -447,7 +447,7 @@
    ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "themittenstate",
-   "instagram_checked_at": "2026-12-05T19:28:38Z",
+   "instagram_checked_at": "2026-12-07T02:35:48Z",
    "instagram_confidence": 0.96,
    "instagram_evidence": [
     {
@@ -462,7 +462,7 @@
     }
    ],
    "key": "themittenstate",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "The Mitten State",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 58)",
@@ -507,15 +507,35 @@
     "review_id": "AR-0036",
     "suitability": "not_competitor"
    },
-   "decided_by": "",
-   "domain": "",
+   "decided_at": "2026-12-07T02:35:48Z",
+   "decided_by": "auto",
+   "domain": "dudewipes.com",
+   "domain_confidence": 0.7,
+   "domain_evidence": [
+    {
+     "detail": "a web search for \"Dude Wipes official website\" found dudewipes.com",
+     "source": "search",
+     "weight": 0.6
+    },
+    {
+     "detail": "meta.json says it is a Shopify store",
+     "source": "store_check",
+     "weight": 0.25
+    }
+   ],
    "first_seen": "2026-12-03T17:05:16Z",
-   "instagram": "",
-   "instagram_checked_at": "2026-12-05T19:28:38Z",
-   "instagram_confidence": 0.0,
-   "instagram_evidence": [],
+   "instagram": "dudewipes",
+   "instagram_checked_at": "2026-12-07T02:35:48Z",
+   "instagram_confidence": 0.9,
+   "instagram_evidence": [
+    {
+     "detail": "dudewipes.com's own site links to this account",
+     "source": "homepage",
+     "weight": 0.9
+    }
+   ],
    "key": "dudewipes",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Dude Wipes",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 54)",
@@ -523,8 +543,8 @@
     "it shows up in several places: benchmarks, facebook"
    ],
    "score": 71,
-   "shopify": null,
-   "shopify_note": "",
+   "shopify": true,
+   "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
     "ads": 0.0,
     "benchmark": 1,
@@ -537,7 +557,7 @@
     "benchmarks",
     "facebook"
    ],
-   "status": "candidate",
+   "status": "monitoring",
    "tiktok": ""
   },
   {
@@ -561,7 +581,7 @@
    "domain": "snoozeband.com",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "snoozeband_uk",
-   "instagram_checked_at": "2026-12-05T19:28:38Z",
+   "instagram_checked_at": "2026-12-07T02:35:48Z",
    "instagram_confidence": 0.96,
    "instagram_evidence": [
     {
@@ -587,7 +607,7 @@
     "handle": "snoozeband_uk"
    },
    "key": "snoozeband",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "SnoozeBand",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 61)",
@@ -650,7 +670,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "cuddleclones",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Cuddle Clones",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 53)",
@@ -715,7 +735,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "xsuit",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "X Suit",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 51)",
@@ -733,6 +753,66 @@
     "max_variants": 2.0,
     "posts": 0.0,
     "relevance_sum": 51.0,
+    "search_queries": 1
+   },
+   "sources": [
+    "meta_ads",
+    "observatory",
+    "web_search"
+   ],
+   "status": "monitoring",
+   "tiktok": ""
+  },
+  {
+   "ai": {
+    "at": "2026-12-03T17:05:16Z",
+    "confidence": 0.2,
+    "evidence": [
+     "rubric score: 49",
+     "public snippets: bridal shopping",
+     "signals: relevance_sum=70.0, but no clear connection to DudeRobe"
+    ],
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare",
+    "reason": "The data does not show a clear connection between Savvyy and DudeRobe, and the public snippets suggest a focus on bridal shopping, which is unrelated to DudeRobe.",
+    "relevant": false,
+    "review": "pending",
+    "review_id": "AR-0044",
+    "suitability": "not_competitor"
+   },
+   "decided_at": "2026-12-07T02:35:48Z",
+   "decided_by": "auto",
+   "domain": "savvyy.com",
+   "domain_confidence": 0.6,
+   "domain_evidence": [
+    {
+     "detail": "a web search for \"Savvyy official website\" found savvyy.com",
+     "source": "search",
+     "weight": 0.6
+    }
+   ],
+   "first_seen": "2026-12-03T17:05:16Z",
+   "instagram": "",
+   "key": "savvyy",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "Savvyy",
+   "reasons": [
+    "1 of its items were judged relevant for this brand (average relevance 70)",
+    "an ad of theirs has run 83 days",
+    "it appears in a research search",
+    "it shows up in several places: meta_ads, observatory, web_search"
+   ],
+   "score": 67,
+   "shopify": false,
+   "shopify_note": "no public product data",
+   "signals": {
+    "ads": 5.0,
+    "kept_items": 1.0,
+    "max_days": 83.0,
+    "max_variants": 1.0,
+    "posts": 0.0,
+    "relevance_sum": 70.0,
+    "removed_items": 1.0,
     "search_queries": 1
    },
    "sources": [
@@ -767,7 +847,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "peth",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-03T17:05:16Z",
    "name": "PETH.",
    "reasons": [
@@ -814,7 +894,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "xyxx",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-03T17:05:16Z",
    "name": "XYXX",
    "reasons": [
@@ -842,56 +922,63 @@
   },
   {
    "ai": {
-    "at": "2026-12-03T17:05:16Z",
-    "confidence": 0.2,
+    "at": "2026-12-05T05:01:11Z",
+    "confidence": 0.4,
     "evidence": [
-     "rubric score: 49",
-     "public snippets: bridal shopping",
-     "signals: relevance_sum=70.0, but no clear connection to DudeRobe"
+     "rubric score: 40",
+     "signals: ads=0.0, engagement=0.0",
+     "public snippets: sneakers"
     ],
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare",
-    "reason": "The data does not show a clear connection between Savvyy and DudeRobe, and the public snippets suggest a focus on bridal shopping, which is unrelated to DudeRobe.",
+    "reason": "The company's signals and public snippets suggest a focus on sneakers, which is unrelated to the DudeRobe brand, but the rubric score and relevance sum indicate some potential connection.",
     "relevant": false,
     "review": "pending",
-    "review_id": "AR-0044",
+    "review_id": "AR-0121",
+    "second": {
+     "agrees": true,
+     "confidence": 0.8,
+     "model": "openrouter/free",
+     "provider": "openrouter",
+     "relevant": false
+    },
     "suitability": "not_competitor"
    },
    "decided_by": "",
-   "domain": "savvyy.com",
+   "domain": "thesnkrdaddy.com",
    "domain_confidence": 0.6,
    "domain_evidence": [
     {
-     "detail": "a web search for \"Savvyy official website\" found savvyy.com",
+     "detail": "a web search for \"thesnkrdaddy official website\" found thesnkrdaddy.com",
      "source": "search",
      "weight": 0.6
     }
    ],
    "first_seen": "2026-12-03T17:05:16Z",
-   "instagram": "",
-   "key": "savvyy",
-   "last_seen": "2026-12-05T19:28:38Z",
-   "name": "Savvyy",
+   "instagram": "thesnkrdaddy",
+   "key": "thesnkrdaddy",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "thesnkrdaddy",
    "reasons": [
-    "1 of its items were judged relevant for this brand (average relevance 70)",
-    "an ad of theirs has run 83 days",
-    "it shows up in several places: meta_ads, observatory"
+    "1 of its items were judged relevant for this brand (average relevance 77)",
+    "it appears in a research search",
+    "it shows up in several places: instagram, observatory, web_search"
    ],
-   "score": 59,
+   "score": 58,
    "shopify": false,
    "shopify_note": "no public product data",
    "signals": {
-    "ads": 4.0,
+    "ads": 0.0,
+    "engagement": 0.0,
     "kept_items": 1.0,
-    "max_days": 83.0,
-    "max_variants": 1.0,
-    "posts": 0.0,
-    "relevance_sum": 70.0,
-    "removed_items": 1.0
+    "posts": 1.0,
+    "relevance_sum": 77.0,
+    "search_queries": 1
    },
    "sources": [
-    "meta_ads",
-    "observatory"
+    "instagram",
+    "observatory",
+    "web_search"
    ],
    "status": "candidate",
    "tiktok": ""
@@ -914,11 +1001,24 @@
     "suitability": "direct"
    },
    "decided_by": "",
-   "domain": "",
+   "domain": "nobero.com",
+   "domain_confidence": 0.7,
+   "domain_evidence": [
+    {
+     "detail": "a web search for \"Nobero official website\" found nobero.com",
+     "source": "search",
+     "weight": 0.6
+    },
+    {
+     "detail": "meta.json says it is a Shopify store",
+     "source": "store_check",
+     "weight": 0.25
+    }
+   ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nobero",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Nobero",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 52)",
@@ -926,8 +1026,8 @@
     "it shows up in several places: meta_ads, observatory"
    ],
    "score": 55,
-   "shopify": null,
-   "shopify_note": "",
+   "shopify": true,
+   "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
     "ads": 1.0,
     "kept_items": 1.0,
@@ -960,7 +1060,20 @@
     "suitability": "direct"
    },
    "decided_by": "",
-   "domain": "",
+   "domain": "sexylittlerobe.com",
+   "domain_confidence": 0.7,
+   "domain_evidence": [
+    {
+     "detail": "a web search for \"Sexy Little Robe official website\" found sexylittlerobe.com",
+     "source": "search",
+     "weight": 0.6
+    },
+    {
+     "detail": "meta.json says it is a Shopify store",
+     "source": "store_check",
+     "weight": 0.25
+    }
+   ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "instagram_checked_at": "2026-12-03T17:05:16Z",
@@ -984,19 +1097,19 @@
     "handle": "sexylittlerobe"
    },
    "key": "sexylittlerobe",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Sexy Little Robe",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 74)",
-    "an ad of theirs has run 282 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 283 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 55,
-   "shopify": null,
-   "shopify_note": "",
+   "shopify": true,
+   "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
-    "ads": 3.0,
+    "ads": 4.0,
     "kept_items": 1.0,
-    "max_days": 282.0,
+    "max_days": 283.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "relevance_sum": 74.0
@@ -1028,7 +1141,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "drewfromladue",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-03T17:05:16Z",
    "name": "drewfromladue",
    "reasons": [
@@ -1094,12 +1207,12 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "gymshark",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Gymshark",
    "reasons": [
     "its items were judged not relevant",
     "it is one of the brand's benchmark names",
-    "an ad of theirs has run 157 days (longevity is a proxy for what works, not a measurement)",
+    "an ad of theirs has run 158 days (longevity is a proxy for what works, not a measurement)",
     "6 variants of an ad were found",
     "it appears in a research search",
     "it shows up in several places: benchmarks, meta_ads, observatory, web_search",
@@ -1109,10 +1222,10 @@
    "shopify": true,
    "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
-    "ads": 65.0,
+    "ads": 70.0,
     "benchmark": 1,
     "kept_items": 0.0,
-    "max_days": 157.0,
+    "max_days": 158.0,
     "max_variants": 6.0,
     "posts": 0.0,
     "removed_items": 9.0,
@@ -1163,7 +1276,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mirta_loncar",
    "key": "mirtaloncar",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mirta_loncar",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 84)",
@@ -1211,19 +1324,32 @@
     "suitability": "direct"
    },
    "decided_by": "",
-   "domain": "",
+   "domain": "misaanjh.com",
+   "domain_confidence": 0.7,
+   "domain_evidence": [
+    {
+     "detail": "a web search for \"misaanjh official website\" found misaanjh.com",
+     "source": "search",
+     "weight": 0.6
+    },
+    {
+     "detail": "meta.json says it is a Shopify store",
+     "source": "store_check",
+     "weight": 0.25
+    }
+   ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "misaanjh",
    "key": "misaanjh",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "misaanjh",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 84)",
     "it shows up in several places: instagram, observatory"
    ],
    "score": 52,
-   "shopify": null,
-   "shopify_note": "",
+   "shopify": true,
+   "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
     "ads": 0.0,
     "engagement": 0.0,
@@ -1266,7 +1392,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "rachellekaii_",
    "key": "rachellekaii",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-05T19:28:38Z",
    "name": "rachellekaii_",
    "reasons": [
@@ -1334,7 +1460,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "alexanukem",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-05T19:28:38Z",
    "name": "alexanukem",
    "reasons": [
@@ -1383,19 +1509,27 @@
     "suitability": "adjacent"
    },
    "decided_by": "",
-   "domain": "",
+   "domain": "linktr.ee",
+   "domain_confidence": 0.6,
+   "domain_evidence": [
+    {
+     "detail": "a web search for \"brianna.lotz official website\" found linktr.ee",
+     "source": "search",
+     "weight": 0.6
+    }
+   ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "briannalotz",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "brianna.lotz",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 79)",
     "it shows up in several places: observatory, tiktok"
    ],
    "score": 51,
-   "shopify": null,
-   "shopify_note": "",
+   "shopify": false,
+   "shopify_note": "no public product data",
    "signals": {
     "ads": 0.0,
     "engagement": 0.0,
@@ -1438,7 +1572,8 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "floridadressyourhome",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "lookup_failed_at": "2026-12-07T02:35:48Z",
    "name": "Florida -Dress your home",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 80)",
@@ -1448,9 +1583,9 @@
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 4.0,
+    "ads": 5.0,
     "kept_items": 1.0,
-    "max_days": 19.0,
+    "max_days": 20.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "relevance_sum": 80.0
@@ -1492,7 +1627,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "ivyshop086",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-05T05:01:11Z",
    "name": "ivyshop086",
    "reasons": [
@@ -1539,11 +1674,11 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "duderobe",
    "key": "duderobe",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "duderobe",
    "reasons": [
     "it is one of the brand's benchmark names",
-    "an ad of theirs has run 38 days",
+    "an ad of theirs has run 39 days",
     "4 variants of an ad were found",
     "it shows up in several places: benchmarks, facebook, instagram, meta_ads, observatory"
    ],
@@ -1551,11 +1686,11 @@
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 13.0,
+    "ads": 19.0,
     "benchmark": 1,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "max_days": 38.0,
+    "max_days": 39.0,
     "max_variants": 4.0,
     "posts": 9.0
    },
@@ -1598,7 +1733,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "imlollypopinsta",
    "key": "imlollypopinsta",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-05T19:28:38Z",
    "name": "imlollypopinsta",
    "reasons": [
@@ -1651,7 +1786,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "indyvreuls",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-05T05:01:11Z",
    "name": "indy.vreuls",
    "reasons": [
@@ -1717,19 +1852,32 @@
     "suitability": "direct"
    },
    "decided_by": "",
-   "domain": "",
+   "domain": "lunoraeg.com",
+   "domain_confidence": 0.7,
+   "domain_evidence": [
+    {
+     "detail": "a web search for \"lunora_eg official website\" found lunoraeg.com",
+     "source": "search",
+     "weight": 0.6
+    },
+    {
+     "detail": "meta.json says it is a Shopify store",
+     "source": "store_check",
+     "weight": 0.25
+    }
+   ],
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "lunora_eg",
    "key": "lunoraeg",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lunora_eg",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 76)",
     "it shows up in several places: instagram, observatory"
    ],
    "score": 50,
-   "shopify": null,
-   "shopify_note": "",
+   "shopify": true,
+   "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
     "ads": 0.0,
     "engagement": 0.0,
@@ -1773,7 +1921,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "michaeltjacob",
    "key": "michaeltjacob",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-05T05:01:11Z",
    "name": "michaeltjacob",
    "reasons": [
@@ -1825,7 +1973,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "thebaldcomb.shop",
    "key": "thebaldcombshop",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-05T19:28:38Z",
    "name": "thebaldcomb.shop",
    "reasons": [
@@ -1879,7 +2027,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "thedudecloset",
    "key": "thedudecloset",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "lookup_failed_at": "2026-12-05T19:28:38Z",
    "name": "thedudecloset",
    "reasons": [
@@ -1931,7 +2079,8 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "theslowerlife",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "lookup_failed_at": "2026-12-07T02:35:48Z",
    "name": "the.slower.life",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 74)",
@@ -1953,66 +2102,6 @@
    ],
    "status": "candidate",
    "tiktok": "the.slower.life"
-  },
-  {
-   "ai": {
-    "at": "2026-12-05T05:01:11Z",
-    "confidence": 0.4,
-    "evidence": [
-     "rubric score: 40",
-     "signals: ads=0.0, engagement=0.0",
-     "public snippets: sneakers"
-    ],
-    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-    "provider": "cloudflare",
-    "reason": "The company's signals and public snippets suggest a focus on sneakers, which is unrelated to the DudeRobe brand, but the rubric score and relevance sum indicate some potential connection.",
-    "relevant": false,
-    "review": "pending",
-    "review_id": "AR-0121",
-    "second": {
-     "agrees": true,
-     "confidence": 0.8,
-     "model": "openrouter/free",
-     "provider": "openrouter",
-     "relevant": false
-    },
-    "suitability": "not_competitor"
-   },
-   "decided_by": "",
-   "domain": "thesnkrdaddy.com",
-   "domain_confidence": 0.6,
-   "domain_evidence": [
-    {
-     "detail": "a web search for \"thesnkrdaddy official website\" found thesnkrdaddy.com",
-     "source": "search",
-     "weight": 0.6
-    }
-   ],
-   "first_seen": "2026-12-03T17:05:16Z",
-   "instagram": "thesnkrdaddy",
-   "key": "thesnkrdaddy",
-   "last_seen": "2026-12-05T19:28:38Z",
-   "name": "thesnkrdaddy",
-   "reasons": [
-    "1 of its items were judged relevant for this brand (average relevance 77)",
-    "it shows up in several places: instagram, observatory"
-   ],
-   "score": 50,
-   "shopify": false,
-   "shopify_note": "no public product data",
-   "signals": {
-    "ads": 0.0,
-    "engagement": 0.0,
-    "kept_items": 1.0,
-    "posts": 1.0,
-    "relevance_sum": 77.0
-   },
-   "sources": [
-    "instagram",
-    "observatory"
-   ],
-   "status": "candidate",
-   "tiktok": ""
   },
   {
    "ai": {
@@ -2072,12 +2161,12 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "liquiddeath",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Liquid Death",
    "reasons": [
     "its items were judged not relevant",
     "it is one of the brand's benchmark names",
-    "an ad of theirs has run 201 days (longevity is a proxy for what works, not a measurement)",
+    "an ad of theirs has run 202 days (longevity is a proxy for what works, not a measurement)",
     "4 variants of an ad were found",
     "it appears in a research search",
     "it shows up in several places: benchmarks, meta_ads, web_search"
@@ -2086,10 +2175,10 @@
    "shopify": true,
    "shopify_note": "meta.json says it is a Shopify store",
    "signals": {
-    "ads": 54.0,
+    "ads": 58.0,
     "benchmark": 1,
     "kept_items": 0.0,
-    "max_days": 201.0,
+    "max_days": 202.0,
     "max_variants": 4.0,
     "posts": 0.0,
     "removed_items": 7.0,
@@ -2110,7 +2199,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "contaresleeplounge",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Contare Sleep & Lounge",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 68)"
@@ -2139,7 +2228,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "cozystylefinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cozystylefinds_",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 70)"
@@ -2167,7 +2256,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "fantomcomfort",
    "key": "fantomcomfort",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "fantomcomfort",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 68)"
@@ -2195,7 +2284,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "hohohome._",
    "key": "hohohome",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "hohohome._",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 70)"
@@ -2223,7 +2312,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "marinagudov",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "marinagudov",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 69)"
@@ -2235,7 +2324,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 1.0,
-    "posts": 3.0,
+    "posts": 4.0,
     "relevance_sum": 69.0
    },
    "sources": [
@@ -2251,7 +2340,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "prettypickedd",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "prettypickedd",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 72)"
@@ -2279,7 +2368,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "slowghiblivibes",
    "key": "slowghiblivibes",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "slowghiblivibes",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 68)"
@@ -2307,7 +2396,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "thecozygrumpus",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thecozygrump.us",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 72)"
@@ -2335,7 +2424,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "undrgoods",
    "key": "undrgoods",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "undrgoods",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 68)"
@@ -2363,7 +2452,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "whatsinlivscart",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "whatsinlivscart",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 68)"
@@ -2375,7 +2464,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 1.0,
-    "posts": 3.0,
+    "posts": 4.0,
     "relevance_sum": 68.0
    },
    "sources": [
@@ -2391,7 +2480,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "zanoon.boutique",
    "key": "zanoonboutique",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "zanoon.boutique",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 68)"
@@ -2419,7 +2508,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "chaddymang",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chaddymang",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 63)"
@@ -2431,7 +2520,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 1.0,
-    "posts": 3.0,
+    "posts": 4.0,
     "relevance_sum": 63.0
    },
    "sources": [
@@ -2447,7 +2536,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "daniel.reith",
    "key": "danielreith",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "daniel.reith",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 66)"
@@ -2475,7 +2564,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "nandozeven",
    "key": "nandozeven",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nandozeven",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 67)"
@@ -2503,7 +2592,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "ogl_move",
    "key": "oglmove",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ogl_move",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 67)"
@@ -2515,7 +2604,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 1.0,
-    "posts": 3.0,
+    "posts": 5.0,
     "relevance_sum": 67.0
    },
    "sources": [
@@ -2531,7 +2620,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "brianareyes8",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "brianareyes_8",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 58)"
@@ -2559,7 +2648,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "brindas_almari",
    "key": "brindasalmari",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "brindas_almari",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 58)"
@@ -2587,7 +2676,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "itsthemcfarlands",
    "key": "itsthemcfarlands",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "itsthemcfarlands",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 60)"
@@ -2615,7 +2704,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sidehustlegranddad44",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sidehustlegranddad44",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 59)"
@@ -2643,7 +2732,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "brandonhmorgan",
    "key": "brandonhmorgan",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "brandonhmorgan",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 54)"
@@ -2671,7 +2760,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "cozykindus",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cozykind.us",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 57)"
@@ -2699,7 +2788,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mymonob",
    "key": "mymonob",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mymonob",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 56)"
@@ -2727,7 +2816,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "ugcpreneur",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ugcpreneur",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 57)"
@@ -2755,7 +2844,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "deandreotey",
    "key": "deandreotey",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "deandreotey",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 51)"
@@ -2783,7 +2872,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "highlandrobe",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "highlandrobe",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 50)"
@@ -2811,7 +2900,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "itsnatecampbell",
    "key": "itsnatecampbell",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "itsnatecampbell",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 52)"
@@ -2839,7 +2928,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "meraki.comfy",
    "key": "merakicomfy",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "meraki.comfy",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 51)"
@@ -2867,7 +2956,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "modernrevivaltn",
    "key": "modernrevivaltn",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "modernrevivaltn",
    "reasons": [
     "1 of its items were judged relevant for this brand (average relevance 51)"
@@ -2895,7 +2984,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sandcloud",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Sand Cloud",
    "reasons": [
     "its items were judged not relevant",
@@ -2930,7 +3019,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "shein",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "SHEIN",
    "reasons": [
     "its items were judged not relevant",
@@ -2964,19 +3053,19 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "kraymerart",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Kraymer Art",
    "reasons": [
-    "an ad of theirs has run 34 days",
+    "an ad of theirs has run 35 days",
     "its wording overlaps the brand's market words (gift)"
    ],
    "score": 14,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 2.0,
+    "ads": 3.0,
     "kept_items": 0.0,
-    "max_days": 34.0,
+    "max_days": 35.0,
     "max_variants": 2.0,
     "posts": 0.0
    },
@@ -2993,7 +3082,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "cavaathleisure",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cava_athleisure",
    "reasons": [
     "an ad of theirs has run 59 days"
@@ -3021,7 +3110,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nordstrom",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Nordstrom",
    "reasons": [
     "its items were judged not relevant",
@@ -3054,7 +3143,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "overthemoon",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Over The Moon",
    "reasons": [
     "its items were judged not relevant",
@@ -3086,7 +3175,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "darkwarsurvivalmobile",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Dark War Survival Mobile",
    "reasons": [
     "its items were judged not relevant",
@@ -3117,7 +3206,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "learnvoiceacting",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Learn Voice Acting",
    "reasons": [
     "its items were judged not relevant",
@@ -3148,7 +3237,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "shophubswiftshopper",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Shophub swiftshopper",
    "reasons": [
     "its items were judged not relevant",
@@ -3179,7 +3268,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "ablondegirlsambition",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ablondegirlsambition",
    "reasons": [
     "its wording overlaps the brand's market words (gift)"
@@ -3206,7 +3295,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "amazoncouk",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Amazon.co.uk",
    "reasons": [
     "its wording overlaps the brand's market words (tops)"
@@ -3215,9 +3304,9 @@
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 4.0,
+    "ads": 5.0,
     "kept_items": 0.0,
-    "max_days": 6.0,
+    "max_days": 7.0,
     "max_variants": 1.0,
     "posts": 0.0
    },
@@ -3234,7 +3323,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "apolishedmanstyle",
    "key": "apolishedmanstyle",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "apolishedmanstyle",
    "reasons": [
     "its wording overlaps the brand's market words (gift)"
@@ -3261,7 +3350,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "mrjacsdeluca",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mrjacsdeluca",
    "reasons": [
     "its wording overlaps the brand's market words (gift)"
@@ -3288,7 +3377,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nitpicknate",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nitpicknate",
    "reasons": [
     "its wording overlaps the brand's market words (gift)"
@@ -3315,7 +3404,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sheinbrasil",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "SHEIN Brasil",
    "reasons": [
     "its items were judged not relevant",
@@ -3346,7 +3435,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "slumberjill.in",
    "key": "slumberjillin",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "slumberjill.in",
    "reasons": [
     "its wording overlaps the brand's market words (gift)"
@@ -3373,7 +3462,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "wfhudd",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "wfhudd",
    "reasons": [
     "its wording overlaps the brand's market words (gift)"
@@ -3385,7 +3474,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 8.0
+    "posts": 9.0
    },
    "sources": [
     "tiktok"
@@ -3400,7 +3489,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "021originals",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "021 Originals",
    "reasons": [
     "its items were judged not relevant",
@@ -3431,7 +3520,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "1milmonths",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "1milmonths",
    "reasons": [
     "its items were judged not relevant"
@@ -3459,7 +3548,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "444leafhome",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "444leafhome",
    "reasons": [
     "its items were judged not relevant"
@@ -3487,7 +3576,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "7thavenue",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "7th Avenue",
    "reasons": [
     "its items were judged not relevant",
@@ -3514,10 +3603,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "africanfamilyfashion",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "africanfamilyfashion",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "africanfamilyfashion"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "after.darkframes",
    "key": "afterdarkframes",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "after.darkframes",
    "reasons": [
     "its items were judged not relevant"
@@ -3545,7 +3659,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "aipeace.world",
    "key": "aipeaceworld",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "aipeace.world",
    "reasons": [
     "its items were judged not relevant"
@@ -3573,7 +3687,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "ak_throwingfits",
    "key": "akthrowingfits",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ak_throwingfits",
    "reasons": [
     "its items were judged not relevant"
@@ -3601,7 +3715,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "alexajeanbrown",
    "key": "alexajeanbrown",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "alexajeanbrown",
    "reasons": [
     "its items were judged not relevant"
@@ -3629,7 +3743,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "alfuttaimace",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Al Futtaim ACE",
    "reasons": [
     "its items were judged not relevant",
@@ -3659,7 +3773,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "allen.ramsey.56",
    "key": "allenramsey56",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "allen.ramsey.56",
    "reasons": [],
    "score": 0,
@@ -3684,7 +3798,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "allinbarbershop.cz",
    "key": "allinbarbershopcz",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "allinbarbershop.cz",
    "reasons": [
     "its items were judged not relevant"
@@ -3712,7 +3826,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "alphasvown3",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Alpha\u2019s Vow-n3",
    "reasons": [
     "its items were judged not relevant"
@@ -3741,7 +3855,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "alxaistudio",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "alxai.studio",
    "reasons": [
     "its items were judged not relevant"
@@ -3769,7 +3883,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "amandamhamman",
    "key": "amandamhamman",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "amandamhamman",
    "reasons": [],
    "score": 0,
@@ -3794,7 +3908,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "amayavb",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "amaya.vb",
    "reasons": [
     "its items were judged not relevant"
@@ -3822,7 +3936,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "amazonbasics",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Amazon Basics",
    "reasons": [
     "its items were judged not relevant"
@@ -3851,19 +3965,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "amazonhome",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Amazon Home",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 47 days"
+    "an ad of theirs has run 48 days"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 4.0,
+    "ads": 5.0,
     "kept_items": 0.0,
-    "max_days": 47.0,
+    "max_days": 48.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -3881,20 +3995,20 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "amazonindia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Amazon India",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 47 days",
+    "an ad of theirs has run 48 days",
     "3 variants of an ad were found"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 12.0,
+    "ads": 16.0,
     "kept_items": 0.0,
-    "max_days": 47.0,
+    "max_days": 48.0,
     "max_variants": 3.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -3912,7 +4026,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "ambrymehr",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ambrymehr",
    "reasons": [
     "its items were judged not relevant"
@@ -3937,10 +4051,85 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "amomandmuchmoreheather",
+   "key": "amomandmuchmoreheather",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "amomandmuchmoreheather",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "amourlinen",
+   "key": "amourlinen",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "amourlinen",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "amyvafa",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "amyvafa",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 2.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "amyvafa"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "anamariebruni",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "anamariebruni",
    "reasons": [
     "its items were judged not relevant"
@@ -3968,7 +4157,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "andreaolivari",
    "key": "andreaolivari",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "andreaolivari",
    "reasons": [
     "its items were judged not relevant"
@@ -3996,7 +4185,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "anita.christanti",
    "key": "anitachristanti",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "anita.christanti",
    "reasons": [
     "its items were judged not relevant"
@@ -4024,7 +4213,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "annaaaltamirano",
    "key": "annaaaltamirano",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "annaaaltamirano",
    "reasons": [
     "its items were judged not relevant"
@@ -4049,22 +4238,47 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "annaantley24",
+   "key": "annaantley24",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "annaantley24",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "antlingcuratedmombabystore",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Antling - Curated Mom & Baby Store",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 239 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 241 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 6.0,
+    "ads": 7.0,
     "kept_items": 0.0,
-    "max_days": 239.0,
+    "max_days": 241.0,
     "max_variants": 2.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -4082,7 +4296,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "apparelaccessories2nt",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Apparel & Accessories 2 NT",
    "reasons": [
     "its items were judged not relevant",
@@ -4112,7 +4326,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "astramoon_5",
    "key": "astramoon5",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "astramoon_5",
    "reasons": [
     "its items were judged not relevant"
@@ -4140,7 +4354,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "babzzfishing",
    "key": "babzzfishing",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "babzzfishing",
    "reasons": [],
    "score": 0,
@@ -4165,7 +4379,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "banke_bihari_collection89",
    "key": "bankebiharicollection89",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "banke_bihari_collection89",
    "reasons": [
     "its items were judged not relevant"
@@ -4193,7 +4407,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "barefootjoe",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Barefoot Joe",
    "reasons": [
     "its items were judged not relevant",
@@ -4223,7 +4437,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "bc2onbass",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "bc2onbass",
    "reasons": [],
    "score": 0,
@@ -4248,7 +4462,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "beautifulrobes",
    "key": "beautifulrobes",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "beautifulrobes",
    "reasons": [
     "its items were judged not relevant"
@@ -4276,7 +4490,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "beckened",
    "key": "beckened",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "beckened",
    "reasons": [],
    "score": 0,
@@ -4301,7 +4515,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "bee2fiyaaa",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "bee2fiyaaa",
    "reasons": [
     "its items were judged not relevant"
@@ -4329,7 +4543,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "beinsportsusa",
    "key": "beinsportsusa",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "beinsportsusa",
    "reasons": [],
    "score": 0,
@@ -4354,7 +4568,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "best_home_gadgets",
    "key": "besthomegadgets",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "best_home_gadgets",
    "reasons": [
     "its items were judged not relevant"
@@ -4382,7 +4596,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "bigzaydagoat28",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "bigzaydagoat28",
    "reasons": [
     "its items were judged not relevant"
@@ -4407,10 +4621,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "bijayguptabrg",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "bijaygupta.brg",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "bijaygupta.brg"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "binodagrawal19",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "binodagrawal19",
    "reasons": [
     "its items were judged not relevant"
@@ -4435,10 +4674,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "biramcouture",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "biramcouture",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "biramcouture"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "bitedash96",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "bitedash96",
    "reasons": [
     "its items were judged not relevant",
@@ -4467,7 +4731,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "blakeoftoday",
    "key": "blakeoftoday",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "blakeoftoday",
    "reasons": [
     "its items were judged not relevant"
@@ -4495,7 +4759,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "blessedinlightdecor",
    "key": "blessedinlightdecor",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "blessedinlightdecor",
    "reasons": [
     "its items were judged not relevant",
@@ -4524,7 +4788,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "blinkjoy",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Blinkjoy",
    "reasons": [
     "its items were judged not relevant",
@@ -4554,7 +4818,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "blueline_lk",
    "key": "bluelinelk",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "blueline_lk",
    "reasons": [],
    "score": 0,
@@ -4579,7 +4843,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "bookishrobes.us",
    "key": "bookishrobesus",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "bookishrobes.us",
    "reasons": [
     "its items were judged not relevant"
@@ -4607,7 +4871,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "bownoflondon",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Bown of London",
    "reasons": [
     "its items were judged not relevant",
@@ -4637,7 +4901,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "branyaimy",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "branyaimy",
    "reasons": [
     "its items were judged not relevant"
@@ -4665,7 +4929,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "brittanicaswanso4",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "brittanicaswanso4",
    "reasons": [
     "its items were judged not relevant"
@@ -4690,10 +4954,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "bumblebee_brittany",
+   "key": "bumblebeebrittany",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "bumblebee_brittany",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "bunnygiftsstore",
    "key": "bunnygiftsstore",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "bunnygiftsstore",
    "reasons": [
     "its items were judged not relevant"
@@ -4721,7 +5010,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "bymaruoeow7",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "bymaruoeow7",
    "reasons": [],
    "score": 0,
@@ -4746,7 +5035,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "camboulebasse",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "camboule.basse",
    "reasons": [
     "its items were judged not relevant"
@@ -4774,7 +5063,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "candlwngc6k",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "candlwngc6k",
    "reasons": [
     "its items were judged not relevant"
@@ -4802,7 +5091,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "carlosmurray706",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "carlosmurray706",
    "reasons": [],
    "score": 0,
@@ -4812,7 +5101,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 3.0
+    "posts": 4.0
    },
    "sources": [
     "tiktok"
@@ -4827,7 +5116,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "carolinaries",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "carolina.ries",
    "reasons": [
     "its items were judged not relevant",
@@ -4856,7 +5145,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "carrycollective.sa",
    "key": "carrycollectivesa",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "carrycollective.sa",
    "reasons": [
     "its items were judged not relevant"
@@ -4884,7 +5173,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "casssiiexo",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "casssiiexo",
    "reasons": [
     "its items were judged not relevant"
@@ -4912,7 +5201,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "chambersandcharm",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chambersandcharm",
    "reasons": [],
    "score": 0,
@@ -4937,7 +5226,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "chameleon.8142033",
    "key": "chameleon8142033",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chameleon.8142033",
    "reasons": [
     "its items were judged not relevant"
@@ -4962,10 +5251,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "chanie.bymee",
+   "key": "chaniebymee",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "chanie.bymee",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "chethassbangera_",
    "key": "chethassbangera",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chethassbangera_",
    "reasons": [
     "its items were judged not relevant",
@@ -4994,7 +5308,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "chiafashions",
    "key": "chiafashions",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chiafashions",
    "reasons": [
     "its items were judged not relevant"
@@ -5022,7 +5336,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "chicbeautyly",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chicbeautyly",
    "reasons": [
     "its items were judged not relevant"
@@ -5050,7 +5364,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "chiefgrunto",
    "key": "chiefgrunto",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chiefgrunto",
    "reasons": [
     "its items were judged not relevant"
@@ -5078,7 +5392,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "chipsmckinley20",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chipsmckinley2.0",
    "reasons": [],
    "score": 0,
@@ -5103,7 +5417,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "chloeazfinds",
    "key": "chloeazfinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chloeazfinds",
    "reasons": [
     "its items were judged not relevant"
@@ -5131,7 +5445,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "__chocolaty_manshi__02",
    "key": "chocolatymanshi02",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "__chocolaty_manshi__02",
    "reasons": [],
    "score": 0,
@@ -5156,7 +5470,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "chubbiesburger",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Chubbies Burger",
    "reasons": [
     "its items were judged not relevant",
@@ -5186,7 +5500,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "chughz.official",
    "key": "chughzofficial",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "chughz.official",
    "reasons": [
     "its items were judged not relevant"
@@ -5214,7 +5528,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "cleanbuddyofficial1",
    "key": "cleanbuddyofficial1",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cleanbuddyofficial1",
    "reasons": [
     "its items were judged not relevant"
@@ -5242,7 +5556,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "cloakly.shop",
    "key": "cloaklyshop",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cloakly.shop",
    "reasons": [
     "its items were judged not relevant"
@@ -5270,7 +5584,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "cochleardad_codatwins",
    "key": "cochleardadcodatwins",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cochleardad_codatwins",
    "reasons": [],
    "score": 0,
@@ -5295,7 +5609,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "comfiewearablegingerbread",
    "key": "comfiewearablegingerbread",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "comfiewearablegingerbread",
    "reasons": [
     "its items were judged not relevant"
@@ -5320,10 +5634,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "comfortwear400",
+   "key": "comfortwear400",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "comfortwear400",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "comfysnoop",
    "key": "comfysnoop",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "comfysnoop",
    "reasons": [
     "its items were judged not relevant"
@@ -5351,7 +5690,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "cozyarctichome",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cozyarctichome",
    "reasons": [
     "its items were judged not relevant"
@@ -5379,7 +5718,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "cozy.corobe",
    "key": "cozycorobe",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cozy.corobe",
    "reasons": [
     "its items were judged not relevant"
@@ -5407,7 +5746,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "cozyhome05",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cozyhome05",
    "reasons": [],
    "score": 0,
@@ -5417,7 +5756,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 1.0
+    "posts": 2.0
    },
    "sources": [
     "tiktok"
@@ -5432,7 +5771,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "cozyhomebykc",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cozy._.home.bykc",
    "reasons": [
     "its items were judged not relevant"
@@ -5460,7 +5799,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "cozynightvibes",
    "key": "cozynightvibes",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cozynightvibes",
    "reasons": [
     "its items were judged not relevant",
@@ -5490,7 +5829,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "cozysafeplaces",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cozysafeplaces",
    "reasons": [
     "its items were judged not relevant"
@@ -5518,7 +5857,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "cozytwn",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cozytwn",
    "reasons": [
     "its items were judged not relevant"
@@ -5546,7 +5885,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "craftopia.jlm",
    "key": "craftopiajlm",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "craftopia.jlm",
    "reasons": [
     "its items were judged not relevant",
@@ -5575,7 +5914,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "crazywiglady",
    "key": "crazywiglady",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "crazywiglady",
    "reasons": [
     "its items were judged not relevant"
@@ -5603,19 +5942,19 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "crocodileindia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Crocodile India",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 103 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 104 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 2.0,
+    "ads": 3.0,
     "kept_items": 0.0,
-    "max_days": 103.0,
+    "max_days": 104.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -5633,7 +5972,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "cuddlebugindia",
    "key": "cuddlebugindia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cuddlebugindia",
    "reasons": [
     "its items were judged not relevant",
@@ -5662,7 +6001,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "cullencantfocus",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "cullencantfocus",
    "reasons": [],
    "score": 0,
@@ -5672,7 +6011,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 3.0
+    "posts": 4.0
    },
    "sources": [
     "tiktok"
@@ -5687,7 +6026,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "culturerobes",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "culture.robes",
    "reasons": [],
    "score": 0,
@@ -5712,7 +6051,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "curtiseallen",
    "key": "curtiseallen",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "curtiseallen",
    "reasons": [
     "its items were judged not relevant"
@@ -5740,7 +6079,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "dadgetsdressed",
    "key": "dadgetsdressed",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dadgetsdressed",
    "reasons": [
     "its items were judged not relevant"
@@ -5768,7 +6107,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "dadsgottadad",
    "key": "dadsgottadad",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dadsgottadad",
    "reasons": [
     "its items were judged not relevant"
@@ -5796,7 +6135,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "dadswagken",
    "key": "dadswagken",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dadswagken",
    "reasons": [],
    "score": 0,
@@ -5821,7 +6160,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "danastiggers",
    "key": "danastiggers",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "danastiggers",
    "reasons": [],
    "score": 0,
@@ -5846,7 +6185,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "daniellettsfinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "daniellettsfinds",
    "reasons": [],
    "score": 0,
@@ -5871,7 +6210,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "daniloshopfinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "daniloshopfinds",
    "reasons": [
     "its items were judged not relevant"
@@ -5883,7 +6222,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 3.0,
+    "posts": 4.0,
     "removed_items": 1.0
    },
    "sources": [
@@ -5899,7 +6238,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "dbreezyxo",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dbreezyxo",
    "reasons": [
     "its items were judged not relevant"
@@ -5927,7 +6266,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "deardaisy.nyc",
    "key": "deardaisynyc",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "deardaisy.nyc",
    "reasons": [],
    "score": 0,
@@ -5952,7 +6291,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "debopriya_majumder",
    "key": "debopriyamajumder",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "debopriya_majumder",
    "reasons": [
     "its items were judged not relevant",
@@ -5981,7 +6320,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "denisespieces1",
    "key": "denisespieces1",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "denisespieces1",
    "reasons": [
     "its items were judged not relevant"
@@ -6009,7 +6348,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "designertravel",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Designer Travel",
    "reasons": [
     "its items were judged not relevant",
@@ -6039,7 +6378,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "dettolaustralia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Dettol Australia",
    "reasons": [
     "its items were judged not relevant"
@@ -6068,7 +6407,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "dinopump",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dino.pump",
    "reasons": [
     "its items were judged not relevant"
@@ -6096,7 +6435,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "divinoo.ir",
    "key": "divinooir",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "divinoo.ir",
    "reasons": [],
    "score": 0,
@@ -6121,7 +6460,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "dominicfinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dominicfinds",
    "reasons": [],
    "score": 0,
@@ -6146,7 +6485,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "dosefragrance.jo",
    "key": "dosefragrancejo",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dosefragrance.jo",
    "reasons": [
     "its items were judged not relevant"
@@ -6174,7 +6513,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "dougrusss",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dougrusss",
    "reasons": [
     "its items were judged not relevant"
@@ -6202,7 +6541,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "dreamforge.ai47",
    "key": "dreamforgeai47",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dreamforge.ai47",
    "reasons": [
     "its items were judged not relevant"
@@ -6230,7 +6569,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "dreamora.ai4",
    "key": "dreamoraai4",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dreamora.ai4",
    "reasons": [
     "its items were judged not relevant"
@@ -6258,7 +6597,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "dresswelldadwell",
    "key": "dresswelldadwell",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "dresswelldadwell",
    "reasons": [
     "its items were judged not relevant"
@@ -6286,7 +6625,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "drygoodsusa",
    "key": "drygoodsusa",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "drygoodsusa",
    "reasons": [],
    "score": 0,
@@ -6311,7 +6650,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "easygiftly",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "easygiftly",
    "reasons": [
     "its items were judged not relevant"
@@ -6339,7 +6678,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "eberjey",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Eberjey",
    "reasons": [
     "its items were judged not relevant"
@@ -6368,7 +6707,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "eightsisterpjs",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "eight.sister.pjs",
    "reasons": [
     "its items were judged not relevant"
@@ -6396,7 +6735,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "elina_gifts.co",
    "key": "elinagiftsco",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "elina_gifts.co",
    "reasons": [
     "its items were judged not relevant",
@@ -6425,7 +6764,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "elizabethkilgore",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "elizabethkilgore",
    "reasons": [],
    "score": 0,
@@ -6450,7 +6789,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "ellarene",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ella.rene",
    "reasons": [
     "its items were judged not relevant"
@@ -6478,7 +6817,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "ellaspringfield",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ella.springfield",
    "reasons": [
     "its items were judged not relevant"
@@ -6506,7 +6845,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "elleshop",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ELLE SHOP \uff08\u30a8\u30eb\u30fb\u30b7\u30e7\u30c3\u30d7\uff09",
    "reasons": [
     "its items were judged not relevant",
@@ -6536,7 +6875,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "eloisepreen",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "eloisepreen",
    "reasons": [
     "its items were judged not relevant"
@@ -6564,7 +6903,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "emilyannekrz",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "emilyannekrz",
    "reasons": [
     "its items were judged not relevant",
@@ -6593,7 +6932,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "emmatiliaart",
    "key": "emmatiliaart",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "emmatiliaart",
    "reasons": [],
    "score": 0,
@@ -6618,7 +6957,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "essential_divine_apparel",
    "key": "essentialdivineapparel",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "essential_divine_apparel",
    "reasons": [
     "its items were judged not relevant",
@@ -6647,7 +6986,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "ethicalivingg",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ethicalivingg",
    "reasons": [],
    "score": 0,
@@ -6672,7 +7011,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "evaboutinett",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "evaboutinett",
    "reasons": [
     "its items were judged not relevant"
@@ -6700,7 +7039,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "evanschmidt10",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "evanschmidt10",
    "reasons": [
     "its items were judged not relevant"
@@ -6728,7 +7067,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "ever.warmrobes1",
    "key": "everwarmrobes1",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ever.warmrobes1",
    "reasons": [
     "its items were judged not relevant"
@@ -6756,7 +7095,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "everythingso_wearaable",
    "key": "everythingsowearaable",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "everythingso_wearaable",
    "reasons": [
     "its items were judged not relevant"
@@ -6784,7 +7123,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "eyomiezw",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Eyomie ZW",
    "reasons": [
     "its items were judged not relevant"
@@ -6813,7 +7152,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "family55115f",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "family55.115f",
    "reasons": [],
    "score": 0,
@@ -6838,7 +7177,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "familyboutiquestyle",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "familyboutiquestyle",
    "reasons": [],
    "score": 0,
@@ -6863,7 +7202,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "familyfashion1",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "familyfashion_1",
    "reasons": [
     "its items were judged not relevant"
@@ -6891,7 +7230,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "familyfashion8",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "family_fashion8",
    "reasons": [],
    "score": 0,
@@ -6913,10 +7252,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "familyfashions5",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "family.fashions5",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "family.fashions5"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "fanaticssports",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Fanatics Sports",
    "reasons": [
     "its items were judged not relevant"
@@ -6945,19 +7309,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "faribaultvacuumsewingcenter",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Faribault Vacuum & Sewing Center",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 937 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 938 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 3.0,
+    "ads": 4.0,
     "kept_items": 0.0,
-    "max_days": 937.0,
+    "max_days": 938.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -6972,10 +7336,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "fashionmart96",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "fashionmart96",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "fashionmart96"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "finnfinds8",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "finnfinds8",
    "reasons": [
     "its items were judged not relevant"
@@ -7003,19 +7392,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "fleur",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Fleur\u00e9",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 54 days"
+    "an ad of theirs has run 55 days"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 3.0,
+    "ads": 4.0,
     "kept_items": 0.0,
-    "max_days": 54.0,
+    "max_days": 55.0,
     "max_variants": 2.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -7033,7 +7422,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "flipdaddie",
    "key": "flipdaddie",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "flipdaddie",
    "reasons": [
     "its items were judged not relevant",
@@ -7062,7 +7451,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "flipkart",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Flipkart",
    "reasons": [
     "its items were judged not relevant",
@@ -7092,7 +7481,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "flormedrano.21",
    "key": "flormedrano21",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "flormedrano.21",
    "reasons": [
     "its items were judged not relevant"
@@ -7120,7 +7509,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "focouk",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "FOCO UK",
    "reasons": [
     "its items were judged not relevant",
@@ -7150,7 +7539,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "foundbynoah",
    "key": "foundbynoah",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "foundbynoah",
    "reasons": [
     "its items were judged not relevant",
@@ -7179,7 +7568,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "franksbootcompany",
    "key": "franksbootcompany",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "franksbootcompany",
    "reasons": [],
    "score": 0,
@@ -7204,7 +7593,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "frido",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Frido",
    "reasons": [
     "its items were judged not relevant",
@@ -7234,7 +7623,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "frissonvale",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "frissonvale",
    "reasons": [],
    "score": 0,
@@ -7259,7 +7648,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "gabrielamihail1",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "gabrielamihail1",
    "reasons": [],
    "score": 0,
@@ -7284,7 +7673,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "gadget.junction123",
    "key": "gadgetjunction123",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "gadget.junction123",
    "reasons": [
     "its items were judged not relevant"
@@ -7312,7 +7701,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "gafoors",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Gafoors",
    "reasons": [
     "its items were judged not relevant",
@@ -7342,7 +7731,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "gameub",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Game \u0421\u0406ub",
    "reasons": [
     "its items were judged not relevant"
@@ -7371,7 +7760,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "georgeschirra",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "georgeschirra",
    "reasons": [],
    "score": 0,
@@ -7396,7 +7785,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "ghiblidreamdiary",
    "key": "ghiblidreamdiary",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ghiblidreamdiary",
    "reasons": [
     "its items were judged not relevant"
@@ -7424,7 +7813,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "gifts_and_grab",
    "key": "giftsandgrab",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "gifts_and_grab",
    "reasons": [
     "its items were judged not relevant",
@@ -7453,7 +7842,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "giftsoul",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Gift Soul",
    "reasons": [
     "its items were judged not relevant",
@@ -7484,7 +7873,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "goscreenworks",
    "key": "goscreenworks",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "goscreenworks",
    "reasons": [
     "its items were judged not relevant"
@@ -7512,7 +7901,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "_grounded_co",
    "key": "groundedco",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "_grounded_co",
    "reasons": [],
    "score": 0,
@@ -7537,7 +7926,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "guessthenumber03",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "guess.the.number03",
    "reasons": [],
    "score": 0,
@@ -7562,7 +7951,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "guido1421",
    "key": "guido1421",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "guido1421",
    "reasons": [
     "its items were judged not relevant"
@@ -7590,7 +7979,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "happycosycolouring",
    "key": "happycosycolouring",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "happycosycolouring",
    "reasons": [
     "its items were judged not relevant"
@@ -7618,7 +8007,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "happypixietoons",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "happypixietoons",
    "reasons": [
     "its items were judged not relevant"
@@ -7646,7 +8035,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "happytiktokfinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "happy_tiktokfinds",
    "reasons": [
     "its items were judged not relevant",
@@ -7675,19 +8064,19 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "harveysatvparts",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Harvey's ATV Parts",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 406 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 408 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 1.0,
+    "ads": 2.0,
     "kept_items": 0.0,
-    "max_days": 406.0,
+    "max_days": 408.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -7705,7 +8094,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "heidddiixmiller",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "heidddiixmiller",
    "reasons": [
     "its items were judged not relevant"
@@ -7733,7 +8122,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "hhdeals",
    "key": "hhdeals",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "hhdeals",
    "reasons": [
     "its items were judged not relevant"
@@ -7761,7 +8150,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "hidkat2",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "hidkat2",
    "reasons": [],
    "score": 0,
@@ -7786,7 +8175,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "himesbreakfasthouse",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "himesbreakfasthouse",
    "reasons": [
     "its items were judged not relevant"
@@ -7814,7 +8203,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "hobbii",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Hobbii",
    "reasons": [
     "its items were judged not relevant",
@@ -7844,7 +8233,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "hollyhaganx",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "hollyhaganx",
    "reasons": [
     "its items were judged not relevant"
@@ -7872,7 +8261,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "homecleaningpros",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Home Cleaning Pros",
    "reasons": [
     "its items were judged not relevant",
@@ -7902,7 +8291,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "homemade_gift_hamper_hub_0016",
    "key": "homemadegifthamperhub0016",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "homemade_gift_hamper_hub_0016",
    "reasons": [
     "its items were judged not relevant"
@@ -7927,10 +8316,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "homeworthy",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "homeworthy",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "homeworthy"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "hulda8087",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "hulda8087",
    "reasons": [
     "its items were judged not relevant"
@@ -7958,7 +8372,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "iamshayt",
    "key": "iamshayt",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "iamshayt",
    "reasons": [
     "its items were judged not relevant"
@@ -7986,7 +8400,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "illsellyouwhat1",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "illsellyouwhat1",
    "reasons": [
     "its items were judged not relevant",
@@ -8015,7 +8429,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "ilo_tech",
    "key": "ilotech",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ilo_tech",
    "reasons": [],
    "score": 0,
@@ -8040,7 +8454,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "indisparkes",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "indisparkes",
    "reasons": [
     "its items were judged not relevant"
@@ -8068,7 +8482,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "inspihomedeco",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "inspihomedeco",
    "reasons": [
     "its items were judged not relevant"
@@ -8093,10 +8507,60 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "isabodywear",
+   "key": "isabodywear",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "isabodywear",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "itsamandaroe",
+   "key": "itsamandaroe",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "itsamandaroe",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "its.elura",
    "key": "itselura",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "its.elura",
    "reasons": [
     "its items were judged not relevant"
@@ -8124,7 +8588,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "itsmekavyaofficial",
    "key": "itsmekavyaofficial",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "itsmekavyaofficial",
    "reasons": [
     "its items were judged not relevant"
@@ -8152,7 +8616,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "jackieaina",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "jackieaina",
    "reasons": [
     "its items were judged not relevant"
@@ -8180,7 +8644,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "jadelyn120",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "jadelyn120",
    "reasons": [
     "its items were judged not relevant"
@@ -8208,7 +8672,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "jai.myworld",
    "key": "jaimyworld",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "jai.myworld",
    "reasons": [
     "its items were judged not relevant"
@@ -8236,7 +8700,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "jay_white_89",
    "key": "jaywhite89",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "jay_white_89",
    "reasons": [
     "its items were judged not relevant"
@@ -8264,7 +8728,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "jeffreybuoncristiano",
    "key": "jeffreybuoncristiano",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "jeffreybuoncristiano",
    "reasons": [],
    "score": 0,
@@ -8289,7 +8753,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "jeterisland",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "jeter.island",
    "reasons": [
     "its items were judged not relevant"
@@ -8317,7 +8781,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "johngoliadvocate82",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "john_goliadvocate82",
    "reasons": [],
    "score": 0,
@@ -8327,7 +8791,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 1.0
+    "posts": 2.0
    },
    "sources": [
     "tiktok"
@@ -8342,7 +8806,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "joliebeauty",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Jolie Beauty",
    "reasons": [
     "its items were judged not relevant",
@@ -8372,7 +8836,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "jordsmortlock",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "jordsmortlock",
    "reasons": [
     "its items were judged not relevant"
@@ -8400,7 +8864,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "jugiguere",
    "key": "jugiguere",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "jugiguere",
    "reasons": [],
    "score": 0,
@@ -8425,7 +8889,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "juicyisbeyonce",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "juicyisbeyonce",
    "reasons": [
     "its items were judged not relevant"
@@ -8450,10 +8914,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "juliafitwithlive",
+   "key": "juliafitwithlive",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "juliafitwithlive",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "julieta_garo",
    "key": "julietagaro",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "julieta_garo",
    "reasons": [],
    "score": 0,
@@ -8478,7 +8967,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "katiessfacess",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "katiessfacess_",
    "reasons": [
     "its items were judged not relevant",
@@ -8507,7 +8996,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "katyandryanroam",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Katy and Ryan roam",
    "reasons": [
     "its items were judged not relevant",
@@ -8537,7 +9026,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "keriannkuzmin",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "keriannkuzmin",
    "reasons": [],
    "score": 0,
@@ -8562,7 +9051,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "kerryfindsgold",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "kerry.finds.gold",
    "reasons": [],
    "score": 0,
@@ -8587,7 +9076,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "kisalimitlesscreationsc",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "kisalimitlesscreations.c",
    "reasons": [],
    "score": 0,
@@ -8612,7 +9101,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "kitempalekitemmotivew",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "kitempale.kitemmotivew",
    "reasons": [],
    "score": 0,
@@ -8637,7 +9126,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "kokokzzzzz",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "kokokzzzzz",
    "reasons": [
     "its items were judged not relevant"
@@ -8665,7 +9154,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "kristinnicolemiller_",
    "key": "kristinnicolemiller",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "kristinnicolemiller_",
    "reasons": [
     "its items were judged not relevant",
@@ -8691,10 +9180,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "krystiana",
+   "key": "krystiana",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "krystiana",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "kumratfashion",
    "key": "kumratfashion",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "kumratfashion",
    "reasons": [
     "its items were judged not relevant"
@@ -8722,19 +9236,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "lacphilippines",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "LAC Philippines",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 191 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 192 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 3.0,
+    "ads": 4.0,
     "kept_items": 0.0,
-    "max_days": 191.0,
+    "max_days": 192.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -8752,7 +9266,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "lael_crafts_hijabs",
    "key": "laelcraftshijabs",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lael_crafts_hijabs",
    "reasons": [
     "its items were judged not relevant"
@@ -8780,7 +9294,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "laniany",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lania.ny",
    "reasons": [
     "its items were judged not relevant"
@@ -8808,7 +9322,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "lavosindia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Lavos India",
    "reasons": [
     "its items were judged not relevant",
@@ -8838,19 +9352,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "leeannebenjamin",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Lee Anne Benjamin",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 61 days"
+    "an ad of theirs has run 62 days"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 6.0,
+    "ads": 8.0,
     "kept_items": 0.0,
-    "max_days": 61.0,
+    "max_days": 62.0,
     "max_variants": 2.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -8868,7 +9382,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "lemonchillies",
    "key": "lemonchillies",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lemonchillies",
    "reasons": [
     "its items were judged not relevant"
@@ -8896,7 +9410,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "leonfinds",
    "key": "leonfinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "leonfinds",
    "reasons": [
     "its items were judged not relevant",
@@ -8925,7 +9439,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "lethanhdang7",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lethanhdang7",
    "reasons": [],
    "score": 0,
@@ -8950,7 +9464,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "lilygarofaloo",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lilygarofaloo",
    "reasons": [
     "its items were judged not relevant"
@@ -8978,7 +9492,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "linamarie780",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lina.marie780",
    "reasons": [
     "its items were judged not relevant"
@@ -9006,7 +9520,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "lisarosii",
    "key": "lisarosii",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lisarosii",
    "reasons": [
     "its items were judged not relevant"
@@ -9034,7 +9548,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "lishyraj",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lishyra.j",
    "reasons": [
     "its items were judged not relevant",
@@ -9063,19 +9577,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "litbnewcollection",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "LITB New Collection",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 369 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 370 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 4.0,
+    "ads": 5.0,
     "kept_items": 0.0,
-    "max_days": 369.0,
+    "max_days": 370.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -9090,10 +9604,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "littledreamymist",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "little_dreamy_mist",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "little_dreamy_mist"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "littlelifetales",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "littlelifetales_",
    "reasons": [
     "its items were judged not relevant"
@@ -9121,7 +9660,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "lolavalamps",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lolavalamps",
    "reasons": [
     "its items were judged not relevant"
@@ -9149,7 +9688,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "losangelespolicefoundation",
    "key": "losangelespolicefoundation",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "losangelespolicefoundation",
    "reasons": [],
    "score": 0,
@@ -9159,7 +9698,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 2.0
+    "posts": 3.0
    },
    "sources": [
     "instagram"
@@ -9174,7 +9713,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "lovely_parbin",
    "key": "lovelyparbin",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lovely_parbin",
    "reasons": [],
    "score": 0,
@@ -9199,7 +9738,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "luckyfours",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Lucky Fours",
    "reasons": [
     "its items were judged not relevant",
@@ -9229,7 +9768,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "luusilly",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "luusilly",
    "reasons": [
     "its items were judged not relevant"
@@ -9257,7 +9796,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "luxuriatefinds",
    "key": "luxuriatefinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "luxuriatefinds",
    "reasons": [],
    "score": 0,
@@ -9282,7 +9821,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "lyley.in",
    "key": "lyleyin",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "lyley.in",
    "reasons": [
     "its items were judged not relevant"
@@ -9307,10 +9846,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "maddy_.visuals",
+   "key": "maddyvisuals",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "maddy_.visuals",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "madelinedandry",
    "key": "madelinedandry",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "madelinedandry",
    "reasons": [],
    "score": 0,
@@ -9320,7 +9884,32 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 5.0
+    "posts": 6.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "madism_digital",
+   "key": "madismdigital",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "madism_digital",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
    },
    "sources": [
     "instagram"
@@ -9335,7 +9924,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "madysenbrikell",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "madysenbrikell",
    "reasons": [
     "its items were judged not relevant"
@@ -9363,7 +9952,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "magicmatchrwanda",
    "key": "magicmatchrwanda",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "magicmatchrwanda",
    "reasons": [],
    "score": 0,
@@ -9385,10 +9974,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "maiboutiqueofficiel",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "maiboutiqueofficiel",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "maiboutiqueofficiel"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "mallowkinkids",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mallowkin.kids",
    "reasons": [],
    "score": 0,
@@ -9413,7 +10027,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mamas_and_kids_tz",
    "key": "mamasandkidstz",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mamas_and_kids_tz",
    "reasons": [
     "its items were judged not relevant",
@@ -9442,7 +10056,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "marcjacobs",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Marc Jacobs",
    "reasons": [
     "its items were judged not relevant",
@@ -9472,7 +10086,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mardigrasfootwear",
    "key": "mardigrasfootwear",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mardigrasfootwear",
    "reasons": [
     "its items were judged not relevant"
@@ -9500,7 +10114,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "margotaicreator",
    "key": "margotaicreator",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "margotaicreator",
    "reasons": [],
    "score": 0,
@@ -9525,7 +10139,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "marvonovoofficial",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "marvonovo_official",
    "reasons": [
     "its items were judged not relevant"
@@ -9553,19 +10167,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "mattelcreations",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Mattel Creations",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 164 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 165 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 7.0,
+    "ads": 9.0,
     "kept_items": 0.0,
-    "max_days": 164.0,
+    "max_days": 165.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -9583,7 +10197,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "matthewasherelol",
    "key": "matthewasherelol",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "matthewasherelol",
    "reasons": [],
    "score": 0,
@@ -9605,10 +10219,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "mayjuly09965554571",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "mayjuly09965554571",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "mayjuly09965554571"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "meesho_find321",
    "key": "meeshofind321",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "meesho_find321",
    "reasons": [],
    "score": 0,
@@ -9633,7 +10272,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "megan_mcguinn",
    "key": "meganmcguinn",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "megan_mcguinn",
    "reasons": [],
    "score": 0,
@@ -9655,10 +10294,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "megashoespointckl",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "mega.shoes.point.ckl",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "mega.shoes.point.ckl"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "melodyymuniz",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "melodyy.muniz",
    "reasons": [
     "its items were judged not relevant"
@@ -9686,7 +10350,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "melolofreedramaph",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Melolo Freedrama-PH",
    "reasons": [
     "its items were judged not relevant",
@@ -9716,7 +10380,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mensloungebarber",
    "key": "mensloungebarber",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mensloungebarber",
    "reasons": [
     "its items were judged not relevant"
@@ -9744,7 +10408,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "methodfishing",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Method Fishing",
    "reasons": [
     "its items were judged not relevant",
@@ -9774,7 +10438,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "mikazukis.ai",
    "key": "mikazukisai",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mikazukis.ai",
    "reasons": [
     "its items were judged not relevant"
@@ -9802,7 +10466,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "milaapproved",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "milaapproved",
    "reasons": [],
    "score": 0,
@@ -9827,7 +10491,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "millcreektowncenter",
    "key": "millcreektowncenter",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "millcreektowncenter",
    "reasons": [
     "its items were judged not relevant"
@@ -9855,7 +10519,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "miomojo_italia",
    "key": "miomojoitalia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "miomojo_italia",
    "reasons": [],
    "score": 0,
@@ -9880,7 +10544,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "mirrormirrorvt",
    "key": "mirrormirrorvt",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mirrormirrorvt",
    "reasons": [],
    "score": 0,
@@ -9890,7 +10554,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 1.0
+    "posts": 2.0
    },
    "sources": [
     "instagram"
@@ -9905,7 +10569,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mjrever",
    "key": "mjrever",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mjrever",
    "reasons": [
     "its items were judged not relevant"
@@ -9933,7 +10597,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mobiusbraces",
    "key": "mobiusbraces",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mobiusbraces",
    "reasons": [
     "its items were judged not relevant"
@@ -9961,7 +10625,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "modraco",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mo.draco",
    "reasons": [
     "its items were judged not relevant"
@@ -9989,7 +10653,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mohammadali_3110",
    "key": "mohammadali3110",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mohammadali_3110",
    "reasons": [
     "its items were judged not relevant"
@@ -10017,7 +10681,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "moj",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Moj",
    "reasons": [
     "its items were judged not relevant",
@@ -10047,7 +10711,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "mollyvolley9",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mollyvolley9",
    "reasons": [
     "its items were judged not relevant"
@@ -10075,7 +10739,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "momintheframeofficial",
    "key": "momintheframeofficial",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "momintheframeofficial",
    "reasons": [],
    "score": 0,
@@ -10100,7 +10764,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "mona.finds___",
    "key": "monafinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mona.finds___",
    "reasons": [],
    "score": 0,
@@ -10125,7 +10789,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "monarchdefender",
    "key": "monarchdefender",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "monarchdefender",
    "reasons": [
     "its items were judged not relevant"
@@ -10153,7 +10817,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "monitaa221",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "monitaa221",
    "reasons": [
     "its items were judged not relevant"
@@ -10181,7 +10845,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "moriihome_store",
    "key": "moriihomestore",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "moriihome_store",
    "reasons": [
     "its items were judged not relevant"
@@ -10193,7 +10857,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 1.0,
+    "posts": 2.0,
     "removed_items": 1.0
    },
    "sources": [
@@ -10206,10 +10870,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "moulaudcreations",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "moulaud_creations_",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "moulaud_creations_"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "movauk04",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mova.uk04",
    "reasons": [
     "its items were judged not relevant"
@@ -10237,7 +10926,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "mrfilteredjuice",
    "key": "mrfilteredjuice",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mrfilteredjuice",
    "reasons": [],
    "score": 0,
@@ -10247,7 +10936,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 1.0
+    "posts": 2.0
    },
    "sources": [
     "instagram"
@@ -10262,7 +10951,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "mrmarcussmith",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mrmarcussmith",
    "reasons": [
     "its items were judged not relevant"
@@ -10290,7 +10979,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "mrssmithgetsreal",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mrs_smith_gets_real",
    "reasons": [],
    "score": 0,
@@ -10315,7 +11004,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "mrstyle496",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mr.style496",
    "reasons": [
     "its items were judged not relevant"
@@ -10343,7 +11032,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "mycozy_forest",
    "key": "mycozyforest",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "mycozy_forest",
    "reasons": [
     "its items were judged not relevant"
@@ -10368,10 +11057,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "nanka_vd",
+   "key": "nankavd",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "nanka_vd",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "narinemikey",
    "key": "narinemikey",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "narinemikey",
    "reasons": [
     "its items were judged not relevant"
@@ -10399,7 +11113,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "naturefitcole",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "naturefit_cole",
    "reasons": [
     "its items were judged not relevant"
@@ -10427,7 +11141,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nellaaabellaa",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nellaaabellaa",
    "reasons": [
     "its items were judged not relevant"
@@ -10455,7 +11169,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "nickfaubus",
    "key": "nickfaubus",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nickfaubus",
    "reasons": [],
    "score": 0,
@@ -10465,7 +11179,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 5.0
+    "posts": 6.0
    },
    "sources": [
     "instagram"
@@ -10480,7 +11194,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "nicobocoshoes",
    "key": "nicobocoshoes",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nicobocoshoes",
    "reasons": [
     "its items were judged not relevant"
@@ -10508,7 +11222,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "nicolasandemiliano",
    "key": "nicolasandemiliano",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nicolasandemiliano",
    "reasons": [
     "its items were judged not relevant"
@@ -10536,7 +11250,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nicolecarter",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Nicole Carter",
    "reasons": [
     "its items were judged not relevant",
@@ -10566,7 +11280,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "niyamgmt",
    "key": "niyamgmt",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "niyamgmt",
    "reasons": [],
    "score": 0,
@@ -10591,7 +11305,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nmsusundancers",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nmsu.sundancers",
    "reasons": [
     "its items were judged not relevant"
@@ -10619,7 +11333,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nontoxickitchenfinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Non-Toxic Kitchen Finds",
    "reasons": [
     "its items were judged not relevant",
@@ -10649,7 +11363,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nooktotsuk3",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nooktotsuk3",
    "reasons": [
     "its items were judged not relevant"
@@ -10677,7 +11391,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "notefy_bh",
    "key": "notefybh",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "notefy_bh",
    "reasons": [
     "its items were judged not relevant"
@@ -10705,7 +11419,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "nouche_tr",
    "key": "nouchetr",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nouche_tr",
    "reasons": [
     "its items were judged not relevant"
@@ -10733,7 +11447,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nutdacreator",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nutdacreator",
    "reasons": [
     "its items were judged not relevant"
@@ -10761,7 +11475,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "nutdg_quietember",
    "key": "nutdgquietember",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nutdg_quietember",
    "reasons": [
     "its items were judged not relevant"
@@ -10789,7 +11503,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "nvwashopgirls",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "nvwashopgirls",
    "reasons": [
     "its items were judged not relevant"
@@ -10817,7 +11531,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "officialhaydengirls",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "officialhaydengirls",
    "reasons": [
     "its items were judged not relevant"
@@ -10845,7 +11559,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "official_littleowl",
    "key": "officiallittleowl",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "official_littleowl",
    "reasons": [
     "its items were judged not relevant"
@@ -10870,10 +11584,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "ohmyireneireneoldacc",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "ohmyireneireneoldacc",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "ohmyireneireneoldacc"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "oldschoolltd",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Old School ltd",
    "reasons": [
     "its items were judged not relevant",
@@ -10903,7 +11642,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "oliviahib17",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "oliviahib17",
    "reasons": [
     "its items were judged not relevant"
@@ -10931,7 +11670,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "o__lush",
    "key": "olush",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "o__lush",
    "reasons": [
     "its items were judged not relevant"
@@ -10959,7 +11698,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "oriana1686",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "oriana1686",
    "reasons": [
     "its items were judged not relevant"
@@ -10987,7 +11726,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "originalsnugglepuppy",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Original Snuggle Puppy",
    "reasons": [
     "its items were judged not relevant",
@@ -11017,7 +11756,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "overdressed_school_run",
    "key": "overdressedschoolrun",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "overdressed_school_run",
    "reasons": [
     "its items were judged not relevant"
@@ -11045,7 +11784,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "overtimemikey",
    "key": "overtimemikey",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "overtimemikey",
    "reasons": [],
    "score": 0,
@@ -11067,10 +11806,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "ozainbaroqah",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "ozain_baroqah",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "ozain_baroqah"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "pamaviva_offical",
    "key": "pamavivaoffical",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "pamaviva_offical",
    "reasons": [
     "its items were judged not relevant",
@@ -11099,7 +11863,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "partidaelena",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "partidaelena",
    "reasons": [
     "its items were judged not relevant"
@@ -11127,7 +11891,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "parul_b_mahajan2612",
    "key": "parulbmahajan2612",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "parul_b_mahajan2612",
    "reasons": [],
    "score": 0,
@@ -11152,7 +11916,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "pepejeansinnerfashionprivatelimited",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Pepe Jeans InnerFashion Private Limited",
    "reasons": [
     "its items were judged not relevant",
@@ -11182,7 +11946,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "phoebecruzx",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "phoebecruzx",
    "reasons": [
     "its items were judged not relevant"
@@ -11210,7 +11974,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "phoenixindustries",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Phoenix Industries",
    "reasons": [
     "its items were judged not relevant",
@@ -11240,7 +12004,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "pocketfmstories",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Pocket FM Stories",
    "reasons": [
     "its items were judged not relevant",
@@ -11271,7 +12035,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "popclaus.us",
    "key": "popclausus",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "popclaus.us",
    "reasons": [
     "its items were judged not relevant",
@@ -11300,7 +12064,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "proudstitch",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ProudStitch",
    "reasons": [
     "its items were judged not relevant",
@@ -11327,10 +12091,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "p.t.cosmin",
+   "key": "ptcosmin",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "p.t.cosmin",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "pups.bar",
    "key": "pupsbar",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "pups.bar",
    "reasons": [
     "its items were judged not relevant"
@@ -11355,10 +12144,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "purelyessence",
+   "key": "purelyessence",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "purelyessence",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "quicktvshorts",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Quicktvshorts",
    "reasons": [
     "its items were judged not relevant",
@@ -11388,7 +12202,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "qvc",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "QVC",
    "reasons": [
     "its items were judged not relevant",
@@ -11418,7 +12232,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "qwhemeicibu",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "qwhemeicibu",
    "reasons": [
     "its items were judged not relevant"
@@ -11446,7 +12260,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "rachel_meaders",
    "key": "rachelmeaders",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "rachel_meaders",
    "reasons": [
     "its items were judged not relevant"
@@ -11474,7 +12288,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "rafemoretti",
    "key": "rafemoretti",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "rafemoretti",
    "reasons": [
     "its items were judged not relevant"
@@ -11502,7 +12316,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "ralphlauren",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Ralph Lauren",
    "reasons": [
     "its items were judged not relevant",
@@ -11532,7 +12346,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "randomdude42369",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "randomdude42369",
    "reasons": [],
    "score": 0,
@@ -11557,7 +12371,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "retrotvpixxel",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "retrotvpixxel",
    "reasons": [
     "its items were judged not relevant",
@@ -11586,7 +12400,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "rhettscheurn",
    "key": "rhettscheurn",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "rhettscheurn",
    "reasons": [
     "its items were judged not relevant"
@@ -11614,7 +12428,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "rigsip.co",
    "key": "rigsipco",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "rigsip.co",
    "reasons": [
     "its items were judged not relevant",
@@ -11643,7 +12457,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "rojstyle_dubai",
    "key": "rojstyledubai",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "rojstyle_dubai",
    "reasons": [],
    "score": 0,
@@ -11668,7 +12482,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "roxytiktokshopaffiliate",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "roxytiktokshopaffiliate",
    "reasons": [
     "its items were judged not relevant"
@@ -11696,7 +12510,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "royalambience",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Royal Ambience",
    "reasons": [
     "its items were judged not relevant",
@@ -11726,7 +12540,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "roy.nu",
    "key": "roynu",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "roy.nu",
    "reasons": [
     "its items were judged not relevant"
@@ -11754,7 +12568,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "rrubyreed",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "rrubyreed",
    "reasons": [
     "its items were judged not relevant",
@@ -11783,7 +12597,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "rstiktokfinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "rstiktokfinds",
    "reasons": [],
    "score": 0,
@@ -11808,7 +12622,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "ruicollects",
    "key": "ruicollects",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ruicollects",
    "reasons": [],
    "score": 0,
@@ -11833,7 +12647,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "ruthandnaomiboutique",
    "key": "ruthandnaomiboutique",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ruthandnaomiboutique",
    "reasons": [],
    "score": 0,
@@ -11858,7 +12672,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "rvmagic7",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "rvmagic7",
    "reasons": [
     "its items were judged not relevant"
@@ -11886,7 +12700,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "sabinagilman1998",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sabinagilman1998",
    "reasons": [],
    "score": 0,
@@ -11911,7 +12725,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "sabrinamarieconnolly",
    "key": "sabrinamarieconnolly",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sabrinamarieconnolly",
    "reasons": [],
    "score": 0,
@@ -11936,7 +12750,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sammy02k",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sammy02k",
    "reasons": [
     "its items were judged not relevant"
@@ -11964,7 +12778,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "sandrasuboticss",
    "key": "sandrasuboticss",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sandrasuboticss",
    "reasons": [],
    "score": 0,
@@ -11989,7 +12803,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "santjag.co",
    "key": "santjagco",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "santjag.co",
    "reasons": [
     "its items were judged not relevant"
@@ -12017,7 +12831,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sarahgibbons",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sarahgibbons_",
    "reasons": [
     "its items were judged not relevant"
@@ -12045,7 +12859,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "saralarsson",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Sara Larsson",
    "reasons": [
     "its items were judged not relevant",
@@ -12075,7 +12889,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "saronavision",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "saronavision",
    "reasons": [],
    "score": 0,
@@ -12085,7 +12899,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 1.0
+    "posts": 2.0
    },
    "sources": [
     "tiktok"
@@ -12100,7 +12914,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sashaayleen4",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sashaayleen4",
    "reasons": [
     "its items were judged not relevant"
@@ -12128,7 +12942,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "saveintel",
    "key": "saveintel",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "saveintel",
    "reasons": [
     "its items were judged not relevant"
@@ -12156,7 +12970,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "scott_davies2",
    "key": "scottdavies2",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "scott_davies2",
    "reasons": [
     "its items were judged not relevant"
@@ -12184,7 +12998,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "seanjacklin_",
    "key": "seanjacklin",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "seanjacklin_",
    "reasons": [
     "its items were judged not relevant"
@@ -12209,10 +13023,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "selfloverainbow",
+   "key": "selfloverainbow",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "selfloverainbow",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "selfmade989",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "selfmade_989",
    "reasons": [],
    "score": 0,
@@ -12222,7 +13061,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 3.0
+    "posts": 4.0
    },
    "sources": [
     "tiktok"
@@ -12237,7 +13076,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "sellora_kart",
    "key": "sellorakart",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sellora_kart",
    "reasons": [
     "its items were judged not relevant"
@@ -12265,7 +13104,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sheincurve",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "SHEIN CURVE",
    "reasons": [
     "its items were judged not relevant",
@@ -12295,7 +13134,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sheinhome",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "SHEIN HOME",
    "reasons": [
     "its items were judged not relevant",
@@ -12325,7 +13164,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sheinkids",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "SHEIN KIDS",
    "reasons": [
     "its items were judged not relevant",
@@ -12355,7 +13194,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sheinmen",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "SHEIN MEN",
    "reasons": [
     "its items were judged not relevant",
@@ -12385,7 +13224,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sheinmexico",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "SHEIN Mexico",
    "reasons": [
     "its items were judged not relevant",
@@ -12415,7 +13254,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "shelbysherwood",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "shelbysherwood",
    "reasons": [
     "its items were judged not relevant"
@@ -12443,7 +13282,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "shellyraycreates",
    "key": "shellyraycreates",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "shellyraycreates",
    "reasons": [
     "its items were judged not relevant",
@@ -12472,7 +13311,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sheriecewebbcampb",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sheriecewebbcampb",
    "reasons": [],
    "score": 0,
@@ -12494,10 +13333,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "shoeboxdesigns",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "shoebox.designs",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "shoebox.designs"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "shopdearbed",
    "key": "shopdearbed",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "shopdearbed",
    "reasons": [
     "its items were judged not relevant"
@@ -12525,7 +13389,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "shopi50",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "shop.i50",
    "reasons": [
     "its items were judged not relevant"
@@ -12553,7 +13417,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "shoppingfindsbysoph",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "shoppingfindsbysoph",
    "reasons": [
     "its items were judged not relevant"
@@ -12581,7 +13445,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "shopping__is_my_therapy",
    "key": "shoppingismytherapy",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "shopping__is_my_therapy",
    "reasons": [
     "its items were judged not relevant"
@@ -12609,7 +13473,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "shoptemu",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Shoptemu",
    "reasons": [
     "its items were judged not relevant",
@@ -12639,7 +13503,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "shopwithjet",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "shop.with.jet",
    "reasons": [
     "its items were judged not relevant"
@@ -12667,7 +13531,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "shpaholicss",
    "key": "shpaholicss",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "shpaholicss",
    "reasons": [
     "its items were judged not relevant"
@@ -12695,7 +13559,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sideofstef",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sideofstef",
    "reasons": [
     "its items were judged not relevant"
@@ -12723,7 +13587,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "simplysanfordco",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "simplysanfordco",
    "reasons": [],
    "score": 0,
@@ -12748,7 +13612,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "sincerelyvalory",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sincerelyvalory",
    "reasons": [],
    "score": 0,
@@ -12773,7 +13637,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "siroclubfits",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "siro.clubfits",
    "reasons": [
     "its items were judged not relevant"
@@ -12801,7 +13665,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "skyb12345678",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "skyb12345678",
    "reasons": [
     "its items were judged not relevant"
@@ -12829,7 +13693,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "snee",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Snee",
    "reasons": [
     "its items were judged not relevant",
@@ -12859,7 +13723,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "snnuzyy",
    "key": "snnuzyy",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "snnuzyy",
    "reasons": [
     "its items were judged not relevant"
@@ -12887,7 +13751,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "snoopyycozy",
    "key": "snoopyycozy",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "snoopyycozy",
    "reasons": [
     "its items were judged not relevant"
@@ -12915,7 +13779,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "snuggsegypt",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Snuggs Egypt",
    "reasons": [
     "its items were judged not relevant",
@@ -12945,7 +13809,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "socialsnowball.io",
    "key": "socialsnowballio",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "socialsnowball.io",
    "reasons": [],
    "score": 0,
@@ -12970,7 +13834,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "softintentionher",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "softintentionher",
    "reasons": [],
    "score": 0,
@@ -12995,7 +13859,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "softlifesleepwear",
    "key": "softlifesleepwear",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "softlifesleepwear",
    "reasons": [],
    "score": 0,
@@ -13020,7 +13884,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "solosern",
    "key": "solosern",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "solosern",
    "reasons": [
     "its items were judged not relevant"
@@ -13048,7 +13912,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "sophie.olivine.artist",
    "key": "sophieolivineartist",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sophie.olivine.artist",
    "reasons": [],
    "score": 0,
@@ -13073,7 +13937,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "sophmadrinich",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "sophmadrinich",
    "reasons": [
     "its items were judged not relevant"
@@ -13101,7 +13965,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "soso_cy",
    "key": "sosocy",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "soso_cy",
    "reasons": [],
    "score": 0,
@@ -13126,7 +13990,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "soufeeljewelry",
    "key": "soufeeljewelry",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "soufeeljewelry",
    "reasons": [
     "its items were judged not relevant"
@@ -13154,7 +14018,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "stacyht",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "stacy.ht_",
    "reasons": [
     "its items were judged not relevant"
@@ -13182,7 +14046,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "stardusst",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Stardusst",
    "reasons": [
     "its items were judged not relevant",
@@ -13212,7 +14076,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "_starr__x",
    "key": "starrx",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "_starr__x",
    "reasons": [],
    "score": 0,
@@ -13237,7 +14101,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "styledbyjlam",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "styledbyjlam",
    "reasons": [
     "its items were judged not relevant"
@@ -13249,7 +14113,7 @@
     "ads": 0.0,
     "engagement": 0.0,
     "kept_items": 0.0,
-    "posts": 1.0,
+    "posts": 2.0,
     "removed_items": 1.0
    },
    "sources": [
@@ -13265,7 +14129,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "styledbyjrs",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "styledbyjrs",
    "reasons": [
     "its items were judged not relevant"
@@ -13293,7 +14157,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "styledbylilea",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "styledbylilea",
    "reasons": [
     "its items were judged not relevant"
@@ -13321,7 +14185,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "superdry",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Superdry",
    "reasons": [
     "its items were judged not relevant",
@@ -13351,7 +14215,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "",
    "key": "surimmh",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "surimmh",
    "reasons": [],
    "score": 0,
@@ -13376,7 +14240,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "suttonmarkee",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "suttonmarkee",
    "reasons": [
     "its items were judged not relevant"
@@ -13404,7 +14268,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "syddkell",
    "key": "syddkell",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "syddkell",
    "reasons": [],
    "score": 0,
@@ -13429,7 +14293,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "take.the.real",
    "key": "takethereal",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "take.the.real",
    "reasons": [],
    "score": 0,
@@ -13454,7 +14318,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "target",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Target",
    "reasons": [
     "its items were judged not relevant",
@@ -13485,7 +14349,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "tattooedguru13",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "tattooed_guru13",
    "reasons": [
     "its items were judged not relevant"
@@ -13513,7 +14377,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "taylorbatoria",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "taylorbatoria",
    "reasons": [
     "its items were judged not relevant"
@@ -13541,7 +14405,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "tayrankine",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "tayrankine",
    "reasons": [
     "its items were judged not relevant"
@@ -13569,7 +14433,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "temu",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Temu",
    "reasons": [
     "its items were judged not relevant",
@@ -13599,7 +14463,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "temubrazil",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Temu Brazil",
    "reasons": [
     "its items were judged not relevant"
@@ -13628,7 +14492,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "temucanada",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Temu Canada",
    "reasons": [
     "its items were judged not relevant"
@@ -13657,7 +14521,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "temucroatia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Temu Croatia",
    "reasons": [
     "its items were judged not relevant",
@@ -13687,7 +14551,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "temueurope",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Temu Europe",
    "reasons": [
     "its items were judged not relevant",
@@ -13717,7 +14581,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "temuireland",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Temu Ireland",
    "reasons": [
     "its items were judged not relevant",
@@ -13747,7 +14611,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "temumalaysia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Temu Malaysia",
    "reasons": [
     "its items were judged not relevant",
@@ -13777,7 +14641,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "temuphilippines",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Temu Philippines",
    "reasons": [
     "its items were judged not relevant",
@@ -13807,7 +14671,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "temusouthafrica",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Temu South Africa",
    "reasons": [
     "its items were judged not relevant"
@@ -13836,7 +14700,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "thaqueenlove",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thaqueenlove",
    "reasons": [
     "its items were judged not relevant"
@@ -13861,10 +14725,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "the.becktriplets",
+   "key": "thebecktriplets",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "the.becktriplets",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "theboy2000pcmac",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Theboy2000 \u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e17\u0e33\u0e40\u0e1e\u0e25\u0e07 \u0e1b\u0e25\u0e31\u0e4a\u0e01\u0e2d\u0e34\u0e19 pcmac",
    "reasons": [
     "its items were judged not relevant",
@@ -13894,7 +14783,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "thecheckeredfinish",
    "key": "thecheckeredfinish",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thecheckeredfinish",
    "reasons": [],
    "score": 0,
@@ -13919,7 +14808,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "thechildrensplace",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "The Children's Place",
    "reasons": [
     "its items were judged not relevant",
@@ -13949,7 +14838,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "thecollinskidsfamily",
    "key": "thecollinskidsfamily",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thecollinskidsfamily",
    "reasons": [
     "its items were judged not relevant"
@@ -13977,7 +14866,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "thecontentg",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "the.content.g",
    "reasons": [],
    "score": 0,
@@ -14002,7 +14891,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "thedealsduo",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thedealsduo",
    "reasons": [
     "its items were judged not relevant"
@@ -14030,7 +14919,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "thefacetribee",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thefacetribee",
    "reasons": [
     "its items were judged not relevant"
@@ -14058,7 +14947,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "the_gorgeous_gifts",
    "key": "thegorgeousgifts",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "the_gorgeous_gifts",
    "reasons": [
     "its items were judged not relevant",
@@ -14087,7 +14976,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "thehouseofcozyco",
    "key": "thehouseofcozyco",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thehouseofcozyco",
    "reasons": [
     "its items were judged not relevant"
@@ -14115,7 +15004,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "thekristig",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thekristig",
    "reasons": [
     "its items were judged not relevant",
@@ -14144,8 +15033,33 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "theldnfamily",
    "key": "theldnfamily",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "theldnfamily",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 2.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "the.little.finds.club",
+   "key": "thelittlefindsclub",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "the.little.finds.club",
    "reasons": [],
    "score": 0,
    "shopify": null,
@@ -14169,7 +15083,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "theloranis",
    "key": "theloranis",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "theloranis",
    "reasons": [
     "its items were judged not relevant"
@@ -14197,7 +15111,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "themasculinehome",
    "key": "themasculinehome",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "themasculinehome",
    "reasons": [
     "its items were judged not relevant"
@@ -14222,10 +15136,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "themotoxplain",
+   "key": "themotoxplain",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "themotoxplain",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "thenadcoder",
    "key": "thenadcoder",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thenadcoder",
    "reasons": [
     "its items were judged not relevant"
@@ -14253,7 +15192,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "thenirajbhatia",
    "key": "thenirajbhatia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thenirajbhatia",
    "reasons": [],
    "score": 0,
@@ -14278,7 +15217,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "theorginizededit",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "theorginizededit",
    "reasons": [
     "its items were judged not relevant"
@@ -14306,7 +15245,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "thermahugcompany",
    "key": "thermahugcompany",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thermahugcompany",
    "reasons": [
     "its items were judged not relevant"
@@ -14334,7 +15273,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "thesmilyfam",
    "key": "thesmilyfam",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thesmilyfam",
    "reasons": [],
    "score": 0,
@@ -14359,7 +15298,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "thesocietymenslounge",
    "key": "thesocietymenslounge",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "thesocietymenslounge",
    "reasons": [
     "its items were judged not relevant"
@@ -14387,7 +15326,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "tiips2026",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "tiips_2026",
    "reasons": [
     "its items were judged not relevant",
@@ -14413,10 +15352,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "timodeldesign3",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "timodel_design3",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "timodel_design3"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "tinasomnia",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "tinasomnia",
    "reasons": [
     "its items were judged not relevant"
@@ -14444,7 +15408,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "tinatinarenee",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "tinatinarenee",
    "reasons": [
     "its items were judged not relevant"
@@ -14472,7 +15436,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "_tip_oftheday",
    "key": "tipoftheday",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "_tip_oftheday",
    "reasons": [
     "its items were judged not relevant"
@@ -14500,7 +15464,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "tokyo_luke",
    "key": "tokyoluke",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "tokyo_luke",
    "reasons": [
     "its items were judged not relevant"
@@ -14528,7 +15492,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "toolgokit",
    "key": "toolgokit",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "toolgokit",
    "reasons": [
     "its items were judged not relevant",
@@ -14557,19 +15521,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "top5best",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Top5Best",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 181 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 182 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 3.0,
+    "ads": 4.0,
     "kept_items": 0.0,
-    "max_days": 181.0,
+    "max_days": 182.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -14587,7 +15551,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "trailseat",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "trail.seat",
    "reasons": [
     "its items were judged not relevant"
@@ -14615,7 +15579,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "tyli058684",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "tyli058684",
    "reasons": [
     "its items were judged not relevant"
@@ -14643,7 +15607,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "usamaina",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "usamaina",
    "reasons": [
     "its items were judged not relevant"
@@ -14671,7 +15635,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "userfamilyfashionshop",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "userfamilyfashionshop",
    "reasons": [
     "its items were judged not relevant"
@@ -14699,7 +15663,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "username671313",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "username671313",
    "reasons": [
     "its items were judged not relevant"
@@ -14727,7 +15691,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "vanessawoodscarmody",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "vanessawoodscarmody",
    "reasons": [],
    "score": 0,
@@ -14752,19 +15716,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "vela",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Vela",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 404 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 405 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 4.0,
+    "ads": 5.0,
     "kept_items": 0.0,
-    "max_days": 404.0,
+    "max_days": 405.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 1.0
@@ -14782,7 +15746,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "veltrvate_store",
    "key": "veltrvatestore",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "veltrvate_store",
    "reasons": [
     "its items were judged not relevant",
@@ -14811,7 +15775,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "verexvii",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "verexvii",
    "reasons": [
     "its items were judged not relevant"
@@ -14839,7 +15803,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "vespira.atelier",
    "key": "vespiraatelier",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "vespira.atelier",
    "reasons": [
     "its items were judged not relevant"
@@ -14867,7 +15831,7 @@
    "first_seen": "2026-12-05T05:01:11Z",
    "instagram": "",
    "key": "viishowlingerie",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "viishow_lingerie",
    "reasons": [],
    "score": 0,
@@ -14892,19 +15856,19 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "vincecare",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Vince Care",
    "reasons": [
     "its items were judged not relevant",
-    "an ad of theirs has run 143 days (longevity is a proxy for what works, not a measurement)"
+    "an ad of theirs has run 144 days (longevity is a proxy for what works, not a measurement)"
    ],
    "score": 0,
    "shopify": null,
    "shopify_note": "",
    "signals": {
-    "ads": 3.0,
+    "ads": 4.0,
     "kept_items": 0.0,
-    "max_days": 143.0,
+    "max_days": 144.0,
     "max_variants": 1.0,
     "posts": 0.0,
     "removed_items": 2.0
@@ -14922,7 +15886,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "voguecris",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "vogue.cris",
    "reasons": [
     "its items were judged not relevant"
@@ -14950,7 +15914,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "vuori",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Vuori",
    "reasons": [
     "its items were judged not relevant"
@@ -14976,10 +15940,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "",
+   "key": "walmartdealzone1",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "walmart_dealzone1",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "tiktok"
+   ],
+   "status": "weak",
+   "tiktok": "walmart_dealzone1"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "wanderprintsuniquegift",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "Wander Prints Unique Gift",
    "reasons": [
     "its items were judged not relevant",
@@ -15006,10 +15995,35 @@
    "ai": null,
    "decided_by": "",
    "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "warm_cozy_cottage",
+   "key": "warmcozycottage",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "warm_cozy_cottage",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "winifredfairhaire4",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "winifredfairhaire4",
    "reasons": [
     "its items were judged not relevant"
@@ -15037,7 +16051,7 @@
    "first_seen": "2026-12-05T19:28:38Z",
    "instagram": "woolworthdeutschland",
    "key": "woolworthdeutschland",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "woolworthdeutschland",
    "reasons": [],
    "score": 0,
@@ -15062,7 +16076,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "ximuteahouse",
    "key": "ximuteahouse",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "ximuteahouse",
    "reasons": [
     "its items were judged not relevant"
@@ -15090,7 +16104,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "xzarafinds",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "xzarafinds",
    "reasons": [
     "its items were judged not relevant"
@@ -15118,7 +16132,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "yanaashome",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "yanaashome",
    "reasons": [
     "its items were judged not relevant"
@@ -15146,7 +16160,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "youcokeychain2",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "youcokeychain2",
    "reasons": [
     "its items were judged not relevant",
@@ -15175,7 +16189,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "yourcomfortrede",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "your.comfort.rede",
    "reasons": [
     "its items were judged not relevant"
@@ -15203,7 +16217,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "yurabasics",
    "key": "yurabasics",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "yurabasics",
    "reasons": [
     "its items were judged not relevant"
@@ -15231,7 +16245,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "yuushi_1206",
    "key": "yuushi1206",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "yuushi_1206",
    "reasons": [
     "its items were judged not relevant"
@@ -15259,7 +16273,7 @@
    "first_seen": "2026-12-03T17:05:16Z",
    "instagram": "",
    "key": "zarkticut",
-   "last_seen": "2026-12-05T19:28:38Z",
+   "last_seen": "2026-12-07T02:35:48Z",
    "name": "zarkticut_",
    "reasons": [
     "its items were judged not relevant"
@@ -15279,7 +16293,32 @@
    ],
    "status": "weak",
    "tiktok": "zarkticut_"
+  },
+  {
+   "ai": null,
+   "decided_by": "",
+   "domain": "",
+   "first_seen": "2026-12-07T02:35:48Z",
+   "instagram": "zee.clost",
+   "key": "zeeclost",
+   "last_seen": "2026-12-07T02:35:48Z",
+   "name": "zee.clost",
+   "reasons": [],
+   "score": 0,
+   "shopify": null,
+   "shopify_note": "",
+   "signals": {
+    "ads": 0.0,
+    "engagement": 0.0,
+    "kept_items": 0.0,
+    "posts": 1.0
+   },
+   "sources": [
+    "instagram"
+   ],
+   "status": "weak",
+   "tiktok": ""
   }
  ],
- "updated_at": "2026-12-05T19:28:38Z"
+ "updated_at": "2026-12-07T02:35:48Z"
 }

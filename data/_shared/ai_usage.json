@@ -5688,8 +5688,59 @@
    }
   },
   "2026-12-07": {
+   "cloudflare": {
+    "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 6594
+     }
+    },
+    "by_model": {
+     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens_in": 5435,
+      "tokens_out": 1159
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 46174,
+    "requests": 12,
+    "tokens_in": 5435,
+    "tokens_out": 1159
+   },
+   "cohere": {
+    "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     }
+    },
+    "by_model": {
+     "command-a-03-2025": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 2,
+    "latency_ms": 0,
+    "requests": 2,
+    "tokens_in": 0,
+    "tokens_out": 0
+   },
    "groq": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 9,
+      "tokens": 6834
+     },
      "seed_judge_json": {
       "cost_usd": 0.0,
       "requests": 1,
@@ -5697,6 +5748,12 @@
      }
     },
     "by_model": {
+     "openai/gpt-oss-120b": {
+      "cost_usd": 0.0,
+      "requests": 9,
+      "tokens_in": 4054,
+      "tokens_out": 2780
+     },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
       "requests": 1,
@@ -5705,11 +5762,34 @@
      }
     },
     "cost_usd": 0.0,
+    "failures": 1,
+    "latency_ms": 8803,
+    "requests": 10,
+    "tokens_in": 4331,
+    "tokens_out": 3155
+   },
+   "openrouter": {
+    "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 12430
+     }
+    },
+    "by_model": {
+     "openrouter/free": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens_in": 1569,
+      "tokens_out": 10861
+     }
+    },
+    "cost_usd": 0.0,
     "failures": 0,
-    "latency_ms": 679,
-    "requests": 1,
-    "tokens_in": 277,
-    "tokens_out": 375
+    "latency_ms": 226823,
+    "requests": 4,
+    "tokens_in": 1569,
+    "tokens_out": 10861
    }
   }
  }

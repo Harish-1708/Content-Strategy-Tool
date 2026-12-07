@@ -5297,7 +5297,816 @@
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
    }
+  },
+  "AR-0159": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0159",
+   "item_ids": [
+    "theconsciousbar"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "The First Superfood Chocolate Bar 🍫 ... Made with 2 superfoods & nothing else",
+       "ads=4.0, kept_items=1.0, max_days=122.0, max_variants=4.0"
+      ],
+      "key": "theconsciousbar",
+      "reason": "The Conscious Bar sells a superfood chocolate snack, which places it in the same snack food category as Defi Snacks.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0160": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0160",
+   "item_ids": [
+    "theconsciousbar"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "The First Superfood Chocolate Bar",
+       "Made with 2 superfoods & nothing else",
+       "average relevance 76"
+      ],
+      "key": "theconsciousbar",
+      "reason": "The company's product, a superfood chocolate bar, is similar to Defi Snacks' offerings, indicating a direct competitive relationship.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0161": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-07T02:35:48Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.80 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80",
+   "decision": "approved",
+   "id": "AR-0161",
+   "item_ids": [
+    "shopflavcity"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 76)",
+       "\"Flip the Label, Feel Good... 25g grass-fed protein, real fruit\""
+      ],
+      "key": "shopflavcity",
+      "reason": "Shop FlavCity sells protein snack packets similar to Defi Snacks, making it a direct competitor.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0162": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0162",
+   "item_ids": [
+    "shopflavcity"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "25g grass-fed protein",
+       "real fruit",
+       "protein labels"
+      ],
+      "key": "shopflavcity",
+      "reason": "The company's product description mentions protein and real fruit, which is similar to what a snack brand like Defi Snacks might offer.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0163": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0163",
+   "item_ids": [
+    "semveta"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.72,
+      "evidence": [
+       "its wording overlaps the brand's market words (chocolate, superfood)",
+       "1 of its items were judged relevant for this brand (average relevance 71)"
+      ],
+      "key": "semveta",
+      "reason": "Semveta offers a superfood chocolate product that matches Defi Snacks' market focus, indicating direct competition.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0164": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0164",
+   "item_ids": [
+    "semveta"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "overlaps the brand's market words (chocolate, superfood)",
+       "an ad of theirs has run 63 days",
+       "1 of its items were judged relevant for this brand (average relevance 71)"
+      ],
+      "key": "semveta",
+      "reason": "Semveta's advertising and product offerings directly align with Defi Snacks' market, indicating a strong competitive relationship.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0165": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-07T02:35:48Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.85 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80",
+   "decision": "approved",
+   "id": "AR-0165",
+   "item_ids": [
+    "offthefarmbars"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.85,
+      "evidence": [
+       "its wording overlaps the brand's market words (protein)",
+       "Chef-Made Bars ... When your schedule is packed and your training doesn’t slow down, your fuel has to work as hard as you do."
+      ],
+      "key": "offthefarmbars",
+      "reason": "Off The Farm Bars offers protein‑focused snack bars for active consumers, directly overlapping Defi Snacks' market.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0166": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0166",
+   "item_ids": [
+    "offthefarmbars"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "protein",
+       "Chef-Made Bars",
+       "fuel for training"
+      ],
+      "key": "offthefarmbars",
+      "reason": "The company's product, Chef-Made Bars, overlaps with Defi Snacks' market words, such as protein, and targets a similar audience with a focus on fuel for training.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0167": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0167",
+   "item_ids": [
+    "panaceapalm"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.62,
+      "evidence": [
+       "Low Calorie Crispy Potato Snack! 🔥🥔🍟 ONLY 375 calories for the WHOLE plate!",
+       "its wording overlaps the brand's market words (crispy, protein)"
+      ],
+      "key": "panaceapalm",
+      "reason": "Panaceapalm promotes protein‑rich snack items that overlap with Defi Snacks' market, but its focus appears broader than a pure snack brand, making it an adjacent competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0168": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0168",
+   "item_ids": [
+    "panaceapalm"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "Low Calorie Crispy Potato Snack",
+       "High Protein Cheeseburger Hotpockets",
+       "wording overlaps the brand's market words (crispy, protein)"
+      ],
+      "key": "panaceapalm",
+      "reason": "The company's products and marketing language closely match the brand's focus on snacks, particularly with the mention of crispy and high protein content.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0169": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0169",
+   "item_ids": [
+    "elcomparaymon"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "public snippets: 🥒🔥 PICKLE NACHOS ASMR MUKBANG ... snack",
+       "rubric note: wording overlaps the brand's market words (bite)"
+      ],
+      "key": "elcomparaymon",
+      "reason": "The company creates snack‑related TikTok content but provides no evidence of offering DeFi‑related products or services that would directly compete with Defi Snacks.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0170": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0170",
+   "item_ids": [
+    "elcomparaymon"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "relevance_sum=79.0",
+       "its wording overlaps the brand's market words (bite)"
+      ],
+      "key": "elcomparaymon",
+      "reason": "The company's content overlaps with the brand's market words and has a high relevance score, indicating a potential direct competitor.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0171": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0171",
+   "item_ids": [
+    "powerplate101"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.82,
+      "evidence": [
+       "rubric score: 43; 1 of its items were judged relevant for this brand (average relevance 67)",
+       "public snippets: \"What if your favorite crunchy snack was also high protein and took almost no effort?\""
+      ],
+      "key": "powerplate101",
+      "reason": "It markets high‑protein crunchy snacks that overlap Defi Snacks' product category, making it a direct competitor.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0172": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0172",
+   "item_ids": [
+    "powerplate101"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "high protein",
+       "crunchy snack",
+       "chocolate, protein market words overlap"
+      ],
+      "key": "powerplate101",
+      "reason": "The company's public snippets mention a high protein crunchy snack, which aligns with the Defi Snacks brand, and its wording overlaps with the brand's market words.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0173": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0173",
+   "item_ids": [
+    "aussiefitness"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "high protein",
+       "highproteinsnack",
+       "relevance_sum=73.0"
+      ],
+      "key": "aussiefitness",
+      "reason": "Aussiefitness is likely an adjacent competitor because its content overlaps with Defi Snacks' market words, specifically 'protein', but there's no direct evidence of competing snack products.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0174": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0174",
+   "item_ids": [
+    "aussiefitness"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "seen in: tiktok",
+       "5 Minute HIGH PROTEIN Biscoff Cookie Dough 🍪💪🏼 #highprotein #easyrecipe #cookiedough #healthyrecipes #highproteinsnack #biscoff",
+       "its wording overlaps the brand's market words (protein)",
+       "1 of its items were judged relevant for this brand (average relevance 73)",
+       "website: not known"
+      ],
+      "key": "aussiefitness",
+      "reason": "The only evidence is one TikTok post for a high-protein snack recipe, which suggests an audience and keyword overlap with Defi Snacks but not a comparable snack brand, so its suitability is unclear and confidence is low.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0175": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0175",
+   "item_ids": [
+    "jackearly"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "crispy",
+       "relevance_sum=58.0",
+       "overlaps the brand's market words"
+      ],
+      "key": "jackearly",
+      "reason": "The company's public snippets mention 'crispy' and overlap with the brand's market words, suggesting a possible connection to the snack industry.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0176": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0176",
+   "item_ids": [
+    "jackearly"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.72,
+      "evidence": [
+       "website: not known",
+       "seen in: tiktok",
+       "public snippet: sweet potato baked face down until perfectly caramelized",
+       "why the rubric listed it: wording overlaps the brand's market words (crispy, protein)"
+      ],
+      "key": "jackearly",
+      "reason": "The facts show only a TikTok sweet-potato prep post and no evidence that jackearly sells or competes with Defi Snacks.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0177": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0177",
+   "item_ids": [
+    "doctorzahiri"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "1 of its items were judged relevant",
+       "average relevance 74"
+      ],
+      "key": "doctorzahiri",
+      "reason": "The company has some relevant items, but the low rubric score and lack of website information suggest it is not a direct competitor.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0178": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0178",
+   "item_ids": [
+    "doctorzahiri"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.78,
+      "evidence": [
+       "\"name: doctorzahiri\"",
+       "\"seen in: instagram\"",
+       "\"signals: ads=0.0, engagement=0.0, kept_items=1.0, posts=1.0, relevance_sum=74.0\"",
+       "\"public snippets: Disclosing Tablet 🟣 ASMR #crunchy #crunchyasmr #teeth #dubai\""
+      ],
+      "key": "doctorzahiri",
+      "reason": "The data shows no link to Defi Snacks or defi-snacks.com, only generic snack‑related hashtags and low ad/engagement signals, so it is not a direct competitor.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0179": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0179",
+   "item_ids": [
+    "nicoledawna"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "relevance_sum=76.0",
+       "1 of its items were judged relevant"
+      ],
+      "key": "nicoledawna",
+      "reason": "The company has a relevance score and relevant items, but the nature of the company and its relation to Defi Snacks is unclear.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0180": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0180",
+   "item_ids": [
+    "nicoledawna"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 76)",
+       "relevance_sum=76.0",
+       "public snippets: Oh how things have changed…#crunchy #lowtoxliving"
+      ],
+      "key": "nicoledawna",
+      "reason": "The rubric reported one relevant item for this brand and the public snippets mention crunchy and low toxliving, but no direct product or website match is given, so it is adjacent rather than direct.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0181": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0181",
+   "item_ids": [
+    "echosoflife1"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "Public snippets discuss a millionaire story, unrelated to snacks or DeFi.",
+       "No website or product information linking to food or finance."
+      ],
+      "key": "echosoflife1",
+      "reason": "The available data shows no connection to snacks, DeFi, or related markets, so it is not a competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0182": {
+   "created": "2026-12-07T02:35:48Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0182",
+   "item_ids": [
+    "echosoflife1"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.0,
+      "evidence": [
+       "rubric score: 40",
+       "signals: ads=0.0, engagement=0.0",
+       "public snippets do not mention snacks"
+      ],
+      "key": "echosoflife1",
+      "reason": "The company's data does not show any evidence of being related to snacks or competing with Defi Snacks.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
   }
  },
- "next": 159
+ "next": 183
 }
