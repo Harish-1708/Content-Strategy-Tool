@@ -9,6 +9,7 @@ Posts and ads are read from the data each site sends to its own page (found by s
 renamed wrapper does not break it), with the page's links as a fallback. Every run is capped
 and paced. Nothing here knows about Playwright: that lives in browser.py.
 """
+from .clip import clip as _word_clip
 import copy
 import collections
 import hashlib
@@ -2520,7 +2521,7 @@ def check_collectors(browser_factory, creds, settings, browser_cfg, store, ledge
                          f"{stats['links']} only from page links)"
                          + (" - rate-limited, first page only" if stats.get("rate_limited") else "")
                          + _page_notes(stats)
-                         + (f": {found[0]['handle']} {found[0]['text'][:50]}" if found else
+                         + (f": {found[0]['handle']} {_word_clip(found[0]['text'], 50)}" if found else
                             "; nothing could be read (run Recon to see what the site sends)"))
     if "deep_research" in sources:
         row = {"source": "claude", "ok": False, "detail": ""}

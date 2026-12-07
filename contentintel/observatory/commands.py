@@ -534,7 +534,9 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
     pool = [e for e in sorted(entities.values(), key=lambda e: -scores[e["key"]][0]) if scores[e["key"]][0] >= cfg["min_score"]
             and not (known.get(e["key"]) or {}).get("ai") and not (known.get(e["key"]) or {}).get("ai_rejected")][:cfg["judge_max"]]
     if not pool:
-        return {}, []
+        above = [e for e in entities.values() if scores[e["key"]][0] >= cfg["min_score"]]
+        left = [scores[e["key"]][0] for e in entities.values() if scores[e["key"]][0] < cfg["min_score"]]
+        return {}, [f"AI judge: nothing new to judge: all {len(above)} entit(ies) scoring {cfg['min_score']} or more already have a verdict; the best-scoring one without a verdict scores {max(left) if left else 'n/a'}, below the {cfg['min_score']} floor ({len(entities)} found in all)"]
     candidates = [{"key": e["key"], "name": e["name"], "domain": e["domain"], "score": scores[e["key"]][0], "sources": sorted(e["sources"]), "signals": {k: round(v, 1) for k, v in e["signals"].items()},
                    "reasons": scores[e["key"]][1]} for e in pool]
     side = None

@@ -452,7 +452,7 @@ def test_unusable_answers_leave_those_items_unscored_and_say_so(store, swov):
     claude = FakeClaude()
     claude.json_answers = [{"items": [good("IB-0001"), {"id": "IB-0002", "relevance": 500, "summary": "x"}]}]
     (scored, lines), _ = run_scoring(store, swov, bank, claude)
-    assert scored == 1 and len(lines) == 1 and lines[0].startswith("1 item(s) in a batch came back unusable and stay unscored (an object with keys ['items'] and 2 item(s); answered by ")   # F17 M3: the line names the shape and the answering provider
+    assert scored == 1 and len(lines) == 1 and lines[0].startswith("1 item(s) in a batch came back unusable and stay unscored (an object with keys ['items'] and 2 item(s), rejected: 1 no fit/idea/relevance number; answered by ")   # F17 M3 + F18 N12: the line names the shape, WHY the entry was refused, and the answering provider
 
 
 def test_already_scored_items_are_not_scored_again(store, swov):
@@ -728,3 +728,12 @@ def test_a_run_that_removes_nothing_still_says_how_many_the_bank_holds_and_how_m
     assert "swoveralls: the bank now holds 2 kept item(s), 2 of them new in this run" in lines and not any("removed" in ln for ln in lines)
     new, lines = full_run(store, swov, drive)
     assert not any("the bank now holds" in ln for ln in lines)                                                  # nothing new: nothing to say
+
+
+def test_a_model_that_writes_the_id_loosely_is_still_understood_and_a_refused_entry_says_why():
+    wanted = {"IB-0341", "IB-0342", "IB-0343"}
+    raw = {"items": [{"id": "ib-0341", "fit": 80, "idea": 70, "summary": "s"}, {"item_id": "0342", "relevance": 50, "summary": "s"}, {"id": "X9", "fit": 1, "idea": 1, "summary": "s"}, {"id": "IB-0343", "summary": ""}]}
+    why = {}
+    got = IB.clean_scores(raw, wanted, why)
+    assert sorted(got) == ["IB-0341", "IB-0342"] and why == {"unknown id": 1, "first_bad_id": "X9", "no summary": 1}
+    assert IB._why_rejected(why) == ", rejected: 1 unknown id, 1 no summary (first id it sent: 'X9')" and IB._why_rejected({}) == ""

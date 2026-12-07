@@ -64,6 +64,14 @@ def test_the_real_shipped_catalogues_give_every_brand_at_least_two_brand_picture
         assert len(DM.brand_pictures(None, prods, limit=50)) >= 2, slug
 
 
+def _real_jpeg(size=(200, 300)):
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.effect_noise(size, 80).convert("RGB").save(buf, "JPEG")
+    return buf.getvalue()
+
+
 def test_an_mpt_draft_run_in_job_downloads_the_brand_pictures_from_the_real_catalogue_shape(tmp_path, capsys, monkeypatch):
     """M2: the whole run_mpt -> prepare -> brand_pictures -> materials path, with MPT_IN_JOB=1 and the real wrapper shape; the render receives LOCAL materials."""
     monkeypatch.setattr("tempfile.gettempdir", lambda: str(tmp_path / "tmp"))
@@ -75,7 +83,7 @@ def test_an_mpt_draft_run_in_job_downloads_the_brand_pictures_from_the_real_cata
     args = args_for(tmp_path, "--action", "mpt-drafts", "--brand", "duderobe", "--mpt-config", str(cfgfile))
     http = Http([1])
     probe = lambda p: {"duration_s": 12, "width": 1080, "height": 1920, "bytes": 900_000, "has_audio": True}       # noqa: E731
-    code = B3.run_mpt(args, store, NOW, environ={"MPT_URL": "https://mpt", "MPT_IN_JOB": "1"}, http=http, fetch=lambda u: b"IMG" * 1000, probe=probe, sleep=lambda s: None)
+    code = B3.run_mpt(args, store, NOW, environ={"MPT_URL": "https://mpt", "MPT_IN_JOB": "1"}, http=http, fetch=lambda u: _real_jpeg(), probe=probe, sleep=lambda s: None)
     out = capsys.readouterr().out
     assert code == 0 and "3 brand picture(s)" in out
     posted = [json.loads(c[2]) if isinstance(c[2], (str, bytes)) else c[2] for c in http.calls if c[0] == "POST"]
@@ -215,7 +223,7 @@ def test_each_brand_gets_more_patterns_tagged_with_its_own_overrides_than_with_t
 # ---- 19: the Observatory 'drop' = one shared judge allowance starving the later brands -------------------------------------------------------------------
 
 def test_every_brand_has_its_own_judge_allowance_in_the_observatory_feed(tmp_path, monkeypatch):
-    """Item 19, from the saved data: in Collect #81 (2026-12-04) only DeFi's 'competitor noticed' topics were judged (seed_judgments dated 12-04); DudeRobe's and Swoveralls' were first judged on 12-05, because ONE list of calls was shared by all brands. Each brand now has its own."""
+    """Item 19, from the saved data: ONE list of judge calls was shared by all brands, so the first brand could use it up and the later ones were judged later or not at all (the saved per-brand dates were not re-read for this test). Each brand now has its own allowance."""
     import argparse
     from contentintel import observatory_ideas as OI
     seen = {}
@@ -253,9 +261,9 @@ def test_reading_posts_and_keeping_none_is_not_a_failure_but_reading_nothing_is(
 
 
 def test_the_reader_probe_is_named_jina_in_the_acceptance_lines():
-    """Item 20: Acceptance #32 and #33 both PASSED `competitor_pages / reader / read_via_reader` (10770 ms and 7122 ms); the word 'jina' never printed, so a search for it found only the masked key."""
+    """Item 20: an Acceptance line `competitor_pages / reader / read_via_reader` passed but the word 'jina' never printed, so a search for it found only the masked key. (Which Acceptance runs showed it, and their timings, are NOT claimed here: the logs are not in the repo. The next proof is the scheduled Acceptance on 2026-12-10.)"""
     from contentintel import acceptance as A
-    out = A.format_results([{"source": "competitor_pages", "route": "reader", "action": "read_via_reader", "status": "passed", "items": 1, "elapsed_ms": 7122}])
+    out = A.format_results([{"source": "competitor_pages", "route": "reader", "action": "read_via_reader", "status": "passed", "items": 1, "elapsed_ms": 7000}])
     assert "competitor_pages / reader / read_via_reader [Jina Reader]" in out
 
 

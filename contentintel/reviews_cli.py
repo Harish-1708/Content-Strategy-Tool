@@ -311,6 +311,8 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                                progress={handle: {"complete": complete, "pages": pages, "found": len({r["id"] for r in found}), "note": note, "read_at": now, "topup_at": now if complete else (state.get(handle) or {}).get("topup_at", ""),
                                                   "app": (chosen or {}).get("app") or (apps[0] if apps else ""), "product_id": (chosen or {}).get("product", ""), "id_source": (chosen or {}).get("id_source", ""), "shared_with": shared_with, "attempts": attempts, "browser_checked": bool(browser_ran or (state.get(handle) or {}).get("browser_checked")) or bool((state.get(handle) or {}).get("browser_checked")), "claimed_total": claimed or 0}})
         state[handle] = R.load(store, slug)["collect"][handle]
+        stats.setdefault("ledger", []).append({"handle": handle, "held": len({r["id"] for r in found} | known_for_handle), "claimed": claimed, "read": len({r["id"] for r in found}), "pages": pages, "complete": bool(complete),
+                                               "app": (chosen or {}).get("app") or (apps[0] if apps else ""), "note": note})
         stats["products"] += 1
         stats["pages"] += pages
         stats["found"] += len({r["id"] for r in found})
@@ -328,8 +330,25 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
           + (f"; {stats['gone']} product(s) gone from the store" if stats["gone"] else "")
           + (f"; the review app stated a total for {stats['claimed']} product(s), {len(stats.get('short', []))} read short of it" + (": " + ", ".join(stats["short"][:12]) + (f" and {len(stats['short']) - 12} more" if len(stats["short"]) > 12 else "") if stats.get("short") else "") if stats.get("claimed") else "; no review app stated a total for any product (nothing to compare the reads with)")
           + (f"; {sum(1 for e in collect.values() if e.get('shared_with'))} product(s) share a store-wide set of reviews" if any(e.get("shared_with") for e in collect.values()) else "")
-          + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:10])))
+          + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:10]))
+          + accounting_lines(slug, stats.get("ledger") or []))
     return 1 if stats["products"] == 0 and stats["notes"] and not stats["gone"] else 0
+
+
+def accounting_lines(slug, ledger, limit=40):
+    """F18 item 23: one line per product that was visited, the ones with a problem first (not read in full, nothing found, or short of the review app's own total), each naming the product: what is HELD, what the app STATED, what THIS run read, the pages, and the review app that answered. A product nobody could read says so by name."""
+    if not ledger:
+        return ""
+    def problem(e):
+        return (not e["complete"]) or e["read"] == 0 or bool(e["claimed"] and e["claimed"] > e["held"])
+    rows = sorted(ledger, key=lambda e: (not problem(e), e["handle"]))
+    lines = [f"\n{slug}: review accounting, {sum(1 for e in ledger if problem(e))} of {len(ledger)} product(s) need attention (one line each; the ones that need none follow):"]
+    for e in rows[:limit]:
+        lines.append(f"\n{slug}:   {e['handle']}: held {e['held']}, the app stated {e['claimed'] if e['claimed'] else 'no total'}, this run read {e['read']} on {e['pages']} page(s), "
+                     + ("read in full" if e["complete"] else "NOT read in full") + f", app: {e['app'] or 'none answered'}" + (f" ({e['note'][:90]})" if e["note"] and problem(e) else ""))
+    if len(rows) > limit:
+        lines.append(f"\n{slug}:   and {len(rows) - limit} more product(s)")
+    return "".join(lines)
 
 
 def run_reviews(args, store, now, get=None, sleep=time.sleep, clock=time.monotonic, sniff=None):

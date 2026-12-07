@@ -361,7 +361,7 @@ def test_a_refused_login_makes_the_tool_start_omniroute_again_once_and_a_second_
     made_refusals[0] = 5
     clients2, notes2 = {}, []
     assert aic._start_omniroute(registry, {"A_KEY": "1", "CONTENTINTEL_OMNIROUTE_DIR": "/o"}, clients2, tmp_path, notes2) is None
-    assert any("started but refused its login twice" in n and "its log: boot ok | login failed" in n for n in notes2) and clients2 == {}
+    assert any("started but refused its login three times" in n and "its own reset-password tool on the third" in n and "its log: boot ok | login failed" in n for n in notes2) and clients2 == {}
 
 
 def test_the_action_clears_any_database_a_cached_install_carries():

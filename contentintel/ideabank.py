@@ -8,6 +8,7 @@ and the brief reads the saved files, so nothing has to be searched for again.
 
 Nothing in the bank is ever deleted by the tool, and a row is never created twice for the same source item.
 """
+import time
 import hashlib
 import re
 import tempfile
@@ -50,6 +51,7 @@ class IdeaBankSettings:
     max_new_per_run: int = 60
     score_batch: int = 8
     max_scoring_calls: int = 30
+    max_scoring_seconds: int = 900          # F18 M7: a brand's scoring stops after this long (15 min), so three brands cannot add up to hours; what is left waits for the next run, most interesting first
     save_assets: bool = True
     save_videos: bool = True
     image_max_mb: int = 15
@@ -83,7 +85,7 @@ class IdeaBankSettings:
     extra: dict = field(default_factory=dict)
 
 
-_IDEABANK_KEYS = {"enabled", "sources", "max_new_per_run", "score_batch", "max_scoring_calls", "save_assets", "save_videos",
+_IDEABANK_KEYS = {"enabled", "sources", "max_new_per_run", "score_batch", "max_scoring_calls", "max_scoring_seconds", "save_assets", "save_videos",
                   "image_max_mb", "video_max_mb", "claude_monthly_calls", "min_relevance", "skip_own_brand", "fetch_videos", "video_fetches_per_run", "video_timeout_seconds", "max_per_technique", "refresh_links", "link_refreshes_per_run", "vision", "vision_calls_per_run", "vision_batch",
                     "enrich_calls_per_run", "enrich_batch", "cover_lookups_per_run"}
 _PLANNER_KEYS = {"max_keywords", "max_hashtags", "max_queries", "max_questions", "max_pages"}
@@ -130,7 +132,7 @@ def load_settings(path="research.yaml"):
         if not isinstance(srcs, list) or not srcs or any(s not in _SOURCES for s in srcs):
             raise IdeaBankError(f"ideabank.sources must be a list of: {', '.join(_SOURCES)}")
         kw["sources"] = tuple(dict.fromkeys(srcs))
-    for key, minimum in (("max_new_per_run", 1), ("score_batch", 1), ("max_scoring_calls", 0), ("video_fetches_per_run", 0), ("video_timeout_seconds", 10), ("max_per_technique", 0), ("link_refreshes_per_run", 0), ("vision_calls_per_run", 0), ("vision_batch", 1),
+    for key, minimum in (("max_new_per_run", 1), ("score_batch", 1), ("max_scoring_calls", 0), ("max_scoring_seconds", 0), ("video_fetches_per_run", 0), ("video_timeout_seconds", 10), ("max_per_technique", 0), ("link_refreshes_per_run", 0), ("vision_calls_per_run", 0), ("vision_batch", 1),
                            ("enrich_calls_per_run", 0), ("enrich_batch", 1), ("cover_lookups_per_run", 0), ("image_max_mb", 1), ("video_max_mb", 1),
                          ("claude_monthly_calls", 0)):
         if key in bank:
@@ -931,17 +933,45 @@ def combined_score(fit, idea, generic, category):
     return score
 
 
-def clean_scores(raw, wanted_ids):
+def _id_lookup(wanted_ids):
+    """{loose form: real id}: a model that answers 'ib-0341', ' IB-0341 ' or '0341' for IB-0341 is still understood (F18 N12: a whole batch of 8 came back with 'items' present and not one usable entry)."""
+    table = {}
+    for real in wanted_ids:
+        text = str(real)
+        table[text.strip().lower()] = real
+        tail = text.rsplit("-", 1)[-1]
+        if tail.isdigit():
+            table.setdefault(tail.lstrip("0") or "0", real)
+    return table
+
+
+def _loose_id(value, table):
+    key = str(value).strip().lower() if value is not None else ""
+    return table.get(key) or table.get(key.rsplit("-", 1)[-1].lstrip("0") or "0") if key else None
+
+
+def clean_scores(raw, wanted_ids, why=None):
     """The valid scores in a model's answer, {id: {relevance, fit, idea, generic, category, mechanism, concept, topic, summary, how_to_use,
     risk}}; anything malformed is left out. An answer with 'fit' and 'idea' is combined by combined_score; an older-style answer with only
     'relevance' is still accepted as it stands."""
     out = {}
     items = raw.get("items") if isinstance(raw, dict) else raw
+    table = _id_lookup(wanted_ids)
+    tally = why if why is not None else {}
     for entry in items if isinstance(items, list) else []:
-        if not isinstance(entry, dict) or entry.get("id") not in wanted_ids:
+        if not isinstance(entry, dict):
+            tally["not an object"] = tally.get("not an object", 0) + 1
             continue
+        sent = entry.get("id", entry.get("item_id", entry.get("idea_id")))
+        real = sent if sent in wanted_ids else _loose_id(sent, table)
+        if real is None or real not in wanted_ids:
+            tally["unknown id"] = tally.get("unknown id", 0) + 1
+            tally.setdefault("first_bad_id", str(sent)[:30])
+            continue
+        entry = dict(entry, id=real)
         texts = {k: _clip(entry.get(k), 240) for k in ("topic", "summary", "how_to_use", "risk")}
         if not texts["summary"]:
+            tally["no summary"] = tally.get("no summary", 0) + 1
             continue
         fit, idea = _percent(entry.get("fit")), _percent(entry.get("idea"))
         kind = str(entry.get("format") or "").strip().lower()
@@ -959,9 +989,18 @@ def clean_scores(raw, wanted_ids):
         else:
             rel = _percent(entry.get("relevance"))
             if rel is None:
+                tally["no fit/idea/relevance number"] = tally.get("no fit/idea/relevance number", 0) + 1
                 continue
         out[entry["id"]] = {"relevance": int(round(rel)), **extra, **texts}
     return out
+
+
+def _why_rejected(rejected):
+    """', rejected: 8 unknown id (first: 'IB 341')': why the entries of an answer were refused, so the next run's summary names the cause."""
+    parts = [f"{n} {why}" for why, n in rejected.items() if why != "first_bad_id"]
+    if not parts:
+        return ""
+    return ", rejected: " + ", ".join(parts) + (f" (first id it sent: {rejected['first_bad_id']!r})" if rejected.get("first_bad_id") else "")
 
 
 def _shape_of(raw):
@@ -977,7 +1016,10 @@ def needs_scoring(item):
     return item["state"] != "removed" and (item["score"] is None or item.get("scoring_version", 1) < SCORING_VERSION)
 
 
-def score_items(bank, ids, claude, brand, store, settings, budget, now, request=None):
+SLOW_SCORING_SECONDS = 30
+
+
+def score_items(bank, ids, claude, brand, store, settings, budget, now, request=None, clock=time.monotonic):
     """Score unscored items in batches, most interesting first, within the call limits. Returns (scored count, lines)."""
     todo = [i for i in ids if needs_scoring(bank["items"][i])]
     todo.sort(key=lambda i: _interest(bank["items"][i]["metrics"]), reverse=True)
@@ -987,8 +1029,12 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
     ask = (f"\nRequest: {request['text']}" + (f" (occasion: {request['occasion']})" if request.get("occasion") else "")
            + (f"\nFormats wanted: {', '.join(request['formats'])}" if request.get("formats") else "")) if request else ""
     scorer = claude.for_job("idea_score") if callable(getattr(claude, "for_job", None)) else claude        # F17 M3: its own ranked lane, which requires a real items list
-    scored, lines, calls = 0, [], 0
+    scored, lines, calls, spent, slowest = 0, [], 0, 0.0, (0.0, "")
+    t_start = clock()
     for start in range(0, len(todo), settings.score_batch):
+        if settings.max_scoring_seconds and clock() - t_start >= settings.max_scoring_seconds:
+            lines.append(f"{len(todo) - start} item(s) left unscored: this run's scoring time limit ({settings.max_scoring_seconds}s per brand) is reached; they are scored first next run")
+            break
         if calls >= settings.max_scoring_calls:
             lines.append(f"{len(todo) - start} item(s) left unscored: this run's limit of {settings.max_scoring_calls} scoring calls is reached")
             break
@@ -997,14 +1043,21 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
             break
         batch = todo[start:start + settings.score_batch]
         calls += 1
+        t_call = clock()
         echoed = voice_block and any(VOICE.evidence_for(voice, f"{bank['items'][i].get('title', '')} {bank['items'][i].get('text', '')}", 1) for i in batch)
         user = f"{context}{voice_block if echoed else ''}{ask}\n\nItems:\n" + "\n".join(_item_line(bank["items"][i], voice) for i in batch)          # the block is sent only when an item in this batch echoes it: otherwise the prompt is the old one
         try:
             raw = scorer.json_task(SCORE_SYSTEM, user, max_tokens=2500)
-            got = clean_scores(raw, set(batch))
+            rejected = {}
+            got = clean_scores(raw, set(batch), rejected)
         except ProviderError as exc:
             lines.append(f"{len(batch)} item(s) not scored: {exc}")
+            spent += clock() - t_call
             continue
+        took = clock() - t_call
+        spent += took
+        if took > slowest[0]:
+            slowest = (took, getattr(claude, "last_route", "") or "unknown")
         for idea_id, s in got.items():
             item = bank["items"][idea_id]
             item.update({"relevance": s["relevance"], "score": s["relevance"], "summary": s["summary"], "how_to_use": s["how_to_use"],
@@ -1022,7 +1075,9 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
             scored += 1
         _note_voice(bank, list(got), voice)
         if len(got) < len(batch):
-            lines.append(f"{len(batch) - len(got)} item(s) in a batch came back unusable and stay unscored ({_shape_of(raw)}; answered by {getattr(claude, 'last_route', '') or 'unknown'})")
+            lines.append(f"{len(batch) - len(got)} item(s) in a batch came back unusable and stay unscored ({_shape_of(raw)}{_why_rejected(rejected)}; answered by {getattr(claude, 'last_route', '') or 'unknown'})")
+    if calls and spent >= SLOW_SCORING_SECONDS:                                                   # said only when it is worth reading: a quick run adds no line
+        lines.append(f"scoring time: {calls} call(s), {spent:.0f}s in all ({spent / calls:.0f}s per call); the slowest took {slowest[0]:.0f}s (answered by {slowest[1]})")
     return scored, lines
 
 

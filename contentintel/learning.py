@@ -198,23 +198,73 @@ def _same_page(ad, post):
     return bool(_page_keys(ad) & _page_keys(post))
 
 
+WORD_OVERLAP = 0.6       # share of the shorter text's distinctive words (4+ letters) that the other text also has
+MIN_SHARED_WORDS = 4
+
+
+def _words(text):
+    return {w for w in _norm(text).split() if len(w) >= 4}
+
+
+def _word_overlap(a, b):
+    wa, wb = _words(a), _words(b)
+    if not wa or not wb or len(wa & wb) < MIN_SHARED_WORDS:
+        return 0.0
+    return len(wa & wb) / min(len(wa), len(wb))
+
+
+def page_signal(ads, posts, min_posts=3):
+    """F18 item 24: what public engagement exists when no ad repeats a post's words. Per Page that has both ads and at least `min_posts` collected posts with a reaction count: the median reactions, comments and shares of its posts, and its ads. It is a PAGE-level signal, labelled as such, never counted as a matched ad."""
+    import statistics
+    by_page = {}
+    for post in posts:
+        if post.get("likes") is None:
+            continue
+        for key in _page_keys(post):
+            by_page.setdefault(key, []).append(post)
+    out, seen = [], set()
+    for ad in ads:
+        for key in _page_keys(ad):
+            group = by_page.get(key) or []
+            if len(group) >= min_posts and key not in seen:
+                seen.add(key)
+                n_ads = sum(1 for a in ads if key in _page_keys(a))
+                out.append({"page": key, "posts": len(group), "ads": n_ads,
+                            "median_reactions": statistics.median(p.get("likes") or 0 for p in group),
+                            "median_comments": statistics.median(p.get("comments") or 0 for p in group),
+                            "median_shares": statistics.median(p.get("shares") or 0 for p in group)})
+    return sorted(out, key=lambda r: -r["median_reactions"])
+
+
 def match_ads_to_posts(ads, posts):
-    """([{ad, post, score}], coverage): an ad matches the Page post whose words it carries (same Page, text similarity >= 0.8, or the ad's own link is the post's address)."""
+    """([{ad, post, score, basis}], coverage): an ad matches the Page post whose words it carries: the ad's own link is the post's address (basis "link"), same Page and text similarity >= 0.8 ("text"), or same Page and a shared set of
+    distinctive words ("words", F18 item 24)."""
     matches = []
     for ad in ads:
-        best, score = None, 0.0
+        found = None
         for post in posts:
             if ad.get("url") and ad["url"] == post.get("url"):
-                best, score = post, 1.0
+                found = (post, 1.0, "link")
                 break
-            if not _same_page(ad, post) or not _norm(ad.get("text")) or not _norm(post.get("text")):
-                continue
-            s = difflib.SequenceMatcher(None, _norm(ad["text"]), _norm(post["text"])).ratio()
-            if s > score:
-                best, score = post, s
-        if best is not None and score >= MATCH_SIMILARITY:
-            matches.append({"ad": ad["item_id"], "post": best["item_id"], "score": round(score, 2),
-                            "reactions": best.get("likes"), "comments": best.get("comments"), "shares": best.get("shares")})
+        if found is None:
+            best_text, best_words = (None, 0.0), (None, 0.0)
+            for post in posts:
+                if not _same_page(ad, post) or not _norm(ad.get("text")) or not _norm(post.get("text")):
+                    continue
+                ratio = difflib.SequenceMatcher(None, _norm(ad["text"]), _norm(post["text"])).ratio()
+                if ratio > best_text[1]:
+                    best_text = (post, ratio)
+                overlap = _word_overlap(ad["text"], post["text"])
+                if overlap > best_words[1]:
+                    best_words = (post, overlap)
+            if best_text[0] is not None and best_text[1] >= MATCH_SIMILARITY:
+                found = (best_text[0], best_text[1], "text")
+            elif best_words[0] is not None and best_words[1] >= WORD_OVERLAP:
+                found = (best_words[0], best_words[1], "words")
+        if found:
+            post, score, basis = found
+            matches.append({"ad": ad["item_id"], "post": post["item_id"], "score": round(score, 2), "basis": basis,
+                            "reactions": post.get("likes"), "comments": post.get("comments"), "shares": post.get("shares")})
     coverage = {"ads": len(ads), "matched": len(matches), "share": round(len(matches) / len(ads), 2) if ads else 0.0}
     return matches, coverage
 
@@ -226,6 +276,11 @@ def engagement_report(ads, posts, own_handles=()):
     same = sum(1 for a in ads if any(_same_page(a, p) for p in posts))
     if cov["ads"] and not cov["matched"]:                                           # F17 item 24: the 0% is explained from the data, not left as a bare number
         lines.append(f"Why: {same} of the {cov['ads']} ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.")
+    page = page_signal(ads, posts)
+    if page:
+        lines.append(f"Page-level signal (not a per-ad match): {len(page)} Page(s) have both ads and 3+ collected posts; " + "; ".join(f"{r['page']}: {r['posts']} posts, median {r['median_reactions']:g} reactions / {r['median_comments']:g} comments / {r['median_shares']:g} shares, {r['ads']} ad(s)" for r in page[:5]))
+    elif cov["ads"]:
+        lines.append("Page-level signal: no Page has both ads and 3+ collected posts that carry reaction counts, so there is nothing to learn from yet")
     lines += list(LIMITS)
     own = [p for p in posts if str(p.get("handle") or "").lower() in {h.lower() for h in own_handles}] if own_handles else []
     for post in sorted(own, key=lambda p: -((p.get("likes") or 0) + (p.get("comments") or 0) + (p.get("shares") or 0)))[:10]:
@@ -313,8 +368,9 @@ def run_learn(args, store, now):
     ads = [i for i in collected if i.get("source") == "meta_ads"]
     posts = [i for i in collected if i.get("source") in ("facebook", "instagram", "tiktok")]
     lines, matches, cov = engagement_report(ads, posts)
+    page_level = page_signal(ads, posts)
     for line in lines:
         print(f"{args.brand}: {line}")
-    store.write_extra(args.brand, "engagement", {"at": now, "ads": cov.get("ads"), "matched": cov.get("matched"), "share": cov.get("share"), "lines": lines[:40]})
+    store.write_extra(args.brand, "engagement", {"at": now, "ads": cov.get("ads"), "matched": cov.get("matched"), "share": cov.get("share"), "by_basis": dict(__import__("collections").Counter(m.get("basis", "text") for m in matches)), "page_level": page_level[:10], "lines": lines[:40]})
     print(f"{args.brand}: saved to data/{args.brand}/extras/engagement.json")
     return 0

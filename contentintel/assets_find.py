@@ -219,7 +219,10 @@ def find_usable(get, query, kind, *, brand=None, store=None, research=None, limi
             report["tried"].append({"query": query, "source": "brand site", "returned": len(site), "kept": len(site), "dropped": []})
         if site:
             report["used"] = "the brand's own site"
+            report["notes"] = ["Pixabay fallback not tried: " + ("the brand's own site already gave " + str(len(site)) + " usable image(s), and it comes before Pixabay in the order" if pixabay_key else "no PIXABAY_API_KEY is set in this run")]
             return [dict(a, relevance=1.0, found_with="the brand's own site") for a in site], report
+    if kind == "images" and not pixabay_key:
+        report.setdefault("notes", []).append("Pixabay fallback not available: no PIXABAY_API_KEY is set in this run")
     if pixabay_key and kind == "images":                                                    # the fallback source: after the brand's own site, before any competitor's name
         for q in [query] + own[:3]:
             try:
@@ -243,6 +246,8 @@ def find_usable(get, query, kind, *, brand=None, store=None, research=None, limi
 
 def report_lines(report):
     lines = []
+    for note in report.get("notes", []):
+        lines.append(f"  {note}")
     for t in report["tried"]:
         lines.append(f"  tried {t['query']!r} on {t['source']}: {t['returned']} returned, {t['kept']} kept, {len(t['dropped'])} dropped" + (f" ({t['error']})" if t.get("error") else ""))
         for title, why in t["dropped"][:5]:

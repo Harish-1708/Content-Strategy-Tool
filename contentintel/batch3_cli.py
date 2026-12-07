@@ -232,7 +232,7 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
             print(f"mpt: {slug}: {line}")
         manifest = OM.Manifest(f"mpt-{slug}-{now[:10]}", Path(args.data_dir) / slug / "extras" / "mpt_manifest.json", now)
         gate = {"min_duration_s": 5, "has_audio": True, "min_bytes": 50_000}
-        results = MPT.render(client, jobs, cfg, manifest=manifest, outdir=Path(args.data_dir) / "_drafts" / slug, fetch=fetch or (lambda u: urllib.request.urlopen(u, timeout=120).read()), probe=probe, gate=gate)   # noqa: S310
+        results = MPT.render(client, jobs, cfg, manifest=manifest, outdir=Path(args.data_dir) / "_drafts" / slug, fetch=fetch or (lambda u: urllib.request.urlopen(u, timeout=120).read()), probe=probe, gate=gate, stock_source=MPT.stock_source(cfg, environ), log_tail=lambda: MPT.read_log_tail(environ.get("MPT_LOG", "/tmp/mpt.log")))   # noqa: S310
         manifest.close(now)
         links, drive_note = {}, ""
         if cfg["keep_in_drive"] and any(r.get("path") for r in results):

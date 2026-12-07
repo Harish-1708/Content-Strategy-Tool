@@ -119,6 +119,20 @@ def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage
             out["unjudged"] += len(waiting) - start
             out["why"] = f"the pool had no answer ({type(exc).__name__}: {str(exc)[:100]})"
             break
+        missing = [i for i in range(len(chunk)) if i not in verdicts]
+        if missing and calls_left[0] > 0 and (usage is None or usage.month_used(COUNTER) < MONTH_CALL_CAP):      # F18 N9: a model that answered for only some of a batch (Voice #66: 13 of 18 for one brand) is asked ONCE more for just the ones it skipped
+            calls_left[0] -= 1
+            out["calls"] += 1
+            if usage is not None:
+                usage.charge(COUNTER, 1)
+            try:
+                again = judge_batch(judge, context, [chunk[i] for i in missing])
+                for j, i in enumerate(missing):
+                    if j in again:
+                        verdicts[i] = again[j]
+                out["retried"] = out.get("retried", 0) + len(missing)
+            except Exception:                                                               # noqa: BLE001 - the retry is a bonus
+                pass
         for i, it in enumerate(chunk):
             if i not in verdicts:
                 out["unjudged"] += 1

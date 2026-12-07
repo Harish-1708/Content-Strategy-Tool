@@ -131,6 +131,22 @@ def brand_pictures(board, products=(), limit=8):
     return out[:limit]
 
 
+def _as_real_jpeg(data):
+    """M6: MPT fails the whole job when none of its local pictures opens ("no valid materials"), and a shop CDN may send WebP/AVIF under a .jpg name. Every picture is opened and re-saved as a real JPEG here; one that cannot be opened is dropped with the reason. (bytes, "") or (None, reason)."""
+    try:
+        import io
+        from PIL import Image
+        with Image.open(io.BytesIO(data)) as im:
+            im.load()
+            if min(im.size) < 64:
+                return None, "too small to animate"
+            out = io.BytesIO()
+            im.convert("RGB").save(out, "JPEG", quality=92)
+            return out.getvalue(), ""
+    except Exception as exc:                                                       # noqa: BLE001 - an unreadable picture is dropped, never fatal
+        return None, f"not a readable picture ({exc.__class__.__name__})"
+
+
 def fetch_pictures(urls, outdir, fetch, limit=8):
     """Save the pictures under outdir and return the local paths of those that came down whole (a path, never a link: MPT reads local materials from disk). [(path, credit)]."""
     outdir = Path(outdir)
@@ -145,8 +161,11 @@ def fetch_pictures(urls, outdir, fetch, limit=8):
         if not data or len(data) < 2000:
             notes.append(f"{url[:60]}: too small to be a picture")
             continue
-        ext = ".png" if str(url).lower().split("?")[0].endswith(".png") else ".jpg"
-        path = outdir / f"pic-{i:02d}{ext}"
+        path = outdir / f"pic-{i:02d}.jpg"
+        data, why = _as_real_jpeg(data)
+        if data is None:
+            notes.append(f"{url[:60]}: {why}")
+            continue
         path.write_bytes(data)
         got.append((str(path.resolve()), credit))
     return got, notes

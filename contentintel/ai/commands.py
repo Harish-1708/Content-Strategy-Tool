@@ -182,6 +182,7 @@ def _start_omniroute(registry, environ, clients, workdir, notes):
         unique = secrets.token_hex(4)                                                    # F16 item 10: a data folder no earlier start (another brand's, or this job's first try) can have touched
         side.start(gw.free_port(), Path(workdir) / f"omniroute-data-{unique}", Path(workdir) / f"omniroute-{unique}.log")
         side.wait_ready()
+        start_no = 1
         try:
             key = side.bootstrap()
         except om.OmniRouteError as exc:
@@ -189,6 +190,7 @@ def _start_omniroute(registry, environ, clients, workdir, notes):
                 raise
             notes.append("NOTE: " + str(exc)[:240] + "; starting OmniRoute again with a new password and new folders" + ((" | its log: " + getattr(side, "log_tail", lambda: "")()[:500]) if getattr(side, "log_tail", None) else ""))
             side.restart_fresh()
+            start_no = 2
             try:
                 key = side.bootstrap()
             except om.OmniRouteError as exc2:                                              # F17 item 10: the second refusal (the 12-05 Observatory run had both refused) goes to OmniRoute's own reset tool: the password is set in its database directly, then it starts again
@@ -196,12 +198,15 @@ def _start_omniroute(registry, environ, clients, workdir, notes):
                     raise
                 notes.append("NOTE: refused again with a new password and new folders; setting the password with OmniRoute's own reset-password tool and starting it a third time")
                 side.reset_password_and_restart()
+                start_no = 3
                 key = side.bootstrap()
+                notes.append("NOTE: OmniRoute accepted the login after its own reset-password tool (third start)")
         client = om.OmniRouteClient(side.base_url, key)
+        notes.append(f"NOTE: OmniRoute gateway is up on {side.base_url} (start {start_no} of 3 needed) and gave an API key; providers are added next")
     except om.OmniRouteError as exc:
         tail = getattr(side, "log_tail", lambda: "")()
         started = "refused the login" in str(exc)                                        # F16 item 10: it DID start (its own log says "running"), then refused the login: not "could not be started"
-        notes.append("APPLICATION: OmniRoute " + ("started but refused its login twice (a new password and new folders each time): " if started else "could not be started: ") + str(exc)[:300] + ((" | its log: " + tail) if tail else ""))
+        notes.append("APPLICATION: OmniRoute " + ("started but refused its login three times (a new password and new folders on the second start, then its own reset-password tool on the third): " if started else "could not be started: ") + str(exc)[:300] + ((" | its log: " + tail) if tail else ""))
         side.stop()
         return None
     for p in ready:                                                                      # one provider OmniRoute does not accept never takes the others down with it

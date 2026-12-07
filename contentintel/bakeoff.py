@@ -5,6 +5,7 @@ reported as a check). The logged-in trial of agent-browser is a separate, later 
 Engines are configured in bakeoff.yaml: each is a command template that prints the page's HTML to stdout (`{url}` is replaced). An engine with no command, or whose program is not installed on the machine, is reported
 as NOT RUN with the reason, never skipped silently and never faked. The go/no-go gate (set by the owner): a candidate is GO only if, on the same pages, it answers at least as often as the current engine,
 sees at least 90 percent of the words the current engine saw, and its median time is not more than twice the current engine's."""
+from .clip import last_problem_line
 import re
 import shlex
 import shutil
@@ -51,7 +52,7 @@ def run_engine(engine, url, *, runner=subprocess.run, clock=time.monotonic):
         return None, round(clock() - t0, 2), f"{type(exc).__name__}: {str(exc)[:120]}"
     out = getattr(done, "stdout", "") or ""
     if getattr(done, "returncode", 1) != 0 or len(out) < 200:
-        return None, round(clock() - t0, 2), f"exit {getattr(done, 'returncode', '?')}, {len(out)} characters: " + (getattr(done, "stderr", "") or "")[:100]
+        return None, round(clock() - t0, 2), f"exit {getattr(done, 'returncode', '?')}, {len(out)} characters: " + last_problem_line(getattr(done, "stderr", "") or "")
     return out, round(clock() - t0, 2), ""
 
 

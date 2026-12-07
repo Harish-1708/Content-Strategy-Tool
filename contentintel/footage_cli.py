@@ -64,8 +64,41 @@ def run_footage(args, store, now, drive=None, missing="", fetch_deps=None):
         if gone:                                                                           # F14 item 2: a rescan that LOSES clips says which ones and why that can happen, instead of the count just dropping (DeFi went from N to N-12 with no word)
             print(f"{slug}: {len(gone)} clip(s) of the last inventory are NOT in the Drive folder now: " + ", ".join(f"{c['name']} ({c['id']})" for c in gone[:12]) + (f" and {len(gone) - 12} more" if len(gone) > 12 else "")
                   + ". " + "; ".join(f"{c['name'][:30]}: " + ("trashed or moved out of the Footage folder" if a is False else "Drive could not say") for c, a in still_gone[:3]) + ". Drive is the truth: they were moved, renamed into another folder, trashed, or the footage folder id changed (the folder scanned now is https://drive.google.com/drive/folders/" + str(folder) + "). Put them back and scan again if that was not meant.")
+        clips = _account_for_fetched(slug, store, drive, folder, clips)
         FT.save(store, slug, clips, ignored, folder, now)
         videos = [c for c in clips if c["kind"] == "video"]
         print(f"{slug}: scanned {brand.name}/Footage: {len(clips)} clip(s) ({len(videos)} video, {sum(c['seconds'] or 0 for c in videos):g} s in all), {sum(1 for c in videos if not c['seconds'])} video(s) with no length read by Drive yet, "
               f"{ignored} other file(s) ignored" + ("" if clips else f". The folder is empty: put the clips in https://drive.google.com/drive/folders/{folder} (Footage inside the {brand.name} folder of the Idea Bank Drive folder) and scan again"))
     return worst
+
+
+def _account_for_fetched(slug, store, drive, folder, clips, limit=40):
+    """F18 item 25: every clip the fetch record says was brought in is accounted for BY NAME against Drive: found alive under the Footage folder (its Drive file id is printed and the clip joins the inventory), or not found (said, with what that means). Never raises."""
+    fetched = (store.read_extra(slug, "footage_fetch") or {}).get("fetched") or {}
+    have = {c["name"] for c in clips}
+    todo = [(k, v) for k, v in fetched.items() if isinstance(v, dict) and v.get("name") and v["name"] not in have][:limit]
+    if not todo or not hasattr(drive, "find_by_name"):
+        return clips
+    found, absent, elsewhere = [], [], []
+    for key, rec in todo:
+        try:
+            files = drive.find_by_name(rec["name"])
+        except Exception as exc:                                                            # noqa: BLE001 - a lookup failing is said, never fatal
+            absent.append(f"{rec['name'][:40]} (lookup failed: {exc.__class__.__name__})")
+            continue
+        alive = [f for f in files if drive.in_tree(f["id"], folder) is True] if files else []
+        if alive:
+            found.append((rec, alive[0]))
+        elif files:
+            elsewhere.append(rec["name"][:40])
+        else:
+            absent.append(rec["name"][:40])
+    if found:
+        extra, _ign = FT.build_inventory([f for _r, f in found])
+        clips = sorted(clips + [dict(c, note="kept: named in the fetch record and found by name under the Footage folder") for c in extra], key=lambda c: (c["path"], c["name"]))
+        print(f"{slug}: {len(found)} clip(s) named in the fetch record were missing from the inventory and were found by name under the Footage folder, now KEPT (Drive file ids): " + ", ".join(f"{c['name'][:34]} = {c['file_id']}" for c in extra[:12]))
+    if elsewhere:
+        print(f"{slug}: {len(elsewhere)} clip(s) named in the fetch record exist in Drive but NOT under the Footage folder (moved out): " + ", ".join(elsewhere[:8]))
+    if absent:
+        print(f"{slug}: {len(absent)} clip(s) named in the fetch record are NOT in Drive at all (trashed, deleted, or the upload never happened): " + ", ".join(absent[:8]))
+    return clips

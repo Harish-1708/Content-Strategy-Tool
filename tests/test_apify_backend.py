@@ -512,7 +512,7 @@ def test_the_collect_workflow_has_one_mode_choice_and_one_backend_choice():
         assert re.search(rf"{mode}\)\s+.*{re.escape(flag)}", text), mode
     assert 'MODE="${MODE:-collect}"' in text and '--backend "${BACKEND:-auto}"' in text
     assert "inputs.mode != 'plan' && inputs.mode != 'seeds'" in text and "inputs.mode == 'collect' || inputs.mode == ''" in text
-    assert data["jobs"]["collect"]["timeout-minutes"] >= 90 and "cron:" in text and "path: debug" in text
+    assert "timeout-minutes" not in data["jobs"]["collect"] and "cron:" in text and "path: debug" in text
 
 
 def workflow_secrets():

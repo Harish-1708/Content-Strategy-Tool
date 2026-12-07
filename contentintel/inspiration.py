@@ -4,6 +4,7 @@ it judges a reference on its creative MECHANISM (format, hook, structure, emotio
 Brand-agnostic by design: nothing here names a brand, an industry or an occasion. The brand is an INPUT of the adaptation (its name and what its catalogue sells), every brand folder is adapted in turn, and a new brand
 needs no change. Sources, all configured in inspiration.yaml: the owner's inbox of shared references, the public Reddit archive for generic mechanism queries (free, no login), and the posts the brand filter set aside
 (data/<brand>/extras/reddit_dropped.json: exactly the out-of-corner material). The adaptation extends the creative-intel adapt step (formulas.adapt_for): the same per-brand note, built from a mechanism instead of a formula."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -55,7 +56,7 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year=""):
         k = _key(title or text)
         if k and k not in seen:
             seen.add(k)
-            out.append({"id": f"{source}-{len(out) + 1}", "source": source, "title": str(title or "")[:160], "text": str(text or "")[:900], "url": url})
+            out.append({"id": f"{source}-{hashlib.sha1(k.encode()).hexdigest()[:8]}", "source": source, "title": str(title or "")[:160], "text": str(text or "")[:900], "url": url})
     for ref in cfg["inbox"]:
         if isinstance(ref, str):
             ref = {"url": ref}
@@ -123,7 +124,11 @@ def adapt(client, mech, ref, brand):
 def run(cfg, client, refs, brands, now, *, previous=None):
     """The saved record: each reference judged on mechanism (kept at `min_fit` or more), then adapted for EVERY brand. Returns (record, lines)."""
     lines, kept, judged = [], [], 0
-    for ref in refs[:cfg["max_judged"]]:
+    earlier = {i.get("id") for i in (previous or {}).get("items", [])} | {i.get("url") for i in (previous or {}).get("items", []) if i.get("url")}
+    fresh = [r for r in refs if r["id"] not in earlier and not (r.get("url") and r["url"] in earlier)]
+    todo = fresh[:cfg["max_judged"]]
+    lines.append(f"inspiration: {len(refs)} reference(s) gathered; {len(refs) - len(fresh)} already kept in an earlier run (skipped); {len(fresh) - len(todo)} over this run's limit of {cfg['max_judged']} (not judged now, gathered again next run); {len(todo)} judged now")
+    for ref in todo:
         try:
             mech = parse_mechanism(client.json_task(MECH_SYSTEM, f"Reference ({ref['source']}): {ref['title']}\n{ref['text']}\n{ref['url']}", 500))
         except Exception as exc:                                                              # noqa: BLE001

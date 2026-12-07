@@ -112,6 +112,19 @@ def default_http(method, url, body=None, timeout=60, token=""):
             return exc.code, {}
 
 
+FULL_RESPONSE = 1500      # M6: the whole server answer is printed (it was cut at 160 characters, mid-key, so the reason never showed)
+
+
+def read_log_tail(path="/tmp/mpt.log", lines=40):
+    """The last lines of the MPT server's own log, so a failed job says WHY in the run log. Never raises; says so when the file is missing."""
+    try:
+        text = Path(path).read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return f"(the MPT server log {path} could not be read: {exc.__class__.__name__})"
+    tail = [ln for ln in text.splitlines() if ln.strip()][-lines:]
+    return "\n".join(tail) if tail else f"(the MPT server log {path} is empty)"
+
+
 class Client:
     def __init__(self, base_url, http=default_http, sleep=time.sleep, clock=time.monotonic):
         self.base, self.http, self.sleep, self.clock = base_url.rstrip("/"), http, sleep, clock
@@ -132,7 +145,7 @@ class Client:
             if status == 200 and data.get("state") == 1:
                 return {"state": 1, "progress": data.get("progress", 100), "videos": [str(v) for v in (data.get("videos") or [])]}
             if status != 200 or data.get("state") == -1:
-                raise MptError(f"MPT failed the job (HTTP {status}, state {data.get('state')}): {str(body)[:160]}")
+                raise MptError(f"MPT failed the job (HTTP {status}, state {data.get('state')}, progress {data.get('progress')}): {str(body)[:FULL_RESPONSE]}")
             if self.clock() - t0 > timeout:
                 raise MptError(f"MPT did not finish within {timeout} seconds (progress {data.get('progress')})")
             self.sleep(poll)
@@ -218,7 +231,7 @@ def _fetch_first(client, task, video, fetch):
     raise MptError("the video could not be downloaded from any address MPT's answer points to: " + "; ".join(errors)[:300])
 
 
-def render(client, jobs, cfg, *, manifest=None, outdir=None, fetch=None, probe=None, gate=None):
+def render(client, jobs, cfg, *, manifest=None, outdir=None, fetch=None, probe=None, gate=None, stock_source="", log_tail=None, say=print):
     """Make each job and keep the result: [{label, task_id, videos, path, measured, passed, failures}]. With a manifest each step is recorded; with `fetch`, `probe` and `gate` the video is downloaded, measured and checked."""
     from . import openmontage as OM
     results = []
@@ -226,8 +239,23 @@ def render(client, jobs, cfg, *, manifest=None, outdir=None, fetch=None, probe=N
         step = manifest.start(label, "moneyprinterturbo", params) if manifest else None
         entry = {"label": label}
         try:
-            task = client.create(params)
-            done = client.wait(task, cfg["timeout_seconds"], cfg["poll_seconds"])
+            try:
+                task = client.create(params)
+                done = client.wait(task, cfg["timeout_seconds"], cfg["poll_seconds"])
+            except MptError as first:
+                if params.get("video_source") != "local" or not stock_source or "failed the job" not in str(first):
+                    raise
+                # M6: the job that used the brand's own pictures failed inside MPT. Say why as far as the server says, then make the draft once from stock footage so the run still gives a video.
+                entry["local_error"] = str(first)[:FULL_RESPONSE]
+                say(f"mpt: {label}: the brand-pictures job failed inside MPT: {first}")
+                if log_tail:
+                    say("mpt: the MPT server's own log (last lines):\n" + log_tail())
+                params = {k: v for k, v in params.items() if k not in ("video_materials", "image_motion")}
+                params["video_source"] = stock_source
+                entry["fallback"] = f"stock footage ({stock_source}) after the brand-pictures job failed"
+                say(f"mpt: {label}: trying once more with stock footage ({stock_source})")
+                task = client.create(params)
+                done = client.wait(task, cfg["timeout_seconds"], cfg["poll_seconds"])
             entry.update(task_id=task, videos=done["videos"])
             if done["videos"] and outdir and fetch:
                 path = Path(outdir) / f"{re.sub(r'[^a-z0-9]+', '-', label.lower()).strip('-')}-{task[:8]}.mp4"
@@ -241,7 +269,9 @@ def render(client, jobs, cfg, *, manifest=None, outdir=None, fetch=None, probe=N
             if manifest:
                 manifest.finish(step, output=entry.get("path", ", ".join(done["videos"])), gate=entry.get("failures"), ok=ok, note="" if ok else "quality gate failed")
         except (MptError, OSError) as exc:
-            entry.update(error=str(exc)[:200])
+            entry.update(error=str(exc)[:FULL_RESPONSE])
+            if log_tail and not entry.get("local_error"):
+                say("mpt: the MPT server's own log (last lines):\n" + log_tail())
             if manifest:
                 manifest.finish(step, ok=False, note=str(exc)[:200])
         results.append(entry)

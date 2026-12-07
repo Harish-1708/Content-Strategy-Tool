@@ -239,6 +239,18 @@ class DriveClient:
         except Exception:                                                                    # noqa: BLE001 - not knowing is None, never a crash
             return None
 
+    def find_by_name(self, name, limit=10):
+        """Live (not trashed) files called `name` anywhere the service account can see, in the shape list_tree gives: [{id, name, path "", mime, size, modified, seconds, width, height}]. F18 item 25: a clip the fetch record names but the inventory lacks is looked up by its NAME."""
+        params = {"q": f"name = '{_q(name)}' and trashed = false", "fields": "files(id,name,mimeType,size,modifiedTime,videoMediaMetadata(durationMillis,width,height))",
+                  "supportsAllDrives": "true", "includeItemsFromAllDrives": "true", "corpora": "allDrives", "pageSize": str(limit)}
+        out = []
+        for f in (self._json("GET", API, params=params).get("files") or []):
+            video = f.get("videoMediaMetadata") or {}
+            ms = video.get("durationMillis")
+            out.append({"id": f["id"], "name": f["name"], "path": "", "mime": f.get("mimeType", ""), "size": int(f.get("size") or 0), "modified": f.get("modifiedTime", ""),
+                        "seconds": round(int(ms) / 1000, 1) if ms else None, "width": video.get("width"), "height": video.get("height")})
+        return out
+
     def footage_folder(self, brand_name):
         """The brand's Footage folder (made now when it is not there yet): <Idea Bank folder>/<brand>/Footage."""
         return self.ensure_folder(self.brand_folder(brand_name), "Footage")

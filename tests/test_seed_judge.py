@@ -53,7 +53,8 @@ def test_the_rest_is_judged_by_a_pool_model_yes_joins_the_list_no_is_dropped_and
 def test_an_answer_that_misses_a_topic_never_counts_as_yes_and_is_not_remembered():
     cache = {}
     out, _ = go([item("Cozy a"), item("Cozy b"), item("Cozy c")], Judge(partial=True), cache)
-    assert [i["title"] for i in out["judged"]] == ["Cozy a"] and out["unjudged"] == 2 and out["dropped"] == 0 and set(cache) == {"cozy a"}          # the two it did not answer are asked again next time
+    # F18 N9: the skipped ones are asked ONCE more inside the run (this judge answers only the first item of each call): b is answered then, c is still not, and is asked again next run
+    assert [i["title"] for i in out["judged"]] == ["Cozy a", "Cozy b"] and out["unjudged"] == 1 and out["dropped"] == 0 and out["calls"] == 2 and set(cache) == {"cozy a", "cozy b"}
     assert SJ.parse({"verdicts": [{"i": 0, "could_help": "yes"}, {"i": 9, "could_help": True}, {"i": 1, "could_help": False}, "junk"]}, 3) == {1: False} and SJ.parse("x", 3) == {} and SJ.parse(None, 3) == {}
 
 

@@ -1,6 +1,7 @@
 # The browser bake-off (stage 10): engines read the SAME public pages and are compared against the current one. Public pages only; no login, no stealth, no puzzle solving.
 # A command prints the page's HTML to stdout; {url} is replaced. Leave `command` empty and the engine is reported as NOT RUN (never faked).
 # The urls are PUBLIC pages the owner chooses (the brands' own sites and public competitor pages): none is built into the code.
+# SETTLED (F18): this list stays EMPTY on purpose. The pages come from the run's own `bakeoff_urls` box; with the box empty the run reads each brand's own shop home page from its brand file (bakeoff.brand_urls). Bake-off #29 proved the box.
 runs: 3
 urls: []
 engines:
