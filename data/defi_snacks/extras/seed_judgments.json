@@ -13,6 +13,10 @@
    "at": "2026-12-03",
    "yes": false
   },
+  "attention costs 100k": {
+   "at": "2026-12-07",
+   "yes": false
+  },
   "audible removes": {
    "at": "2026-12-02",
    "yes": false
@@ -205,8 +209,16 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "joint anthropic openai": {
+   "at": "2026-12-07",
+   "yes": false
+  },
   "levent alpöge generalized riemann hypothesis": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "making open-source models reliable research assistants": {
+   "at": "2026-12-07",
    "yes": false
   },
   "nsa advises": {

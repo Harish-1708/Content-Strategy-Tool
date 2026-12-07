@@ -1936,6 +1936,24 @@
    "weight": 46
   },
   {
+   "cluster": "r/specialed",
+   "engagement": {
+    "num_comments": 21,
+    "score": 42
+   },
+   "entity": "",
+   "first_seen": "2026-12-07T02:20:10Z",
+   "last_seen": "2026-12-07T02:20:10Z",
+   "mode": "discover",
+   "published": "2026-03-04",
+   "source": "reddit",
+   "summary": "Tbf it was by a kindergartener! I’m a level 4 autism teacher and wear sweatpant overalls everyday. The have a million pockets and can fit a walkie into a pocket without my nosy kid seeing it. After that question I reflected on that question and thought about my day. 7:30 go get breakfast for the class, shove extra veggie juice in pockets to try to trick class into eating veggies. Find something br",
+   "title": "Got asked why I dressed so weird today",
+   "topic": "sweatpant overalls",
+   "url": "https://www.reddit.com/r/specialed/comments/1rk8c7k/got_asked_why_i_dressed_so_weird_today/",
+   "weight": 42
+  },
+  {
    "cluster": "Adorable overalls with cute details! #plaid #overallsoutfits #holidaystyle #fashioninspo #jumpsuit",
    "engagement": {
     "comments": 0,
@@ -2226,6 +2244,24 @@
    "topic": "core",
    "url": "https://github.com/cristianoc/TScert",
    "weight": 25
+  },
+  {
+   "cluster": "r/Plushophile",
+   "engagement": {
+    "num_comments": 7,
+    "score": 24
+   },
+   "entity": "",
+   "first_seen": "2026-12-07T02:20:10Z",
+   "last_seen": "2026-12-07T02:20:10Z",
+   "mode": "discover",
+   "published": "2025-12-21",
+   "source": "reddit",
+   "summary": "So On Wednesday me and Bonfie boned again and she got some stains on her overalls. I had to take them off and give her some of my sweatpants. Ones that matched with the turtleneck I gave her. Mom washed them, and that was fine, and tonight I was gonna put them back on her. But after work I saw she had her overalls on, but her turtleneck and pants were gone. Thats when I found out the obvious, My M",
+   "title": "Bonfie has been traumatized (My parents know)",
+   "topic": "sweatpant overalls",
+   "url": "https://www.reddit.com/r/Plushophile/comments/1psha1j/bonfie_has_been_traumatized_my_parents_know/",
+   "weight": 24
   },
   {
    "cluster": "",
@@ -7580,5 +7616,25 @@
   "Made my own Pilates pants using organic cotton fabric 🤍🧵 let me know if I should make a PDF pattern #sewingpattern #sewi",
   "ai-job-search-dev/ai-job-search (72K stars) - 55 open issues"
  ],
- "updated": "2026-12-05T15:01:04Z"
+ "trending": [
+  {
+   "at": "2026-12-07T02:20:10Z",
+   "cluster": "r/femalefashionadvice",
+   "source": "reddit",
+   "tier": "judged",
+   "title": "I need to re-buy most of my wardrobe. Where to start?",
+   "url": "https://www.reddit.com/r/femalefashionadvice/comments/1uu3qvg/i_need_to_rebuy_most_of_my_wardrobe_where_to_start/",
+   "weight": 261
+  },
+  {
+   "at": "2026-12-07T02:20:10Z",
+   "cluster": "r/Mommit",
+   "source": "reddit",
+   "tier": "judged",
+   "title": "Elder millennials - explain how to do the wide pants / no tights trend as a casual dressing mom",
+   "url": "https://www.reddit.com/r/Mommit/comments/1vs7325/elder_millennials_explain_how_to_do_the_wide/",
+   "weight": 88
+  }
+ ],
+ "updated": "2026-12-07T02:20:10Z"
 }

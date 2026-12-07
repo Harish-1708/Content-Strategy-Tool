@@ -5686,6 +5686,31 @@
     "tokens_in": 426,
     "tokens_out": 0
    }
+  },
+  "2026-12-07": {
+   "groq": {
+    "by_lane": {
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 652
+     }
+    },
+    "by_model": {
+     "openai/gpt-oss-20b": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 277,
+      "tokens_out": 375
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 679,
+    "requests": 1,
+    "tokens_in": 277,
+    "tokens_out": 375
+   }
   }
  }
 }
