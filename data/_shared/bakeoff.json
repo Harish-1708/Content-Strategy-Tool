@@ -1,12 +1,12 @@
 {
- "at": "2026-12-07T04:17:17Z",
+ "at": "2026-12-07T13:01:53Z",
  "report": {
   "agent_browser": {
    "answered": 9,
    "checks": 9,
-   "gain": 0.239,
-   "median_seconds": 1.69,
-   "parity": 0.996,
+   "gain": 0.994,
+   "median_seconds": 2.21,
+   "parity": 0.37,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
@@ -14,8 +14,8 @@
   },
   "current": {
    "answered": 9,
-   "checks": 9,
-   "median_seconds": 0.39,
+   "checks": 0,
+   "median_seconds": 0.09,
    "ran": true,
    "tried": 9,
    "verdict": "BASELINE",
@@ -24,24 +24,24 @@
   "lightpanda": {
    "answered": 9,
    "checks": 9,
-   "gain": 0.261,
-   "median_seconds": 1.27,
-   "parity": 0.997,
+   "gain": 0.995,
+   "median_seconds": 1.52,
+   "parity": 0.296,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
    "why": ""
   },
   "obscura": {
-   "answered": 4,
-   "checks": 4,
-   "gain": 0.233,
-   "median_seconds": 13.9,
-   "parity": 0.664,
+   "answered": 3,
+   "checks": 3,
+   "gain": 0.332,
+   "median_seconds": 16.08,
+   "parity": 0.148,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
-   "why": "exit 1, 0 characters: Fetching https://defi-snacks.com/...\n\u001b[2m2026-12-07T04:17:36.513530Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2mobscura_"
+   "why": "exit 1, 0 characters: Error: Failed to navigate to https://defi-snacks.com/: Network error: navigation exceeded 15000ms deadline"
   }
  },
  "urls": [
