@@ -6,6 +6,36 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-07T03:09:05Z",
+   "post": "DgBkvCkGx1G",
+   "why": "Video info extraction failed: HTTP Error 401: Unauthorized (caused by <HTTPError 401: Unauthorized>)"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-07T03:09:05Z",
+   "post": "DgnBQa8m15C",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-07T03:09:05Z",
+   "post": "Dfp5V7wlF36",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-07T03:09:05Z",
+   "post": "Df3aDSCNXFT",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-07T03:09:05Z",
+   "post": "DgEY-xgsqBy",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-06T02:36:15Z",
    "post": "DgEY-xgsqBy",
    "why": "Video info extraction failed: HTTP Error 401: Unauthorized (caused by <HTTPError 401: Unauthorized>)"
@@ -188,6 +218,13 @@
    "size_mb": 7.1,
    "url": "https://www.instagram.com/p/Dgi4s72CGF2/"
   },
+  "instagram:DgnUllWRSws": {
+   "at": "2026-12-07T03:09:05Z",
+   "name": "instagram-DgnUllWRSws.mp4",
+   "seconds": null,
+   "size_mb": 5.8,
+   "url": "https://www.instagram.com/p/DgnUllWRSws/"
+  },
   "tiktok:7667984228591602974": {
    "at": "2026-11-30T19:00:45Z",
    "name": "tiktok-7667984228591602974-busy-women-don-t-have-time-for-snacks-th.mp4",
@@ -273,5 +310,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
   }
  },
- "updated": "2026-12-06T02:36:15Z"
+ "updated": "2026-12-07T03:09:05Z"
 }
