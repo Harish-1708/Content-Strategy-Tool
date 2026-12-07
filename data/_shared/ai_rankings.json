@@ -1,5 +1,4 @@
 {
- "health_at": "2026-12-05T14:38:23Z",
  "jobs": {
   "account_verify_json": {
    "excluded": [
@@ -2640,6 +2639,510 @@
     }
    ],
    "routes_tried": 38
+  },
+  "idea_score_json": {
+   "excluded": [
+    {
+     "failures": [],
+     "mean_score": 0.0,
+     "median_ms": 54383,
+     "model": "glm-4.7-flash",
+     "passes": 0,
+     "provider": "zhipu",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "answer.items has fewer than 1 items",
+      "answer.items has fewer than 1 items"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "passes": 0,
+     "provider": "cloudflare",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is empty",
+      "the answer is empty"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All routed providers rejected the request as invalid. Attempt trail: google/gemini-3.5-flash key1: provider_bad_request. Last error: Google API error 400: * Gen",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemini-3.5-flash",
+     "passes": 0,
+     "provider": "google",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "2 keys are paused by provider free limits and come back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-reasoning",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-reasoning-"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-a-reasoning-08-2025",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-03-2025'; ",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-03-2025'; "
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-a-03-2025",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-r-plus-08-20",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-r-plus-08-20"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-r-plus-08-2024",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-r-08-2024'; ",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-r-08-2024'; "
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-r-08-2024",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.6v-flash'; use",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.6v-flash'; use"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "glm-4.6v-flash",
+     "passes": 0,
+     "provider": "zhipu",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All routed providers rejected the request as invalid. Attempt trail: google/gemma-4-31b-it key1: provider_bad_request. Last error: Google API error 400: * Gener",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemma-4-31b-it",
+     "passes": 0,
+     "provider": "google",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All routed providers rejected the request as invalid. Attempt trail: google/gemma-4-26b-a4b-it key1: provider_bad_request. Last error: Google API error 400: * G",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 0,
+     "provider": "google",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 0.0,
+     "median_ms": 26813,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 0.0,
+     "median_ms": 16288,
+     "model": "pollinations/openai-fast",
+     "passes": 0,
+     "provider": "pollinations",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is not valid JSON",
+      "the answer is not valid JSON"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "pollinations/mistral",
+     "passes": 0,
+     "provider": "pollinations",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 0.0,
+     "median_ms": 16087,
+     "model": "bazaarlink/auto:free",
+     "passes": 0,
+     "provider": "bazaarlink",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "AI Horde had no worker answer within 90 seconds (the job was cancelled)",
+      "the answer is not valid JSON"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "aihorde/any",
+     "passes": 0,
+     "provider": "aihorde",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance.",
+      "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 0,
+     "provider": "anyapi",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 0.0,
+     "median_ms": 17713,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 0,
+     "provider": "anyapi",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is empty",
+      "the answer is empty"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 0,
+     "provider": "anyapi",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is empty",
+      "the answer is empty"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is empty"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 55542,
+     "model": "particle-ai/particle-1:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 0.0,
+     "median_ms": 25683,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider's answer had no message",
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "Qwen3.5-9B",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider could not be reached: The read operation timed out",
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "Qwen3.8-27B",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 2,
+     "status": "measured"
+    }
+   ],
+   "not_measured": [
+    {
+     "model": "mistral-small-latest",
+     "provider": "mistral",
+     "status": "not measured",
+     "why": "disabled (a person has not approved it)"
+    }
+   ],
+   "ranking": [
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 1814,
+     "model": "openai/gpt-oss-20b",
+     "passes": 2,
+     "provider": "groq",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 2285,
+     "model": "openai/gpt-oss-120b",
+     "passes": 2,
+     "provider": "groq",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 15535,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 2,
+     "provider": "requesty",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 20158,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 2,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 32153,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "passes": 2,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 40035,
+     "model": "kilo-auto/free",
+     "passes": 2,
+     "provider": "kilo",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 46639,
+     "model": "glm-4.5-flash",
+     "passes": 2,
+     "provider": "zhipu",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 165003,
+     "model": "openrouter/free",
+     "passes": 2,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 8436,
+     "model": "Mistral-Small-3.2-24B-Instruct-2506",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 8613,
+     "model": "gpt-oss-20b",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 20731,
+     "model": "Qwen3.6-27B",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is empty"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 23958,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 24367,
+     "model": "Qwen3.5-397B-A17B",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 0.5,
+     "median_ms": 36738,
+     "model": "baidu/ernie-5.5-flash-preview:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is empty"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 39442,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 0.5,
+     "median_ms": 44313,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is empty"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 59794,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is empty"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 299797,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    }
+   ],
+   "routes_tried": 42
   },
   "inspiration_json": {
    "excluded": [
@@ -5282,6 +5785,6 @@
    "routes_tried": 38
   }
  },
- "measured_at": "2026-11-26T05:02:41Z",
+ "measured_at": "2026-12-07T04:44:59Z",
  "pass_at": 0.8
 }
