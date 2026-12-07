@@ -63,20 +63,13 @@
    "tiktok": 2
   },
   "2026-12-07": {
-   "instagram": 3,
+   "instagram": 4,
    "meta_ads": 7,
    "tiktok": 2
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-02T20:58:09Z",
-    "by": "acceptance",
-    "detail": "login unknown; 0 items (0 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 65/100; nothing could be read (run Recon to see what the site sends)",
-    "pages": 1,
-    "state": "error"
-   },
    {
     "at": "2026-12-03T09:08:05Z",
     "by": "acceptance",
@@ -135,6 +128,13 @@
    },
    {
     "at": "2026-12-07T03:09:05Z",
+    "by": "footage",
+    "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
+    "pages": 1,
+    "state": "error"
+   },
+   {
+    "at": "2026-12-07T19:07:20Z",
     "by": "footage",
     "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
     "pages": 1,
@@ -287,13 +287,13 @@
   ]
  },
  "last": {
-  "instagram": "2026-12-07T03:09:05Z",
+  "instagram": "2026-12-07T19:07:20Z",
   "meta_ads": "2026-12-07T10:01:48Z",
   "tiktok": "2026-12-07T10:01:48Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-07T03:09:05Z",
+   "at": "2026-12-07T19:07:20Z",
    "by": "footage",
    "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
    "pages": 1,

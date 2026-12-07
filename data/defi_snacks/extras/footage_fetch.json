@@ -6,6 +6,36 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-07T19:07:20Z",
+   "post": "DgnBQa8m15C",
+   "why": "Video info extraction failed: HTTP Error 401: Unauthorized (caused by <HTTPError 401: Unauthorized>)"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-07T19:07:20Z",
+   "post": "Dfp5V7wlF36",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-07T19:07:20Z",
+   "post": "Df3aDSCNXFT",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-07T19:07:20Z",
+   "post": "DgEY-xgsqBy",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-07T19:07:20Z",
+   "post": "DgBkvCkGx1G",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-07T11:23:47Z",
    "post": "Dfp5V7wlF36",
    "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
@@ -152,31 +182,6 @@
    "account": "instagram DEFISnacks",
    "at": "2026-12-02T19:03:12Z",
    "why": "the browser read: the profile page held no post or reel links (private, empty, or not loaded); yt-dlp's listing: ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-02T12:56:21Z",
-   "why": "ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-02T04:17:02Z",
-   "why": "ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-01T07:35:53Z",
-   "why": "ERROR: [instagram:user] DEFISnacks: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-01T04:37:52Z",
-   "why": "ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-11-30T19:00:45Z",
-   "why": "ERROR: [instagram:user] DEFISnacks: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
   }
  ],
  "fetched": {
@@ -249,6 +254,13 @@
    "seconds": null,
    "size_mb": 5.8,
    "url": "https://www.instagram.com/p/DgnUllWRSws/"
+  },
+  "instagram:DgqBeofPYmc": {
+   "at": "2026-12-07T19:07:20Z",
+   "name": "instagram-DgqBeofPYmc.mp4",
+   "seconds": null,
+   "size_mb": 3.3,
+   "url": "https://www.instagram.com/p/DgqBeofPYmc/"
   },
   "tiktok:7667984228591602974": {
    "at": "2026-11-30T19:00:45Z",
@@ -333,7 +345,14 @@
    "seconds": 84,
    "size_mb": 9.8,
    "url": "https://www.tiktok.com/@defisnacks_/video/7696223889243901197"
+  },
+  "tiktok:7716411835460750605": {
+   "at": "2026-12-07T19:07:20Z",
+   "name": "tiktok-7716411835460750605-pov-your-fairy-godmother-caught-you-eati.mp4",
+   "seconds": 26,
+   "size_mb": 1.6,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7716411835460750605"
   }
  },
- "updated": "2026-12-07T11:23:47Z"
+ "updated": "2026-12-07T19:07:20Z"
 }
