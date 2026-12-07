@@ -1,6 +1,69 @@
 {
  "drafts": [
   {
+   "at": "2026-12-07T09:49:30Z",
+   "drive_link": "https://drive.google.com/file/d/1G8HIS3eSP8luHLBLkFP0XP6a-dzZNiCS/view",
+   "failures": [],
+   "fallback": "stock footage (pixabay) after the brand-pictures job failed",
+   "label": "concept 1",
+   "local_error": "MPT failed the job (HTTP 200, state -1, progress 40): {'status': 200, 'message': 'success', 'data': {'task_id': 'f6d99271-acf5-49a6-9edb-579066f2d4ae', 'state': -1, 'progress': 40, 'videos': [], 'combined_videos': [], 'failed_stage': 'materials', 'error': 'no valid local video materials were found', 'cross_post_state': None, 'cross_post_results': None, 'cross_post_error': None, 'error_key': None, 'error_params': None, 'warnings': None, 'failed_video_index': None, 'generation_started_at': 1796636978.849308, 'generation_activity': {'started_at': 1796636979.4429657, 'phase': 'materials', 'updated_at': 1796636979.4429657}}}",
+   "measured": {
+    "bytes": 6641961,
+    "duration_s": 14.9,
+    "has_audio": true,
+    "height": 1920,
+    "width": 1080
+   },
+   "passed": true,
+   "path": "data/_drafts/duderobe/concept-1-3bfe02e2.mp4",
+   "task_id": "3bfe02e2-65f2-4ba7-b865-d052fc008aef",
+   "videos": [
+    "/tasks/3bfe02e2-65f2-4ba7-b865-d052fc008aef/final-1.mp4"
+   ]
+  },
+  {
+   "at": "2026-12-07T09:49:30Z",
+   "drive_link": "https://drive.google.com/file/d/1k7ko4vmzXpeFExfecoAv5IQZX1YsZpy6/view",
+   "failures": [],
+   "fallback": "stock footage (pixabay) after the brand-pictures job failed",
+   "label": "concept 2",
+   "local_error": "MPT failed the job (HTTP 200, state -1, progress 40): {'status': 200, 'message': 'success', 'data': {'task_id': '92a4b295-3f90-41f3-a371-64d6d555ed5e', 'state': -1, 'progress': 40, 'videos': [], 'combined_videos': [], 'failed_stage': 'materials', 'error': 'no valid local video materials were found', 'cross_post_state': None, 'cross_post_results': None, 'cross_post_error': None, 'error_key': None, 'error_params': None, 'warnings': None, 'failed_video_index': None, 'generation_started_at': 1796637048.959589, 'generation_activity': {'started_at': 1796637049.5870068, 'phase': 'materials', 'updated_at': 1796637049.5870068}}}",
+   "measured": {
+    "bytes": 3736211,
+    "duration_s": 12.8,
+    "has_audio": true,
+    "height": 1920,
+    "width": 1080
+   },
+   "passed": true,
+   "path": "data/_drafts/duderobe/concept-2-3b898e01.mp4",
+   "task_id": "3b898e01-e6e3-4699-94d6-c935aebd90ef",
+   "videos": [
+    "/tasks/3b898e01-e6e3-4699-94d6-c935aebd90ef/final-1.mp4"
+   ]
+  },
+  {
+   "at": "2026-12-07T09:49:30Z",
+   "drive_link": "https://drive.google.com/file/d/1F2MXrZ8LCZ9tgyLOinMs-a8JyF0Sb4vk/view",
+   "failures": [],
+   "fallback": "stock footage (pixabay) after the brand-pictures job failed",
+   "label": "concept 3",
+   "local_error": "MPT failed the job (HTTP 200, state -1, progress 40): {'status': 200, 'message': 'success', 'data': {'task_id': '3a7092c6-9482-4c3e-8dae-98bcc472ea50', 'state': -1, 'progress': 40, 'videos': [], 'combined_videos': [], 'failed_stage': 'materials', 'error': 'no valid local video materials were found', 'cross_post_state': None, 'cross_post_results': None, 'cross_post_error': None, 'error_key': None, 'error_params': None, 'warnings': None, 'failed_video_index': None, 'generation_started_at': 1796637099.0499089, 'generation_activity': {'started_at': 1796637099.8261635, 'phase': 'materials', 'updated_at': 1796637099.8261635}}}",
+   "measured": {
+    "bytes": 9701176,
+    "duration_s": 14.43,
+    "has_audio": true,
+    "height": 1920,
+    "width": 1080
+   },
+   "passed": true,
+   "path": "data/_drafts/duderobe/concept-3-1475615b.mp4",
+   "task_id": "1475615b-abd0-4a7b-b5ab-2826b46afcf0",
+   "videos": [
+    "/tasks/1475615b-abd0-4a7b-b5ab-2826b46afcf0/final-1.mp4"
+   ]
+  },
+  {
    "at": "2026-12-06T09:24:42Z",
    "error": "MPT failed the job (HTTP 200, state -1): {'status': 200, 'message': 'success', 'data': {'task_id': '05ce3693-a635-4bb1-b2a5-f3970fbfbdc7', 'state': -1, 'progress': 40, 'videos': [], 'combined_videos':",
    "label": "concept 1",
