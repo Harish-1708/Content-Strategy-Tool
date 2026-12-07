@@ -3,7 +3,7 @@
  "coverage": {
   "by_field": {
    "first sentence of the text": 2,
-   "hook_line": 14,
+   "hook_line": 16,
    "text": 2
   },
   "by_platform": {
@@ -12,21 +12,21 @@
     7
    ],
    "instagram": [
-    4,
-    26
+    5,
+    30
    ],
    "meta_ads": [
     6,
     18
    ],
    "tiktok": [
-    5,
-    17
+    6,
+    28
    ]
   },
-  "kept": 68,
-  "rate": 0.265,
-  "tagged": 18,
+  "kept": 83,
+  "rate": 0.241,
+  "tagged": 20,
   "untagged_sample": [
    {
     "id": "IB-0004",
@@ -75,6 +75,9 @@
    "IB-0311",
    "IB-0193"
   ],
+  "ig:11": [
+   "IB-0679"
+  ],
   "ig:13": [
    "IB-0505"
   ],
@@ -97,10 +100,10 @@
   ],
   "ig:26": [
    "IB-0069",
+   "IB-0678",
    "IB-0337",
    "IB-0483",
-   "IB-0316",
-   "IB-0250"
+   "IB-0316"
   ],
   "ig:5": [
    "IB-0186"
@@ -118,9 +121,18 @@
   },
   {
    "confidence": "low",
+   "formula": "ig:11",
+   "items": 1,
+   "lift": 2.0,
+   "name": "Numbered With A Favourite",
+   "note": "",
+   "winners": 1
+  },
+  {
+   "confidence": "low",
    "formula": "ig:26",
-   "items": 5,
-   "lift": 1.2,
+   "items": 6,
+   "lift": 1.0,
    "name": "The Superlative",
    "note": "",
    "winners": 3
@@ -180,10 +192,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-07T08:51:06Z",
+ "generated_at": "2026-12-07T20:29:43Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-07T08:51:05Z",
+  "checked_at": "2026-12-07T20:29:42Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -194,7 +206,7 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 18 of 68 kept item(s) (26%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "the library names a formula for only 20 of 83 kept item(s) (24%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
   "6 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
@@ -208,11 +220,11 @@
     "feasibility": 0.5,
     "fit": 0.86,
     "momentum": 0.711,
-    "originality": 0.889,
+    "originality": 0.9,
     "strategic": 1.0
    },
    "platform": "instagram",
-   "score": 80.9,
+   "score": 81.0,
    "title": "Every year he says he doesn't want anything... until he gets this.",
    "unknown": [
     "feasibility"
@@ -248,12 +260,30 @@
     "feasibility": 0.6,
     "fit": 0.7,
     "momentum": 1.0,
-    "originality": 0.889,
+    "originality": 0.9,
     "strategic": 0.4
    },
    "platform": "meta_ads",
-   "score": 77.3,
+   "score": 77.5,
    "title": "Chat with us",
+   "unknown": []
+  },
+  {
+   "confidence": "high",
+   "formula": "ig:24",
+   "handle": "Sexy Little Robe",
+   "id": "IB-0402",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.6,
+    "fit": 0.74,
+    "momentum": 1.0,
+    "originality": 0.8,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 77.2,
+   "title": "The Glam Collection Is LIVE",
    "unknown": []
   },
   {
@@ -275,24 +305,6 @@
    "unknown": [
     "originality"
    ]
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:24",
-   "handle": "Sexy Little Robe",
-   "id": "IB-0402",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.6,
-    "fit": 0.74,
-    "momentum": 1.0,
-    "originality": 0.778,
-    "strategic": 0.4
-   },
-   "platform": "meta_ads",
-   "score": 76.9,
-   "title": "The Glam Collection Is LIVE",
-   "unknown": []
   },
   {
    "confidence": "medium",
@@ -364,11 +376,11 @@
     "feasibility": 0.9,
     "fit": 0.52,
     "momentum": 1.0,
-    "originality": 0.722,
+    "originality": 0.7,
     "strategic": 0.4
    },
    "platform": "meta_ads",
-   "score": 73.9,
+   "score": 73.6,
    "title": "Kim Garcia",
    "unknown": []
   },
@@ -395,10 +407,10 @@
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 68,
-  "tagged_with_a_formula": 18,
+  "kept_items": 83,
+  "tagged_with_a_formula": 20,
   "winners": 22,
-  "with_signal": 62
+  "with_signal": 77
  },
  "weights": {
   "evidence": 0.1,
@@ -413,32 +425,21 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 30,
    "handle": "imlollypopinsta",
    "id": "IB-0317",
-   "multiple": 9827.38,
+   "multiple": 5018.8,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DfUU7EohOCs/"
-  },
-  {
-   "confidence": "medium",
-   "formula": "ig:14",
-   "formula_name": "The Callout",
-   "group_n": 17,
-   "handle": "indy.vreuls",
-   "id": "IB-0149",
-   "multiple": 417.25,
-   "platform": "tiktok",
-   "url": "https://www.tiktok.com/@indy.vreuls/video/7700646585952226592"
   },
   {
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 30,
    "handle": "slowghiblivibes",
    "id": "IB-0420",
-   "multiple": 359.51,
+   "multiple": 183.6,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DgU7Guds1RO/"
   },
@@ -446,32 +447,43 @@
    "confidence": "high",
    "formula": "ig:26",
    "formula_name": "The Superlative",
-   "group_n": 26,
+   "group_n": 30,
    "handle": "thebaldcomb.shop",
    "id": "IB-0250",
-   "multiple": 336.75,
+   "multiple": 171.98,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DZBOOOqzdzi/"
   },
   {
-   "confidence": "medium",
+   "confidence": "high",
+   "formula": "ig:14",
+   "formula_name": "The Callout",
+   "group_n": 28,
+   "handle": "indy.vreuls",
+   "id": "IB-0149",
+   "multiple": 120.84,
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@indy.vreuls/video/7700646585952226592"
+  },
+  {
+   "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 17,
+   "group_n": 28,
    "handle": "drewfromladue",
    "id": "IB-0018",
-   "multiple": 258.04,
+   "multiple": 74.73,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@drewfromladue/video/7301428398822395166"
   },
   {
-   "confidence": "medium",
+   "confidence": "high",
    "formula": "ig:24",
    "formula_name": "The Reveal",
-   "group_n": 17,
+   "group_n": 28,
    "handle": "thecozygrump.us",
    "id": "IB-0088",
-   "multiple": 192.6,
+   "multiple": 55.78,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@thecozygrump.us/video/7683408259264335125"
   },
@@ -479,21 +491,32 @@
    "confidence": "high",
    "formula": "ig:5",
    "formula_name": "Time Collapse",
-   "group_n": 26,
+   "group_n": 30,
    "handle": "hohohome._",
    "id": "IB-0186",
-   "multiple": 54.63,
+   "multiple": 27.9,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/De4ykLsMmxJ/"
   },
   {
    "confidence": "high",
+   "formula": "ig:26",
+   "formula_name": "The Superlative",
+   "group_n": 30,
+   "handle": "maddy_.visuals",
+   "id": "IB-0678",
+   "multiple": 24.72,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DfmJr1Hsxw1/"
+  },
+  {
+   "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
+   "group_n": 30,
    "handle": "itsthemcfarlands",
    "id": "IB-0254",
-   "multiple": 34.69,
+   "multiple": 17.71,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/Ct-VrUTgm3T/"
   },
@@ -501,23 +524,12 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 26,
-   "handle": "michaeltjacob",
-   "id": "IB-0256",
-   "multiple": 15.83,
+   "group_n": 30,
+   "handle": "julieta_garo",
+   "id": "IB-0589",
+   "multiple": 14.79,
    "platform": "instagram",
-   "url": "https://www.instagram.com/p/DerofXcPAWd/"
-  },
-  {
-   "confidence": "medium",
-   "formula": "ig:2",
-   "formula_name": "Negative Command",
-   "group_n": 17,
-   "handle": "cozykind.us",
-   "id": "IB-0097",
-   "multiple": 12.8,
-   "platform": "tiktok",
-   "url": "https://www.tiktok.com/@cozykind.us/video/7692447725387910413"
+   "url": "https://www.instagram.com/p/DgRHWLZFWN-/"
   }
  ]
 }

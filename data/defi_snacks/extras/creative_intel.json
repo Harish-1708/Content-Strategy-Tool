@@ -2,8 +2,8 @@
  "brand": "defi_snacks",
  "coverage": {
   "by_field": {
-   "first sentence of the text": 24,
-   "hook_line": 32,
+   "first sentence of the text": 27,
+   "hook_line": 36,
    "text": 1,
    "title": 3
   },
@@ -13,29 +13,29 @@
     9
    ],
    "instagram": [
-    12,
-    46
+    14,
+    52
    ],
    "meta_ads": [
     16,
-    40
+    41
    ],
    "observatory": [
-    18,
-    18
+    22,
+    22
    ],
    "reddit": [
     2,
     4
    ],
    "tiktok": [
-    10,
-    32
+    11,
+    34
    ]
   },
-  "kept": 149,
-  "rate": 0.403,
-  "tagged": 60,
+  "kept": 162,
+  "rate": 0.414,
+  "tagged": 67,
   "untagged_sample": [
    {
     "id": "IB-0015",
@@ -87,21 +87,22 @@
    "IB-0708",
    "IB-0660",
    "IB-0045",
-   "IB-0683",
-   "IB-0526"
+   "IB-0744",
+   "IB-0683"
   ],
   "ig:14": [
    "IB-0381",
    "IB-0403",
+   "IB-0692",
    "IB-0606",
    "IB-0557"
   ],
   "ig:16": [
    "IB-0271",
    "IB-0711",
+   "IB-0795",
    "IB-0268",
-   "IB-0270",
-   "IB-0728"
+   "IB-0270"
   ],
   "ig:17": [
    "IB-0041"
@@ -118,8 +119,8 @@
    "IB-0319",
    "IB-0643",
    "IB-0651",
-   "IB-0520",
-   "IB-0725"
+   "IB-0800",
+   "IB-0520"
   ]
  },
  "formulas": [
@@ -127,7 +128,7 @@
    "confidence": "low",
    "formula": "ig:18",
    "items": 3,
-   "lift": 3.64,
+   "lift": 3.44,
    "name": "Cold Open Demo",
    "note": "",
    "winners": 2
@@ -135,17 +136,26 @@
   {
    "confidence": "low",
    "formula": "ig:26",
-   "items": 5,
-   "lift": 2.18,
+   "items": 6,
+   "lift": 1.72,
    "name": "The Superlative",
    "note": "",
    "winners": 2
   },
   {
+   "confidence": "medium",
+   "formula": "ig:16",
+   "items": 19,
+   "lift": 1.09,
+   "name": "The Verbatim Question",
+   "note": "",
+   "winners": 4
+  },
+  {
    "confidence": "low",
    "formula": "ig:14",
-   "items": 4,
-   "lift": 1.36,
+   "items": 5,
+   "lift": 1.03,
    "name": "The Callout",
    "note": "",
    "winners": 1
@@ -153,20 +163,11 @@
   {
    "confidence": "high",
    "formula": "ig:11",
-   "items": 28,
-   "lift": 0.78,
+   "items": 31,
+   "lift": 0.67,
    "name": "Numbered With A Favourite",
    "note": "",
    "winners": 4
-  },
-  {
-   "confidence": "medium",
-   "formula": "ig:16",
-   "items": 17,
-   "lift": 0.64,
-   "name": "The Verbatim Question",
-   "note": "",
-   "winners": 2
   },
   {
    "confidence": "low",
@@ -196,10 +197,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-07T08:51:06Z",
+ "generated_at": "2026-12-07T20:29:43Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-07T08:51:05Z",
+  "checked_at": "2026-12-07T20:29:42Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -210,8 +211,8 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 60 of 149 kept item(s) (40%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
-  "27 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
+  "the library names a formula for only 67 of 162 kept item(s) (41%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "31 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
   {
@@ -244,11 +245,11 @@
     "feasibility": 0.9,
     "fit": 0.63,
     "momentum": 1.0,
-    "originality": 0.717,
+    "originality": 0.716,
     "strategic": 0.4
    },
    "platform": "meta_ads",
-   "score": 77.2,
+   "score": 77.1,
    "title": "Snacks You Can’t Find Locally",
    "unknown": []
   },
@@ -262,11 +263,11 @@
     "feasibility": 0.9,
     "fit": 0.68,
     "momentum": 0.767,
-    "originality": 0.917,
+    "originality": 0.91,
     "strategic": 0.4
    },
    "platform": "instagram",
-   "score": 77.0,
+   "score": 76.9,
    "title": "snack time made easy",
    "unknown": []
   },
@@ -291,24 +292,6 @@
    ]
   },
   {
-   "confidence": "high",
-   "formula": "ig:16",
-   "handle": "Shop FlavCity",
-   "id": "IB-0711",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.6,
-    "fit": 0.76,
-    "momentum": 1.0,
-    "originality": 0.717,
-    "strategic": 0.4
-   },
-   "platform": "meta_ads",
-   "score": 76.6,
-   "title": "Flip the Label, Feel Good",
-   "unknown": []
-  },
-  {
    "confidence": "medium",
    "formula": "",
    "handle": "nicole.dawna",
@@ -330,6 +313,24 @@
   },
   {
    "confidence": "high",
+   "formula": "ig:16",
+   "handle": "Shop FlavCity",
+   "id": "IB-0711",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.6,
+    "fit": 0.76,
+    "momentum": 1.0,
+    "originality": 0.716,
+    "strategic": 0.4
+   },
+   "platform": "meta_ads",
+   "score": 76.5,
+   "title": "Flip the Label, Feel Good",
+   "unknown": []
+  },
+  {
+   "confidence": "high",
    "formula": "ig:26",
    "handle": "Hungryroot",
    "id": "IB-0643",
@@ -338,11 +339,11 @@
     "feasibility": 0.9,
     "fit": 0.5,
     "momentum": 1.0,
-    "originality": 0.917,
+    "originality": 0.91,
     "strategic": 0.4
    },
    "platform": "meta_ads",
-   "score": 76.3,
+   "score": 76.2,
    "title": "The Easiest Way to Eat Healthy",
    "unknown": []
   },
@@ -409,10 +410,10 @@
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 149,
-  "tagged_with_a_formula": 60,
-  "winners": 31,
-  "with_signal": 122
+  "kept_items": 162,
+  "tagged_with_a_formula": 67,
+  "winners": 35,
+  "with_signal": 131
  },
  "weights": {
   "evidence": 0.1,
@@ -427,10 +428,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "lowcarb.yum",
    "id": "IB-0664",
-   "multiple": 5008.06,
+   "multiple": 5736.05,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DgdxAk-BxUM/"
   },
@@ -438,10 +439,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "juliabouvierr",
    "id": "IB-0595",
-   "multiple": 4284.25,
+   "multiple": 4907.02,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DVY6_ZBCmzg/"
   },
@@ -449,10 +450,10 @@
    "confidence": "high",
    "formula": "ig:11",
    "formula_name": "Numbered With A Favourite",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "shweta_sakode",
    "id": "IB-0184",
-   "multiple": 1519.24,
+   "multiple": 1740.09,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DZKBNa_siN7/"
   },
@@ -460,10 +461,10 @@
    "confidence": "high",
    "formula": "ig:26",
    "formula_name": "The Superlative",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "pirirosebell",
    "id": "IB-0725",
-   "multiple": 1048.83,
+   "multiple": 1201.29,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DdntS0iT_60/"
   },
@@ -471,10 +472,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "minna.asmr",
    "id": "IB-0601",
-   "multiple": 683.52,
+   "multiple": 782.88,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfO6X8Qtvou/"
   },
@@ -482,10 +483,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "proteinplatekitchen",
    "id": "IB-0671",
-   "multiple": 676.0,
+   "multiple": 774.27,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DfWka2AtSUL/"
   },
@@ -493,10 +494,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "inspo_by_rio_",
    "id": "IB-0228",
-   "multiple": 486.37,
+   "multiple": 557.07,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/Ch99qc1D_U_/"
   },
@@ -504,10 +505,10 @@
    "confidence": "high",
    "formula": "ig:16",
    "formula_name": "The Verbatim Question",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "powerplate_101",
    "id": "IB-0734",
-   "multiple": 384.07,
+   "multiple": 439.9,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/De3nZLJNoEy/"
   },
@@ -515,10 +516,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "ann_aknows",
    "id": "IB-0227",
-   "multiple": 294.94,
+   "multiple": 337.81,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DcoGPvEOJs7/"
   },
@@ -526,10 +527,10 @@
    "confidence": "high",
    "formula": "ig:18",
    "formula_name": "Cold Open Demo",
-   "group_n": 46,
+   "group_n": 52,
    "handle": "sivanskitchen",
    "id": "IB-0302",
-   "multiple": 179.78,
+   "multiple": 205.91,
    "platform": "instagram",
    "url": "https://www.instagram.com/p/DgJMbZ1Cp2J/"
   }

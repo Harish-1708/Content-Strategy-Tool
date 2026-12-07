@@ -2,24 +2,24 @@
  "brands": {
   "defi_snacks": {
    "confidence": "high",
-   "kept_items": 149,
-   "tagged_with_a_formula": 60,
-   "winners": 31,
-   "with_signal": 122
+   "kept_items": 162,
+   "tagged_with_a_formula": 67,
+   "winners": 35,
+   "with_signal": 131
   },
   "duderobe": {
    "confidence": "high",
-   "kept_items": 68,
-   "tagged_with_a_formula": 18,
+   "kept_items": 83,
+   "tagged_with_a_formula": 20,
    "winners": 22,
-   "with_signal": 62
+   "with_signal": 77
   },
   "swoveralls": {
    "confidence": "high",
-   "kept_items": 124,
+   "kept_items": 131,
    "tagged_with_a_formula": 35,
-   "winners": 41,
-   "with_signal": 113
+   "winners": 42,
+   "with_signal": 120
   }
  },
  "cross_brand": {
@@ -36,15 +36,6 @@
     ],
     "wins_in": [
      "duderobe"
-    ]
-   },
-   {
-    "formula": "ig:13",
-    "unused_in": [
-     "defi_snacks"
-    ],
-    "wins_in": [
-     "swoveralls"
     ]
    },
    {
@@ -89,19 +80,22 @@
   ],
   "ideas": [
    {
-    "adapt": "For DudeRobe: keep the structure of ig:11 Numbered With A Favourite (it wins in defi_snacks/swoveralls); write the hook about The SheRobe, The BroThrow, Mom & LittleDude, in DudeRobe's own voice and rules file, with only claims DudeRobe's claim registry has verified; study the winning items of defi_snacks/swoveralls, never copy them",
+    "adapt": "Every brand that has data already uses ig:11 Numbered With A Favourite (it wins in defi_snacks/duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
     "adapt_by_brand": {
-     "duderobe": "For DudeRobe: keep the structure of ig:11 Numbered With A Favourite (it wins in defi_snacks/swoveralls); write the hook about The SheRobe, The BroThrow, Mom & LittleDude, in DudeRobe's own voice and rules file, with only claims DudeRobe's claim registry has verified; study the winning items of defi_snacks/swoveralls, never copy them"
+     "defi_snacks": "Every brand that has data already uses ig:11 Numbered With A Favourite (it wins in defi_snacks/duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+     "duderobe": "Every brand that has data already uses ig:11 Numbered With A Favourite (it wins in defi_snacks/duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+     "swoveralls": "Every brand that has data already uses ig:11 Numbered With A Favourite (it wins in defi_snacks/duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one"
     },
     "formula": "ig:11",
     "kind": "wins in several brands",
     "name": "Numbered With A Favourite",
-    "unused_in": [
-     "duderobe"
-    ],
+    "unused_in": [],
     "winning_items": {
      "defi_snacks": [
       "IB-0184"
+     ],
+     "duderobe": [
+      "IB-0679"
      ],
      "swoveralls": [
       "IB-0724",
@@ -111,6 +105,7 @@
     },
     "wins_in": [
      "defi_snacks",
+     "duderobe",
      "swoveralls"
     ]
    },
@@ -129,7 +124,7 @@
      "defi_snacks": [
       "IB-0381",
       "IB-0403",
-      "IB-0606"
+      "IB-0692"
      ],
      "duderobe": [
       "IB-0149"
@@ -210,7 +205,8 @@
       "IB-0725"
      ],
      "duderobe": [
-      "IB-0250"
+      "IB-0250",
+      "IB-0678"
      ],
      "swoveralls": [
       "IB-0823",
@@ -242,26 +238,6 @@
     },
     "wins_in": [
      "duderobe"
-    ]
-   },
-   {
-    "adapt": "For Defi Snacks: keep the structure of ig:13 Before And After, On Screen (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them",
-    "adapt_by_brand": {
-     "defi_snacks": "For Defi Snacks: keep the structure of ig:13 Before And After, On Screen (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them"
-    },
-    "formula": "ig:13",
-    "kind": "could transfer",
-    "name": "Before And After, On Screen",
-    "unused_in": [
-     "defi_snacks"
-    ],
-    "winning_items": {
-     "swoveralls": [
-      "IB-0803"
-     ]
-    },
-    "wins_in": [
-     "swoveralls"
     ]
    },
    {
@@ -360,7 +336,7 @@
    "ig:26"
   ]
  },
- "generated_at": "2026-12-07T08:51:06Z",
+ "generated_at": "2026-12-07T20:29:43Z",
  "weights": {
   "evidence": 0.1,
   "feasibility": 0.15,
