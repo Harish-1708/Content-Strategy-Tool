@@ -1,12 +1,40 @@
 {
  "ads": 1261,
- "at": "2026-12-06T14:31:11Z",
+ "at": "2026-12-07T10:14:02Z",
+ "by_basis": {},
  "lines": [
   "Public engagement matched to 0 of 1261 ad(s) (0% coverage); a proxy only.",
   "Why: 520 of the 1261 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
+  "Page-level signal (not a per-ad match): 3 Page(s) have both ads and 3+ collected posts; swoveralls: 34 posts, median 113 reactions / 7 comments / 0 shares, 236 ad(s); madepants: 3 posts, median 23 reactions / 15 comments / 0 shares, 120 ad(s); dollarshaveclub: 3 posts, median 2 reactions / 7 comments / 0 shares, 9 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
  "matched": 0,
+ "page_level": [
+  {
+   "ads": 236,
+   "median_comments": 7.0,
+   "median_reactions": 113.0,
+   "median_shares": 0.0,
+   "page": "swoveralls",
+   "posts": 34
+  },
+  {
+   "ads": 120,
+   "median_comments": 15,
+   "median_reactions": 23,
+   "median_shares": 0,
+   "page": "madepants",
+   "posts": 3
+  },
+  {
+   "ads": 9,
+   "median_comments": 7,
+   "median_reactions": 2,
+   "median_shares": 0,
+   "page": "dollarshaveclub",
+   "posts": 3
+  }
+ ],
  "share": 0.0
 }

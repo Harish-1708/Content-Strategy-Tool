@@ -6,12 +6,21 @@
   "momentum": null,
   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
   "score": 0.5,
-  "sites": 9,
+  "sites": 10,
   "velocity": null,
   "weeks": 0
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
  "sites": {
+  "Ahead France": {
+   "direction": "unknown",
+   "enough": false,
+   "momentum": null,
+   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "score": 0.5,
+   "velocity": null,
+   "weeks": 0
+  },
   "Bootylicious Muffins": {
    "direction": "unknown",
    "enough": false,
@@ -94,5 +103,5 @@
    "weeks": 0
   }
  },
- "updated": "2026-12-06T14:38:20Z"
+ "updated": "2026-12-07T10:16:38Z"
 }

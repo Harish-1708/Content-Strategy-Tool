@@ -1,8 +1,8 @@
 {
  "cursor": {
   "instagram": 67,
-  "meta_ads": 625,
-  "tiktok": 105
+  "meta_ads": 632,
+  "tiktok": 107
  },
  "days": {
   "2026-11-16": {
@@ -63,7 +63,9 @@
    "tiktok": 2
   },
   "2026-12-07": {
-   "instagram": 3
+   "instagram": 3,
+   "meta_ads": 7,
+   "tiktok": 2
   }
  },
  "history": {
@@ -143,13 +145,6 @@
    {
     "at": "2026-12-05T13:26:23Z",
     "by": "collect",
-    "detail": "Collect read 6 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-05T13:26:23Z",
-    "by": "collect",
     "detail": "Collect read 10 page(s)",
     "pages": 0,
     "state": "ok"
@@ -207,18 +202,18 @@
     "at": "2026-12-06T14:01:16Z",
     "by": "collect",
     "detail": "Collect read 10 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-07T10:01:48Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    }
   ],
   "tiktok": [
-   {
-    "at": "2026-11-27T09:09:14Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-11-28T03:34:40Z",
     "by": "acceptance",
@@ -281,13 +276,20 @@
     "detail": "Collect read 2 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-07T10:01:48Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ]
  },
  "last": {
   "instagram": "2026-12-07T03:09:05Z",
-  "meta_ads": "2026-12-06T14:01:16Z",
-  "tiktok": "2026-12-06T14:01:16Z"
+  "meta_ads": "2026-12-07T10:01:48Z",
+  "tiktok": "2026-12-07T10:01:48Z"
  },
  "outcomes": {
   "instagram": {
@@ -298,14 +300,14 @@
    "state": "error"
   },
   "meta_ads": {
-   "at": "2026-12-06T14:01:16Z",
+   "at": "2026-12-07T10:01:48Z",
    "by": "collect",
-   "detail": "Collect read 10 page(s)",
+   "detail": "Collect read 7 page(s)",
    "pages": 0,
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-06T14:01:16Z",
+   "at": "2026-12-07T10:01:48Z",
    "by": "collect",
    "detail": "Collect read 2 page(s)",
    "pages": 0,

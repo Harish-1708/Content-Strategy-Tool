@@ -1,12 +1,40 @@
 {
  "ads": 796,
- "at": "2026-12-06T14:31:11Z",
+ "at": "2026-12-07T10:14:02Z",
+ "by_basis": {},
  "lines": [
   "Public engagement matched to 0 of 796 ad(s) (0% coverage); a proxy only.",
   "Why: 211 of the 796 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
+  "Page-level signal (not a per-ad match): 3 Page(s) have both ads and 3+ collected posts; cozyearth: 3 posts, median 6 reactions / 4 comments / 1 shares, 60 ad(s); chubbies: 3 posts, median 6 reactions / 0 comments / 0 shares, 49 ad(s); duderobe: 10 posts, median 4 reactions / 1 comments / 0 shares, 19 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
  "matched": 0,
+ "page_level": [
+  {
+   "ads": 60,
+   "median_comments": 4,
+   "median_reactions": 6,
+   "median_shares": 1,
+   "page": "cozyearth",
+   "posts": 3
+  },
+  {
+   "ads": 49,
+   "median_comments": 0,
+   "median_reactions": 6,
+   "median_shares": 0,
+   "page": "chubbies",
+   "posts": 3
+  },
+  {
+   "ads": 19,
+   "median_comments": 1.0,
+   "median_reactions": 4.0,
+   "median_shares": 0.0,
+   "page": "duderobe",
+   "posts": 10
+  }
+ ],
  "share": 0.0
 }

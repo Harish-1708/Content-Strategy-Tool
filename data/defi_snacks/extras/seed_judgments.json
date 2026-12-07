@@ -37,6 +37,10 @@
    "at": "2026-12-05",
    "yes": true
   },
+  "competitor noticed: aussiefitness": {
+   "at": "2026-12-07",
+   "yes": false
+  },
   "competitor noticed: balancedbyelii": {
    "at": "2026-12-05",
    "yes": true
@@ -61,9 +65,21 @@
    "at": "2026-12-04",
    "yes": true
   },
+  "competitor noticed: doctorzahiri": {
+   "at": "2026-12-07",
+   "yes": true
+  },
   "competitor noticed: easyrecipegram": {
    "at": "2026-12-05",
    "yes": true
+  },
+  "competitor noticed: echosoflife1": {
+   "at": "2026-12-07",
+   "yes": true
+  },
+  "competitor noticed: elcomparaymon": {
+   "at": "2026-12-07",
+   "yes": false
   },
   "competitor noticed: eryn carroll": {
    "at": "2026-12-04",
@@ -97,6 +113,10 @@
    "at": "2026-12-06",
    "yes": true
   },
+  "competitor noticed: jackearly": {
+   "at": "2026-12-07",
+   "yes": false
+  },
   "competitor noticed: judithcudworth": {
    "at": "2026-12-06",
    "yes": true
@@ -125,13 +145,29 @@
    "at": "2026-12-06",
    "yes": true
   },
+  "competitor noticed: nicole.dawna": {
+   "at": "2026-12-07",
+   "yes": true
+  },
   "competitor noticed: nutridoo": {
    "at": "2026-12-04",
    "yes": true
   },
+  "competitor noticed: off the farm bars": {
+   "at": "2026-12-07",
+   "yes": true
+  },
+  "competitor noticed: panaceapalm": {
+   "at": "2026-12-07",
+   "yes": false
+  },
   "competitor noticed: power of the almond": {
    "at": "2026-12-04",
    "yes": true
+  },
+  "competitor noticed: powerplate_101": {
+   "at": "2026-12-07",
+   "yes": false
   },
   "competitor noticed: purposefuel foods": {
    "at": "2026-12-04",
@@ -145,6 +181,14 @@
    "at": "2026-12-06",
    "yes": true
   },
+  "competitor noticed: semveta": {
+   "at": "2026-12-07",
+   "yes": false
+  },
+  "competitor noticed: shop flavcity": {
+   "at": "2026-12-07",
+   "yes": true
+  },
   "competitor noticed: skippy peanut butter": {
    "at": "2026-12-04",
    "yes": true
@@ -155,6 +199,10 @@
   },
   "competitor noticed: sunfeast farmlite": {
    "at": "2026-12-04",
+   "yes": true
+  },
+  "competitor noticed: the conscious bar": {
+   "at": "2026-12-07",
    "yes": true
   },
   "competitor noticed: the whole truth foods": {
