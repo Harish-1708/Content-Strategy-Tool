@@ -1,12 +1,12 @@
 {
- "at": "2026-12-03T13:39:13Z",
+ "at": "2026-12-07T04:17:17Z",
  "report": {
   "agent_browser": {
    "answered": 9,
    "checks": 9,
-   "gain": 0.278,
-   "median_seconds": 2.04,
-   "parity": 0.982,
+   "gain": 0.239,
+   "median_seconds": 1.69,
+   "parity": 0.996,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
@@ -15,7 +15,7 @@
   "current": {
    "answered": 9,
    "checks": 9,
-   "median_seconds": 0.43,
+   "median_seconds": 0.39,
    "ran": true,
    "tried": 9,
    "verdict": "BASELINE",
@@ -24,24 +24,24 @@
   "lightpanda": {
    "answered": 9,
    "checks": 9,
-   "gain": 0.267,
-   "median_seconds": 1.58,
-   "parity": 0.987,
+   "gain": 0.261,
+   "median_seconds": 1.27,
+   "parity": 0.997,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
    "why": ""
   },
   "obscura": {
-   "answered": 9,
-   "checks": 9,
-   "gain": 0.277,
-   "median_seconds": 26.58,
-   "parity": 0.982,
+   "answered": 4,
+   "checks": 4,
+   "gain": 0.233,
+   "median_seconds": 13.9,
+   "parity": 0.664,
    "ran": true,
    "tried": 9,
    "verdict": "NO-GO",
-   "why": ""
+   "why": "exit 1, 0 characters: Fetching https://defi-snacks.com/...\n\u001b[2m2026-12-07T04:17:36.513530Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2mobscura_"
   }
  },
  "urls": [
