@@ -5862,8 +5862,8 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 7,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-11-14T05:00:40Z",
@@ -6445,14 +6445,28 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-07T12:47:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-07T12:47:45Z",
+     "code": "",
+     "items": 1,
+     "ms": 4874,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-07T10:51:37Z",
+    "at": "2026-12-07T12:47:45Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/kilo-auto/free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). Failover stopped bec"
+    "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-05T19:20:26Z",
+   "last_success": "2026-12-07T12:47:45Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
@@ -7802,7 +7816,7 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 3,
+   "consecutive_failures": 4,
    "consecutive_successes": 0,
    "history": [
     {
@@ -8504,10 +8518,24 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-07T12:47:45Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-07T12:47:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-07T10:15:24Z",
+    "at": "2026-12-07T12:47:45Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
