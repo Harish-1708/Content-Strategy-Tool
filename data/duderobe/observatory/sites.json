@@ -1,4 +1,101 @@
 {
- "sites": [],
- "updated_at": "2026-11-30T16:28:07Z"
+ "sites": [
+  {
+   "domain": "barefootdreams.com",
+   "id": "barefootdreams-com",
+   "kind": "store",
+   "name": "Barefoot Dreams",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "chubbiesshorts.com",
+   "id": "chubbiesshorts-com",
+   "kind": "store",
+   "name": "Chubbies",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "cozyearth.com",
+   "id": "cozyearth-com",
+   "kind": "store",
+   "name": "Cozy Earth",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "cuddleclones.com",
+   "id": "cuddleclones-com",
+   "kind": "store",
+   "name": "Cuddle Clones",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "dudewipes.com",
+   "id": "dudewipes-com",
+   "kind": "store",
+   "name": "Dude Wipes",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "mycarpe.com",
+   "id": "mycarpe-com",
+   "kind": "store",
+   "name": "Carpe",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "savvyy.com",
+   "id": "savvyy-com",
+   "kind": "store",
+   "name": "Savvyy",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "sexylittlerobe.com",
+   "id": "sexylittlerobe-com",
+   "kind": "store",
+   "name": "Sexy Little Robe",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "snoozeband.com",
+   "id": "snoozeband-com",
+   "kind": "store",
+   "name": "SnoozeBand",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "themittenstate.com",
+   "id": "themittenstate-com",
+   "kind": "store",
+   "name": "The Mitten State",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "theoodie.com",
+   "id": "theoodie-com",
+   "kind": "store",
+   "name": "The Oodie",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "xsuit.com",
+   "id": "xsuit-com",
+   "kind": "store",
+   "name": "X Suit",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  }
+ ],
+ "updated_at": "2026-12-07T16:31:54Z"
 }

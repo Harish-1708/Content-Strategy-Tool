@@ -1,69 +1,82 @@
 # Competitor observatory: Swoveralls
 
-Prepared 2026-11-30. Covers the last 7 days of public information read politely from 6 competitor site(s) (robots.txt obeyed). Everything below is an observation of what a site published, not a statement about why or how well it works.
+Prepared 2026-12-07. Covers the last 7 days of public information read politely from 7 competitor site(s) (robots.txt obeyed). Everything below is an observation of what a site published, not a statement about why or how well it works.
 
-## Alerts (4)
+## Alerts (7)
 
-- **Emmafy**, 2026-11-30: Belty – The Chunky Buckle Belt went on sale: $49.97 (was $124.97, 60% off) *Next step: A rival started a sale. Check your offer and price positioning before its next push.*
-- **Emmafy**, 2026-11-30: New product: Glossy – The Hands-Free Shoulder Tote at $59.97 (in bags, gofree-and-wallet, totes-shoulder) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
-- **Emmafy**, 2026-11-30: New product: Toty – The Big Knit Tote at $59.97 (in bags, solo, totes-shoulder) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
-- **The Oodie**, 2026-11-30: Offers on https://theoodie.com/: added 33% off, last chance; ended 20% off, 25% off, 30% off, 31% off *Next step: A rival changed its offer or banner. Compare with what you are running now.*
+- **Emmafy**, 2026-12-07: New product: GoPuff – The Quilted Clutch Bag at $39.97 (in bags, gofree-and-wallet, toiletry-makeup) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
+- **Emmafy**, 2026-12-07: New product: Peeky – The Clear Makeup Bag at $29.97 (in gofree-and-wallet, organizers, toiletry-makeup) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
+- **Emmafy**, 2026-12-07: New product: GoFree – Birthstone Edition at $69.97 (in gofree-and-wallet, crossbody, gofree) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
+- **Emmafy**, 2026-12-07: New product: Stripy – The Striped Knit Tote Bag at $49.97 (in bags, gofree-and-wallet, totes-shoulder) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
+- **Emmafy**, 2026-12-07: 5 new products appeared together: Stripy – The Striped Knit Tote Bag, Quilted Drawstring Storage Basket, GoFree – Birthstone Edition, GoPuff – The Quilted Clutch Bag... *Next step: A rival launched several products together. Check what it means for your own launch calendar.*
+- **Emmafy**, 2026-12-07: New product: Quilted Drawstring Storage Basket at $39.97 (in bags, gofree-and-wallet, organizers) *Next step: A rival added a product. Check whether you have, or want, something comparable.*
+- **The Oodie**, 2026-12-07: Offers on https://theoodie.com/: added 29% off, 30% off; ended 33% off, black friday *Next step: A rival changed its offer or banner. Compare with what you are running now.*
 
 ## Competitors
 
 ### Emmafy (emmafy.com)
 
-Catalogue: 203 products in 27 collections, 30 on sale, 192 in stock.
-Changes: 20 page updated, 15 new landing page, 15 landing page removed, 6 collection reorder, 6 price change, 3 variants changed, 3 collection add, 3 collection remove, 2 product new, 2 tags change, 2 sale ended, 1 sale started, 1 discount depth change, 1 sitemap new products, 1 offer change, 1 product removed, 1 image change, 1 announcement change, 1 page changed, 1 sitemap products updated.
-- 2026-11-30 [notable] New page page: https://emmafy.com/pages/standy-lst10-hf-chl85z
-- 2026-11-30 [notable] Page page left the sitemap: https://emmafy.com/pages/glossy-lst10-pftrov
-- 2026-11-30 [notable] Page page left the sitemap: https://emmafy.com/pages/standy-lst10-chl85z
-- 2026-11-30 [notable] New page page: https://emmafy.com/pages/hooded-shacket-lst4-hf-kfg41l
-- 2026-11-30 [notable] Page page left the sitemap: https://emmafy.com/pages/hooded-shacket-lst3-e0tiur
-- 2026-11-30 [notable] Belty – The Chunky Buckle Belt: $99.94 to $49.97 (-50.0%)
-- 2026-11-30 [notable] Wipey – The Cutest Wipes Bag added to BOGO (position 29)
-- 2026-11-30 [major] Belty – The Chunky Buckle Belt went on sale: $49.97 (was $124.97, 60% off)
-- 2026-11-30 [notable] New page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst3-hf-a90111
-- 2026-11-30 [notable] Page page left the sitemap: https://emmafy.com/pages/bucky-lst10-y1xlol
-- 2026-11-30 [notable] Jelly – The Stadium-Approved Mini Bag: discount 60% to 70%
-- 2026-11-30 [notable] New page page: https://emmafy.com/pages/standy-lst8-7secrets-9deqgl
+Catalogue: 208 products in 27 collections, 29 on sale, 197 in stock.
+Changes: 20 page updated, 15 new landing page, 6 collection reorder, 5 product new, 5 variants changed, 2 price change, 2 landing page removed, 1 announcement change, 1 collection remove, 1 sitemap new products, 1 sale ended, 1 page changed, 1 offer change, 1 tags change, 1 collection add, 1 sitemap products updated, 1 new drop.
+- 2026-12-07 [notable] New page page: https://emmafy.com/pages/fluffy-slippers-lst3-db-rxbvk1
+- 2026-12-07 [notable] Announcement bar changed on https://emmafy.com/: now "Holiday Sale - Up to 70% OFF"
+- 2026-12-07 [major] New product: GoPuff – The Quilted Clutch Bag at $39.97 (in bags, gofree-and-wallet, toiletry-makeup)
+- 2026-12-07 [notable] New page page: https://emmafy.com/pages/hooded-shacket-lst6-9ok44c
+- 2026-12-07 [notable] New page page: https://emmafy.com/pages/jelly-lst3-dz3285
+- 2026-12-07 [notable] New page page: https://emmafy.com/pages/fluffy-slippers-lst3-rf6vg4
+- 2026-12-07 [notable] New page page: https://emmafy.com/pages/jelly-lst2-r72vx5
+- 2026-12-07 [notable] New page page: https://emmafy.com/pages/fluffy-slippers-lst2-nbukxa
+- 2026-12-07 [major] New product: Peeky – The Clear Makeup Bag at $29.97 (in gofree-and-wallet, organizers, toiletry-makeup)
+- 2026-12-07 [notable] New page page: https://emmafy.com/pages/standy-lst7-mt-db-4anlhf
+- 2026-12-07 [notable] New page page: https://emmafy.com/pages/packly-lst2-db-fbggyr
+- 2026-12-07 [notable] New page page: https://emmafy.com/pages/fluffy-slippers-lst2-db-pi14x2
 
 ### Free the Sheep (freethesheep.com)
 
-Catalogue: 18 products in 53 collections, 14 on sale, 14 in stock.
-Changes: 20 page updated, 5 image change, 4 collection remove, 1 sitemap products updated, 1 collection new, 1 stock out, 1 new landing page, 1 page changed.
-- 2026-11-30 [notable] M87 Sound Guards removed from Holiday Gifts for Him
-- 2026-11-30 [notable] M87 Sound Guards removed from Holiday Gifts Under $50
-- 2026-11-30 [notable] M87 Sound Guards removed from Holiday Gifts for Her
-- 2026-11-30 [notable] New collection: Holiday Gifts Under $30 (6 products)
-- 2026-11-30 [notable] M87 Sound Guards is sold out
-- 2026-11-30 [notable] M87 Sound Guards removed from Holiday Gifts Under $100
-- 2026-11-30 [notable] New collection page: https://freethesheep.com/collections/holiday-gifts-under-30
+Catalogue: 18 products in 53 collections, 14 on sale, 13 in stock.
+Changes: 20 page updated, 4 collection remove, 4 new landing page, 1 stock out, 1 page changed, 1 sitemap products updated.
+- 2026-12-07 [notable] Tomorrow Hoodie removed from Holiday Gifts Under $50
+- 2026-12-07 [notable] Tomorrow Hoodie is sold out
+- 2026-12-07 [notable] New page page: https://freethesheep.com/pages/eden-gamer-v2
+- 2026-12-07 [notable] New page page: https://freethesheep.com/pages/eden-anxiety
+- 2026-12-07 [notable] Tomorrow Hoodie removed from Holiday Gifts for Her
+- 2026-12-07 [notable] Tomorrow Hoodie removed from Holiday Gifts Under $100
+- 2026-12-07 [notable] New page page: https://freethesheep.com/pages/eden-tried-them-all
+- 2026-12-07 [notable] New page page: https://freethesheep.com/pages/blog
+- 2026-12-07 [notable] Tomorrow Hoodie removed from Holiday Gifts for Him
 
 ### Kayarize (kayarize.com)
 
 Catalogue: 34 products in 15 collections, 6 on sale, 34 in stock.
-Changes: 20 page updated, 1 page title change, 1 sitemap products updated.
+Changes: 20 page updated, 1 price change, 1 variants changed, 1 sitemap products updated.
+- 2026-12-07 [notable] Black Queen “I Walk in the Prayers” Hoodie: $54.99 to $64.00 (+16.4%)
 
 ### Kortney and Karlee (kortneyandkarlee.com)
 
+- STALE: profile-instagram was last confirmed 14.0 days ago (2026-11-23); newer changes may exist.
 Changes: none in this period.
 
 ### Madepants (madepants.com)
 
-Catalogue: 299 products in 23 collections, 42 on sale, 299 in stock (the last reading was incomplete).
-Changes: 20 page updated, 1 sitemap new products, 1 page changed, 1 sitemap products updated.
-- 2026-11-30 [notable] 3 new product page(s) in the sitemap
+Catalogue: 295 products in 23 collections, 34 on sale, 294 in stock (the last reading was incomplete).
+Changes: 20 page updated, 1 page changed, 1 sitemap products updated, 1 sitemap removed products, 1 sitemap new products.
+- 2026-12-07 [notable] 3 new product page(s) in the sitemap
+
+### SKIMS (skims.com)
+
+Changes: 1 social found.
 
 ### The Oodie (theoodie.com)
 
-Catalogue: 476 products in 55 collections, 231 on sale, 422 in stock (the last reading was incomplete).
-Changes: 20 page updated, 5 new landing page, 1 sitemap new products, 1 sitemap products updated, 1 announcement change, 1 page changed, 1 offer change.
-- 2026-11-30 [notable] 2 new product page(s) in the sitemap
-- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/south-park
-- 2026-11-30 [notable] Announcement bar changed on https://theoodie.com/: now "GIFTS UNDER $60 | SHOP NOW"
-- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/lap-weighted-blankets
-- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/wwe
-- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/price-drop
-- 2026-11-30 [notable] New collection page: https://theoodie.com/collections/trending-now-1
-- 2026-11-30 [major] Offers on https://theoodie.com/: added 33% off, last chance; ended 20% off, 25% off, 30% off, 31% off
+Catalogue: 489 products in 58 collections, 235 on sale, 424 in stock (the last reading was incomplete).
+- STALE: profile-instagram was last confirmed 14.0 days ago (2026-11-23); newer changes may exist.
+- STALE: profile-tiktok was last confirmed 14.0 days ago (2026-11-23); newer changes may exist.
+Changes: 20 page updated, 5 landing page removed, 1 offer change, 1 page changed, 1 sitemap new products, 1 announcement change, 1 sitemap products updated.
+- 2026-12-07 [major] Offers on https://theoodie.com/: added 29% off, 30% off; ended 33% off, black friday
+- 2026-12-07 [notable] Page page left the sitemap: https://theoodie.com/pages/black-friday
+- 2026-12-07 [notable] 13 new product page(s) in the sitemap
+- 2026-12-07 [notable] Collection page left the sitemap: https://theoodie.com/collections/40-off-black-friday-sale
+- 2026-12-07 [notable] Announcement bar changed on https://theoodie.com/: now "GIFTS UNDER $60* | SHOP NOW SHIPS FAST: MOST ORDERS DISPATCH NEXT BUSINESS DAY"
+- 2026-12-07 [notable] Collection page left the sitemap: https://theoodie.com/collections/black-friday-sale
+- 2026-12-07 [notable] Collection page left the sitemap: https://theoodie.com/collections/30-off-black-friday-sale
+- 2026-12-07 [notable] Collection page left the sitemap: https://theoodie.com/collections/20-off-black-friday-sale

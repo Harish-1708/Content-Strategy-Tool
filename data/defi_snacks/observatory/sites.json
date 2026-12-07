@@ -1,4 +1,93 @@
 {
- "sites": [],
- "updated_at": "2026-11-30T16:28:07Z"
+ "sites": [
+  {
+   "domain": "ahead.africa",
+   "id": "ahead-africa",
+   "kind": "store",
+   "name": "Ahead France",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "bootyliciousmuffins.com",
+   "id": "bootyliciousmuffins-com",
+   "kind": "store",
+   "name": "Bootylicious Muffins",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "grapesfromcalifornia.com",
+   "id": "grapesfromcalifornia-com",
+   "kind": "store",
+   "name": "Grapes From California",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "graza.co",
+   "id": "graza-co",
+   "kind": "store",
+   "name": "Graza",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "howdysnax.com",
+   "id": "howdysnax-com",
+   "kind": "store",
+   "name": "Howdysnax",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "hungryroot.com",
+   "id": "hungryroot-com",
+   "kind": "store",
+   "name": "Hungryroot",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "kiddikind.com",
+   "id": "kiddikind-com",
+   "kind": "store",
+   "name": "KiddiKind",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "liquiddeath.com",
+   "id": "liquiddeath-com",
+   "kind": "store",
+   "name": "Liquid Death",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "purposefuelfoods.com",
+   "id": "purposefuelfoods-com",
+   "kind": "store",
+   "name": "Purposefuel Foods",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "threads.com",
+   "id": "threads-com",
+   "kind": "store",
+   "name": "Eryn Carroll",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "troovyfoods.com",
+   "id": "troovyfoods-com",
+   "kind": "store",
+   "name": "troovyfoods",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  }
+ ],
+ "updated_at": "2026-12-07T16:31:54Z"
 }

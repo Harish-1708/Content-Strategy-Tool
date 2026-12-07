@@ -41,6 +41,14 @@
    "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
   },
   {
+   "domain": "skims.com",
+   "id": "skims-com",
+   "kind": "store",
+   "name": "SKIMS",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
    "domain": "theoodie.com",
    "id": "theoodie-com",
    "kind": "store",
@@ -49,5 +57,5 @@
    "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
   }
  ],
- "updated_at": "2026-11-30T16:28:07Z"
+ "updated_at": "2026-12-07T16:31:54Z"
 }

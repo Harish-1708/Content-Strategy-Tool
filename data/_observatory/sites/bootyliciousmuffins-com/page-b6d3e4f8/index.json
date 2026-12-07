@@ -1,0 +1,14 @@
+{
+ "entries": [
+  {
+   "bytes": 2376,
+   "captured_at": "2026-12-07T16:31:54Z",
+   "complete": true,
+   "confirmed_at": "2026-12-07T16:31:54Z",
+   "count": 3,
+   "file": "20261207T163154Z.json.gz",
+   "hash": "8cda6180de003268130d"
+  }
+ ],
+ "version": 1
+}

@@ -41,11 +41,11 @@
  },
  "cozyearth.com": {
   "delay": 5,
-  "updated": "2026-12-03T17:05:16Z"
+  "updated": "2026-12-07T16:31:54Z"
  },
  "cuddleclones.com": {
   "delay": 5,
-  "updated": "2026-12-05T05:01:11Z"
+  "updated": "2026-12-07T16:31:54Z"
  },
  "defi-snacks.tenereteam.com": {
   "delay": 60,
@@ -129,7 +129,7 @@
  },
  "madepants.com": {
   "delay": 5,
-  "updated": "2026-11-30T16:28:07Z"
+  "updated": "2026-12-07T16:31:54Z"
  },
  "markable.ai": {
   "delay": 5,
@@ -252,8 +252,8 @@
   "updated": "2026-12-05T05:01:11Z"
  },
  "www.grapesfromcalifornia.com": {
-  "delay": 5,
-  "updated": "2026-12-05T05:01:11Z"
+  "delay": 40,
+  "updated": "2026-12-07T16:31:54Z"
  },
  "www.graza.co": {
   "delay": 5,
@@ -264,8 +264,8 @@
   "updated": "2026-12-05T05:01:11Z"
  },
  "www.hungryroot.com": {
-  "delay": 5,
-  "updated": "2026-12-05T19:28:38Z"
+  "delay": 15.0,
+  "updated": "2026-12-07T16:31:54Z"
  },
  "www.madepants.com": {
   "delay": 5,
@@ -302,6 +302,10 @@
  "xsuit.com": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
+ },
+ "yourwebsite.com": {
+  "delay": 40,
+  "updated": "2026-12-07T16:31:54Z"
  },
  "zomato.com": {
   "delay": 5,
