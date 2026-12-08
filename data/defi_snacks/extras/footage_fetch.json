@@ -6,6 +6,36 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-08T04:46:48Z",
+   "post": "DgEY-xgsqBy",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-08T04:46:48Z",
+   "post": "DgnBQa8m15C",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-08T04:46:48Z",
+   "post": "Dfp5V7wlF36",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-08T04:46:48Z",
+   "post": "Df3aDSCNXFT",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-08T04:46:48Z",
+   "post": "DgBkvCkGx1G",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-07T19:07:20Z",
    "post": "DgnBQa8m15C",
    "why": "Video info extraction failed: HTTP Error 401: Unauthorized (caused by <HTTPError 401: Unauthorized>)"
@@ -153,35 +183,6 @@
    "at": "2026-12-04T09:13:11Z",
    "post": "Df3aDSCNXFT",
    "why": "There is no video in this post"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-04T09:13:11Z",
-   "post": "Dfp5V7wlF36",
-   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-04T09:13:11Z",
-   "post": "DgEY-xgsqBy",
-   "why": "There is no video in this post"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-03T11:16:25Z",
-   "post": "Dfp5V7wlF36",
-   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-03T11:16:25Z",
-   "post": "DgBkvCkGx1G",
-   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-02T19:03:12Z",
-   "why": "the browser read: the profile page held no post or reel links (private, empty, or not loaded); yt-dlp's listing: ERROR: [instagram:user] DEFISnacks: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
   }
  ],
  "fetched": {
@@ -354,5 +355,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7716411835460750605"
   }
  },
- "updated": "2026-12-07T19:07:20Z"
+ "updated": "2026-12-08T04:46:48Z"
 }
