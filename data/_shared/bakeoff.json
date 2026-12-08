@@ -1,46 +1,110 @@
 {
- "at": "2026-12-07T13:01:53Z",
+ "at": "2026-12-08T08:14:11Z",
  "report": {
   "agent_browser": {
    "answered": 9,
    "checks": 9,
-   "gain": 0.994,
-   "median_seconds": 2.21,
-   "parity": 0.37,
+   "compared": 0,
+   "gain": 0.0,
+   "median_seconds": 2.28,
+   "parity": 0.0,
+   "per_url": {
+    "https://defi-snacks.com/": {
+     "baseline_words": 9,
+     "engine_words": 516,
+     "shared": 4
+    },
+    "https://duderobe.com/": {
+     "baseline_words": 9,
+     "engine_words": 289,
+     "shared": 2
+    },
+    "https://swoveralls.com/": {
+     "baseline_words": 9,
+     "engine_words": 856,
+     "shared": 4
+    }
+   },
    "ran": true,
    "tried": 9,
-   "verdict": "NO-GO",
+   "verdict": "NOT COMPARABLE",
    "why": ""
   },
   "current": {
    "answered": 9,
    "checks": 0,
-   "median_seconds": 0.09,
+   "median_seconds": 0.1,
    "ran": true,
+   "thin": [
+    "https://defi-snacks.com/",
+    "https://duderobe.com/",
+    "https://swoveralls.com/"
+   ],
    "tried": 9,
    "verdict": "BASELINE",
-   "why": ""
+   "why": "",
+   "words": {
+    "https://defi-snacks.com/": 9,
+    "https://duderobe.com/": 9,
+    "https://swoveralls.com/": 9
+   }
   },
   "lightpanda": {
    "answered": 9,
    "checks": 9,
-   "gain": 0.995,
-   "median_seconds": 1.52,
-   "parity": 0.296,
+   "compared": 0,
+   "gain": 0.0,
+   "median_seconds": 1.41,
+   "parity": 0.0,
+   "per_url": {
+    "https://defi-snacks.com/": {
+     "baseline_words": 9,
+     "engine_words": 318,
+     "shared": 3
+    },
+    "https://duderobe.com/": {
+     "baseline_words": 9,
+     "engine_words": 689,
+     "shared": 2
+    },
+    "https://swoveralls.com/": {
+     "baseline_words": 9,
+     "engine_words": 754,
+     "shared": 3
+    }
+   },
    "ran": true,
    "tried": 9,
-   "verdict": "NO-GO",
+   "verdict": "NOT COMPARABLE",
    "why": ""
   },
   "obscura": {
-   "answered": 3,
-   "checks": 3,
-   "gain": 0.332,
-   "median_seconds": 16.08,
-   "parity": 0.148,
+   "answered": 4,
+   "checks": 4,
+   "compared": 0,
+   "gain": 0.0,
+   "median_seconds": 14.02,
+   "parity": 0.0,
+   "per_url": {
+    "https://defi-snacks.com/": {
+     "baseline_words": 9,
+     "engine_words": 516,
+     "shared": 4
+    },
+    "https://duderobe.com/": {
+     "baseline_words": 9,
+     "engine_words": 0,
+     "shared": 0
+    },
+    "https://swoveralls.com/": {
+     "baseline_words": 9,
+     "engine_words": 856,
+     "shared": 4
+    }
+   },
    "ran": true,
    "tried": 9,
-   "verdict": "NO-GO",
+   "verdict": "NOT COMPARABLE",
    "why": "exit 1, 0 characters: Error: Failed to navigate to https://defi-snacks.com/: Network error: navigation exceeded 15000ms deadline"
   }
  },
