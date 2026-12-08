@@ -1589,6 +1589,7 @@ def main(argv=None):
         if args.cmd == "footage":
             drive, missing = _drive() if args.action != "status" else (None, "")
             deps = None
+            _footage_apify = apify_mod.build_apify(os.environ) if args.action in ("fetch", "fetch_and_scan") else None
             if args.action in ("fetch", "fetch_and_scan"):
                 finder, no_search_why = _account_finder(args, store)
                 import shutil
@@ -1608,8 +1609,12 @@ def main(argv=None):
                 deps = {"run_list": _FOOTAGE_LISTER or subprocess.run, "download": (lambda url, dest, cookies, max_mb, timeout: base(url, dest, None if ("instagram.com" in url and ig_lister.stopped()) else jar, max_mb, timeout)),
                         "get": lambda url: _rt.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30), "find_accounts": finder, "no_search_why": no_search_why,
                         "list_instagram": ig_lister,
-                        "list_instagram_apify": footage_fetch_mod.apify_instagram_lister(apify_mod.build_apify(os.environ))} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, ""), "find_accounts": finder, "no_search_why": no_search_why}
-            return footage_mod.run_footage(args, store, sync_mod.utc_now(), drive=drive, missing=missing, fetch_deps=deps)
+                        "list_instagram_apify": footage_fetch_mod.apify_instagram_lister(_footage_apify)} if (shutil.which("yt-dlp") or _FOOTAGE_LISTER) else {"run_list": subprocess.run, "download": lambda *a, **k: (None, "yt-dlp is not installed"), "get": lambda url: (0, ""), "find_accounts": finder, "no_search_why": no_search_why}
+            code = footage_mod.run_footage(args, store, sync_mod.utc_now(), drive=drive, missing=missing, fetch_deps=deps)
+            settled = apify_mod.settle_items(_footage_apify, store, sync_mod.utc_now(), 0, "the footage Instagram listing")     # F19 M13: spent money moves the month's counter
+            if settled:
+                print(f"footage: {settled}")
+            return code
         if args.cmd == "canon":
             return batch2_mod.run_canon(args, store, sync_mod.utc_now(), clients=lambda: _registry_clients(args, store))
         if args.cmd == "analytics":

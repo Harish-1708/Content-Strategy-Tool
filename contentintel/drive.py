@@ -251,6 +251,29 @@ class DriveClient:
                         "seconds": round(int(ms) / 1000, 1) if ms else None, "width": video.get("width"), "height": video.get("height")})
         return out
 
+    def place_of(self, file_id, max_hops=8):
+        """The folder path a file sits in, as names ("My Drive / Idea Bank / DeFi Snacks / Old"), or "" when Drive cannot say (F19 item 25: where the 12 moved-out clips are)."""
+        names, cur = [], file_id
+        try:
+            for _ in range(max_hops):
+                info = self._json("GET", f"{API}/{cur}", params={"fields": "id,name,parents,trashed", "supportsAllDrives": "true"})
+                if cur != file_id:
+                    names.append(info.get("name") or cur)
+                parents = info.get("parents") or []
+                if not parents:
+                    break
+                cur = parents[0]
+        except Exception:                                                                    # noqa: BLE001
+            return ""
+        return " / ".join(reversed(names))
+
+    def move_into(self, file_id, folder_id):
+        """Move a file into `folder_id`, taking it out of its present parent folder(s). Returns the folder ids it left (so the move can be undone by hand). Raises on a Drive refusal."""
+        info = self._json("GET", f"{API}/{file_id}", params={"fields": "id,parents", "supportsAllDrives": "true"})
+        old = list(info.get("parents") or [])
+        self._json("PATCH", f"{API}/{file_id}", params={"addParents": folder_id, "removeParents": ",".join(old), "supportsAllDrives": "true", "fields": "id,parents"})
+        return old
+
     def footage_folder(self, brand_name):
         """The brand's Footage folder (made now when it is not there yet): <Idea Bank folder>/<brand>/Footage."""
         return self.ensure_folder(self.brand_folder(brand_name), "Footage")

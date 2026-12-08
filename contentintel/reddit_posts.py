@@ -230,4 +230,8 @@ def run_reddit(args, store, now, environ=None, apify=None, archive_http=None):
             print(f"reddit: {line}")
         if any(n.startswith(f"{slug}: 0 Reddit post(s)") for n in notes) and any(n == f"{slug}: 0 post(s) were read before the relevance filter" for n in notes):
             worst = 1                                                                 # F17 N11: the step fails only when NOTHING could be read; reading posts and keeping none (the filter dropped them all) is the filter working, not a failure (it made every Collect show '1 error')
+    from .apify import settle_items
+    line = settle_items(apify, store, now, 0, "the Reddit posts")
+    if line:
+        print(f"reddit: {line}")
     return worst

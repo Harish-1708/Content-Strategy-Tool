@@ -76,7 +76,10 @@ def _account_for_fetched(slug, store, drive, folder, clips, limit=40):
     """F18 item 25: every clip the fetch record says was brought in is accounted for BY NAME against Drive: found alive under the Footage folder (its Drive file id is printed and the clip joins the inventory), or not found (said, with what that means). Never raises."""
     fetched = (store.read_extra(slug, "footage_fetch") or {}).get("fetched") or {}
     have = {c["name"] for c in clips}
-    todo = [(k, v) for k, v in fetched.items() if isinstance(v, dict) and v.get("name") and v["name"] not in have][:limit]
+    wanted = [(k, v) for k, v in fetched.items() if isinstance(v, dict) and v.get("name") and v["name"] not in have]
+    todo = wanted[:limit]
+    if len(wanted) > limit:
+        print(f"{slug}: {len(wanted) - limit} more clip(s) named in the fetch record were not looked up this run (at most {limit} a run); the next scan looks at the next ones")
     if not todo or not hasattr(drive, "find_by_name"):
         return clips
     found, absent, elsewhere = [], [], []
@@ -90,7 +93,7 @@ def _account_for_fetched(slug, store, drive, folder, clips, limit=40):
         if alive:
             found.append((rec, alive[0]))
         elif files:
-            elsewhere.append(rec["name"][:40])
+            elsewhere.append((rec["name"], files[0]["id"]))
         else:
             absent.append(rec["name"][:40])
     if found:
@@ -98,7 +101,30 @@ def _account_for_fetched(slug, store, drive, folder, clips, limit=40):
         clips = sorted(clips + [dict(c, note="kept: named in the fetch record and found by name under the Footage folder") for c in extra], key=lambda c: (c["path"], c["name"]))
         print(f"{slug}: {len(found)} clip(s) named in the fetch record were missing from the inventory and were found by name under the Footage folder, now KEPT (Drive file ids): " + ", ".join(f"{c['name'][:34]} = {c['file_id']}" for c in extra[:12]))
     if elsewhere:
-        print(f"{slug}: {len(elsewhere)} clip(s) named in the fetch record exist in Drive but NOT under the Footage folder (moved out): " + ", ".join(elsewhere[:8]))
+        import os
+        where = {}
+        for name, fid in elsewhere:
+            where[fid] = drive.place_of(fid) if hasattr(drive, "place_of") else ""
+        places = sorted({p for p in where.values() if p})
+        print(f"{slug}: {len(elsewhere)} clip(s) named in the fetch record exist in Drive but NOT under the Footage folder (moved out); they sit in: " + ("; ".join(places) if places else "(Drive could not say where)")
+              + "; " + ", ".join(f"{n[:34]} = {fid}" for n, fid in elsewhere[:12]) + (f" and {len(elsewhere) - 12} more" if len(elsewhere) > 12 else ""))
+        if str(os.environ.get("FOOTAGE_RESTORE_MOVED", "1")).strip().lower() in ("0", "false", "no", "off"):
+            print(f"{slug}: moving them back is switched off (FOOTAGE_RESTORE_MOVED=0): they stay where they are")
+        elif hasattr(drive, "move_into"):
+            back, refused = [], []
+            for name, fid in elsewhere:
+                try:
+                    left = drive.move_into(fid, folder)
+                    back.append((name, fid, left))
+                except Exception as exc:                                                    # noqa: BLE001 - a refusal is said with its reason, never fatal
+                    refused.append(f"{name[:34]} ({exc.__class__.__name__}: {str(exc)[:80]})")
+            if back:
+                good = [(n, f) for n, f, _l in back]
+                extra, _ign = FT.build_inventory([c for c in drive.list_tree(folder) if c["id"] in {f for _n, f in good}])
+                clips = sorted(clips + [dict(c, note="kept: it had been moved out of the Footage folder and was moved back by this run") for c in extra if c["name"] not in have], key=lambda c: (c["path"], c["name"]))
+                print(f"{slug}: {len(back)} moved-out clip(s) were MOVED BACK into the Footage folder (each left folder id is kept here so a move can be undone by hand): " + ", ".join(f"{n[:30]} = {f} (left {','.join(l) or '?'})" for n, f, l in back[:12]))
+            if refused:
+                print(f"{slug}: Drive refused to move {len(refused)} clip(s) back (the service account may not own them): " + "; ".join(refused[:6]))
     if absent:
         print(f"{slug}: {len(absent)} clip(s) named in the fetch record are NOT in Drive at all (trashed, deleted, or the upload never happened): " + ", ".join(absent[:8]))
     return clips

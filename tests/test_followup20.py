@@ -74,7 +74,6 @@ def _real_jpeg(size=(200, 300)):
 
 def test_an_mpt_draft_run_in_job_downloads_the_brand_pictures_from_the_real_catalogue_shape(tmp_path, capsys, monkeypatch):
     """M2: the whole run_mpt -> prepare -> brand_pictures -> materials path, with MPT_IN_JOB=1 and the real wrapper shape; the render receives LOCAL materials."""
-    monkeypatch.setattr("tempfile.gettempdir", lambda: str(tmp_path / "tmp"))
     _write_catalogue(tmp_path)
     store = Store(tmp_path / "data")
     store.write_extra("duderobe", "last_brief", {"id": "BR-0005", "title": "t", "status": "ready", "violations": [], "brief": BRIEF})
@@ -83,9 +82,10 @@ def test_an_mpt_draft_run_in_job_downloads_the_brand_pictures_from_the_real_cata
     args = args_for(tmp_path, "--action", "mpt-drafts", "--brand", "duderobe", "--mpt-config", str(cfgfile))
     http = Http([1])
     probe = lambda p: {"duration_s": 12, "width": 1080, "height": 1920, "bytes": 900_000, "has_audio": True}       # noqa: E731
-    code = B3.run_mpt(args, store, NOW, environ={"MPT_URL": "https://mpt", "MPT_IN_JOB": "1"}, http=http, fetch=lambda u: _real_jpeg(), probe=probe, sleep=lambda s: None)
+    code = B3.run_mpt(args, store, NOW, environ={"MPT_URL": "https://mpt", "MPT_IN_JOB": "1", "MPT_HOME": str(tmp_path / "mpt")}, http=http, fetch=lambda u: _real_jpeg(), probe=probe, sleep=lambda s: None)
     out = capsys.readouterr().out
     assert code == 0 and "3 brand picture(s)" in out
+    assert (tmp_path / "mpt" / "storage" / "local_videos" / "brand-pictures" / "duderobe" / "concept-1" / "pic-01.jpg").is_file()          # F19 M8: inside the only folder the server reads local pictures from
     posted = [json.loads(c[2]) if isinstance(c[2], (str, bytes)) else c[2] for c in http.calls if c[0] == "POST"]
     assert posted and all(p.get("video_source") == "local" and p["video_materials"] and p["video_materials"][0]["provider"] == "local" for p in posted)
 

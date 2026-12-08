@@ -17,6 +17,7 @@ import yaml
 
 CONFIG_FILE = "bakeoff.yaml"
 PARITY_AT, SPEED_FACTOR = 0.9, 2.0
+MIN_BASE_WORDS = 150    # F19 M14: a plain read with fewer words than this is a stub or a block page, not the page: nothing is compared against it
 CHECK_WORDS = ("verify you are human", "captcha", "are you a robot", "access denied", "unusual traffic", "just a moment")
 
 
@@ -28,7 +29,7 @@ def load_config(path=CONFIG_FILE):
     for name, e in engines.items():
         if not isinstance(e, dict) or set(e) - {"label", "command", "timeout", "note"}:
             raise ValueError(f"{path}: engine {name!r} may only have label, command, timeout and note")
-    return {"engines": engines, "urls": [str(u) for u in (data.get("urls") or [])], "runs": int(data.get("runs", 3))}
+    return {"engines": engines, "urls": [str(u) for u in (data.get("urls") or [])], "runs": int(data.get("runs", 3)), "min_baseline_words": int(data.get("min_baseline_words", MIN_BASE_WORDS))}
 
 
 def words(html):
@@ -96,26 +97,37 @@ def run_bakeoff(config, *, runner=subprocess.run, clock=time.monotonic, urls=Non
         ok = [(u, h, s) for u, v in rows.items() for h, s, _w in v if h is not None]
         report[name] = {"ran": True, "tried": tried, "answered": len(ok), "median_seconds": round(statistics.median([s for _u, _h, s in ok]), 2) if ok else 0.0,
                         "checks": sum(1 for _u, h, _s in ok if any(w in (h or "").lower() for w in CHECK_WORDS)), "why": next((w for v in rows.values() for _h, _s, w in v if w), ""), "verdict": ""}
+    floor_words = int(config.get("min_baseline_words", MIN_BASE_WORDS))
     base = report.get("current", {})
     base_reads = {u: next((h for h, _s, _w in v if h), "") for u, v in reads.get("current", {}).items()}
+    if base.get("ran"):
+        base["words"] = {u: len(words(h)) for u, h in base_reads.items()}                      # F19 M14: what the plain read actually saw per address, so a thin baseline shows
+        base["thin"] = sorted(u for u, n in base["words"].items() if n < floor_words)
     for name, r in report.items():
         if not r["ran"] or name == "current":
             if name == "current":
                 r["verdict"] = "BASELINE" if r["ran"] else "NOT RUN"
             continue
-        parities, gains = [], []
+        parities, gains, per_url = [], [], {}
         for u, v in reads[name].items():
             theirs = next((h for h, _s, _w in v if h), "")
             ref = words(base_reads.get(u, ""))
+            per_url[u] = {"engine_words": len(words(theirs)), "baseline_words": len(ref), "shared": len(ref & words(theirs))}
+            if len(ref) < floor_words:
+                continue                                                                          # a stub baseline is not a yardstick: this address is left out of parity and gain, and said so below
             if ref:
                 parities.append(len(ref & words(theirs)) / len(ref))
                 seen = words(theirs)
                 gains.append(len(seen - ref) / len(seen) if seen else 0.0)
+        r["per_url"] = per_url
+        r["compared"] = len(parities)
         r["parity"] = round(statistics.mean(parities), 3) if parities else 0.0
         r["gain"] = round(statistics.mean(gains), 3) if gains else 0.0                # the share of the words it saw that the plain read did NOT: what rendering the page adds
         answers_ok = (r["answered"] / r["tried"]) >= (base.get("answered", 0) / base["tried"] if base.get("tried") else 1)
         fast_ok = not base.get("median_seconds") or r["median_seconds"] <= SPEED_FACTOR * base["median_seconds"]
         r["verdict"] = "GO" if (answers_ok and r["parity"] >= PARITY_AT and fast_ok and r["checks"] <= base.get("checks", 0)) else "NO-GO"
+        if not parities and base.get("thin"):
+            r["verdict"] = "NOT COMPARABLE"                                                      # F19 M14: the plain read was a stub everywhere, so the words cannot say anything either way
     return report
 
 
@@ -126,5 +138,11 @@ def format_report(report, urls):
             lines.append(f"  {name}: NOT RUN: {r['why']}")
         else:
             lines.append(f"  {name}: {r['verdict']}: answered {r['answered']} of {r['tried']}, median {r['median_seconds']} s, security checks {r['checks']}" + (f", sees {int(r.get('parity', 0) * 100)}% of the current engine's words" if "parity" in r else "") + (f"; last problem: {r['why']}" if r["why"] else ""))
+    base = report.get("current", {})
+    if base.get("words"):
+        lines.append("  the plain read saw, per address: " + ", ".join(f"{u} {n} words" for u, n in base["words"].items()) + (f"; THIN (a plain read with too few words is a stub or a block page, so left out of every comparison): {', '.join(base['thin'])}" if base.get("thin") else ""))
+    for n, r in report.items():
+        if r.get("ran") and "per_url" in r:
+            lines.append(f"  {n}: compared on {r.get('compared', 0)} of {len(r['per_url'])} address(es)" + ("; " + "; ".join(f"{u}: engine {d['engine_words']} words, plain {d['baseline_words']}, shared {d['shared']}" for u, d in r["per_url"].items())))
     lines += [f"  {n}: adds {int(r['gain'] * 100)}% words the plain read does not see (what rendering the page adds); the gate verdict stays {r['verdict']}" for n, r in report.items() if r.get("ran") and "gain" in r]
     return "\n".join(lines)

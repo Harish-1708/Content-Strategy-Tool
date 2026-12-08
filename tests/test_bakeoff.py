@@ -29,7 +29,7 @@ class Runner:
 
 
 def cfg(**engines):
-    return {"engines": {"current": engine("cur {url}"), **engines}, "urls": ["https://a.example", "https://b.example"], "runs": 2}
+    return {"engines": {"current": engine("cur {url}"), **engines}, "urls": ["https://a.example", "https://b.example"], "runs": 2, "min_baseline_words": 5}
 
 
 def test_a_candidate_that_answers_as_often_sees_the_words_and_is_not_too_slow_is_go_and_the_others_are_no_go_or_not_run():

@@ -156,7 +156,7 @@ def test_scoring_stops_at_the_time_limit_and_says_how_long_each_call_took(monkey
 
 def test_a_zero_time_limit_means_no_limit():
     from contentintel import ideabank as IB
-    assert IB.IdeaBankSettings().max_scoring_seconds == 900 and "max_scoring_seconds" in IB._IDEABANK_KEYS
+    assert IB.IdeaBankSettings().max_scoring_seconds == 1500 and "max_scoring_seconds" in IB._IDEABANK_KEYS
 
 
 # ---- N7 --------------------------------------------------------------------------------------------------------------------------------------------
@@ -264,7 +264,7 @@ def test_fetched_clips_missing_from_the_inventory_are_looked_up_by_name_kept_whe
     text = capsys.readouterr().out
     assert [c["name"] for c in out] == ["tiktok-1.mp4", "have.mp4"] or {c["name"] for c in out} == {"have.mp4", "tiktok-1.mp4"}
     assert "found by name under the Footage folder, now KEPT (Drive file ids): tiktok-1.mp4 = FILE1" in text
-    assert "exist in Drive but NOT under the Footage folder (moved out): tiktok-2.mp4" in text and "NOT in Drive at all" in text and "tiktok-3.mp4" in text
+    assert "exist in Drive but NOT under the Footage folder (moved out); they sit in:" in text and "tiktok-2.mp4 = FILE2" in text and "NOT in Drive at all" in text and "tiktok-3.mp4" in text
 
 
 # ---- 30 --------------------------------------------------------------------------------------------------------------------------------------------

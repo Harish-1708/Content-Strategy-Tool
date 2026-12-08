@@ -112,7 +112,31 @@ def default_http(method, url, body=None, timeout=60, token=""):
             return exc.code, {}
 
 
-FULL_RESPONSE = 1500      # M6: the whole server answer is printed (it was cut at 160 characters, mid-key, so the reason never showed)
+FULL_RESPONSE = 6000      # M6/F19: the whole server answer is printed (it was cut at 160 characters, then at 1500); a longer one ends with a note that says how much was left out, never silently
+
+
+def whole(text, limit=None):
+    """The text in full up to `limit` characters; beyond that it ends with how many characters were left out (never cut without saying so)."""
+    text, limit = str(text), int(limit or FULL_RESPONSE)
+    return text if len(text) <= limit else text[:limit] + f" ... [{len(text) - limit} more character(s) not shown]"
+
+
+def materials_root(environ=None):
+    """F19 M8: the ONLY folder MPT's server reads local pictures from is ./storage/local_videos inside its own folder (it skipped all 26 pictures under /tmp/mpt-materials: "path is outside the allowed directory").
+    The brand pictures are staged there. MPT_HOME is where the job cloned MPT (default /tmp/mpt)."""
+    import os
+    env = os.environ if environ is None else environ
+    return Path(env.get("MPT_HOME") or "/tmp/mpt") / "storage" / "local_videos" / "brand-pictures"
+
+
+def materials_verdict(log_text):
+    """F19 M8: what the server's own log says about the pictures it was sent: how many it skipped as outside the allowed folder, how many tasks failed for want of valid materials. One line either way, so a stock draft cannot pass for a brand-pictures draft."""
+    skipped = len(re.findall(r"skip unsafe local material", log_text or ""))
+    failed = len(re.findall(r"no valid local video materials", log_text or ""))
+    if skipped or failed:
+        return (f"mpt: BRAND PICTURES NOT USED: the server skipped {skipped} picture(s) as unsafe (outside its allowed folder) and {failed} task(s) failed for want of valid local materials; "
+                "those drafts are stock footage")
+    return "mpt: brand pictures: the server skipped none and no task failed for want of materials"
 
 
 def read_log_tail(path="/tmp/mpt.log", lines=40):
@@ -133,7 +157,7 @@ class Client:
         status, body = self.http("POST", self.base + "/api/v1/videos", params, 60)
         task = ((body or {}).get("data") or {}).get("task_id")
         if status != 200 or not task:
-            raise MptError(f"MPT did not accept the job (HTTP {status}): {str(body)[:160]}")
+            raise MptError(f"MPT did not accept the job (HTTP {status}): {whole(body)}")
         return str(task)
 
     def wait(self, task_id, timeout=900, poll=10):
@@ -145,7 +169,7 @@ class Client:
             if status == 200 and data.get("state") == 1:
                 return {"state": 1, "progress": data.get("progress", 100), "videos": [str(v) for v in (data.get("videos") or [])]}
             if status != 200 or data.get("state") == -1:
-                raise MptError(f"MPT failed the job (HTTP {status}, state {data.get('state')}, progress {data.get('progress')}): {str(body)[:FULL_RESPONSE]}")
+                raise MptError(f"MPT failed the job (HTTP {status}, state {data.get('state')}, progress {data.get('progress')}): {whole(body)}")
             if self.clock() - t0 > timeout:
                 raise MptError(f"MPT did not finish within {timeout} seconds (progress {data.get('progress')})")
             self.sleep(poll)
@@ -246,7 +270,7 @@ def render(client, jobs, cfg, *, manifest=None, outdir=None, fetch=None, probe=N
                 if params.get("video_source") != "local" or not stock_source or "failed the job" not in str(first):
                     raise
                 # M6: the job that used the brand's own pictures failed inside MPT. Say why as far as the server says, then make the draft once from stock footage so the run still gives a video.
-                entry["local_error"] = str(first)[:FULL_RESPONSE]
+                entry["local_error"] = whole(first)
                 say(f"mpt: {label}: the brand-pictures job failed inside MPT: {first}")
                 if log_tail:
                     say("mpt: the MPT server's own log (last lines):\n" + log_tail())
@@ -269,9 +293,9 @@ def render(client, jobs, cfg, *, manifest=None, outdir=None, fetch=None, probe=N
             if manifest:
                 manifest.finish(step, output=entry.get("path", ", ".join(done["videos"])), gate=entry.get("failures"), ok=ok, note="" if ok else "quality gate failed")
         except (MptError, OSError) as exc:
-            entry.update(error=str(exc)[:FULL_RESPONSE])
-            if log_tail and not entry.get("local_error"):
-                say("mpt: the MPT server's own log (last lines):\n" + log_tail())
+            entry.update(error=whole(exc))
+            if log_tail:                                                            # F19 M6: printed on every failure, also when the stock retry failed after the pictures job did (the log is newer then)
+                say("mpt: the MPT server's own log" + (" after the stock retry" if entry.get("local_error") else "") + " (last lines):\n" + log_tail())
             if manifest:
                 manifest.finish(step, ok=False, note=str(exc)[:200])
         results.append(entry)

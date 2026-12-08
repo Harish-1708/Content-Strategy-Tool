@@ -51,7 +51,7 @@ class IdeaBankSettings:
     max_new_per_run: int = 60
     score_batch: int = 8
     max_scoring_calls: int = 30
-    max_scoring_seconds: int = 900          # F18 M7: a brand's scoring stops after this long (15 min), so three brands cannot add up to hours; what is left waits for the next run, most interesting first
+    max_scoring_seconds: int = 1500         # F18 M7 / F19 N12: a brand's scoring stops after this long (25 min; it was 15): Collect #85 scored 57 to 65 items per brand in 900 s while 60 new items arrived per brand, so the pile (99/115/9) could never shrink; three brands still cannot add up to hours; what is left waits for the next run, most interesting first
     save_assets: bool = True
     save_videos: bool = True
     image_max_mb: int = 15

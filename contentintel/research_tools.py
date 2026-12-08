@@ -242,7 +242,9 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 if two["calls"]:
                     store.save_usage(judge_usage.usage)                                   # spent is spent: saved before anything else can fail
                     SJ.save_cache(store, slug, judge_cache)
-                print(f"{slug}: {len(to_merge)} discovered item(s) are about this brand's world and were saved; of the {other_all} that are not: {len(two['priority'])} share a word with the brand's own terms (priority), {len(two['judged'])} were judged useful to the brand by a pool model ({two['cached']} from earlier judgments), {two['dropped']} were judged not useful and dropped, {two['unjudged']} could not be judged this run" + (f" ({two['why']})" if two["why"] else "") + f"; {two['calls']} judge call(s)" + (f" (judge: {two['judge']})" if two.get("judge") else "") + f"; the lane keeps at most {TRENDING_CAP}, topics only, never audience voice")
+                print(f"{slug}: {len(to_merge)} discovered item(s) are about this brand's world and were saved; of the {other_all} that are not: {len(two['priority'])} share a word with the brand's own terms (priority), {len(two['judged'])} were judged useful to the brand by a pool model ({two['cached']} from earlier judgments), {two['dropped']} were judged not useful and dropped, {two['unjudged']} could not be judged this run" + (f" ({two['why']})" if two["why"] else "") + f"; {two['calls']} judge call(s)" + (f" (judge: {two['judge']})" if two.get("judge") else "")
+                      + (f"; judged NOW (new verdicts saved): {two['new_yes'] + two['new_no']} ({two['new_yes']} yes, {two['new_no']} no)" if (two["new_yes"] + two["new_no"]) else "")
+                      + (f"; asked once more for {two['retried']} topic(s) the first answer skipped: {two['retry_answered']} answered" if two.get("retried") else "") + f"; the lane keeps at most {TRENDING_CAP}, topics only, never audience voice")
                 tier_of = {SJ.key_of(o): "priority" for o in two["priority"]} | {SJ.key_of(o): "judged" for o in two["judged"]}
                 other = two["priority"] + two["judged"]
                 trending_lane = [x for x in trending_lane if x.get("tier") == "judged" or _lane_ok(x, terms)]          # an old lane is cleaned by the same rule (what the judge said yes to earlier stays)
@@ -656,6 +658,24 @@ def run_pool(args, *, gateway_dir=None):
     return 0
 
 
+def resolve_asset_brand(brand, query, brands_dir="brands"):
+    """The brand slug whose own terms widen an asset search: the named brand when it is one, otherwise (brand empty or 'all') the brand whose slug, name or shop name the topic is. '' when none."""
+    from .brands import list_brand_slugs
+    slugs = list_brand_slugs(brands_dir)
+    if brand and brand in slugs:
+        return brand
+    q = re.sub(r"[^a-z0-9]", "", str(query or "").lower())
+    for slug in slugs:
+        try:
+            b = load_brand(slug, brands_dir)
+        except Exception:                                                                    # noqa: BLE001
+            continue
+        names = {re.sub(r"[^a-z0-9]", "", x.lower()) for x in (slug, getattr(b, "name", ""), str(getattr(b, "domain", "")).split(".")[0]) if x}
+        if q and q in names:
+            return slug
+    return ""
+
+
 def run_assets(args, store, now, *, get=default_get, post=default_post, environ=None):
     import os
     environ = dict(os.environ) if environ is None else environ
@@ -669,14 +689,19 @@ def run_assets(args, store, now, *, get=default_get, post=default_post, environ=
         return 1
     from . import assets_find as AF
     brand, research = None, None
-    if args.brand:
+    slug_for_terms = resolve_asset_brand(args.brand, args.query, getattr(args, "brands_dir", "brands"))               # F19 item 30: brand "all" (Assets #69) is not a brand, so no term was derived and only the bare name was tried
+    if slug_for_terms:
         try:
-            brand = load_brand(args.brand, getattr(args, "brands_dir", "brands"))
+            brand = load_brand(slug_for_terms, getattr(args, "brands_dir", "brands"))
             import yaml
-            rp = Path(getattr(args, "brands_dir", "brands")) / args.brand / "research.yaml"
+            rp = Path(getattr(args, "brands_dir", "brands")) / slug_for_terms / "research.yaml"
             research = yaml.safe_load(rp.read_text(encoding="utf-8")) if rp.is_file() else None
         except Exception:                                                                    # noqa: BLE001 - a brand that cannot be read only means no derived queries
             brand = None
+    if slug_for_terms and slug_for_terms != (args.brand or ""):
+        print(f"Assets: brand {args.brand!r} names no single brand; the topic {args.query!r} is the name of {slug_for_terms!r}, so that brand's own terms, shop and the Pixabay fallback are used")
+    elif not brand:
+        print(f"Assets: no single brand is named (brand {args.brand!r}), so only the topic itself is searched: no product terms, no brand shop, no competitor names are tried")
     found, report = AF.find_usable(get, args.query, args.kind, brand=brand, store=store, research=research, limit=args.limit, bearer=bearer, use_openverse=use, licence_ok_for_ads=not args.any_licence, pixabay_key=(environ.get("PIXABAY_API_KEY") or "").strip())
     which = next((t_["source"] for t_ in reversed(report["tried"]) if t_["kept"]), "nothing")
     for line in AF.report_lines(report):

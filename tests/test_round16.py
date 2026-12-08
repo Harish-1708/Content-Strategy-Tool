@@ -420,7 +420,7 @@ def test_a_quoted_shell_command_stays_whole_and_the_bakeoff_reports_what_renderi
         page = base + "</body></html>" if argv[0] == "curl" else base + " plus rendered extra content words about reviews and sizes " * 3 + "</body></html>"
         return SimpleNamespace(returncode=0, stdout=page, stderr="")
     cfg = tmp_path / "b.yaml"
-    cfg.write_text(yaml.safe_dump({"urls": ["https://a.example.com/"], "runs": 1, "engines": {"current": {"label": "curl", "command": "curl -sL {url}"}, "quoted": {"label": "q", "command": "sh -c 'agent-browser open {url} >/dev/null && agent-browser get html html'"}}}), encoding="utf-8")
+    cfg.write_text(yaml.safe_dump({"urls": ["https://a.example.com/"], "runs": 1, "min_baseline_words": 5, "engines": {"current": {"label": "curl", "command": "curl -sL {url}"}, "quoted": {"label": "q", "command": "sh -c 'agent-browser open {url} >/dev/null && agent-browser get html html'"}}}), encoding="utf-8")
     report = BO.run_bakeoff(BO.load_config(str(cfg)), runner=runner)
     quoted = next(a for a in seen if a[0] == "sh")
     assert quoted == ["sh", "-c", "agent-browser open https://a.example.com/ >/dev/null && agent-browser get html html"]                  # the quoted string was one argument, not split at its spaces

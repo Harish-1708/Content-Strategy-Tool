@@ -47,4 +47,7 @@ class ReviewQueue:
         if item["decision"]:                                                      # F14 item 43: only a decision the judge made by itself can be flipped, and by a person: the earlier one is kept in the item
             item.setdefault("overridden", []).append({k: item[k] for k in ("decision", "decided_by", "decided_at", "note")})
         item.update({"decision": decision, "decided_by": who, "decided_at": now, "note": note})
+        # F19 M11: once decided, the reason must say WHAT decided it, not why it was queued ("this lane requires human review" on an item two providers already approved). The reason it was queued stays in reason_when_queued.
+        item.setdefault("reason_when_queued", item.get("reason", ""))
+        item["reason"] = (f"decided {decision} automatically: {who.removeprefix(AUTO_PREFIX).strip(': ')} ({note})" if str(who).startswith(AUTO_PREFIX) else f"decided {decision} by {who}" + (f" ({note})" if note else ""))
         return item

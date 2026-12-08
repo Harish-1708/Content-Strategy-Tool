@@ -3,6 +3,7 @@ each product's reviews), status = what is stored. Nothing here writes to a brand
 import time
 from pathlib import Path
 
+from .clip import clip as _clip
 from . import review_sniff as SN
 from . import reviews as R
 from .brands import list_brand_slugs, load_brand
@@ -248,6 +249,41 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                 if not got:
                     complete = True                                                                  # an empty page: that was the last one
                     break
+            held_now = len({r["id"] for r in found} | known_for_handle)
+            if reader["app"] == "Judge.me" and "repeated reviews already read from this product" in note and first_claim and first_claim > held_now:
+                # F19 item 23(a): the review app stops giving NEW reviews at about page 100 of its default order (indoorcamo: 1014 of 2467, page 101 repeated). Other sort orders reach other reviews: each is tried, a few
+                # pages first; one that gives nothing new is dropped at once, and what each gave is said. UNPROVEN live: the sort names are Judge.me's widget options and no run has used them.
+                for order in SORT_ORDERS:
+                    gained, dry, page2 = 0, 0, 0
+                    while page2 < MAX_SORT_PAGES and clock() <= deadline:
+                        page2 += 1
+                        base = reader["next"](page2, answer) if page2 > 1 else reader["first"]
+                        if not base:
+                            break
+                        st2, ans2 = get(base + f"&sort_by={order}")
+                        sleep(max(0.0, args.pause))
+                        if st2 != 200:
+                            stats["notes"].append(f"{handle}: sort order {order!r} answered {st2 or 'nothing'} on page {page2}")
+                            break
+                        more = reader["parse"](ans2)
+                        if not more:
+                            break
+                        for r in more:
+                            r["handle"], r["source"] = handle, reader["source"]
+                        new2 = [r for r in more if r["id"] not in seen_in_run and r["id"] not in known_for_handle]
+                        for r in new2:
+                            seen_in_run[r["id"]] = handle
+                        found += new2
+                        gained += len(new2)
+                        pages += 1
+                        dry = 0 if new2 else dry + 1
+                        if dry >= 3:
+                            break
+                    stats["notes"].append(f"{handle}: sort order {order!r} gave {gained} more review(s) in {page2} page(s)")
+                    if len({r['id'] for r in found} | known_for_handle) >= first_claim:
+                        break
+                held_now = len({r["id"] for r in found} | known_for_handle)
+                note += f"; other sort orders were tried: {held_now} held now of the app's {first_claim}"
         elif readers:
             refused = any(("answered" in t) or ("not asked" in t) for t in tried)
             complete = not refused                                                                   # an app that refused is tried again next run; apps that simply hold no reviews are not
@@ -312,7 +348,9 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                                                   "app": (chosen or {}).get("app") or (apps[0] if apps else ""), "product_id": (chosen or {}).get("product", ""), "id_source": (chosen or {}).get("id_source", ""), "shared_with": shared_with, "attempts": attempts, "browser_checked": bool(browser_ran or (state.get(handle) or {}).get("browser_checked")) or bool((state.get(handle) or {}).get("browser_checked")), "claimed_total": claimed or 0}})
         state[handle] = R.load(store, slug)["collect"][handle]
         stats.setdefault("ledger", []).append({"handle": handle, "held": len({r["id"] for r in found} | known_for_handle), "claimed": claimed, "read": len({r["id"] for r in found}), "pages": pages, "complete": bool(complete),
-                                               "app": (chosen or {}).get("app") or (apps[0] if apps else ""), "note": note})
+                                               "app": (chosen or {}).get("app") or (apps[0] if apps else ""), "note": note,
+                                               "claimed_total": claimed or 0, "tolerance": max(3, claimed // 50) if claimed else 0,
+                                               "browser_checked": bool(browser_ran or (state.get(handle) or {}).get("browser_checked"))})
         stats["products"] += 1
         stats["pages"] += pages
         stats["found"] += len({r["id"] for r in found})
@@ -335,7 +373,11 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
     return 1 if stats["products"] == 0 and stats["notes"] and not stats["gone"] else 0
 
 
-def accounting_lines(slug, ledger, limit=40):
+SORT_ORDERS = ("lowest_rating", "highest_rating", "oldest")       # Judge.me's widget sort options tried after the default order stops at its page ceiling (F19 item 23(a); unproven live)
+MAX_SORT_PAGES = 110
+
+
+def accounting_lines(slug, ledger, limit=200):
     """F18 item 23: one line per product that was visited, the ones with a problem first (not read in full, nothing found, or short of the review app's own total), each naming the product: what is HELD, what the app STATED, what THIS run read, the pages, and the review app that answered. A product nobody could read says so by name."""
     if not ledger:
         return ""
@@ -345,7 +387,8 @@ def accounting_lines(slug, ledger, limit=40):
     lines = [f"\n{slug}: review accounting, {sum(1 for e in ledger if problem(e))} of {len(ledger)} product(s) need attention (one line each; the ones that need none follow):"]
     for e in rows[:limit]:
         lines.append(f"\n{slug}:   {e['handle']}: held {e['held']}, the app stated {e['claimed'] if e['claimed'] else 'no total'}, this run read {e['read']} on {e['pages']} page(s), "
-                     + ("read in full" if e["complete"] else "NOT read in full") + f", app: {e['app'] or 'none answered'}" + (f" ({e['note'][:90]})" if e["note"] and problem(e) else ""))
+                     + ("read in full" if e["complete"] else "NOT read in full") + f", app: {e['app'] or 'none answered'}" + (f" ({_clip(e['note'], 400)})" if e["note"] and problem(e) else "")
+                     + f" [claimed_total={e.get('claimed_total', e['claimed'] or 0)}, browser_checked={bool(e.get('browser_checked', False))}, tolerance={e.get('tolerance', 0)}]")
     if len(rows) > limit:
         lines.append(f"\n{slug}:   and {len(rows) - limit} more product(s)")
     return "".join(lines)

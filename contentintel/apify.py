@@ -512,6 +512,7 @@ class ApifyPool:
         self.clients = [Apify(t) for t in tokens]
         self.dropped = {}
         self.events = []
+        self.items_read = 0                                                               # F19 M13: every item any call returned, so a step that does not keep its own count (Facebook Pages, Reddit posts, footage) can still be charged to the month
 
     def usages(self):
         """One usage reading per key (None where unreadable), in key order."""
@@ -538,6 +539,7 @@ class ApifyPool:
                                  **({} if timeout == 280 else {"timeout": timeout}))
                 if hasattr(client, "forget_usage"):
                     client.forget_usage()                                                 # the call spent money: the next reading is a fresh one
+                self.items_read += len(got or [])
                 return got
             except (AuthError, QuotaError) as exc:
                 self.dropped[i] = exc.__class__.__name__
@@ -588,3 +590,16 @@ def best_key_left(client):
     readings = client.usages() if hasattr(client, "usages") else [client.usage() if hasattr(client, "usage") else None]
     known = [max(0.0, r["limit"] - r["used"]) for r in readings if r is not None]
     return max(known) if known else None
+
+
+def settle_items(apify, store, now, already=0, label="this step"):
+    """F19 M13: charge the items an Apify pool read since `already` to the month's shared Apify counter (apify_items). The Collect step counted its own Meta Ads and TikTok reads, but the Facebook Pages, the Reddit posts and the
+    footage reads spent real money and never moved the counter (Collect #85 spent $0.68 and the counter stayed at 1187/1200). Returns the line to print, or '' when nothing was read. A client without a count (a test double) charges nothing."""
+    n = int(getattr(apify, "items_read", 0) or 0) - int(already)
+    if n <= 0:
+        return ""
+    from .research import Ledger
+    ledger = Ledger(store.load_usage(), now[:7])
+    ledger.charge("apify_items", n)
+    store.save_usage(ledger.usage)
+    return f"Apify items: {label} read {n}; the month's Apify counter is now {ledger.month_used('apify_items'):g}"

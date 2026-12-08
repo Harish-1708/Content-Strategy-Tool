@@ -3,6 +3,7 @@
 # The urls are PUBLIC pages the owner chooses (the brands' own sites and public competitor pages): none is built into the code.
 # SETTLED (F18): this list stays EMPTY on purpose. The pages come from the run's own `bakeoff_urls` box; with the box empty the run reads each brand's own shop home page from its brand file (bakeoff.brand_urls). Bake-off #29 proved the box.
 runs: 3
+min_baseline_words: 150      # F19 M14: a plain read with fewer different words than this is a stub or a block page, not the page: it is left out of the parity and gain figures and the run says so (Bake-off #30's plain read took 0.09 s, with no security words, where #29's took 0.39 s)
 urls: []
 engines:
   current:

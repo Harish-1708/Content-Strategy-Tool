@@ -477,7 +477,7 @@ def _iso(value):
 
 
 def _clip(text):
-    return " ".join(clean_text(text or "").split())[:TEXT_LIMIT]          # invisible and control characters never enter collected text
+    return _word_clip(" ".join(clean_text(text or "").split()), TEXT_LIMIT)          # invisible and control characters never enter collected text; a long text is cut at a word (F19 item 35), never in the middle of one
 
 
 def _for_purpose(claude, purpose):
@@ -493,9 +493,9 @@ def _row(source, ident, **fields):
            "media_url": "", "details": "", "saves": None, "reach": None, "days_running": None,
            "variants": None, "found_via": "", "page_id": "", "page_likes": None}
     row.update(fields)
-    row["details"] = _clip(row["details"])[:400]
+    row["details"] = _word_clip(_clip(row["details"]), 400)
     row["text"] = _clip(row["text"])
-    row["title"] = _clip(row["title"])[:200]
+    row["title"] = _word_clip(_clip(row["title"]), 200)
     return row
 
 

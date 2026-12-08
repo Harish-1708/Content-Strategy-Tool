@@ -326,4 +326,8 @@ def run_facebook(args, store, now, environ=None, launcher=None, apify=None):
             print(f"facebook: {line}")
         if any(n.startswith(f"{slug}: 0 Facebook post(s)") for n in notes):
             worst = 1
+    from .apify import settle_items
+    line = settle_items(apify, store, now, 0, "the Facebook Pages")
+    if line:
+        print(f"facebook: {line}")
     return worst

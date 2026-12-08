@@ -399,3 +399,10 @@ def test_only_200_and_201_count_as_a_started_run_so_a_202_or_204_is_never_taken_
     with pytest.raises(P.ProviderError):
         apify.run(ACTOR, {}, max_items=20, max_cost_usd=0.5)
     assert len(calls) == 1                                                                                          # and nothing is started a second time
+
+
+def test_a_big_ask_whose_dataset_answers_with_something_other_than_a_list_is_a_plain_error_naming_the_type():
+    """F19 M9 (sabotage miss): the async dataset read must refuse a non-list body (a dict) and say what it got."""
+    http, apify = async_world({"error": "x"})
+    with pytest.raises(P.ProviderError, match="expected a list of items, got dict"):
+        apify.run(ACTOR, {"searchQueries": ["a"]}, max_items=SYNC_MAX_ITEMS + 5, max_cost_usd=0.5)

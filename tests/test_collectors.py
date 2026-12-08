@@ -715,7 +715,7 @@ def test_deep_research_saves_the_full_report_and_a_short_row(tmp_path, store, sw
     (rec,) = store.read_collected("swoveralls")
     (item,) = rec["items"]
     assert item["item_id"].endswith("-2026-10-20") and item["title"] == "Who are the competitors?"
-    assert len(item["text"]) == C.TEXT_LIMIT and item["url"].endswith(report.name)
+    assert C.TEXT_LIMIT - 40 < len(item["text"]) <= C.TEXT_LIMIT and item["text"].endswith("…") and item["url"].endswith(report.name)          # F19 item 35: cut at a word, so a little under the limit
     assert item["extra_sources"][1:] == ["https://a.example.com/x", "https://b.example.com/y"] and used(store) == {"deep_research_tasks": 1}
 
 
@@ -984,6 +984,14 @@ def test_the_per_run_limit_still_applies_when_there_is_no_monthly_limit(tmp_path
     collect(store, tmp_path, [swov], ONE_AD_SEARCH, f, cfg, replace(settings, monthly_items=0, items_per_run=5), sources=("meta_ads",))
     (rec,) = store.read_collected("swoveralls")
     assert len(rec["items"]) == 5
+
+
+def test_the_per_run_limit_cuts_the_run_when_a_monthly_limit_is_also_set_and_far_from_used(tmp_path, store, swov, cfg, settings):
+    """F19 M9 (sabotage miss): the per-run cap must bind even with a nonzero monthly cap that is nowhere near used up."""
+    f = world(cfg, meta=many("meta", 40))
+    collect(store, tmp_path, [swov], ONE_AD_SEARCH, f, cfg, replace(settings, monthly_items=1000, items_per_run=5), sources=("meta_ads",))
+    (rec,) = store.read_collected("swoveralls")
+    assert len(rec["items"]) == 5 and used(store) == {"collected_items": 5}
 
 
 def test_a_monthly_limit_that_is_set_is_still_enforced_and_shown(tmp_path, store, swov, cfg, settings):

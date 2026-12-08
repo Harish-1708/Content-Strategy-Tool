@@ -47,7 +47,7 @@ def bring_in(store, brand, snaps, now, run_id, terms, lane_ok, judge_for, usage=
     """(rows saved, lines): the two tiers applied to what the Observatory found, then one collected record with the kept rows (the ones the store already holds are not saved again)."""
     items = items_for(store, brand.slug, snaps, now, days)
     if not items:
-        return 0, [f"{brand.slug}: the Observatory has nothing new to bring in (no competitor candidates or notable changes yet)"]
+        return 0, [f"{brand.slug}: the Observatory has nothing new to bring in (no competitor candidates or notable changes yet); judge allowance: 0 of this brand's {SJ.CALLS_PER_RUN} call(s) used (the allowance is per brand, not shared)"]
     cache = SJ.load_cache(store, brand.slug, now)
     calls_left = calls_left if calls_left is not None else [SJ.CALLS_PER_RUN]
     two = SJ.run(brand.slug, items, terms, lane_ok, judge_for, cache, now, calls_left=calls_left, usage=usage)
@@ -59,7 +59,7 @@ def bring_in(store, brand, snaps, now, run_id, terms, lane_ok, judge_for, usage=
         store.append_collected(brand.slug, {"at": now, "run": run_id, "source": SOURCE, "key": C._key(SOURCE, ["observatory"]), "seeds": {"observatory": len(items)},
                                             "via": "observatory", "from_site_data": len(fresh), "from_links": 0, "items": fresh})
     line = (f"{brand.slug}: {len(items)} Observatory finding(s): {len(two['priority'])} priority (shares a word with the brand's own terms), {len(two['judged'])} judged useful by the pool, "
-            f"{two['dropped']} dropped, {two['unjudged']} left for the next run" + (f" ({two['why']})" if two["why"] else "") + (f"; judge: {two['judge']}" if two.get("judge") else "") + f"; {len(fresh)} new item(s) saved for the Idea Bank")
+            f"{two['dropped']} dropped, {two['unjudged']} left for the next run" + (f" ({two['why']})" if two["why"] else "") + (f"; judge: {two['judge']}" if two.get("judge") else "") + f"; judge allowance: {two['calls']} of this brand's {SJ.CALLS_PER_RUN} call(s) used (the allowance is per brand, not shared)" + f"; {len(fresh)} new item(s) saved for the Idea Bank")
     return len(fresh), [line]
 
 

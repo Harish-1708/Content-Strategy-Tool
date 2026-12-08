@@ -3,7 +3,6 @@ host is ready, never publishes) and concat (the Concat go/no-go gate on GitHub A
 import json
 import os
 import subprocess
-import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -13,6 +12,13 @@ from . import forecast as FC
 from . import mpt as MPT
 from . import openmontage as OM
 from .brands import list_brand_slugs
+
+
+def _read_text(path):
+    try:
+        return Path(path).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
 
 
 def add_parsers(sub, common):
@@ -199,13 +205,15 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
             board = DM.board_for(store, slug, brief_id, n)
             out = {"terms": DM.terms_for(concept, seo, board)}
             if local_ok:
-                pics, miss = DM.fetch_pictures(DM.brand_pictures(board, products), Path(tempfile.gettempdir()) / "mpt-materials" / slug / f"concept-{n}", fetch_fn)
+                root = MPT.materials_root(environ) / slug                                   # F19 M8: inside the server's own allowed folder, not /tmp
+                conv = []
+                pics, miss = DM.fetch_pictures(DM.brand_pictures(board, products), root / f"concept-{n}", fetch_fn, converted=conv)
                 fill = []
                 if len(pics) >= 2 and cfg["ai_filler_images"]:
                     prompt = f"{concept.get('visual_direction', '')[:160]}, cosy atmosphere, no text, no logo, no faces"
-                    fp, _m = DM.fetch_pictures([(DM.ai_filler_url(prompt), "pollinations")] * int(cfg["ai_filler_images"]), Path(tempfile.gettempdir()) / "mpt-materials" / slug / f"concept-{n}-filler", fetch_fn, limit=int(cfg["ai_filler_images"]))
+                    fp, _m = DM.fetch_pictures([(DM.ai_filler_url(prompt), "pollinations")] * int(cfg["ai_filler_images"]), root / f"concept-{n}-filler", fetch_fn, limit=int(cfg["ai_filler_images"]))
                     fill = fp
-                notes.append(f"concept {n}: {len(pics)} brand picture(s)" + (f" + {len(fill)} AI filler (Pollinations, drafts only)" if fill else "") + (f"; not downloaded: {'; '.join(miss[:2])}" if miss else "") + ("" if len(pics) >= 2 else "; fewer than 2 own pictures, so stock footage is used"))
+                notes.append(f"concept {n}: {len(pics)} brand picture(s) staged in {root / f'concept-{n}'}" + (f" ({len(conv)} re-saved as JPEG: {', '.join(sorted(set(conv)))})" if conv else "") + (f" + {len(fill)} AI filler (Pollinations, drafts only)" if fill else "") + (f"; not downloaded: {'; '.join(miss[:2])}" if miss else "") + ("" if len(pics) >= 2 else "; fewer than 2 own pictures, so stock footage is used"))
                 if len(pics) >= 2:
                     out["materials"] = DM.materials_for(pics, fill)
             return out
@@ -234,6 +242,8 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
         gate = {"min_duration_s": 5, "has_audio": True, "min_bytes": 50_000}
         results = MPT.render(client, jobs, cfg, manifest=manifest, outdir=Path(args.data_dir) / "_drafts" / slug, fetch=fetch or (lambda u: urllib.request.urlopen(u, timeout=120).read()), probe=probe, gate=gate, stock_source=MPT.stock_source(cfg, environ), log_tail=lambda: MPT.read_log_tail(environ.get("MPT_LOG", "/tmp/mpt.log")))   # noqa: S310
         manifest.close(now)
+        if local_ok:
+            print(MPT.materials_verdict(_read_text(environ.get("MPT_LOG", "/tmp/mpt.log"))))      # F19 M8: the server's own log decides, so a stock retry cannot pass for a brand-pictures draft
         links, drive_note = {}, ""
         if cfg["keep_in_drive"] and any(r.get("path") for r in results):
             drive_note = _keep_drafts(slug, args, results, now, links)

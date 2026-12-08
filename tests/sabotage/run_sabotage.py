@@ -4422,10 +4422,27 @@ def prepare_copy(dest):
     shutil.copytree(ROOT, dest, ignore=skip)
 
 
-def run_tests(workdir):
+_TEST_TEXTS = {}
+
+
+def related_tests(workdir, rel):
+    """The test files that mention the module being broken (by its file name), most likely first: a break is almost always caught by the tests of its own module, so they run FIRST and the first failure ends the run (F19 M9: a check that walked the whole suite before reaching the right file is why three checks timed out)."""
+    stem = Path(rel).stem
+    if not _TEST_TEXTS:
+        for f in sorted(Path(workdir).glob("tests/test_*.py")):
+            _TEST_TEXTS[f.name] = f.read_text(encoding="utf-8", errors="replace")
+    if rel.startswith("tests/") or len(stem) < 4:
+        return []
+    hits = [(text.count(stem), name) for name, text in _TEST_TEXTS.items() if stem in text]
+    hits.sort(key=lambda h: (-h[0], h[1]))
+    return [f"tests/{name}" for _n, name in hits[:12]]
+
+
+def run_tests(workdir, rel=""):
+    first = [] if os.environ.get("SABOTAGE_TESTS") else related_tests(workdir, rel) if rel else []
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *os.environ.get("SABOTAGE_TESTS", "").split()],
-        cwd=workdir, capture_output=True, text=True, timeout=int(os.environ.get("SABOTAGE_TIMEOUT", "900")))
+        [sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *first, *(os.environ.get("SABOTAGE_TESTS", "").split() or ["tests"])],
+        cwd=workdir, capture_output=True, text=True, timeout=int(os.environ.get("SABOTAGE_TIMEOUT", "1800")))
     tail = (proc.stdout.strip().splitlines() or [""])[-1]
     return proc.returncode, tail
 
@@ -4450,7 +4467,7 @@ def one(mutation):
             problem = apply(work, rel, old, new)
             if problem:
                 return mid, "ERROR", problem, what
-            code, tail = run_tests(work)
+            code, tail = run_tests(work, rel)
             return mid, ("CAUGHT" if code != 0 else "SURVIVED"), tail, what
     except subprocess.TimeoutExpired:
         return mid, "TIMEOUT", "the tests did not finish in time, so this mutation is NOT verified", what
@@ -4471,6 +4488,8 @@ def select_chunk(items, chunk):
 def main():
     from retargets69 import apply as _apply_retargets
     MUTATIONS[:], parked = _apply_retargets(MUTATIONS)
+    from retargets74 import apply as _apply74                                       # Update 74 (follow-up 19 M9): the 32 checks whose target text had moved, retargeted; one retired
+    MUTATIONS[:] = _apply74(MUTATIONS)
     if parked:
         print(f"PARKED: {len(parked)} check(s) are not run because their target moved and has not been retargeted yet (tests/sabotage/retargets69.py): " + ", ".join(parked[:6]) + (" ..." if len(parked) > 6 else ""))
     with tempfile.TemporaryDirectory() as tmp:

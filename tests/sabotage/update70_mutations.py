@@ -645,7 +645,7 @@ U73Y = [
     ('u73y-quote-prompt', 'contentintel/brief.py', '        extras += "\\n\\n" + quote_block', '        pass', 'the writer is never shown the reviews it may quote'),
     ('u73y-docx-quote', 'contentintel/brief.py', '("Customer quote", quote_line)', '("Customer quote", "")', 'the Word brief hides the quote'),
     ('u73y-collect-status', 'contentintel/reviews_cli.py', '        if status != 200 or not html:', '        if False:', 'a page that did not answer is read as if it had'),
-    ('u73y-collect-pause', 'contentintel/reviews_cli.py', '                sleep(max(0.0, args.pause))', '                pass', 'the shop is read with no pause between pages'),
+    ('u73y-collect-pause', 'contentintel/reviews_cli.py', '                st, answer = get(address)\n                sleep(max(0.0, args.pause))', '                st, answer = get(address)\n                pass', 'the shop is read with no pause between pages'),
 ]
 
 
@@ -1097,18 +1097,18 @@ U73AN = [                       # Update 73 v16 (follow-up 17): footage kept by 
 
 
 U73AO = [                       # Update 73 v17 (follow-up 18): MPT's whole answer and server log, the stock retry, real JPEGs, no Collect cap, the scoring time limit, the empty judge pool line, word matching and the Page-level signal, footage by name, the clip helper
-    ('u73ao-full-answer', 'contentintel/mpt.py', "{str(body)[:FULL_RESPONSE]}\")", "{str(body)[:160]}\")", 'a failed MPT job is cut at 160 characters again'),
+    ('u73ao-full-answer', 'contentintel/mpt.py', "progress {data.get('progress')}): {whole(body)}\")", "progress {data.get('progress')}): {str(body)[:160]}\")", 'a failed MPT job is cut at 160 characters again'),
     ('u73ao-retry-gate', 'contentintel/mpt.py', 'if params.get("video_source") != "local" or not stock_source or "failed the job" not in str(first):', 'if True:', 'a failed brand-pictures job is never retried'),
     ('u73ao-retry-source', 'contentintel/mpt.py', 'params["video_source"] = stock_source', 'params["video_source"] = "local"', 'the retry asks for the same brand pictures again'),
     ('u73ao-retry-materials', 'contentintel/mpt.py', 'if k not in ("video_materials", "image_motion")}', 'if k not in ("image_motion",)}', 'the retry still carries the brand pictures'),
-    ('u73ao-log-print', 'contentintel/mpt.py', 'if log_tail and not entry.get("local_error"):', 'if False:', 'a failed stock job prints no server log'),
+    ('u73ao-log-print', 'contentintel/mpt.py', 'if log_tail:                                                            # F19 M6', 'if False:', 'a failed stock job prints no server log'),
     ('u73ao-log-tail', 'contentintel/mpt.py', '[-lines:]', '[:lines]', 'the log tail shows the first lines, not the last'),
     ('u73ao-cli-wire', 'contentintel/batch3_cli.py', 'stock_source=MPT.stock_source(cfg, environ), log_tail=', 'stock_source="", log_tail=', 'the run never passes the stock source, so no retry can happen'),
     ('u73ao-jpeg-size', 'contentintel/draft_media.py', 'if min(im.size) < 64:', 'if min(im.size) < 0:', 'a postage-stamp picture goes to MPT'),
-    ('u73ao-jpeg-save', 'contentintel/draft_media.py', 'return out.getvalue(), ""', 'return data, ""', 'a WebP is saved under a .jpg name unchanged'),
+    ('u73ao-jpeg-save', 'contentintel/draft_media.py', 'return out.getvalue(), ("" if fmt == "JPEG" else f"converted from {fmt or \'an unknown format\'}")', 'return data, ""', 'a WebP is saved under a .jpg name unchanged'),
     ('u73ao-time-limit', 'contentintel/ideabank.py', 'if settings.max_scoring_seconds and clock() - t_start >= settings.max_scoring_seconds:', 'if False:', 'scoring has no time limit'),
     ('u73ao-slowest', 'contentintel/ideabank.py', 'if took > slowest[0]:', 'if took < slowest[0]:', 'the slowest call is reported as the fastest'),
-    ('u73ao-time-default', 'contentintel/ideabank.py', 'max_scoring_seconds: int = 900', 'max_scoring_seconds: int = 0', 'the shipped time limit is switched off'),
+    ('u73ao-time-default', 'contentintel/ideabank.py', 'max_scoring_seconds: int = 1500 ', 'max_scoring_seconds: int = 0 ', 'the shipped time limit is switched off'),
     ('u73ao-collect-cap', '.github/workflows/collect.yml', "    # F18 M7: no timeout-minutes here on purpose", "    timeout-minutes: 120\n    # F18 M7: no timeout-minutes here on purpose", 'the two-hour Collect cap comes back'),
     ('u73ao-empty-pool', 'contentintel/observatory/commands.py', "{max(left) if left else 'n/a'}", "{'n/a'}", 'the empty-pool line hides the best unjudged score'),
     ('u73ao-word-overlap', 'contentintel/learning.py', 'WORD_OVERLAP = 0.6', 'WORD_OVERLAP = 1.1', 'ads are never matched by shared words'),
@@ -1135,4 +1135,26 @@ U73AO = [                       # Update 73 v17 (follow-up 18): MPT's whole answ
     ('u73ao-acct-short', 'contentintel/reviews_cli.py', 'or bool(e["claimed"] and e["claimed"] > e["held"])', 'or False', 'a product short of the app\'s own total is not flagged'),
     ('u73ao-loose-id', 'contentintel/ideabank.py', 'real = sent if sent in wanted_ids else _loose_id(sent, table)', 'real = sent if sent in wanted_ids else None', 'a loosely written id makes the whole batch unusable again'),
     ('u73ao-why-rejected', 'contentintel/ideabank.py', '{_shape_of(raw)}{_why_rejected(rejected)}; answered by', '{_shape_of(raw)}; answered by', 'an unusable batch does not say why its entries were refused'),
+]
+
+
+U74A = [                       # Update 73 v18 (follow-up 19): the new v18 code
+    ('u74-root-path', 'contentintel/mpt.py', '"storage" / "local_videos" / "brand-pictures"', '"mpt-materials" / "brand-pictures"', 'pictures staged outside the folder the server reads'),
+    ('u74-whole-limit', 'contentintel/mpt.py', 'FULL_RESPONSE = 6000', 'FULL_RESPONSE = 160', 'a failed job cut at 160 again'),
+    ('u74-verdict-skip', 'contentintel/mpt.py', '"skip unsafe local material"', '"skip-unsafe-xx"', 'the verdict never sees skipped pictures'),
+    ('u74-settle-charge', 'contentintel/apify.py', 'ledger.charge("apify_items", n)', 'pass', 'Apify reads never move the counter'),
+    ('u74-settle-already', 'contentintel/apify.py', 'n = int(getattr(apify, "items_read", 0) or 0) - int(already)', 'n = int(getattr(apify, "items_read", 0) or 0)', 'items already counted are counted twice'),
+    ('u74-bake-floor', 'contentintel/bakeoff.py', 'MIN_BASE_WORDS = 150', 'MIN_BASE_WORDS = 0', 'a stub page counts as the baseline'),
+    ('u74-header', 'contentintel/observatory/commands.py', 'seen in what has been collected this run', 'found', 'the header claims entities were found'),
+    ('u74-runtotal', 'contentintel/observatory/commands.py', 'AI judge, run total over', 'AI judge total over', 'no run-total line'),
+    ('u74-reason', 'contentintel/ai/review.py', 'item["reason"] = (f"decided {decision} automatically', 'item["reason"] = (f"queued {decision} automatically', 'a decided item keeps a queue reason'),
+    ('u74-sort-order', 'contentintel/reviews_cli.py', 'get(base + f"&sort_by={order}")', 'get(base)', 'other sort orders are never asked'),
+    ('u74-restore', 'contentintel/footage_cli.py', '"FOOTAGE_RESTORE_MOVED", "1"', '"FOOTAGE_RESTORE_MOVED", "0"', 'moved-out clips are not moved back'),
+    ('u74-resolve-brand', 'contentintel/research_tools.py', 'if q and q in names:', 'if False:', 'brand all + topic name finds no brand'),
+    ('u74-clipword', 'contentintel/collectors.py', '_word_clip(" ".join(clean_text(text or "").split()), TEXT_LIMIT)', '(" ".join(clean_text(text or "").split()))[:TEXT_LIMIT]', 'collected text cut mid-word'),
+    ('u74-bake-cfg', 'contentintel/bakeoff.py', '"min_baseline_words": int(data.get("min_baseline_words", MIN_BASE_WORDS))', '"min_baseline_words": MIN_BASE_WORDS', 'the config floor is ignored'),
+    ('u74-workflow-home', '.github/workflows/mpt-job.yml', 'MPT_HOME: /tmp/mpt', 'MPT_HOME: /tmp/other', 'the job sets another home'),
+    ('u74-time-limit-default', 'contentintel/ideabank.py', 'max_scoring_seconds: int = 1500', 'max_scoring_seconds: int = 900', 'scoring limit back at 900'),
+    ('u74-accounting-tol', 'contentintel/reviews_cli.py', "tolerance={e.get('tolerance', 0)}", 'tolerance=0', 'tolerance not shown'),
+    ('u74-move-pass', 'contentintel/drive.py', '"removeParents": ",".join(old)', '"removeParents": ""', 'a move copies instead of moving'),
 ]

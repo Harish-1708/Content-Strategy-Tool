@@ -293,6 +293,7 @@ def _discover(args, store, ledger, settings, brands, now):
     if not settings["discovery"]["enabled"]:
         print("Competitor discovery is switched off (discovery.enabled in observatory.yaml). Nothing was looked up or changed.")
         return 0
+    run_verdicts = {}                                                                 # F19 N6: every verdict of this run, for the one run-total line at the end
     for brand in brands:
         book = report.read_discovery(store, brand.slug)
         entities = discovery.extract_entities(store, brand, now)
@@ -300,7 +301,7 @@ def _discover(args, store, ledger, settings, brands, now):
         entities = {k: e for k, e in entities.items() if e["signals"]["ads"] + e["signals"]["posts"] + e["signals"]["kept_items"] >= floor}
         keywords = discovery.brand_keywords(store, brand)
         scores = {k: discovery.score_entity(e, keywords) for k, e in entities.items()}
-        print(f"=== {brand.name}: {len(entities)} possible competitor(s) found in what has been collected ===")
+        print(f"=== {brand.name}: {len(entities)} possible competitor(s) seen in what has been collected this run ===")
         notes = []
         names = [] if args.no_lookup else [(k, n) for k, n in discovery.needs_lookup(book, entities, settings, 10 ** 6)
                                            if scores[k][0] >= settings["discovery"]["min_score"]][:settings["discovery"]["lookup_max"]]
@@ -349,6 +350,7 @@ def _discover(args, store, ledger, settings, brands, now):
         if settings["discovery"]["judge"] and not args.no_judge:
             judged, jnotes = _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now)
             notes += jnotes
+            run_verdicts.update({f"{brand.slug}:{k}": v for k, v in judged.items()})
         elsewhere = len({c["id"] for c in report.read_brand_sites(store, brand.slug) if c.get("origin") != "discovery"})
         notes += discovery.merge(book, entities, scores, settings, now, probes=probes, judged=judged, monitored_elsewhere=elsewhere)
         for c in book["candidates"]:
@@ -361,7 +363,10 @@ def _discover(args, store, ledger, settings, brands, now):
         for n in notes:
             print(f"  note: {n}")
         print(f"  {len(shown)} candidate(s) kept, {sum(1 for c in book['candidates'] if c['status'] == 'monitoring')} being monitored, "
-              f"{sum(1 for c in book['candidates'] if c['status'] == 'weak')} too weak to list.")
+              f"{sum(1 for c in book['candidates'] if c['status'] == 'weak')} too weak to list; {len(book['candidates'])} on file in all ({len(entities)} seen this run, "
+              f"{len(book['candidates']) - sum(1 for c in book['candidates'] if c['key'] in entities)} kept from earlier runs and not seen again this time).")
+    if run_verdicts:
+        print(f"AI judge, run total over {len(brands)} brand(s): {judge_mod.counts_line(run_verdicts)}")        # F19 N6: the one aggregate line (the per-brand lines above are its parts)
     return 0
 
 
@@ -535,8 +540,9 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
             and not (known.get(e["key"]) or {}).get("ai") and not (known.get(e["key"]) or {}).get("ai_rejected")][:cfg["judge_max"]]
     if not pool:
         above = [e for e in entities.values() if scores[e["key"]][0] >= cfg["min_score"]]
-        left = [scores[e["key"]][0] for e in entities.values() if scores[e["key"]][0] < cfg["min_score"]]
-        return {}, [f"AI judge: nothing new to judge: all {len(above)} entit(ies) scoring {cfg['min_score']} or more already have a verdict; the best-scoring one without a verdict scores {max(left) if left else 'n/a'}, below the {cfg['min_score']} floor ({len(entities)} found in all)"]
+        # F19 N7: only entities that really have no verdict can be "the best one without a verdict": the ones below the floor that already carry one (or were rejected) are left out of that figure
+        left = [scores[e["key"]][0] for e in entities.values() if scores[e["key"]][0] < cfg["min_score"] and not (known.get(e["key"]) or {}).get("ai") and not (known.get(e["key"]) or {}).get("ai_rejected")]
+        return {}, [f"AI judge: nothing new to judge: all {len(above)} entit(ies) scoring {cfg['min_score']} or more already have a verdict (or were rejected earlier); the best-scoring entity below the floor with no verdict scores {max(left) if left else 'n/a'}, under the {cfg['min_score']} floor ({len(entities)} found in all)"]
     candidates = [{"key": e["key"], "name": e["name"], "domain": e["domain"], "score": scores[e["key"]][0], "sources": sorted(e["sources"]), "signals": {k: round(v, 1) for k, v in e["signals"].items()},
                    "reasons": scores[e["key"]][1]} for e in pool]
     side = None

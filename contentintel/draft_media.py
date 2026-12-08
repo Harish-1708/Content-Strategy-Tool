@@ -138,16 +138,17 @@ def _as_real_jpeg(data):
         from PIL import Image
         with Image.open(io.BytesIO(data)) as im:
             im.load()
+            fmt = str(im.format or "").upper()
             if min(im.size) < 64:
                 return None, "too small to animate"
             out = io.BytesIO()
             im.convert("RGB").save(out, "JPEG", quality=92)
-            return out.getvalue(), ""
+            return out.getvalue(), ("" if fmt == "JPEG" else f"converted from {fmt or 'an unknown format'}")
     except Exception as exc:                                                       # noqa: BLE001 - an unreadable picture is dropped, never fatal
         return None, f"not a readable picture ({exc.__class__.__name__})"
 
 
-def fetch_pictures(urls, outdir, fetch, limit=8):
+def fetch_pictures(urls, outdir, fetch, limit=8, converted=None):
     """Save the pictures under outdir and return the local paths of those that came down whole (a path, never a link: MPT reads local materials from disk). [(path, credit)]."""
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -166,6 +167,8 @@ def fetch_pictures(urls, outdir, fetch, limit=8):
         if data is None:
             notes.append(f"{url[:60]}: {why}")
             continue
+        if why and converted is not None:                                           # M6: say which pictures were re-saved, so the run log shows the conversion fired
+            converted.append(why)
         path.write_bytes(data)
         got.append((str(path.resolve()), credit))
     return got, notes

@@ -341,7 +341,7 @@ def test_an_advertiser_seen_fewer_times_than_min_appearances_is_not_a_candidate(
     env.store.append_collected(SLUG, {"at": T1, "source": "meta_ads", "via": "browser", "items": [{"item_id": "b1", "source": "meta_ads", "handle": "Seen Once", "days_running": "90"}]})
     write_settings(env, {"discovery": {"min_appearances": 2}})
     code, out = env("discover", "--no-lookup")
-    assert "1 possible competitor(s) found" in out
+    assert "1 possible competitor(s) seen in what has been collected this run" in out
     assert {c["key"] for c in RP.read_discovery(env.store, SLUG)["candidates"]} == {"seenoften"}
 
 
@@ -806,6 +806,15 @@ def test_discovery_records_each_verdict_with_who_gave_it_and_marks_it_awaiting_r
     assert cand(judged, "elev8foods")["ai"]["review_id"] != cand(judged, "howdysnax")["ai"]["review_id"]          # each verdict has its own review item
     judged("discover", "--no-lookup", "--no-probe")
     assert len([c for c in judged.router.calls if not c["exclude"]]) == 2                                                       # a candidate that already has a verdict is not asked about again
+
+
+def test_the_discover_header_says_seen_this_run_the_final_line_counts_all_on_file_and_one_run_total_line_follows(judged):
+    """F19 M12 and N6: the header no longer claims the entities were 'found'; the last line says how many are on file in all; one run-total judge line ends the run."""
+    code, out = judged("discover", "--no-lookup", "--no-probe")
+    assert code == 0 and "possible competitor(s) seen in what has been collected this run ===" in out
+    assert " on file in all (" in out and " seen this run, " in out and "kept from earlier runs and not seen again this time" in out
+    totals = [line for line in out.splitlines() if line.startswith("AI judge, run total over ")]
+    assert len(totals) == 1 and "2 verdict(s)" in totals[0] and "awaiting your review" in totals[0]
 
 
 def test_no_answer_from_the_ai_layer_means_no_verdict_and_discovery_carries_on(judged):
