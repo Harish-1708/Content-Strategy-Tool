@@ -3,5 +3,10 @@
   "last": "2026-12-05",
   "reason": "Not Found",
   "streak": 1
+ },
+ "ovh/Qwen3-Embedding-8B": {
+  "last": "2026-12-08",
+  "reason": "The model `Qwen3-Embedding-8B` does not exist.",
+  "streak": 1
  }
 }
