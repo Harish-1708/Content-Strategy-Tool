@@ -51,10 +51,11 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Get MoneyPrinterTurbo (pinned) and its requirements
         run: |
-          # F16 item 14(c): skip the install when the runner already has the tools (ubuntu-latest ships ffmpeg and ImageMagick), and never wait for apt more than 5 minutes (the trial install took 18m 46s)
+          # F16 item 14(c): skip the install when the runner already has the tools (the runner did NOT have ffmpeg in MPT job #6, so the install runs; the check stays so a runner image that ships it skips the wait), and never wait for apt more than 5 minutes (the trial install took 18m 46s)
           if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null && command -v convert >/dev/null; then echo "mpt-job: ffmpeg and ImageMagick are already installed"; else
             timeout 240 sudo apt-get update -qq -o Acquire::Retries=1 -o Acquire::http::Timeout=20
             timeout 300 sudo apt-get install -y -qq --no-install-recommends -o Acquire::Retries=1 -o Acquire::http::Timeout=20 ffmpeg imagemagick
+            echo "mpt-job: ffmpeg and ImageMagick were NOT on the runner, so they were installed from apt just now"
           fi
           git clone -q https://github.com/harry0703/MoneyPrinterTurbo /tmp/mpt
           git -C /tmp/mpt checkout -q "$MPT_REF"
@@ -81,6 +82,7 @@ jobs:
         env:
           MPT_URL: http://127.0.0.1:8080
           MPT_IN_JOB: "1"
+          MPT_HOME: /tmp/mpt                    # F19 M8: the brand pictures are staged in /tmp/mpt/storage/local_videos, the only folder the server reads local pictures from
           BRAND: ${{ inputs.brand }}
           ACTION: ${{ inputs.action }}
           CONCEPT: ${{ inputs.concept }}
