@@ -74,7 +74,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15114943692911,Kids Swoveralls - Forest Green,53311690014831,8/9Y / Forest Green,Size=8/9Y; Color=Forest Green,SWKIDS-002-8,49.00,,true
 15114943692911,Kids Swoveralls - Forest Green,53311690047599,10/11Y / Forest Green,Size=10/11Y; Color=Forest Green,SWKIDS-002-10,49.00,,true
 15114943692911,Kids Swoveralls - Forest Green,53311841697903,12/13Y / Forest Green,Size=12/13Y; Color=Forest Green,SWKIDS-002-12,49.00,,true
-15114936909935,Kids Swoveralls - GooBle Search,53311682510959,4/5Y / GooBle Search,Size=4/5Y; Color=GooBle Search,SWKIDSYGG-377-4,43.99,59.00,true
+15114936909935,Kids Swoveralls - GooBle Search,53311682510959,4/5Y / GooBle Search,Size=4/5Y; Color=GooBle Search,SWKIDSYGG-377-4,43.99,59.00,false
 15114936909935,Kids Swoveralls - GooBle Search,53311682543727,6/7Y / GooBle Search,Size=6/7Y; Color=GooBle Search,SWKIDSYGG-377-6,43.99,59.00,true
 15114936909935,Kids Swoveralls - GooBle Search,53311682576495,8/9Y / GooBle Search,Size=8/9Y; Color=GooBle Search,SWKIDSYGG-377-8,43.99,59.00,true
 15114936909935,Kids Swoveralls - GooBle Search,53311682609263,10/11Y / GooBle Search,Size=10/11Y; Color=GooBle Search,SWKIDSYGG-377-10,43.99,59.00,true
@@ -160,11 +160,11 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 3223525392484,Swoveralls - Dark Athletic Grey,40859029045359,4XL / Dark Athletic Grey,Size=4XL; Color=Dark Athletic Grey,20-4XL-DGRY,89.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203636335,XS / Dino Forest Green,Size=XS; Color=Dino Forest Green,SWPANTS2-GNJ-XS,110.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203669103,S / Dino Forest Green,Size=S; Color=Dino Forest Green,SWPANTS2-GNJ-S,110.00,,true
-15607981703279,Swoveralls - Dino Forest Green,67789203701871,M / Dino Forest Green,Size=M; Color=Dino Forest Green,SWPANTS2-GNJ-M,110.00,,true
+15607981703279,Swoveralls - Dino Forest Green,67789203701871,M / Dino Forest Green,Size=M; Color=Dino Forest Green,SWPANTS2-GNJ-M,110.00,,false
 15607981703279,Swoveralls - Dino Forest Green,67789203734639,L / Dino Forest Green,Size=L; Color=Dino Forest Green,SWPANTS2-GNJ-L,110.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203767407,XL / Dino Forest Green,Size=XL; Color=Dino Forest Green,SWPANTS2-GNJ-XL,110.00,,false
 15607981703279,Swoveralls - Dino Forest Green,67789203800175,2XL / Dino Forest Green,Size=2XL; Color=Dino Forest Green,SWPANTS2-GNJ-2XL,110.00,,false
-15607981703279,Swoveralls - Dino Forest Green,67789203832943,3XL / Dino Forest Green,Size=3XL; Color=Dino Forest Green,SWPANTS2-GNJ-3XL,110.00,,true
+15607981703279,Swoveralls - Dino Forest Green,67789203832943,3XL / Dino Forest Green,Size=3XL; Color=Dino Forest Green,SWPANTS2-GNJ-3XL,110.00,,false
 15607981703279,Swoveralls - Dino Forest Green,67789203865711,4XL / Dino Forest Green,Size=4XL; Color=Dino Forest Green,SWPANTS2-GNJ-4XL,110.00,,true
 15607977312367,Swoveralls - Dino Navy,67789194395759,XS / Dino Navy,Size=XS; Color=Dino Navy,SWPANTS2-DIN-XS,110.00,,true
 15607977312367,Swoveralls - Dino Navy,67789194428527,S / Dino Navy,Size=S; Color=Dino Navy,SWPANTS2-DIN-S,110.00,,true

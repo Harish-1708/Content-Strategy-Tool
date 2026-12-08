@@ -323,7 +323,7 @@
    "variant_count": 8,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50310763577630,
      "options": [
@@ -2070,7 +2070,7 @@
      "title": "Black / S-M"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 39307876466769,
      "options": [
@@ -2615,7 +2615,7 @@
      "title": "Black / S-M"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 39369896656977,
      "options": [

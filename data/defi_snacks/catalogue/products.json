@@ -1,6 +1,6 @@
 {
  "brand": "defi_snacks",
- "count": 18,
+ "count": 16,
  "products": [
   {
    "allergens": "Milk; Milk and Peanuts",
@@ -314,7 +314,7 @@
       }
      ],
      "price": 64.17,
-     "sku": null,
+     "sku": "pack-variety4-4",
      "title": "4-Pack"
     },
     {
@@ -328,7 +328,7 @@
       }
      ],
      "price": 84.77,
-     "sku": null,
+     "sku": "pack-variety4-8",
      "title": "8-Pack"
     },
     {
@@ -342,7 +342,7 @@
       }
      ],
      "price": 111.8,
-     "sku": null,
+     "sku": "pack-variety4-12",
      "title": "12-Pack"
     }
    ]
@@ -627,7 +627,7 @@
       }
      ],
      "price": 59.91,
-     "sku": null,
+     "sku": "pack-dark-choc-3",
      "title": "3-pack"
     },
     {
@@ -641,7 +641,7 @@
       }
      ],
      "price": 76.26,
-     "sku": null,
+     "sku": "pack-dark-choc-6",
      "title": "6-pack"
     },
     {
@@ -655,7 +655,7 @@
       }
      ],
      "price": 97.6,
-     "sku": null,
+     "sku": "pack-dark-choc-9",
      "title": "9-pack"
     },
     {
@@ -669,7 +669,7 @@
       }
      ],
      "price": 111.8,
-     "sku": null,
+     "sku": "pack-dark-choc-12",
      "title": "12-pack"
     }
    ]
@@ -754,7 +754,7 @@
       }
      ],
      "price": 59.91,
-     "sku": null,
+     "sku": "pack-pink-himalayan-3",
      "title": "3-Pack"
     },
     {
@@ -768,7 +768,7 @@
       }
      ],
      "price": 76.26,
-     "sku": null,
+     "sku": "pack-pink-himalayan-6",
      "title": "6-Pack"
     },
     {
@@ -782,7 +782,7 @@
       }
      ],
      "price": 97.6,
-     "sku": null,
+     "sku": "pack-pink-himalayan-9",
      "title": "9-Pack"
     },
     {
@@ -796,7 +796,7 @@
       }
      ],
      "price": 111.8,
-     "sku": null,
+     "sku": "pack-pink-himalayan-12",
      "title": "12-Pack"
     }
    ]
@@ -1113,91 +1113,6 @@
    "audience_hints": [],
    "audience_stated": "",
    "category": "",
-   "description": "PINK HIMALAYAN SEA SALT Flavor - DEFI Chocolate Crispy Superfood Bite INGREDIENTS: Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder, Pink Himalayan Sea Salt. Contains Milk.",
-   "excluded": false,
-   "excluded_reason": null,
-   "fact_conflicts": [],
-   "facts": {
-    "allergens": {
-     "source": "catalogue_description",
-     "status": "stated",
-     "value": [
-      "Milk"
-     ]
-    },
-    "description": {
-     "source": "catalogue_description",
-     "status": "stated",
-     "value": {
-      "chars": 300
-     }
-    },
-    "images": {
-     "source": "catalogue_images",
-     "status": "stated",
-     "value": {
-      "count": 4
-     }
-    },
-    "ingredients": {
-     "source": "catalogue_description",
-     "status": "stated",
-     "value": [
-      "Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder, Pink Himalayan Sea Salt"
-     ]
-    }
-   },
-   "family": "DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite",
-   "flags": [],
-   "handle": "defi-dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
-   "image_count": 4,
-   "images": [
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Front_Mockup_UPDATEDNOSEA.png?v=1783591797",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Back_Mockup.png?v=1749226725",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_salt_nft.png?v=1749226602",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3284.jpg?v=1796283842"
-   ],
-   "in_stock": true,
-   "ingredients": "Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder, Pink Himalayan Sea Salt",
-   "materials": "",
-   "missing_expected": [
-    "nutrition_facts"
-   ],
-   "missing_required": [],
-   "on_sale": false,
-   "pocket_claims": "",
-   "price_max": 14.99,
-   "price_min": 14.99,
-   "primary_image": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Front_Mockup_UPDATEDNOSEA.png?v=1783591797",
-   "product_id": "8581550932206",
-   "readiness": "ready",
-   "status": "active",
-   "tags": [],
-   "title": "DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite",
-   "url": "https://defi-snacks.com/products/defi-dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
-   "variant_count": 1,
-   "variants": [
-    {
-     "available": true,
-     "compare_at_price": null,
-     "id": 45517285163246,
-     "options": [
-      {
-       "name": "Title",
-       "value": "Default Title"
-      }
-     ],
-     "price": 14.99,
-     "sku": "superfood-bite-pink-himalayan",
-     "title": "Default Title"
-    }
-   ]
-  },
-  {
-   "allergens": "Milk",
-   "audience_hints": [],
-   "audience_stated": "",
-   "category": "",
    "description": "Milk Chocolate Flavor - DEFI Chocolate Crispy Superfood Bite INGREDIENTS: Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder. Contains Milk.",
    "excluded": false,
    "excluded_reason": null,
@@ -1273,90 +1188,6 @@
      ],
      "price": 14.99,
      "sku": "superfood-bite-milk-choc",
-     "title": "Default Title"
-    }
-   ]
-  },
-  {
-   "allergens": "Milk and Peanuts",
-   "audience_hints": [],
-   "audience_stated": "",
-   "category": "",
-   "description": "Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite INGREDIENTS: Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Casein Protein Powder, Whey Crisps (whey protein, tapioca starch), Dry Roasted Peanuts, Peanut Butter Powder, Pink Himalayan Sea Salt. Contains Milk and Peanuts.",
-   "excluded": false,
-   "excluded_reason": null,
-   "fact_conflicts": [],
-   "facts": {
-    "allergens": {
-     "source": "catalogue_description",
-     "status": "stated",
-     "value": [
-      "Milk and Peanuts"
-     ]
-    },
-    "description": {
-     "source": "catalogue_description",
-     "status": "stated",
-     "value": {
-      "chars": 362
-     }
-    },
-    "images": {
-     "source": "catalogue_images",
-     "status": "stated",
-     "value": {
-      "count": 3
-     }
-    },
-    "ingredients": {
-     "source": "catalogue_description",
-     "status": "stated",
-     "value": [
-      "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Casein Protein Powder, Whey Crisps (whey protein, tapioca starch), Dry Roasted Peanuts, Peanut Butter Powder, Pink Himalayan Sea Salt"
-     ]
-    }
-   },
-   "family": "DEFI Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite",
-   "flags": [],
-   "handle": "defi-milk-chocolate-peanut-butter-crunch-crispy-superfood-bite",
-   "image_count": 3,
-   "images": [
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Front_Mockup.png?v=1749226357",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Back_Mockup.png?v=1749226357",
-    "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_peanut_nft.png?v=1749226387"
-   ],
-   "in_stock": true,
-   "ingredients": "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Casein Protein Powder, Whey Crisps (whey protein, tapioca starch), Dry Roasted Peanuts, Peanut Butter Powder, Pink Himalayan Sea Salt",
-   "materials": "",
-   "missing_expected": [
-    "nutrition_facts"
-   ],
-   "missing_required": [],
-   "on_sale": false,
-   "pocket_claims": "",
-   "price_max": 14.99,
-   "price_min": 14.99,
-   "primary_image": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Front_Mockup.png?v=1749226357",
-   "product_id": "8862332616942",
-   "readiness": "ready",
-   "status": "active",
-   "tags": [],
-   "title": "DEFI Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite",
-   "url": "https://defi-snacks.com/products/defi-milk-chocolate-peanut-butter-crunch-crispy-superfood-bite",
-   "variant_count": 1,
-   "variants": [
-    {
-     "available": true,
-     "compare_at_price": null,
-     "id": 46606142734574,
-     "options": [
-      {
-       "name": "Title",
-       "value": "Default Title"
-      }
-     ],
-     "price": 14.99,
-     "sku": "superfood-bite-peanut-butter",
      "title": "Default Title"
     }
    ]
@@ -1607,7 +1438,7 @@
       }
      ],
      "price": 59.91,
-     "sku": null,
+     "sku": "pack-milk-choc-3",
      "title": "3-Pack"
     },
     {
@@ -1621,7 +1452,7 @@
       }
      ],
      "price": 76.26,
-     "sku": null,
+     "sku": "pack-milk-choc-6",
      "title": "6-Pack"
     },
     {
@@ -1635,7 +1466,7 @@
       }
      ],
      "price": 97.6,
-     "sku": null,
+     "sku": "pack-milk-choc-9",
      "title": "9-Pack"
     },
     {
@@ -1649,7 +1480,7 @@
       }
      ],
      "price": 111.8,
-     "sku": null,
+     "sku": "pack-milk-choc-12",
      "title": "12-Pack"
     }
    ]
@@ -1853,7 +1684,7 @@
       }
      ],
      "price": 59.91,
-     "sku": null,
+     "sku": "pack-peanut-butter-3",
      "title": "3-Pack"
     },
     {
@@ -1867,7 +1698,7 @@
       }
      ],
      "price": 76.26,
-     "sku": null,
+     "sku": "pack-peanut-butter-6",
      "title": "6-Pack"
     },
     {
@@ -1881,7 +1712,7 @@
       }
      ],
      "price": 97.6,
-     "sku": null,
+     "sku": "pack-peanut-butter-9",
      "title": "9-Pack"
     },
     {
@@ -1895,7 +1726,7 @@
       }
      ],
      "price": 111.8,
-     "sku": null,
+     "sku": "pack-peanut-butter-12",
      "title": "12-Pack"
     }
    ]
