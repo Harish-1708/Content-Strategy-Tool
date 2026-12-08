@@ -64,18 +64,12 @@
    "tiktok": 2
   },
   "2026-12-08": {
+   "instagram": 1,
    "tiktok": 2
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-03T09:08:05Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 55/100: laylaskyeyes Got any plans for the day? :)",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-04T02:51:30Z",
     "by": "agent-browser trial",
@@ -138,6 +132,13 @@
     "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
     "pages": 1,
     "state": "error"
+   },
+   {
+    "at": "2026-12-08T11:50:05Z",
+    "by": "acceptance",
+    "detail": "login unknown; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 35/100: ash.hin Saludos cordiales!",
+    "pages": 1,
+    "state": "ok"
    }
   ],
   "meta_ads": [
@@ -286,17 +287,17 @@
   ]
  },
  "last": {
-  "instagram": "2026-12-07T19:07:20Z",
+  "instagram": "2026-12-08T11:50:05Z",
   "meta_ads": "2026-12-07T10:01:48Z",
   "tiktok": "2026-12-08T02:24:27Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-07T19:07:20Z",
-   "by": "footage",
-   "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
+   "at": "2026-12-08T11:50:05Z",
+   "by": "acceptance",
+   "detail": "login unknown; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 35/100: ash.hin Saludos cordiales!",
    "pages": 1,
-   "state": "error"
+   "state": "ok"
   },
   "meta_ads": {
    "at": "2026-12-07T10:01:48Z",
