@@ -650,7 +650,7 @@
   },
   "ai:aihorde|gateway": {
    "acceptance": null,
-   "consecutive_failures": 9,
+   "consecutive_failures": 16,
    "consecutive_successes": 0,
    "history": [
     {
@@ -715,10 +715,59 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T14:53:43Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:01:11Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:04:43Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:30Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:19:09Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -730,7 +779,7 @@
   },
   "ai:bazaarlink|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 3,
    "consecutive_successes": 0,
    "history": [
     {
@@ -781,10 +830,24 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
@@ -792,7 +855,7 @@
    "pause": null,
    "route": "gateway",
    "source": "ai:bazaarlink",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:claude|gateway": {
    "acceptance": null,
@@ -900,44 +963,9 @@
   },
   "ai:cloudflare|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 9,
+   "consecutive_failures": 4,
+   "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 1887,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 1993,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 2040,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 2059,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 2530,
-     "ok": true
-    },
     {
      "at": "2026-12-03T17:05:16Z",
      "code": "",
@@ -2302,18 +2330,53 @@
      "items": 1,
      "ms": 2156,
      "ok": true
+    },
+    {
+     "at": "2026-12-08T14:39:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 5288,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T14:53:43Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:30Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: answer.items has fewer than 1 items"
    },
-   "last_success": "2026-12-08T07:11:08Z",
+   "last_success": "2026-12-08T14:39:51Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:cloudflare|model:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "acceptance": null,
@@ -4256,6 +4319,13 @@
      "items": 0,
      "ms": 0,
      "ok": null
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
     }
    ],
    "last_error": {
@@ -4272,127 +4342,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 10,
+   "consecutive_successes": 2,
    "history": [
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 597,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 746,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 1065,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 1040,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 983,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 778,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 886,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 999,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 849,
-     "ok": true
-    },
-    {
-     "at": "2026-12-03T17:05:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 872,
-     "ok": true
-    },
     {
      "at": "2026-12-03T17:05:16Z",
      "code": "",
@@ -5673,14 +5624,133 @@
      "items": 1,
      "ms": 593,
      "ok": true
+    },
+    {
+     "at": "2026-12-08T14:51:26Z",
+     "code": "",
+     "items": 1,
+     "ms": 569,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T14:52:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 3128,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T14:53:43Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T14:57:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 3039,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T14:58:10Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:00:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 2521,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:01:11Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:04:35Z",
+     "code": "",
+     "items": 1,
+     "ms": 2413,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:04:37Z",
+     "code": "",
+     "items": 1,
+     "ms": 5756,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:06:19Z",
+     "code": "",
+     "items": 1,
+     "ms": 2798,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:06:22Z",
+     "code": "",
+     "items": 1,
+     "ms": 8531,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:08:57Z",
+     "code": "",
+     "items": 1,
+     "ms": 3806,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:18:06Z",
+     "code": "",
+     "items": 1,
+     "ms": 2885,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:19:09Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:20:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 3305,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:21:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 5242,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
+    "at": "2026-12-08T15:19:09Z",
     "code": "RATE_LIMITED",
     "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-08T07:24:28Z",
+   "last_success": "2026-12-08T15:21:40Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -5688,7 +5758,7 @@
   },
   "ai:groq|model:openai/gpt-oss-120b": {
    "acceptance": null,
-   "consecutive_failures": 23,
+   "consecutive_failures": 26,
    "consecutive_successes": 0,
    "history": [
     {
@@ -5851,12 +5921,33 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T15:04:43Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:30Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:13:02Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "RATE_LIMITED",
-    "message": "1 key is paused by provider free limits and comes back in about 7 minutes. Add keys from more providers in Keys."
+    "message": "1 key is paused by provider free limits and comes back in about 10 minutes. Add keys from more providers in Keys."
    },
    "last_success": "",
    "pause": null,
@@ -5866,7 +5957,7 @@
   },
   "ai:groq|model:openai/gpt-oss-20b": {
    "acceptance": null,
-   "consecutive_failures": 15,
+   "consecutive_failures": 21,
    "consecutive_successes": 0,
    "history": [
     {
@@ -5973,12 +6064,54 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T15:04:37Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:04:43Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:22Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:30Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:40Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:14:33Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "RATE_LIMITED",
-    "message": "1 key is paused by provider free limits and comes back in about 5 minutes. Add keys from more providers in Keys."
+    "message": "1 key is paused by provider free limits and comes back in about 10 minutes. Add keys from more providers in Keys."
    },
    "last_success": "",
    "pause": null,
@@ -5988,7 +6121,7 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 9,
+   "consecutive_failures": 19,
    "consecutive_successes": 0,
    "history": [
     {
@@ -6648,12 +6781,82 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T14:52:40Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T14:53:43Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T14:57:07Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T14:58:10Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:00:09Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:08:57Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:18:06Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:19:09Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:20:36Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
-    "code": "RATE_LIMITED",
-    "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
+    "at": "2026-12-08T15:20:36Z",
+    "code": "UPSTREAM_BROKEN",
+    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/kilo-auto/free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). Failover stopped bec"
    },
    "last_success": "2026-12-07T12:47:45Z",
    "pause": null,
@@ -6663,7 +6866,7 @@
   },
   "ai:kilo|model:kilo-auto/free": {
    "acceptance": null,
-   "consecutive_failures": 3,
+   "consecutive_failures": 12,
    "consecutive_successes": 0,
    "history": [
     {
@@ -6686,12 +6889,75 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T15:01:11Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:04:35Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:04:37Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:04:43Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:19Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:22Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:30Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:40Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:14:33Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "RATE_LIMITED",
-    "message": "1 key is paused by provider free limits and comes back in about 5 minutes. Add keys from more providers in Keys."
+    "message": "1 key is paused by provider free limits and comes back in about 10 minutes. Add keys from more providers in Keys."
    },
    "last_success": "",
    "pause": null,
@@ -8019,23 +8285,44 @@
      "items": 1,
      "ms": 82589,
      "ok": true
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 57571,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "",
+     "items": 1,
+     "ms": 85795,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is empty"
    },
-   "last_success": "2026-12-08T03:20:21Z",
+   "last_success": "2026-12-08T15:21:45Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:openrouter",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:ovh|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 4,
+   "consecutive_successes": 6,
    "history": [
     {
      "at": "2026-12-07T10:35:45Z",
@@ -8064,10 +8351,24 @@
      "items": 1,
      "ms": 46064,
      "ok": true
+    },
+    {
+     "at": "2026-12-08T14:53:43Z",
+     "code": "",
+     "items": 1,
+     "ms": 45717,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:06:30Z",
+     "code": "",
+     "items": 1,
+     "ms": 43447,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-08T02:45:17Z",
+   "last_success": "2026-12-08T15:06:30Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:ovh",
@@ -8075,7 +8376,7 @@
   },
   "ai:ovh|model:Meta-Llama-3_3-70B-Instruct": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 3,
    "consecutive_successes": 0,
    "history": [
     {
@@ -8084,10 +8385,24 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "RATE_LIMITED",
     "message": "the provider answered 429: its free limit was reached"
    },
@@ -8095,11 +8410,11 @@
    "pause": null,
    "route": "model:Meta-Llama-3_3-70B-Instruct",
    "source": "ai:ovh",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:ovh|model:Mistral-Small-3.2-24B-Instruct-2506": {
    "acceptance": null,
-   "consecutive_failures": 3,
+   "consecutive_failures": 6,
    "consecutive_successes": 0,
    "history": [
     {
@@ -8122,10 +8437,31 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:30Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "RATE_LIMITED",
     "message": "the provider answered 429: its free limit was reached"
    },
@@ -8137,7 +8473,7 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 7,
+   "consecutive_failures": 10,
    "consecutive_successes": 0,
    "history": [
     {
@@ -8895,10 +9231,52 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T14:51:26Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-08T14:51:26Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
     }
    ],
    "last_error": {
-    "at": "2026-12-08T07:24:28Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -9178,14 +9556,70 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T14:53:43Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T14:58:10Z",
+     "code": "",
+     "items": 1,
+     "ms": 89668,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:01:11Z",
+     "code": "",
+     "items": 1,
+     "ms": 46920,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:04:43Z",
+     "code": "",
+     "items": 1,
+     "ms": 85268,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:06:30Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:19:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 76998,
+     "ok": true
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-08T03:13:02Z",
+   "last_success": "2026-12-08T15:19:09Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:requesty",
@@ -9332,7 +9766,7 @@
   },
   "ai:zhipu|gateway": {
    "acceptance": null,
-   "consecutive_failures": 37,
+   "consecutive_failures": 43,
    "consecutive_successes": 0,
    "history": [
     {
@@ -9789,12 +10223,54 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-08T14:53:43Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:06:30Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:10:00Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-08T15:21:45Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T03:20:21Z",
+    "at": "2026-12-08T15:21:45Z",
     "code": "RATE_LIMITED",
-    "message": "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.6v-flash'; use \"auto\" to allow other models."
+    "message": "2 keys are paused by provider free limits, and the first comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.6v-flash'; use \"auto\" to allow other models."
    },
    "last_success": "2026-11-25T18:30:00Z",
    "pause": null,

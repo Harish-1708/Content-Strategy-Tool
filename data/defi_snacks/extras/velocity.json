@@ -6,7 +6,7 @@
   "momentum": null,
   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
   "score": 0.5,
-  "sites": 11,
+  "sites": 13,
   "velocity": null,
   "weeks": 1
  },
@@ -66,6 +66,15 @@
    "velocity": null,
    "weeks": 0
   },
+  "Hu Kitchen": {
+   "direction": "unknown",
+   "enough": false,
+   "momentum": null,
+   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "score": 0.5,
+   "velocity": null,
+   "weeks": 0
+  },
   "Hungryroot": {
    "direction": "unknown",
    "enough": false,
@@ -102,6 +111,15 @@
    "velocity": null,
    "weeks": 1
   },
+  "Zomato": {
+   "direction": "unknown",
+   "enough": false,
+   "momentum": null,
+   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "score": 0.5,
+   "velocity": null,
+   "weeks": 0
+  },
   "troovyfoods": {
    "direction": "unknown",
    "enough": false,
@@ -112,5 +130,5 @@
    "weeks": 1
   }
  },
- "updated": "2026-12-08T02:38:59Z"
+ "updated": "2026-12-08T14:52:11Z"
 }

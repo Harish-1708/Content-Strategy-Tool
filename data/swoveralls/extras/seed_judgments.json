@@ -33,6 +33,10 @@
    "at": "2026-12-05",
    "yes": false
   },
+  "competitor noticed: diaryofzelie": {
+   "at": "2026-12-08",
+   "yes": false
+  },
   "competitor noticed: emmafy": {
    "at": "2026-12-02",
    "yes": true
@@ -151,6 +155,10 @@
   },
   "emmafy: announcement bar changed on https://emmafy.com/: now \"cyber week - up to 70% off\"": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: announcement bar changed on https://emmafy.com/: now \"holiday sale - up to 70% off\"": {
+   "at": "2026-12-08",
    "yes": false
   },
   "emmafy: beary – the warmest bear hat added to bogo (position 14)": {
@@ -313,6 +321,18 @@
    "at": "2026-12-08",
    "yes": false
   },
+  "emmafy: new page page: https://emmafy.com/pages/fluffy-slippers-lst2-nbukxa": {
+   "at": "2026-12-08",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/fluffy-slippers-lst3-db-rxbvk1": {
+   "at": "2026-12-08",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/fluffy-slippers-lst3-rf6vg4": {
+   "at": "2026-12-08",
+   "yes": false
+  },
   "emmafy: new page page: https://emmafy.com/pages/glossy-lst10-hf-pftrov": {
    "at": "2026-12-02",
    "yes": false
@@ -349,6 +369,10 @@
    "at": "2026-12-08",
    "yes": false
   },
+  "emmafy: new page page: https://emmafy.com/pages/hooded-shacket-lst6-9ok44c": {
+   "at": "2026-12-08",
+   "yes": false
+  },
   "emmafy: new page page: https://emmafy.com/pages/hooded-shacket-lst7-ohjvpi": {
    "at": "2026-12-08",
    "yes": false
@@ -357,12 +381,24 @@
    "at": "2026-12-08",
    "yes": false
   },
+  "emmafy: new page page: https://emmafy.com/pages/jelly-lst2-r72vx5": {
+   "at": "2026-12-08",
+   "yes": false
+  },
   "emmafy: new page page: https://emmafy.com/pages/jelly-lst3-db-bx0llo": {
+   "at": "2026-12-08",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/jelly-lst3-dz3285": {
    "at": "2026-12-08",
    "yes": false
   },
   "emmafy: new page page: https://emmafy.com/pages/packly-lst1-vhqqo6": {
    "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/packly-lst2-db-fbggyr": {
+   "at": "2026-12-08",
    "yes": false
   },
   "emmafy: new page page: https://emmafy.com/pages/pilly-lst12-hs-tgkody": {
@@ -375,6 +411,10 @@
   },
   "emmafy: new page page: https://emmafy.com/pages/standy-lst7-mt-9oevyp": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "emmafy: new page page: https://emmafy.com/pages/standy-lst7-mt-db-4anlhf": {
+   "at": "2026-12-08",
    "yes": false
   },
   "emmafy: new page page: https://emmafy.com/pages/standy-lst8-7secrets-9deqgl": {
@@ -417,8 +457,16 @@
    "at": "2026-12-08",
    "yes": false
   },
+  "emmafy: new product: gopuff – the quilted clutch bag at $39.97 (in bags, gofree-and-wallet, toiletry-makeup)": {
+   "at": "2026-12-08",
+   "yes": false
+  },
   "emmafy: new product: keyly – the wristlet keychain wallet at $39.97 (in gofree-accessories, bags, gofree-and-wallet)": {
    "at": "2026-12-06",
+   "yes": false
+  },
+  "emmafy: new product: peeky – the clear makeup bag at $29.97 (in gofree-and-wallet, organizers, toiletry-makeup)": {
+   "at": "2026-12-08",
    "yes": false
   },
   "emmafy: new product: quilted drawstring storage basket at $39.97 (in bags, gofree-and-wallet, organizers)": {
