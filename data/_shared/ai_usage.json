@@ -6266,6 +6266,11 @@
    },
    "cloudflare": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 9,
+      "tokens": 4825
+     },
      "general_json": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -6280,17 +6285,40 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 5,
-      "tokens_in": 16470,
-      "tokens_out": 25
+      "requests": 14,
+      "tokens_in": 20443,
+      "tokens_out": 877
      }
     },
     "cost_usd": 0.0,
     "failures": 3,
-    "latency_ms": 9495,
-    "requests": 5,
-    "tokens_in": 16470,
-    "tokens_out": 25
+    "latency_ms": 28675,
+    "requests": 14,
+    "tokens_in": 20443,
+    "tokens_out": 877
+   },
+   "cohere": {
+    "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 0
+     }
+    },
+    "by_model": {
+     "command-a-03-2025": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 3,
+    "latency_ms": 0,
+    "requests": 3,
+    "tokens_in": 0,
+    "tokens_out": 0
    },
    "google": {
     "by_lane": {
@@ -6317,6 +6345,11 @@
    },
    "groq": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 9,
+      "tokens": 7551
+     },
      "general_json": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -6336,9 +6369,9 @@
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 10,
-      "tokens_in": 12086,
-      "tokens_out": 10852
+      "requests": 19,
+      "tokens_in": 16371,
+      "tokens_out": 14118
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
@@ -6349,10 +6382,10 @@
     },
     "cost_usd": 0.0,
     "failures": 18,
-    "latency_ms": 62357,
-    "requests": 34,
-    "tokens_in": 36842,
-    "tokens_out": 43993
+    "latency_ms": 72672,
+    "requests": 43,
+    "tokens_in": 41127,
+    "tokens_out": 47259
    },
    "kilo": {
     "by_lane": {

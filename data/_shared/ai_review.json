@@ -6638,7 +6638,609 @@
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
    }
+  },
+  "AR-0199": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0199",
+   "item_ids": [
+    "thepretzelcompany"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "1 of its items were judged relevant",
+       "wording overlaps the brand's market words (shipping)"
+      ],
+      "key": "thepretzelcompany",
+      "reason": "The Pretzel Company has relevant items and market wording overlap with Defi Snacks, indicating a potential direct competitor.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0200": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0200",
+   "item_ids": [
+    "thepretzelcompany"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.45,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 68)",
+       "Free shipping mentioned, overlapping market wording"
+      ],
+      "key": "thepretzelcompany",
+      "reason": "The Pretzel Company sells snack items and shares marketing language (e.g., free shipping) with Defi Snacks, suggesting an adjacent market but not a clear direct product match.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0201": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-08T07:11:08Z",
+   "decided_by": "auto-judge: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.80",
+   "decision": "approved",
+   "id": "AR-0201",
+   "item_ids": [
+    "goodprotein"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "item judged relevant",
+       "wording overlaps market words (shake)"
+      ],
+      "key": "goodprotein",
+      "reason": "The company has an item judged relevant to Defi Snacks and its wording overlaps with the brand's market words, indicating a direct competition.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0202": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0202",
+   "item_ids": [
+    "goodprotein"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "its wording overlaps the brand's market words (shake)",
+       "Candy Cane All-in-One Shake"
+      ],
+      "key": "goodprotein",
+      "reason": "Good Protein sells protein shakes, directly overlapping Defi Snacks' product category.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0203": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0203",
+   "item_ids": [
+    "cavaathleisure"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "One Jacket. Endless Fits.",
+       "average relevance 81",
+       "an ad of theirs has run 59 days"
+      ],
+      "key": "cavaathleisure",
+      "reason": "The company's ad has run for 59 days and has an average relevance score of 81, indicating a strong connection to the DudeRobe brand.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0204": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0204",
+   "item_ids": [
+    "cavaathleisure"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "public snippets: One Jacket... Sculptor Jacket makes every outfit feel",
+       "rubric score: 51",
+       "ads ran for 59 days"
+      ],
+      "key": "cavaathleisure",
+      "reason": "CavaAthleisure sells athleisure jackets and related apparel, which is a different product category than DudeRobe's robes, placing it as an adjacent rather than direct competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0205": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0205",
+   "item_ids": [
+    "slumberjillin"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "average relevance 79",
+       "wording overlaps the brand's market words (gift)"
+      ],
+      "key": "slumberjillin",
+      "reason": "The company's item was judged relevant for DudeRobe with an average relevance score of 79 and its wording overlaps with the brand's market words.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0206": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0206",
+   "item_ids": [
+    "slumberjillin"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.62,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 79)",
+       "its wording overlaps the brand's market words (gift)",
+       "public snippet mentions \"soft fabrics\" and \"cozy\" implying comfort‑focused products"
+      ],
+      "key": "slumberjillin",
+      "reason": "The company targets comfort‑focused gifts, overlapping with DudeRobe's market theme, making it an adjacent rather than direct competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0207": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0207",
+   "item_ids": [
+    "oglmove"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "2 of its items were judged relevant for this brand",
+       "average relevance 66",
+       "everydaycomfortwear"
+      ],
+      "key": "oglmove",
+      "reason": "The company oglmove has items judged relevant for DudeRobe with a high average relevance score and uses hashtags related to comfort wear.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0208": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0208",
+   "item_ids": [
+    "oglmove"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "#everydaycomfortwear",
+       "Cozy days, polished looks, and absolutely no outfit compromises."
+      ],
+      "key": "oglmove",
+      "reason": "Oglmove markets everyday comfort clothing that overlaps with DudeRobe's loungewear focus, making it an adjacent competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0209": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0209",
+   "item_ids": [
+    "shoeboxdesigns"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "average relevance 84",
+       "cozy home tips"
+      ],
+      "key": "shoeboxdesigns",
+      "reason": "The company's content appears to be related to home decor and coziness, but there's no clear connection to the DudeRobe brand or its products.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0210": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0210",
+   "item_ids": [
+    "shoeboxdesigns"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "Public snippet talks about cozy home tips, not apparel or robes."
+      ],
+      "key": "shoeboxdesigns",
+      "reason": "The available data shows no connection to clothing or robes, so it is unlikely to be a competitor of DudeRobe.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0211": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0211",
+   "item_ids": [
+    "matthewasherelol"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.79,
+      "evidence": [
+       "average relevance 79",
+       "1 of its items were judged relevant"
+      ],
+      "key": "matthewasherelol",
+      "reason": "The company matthewasherelol has a high relevance score but lacks direct evidence of competing with DudeRobe.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0212": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0212",
+   "item_ids": [
+    "matthewasherelol"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "rubric listed it: 1 of its items were judged relevant for this brand (average relevance 79)",
+       "public snippets: comment “Konvo” for the link! #niche #productivity #asian"
+      ],
+      "key": "matthewasherelol",
+      "reason": "The data shows no indication that this company sells clothing or products similar to DudeRobe, suggesting it is not a competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0213": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0213",
+   "item_ids": [
+    "vanessawoodscarmody"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "1 of its items were judged relevant",
+       "average relevance 74",
+       "#Robe",
+       "#womensrobe"
+      ],
+      "key": "vanessawoodscarmody",
+      "reason": "The company has a high average relevance score and its items are judged relevant for the DudeRobe brand, indicating a direct competition in the robe market.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0214": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0214",
+   "item_ids": [
+    "vanessawoodscarmody"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "#sherobe #Robe #womensrobe",
+       "1 of its items were judged relevant for this brand (average relevance 74)"
+      ],
+      "key": "vanessawoodscarmody",
+      "reason": "The company markets women's robes, which directly overlaps with DudeRobe's product category.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0215": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0215",
+   "item_ids": [
+    "sophieolivineartist"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "ads=0.0",
+       "engagement=0.0",
+       "average relevance 75 for 1 item",
+       "promoting lucyandyak"
+      ],
+      "key": "sophieolivineartist",
+      "reason": "The company is promoting another brand, lucyandyak, and has no ads or engagement, suggesting it is not a competitor to DudeRobe.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0216": {
+   "created": "2026-12-08T07:11:08Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0216",
+   "item_ids": [
+    "sophieolivineartist"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.35,
+      "evidence": [
+       "\"#comfortwear\" in the public snippet",
+       "\"relevance_sum=75.0\" indicating some relevance"
+      ],
+      "key": "sophieolivineartist",
+      "reason": "The only evidence is a vague comfort‑wear tag and a moderate relevance score, which is insufficient to confirm direct competition with DudeRobe.",
+      "relevant": false,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
   }
  },
- "next": 199
+ "next": 217
 }

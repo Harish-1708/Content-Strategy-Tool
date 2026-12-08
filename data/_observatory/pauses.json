@@ -27,6 +27,10 @@
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
  },
+ "cavaathleisure.com": {
+  "delay": 5,
+  "updated": "2026-12-08T07:11:08Z"
+ },
  "chaindrugreview.com": {
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
@@ -91,6 +95,10 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "hukitchen.com": {
+  "delay": 5,
+  "updated": "2026-12-08T07:11:08Z"
+ },
  "hungryroot.com": {
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
@@ -114,6 +122,10 @@
  "kortneyandkarlee.com": {
   "delay": 5,
   "updated": "2026-11-11T04:34:22Z"
+ },
+ "lilys.com": {
+  "delay": 5,
+  "updated": "2026-12-08T07:11:08Z"
  },
  "linktr.ee": {
   "delay": 5,
@@ -151,9 +163,17 @@
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
  },
+ "nourishedlife.co.uk": {
+  "delay": 5,
+  "updated": "2026-12-08T07:11:08Z"
+ },
  "nutrido.io": {
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
+ },
+ "oglmove.com": {
+  "delay": 5,
+  "updated": "2026-12-08T07:11:08Z"
  },
  "panaceapalm.com": {
   "delay": 5,
@@ -183,6 +203,10 @@
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
  },
+ "semveta.com": {
+  "delay": 5,
+  "updated": "2026-12-08T07:11:08Z"
+ },
  "sexylittlerobe.com": {
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
@@ -191,6 +215,10 @@
   "delay": 5,
   "updated": "2026-11-10T09:49:03Z"
  },
+ "slumberjill.in": {
+  "delay": 5,
+  "updated": "2026-12-08T07:11:08Z"
+ },
  "snackcrate.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
@@ -198,6 +226,10 @@
  "snoozeband.com": {
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
+ },
+ "sophieolivineartist.com": {
+  "delay": 5,
+  "updated": "2026-12-08T07:11:08Z"
  },
  "spoon.com": {
   "delay": 5,
@@ -230,6 +262,10 @@
  "troovyfoods.com": {
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
+ },
+ "vanessawoods.com": {
+  "delay": 40,
+  "updated": "2026-12-08T07:11:08Z"
  },
  "vegansupply.ca": {
   "delay": 5,
@@ -264,8 +300,12 @@
   "updated": "2026-12-05T05:01:11Z"
  },
  "www.hungryroot.com": {
-  "delay": 15.0,
-  "updated": "2026-12-07T16:31:54Z"
+  "delay": 7.5,
+  "updated": "2026-12-08T07:11:08Z"
+ },
+ "www.lilys.com": {
+  "delay": 5,
+  "updated": "2026-12-08T07:11:08Z"
  },
  "www.madepants.com": {
   "delay": 5,
