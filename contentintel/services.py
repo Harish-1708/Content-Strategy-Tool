@@ -668,6 +668,7 @@ class RoutedClaude:
     def __init__(self, inner, purpose, stack_factory, now_fn):
         self.inner, self.purpose, self._factory, self._now = inner, purpose, stack_factory, now_fn
         self._stack, self.calls, self.notes = None, [], []
+        self.allow_claude = True                      # F20 N12: False when the month's Claude allowance is used up: the free pool may still answer, Claude is not asked
         self.last_route = ""                          # F14 item 13: who answered the last JSON call ("groq/llama-3.3", or "claude"), so a summary can name its judge
 
     def __getattr__(self, name):                    # model, check, answer, prepare_prompt and anything else Claude offers
@@ -726,6 +727,9 @@ class RoutedClaude:
             return res["output"]
         if res:                                                                                  # the pool answered but not with usable JSON: said, not silent (which model wrote a brief was a guess in Brief #2)
             self.notes.append(f"AI Gateway answered {self.purpose} on lane {lane} ({res.get('provider', '?')} {res.get('model', '')}, {res.get('status', '?')}) but the answer was not a usable JSON object; Claude was used")
+        if not self.allow_claude:
+            from .providers import ProviderError
+            raise ProviderError("the free pool had no usable answer and Claude is not asked: the monthly Claude limit is reached")
         self.calls.append("claude")
         self.last_route = f"claude/{getattr(self.inner, 'model', '')}".rstrip("/")
         return self.inner.json_task(system, user, max_tokens)

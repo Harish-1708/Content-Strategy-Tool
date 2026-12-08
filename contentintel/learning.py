@@ -309,6 +309,7 @@ def add_parsers(sub, common):
     p.add_argument("--action", choices=["import", "memory", "engagement", "retention", "sample"], default="memory")
     p.add_argument("--brand", default="")
     p.add_argument("--file", default="", help="import: the ads-manager export (CSV); default imports/<brand>-ad-results.csv; retention: YouTube Studio's audience-retention CSV")
+    p.add_argument("--url", default="", help="retention: a public YouTube video URL; reads yt-dlp's open-source 'Most replayed' graph instead of a Studio CSV")
     p.add_argument("--seconds", type=float, default=0.0, help="retention: the video's length in seconds (so the hook is read at 5 s)")
 
 
@@ -355,6 +356,18 @@ def run_learn(args, store, now):
     if args.action == "retention":                                                  # F17 item 33: the retention reader (Stage 6): an uploaded Studio CSV, no login
         from . import youtube_lint
         path = Path(args.file or f"imports/{args.brand}-youtube-retention.csv")
+        if getattr(args, "url", "") and not args.file:                              # open-source route: yt-dlp's Most replayed graph, no Studio export
+            from .ytdlp_youtube import YtDlpYouTube
+            try:
+                got = youtube_lint.read_heatmap(YtDlpYouTube().info(args.url), getattr(args, "seconds", 0.0))
+            except Exception as exc:                                                 # noqa: BLE001  a refusal is reported, never worked around
+                print(f"{args.brand}: retention: yt-dlp could not read {args.url}: {str(exc)[:200]}")
+                return 1
+            for line in got["lines"]:
+                print(f"{args.brand}: {line}")
+            if got.get("points", 0) >= 3:
+                store.write_extra(args.brand, "youtube_retention", dict({k: v for k, v in got.items() if k != "lines"}, at=now, file=args.url, lines=got["lines"]))
+            return 0 if got.get("points", 0) >= 3 else 1
         if not path.is_file():
             print(f"{args.brand}: no retention export at {path}: in YouTube Studio open the video > Analytics > Engagement > Audience retention > download the CSV, and upload it there or name another file")
             return 1

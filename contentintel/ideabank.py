@@ -174,6 +174,13 @@ class ClaudeBudget:
     def left(self):
         return max(0, self.cap - self.used)
 
+    def give_back(self, n=1):
+        """F20 N12: a call counted before it was made turned out to be answered by the free pool, not by Claude: it is not a Claude call, so it comes off the month's Claude count again."""
+        self.used = max(0, self.used - n)
+        usage = self.store.read_claude_usage()
+        usage[self.month] = self.used
+        self.store.write_claude_usage(dict(usage))
+
     def take(self, n=1):
         """True and counted if `n` calls are still allowed this month; False (and nothing counted) otherwise."""
         if n > self.left:
@@ -971,6 +978,8 @@ def clean_scores(raw, wanted_ids, why=None):
         entry = dict(entry, id=real)
         texts = {k: _clip(entry.get(k), 240) for k in ("topic", "summary", "how_to_use", "risk")}
         if not texts["summary"]:
+            texts["summary"] = texts["topic"] or _clip(entry.get("concept"), 240) or texts["how_to_use"]          # F20 N12: a model that scored the item but left 'summary' out (Collect #86: 6 of 8 from one batch) is read through its own topic, concept or how-to line instead of throwing the score away
+        if not texts["summary"]:
             tally["no summary"] = tally.get("no summary", 0) + 1
             continue
         fit, idea = _percent(entry.get("fit")), _percent(entry.get("idea"))
@@ -1038,9 +1047,15 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
         if calls >= settings.max_scoring_calls:
             lines.append(f"{len(todo) - start} item(s) left unscored: this run's limit of {settings.max_scoring_calls} scoring calls is reached")
             break
-        if not budget.take():
+        claude_ok = budget.take()                                                              # F20 N12: the monthly Claude limit counts Claude calls ONLY. Collect #86 stopped Swoveralls' scoring on "the monthly Claude limit (300 calls)" although the free pool answers these batches first: every pool call had been counted against it
+        can_pool = callable(getattr(claude, "for_job", None))                                  # a client with a free-pool lane can still answer when Claude's allowance is gone
+        if not claude_ok and not can_pool:
             lines.append(f"{len(todo) - start} item(s) left unscored: the monthly Claude limit ({budget.cap} calls) is reached")
             break
+        routed = hasattr(claude, "allow_claude")
+        if routed:
+            claude.allow_claude = claude_ok
+            claude.last_route = ""                                                             # so what answers THIS call is what is read afterwards
         batch = todo[start:start + settings.score_batch]
         calls += 1
         t_call = clock()
@@ -1051,9 +1066,16 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
             rejected = {}
             got = clean_scores(raw, set(batch), rejected)
         except ProviderError as exc:
+            if claude_ok and routed and not str(getattr(claude, "last_route", "")).startswith("claude"):
+                budget.give_back()                                                             # Claude was never reached: not a Claude call
             lines.append(f"{len(batch)} item(s) not scored: {exc}")
             spent += clock() - t_call
+            if not claude_ok:                                                                  # the pool had no usable answer and Claude's allowance is gone: the rest would fail the same way
+                lines.append(f"{len(todo) - start - len(batch)} more item(s) left unscored: the free pool had no usable answer and the monthly Claude limit ({budget.cap} calls) is reached")
+                break
             continue
+        if claude_ok and routed and not str(getattr(claude, "last_route", "")).startswith("claude"):
+            budget.give_back()                                                                 # the free pool answered: not a Claude call
         took = clock() - t_call
         spent += took
         if took > slowest[0]:

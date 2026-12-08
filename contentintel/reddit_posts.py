@@ -22,7 +22,7 @@ SOURCE = "reddit"
 ACTOR = "trudax/reddit-scraper-lite"
 PER_QUERY = 10
 MAX_QUERIES = 4
-MAX_ACTOR_CALLS = 3
+MAX_ACTOR_CALLS = 3                    # per BRAND (F20 M17): a single count for the whole run let the first brand use all 3, so the next two brands never asked the actor and read 0 posts (Collect #86: DeFi used the 3 calls, DudeRobe and Swoveralls got the archive alone, which timed out, and the step exited 1)
 ACTOR_CEILING_USD = 0.25
 
 
@@ -152,8 +152,8 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
     state = actor_state if actor_state is not None else {}
     for query, sub in pairs:
         rows, via = [], ""
-        if apify is not None and not state.get("dead") and state.get("calls", 0) < MAX_ACTOR_CALLS:
-            state["calls"] = state.get("calls", 0) + 1
+        if apify is not None and not state.get("dead") and state.get("calls_" + brand.slug, 0) < MAX_ACTOR_CALLS:
+            state["calls_" + brand.slug] = state.get("calls_" + brand.slug, 0) + 1
             try:
                 raw = _read_with_actor(apify, tokens[0] if tokens else "", query, sub, per_query)
                 rows = [r for r in (normalize_post(d, query) for d in raw if isinstance(d, dict)) if r]
@@ -214,10 +214,14 @@ def run_reddit(args, store, now, environ=None, apify=None, archive_http=None):
         return 0
     if apify is None:
         apify = build_apify(environ)
+    from .apify import capped
+    from .research_tools import _collect_apify_cap
+    raw_pool = apify
+    apify = capped(raw_pool, store, now, _collect_apify_cap(args))                                  # F20 M16: this read counts against the month's shared cap too
     tokens = reddit_session_tokens(environ)
     print("reddit: " + (f"{len(tokens)} stored session token(s) are tried first" if tokens else "no stored Reddit session (REDDIT_SESSION_B64) holds a usable cookie; the actor is asked without a sessionToken and may refuse; the public archive follows"))
     actor_state = {}
-    worst, run_id = 0, secrets.token_hex(4)
+    worst, run_id, unread = 0, secrets.token_hex(4), []
     every = args.brand == "all" or getattr(args, "all_brands", False)
     for slug in list_brand_slugs(args.brands_dir) if every else [args.brand]:
         brand = load_brand(slug, args.brands_dir)
@@ -229,9 +233,13 @@ def run_reddit(args, store, now, environ=None, apify=None, archive_http=None):
         for line in notes:
             print(f"reddit: {line}")
         if any(n.startswith(f"{slug}: 0 Reddit post(s)") for n in notes) and any(n == f"{slug}: 0 post(s) were read before the relevance filter" for n in notes):
-            worst = 1                                                                 # F17 N11: the step fails only when NOTHING could be read; reading posts and keeping none (the filter dropped them all) is the filter working, not a failure (it made every Collect show '1 error')
+            worst = 1
+            unread.append(slug)                                                       # F17 N11: the step fails only when NOTHING could be read; reading posts and keeping none (the filter dropped them all) is the filter working, not a failure (it made every Collect show '1 error')
     from .apify import settle_items
-    line = settle_items(apify, store, now, 0, "the Reddit posts")
+    line = settle_items(raw_pool, store, now, 0, "the Reddit posts")
     if line:
         print(f"reddit: {line}")
+    if worst:                                                                          # F20 M17: a step that exits 1 says why, in its own log
+        print(f"reddit: EXIT 1 because no post could be READ for: {', '.join(unread)} (neither the Apify actor nor the public archive returned any; see the lines above for what each said, for example an archive timeout or the Apify cap). "
+              "Reading posts and then keeping none (the relevance filter dropped them all) is exit 0, not this.")
     return worst

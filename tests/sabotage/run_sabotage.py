@@ -1790,7 +1790,7 @@ MUTATIONS = [
      'the least interesting items are scored first'),
     ('u20-ib-call-cap', 'contentintel/ideabank.py', 'if calls >= settings.max_scoring_calls:', 'if calls > settings.max_scoring_calls:',
      'one more scoring call than allowed is made'),
-    ('u20-ib-score-budget', 'contentintel/ideabank.py', '        if not budget.take():\n            lines.append(f"{len(todo) - start} item(s) left unscored: the monthly', '        if False:\n            lines.append(f"{len(todo) - start} item(s) left unscored: the monthly',
+    ('u20-ib-score-budget', 'contentintel/ideabank.py', '        if not claude_ok and not can_pool:\n            lines.append(f"{len(todo) - start} item(s) left unscored: the monthly', '        if False:\n            lines.append(f"{len(todo) - start} item(s) left unscored: the monthly',
      'scoring ignores the monthly limit'),
     ('u20-ib-topic-after-folder', 'contentintel/ideabank.py', '            if s["topic"] and not item["drive_folder_id"]:', '            if s["topic"]:',
      'a topic changes after its folder was named'),

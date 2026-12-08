@@ -73,7 +73,7 @@ readers:
 
 discovery:
   enabled: true
-  min_score: 40
+  min_score: 35
   auto_monitor_score: 65        # at or above this a competitor is monitored automatically
   auto_monitor_max: 50          # at most this many are added automatically (50 is the highest the setting allows: no practical cap; set a lower number to limit it, 0 switches automatic monitoring off)
   max_monitored: 100            # at most this many competitors are monitored per brand in total (100 is the highest the setting allows: no practical cap)

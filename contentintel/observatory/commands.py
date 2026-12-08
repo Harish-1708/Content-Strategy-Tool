@@ -294,14 +294,16 @@ def _discover(args, store, ledger, settings, brands, now):
         print("Competitor discovery is switched off (discovery.enabled in observatory.yaml). Nothing was looked up or changed.")
         return 0
     run_verdicts = {}                                                                 # F19 N6: every verdict of this run, for the one run-total line at the end
+    totals = {"on_file": 0, "seen": 0, "kept": 0, "monitoring": 0, "weak": 0, "earlier": 0, "brands": 0}      # F20 C2: the discovery run-total counts line
     for brand in brands:
         book = report.read_discovery(store, brand.slug)
+        before_keys = {c["key"] for c in book["candidates"]}
         entities = discovery.extract_entities(store, brand, now)
         floor = settings["discovery"]["min_appearances"]                  # an advertiser seen fewer times than this is not yet a candidate
         entities = {k: e for k, e in entities.items() if e["signals"]["ads"] + e["signals"]["posts"] + e["signals"]["kept_items"] >= floor}
         keywords = discovery.brand_keywords(store, brand)
         scores = {k: discovery.score_entity(e, keywords) for k, e in entities.items()}
-        print(f"=== {brand.name}: {len(entities)} possible competitor(s) seen in what has been collected this run ===")
+        print(f"=== {brand.name}: {len(before_keys | set(entities))} possible competitor(s) on file ({len(entities)} of them seen in what has been collected this run) ===")        # F20 C3: the header now shows the file total, so it always matches the saved file
         notes = []
         names = [] if args.no_lookup else [(k, n) for k, n in discovery.needs_lookup(book, entities, settings, 10 ** 6)
                                            if scores[k][0] >= settings["discovery"]["min_score"]][:settings["discovery"]["lookup_max"]]
@@ -365,9 +367,31 @@ def _discover(args, store, ledger, settings, brands, now):
         print(f"  {len(shown)} candidate(s) kept, {sum(1 for c in book['candidates'] if c['status'] == 'monitoring')} being monitored, "
               f"{sum(1 for c in book['candidates'] if c['status'] == 'weak')} too weak to list; {len(book['candidates'])} on file in all ({len(entities)} seen this run, "
               f"{len(book['candidates']) - sum(1 for c in book['candidates'] if c['key'] in entities)} kept from earlier runs and not seen again this time).")
-    if run_verdicts:
+        totals["brands"] += 1
+        totals["on_file"] += len(book["candidates"])
+        totals["seen"] += len(entities)
+        totals["kept"] += len(shown)
+        totals["monitoring"] += sum(1 for c in book["candidates"] if c["status"] == "monitoring")
+        totals["weak"] += sum(1 for c in book["candidates"] if c["status"] == "weak")
+        totals["earlier"] += len(book["candidates"]) - sum(1 for c in book["candidates"] if c["key"] in entities)
+        print("  " + _idea_bank_handoff(store, brand, now))
+    if totals["brands"]:
+        print(f"Discovery, run total over {totals['brands']} brand(s): {totals['on_file']} possible competitor(s) on file in all ({totals['seen']} seen this run, {totals['earlier']} kept from earlier runs and not seen again this time); "
+              f"{totals['kept']} candidate(s) kept, {totals['monitoring']} being monitored, {totals['weak']} too weak to list.")        # F20 C2/N6: the discovery counts line, the sibling of the judge run-total line    if run_verdicts:
         print(f"AI judge, run total over {len(brands)} brand(s): {judge_mod.counts_line(run_verdicts)}")        # F19 N6: the one aggregate line (the per-brand lines above are its parts)
     return 0
+
+
+def _idea_bank_handoff(store, brand, now):
+    """F20 M15: one line saying where the Observatory's findings enter the Idea Bank. They do NOT enter in this workflow: the 'observatory-ideas' step of the Collect workflow brings them in (competitor candidates and notable changes of the last 14 days), so a finding made here waits for the next Collect."""
+    try:
+        from .. import observatory_ideas as OI
+        from .snapshots import SnapshotStore
+        waiting = OI.waiting_count(store, brand.slug, SnapshotStore(store.data_dir), now)
+    except Exception as exc:                                                              # a note about the hand-off must never stop a discovery run
+        return f"Idea Bank hand-off: could not be counted ({type(exc).__name__})"
+    return (f"Idea Bank hand-off: {waiting} Observatory finding(s) (competitor candidates and notable changes of the last 14 days) are not in the Idea Bank yet. They enter at the next Collect "
+            f"(its 'observatory-ideas' step), not in this workflow; some will be judged not useful and dropped there.")
 
 
 def found_domains(entities, key):

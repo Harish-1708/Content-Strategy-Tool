@@ -109,7 +109,11 @@ def test_a_whole_number_is_not_needed_and_scores_are_rounded():
 def test_texts_are_cut_to_a_sensible_length_and_a_missing_summary_makes_the_answer_unusable():
     got = clean(entry(concept="c" * 500, mechanism="m" * 200))["IB-0001"]
     assert len(got["concept"]) <= 240 and len(got["mechanism"]) <= 60
-    assert clean(entry(summary="  ")) == {} and clean(entry(summary=None)) == {}
+    blank = dict(topic="", concept="", how_to_use="")
+    assert clean(entry(summary="  ", **blank)) == {} and clean(entry(summary=None, **blank)) == {}
+    # F20 N12: a model that scored the item but left 'summary' out is read through its own topic, concept or how-to line
+    assert clean(entry(summary=None, topic="short topic", concept="", how_to_use=""))["IB-0001"]["summary"] == "short topic"
+    assert clean(entry(summary="", topic="", concept="the concept line", how_to_use="x"))["IB-0001"]["summary"] == "the concept line"
 
 
 def test_only_the_items_asked_about_are_taken():

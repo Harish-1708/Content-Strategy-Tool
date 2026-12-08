@@ -59,6 +59,10 @@ ads:
 #   facebook:
 #     pages:                  # Pages whose public posts you want in the Idea Bank (a rival's or an inspiring brand's: the brand's OWN posts are left out of the bank on purpose).
 #       - https://www.facebook.com/PAGE_NAME_HERE      # competitor Pages the Ad Library resolves are read too, with no line here
+social:
+  facebook:
+    pages:                  # Swoveralls' own Page, verified 2026-12-08 (live page "Swoveralls" @swoveralls, 9,280 followers; its posts are already in voice.json; the registry's claim evidence cites a post of it whose offer matches swoveralls.com; Meta's ad trackers show its ads run from a Page of this name)
+      - https://www.facebook.com/swoveralls
 # deep_research:
 #   context: >               # normally written for you from the catalogue; add facts only you know
 #     Anything the catalogue cannot say, for example the audience or the goal of this quarter.

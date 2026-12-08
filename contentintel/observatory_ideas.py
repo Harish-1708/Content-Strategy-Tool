@@ -38,6 +38,12 @@ def items_for(store, slug, snaps, now, days=14):
     return out
 
 
+def waiting_count(store, slug, snaps, now, days=14):
+    """How many of what the Observatory found lately the Idea Bank does not hold yet (F20 M15): the findings the next Collect's bring-in step will look at."""
+    known = {i.get("item_id") for rec in store.read_collected(slug) for i in rec.get("items", [])}
+    return sum(1 for it in items_for(store, slug, snaps, now, days) if f"{SOURCE}:{it['key'].replace(':', '-')}" not in known)
+
+
 def row_of(item, tier):
     return C._row(SOURCE, item["key"].replace(":", "-"), handle=item["handle"], title=item["title"], text=item["summary"] or item["title"], url=item["url"],
                   posted_at=item["at"], details=f"{item['what']} (Observatory; {tier})", found_via=tier)

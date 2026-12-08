@@ -256,6 +256,28 @@ class BuiltinVoice:
         return items, status
 
 
+def actor_discover(seeds, apify, tokens, *, per_query=10, max_queries=2):
+    """(items, note) F20 N10: the Reddit fix that does not wait for a browser or a password. When the discover engine's own Reddit read is refused (a datacentre address gets HTTP 403) AND the public archive had nothing, the SAME Apify Reddit
+    actor that Collect's Reddit step uses (proven live in Collect #86: it returned 21 posts with the stored session) is asked for the brand's market phrases, with the stored session's token (REDDIT_SESSION_B64: cookies, never a password). It is
+    held under the month's shared Apify item cap (a capped pool raises when the cap is used up and the note says so), asks at most `max_queries` phrases a brand and keeps only posts about the phrase (the same whole-word test)."""
+    from . import reddit_posts as RP
+    items, said = [], []
+    if apify is None:
+        return [], "the Reddit actor was not asked: no APIFY_TOKEN"
+    for phrase in list(seeds)[:max_queries]:
+        try:
+            raw = RP._read_with_actor(apify, tokens[0] if tokens else "", phrase, "", per_query)
+        except Exception as exc:                                                                  # noqa: BLE001 - a refusal, the cap or an outage is a note, never a failed discover run
+            said.append(f"the Reddit actor was not available for {phrase!r} ({exc.__class__.__name__}: {str(exc)[:160]})")
+            break
+        for r in (RP.normalize_post(d, phrase) for d in raw if isinstance(d, dict)):
+            if r and on_topic(r, phrase):
+                items.append(_item("reddit", r.get("title"), r.get("url"), r.get("text"), {"score": r.get("likes") or 0, "num_comments": r.get("comments") or 0}, str(r.get("posted_at") or "")[:10],
+                                   r.get("handle") and "r/" + r["handle"] or "", phrase, "discover", ""))
+        said.append(f"{phrase!r}: {len(raw)} read")
+    return items, "Reddit actor with the stored session: " + (", ".join(said) or "no phrase to ask") + f"; {len(items)} on-topic post(s)"
+
+
 def archive_discover(seeds, *, per_query=10, http=None, max_queries=3):
     """(items, note) F17 N10: Reddit posts for the brand's own market phrases from the free public archive (no login, no address of ours), used when the discover engine reports its Reddit read as FAILED
     (Voice discover #65: 'reddit auth-failed' for all three brands, reported by the last30days engine itself: the earlier fallback sat in the backup reader, which never runs when the engine answers).

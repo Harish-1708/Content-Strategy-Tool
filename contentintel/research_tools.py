@@ -166,7 +166,7 @@ def apify_usage_line(lane, led):
             + ("; no call was made: every ask was refused, see the notes above" if not lane.attempted else "") + ").")
 
 
-def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, environ=None, clock=None, judge=None):
+def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, environ=None, clock=None, judge=None, actor_pool=None):
     import os
     import time
     from . import research as research_mod
@@ -232,6 +232,16 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 items = list(items) + got
                 status = {**status, "reddit": f"{status['reddit']} -> {note}" if got else f"{status['reddit']} (the public archive had nothing on-topic either)"}
                 print(f"{slug}: discover: Reddit read failed ({status['reddit'].split(' ->')[0]}); {note}")
+                if not got and getattr(args, "apify", True) is not False:                          # F20 N10: the archive found nothing: the Reddit actor with the stored session is the next route
+                    from . import apify as AP2
+                    raw_pool = AP2.build_apify(environ if environ is not None else os.environ) if actor_pool is None else actor_pool
+                    pool = AP2.capped(raw_pool, store, now, _collect_apify_cap(args))
+                    got2, note2 = VOICE.actor_discover(_seed_keywords(args, store, slug), pool, VOICE.reddit_session_tokens(environ if environ is not None else os.environ))
+                    items = list(items) + got2
+                    spent = AP2.settle_items(raw_pool, store, now, 0, "the Reddit actor in discover")
+                    print(f"{slug}: discover: {note2}" + (f"; {spent}" if spent else ""))
+                    if got2:
+                        status = {**status, "reddit": f"{status['reddit'].split(' ->')[0]} -> {note2}"}
             to_merge = items
             if args.mode == "discover":                                   # only what is about THIS brand's world is saved as audience voice; the rest feeds a small capped trending lane (topics for the seed suggestions), never the voice
                 from . import assets_find as AF2

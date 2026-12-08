@@ -313,6 +313,10 @@ def run_facebook(args, store, now, environ=None, launcher=None, apify=None):
             why = f"FACEBOOK_SESSION_B64 could not be used: {exc}"
     if apify is None:
         apify = build_apify(environ)
+    from .apify import capped
+    from .research_tools import _collect_apify_cap
+    raw_pool = apify
+    apify = capped(raw_pool, store, now, _collect_apify_cap(args))                                  # F20 M16: this read counts against the month's shared cap too
     if why:
         print(f"facebook: {why}")
     worst, run_id = 0, secrets.token_hex(4)
@@ -327,7 +331,7 @@ def run_facebook(args, store, now, environ=None, launcher=None, apify=None):
         if any(n.startswith(f"{slug}: 0 Facebook post(s)") for n in notes):
             worst = 1
     from .apify import settle_items
-    line = settle_items(apify, store, now, 0, "the Facebook Pages")
+    line = settle_items(raw_pool, store, now, 0, "the Facebook Pages")
     if line:
         print(f"facebook: {line}")
     return worst

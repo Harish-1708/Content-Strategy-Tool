@@ -101,6 +101,26 @@ def read_retention(csv_text, duration_seconds=0):
     return {"points": len(pts), "hook_hold": round(first, 3), "mid_hold": round(mid, 3), "end_hold": round(end, 3), "biggest_drop": {"lost": round(drop[0], 3), "from": round(drop[1], 3), "to": round(drop[2], 3)}, "lines": lines}
 
 
+def read_heatmap(info, duration_seconds=0):
+    """Open-source retention route (no Studio export, no login): yt-dlp's 'heatmap' field (YouTube's public 'Most replayed' graph) for any public video.
+    It is RELATIVE replay interest (1.0 = the most replayed moment), not the share of viewers still watching, so the lines say so. Returns the same shape as read_retention."""
+    segs = [h for h in (info or {}).get("heatmap") or [] if isinstance(h, dict) and _f(h.get("value")) is not None and _f(h.get("end_time")) is not None]
+    if len(segs) < 3:
+        return {"points": len(segs), "lines": ["retention: this video has no public 'Most replayed' graph (YouTube shows it only on videos with enough views); nothing to read"]}
+    total = float(duration_seconds or (info or {}).get("duration") or 0) or max(_f(h["end_time"]) for h in segs)
+    segs.sort(key=lambda h: _f(h.get("start_time")) or 0)
+    third = total / 3
+    avg = lambda a, b: (lambda v: sum(v) / len(v) if v else 0.0)([_f(h["value"]) for h in segs if a <= ((_f(h.get("start_time")) or 0) + _f(h["end_time"])) / 2 < b])   # noqa: E731
+    first, mid, last = avg(0, third), avg(third, 2 * third), avg(2 * third, total + 1)
+    peak = max(segs, key=lambda h: _f(h["value"]))
+    lo = min(segs[: max(1, len(segs) // 2)] if len(segs) > 4 else segs, key=lambda h: _f(h["value"]))
+    lines = ["retention (open-source 'Most replayed', relative replay interest, not the share of viewers still watching): "
+             f"first third {first:.0%}, middle third {mid:.0%}, last third {last:.0%} of the peak.",
+             f"retention: the most replayed moment is at {_f(peak.get('start_time')) or 0:.0f}s; the quietest stretch of the first half is at {_f(lo.get('start_time')) or 0:.0f}s."]
+    lines.append("retention: replay interest is lowest in the opening third: look at the hook." if first < min(mid, last) else "retention: the opening third is not the weakest part.")
+    return {"points": len(segs), "kind": "heatmap", "first_third": round(first, 3), "mid_third": round(mid, 3), "last_third": round(last, 3), "peak_at": _f(peak.get("start_time")) or 0, "lines": lines}
+
+
 def _f(value):
     try:
         return float(str(value).strip().replace("%", "").replace(",", "."))

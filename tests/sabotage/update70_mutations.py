@@ -1158,3 +1158,13 @@ U74A = [                       # Update 73 v18 (follow-up 19): the new v18 code
     ('u74-accounting-tol', 'contentintel/reviews_cli.py', "tolerance={e.get('tolerance', 0)}", 'tolerance=0', 'tolerance not shown'),
     ('u74-move-pass', 'contentintel/drive.py', '"removeParents": ",".join(old)', '"removeParents": ""', 'a move copies instead of moving'),
 ]
+U75A = [                       # Update 73 v19 (follow-up 20): the new v19 code
+    ('u75-cap-room', 'contentintel/apify.py', 'return max(0, int(self.cap - self._used - self._spent))', 'return int(self.cap)', 'the shared cap never shrinks'),
+    ('u75-cap-clip', 'contentintel/apify.py', 'max_items=min(int(asked), room), **kw)', 'max_items=int(asked), **kw)', 'a read may exceed the room left'),
+    ('u75-giveback', 'contentintel/ideabank.py', 'self.used = max(0, self.used - n)\n        usage = self.store.read_claude_usage()', 'self.used = self.used\n        usage = self.store.read_claude_usage()', 'free-pool answers still count as Claude calls'),
+    ('u75-allow', 'contentintel/services.py', '        if not self.allow_claude:\n            from .providers import ProviderError', '        if False:\n            from .providers import ProviderError', 'Claude is asked after the monthly limit'),
+    ('u75-minscore', 'observatory.yaml', 'min_score: 35', 'min_score: 55', 'the discovery floor goes back up'),
+    ('u75-heat-first', 'contentintel/youtube_lint.py', '"retention: replay interest is lowest in the opening third: look at the hook." if first < min(mid, last)', '"retention: replay interest is lowest in the opening third: look at the hook." if first > min(mid, last)', 'the hook verdict is inverted'),
+    ('u75-heat-min', 'contentintel/youtube_lint.py', 'if len(segs) < 3:\n        return {"points": len(segs), "lines": ["retention: this video has no public', 'if len(segs) < 0:\n        return {"points": len(segs), "lines": ["retention: this video has no public', 'a one-point graph is read as a result'),
+    ('u75-pillow', 'requirements.txt', 'Pillow>=11.3', 'Pillow>=10.0', 'AVIF pictures are dropped again'),
+]

@@ -388,7 +388,7 @@ def good(idea_id, rel=80, **kw):
 @pytest.mark.parametrize("entry,kept", [
     (good("IB-0001"), True), (good("IB-0001", 0), True), (good("IB-0001", 100), True), (good("IB-0001", 79.6), True),
     (good("IB-0001", 101), False), (good("IB-0001", -1), False), (good("IB-0001", True), False), (good("IB-0001", "80"), False), (good("IB-0001", None), False),
-    (good("IB-0009"), False), ({**good("IB-0001"), "summary": "  "}, False), ({**good("IB-0001"), "summary": None}, False), ("text", False), (None, False)])
+    (good("IB-0009"), False), ({**good("IB-0001", topic="", how_to_use=""), "summary": "  "}, False), ({**good("IB-0001", topic="", how_to_use=""), "summary": None}, False), ({**good("IB-0001"), "summary": None}, True), ("text", False), (None, False)])
 def test_only_valid_scores_are_kept(entry, kept):
     assert bool(IB.clean_scores({"items": [entry]}, {"IB-0001"})) is kept
 

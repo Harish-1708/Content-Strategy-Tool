@@ -89,6 +89,14 @@ class YtDlpYouTube:
             raise K.Failure(K.UPSTREAM_BROKEN, "yt-dlp returned nothing for this video")
         return [_row(json.loads(lines[-1]))]
 
+    def info(self, target):
+        """The whole yt-dlp info dict for one video (it carries 'heatmap', the public Most-replayed graph)."""
+        url = target if target.startswith("http") else f"https://www.youtube.com/watch?v={target}"
+        lines = [ln for ln in self._ytdlp(["--dump-json", "--skip-download", url]).splitlines() if ln.strip()]
+        if not lines:
+            raise K.Failure(K.UPSTREAM_BROKEN, "yt-dlp returned nothing for this video")
+        return json.loads(lines[-1])
+
     def subtitle(self, target, langs="en,en-orig"):
         url = target if target.startswith("http") else f"https://www.youtube.com/watch?v={target}"
         wanted = [x.strip() for x in langs.split(",") if x.strip()]

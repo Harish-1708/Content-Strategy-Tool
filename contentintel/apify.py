@@ -422,8 +422,15 @@ class Apify(Provider):
                     return int(payload[key])
         return None
 
-    def run(self, actor, payload, *, max_items, max_cost_usd, timeout=280, mode="auto", poll_interval=5,
-            max_wait=900, since=None, until=None):
+    items_read = 0                                                                        # F20: a single key counts what it read too (F19 M13 counted only a pool, so a one-key setup would have left the month's counter still)
+
+    def run(self, actor, payload, **kwargs):
+        got = self._run(actor, payload, **kwargs)
+        self.items_read = self.items_read + len(got or [])
+        return got
+
+    def _run(self, actor, payload, *, max_items, max_cost_usd, timeout=280, mode="auto", poll_interval=5,
+             max_wait=900, since=None, until=None):
         """Run an actor and return its items, at most max_items, within the max_cost_usd ceiling
         Apify enforces per call. mode: "auto" (sync for a small ask, async above SYNC_MAX_ITEMS),
         "sync" or "async". poll_interval is the seconds between status reads of an async run;
@@ -590,6 +597,36 @@ def best_key_left(client):
     readings = client.usages() if hasattr(client, "usages") else [client.usage() if hasattr(client, "usage") else None]
     known = [max(0.0, r["limit"] - r["used"]) for r in readings if r is not None]
     return max(known) if known else None
+
+
+class CappedApify:
+    """F20 M16: the month's shared Apify item cap (collectors.apify.monthly_items) held in front of a pool that has no cap of its own. Collect and Voice stopped at the cap; the Facebook, Reddit and footage reads did not look at it, which is how Collect #86's Reddit read took the counter from 1187 to 1208 of 1200. Now: a call asks for no more than the items still left under the cap, and when none are left it is NOT made (it raises ProviderConfigError, which each caller already treats as 'this route is unavailable', and the next route - the public archive for Reddit - answers). Money already spent is never undone: the counter only stops further reads."""
+
+    def __init__(self, inner, used, cap):
+        self._inner, self._used, self.cap, self._spent = inner, float(used), int(cap), 0
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+    def room(self):
+        return max(0, int(self.cap - self._used - self._spent))
+
+    def run(self, actor, payload, max_items=None, **kw):
+        room = self.room()
+        if room <= 0:
+            raise ProviderConfigError(f"the month's shared Apify item cap is used up ({self._used + self._spent:g} of {self.cap}): no Apify read was made; the next route answers instead")
+        asked = max_items if max_items else room
+        got = self._inner.run(actor, payload, max_items=min(int(asked), room), **kw)
+        self._spent += len(got or [])
+        return got
+
+
+def capped(apify, store, now, cap):
+    """The pool wrapped in the shared monthly cap, or None when there is no pool."""
+    if apify is None:
+        return None
+    from .research import Ledger
+    return CappedApify(apify, Ledger(store.load_usage(), now[:7]).month_used("apify_items"), cap)
 
 
 def settle_items(apify, store, now, already=0, label="this step"):
