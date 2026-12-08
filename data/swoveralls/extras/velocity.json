@@ -1,80 +1,80 @@
 {
  "combined": {
-  "direction": "steady",
+  "direction": "slowing down",
   "enough": true,
-  "events": 782,
-  "momentum": 1.031,
-  "note": "steady: 397 event(s) in the last 2 weeks against 385 in the 2 before, over 4 week(s) of history",
-  "score": 0.512,
+  "events": 956,
+  "momentum": 0.629,
+  "note": "slowing down: 369 event(s) in the last 2 weeks against 587 in the 2 before, over 4 week(s) of history",
+  "score": 0.323,
   "sites": 7,
-  "velocity": -10.2,
+  "velocity": -64.0,
   "weeks": 4
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
  "sites": {
   "Emmafy": {
-   "direction": "speeding up",
+   "direction": "steady",
    "enough": true,
-   "momentum": 1.957,
-   "note": "speeding up: 181 event(s) in the last 2 weeks against 92 in the 2 before, over 4 week(s) of history",
-   "score": 0.745,
-   "velocity": 16.9,
+   "momentum": 0.809,
+   "note": "steady: 151 event(s) in the last 2 weeks against 187 in the 2 before, over 4 week(s) of history",
+   "score": 0.416,
+   "velocity": -9.0,
    "weeks": 4
   },
   "Free the Sheep": {
    "direction": "slowing down",
    "enough": true,
-   "momentum": 0.607,
-   "note": "slowing down: 73 event(s) in the last 2 weeks against 121 in the 2 before, over 4 week(s) of history",
-   "score": 0.31,
-   "velocity": -17.6,
+   "momentum": 0.41,
+   "note": "slowing down: 65 event(s) in the last 2 weeks against 160 in the 2 before, over 4 week(s) of history",
+   "score": 0.194,
+   "velocity": -27.5,
    "weeks": 4
   },
   "Kayarize": {
-   "direction": "steady",
+   "direction": "slowing down",
    "enough": true,
-   "momentum": 0.977,
-   "note": "steady: 41 event(s) in the last 2 weeks against 42 in the 2 before, over 4 week(s) of history",
-   "score": 0.491,
-   "velocity": -0.3,
+   "momentum": 0.742,
+   "note": "slowing down: 45 event(s) in the last 2 weeks against 61 in the 2 before, over 4 week(s) of history",
+   "score": 0.383,
+   "velocity": -5.4,
    "weeks": 4
   },
   "Kortney and Karlee": {
    "direction": "slowing down",
    "enough": true,
-   "momentum": 0.667,
-   "note": "slowing down: 1 event(s) in the last 2 weeks against 2 in the 2 before, over 4 week(s) of history",
-   "score": 0.343,
-   "velocity": -0.5,
+   "momentum": 0.25,
+   "note": "slowing down: 0 event(s) in the last 2 weeks against 3 in the 2 before, over 4 week(s) of history",
+   "score": 0.098,
+   "velocity": -0.7,
    "weeks": 4
   },
   "Madepants": {
    "direction": "slowing down",
    "enough": true,
-   "momentum": 0.676,
-   "note": "slowing down: 47 event(s) in the last 2 weeks against 70 in the 2 before, over 4 week(s) of history",
-   "score": 0.348,
-   "velocity": -7.3,
+   "momentum": 0.505,
+   "note": "slowing down: 47 event(s) in the last 2 weeks against 94 in the 2 before, over 4 week(s) of history",
+   "score": 0.251,
+   "velocity": -13.9,
    "weeks": 4
   },
   "SKIMS": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 0
+   "weeks": 1
   },
   "The Oodie": {
-   "direction": "steady",
+   "direction": "slowing down",
    "enough": true,
-   "momentum": 0.932,
-   "note": "steady: 54 event(s) in the last 2 weeks against 58 in the 2 before, over 4 week(s) of history",
-   "score": 0.472,
-   "velocity": -1.4,
+   "momentum": 0.735,
+   "note": "slowing down: 60 event(s) in the last 2 weeks against 82 in the 2 before, over 4 week(s) of history",
+   "score": 0.379,
+   "velocity": -7.8,
    "weeks": 4
   }
  },
- "updated": "2026-12-07T10:16:38Z"
+ "updated": "2026-12-08T02:38:59Z"
 }
