@@ -6313,8 +6313,8 @@
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 9,
-      "tokens": 4825
+      "requests": 57,
+      "tokens": 30417
      },
      "general_json": {
       "cost_usd": 0.0,
@@ -6340,23 +6340,23 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 21,
-      "tokens_in": 31131,
-      "tokens_out": 1423
+      "requests": 69,
+      "tokens_in": 52019,
+      "tokens_out": 6127
      }
     },
     "cost_usd": 0.0,
     "failures": 7,
-    "latency_ms": 48142,
-    "requests": 21,
-    "tokens_in": 31131,
-    "tokens_out": 1423
+    "latency_ms": 205122,
+    "requests": 69,
+    "tokens_in": 52019,
+    "tokens_out": 6127
    },
    "cohere": {
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 3,
+      "requests": 11,
       "tokens": 0
      },
      "inspiration_json": {
@@ -6368,7 +6368,7 @@
     "by_model": {
      "command-a-03-2025": {
       "cost_usd": 0.0,
-      "requests": 5,
+      "requests": 13,
       "tokens_in": 0,
       "tokens_out": 0
      },
@@ -6392,9 +6392,9 @@
      }
     },
     "cost_usd": 0.0,
-    "failures": 11,
+    "failures": 19,
     "latency_ms": 0,
-    "requests": 11,
+    "requests": 19,
     "tokens_in": 0,
     "tokens_out": 0
    },
@@ -6442,8 +6442,8 @@
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 9,
-      "tokens": 7551
+      "requests": 50,
+      "tokens": 37594
      },
      "general_json": {
       "cost_usd": 0.0,
@@ -6469,9 +6469,9 @@
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 27,
-      "tokens_in": 24270,
-      "tokens_out": 23212
+      "requests": 68,
+      "tokens_in": 41641,
+      "tokens_out": 35884
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
@@ -6481,11 +6481,11 @@
      }
     },
     "cost_usd": 0.0,
-    "failures": 32,
-    "latency_ms": 121316,
-    "requests": 74,
-    "tokens_in": 69082,
-    "tokens_out": 76545
+    "failures": 36,
+    "latency_ms": 155348,
+    "requests": 115,
+    "tokens_in": 86453,
+    "tokens_out": 89217
    },
    "kilo": {
     "by_lane": {
@@ -6523,6 +6523,11 @@
    },
    "openrouter": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 11,
+      "tokens": 22039
+     },
      "general_json": {
       "cost_usd": 0.0,
       "requests": 3,
@@ -6566,9 +6571,9 @@
      },
      "openrouter/free": {
       "cost_usd": 0.0,
-      "requests": 5,
-      "tokens_in": 11642,
-      "tokens_out": 27406
+      "requests": 16,
+      "tokens_in": 16394,
+      "tokens_out": 44693
      },
      "qwen/qwen3-coder:free": {
       "cost_usd": 0.0,
@@ -6585,10 +6590,10 @@
     },
     "cost_usd": 0.0,
     "failures": 6,
-    "latency_ms": 1651128,
-    "requests": 23,
-    "tokens_in": 36541,
-    "tokens_out": 87381
+    "latency_ms": 1883169,
+    "requests": 34,
+    "tokens_in": 41293,
+    "tokens_out": 104668
    },
    "ovh": {
     "by_lane": {
