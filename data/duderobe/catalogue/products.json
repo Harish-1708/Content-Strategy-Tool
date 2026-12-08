@@ -431,7 +431,7 @@
      "title": "Desert Camo / S-M"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50310722650398,
      "options": [
@@ -2579,7 +2579,7 @@
      "title": "Grey / L-XL"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 31947263901777,
      "options": [

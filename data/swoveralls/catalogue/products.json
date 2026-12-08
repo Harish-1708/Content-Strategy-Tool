@@ -2796,7 +2796,7 @@
      "title": "4/5Y / GooBle Search"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": 59.0,
      "id": 53311682543727,
      "options": [
@@ -4611,8 +4611,26 @@
    ],
    "title": "Swoveralls - Buffalo Plaid",
    "url": "https://swoveralls.com/products/swoveralls-buffalo-plaid",
-   "variant_count": 7,
+   "variant_count": 8,
    "variants": [
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 68896475054191,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XS"
+      },
+      {
+       "name": "Color",
+       "value": "Buffalo Plaid"
+      }
+     ],
+     "price": 110.0,
+     "sku": "SWPANTS-Z05-XS",
+     "title": "XS / Buffalo Plaid"
+    },
     {
      "available": false,
      "compare_at_price": null,
@@ -5091,8 +5109,26 @@
    ],
    "title": "Swoveralls - Cosmic",
    "url": "https://swoveralls.com/products/swoveralls-cosmic",
-   "variant_count": 7,
+   "variant_count": 8,
    "variants": [
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 68896471679087,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XS"
+      },
+      {
+       "name": "Color",
+       "value": "Cosmic"
+      }
+     ],
+     "price": 110.0,
+     "sku": "SWPANTS-BPR-XS",
+     "title": "XS / Cosmic"
+    },
     {
      "available": false,
      "compare_at_price": null,
@@ -5333,8 +5369,26 @@
    ],
    "title": "Swoveralls - Dancing Skeletons",
    "url": "https://swoveralls.com/products/swoveralls-dancing-skeletons",
-   "variant_count": 7,
+   "variant_count": 8,
    "variants": [
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 68896473088111,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XS"
+      },
+      {
+       "name": "Color",
+       "value": "Dancing Skeletons"
+      }
+     ],
+     "price": 110.0,
+     "sku": "SWPANTS-BKX-XS",
+     "title": "XS / Dancing Skeletons"
+    },
     {
      "available": false,
      "compare_at_price": null,
@@ -5906,7 +5960,7 @@
      "title": "S / Dino Forest Green"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 67789203701871,
      "options": [
@@ -5978,7 +6032,7 @@
      "title": "2XL / Dino Forest Green"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 67789203832943,
      "options": [
@@ -9774,8 +9828,26 @@
    ],
    "title": "Swoveralls - Something 90s",
    "url": "https://swoveralls.com/products/swoveralls-something-90s",
-   "variant_count": 7,
+   "variant_count": 8,
    "variants": [
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 68896475545711,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XS"
+      },
+      {
+       "name": "Color",
+       "value": "Jammers"
+      }
+     ],
+     "price": 110.0,
+     "sku": "SWPANTS-ZOF-XS",
+     "title": "XS / Jammers"
+    },
     {
      "available": false,
      "compare_at_price": null,
@@ -9885,7 +9957,7 @@
      "title": "3XL / Jammers"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753433227375,
      "options": [
@@ -10501,8 +10573,26 @@
    ],
    "title": "Swoveralls - Trash Pandas",
    "url": "https://swoveralls.com/products/swoveralls-trash-pandas",
-   "variant_count": 7,
+   "variant_count": 8,
    "variants": [
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 68896474169455,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XS"
+      },
+      {
+       "name": "Color",
+       "value": "Trash Pandas"
+      }
+     ],
+     "price": 110.0,
+     "sku": "SWPANTS-DHL-XS",
+     "title": "XS / Trash Pandas"
+    },
     {
      "available": false,
      "compare_at_price": null,
