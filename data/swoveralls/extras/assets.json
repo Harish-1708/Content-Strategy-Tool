@@ -1,6 +1,42 @@
 {
  "assets": [
   {
+   "attribution": "swoveralls.com (the brand's own site)",
+   "creator": "swoveralls.com",
+   "found_at": "2026-12-09T09:12:07Z",
+   "found_with": "the brand's own site",
+   "kind": "image",
+   "license": "brand-own",
+   "license_url": "",
+   "license_version": "",
+   "page": "https://swoveralls.com",
+   "query": "swoveralls",
+   "relevance": 1.0,
+   "source": "brand site",
+   "thumbnail": "https://swoveralls.com/cdn/shop/files/thick-fleece-hero-desktop.jpg?v=1796392220&amp;width=3840",
+   "title": "Marcus in Winter Peaks and Riley in Topo Thick Fleece Swoveralls, laughing in a snowy park",
+   "url": "https://swoveralls.com/cdn/shop/files/thick-fleece-hero-desktop.jpg?v=1796392220&amp;width=3840",
+   "via": "brand_site"
+  },
+  {
+   "attribution": "swoveralls.com (the brand's own site)",
+   "creator": "swoveralls.com",
+   "found_at": "2026-12-09T09:12:07Z",
+   "found_with": "the brand's own site",
+   "kind": "image",
+   "license": "brand-own",
+   "license_url": "",
+   "license_version": "",
+   "page": "https://swoveralls.com",
+   "query": "swoveralls",
+   "relevance": 1.0,
+   "source": "brand site",
+   "thumbnail": "https://swoveralls.com/cdn/shop/files/thick-fleece-hero-mobile-v2.jpg?v=1796403615&amp;width=1500",
+   "title": "Marcus in Winter Peaks and Riley in Topo Thick Fleece Swoveralls, laughing in a snowy park",
+   "url": "https://swoveralls.com/cdn/shop/files/thick-fleece-hero-mobile-v2.jpg?v=1796403615&amp;width=1500",
+   "via": "brand_site"
+  },
+  {
    "attribution": "822640 on Pixabay",
    "found_at": "2026-12-02T21:47:25Z",
    "found_with": "sweatpant overalls",
