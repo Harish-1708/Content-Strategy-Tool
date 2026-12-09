@@ -5,10 +5,6 @@
   "tiktok": 111
  },
  "days": {
-  "2026-11-18": {
-   "meta_ads": 25,
-   "tiktok": 2
-  },
   "2026-11-25": {
    "instagram": 2,
    "meta_ads": 61,
@@ -67,17 +63,13 @@
    "instagram": 1,
    "meta_ads": 14,
    "tiktok": 4
+  },
+  "2026-12-09": {
+   "instagram": 1
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-04T02:51:30Z",
-    "by": "agent-browser trial",
-    "detail": "1792700 characters of page",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-05T03:19:52Z",
     "by": "collect",
@@ -140,6 +132,13 @@
     "detail": "login unknown; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 35/100: ash.hin Saludos cordiales!",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-09T02:21:13Z",
+    "by": "footage",
+    "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
+    "pages": 1,
+    "state": "error"
    }
   ],
   "meta_ads": [
@@ -288,17 +287,17 @@
   ]
  },
  "last": {
-  "instagram": "2026-12-08T11:50:05Z",
+  "instagram": "2026-12-09T02:21:13Z",
   "meta_ads": "2026-12-08T14:39:41Z",
   "tiktok": "2026-12-08T14:39:41Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-08T11:50:05Z",
-   "by": "acceptance",
-   "detail": "login unknown; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 35/100: ash.hin Saludos cordiales!",
+   "at": "2026-12-09T02:21:13Z",
+   "by": "footage",
+   "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
    "pages": 1,
-   "state": "ok"
+   "state": "error"
   },
   "meta_ads": {
    "at": "2026-12-08T14:39:41Z",
