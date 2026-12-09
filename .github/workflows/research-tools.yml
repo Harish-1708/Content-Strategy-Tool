@@ -17,7 +17,7 @@ on:
       tool:
         description: "What to run"
         type: choice
-        options: [voice, analyze, pool, assets, motion, pageid, apify-budget, analytics, install]
+        options: [voice, analyze, pool, assets, motion, pageid, apify-budget, analytics, retention, install]
         default: voice
       brand:
         description: "voice and assets: brand folder name (for example swoveralls) or all (voice only)"
@@ -42,7 +42,7 @@ on:
         options: [quick, deep]
         default: quick
       url:
-        description: "analyze: a public video address (TikTok, Instagram, Facebook, YouTube...). pageid: a Facebook page address, for example https://www.facebook.com/Chobani (put the brand's name, Chobani, in the topic box so a regional page such as chobaniau can be recognised)"
+        description: "analyze: a public video address (TikTok, Instagram, Facebook, YouTube...). retention: a public YouTube video address (needs a single brand in the brand box). pageid: a Facebook page address, for example https://www.facebook.com/Chobani (put the brand's name, Chobani, in the topic box so a regional page such as chobaniau can be recognised)"
         required: false
         default: ""
       kind:
@@ -133,6 +133,7 @@ jobs:
           case "$TOOL" in
             voice) keys=(last30days) ;;
             analyze) keys=(yt_dlp) ;;
+            retention) keys=(yt_dlp) ;;
             pool) keys=(omniroute_catalog) ;;
             motion) keys=(opus_video_prompts) ;;
             install) keys=(last30days yt_dlp omniroute_catalog opus_video_prompts fb_ads_library_mcp) ;;
@@ -207,6 +208,9 @@ jobs:
             motion) args=(motion --query "$TOPIC") ;;
             apify-budget) args=(apify-budget) ;;
             analytics) args=(analytics --brand "$BRAND") ;;
+            retention)
+              if [ -z "$VIDEO_URL" ] || [ -z "$BRAND" ] || [ "$BRAND" = "all" ]; then echo "retention: needs a public YouTube video address in the url box and ONE brand in the brand box (not all); nothing was read."; exit 1; fi
+              args=(learn --action retention --brand "$BRAND" --url "$VIDEO_URL") ;;
             pageid) args=(pageid --url "$VIDEO_URL"); if [ -n "$TOPIC" ]; then args+=(--name "$TOPIC"); fi ;;
             install) echo "Connections installed in the step above."; exit 0 ;;
           esac
