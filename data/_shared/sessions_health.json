@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-08T11:55:20Z",
+    "checked_at": "2026-12-09T05:56:38Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,16 +13,16 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-08T11:55:20Z",
-    "days_left": 359,
+    "checked_at": "2026-12-09T05:56:38Z",
+    "days_left": 358,
     "evidence": {
       "body_ids": [
         "splash-screen",
-        "mount_0_0_8C",
+        "mount_0_0_TU",
         "B:0",
         "B:1",
-        "B:2",
-        "B:3"
+        "right_rail_container",
+        "B:2"
       ],
       "cookies_back": [
         "c_user",
@@ -62,7 +62,7 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 362,
+      "scripts": 344,
       "status": 200,
       "text_chars": 0,
       "title": "Facebook",
@@ -70,7 +70,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-12-03",
-    "proved_on": "2026-12-08T11:55:20Z",
+    "proved_on": "2026-12-09T05:56:38Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state",
     "state": "ACCEPTED",
@@ -78,8 +78,8 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-08T11:55:20Z",
-    "days_left": 359,
+    "checked_at": "2026-12-09T05:56:38Z",
+    "days_left": 358,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
@@ -87,13 +87,13 @@
     "expires_on": "2027-12-03",
     "proved_on": "2026-12-04T07:12:20Z",
     "proved_via": "browser",
-    "reason": "the page gave no sign of being logged in or logged out (it may be an error or a half-drawn page), so it is not counted as a refusal and the proof is kept; it is looked at again on the next check, and after 3 such checks in a row it is treated as refused (this is check 1)",
+    "reason": "the page gave no sign of being logged in or logged out (it may be an error or a half-drawn page), so it is not counted as a refusal and the proof is kept; it is looked at again on the next check, and after 3 such checks in a row it is treated as refused (this is check 2)",
     "state": "UNCONFIRMED",
-    "unconfirmed_streak": 1
+    "unconfirmed_streak": 2
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-08T11:55:20Z",
+    "checked_at": "2026-12-09T05:56:38Z",
     "days_left": 338,
     "evidence": {
       "body_ids": [],
@@ -158,16 +158,16 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-09T03:25:20Z",
-    "days_left": 175,
+    "checked_at": "2026-12-09T05:56:38Z",
+    "days_left": 174,
     "evidence": {
       "body_ids": [
         "shreddit-skip-link",
         "t2_2s8r268yb6",
-        "ef315d93-ae08-4f5d-ae67-e54d20fa8109",
-        "ef315d93-ae08-4f5d-ae67-e54d20fa8109",
         "hamburger-button-tooltip",
-        "navbar-menu-button"
+        "navbar-menu-button",
+        "reddit-logo",
+        "advertise-button"
       ],
       "cookies_back": [
         "FPID",
@@ -240,7 +240,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2026-12-09T03:25:20Z",
+    "proved_on": "2026-12-09T05:56:38Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state",
     "state": "ACCEPTED",
@@ -248,14 +248,14 @@
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-08T11:55:20Z",
-    "days_left": 154,
+    "checked_at": "2026-12-09T05:56:38Z",
+    "days_left": 153,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2026-12-08T11:55:20Z",
+    "proved_on": "2026-12-09T05:56:38Z",
     "proved_via": "browser",
     "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1)",
     "state": "ACCEPTED",
@@ -263,7 +263,7 @@
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-08T11:55:20Z",
+    "checked_at": "2026-12-09T05:56:38Z",
     "days_left": 338,
     "evidence": {
       "body_ids": [
@@ -297,7 +297,7 @@
         "twid"
       ],
       "fetched_with": "browser",
-      "html_chars": 47224,
+      "html_chars": 47223,
       "html_truncated": false,
       "landed": "https://x.com/home",
       "logged_in_found": [],
@@ -334,7 +334,7 @@
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-08T11:55:20Z",
+    "checked_at": "2026-12-09T05:56:38Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
