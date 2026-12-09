@@ -26,18 +26,18 @@
   },
   "duderobe-personalization": {
    "app": "Judge.me",
-   "attempts": 7,
+   "attempts": 8,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, otlp-http-production.shopifysvc.com, shop.app, app.consentmo.com, www.affirm.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, slidecart.useamp.com, features.affirm.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, otlp-http-production.shopifysvc.com, www.affirm.com, api-v2.getripple.ai, features.affirm.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "gift-card-1": {
    "app": "Judge.me",
@@ -50,22 +50,22 @@
    "note": "",
    "pages": 1,
    "product_id": "7009053737041",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "indoorcamo": {
    "app": "Judge.me",
    "attempts": 0,
    "browser_checked": true,
-   "claimed_total": 2477,
+   "claimed_total": 2479,
    "complete": false,
    "found": 998,
    "id_source": "the page's own product number",
-   "note": "page 101 repeated reviews already read from this product: stopped; other sort orders were tried: 1024 held now of the app's 2477; the review app says 2477 reviews, 1024 were read",
+   "note": "page 101 repeated reviews already read from this product: stopped; other sort orders were tried: 1026 held now of the app's 2479; the review app says 2479 reviews, 1026 were read",
    "pages": 110,
    "product_id": "9916033073438",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
    "topup_at": "2026-12-02T19:08:30Z"
   },
@@ -104,9 +104,9 @@
    "note": "",
    "pages": 1,
    "product_id": "8927175672094",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "luxury-mens-hooded-bathrobe": {
    "app": "Judge.me",
@@ -116,12 +116,12 @@
    "complete": true,
    "found": 2,
    "id_source": "the page's own product number",
-   "note": "the app's total (2477) is the same one it gave indoorcamo: a store-wide count, not this product's own, so it is not held against this product",
+   "note": "the app's total (2479) is the same one it gave indoorcamo: a store-wide count, not this product's own, so it is not held against this product",
    "pages": 2,
    "product_id": "1363889356843",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "one-second-flannel": {
    "app": "Judge.me",
@@ -134,24 +134,24 @@
    "note": "",
    "pages": 1,
    "product_id": "9984465994014",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "pants": {
    "app": "Judge.me",
    "attempts": 0,
    "browser_checked": true,
-   "claimed_total": 342,
+   "claimed_total": 344,
    "complete": true,
-   "found": 10,
+   "found": 20,
    "id_source": "the page's own product number",
-   "note": "338 reviews with text are held of the app's 342 (the other 4 are ratings with no text, which are not kept)",
-   "pages": 1,
+   "note": "340 reviews with text are held of the app's 344 (the other 4 are ratings with no text, which are not kept)",
+   "pages": 2,
    "product_id": "711287898155",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "reversible-hoodie-f25": {
    "app": "Judge.me",
@@ -164,9 +164,9 @@
    "note": "",
    "pages": 1,
    "product_id": "9747382927646",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "shorts": {
    "app": "Judge.me",
@@ -179,9 +179,9 @@
    "note": "283 reviews with text are held of the app's 287 (the other 4 are ratings with no text, which are not kept)",
    "pages": 1,
    "product_id": "711295500331",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-brothrow": {
    "app": "Judge.me",
@@ -194,69 +194,69 @@
    "note": "",
    "pages": 1,
    "product_id": "10084653662494",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-couch-setup-bundle": {
    "app": "Judge.me",
-   "attempts": 7,
+   "attempts": 8,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, otlp-http-production.shopifysvc.com, app.consentmo.com, www.affirm.com, slidecart.useamp.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, features.affirm.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, www.affirm.com, otlp-http-production.shopifysvc.com, features.affirm.com, api-v2.getripple.ai, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-couple-bundle-1": {
    "app": "Judge.me",
-   "attempts": 7,
+   "attempts": 8,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, www.affirm.com, otlp-http-production.shopifysvc.com, slidecart.useamp.com, features.affirm.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, www.affirm.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, slidecart.useamp.com, api-v2.getripple.ai and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-dad-littledude-bundle": {
    "app": "Judge.me",
-   "attempts": 7,
+   "attempts": 8,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, www.affirm.com, app.consentmo.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, slidecart.useamp.com, features.affirm.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, www.affirm.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, features.affirm.com, api-v2.getripple.ai and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-family-bundle-1": {
    "app": "Judge.me",
-   "attempts": 7,
+   "attempts": 8,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, www.affirm.com, slidecart.useamp.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, api-v2.getripple.ai and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, www.affirm.com, features.affirm.com, api-v2.getripple.ai, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-hef-luxury-smoking-robe-by-duderobe": {
    "app": "Judge.me",
@@ -266,81 +266,84 @@
    "complete": true,
    "found": 2,
    "id_source": "the page's own product number",
-   "note": "the app's total (2477) is the same one it gave indoorcamo: a store-wide count, not this product's own, so it is not held against this product",
+   "note": "the app's total (2479) is the same one it gave indoorcamo: a store-wide count, not this product's own, so it is not held against this product",
    "pages": 2,
    "product_id": "9904126296350",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-mom-me-bundle": {
    "app": "Judge.me",
-   "attempts": 7,
+   "attempts": 8,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, www.affirm.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, slidecart.useamp.com, api-v2.getripple.ai and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, www.affirm.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, features.affirm.com, slidecart.useamp.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-sherobe": {
    "app": "Judge.me",
    "attempts": 0,
    "browser_checked": true,
-   "claimed_total": 43,
+   "claimed_total": 44,
    "complete": true,
    "found": 20,
    "id_source": "the page's own product number",
    "note": "",
    "pages": 2,
    "product_id": "10055698743582",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-ufc-duderobe-black": {
    "complete": false,
    "found": 998,
-   "note": "stopped at the page limit (600 pages)",
+   "note": "no longer in the catalogue: not read again (the earlier stop 'stopped at the page limit (600 pages)' no longer applies); its reviews stay held",
    "pages": 600,
    "read_at": "2026-11-27T05:20:45Z",
+   "retired": true,
    "topup_at": ""
   },
   "the-ufc-duderobe-grey": {
    "complete": false,
    "found": 998,
-   "note": "stopped at the page limit (600 pages)",
+   "note": "no longer in the catalogue: not read again (the earlier stop 'stopped at the page limit (600 pages)' no longer applies); its reviews stay held",
    "pages": 600,
    "read_at": "2026-11-27T05:20:45Z",
+   "retired": true,
    "topup_at": ""
   },
   "the-ufc-duderobe-navy": {
    "complete": false,
    "found": 998,
-   "note": "stopped at the page limit (600 pages)",
+   "note": "no longer in the catalogue: not read again (the earlier stop 'stopped at the page limit (600 pages)' no longer applies); its reviews stay held",
    "pages": 600,
    "read_at": "2026-11-27T05:20:45Z",
+   "retired": true,
    "topup_at": ""
   },
   "the-whole-house-bundle": {
    "app": "Judge.me",
-   "attempts": 7,
+   "attempts": 8,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, www.affirm.com, slidecart.useamp.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, api-v2.getripple.ai and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, www.affirm.com, features.affirm.com, api-v2.getripple.ai, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T02:28:10Z",
+   "read_at": "2026-12-09T11:30:19Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T02:28:10Z"
+   "topup_at": "2026-12-09T11:30:19Z"
   },
   "the-whole-outfit": {
    "complete": true,
@@ -353,17 +356,19 @@
   "u-michigan-duderobe": {
    "complete": false,
    "found": 998,
-   "note": "stopped at the page limit (600 pages)",
+   "note": "no longer in the catalogue: not read again (the earlier stop 'stopped at the page limit (600 pages)' no longer applies); its reviews stay held",
    "pages": 600,
    "read_at": "2026-11-27T05:20:45Z",
+   "retired": true,
    "topup_at": ""
   },
   "usa-duderobe": {
    "complete": false,
    "found": 998,
-   "note": "stopped at the page limit (600 pages)",
+   "note": "no longer in the catalogue: not read again (the earlier stop 'stopped at the page limit (600 pages)' no longer applies); its reviews stay held",
    "pages": 600,
    "read_at": "2026-11-27T05:20:45Z",
+   "retired": true,
    "topup_at": ""
   },
   "welcome-home-tee-hazy-days": {
@@ -375,9 +380,64 @@
    "topup_at": "2026-11-27T05:20:45Z"
   }
  },
- "count": 1802,
+ "count": 1809,
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [
+  {
+   "body": "For granddaughter and now I want one. They are great",
+   "date": "2026-12-09",
+   "handle": "the-sherobe",
+   "id": "RV-ccb779a6",
+   "rating": 5,
+   "reviewer": "Donna",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/the-sherobe"
+  },
+  {
+   "body": "nice on the size!",
+   "date": "2026-12-09",
+   "handle": "indoorcamo",
+   "id": "RV-a6589a36",
+   "rating": 5,
+   "reviewer": "Erica",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Comfortable",
+   "date": "2026-12-09",
+   "handle": "pants",
+   "id": "RV-a1b04912",
+   "rating": 5,
+   "reviewer": "Donna",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/pants"
+  },
+  {
+   "body": "Love these robes",
+   "date": "2026-12-09",
+   "handle": "indoorcamo",
+   "id": "RV-9c69138f",
+   "rating": 5,
+   "reviewer": "Donna",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Lightweight and soft",
+   "date": "2026-12-09",
+   "handle": "pants",
+   "id": "RV-6eb640a6",
+   "rating": 5,
+   "reviewer": "Donna",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/pants"
+  },
   {
    "body": "Great robe! Fabric is soft.",
    "date": "2026-12-08",
@@ -15284,6 +15344,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "CUSTOMER REVIEWS 4.70 out of 5 Based on 2479 reviews 2066 219 106 39 49 Customer photos & videos 97.5 86.9 Sort by Most Recent Highest Rating Lowest Rating Only Pictures Pictures First Videos First Most Helpful 12/04/2024 Lisa Wasserman Best gift ever! I bought 4 of them for my grown sons, the UFC robes, they absolutely love them! They said they are so comfortable and I definitely picked a winner of a holiday gift!!! 08/30/2024 Lorin Feldman Best robe ever!! This robe was a game changer!! So soft like a sweatshirt! 12/17/2023 Tracy Boeve Best gift ever My husband said he’d never want a robe. I decided to get him the dude robe anyway as I love to have a robe to put on every morning, and I thought he should have one. He absolutely loves it! He says it’s like wearing a hoodie, light weight and comfortable. You’ve turned him into a morning robe guy! 12/09/2026 Donna Love these robes Review written in Shop App 12/09/2026 Erica nice on the size! Review written in Shop App 12/08/2026 Anonymous Great gift! Happily surprised at the quality of this garment. Mail order can be questionable, not so with this high quality robe! Thank you! 12/08/2026 Renee Pemberton The DudeRobe 12/08/2026 Sherri Great robe! Fabric is soft. Review written in Shop App 12/08/2026 Randall S My HEF robe and pants 😊 I just received my dude pants and my Hef robe and I can’t believe how comfortable they are!!! I’m 300 lbs so I ordered the 2-3xx and robe is actually a little bit big😂 The quality of the material and feel of it is so amazing ! I am ordering more stuff and I will be buying more for my family as Christmas presents! 12/08/2026 Dawn Great robe Review written in Shop App Load More",
+   "date": "2024-12-04",
+   "handle": "luxury-mens-hooded-bathrobe",
+   "id": "RV-b7652439",
+   "rating": 5,
+   "reviewer": "Lisa Wasserman",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "CUSTOMER REVIEWS 4.70 out of 5 Based on 2459 reviews 2052 216 106 38 47 Customer photos & videos 97.6 86.8 Sort by Most Recent Highest Rating Lowest Rating Only Pictures Pictures First Videos First Most Helpful 12/04/2024 Lisa Wasserman Best gift ever! I bought 4 of them for my grown sons, the UFC robes, they absolutely love them! They said they are so comfortable and I definitely picked a winner of a holiday gift!!! 08/30/2024 Lorin Feldman Best robe ever!! This robe was a game changer!! So soft like a sweatshirt! 12/17/2023 Tracy Boeve Best gift ever My husband said he’d never want a robe. I decided to get him the dude robe anyway as I love to have a robe to put on every morning, and I thought he should have one. He absolutely loves it! He says it’s like wearing a hoodie, light weight and comfortable. You’ve turned him into a morning robe guy! 12/03/2026 Grieg Songer The DudeRobe 12/02/2026 Anita Zerfass Great process. I recieved them very quickly. Great quality too. Review written in Shop App 12/02/2026 Diane Clerici Happy with Purchase Purchase is a gift for my son. I opened the packages when they arrived and was impressed with the quality. Robe was very wrinkled but I think that’s just because of it being folded to fit in the bag. The pants and shorts were fine. I think my son will like the shirts, pants and robe. 12/01/2026 Marc Moore Itself a Dude Robe! Exactly as advertised.. Well made and it is sooo warm.. I'd buy two..👊 12/01/2026 Toni I ordered these under the “best sale of the season” and the next week they offered the same sale plus free pants! Review written in Shop App 11/29/2026 Ashley Not very cozy. Recommend against. Review written in Shop App 11/28/2026 Joseph Pricey not soft on skin Review written in Shop App Load More",
    "date": "2024-12-04",
    "handle": "luxury-mens-hooded-bathrobe",
@@ -15376,6 +15447,17 @@
    "date": "2024-12-04",
    "handle": "the-hef-luxury-smoking-robe-by-duderobe",
    "id": "RV-4337ba9e",
+   "rating": 5,
+   "reviewer": "Lisa Wasserman",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "CUSTOMER REVIEWS 4.70 out of 5 Based on 2479 reviews 2066 219 106 39 49 Customer photos & videos 100.0 100.0 Sort by Most Recent Highest Rating Lowest Rating Only Pictures Pictures First Videos First Most Helpful 12/04/2024 Lisa Wasserman Best gift ever! I bought 4 of them for my grown sons, the UFC robes, they absolutely love them! They said they are so comfortable and I definitely picked a winner of a holiday gift!!! 08/30/2024 Lorin Feldman Best robe ever!! This robe was a game changer!! So soft like a sweatshirt! 12/17/2023 Tracy Boeve Best gift ever My husband said he’d never want a robe. I decided to get him the dude robe anyway as I love to have a robe to put on every morning, and I thought he should have one. He absolutely loves it! He says it’s like wearing a hoodie, light weight and comfortable. You’ve turned him into a morning robe guy! 12/09/2026 Donna Love these robes Review written in Shop App 12/09/2026 Erica nice on the size! Review written in Shop App 12/08/2026 Anonymous Great gift! Happily surprised at the quality of this garment. Mail order can be questionable, not so with this high quality robe! Thank you! 12/08/2026 Renee Pemberton The DudeRobe 12/08/2026 Sherri Great robe! Fabric is soft. Review written in Shop App 12/08/2026 Randall S My HEF robe and pants 😊 I just received my dude pants and my Hef robe and I can’t believe how comfortable they are!!! I’m 300 lbs so I ordered the 2-3xx and robe is actually a little bit big😂 The quality of the material and feel of it is so amazing ! I am ordering more stuff and I will be buying more for my family as Christmas presents! 12/08/2026 Dawn Great robe Review written in Shop App Load More",
+   "date": "2024-12-04",
+   "handle": "the-hef-luxury-smoking-robe-by-duderobe",
+   "id": "RV-40eeb65e",
    "rating": 5,
    "reviewer": "Lisa Wasserman",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
@@ -20206,5 +20288,5 @@
   "judge.me widget on the product page",
   "the rendered product page itself (reviews written into the page, no app request)"
  ],
- "updated": "2026-12-09T02:28:10Z"
+ "updated": "2026-12-09T11:30:19Z"
 }
