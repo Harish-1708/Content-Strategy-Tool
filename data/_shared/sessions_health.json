@@ -158,14 +158,14 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-08T11:55:20Z",
+    "checked_at": "2026-12-09T03:25:20Z",
     "days_left": 175,
     "evidence": {
       "body_ids": [
         "shreddit-skip-link",
         "t2_2s8r268yb6",
-        "da0d0e5a-a468-43b4-8117-29e527a7045c",
-        "da0d0e5a-a468-43b4-8117-29e527a7045c",
+        "ef315d93-ae08-4f5d-ae67-e54d20fa8109",
+        "ef315d93-ae08-4f5d-ae67-e54d20fa8109",
         "hamburger-button-tooltip",
         "navbar-menu-button"
       ],
@@ -184,14 +184,12 @@
         "loid",
         "pxrc",
         "rbu",
-        "rddt-rev-account",
         "reddit_chat_view",
         "reddit_session",
         "reddit_supported_media_codecs",
         "rlas3",
         "session_tracker",
-        "token_v2",
-        "wwrbucket"
+        "token_v2"
       ],
       "cookies_sent": [
         "FPID",
@@ -207,7 +205,6 @@
         "g_state",
         "loid",
         "rbu",
-        "rddt-rev-account",
         "reddit_chat_view",
         "reddit_session",
         "reddit_supported_media_codecs",
@@ -215,7 +212,7 @@
         "token_v2"
       ],
       "fetched_with": "browser",
-      "html_chars": 423744,
+      "html_chars": 428347,
       "html_truncated": false,
       "landed": "https://www.reddit.com/settings/",
       "logged_in_found": [
@@ -235,15 +232,15 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 32,
+      "scripts": 33,
       "status": 200,
-      "text_chars": 446,
+      "text_chars": 510,
       "title": "Reddit - The heart of the internet",
       "visible_text_available": true,
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2026-12-08T11:55:20Z",
+    "proved_on": "2026-12-09T03:25:20Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state",
     "state": "ACCEPTED",
