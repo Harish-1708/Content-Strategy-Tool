@@ -148,7 +148,37 @@ def _as_real_jpeg(data):
         return None, f"not a readable picture ({exc.__class__.__name__})"
 
 
-def fetch_pictures(urls, outdir, fetch, limit=8, converted=None):
+def frame_size(aspect):
+    """The picture size of MPT's video_aspect ('9:16' -> 1080x1920, '16:9', '1:1'); None for anything else."""
+    return {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080)}.get(str(aspect).strip())
+
+
+def fit_to_frame(jpeg, size=(1080, 1920)):
+    """F21 N5: (jpeg bytes, True when changed). MPT cover-crops a picture that is not the frame's shape (the bundle picture lost the ends of its headline) and bars it in black when it contracts it. A picture whose shape is more than 4% off the frame is laid whole, centred, on a blurred copy of itself that fills the frame, so nothing is cropped and no black bar shows. A picture already the right shape is returned untouched."""
+    try:
+        import io
+        from PIL import Image, ImageFilter
+        W, H = size
+        with Image.open(io.BytesIO(jpeg)) as im:
+            im = im.convert("RGB")
+            w, h = im.size
+            if abs((w / h) - (W / H)) / (W / H) <= 0.04:
+                return jpeg, False
+            cover = max(W / w, H / h)
+            bg = im.resize((round(w * cover), round(h * cover)))
+            left, top = (bg.width - W) // 2, (bg.height - H) // 2
+            bg = bg.crop((left, top, left + W, top + H)).filter(ImageFilter.GaussianBlur(36))
+            contain = min(W / w, H / h)
+            fg = im.resize((max(1, round(w * contain)), max(1, round(h * contain))))
+            bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+            out = io.BytesIO()
+            bg.save(out, "JPEG", quality=92)
+            return out.getvalue(), True
+    except Exception:                                                              # noqa: BLE001 - a picture that cannot be fitted is used as it is
+        return jpeg, False
+
+
+def fetch_pictures(urls, outdir, fetch, limit=8, converted=None, fit=None, fitted=None):
     """Save the pictures under outdir and return the local paths of those that came down whole (a path, never a link: MPT reads local materials from disk). [(path, credit)]."""
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -167,6 +197,10 @@ def fetch_pictures(urls, outdir, fetch, limit=8, converted=None):
         if data is None:
             notes.append(f"{url[:60]}: {why}")
             continue
+        if fit:
+            data, did = fit_to_frame(data, fit)
+            if did and fitted is not None:
+                fitted.append(path.name)
         if why and converted is not None:                                           # M6: say which pictures were re-saved, so the run log shows the conversion fired
             converted.append(why)
         path.write_bytes(data)

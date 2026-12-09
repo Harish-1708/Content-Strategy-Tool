@@ -254,7 +254,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                     SJ.save_cache(store, slug, judge_cache)
                 print(f"{slug}: {len(to_merge)} discovered item(s) are about this brand's world and were saved; of the {other_all} that are not: {len(two['priority'])} share a word with the brand's own terms (priority), {len(two['judged'])} were judged useful to the brand by a pool model ({two['cached']} from earlier judgments), {two['dropped']} were judged not useful and dropped, {two['unjudged']} could not be judged this run" + (f" ({two['why']})" if two["why"] else "") + f"; {two['calls']} judge call(s)" + (f" (judge: {two['judge']})" if two.get("judge") else "")
                       + (f"; judged NOW (new verdicts saved): {two['new_yes'] + two['new_no']} ({two['new_yes']} yes, {two['new_no']} no)" if (two["new_yes"] + two["new_no"]) else "")
-                      + (f"; asked once more for {two['retried']} topic(s) the first answer skipped: {two['retry_answered']} answered" if two.get("retried") else "") + f"; the lane keeps at most {TRENDING_CAP}, topics only, never audience voice")
+                      + f"; asked once more for {two.get('retried', 0)} topic(s) the first answer skipped: {two.get('retry_answered', 0)} answered" + ("" if two["calls"] else " (no judge call was made this run: the allowance or the month's judge limit was used, so nothing was skipped to ask again)") + f"; the lane keeps at most {TRENDING_CAP}, topics only, never audience voice")
                 tier_of = {SJ.key_of(o): "priority" for o in two["priority"]} | {SJ.key_of(o): "judged" for o in two["judged"]}
                 other = two["priority"] + two["judged"]
                 trending_lane = [x for x in trending_lane if x.get("tier") == "judged" or _lane_ok(x, terms)]          # an old lane is cleaned by the same rule (what the judge said yes to earlier stays)
@@ -722,17 +722,20 @@ def run_assets(args, store, now, *, get=default_get, post=default_post, environ=
     print(f"Assets: {len(found)} {args.kind} result(s) from {which} for {args.query!r}" + (f" (found through {report['used']!r}, after the query itself gave nothing usable)" if report["used"] != args.query else "") + f" ({'a token' if bearer else 'anonymous'}):")
     for a in found:
         print(f"  - {a['title']} [{a['license'].upper()}] {a['page'] or a['url']} | credit: {OPENVERSE.credit_line(a)[:160]}")
-    if args.brand and found:
-        kept = store.read_extra(args.brand, "assets") or {"assets": []}
-        terms = AF.brand_terms(brand, store, research) if brand is not None else [args.brand.replace("_", " ")]       # old junk is taken out whenever the list is written, even when the brand file cannot be loaded (then by the brand's name)
+    save_to = args.brand if args.brand and args.brand != "all" else (slug_for_terms or "")                   # F21 item 30: Assets #73 ran with brand "all", found 8 usable pictures from the brand site and saved none, because only an explicit brand saved; a topic that names one brand now saves for it
+    if save_to and found:
+        if save_to != args.brand:
+            print(f"Assets: brand {args.brand!r} is not a single brand; the pictures are kept for {save_to!r}, the brand the topic names")
+        kept = store.read_extra(save_to, "assets") or {"assets": []}
+        terms = AF.brand_terms(brand, store, research) if brand is not None else [save_to.replace("_", " ")]       # old junk is taken out whenever the list is written, even when the brand file cannot be loaded (then by the brand's name)
         if terms:
             kept["assets"], removed = AF.clean_saved(kept["assets"], terms)
             if removed:
                 print(f"Cleaned {len(removed)} saved asset(s) that are not this brand's: " + "; ".join(str(a.get("title") or a.get("url"))[:40] for a in removed[:6]))
         known = {a["url"] for a in kept["assets"]}
         kept["assets"] = ([dict(a, query=args.query, found_at=now) for a in found if a["url"] not in known] + kept["assets"])[:60]
-        store.write_extra(args.brand, "assets", kept)
-        print(f"Kept for {args.brand}: briefs can point the creative team to these (data/{args.brand}/extras/assets.json).")
+        store.write_extra(save_to, "assets", kept)
+        print(f"Kept for {save_to}: briefs can point the creative team to these (data/{save_to}/extras/assets.json).")
     return 0
 
 

@@ -204,16 +204,20 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
         def prepare(n, concept):
             board = DM.board_for(store, slug, brief_id, n)
             out = {"terms": DM.terms_for(concept, seo, board)}
+            spoken = DM.clean_script(concept)                                                   # F21 N2: the run says what it will speak, the footage phrases it searches, and which of the SEO keywords the script really carries
+            used_seo = [t for t in (seo or []) if t and t.lower() in spoken.lower()]
+            notes.append(f"concept {n}: spoken script: {spoken[:200]}{'...' if len(spoken) > 200 else ''}; footage terms: {', '.join(out['terms'][:8]) or 'none'}; SEO keywords in the script: {len(used_seo)} of {len(seo or [])} on file" + (f" ({', '.join(used_seo[:6])})" if used_seo else ""))
             if local_ok:
                 root = MPT.materials_root(environ) / slug                                   # F19 M8: inside the server's own allowed folder, not /tmp
                 conv = []
-                pics, miss = DM.fetch_pictures(DM.brand_pictures(board, products), root / f"concept-{n}", fetch_fn, converted=conv)
+                fitted = []
+                pics, miss = DM.fetch_pictures(DM.brand_pictures(board, products), root / f"concept-{n}", fetch_fn, converted=conv, fit=DM.frame_size(cfg["aspect"]), fitted=fitted)
                 fill = []
                 if len(pics) >= 2 and cfg["ai_filler_images"]:
                     prompt = f"{concept.get('visual_direction', '')[:160]}, cosy atmosphere, no text, no logo, no faces"
                     fp, _m = DM.fetch_pictures([(DM.ai_filler_url(prompt), "pollinations")] * int(cfg["ai_filler_images"]), root / f"concept-{n}-filler", fetch_fn, limit=int(cfg["ai_filler_images"]))
                     fill = fp
-                notes.append(f"concept {n}: {len(pics)} brand picture(s) staged in {root / f'concept-{n}'}" + (f" ({len(conv)} re-saved as JPEG: {', '.join(sorted(set(conv)))})" if conv else "") + (f" + {len(fill)} AI filler (Pollinations, drafts only)" if fill else "") + (f"; not downloaded: {'; '.join(miss[:2])}" if miss else "") + ("" if len(pics) >= 2 else "; fewer than 2 own pictures, so stock footage is used"))
+                notes.append(f"concept {n}: {len(pics)} brand picture(s) staged in {root / f'concept-{n}'}" + (f" ({len(conv)} re-saved as JPEG: {', '.join(sorted(set(conv)))})" if conv else "") + (f" ({len(fitted)} laid whole on a blurred background so the frame crops none and shows no black bar)" if fitted else "") + (f" + {len(fill)} AI filler (Pollinations, drafts only)" if fill else "") + (f"; not downloaded: {'; '.join(miss[:2])}" if miss else "") + ("" if len(pics) >= 2 else "; fewer than 2 own pictures, so stock footage is used"))
                 if len(pics) >= 2:
                     out["materials"] = DM.materials_for(pics, fill)
             return out

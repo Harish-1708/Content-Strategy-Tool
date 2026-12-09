@@ -188,6 +188,8 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
             store.append_collected(brand.slug, {"at": now, "run": run_id, "source": SOURCE, "key": C._key(SOURCE, [query, sub]),
                                                 "seeds": {"searches": [query], "subreddits": [sub] if sub else []}, "via": via,
                                                 "from_site_data": len(rows), "from_links": 0, "items": rows})
+    if apify is not None:                                                               # F21 M17: the per-brand allowance is shown every run, so a run where the cap fires first still says how many calls each brand made
+        notes.append(f"{brand.slug}: Reddit actor calls this run: {state.get('calls_' + brand.slug, 0)} of {MAX_ACTOR_CALLS} (the allowance is per brand, not shared)")
     notes.append(f"{brand.slug}: {read} post(s) were read before the relevance filter")
     notes.append(f"{brand.slug}: {total} Reddit post(s) kept from {len(pairs)} search(es) and saved as {saved_records} record(s); {new} of them new to the store")           # F15 item 16: one wording for "kept", "saved" and "new", all counted from what was written
     return new, notes

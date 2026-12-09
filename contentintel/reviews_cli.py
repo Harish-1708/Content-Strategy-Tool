@@ -104,6 +104,13 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
         return 0
     data = R.load(store, slug)
     state = dict(data.get("collect") or {})
+    off = sorted(h for h, e in state.items() if h not in set(handles) and isinstance(e, dict) and not e.get("gone"))              # F21 item 23: held from earlier runs, no longer in the catalogue: these are not visited again, and the run says so
+    stale = [h for h in off if not state[h].get("complete") and not state[h].get("retired")]
+    if stale:                                                                                                                   # an early stop at the retired 600-page limit (or any other stop) on a product the store no longer lists: the product's reviews are held under the product that was read first (a store-wide set), so nothing is lost; the note stops saying the read is pending
+        R.merge(store, slug, [], "", now, progress={h: dict(state[h], retired=True, note=f"no longer in the catalogue: not read again (the earlier stop '{str(state[h].get('note', ''))[:60]}' no longer applies); its reviews stay held") for h in stale})
+        state = dict(R.load(store, slug).get("collect") or {})
+    if off:
+        print(f"{slug}: {len(off)} product(s) hold reviews from earlier runs but are no longer in the catalogue, so they are not visited again: " + ", ".join(off[:8]) + (f" and {len(off) - 8} more" if len(off) > 8 else "") + (f" ({len(stale)} of them had stopped short and are now marked retired, not pending)" if stale else ""))
 
     def needs(handle):
         entry = state.get(handle) or {}
@@ -361,11 +368,11 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
     stats = _site_pages_pass(slug, brand, args, store, now, sniff_all, stats)
     total_now = len(R.load(store, slug).get("reviews", []))
     collect = R.load(store, slug).get("collect", {})
-    print(f"{slug}: read {stats['products']} of {len(todo)} product(s) ({stats['pages']} page(s) of reviews), found {stats['found']} review(s), {stats['new']} new; the store holds {total_now}; "
+    left = len(todo) - stats["products"] - stats["gone"]                                                                    # F21 item 23: 'read 54 of 59' meant 54 read + 5 gone; the line now says which of the rest were gone and which were not reached
+    print(f"{slug}: read {stats['products']} of {len(todo)} product(s)" + (" (" + ", ".join(x for x in (f"{stats['gone']} gone from the store" if stats["gone"] else "", f"{left} not reached" if left else "") if x) + ")" if stats["gone"] or left else "") + f" ({stats['pages']} page(s) of reviews), found {stats['found']} review(s), {stats['new']} new; the store holds {total_now}; "
           f"{stats['complete']} of {stats['products']} product(s) read in full; review app(s) named by the product pages: " + (", ".join(f"{a} {c}" for a, c in sorted(app_counts.items(), key=lambda x: -x[1])) or "none")
           + (f"; app(s) that gave the reviews: {', '.join(sorted(worked))}" if worked else "")
           + (f"; hosts the product pages called when watched in a browser (none held a review list): {', '.join(sniff_seen)}" if sniff_seen else "")
-          + (f"; {stats['gone']} product(s) gone from the store" if stats["gone"] else "")
           + (f"; the review app stated a total for {stats['claimed']} product(s), {len(stats.get('short', []))} read short of it" + (": " + ", ".join(stats["short"][:12]) + (f" and {len(stats['short']) - 12} more" if len(stats["short"]) > 12 else "") if stats.get("short") else "") if stats.get("claimed") else "; no review app stated a total for any product (nothing to compare the reads with)")
           + (f"; {sum(1 for e in collect.values() if e.get('shared_with'))} product(s) share a store-wide set of reviews" if any(e.get("shared_with") for e in collect.values()) else "")
           + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:10]))
