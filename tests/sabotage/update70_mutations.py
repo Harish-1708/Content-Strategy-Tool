@@ -1168,3 +1168,17 @@ U75A = [                       # Update 73 v19 (follow-up 20): the new v19 code
     ('u75-heat-min', 'contentintel/youtube_lint.py', 'if len(segs) < 3:\n        return {"points": len(segs), "lines": ["retention: this video has no public', 'if len(segs) < 0:\n        return {"points": len(segs), "lines": ["retention: this video has no public', 'a one-point graph is read as a result'),
     ('u75-pillow', 'requirements.txt', 'Pillow>=11.3', 'Pillow>=10.0', 'AVIF pictures are dropped again'),
 ]
+U76A = [                       # Update 73 v20 (follow-up 21): the new v20 code
+    ('u76-rev-offcat', 'contentintel/reviews_cli.py', 'off = sorted(h for h, e in state.items() if h not in set(handles)', 'off = sorted(h for h, e in state.items() if h in set(handles)', 'products still in the catalogue are called off-catalogue'),
+    ('u76-rev-retire', 'contentintel/reviews_cli.py', 'if stale:                                                                                                                   #', 'if False:                                                                                                                   #', 'the stale page-limit stop is never retired'),
+    ('u76-rev-left', 'contentintel/reviews_cli.py', 'left = len(todo) - stats["products"] - stats["gone"]', 'left = 0', 'unreached products are never counted'),
+    ('u76-assets-save', 'contentintel/research_tools.py', 'save_to = args.brand if args.brand and args.brand != "all" else (slug_for_terms or "")', 'save_to = args.brand if args.brand and args.brand != "all" else ""', 'brand all saves nothing again (Assets #73)'),
+    ('u76-fit-skip', 'contentintel/draft_media.py', 'if abs((w / h) - (W / H)) / (W / H) <= 0.04:', 'if True:', 'wide pictures are never fitted (cropped by MPT)'),
+    ('u76-fit-bg', 'contentintel/draft_media.py', '.filter(ImageFilter.GaussianBlur(36))', '.point(lambda v: 0)', 'the background is black bars again'),
+    ('u76-fit-off', 'contentintel/draft_media.py', '        if fit:\n            data, did = fit_to_frame(data, fit)', '        if False:\n            data, did = fit_to_frame(data, fit)', 'fetch_pictures ignores the frame'),
+    ('u76-reddit-line', 'contentintel/reddit_posts.py', "Reddit actor calls this run: {state.get('calls_' + brand.slug, 0)} of", 'Reddit actor calls this run: {0} of', 'the per-brand call count is always 0'),
+    ('u76-oi-held', 'contentintel/observatory_ideas.py', 'if len(rows) > len(fresh) else "")', 'if False else "")', 'the already-held count disappears'),
+    ('u76-wf-retention', '.github/workflows/research-tools.yml', '              args=(learn --action retention --brand "$BRAND" --url "$VIDEO_URL") ;;', '              args=(learn --action memory --brand "$BRAND") ;;', 'the retention route reads nothing'),
+    ('u76-askonce', 'contentintel/research_tools.py', 'f"; asked once more for {two.get(\'retried\', 0)} topic(s)', 'f"; asked for {two.get(\'retried\', 0)} topic(s)', 'the counter line is renamed'),
+    ('u76-n2-seo','contentintel/batch3_cli.py','SEO keywords in the script: {len(used_seo)} of {len(seo or [])} on file','SEO keywords: {len(used_seo)} of {len(seo or [])} on file','the script line stops naming the SEO keywords'),
+]
