@@ -1380,7 +1380,7 @@
      "title": "S / Bordeaux"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755991425135,
      "options": [
@@ -1660,7 +1660,7 @@
      "title": "L / Forest Green"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53755990409327,
      "options": [
@@ -4536,7 +4536,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 7
+      "count": 9
      }
     },
     "materials": {
@@ -4566,17 +4566,19 @@
     "new"
    ],
    "handle": "swoveralls-buffalo-plaid",
-   "image_count": 7,
+   "image_count": 9,
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g14_cedbcfee-7c8f-41af-8434-3f6f74fa9824.jpg?v=1793795613",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/BuffaloPlaidFront.jpg?v=1783626521",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Fabric_Close-Up_508873ef-c3f1-42dc-977c-f81527b7eacc.png?v=1788481874",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Flat_Lay_Image.png?v=1788481874",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Update_Request-3.png?v=1788481874",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Detail_Shot.png?v=1788481874",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Redesign-3.png?v=1788481874"
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-fab.jpg?v=1796814410",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-zip.jpg?v=1796814410",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-draw.jpg?v=1796814410",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-btn.jpg?v=1796814410",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-pk.jpg?v=1796814410",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_d29d586c-a38c-4139-a66f-49dab804abd7.jpg?v=1796778516",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-size-chart-3x4_9252420e-3100-43f5-88f7-64bcb164081b.jpg?v=1796778516"
    ],
-   "in_stock": false,
+   "in_stock": true,
    "ingredients": "",
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [
@@ -4614,7 +4616,7 @@
    "variant_count": 8,
    "variants": [
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 68896475054191,
      "options": [
@@ -4628,11 +4630,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-Z05-XS",
+     "sku": "SWPANTS2-Z05-XS",
      "title": "XS / Buffalo Plaid"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753141919855,
      "options": [
@@ -4646,11 +4648,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-Z05-S",
+     "sku": "SWPANTS2-Z05-S",
      "title": "S / Buffalo Plaid"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753141952623,
      "options": [
@@ -4664,11 +4666,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-Z05-M",
+     "sku": "SWPANTS2-Z05-M",
      "title": "M / Buffalo Plaid"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753141985391,
      "options": [
@@ -4682,11 +4684,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-Z05-L",
+     "sku": "SWPANTS2-Z05-L",
      "title": "L / Buffalo Plaid"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753142018159,
      "options": [
@@ -4700,11 +4702,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-Z05-XL",
+     "sku": "SWPANTS2-Z05-XL",
      "title": "XL / Buffalo Plaid"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753142050927,
      "options": [
@@ -4718,11 +4720,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-Z05-2XL",
+     "sku": "SWPANTS2-Z05-2XL",
      "title": "2XL / Buffalo Plaid"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753142083695,
      "options": [
@@ -4736,11 +4738,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-Z05-3XL",
+     "sku": "SWPANTS2-Z05-3XL",
      "title": "3XL / Buffalo Plaid"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753142116463,
      "options": [
@@ -4754,7 +4756,7 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-Z05-4XL",
+     "sku": "SWPANTS2-Z05-4XL",
      "title": "4XL / Buffalo Plaid"
     }
    ]
@@ -5029,7 +5031,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 14
+      "count": 9
      }
     },
     "materials": {
@@ -5059,24 +5061,19 @@
     "new"
    ],
    "handle": "swoveralls-cosmic",
-   "image_count": 14,
+   "image_count": 9,
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_2.png?v=1754350960",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/f_cosmic.jpg?v=1793799527",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/3_b0d42cc0-ca17-4dac-9139-f5fbc7484464.png?v=1754350960",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_4.png?v=1753787109",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_5.png?v=1753787109",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_3.png?v=1753787109",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_0d68105a-7ee4-41a0-99cd-ea45991809e8.png?v=1754350960",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/2_b77e68c8-329e-4882-843f-8ec3fd25c557.png?v=1754350960",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/11_d72ad929-d1bb-4d78-9cfd-f920cad7af72.png?v=1754350960",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/9_96303414-c085-4841-9729-6fa51f003124.png?v=1754350960",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_6.png?v=1754350960",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_7.png?v=1753787109",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Comparison_Chart_Us_vs_them.png?v=1778533306",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Size_Guide_Chart.png?v=1778533325"
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-fab.jpg?v=1796814416",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-zip.jpg?v=1796814416",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-draw.jpg?v=1796814416",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-btn.jpg?v=1796814416",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-pk.jpg?v=1796814416",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_bbac41e7-4bfe-4e36-a98a-360e15dc751e.jpg?v=1796778521",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-size-chart-3x4_04b40cb9-d33a-4e52-83bb-1e6cc413171b.jpg?v=1796778521"
    ],
-   "in_stock": false,
+   "in_stock": true,
    "ingredients": "",
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [
@@ -5112,7 +5109,7 @@
    "variant_count": 8,
    "variants": [
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 68896471679087,
      "options": [
@@ -5126,11 +5123,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BPR-XS",
+     "sku": "SWPANTS2-BPR-XS",
      "title": "XS / Cosmic"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753225412719,
      "options": [
@@ -5144,11 +5141,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BPR-S",
+     "sku": "SWPANTS2-BPR-S",
      "title": "S / Cosmic"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753225445487,
      "options": [
@@ -5162,11 +5159,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BPR-M",
+     "sku": "SWPANTS2-BPR-M",
      "title": "M / Cosmic"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753225478255,
      "options": [
@@ -5180,11 +5177,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BPR-L",
+     "sku": "SWPANTS2-BPR-L",
      "title": "L / Cosmic"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753225511023,
      "options": [
@@ -5198,11 +5195,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BPR-XL",
+     "sku": "SWPANTS2-BPR-XL",
      "title": "XL / Cosmic"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753225543791,
      "options": [
@@ -5216,11 +5213,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BPR-2XL",
+     "sku": "SWPANTS2-BPR-2XL",
      "title": "2XL / Cosmic"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753225576559,
      "options": [
@@ -5234,11 +5231,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BPR-3XL",
+     "sku": "SWPANTS2-BPR-3XL",
      "title": "3XL / Cosmic"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753225609327,
      "options": [
@@ -5252,7 +5249,7 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BPR-4XL",
+     "sku": "SWPANTS2-BPR-4XL",
      "title": "4XL / Cosmic"
     }
    ]
@@ -5291,7 +5288,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 13
+      "count": 9
      }
     },
     "materials": {
@@ -5321,23 +5318,19 @@
     "new"
    ],
    "handle": "swoveralls-dancing-skeletons",
-   "image_count": 13,
+   "image_count": 9,
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_6_5622adfc-9181-4ce0-a088-1bc9d66f3f7a.png?v=1756140244",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/f_skel.jpg?v=1793799536",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/2_a7a4928f-7e1f-4db3-8f7b-530ad6634c2c.png?v=1756140244",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_3_a10bf43d-f73f-469a-80e2-639fee78d82e.png?v=1756140244",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_4_b5070278-a960-4b6e-abdc-3e6d73c241ee.png?v=1756140244",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_5_1a003919-3d93-4487-9d76-7cbb102a9eb7.png?v=1756140244",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_2_ac1e5192-5482-4a59-9e95-8331ff0c02de.png?v=1756140244",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_7_9a8d2fb5-ad4c-46ce-ba34-934776b9c5d8.png?v=1756140244",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/9_b1506b9c-1050-47c0-96a0-f25bfa325101.png?v=1756140244",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_8.png?v=1756140190",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Comparison_Chart_Us_vs_them.png?v=1778533306",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/2025_Enhanced_PDP_PLP_Image_Size_Revisions_1.png?v=1770085764",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Size_Guide_Chart.png?v=1778533325"
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-fab.jpg?v=1796814403",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-zip.jpg?v=1796814403",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-draw.jpg?v=1796814404",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-btn.jpg?v=1796814404",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-pk.jpg?v=1796814403",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_850b97e8-517d-4c2d-a7e3-88ad9b5c4270.jpg?v=1796778511",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-size-chart-3x4_b195f983-b198-46f6-92d5-ceb46fdb1b9e.jpg?v=1796778511"
    ],
-   "in_stock": false,
+   "in_stock": true,
    "ingredients": "",
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [
@@ -5372,7 +5365,7 @@
    "variant_count": 8,
    "variants": [
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 68896473088111,
      "options": [
@@ -5386,11 +5379,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BKX-XS",
+     "sku": "SWPANTS2-BKX-XS",
      "title": "XS / Dancing Skeletons"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753349013615,
      "options": [
@@ -5404,11 +5397,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BKX-S",
+     "sku": "SWPANTS2-BKX-S",
      "title": "S / Dancing Skeletons"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753349046383,
      "options": [
@@ -5422,11 +5415,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BKX-M",
+     "sku": "SWPANTS2-BKX-M",
      "title": "M / Dancing Skeletons"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753349079151,
      "options": [
@@ -5440,11 +5433,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BKX-L",
+     "sku": "SWPANTS2-BKX-L",
      "title": "L / Dancing Skeletons"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753349111919,
      "options": [
@@ -5458,11 +5451,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BKX-XL",
+     "sku": "SWPANTS2-BKX-XL",
      "title": "XL / Dancing Skeletons"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753349144687,
      "options": [
@@ -5476,11 +5469,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BKX-2XL",
+     "sku": "SWPANTS2-BKX-2XL",
      "title": "2XL / Dancing Skeletons"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753349177455,
      "options": [
@@ -5494,11 +5487,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BKX-3XL",
+     "sku": "SWPANTS2-BKX-3XL",
      "title": "3XL / Dancing Skeletons"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753349210223,
      "options": [
@@ -5512,7 +5505,7 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-BKX-4XL",
+     "sku": "SWPANTS2-BKX-4XL",
      "title": "4XL / Dancing Skeletons"
     }
    ]
@@ -6772,7 +6765,7 @@
      "title": "L / Duck Camo"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753418743919,
      "options": [
@@ -9754,7 +9747,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 6
+      "count": 9
      }
     },
     "materials": {
@@ -9784,14 +9777,17 @@
     "new"
    ],
    "handle": "swoveralls-something-90s",
-   "image_count": 6,
+   "image_count": 9,
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g16_834b7fd4-b349-4b91-8ef1-678ea7ebccaf.jpg?v=1793795619",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/JammersFront.jpg?v=1783626524",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Textile_Close-Up.png?v=1788481874",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Swoveralls_Redesign-1.png?v=1788481874",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image_Update_Request-1_85fb1dfb-d2c1-40b8-8acc-d6e807f68e61.png?v=1788481874",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Update_Fabric_Design.png?v=1788481874"
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-fab.jpg?v=1796814429",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-zip.jpg?v=1796814429",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-draw.jpg?v=1796814429",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-btn.jpg?v=1796814429",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-pk.jpg?v=1796814429",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_1ffb4d8a-dfd8-481d-bf88-0b4eb6a0d022.jpg?v=1796778533",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-size-chart-3x4_752399b7-4be5-4623-bec1-c7f6fda42765.jpg?v=1796778533"
    ],
    "in_stock": true,
    "ingredients": "",
@@ -9831,7 +9827,7 @@
    "variant_count": 8,
    "variants": [
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 68896475545711,
      "options": [
@@ -9845,11 +9841,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-ZOF-XS",
+     "sku": "SWPANTS2-ZOF-XS",
      "title": "XS / Jammers"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753433030767,
      "options": [
@@ -9863,7 +9859,7 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-ZOF-S",
+     "sku": "SWPANTS2-ZOF-S",
      "title": "S / Jammers"
     },
     {
@@ -9881,11 +9877,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-ZOF-M",
+     "sku": "SWPANTS2-ZOF-M",
      "title": "M / Jammers"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753433096303,
      "options": [
@@ -9899,11 +9895,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-ZOF-L",
+     "sku": "SWPANTS2-ZOF-L",
      "title": "L / Jammers"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753433129071,
      "options": [
@@ -9917,11 +9913,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-ZOF-XL",
+     "sku": "SWPANTS2-ZOF-XL",
      "title": "XL / Jammers"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753433161839,
      "options": [
@@ -9935,7 +9931,7 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-ZOF-2XL",
+     "sku": "SWPANTS2-ZOF-2XL",
      "title": "2XL / Jammers"
     },
     {
@@ -9953,7 +9949,7 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-ZOF-3XL",
+     "sku": "SWPANTS2-ZOF-3XL",
      "title": "3XL / Jammers"
     },
     {
@@ -9971,7 +9967,7 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-ZOF-4XL",
+     "sku": "SWPANTS2-ZOF-4XL",
      "title": "4XL / Jammers"
     }
    ]
@@ -10501,7 +10497,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 5
+      "count": 9
      }
     },
     "materials": {
@@ -10531,15 +10527,19 @@
     "new"
    ],
    "handle": "swoveralls-trash-pandas",
-   "image_count": 5,
+   "image_count": 9,
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g19_da94473f-c398-4604-b993-5e234e644860.jpg?v=1793795625",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TrashPandasFront.jpg?v=1783626522",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FabricTextureClose-Up_4510e20b-fa2d-4d0c-b47e-d81cff2b3aad.png?v=1788482146",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Untitleddesign-2026-09-09T123559.982.png?v=1788971770",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/2025_Customer_Design_Contest_Winner_Elizabeth_Brown.png?v=1789085944"
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-fab.jpg?v=1796814423",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-zip.jpg?v=1796814422",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-draw.jpg?v=1796814422",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-btn.jpg?v=1796814422",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-pk.jpg?v=1796814422",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_e30de00d-aef2-4e5f-ad22-d9b2f57b6b04.jpg?v=1796778527",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-size-chart-3x4_f817d4f9-68e1-4053-8e31-e61b341b4315.jpg?v=1796778527"
    ],
-   "in_stock": false,
+   "in_stock": true,
    "ingredients": "",
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [
@@ -10576,7 +10576,7 @@
    "variant_count": 8,
    "variants": [
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 68896474169455,
      "options": [
@@ -10590,11 +10590,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-DHL-XS",
+     "sku": "SWPANTS2-DHL-XS",
      "title": "XS / Trash Pandas"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753487917167,
      "options": [
@@ -10608,11 +10608,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-DHL-S",
+     "sku": "SWPANTS2-DHL-S",
      "title": "S / Trash Pandas"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753487949935,
      "options": [
@@ -10626,11 +10626,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-DHL-M",
+     "sku": "SWPANTS2-DHL-M",
      "title": "M / Trash Pandas"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753487982703,
      "options": [
@@ -10644,11 +10644,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-DHL-L",
+     "sku": "SWPANTS2-DHL-L",
      "title": "L / Trash Pandas"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753488015471,
      "options": [
@@ -10662,11 +10662,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-DHL-XL",
+     "sku": "SWPANTS2-DHL-XL",
      "title": "XL / Trash Pandas"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753488048239,
      "options": [
@@ -10680,11 +10680,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-DHL-2XL",
+     "sku": "SWPANTS2-DHL-2XL",
      "title": "2XL / Trash Pandas"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753488081007,
      "options": [
@@ -10698,11 +10698,11 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-DHL-3XL",
+     "sku": "SWPANTS2-DHL-3XL",
      "title": "3XL / Trash Pandas"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753488113775,
      "options": [
@@ -10716,7 +10716,7 @@
       }
      ],
      "price": 110.0,
-     "sku": "SWPANTS-DHL-4XL",
+     "sku": "SWPANTS2-DHL-4XL",
      "title": "4XL / Trash Pandas"
     }
    ]

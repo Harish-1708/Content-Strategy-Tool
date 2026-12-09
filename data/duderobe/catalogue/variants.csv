@@ -14,7 +14,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722617630,Green Camo / 2XL-3XL,Color=Green Camo; Size=2XL-3XL,ROBE1-GNC-2XL/3XL,134.00,,true
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310763610398,Desert Camo / XS,Color=Desert Camo; Size=XS,ROBE1-CAO-XS,134.00,,true
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722683166,Desert Camo / S-M,Color=Desert Camo; Size=S-M,ROBE1-341-S/M,134.00,,true
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722650398,Desert Camo / L-XL,Color=Desert Camo; Size=L-XL,ROBE1-341-L/XL,134.00,,false
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722650398,Desert Camo / L-XL,Color=Desert Camo; Size=L-XL,ROBE1-341-L/XL,134.00,,true
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722715934,Desert Camo / 2XL-3XL,Color=Desert Camo; Size=2XL-3XL,ROBE1-341-2XL/3XL,134.00,,true
 8927175672094,Kids DudeRobe,47471190147358,Navy / Youth (5-9 Year Old),Color=Navy; Size=Youth (5-9 Year Old),ROBEYOUTH-NAVY-OS,68.00,,true
 8927175672094,Kids DudeRobe,47532988760350,Navy / XS (10-15 Year Old),Color=Navy; Size=XS (10-15 Year Old),ROBE1-NAVY-XS,68.00,,false
@@ -90,7 +90,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 711287898155,The Pants,39369896656977,Black / L-XL,Color=Black; Size=L-XL,PANT1-BLACK-L/XL,72.00,,false
 711287898155,The Pants,39369897508945,Black / 2XL-3XL,Color=Black; Size=2XL-3XL,PANT1-BLACK-2XL/3XL,72.00,,true
 10055698743582,The SheRobe,50751974015262,Grey / Extra Small,Color=Grey; Size=Extra Small,SHEROBE-073-XS,128.00,,true
-10055698743582,The SheRobe,50751974048030,Grey / Small/Medium,Color=Grey; Size=Small/Medium,SHEROBE-073-S/M,128.00,,true
+10055698743582,The SheRobe,50751974048030,Grey / Small/Medium,Color=Grey; Size=Small/Medium,SHEROBE-073-S/M,128.00,,false
 10055698743582,The SheRobe,50751974080798,Grey / Large/Extra Large,Color=Grey; Size=Large/Extra Large,SHEROBE-073-L/XL,128.00,,true
 10055698743582,The SheRobe,50751974113566,Grey / XXL/3XL,Color=Grey; Size=XXL/3XL,SHEROBE-073-2XL/3XL,128.00,,true
 10055698743582,The SheRobe,50751974146334,Rose / Extra Small,Color=Rose; Size=Extra Small,SHEROBE-816-XS,128.00,,true
