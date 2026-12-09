@@ -78,18 +78,18 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-09T05:56:38Z",
+    "checked_at": "2026-12-09T12:38:47Z",
     "days_left": 358,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
     },
     "expires_on": "2027-12-03",
-    "proved_on": "2026-12-04T07:12:20Z",
-    "proved_via": "browser",
-    "reason": "the page gave no sign of being logged in or logged out (it may be an error or a half-drawn page), so it is not counted as a refusal and the proof is kept; it is looked at again on the next check, and after 3 such checks in a row it is treated as refused (this is check 2)",
-    "state": "UNCONFIRMED",
-    "unconfirmed_streak": 2
+    "proved_on": "",
+    "proved_via": "",
+    "reason": "no sign of being logged in was found on 3 checks in a row (any doubt counts as not logged in): the stored session was not accepted; capture a new one",
+    "state": "REJECTED",
+    "unconfirmed_streak": 0
   },
   "linkedin": {
     "cannot_check_streak": 0,
