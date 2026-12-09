@@ -261,7 +261,7 @@ def test_a_product_page_with_no_widget_a_gone_product_and_the_time_limit_inside_
     assert reviews_cli.run_reviews(collect_args(), store, NOW, get=server.get, sleep=lambda s: None) == 0
     out = capsys.readouterr().out
     data = R.load(store, "duderobe")["collect"]
-    assert "gone: gone from the store (the page answered 404)" in out and "1 product(s) gone from the store" in out
+    assert "gone: gone from the store (the page answered 404)" in out and "1 gone from the store" in out
     assert data["gone"]["gone"] is True and data["gone"]["complete"] is True and "the store no longer has this product" in data["gone"]["note"] and data["gone"]["topup_at"] == NOW
     assert data["plain"]["note"].startswith("no review app was named") and data["plain"]["complete"] is True
     server.asked.clear()

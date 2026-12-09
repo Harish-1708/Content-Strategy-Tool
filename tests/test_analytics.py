@@ -113,4 +113,4 @@ def test_the_analytics_command_prints_each_source_saves_the_report_and_invents_n
     saved = store.read_extra("shop", "analytics")
     assert saved["ga4"]["rows"] is None and saved["search_console"]["rows"] is None and saved["at"] == "2026-11-16T00:00:00Z" and len(saved["needs_input"]) == 2
     body = Path(".github/workflows/research-tools.yml").read_text(encoding="utf-8")
-    assert "analytics) args=(analytics --brand \"$BRAND\") ;;" in body and "analytics, install]" in body
+    assert "analytics) args=(analytics --brand \"$BRAND\") ;;" in body and "analytics, retention, install]" in body

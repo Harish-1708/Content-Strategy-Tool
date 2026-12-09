@@ -1099,7 +1099,7 @@ def test_when_apifys_endpoint_cannot_be_read_the_budget_tool_says_why_and_that_t
 
 def test_the_research_tools_workflow_can_run_the_budget_check_and_the_voice_run_says_when_the_endpoint_failed(tmp_path, capsys, monkeypatch):
     body = Path(".github/workflows/research-tools.yml").read_text(encoding="utf-8")
-    assert "apify-budget) args=(apify-budget) ;;" in body and "apify-budget, analytics, install]" in body and "APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}" in body
+    assert "apify-budget) args=(apify-budget) ;;" in body and "apify-budget, analytics, retention, install]" in body and "APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}" in body
     from contentintel import apify as A
     from contentintel import collectors as COL
     store = _voice_env(tmp_path, monkeypatch)
