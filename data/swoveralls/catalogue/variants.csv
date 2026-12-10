@@ -44,8 +44,8 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15347005325423,Corduroy Swoveralls - Forest Green,53755990311023,S / Forest Green,Size=S; Color=Forest Green,SWPANTSCORD-002-S,129.00,,false
 15347005325423,Corduroy Swoveralls - Forest Green,53755990343791,M / Forest Green,Size=M; Color=Forest Green,SWPANTSCORD-002-M,129.00,,true
 15347005325423,Corduroy Swoveralls - Forest Green,53755990376559,L / Forest Green,Size=L; Color=Forest Green,SWPANTSCORD-002-L,129.00,,true
-15347005325423,Corduroy Swoveralls - Forest Green,53755990409327,XL / Forest Green,Size=XL; Color=Forest Green,SWPANTSCORD-002-XL,129.00,,true
-15347005325423,Corduroy Swoveralls - Forest Green,53755990442095,2XL / Forest Green,Size=2XL; Color=Forest Green,SWPANTSCORD-002-2XL,129.00,,false
+15347005325423,Corduroy Swoveralls - Forest Green,53755990409327,XL / Forest Green,Size=XL; Color=Forest Green,SWPANTSCORD-002-XL,129.00,,false
+15347005325423,Corduroy Swoveralls - Forest Green,53755990442095,2XL / Forest Green,Size=2XL; Color=Forest Green,SWPANTSCORD-002-2XL,129.00,,true
 15347005325423,Corduroy Swoveralls - Forest Green,53755990474863,3XL / Forest Green,Size=3XL; Color=Forest Green,SWPANTSCORD-002-3XL,129.00,,true
 15347005325423,Corduroy Swoveralls - Forest Green,53755990507631,4XL / Forest Green,Size=4XL; Color=Forest Green,SWPANTSCORD-002-4XL,129.00,,true
 15606113009775,"Corduroy Swoveralls - Forest Green (Rust Spots, Final Sale)",67781417238639,S / Forest Green,Size=S; Color=Forest Green,SWDISC-002-S,59.99,129.00,true
@@ -271,7 +271,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15346083430511,Swoveralls - Otter Romp,53753483919471,L / Otter Romp,Size=L; Color=Otter Romp,SWPANTS-DHG-L,110.00,,false
 15346083430511,Swoveralls - Otter Romp,53753483952239,XL / Otter Romp,Size=XL; Color=Otter Romp,SWPANTS-DHG-XL,110.00,,false
 15346083430511,Swoveralls - Otter Romp,53753483985007,2XL / Otter Romp,Size=2XL; Color=Otter Romp,SWPANTS-DHG-2XL,110.00,,false
-15346083430511,Swoveralls - Otter Romp,53753484017775,3XL / Otter Romp,Size=3XL; Color=Otter Romp,SWPANTS-DHG-3XL,110.00,,true
+15346083430511,Swoveralls - Otter Romp,53753484017775,3XL / Otter Romp,Size=3XL; Color=Otter Romp,SWPANTS-DHG-3XL,110.00,,false
 15346083430511,Swoveralls - Otter Romp,53753484050543,4XL / Otter Romp,Size=4XL; Color=Otter Romp,SWPANTS-DHG-4XL,110.00,,true
 7969917927535,Swoveralls - Purr Parade - Coming Soon!,43949670957167,XXS / Purr Parade Navy,Size=XXS; Color=Purr Parade Navy,SWPANTS-BL4-XXS,110.00,,false
 7969917927535,Swoveralls - Purr Parade - Coming Soon!,43949670989935,XS / Purr Parade Navy,Size=XS; Color=Purr Parade Navy,SWPANTS-BL4-XS,110.00,,false

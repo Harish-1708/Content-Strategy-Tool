@@ -1660,7 +1660,7 @@
      "title": "L / Forest Green"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755990409327,
      "options": [
@@ -1678,7 +1678,7 @@
      "title": "XL / Forest Green"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53755990442095,
      "options": [
@@ -4571,10 +4571,10 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g14_cedbcfee-7c8f-41af-8434-3f6f74fa9824.jpg?v=1793795613",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/BuffaloPlaidFront.jpg?v=1783626521",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-fab.jpg?v=1796814410",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-zip.jpg?v=1796814410",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2t-buffalo-zip.jpg?v=1796830981",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-draw.jpg?v=1796814410",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-btn.jpg?v=1796814410",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-buffalo-pk.jpg?v=1796814410",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2g-buffalo-pk.jpg?v=1796824658",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_d29d586c-a38c-4139-a66f-49dab804abd7.jpg?v=1796778516",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-size-chart-3x4_9252420e-3100-43f5-88f7-64bcb164081b.jpg?v=1796778516"
    ],
@@ -5067,7 +5067,7 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/f_cosmic.jpg?v=1793799527",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-fab.jpg?v=1796814416",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-zip.jpg?v=1796814416",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-draw.jpg?v=1796814416",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2t-cosmic-draw.jpg?v=1796830177",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-btn.jpg?v=1796814416",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-cosmic-pk.jpg?v=1796814416",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_bbac41e7-4bfe-4e36-a98a-360e15dc751e.jpg?v=1796778521",
@@ -5323,8 +5323,8 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Cosmic_6_5622adfc-9181-4ce0-a088-1bc9d66f3f7a.png?v=1756140244",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/f_skel.jpg?v=1793799536",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-fab.jpg?v=1796814403",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-zip.jpg?v=1796814403",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-draw.jpg?v=1796814404",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2g-skel-zip.jpg?v=1796824669",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2t-skel-draw.jpg?v=1796830987",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-btn.jpg?v=1796814404",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-skel-pk.jpg?v=1796814403",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_850b97e8-517d-4c2d-a7e3-88ad9b5c4270.jpg?v=1796778511",
@@ -9403,7 +9403,7 @@
      "title": "2XL / Otter Romp"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753484017775,
      "options": [
@@ -9782,8 +9782,8 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g16_834b7fd4-b349-4b91-8ef1-678ea7ebccaf.jpg?v=1793795619",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/JammersFront.jpg?v=1783626524",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-fab.jpg?v=1796814429",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-zip.jpg?v=1796814429",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-draw.jpg?v=1796814429",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2t-s90-zip.jpg?v=1796830975",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2s-s90-draw.jpg?v=1796830130",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-btn.jpg?v=1796814429",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-s90-pk.jpg?v=1796814429",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_1ffb4d8a-dfd8-481d-bf88-0b4eb6a0d022.jpg?v=1796778533",
@@ -10532,8 +10532,8 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g19_da94473f-c398-4604-b993-5e234e644860.jpg?v=1793795625",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/TrashPandasFront.jpg?v=1783626522",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-fab.jpg?v=1796814423",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-zip.jpg?v=1796814422",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-draw.jpg?v=1796814422",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2t-panda-zip.jpg?v=1796831065",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2t-panda-draw.jpg?v=1796830183",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-btn.jpg?v=1796814422",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/gen2f-panda-pk.jpg?v=1796814422",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/swoveralls-compare-chart-dino-3x4_e30de00d-aef2-4e5f-ad22-d9b2f57b6b04.jpg?v=1796778527",
@@ -13455,7 +13455,7 @@
      "source": "catalogue_images",
      "status": "stated",
      "value": {
-      "count": 8
+      "count": 7
      }
     },
     "materials": {
@@ -13490,16 +13490,15 @@
     "new"
    ],
    "handle": "supercomf-winter-fleece",
-   "image_count": 8,
+   "image_count": 7,
    "images": [
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g39_33cb1ee6-1837-46b6-a36f-8f3c8719a1b3.jpg?v=1793795637",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/rachel-poulin-winter-peaks-full-body.jpg?v=1794592838",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/f_wp.jpg?v=1793799569",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/thick-fleece-winter-peaks-inside-cuff.jpg?v=1794592838",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/c_wp.jpg?v=1793799571",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/thick-fleece-winter-peaks-inside-legs.jpg?v=1794592841",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/rachel-poulin-winter-peaks-artist.jpg?v=1794592838",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/rachel-poulin-winter-peaks-full-body.jpg?v=1794592838",
-    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g40_9978b076-259f-4b94-914d-f45518261d8e.jpg?v=1793795637"
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/GPTImageUpdate.png?v=1796853426"
    ],
    "in_stock": true,
    "ingredients": "",
@@ -13510,7 +13509,7 @@
    "pocket_claims": "2",
    "price_max": 129.0,
    "price_min": 129.0,
-   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g39_33cb1ee6-1837-46b6-a36f-8f3c8719a1b3.jpg?v=1793795637",
+   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/rachel-poulin-winter-peaks-full-body.jpg?v=1794592838",
    "product_id": "15347016433775",
    "readiness": "ready",
    "status": "active",
