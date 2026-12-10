@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T12:38:09Z",
+    "checked_at": "2026-12-10T23:00:21Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,12 +13,12 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T12:38:09Z",
+    "checked_at": "2026-12-10T23:00:21Z",
     "days_left": 357,
     "evidence": {
       "body_ids": [
         "splash-screen",
-        "mount_0_0_9G",
+        "mount_0_0_5Q",
         "B:0",
         "right_rail_container",
         "B:1",
@@ -62,7 +62,7 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 371,
+      "scripts": 392,
       "status": 200,
       "text_chars": 0,
       "title": "Facebook",
@@ -70,15 +70,15 @@
       "worker_error": ""
     },
     "expires_on": "2027-12-03",
-    "proved_on": "2026-12-10T12:38:09Z",
+    "proved_on": "2026-12-10T23:00:21Z",
     "proved_via": "browser",
-    "reason": "the platform's own page showed a logged-in state",
+    "reason": "the platform's own page showed a logged-in state [session read from the secret FACEBOOK_SESSION_B64]",
     "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T12:38:09Z",
+    "checked_at": "2026-12-10T23:00:21Z",
     "days_left": 357,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
@@ -87,13 +87,13 @@
     "expires_on": "2027-12-03",
     "proved_on": "2026-12-10T12:09:01Z",
     "proved_via": "browser",
-    "reason": "the page gave no sign of being logged in or logged out (it may be an error or a half-drawn page), so it is not counted as a refusal and the proof is kept; it is looked at again on the next check, and after 3 such checks in a row it is treated as refused (this is check 1)",
+    "reason": "the page gave no sign of being logged in or logged out (it may be an error or a half-drawn page), so it is not counted as a refusal and the proof is kept; it is looked at again on the next check, and after 3 such checks in a row it is treated as refused (this is check 2) [session read from the secret INSTAGRAM_SESSION_B64]",
     "state": "UNCONFIRMED",
-    "unconfirmed_streak": 1
+    "unconfirmed_streak": 2
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T12:38:09Z",
+    "checked_at": "2026-12-10T23:00:21Z",
     "days_left": 336,
     "evidence": {
       "body_ids": [],
@@ -152,13 +152,13 @@
     "expires_on": "2027-11-12",
     "proved_on": "2026-11-13T04:36:33Z",
     "proved_via": "browser",
-    "reason": "LinkedIn: the platform answered the browser with an error status instead of a page, which is its own refusal of an automated visit (LinkedIn does this with status 999) (UPSTREAM_BROKEN: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://www.linkedin.com/feed/), so the session itself could not be judged. This is the platform blocking the runner, not a bad session",
+    "reason": "LinkedIn: the platform answered the browser with an error status instead of a page, which is its own refusal of an automated visit (LinkedIn does this with status 999) (UPSTREAM_BROKEN: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://www.linkedin.com/feed/), so the session itself could not be judged. This is the platform blocking the runner, not a bad session [session read from the secret LINKEDIN_SESSION_B64]",
     "state": "BLOCKED",
     "unconfirmed_streak": 0
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T12:38:09Z",
+    "checked_at": "2026-12-10T23:00:21Z",
     "days_left": 173,
     "evidence": {
       "body_ids": [
@@ -213,7 +213,7 @@
         "token_v2"
       ],
       "fetched_with": "browser",
-      "html_chars": 428656,
+      "html_chars": 424884,
       "html_truncated": false,
       "landed": "https://www.reddit.com/settings/",
       "logged_in_found": [
@@ -233,38 +233,38 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 33,
+      "scripts": 32,
       "status": 200,
-      "text_chars": 510,
+      "text_chars": 446,
       "title": "Reddit - The heart of the internet",
       "visible_text_available": true,
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2026-12-10T12:38:09Z",
+    "proved_on": "2026-12-10T23:00:21Z",
     "proved_via": "browser",
-    "reason": "the platform's own page showed a logged-in state",
+    "reason": "the platform's own page showed a logged-in state [session read from the secret REDDIT_SESSION_B64]",
     "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T12:38:09Z",
-    "days_left": 152,
+    "checked_at": "2026-12-10T23:00:21Z",
+    "days_left": 151,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2026-12-10T12:38:09Z",
+    "proved_on": "2026-12-10T23:00:21Z",
     "proved_via": "browser",
-    "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1)",
+    "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret TIKTOK_SESSION_B64]",
     "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T12:38:09Z",
+    "checked_at": "2026-12-10T23:00:21Z",
     "days_left": 336,
     "evidence": {
       "body_ids": [
@@ -298,7 +298,7 @@
         "twid"
       ],
       "fetched_with": "browser",
-      "html_chars": 47225,
+      "html_chars": 47220,
       "html_truncated": false,
       "landed": "https://x.com/home",
       "logged_in_found": [],
@@ -325,7 +325,7 @@
     "expires_on": "2027-11-12",
     "proved_on": "2026-12-04T07:12:20Z",
     "proved_via": "browser",
-    "reason": "X (Twitter) showed a bot-check or challenge page to this runner, so the session itself could not be judged. This is the platform blocking the runner, not a bad session. The last-resort twscrape check could not judge it either: NoAccountError: No account available for queue UserByRestId; twscrape logged: Unknown error. Account timeouted for 15 minutes. Create issue please: https://github.com/vladkens/twscrape/issues If it mistake, you can unlock accounts with `twscrape reset_locks`. Err: HttpStatusError 403; username=session-check; queue=UserByRestId; backend=httpx; proxy=False. X has answered 403 to this runner's address on both routes (its web page and its profile interface) and has also accepted it (the check of 14 Nov 2026 reached x.com/home logged in), so it is intermittent: when it blocks, its session cannot be proved from GitHub's servers and only a different network address would change that",
+    "reason": "X (Twitter) showed a bot-check or challenge page to this runner, so the session itself could not be judged. This is the platform blocking the runner, not a bad session. The last-resort twscrape check could not judge it either: NoAccountError: No account available for queue UserByRestId; twscrape logged: Unknown error. Account timeouted for 15 minutes. Create issue please: https://github.com/vladkens/twscrape/issues If it mistake, you can unlock accounts with `twscrape reset_locks`. Err: HttpStatusError 403; username=session-check; queue=UserByRestId; backend=httpx; proxy=False. X has answered 403 to this runner's address on both routes (its web page and its profile interface) and has also accepted it (the check of 14 Nov 2026 reached x.com/home logged in), so it is intermittent: when it blocks, its session cannot be proved from GitHub's servers and only a different network address would change that [session read from the secret X_SESSION_B64]",
     "state": "BLOCKED",
     "twscrape": {
       "detail": "NoAccountError: No account available for queue UserByRestId; twscrape logged: Unknown error. Account timeouted for 15 minutes. Create issue please: https://github.com/vladkens/twscrape/issues If it mistake, you can unlock accounts with `twscrape reset_locks`. Err: HttpStatusError 403; username=session-check; queue=UserByRestId; backend=httpx; proxy=False",
@@ -335,7 +335,7 @@
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T12:38:09Z",
+    "checked_at": "2026-12-10T23:00:21Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
