@@ -151,5 +151,7 @@ planner:
 brief:
   models: [claude-sonnet-5-5]
   max_concepts: 8
-  max_calls: 8                             # Claude calls for one brief (writing, one repair, judging)
+  max_calls: 12                            # model calls for one brief (writing, repairs, automatic revisions, judging); the free pool answers first, so few count against Claude's monthly limit
+  repair_passes: 3                         # repair passes for rule and claim errors (stops at no error left, a pass that makes it worse, or the call limit)
+  auto_revisions: 2                        # automatic revisions when the checks or the independent reviewer still reject the brief (0 = leave it to a person)
   images_per_item: 1                       # reference pictures per idea in the Word file
