@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 CONFIG = "mpt.yaml"
-DEFAULTS = {"enabled": False, "brand_pictures": True, "ai_filler_images": 2, "terms_max_age_days": 14, "keep_in_drive": True, "stock_source": "auto", "aspect": "9:16", "voice": "en-US-JennyNeural-Female", "clip_seconds": 4, "max_hooks": 3, "timeout_seconds": 900, "poll_seconds": 10}
+DEFAULTS = {"enabled": False, "brand_pictures": True, "ai_filler_images": 2, "terms_max_age_days": 14, "keep_in_drive": True, "stock_fallback": False, "stock_source": "auto", "aspect": "9:16", "voice": "en-US-JennyNeural-Female", "clip_seconds": 4, "max_hooks": 3, "timeout_seconds": 900, "poll_seconds": 10}
 
 
 class MptOff(Exception):
@@ -37,6 +37,7 @@ def load_config(path=CONFIG):
         raise ValueError(f"{path}: unknown setting(s): {', '.join(sorted(unknown))}")
     cfg = {**DEFAULTS, **{k: v for k, v in raw.items() if k != "publishing"}}                       # `publishing` is read and ignored: there is nothing to switch on
     cfg["enabled"] = cfg["enabled"] is True
+    cfg["stock_fallback"] = cfg["stock_fallback"] is True                                       # F22: OFF by the owner's decision: a stock clip never stands in for a brand picture
     cfg["max_hooks"] = max(1, min(5, int(cfg["max_hooks"])))
     return cfg
 
@@ -216,6 +217,8 @@ def jobs_from_brief(brief, cfg, *, status="ready", violations=(), brand="", sour
                 skipped.append((f"concept {n}", blocked[n]))
             continue
         extra = (prepare(n, c) if prepare else {}) or {}
+        if extra.get("skip"):                                                                          # F22: no brand picture could be used and no stock clip stands in for it: the concept is skipped (the caller prints the reason)
+            continue
         jobs.append((f"concept {n}", params_for(c, cfg, brand=brand, source=source, terms=extra.get("terms", ""), materials=extra.get("materials"))))
     return jobs
 

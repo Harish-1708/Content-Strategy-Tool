@@ -48,8 +48,9 @@ class YtDlpYouTube:
     site = "youtube"
     needs_browser = False
 
-    def __init__(self, *, run=subprocess.run, python=None, timeout=90, environ=None, installed=None):
+    def __init__(self, *, run=subprocess.run, python=None, timeout=90, environ=None, installed=None, cookies=None):
         self.run, self.python, self.timeout, self.environ = run, python or sys.executable, timeout, environ
+        self.cookies = cookies                                                       # F22: a Netscape cookie file path; YouTube's bot check on a hosted runner needs a signed-in session
         self._installed = installed
 
     def available(self):
@@ -61,7 +62,7 @@ class YtDlpYouTube:
         if not self.available():
             raise K.Failure(K.NEED_SETUP, "yt-dlp is not installed here (pip install yt-dlp)")
         try:
-            done = self.run([self.python, "-m", "yt_dlp", "--no-warnings", *args], capture_output=True, text=True, timeout=self.timeout, cwd=cwd, env=self.environ)
+            done = self.run([self.python, "-m", "yt_dlp", "--no-warnings", *(["--cookies", str(self.cookies)] if self.cookies else []), *args], capture_output=True, text=True, timeout=self.timeout, cwd=cwd, env=self.environ)
         except subprocess.TimeoutExpired:
             raise K.Failure(K.TIMEOUT, f"yt-dlp did not finish in {self.timeout} seconds") from None
         except OSError as exc:

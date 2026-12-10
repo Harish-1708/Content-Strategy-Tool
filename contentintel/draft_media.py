@@ -36,6 +36,10 @@ def _words(text):
 
 def seo_terms(store, slug, now=""):
     """(terms, stamp): the target keywords of the latest keyword_research the SEO lens saved for this brand, and when it was made. Read afresh on EVERY call: never a cached list (N3)."""
+    from . import seo_port as SEO
+    port = SEO.load(store, slug)                                                      # F22: the SEO port's terms (or a person's edit of them) come first; the SEO lens's own list is the fallback
+    if port.get("terms"):
+        return list(port["terms"]), {"source": port.get("source") or "seo port", "made_at": port.get("made_at") or "", "age_days": _age_days(port.get("made_at") or "", now)}
     data = (store.read_extra(slug, "stage_seo_lens") or {}) if hasattr(store, "read_extra") else {}
     for run in data.get("runs") or []:
         prop = ((run.get("proposals") or {}).get("keyword_research") or {})
@@ -88,6 +92,17 @@ def terms_for(concept, seo=(), board=None, limit=8):
         if w:
             add(" ".join(w[:3]))
     return ", ".join(out[:limit])
+
+
+def script_line(n, concept, seo, terms):
+    """The one log line per concept: what will be spoken, the footage phrases searched (and what they come from), and the SEO keywords the script carries. `terms` is terms_for's comma-joined string."""
+    spoken = clean_script(concept)
+    phrases = [t.strip() for t in (terms.split(",") if isinstance(terms, str) else list(terms or [])) if t and t.strip()]
+    flat = lambda x: " " + " ".join(re.sub(r"[^a-z0-9]+", " ", str(x).lower().replace("&", " and ")).split()) + " "   # noqa: E731  'Mom & LittleDude bundle' carries 'mom and littledude bundle'
+    used = [t for t in (seo or []) if t and flat(t) in flat(spoken)]
+    return (f"concept {n}: spoken script: {spoken[:200]}{'...' if len(spoken) > 200 else ''}; footage search phrases ({len(phrases)}, from the product name, what each storyboard shot shows, "
+            f"SEO keywords that share a word with the concept, and its visual direction): {'; '.join(phrases[:8]) or 'none'}; SEO keywords in the script: {len(used)} of {len(seo or [])} on file"
+            + (f" ({', '.join(used[:6])})" if used else ""))
 
 
 def blocked_concepts(store, slug, brief_id):
@@ -178,12 +193,15 @@ def fit_to_frame(jpeg, size=(1080, 1920)):
         return jpeg, False
 
 
-def fetch_pictures(urls, outdir, fetch, limit=8, converted=None, fit=None, fitted=None):
+def fetch_pictures(urls, outdir, fetch, limit=8, converted=None, fit=None, fitted=None, accept=None, rejected=None):
     """Save the pictures under outdir and return the local paths of those that came down whole (a path, never a link: MPT reads local materials from disk). [(path, credit)]."""
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     got, notes = [], []
-    for i, (url, credit) in enumerate(urls[:limit], 1):
+    taken = 0
+    for i, (url, credit) in enumerate(urls, 1):
+        if taken >= limit:
+            break
         try:
             data = fetch(url)
         except Exception as exc:                                                       # noqa: BLE001 - one picture failing must not stop the draft
@@ -197,6 +215,13 @@ def fetch_pictures(urls, outdir, fetch, limit=8, converted=None, fit=None, fitte
         if data is None:
             notes.append(f"{url[:60]}: {why}")
             continue
+        if accept is not None:                                                         # F22: the filler picker skips a picture that fails its check (never a stock clip in its place)
+            ok, reason = accept(data)
+            if not ok:
+                if rejected is not None:
+                    rejected.append(reason)
+                notes.append(f"{url[:60]}: skipped, {reason}")
+                continue
         if fit:
             data, did = fit_to_frame(data, fit)
             if did and fitted is not None:
@@ -205,7 +230,43 @@ def fetch_pictures(urls, outdir, fetch, limit=8, converted=None, fit=None, fitte
             converted.append(why)
         path.write_bytes(data)
         got.append((str(path.resolve()), credit))
+        taken += 1
     return got, notes
+
+
+_PEOPLE = re.compile(r"\b(babies|baby|infants?|toddlers?|child(?:ren)?|kids?|boys?|girls?|mom|moms|mum|mother|mothers|dad|dads|father|fathers|family|families|couples?|women|woman|men|man|people|persons?|person|models?|faces?|hands?|dolls?|toys?|teddy|cuddling|hugging|holding)\b", re.I)
+
+
+def filler_prompt(visual_direction):
+    """F22: what a filler picture may show. The people words are taken out of the concept's visual direction (a free image model draws a baby or a hug as a distorted doll or a warped body, which is what spoiled a draft) and what is left is a still-life of the setting."""
+    setting = re.sub(r"\s+", " ", _PEOPLE.sub(" ", plain(visual_direction or ""))).strip(" ,.;")[:140]
+    return f"{setting + ', ' if setting else ''}empty cosy room, soft fabric texture, still life, no people, no faces, no hands, no dolls, no toys, no text, no logo"
+
+
+def filler_ok(data, flat_below=9.0, skin_above=0.40):
+    """(ok, why not) for one filler picture: not blank or flat, and not dominated by skin-coloured area (a figure, a face or a doll filling the frame). A RULE check on the pixels: the free image pool has no vision model,
+    so a distorted object that is not skin-coloured can still pass; the prompt (filler_prompt) is the first defence, this is the second."""
+    try:
+        from io import BytesIO
+        from PIL import Image, ImageStat
+        im = Image.open(BytesIO(data)).convert("RGB")
+        im.thumbnail((96, 96))
+    except Exception as exc:                                                       # noqa: BLE001
+        return False, f"it could not be opened ({exc.__class__.__name__})"
+    sd = sum(ImageStat.Stat(im).stddev) / 3
+    if sd < flat_below:
+        return False, f"it is nearly flat (spread {sd:.1f}), nothing to look at"
+    px = list(getattr(im, "get_flattened_data", im.getdata)())
+    skin = sum(1 for r, g, b in px if r > 95 and g > 40 and b > 20 and r > g > b and (r - b) > 25 and abs(r - g) > 12) / max(1, len(px))
+    if skin > skin_above:
+        return False, f"{skin:.0%} of it is skin-coloured, so it is probably a figure or a doll filling the frame"
+    return True, ""
+
+
+def ai_filler_urls(visual_direction, count, tries=3, width=1080, height=1920):
+    """`count` x `tries` candidate addresses (different seeds), so a rejected picture is replaced by another, never by a stock clip."""
+    prompt = filler_prompt(visual_direction)
+    return [(ai_filler_url(prompt, width, height) + f"&seed={100 + i}", "pollinations") for i in range(max(0, int(count)) * max(1, int(tries)))]
 
 
 def ai_filler_url(prompt, width=1080, height=1920):
@@ -224,7 +285,7 @@ def freshness_note(stamp, max_age_days):
         return "terms: no SEO keywords saved for this brand, so the footage terms come from the storyboard and the brief only"
     if age is None:
         return f"terms: SEO keywords from {stamp.get('made_at')}"
-    flag = f"STALE: older than the {max_age_days}-day cadence, run the SEO lens again" if age > max_age_days else f"fresh (cadence {max_age_days} days)"
+    flag = f"STALE: older than the {max_age_days}-day cadence; they refresh by themselves the next time a brief is written for this brand (the SEO port), or edit them in seo_terms_edit.json" if age > max_age_days else f"fresh (cadence {max_age_days} days)"
     return f"terms: SEO keywords from {stamp['made_at'][:10]} ({age} day(s) old): {flag}"
 
 

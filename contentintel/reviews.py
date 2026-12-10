@@ -42,9 +42,52 @@ def _stars(value):
     return max(0, min(5, int(round(float(m.group(0)))))) if m else 0
 
 
+_HEADER = re.compile(r"^\s*(?:customer\s+)?reviews?\b\W{0,3}\d(?:\.\d+)?\s+(?:out of 5|\d+\s+reviews?|based on|\d\s+\d\s+\d)", re.I)
+_HEADER_WORDS = re.compile(r"(sort by|write a review|customer photos|based on \d+ reviews|most recent oldest|highest rated lowest rated|\d+ stars?, \d+ reviews?)", re.I)
+
+
+def is_widget_header(body):
+    """F22 2.2: the review widget's own header (\"CUSTOMER REVIEWS 4.70 out of 5 Based on 2479 reviews ... Sort by\", \"Reviews 4.74 19 reviews 5 4 3 2 stars ...\", \"Comfort Not comfortable Comfiest Thing Ever ...\") is not a customer's words. True when the text opens like the widget's heading, or carries two or more of the widget's own controls and labels."""
+    t = squash(body)
+    controls = {m.group(1).lower() for m in _HEADER_WORDS.finditer(t)}
+    return bool(_HEADER.match(t)) or len(controls) >= 2
+
+
+_LABELS = re.compile(r"\s*Comfort Not comfortable\b.{0,160}?\b(?:Runs large|Too large|Too small|Runs big|Runs short|Runs long)\s*", re.I)
+
+
+def strip_labels(body):
+    """The widget's rating-scale labels (\"Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality Fit Runs small True to size Runs large\") that the page puts before or after each review's own words: the customer's words are kept and the labels are not."""
+    return " ".join(_LABELS.sub(" ", str(body or "")).split())
+
+
+def clean(reviews):
+    """(reviews fit to quote, dropped, repaired). A widget header is dropped; a review that has the scale labels in front of it keeps only its own words (and is dropped if nothing is left)."""
+    keep, dropped, repaired = [], 0, 0
+    for r in reviews:
+        body = strip_labels(r.get("body", ""))
+        changed = body != str(r.get("body", "")).strip()
+        if len(squash(body)) < 3 or is_widget_header(body):
+            dropped += 1                                                            # a header, or nothing left once the labels are off
+            continue
+        if changed:
+            repaired += 1
+            r = dict(r, body=body, id=review_id(r.get("reviewer", ""), r.get("date", ""), body), was=r.get("was") or r.get("id"))   # same id a fresh read of the same words gets, so it is never added twice; `was` keeps old brief quotes checkable
+        keep.append(r)
+    seen, unique = set(), []
+    for r in keep:                                                                  # two stored copies of one review (same words) become one
+        if r["id"] in seen:
+            dropped += 1
+            continue
+        seen.add(r["id"])
+        unique.append(r)
+    return unique, dropped, repaired
+
+
 def make_review(body, *, rating=0, title="", reviewer="", date="", handle="", source="", url=""):
     body = str(body or "").strip()
-    if not squash(body):
+    body = strip_labels(body)
+    if not squash(body) or is_widget_header(body):
         return None
     return {"id": review_id(reviewer, date, body), "body": body, "title": squash(title)[:200], "rating": _stars(rating), "reviewer": squash(reviewer)[:80], "date": str(date or "")[:10],
             "handle": squash(handle)[:120], "source": source, "url": url}
@@ -132,12 +175,17 @@ def parse_widget(html, handle="", url="", source="judge.me widget on the product
 
 
 def load(store, slug):
-    return store.read_extra(slug, "reviews") or {"reviews": []}
+    """The stored reviews WITHOUT any widget-header text that an earlier reader saved as a review (F22 2.2): it can never be picked or quoted, and the next save writes the cleaned list."""
+    data = store.read_extra(slug, "reviews") or {"reviews": []}
+    kept, dropped, repaired = clean(data.get("reviews") or [])
+    if dropped or repaired:
+        data = dict(data, reviews=kept, widget_header_dropped=int(data.get("widget_header_dropped") or 0) + dropped, widget_labels_stripped=int(data.get("widget_labels_stripped") or 0) + repaired)
+    return data
 
 
-def save(store, slug, reviews, now, collect=None):
+def save(store, slug, reviews, now, collect=None, widget_dropped=0, labels_stripped=0):
     store.write_extra(slug, "reviews", {"note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)", "updated": now,
-                                        "sources": sorted({r.get("source", "") for r in reviews if r.get("source")}), "count": len(reviews), "collect": collect or {}, "reviews": reviews})
+                                        "sources": sorted({r.get("source", "") for r in reviews if r.get("source")}), "count": len(reviews), "collect": collect or {}, **({"widget_header_dropped": int(widget_dropped)} if widget_dropped else {}), **({"widget_labels_stripped": int(labels_stripped)} if labels_stripped else {}), "reviews": reviews})
 
 
 def merge(store, slug, fresh, source, now, progress=None):
@@ -150,7 +198,7 @@ def merge(store, slug, fresh, source, now, progress=None):
             have[r["id"]] = r
             added += 1
     reviews = sorted(have.values(), key=lambda r: (r.get("date", ""), r["id"]), reverse=True)
-    save(store, slug, reviews, now, {**(data.get("collect") or {}), **(progress or {})})
+    save(store, slug, reviews, now, {**(data.get("collect") or {}), **(progress or {})}, widget_dropped=data.get("widget_header_dropped", 0), labels_stripped=data.get("widget_labels_stripped", 0))
     return added, len(reviews)
 
 
@@ -246,6 +294,7 @@ def check_quotes(brief, reviews):
     """Findings {where, rule, severity, message} for every customer quote in a brief. Each concept's structured quote must name a stored review and match it exactly; every quoted passage in its texts must come from one stored review."""
     findings = []
     by_id = {r["id"]: r for r in reviews}
+    by_id.update({r["was"]: r for r in reviews if r.get("was") and r["was"] not in by_id})
     for n, c in enumerate(brief.get("concepts", []), start=1):
         label = f"concept {n} ({c.get('name', '')})"
         q = c.get("quote") or {}

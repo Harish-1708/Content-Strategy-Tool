@@ -24,6 +24,7 @@ from . import voice as VOICE
 from . import footage as FOOTAGE
 from . import formulas as FORMULAS
 from . import reviews as REVIEWS
+from . import seo_port as SEO
 from . import story_refresh as SR
 from . import validators as VALIDATORS
 from . import rules as rules_mod
@@ -754,6 +755,11 @@ def revision_problems(record):
     return out
 
 
+def _seo_client(claude):
+    """The SEO lane's client: only the ROUTED client has lanes (free pool first, Claude last). A plain Claude client is never handed this job directly, so Claude is not asked first."""
+    return claude.for_job("seo_terms") if callable(getattr(claude, "for_job", None)) else None
+
+
 def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for, settings, budget, now, drive=None,
                include_maybe=False, request_id="", revise_of=None, kind="", for_person="", offer=""):
     """Write, check and save one brief from the approved items. Returns the saved record. Raises BriefError with the fix if it cannot."""
@@ -789,6 +795,10 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     quote_block = REVIEWS.prompt_block(REVIEWS.pick_for_prompt(stored_reviews, list(products)))
     if quote_block:
         extras += "\n\n" + quote_block
+    seo_material, _seo_counts = SEO.gather(brand.name, list(products), stored_reviews, items)                  # F22: the SEO port: terms and a title written into the brief (auto-approved, editable)
+    seo_info, seo_note = SEO.ensure(store, brand.slug, _seo_client(claude_for(settings.brief_models[0])), material=seo_material, now=now)
+    if SEO.prompt_block(seo_info):
+        extras += "\n\n" + SEO.prompt_block(seo_info)
     if offer and " ".join(offer.split()).lower() in {a.lower() for a in allowed}:                  # only an offer the rules allow is ever put in front of the writer; any other is an error finding below
         extras += f"\n\nThe ONE offer for this brief, stated exactly as written and placed once ({OFFER_PLACEMENT.get(kind, OFFER_PLACEMENT['video'])}): {' '.join(offer.split())}"
     revise = {"brief": revise_of["content"], "problems": revision_problems(revise_of)} if revise_of else None
@@ -820,6 +830,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     best, judged = pick_best(candidates, claude_for(settings.brief_models[0]) if len(candidates) > 1 else None, budget,
                              set(settings.brief_models))
     won = candidates[best]
+    SEO.stamp_brief(won["brief"], seo_info)
+    won["notes"] = list(won["notes"]) + [seo_note]
     if canon_reg is not None:
         won["violations"] = list(won["violations"]) + gate_violations(won["brief"], canon_reg)                 # every claim in the brief goes through the gate
     notes = list(canon_notes) + notes + won["notes"] + judged                                           # the canon note is part of a brief that was written, never of the reason none was

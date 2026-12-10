@@ -198,28 +198,31 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
         print(f"mpt: {slug}: " + DM.freshness_note(stamp, cfg["terms_max_age_days"]))
         local_ok = (environ.get("MPT_IN_JOB") == "1") and cfg["brand_pictures"]                  # local pictures only work when MPT runs on THIS machine
         products = list((_catalogue(args, slug) or {}).values()) if local_ok else []
-        notes, skipped = [], []
+        notes, skipped, no_picture = [], [], []
         fetch_fn = fetch or (lambda u: urllib.request.urlopen(u, timeout=60).read())             # noqa: S310
 
         def prepare(n, concept):
             board = DM.board_for(store, slug, brief_id, n)
             out = {"terms": DM.terms_for(concept, seo, board)}
-            spoken = DM.clean_script(concept)                                                   # F21 N2: the run says what it will speak, the footage phrases it searches, and which of the SEO keywords the script really carries
-            used_seo = [t for t in (seo or []) if t and t.lower() in spoken.lower()]
-            notes.append(f"concept {n}: spoken script: {spoken[:200]}{'...' if len(spoken) > 200 else ''}; footage terms: {', '.join(out['terms'][:8]) or 'none'}; SEO keywords in the script: {len(used_seo)} of {len(seo or [])} on file" + (f" ({', '.join(used_seo[:6])})" if used_seo else ""))
+            notes.append(DM.script_line(n, concept, seo, out["terms"]))                          # F22 2.1: the footage terms are a comma-joined STRING; v20 iterated it as characters
             if local_ok:
                 root = MPT.materials_root(environ) / slug                                   # F19 M8: inside the server's own allowed folder, not /tmp
                 conv = []
                 fitted = []
                 pics, miss = DM.fetch_pictures(DM.brand_pictures(board, products), root / f"concept-{n}", fetch_fn, converted=conv, fit=DM.frame_size(cfg["aspect"]), fitted=fitted)
                 fill = []
-                if len(pics) >= 2 and cfg["ai_filler_images"]:
-                    prompt = f"{concept.get('visual_direction', '')[:160]}, cosy atmosphere, no text, no logo, no faces"
-                    fp, _m = DM.fetch_pictures([(DM.ai_filler_url(prompt), "pollinations")] * int(cfg["ai_filler_images"]), root / f"concept-{n}-filler", fetch_fn, limit=int(cfg["ai_filler_images"]))
+                if pics and cfg["ai_filler_images"]:
+                    refused = []
+                    fp, _m = DM.fetch_pictures(DM.ai_filler_urls(concept.get("visual_direction", ""), cfg["ai_filler_images"]), root / f"concept-{n}-filler", fetch_fn, limit=int(cfg["ai_filler_images"]), accept=DM.filler_ok, rejected=refused)
                     fill = fp
+                    notes.append(f"concept {n}: filler: {len(fp)} of {int(cfg['ai_filler_images'])} wanted kept" + (f"; {len(refused)} candidate(s) skipped ({'; '.join(sorted(set(refused))[:2])})" if refused else "")
+                                 + ("; a shot with no usable picture is skipped, no stock clip is put in its place" if len(fp) < int(cfg["ai_filler_images"]) else ""))
                 notes.append(f"concept {n}: {len(pics)} brand picture(s) staged in {root / f'concept-{n}'}" + (f" ({len(conv)} re-saved as JPEG: {', '.join(sorted(set(conv)))})" if conv else "") + (f" ({len(fitted)} laid whole on a blurred background so the frame crops none and shows no black bar)" if fitted else "") + (f" + {len(fill)} AI filler (Pollinations, drafts only)" if fill else "") + (f"; not downloaded: {'; '.join(miss[:2])}" if miss else "") + ("" if len(pics) >= 2 else "; fewer than 2 own pictures, so stock footage is used"))
-                if len(pics) >= 2:
+                if pics:
                     out["materials"] = DM.materials_for(pics, fill)
+                elif not cfg["stock_fallback"]:
+                    out["skip"] = True
+                    no_picture.append(f"concept {n}: NOT rendered: no brand picture could be used for it and no stock clip is put in its place (mpt.yaml stock_fallback is false); add a picture to the storyboard or the catalogue")
             return out
         try:
             if args.action == "mpt-drafts":
@@ -233,6 +236,8 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
                 if args.concept in blocked:
                     raise MPT.MptError(f"concept {args.concept} is BLOCKED by the storyboard gate ({blocked[args.concept]}): it is not rendered")
                 ex = prepare(args.concept, concept[0])
+                if ex.get("skip"):
+                    raise MPT.MptError(no_picture[-1].split(": NOT rendered: ", 1)[-1])
                 jobs = MPT.hook_variants(concept[0], [h for h in args.hooks.split("|")], cfg, brand=slug, source=MPT.stock_source(cfg, environ), terms=ex["terms"], materials=ex.get("materials"))
         except MPT.MptError as exc:
             print(f"mpt: {slug}: {exc}")
@@ -240,11 +245,14 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
             continue
         for label, why in skipped:
             print(f"mpt: {slug}: {label}: NOT rendered: the storyboard gate blocked it ({why})")
-        for line in notes:
+        for line in notes + no_picture:
             print(f"mpt: {slug}: {line}")
+        if not jobs and no_picture:
+            print(f"mpt: {slug}: nothing to render: every concept was skipped (see above)")
+            continue
         manifest = OM.Manifest(f"mpt-{slug}-{now[:10]}", Path(args.data_dir) / slug / "extras" / "mpt_manifest.json", now)
         gate = {"min_duration_s": 5, "has_audio": True, "min_bytes": 50_000}
-        results = MPT.render(client, jobs, cfg, manifest=manifest, outdir=Path(args.data_dir) / "_drafts" / slug, fetch=fetch or (lambda u: urllib.request.urlopen(u, timeout=120).read()), probe=probe, gate=gate, stock_source=MPT.stock_source(cfg, environ), log_tail=lambda: MPT.read_log_tail(environ.get("MPT_LOG", "/tmp/mpt.log")))   # noqa: S310
+        results = MPT.render(client, jobs, cfg, manifest=manifest, outdir=Path(args.data_dir) / "_drafts" / slug, fetch=fetch or (lambda u: urllib.request.urlopen(u, timeout=120).read()), probe=probe, gate=gate, stock_source=(MPT.stock_source(cfg, environ) if cfg["stock_fallback"] else ""), log_tail=lambda: MPT.read_log_tail(environ.get("MPT_LOG", "/tmp/mpt.log")))   # noqa: S310
         manifest.close(now)
         if local_ok:
             print(MPT.materials_verdict(_read_text(environ.get("MPT_LOG", "/tmp/mpt.log"))))      # F19 M8: the server's own log decides, so a stock retry cannot pass for a brand-pictures draft

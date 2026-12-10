@@ -8,6 +8,7 @@ Built and tested on SAMPLE data (no brand has real results in the store yet): th
  4. Public engagement: each ad is matched to the organic post it came from where one exists (same Page, same words), own organic posts are listed with their reactions, comments and shares, and the COVERAGE (how many ads had a post) is stated.
     It is a proxy: reactions, comments and shares are resonance, not conversion, and a dark post (an ad that never existed as a Page post) has no public counterpart at all. Both limits are written into every report."""
 import csv
+import os
 import difflib
 import io
 import math
@@ -358,15 +359,24 @@ def run_learn(args, store, now):
         path = Path(args.file or f"imports/{args.brand}-youtube-retention.csv")
         if getattr(args, "url", "") and not args.file:                              # open-source route: yt-dlp's Most replayed graph, no Studio export
             from .ytdlp_youtube import YtDlpYouTube
+            jar, how = youtube_cookie_file(os.environ.get("YOUTUBE_COOKIES", ""))
+            print(f"{args.brand}: retention: {how}")
             try:
-                got = youtube_lint.read_heatmap(YtDlpYouTube().info(args.url), getattr(args, "seconds", 0.0))
+                got = youtube_lint.read_heatmap(YtDlpYouTube(cookies=jar).info(args.url), getattr(args, "seconds", 0.0))
             except Exception as exc:                                                 # noqa: BLE001  a refusal is reported, never worked around
                 print(f"{args.brand}: retention: yt-dlp could not read {args.url}: {str(exc)[:200]}")
                 return 1
+            finally:
+                if jar:
+                    try:
+                        os.remove(jar)                                               # the session file never outlives the read
+                    except OSError:
+                        pass
             for line in got["lines"]:
                 print(f"{args.brand}: {line}")
             if got.get("points", 0) >= 3:
                 store.write_extra(args.brand, "youtube_retention", dict({k: v for k, v in got.items() if k != "lines"}, at=now, file=args.url, lines=got["lines"]))
+            print(f"{args.brand}: retention: " + (f"saved to data/{args.brand}/extras/youtube_retention.json" if got.get("points", 0) >= 3 else "nothing saved (fewer than 3 points)") + "; this tool writes no chart image files (no retention_out folder), so there is no output path to be denied")
             return 0 if got.get("points", 0) >= 3 else 1
         if not path.is_file():
             print(f"{args.brand}: no retention export at {path}: in YouTube Studio open the video > Analytics > Engagement > Audience retention > download the CSV, and upload it there or name another file")
@@ -387,3 +397,29 @@ def run_learn(args, store, now):
     store.write_extra(args.brand, "engagement", {"at": now, "ads": cov.get("ads"), "matched": cov.get("matched"), "share": cov.get("share"), "by_basis": dict(__import__("collections").Counter(m.get("basis", "text") for m in matches)), "page_level": page_level[:10], "lines": lines[:40]})
     print(f"{args.brand}: saved to data/{args.brand}/extras/engagement.json")
     return 0
+
+
+def youtube_cookie_file(text, path=None):
+    """(path of a Netscape cookie file or None, one plain line saying what was done). The YOUTUBE_COOKIES secret may be a browser-export JSON list (the same kind as INSTAGRAM_COOKIES) or a Netscape cookies.txt. Cookie values are never printed; only the count and the names of the cookie domains."""
+    import tempfile
+    from .videofetch import cookie_file
+    text = (text or "").strip()
+    if not text:
+        return None, "YOUTUBE_COOKIES is not set, so yt-dlp reads as a signed-out visitor (a hosted runner is often bot-checked)"
+    target = path or os.path.join(tempfile.mkdtemp(prefix="yt-cookies-"), "cookies.txt")
+    if text.startswith("# Netscape") or text.startswith("# HTTP Cookie"):
+        rows = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#") and len(ln.split("\t")) >= 7]
+        if not rows:
+            return None, "YOUTUBE_COOKIES is a cookies.txt with no cookie lines, so yt-dlp reads signed out"
+        with open(target, "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+        os.chmod(target, 0o600)
+        domains = sorted({ln.split("\t")[0].lstrip(".") for ln in rows})
+        return target, f"using the YOUTUBE_COOKIES session ({len(rows)} cookie(s) for {', '.join(domains[:4])}; values are never printed)"
+    made = cookie_file([text], target)
+    if not made:
+        return None, "YOUTUBE_COOKIES is set but is neither a browser-export JSON list nor a cookies.txt, so yt-dlp reads signed out"
+    os.chmod(made, 0o600)
+    names = {ln.split("\t")[5] for ln in open(made, encoding="utf-8") if "\t" in ln}
+    signed = bool(names & {"SID", "__Secure-1PSID", "__Secure-3PSID", "SAPISID", "LOGIN_INFO"})
+    return made, f"using the YOUTUBE_COOKIES session ({len(names)} cookie(s); values are never printed)" + ("" if signed else "; WARNING: none of them is a Google sign-in cookie (SID, __Secure-3PSID, SAPISID, LOGIN_INFO), so this is probably not a signed-in export")

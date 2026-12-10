@@ -28,6 +28,7 @@ MONTH_USD_PER_KEY = 5.0
 WORKING_KEYS = 4                       # the keys that work today (key 3 was checked and replaced on 2026-11-23): the built-in Collect default and research.yaml follow it
 SHARES = {"collect": 0.30, "voice": 0.25, "sessions_read": 0.10, "reddit_backup": 0.07, "analyze_comments": 0.05, "x_read": 0.025, "linkedin_read": 0.025, "reserve": 0.18}
 COST_PER_ITEM = {"collect": 0.005, "voice": 0.005, "sessions_read": 0.005, "reddit_backup": 0.0034, "analyze_comments": 0.001, "x_read": 0.002, "linkedin_read": 0.002}
+COLLECT_RAISE = 700                                                                  # F22 (owner approved 2026-12-09): Collect may use 700 items (3.50 dollars at 0.005) more than its share, taken from the 3.60 dollar reserve, so December's blocked runs can finish
 DAY_FACTOR = 4                                                                       # a feature may use at most this many days' worth of its month in one day
 
 
