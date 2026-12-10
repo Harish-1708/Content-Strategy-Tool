@@ -174,7 +174,7 @@ def test_x_and_linkedin_and_reddit_page_reads_go_through_their_own_actors_and_ar
     assert usage.month_used(AB.counter("x_read")) == 1 and usage.month_used(AB.counter("sessions_read")) == 0
     SL.apify_rows("linkedin", "https://www.linkedin.com/company/nasa/", type("L", (Fake,), {"run": lambda s, a, p, max_items, max_cost_usd: calls.append((a, p, max_items, max_cost_usd)) or [{"content": "a company post", "url": "u"}]})(), usage, "2026-11-24T10:00:00Z")
     assert calls[-1][0] == "harvestapi/linkedin-company-posts" and calls[-1][1] == {"targetUrls": ["https://www.linkedin.com/company/nasa/"], "maxPosts": 1} and usage.month_used(AB.counter("linkedin_read")) == 1
-    SL.apify_rows("reddit", "https://www.reddit.com/r/overalls/", Fake(), usage, "2026-11-24T10:00:00Z")
+    SL.apify_rows("reddit", "https://www.reddit.com/r/overalls/", Fake(), usage, "2026-11-24T10:00:00Z", environ={"REDDIT_SESSION_B64": '[{"domain": ".reddit.com", "name": "reddit_session", "value": "tok-1", "path": "/"}]'})
     assert calls[-1][0] == "trudax/reddit-scraper-lite" and calls[-1][1]["searches"] == ["overalls"] and calls[-1][1]["searchCommunityName"] == "overalls" and "startUrls" not in calls[-1][1] and usage.month_used(AB.counter("reddit_backup")) == 1
     assert SL._x_handle("https://twitter.com/NASA/status/5") == "NASA" and SL._x_handle("https://x.com/home") == "" and SL._x_handle("https://example.com/NASA") == ""
     with pytest.raises(K.Failure, match="not an X profile"):

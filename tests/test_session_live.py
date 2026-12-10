@@ -211,7 +211,7 @@ def test_the_report_has_one_line_per_platform_a_count_line_and_says_what_accepte
     assert lines[0].startswith("Stored login sessions: each platform is judged on its own, live") and len([ln for ln in lines if not ln.startswith("      ")]) == 8 + 3          # the evidence lines are indented further
     by = {r["label"]: next(ln for ln in lines if ln.strip().startswith(r["label"])) for r in rows}
     assert "ACCEPTED" in by["X (Twitter)"] and "expires 2027-01-20" in by["X (Twitter)"] and "last proved 2026-11-11" in by["X (Twitter)"]
-    assert "REJECTED" in by["Instagram"] and "NOT SET UP" in by["Boss (Zhipin)"] and "INSTAGRAM_SESSION_B64" not in by["Instagram"] and "BOSS_SESSION_B64" in by["Boss (Zhipin)"]
+    assert "REJECTED" in by["Instagram"] and "NOT SET UP" in by["Boss (Zhipin)"] and "read from the secret INSTAGRAM_SESSION_B64" in by["Instagram"] and "BOSS_SESSION_B64" in by["Boss (Zhipin)"]
     assert lines[-2].strip() == "1 ACCEPTED, 1 REJECTED, 6 NOT SET UP" and "does not mean every kind of read works" in lines[-1]
     assert VALUE not in text and secret("x") not in text
     offline = SL.format_report(SL.check_all(settings, "", "", environ=environ("x"), now=NOW, ledger=ledger, offline=True), offline=True)

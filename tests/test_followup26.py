@@ -264,6 +264,7 @@ def test_the_workflow_offers_the_v2ex_and_bilibili_actions():
 # ---- 4.2 / 4.3 -------------------------------------------------------------------------------------------------------------------------
 
 def test_the_acceptance_reddit_probe_asks_for_the_size_collect_proved(monkeypatch):
+    """Replaced in F24 2.3: the size was never the cause of the HTTP 400 (the actor said 'searches require a sessionToken'); the probe is back at one item and sends the stored session's token as Collect does (see test_followup27)."""
     import contentintel.session_live as SL
     seen = {}
 
@@ -272,8 +273,8 @@ def test_the_acceptance_reddit_probe_asks_for_the_size_collect_proved(monkeypatc
             seen.update(actor=actor, payload=payload, max_items=max_items)
             return [{"id": "x"}]
     monkeypatch.setattr(SL, "reddit_held", lambda: False)
-    SL.apify_rows("reddit", "https://www.reddit.com/r/test/", Client())
-    assert seen["actor"] == "trudax/reddit-scraper-lite" and seen["max_items"] == 10 and seen["payload"]["maxItems"] == 10
+    SL.apify_rows("reddit", "https://www.reddit.com/r/test/", Client(), environ={"REDDIT_SESSION_B64": '[{"domain": ".reddit.com", "name": "reddit_session", "value": "tok", "path": "/"}]'})
+    assert seen["actor"] == "trudax/reddit-scraper-lite" and seen["max_items"] == 1 and seen["payload"]["maxItems"] == 1 and seen["payload"]["sessionToken"] == "tok"
 
 
 def test_the_mpt_job_retries_the_apt_install_and_fails_only_when_the_tools_are_still_missing():

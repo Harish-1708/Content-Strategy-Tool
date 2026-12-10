@@ -23,7 +23,7 @@ from test_collectors import NOW
 from test_ideabank import bank_with
 from test_sheets import baselined
 
-S = IB.IdeaBankSettings()
+S = IB.IdeaBankSettings(brief_auto_revisions=0)                                  # the older tests script exactly the model answers they expect: the automatic revision (F24 2.1) is tested in test_followup27
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
 HANDLES = {"swoveralls-midnight-black", "swoveralls-navy", "swoveralls-dark-athletic-grey"}
 
