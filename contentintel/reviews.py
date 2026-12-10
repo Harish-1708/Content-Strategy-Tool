@@ -93,6 +93,30 @@ def clean(reviews):
     return unique, c["headers"] + c["duplicates"], c["labels"] + c["whitespace"]
 
 
+# F24 2.5: the stored counters of three brands were filled before the label blocks and the spacing-only changes were counted apart, so each printed the SUM as "label blocks removed" (DudeRobe 345, Swoveralls 212). The true split was read from the stored
+# reviews (labels / spacing only): DudeRobe 0 / 345, Swoveralls 188 / 24, DeFi Snacks 0 / 4. Correcting the stored file is a rewrite only the owner orders: `reviews --action correct-counters` only SHOWS the change; `--confirm-rewrite` makes it.
+COUNTER_CORRECTIONS = {"duderobe": {"was": {"widget_labels_stripped": 345}, "now": {"widget_labels_stripped": 0, "whitespace_only_changed": 345}},
+                       "swoveralls": {"was": {"widget_labels_stripped": 212}, "now": {"widget_labels_stripped": 188, "whitespace_only_changed": 24}},
+                       "defi_snacks": {"was": {"widget_labels_stripped": 4}, "now": {"widget_labels_stripped": 0, "whitespace_only_changed": 4}}}
+
+
+def correct_counters(store, slug, now, confirm=False):
+    """(line, changed). Only a counter that still holds exactly the wrong value is changed (so a counter that moved since is never overwritten), once (the stored file keeps `counters_corrected`), and only with confirm=True."""
+    fix = COUNTER_CORRECTIONS.get(slug)
+    data = store.read_extra(slug, "reviews")
+    if fix is None or not data:
+        return f"{slug}: no counter correction is defined for this brand (nothing to do)", False
+    if data.get("counters_corrected"):
+        return f"{slug}: the counters were already corrected on {data['counters_corrected']['at']} (nothing to do)", False
+    if any(data.get(k) != v for k, v in fix["was"].items()):
+        return f"{slug}: the stored counter is {', '.join(f'{k}={data.get(k)}' for k in fix['was'])}, not the value this correction expects ({', '.join(f'{k}={v}' for k, v in fix['was'].items())}): it was not touched", False
+    change = ", ".join(f"{k}: {data.get(k, 'absent')} -> {v}" for k, v in fix["now"].items())
+    if not confirm:
+        return f"{slug}: WOULD change {change} (no change made: add --confirm-rewrite / the confirm_rewrite input to make it)", False
+    store.write_extra(slug, "reviews", dict(data, **fix["now"], counters_corrected={"at": now, "was": fix["was"], "now": fix["now"]}))
+    return f"{slug}: counters corrected: {change}", True
+
+
 def counter_line(slug, data):
     """One log line with the stored cleanup counters, each counting only what its name says (running totals kept in the store; 0 when nothing of that kind was ever found)."""
     g = lambda k: int(data.get(k) or 0)                                                # noqa: E731
