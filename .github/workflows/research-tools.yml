@@ -180,6 +180,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}          # optional: a youtube.com cookie export (JSON list or cookies.txt); the retention tool uses it so YouTube does not bot-check the runner
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # the new login session (tried first, then the saved-profile click, then the captures above)
