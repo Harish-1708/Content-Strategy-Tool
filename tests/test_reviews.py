@@ -125,7 +125,7 @@ def test_the_reviews_command_imports_collects_and_reports_what_it_did(tmp_path, 
 
 def test_the_reviews_workflow_runs_weekly_by_itself_collects_by_default_and_saves_with_the_helper():
     wf = yaml.safe_load(Path(".github/workflows/reviews.yml").read_text(encoding="utf-8"))
-    assert wf[True]["schedule"] == [{"cron": "30 6 * * 0"}] and wf["jobs"]["reviews"]["timeout-minutes"] == 200 and wf[True]["workflow_dispatch"]["inputs"]["force"]["default"] is True and wf[True]["workflow_dispatch"]["inputs"]["action"]["options"] == ["collect", "import", "status"] and wf[True]["workflow_dispatch"]["inputs"]["action"]["default"] == "collect"
+    assert wf[True]["schedule"] == [{"cron": "30 6 * * 0"}] and wf["jobs"]["reviews"]["timeout-minutes"] == 200 and wf[True]["workflow_dispatch"]["inputs"]["force"]["default"] is True and wf[True]["workflow_dispatch"]["inputs"]["action"]["options"] == ["collect", "import", "status", "correct-counters"] and wf[True]["workflow_dispatch"]["inputs"]["action"]["default"] == "collect"
     text = Path(".github/workflows/reviews.yml").read_text(encoding="utf-8")
     assert "add_each data/*/extras/reviews.json" in text and "bash .github/scripts/push-with-retry.sh" in text and "--file" in text and "OPTIONAL: the Judge.me export file" in text and 'args+=(--force)' in text
 

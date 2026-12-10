@@ -227,7 +227,7 @@ def test_the_reviewer_has_its_own_ranked_lane_job_and_retest_probe():
 
 def test_a_brief_records_the_validator_findings_the_rules_version_and_the_review(tmp_path):
     import tests.test_brief as TB
-    assert "VALIDATORS.brief_bank(won[\"brief\"], library)" in Path("contentintel/brief.py").read_text(encoding="utf-8")
+    assert "VALIDATORS.brief_bank(brief_obj, library)" in Path("contentintel/brief.py").read_text(encoding="utf-8")
     assert TB is not None
 
 
