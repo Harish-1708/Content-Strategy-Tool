@@ -24,15 +24,18 @@ _LIMIT = re.compile(r"http error 429|too many requests|rate.?limit", re.I)
 
 
 def classify(stderr, returncode):
-    """The Failure for a yt-dlp failure, from its message. A bot check and a rate limit are refusals: they are reported and the caller does not try another way round them."""
-    text = scrub(str(stderr), 400)
+    """The Failure for a yt-dlp failure, from its message. A bot check and a rate limit are refusals: they are reported and the caller does not try another way round them. F23 2.6: every Failure carries `.detail`, yt-dlp's own message (secrets scrubbed, up to 1,500 characters), so a caller can print what yt-dlp really said; the short line above it never hides it."""
+    text = scrub(str(stderr), 1500)
     if _BOT.search(text):
-        return K.Failure(K.PLATFORM_BLOCKED, "YouTube showed a bot check to this address (common for data-centre addresses such as a hosted runner); it was not worked around")
-    if _LIMIT.search(text):
-        return K.Failure(K.RATE_LIMITED, "YouTube asked us to slow down", retry_after=3600)
-    if _GONE.search(text):
-        return K.Failure(K.NOT_FOUND, "YouTube says this video is not available")
-    return K.Failure(K.UPSTREAM_BROKEN, f"yt-dlp failed ({returncode}): {text[:200]}")
+        failure = K.Failure(K.PLATFORM_BLOCKED, "YouTube showed a bot check to this address (common for data-centre addresses such as a hosted runner); it was not worked around")
+    elif _LIMIT.search(text):
+        failure = K.Failure(K.RATE_LIMITED, "YouTube asked us to slow down", retry_after=3600)
+    elif _GONE.search(text):
+        failure = K.Failure(K.NOT_FOUND, "YouTube says this video is not available")
+    else:
+        failure = K.Failure(K.UPSTREAM_BROKEN, f"yt-dlp failed ({returncode}): {text[:200]}")
+    failure.detail = text
+    return failure
 
 
 def _row(info):

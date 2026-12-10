@@ -386,31 +386,55 @@ def _violation_lines(violations):
     return "\n".join(f"- {v['where']}: {v['message']}" for v in violations)
 
 
+def counted_json(claude, budget, system, user, max_tokens):
+    """F23 2.1: ONE model call for the brief that counts against the month's Claude limit only when CLAUDE answered it. The ranked free-pool lane is always asked first; Claude is the last route. When the
+    month's allowance is gone the pool may still answer (Claude is simply not asked); only a pool with no usable answer AND no allowance left is the 'limit reached' error. Brief #19 failed because the
+    count was taken before the pool was tried, so at 300 the pool was never reached. A pool answer is given back (it is not a Claude call). A plain client with no lanes keeps the old rule."""
+    routed = getattr(claude, "_routed", claude)                                              # the job client wraps the routed one; the allowance belongs to the routed client
+    pool = hasattr(routed, "allow_claude")
+    claude_ok = budget.take()
+    if not claude_ok and not pool:
+        raise BriefError(f"the monthly Claude limit ({budget.cap} calls) is reached")
+    if pool:
+        routed.allow_claude = claude_ok
+        routed.last_route = ""
+    answered_by_claude = lambda: str(getattr(routed, "last_route", "")).startswith("claude")       # noqa: E731
+    try:
+        raw = claude.json_task(system, user, max_tokens=max_tokens)
+    except ProviderError as exc:
+        if claude_ok and pool and not answered_by_claude():
+            budget.give_back()                                                               # Claude was never reached: not a Claude call
+        if not claude_ok:
+            raise BriefError(f"the free pool had no usable answer and the monthly Claude limit ({budget.cap} calls) is reached") from exc
+        raise
+    if claude_ok and pool and not answered_by_claude():
+        budget.give_back()                                                                   # the free pool answered: not a Claude call
+    return raw
+
+
 def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, extras="", revise=None):
     """One model's brief: write, check against the rules, repair once. Returns (brief, violations, notes, calls used).
     The writer is the ranked list for this job (lane brief_json: best measured first, backups behind it, Claude last); `revise` is {'brief': the previous brief, 'problems': [...]}: the brief is then revised, not written afresh."""
     claude = SR.for_job(claude, "brief")
     ids, handles = {i["id"] for i in items}, set(products)
     calls, notes = 0, []
-    if not budget.take():
-        raise BriefError(f"the monthly Claude limit ({budget.cap} calls) is reached")
     calls += 1
     try:
         prompt = build_prompt(brand, ask, items, products, ruleset, settings.brief_max_concepts, extras)
         if revise:
             prompt += ("\n\nThe brief to revise:\n" + json.dumps(revise["brief"], ensure_ascii=False)[:9000] + "\n\nProblems found by the checks and the independent reviewer (fix each):\n"
                        + "\n".join(f"- {p}" for p in revise["problems"][:40]))
-        raw = claude.json_task(BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt, max_tokens=6000)
+        raw = counted_json(claude, budget, BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt, 6000)
     except ProviderError as exc:
         raise BriefError(f"Claude could not write the brief: {exc}") from exc
     try:
         brief, fixes = clean_brief(raw, ids, handles, settings.brief_max_concepts)
     except BriefError as exc:
-        if "no usable concepts" not in str(exc) or calls >= settings.brief_max_calls or not budget.take():
+        if "no usable concepts" not in str(exc) or calls >= settings.brief_max_calls:
             raise
         calls += 1                                                                                          # one re-ask that says what was wrong with the answer (Brief #13 failed here with no second chance)
         try:
-            raw = claude.json_task(BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt + f"\n\nYour previous answer was rejected ({exc}). Reply with ONE JSON object whose top-level key \"concepts\" is a list of at least 3 concept objects, each with a non-empty \"hook\".", max_tokens=6000)
+            raw = counted_json(claude, budget, BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt + f"\n\nYour previous answer was rejected ({exc}). Reply with ONE JSON object whose top-level key \"concepts\" is a list of at least 3 concept objects, each with a non-empty \"hook\".", 6000)
         except ProviderError as err:
             raise BriefError(f"Claude could not write the brief: {err}") from err
         brief, fixes = clean_brief(raw, ids, handles, settings.brief_max_concepts)
@@ -418,11 +442,11 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
     notes += fixes
     violations = check_brief(brief, ruleset, products, brand.claims)
     if errors_of(violations):
-        if calls < settings.brief_max_calls and budget.take():
+        if calls < settings.brief_max_calls and (budget.left > 0 or hasattr(getattr(claude, "_routed", claude), "allow_claude")):
             calls += 1
             try:
-                raw = claude.json_task(REPAIR_SYSTEM, f"{claim_lines(brand, ruleset, products)}\n\nRules:\n{_rules_text(ruleset)}\n\nProblems to fix:\n{_violation_lines(errors_of(violations))}"
-                                                      f"\n\nBrief:\n{json.dumps(brief, ensure_ascii=False)}", max_tokens=6000)
+                raw = counted_json(claude, budget, REPAIR_SYSTEM, f"{claim_lines(brand, ruleset, products)}\n\nRules:\n{_rules_text(ruleset)}\n\nProblems to fix:\n{_violation_lines(errors_of(violations))}"
+                                                   f"\n\nBrief:\n{json.dumps(brief, ensure_ascii=False)}", 6000)
                 fixed, more = clean_brief(raw, ids, handles, settings.brief_max_concepts)
                 again = check_brief(fixed, ruleset, products, brand.claims)
                 if len(errors_of(again)) <= len(errors_of(violations)):
@@ -470,16 +494,16 @@ def pick_best(candidates, judge, budget, models):
         return 0, []
     notes = []
     scores = {}
-    if judge is not None and budget.take():
+    if judge is not None and (budget.left > 0 or hasattr(getattr(judge, "_routed", judge), "allow_claude")):
         body = "\n\n".join(f"Model {c['model']}:\n{json.dumps(c['brief'], ensure_ascii=False)[:6000]}" for c in candidates)
         try:
-            raw = judge.json_task(JUDGE_SYSTEM, body, max_tokens=500)
+            raw = counted_json(judge, budget, JUDGE_SYSTEM, body, 500)
             for model, score in (raw.get("scores") or {}).items() if isinstance(raw, dict) else []:
                 if model in models and isinstance(score, (int, float)) and not isinstance(score, bool) and 1 <= score <= 10:
                     scores[model] = float(score)
             if raw.get("reason") if isinstance(raw, dict) else None:
                 notes.append(f"judge: {' '.join(str(raw['reason']).split())[:200]}")
-        except ProviderError as exc:
+        except (ProviderError, BriefError) as exc:
             notes.append(f"the judge failed ({exc}); versions were ranked by rule problems alone")
     else:
         notes.append("no judge call was possible; versions were ranked by rule problems alone")

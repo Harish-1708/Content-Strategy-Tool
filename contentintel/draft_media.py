@@ -234,7 +234,7 @@ def fetch_pictures(urls, outdir, fetch, limit=8, converted=None, fit=None, fitte
     return got, notes
 
 
-_PEOPLE = re.compile(r"\b(babies|baby|infants?|toddlers?|child(?:ren)?|kids?|boys?|girls?|mom|moms|mum|mother|mothers|dad|dads|father|fathers|family|families|couples?|women|woman|men|man|people|persons?|person|models?|faces?|hands?|dolls?|toys?|teddy|cuddling|hugging|holding)\b", re.I)
+_PEOPLE = re.compile(r"\b(babies|baby|infants?|toddlers?|child(?:ren)?|kids?|boys?|girls?|mom|moms|mum|mother|mothers|dad|dads|father|fathers|family|families|couples?|women|woman|men|man|people|persons?|person|models?|faces?|hands?|dolls?|toys?|teddy|cuddling|hugging|holding|hug|hugs|hugged|hold|holds|held)\b", re.I)
 
 
 def filler_prompt(visual_direction):

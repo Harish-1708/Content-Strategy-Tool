@@ -53,7 +53,8 @@ def is_widget_header(body):
     return bool(_HEADER.match(t)) or len(controls) >= 2
 
 
-_LABELS = re.compile(r"\s*Comfort Not comfortable\b.{0,160}?\b(?:Runs large|Too large|Too small|Runs big|Runs short|Runs long)\s*", re.I)
+_FIT_END = r"(?:Runs small\s+True to size\s+(?:Runs large|Too large|Runs big|Runs long)|Runs small\s+True to size|Runs small|Runs large|Too large|Too small|Runs big|Runs short|Runs long|True to size)"
+_LABELS = re.compile(r"\s*Comfort Not comfortable\b.{0,160}?\b" + _FIT_END + r"\s*", re.I)       # F23 2.5: the block may now also END at 'Runs small' or 'True to size' (a customer's own 'True to size' after 'Runs large' is still kept)
 
 
 def strip_labels(body):
@@ -61,27 +62,42 @@ def strip_labels(body):
     return " ".join(_LABELS.sub(" ", str(body or "")).split())
 
 
-def clean(reviews):
-    """(reviews fit to quote, dropped, repaired). A widget header is dropped; a review that has the scale labels in front of it keeps only its own words (and is dropped if nothing is left)."""
-    keep, dropped, repaired = [], 0, 0
+def clean_detail(reviews):
+    """F23 2.2: (reviews fit to quote, counts). Each count says only what its name says: `headers` (a widget header, or nothing left once the labels came off), `duplicates` (a second stored copy of the same words, merged), `labels` (a review whose scale-label block was
+    really removed) and `whitespace` (a review whose only change was spacing). The old counters mixed these (Reviews #18 printed 345 'labels stripped' for DudeRobe where the true label count was 0)."""
+    keep, counts = [], {"headers": 0, "duplicates": 0, "labels": 0, "whitespace": 0}
     for r in reviews:
-        body = strip_labels(r.get("body", ""))
-        changed = body != str(r.get("body", "")).strip()
+        original = str(r.get("body", ""))
+        body = strip_labels(original)
+        changed = body != original.strip()
         if len(squash(body)) < 3 or is_widget_header(body):
-            dropped += 1                                                            # a header, or nothing left once the labels are off
+            counts["headers"] += 1                                                  # a header, or nothing left once the labels are off
             continue
         if changed:
-            repaired += 1
+            counts["labels" if _LABELS.search(original) else "whitespace"] += 1
             r = dict(r, body=body, id=review_id(r.get("reviewer", ""), r.get("date", ""), body), was=r.get("was") or r.get("id"))   # same id a fresh read of the same words gets, so it is never added twice; `was` keeps old brief quotes checkable
         keep.append(r)
     seen, unique = set(), []
     for r in keep:                                                                  # two stored copies of one review (same words) become one
         if r["id"] in seen:
-            dropped += 1
+            counts["duplicates"] += 1
             continue
         seen.add(r["id"])
         unique.append(r)
-    return unique, dropped, repaired
+    return unique, counts
+
+
+def clean(reviews):
+    """(reviews fit to quote, dropped, repaired): the old three-number form, kept for callers; dropped = headers + duplicates, repaired = label blocks + whitespace-only changes."""
+    unique, c = clean_detail(reviews)
+    return unique, c["headers"] + c["duplicates"], c["labels"] + c["whitespace"]
+
+
+def counter_line(slug, data):
+    """One log line with the stored cleanup counters, each counting only what its name says (running totals kept in the store; 0 when nothing of that kind was ever found)."""
+    g = lambda k: int(data.get(k) or 0)                                                # noqa: E731
+    return (f"{slug}: review cleanup so far: {g('widget_header_dropped')} widget header(s) dropped, {g('duplicates_merged')} duplicate(s) merged, "
+            f"{g('widget_labels_stripped')} review(s) with a scale-label block removed, {g('whitespace_only_changed')} review(s) whose only change was spacing; {len(data.get('reviews') or [])} review(s) held")
 
 
 def make_review(body, *, rating=0, title="", reviewer="", date="", handle="", source="", url=""):
@@ -177,15 +193,17 @@ def parse_widget(html, handle="", url="", source="judge.me widget on the product
 def load(store, slug):
     """The stored reviews WITHOUT any widget-header text that an earlier reader saved as a review (F22 2.2): it can never be picked or quoted, and the next save writes the cleaned list."""
     data = store.read_extra(slug, "reviews") or {"reviews": []}
-    kept, dropped, repaired = clean(data.get("reviews") or [])
-    if dropped or repaired:
-        data = dict(data, reviews=kept, widget_header_dropped=int(data.get("widget_header_dropped") or 0) + dropped, widget_labels_stripped=int(data.get("widget_labels_stripped") or 0) + repaired)
+    kept, c = clean_detail(data.get("reviews") or [])
+    if any(c.values()):
+        add = lambda key, n: int(data.get(key) or 0) + n                                  # noqa: E731
+        data = dict(data, reviews=kept, widget_header_dropped=add("widget_header_dropped", c["headers"]), duplicates_merged=add("duplicates_merged", c["duplicates"]),
+                    widget_labels_stripped=add("widget_labels_stripped", c["labels"]), whitespace_only_changed=add("whitespace_only_changed", c["whitespace"]))
     return data
 
 
-def save(store, slug, reviews, now, collect=None, widget_dropped=0, labels_stripped=0):
+def save(store, slug, reviews, now, collect=None, widget_dropped=0, labels_stripped=0, duplicates=0, whitespace=0):
     store.write_extra(slug, "reviews", {"note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)", "updated": now,
-                                        "sources": sorted({r.get("source", "") for r in reviews if r.get("source")}), "count": len(reviews), "collect": collect or {}, **({"widget_header_dropped": int(widget_dropped)} if widget_dropped else {}), **({"widget_labels_stripped": int(labels_stripped)} if labels_stripped else {}), "reviews": reviews})
+                                        "sources": sorted({r.get("source", "") for r in reviews if r.get("source")}), "count": len(reviews), "collect": collect or {}, **({"widget_header_dropped": int(widget_dropped)} if widget_dropped else {}), **({"widget_labels_stripped": int(labels_stripped)} if labels_stripped else {}), **({"duplicates_merged": int(duplicates)} if duplicates else {}), **({"whitespace_only_changed": int(whitespace)} if whitespace else {}), "reviews": reviews})
 
 
 def merge(store, slug, fresh, source, now, progress=None):
@@ -198,7 +216,7 @@ def merge(store, slug, fresh, source, now, progress=None):
             have[r["id"]] = r
             added += 1
     reviews = sorted(have.values(), key=lambda r: (r.get("date", ""), r["id"]), reverse=True)
-    save(store, slug, reviews, now, {**(data.get("collect") or {}), **(progress or {})}, widget_dropped=data.get("widget_header_dropped", 0), labels_stripped=data.get("widget_labels_stripped", 0))
+    save(store, slug, reviews, now, {**(data.get("collect") or {}), **(progress or {})}, widget_dropped=data.get("widget_header_dropped", 0), labels_stripped=data.get("widget_labels_stripped", 0), duplicates=data.get("duplicates_merged", 0), whitespace=data.get("whitespace_only_changed", 0))
     return added, len(reviews)
 
 

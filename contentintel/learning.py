@@ -365,11 +365,18 @@ def run_learn(args, store, now):
                 got = youtube_lint.read_heatmap(YtDlpYouTube(cookies=jar).info(args.url), getattr(args, "seconds", 0.0))
             except Exception as exc:                                                 # noqa: BLE001  a refusal is reported, never worked around
                 print(f"{args.brand}: retention: yt-dlp could not read {args.url}: {str(exc)[:200]}")
+                said = " ".join(str(getattr(exc, "detail", "") or "").split())
+                if said:
+                    print(f"{args.brand}: retention: yt-dlp's own message (secrets scrubbed): {said[:1500]}")       # F23 2.6: the short line above is a summary; this is what yt-dlp really said
+                if jar and re.search(r"no longer valid|rotated|sign in|not available|unavailable", said, re.I):
+                    print(f"{args.brand}: retention: the session was sent but YouTube still refused. A YouTube session exported from a normal browser tab is rotated by YouTube within minutes, which makes it invalid for yt-dlp; export it from a PRIVATE window (sign in, open youtube.com/robots.txt, export, close the window) and put it in the YOUTUBE_COOKIES secret. "
+                          "No route around the refusal is tried. The Studio CSV route (learn --action retention --file <export>) needs no session and reads the same retention data.")
                 return 1
             finally:
                 if jar:
                     try:
                         os.remove(jar)                                               # the session file never outlives the read
+                        os.rmdir(os.path.dirname(jar))                               # F23 2.5: and neither does the empty yt-cookies-* folder that held it
                     except OSError:
                         pass
             for line in got["lines"]:

@@ -281,26 +281,44 @@ class Session:
         return path
 
 
-def load(platform, environ=None, now=""):
-    """The platform's stored session, checked without making any request. Raises K.Failure with the true reason: NEED_SETUP (not set up, or not captured correctly), NEED_LOGIN (expired)."""
-    spec = _spec(platform)
-    env = os.environ if environ is None else environ
-    raw = (env.get(spec["secret"]) or "").strip()
-    if not raw:
-        raise K.Failure(K.NEED_SETUP, f"no stored {spec['label']} session: {spec['secret']} is not set (capture one by hand, see docs/platform/session-capture-guide.md)")
+LOGIN_SESSION_FIRST = {"instagram": "INSTAGRAM_LOGIN_SESSION"}                     # F23 2.7: the secrets the collectors try BEFORE the stored capture; the Sessions check now tries them in the same order
+
+
+def _load_one(platform, spec, secret, env, now):
+    raw = (env.get(secret) or "").strip()
     try:
         state = decode_session(raw)
     except SessionProblem as exc:
-        raise K.Failure(K.NEED_SETUP, f"the stored {spec['label']} session ({spec['secret']}) cannot be used: {exc}") from None
+        raise K.Failure(K.NEED_SETUP, f"the stored {spec['label']} session ({secret}) cannot be used: {exc}") from None
     session = Session(platform, state, now)
+    session.from_secret = secret                                                  # which secret this session came from (a name, never a value)
     if not session._cookies():
-        raise K.Failure(K.NEED_SETUP, f"the stored {spec['label']} session holds no cookie for {', '.join(spec['hosts'])}; it was captured from the wrong site or the wrong browser profile")
+        raise K.Failure(K.NEED_SETUP, f"the stored {spec['label']} session ({secret}) holds no cookie for {', '.join(spec['hosts'])}; it was captured from the wrong site or the wrong browser profile")
     missing = session.missing()
     if missing:
-        raise K.Failure(K.NEED_SETUP, f"the stored {spec['label']} session is missing the cookie {', '.join(missing)}: the capture was not logged in; capture again after logging in")
+        raise K.Failure(K.NEED_SETUP, f"the stored {spec['label']} session ({secret}) is missing the cookie {', '.join(missing)}: the capture was not logged in; capture again after logging in")
     if session.expired():
-        raise K.Failure(K.NEED_LOGIN, f"the stored {spec['label']} session expired on {session.expires_on()}: capture a new one (about every {spec['lifetime']}) and update {spec['secret']}")
+        raise K.Failure(K.NEED_LOGIN, f"the stored {spec['label']} session ({secret}) expired on {session.expires_on()}: capture a new one (about every {spec['lifetime']}) and update {secret}")
     return session
+
+
+def load(platform, environ=None, now=""):
+    """The platform's stored session, checked without making any request. Raises K.Failure with the true reason: NEED_SETUP (not set up, or not captured correctly), NEED_LOGIN (expired).
+    F23 2.7: for Instagram the login-session secret (INSTAGRAM_LOGIN_SESSION) is tried FIRST, like the collectors, then the stored capture (INSTAGRAM_SESSION_B64); the first usable one is returned and the
+    other is left alone. When none is usable the failure is the first SET secret's, so the reason names the secret the owner most recently captured."""
+    spec = _spec(platform)
+    env = os.environ if environ is None else environ
+    order = [n for n in (LOGIN_SESSION_FIRST.get(platform), spec["secret"]) if n]
+    present = [n for n in order if (env.get(n) or "").strip()]
+    if not present:
+        raise K.Failure(K.NEED_SETUP, f"no stored {spec['label']} session: {', and '.join(f'{n} is not set' for n in order)} (capture one by hand, see docs/platform/session-capture-guide.md)")
+    first_failure = None
+    for name in present:
+        try:
+            return _load_one(platform, spec, name, env, now)
+        except K.Failure as exc:
+            first_failure = first_failure or exc
+    raise first_failure
 
 
 def status(platform, environ=None, now=""):

@@ -782,9 +782,10 @@ def apify_rows(platform, url, client, usage=None, now="", keys=4):
     if platform == "linkedin" and "/company/" not in str(url):
         raise K.Failure(K.BAD_INPUT, f"{url} is not a LinkedIn company page: the actor reads a company page's public posts (a person's profile needs a login)")
     try:
-        items = client.run(actor, payload(url, 1), max_items=1, max_cost_usd=APIFY_PAGE_CEILING)
+        count = 10 if platform == "reddit" else 1                                            # F23 4.2: Collect's proven Reddit call asks for 10 posts a query; this probe asked for 1 and got "HTTP 400: run-failed" (Acceptance #36). Same actor; the size is the difference we can remove (10 items is about 3 cents)
+        items = client.run(actor, payload(url, count), max_items=count, max_cost_usd=APIFY_PAGE_CEILING)
     except Exception as exc:                                                                 # noqa: BLE001
-        raise K.Failure(K.UPSTREAM_BROKEN, f"Apify could not read the page ({actor}): {type(exc).__name__}: {str(exc)[:120]}") from None
+        raise K.Failure(K.UPSTREAM_BROKEN, f"Apify could not read the page ({actor}): {type(exc).__name__}: {str(exc)[:400]}") from None
     if usage is not None:
         AB.charge(feature, usage, day, max(1, len(items or [])))
     rows = []

@@ -377,6 +377,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
           + (f"; {sum(1 for e in collect.values() if e.get('shared_with'))} product(s) share a store-wide set of reviews" if any(e.get("shared_with") for e in collect.values()) else "")
           + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:10]))
           + accounting_lines(slug, stats.get("ledger") or []))
+    print(R.counter_line(slug, R.load(store, slug)))                                                                       # F23 2.2: the cleanup counters in the run log (Reviews #18 printed none)
     return 1 if stats["products"] == 0 and stats["notes"] and not stats["gone"] else 0
 
 
