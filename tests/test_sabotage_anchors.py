@@ -50,4 +50,4 @@ def test_the_problem_finder_itself_sees_a_target_that_moved(tmp_path):
 
 def test_the_retargets_of_update_74_each_carry_a_description_or_keep_the_old_one():
     from retargets74 import RETARGET, RETIRED
-    assert len(RETARGET) == 32 and set(RETARGET).isdisjoint(RETIRED) and all(len(v) == 4 for v in RETARGET.values())
+    assert len(RETARGET) == 33 and set(RETARGET).isdisjoint(RETIRED) and all(len(v) == 4 for v in RETARGET.values())

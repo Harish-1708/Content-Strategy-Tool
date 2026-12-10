@@ -527,7 +527,7 @@ def test_the_apify_cap_is_the_owners_configured_collect_cap_and_the_per_run_allo
     assert RT._collect_apify_cap(type("A", (), {"research_config": str(tmp_path / "missing.yaml")})()) == 1900          # no file: the built-in default
     cfg.write_text("collectors:\n  apify:\n    monthly_items: not-a-number\n", encoding="utf-8")
     assert RT._collect_apify_cap(type("A", (), {"research_config": str(cfg)})()) == 1900                              # unreadable: the default
-    assert RT._collect_apify_cap(cli.build_parser().parse_args(["voice", "--brand", "x"])) == 1900                      # the repository's own research.yaml says 1900 (F22): Collect's share (6.00 of the 20 dollars at 4 working keys) at 0.005 an item
+    assert RT._collect_apify_cap(cli.build_parser().parse_args(["voice", "--brand", "x"])) == 1900                      # the repository's own research.yaml says 1900 (F22): Collect's share (1,900 items at 0.005 an item = $9.50; F23 2.5 corrected the older 6.00-of-20 note)
     store = _voice_env(tmp_path, monkeypatch)
     fake = FakeApify()
     import contentintel.apify as A
