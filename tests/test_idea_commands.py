@@ -36,6 +36,9 @@ def store(tmp_path):
     return Store(tmp_path / "data")
 
 
+SEO_ANSWER = {"text": "keywords: soft robes, cozy loungewear, gift for him\ntitle: Soft robes for cozy mornings\nwhy: the products and the customers' words"}                         # F22: the SEO port asks its own lane first (a brand with no terms yet), then the brief is written
+
+
 def seed_bank(store, ids=("A", "B"), scored=True):
     store.append_collected("swoveralls", record([row("instagram", i, handle="u", title=f"post {i}", text=f"caption {i}", url=f"https://www.instagram.com/p/{i}/",
                                                      media_url=f"https://cdn.example/{i}.jpg", likes=10) for i in ids]))
@@ -460,7 +463,7 @@ def ready(env, monkeypatch):
 def test_a_brief_is_written_from_the_rows_marked_use_and_saved(ready, capsys):
     state, run, store, client, tmp_path = ready
     decide(client, **{"IB-0001": "Use", "IB-0002": "Skip"})
-    state["claude"].json_answers = [good_brief()]
+    state["claude"].json_answers = [SEO_ANSWER, good_brief()]
     assert run(*brief_args("--ask", "Father's Day gifting")) == 0
     out = capsys.readouterr().out
     assert "Brief BR-0001 (ready): Father's Day comfort" in out and "built from 1 approved item(s), 1 of them used by the 1 concept(s); 0 rule error(s) and 0 warning(s) left" in out
@@ -479,7 +482,7 @@ def test_a_rule_problem_that_remains_is_printed(ready, capsys):
     decide(client, **{"IB-0001": "Use"})
     bad = good_brief()
     bad["concepts"][0]["hook"] = "Sweatpants - wow!"
-    state["claude"].json_answers = [bad, bad]
+    state["claude"].json_answers = [SEO_ANSWER, bad, bad]
     assert run(*brief_args("--ask", "x for dads")) == 0
     out = capsys.readouterr().out
     assert "Brief BR-0001 (needs review)" in out and "error: concept 1 (Switch) hook: Contains exclamation point (1x)" in out and "note: " in out
@@ -502,7 +505,7 @@ def test_without_a_drive_folder_the_brief_is_still_written_and_says_what_is_miss
     state, run, store, client, _ = ready
     monkeypatch.delenv("IDEA_BANK_FOLDER_ID")
     decide(client, **{"IB-0001": "Use"})
-    state["claude"].json_answers = [good_brief()]
+    state["claude"].json_answers = [SEO_ANSWER, good_brief()]
     assert run(*brief_args("--ask", "Father's Day gifting")) == 0
     out = capsys.readouterr().out
     assert "Pictures will not be placed in the brief and the file will not be saved in Drive: the IDEA_BANK_FOLDER_ID secret is not set." in out and "and in Drive" not in out

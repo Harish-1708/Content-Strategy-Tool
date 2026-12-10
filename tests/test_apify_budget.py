@@ -43,9 +43,11 @@ def test_a_feature_may_use_at_most_four_days_worth_of_its_month_in_one_day_and_o
 
 
 def test_the_collect_default_and_the_shipped_research_file_and_the_voice_default_come_from_the_plan():
-    assert C.DEFAULT_COLLECTORS["apify"]["monthly_items"] == AB.items("collect") == 1200
+    assert C.DEFAULT_COLLECTORS["apify"]["monthly_items"] == AB.items("collect") + AB.COLLECT_RAISE == 1900 and AB.items("collect") == 1200
     import yaml
-    assert yaml.safe_load(Path("research.yaml").read_text(encoding="utf-8"))["collectors"]["apify"]["monthly_items"] == AB.items("collect")
+    shipped = yaml.safe_load(Path("research.yaml").read_text(encoding="utf-8"))["collectors"]["apify"]["monthly_items"]
+    assert shipped == C.DEFAULT_COLLECTORS["apify"]["monthly_items"] == 1900 and shipped > AB.items("collect")                                                                        # F22: the owner approved the raise on 2026-12-09
+    assert round(shipped * AB.COST_PER_ITEM["collect"] - AB.plan(4)["collect"]["usd"], 2) <= AB.plan(4)["reserve"]["usd"]       # the extra dollars come out of the reserve, so no other feature's share moves
     assert "monthly=_env_number(environ, \"CONTENTINTEL_VOICE_APIFY_MONTHLY\", apify_budget_mod.items(\"voice\", keys)" in Path("contentintel/research_tools.py").read_text(encoding="utf-8")
 
 

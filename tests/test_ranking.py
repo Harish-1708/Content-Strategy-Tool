@@ -24,6 +24,7 @@ PERFECT["account_verify_json"] = {"verdicts": [{"url": "https://www.tiktok.com/@
                                               {"url": "https://www.tiktok.com/@probebrandsfoods", "official": False, "reason": "a different company"}]}
 PERFECT["idea_score_json"] = {"items": [{"id": "p1", "fit": 90, "idea": 85, "generic": False, "category": "same", "summary": "a POV unboxing hook that works", "how_to_use": "re-make it with our robe", "risk": "none"}, {"id": "p2", "fit": 20, "idea": 10, "generic": True, "category": "same", "summary": "a bare discount code", "how_to_use": "skip", "risk": "none"}]}
 PERFECT["inspiration_json"] = {"format": "montage reel", "hook": "POV: one more christmas in the 90s", "structure": "a POV hook then a montage of small warm moments", "emotion": "nostalgia", "music_feel": "one warm song", "occasions": ["christmas", "summer"], "fit": 0.9, "why": "reusable by any brand"}
+PERFECT["seo_terms_json"] = {"text": "keywords: soft organic cotton overalls, fleece swoveralls, loungewear for adults, overalls with pockets, warm winter overalls\ntitle: Soft organic cotton overalls with deep pockets\nwhy: the customers praise softness"}
 for _lane in ("competitor_ideas_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "storyboard_json"):
     PERFECT[_lane] = {"text": "Probe Brand makes soft overalls for adults and the audience likes the deep pockets. " * 4, "needs_input": ["named competitors"], "claims_used": []}
 

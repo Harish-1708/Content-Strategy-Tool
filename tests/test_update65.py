@@ -381,8 +381,8 @@ def test_the_voice_command_uses_the_apify_lane_by_default_unless_switched_off_an
     assert fake.calls == [] and "Apify lane" not in capsys.readouterr().out                                    # switched off: not used
     RT.run_voice(_args(tmp_path, "--topic", "sweatpant overalls"), store, "2026-11-15T00:00:00Z", get=get, runner=Runner("", 1, "boom"), environ={"APIFY_TOKEN": "t", "CONTENTINTEL_VOICE_APIFY_DAILY": "0"}, clock=lambda: 1_790_000_000)
     out = capsys.readouterr().out
-    assert "Apify lane ON for this run (switch off with --no-apify): at most 40 items in this whole run, 250 a month for voice (used so far this month: 0)" in out and "never beyond the Collect step's 1200 a month" in out and len(fake.calls) == 2 and [c[3] for c in fake.calls] == [0.50, 0.25]          # each Apify call carries its actor's cost ceiling
-    assert "0.5 dollars for TikTok, 0.25 for Instagram" in out and "Apify usage after this run: voice 40/250 items this month, all Apify use 40/1200 (this run read 40)." in out
+    assert "Apify lane ON for this run (switch off with --no-apify): at most 40 items in this whole run, 250 a month for voice (used so far this month: 0)" in out and "never beyond the Collect step's 1900 a month" in out and len(fake.calls) == 2 and [c[3] for c in fake.calls] == [0.50, 0.25]          # each Apify call carries its actor's cost ceiling
+    assert "0.5 dollars for TikTok, 0.25 for Instagram" in out and "Apify usage after this run: voice 40/250 items this month, all Apify use 40/1900 (this run read 40)." in out
     assert store.load_usage()["months"]["2026-11"]["voice_apify_items"] == fake.calls[0][2] + fake.calls[1][2]            # the spending is saved
     RT.run_voice(_args(tmp_path, "--topic", "x"), store, "2026-11-15T00:00:00Z", get=get, runner=Runner("", 1, "boom"), environ={}, clock=lambda: 1)
     assert "Apify lane skipped: APIFY_TOKEN is not set in this run." in capsys.readouterr().out
@@ -524,10 +524,10 @@ def test_the_apify_cap_is_the_owners_configured_collect_cap_and_the_per_run_allo
     cfg = tmp_path / "research.yaml"
     cfg.write_text("collectors:\n  apify:\n    monthly_items: 50\n", encoding="utf-8")
     assert RT._collect_apify_cap(type("A", (), {"research_config": str(cfg)})()) == 50
-    assert RT._collect_apify_cap(type("A", (), {"research_config": str(tmp_path / "missing.yaml")})()) == 1200          # no file: the built-in default
+    assert RT._collect_apify_cap(type("A", (), {"research_config": str(tmp_path / "missing.yaml")})()) == 1900          # no file: the built-in default
     cfg.write_text("collectors:\n  apify:\n    monthly_items: not-a-number\n", encoding="utf-8")
-    assert RT._collect_apify_cap(type("A", (), {"research_config": str(cfg)})()) == 1200                              # unreadable: the default
-    assert RT._collect_apify_cap(cli.build_parser().parse_args(["voice", "--brand", "x"])) == 1200                      # the repository's own research.yaml says 1200: Collect's share (6.00 of the 20 dollars at 4 working keys) at 0.005 an item
+    assert RT._collect_apify_cap(type("A", (), {"research_config": str(cfg)})()) == 1900                              # unreadable: the default
+    assert RT._collect_apify_cap(cli.build_parser().parse_args(["voice", "--brand", "x"])) == 1900                      # the repository's own research.yaml says 1900 (F22): Collect's share (6.00 of the 20 dollars at 4 working keys) at 0.005 an item
     store = _voice_env(tmp_path, monkeypatch)
     fake = FakeApify()
     import contentintel.apify as A
@@ -619,7 +619,7 @@ def test_competitors_mode_asks_apify_about_each_competitor_never_the_brand_and_s
     assert pairs == [13, 13, 14] and sum(pairs) == 40                                                          # 40 for the run: what is left is split between the competitors still to ask, so nothing is stranded
     kept = store.read_extra("swoveralls", "voice")["items"]
     assert any(i["entity"] == "The Oodie" and i["mode"] == "competitors" and i["source"].startswith("apify ") for i in kept)
-    assert "this run, items per competitor: The Oodie: " in out and "The Oodie: 0;" not in out and "the brand itself: 0" in out and out.count("Apify usage after this run:") == 1 and "Apify usage after this run: voice 40/250 items this month, all Apify use 40/1200 (this run read 40)." in out
+    assert "this run, items per competitor: The Oodie: " in out and "The Oodie: 0;" not in out and "the brand itself: 0" in out and out.count("Apify usage after this run:") == 1 and "Apify usage after this run: voice 40/250 items this month, all Apify use 40/1900 (this run read 40)." in out
     assert "(research and competitors modes)" in Path(".github/workflows/research-tools.yml").read_text(encoding="utf-8")
 
 
@@ -650,7 +650,7 @@ def test_the_apify_usage_is_counted_across_runs_and_the_start_line_shows_it(tmp_
         assert f"(used so far this month: {expected_before})" in out                                  # the start line shows the earlier runs; the run's own reading is in the end line
     usage = store.load_usage()["months"]["2026-11"]
     assert usage["voice_apify_items"] == 80 and usage["apify_items"] == 80                              # 40, then 40 more: the voice share of one key (125 a month) still had room
-    assert "Apify usage after this run: voice 80/250 items this month, all Apify use 80/1200 (this run read 40)." in out
+    assert "Apify usage after this run: voice 80/250 items this month, all Apify use 80/1900 (this run read 40)." in out
 
 
 def test_the_collect_time_finder_already_knows_a_regional_address_from_the_brand_name_in_any_letter_case():
@@ -1034,9 +1034,9 @@ def test_the_voice_run_prints_the_budget_before_asking_and_scales_its_limits_wit
     RT.run_voice(_args(tmp_path, "--topic", "sweatpant overalls"), store, "2026-11-15T00:00:00Z", get=Get({"algolia": (200, json.dumps({"hits": []}))}), runner=Runner("", 1, "boom"), environ={"APIFY_TOKEN": "a", "CONTENTINTEL_VOICE_APIFY_DAILY": "0"}, clock=lambda: 1)
     out = capsys.readouterr().out
     assert out.index("Apify budget this cycle") < out.index("Apify lane ON") and "$9.00 left of $15.00 across 3 key(s)" in out
-    assert "at most 120 items in this whole run, 750 a month for voice" in out and "never beyond the Collect step's 1200 a month" in out
+    assert "at most 120 items in this whole run, 750 a month for voice" in out and "never beyond the Collect step's 1900 a month" in out
     assert "Apify key 1 of 3 has $0.00 left, less than the $0.25 the smallest call needs; the next key is used" in out and len(fake.calls) == 2
-    assert "Apify usage after this run: voice 120/750 items this month, all Apify use 120/1200 (this run read 120)." in out
+    assert "Apify usage after this run: voice 120/750 items this month, all Apify use 120/1900 (this run read 120)." in out
 
 
 def test_every_month_is_its_own_budget_and_nothing_is_carried_forward():

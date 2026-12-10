@@ -70,7 +70,8 @@ def test_the_read_of_line_says_which_products_were_gone_and_which_were_not_reach
         return 404, ""
     reviews_cli.run_reviews(_args(), store, NOW, get=get, sleep=lambda s: None)
     out = capsys.readouterr().out
-    assert "read 0 of 2 product(s)" in out
+    assert "read 0 of 2 product(s) (2 gone from the store)" in out                                   # F22 3.7: the parenthetical itself, not only the count in front of it
+    assert "gone from the store (the page answered 404)" in out and "not reached" not in out
 
 
 # ---- M15: a finding already in the Bank is not saved again, and the line says so -------------------------------------------------------
@@ -193,10 +194,18 @@ def test_the_retention_command_saves_the_heatmap_result(tmp_path, capsys, monkey
 
 # ---- N2: the run names the spoken script, the footage terms and the SEO keywords the script carries -----------------------------------
 
-def test_the_mpt_run_logs_the_script_the_terms_and_the_seo_keywords_it_carries():
-    src = (ROOT / "contentintel" / "batch3_cli.py").read_text(encoding="utf-8")
-    assert "spoken script: " in src and "footage terms: " in src and "SEO keywords in the script: {len(used_seo)} of {len(seo or [])} on file" in src
-    concept = {"script": "Headline: Luxury hooded bathrobe Subline: Cosy loungewear for dads Offer: 30% off"}
-    spoken = DM.clean_script(concept)
-    assert "luxury hooded bathrobe" in spoken.lower() and "Headline" not in spoken
-    assert [t for t in ["hooded bathrobe", "kids robe"] if t in spoken.lower()] == ["hooded bathrobe"]
+def test_the_script_line_prints_real_footage_phrases_not_characters():
+    concept = {"script": "Headline: The gift she'll actually use. Subline: Mom & LittleDude bundle", "product": "mom-and-littledude-bundle", "visual_direction": "cozy robes, mother and child"}
+    terms = DM.terms_for(concept, ["mom and littledude bundle", "kids robe"], None)
+    line = DM.script_line(1, concept, ["mom and littledude bundle", "kids robe"], terms)
+    assert "footage search phrases (5, from the product name" in line
+    assert "mom littledude bundle; bundle; cozy robes; mother; child;" in line and "m, o, m" not in line
+    assert "SEO keywords in the script: 1 of 2 on file (mom and littledude bundle)" in line
+    assert "spoken script: The gift she'll actually use." in line
+    assert "SEO keywords in the script: 0 of 0 on file" in DM.script_line(2, concept, [], "")
+    assert "footage search phrases (0," in DM.script_line(2, concept, [], "") and "none;" in DM.script_line(2, concept, [], "")
+
+
+def test_the_read_line_names_the_products_not_reached_when_some_of_the_rest_were_never_asked():
+    src = (ROOT / "contentintel" / "reviews_cli.py").read_text(encoding="utf-8")
+    assert 'f"{left} not reached" if left else ""' in src and 'f"{stats[\'gone\']} gone from the store" if stats["gone"] else ""' in src

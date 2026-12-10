@@ -778,7 +778,7 @@ def test_the_three_new_apify_routes_are_acceptance_probes_that_skip_plainly_with
 def test_apify_runs_as_a_fallback_when_collect_has_no_backend_given_and_the_challenge_rest_is_two_days():
     import yaml as _y
     cfg = _y.safe_load(Path("research.yaml").read_text(encoding="utf-8"))["collectors"]["apify"]
-    assert cfg["mode"] == "fallback" and cfg["monthly_items"] == 1200 and cfg["max_cost_per_run_usd"] == 1.0 and C.load_collector_settings("research.yaml").apify_mode == "fallback"
+    assert cfg["mode"] == "fallback" and cfg["monthly_items"] == 1900 and cfg["max_cost_per_run_usd"] == 1.0 and C.load_collector_settings("research.yaml").apify_mode == "fallback"
     wf = Path(".github/workflows/collect.yml").read_text(encoding="utf-8")
     assert '--backend "${BACKEND:-auto}"' in wf                                                                                    # the workflow follows research.yaml unless a person picks a backend
     from contentintel import session_password as SPW

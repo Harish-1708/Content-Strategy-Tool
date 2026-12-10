@@ -699,7 +699,7 @@ class RoutedFake(FakeClaude):
 
 
 def test_the_record_says_who_wrote_the_brief_and_why_the_pool_did_not_when_claude_did(store, swov, ruleset, usable):
-    pool = make(store, swov, ruleset, {"claude-sonnet-5-5": RoutedFake("gateway", answers=[good_brief(), {"verdict": "pass", "problems": [], "checklist": {}}])})
+    pool = make(store, swov, ruleset, {"claude-sonnet-5-5": RoutedFake("gateway", answers=[{"text": "keywords: soft robes, cozy loungewear, gift for him\ntitle: Soft robes\nwhy: x"}, good_brief(), {"verdict": "pass", "problems": [], "checklist": {}}])})
     assert pool["built_by"] == "the pool (lane brief_json)" and "writer: the pool (lane brief_json)" in pool["notes"] and pool["revision"] == 0 and pool["revision_of"] == ""
     claude = make(store, swov, ruleset, {"claude-sonnet-5-5": RoutedFake("claude", notes=["AI Gateway had no answer for brief (every route failed); Claude was used"], answers=[good_brief(), {"verdict": "pass", "problems": [], "checklist": {}}])})
     assert claude["built_by"] == "Claude (the pool had no usable answer)" and any("every route failed" in n for n in claude["notes"])
@@ -931,3 +931,26 @@ def test_a_cuts_brief_shows_the_writer_the_inventory_checks_every_clip_and_print
     none = claude_with(good_brief(concepts=[full_concept(format="15 second cut")]), {"verdict": "pass", "problems": [], "checklist": {}})
     assert any(v["rule"] == "cuts_no_clips" for v in make(store, swov, ruleset, {"claude-sonnet-5-5": none}, kind="cuts")["violations"])
     assert BR.DEFAULT_SIZE["cuts"] == "9:16 1080x1920" and rec["content"]["done_when"][-1].startswith("Each cut uses only the clips")
+
+
+def test_the_seo_port_writes_terms_and_a_title_into_the_brief_asks_once_and_a_persons_edit_wins(store, swov, ruleset, usable):
+    """F22: a routed client asks the SEO lane first (a brand with no terms), the terms reach the writer's prompt and the saved brief, a second brief inside the cadence asks nothing, an edit file wins."""
+    seo = {"text": "keywords: soft robes, cozy loungewear, gift for him\ntitle: Soft robes for cozy mornings\nwhy: the products and the customers' words"}
+    first = RoutedFake("gateway", answers=[seo, good_brief(), {"verdict": "pass", "problems": [], "checklist": {}}])
+    rec = make(store, swov, ruleset, {"claude-sonnet-5-5": first})
+    assert rec["content"]["seo"]["terms"] == ["soft robes", "cozy loungewear", "gift for him"] and rec["content"]["seo"]["title"] == "Soft robes for cozy mornings"
+    assert rec["content"]["seo"]["edited_by_human"] is False and any(n.startswith("SEO terms: refreshed (3 term(s), title written)") for n in rec["notes"])
+    assert "SEO terms for this brand (already approved" in first.json_calls[1][1] and "soft robes, cozy loungewear, gift for him" in first.json_calls[1][1]
+    second = RoutedFake("gateway", answers=[good_brief(), {"verdict": "pass", "problems": [], "checklist": {}}])
+    rec2 = make(store, swov, ruleset, {"claude-sonnet-5-5": second})
+    assert any(n.startswith("SEO terms: fresh (0 day(s) old, cadence 14)") for n in rec2["notes"]) and len(second.json_calls) == 2           # no SEO call: the writer and the reviewer only
+    store.write_extra("swoveralls", "seo_terms_edit", {"terms": ["overalls for dads"], "title": "Dad overalls", "edited_at": NOW})
+    third = RoutedFake("gateway", answers=[good_brief(), {"verdict": "pass", "problems": [], "checklist": {}}])
+    rec3 = make(store, swov, ruleset, {"claude-sonnet-5-5": third})
+    assert rec3["content"]["seo"] == {"terms": ["overalls for dads"], "title": "Dad overalls", "source": "edited by a person (seo_terms_edit.json)", "made_at": NOW, "edited_by_human": True}
+    assert "overalls for dads" in third.json_calls[0][1]
+
+
+def test_a_plain_claude_client_is_never_handed_the_seo_job_directly(store, swov, ruleset, usable):
+    rec = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief())})
+    assert "seo" not in rec["content"] and any("no AI client is available in this run" in n for n in rec["notes"])
