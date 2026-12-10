@@ -2,33 +2,33 @@
  "collect": {
   "2-flavor-crispy-superfood-patty-variety-pack": {
    "app": "Okendo",
-   "attempts": 5,
-   "browser_checked": true,
-   "claimed_total": 0,
-   "complete": true,
-   "found": 0,
-   "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, otlp-http-production.shopifysvc.com, o58632.ingest.us.sentry.io, www.clarity.ms, ct.pinterest.com, fast.a.klaviyo.com, static-forms.klaviyo.com, www.defi-snacks.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
-   "pages": 0,
-   "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
-   "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
-  },
-  "3-flavor-protein-superfood-shake-variety-pack": {
-   "app": "Okendo",
    "attempts": 6,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, www.clarity.ms, otlp-http-production.shopifysvc.com, o58632.ingest.us.sentry.io, ct.pinterest.com, fast.a.klaviyo.com, static-forms.klaviyo.com, www.defi-snacks.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, www.clarity.ms, ct.pinterest.com, www.googleadservices.com, www.defi-snacks.com, fast.a.klaviyo.com, static-forms.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
+  },
+  "3-flavor-protein-superfood-shake-variety-pack": {
+   "app": "Okendo",
+   "attempts": 7,
+   "browser_checked": true,
+   "claimed_total": 0,
+   "complete": true,
+   "found": 0,
+   "id_source": "",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, www.clarity.ms, ct.pinterest.com, fast.a.klaviyo.com, www.defi-snacks.com, otlp-http-production.shopifysvc.com, static-forms.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "pages": 0,
+   "product_id": "",
+   "read_at": "2026-12-10T03:27:24Z",
+   "shared_with": "",
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "4-flavor-variety-pack": {
    "app": "",
@@ -45,18 +45,18 @@
   },
   "bourbon-flavored-vanilla-chocolate-protein-superfood-shake": {
    "app": "Okendo",
-   "attempts": 6,
+   "attempts": 7,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, otlp-http-production.shopifysvc.com, o58632.ingest.us.sentry.io, www.clarity.ms, ct.pinterest.com, fast.a.klaviyo.com, www.defi-snacks.com, static-forms.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, www.clarity.ms, otlp-http-production.shopifysvc.com, o58632.ingest.us.sentry.io, ct.pinterest.com, www.defi-snacks.com, www.googleadservices.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "build-your-own-variety-pack": {
    "app": "Okendo",
@@ -75,18 +75,18 @@
   },
   "dark-chocolate-crispy-superfood-bite": {
    "app": "Okendo",
-   "attempts": 8,
+   "attempts": 9,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, www.clarity.ms, o58632.ingest.us.sentry.io, otlp-http-production.shopifysvc.com, ct.pinterest.com, fast.a.klaviyo.com, static-forms.klaviyo.com, www.defi-snacks.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, www.clarity.ms, o58632.ingest.us.sentry.io, ct.pinterest.com, otlp-http-production.shopifysvc.com, www.googleadservices.com, www.defi-snacks.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "dark-chocolate-pink-himalayan-salt-crispy-superfood-bite": {
    "app": "",
@@ -103,33 +103,33 @@
   },
   "dark-chocolate-pink-himalayan-salt-crispy-superfood-patty": {
    "app": "Okendo",
-   "attempts": 5,
-   "browser_checked": true,
-   "claimed_total": 0,
-   "complete": true,
-   "found": 0,
-   "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, www.clarity.ms, otlp-http-production.shopifysvc.com, ct.pinterest.com, fast.a.klaviyo.com, static-forms.klaviyo.com, www.googleadservices.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
-   "pages": 0,
-   "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
-   "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
-  },
-  "dark-chocolate-pink-himalayan-salt-protein-superfood-shake": {
-   "app": "Okendo",
    "attempts": 6,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, otlp-http-production.shopifysvc.com, www.clarity.ms, ct.pinterest.com, fast.a.klaviyo.com, static-forms.klaviyo.com, www.defi-snacks.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, otlp-http-production.shopifysvc.com, www.clarity.ms, ct.pinterest.com, www.defi-snacks.com, www.googleadservices.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
+  },
+  "dark-chocolate-pink-himalayan-salt-protein-superfood-shake": {
+   "app": "Okendo",
+   "attempts": 7,
+   "browser_checked": true,
+   "claimed_total": 0,
+   "complete": true,
+   "found": 0,
+   "id_source": "",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, otlp-http-production.shopifysvc.com, www.clarity.ms, ct.pinterest.com, www.googleadservices.com, www.defi-snacks.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "pages": 0,
+   "product_id": "",
+   "read_at": "2026-12-10T03:27:24Z",
+   "shared_with": "",
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "defi-chocolate-crispy-superfood-bite": {
    "app": "storefront.trustshop.io (found from the page)",
@@ -142,9 +142,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "defi-dark-chocolate-pink-himalayan-salt-crispy-superfood-bite": {
    "app": "Okendo",
@@ -172,9 +172,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "defi-milk-chocolate-peanut-butter-crunch-crispy-superfood-bite": {
    "app": "Okendo",
@@ -193,33 +193,33 @@
   },
   "matcha-chocolate-protein-superfood-shake": {
    "app": "Okendo",
-   "attempts": 6,
+   "attempts": 7,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, www.clarity.ms, o58632.ingest.us.sentry.io, ct.pinterest.com, otlp-http-production.shopifysvc.com, www.defi-snacks.com, fast.a.klaviyo.com, static-forms.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, www.clarity.ms, otlp-http-production.shopifysvc.com, o58632.ingest.us.sentry.io, ct.pinterest.com, www.googleadservices.com, www.defi-snacks.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "milk-chocolate-crispy-superfood-bite": {
    "app": "Okendo",
-   "attempts": 8,
+   "attempts": 9,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, otlp-http-production.shopifysvc.com, ct.pinterest.com, www.clarity.ms, www.defi-snacks.com, fast.a.klaviyo.com, static-forms.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, otlp-http-production.shopifysvc.com, www.clarity.ms, o58632.ingest.us.sentry.io, ct.pinterest.com, www.defi-snacks.com, fast.a.klaviyo.com, www.googleadservices.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "milk-chocolate-peanut-butter-crunch-crispy-superfood-bite": {
    "app": "",
@@ -236,33 +236,33 @@
   },
   "milk-chocolate-peanut-butter-pink-himalayan-salt-crispy-superfood-patty": {
    "app": "Okendo",
-   "attempts": 5,
+   "attempts": 6,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, otlp-http-production.shopifysvc.com, o58632.ingest.us.sentry.io, www.clarity.ms, ct.pinterest.com, www.googleadservices.com, www.defi-snacks.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, otlp-http-production.shopifysvc.com, o58632.ingest.us.sentry.io, www.clarity.ms, ct.pinterest.com, www.defi-snacks.com, www.googleadservices.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "shipping-protection": {
    "app": "Okendo",
-   "attempts": 8,
+   "attempts": 9,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, o58632.ingest.us.sentry.io, www.clarity.ms, otlp-http-production.shopifysvc.com, ct.pinterest.com, www.defi-snacks.com, www.googleadservices.com, fast.a.klaviyo.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
+   "note": "the review app on this page is Okendo, Yotpo: Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; only the reviews drawn into the page itself were kept. watched in a browser, the page called shop.app, www.clarity.ms, o58632.ingest.us.sentry.io, otlp-http-production.shopifysvc.com, ct.pinterest.com, fast.a.klaviyo.com, static-forms.klaviyo.com, www.googleadservices.com and none of its JSON answers held a list of reviews. What the page shows of it: Okendo: no script or link names it; Yotpo: no script or link names it",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
   },
   "site:/": {
    "app": "storefront.trustshop.io (found from the page)",
@@ -272,9 +272,9 @@
    "note": "the shop page / holds its reviews in the page itself",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-09T11:30:19Z",
+   "read_at": "2026-12-10T03:27:24Z",
    "shared_with": "",
-   "topup_at": "2026-12-09T11:30:19Z"
+   "topup_at": "2026-12-10T03:27:24Z"
   }
  },
  "count": 20,
@@ -303,7 +303,7 @@
    "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v="
   },
   {
-   "body": "I. Love it. A. Little more. Peanut butter for taste. I did not taste the peanut butter it's good  I. Love 😘 it",
+   "body": "I. Love it. A. Little more. Peanut butter for taste. I did not taste the peanut butter it's good I. Love 😘 it",
    "date": "2026-10-06",
    "handle": "site:/",
    "id": "RV-6c2e6eb5",
@@ -311,7 +311,8 @@
    "reviewer": "A customer",
    "source": "storefront.trustshop.io (found by watching the product page's own requests)",
    "title": "DEFI snacks Store",
-   "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v="
+   "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v=",
+   "was": "RV-6c2e6eb5"
   },
   {
    "body": "I was tasked to find a minority owned snack for an event we did for our clients at Harvard Business School and was recently introduced to the owner of Defi; she is lovely!! I was able to share all the flavors of the protein chocolate snacks and the feedback was overwhelming. The quality, the taste and the ingredients were all a high focus to the team as we are always searching for products such as these to offer to the students to keep them healthy but also to share the internal support for such businesses at HBS. I will definitely be ordering the peanut butter ones as I love PB. My daughter likes the dark chocolate ones the best.",
@@ -325,7 +326,7 @@
    "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v="
   },
   {
-   "body": "It’s healthy but gives me the chocolate I want but it’s good for me. It’s also gluten free. Double win.\nThank you",
+   "body": "It’s healthy but gives me the chocolate I want but it’s good for me. It’s also gluten free. Double win. Thank you",
    "date": "2025-10-08",
    "handle": "site:/",
    "id": "RV-7c6325bc",
@@ -333,7 +334,8 @@
    "reviewer": "A customer",
    "source": "storefront.trustshop.io (found by watching the product page's own requests)",
    "title": "Love this snack",
-   "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v="
+   "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v=",
+   "was": "RV-7c6325bc"
   },
   {
    "body": "Tastes like a peanut butter protein shake.",
@@ -347,7 +349,7 @@
    "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v="
   },
   {
-   "body": "I’ve been buying DEFI since I first heard about them from a friend earlier this year. They are my go-to healthy snack with the right balance of protein and carbs that feels like a treat - I always keep a bag at work and home.  Love the new Peanut Butter flavor - may replace the Dark Chocolate Sea Salt as my new favorite!",
+   "body": "I’ve been buying DEFI since I first heard about them from a friend earlier this year. They are my go-to healthy snack with the right balance of protein and carbs that feels like a treat - I always keep a bag at work and home. Love the new Peanut Butter flavor - may replace the Dark Chocolate Sea Salt as my new favorite!",
    "date": "2025-07-22",
    "handle": "site:/",
    "id": "RV-d57109cd",
@@ -355,7 +357,8 @@
    "reviewer": "A customer",
    "source": "storefront.trustshop.io (found by watching the product page's own requests)",
    "title": "A fan!",
-   "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v="
+   "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v=",
+   "was": "RV-d57109cd"
   },
   {
    "body": "Absolutely obsessed with the milk chocolate crispy superfood bites! The search felt endless for a guilt free snack that actually tastes good until I stumbled upon DEFI snacks. Not only do the superfood bites taste good, but the protein is an added bonus. A game changer!!!",
@@ -402,7 +405,7 @@
    "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v="
   },
   {
-   "body": "They are soo good, I wouldn’t have thought they were good for you if I didn’t have the bag in my hand.  Highly recommend giving them a try if you’re thinking about it, you won’t be disappointed!",
+   "body": "They are soo good, I wouldn’t have thought they were good for you if I didn’t have the bag in my hand. Highly recommend giving them a try if you’re thinking about it, you won’t be disappointed!",
    "date": "2025-02-17",
    "handle": "site:/",
    "id": "RV-29b3ab6e",
@@ -410,7 +413,8 @@
    "reviewer": "A customer",
    "source": "storefront.trustshop.io (found by watching the product page's own requests)",
    "title": "Sooo good!!",
-   "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v="
+   "url": "https://storefront.trustshop.io/storefront/carousel?shop_id=69744001262&type=testimonial&template=classic&source=products&v=",
+   "was": "RV-29b3ab6e"
   },
   {
    "body": "I was surprised, I wasn’t expecting a lot from a protein snack but these are genuinely a good product. I was expecting weird flavoring but it tastes like an actual chocolate that you would buy at your local supermarket.",
@@ -504,5 +508,6 @@
  "sources": [
   "storefront.trustshop.io (found by watching the product page's own requests)"
  ],
- "updated": "2026-12-09T11:30:19Z"
+ "updated": "2026-12-10T03:27:24Z",
+ "widget_labels_stripped": 4
 }
