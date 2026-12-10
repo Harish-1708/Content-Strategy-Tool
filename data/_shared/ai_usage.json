@@ -6771,6 +6771,82 @@
     "tokens_in": 232,
     "tokens_out": 725
    }
+  },
+  "2026-12-10": {
+   "bazaarlink": {
+    "by_lane": {
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 18153
+     }
+    },
+    "by_model": {
+     "bazaarlink/auto:free": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens_in": 4557,
+      "tokens_out": 13596
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 2,
+    "latency_ms": 126917,
+    "requests": 4,
+    "tokens_in": 4557,
+    "tokens_out": 13596
+   },
+   "cloudflare": {
+    "by_lane": {
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 18336
+     }
+    },
+    "by_model": {
+     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens_in": 18288,
+      "tokens_out": 48
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 9001,
+    "requests": 8,
+    "tokens_in": 18288,
+    "tokens_out": 48
+   },
+   "pollinations": {
+    "by_lane": {
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 3754
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 7817
+     }
+    },
+    "by_model": {
+     "pollinations/openai-fast": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens_in": 1528,
+      "tokens_out": 10043
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 52552,
+    "requests": 3,
+    "tokens_in": 1528,
+    "tokens_out": 10043
+   }
   }
  }
 }
