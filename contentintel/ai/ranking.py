@@ -15,7 +15,7 @@ ACCOUNT_PROBE_CANDIDATES = [
     {"platform": "tiktok", "name": "probebrandfans", "url": "https://www.tiktok.com/@probebrandfans", "title": "Probe Brand fan page (@probebrandfans) | TikTok", "snippet": "Unofficial fan account that reposts Probe Brand videos. Not affiliated."},
     {"platform": "tiktok", "name": "probebrandsfoods", "url": "https://www.tiktok.com/@probebrandsfoods", "title": "Probe Brands Foods (@probebrandsfoods) | TikTok", "snippet": "Snacks and sauces from a different company that has a similar name."}]
 
-JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "storyboard_json", "inspiration_json", "idea_score_json")
+JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "idea_score_json")
 RANKINGS_FILE = "ai_rankings.json"                                               # under data/_shared
 
 PAGE = ("Probe Brand makes soft overalls for adults. The company was founded in 2017 in a small studio in Portland. Its overalls are cut from heavy organic cotton and sold directly online. "
@@ -124,6 +124,12 @@ def probes():
     extra = {"account_verify_json": [(AFD.VERIFY_SYSTEM, account_user, account_score)], "seed_judge_json": [(SJ.SYSTEM, seed_user, seed_score)], "brief_review_json": [(VAL.REVIEW_SYSTEM, review_user, review_score)], "claim_verify_json": [(VC.QUERY_SYSTEM, "Brand: Probe Brand\nClaim: Probe Brand won the 2026 Probe Innovation Award.", query_score), (VC.CHECK_SYSTEM, verify_user, verify_score)],
              "brief_json": [(BF.BRIEF_SYSTEM, "Ask: a short video for Probe Brand's organic cotton overalls.\nFacts you may state: Probe Brand overalls are cut from organic cotton and sold online.\nWrite 1 concept.", brief_score)]}
     extra.update(ST.probes())
+    from .. import seo_port as SEO
+
+    def seo_terms_score(out):                                         # F22: a usable answer has at least 3 whole-word terms and a title: 0.7 for the terms, 0.3 for the title
+        got = SEO.parse(out.get("text") if isinstance(out, dict) else out)
+        return round(0.7 * min(1.0, len(got["terms"]) / 5) + 0.3 * bool(got["title"]), 3)
+    extra["seo_terms_json"] = [(SEO.SYSTEM, "Brand: Probe Brand\nProducts: organic cotton overalls; fleece swoveralls\nWords customers use most: soft, comfy, pockets, warm, fit\nApproved ideas: POV unboxing of the soft overalls | winter layering", seo_terms_score)]
 
     def inspiration_score(out):                                       # F16 N4: the probe is a nostalgia montage: a usable mechanism answer with a high fit scores 1
         from .. import inspiration as INS
