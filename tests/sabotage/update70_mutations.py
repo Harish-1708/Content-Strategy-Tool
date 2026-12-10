@@ -1103,7 +1103,7 @@ U73AO = [                       # Update 73 v17 (follow-up 18): MPT's whole answ
     ('u73ao-retry-materials', 'contentintel/mpt.py', 'if k not in ("video_materials", "image_motion")}', 'if k not in ("image_motion",)}', 'the retry still carries the brand pictures'),
     ('u73ao-log-print', 'contentintel/mpt.py', 'if log_tail:                                                            # F19 M6', 'if False:', 'a failed stock job prints no server log'),
     ('u73ao-log-tail', 'contentintel/mpt.py', '[-lines:]', '[:lines]', 'the log tail shows the first lines, not the last'),
-    ('u73ao-cli-wire', 'contentintel/batch3_cli.py', 'stock_source=MPT.stock_source(cfg, environ), log_tail=', 'stock_source="", log_tail=', 'the run never passes the stock source, so no retry can happen'),
+    ('u73ao-cli-wire', 'contentintel/batch3_cli.py', 'stock_source=(MPT.stock_source(cfg, environ) if cfg["stock_fallback"] else ""), log_tail=', 'stock_source="", log_tail=', 'the run never passes the stock source, so no retry can happen'),
     ('u73ao-jpeg-size', 'contentintel/draft_media.py', 'if min(im.size) < 64:', 'if min(im.size) < 0:', 'a postage-stamp picture goes to MPT'),
     ('u73ao-jpeg-save', 'contentintel/draft_media.py', 'return out.getvalue(), ("" if fmt == "JPEG" else f"converted from {fmt or \'an unknown format\'}")', 'return data, ""', 'a WebP is saved under a .jpg name unchanged'),
     ('u73ao-time-limit', 'contentintel/ideabank.py', 'if settings.max_scoring_seconds and clock() - t_start >= settings.max_scoring_seconds:', 'if False:', 'scoring has no time limit'),
@@ -1170,7 +1170,7 @@ U75A = [                       # Update 73 v19 (follow-up 20): the new v19 code
 ]
 U76A = [                       # Update 73 v20 (follow-up 21): the new v20 code
     ('u76-rev-offcat', 'contentintel/reviews_cli.py', 'off = sorted(h for h, e in state.items() if h not in set(handles)', 'off = sorted(h for h, e in state.items() if h in set(handles)', 'products still in the catalogue are called off-catalogue'),
-    ('u76-rev-retire', 'contentintel/reviews_cli.py', 'if stale:                                                                                                                   #', 'if False:                                                                                                                   #', 'the stale page-limit stop is never retired'),
+    ('u76-rev-retire', 'contentintel/reviews_cli.py', 'if stale:', 'if False:', 'the stale page-limit stop is never retired'),
     ('u76-rev-left', 'contentintel/reviews_cli.py', 'left = len(todo) - stats["products"] - stats["gone"]', 'left = 0', 'unreached products are never counted'),
     ('u76-assets-save', 'contentintel/research_tools.py', 'save_to = args.brand if args.brand and args.brand != "all" else (slug_for_terms or "")', 'save_to = args.brand if args.brand and args.brand != "all" else ""', 'brand all saves nothing again (Assets #73)'),
     ('u76-fit-skip', 'contentintel/draft_media.py', 'if abs((w / h) - (W / H)) / (W / H) <= 0.04:', 'if True:', 'wide pictures are never fitted (cropped by MPT)'),
@@ -1180,5 +1180,38 @@ U76A = [                       # Update 73 v20 (follow-up 21): the new v20 code
     ('u76-oi-held', 'contentintel/observatory_ideas.py', 'if len(rows) > len(fresh) else "")', 'if False else "")', 'the already-held count disappears'),
     ('u76-wf-retention', '.github/workflows/research-tools.yml', '              args=(learn --action retention --brand "$BRAND" --url "$VIDEO_URL") ;;', '              args=(learn --action memory --brand "$BRAND") ;;', 'the retention route reads nothing'),
     ('u76-askonce', 'contentintel/research_tools.py', 'f"; asked once more for {two.get(\'retried\', 0)} topic(s)', 'f"; asked for {two.get(\'retried\', 0)} topic(s)', 'the counter line is renamed'),
-    ('u76-n2-seo','contentintel/batch3_cli.py','SEO keywords in the script: {len(used_seo)} of {len(seo or [])} on file','SEO keywords: {len(used_seo)} of {len(seo or [])} on file','the script line stops naming the SEO keywords'),
+    ('u76-n2-seo','contentintel/draft_media.py','SEO keywords in the script: {len(used)} of {len(seo or [])} on file','SEO keywords: {len(used)} of {len(seo or [])} on file','the script line stops naming the SEO keywords'),
+]
+
+
+# ---- Update 73 v21 (follow-up 22): the live round's defects ------------------------------------------------------------------------------
+U77A = [
+    ('u77-hdr-detect', 'contentintel/reviews.py', 'return bool(_HEADER.match(t)) or len(controls) >= 2', 'return False', 'a widget header is no longer recognised'),
+    ('u77-hdr-make', 'contentintel/reviews.py', 'if not squash(body) or is_widget_header(body):', 'if not squash(body):', 'a reader can save a widget header as a review again'),
+    ('u77-hdr-load', 'contentintel/reviews.py', 'kept, dropped, repaired = clean(data.get("reviews") or [])', 'kept, dropped, repaired = (data.get("reviews") or [], 0, 0)', 'the blobs already held stay in the quote pool'),
+    ('u77-labels', 'contentintel/reviews.py', 'return " ".join(_LABELS.sub(" ", str(body or "")).split())', 'return " ".join(str(body or "").split())', 'the scale labels stay inside a review'),
+    ('u77-dedupe', 'contentintel/reviews.py', 'if r["id"] in seen:', 'if False:', 'two copies of one review both stay'),
+    ('u77-was', 'contentintel/reviews.py', 'by_id.update({r["was"]: r for r in reviews if r.get("was") and r["was"] not in by_id})', 'pass', 'a quote of a relabelled review is no longer found by its old id'),
+    ('u77-ytdlp-cookie', 'contentintel/ytdlp_youtube.py', '*(["--cookies", str(self.cookies)] if self.cookies else [])', '*[]', 'yt-dlp is never given the cookie file'),
+    ('u77-cookie-del', 'contentintel/learning.py', 'os.remove(jar)', 'pass', 'the cookie file outlives the read'),
+    ('u77-cookie-warn', 'contentintel/learning.py', 'signed = bool(names & {"SID",', 'signed = True or bool(names & {"SID",', 'a cookie export with no Google sign-in cookie is no longer warned about'),
+    ('u77-wf-cookie', '.github/workflows/research-tools.yml', 'YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}', 'YOUTUBE_COOKIES_UNUSED: ${{ secrets.YOUTUBE_COOKIES }}', 'the retention step never gets the secret'),
+    ('u77-seo-cadence', 'contentintel/seo_port.py', 'age is not None and age <= cadence', 'age is not None and age <= 10**6', 'stale terms are never refreshed'),
+    ('u77-seo-edit', 'contentintel/seo_port.py', '    if cur.get("edited_by_human"):', '    if False:', 'the refresh asks the lane even when a person edited the terms'),
+    ('u77-seo-editload', 'contentintel/seo_port.py', '    if eterms:', '    if False:', 'a persons edit no longer wins over the automatic terms'),
+    ('u77-seo-words', 'contentintel/seo_port.py', '1 <= len(term.split()) <= 4', '1 <= len(term.split()) <= 40', 'a sentence is accepted as a keyword'),
+    ('u77-seo-plain', 'contentintel/brief.py', 'if callable(getattr(claude, "for_job", None)) else None', 'if callable(getattr(claude, "for_job", None)) else claude', 'plain Claude is handed the SEO job first'),
+    ('u77-seo-stamp', 'contentintel/brief.py', '    SEO.stamp_brief(won["brief"], seo_info)', '    pass', 'the saved brief no longer carries the SEO terms'),
+    ('u77-seo-mpt', 'contentintel/draft_media.py', '    if port.get("terms"):', '    if False:', 'the MPT footage terms ignore the SEO port'),
+    ('u77-terms-chars', 'contentintel/draft_media.py', '(terms.split(",") if isinstance(terms, str) else list(terms or []))', 'list(terms or [])', 'the footage terms print as single characters again'),
+    ('u77-fill-people', 'contentintel/draft_media.py', 'setting = re.sub(r"\\s+", " ", _PEOPLE.sub(" ", plain(visual_direction or ""))).strip(" ,.;")[:140]', 'setting = plain(visual_direction or "")[:140]', 'a baby or a hug is asked of the filler image model again'),
+    ('u77-fill-skin', 'contentintel/draft_media.py', '    if skin > skin_above:', '    if False:', 'a skin-coloured figure passes as filler'),
+    ('u77-fill-flat', 'contentintel/draft_media.py', '    if sd < flat_below:', '    if False:', 'a blank picture passes as filler'),
+    ('u77-fill-accept', 'contentintel/draft_media.py', '            if not ok:\n                if rejected is not None:', '            if False:\n                if rejected is not None:', 'the filler check is never applied'),
+    ('u77-apify-raise', 'contentintel/collectors.py', 'AB.items("collect", AB.WORKING_KEYS) + AB.COLLECT_RAISE,', 'AB.items("collect", AB.WORKING_KEYS),', 'the built-in Apify cap falls back to 1200'),
+    ('u77-ret-line', 'contentintel/learning.py', 'this tool writes no chart image files (no retention_out folder)', 'this tool writes chart image files', 'the retention run stops saying where it writes'),
+    ('u77-nostock-skip', 'contentintel/batch3_cli.py', 'elif not cfg["stock_fallback"]:', 'elif False:', 'a concept with no brand picture falls back to stock footage again'),
+    ('u77-nostock-retry', 'contentintel/batch3_cli.py', '(MPT.stock_source(cfg, environ) if cfg["stock_fallback"] else "")', 'MPT.stock_source(cfg, environ)', 'a failed brand-pictures job is retried from stock footage again'),
+    ('u77-pics-one', 'contentintel/batch3_cli.py', '                if pics:\n                    out["materials"]', '                if len(pics) >= 2:\n                    out["materials"]', 'one usable brand picture is no longer enough to build a draft'),
+    ('u77-nostock-default', 'contentintel/mpt.py', '"stock_fallback": False,', '"stock_fallback": True,', 'the stock fallback is ON by default again'),
 ]
