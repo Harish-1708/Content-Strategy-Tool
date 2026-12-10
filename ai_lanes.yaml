@@ -430,21 +430,22 @@ lanes:
     output: {format: json, schema: {type: object}}
     max_tokens: 8000
   seo_terms_json:
-    description: "F22 SEO port. RANKING NOT YET MEASURED: seeded from the live leaders of seo_lens_json. The brand's SEO keyword terms and one title for the brief, from the brand's own material (products, customer words, approved ideas); auto-approved, a person can edit them. Seeded from the live leaders of seo_lens_json (health run 2026-12-08: pollinations/openai-fast 0.878, bazaarlink/auto:free 0.873, cloudflare llama-3.3-70b 0.83); the pool retest measures this job's own list."
+    description: "F22 SEO port. RANKING PARTLY MEASURED (RANKING NOT YET MEASURED by the daily health run): the first six are in the order measured on this lane in the v21 retest, the rest are seeded from seo_lens_json. The brand's SEO keyword terms and one title for the brief, from the brand's own material (products, customer words, approved ideas); auto-approved, a person can edit them. Seeded from the live leaders of seo_lens_json (health run 2026-12-08: pollinations/openai-fast 0.878, bazaarlink/auto:free 0.873, cloudflare llama-3.3-70b 0.83); the pool retest measures this job's own list."
     max_data_class: internal
     chain:
-      - {provider: pollinations, model: pollinations/openai-fast}
-      - {provider: bazaarlink, model: bazaarlink/auto:free}
-      - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
-      - {provider: aihorde, model: aihorde/any}
-      - {provider: groq, model: openai/gpt-oss-120b}
-      - {provider: cohere, model: command-a-reasoning-08-2025}
-      - {provider: google, model: gemini-3.5-flash}
-      - {provider: openrouter, model: openrouter/free}
-      - {provider: zhipu, model: glm-4.7-flash}
+      - {provider: pollinations, model: pollinations/openai-fast}                  # measured on seo_terms_json itself (F23 3.2): 0.878
+      - {provider: bazaarlink, model: bazaarlink/auto:free}                        # 0.873
+      - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}  # 0.830
+      - {provider: aihorde, model: aihorde/any}                                    # 0.797
+      - {provider: pollinations, model: pollinations/mistral}                      # 0.795
+      - {provider: requesty, model: "requesty/google/gemma-4-31b-it"}              # 0.736
+      - {provider: google, model: gemini-3.5-flash}                                # from here on seeded from seo_lens_json (not measured on this lane yet)
       - {provider: kilo, model: kilo-auto/free}
+      - {provider: openrouter, model: openrouter/free}
       - {provider: ovh, model: Mistral-Small-3.2-24B-Instruct-2506}
-      - {provider: requesty, model: "requesty/google/gemma-4-31b-it"}
+      - {provider: zhipu, model: glm-4.7-flash}                                    # no seo_terms_json measurement yet
+      - {provider: cohere, model: command-a-reasoning-08-2025}                     # no seo_terms_json measurement yet
+      - {provider: groq, model: openai/gpt-oss-120b}                               # measured 0.609: last
     claude_fallback: true      # the module falls back to its own Claude client, under its own spending cap, when this lane (and the shared pool after it) has no answer
     output: {format: json, schema: {type: object}}
     max_tokens: 8000
