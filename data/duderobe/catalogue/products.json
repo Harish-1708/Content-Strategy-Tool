@@ -395,7 +395,7 @@
      "title": "Green Camo / 2XL-3XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50310763610398,
      "options": [
@@ -431,7 +431,7 @@
      "title": "Desert Camo / S-M"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50310722650398,
      "options": [

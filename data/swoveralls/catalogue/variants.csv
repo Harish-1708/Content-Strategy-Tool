@@ -62,7 +62,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15347005816943,Grid Fleece Swoveralls - Glacier Navy,53755992277103,2XL / Glacier Navy,Size=2XL; Color=Glacier Navy,SWPANTSGRID-179-2XL,129.00,,true
 15347005816943,Grid Fleece Swoveralls - Glacier Navy,53755992309871,3XL / Glacier Navy,Size=3XL; Color=Glacier Navy,SWPANTSGRID-179-3XL,129.00,,true
 15347005816943,Grid Fleece Swoveralls - Glacier Navy,53755992342639,4XL / Glacier Navy,Size=4XL; Color=Glacier Navy,SWPANTSGRID-179-4XL,129.00,,true
-15347005915247,Grid Fleece Swoveralls - Moss,53755992539247,S / Moss,Size=S; Color=Moss,SWPANTSGRID-042-S,129.00,,true
+15347005915247,Grid Fleece Swoveralls - Moss,53755992539247,S / Moss,Size=S; Color=Moss,SWPANTSGRID-042-S,129.00,,false
 15347005915247,Grid Fleece Swoveralls - Moss,53755992572015,M / Moss,Size=M; Color=Moss,SWPANTSGRID-042-M,129.00,,true
 15347005915247,Grid Fleece Swoveralls - Moss,53755992604783,L / Moss,Size=L; Color=Moss,SWPANTSGRID-042-L,129.00,,true
 15347005915247,Grid Fleece Swoveralls - Moss,53755992637551,XL / Moss,Size=XL; Color=Moss,SWPANTSGRID-042-XL,129.00,,true
@@ -190,7 +190,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15346055970927,Swoveralls - Duck Camo,53753418678383,M / Duck Camo,Size=M; Color=Duck Camo,SWPANTS-341-M,110.00,,true
 15346055970927,Swoveralls - Duck Camo,53753418711151,L / Duck Camo,Size=L; Color=Duck Camo,SWPANTS-341-L,110.00,,true
 15346055970927,Swoveralls - Duck Camo,53753418743919,XL / Duck Camo,Size=XL; Color=Duck Camo,SWPANTS-341-XL,110.00,,false
-15346055970927,Swoveralls - Duck Camo,53753418776687,2XL / Duck Camo,Size=2XL; Color=Duck Camo,SWPANTS-341-2XL,110.00,,true
+15346055970927,Swoveralls - Duck Camo,53753418776687,2XL / Duck Camo,Size=2XL; Color=Duck Camo,SWPANTS-341-2XL,110.00,,false
 15346055970927,Swoveralls - Duck Camo,53753418809455,3XL / Duck Camo,Size=3XL; Color=Duck Camo,SWPANTS-341-3XL,110.00,,true
 15346055970927,Swoveralls - Duck Camo,53753418842223,4XL / Duck Camo,Size=4XL; Color=Duck Camo,SWPANTS-341-4XL,110.00,,true
 1509945606244,Swoveralls - Forest Green,32104704213103,XXS / Forest Green,Size=XXS; Color=Forest Green,20-XXS-FGRN,89.00,,true

@@ -2320,7 +2320,7 @@
    "variant_count": 7,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755992539247,
      "options": [
@@ -6783,7 +6783,7 @@
      "title": "XL / Duck Camo"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753418776687,
      "options": [
