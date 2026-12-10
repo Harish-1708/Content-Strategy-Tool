@@ -46,7 +46,7 @@ on:
       what:
         description: "corpus, instagram, reddit, judge, agentreach, controls: what to do (each action uses the ones that apply to it and falls back to its usual default for the rest)"
         type: choice
-        options: [youtube, outliers, search, stats, read, deepread, channelpages, crawl, feeds, trending, collect, compare, check, run, list, approve, reject, show, set, reset, subtitle, profile, posts, tweets, thread, jobs, subreddit, health, install]
+        options: [youtube, outliers, search, stats, read, deepread, channelpages, crawl, feeds, trending, collect, compare, check, run, list, approve, reject, show, set, reset, subtitle, hot, node, user, profile, posts, tweets, thread, jobs, subreddit, health, install]
         default: youtube
       route:
         description: "reddit: which route (all, api, agent_reach)"
@@ -58,7 +58,7 @@ on:
         required: false
         default: ""
       ar_channel:
-        description: "agentreach: the Agent-Reach channel. youtube, github, web, v2ex and bilibili run anywhere (v2ex and bilibili through their public APIs, no login; Bilibili may refuse data-centre addresses and the run says so); the others need OpenCLI and a logged-in browser on a machine you control, never a hosted runner"
+        description: "agentreach: the Agent-Reach channel (the ACTION is the 'what' input: v2ex = hot, node, read or user; bilibili = hot or read; with 'what' left at youtube, a channel that cannot search runs its first action with no input). youtube, github, web, v2ex and bilibili run anywhere (v2ex and bilibili through their public APIs, no login; Bilibili may refuse data-centre addresses and the run says so); the others need OpenCLI and a logged-in browser on a machine you control, never a hosted runner"
         type: choice
         options: [instagram, reddit, youtube, twitter, facebook, linkedin, xiaohongshu, boss, github, web, v2ex, bilibili]
         default: youtube

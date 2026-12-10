@@ -53,8 +53,13 @@ jobs:
         run: |
           # F16 item 14(c): skip the install when the runner already has the tools (the runner did NOT have ffmpeg in MPT job #6, so the install runs; the check stays so a runner image that ships it skips the wait), and never wait for apt more than 5 minutes (the trial install took 18m 46s)
           if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null && command -v convert >/dev/null; then echo "mpt-job: ffmpeg and ImageMagick are already installed"; else
-            timeout 240 sudo apt-get update -qq -o Acquire::Retries=1 -o Acquire::http::Timeout=20
-            timeout 300 sudo apt-get install -y -qq --no-install-recommends -o Acquire::Retries=1 -o Acquire::http::Timeout=20 ffmpeg imagemagick
+            # F23 4.3: MPT #10 died on one transient "Unable to locate package ffmpeg" (the package index had not loaded); it had happened twice. The update and the install are now tried up to 3 times (each still capped), and the step fails only when the tools are still missing afterwards.
+            for attempt in 1 2 3; do
+              timeout 240 sudo apt-get update -qq -o Acquire::Retries=1 -o Acquire::http::Timeout=20 || echo "mpt-job: apt update attempt $attempt did not finish cleanly"
+              timeout 300 sudo apt-get install -y -qq --no-install-recommends -o Acquire::Retries=1 -o Acquire::http::Timeout=20 ffmpeg imagemagick && break
+              echo "mpt-job: apt install attempt $attempt failed; waiting before the next"; sleep $((attempt * 10))
+            done
+            command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null && command -v convert >/dev/null || { echo "::error::ffmpeg/ImageMagick could not be installed from apt after 3 attempts"; exit 1; }
             echo "mpt-job: ffmpeg and ImageMagick were NOT on the runner, so they were installed from apt just now"
           fi
           git clone -q https://github.com/harry0703/MoneyPrinterTurbo /tmp/mpt

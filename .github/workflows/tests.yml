@@ -17,7 +17,7 @@ on:
         type: boolean
         default: false
       sabotage_full:
-        description: "Run EVERY sabotage check, split into 18 parallel slices (the first script has 1,884 checks and needs hours)"
+        description: "Run EVERY sabotage check, split into 18 parallel slices (the first script has 1,884 entries, 1,879 of them run (5 retired), and needs hours)"
         type: boolean
         default: false
       chunks:
@@ -94,7 +94,7 @@ jobs:
         run: python -m pytest -q -rs          # -rs: every skipped test is listed with its reason in the log
 
   # The sabotage checks break the code on purpose to prove the tests notice. They are split so that no job comes near GitHub's six-hour limit.
-  # (One job running both scripts one after the other could not finish: the first script alone has 1,884 checks, so the second script, which holds
+  # (One job running both scripts one after the other could not finish: the first script alone has 1,884 entries (1,879 run), so the second script, which holds
   # every check written since Update 57, never ran.)
   #   sabotage       the UPDATED checks only (Update 57 on): the second script, in 3 slices
   #   sabotage_full  EVERY check: the first script in 12 slices and the second script in 6 slices

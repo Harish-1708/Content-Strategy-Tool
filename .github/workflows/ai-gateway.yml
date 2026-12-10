@@ -31,6 +31,11 @@ on:
         description: "Read each provider's own model list (free: no model is called) and compare it with ours and with what the pinned gateway can route. Read-only: nothing is changed"
         type: boolean
         default: false
+      omniroute_proof:
+        description: "live only, OFF by default: a deliberate wrong-password proof of OmniRoute's login recovery on the real server. 1 = the first start is sent a wrong password (the second start must recover); 2 = the first and second starts are (the third, after OmniRoute's own reset tool, must recover). The log says PROOF RUN"
+        type: choice
+        options: ["0", "1", "2"]
+        default: "0"
       strict:
         description: "live only: also turn the run red for external provider problems"
         type: boolean
@@ -204,6 +209,7 @@ jobs:
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CONTENTINTEL_OMNIROUTE_PROOF_WRONG_STARTS: ${{ inputs.omniroute_proof }}
         run: |
           set +e
           args=(--live)

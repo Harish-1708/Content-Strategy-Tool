@@ -101,6 +101,7 @@ jobs:
           PLATFORM: ${{ inputs.platform }}
           READ_URL: ${{ inputs.url }}
           OBSERVATORY_CONTACT: ${{ secrets.OBSERVATORY_CONTACT }}
+          INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # F23 2.7: tried first, like the collectors
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
           X_SESSION_B64: ${{ secrets.X_SESSION_B64 }}
           TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}
