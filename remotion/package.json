@@ -1,0 +1,19 @@
+{
+  "name": "kelson-storyboard-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stage 7 layer 3: the storyboard rendered with Remotion (Free License: used by one person, Harish). Every remotion package is pinned to the SAME exact version.",
+  "scripts": {
+    "render": "remotion render src/index.ts Storyboard"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "typescript": "5.9.3"
+  }
+}
