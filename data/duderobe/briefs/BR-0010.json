@@ -1,0 +1,256 @@
+{
+ "ask": "Create a static ad brief for DudeRobe as a holiday gift for mums, using the approved Idea Bank items",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json)",
+ "content": {
+  "audience": "",
+  "concepts": [
+   {
+    "alt_hook": "Make this holiday season one to remember",
+    "angle": "Practical gift for the man who doesn't want anything",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "Get the perfect gift for the man who has everything",
+    "name": "Cozy Gift for Mum's Special Man",
+    "never": [
+     "Never show a bathroom interior",
+     "Never use the word 'loungewear'"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Get the perfect gift for the man who has everything\nSubline: Give the gift of comfort and style with DudeRobe\nCall to Action: Shop Now\nOffer: 30% off all orders over $128\nProduct: luxury-mens-hooded-bathrobe",
+    "size": "4:5 1080x1350",
+    "tests": "Whether the target audience responds to the idea of a practical gift",
+    "visual_direction": "Image of a man wearing a DudeRobe, with a warm and cozy background"
+   },
+   {
+    "alt_hook": "Make it a holiday to remember with a personalized gift",
+    "angle": "Thoughtful gift for the man who deserves something special",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "Give a gift that's truly one-of-a-kind",
+    "name": "Personalized Gift for Dad",
+    "never": [
+     "Never use a generic image",
+     "Never forget to include the personalization options"
+    ],
+    "product": "",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Give a gift that's truly one-of-a-kind\nSubline: Personalize a DudeRobe with his name or initials\nCall to Action: Shop Now\nOffer: 30% off all personalized orders\nProduct: duderobe-personalization-active",
+    "size": "4:5 1080x1350",
+    "tests": "Whether the target audience responds to the idea of a personalized gift",
+    "visual_direction": "Image of a personalized DudeRobe with a man's name or initials"
+   },
+   {
+    "alt_hook": "Experience the ultimate in comfort and style",
+    "angle": "Comfort and style for the modern man",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "Redefined comfort for the modern man",
+    "name": "Comfortable Robe for the Modern Man",
+    "never": [
+     "Never use a cliché image",
+     "Never forget to include the brand's value proposition"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Redefined comfort for the modern man\nSubline: Give the gift of comfort and style with DudeRobe\nCall to Action: Shop Now\nOffer: 30% off all orders over $128\nProduct: luxury-mens-hooded-bathrobe",
+    "size": "4:5 1080x1350",
+    "tests": "Whether the target audience responds to the idea of redefined comfort",
+    "visual_direction": "Image of a man wearing a DudeRobe, with a modern and sleek background"
+   },
+   {
+    "alt_hook": "Show you care with a high-quality gift",
+    "angle": "Quality and comfort for the man in your life",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "Give the gift of quality and comfort",
+    "name": "Quality Robe for the Man in Your Life",
+    "never": [
+     "Never use a low-quality image",
+     "Never forget to include the product's features and benefits"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Give the gift of quality and comfort\nSubline: DudeRobe is the perfect gift for the man in your life\nCall to Action: Shop Now\nOffer: 30% off all orders over $128\nProduct: luxury-mens-hooded-bathrobe",
+    "size": "4:5 1080x1350",
+    "tests": "Whether the target audience responds to the idea of a high-quality gift",
+    "visual_direction": "Image of a high-quality DudeRobe with a man wearing it"
+   },
+   {
+    "alt_hook": "Give the gift of freedom and choice",
+    "angle": "Gift card for the man who has everything",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "Give the gift of choice with a DudeRobe gift card",
+    "name": "Gift Card for the Man Who Has Everything",
+    "never": [
+     "Never use a generic gift card image",
+     "Never forget to include the gift card's benefits"
+    ],
+    "product": "",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Give the gift of choice with a DudeRobe gift card\nSubline: Let him choose his own perfect gift\nCall to Action: Shop Now\nOffer: 30% off all gift card purchases\nProduct: gift-card-1-active",
+    "size": "4:5 1080x1350",
+    "tests": "Whether the target audience responds to the idea of a gift card",
+    "visual_direction": "Image of a gift card with a DudeRobe logo"
+   }
+  ],
+  "deliverables": [],
+  "done_when": [
+   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 4:5 1080x1350",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each image keeps its layout: headline, subline, call to action, offer in its place"
+  ],
+  "donts": [],
+  "dos": [],
+  "for": "",
+  "held_back": [],
+  "key_message": "",
+  "kind": "static",
+  "notes_for_creators": "",
+  "objective": "",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "DudeRobe Holiday Gift for Mums",
+  "tone": ""
+ },
+ "created": "2026-12-10T11:44:08Z",
+ "drive_link": "https://drive.google.com/file/d/1PLvN5GbDDkvmMu1EGqf0oWXj8LGObk2V/view",
+ "id": "BR-0010",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "notes": [
+  "writer: the pool (lane brief_json)",
+  "concept 'Personalized Gift for Dad': product 'duderobe-personalization-active' is not an allowed product and was removed",
+  "concept 'Gift Card for the Man Who Has Everything': product 'gift-card-1-active' is not an allowed product and was removed",
+  "one repair pass: 1 rule error(s) and 3 warning(s) left (rules and claims); validator bank: 0 error(s) and 0 warning(s); reviewer: revise (1 problem(s), the same finding as the validator bank when they name the same text); status needs review because of a rule or claim error, the reviewer asked for a revision (the same sentence the summary line gives, after the validator bank and the reviewer ran)",
+  "SEO terms: fresh (0 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "independent review: revise; Concept 1, Hook and Script, Headline and Subline, and other concepts' headlines and sublines: It does not confirm the ask which is a holiday gift for mums"
+ ],
+ "request_id": "",
+ "review": {
+  "checklist": {},
+  "problems": [
+   {
+    "issue": "It does not confirm the ask which is a holiday gift for mums",
+    "where": "Concept 1, Hook and Script, Headline and Subline, and other concepts' headlines and sublines"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "rules_digest": "cf93419e47a7",
+ "rules_version": 1,
+ "status": "needs review",
+ "title": "DudeRobe Holiday Gift for Mums",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [],
+ "violations": [
+  {
+   "message": "Contains banned word 'loungewear'",
+   "rule": "banned_phrase",
+   "severity": "error",
+   "where": "concept 1 (Cozy Gift for Mum's Special Man) never"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"Offer: 30% off all orders over $128\": the ledger says unverified: read 2026-11-27: \"As seen in Shop the fan favorites! From our original Shark Tank-featured DudeRobe to our top-rated lounge pants, see why 300k+ dudes have upgraded their downtime.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 1 (Cozy Gift for Mum's Special Man) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"Offer: 30% off all orders over $128\": the ledger says unverified: read 2026-11-27: \"As seen in Shop the fan favorites! From our original Shark Tank-featured DudeRobe to our top-rated lounge pants, see why 300k+ dudes have upgraded their downtime.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 3 (Comfortable Robe for the Modern Man) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"Offer: 30% off all orders over $128\": the ledger says unverified: read 2026-11-27: \"As seen in Shop the fan favorites! From our original Shark Tank-featured DudeRobe to our top-rated lounge pants, see why 300k+ dudes have upgraded their downtime.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 4 (Quality Robe for the Man in Your Life) script"
+  }
+ ]
+}

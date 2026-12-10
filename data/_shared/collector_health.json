@@ -928,14 +928,35 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-10T11:38:59Z",
+     "code": "",
+     "items": 1,
+     "ms": 50865,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:40:11Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-10T11:42:10Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-10T06:26:17Z",
+    "at": "2026-12-10T11:42:10Z",
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-10T04:35:58Z",
+   "last_success": "2026-12-10T11:38:59Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:bazaarlink",
@@ -1047,86 +1068,9 @@
   },
   "ai:cloudflare|gateway": {
    "acceptance": null,
-   "consecutive_failures": 22,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 11,
    "history": [
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 1504,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 1763,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 2073,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 6513,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 2056,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 2005,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 2890,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 1687,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 1499,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 1631,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 1808,
-     "ok": true
-    },
     {
      "at": "2026-12-05T05:01:11Z",
      "code": "",
@@ -2449,6 +2393,83 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-10T11:40:11Z",
+     "code": "",
+     "items": 1,
+     "ms": 1315,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:42:10Z",
+     "code": "",
+     "items": 1,
+     "ms": 518,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:42:10Z",
+     "code": "",
+     "items": 1,
+     "ms": 976,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:43:58Z",
+     "code": "",
+     "items": 1,
+     "ms": 590,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:43:59Z",
+     "code": "",
+     "items": 1,
+     "ms": 953,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:44:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 1522,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:44:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 867,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:44:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 1807,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:44:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 854,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:44:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 843,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:44:17Z",
+     "code": "",
+     "items": 1,
+     "ms": 32003,
+     "ok": true
     }
    ],
    "last_error": {
@@ -2456,11 +2477,11 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: answer.items has fewer than 1 items"
    },
-   "last_success": "2026-12-10T04:37:39Z",
+   "last_success": "2026-12-10T11:44:17Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:cloudflare|model:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "acceptance": null,
@@ -8844,8 +8865,8 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-11-25T07:35:51Z",
@@ -9707,14 +9728,77 @@
      "items": 0,
      "ms": 0,
      "ok": null
+    },
+    {
+     "at": "2026-12-10T11:39:50Z",
+     "code": "",
+     "items": 1,
+     "ms": 13842,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:40:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 7090,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:41:42Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-10T11:41:42Z",
+     "code": "",
+     "items": 1,
+     "ms": 26252,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:43:42Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-10T11:43:42Z",
+     "code": "",
+     "items": 1,
+     "ms": 15473,
+     "ok": true
+    },
+    {
+     "at": "2026-12-10T11:44:17Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-10T11:44:17Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-10T11:45:26Z",
+     "code": "",
+     "items": 1,
+     "ms": 26095,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-10T06:26:17Z",
+    "at": "2026-12-10T11:44:17Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-10T06:00:54Z",
+   "last_success": "2026-12-10T11:45:26Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:pollinations",
