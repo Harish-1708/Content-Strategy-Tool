@@ -80,17 +80,17 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T09:03:11Z",
-    "days_left": 357,
+    "checked_at": "2026-12-10T12:09:01Z",
+    "days_left": 364,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
     },
-    "expires_on": "2027-12-03",
-    "proved_on": "",
-    "proved_via": "",
-    "reason": "still no sign of being logged in (no sign of being logged in was found on the rendered page after waiting and one reload (it gave no logged-out sign either)); the earlier refusal stands until a check shows a logged-in page or a new session is captured",
-    "state": "REJECTED",
+    "expires_on": "2027-12-10",
+    "proved_on": "2026-12-10T12:09:01Z",
+    "proved_via": "browser",
+    "reason": "the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1)",
+    "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "linkedin": {
