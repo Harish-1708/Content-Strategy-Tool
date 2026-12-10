@@ -1,3966 +1,4343 @@
 {
- "health_at": "2026-12-09T19:16:20Z",
+ "health_at": "2026-12-10T21:11:56Z",
  "jobs": {
   "account_verify_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.966,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.942,
-     "median_ms": 1214,
+     "mean_score": 0.899,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.915,
-     "median_ms": 241,
+     "mean_score": 0.873,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.857,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.887,
-     "median_ms": 305,
+     "mean_score": 0.844,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.797,
-     "median_ms": 1910,
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.732,
+     "median_ms": 1840,
      "model": "requesty/google/gemma-4-31b-it",
      "passes": 1,
      "provider": "requesty",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 381,
+     "mean_score": 0.707,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 360,
+     "mean_score": 0.679,
+     "median_ms": 376,
      "model": "openai/gpt-oss-120b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
+     "mean_score": 0.663,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
+     "mean_score": 0.631,
+     "median_ms": 37624,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "brief_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.998,
-     "median_ms": 1214,
+     "mean_score": 0.927,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.943,
-     "median_ms": 305,
+     "mean_score": 0.9,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.915,
-     "median_ms": 241,
+     "mean_score": 0.857,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.831,
-     "median_ms": 381,
-     "model": "openai/gpt-oss-20b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.802,
-     "median_ms": 1218,
+     "mean_score": 0.775,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 360,
+     "mean_score": 0.763,
+     "median_ms": 167,
+     "model": "openai/gpt-oss-20b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.707,
+     "median_ms": 376,
      "model": "openai/gpt-oss-120b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.749,
-     "median_ms": 1574,
+     "mean_score": 0.677,
+     "median_ms": 2155,
      "model": "bazaarlink/auto:free",
      "passes": 1,
      "provider": "bazaarlink",
      "runs": 1
     },
     {
-     "mean_score": 0.748,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
+     "mean_score": 0.659,
+     "median_ms": 37624,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "requesty",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.62,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "brief_review_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.998,
-     "median_ms": 1214,
+     "mean_score": 0.927,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.966,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.943,
-     "median_ms": 241,
+     "mean_score": 0.857,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.887,
-     "median_ms": 305,
+     "mean_score": 0.845,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.844,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.859,
-     "median_ms": 381,
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.735,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.825,
-     "median_ms": 1910,
+     "mean_score": 0.704,
+     "median_ms": 1840,
      "model": "requesty/google/gemma-4-31b-it",
      "passes": 1,
      "provider": "requesty",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 360,
+     "mean_score": 0.679,
+     "median_ms": 376,
      "model": "openai/gpt-oss-120b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
+     "mean_score": 0.663,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
+     "mean_score": 0.631,
+     "median_ms": 37624,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "claim_verify_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.998,
-     "median_ms": 1214,
+     "mean_score": 0.927,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.966,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.943,
-     "median_ms": 241,
+     "mean_score": 0.857,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.887,
-     "median_ms": 305,
+     "mean_score": 0.845,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.844,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.803,
-     "median_ms": 381,
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.735,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 360,
+     "mean_score": 0.707,
+     "median_ms": 376,
      "model": "openai/gpt-oss-120b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
+     "mean_score": 0.691,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.748,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
+     "mean_score": 0.659,
+     "median_ms": 37624,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "requesty",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.62,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "competitor_ideas_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.998,
-     "median_ms": 1214,
+     "mean_score": 0.927,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.966,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.943,
-     "median_ms": 241,
+     "mean_score": 0.857,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.887,
-     "median_ms": 305,
+     "mean_score": 0.845,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.844,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.853,
-     "median_ms": 1910,
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.732,
+     "median_ms": 1840,
      "model": "requesty/google/gemma-4-31b-it",
      "passes": 1,
      "provider": "requesty",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 360,
+     "mean_score": 0.707,
+     "median_ms": 376,
      "model": "openai/gpt-oss-120b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 381,
+     "mean_score": 0.679,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
+     "mean_score": 0.663,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
+     "mean_score": 0.631,
+     "median_ms": 37624,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "conflict_check_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.998,
-     "median_ms": 1214,
+     "mean_score": 0.927,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.966,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.943,
-     "median_ms": 241,
+     "mean_score": 0.857,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.887,
-     "median_ms": 305,
+     "mean_score": 0.845,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.844,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.803,
-     "median_ms": 381,
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.735,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 360,
+     "mean_score": 0.707,
+     "median_ms": 376,
      "model": "openai/gpt-oss-120b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
+     "mean_score": 0.691,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.748,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
+     "mean_score": 0.659,
+     "median_ms": 37624,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "requesty",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.62,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "creator_chain_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.998,
-     "median_ms": 1214,
+     "mean_score": 0.927,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.966,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.943,
-     "median_ms": 241,
+     "mean_score": 0.857,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.887,
-     "median_ms": 305,
+     "mean_score": 0.845,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.844,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.853,
-     "median_ms": 1910,
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.732,
+     "median_ms": 1840,
      "model": "requesty/google/gemma-4-31b-it",
      "passes": 1,
      "provider": "requesty",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 360,
+     "mean_score": 0.707,
+     "median_ms": 376,
      "model": "openai/gpt-oss-120b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 381,
+     "mean_score": 0.679,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
+     "mean_score": 0.663,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
+     "mean_score": 0.631,
+     "median_ms": 37624,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "foundation_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.994,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.971,
-     "median_ms": 305,
+     "mean_score": 0.9,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.943,
-     "median_ms": 241,
+     "mean_score": 0.873,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.857,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.886,
-     "median_ms": 1214,
+     "mean_score": 0.843,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.825,
-     "median_ms": 1910,
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.732,
+     "median_ms": 1840,
      "model": "requesty/google/gemma-4-31b-it",
      "passes": 1,
      "provider": "requesty",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 360,
+     "mean_score": 0.707,
+     "median_ms": 376,
      "model": "openai/gpt-oss-120b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 381,
+     "mean_score": 0.679,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
+     "mean_score": 0.663,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
+     "mean_score": 0.631,
+     "median_ms": 37624,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "idea_score_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.999,
-     "median_ms": 241,
+     "mean_score": 0.913,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.971,
-     "median_ms": 381,
+     "mean_score": 0.819,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.937,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
-     "passes": 1,
-     "provider": "requesty",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.915,
-     "median_ms": 360,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.886,
-     "median_ms": 1218,
-     "model": "kilo-auto/free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 305,
+     "mean_score": 0.788,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "mean_score": 0.788,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.775,
+     "median_ms": 2120,
+     "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1214,
+     "mean_score": 0.763,
+     "median_ms": 376,
+     "model": "openai/gpt-oss-120b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.731,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.749,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
+     "mean_score": 0.659,
+     "median_ms": 37624,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "bazaarlink",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.649,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "inspiration_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.999,
-     "median_ms": 241,
+     "mean_score": 0.913,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.971,
-     "median_ms": 381,
+     "mean_score": 0.819,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.938,
-     "median_ms": 1574,
+     "mean_score": 0.817,
+     "median_ms": 2155,
      "model": "bazaarlink/auto:free",
      "passes": 1,
      "provider": "bazaarlink",
      "runs": 1
     },
     {
-     "mean_score": 0.915,
-     "median_ms": 360,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.886,
-     "median_ms": 1218,
-     "model": "kilo-auto/free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.858,
-     "median_ms": 1214,
+     "mean_score": 0.787,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 305,
+     "mean_score": 0.775,
+     "median_ms": 2120,
+     "model": "kilo-auto/free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.763,
+     "median_ms": 376,
+     "model": "openai/gpt-oss-120b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.76,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
      "mean_score": 0.748,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
+     "median_ms": 3891,
+     "model": "aihorde/any",
      "passes": 1,
-     "provider": "requesty",
+     "provider": "aihorde",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
+     "mean_score": 0.631,
+     "median_ms": 37624,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.62,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "listen_learn_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.998,
-     "median_ms": 1214,
+     "mean_score": 0.927,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.966,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.943,
-     "median_ms": 241,
+     "mean_score": 0.857,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
      "runs": 1
     },
     {
-     "mean_score": 0.887,
-     "median_ms": 305,
-     "model": "pollinations/mistral",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.825,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
-     "passes": 1,
-     "provider": "requesty",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 381,
-     "model": "openai/gpt-oss-20b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 360,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
-     "model": "kilo-auto/free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
-     "model": "glm-4.7-flash",
-     "passes": 1,
-     "provider": "zhipu",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
-     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.691,
-     "median_ms": 2225,
-     "model": "meta/muse-ember-1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    }
-   ],
-   "routes_tried": 28
-  },
-  "seed_judge_json": {
-   "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
-   "generated_by": "health",
-   "not_measured": [],
-   "ranking": [
-    {
-     "mean_score": 0.998,
-     "median_ms": 1214,
-     "model": "pollinations/openai-fast",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.971,
-     "median_ms": 241,
-     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-     "passes": 1,
-     "provider": "cloudflare",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.915,
-     "median_ms": 305,
-     "model": "pollinations/mistral",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.887,
-     "median_ms": 381,
-     "model": "openai/gpt-oss-20b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 360,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
-     "model": "kilo-auto/free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.749,
-     "median_ms": 1574,
+     "mean_score": 0.845,
+     "median_ms": 2155,
      "model": "bazaarlink/auto:free",
      "passes": 1,
      "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.844,
+     "median_ms": 173,
+     "model": "pollinations/mistral",
+     "passes": 1,
+     "provider": "pollinations",
      "runs": 1
     },
     {
      "mean_score": 0.748,
-     "median_ms": 1910,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.732,
+     "median_ms": 1840,
      "model": "requesty/google/gemma-4-31b-it",
      "passes": 1,
      "provider": "requesty",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
+     "mean_score": 0.707,
+     "median_ms": 167,
+     "model": "openai/gpt-oss-20b",
      "passes": 1,
-     "provider": "google",
+     "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
+     "mean_score": 0.679,
+     "median_ms": 376,
+     "model": "openai/gpt-oss-120b",
      "passes": 1,
-     "provider": "google",
+     "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
+     "mean_score": 0.663,
+     "median_ms": 2120,
+     "model": "kilo-auto/free",
      "passes": 1,
-     "provider": "google",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
+     "mean_score": 0.631,
+     "median_ms": 37624,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    }
+   ],
+   "routes_tried": 29
+  },
+  "seed_judge_json": {
+   "excluded": [],
+   "generated_at": "2026-12-10T21:11:56Z",
+   "generated_by": "health",
+   "not_measured": [],
+   "ranking": [
+    {
+     "mean_score": 0.927,
+     "median_ms": 865,
+     "model": "pollinations/openai-fast",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.885,
+     "median_ms": 783,
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "passes": 1,
+     "provider": "cloudflare",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.872,
+     "median_ms": 173,
+     "model": "pollinations/mistral",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.763,
+     "median_ms": 167,
+     "model": "openai/gpt-oss-20b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.735,
+     "median_ms": 376,
+     "model": "openai/gpt-oss-120b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.719,
+     "median_ms": 2120,
+     "model": "kilo-auto/free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.687,
+     "median_ms": 37624,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.677,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.652,
+     "median_ms": 9373,
+     "model": "glm-4.7-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.62,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
      "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 467,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
+     "model": "meta/muse-ember-1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
   "seo_lens_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.998,
-     "median_ms": 1214,
+     "mean_score": 0.927,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.966,
-     "median_ms": 1574,
+     "mean_score": 0.857,
+     "median_ms": 783,
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "passes": 1,
+     "provider": "cloudflare",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.845,
+     "median_ms": 2155,
      "model": "bazaarlink/auto:free",
      "passes": 1,
      "provider": "bazaarlink",
      "runs": 1
     },
     {
-     "mean_score": 0.943,
-     "median_ms": 241,
-     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-     "passes": 1,
-     "provider": "cloudflare",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.887,
-     "median_ms": 305,
+     "mean_score": 0.844,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.853,
-     "median_ms": 1910,
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.732,
+     "median_ms": 1840,
      "model": "requesty/google/gemma-4-31b-it",
      "passes": 1,
      "provider": "requesty",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 360,
+     "mean_score": 0.707,
+     "median_ms": 376,
      "model": "openai/gpt-oss-120b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 381,
+     "mean_score": 0.679,
+     "median_ms": 167,
      "model": "openai/gpt-oss-20b",
      "passes": 1,
      "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
+     "mean_score": 0.663,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.652,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
-     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.691,
-     "median_ms": 2225,
-     "model": "meta/muse-ember-1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    }
-   ],
-   "routes_tried": 28
-  },
-  "story_extract_json": {
-   "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
-   "generated_by": "health",
-   "not_measured": [],
-   "ranking": [
-    {
-     "mean_score": 0.994,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.971,
-     "median_ms": 241,
-     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-     "passes": 1,
-     "provider": "cloudflare",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.915,
-     "median_ms": 305,
-     "model": "pollinations/mistral",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.886,
-     "median_ms": 1214,
-     "model": "pollinations/openai-fast",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.853,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
-     "passes": 1,
-     "provider": "requesty",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 381,
-     "model": "openai/gpt-oss-20b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 360,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1097,
+     "mean_score": 0.631,
+     "median_ms": 37624,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.753,
-     "median_ms": 1218,
-     "model": "kilo-auto/free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.747,
-     "median_ms": 1403,
+     "mean_score": 0.629,
+     "median_ms": 1108,
      "model": "gemma-4-26b-a4b-it",
      "passes": 1,
      "provider": "google",
      "runs": 1
     },
     {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
-     "model": "glm-4.7-flash",
-     "passes": 1,
-     "provider": "zhipu",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
-     "model": "meta/muse-ember-1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    }
-   ],
-   "routes_tried": 28
-  },
-  "story_review_json": {
-   "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
-   "generated_by": "health",
-   "not_measured": [],
-   "ranking": [
-    {
-     "mean_score": 0.998,
-     "median_ms": 1214,
-     "model": "pollinations/openai-fast",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.943,
-     "median_ms": 305,
-     "model": "pollinations/mistral",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.915,
-     "median_ms": 241,
-     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-     "passes": 1,
-     "provider": "cloudflare",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.887,
-     "median_ms": 381,
-     "model": "openai/gpt-oss-20b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.853,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
-     "passes": 1,
-     "provider": "requesty",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 360,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
-     "model": "kilo-auto/free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.749,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
-     "model": "glm-4.7-flash",
-     "passes": 1,
-     "provider": "zhipu",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1354,
+     "mean_score": 0.581,
+     "median_ms": 620,
      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.692,
-     "median_ms": 1988,
-     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
      "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
   },
-  "storyboard_json": {
+  "seo_terms_json": {
    "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
+   "generated_at": "2026-12-10T21:11:56Z",
    "generated_by": "health",
    "not_measured": [],
    "ranking": [
     {
-     "mean_score": 0.998,
-     "median_ms": 1214,
+     "mean_score": 0.881,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.857,
+     "median_ms": 865,
      "model": "pollinations/openai-fast",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.943,
-     "median_ms": 305,
-     "model": "pollinations/mistral",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.915,
-     "median_ms": 241,
+     "mean_score": 0.815,
+     "median_ms": 783,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
      "passes": 1,
      "provider": "cloudflare",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.831,
-     "median_ms": 360,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
      "runs": 1
     },
     {
      "mean_score": 0.802,
-     "median_ms": 1218,
-     "model": "kilo-auto/free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 381,
-     "model": "openai/gpt-oss-20b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.749,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.748,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
-     "passes": 1,
-     "provider": "requesty",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
-     "model": "glm-4.7-flash",
-     "passes": 1,
-     "provider": "zhipu",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
-     "model": "openrouter/free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
-     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.691,
-     "median_ms": 2225,
-     "model": "meta/muse-ember-1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.685,
-     "median_ms": 5871,
-     "model": "scaledown/toolcall:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    }
-   ],
-   "routes_tried": 28
-  },
-  "voice_creative_json": {
-   "excluded": [],
-   "generated_at": "2026-12-09T19:16:20Z",
-   "generated_by": "health",
-   "not_measured": [],
-   "ranking": [
-    {
-     "mean_score": 0.998,
-     "median_ms": 1214,
-     "model": "pollinations/openai-fast",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.966,
-     "median_ms": 1574,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.943,
-     "median_ms": 241,
-     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-     "passes": 1,
-     "provider": "cloudflare",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.887,
-     "median_ms": 305,
+     "median_ms": 173,
      "model": "pollinations/mistral",
      "passes": 1,
      "provider": "pollinations",
      "runs": 1
     },
     {
-     "mean_score": 0.853,
-     "median_ms": 1910,
-     "model": "requesty/google/gemma-4-31b-it",
+     "mean_score": 0.789,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
      "passes": 1,
-     "provider": "requesty",
+     "provider": "bazaarlink",
      "runs": 1
     },
     {
-     "mean_score": 0.754,
-     "median_ms": 381,
-     "model": "openai/gpt-oss-20b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 360,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1097,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.753,
-     "median_ms": 1218,
+     "mean_score": 0.719,
+     "median_ms": 2120,
      "model": "kilo-auto/free",
      "passes": 1,
      "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.747,
-     "median_ms": 1403,
-     "model": "gemma-4-26b-a4b-it",
+     "mean_score": 0.704,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
      "passes": 1,
-     "provider": "google",
+     "provider": "requesty",
      "runs": 1
     },
     {
-     "mean_score": 0.746,
-     "median_ms": 1950,
-     "model": "gemini-3.5-flash",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.714,
-     "median_ms": 20798,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.709,
-     "median_ms": 21033,
+     "mean_score": 0.687,
+     "median_ms": 9373,
      "model": "glm-4.7-flash",
      "passes": 1,
      "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 361,
-     "model": "particle-ai/particle-1:free",
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "zhipu",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 503,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 536,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.694,
-     "median_ms": 531,
+     "mean_score": 0.643,
+     "median_ms": 944,
      "model": "openrouter/free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 726,
-     "model": "z-ai/glm-4.5-air:free",
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 713,
-     "model": "recursive/flint-v1.1:free",
+     "mean_score": 0.628,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "google",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 759,
-     "model": "qwen/qwen3-coder:free",
+     "mean_score": 0.609,
+     "median_ms": 376,
+     "model": "openai/gpt-oss-120b",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.694,
-     "median_ms": 769,
-     "model": "~recursive/flint-latest:free",
+     "mean_score": 0.602,
+     "median_ms": 167,
+     "model": "openai/gpt-oss-20b",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "groq",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 947,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.693,
-     "median_ms": 1005,
+     "mean_score": 0.582,
+     "median_ms": 37624,
      "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 1,
-     "provider": "openrouter",
+     "provider": "kilo",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1408,
-     "model": "google/gemma-4-31b-it:free",
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.693,
-     "median_ms": 1354,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.692,
-     "median_ms": 1988,
+     "mean_score": 0.581,
+     "median_ms": 467,
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.691,
-     "median_ms": 2225,
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
      "model": "meta/muse-ember-1.1:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
     },
     {
-     "mean_score": 0.685,
-     "median_ms": 5871,
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    }
+   ],
+   "routes_tried": 29
+  },
+  "story_extract_json": {
+   "excluded": [],
+   "generated_at": "2026-12-10T21:11:56Z",
+   "generated_by": "health",
+   "not_measured": [],
+   "ranking": [
+    {
+     "mean_score": 0.885,
+     "median_ms": 783,
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "passes": 1,
+     "provider": "cloudflare",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.873,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.872,
+     "median_ms": 173,
+     "model": "pollinations/mistral",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.843,
+     "median_ms": 865,
+     "model": "pollinations/openai-fast",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.732,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.707,
+     "median_ms": 167,
+     "model": "openai/gpt-oss-20b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.679,
+     "median_ms": 376,
+     "model": "openai/gpt-oss-120b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.663,
+     "median_ms": 2120,
+     "model": "kilo-auto/free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.652,
+     "median_ms": 9373,
+     "model": "glm-4.7-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.631,
+     "median_ms": 37624,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
      "model": "scaledown/toolcall:free",
      "passes": 1,
      "provider": "openrouter",
      "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 467,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
+     "model": "meta/muse-ember-1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
     }
    ],
-   "routes_tried": 28
+   "routes_tried": 29
+  },
+  "story_review_json": {
+   "excluded": [],
+   "generated_at": "2026-12-10T21:11:56Z",
+   "generated_by": "health",
+   "not_measured": [],
+   "ranking": [
+    {
+     "mean_score": 0.927,
+     "median_ms": 865,
+     "model": "pollinations/openai-fast",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.9,
+     "median_ms": 173,
+     "model": "pollinations/mistral",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.857,
+     "median_ms": 783,
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "passes": 1,
+     "provider": "cloudflare",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.763,
+     "median_ms": 167,
+     "model": "openai/gpt-oss-20b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.732,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.707,
+     "median_ms": 376,
+     "model": "openai/gpt-oss-120b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.691,
+     "median_ms": 2120,
+     "model": "kilo-auto/free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.659,
+     "median_ms": 37624,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.652,
+     "median_ms": 9373,
+     "model": "glm-4.7-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.649,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 467,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
+     "model": "meta/muse-ember-1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    }
+   ],
+   "routes_tried": 29
+  },
+  "storyboard_json": {
+   "excluded": [],
+   "generated_at": "2026-12-10T21:11:56Z",
+   "generated_by": "health",
+   "not_measured": [],
+   "ranking": [
+    {
+     "mean_score": 0.927,
+     "median_ms": 865,
+     "model": "pollinations/openai-fast",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.9,
+     "median_ms": 173,
+     "model": "pollinations/mistral",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.857,
+     "median_ms": 783,
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "passes": 1,
+     "provider": "cloudflare",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.775,
+     "median_ms": 2120,
+     "model": "kilo-auto/free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.763,
+     "median_ms": 376,
+     "model": "openai/gpt-oss-120b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.707,
+     "median_ms": 167,
+     "model": "openai/gpt-oss-20b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.677,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.659,
+     "median_ms": 37624,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.652,
+     "median_ms": 9373,
+     "model": "glm-4.7-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.62,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 467,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
+     "model": "meta/muse-ember-1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    }
+   ],
+   "routes_tried": 29
+  },
+  "voice_creative_json": {
+   "excluded": [],
+   "generated_at": "2026-12-10T21:11:56Z",
+   "generated_by": "health",
+   "not_measured": [],
+   "ranking": [
+    {
+     "mean_score": 0.927,
+     "median_ms": 865,
+     "model": "pollinations/openai-fast",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.857,
+     "median_ms": 783,
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "passes": 1,
+     "provider": "cloudflare",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.845,
+     "median_ms": 2155,
+     "model": "bazaarlink/auto:free",
+     "passes": 1,
+     "provider": "bazaarlink",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.844,
+     "median_ms": 173,
+     "model": "pollinations/mistral",
+     "passes": 1,
+     "provider": "pollinations",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.748,
+     "median_ms": 3891,
+     "model": "aihorde/any",
+     "passes": 1,
+     "provider": "aihorde",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.732,
+     "median_ms": 1840,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 1,
+     "provider": "requesty",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.707,
+     "median_ms": 167,
+     "model": "openai/gpt-oss-20b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.679,
+     "median_ms": 376,
+     "model": "openai/gpt-oss-120b",
+     "passes": 1,
+     "provider": "groq",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.663,
+     "median_ms": 2120,
+     "model": "kilo-auto/free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.652,
+     "median_ms": 9373,
+     "model": "glm-4.7-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.65,
+     "median_ms": 11036,
+     "model": "glm-4.5-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.631,
+     "median_ms": 37624,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.629,
+     "median_ms": 1108,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 407,
+     "model": "scaledown/toolcall:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 467,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 620,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 667,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 757,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 815,
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 892,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.581,
+     "median_ms": 944,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1022,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.58,
+     "median_ms": 1193,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 1891,
+     "model": "recursive/flint-v1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.579,
+     "median_ms": 2090,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.578,
+     "median_ms": 2229,
+     "model": "~recursive/flint-latest:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.577,
+     "median_ms": 2825,
+     "model": "meta/muse-ember-1.1:free",
+     "passes": 1,
+     "provider": "openrouter",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.576,
+     "median_ms": 32880,
+     "model": "gemma-4-31b-it",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    },
+    {
+     "mean_score": 0.537,
+     "median_ms": 56347,
+     "model": "gemini-3.5-flash",
+     "passes": 1,
+     "provider": "google",
+     "runs": 1
+    }
+   ],
+   "routes_tried": 29
   }
  },
  "measured_at": "2026-12-08T11:02:26Z",
