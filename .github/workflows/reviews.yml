@@ -13,11 +13,11 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "collect (from the product pages), import (the Judge.me export file) or status"
+        description: "collect (from the product pages), import (the Judge.me export file), status, or correct-counters (shows the stored counter fix; changes nothing unless confirm_rewrite is on)"
         required: false
         type: choice
         default: collect
-        options: [collect, import, status]
+        options: [collect, import, status, correct-counters]
       brand:
         description: "a brand slug, or all"
         required: false
@@ -31,6 +31,12 @@ on:
         required: false
         type: boolean
         default: true
+
+      confirm_rewrite:
+        description: "correct-counters: really rewrite the stored review counters (OFF: it only shows the change; ordering the rewrite is the owner's decision)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -78,6 +84,7 @@ jobs:
           BRAND: ${{ inputs.brand }}
           FILE: ${{ inputs.file }}
           FORCE: ${{ inputs.force }}
+          CONFIRM_REWRITE: ${{ inputs.confirm_rewrite }}
         run: |
           set -o pipefail
           { echo "### Reviews"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -85,6 +92,7 @@ jobs:
           args=(reviews --action "${ACTION:-collect}" --brand "${BRAND:-all}")
           if [ -n "$FILE" ]; then args+=(--file "$FILE"); fi
           if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          if [ "$CONFIRM_REWRITE" = "true" ]; then args+=(--confirm-rewrite); fi
           python -m contentintel "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

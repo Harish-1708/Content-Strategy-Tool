@@ -1,7 +1,7 @@
 name: Storyboard
 
-# Stage 7 layer 1: a storyboard and styleframes for the concepts of a brief that already passed the rules, the claims gate, the validator bank and the reviewer.
-# Built by code, no model is called, nothing is rendered or published. Each shot gets a still the brand may use (its own saved pictures, its own site, Openverse, Wikimedia Commons, Pixabay) with its licence and credit.
+# Stage 7 layers 1 to 3: a storyboard and styleframes for the concepts of a brief that already passed the rules, the claims gate, the validator bank and the reviewer.
+# Built by code, no model is called, nothing is published. The clips: a quick silent ffmpeg draft (layer 2) AND a Remotion render (layer 3, timed; Harish alone uses it, so the Remotion Free License covers it; no account, card or secret). Each shot gets a still the brand may use (its own saved pictures, its own site, Openverse, Wikimedia Commons, Pixabay) with its licence and credit.
 # Saves data/<brand>/extras/storyboard.json and storyboard.html (a contact sheet to open).
 on:
   workflow_dispatch:
@@ -25,6 +25,17 @@ on:
         default: true
       render:
         description: "render each ready storyboard to a silent draft clip (ffmpeg; no model, no credits); the clips are kept as a run artifact"
+        required: false
+        type: boolean
+        default: true
+      engine:
+        description: "which clips: both (the ffmpeg draft and the Remotion render), ffmpeg (the quick draft only) or remotion"
+        required: false
+        type: choice
+        options: [both, ffmpeg, remotion]
+        default: both
+      keep_in_drive:
+        description: "copy each clip to the brand's Drive folder (Drafts)"
         required: false
         type: boolean
         default: true
@@ -53,6 +64,21 @@ jobs:
       - name: ffmpeg (for the draft clips)
         run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Remotion (its packages, the libraries Chrome needs, and Chrome itself)
+        if: ${{ inputs.engine != 'ffmpeg' && inputs.render != false }}
+        working-directory: remotion
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
       - name: Build it
         env:
           BRAND: ${{ inputs.brand }}
@@ -60,6 +86,9 @@ jobs:
           CONCEPT: ${{ inputs.concept }}
           STILLS: ${{ inputs.stills }}
           RENDER: ${{ inputs.render }}
+          ENGINE: ${{ inputs.engine }}
+          KEEP_IN_DRIVE: ${{ inputs.keep_in_drive }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
           OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
@@ -67,6 +96,8 @@ jobs:
           set -o pipefail
           flag="--stills"; [ "$STILLS" = "false" ] && flag="--no-stills"
           [ "$RENDER" = "false" ] && flag="$flag --no-render"
+          flag="$flag --engine ${ENGINE:-both}"
+          [ "$KEEP_IN_DRIVE" = "false" ] && flag="$flag --no-keep-in-drive"
           { echo "### Storyboard"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
           python -m contentintel intel --action storyboard --brand "$BRAND" --brief-id "$BRIEF_ID" --concept "${CONCEPT:-0}" $flag 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
