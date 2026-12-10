@@ -1,6 +1,25 @@
 {
  "drafts": [
   {
+   "at": "2026-12-10T04:50:11Z",
+   "drive_link": "https://drive.google.com/file/d/1a1ghrU9kPHCy5yw6-ruglemgIGnK_5yh/view",
+   "failures": [],
+   "label": "concept 1",
+   "measured": {
+    "bytes": 1834766,
+    "duration_s": 12.63,
+    "has_audio": true,
+    "height": 1920,
+    "width": 1080
+   },
+   "passed": true,
+   "path": "data/_drafts/duderobe/concept-1-46ff12ea.mp4",
+   "task_id": "46ff12ea-60a8-4aeb-b6e9-516e29dad0ad",
+   "videos": [
+    "/tasks/46ff12ea-60a8-4aeb-b6e9-516e29dad0ad/final-1.mp4"
+   ]
+  },
+  {
    "at": "2026-12-09T09:19:26Z",
    "drive_link": "https://drive.google.com/file/d/1xei3RPDXuxopAsv9S2Ci98-KhImEX1uk/view",
    "failures": [],

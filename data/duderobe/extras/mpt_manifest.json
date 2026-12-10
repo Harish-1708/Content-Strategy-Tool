@@ -1,18 +1,18 @@
 {
  "cost_usd": 0.0,
- "ended": "2026-12-09T09:19:26Z",
- "run": "mpt-duderobe-2026-12-09",
- "started": "2026-12-09T09:19:26Z",
+ "ended": "2026-12-10T04:50:11Z",
+ "run": "mpt-duderobe-2026-12-10",
+ "started": "2026-12-10T04:50:11Z",
  "status": "complete",
  "steps": [
   {
    "cost_usd": 0.0,
    "gate": [],
-   "input_hash": "98215217032d42be",
+   "input_hash": "fbc93da24fbfd69b",
    "note": "",
-   "output": "data/_drafts/duderobe/concept-1-da7128af.mp4",
+   "output": "data/_drafts/duderobe/concept-1-46ff12ea.mp4",
    "provider": "",
-   "seconds": 120.095,
+   "seconds": 150.134,
    "status": "ok",
    "step": "concept 1",
    "tool": "moneyprinterturbo"
