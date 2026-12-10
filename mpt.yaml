@@ -9,8 +9,10 @@ clip_seconds: 4
 max_hooks: 3
 timeout_seconds: 900
 poll_seconds: 10
-# F16: drafts are built from the BRAND'S OWN pictures (the storyboard's brand-own stills, then the product's catalogue pictures); stock footage is only the fallback when a concept has fewer than 2 own pictures.
+# F16: drafts are built from the BRAND'S OWN pictures (the storyboard's brand-own stills, then the product's catalogue pictures); with stock_fallback false (below) there is no stock fallback at all.
 brand_pictures: true
+# F22 (owner decision 2026-12-09): a stock clip is NEVER used in place of a brand picture. A picture that cannot be used is skipped (the draft is built from the pictures that remain); a concept with no usable brand picture is skipped and listed with the reason. false = as decided; true brings back the old behaviour (stock footage when a concept has no pictures, and one retry from stock footage when the brand-pictures job fails inside MoneyPrinterTurbo).
+stock_fallback: false
 # F16: background filler pictures from Pollinations (free, no key). They carry the Pollinations mark and are non-commercial: drafts and backgrounds only, never the product shot. 0 = none.
 ai_filler_images: 2
 # F16: footage terms are re-derived on every run from the brief, the storyboard and the latest SEO keywords; a draft says so when the SEO keywords are older than this many days.
