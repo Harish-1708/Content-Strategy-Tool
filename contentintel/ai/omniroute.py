@@ -38,6 +38,11 @@ class OmniRouteSidecar:
     def __init__(self, omni_dir, *, popen=subprocess.Popen, clock=time.monotonic, sleep=time.sleep):
         self.dir, self.popen, self.clock, self.sleep = omni_dir, popen, clock, sleep
         self.proc, self.base_url, self.log_path = None, "", None
+        self.starts_made = 0                                                            # F23 item 10: how many times this server has been started (1 = first, 2 = new password and folders, 3 = after the reset tool)
+        try:
+            self.proof_wrong_starts = max(0, min(2, int(os.environ.get("CONTENTINTEL_OMNIROUTE_PROOF_WRONG_STARTS") or 0)))
+        except ValueError:
+            self.proof_wrong_starts = 0                                                 # OFF unless the owner ticks the proof input of the AI gateway workflow: a deliberate wrong login on the first N starts, to watch the recovery on a real server
         self.password = secrets.token_urlsafe(24)                                       # made up for this run; never stored
         self._opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
 
@@ -47,6 +52,7 @@ class OmniRouteSidecar:
             raise OmniRouteError(f"OmniRoute is not installed at {self.dir} (the workflow runs `npm install omniroute@{PINNED_VERSION}` there)")
         self.base_url, self.log_path = f"http://127.0.0.1:{port}", Path(log_path)
         self._launch = (port, data_dir, log_path)
+        self.starts_made += 1
         Path(data_dir).mkdir(parents=True, exist_ok=True)
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         home, cwd = Path(data_dir).parent / (Path(data_dir).name + "-home"), Path(data_dir).parent / (Path(data_dir).name + "-cwd")
@@ -127,13 +133,16 @@ class OmniRouteSidecar:
         """Log in with this run's password and create the one client key the tool uses. Returns the key."""
         status, body = 0, {}
         for attempt in range(1, LOGIN_ATTEMPTS + 1):                                 # the server may answer its health check a moment before its first password is stored: ask again
-            status, body = self._request("POST", "/api/auth/login", {"password": self.password})
+            sent = "deliberately-wrong-" + secrets.token_hex(8) if (self.proof_wrong_starts and self.starts_made <= self.proof_wrong_starts) else self.password       # the proof switch: the real server gets a password it was not started with
+            status, body = self._request("POST", "/api/auth/login", {"password": sent})
             if status == 200 and body.get("success"):
                 break
             if attempt < LOGIN_ATTEMPTS:
                 self.sleep(LOGIN_WAIT)
         if status != 200 or not body.get("success"):
             said = str(body.get("error") or body.get("message") or body.get("_text") or "")[:160].replace(self.password, "[hidden]")
+            if self.proof_wrong_starts and self.starts_made <= self.proof_wrong_starts:
+                raise OmniRouteError(f"OmniRoute refused the login it was started with (HTTP {status}, {LOGIN_ATTEMPTS} attempts; PROOF RUN: start {self.starts_made} was sent a deliberately wrong password, so this refusal is expected" + (f"; it said: {said}" if said else "") + ")")
             raise OmniRouteError(f"OmniRoute refused the login it was started with (HTTP {status}, {LOGIN_ATTEMPTS} attempts" + (f"; it said: {said}" if said else "") + ")")
         status, body = self._request("POST", "/api/keys", {"name": key_name})
         if status not in (200, 201) or not body.get("key"):
