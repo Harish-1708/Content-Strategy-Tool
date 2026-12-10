@@ -1,15 +1,10 @@
 {
  "cursor": {
   "instagram": 67,
-  "meta_ads": 646,
-  "tiktok": 111
+  "meta_ads": 692,
+  "tiktok": 113
  },
  "days": {
-  "2026-11-25": {
-   "instagram": 2,
-   "meta_ads": 61,
-   "tiktok": 2
-  },
   "2026-11-26": {
    "meta_ads": 18,
    "tiktok": 2
@@ -67,6 +62,10 @@
   "2026-12-09": {
    "instagram": 1,
    "tiktok": 1
+  },
+  "2026-12-10": {
+   "meta_ads": 46,
+   "tiktok": 2
   }
  },
  "history": {
@@ -144,55 +143,6 @@
   ],
   "meta_ads": [
    {
-    "at": "2026-12-06T14:01:16Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-06T14:01:16Z",
-    "by": "collect",
-    "detail": "Collect read 2 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-06T14:01:16Z",
-    "by": "collect",
-    "detail": "Collect read 2 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-06T14:01:16Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-06T14:01:16Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-06T14:01:16Z",
-    "by": "collect",
-    "detail": "Collect read 6 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-06T14:01:16Z",
-    "by": "collect",
-    "detail": "Collect read 10 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
     "at": "2026-12-07T10:01:48Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
@@ -212,16 +162,58 @@
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-10T05:07:52Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-10T05:07:52Z",
+    "by": "collect",
+    "detail": "Collect read 8 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-10T05:07:52Z",
+    "by": "collect",
+    "detail": "Collect read 1 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-10T05:07:52Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-10T05:07:52Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-10T05:07:52Z",
+    "by": "collect",
+    "detail": "Collect read 6 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-10T05:07:52Z",
+    "by": "collect",
+    "detail": "Collect read 10 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ],
   "tiktok": [
-   {
-    "at": "2026-12-02T04:29:39Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: wldudw #ShortDramaReview #tiktok #fyp",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-02T20:58:09Z",
     "by": "acceptance",
@@ -284,13 +276,20 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: just_call_me_nato Use this template❤️🔥👆 #CapCut #natozzigah…",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-10T05:07:52Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ]
  },
  "last": {
   "instagram": "2026-12-09T02:21:13Z",
-  "meta_ads": "2026-12-08T14:39:41Z",
-  "tiktok": "2026-12-09T05:52:49Z"
+  "meta_ads": "2026-12-10T05:07:52Z",
+  "tiktok": "2026-12-10T05:07:52Z"
  },
  "outcomes": {
   "instagram": {
@@ -301,17 +300,17 @@
    "state": "error"
   },
   "meta_ads": {
-   "at": "2026-12-08T14:39:41Z",
+   "at": "2026-12-10T05:07:52Z",
    "by": "collect",
-   "detail": "Collect read 7 page(s)",
+   "detail": "Collect read 10 page(s)",
    "pages": 0,
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-09T05:52:49Z",
-   "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: just_call_me_nato Use this template❤️🔥👆 #CapCut #natozzigah…",
-   "pages": 1,
+   "at": "2026-12-10T05:07:52Z",
+   "by": "collect",
+   "detail": "Collect read 2 page(s)",
+   "pages": 0,
    "state": "ok"
   }
  }

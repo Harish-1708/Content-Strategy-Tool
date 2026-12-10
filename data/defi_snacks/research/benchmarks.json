@@ -81,6 +81,49 @@
    "source": "serper_review",
    "status": "resolved"
   },
+  "consciousbar": {
+   "candidates": [
+    {
+     "ads": 6,
+     "likes": 188822,
+     "name": "The Conscious Bar",
+     "page_id": "101255102109707"
+    },
+    {
+     "ads": 1,
+     "likes": 2162,
+     "name": "John Larkin - The Black Stuff Founder",
+     "page_id": "636990922840207"
+    },
+    {
+     "ads": 1,
+     "likes": 1358,
+     "name": "The Switch Fix",
+     "page_id": "580431778999339"
+    },
+    {
+     "ads": 1,
+     "likes": 445,
+     "name": "The Conscious Bar Chocolate",
+     "page_id": "1230666126794181"
+    },
+    {
+     "ads": 1,
+     "likes": 279,
+     "name": "Jungle Padel Ubud",
+     "page_id": "118742721182221"
+    }
+   ],
+   "checked_at": "2026-12-10T05:07:52Z",
+   "kind": "benchmark",
+   "name": "The Conscious Bar",
+   "page_id": "101255102109707",
+   "page_likes": 188822,
+   "page_name": "The Conscious Bar",
+   "reason": "the only advertiser page named exactly this",
+   "source": "auto",
+   "status": "resolved"
+  },
   "defisnacks": {
    "candidates": [
     {

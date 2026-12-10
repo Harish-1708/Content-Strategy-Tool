@@ -6,7 +6,7 @@
   "momentum": null,
   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
   "score": 0.5,
-  "sites": 13,
+  "sites": 14,
   "velocity": null,
   "weeks": 1
  },
@@ -111,6 +111,15 @@
    "velocity": null,
    "weeks": 1
   },
+  "Semveta": {
+   "direction": "unknown",
+   "enough": false,
+   "momentum": null,
+   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "score": 0.5,
+   "velocity": null,
+   "weeks": 0
+  },
   "Zomato": {
    "direction": "unknown",
    "enough": false,
@@ -130,5 +139,5 @@
    "weeks": 1
   }
  },
- "updated": "2026-12-08T14:52:11Z"
+ "updated": "2026-12-10T05:50:41Z"
 }

@@ -1,18 +1,18 @@
 {
- "ads": 796,
- "at": "2026-12-08T14:49:52Z",
+ "ads": 856,
+ "at": "2026-12-10T05:49:30Z",
  "by_basis": {},
  "lines": [
-  "Public engagement matched to 0 of 796 ad(s) (0% coverage); a proxy only.",
-  "Why: 211 of the 796 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 3 Page(s) have both ads and 3+ collected posts; cozyearth: 3 posts, median 6 reactions / 4 comments / 1 shares, 60 ad(s); chubbies: 3 posts, median 6 reactions / 0 comments / 0 shares, 49 ad(s); duderobe: 10 posts, median 4 reactions / 1 comments / 0 shares, 19 ad(s)",
+  "Public engagement matched to 0 of 856 ad(s) (0% coverage); a proxy only.",
+  "Why: 231 of the 856 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
+  "Page-level signal (not a per-ad match): 3 Page(s) have both ads and 3+ collected posts; cozyearth: 3 posts, median 6 reactions / 4 comments / 1 shares, 65 ad(s); chubbies: 3 posts, median 6 reactions / 0 comments / 0 shares, 54 ad(s); duderobe: 10 posts, median 4 reactions / 1 comments / 0 shares, 24 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
  "matched": 0,
  "page_level": [
   {
-   "ads": 60,
+   "ads": 65,
    "median_comments": 4,
    "median_reactions": 6,
    "median_shares": 1,
@@ -20,7 +20,7 @@
    "posts": 3
   },
   {
-   "ads": 49,
+   "ads": 54,
    "median_comments": 0,
    "median_reactions": 6,
    "median_shares": 0,
@@ -28,7 +28,7 @@
    "posts": 3
   },
   {
-   "ads": 19,
+   "ads": 24,
    "median_comments": 1.0,
    "median_reactions": 4.0,
    "median_shares": 0.0,

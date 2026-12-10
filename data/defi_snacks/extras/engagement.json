@@ -1,16 +1,16 @@
 {
- "ads": 1025,
- "at": "2026-12-08T14:49:52Z",
+ "ads": 1095,
+ "at": "2026-12-10T05:49:30Z",
  "by_basis": {
-  "words": 3
+  "words": 5
  },
  "lines": [
-  "Public engagement matched to 3 of 1025 ad(s) (0% coverage); a proxy only.",
+  "Public engagement matched to 5 of 1095 ad(s) (0% coverage); a proxy only.",
   "Page-level signal: no Page has both ads and 3+ collected posts that carry reaction counts, so there is nothing to learn from yet",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
- "matched": 3,
+ "matched": 5,
  "page_level": [],
  "share": 0.0
 }
