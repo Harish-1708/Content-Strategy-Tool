@@ -10,7 +10,7 @@ The platform runs other people's repositories as they are, with the newest versi
 | `scrapling` | Scrapling | the library in an isolated environment | the built-in polite reader (Jina, then the built-in fetcher) | a browser installed for the stealth browser |
 | `freellmapi` | FreeLLMAPI | a Node server built from the newest release in each job | Claude only | Node 24; every provider key you want it to use |
 | `instagram_skill`, `youtube_skill` | hook formulas, scorers, validators | cloned from the repository, newest version | the platform's own labels and scoring | nothing |
-| `video_shotcraft` | video templates and effect cards | cloned from the repository | none yet (Creative Studio is not built) | Remotion (its own licence) to render |
+| `video_shotcraft` | video templates and effect cards | cloned from the repository | none yet (Creative Studio is not built) | Remotion (its Free License covers one person; used by the storyboard render) |
 
 ## The owner's controls (all in the Controls tab, or `observatory controls --what set --key K --value V`)
 

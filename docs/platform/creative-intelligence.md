@@ -34,7 +34,7 @@ Then an **independent reviewer** (its own ranked lane, `brief_review_json`; a mo
 
 ## Stage 7 layer 1: the storyboard and the styleframes (Actions > Storyboard)
 
-Built by code from a brief that already passed the rules, the claims gate, the validator bank and the reviewer; **no model is called and no video is rendered** (layers 2 and 3 wait for the Remotion licence answer and a timed test render). For one concept (or all):
+Built by code from a brief that already passed the rules, the claims gate, the validator bank and the reviewer; **no model is called**; it then renders two silent draft clips per concept (layer 2, a quick ffmpeg draft, and layer 3, a Remotion render; see below). For one concept (or all):
 
 * the hook becomes shot 1 (three seconds at most), every sentence of the script a shot, the call to action the last shot;
 * each shot has its seconds (words at 2.5 a second, fitted to the length the format names, 30 seconds when it names none; a storyboard more than 20% off says so), its spoken line, an on-screen line of six words at most, its visual (the brief's visual direction, in order), the product and a picture query;
@@ -43,6 +43,16 @@ Built by code from a brief that already passed the rules, the claims gate, the v
 * saved as `data/<brand>/extras/storyboard.json` and `storyboard.html` (a contact sheet to open). The older Stage 4 "storyboard" proposal (Skills > stage storyboard) stays as a model-written alternative.
 
 A brief record now keeps its content (`content`), so any brief can be storyboarded later.
+
+### Layer 3: the Remotion render (on by default)
+
+Remotion renders React code to a video with a headless Chrome. It is used by one person here (the owner), which the Remotion Free License covers (individuals and companies of up to three people); it needs no account, card, subscription or identity, and no secret. The project is the `remotion/` folder (`src/Storyboard.tsx`, versions pinned in `package.json` and `package-lock.json`); `contentintel/remotion_render.py` fetches each shot's licensed still, writes the props, runs `npx remotion render` and TIMES it.
+
+* the `engine` input of Actions > Storyboard chooses the clips: `both` (the default: `concept-N.mp4`, the ffmpeg draft, and `concept-N-remotion.mp4`), `ffmpeg` or `remotion`; each clip is 1080x1920, 30 frames a second for Remotion (25 for the ffmpeg draft), silent, with the on-screen line over the still (a plain card when no still was found: never a guess);
+* the run prints each Remotion clip's frames, planned seconds, the file's own measured seconds and the **render time**; a Remotion render that fails says why, turns the run red and the other clip is still made;
+* the clips are kept as the run artifact (14 days) and, with `keep_in_drive` on (the default), copied into the brand's Drive folder `Drafts` (needs the existing `GOOGLE_SERVICE_ACCOUNT_JSON` secret; without it the run says so and the artifact stays);
+* the workflow installs Node 24, the libraries Chrome needs (apt), the packages (`npm ci`) and Chrome for Testing (`npx remotion browser ensure`) on every run; that is the slow part of a first run;
+* nothing is published and no model is called. Measured in the build sandbox (a 2 shot, 2 second test with a local Chromium): 22 seconds. The first run on a GitHub runner is the live proof and its time is printed in the run.
 
 ## Discovery seeds: two tiers (voice discover)
 
@@ -55,4 +65,4 @@ The judge has its own ranked lane (`seed_judge_json`: the first choice with back
 
 ## What is not proven live
 
-The storyboard has run only on test briefs and fake pictures. The first real brief has not been written yet (the brief test is held until briefs are prepared), so the bank, the reviewer lane and the rules version have only been proven with test doubles. The reviewer lane's ranking is not measured until the next pool retest.
+The storyboard (layers 1 and 2) has run only on test briefs and fake pictures, and the Remotion layer has been rendered only in the build sandbox, never yet on a GitHub runner. The first real brief has not been written yet (the brief test is held until briefs are prepared), so the bank, the reviewer lane and the rules version have only been proven with test doubles. The reviewer lane's ranking is not measured until the next pool retest.
