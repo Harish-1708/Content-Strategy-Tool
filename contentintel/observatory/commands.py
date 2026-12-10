@@ -49,7 +49,7 @@ def add_arguments(p):
     p.add_argument("--json", action="store_true")
     p.add_argument("--dry-run", action="store_true", help="monitor: show what would be read and make no request")
     p.add_argument("--decision", default="", choices=("", "monitor", "stop", "reset"), help="decide: monitor or stop a discovered competitor, or reset it to the rubric")
-    p.add_argument("--what", default="youtube", choices=("youtube", "outliers", "search", "stats", "read", "trending", "collect", "compare", "check", "password-backup", "password-eligible", "run", "list", "approve", "reject", "show", "set", "reset", "subtitle", "deepread", "channelpages", "crawl", "feeds", "health", "install", "profile", "posts", "tweets", "thread", "jobs", "subreddit"),
+    p.add_argument("--what", default="youtube", choices=tuple(dict.fromkeys(("youtube", "outliers", "search", "stats", "read", "trending", "collect", "compare", "check", "password-backup", "password-eligible", "run", "list", "approve", "reject", "show", "set", "reset", "subtitle", "deepread", "channelpages", "crawl", "feeds", "health", "install", "profile", "posts", "tweets", "thread", "jobs", "subreddit") + CAT.every_action_name())),
                    help="corpus: youtube, outliers, trending, search, stats or read; instagram: collect, compare or check")
     p.add_argument("--source", default="", help="corpus search: only these sources (youtube_public, meta_ads, instagram, competitor_pages, web_search...), comma-separated")
     p.add_argument("--since", default="", help="corpus search: only items captured on or after this date (YYYY-MM-DD)")
@@ -993,17 +993,18 @@ def _agentreach(args, store, ledger, settings, brands, now):
     purpose = CAT.purpose_for(args.ar_channel)
     extra = dict(p.split("=", 1) for p in (args.param or []) if "=" in p)
     spec = CAT.CHANNELS[args.ar_channel]
-    first = (spec["actions"].get(what) or {"params": ("query",)})["params"][0]
-    given = extra.get(first) or ((args.url or args.query) if first == "target" else args.query)
-    if not given and spec["actions"].get(what):
+    params = (spec["actions"].get(what) or {"params": ("query",)})["params"]
+    first = params[0] if params else ""                           # F24 2.2: an action with no input (v2ex hot, bilibili hot) has no first parameter: it died here with IndexError before it was ever called
+    given = (extra.get(first) or ((args.url or args.query) if first == "target" else args.query)) if first else ""
+    if first and not given and spec["actions"].get(what):
         print(f"Error: {what} needs " + ("--url" if first == "target" else "--query"))
         return 1
     try:
-        argv, clean = CAT.prepare(args.ar_channel, what, {**extra, first: given}, limit=10)
+        argv, clean = CAT.prepare(args.ar_channel, what, {**extra, **({first: given} if first else {})}, limit=10)
     except ValueError as exc:
         print(f"Error: {exc}")
         return 1
-    target = clean[first]
+    target = clean[first] if first else what
     if args.ar_channel == "web":                                  # Agent-Reach's web channel is Jina Reader: the platform's own shared page readers do it
         return _agentreach_web(args, store, ledger, settings, brands, now, target)
     try:
