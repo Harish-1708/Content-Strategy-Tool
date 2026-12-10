@@ -977,7 +977,19 @@ def _agentreach(args, store, ledger, settings, brands, now):
     from .. import evidence as evidence_mod
     from .. import sources as sources_mod
     from ..collectors import _iso, _row
-    what = args.what if args.what in CAT.every_action_name() else "search"
+    channel_actions = CAT.actions_of(args.ar_channel)
+    if args.what in CAT.every_action_name():
+        what = args.what
+        if what not in channel_actions:                               # F23 2.8: Observatory #50 (v2ex, WHAT left at its default) died deep inside the run with a message that did not say which input to change
+            why = (CAT.CHANNELS[args.ar_channel].get("unconnected_actions") or {}).get(what)
+            print(f"Error: {args.ar_channel} has no connected action '{what}'" + (f" ({why})" if why else "") + f". The 'what' input (WHAT) chooses the action; for {args.ar_channel} the connected ones are {', '.join(channel_actions) or 'none'}. "
+                  f"The channel itself is the 'ar_channel' input; the topic, member or node goes in 'query' (or 'url' for a link), or as name=value in 'extra' (for example node_name=python).")
+            return 1
+    elif "search" in channel_actions:
+        what = "search"                                               # the default 'what' (youtube) is not an action: the channels that can search do so
+    else:
+        what = next((a for a in channel_actions if not CAT.CHANNELS[args.ar_channel]["actions"][a]["params"]), channel_actions[0] if channel_actions else "search")
+        print(f"Agent-Reach {args.ar_channel}: no action was chosen (the 'what' input is '{args.what}', which is not an action) and {args.ar_channel} cannot search, so it runs '{what}'; choose another with the 'what' input: {', '.join(channel_actions)}")
     purpose = CAT.purpose_for(args.ar_channel)
     extra = dict(p.split("=", 1) for p in (args.param or []) if "=" in p)
     spec = CAT.CHANNELS[args.ar_channel]
