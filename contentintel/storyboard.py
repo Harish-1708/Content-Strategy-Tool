@@ -1,5 +1,5 @@
-"""Stage 7 layer 1: the storyboard and the styleframes, built by CODE from a brief that already passed the rules, the claims gate, the validator bank and the reviewer. No model is called and no video is rendered (layers 2 and 3
-wait for the Remotion licence answer and a timed test render).
+"""Stage 7 layer 1: the storyboard and the styleframes, built by CODE from a brief that already passed the rules, the claims gate, the validator bank and the reviewer. No model is called here (layer 2, the ffmpeg draft, is storyboard_render.py; layer 3, the
+Remotion render, is remotion_render.py).
 
 For one concept of a brief: the hook becomes the first shot (three seconds at most), each sentence of the script a shot, the call to action the last; every shot has its seconds (words at 2.5 a second, then fitted to the length the format
 names, 30 seconds when it names none), its spoken line, a short on-screen line (six words at most), its visual, the product and a picture query. Every text is checked again (slop, rules, the claims gate) because a storyboard is

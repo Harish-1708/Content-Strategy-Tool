@@ -72,7 +72,9 @@ BRIEF_SYSTEM = BRIEF_SYSTEM + FIELDS_ADDENDUM
 
 REPAIR_SYSTEM = (
     "You fix a creative brief that broke some of its rules. Return the full corrected brief as JSON in exactly the same shape, changing "
-    "only what is needed to fix each listed problem, and keeping everything else word for word. Obey every rule exactly.")
+    "only what is needed to fix each listed problem, and keeping everything else word for word. Obey every rule exactly. A banned word or phrase may not appear ANYWHERE, "
+    "not even inside a 'never' line that forbids it: rewrite that line without the word (for example 'Never use the banned category term' is not allowed to name it). "
+    "When the problems say the brief does not speak to the person the ask is for, rewrite the hook, headline, subline and script of each named concept so it is plainly for that person.")
 
 JUDGE_SYSTEM = (
     "You judge several versions of the same creative brief. Score each from 1 to 10 for how usable it is for the creators (clear hooks "
@@ -327,6 +329,51 @@ def normalise_typography(brief):
     return count[0]
 
 
+_AUDIENCE_WORDS = {
+    "mum": r"mum|mums|mummy|mommy|mom|moms|mother|mothers|mama|mamas|mam",
+    "dad": r"dad|dads|daddy|father|fathers|papa",
+    "wife": r"wife|wives", "husband": r"husband|husbands",
+    "girlfriend": r"girlfriend|girlfriends", "boyfriend": r"boyfriend|boyfriends",
+    "grandma": r"grandma|grandmas|grandmother|grandmothers|nan|nana|granny", "grandpa": r"grandpa|grandpas|grandfather|grandfathers|grandad",
+    "sister": r"sister|sisters", "brother": r"brother|brothers",
+    "kids": r"kid|kids|child|children|toddler|toddlers", "teen": r"teen|teens|teenager|teenagers",
+}
+_ASK_AUDIENCE = re.compile(r"\bfor\s+(?:my\s+|our\s+|the\s+|all\s+|your\s+)?(" + "|".join(f"(?P<{k}>{v})" for k, v in _AUDIENCE_WORDS.items()) + r")\b", re.I)
+
+
+def ask_audience(ask):
+    """The person the ask names as the audience or recipient ('a holiday gift for mums' -> 'mum'), or '' when it names none of the known ones. Code, not opinion: only an exact word is read."""
+    m = _ASK_AUDIENCE.search(" ".join(str(ask or "").split()))
+    return next((k for k in _AUDIENCE_WORDS if m and m.group(k)), "")
+
+
+def _strings_of(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, inner in value.items():
+            if key not in ("never", "tests", "references", "product", "quote"):
+                yield from _strings_of(inner)
+    elif isinstance(value, (list, tuple)):
+        for inner in value:
+            yield from _strings_of(inner)
+
+
+def ask_findings(brief, ask):
+    """F24 2.1 (Brief #20 was asked for 'a holiday gift for mums' and four of its five concepts spoke to men and dads and the reviewer alone noticed): when the ask names who the brief is for, EVERY concept must name that person
+    somewhere in its own words. An error finding per concept that does not, so the repair pass is told which concept to rewrite, before the brief is saved. No audience in the ask, no finding."""
+    who = ask_audience(ask)
+    if not who:
+        return []
+    words = re.compile(r"\b(" + _AUDIENCE_WORDS[who] + r")\b", re.I)
+    out = []
+    for n, concept in enumerate(brief.get("concepts") or [], start=1):
+        if not any(words.search(t) for t in _strings_of(concept)):
+            out.append({"where": f"concept {n} ({concept.get('name', '')})", "rule": "ask_audience", "severity": "error",
+                        "message": f"the ask is for {who}s and this concept never names or speaks to them: rewrite its hook, headline and script so it is plainly for them"})
+    return out
+
+
 def check_brief(brief, ruleset, products, claims=()):
     """Every rule broken by the brief, as [{where, rule, severity, message}]. Exact rules only: this is code, not opinion."""
     found = []
@@ -407,6 +454,10 @@ def counted_json(claude, budget, system, user, max_tokens):
         if not claude_ok:
             raise BriefError(f"the free pool had no usable answer and the monthly Claude limit ({budget.cap} calls) is reached") from exc
         raise
+    except Exception:                                                                        # F24 2.1 corner case: any other failure out of the pool (a bug, not a provider answer) is not a Claude call either
+        if claude_ok and pool and not answered_by_claude():
+            budget.give_back()
+        raise
     if claude_ok and pool and not answered_by_claude():
         budget.give_back()                                                                   # the free pool answered: not a Claude call
     return raw
@@ -440,26 +491,39 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
         brief, fixes = clean_brief(raw, ids, handles, settings.brief_max_concepts)
         fixes = ["the first answer had no usable concepts; one re-ask fixed it"] + fixes
     notes += fixes
-    violations = check_brief(brief, ruleset, products, brand.claims)
-    if errors_of(violations):
-        if calls < settings.brief_max_calls and (budget.left > 0 or hasattr(getattr(claude, "_routed", claude), "allow_claude")):
-            calls += 1
-            try:
-                raw = counted_json(claude, budget, REPAIR_SYSTEM, f"{claim_lines(brand, ruleset, products)}\n\nRules:\n{_rules_text(ruleset)}\n\nProblems to fix:\n{_violation_lines(errors_of(violations))}"
-                                                   f"\n\nBrief:\n{json.dumps(brief, ensure_ascii=False)}", 6000)
-                fixed, more = clean_brief(raw, ids, handles, settings.brief_max_concepts)
-                again = check_brief(fixed, ruleset, products, brand.claims)
-                if len(errors_of(again)) <= len(errors_of(violations)):
-                    brief, violations = fixed, again
-                    notes += more
-                    notes.append(f"one repair pass: {_left_text(violations)} (rules and claims only; the validator bank and the reviewer run after the repair and are counted in the summary line)")
-                else:
-                    notes.append("the repair made the brief worse and was not used")
-            except (ProviderError, BriefError) as exc:
-                notes.append(f"the repair pass failed ({exc}); the first version is kept")
+    violations = check_brief(brief, ruleset, products, brand.claims) + ask_findings(brief, ask)
+    passes = 0
+    while errors_of(violations) and passes < settings.brief_repair_passes:
+        # F24 2.1: repaired until no rule or claim error is left, a pass makes it worse or the call limit is used (it was one pass, so Brief #20 kept a banned word)
+        if not (calls < settings.brief_max_calls and (budget.left > 0 or hasattr(getattr(claude, "_routed", claude), "allow_claude"))):
+            notes.append("no Claude call was left for a repair pass" if passes == 0 else f"no model call was left for repair pass {passes + 1}")
+            break
+        passes += 1
+        calls += 1
+        try:
+            raw = counted_json(claude, budget, REPAIR_SYSTEM, f"{claim_lines(brand, ruleset, products)}\n\nThe ask: {' '.join(str(ask).split())}\n\nRules:\n{_rules_text(ruleset)}\n\nProblems to fix:\n{_violation_lines(errors_of(violations))}"
+                                               f"\n\nBrief:\n{json.dumps(brief, ensure_ascii=False)}", 6000)
+            fixed, more = clean_brief(raw, ids, handles, settings.brief_max_concepts)
+            again = check_brief(fixed, ruleset, products, brand.claims) + ask_findings(fixed, ask)
+        except (ProviderError, BriefError) as exc:
+            notes.append(f"the repair pass failed ({exc}); the first version is kept" if passes == 1 else f"repair pass {passes} failed ({exc}); the version before it is kept")
+            break
+        if len(errors_of(again)) <= len(errors_of(violations)):
+            stuck = len(errors_of(again)) == len(errors_of(violations))                                 # the same number of errors: this pass is kept, but a second one asking the same would only repeat itself
+            brief, violations = fixed, again
+            notes += more
+            notes.append(("one repair pass" if passes == 1 else f"repair pass {passes}") + f": {_left_text(violations)} (rules and claims only; the validator bank and the reviewer run after the repair and are counted in the summary line)")
+            if stuck:
+                break
         else:
-            notes.append("no Claude call was left for a repair pass")
+            notes.append("the repair made the brief worse and was not used" if passes == 1 else f"repair pass {passes} made the brief worse and was not used")
+            break
     return brief, violations, notes, calls
+
+
+def _open_problems(violations, bank_findings, review):
+    """(errors left, 1 when the reviewer says revise): what decides whether a brief is ready, counted one way for the status and for the automatic revision."""
+    return (len(errors_of(violations)) + len(errors_of(bank_findings)), 1 if review.get("verdict") == "revise" else 0)
 
 
 def _left_text(violations):
@@ -826,14 +890,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     if offer and " ".join(offer.split()).lower() in {a.lower() for a in allowed}:                  # only an offer the rules allow is ever put in front of the writer; any other is an error finding below
         extras += f"\n\nThe ONE offer for this brief, stated exactly as written and placed once ({OFFER_PLACEMENT.get(kind, OFFER_PLACEMENT['video'])}): {' '.join(offer.split())}"
     revise = {"brief": revise_of["content"], "problems": revision_problems(revise_of)} if revise_of else None
-    for model in settings.brief_models:
-        client = claude_for(model)
-        seen_calls, seen_notes = len(getattr(client, "calls", [])), len(getattr(client, "notes", []))
-        try:
-            brief, violations, model_notes, used = write_brief(client, brand, ask, items, products, ruleset, settings, budget, extras, revise=revise)
-        except BriefError as exc:
-            notes.append(f"{model}: {exc}" + "".join(f" [{n}]" for n in list(getattr(client, "notes", []))[seen_notes:][:4]))
-            continue
+    def finish(brief, violations):
+        """Everything done to a written brief before it is assessed: the offer, the customer quotes, the footage cuts. Used for the first version and for every automatic revision."""
         offer_findings = finish_brief(brief, kind, for_person, offer, items, ruleset)
         by_review = {r["id"]: r for r in stored_reviews}
         for c in brief["concepts"]:
@@ -844,6 +902,17 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         if kind == "cuts":
             cut_ids = {part["clip"] for c in brief["concepts"] for part in c.get("clips") or []}
             brief["footage_used"] = {x["id"]: {"name": x["name"], "path": x["path"], "seconds": x["seconds"], "url": x["url"]} for x in footage_clips if x["id"] in cut_ids}          # what the Word brief needs to show each cut, kept with the brief              # a customer quote is word for word from one stored review, or an error
+        return violations
+
+    for model in settings.brief_models:
+        client = claude_for(model)
+        seen_calls, seen_notes = len(getattr(client, "calls", [])), len(getattr(client, "notes", []))
+        try:
+            brief, violations, model_notes, used = write_brief(client, brand, ask, items, products, ruleset, settings, budget, extras, revise=revise)
+        except BriefError as exc:
+            notes.append(f"{model}: {exc}" + "".join(f" [{n}]" for n in list(getattr(client, "notes", []))[seen_notes:][:4]))
+            continue
+        violations = finish(brief, violations)
         route = list(getattr(client, "calls", []))[seen_calls:]
         built_by = ("the pool (lane brief_json)" if route and set(route) == {"gateway"} else "Claude (the pool had no usable answer)" if route and "gateway" not in route else "the pool, then Claude" if route else model)
         model_notes = [f"writer: {built_by}"] + [n for n in list(getattr(client, "notes", []))[seen_notes:]] + model_notes          # why the pool did not write it is in the brief's notes, not only in the log
@@ -854,22 +923,54 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     best, judged = pick_best(candidates, claude_for(settings.brief_models[0]) if len(candidates) > 1 else None, budget,
                              set(settings.brief_models))
     won = candidates[best]
-    SEO.stamp_brief(won["brief"], seo_info)
     won["notes"] = list(won["notes"]) + [seo_note]
-    if canon_reg is not None:
-        won["violations"] = list(won["violations"]) + gate_violations(won["brief"], canon_reg)                 # every claim in the brief goes through the gate
-    notes = list(canon_notes) + notes + won["notes"] + judged                                           # the canon note is part of a brief that was written, never of the reason none was
+    notes = list(canon_notes) + notes + won["notes"] + judged             # the canon note is part of a brief that was written, never of the reason none was
     library = FORMULAS.load_library(CONN.external_dir(), brand=brand.slug)                                                    # Stage 5: the validator bank (exact checks) and the independent reviewer, on the brief that won
-    swapped = normalise_typography(won["brief"])                                          # after the rule and claim checks (a banned character is still found and repaired there), before the bank counts what is left
-    if swapped:
-        notes.append(f"{swapped} typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written")
-    bank_findings = VALIDATORS.brief_bank(won["brief"], library)
-    if bank_findings:
-        stats = VALIDATORS.summarise(bank_findings)
-        notes.append(f"validator bank: {stats['errors']} error(s) and {stats['warnings']} warning(s) ({', '.join(stats['rules'])})")
-    review = VALIDATORS.review(won["brief"], bank_findings, SR.for_job(claude_for(settings.brief_models[0]), "brief_review"), rules_note=_rules_text(ruleset),
-                              backup=(claude_for(settings.brief_models[-1]) if len(settings.brief_models) > 1 and settings.brief_models[-1] != settings.brief_models[0] else None))
-    notes.append(f"independent review: {review['verdict']}" + ("".join(f"; {p['where']}: {p['issue']}" for p in review["problems"][:4]) if review["problems"] else "") + (f" ({review['why']})" if review.get("why") else ""))
+
+    def assess(brief_obj, found):
+        """The checks that run on the brief that won, and again on every automatic revision of it: the SEO stamp, the claims gate, the typography swap, the validator bank and the independent reviewer. Returns (violations, bank findings, review)."""
+        SEO.stamp_brief(brief_obj, seo_info)
+        if canon_reg is not None:
+            found = list(found) + gate_violations(brief_obj, canon_reg)                                       # every claim in the brief goes through the gate
+        swapped = normalise_typography(brief_obj)
+        if swapped:
+            notes.append(f"{swapped} typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written")
+        bank = VALIDATORS.brief_bank(brief_obj, library)
+        if bank:
+            stats = VALIDATORS.summarise(bank)
+            notes.append(f"validator bank: {stats['errors']} error(s) and {stats['warnings']} warning(s) ({', '.join(stats['rules'])})")
+        rev = VALIDATORS.review(brief_obj, bank, SR.for_job(claude_for(settings.brief_models[0]), "brief_review"), rules_note=_rules_text(ruleset),
+                                backup=(claude_for(settings.brief_models[-1]) if len(settings.brief_models) > 1 and settings.brief_models[-1] != settings.brief_models[0] else None))
+        notes.append(f"independent review: {rev['verdict']}" + ("".join(f"; {p['where']}: {p['issue']}" for p in rev["problems"][:4]) if rev["problems"] else "") + (f" ({rev['why']})" if rev.get("why") else ""))
+        return found, bank, rev
+
+    won["violations"], bank_findings, review = assess(won["brief"], won["violations"])
+    for round_no in range(1, settings.brief_auto_revisions + 1):
+        # F24 2.1: a brief the checks or the reviewer still reject is REVISED by the tool itself (the same revise path a person starts with "revise"), up to brief_auto_revisions times, instead of being saved for a person to fix.
+        before = _open_problems(won["violations"], bank_findings, review)
+        if before == (0, 0):
+            break
+        if calls >= settings.brief_max_calls:
+            notes.append(f"automatic revision {round_no} not run: the {settings.brief_max_calls}-call limit for one brief is used")
+            break
+        problem_record = {"violations": won["violations"], "validator_findings": bank_findings, "review": review}
+        try:
+            brief2, violations2, model_notes2, used2 = write_brief(claude_for(won["model"]), brand, ask, items, products, ruleset, settings, budget, extras, revise={"brief": won["brief"], "problems": revision_problems(problem_record)})
+        except Exception as exc:                                                                 # noqa: BLE001 - the brief already written is never lost to a failure of its revision
+            notes.append(f"automatic revision {round_no} failed ({str(exc)[:160]}); the version before it is kept")
+            break
+        calls += used2
+        violations2 = finish(brief2, violations2)
+        saved_notes = len(notes)
+        violations2, bank2, review2 = assess(brief2, violations2)
+        after = _open_problems(violations2, bank2, review2)
+        if after <= before:
+            won["brief"], won["violations"], bank_findings, review = brief2, violations2, bank2, review2
+            notes.append(f"automatic revision {round_no}: {after[0]} error(s) and {'a revise verdict' if after[1] else 'no revise verdict'} left (was {before[0]} and {'a revise verdict' if before[1] else 'none'})" + (f"; {'; '.join(model_notes2[:3])}" if model_notes2 else ""))
+        else:
+            del notes[saved_notes:]
+            notes.append(f"automatic revision {round_no} made the brief worse ({after[0]} error(s) against {before[0]}) and was not used")
+            break
     rules_version, rules_before = VALIDATORS.note_rules_version(store, brand.slug, ruleset.digest, now)
     if rules_before:
         notes.append(f"the brief rules changed since the last brief: version {rules_before} -> {rules_version}")
@@ -883,7 +984,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
               "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"],
               "built_by": won.get("built_by", won["model"]), "revision": ((revise_of or {}).get("revision") or 0) + 1 if revise_of else 0, "revision_of": (revise_of or {}).get("id", "")}
     reconcile_used_items(record)
-    record["notes"] = [(f"one repair pass: {checks_text(record)} (the same sentence the summary line gives, after the validator bank and the reviewer ran)" if n.startswith("one repair pass:") else n) for n in record["notes"]]          # F15 item 6
+    last_repair = max([i for i, n in enumerate(record["notes"]) if re.match(r"(one repair pass|repair pass \d+): \d+ rule error", n)] or [-1])
+    record["notes"] = [(re.sub(r"^(one repair pass|repair pass \d+):.*", lambda m: f"{m.group(1)}: {checks_text(record)} (the same sentence the summary line gives, after the validator bank and the reviewer ran)", n) if i == last_repair else n) for i, n in enumerate(record["notes"])]          # F15 item 6: the LAST repair note carries the final counts
     try:
         store.write_extra(brand.slug, "last_brief", {"id": record["id"], "title": record["title"], "status": record["status"], "created": now, "violations": record["violations"], "brief": won["brief"]})     # the storyboard stage and the draft-video step read the latest brief from here
     except OSError:

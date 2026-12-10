@@ -80,7 +80,9 @@ class IdeaBankSettings:
     # briefs
     brief_models: tuple = ("claude-sonnet-5-5",)
     brief_max_concepts: int = 8
-    brief_max_calls: int = 8
+    brief_max_calls: int = 12
+    brief_repair_passes: int = 3                       # F24 2.1: repair passes for rule and claim errors (stops at no error left, a pass that makes it worse, or the call limit)
+    brief_auto_revisions: int = 2                      # F24 2.1: automatic revisions when the checks or the reviewer still reject the brief (0 = leave it to a person)
     brief_images_per_item: int = 1
     extra: dict = field(default_factory=dict)
 
@@ -89,7 +91,7 @@ _IDEABANK_KEYS = {"enabled", "sources", "max_new_per_run", "score_batch", "max_s
                   "image_max_mb", "video_max_mb", "claude_monthly_calls", "min_relevance", "skip_own_brand", "fetch_videos", "video_fetches_per_run", "video_timeout_seconds", "max_per_technique", "refresh_links", "link_refreshes_per_run", "vision", "vision_calls_per_run", "vision_batch",
                     "enrich_calls_per_run", "enrich_batch", "cover_lookups_per_run"}
 _PLANNER_KEYS = {"max_keywords", "max_hashtags", "max_queries", "max_questions", "max_pages"}
-_BRIEF_KEYS = {"models", "max_concepts", "max_calls", "images_per_item"}
+_BRIEF_KEYS = {"models", "max_concepts", "max_calls", "images_per_item", "repair_passes", "auto_revisions"}
 _SOURCES = ("meta_ads", "instagram", "tiktok", "facebook", "reddit", "observatory")
 
 
@@ -152,7 +154,7 @@ def load_settings(path="research.yaml"):
         if not isinstance(models, list) or not models or any(not isinstance(m, str) or not m.strip() for m in models):
             raise IdeaBankError("brief.models must be a list of model names, for example [claude-sonnet-5-5]")
         kw["brief_models"] = tuple(dict.fromkeys(m.strip() for m in models))
-    for key, minimum in (("max_concepts", 1), ("max_calls", 1), ("images_per_item", 0)):
+    for key, minimum in (("max_concepts", 1), ("max_calls", 1), ("images_per_item", 0), ("repair_passes", 1), ("auto_revisions", 0)):
         if key in brief:
             kw[f"brief_{key}"] = _whole(brief[key], f"brief.{key}", minimum)
     return IdeaBankSettings(**{**base.__dict__, **kw})

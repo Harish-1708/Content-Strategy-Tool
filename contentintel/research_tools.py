@@ -421,6 +421,17 @@ def run_apify_budget(args, *, environ=None):
     lines, left = apify_mod.budget_report(client)
     for line in lines:
         print(line)
+    try:
+        store = Store(args.data_dir)
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        readings = client.usages() if hasattr(client, "usages") else [client.usage() if hasattr(client, "usage") else None]
+        usage = store.load_usage()
+        for line in apify_mod.delta_lines(readings, usage.get("apify_billed_last"), (usage.get("lifetime") or {}).get("apify_items", 0), today) + apify_mod.reconcile_lines(readings, usage.get("apify_daily") or {}, today):
+            print(line)
+        usage["apify_billed_last"] = {"at": today, "used": [None if r is None else round(float(r["used"]), 4) for r in readings], "items": (usage.get("lifetime") or {}).get("apify_items", 0)}
+        store.save_usage(usage)                                                      # the Research tools workflow commits data/_shared: the next run compares against this reading
+    except Exception as exc:                                                         # noqa: BLE001 - the reconciliation is an extra: it never turns a good budget read into a failure
+        print(f"  reconcile: not done ({type(exc).__name__}: {str(exc)[:120]})")
     print("Item counters (this calendar month, always applied): " + _usage_summary(args))
     return 0 if left is not None else 1
 

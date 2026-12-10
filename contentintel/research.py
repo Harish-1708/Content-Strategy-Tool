@@ -10,7 +10,7 @@ import copy
 import hashlib
 import secrets
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -320,6 +320,18 @@ class Ledger:
         month = self.usage["months"].setdefault(self.month, {})
         month[name] = round(month.get(name, 0) + credits, 4)
         self.usage["lifetime"][name] = round(self.usage["lifetime"].get(name, 0) + credits, 4)
+        if name == "apify_items":
+            self._charge_daily(credits)
+
+    DAILY_KEPT = 70                                                                   # days of Apify item history kept (more than two billing cycles)
+
+    def _charge_daily(self, credits):
+        """F24 2.6: the Apify item counter is one shared figure per CALENDAR month, while each key's money is billed on its own cycle (the keys' cycles end on different days). A day-by-day history of the same counter lets the apify-budget tool count the items inside each key's real cycle window."""
+        daily = self.usage.setdefault("apify_daily", {})
+        today = self.today_fn() if getattr(self, "today_fn", None) else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        daily[today] = round(daily.get(today, 0) + credits, 4)
+        for old in sorted(daily)[:-self.DAILY_KEPT]:
+            del daily[old]
 
 
 def _allowance(name, caps, ledger, reported):

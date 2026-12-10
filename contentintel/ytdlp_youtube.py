@@ -19,7 +19,8 @@ from . import contract as K
 from .safety import scrub
 
 _BOT = re.compile(r"sign in to confirm|not a bot|confirm you.re not a bot|captcha|unusual traffic", re.I)
-_GONE = re.compile(r"video unavailable|private video|this video is not available|has been removed|no longer available|members-only|age-restricted|requested format|does not exist|404", re.I)
+_GONE = re.compile(r"video unavailable|private video|this video is not available|has been removed|no longer available|members-only|age-restricted|does not exist|404", re.I)
+_FORMAT = re.compile(r"requested format is not available|no video formats found|only images are available", re.I)                    # F24 2.4: a FORMAT problem is not a missing video
 _LIMIT = re.compile(r"http error 429|too many requests|rate.?limit", re.I)
 
 
@@ -30,6 +31,8 @@ def classify(stderr, returncode):
         failure = K.Failure(K.PLATFORM_BLOCKED, "YouTube showed a bot check to this address (common for data-centre addresses such as a hosted runner); it was not worked around")
     elif _LIMIT.search(text):
         failure = K.Failure(K.RATE_LIMITED, "YouTube asked us to slow down", retry_after=3600)
+    elif _FORMAT.search(text):
+        failure = K.Failure(K.UPSTREAM_BROKEN, "yt-dlp found the video but none of the formats it asked for is offered for it (its message: 'Requested format is not available'); this is a format problem, not a missing video")
     elif _GONE.search(text):
         failure = K.Failure(K.NOT_FOUND, "YouTube says this video is not available")
     else:
@@ -96,7 +99,7 @@ class YtDlpYouTube:
     def info(self, target):
         """The whole yt-dlp info dict for one video (it carries 'heatmap', the public Most-replayed graph)."""
         url = target if target.startswith("http") else f"https://www.youtube.com/watch?v={target}"
-        lines = [ln for ln in self._ytdlp(["--dump-json", "--skip-download", url]).splitlines() if ln.strip()]
+        lines = [ln for ln in self._ytdlp(["--dump-json", "--skip-download", "--ignore-no-formats-error", url]).splitlines() if ln.strip()]          # F24 2.4: this read wants the video's metadata (the Most-replayed graph), never a stream: with no playable format yt-dlp still answers with the metadata instead of stopping on "Requested format is not available"
         if not lines:
             raise K.Failure(K.UPSTREAM_BROKEN, "yt-dlp returned nothing for this video")
         return json.loads(lines[-1])

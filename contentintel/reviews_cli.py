@@ -12,7 +12,8 @@ from .brands import list_brand_slugs, load_brand
 def add_parsers(sub, common):
     p = sub.add_parser("reviews", help="customer reviews kept word for word, so a brief can quote them and be checked: import the Judge.me export, collect from the product pages, or show what is stored")
     common(p)
-    p.add_argument("--action", choices=["status", "import", "collect"], default="status")
+    p.add_argument("--action", choices=["status", "import", "collect", "correct-counters"], default="status")
+    p.add_argument("--confirm-rewrite", action="store_true", help="correct-counters: really rewrite the stored counters (without it the action only shows what it would change; the rewrite is for the owner to order)")
     p.add_argument("--brand", default="all")
     p.add_argument("--file", default="", help="import: the Judge.me export (CSV) in the repository; default imports/<brand>-judgeme-reviews.csv")
     p.add_argument("--max-products", type=int, default=0, help="collect: the most products to read per brand (0 = all of them)")
@@ -422,6 +423,9 @@ def run_reviews(args, store, now, get=None, sleep=time.sleep, clock=time.monoton
             progress = data.get("collect") or {}
             print(f"{slug}: " + (f"{sum(1 for e in progress.values() if e.get('complete'))} of {len(progress)} product(s) read in full; " if progress else "") + f"{len(reviews)} review(s) stored, {len(five)} of them five star, newest {max((r.get('date', '') for r in reviews), default='none') or 'none'}; by source: "
                   + (", ".join(f"{k} {v}" for k, v in sorted(by_source.items())) or "none") + ("" if reviews else "; a brief cannot quote a customer for this brand until reviews are imported or collected"))
+        elif args.action == "correct-counters":
+            line, _changed = R.correct_counters(store, slug, now, confirm=bool(getattr(args, "confirm_rewrite", False)))
+            print(line)
         elif args.action == "import":
             path = Path(args.file or f"imports/{slug}-judgeme-reviews.csv")
             if not path.is_file():

@@ -262,6 +262,8 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
     row = {"platform": platform, "label": spec["label"], "secret": spec["secret"], "can": spec["can"], "lifetime": spec["lifetime"], "state": "", "reason": "", "expires_on": "", "days_left": "", "proved_on": ""}
 
     def done(state, reason, record=True, via="browser"):
+        if row.get("from_secret") and state not in (OFF, NOT_SET_UP):
+            reason = f"{reason} [session read from the secret {row['from_secret']}]"              # F24 2.7: which secret the checked session came from (a NAME, never a value): the login session or the older capture
         row.update(state=state, reason=reason, via=via)
         if ledger is not None:
             if record and not offline:
@@ -279,7 +281,7 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
         if "is not set" in text:
             return done(NOT_SET_UP, f"add the secret {spec['secret']} (capture one by hand: docs/platform/session-capture-guide.md)")
         return done(EXPIRED if exc.code == K.NEED_LOGIN else BAD_CAPTURE, text)
-    row.update(expires_on=session.expires_on(), days_left="" if session.days_left() is None else session.days_left())
+    row.update(expires_on=session.expires_on(), days_left="" if session.days_left() is None else session.days_left(), from_secret=str(getattr(session, "from_secret", "") or ""))
     if offline:
         proof = f"proved live on {ledger.proved_on(platform)[:10]}" if ledger is not None and ledger.proved(platform, now) else "not yet proved against the live site"
         return done("PRESENT", f"stored session present and not expired; {proof}", record=False)
@@ -766,7 +768,7 @@ def _x_handle(url):
 APIFY_PAGE_CEILING = 0.25                                                                   # dollars one page read may cost, enforced by Apify
 
 
-def apify_rows(platform, url, client, usage=None, now="", keys=4):
+def apify_rows(platform, url, client, usage=None, now="", keys=4, environ=None):
     """The page through Apify's own infrastructure: public content only, no login, no risk to our account (Instagram refuses a GitHub runner's visit, Apify's servers are not refused). It cannot prove the
     session or read what only a logged-in person sees. One call, at most one item, 25 cents, counted against the share of the Apify month that belongs to the platform read (sessions read, X read or LinkedIn read, apify_budget)."""
     from . import apify_budget as AB
@@ -774,18 +776,35 @@ def apify_rows(platform, url, client, usage=None, now="", keys=4):
     feature = APIFY_FEATURE.get(platform, "sessions_read")
     if usage is not None and AB.room(feature, usage, day, keys) < 1:
         raise K.Failure(K.RATE_LIMITED, f"the {feature.replace('_', '-')} share of this month's Apify money (or today's share of it) is used up")
-    actor, payload = APIFY_PAGE_ACTORS.get(platform, APIFY_PAGE_ACTORS["default"])
+    actor, payload_of = APIFY_PAGE_ACTORS.get(platform, APIFY_PAGE_ACTORS["default"])
     if platform == "reddit" and reddit_held():
         raise K.Failure(K.NEED_SETUP, "Reddit through Apify is on hold by the owner's decision (Apify's Reddit needs a residential proxy, about 8 dollars a GB, which would use the 20 dollar month up too fast; research.yaml apify.reddit_hold)")
     if platform == "x" and not _x_handle(url):
         raise K.Failure(K.BAD_INPUT, f"{url} is not an X profile or tweet address: the X actor reads an account's recent tweets")
     if platform == "linkedin" and "/company/" not in str(url):
         raise K.Failure(K.BAD_INPUT, f"{url} is not a LinkedIn company page: the actor reads a company page's public posts (a person's profile needs a login)")
-    try:
-        count = 10 if platform == "reddit" else 1                                            # F23 4.2: Collect's proven Reddit call asks for 10 posts a query; this probe asked for 1 and got "HTTP 400: run-failed" (Acceptance #36). Same actor; the size is the difference we can remove (10 items is about 3 cents)
-        items = client.run(actor, payload(url, count), max_items=count, max_cost_usd=APIFY_PAGE_CEILING)
-    except Exception as exc:                                                                 # noqa: BLE001
-        raise K.Failure(K.UPSTREAM_BROKEN, f"Apify could not read the page ({actor}): {type(exc).__name__}: {str(exc)[:400]}") from None
+    count = 1                                                                                # F24 2.3: the size was never the cause of Acceptance #37's HTTP 400 (the actor said: "Invalid input - searches require a sessionToken"); it is back at one item
+    tokens = []
+    if platform == "reddit":
+        from . import voice as VOICE
+        tokens = VOICE.reddit_session_tokens(os.environ if environ is None else environ)           # the stored Reddit session's own cookie values, as Collect passes them (never printed)
+        if not tokens:
+            raise K.Failure(K.NEED_SETUP, "the Reddit actor needs a logged-in session's token (sessionToken) and REDDIT_SESSION_B64 is not set or holds neither a reddit_session nor a token_v2 cookie: run Actions > Sessions > capture for Reddit")
+    items, last = None, None
+    for token in (tokens or [""]):                                                          # Collect's order: the first token, then the next when the actor refuses it
+        payload = payload_of(url, count)
+        if token:
+            payload["sessionToken"] = token
+        try:
+            items = client.run(actor, payload, max_items=count, max_cost_usd=APIFY_PAGE_CEILING)
+            last = None
+            break
+        except Exception as exc:                                                             # noqa: BLE001
+            last = (type(exc).__name__, str(exc).replace(token, "[token]") if token else str(exc))
+            if not (tokens and ("HTTP 400" in str(exc) or "sessionToken" in str(exc) or "Invalid input" in str(exc))):
+                break
+    if last is not None:
+        raise K.Failure(K.UPSTREAM_BROKEN, f"Apify could not read the page ({actor}): {last[0]}: {last[1][:400]}" + (f" (tried {len(tokens)} stored session token(s))" if tokens else "")) from None
     if usage is not None:
         AB.charge(feature, usage, day, max(1, len(items or [])))
     rows = []

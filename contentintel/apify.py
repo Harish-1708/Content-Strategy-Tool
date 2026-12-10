@@ -592,6 +592,64 @@ def budget_report(client):
     return [f"Apify budget this cycle (each key's allowance is per monthly cycle and nothing carries forward): ${left:.2f} left of ${sum(r['limit'] for r in known):.2f} across {len(known)} key(s){different}"] + lines, left
 
 
+def cycle_start(ends):
+    """The first day of a key's billing cycle from the day it ends (a monthly cycle: one month earlier, the day clamped to the month's length). '' when the date cannot be read."""
+    from calendar import monthrange
+    from datetime import date
+    try:
+        y, m, d = (int(x) for x in str(ends)[:10].split("-"))
+        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+        return date(y, m, min(d, monthrange(y, m)[1])).isoformat()
+    except (ValueError, TypeError):
+        return ""
+
+
+def reconcile_lines(readings, daily, today, price=0.005):
+    """F24 2.6: what the item counters can and cannot say about what Apify billed. The counters are ONE shared figure per calendar month; each key is billed on its own cycle (the cycles end on different days), so the billed total and the counters cover different periods and are NOT compared directly.
+    What can be said: items counted since the earliest cycle start, priced at the highest item price (0.005), are a CEILING for the money those items can have cost; Apify's billed total above that ceiling means something other than counted items was billed (start fees, compute, proxies) or the counters missed items. Billed total at or under the ceiling is consistent, nothing more.
+    Needs the day-by-day history (it starts with this version): while it does not reach the earliest cycle start the line says how far it does reach."""
+    known = [r for r in readings if r is not None and r.get("ends")]
+    if not known:
+        return ["  reconcile: Apify gave no cycle dates, so no window can be drawn"]
+    starts = sorted(cycle_start(r["ends"]) for r in known if cycle_start(r["ends"]))
+    if not starts:
+        return ["  reconcile: the cycle dates could not be read"]
+    earliest = starts[0]
+    billed = sum(r["used"] for r in readings if r is not None)
+    lines = ["  reconcile: the counters are one shared figure per calendar month; the keys' billing cycles start " + ", ".join(f"key {i}: {cycle_start(r['ends'])}" for i, r in enumerate((x for x in readings if x is not None), 1) if r.get("ends"))
+             + ", so the billed total and the monthly counters cover different periods and are not compared as they are"]
+    if not daily or min(daily) > earliest:
+        lines.append("  reconcile: the day-by-day item history " + (f"starts {min(daily)}" if daily else "is empty (it begins with this version)") + f", after the earliest cycle start ({earliest}): the window cannot be counted yet; the first run after the history reaches {earliest} does it")
+        return lines
+    items = sum(v for day, v in daily.items() if earliest <= day <= today)
+    ceiling = round(items * price, 2)
+    verdict = "consistent (the billed total is at or under the ceiling)" if billed <= ceiling + 0.005 else "OVER the ceiling: something other than counted items was billed (start fees, compute, proxies), or the counters missed items"
+    lines.append(f"  reconcile: {items:g} item(s) counted from {earliest} to {today}, priced at the highest item price ({price}) = ${ceiling:.2f} at most; Apify billed ${billed:.2f} across the keys' cycles: {verdict}")
+    return lines
+
+
+def delta_lines(readings, previous, lifetime_items, today, price=0.005):
+    """F24 2.6: the comparison that stays meaningful on staggered cycles: Apify's billed total NOW against the reading the last apify-budget run stored (`previous` = {'at', 'used': [per key], 'items': lifetime item counter then}), and the items counted in between. A key whose billed figure went DOWN renewed its cycle in between, so that interval cannot be compared (said, not guessed).
+    Items counted in between, at the highest item price, are a ceiling for what they can have cost; billed above it means something other than counted items was billed (start fees, compute, proxies) or the counters missed items. Billed at or under the ceiling is consistent, nothing more."""
+    now_used = [None if r is None else float(r["used"]) for r in readings]
+    if not previous or not previous.get("used"):
+        return ["  reconcile (since the last reading): no earlier reading is stored yet; this run stores one, the next apify-budget run compares against it"]
+    before = previous["used"]
+    if len(before) != len(now_used):
+        return [f"  reconcile (since the last reading, {previous.get('at', '?')}): the number of keys changed ({len(before)} -> {len(now_used)}), so the interval is not compared"]
+    renewed = [i for i, (a, b) in enumerate(zip(before, now_used), 1) if a is not None and b is not None and b < a - 0.005]
+    unread = [i for i, (a, b) in enumerate(zip(before, now_used), 1) if a is None or b is None]
+    if renewed:
+        return [f"  reconcile (since the last reading, {previous.get('at', '?')}): key(s) {', '.join(map(str, renewed))} renewed their cycle in between (billed went down), so the interval cannot be compared; the next run compares from this reading"]
+    if unread:
+        return [f"  reconcile (since the last reading, {previous.get('at', '?')}): key(s) {', '.join(map(str, unread))} could not be read, so the interval is not compared"]
+    billed = round(sum(b - a for a, b in zip(before, now_used)), 2)
+    items = max(0.0, float(lifetime_items) - float(previous.get("items") or 0))
+    ceiling = round(items * price, 2)
+    verdict = "consistent (billed is at or under the ceiling)" if billed <= ceiling + 0.005 else "OVER the ceiling: something other than counted items was billed (start fees, compute, proxies), or the counters missed items"
+    return [f"  reconcile (since the last reading, {previous.get('at', '?')}): Apify billed +${billed:.2f}; the counters added {items:g} item(s), at the highest item price ({price}) = ${ceiling:.2f} at most: {verdict}"]
+
+
 def best_key_left(client):
     """Dollars left on the single key with the most (a call runs on ONE key, so this, not the total, is what a call can spend), or None when Apify does not say."""
     readings = client.usages() if hasattr(client, "usages") else [client.usage() if hasattr(client, "usage") else None]

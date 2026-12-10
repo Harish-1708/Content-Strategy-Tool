@@ -82,7 +82,7 @@ CONNECTIONS = {
     },
     "video_shotcraft": {
         "label": "Video Shotcraft", "repo": "https://github.com/Vincentwei1021/video-shotcraft", "kind": "git_data", "pinned": "", "probe": [], "secrets": (),
-        "fallback": "none yet (Creative Studio is not built)", "needs": "Remotion (its own licence) and Node to render; nothing to read the cards and templates",
+        "fallback": "none yet (Creative Studio is not built)", "needs": "nothing to read the cards and templates (the storyboard render itself uses Remotion under its Free License, for one person, and Node: see docs/platform/creative-intelligence.md)",
     },
 }
 IDS = tuple(CONNECTIONS)

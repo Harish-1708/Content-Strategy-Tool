@@ -368,9 +368,14 @@ def run_learn(args, store, now):
                 said = " ".join(str(getattr(exc, "detail", "") or "").split())
                 if said:
                     print(f"{args.brand}: retention: yt-dlp's own message (secrets scrubbed): {said[:1500]}")       # F23 2.6: the short line above is a summary; this is what yt-dlp really said
-                if jar and re.search(r"no longer valid|rotated|sign in|not available|unavailable", said, re.I):
-                    print(f"{args.brand}: retention: the session was sent but YouTube still refused. A YouTube session exported from a normal browser tab is rotated by YouTube within minutes, which makes it invalid for yt-dlp; export it from a PRIVATE window (sign in, open youtube.com/robots.txt, export, close the window) and put it in the YOUTUBE_COOKIES secret. "
-                          "No route around the refusal is tried. The Studio CSV route (learn --action retention --file <export>) needs no session and reads the same retention data.")
+                if re.search(r"requested format is not available", said, re.I):
+                    print(f"{args.brand}: retention: this is a FORMAT message, not a missing video and not (on this evidence) a session problem: this read asks yt-dlp for the video's metadata only (the Most-replayed graph) and yt-dlp's own format step found no playable format to match. "
+                          "Nothing was re-tried and no route round it was used.")
+                elif jar and re.search(r"no longer valid|rotated|sign in", said, re.I):
+                    print(f"{args.brand}: retention: the session was sent but YouTube still refused. A likely cause (not proven here) is that YouTube rotated the session: one exported from a normal browser tab can be rotated within minutes; a copy exported from a PRIVATE window (sign in, open youtube.com/robots.txt, export, close the window) lasts longer. "
+                          "No route around the refusal is tried.")
+                if jar or said:
+                    print(f"{args.brand}: retention: the Studio CSV route (learn --action retention --file <export>) needs no session and reads the same retention data.")
                 return 1
             finally:
                 if jar:

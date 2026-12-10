@@ -24,6 +24,9 @@ def add_parsers(sub, common):
     p.add_argument("--brief-id", default="", help="storyboard: the brief record to use (BR-0001...); the latest when empty")
     p.add_argument("--concept", type=int, default=0, help="storyboard: which concept of the brief (1 = the first); all of them when 0")
     p.add_argument("--render", action=argparse.BooleanOptionalAction, default=True, help="storyboard: render each ready storyboard to a silent draft clip with ffmpeg (Stage 7 layer 2; no model, no credits; ON by default)")
+    p.add_argument("--engine", choices=["both", "ffmpeg", "remotion"], default="both", help="storyboard: which clips to render (ON by default: both). ffmpeg = the quick silent draft (layer 2); remotion = the Remotion render (layer 3, timed; needs Node and the remotion/ folder installed); both = each concept gets both")
+    p.add_argument("--keep-in-drive", action=argparse.BooleanOptionalAction, default=True, help="storyboard: copy each rendered clip to the brand's Drive folder (Drafts), like the other renders (ON by default; needs the Drive secret)")
+    p.add_argument("--remotion-browser", default="", help="storyboard: the Chrome/Chromium file Remotion should use (empty = Remotion's own download)")
     p.add_argument("--stills", action=argparse.BooleanOptionalAction, default=True, help="storyboard: find a styleframe (a licensed still) for every shot (ON by default)")
 
 
@@ -76,7 +79,7 @@ def _default_finder(args, store):
     return STL.build_finder(brand, latest.get("products") or {}, aspect_of=lambda board: (board or {}).get("aspect", "9:16"), get=lambda url: RT.default_get(url, headers={"Accept": "text/html,application/xhtml+xml"}, timeout=30))
 
 
-def run_storyboard(args, store, now, finder=None, render_fetch=None, render_runner=None):
+def run_storyboard(args, store, now, finder=None, render_fetch=None, render_runner=None, remotion_runner=None, drive_client=None):
     """Stage 7 layer 1 for one brand: a storyboard per concept of a brief, checked and given styleframes; saved as data/<brand>/extras/storyboard.json and storyboard.html."""
     from . import brief as BR
     from . import canon as canon_mod
@@ -129,17 +132,23 @@ def run_storyboard(args, store, now, finder=None, render_fetch=None, render_runn
     html_path.write_text("\n<hr>\n".join(SB.render_html(b, b["findings"]) for b in boards), encoding="utf-8")
     print(f"{args.brand}: saved data/{args.brand}/extras/storyboard.json and storyboard.html")
     if getattr(args, "render", True) and any(b["status"] == "ok" for b in boards):                       # F17 item 26: Stage 7 layer 2, the clips
-        worst = max(worst, _render_clips(args, boards, render_fetch, render_runner))
+        worst = max(worst, _render_clips(args, boards, render_fetch, render_runner, now=now, remotion_runner=remotion_runner, drive_client=drive_client))
     return worst
 
 
-def _render_clips(args, boards, fetch=None, runner=None):
-    """Each ready storyboard to out/storyboard/<brand>/concept-N.mp4 (the workflow uploads that folder as a run artifact; nothing is committed). A missing ffmpeg or a failed render is said, never silent."""
+def _render_clips(args, boards, fetch=None, runner=None, now="", remotion_runner=None, drive_client=None):
+    """Each ready storyboard to out/storyboard/<brand>/: concept-N.mp4 (ffmpeg, layer 2) and concept-N-remotion.mp4 (Remotion, layer 3, timed), per --engine (both by default). The workflow uploads that folder as a run artifact and each clip is also copied to the brand's
+    Drive folder (Drafts). A missing ffmpeg, a missing Remotion or a failed render is said, never silent, and turns the run red; the other engine's clip is still made. A test hands its own `runner`/`remotion_runner`; with only `runner` set the Remotion and Drive steps are not run."""
     import shutil
     import subprocess
     import urllib.request
+    from . import remotion_render as RR
     from . import storyboard_render as SR
-    if runner is None and not shutil.which("ffmpeg"):
+    engine = getattr(args, "engine", "ffmpeg")                                     # the command line defaults to both; a caller that does not say (the older tests) keeps the layer-2 draft only
+    real = runner is None
+    do_ffmpeg = engine in ("both", "ffmpeg")
+    do_remotion = engine in ("both", "remotion") and (real or remotion_runner is not None)
+    if do_ffmpeg and real and not shutil.which("ffmpeg"):
         print(f"{args.brand}: clips NOT rendered: ffmpeg is not installed here (the Storyboard workflow installs it)")
         return 1
     def default_fetch(url):
@@ -148,18 +157,52 @@ def _render_clips(args, boards, fetch=None, runner=None):
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "KelsonResearchBot/1.0"}), timeout=30) as resp:   # noqa: S310
             return resp.read(8 * 1024 * 1024)
     outdir = Path(getattr(args, "render_dir", "out/storyboard")) / args.brand
-    bad = 0
+    bad, made = 0, []
     for b in boards:
         if b["status"] != "ok":
             continue
-        try:
-            r = SR.render_board(b, outdir, fetch or default_fetch, runner=runner or subprocess.run)
-            real = SR.probe_seconds(r["video"]) if runner is None else None
-            print(f"{args.brand}: concept {b['concept_no']} clip: {r['shots']} shot(s), {r['with_still']} with a licensed still, {r['seconds']} s planned" + (f", {real} s measured in the file" if real else "") + f" -> {r['video']}" + (" | " + "; ".join(r["notes"][:4]) if r["notes"] else ""))
-        except SR.RenderError as exc:
-            bad = 1
-            print(f"{args.brand}: concept {b['concept_no']} clip NOT rendered: {exc}")
+        if do_ffmpeg:
+            try:
+                r = SR.render_board(b, outdir, fetch or default_fetch, runner=runner or subprocess.run)
+                measured = SR.probe_seconds(r["video"]) if real else None
+                print(f"{args.brand}: concept {b['concept_no']} clip: {r['shots']} shot(s), {r['with_still']} with a licensed still, {r['seconds']} s planned" + (f", {measured} s measured in the file" if measured else "") + f" -> {r['video']}" + (" | " + "; ".join(r["notes"]) if r["notes"] else ""))
+                made.append({"label": f"concept {b['concept_no']} (ffmpeg draft)", "path": r["video"]})
+            except SR.RenderError as exc:
+                bad = 1
+                print(f"{args.brand}: concept {b['concept_no']} clip NOT rendered: {exc}")
+        if do_remotion:
+            try:
+                r = RR.render_board(b, outdir, fetch or default_fetch, runner=remotion_runner or subprocess.run, browser=getattr(args, "remotion_browser", "") or "")
+                print(f"{args.brand}: concept {b['concept_no']} REMOTION clip: {r['shots']} shot(s), {r['with_still']} with a licensed still, {r['frames']} frames ({r['seconds']} s planned)" + (f", {r['measured']} s measured in the file" if r["measured"] else "")
+                      + f"; render time {r['render_seconds']} s -> {r['video']}" + (" | " + "; ".join(r["notes"]) if r["notes"] else ""))
+                made.append({"label": f"concept {b['concept_no']} (Remotion)", "path": r["video"]})
+            except SR.RenderError as exc:
+                bad = 1
+                print(f"{args.brand}: concept {b['concept_no']} REMOTION clip NOT rendered: {exc}")
+    if made and getattr(args, "keep_in_drive", False) and (real or drive_client is not None):
+        print(f"{args.brand}: {_keep_clips(args, made, now, drive_client)}")
     return bad
+
+
+def _keep_clips(args, made, now, drive_client=None):
+    """Copy the rendered clips to the brand's Drive folder (Drafts), the way MoneyPrinterTurbo's drafts are. Says what happened; never raises."""
+    from . import cli as CLI
+    from . import draft_media as DM
+    from . import drive as D
+    if drive_client is None:
+        try:
+            drive_client, missing = CLI._drive()
+        except D.DriveError as exc:
+            return f"the clips were NOT copied to Drive ({str(exc)[:120]}); they stay in the run artifact for 14 days"
+        if drive_client is None:
+            return f"the clips were NOT copied to Drive: the {missing} secret is not set; they stay in the run artifact for 14 days"
+    try:
+        from .brands import load_brand
+        name = load_brand(args.brand, args.brands_dir).name
+    except Exception:                                                                       # noqa: BLE001
+        name = args.brand
+    got, errors = DM.keep_in_drive(drive_client, name, made, lambda p: Path(p).read_bytes(), now)
+    return f"{len(got)} clip(s) kept in Drive ({name} / Drafts)" + (": " + "; ".join(f"{k} {v}" for k, v in got.items()) if got else "") + (f"; NOT kept: {'; '.join(f'{k}: {v}' for k, v in errors.items())}" if errors else "")
 
 
 def run_inspiration(args, store, now, client=None, archive=None):
