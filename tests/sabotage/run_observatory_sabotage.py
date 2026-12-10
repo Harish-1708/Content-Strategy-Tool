@@ -176,7 +176,7 @@ MUTATIONS = [
     ('hub-agent-reach-channel-switch-ignored', 'contentintel/services.py', '    ok, why = allowed(settings, "agent_reach", purpose, channel)\n    return (ok, why) if ok else (False, why.replace("Agent-Reach is switched off for", "Agent-Reach is switched off for"))', '    ok, why = allowed(settings, "agent_reach", purpose)\n    return (ok, why) if ok else (False, why)', 'an Agent-Reach channel switch does nothing'),
     # ---- the YouTube workflow, general research reading and reuse by other repositories ----
     ('ytdlp-bot-check-not-a-refusal', 'contentintel/ytdlp_youtube.py', '    if _BOT.search(text):', '    if False:', 'a YouTube bot check is reported as a generic failure'),
-    ('ytdlp-rate-limit-unclassified', 'contentintel/ytdlp_youtube.py', '    if _LIMIT.search(text):', '    if False:', 'a YouTube rate limit is reported as a generic failure'),
+    ('ytdlp-rate-limit-unclassified', 'contentintel/ytdlp_youtube.py', '    elif _LIMIT.search(text):', '    elif False:', 'a YouTube rate limit is reported as a generic failure'),
     ('ytdlp-search-limit-ignored', 'contentintel/ytdlp_youtube.py', 'f"ytsearch{max(1, int(limit))}:{query}"', 'f"ytsearch5:{query}"', 'the number of results asked for is ignored'),
     ('ytdlp-claims-it-needs-a-browser', 'contentintel/ytdlp_youtube.py', '    needs_browser = False\n\n    def __init__(self, *, run=subprocess.run', '    needs_browser = True\n\n    def __init__(self, *, run=subprocess.run', 'YouTube is refused on a hosted runner though it needs no login'),
     ('ytdlp-repeated-caption-lines-kept', 'contentintel/ytdlp_youtube.py', '        if line and line != last:', '        if line:', 'automatic captions come back with every line twice'),
@@ -988,9 +988,11 @@ from update70_mutations import U76A as _U76A          # Update 73 v20, follow-up
 MUTATIONS.extend(_U76A)
 from update70_mutations import U77A as _U77A          # Update 73 v21, follow-up 22
 MUTATIONS.extend(_U77A)
+from update70_mutations import U78A as _U78A          # Update 75 v22, follow-up 23
+MUTATIONS.extend(_U78A)
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}

@@ -16,6 +16,7 @@ RETARGET = {
     'u20-ib-score-no-summary': ('contentintel/ideabank.py', '        if not texts["summary"]:\n            tally["no summary"]', '        if False:\n            tally["no summary"]', None),
     'u20-ib-score-any-id': ('contentintel/ideabank.py', 'real = sent if sent in wanted_ids else _loose_id(sent, table)', 'real = sent', None),
     'u20-br-script-scope': ('contentintel/brief.py', 'add(f"{label} {field}", rules_mod.check_text(ruleset, concept[field], scope="copy"))', 'add(f"{label} {field}", rules_mod.check_text(ruleset, concept[field], scope="hook"))', None),
+    'u20-br-repair-calls': ('contentintel/brief.py', 'if calls < settings.brief_max_calls and (budget.left > 0 or hasattr(getattr(claude, "_routed", claude), "allow_claude")):', 'if (budget.left > 0 or hasattr(getattr(claude, "_routed", claude), "allow_claude")):', None),   # F23 2.1: the repair gate now asks the budget through counted_json
     'u20-br-no-questions': ('contentintel/brief.py', ' + [f"Open question: {q}" for q in asked]', '', None),
     'u20-br-status': ('contentintel/brief.py', '"status": "needs review" if (errors_of(won["violations"]) or errors_of(bank_findings) or review["verdict"] == "revise") else "ready",', '"status": "ready",', None),
     'u25-ib-calls-default': ('contentintel/ideabank.py', '    max_scoring_calls: int = 30', '    max_scoring_calls: int = 6', None),

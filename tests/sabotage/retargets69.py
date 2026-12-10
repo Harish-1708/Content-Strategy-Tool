@@ -1,4 +1,4 @@
-"""Retargets and parked entries for the FIRST sabotage script (run_sabotage.py, 1,884 checks).
+"""Retargets and parked entries for the FIRST sabotage script (run_sabotage.py: 1,884 entries, of which 1,879 run: 4 are retired here and 1 in retargets74.py).
 
 The live sabotage run never reached the later scripts, and the first script's own check found entries whose target text no longer exists exactly once
 (the code moved in Updates 67 and 68 and the captcha layer). RETARGET gives the entries that were fixed a new target; PARKED are the ones not yet retargeted:
