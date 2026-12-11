@@ -1,6 +1,10 @@
 {
  "note": "what the pool judge said about each discovered topic (could it help this brand), kept 30 days so a topic is never judged twice",
  "verdicts": {
+  "$usos new meme coin! united states oil supply! with a backstory! invest today!": {
+   "at": "2026-12-11",
+   "yes": true
+  },
   "ai nsa 2015": {
    "at": "2026-12-05",
    "yes": false
@@ -20,6 +24,10 @@
   "audible removes": {
    "at": "2026-12-02",
    "yes": false
+  },
+  "bend me over, take me hard from behind, then unload every thick drop deep in my hole": {
+   "at": "2026-12-11",
+   "yes": true
   },
   "cloudflare 2027": {
    "at": "2026-12-04",
@@ -249,9 +257,25 @@
    "at": "2026-12-04",
    "yes": true
   },
+  "dario amodei llms trace act": {
+   "at": "2026-12-11",
+   "yes": true
+  },
   "dario oss models": {
    "at": "2026-12-02",
    "yes": false
+  },
+  "dfw events - 6/23/2026 to 6/28/2026": {
+   "at": "2026-12-11",
+   "yes": true
+  },
+  "evangelion ui": {
+   "at": "2026-12-11",
+   "yes": true
+  },
+  "github sponsors 1k 1k": {
+   "at": "2026-12-11",
+   "yes": true
   },
   "holy": {
    "at": "2026-12-02",
@@ -285,6 +309,14 @@
    "at": "2026-12-07",
    "yes": false
   },
+  "nano banana 3": {
+   "at": "2026-12-11",
+   "yes": true
+  },
+  "nsa": {
+   "at": "2026-12-11",
+   "yes": true
+  },
   "nsa advises": {
    "at": "2026-12-02",
    "yes": false
@@ -301,6 +333,10 @@
    "at": "2026-12-05",
    "yes": false
   },
+  "ten hn": {
+   "at": "2026-12-11",
+   "yes": true
+  },
   "trust people talk": {
    "at": "2026-12-02",
    "yes": false
@@ -308,6 +344,10 @@
   "warren buffett has died": {
    "at": "2026-12-02",
    "yes": false
+  },
+  "📊 📈 financial market update - wednesday, february 11, 2026 - top 2 stories you need to know": {
+   "at": "2026-12-11",
+   "yes": true
   }
  }
 }
