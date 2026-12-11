@@ -553,7 +553,7 @@ def _save_ai_state(usage, review, ledger, store):
     aic.save_state(usage, review, ledger, store, "live")
 
 
-def _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now):
+def _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now, cap_key="judge_max"):
     """({key: verdict}, notes): the AI's opinion on strong candidates that have none yet. Never raises: no answer means no verdict."""
     cfg = settings["discovery"]
     ok, why = SV.allowed(settings, "ai_gateway", "discovery")
@@ -561,7 +561,7 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
         return {}, [f"AI judge not used: {why}"]
     known = {c["key"]: c for c in book["candidates"]}
     pool = [e for e in sorted(entities.values(), key=lambda e: -scores[e["key"]][0]) if scores[e["key"]][0] >= cfg["min_score"]
-            and not (known.get(e["key"]) or {}).get("ai") and not (known.get(e["key"]) or {}).get("ai_rejected")][:cfg["judge_max"]]
+            and not (known.get(e["key"]) or {}).get("ai") and not (known.get(e["key"]) or {}).get("ai_rejected")][:cfg.get(cap_key, cfg["judge_max"])]
     if not pool:
         above = [e for e in entities.values() if scores[e["key"]][0] >= cfg["min_score"]]
         # F19 N7: only entities that really have no verdict can be "the best one without a verdict": the ones below the floor that already carry one (or were rejected) are left out of that figure
@@ -572,7 +572,7 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
     side = None
     try:
         router, usage, review, side, notes = _judge_stack(args, store, ledger, now)
-        verdicts, jnotes = judge_mod.judge_candidates(router, brand, candidates, entities, now)
+        verdicts, jnotes = judge_mod.judge_candidates(router, brand, candidates, entities, now, budget_seconds=int(cfg.get("judge_minutes", 30)) * 60)
         if not JUDGE_ROUTER:
             _save_ai_state(usage, review, ledger, store)
         elif hasattr(usage, "save"):
@@ -589,13 +589,15 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
 def _judge_command(args, store, ledger, settings, brands, now):
     """judge list: pending verdicts. judge approve|reject --competitor <key>: a person's decision on the AI's verdict. judge run: judge the current candidates now."""
     what = args.what if args.what in ("list", "approve", "reject", "run") else "list"
+    if what != args.what:
+        print(f"judge: what={args.what!r} is not one of the judge's choices (list, run, approve, reject), so the LIST is shown and nothing is judged: set what=run to judge the waiting candidates now")      # F27: Observatory #55 was dispatched with the form's other default (youtube) and judged nothing
     for brand in brands:
         book = report.read_discovery(store, brand.slug)
         if what == "run":
             entities = discovery.extract_entities(store, brand, now)
             keywords = discovery.brand_keywords(store, brand)
             scores = {k: discovery.score_entity(e, keywords) for k, e in entities.items()}
-            judged, notes = _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now)
+            judged, notes = _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now, cap_key="judge_run_max")
             discovery.merge(book, entities, scores, settings, now, judged=judged)           # creates any candidate that is new and attaches the verdicts the way discover does
             report.write_discovery(store, brand.slug, book, now)
             print(f"{brand.name}: {judge_mod.counts_line(judged)}")

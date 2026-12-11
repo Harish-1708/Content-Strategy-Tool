@@ -74,10 +74,16 @@ def parse_verdicts(output, keys):
     return found
 
 
-def judge_candidates(router, brand, candidates, entities, now):
+def judge_candidates(router, brand, candidates, entities, now, budget_seconds=None, clock=None):
     """({key: verdict}, [notes]). One router call per candidate (MAX_PER_CALL), so each verdict is reviewed on its own; a call nobody could answer leaves that candidate without a verdict."""
+    import time
+    clock = clock or time.monotonic
+    began = clock()
     verdicts, notes = {}, []
     for start in range(0, len(candidates), MAX_PER_CALL):
+        if budget_seconds and clock() - began > budget_seconds:                              # F27 2.8: a wall-clock budget, so a big queue ends the step in time; what is left stays waiting (never aged out) for the next run
+            notes.append(f"the judge stopped after {round((clock() - began) / 60)} minute(s) (its time budget): {len(candidates) - start} candidate(s) were not asked and stay waiting for the next run, best score first")
+            break
         batch = candidates[start:start + MAX_PER_CALL]
         keys = {c["key"] for c in batch}
         res = router.run(LANE, data_class=DATA_CLASS, instructions=instructions(brand, batch), context=context_for(batch, entities), system=SYSTEM, now=now, item_ids=sorted(keys))
