@@ -11,11 +11,11 @@ on:
         required: true
         type: string
       action:
-        description: "mpt-drafts (every concept of the last ready brief), mpt-hooks, or openmontage (the scored pipeline: script check, stock corpus, renderer choice, render, gate)"
+        description: "mpt-drafts (every concept of the last ready brief), mpt-hooks, openmontage (the scored pipeline: script check, stock corpus, renderer choice, render, gate), or avif-proof (no brand needed: proves an AVIF picture becomes a real JPEG on this runner)"
         required: false
         default: "mpt-drafts"
         type: choice
-        options: [mpt-drafts, mpt-hooks, openmontage]
+        options: [mpt-drafts, mpt-hooks, openmontage, avif-proof]
       brief_id:
         description: "the brief to make drafts from, for example BR-0005 (empty: the brand's latest brief)"
         required: false

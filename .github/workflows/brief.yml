@@ -28,7 +28,7 @@ on:
         required: false
         default: ""
       offer:
-        description: "The ONE offer for this brief, exactly as written in the brand's allowed offers (the guard list in its rules; blank = no offer is stated)"
+        description: "The ONE offer for this brief, as the brand's own site states it today, for example 30% off (the tool reads the brand's site fresh and prints the offer only if the site shows every number in it; blank = no offer is stated)"
         required: false
         default: ""
       revise:
