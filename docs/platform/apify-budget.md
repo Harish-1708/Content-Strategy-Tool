@@ -48,7 +48,7 @@ Everything scales with the keys:
 | reserve (future) | 2.70 | - | - |
 
 ## Reddit, X and LinkedIn: which actors work, and which do not
-- **Reddit: wired.** `trudax/reddit-scraper-lite` (21K users, no login or key).
+- **Reddit: wired, in this order.** (1) `trudax/reddit-scraper-lite` with a logged-in session's `reddit_session` value as `sessionToken`: since its v6 (2026-11-12) a search needs that token, and it answers "Invalid input" when the token is expired or the wrong cookie (a `token_v2`). (2) When it refuses: the no-login actors `hyperbach/apify-reddit-api`, then `aolmo/reddit-lite` (their pages say no login, cookie or token; no cookie is ever sent to them). (3) The public PullPush archive. Same 25 cent ceiling per call on every actor. (F26)
 - **X: wired.** `khadinakbar/x-tweet-scraper`: no login, no cookies, an account's recent public tweets. Cheaper alternatives exist (0.00025 a tweet) but have a dozen users; atomus/twitter-scraper (4.00 per 1,000 on the free plan) was the second choice.
 - **LinkedIn: wired for company pages only.** `harvestapi/linkedin-company-posts` (5.5K users, no cookies). A person's profile or posts search needs a login we do not give Apify, so it is NOT read: the code refuses it plainly.
 - The input names of the X and LinkedIn actors come from the actors' pages, not from a live call: Acceptance proves them (the three new routes are probes).
