@@ -1,4 +1,8 @@
 {
+ "1821manmade.com": {
+  "delay": 40,
+  "updated": "2026-12-11T18:17:26Z"
+ },
  "ahead.africa": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
@@ -6,6 +10,10 @@
  "allbirds.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
+ },
+ "atelier-buba.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
  },
  "balanced.org": {
   "delay": 5,
@@ -51,10 +59,6 @@
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
  },
- "cotopaxi.com": {
-  "delay": 5,
-  "updated": "2026-11-11T04:34:22Z"
- },
  "cozyearth.com": {
   "delay": 5,
   "updated": "2026-12-07T16:31:54Z"
@@ -62,6 +66,14 @@
  "cuddleclones.com": {
   "delay": 5,
   "updated": "2026-12-07T16:31:54Z"
+ },
+ "cutterbuck.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
+ "deandreotey.dr-leonardo.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
  },
  "defi-snacks.tenereteam.com": {
   "delay": 60,
@@ -71,17 +83,21 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "drgreghealth.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
  "dudewipes.com": {
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
  },
  "emmafy.com": {
   "delay": 5,
-  "updated": "2026-11-10T09:49:03Z"
+  "updated": "2026-12-11T18:17:26Z"
  },
  "freethesheep.com": {
   "delay": 5,
-  "updated": "2026-11-10T09:49:03Z"
+  "updated": "2026-12-11T18:17:26Z"
  },
  "graingang.in": {
   "delay": 5,
@@ -97,7 +113,7 @@
  },
  "gymshark.com": {
   "delay": 5,
-  "updated": "2026-11-10T09:49:03Z"
+  "updated": "2026-12-11T18:17:26Z"
  },
  "healthycrunch.com": {
   "delay": 5,
@@ -121,7 +137,7 @@
  },
  "kayarize.com": {
   "delay": 5,
-  "updated": "2026-11-11T04:34:22Z"
+  "updated": "2026-12-11T18:17:26Z"
  },
  "kiddikind.com": {
   "delay": 5,
@@ -131,10 +147,6 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
- "kortneyandkarlee.com": {
-  "delay": 5,
-  "updated": "2026-11-11T04:34:22Z"
- },
  "lilys.com": {
   "delay": 5,
   "updated": "2026-12-08T07:11:08Z"
@@ -142,10 +154,6 @@
  "linktr.ee": {
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
- },
- "liquiddeath.com": {
-  "delay": 5,
-  "updated": "2026-11-10T09:49:03Z"
  },
  "lunoraeg.com": {
   "delay": 5,
@@ -186,6 +194,10 @@
  "nutrido.io": {
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
+ },
+ "nutriest.eu": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
  },
  "oglmove.com": {
   "delay": 5,
@@ -239,13 +251,21 @@
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
  },
+ "shein.in": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
  "sheingroup.com": {
   "delay": 5,
   "updated": "2026-12-08T16:14:33Z"
  },
+ "sivanskitchen.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
  "skims.com": {
   "delay": 5,
-  "updated": "2026-11-10T09:49:03Z"
+  "updated": "2026-12-11T18:17:26Z"
  },
  "slumberjill.in": {
   "delay": 5,
@@ -259,6 +279,10 @@
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
  },
+ "soleva.org": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
  "sophieolivineartist.com": {
   "delay": 5,
   "updated": "2026-12-08T07:11:08Z"
@@ -267,17 +291,17 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
- "swoveralls.tenereteam.com": {
-  "delay": 5,
-  "updated": "2026-11-10T09:49:03Z"
- },
  "themittenstate.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "themomedit.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
  "theoodie.com": {
   "delay": 5,
-  "updated": "2026-11-10T09:49:03Z"
+  "updated": "2026-12-11T18:17:26Z"
  },
  "thesnkrdaddy.com": {
   "delay": 5,
@@ -299,9 +323,21 @@
   "delay": 5,
   "updated": "2026-12-08T16:14:33Z"
  },
+ "ugcpreneur.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
+ "universalyums.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
  "us.checkout.gymshark.com": {
   "delay": 5,
   "updated": "2026-12-08T16:14:33Z"
+ },
+ "us.shein.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
  },
  "vanessawoods.com": {
   "delay": 40,
@@ -357,7 +393,7 @@
  },
  "www.madepants.com": {
   "delay": 5,
-  "updated": "2026-11-10T09:49:03Z"
+  "updated": "2026-12-11T18:17:26Z"
  },
  "www.markable.ai": {
   "delay": 5,
@@ -375,9 +411,21 @@
   "delay": 5,
   "updated": "2026-12-08T16:14:33Z"
  },
+ "www.shein.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
+ "www.shein.in": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
+ },
  "www.sheingroup.com": {
   "delay": 5,
   "updated": "2026-12-08T16:14:33Z"
+ },
+ "www.sivanskitchen.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
  },
  "www.snackcrate.com": {
   "delay": 5,
@@ -394,6 +442,10 @@
  "www.tropicalsmoothiecafe.com": {
   "delay": 5,
   "updated": "2026-12-08T16:14:33Z"
+ },
+ "www.universalyums.com": {
+  "delay": 5,
+  "updated": "2026-12-11T18:17:26Z"
  },
  "www.zomato.com": {
   "delay": 60,
