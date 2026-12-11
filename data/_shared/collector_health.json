@@ -844,7 +844,7 @@
   },
   "ai:aihorde|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "consecutive_successes": 0,
    "history": [
     {
@@ -993,10 +993,17 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-11T17:52:20Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-11T13:41:48Z",
+    "at": "2026-12-11T17:52:20Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -1378,22 +1385,8 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 16,
+   "consecutive_successes": 18,
    "history": [
-    {
-     "at": "2026-12-07T12:25:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 1831,
-     "ok": true
-    },
-    {
-     "at": "2026-12-07T12:25:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 2216,
-     "ok": true
-    },
     {
      "at": "2026-12-07T12:25:10Z",
      "code": "",
@@ -2779,6 +2772,20 @@
      "items": 1,
      "ms": 27792,
      "ok": true
+    },
+    {
+     "at": "2026-12-11T17:52:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 1699,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T17:52:37Z",
+     "code": "",
+     "items": 1,
+     "ms": 563,
+     "ok": true
     }
    ],
    "last_error": {
@@ -2786,7 +2793,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-11T13:42:47Z",
+   "last_success": "2026-12-11T17:52:37Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -9534,8 +9541,8 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-25T07:35:51Z",
@@ -10523,10 +10530,24 @@
      "items": 1,
      "ms": 27260,
      "ok": true
+    },
+    {
+     "at": "2026-12-11T17:52:20Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-11T17:52:20Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-11T06:28:15Z",
+    "at": "2026-12-11T17:52:20Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },

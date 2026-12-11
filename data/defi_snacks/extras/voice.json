@@ -8997,6 +8997,24 @@
    "weight": 15
   },
   {
+   "cluster": "r/stacks",
+   "engagement": {
+    "num_comments": 8,
+    "score": 13
+   },
+   "entity": "",
+   "first_seen": "2026-12-11T17:52:05Z",
+   "last_seen": "2026-12-11T17:52:05Z",
+   "mode": "discover",
+   "published": "2025-12-30",
+   "source": "reddit",
+   "summary": "As 2025 wraps up, a lot happened across the Stacks ecosystem. Instead of trying to cover everything, this is a look at the moments that actually mattered, based on what people engaged with most over the year. Think of it as a quick snapshot of how Bitcoin DeFi on Stacks evolved. **What Changed in 2025** • **sBTC became real infrastructure.** Caps filled (Cap-2, Cap-3), withdrawals went live, caps ",
+   "title": "Stacks in 2025: What Actually Moved the Needle",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/stacks/comments/1pzdbbk/stacks_in_2025_what_actually_moved_the_needle/",
+   "weight": 13
+  },
+  {
    "cluster": "",
    "engagement": {
     "likes": 11
@@ -9957,6 +9975,24 @@
    "title": "Love it ❤️",
    "topic": "Sweet salty combo with cooking tip",
    "url": "https://www.instagram.com/p/DeG6m87SR5b/#c-f9fe25a3",
+   "weight": 1
+  },
+  {
+   "cluster": "r/MrBeastGaming",
+   "engagement": {
+    "num_comments": 1,
+    "score": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-11T17:52:05Z",
+   "last_seen": "2026-12-11T17:52:05Z",
+   "mode": "discover",
+   "published": "2026-02-23",
+   "source": "reddit",
+   "summary": "MrBeast is blowing up beyond YouTube? Jimmy Donaldson, the guy behind those insane giveaways, just sealed a massive $200 million deal with Bitmine and snapped up Step, the teen banking app. As of February 2026, his Beast Industries is a beast in content, snacks, fintech, and more – let's break down every company and those holding percentages. Beast Industries: The Core Holding Company Beast Indust",
+   "title": "MrBeast's 2026 Empire EXPOSED: $200M Crypto Deal + Step Buyout – Full Holdings & $1B Net Worth Revealed!",
+   "topic": "Defi Snacks",
+   "url": "https://www.reddit.com/r/MrBeastGaming/comments/1rcgahe/mrbeasts_2026_empire_exposed_200m_crypto_deal/",
    "weight": 1
   },
   {
@@ -11445,5 +11481,5 @@
   "Food Emoji Challenge (Part 13) What should I eat next? 😅 #baderalsafar #food #foodemoji #challenge #satisfying #snacks #",
   "Extreme Gigantic Spicy Snacks! 🥵 #fyp #viral #spicy #challenge"
  ],
- "updated": "2026-12-11T12:14:06Z"
+ "updated": "2026-12-11T17:52:05Z"
 }

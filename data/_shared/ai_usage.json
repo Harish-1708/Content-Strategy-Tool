@@ -7331,6 +7331,11 @@
       "requests": 1,
       "tokens": 9
      },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 400
+     },
      "story_review_json": {
       "cost_usd": 0.0,
       "requests": 1,
@@ -7340,17 +7345,17 @@
     "by_model": {
      "aihorde/any": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens_in": 6352,
-      "tokens_out": 1475
+      "requests": 5,
+      "tokens_in": 6619,
+      "tokens_out": 1608
      }
     },
     "cost_usd": 0.0,
-    "failures": 3,
-    "latency_ms": 38492,
-    "requests": 4,
-    "tokens_in": 6352,
-    "tokens_out": 1475
+    "failures": 4,
+    "latency_ms": 45705,
+    "requests": 5,
+    "tokens_in": 6619,
+    "tokens_out": 1608
    },
    "anyapi": {
     "by_lane": {
@@ -7466,6 +7471,11 @@
       "requests": 175,
       "tokens": 74514
      },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 682
+     },
      "story_extract_json": {
       "cost_usd": 0.0,
       "requests": 26,
@@ -7480,17 +7490,17 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 258,
-      "tokens_in": 151584,
-      "tokens_out": 26110
+      "requests": 260,
+      "tokens_in": 152250,
+      "tokens_out": 26126
      }
     },
     "cost_usd": 0.0,
     "failures": 8,
-    "latency_ms": 840062,
-    "requests": 258,
-    "tokens_in": 151584,
-    "tokens_out": 26110
+    "latency_ms": 842324,
+    "requests": 260,
+    "tokens_in": 152250,
+    "tokens_out": 26126
    },
    "cohere": {
     "by_lane": {
@@ -7780,27 +7790,32 @@
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 98
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 454
      }
     },
     "by_model": {
      "pollinations/mistral": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens_in": 12838,
+      "requests": 5,
+      "tokens_in": 13292,
       "tokens_out": 0
      },
      "pollinations/openai-fast": {
       "cost_usd": 0.0,
-      "requests": 5,
+      "requests": 6,
       "tokens_in": 2047,
       "tokens_out": 5265
      }
     },
     "cost_usd": 0.0,
-    "failures": 6,
-    "latency_ms": 29161,
-    "requests": 9,
-    "tokens_in": 14885,
+    "failures": 8,
+    "latency_ms": 29690,
+    "requests": 11,
+    "tokens_in": 15339,
     "tokens_out": 5265
    },
    "requesty": {
