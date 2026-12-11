@@ -1,0 +1,81 @@
+{
+ "brief": "BR-0005",
+ "brief_title": "Swoveralls Carousel Ad Concepts for Meta",
+ "cost_usd": 0.0,
+ "drive_links": {
+  "slideshow 1": "https://drive.google.com/file/d/1FMybmV5hlogQWHlwhTlPY9zlk4kV7yoW/view",
+  "slideshow 2": "https://drive.google.com/file/d/1xAZrVxQi8FwfDX_n9P-8Yd2r8LMaPWi5/view",
+  "slideshow 3": "https://drive.google.com/file/d/15dbiQWCipqbPG_ZkDnQiC-KS9mN3Vi0b/view",
+  "slideshow 4": "https://drive.google.com/file/d/1cXumrcTalQ58UZYylDoDYlw018Zb1w_s/view",
+  "slideshow 5": "https://drive.google.com/file/d/16ubn_CwPfHU_VZSGGSWGgYZy1E9lkoxA/view",
+  "slideshow 6": "https://drive.google.com/file/d/1zq7vUvLH6Rrv8nnLZyOT4j6Sv9fsJSbX/view",
+  "slideshow 7": "https://drive.google.com/file/d/1eJrPc8kiCSOpTdvO1zXJLM2nrXuockD1/view",
+  "slideshow 8": "https://drive.google.com/file/d/1HzZihHN3PTfNz1Kr-LKiENj7O2d9LMpO/view"
+ },
+ "ended": "2026-12-11T21:01:09Z",
+ "run": "openmontage-swoveralls-2026-12-11",
+ "started": "2026-12-11T21:01:09Z",
+ "status": "complete",
+ "steps": [
+  {
+   "cost_usd": 0.0,
+   "gate": null,
+   "input_hash": "0cdde5a9931754ed",
+   "note": "",
+   "output": "ready",
+   "provider": "",
+   "seconds": 0.0,
+   "status": "ok",
+   "step": "script check",
+   "tool": "brief"
+  },
+  {
+   "cost_usd": 0.0,
+   "gate": null,
+   "input_hash": "42097c92035bd7c1",
+   "note": "the corpus is searched by the stock-search action; the renderer takes its own stock footage (Pixabay/Pexels)",
+   "output": "4 indexed picture(s)",
+   "provider": "",
+   "seconds": 0.0,
+   "status": "ok",
+   "step": "stock corpus",
+   "tool": "stock_corpus"
+  },
+  {
+   "cost_usd": 0.0,
+   "gate": null,
+   "input_hash": "2d3fdc144af53b91",
+   "note": "storyboard slideshow (ffmpeg, silent) 0.8355; MoneyPrinterTurbo 0.0",
+   "output": "storyboard slideshow (ffmpeg, silent)",
+   "provider": "",
+   "seconds": 0.0,
+   "status": "ok",
+   "step": "choose renderer",
+   "tool": "score"
+  },
+  {
+   "cost_usd": 0.0,
+   "gate": null,
+   "input_hash": "1a4379845311f05e",
+   "note": "",
+   "output": "8 clip(s) made, 0 failed",
+   "provider": "",
+   "seconds": 58.017,
+   "status": "ok",
+   "step": "render",
+   "tool": "storyboard slideshow"
+  },
+  {
+   "cost_usd": 0.0,
+   "gate": null,
+   "input_hash": "d02d9e9ca3534401",
+   "note": "",
+   "output": "8 of 8 clip(s) have a readable length",
+   "provider": "",
+   "seconds": 0.319,
+   "status": "ok",
+   "step": "quality gate",
+   "tool": "clip length"
+  }
+ ]
+}

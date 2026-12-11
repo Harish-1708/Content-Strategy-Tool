@@ -1,0 +1,47 @@
+{
+ "brief": "",
+ "brief_title": "",
+ "cost_usd": 0.0,
+ "ended": "2026-12-11T21:01:09Z",
+ "run": "openmontage-defi_snacks-2026-12-11",
+ "started": "2026-12-11T21:01:09Z",
+ "status": "stopped",
+ "steps": [
+  {
+   "cost_usd": 0.0,
+   "gate": null,
+   "input_hash": "d0393e7f19c4d2c1",
+   "note": "no brief, or its status is not 'ready', or it has an error violation: nothing is rendered from it",
+   "output": "not ready",
+   "provider": "",
+   "seconds": 0.0,
+   "status": "failed",
+   "step": "script check",
+   "tool": "brief"
+  },
+  {
+   "cost_usd": 0.0,
+   "gate": null,
+   "input_hash": "6f284a8030bd51b9",
+   "note": "the corpus is searched by the stock-search action; the renderer takes its own stock footage (Pixabay/Pexels)",
+   "output": "0 indexed picture(s)",
+   "provider": "",
+   "seconds": 0.0,
+   "status": "ok",
+   "step": "stock corpus",
+   "tool": "stock_corpus"
+  },
+  {
+   "cost_usd": 0.0,
+   "gate": null,
+   "input_hash": "2d3fdc144af53b91",
+   "note": "MoneyPrinterTurbo 0.0; storyboard slideshow (ffmpeg, silent) 0.0",
+   "output": "none",
+   "provider": "",
+   "seconds": 0.0,
+   "status": "failed",
+   "step": "choose renderer",
+   "tool": "score"
+  }
+ ]
+}

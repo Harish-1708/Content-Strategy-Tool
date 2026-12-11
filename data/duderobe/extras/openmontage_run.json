@@ -1,14 +1,19 @@
 {
+ "brief": "BR-0013",
+ "brief_title": "DudeRobe Holiday Gift for Mums",
  "cost_usd": 0.0,
- "ended": "2026-12-11T06:42:56Z",
+ "drive_links": {
+  "slideshow 1": "https://drive.google.com/file/d/1a53FN5xjbDZVl46ciX-9AZ4Jk7kf_rSg/view"
+ },
+ "ended": "2026-12-11T21:01:09Z",
  "run": "openmontage-duderobe-2026-12-11",
- "started": "2026-12-11T06:42:56Z",
+ "started": "2026-12-11T21:01:09Z",
  "status": "complete",
  "steps": [
   {
    "cost_usd": 0.0,
    "gate": null,
-   "input_hash": "b360e56db4c9709f",
+   "input_hash": "cd5d6cd0bd4d66bf",
    "note": "",
    "output": "ready",
    "provider": "",
@@ -36,7 +41,7 @@
    "note": "storyboard slideshow (ffmpeg, silent) 0.8327; MoneyPrinterTurbo 0.0",
    "output": "storyboard slideshow (ffmpeg, silent)",
    "provider": "",
-   "seconds": 0.001,
+   "seconds": 0.0,
    "status": "ok",
    "step": "choose renderer",
    "tool": "score"
@@ -48,7 +53,7 @@
    "note": "",
    "output": "1 clip(s) made, 0 failed",
    "provider": "",
-   "seconds": 10.469,
+   "seconds": 11.077,
    "status": "ok",
    "step": "render",
    "tool": "storyboard slideshow"
@@ -60,7 +65,7 @@
    "note": "",
    "output": "1 of 1 clip(s) have a readable length",
    "provider": "",
-   "seconds": 0.054,
+   "seconds": 0.043,
    "status": "ok",
    "step": "quality gate",
    "tool": "clip length"
