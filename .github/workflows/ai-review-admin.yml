@@ -1,0 +1,70 @@
+name: AI review queue admin
+
+# The AI review queue (data/_shared/ai_review.json): decided items that still carry the reason they were queued with
+# ("this lane requires human review") are shown with the reason they should read, the same wording a new decision gets.
+# correct-reasons changes NOTHING unless confirm_rewrite is on: ordering the rewrite is the owner's decision.
+# Decisions, who decided, when and the notes are never touched; nothing is sent anywhere.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_rewrite:
+        description: "Really rewrite the stale reason texts (OFF: it only shows the change; ordering the rewrite is the owner's decision)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogue-data
+  cancel-in-progress: false
+
+jobs:
+  correct-reasons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+
+      - name: Show (and, only when confirmed, correct) the stale reasons
+        env:
+          CONFIRM_REWRITE: ${{ inputs.confirm_rewrite }}
+        run: |
+          set -o pipefail
+          { echo "### AI review queue: stale reasons"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          code=0
+          args=(ai review --correct-reasons)
+          if [ "$CONFIRM_REWRITE" = "true" ]; then args+=(--confirm-rewrite); fi
+          python -m contentintel "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Save the data
+        if: always()
+        run: |
+          git config user.name "ai-review-admin"
+          git config user.email "ai-review-admin@users.noreply.github.com"
+          if [ -e data/_shared/ai_review.json ]; then git add -f data/_shared/ai_review.json; fi
+          if git diff --cached --quiet; then
+            echo "NOTHING TO SAVE: ai_review.json was not changed by this run"
+          else
+            git commit -m "AI review queue: reasons corrected $(date -u +%Y-%m-%dT%H:%MZ)"
+            bash .github/scripts/push-with-retry.sh
+          fi
+
+      - name: Keep the unsaved data (only when the save failed)
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unsaved-data
+          path: unsaved-data/
+          if-no-files-found: ignore
+          retention-days: 14

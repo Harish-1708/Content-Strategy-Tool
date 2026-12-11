@@ -104,7 +104,7 @@ jobs:
           git config user.name "mpt-job"
           git config user.email "mpt-job@users.noreply.github.com"
           add_each() { for f in "$@"; do if [ -e "$f" ]; then git add -f "$f"; else echo "not written by this run (skipped): $f"; fi; done; }
-          add_each data/*/extras/mpt_drafts.json data/*/extras/mpt_manifest.json
+          add_each data/*/extras/mpt_drafts.json data/*/extras/mpt_manifest.json data/*/extras/openmontage_run.json
           if git diff --cached --quiet; then
             echo "NOTHING TO SAVE: this run wrote no drafts record"
           else
