@@ -74,8 +74,8 @@ def correct_stale_reasons(queue, confirm=False):
     if not found:
         return ["no decided item still carries the reason it was queued with: nothing to correct"], 0
     lines = [f"{len(found)} decided item(s) still carry the reason \"{QUEUED_REASON}\" ({found[0][0]} to {found[-1][0]})" + ("" if len(found) == STALE_REASONS_EXPECTED else f" (the owner's list had {STALE_REASONS_EXPECTED}; this is what the saved data holds now)")]
-    for rid, fixed in found[:3]:
-        lines.append(f"  {rid}: would read: {fixed[:150]}")
+    for rid, fixed in found:                                                          # F26 2.7: every item is listed (17 of 17), each in full: no "first 3", no cut-off wording
+        lines.append(f"  {rid}: {'would read' if not confirm else 'now reads'}: {fixed}")
     if not confirm:
         lines.append("WOULD change the reason text only (no change made: add --confirm-rewrite / the confirm_rewrite input to make it)")
         return lines, 0
