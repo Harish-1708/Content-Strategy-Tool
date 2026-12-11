@@ -12,8 +12,13 @@ CALLS_PER_RUN = 6                                               # F16 N9: was 2 
 ITEMS_PER_CALL = 12
 CACHE_DAYS = 30
 CACHE_MAX = 300
-MONTH_CALL_CAP = 60
+MONTH_CALL_CAP = 60                                             # Voice discover's own courtesy allowance (unchanged)
 COUNTER = "seed_judge_calls"
+# F26 2.17: the Observatory's findings have their OWN counter and allowance, so clearing the 204 waiting findings cannot use up the Voice judge's 60 (and the Voice judge cannot use up the Observatory's). 204 findings = 17 batches of 12; a partial answer is asked once more,
+# so 34 calls is the worst case for the whole backlog; 12 calls a run per brand covers 144 findings per brand per run; 80 a month leaves room for what the Observatory finds afterwards. Small calls (a few hundred tokens each) on the free pool's own ranked lane.
+OBS_COUNTER = "observatory_judge_calls"
+OBS_MONTH_CALL_CAP = 80
+OBS_CALLS_PER_RUN = 12
 
 SYSTEM = ("You help a marketing team decide which trending topics could be useful to ONE brand. For each numbered topic say whether a marketer for this brand could turn it into content, an angle or a search idea "
           "that reaches the brand's audience. Say yes only when there is a real connection to what the brand sells, who it sells to or the interests of that audience; say no for unrelated news, politics, "
@@ -69,11 +74,13 @@ def judge_batch(judge, context, items):
     return parse(judge.json_task(SYSTEM, context + "\n\nTopics:\n" + "\n".join(lines), 600), len(items))
 
 
-def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage=None):
+def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage=None, counter=COUNTER, cap=None, per_run=None):
     """Split discovered items that are not about the brand into the two tiers.
     lane_ok(item, terms) -> bool is the shared-word test (tier 1). judge_for() -> a client or None, called only when tier 2 has something left to ask. `calls_left` is a one-item list shared by every topic of a run, so the per-run
     limit holds across topics; `usage` is the research ledger (month counters). `cache` is updated in place with the new verdicts.
     Returns {'priority': [...], 'judged': [...], 'dropped': n, 'unjudged': n, 'cached': n, 'calls': n, 'why': ''}."""
+    cap = MONTH_CALL_CAP if cap is None else cap
+    per_run = CALLS_PER_RUN if per_run is None else per_run
     out = {"priority": [], "judged": [], "dropped": 0, "unjudged": 0, "cached": 0, "calls": 0, "why": "", "judge": "", "new_yes": 0, "new_no": 0, "retried": 0, "retry_answered": 0}
     rest = []
     for it in items:
@@ -91,11 +98,11 @@ def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage
             out["dropped"] += 1
     if not waiting:
         return out
-    if usage is not None and usage.month_used(COUNTER) >= MONTH_CALL_CAP:
-        out["unjudged"], out["why"] = len(waiting), f"this month's limit of {MONTH_CALL_CAP} judge calls was used"
+    if usage is not None and usage.month_used(counter) >= cap:
+        out["unjudged"], out["why"] = len(waiting), f"this month's limit of {cap} judge calls was used"
         return out
     if calls_left[0] <= 0:
-        out["unjudged"], out["why"] = len(waiting), f"this run's limit of {CALLS_PER_RUN} judge call(s) was used"
+        out["unjudged"], out["why"] = len(waiting), f"this run's limit of {per_run} judge call(s) was used"
         return out
     judge = judge_for()
     if judge is None:
@@ -103,15 +110,15 @@ def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage
         return out
     context = brand_context(slug, terms)
     for start in range(0, len(waiting), ITEMS_PER_CALL):
-        if calls_left[0] <= 0 or (usage is not None and usage.month_used(COUNTER) >= MONTH_CALL_CAP):
+        if calls_left[0] <= 0 or (usage is not None and usage.month_used(counter) >= cap):
             out["unjudged"] += len(waiting) - start
-            out["why"] = f"this run's limit of {CALLS_PER_RUN} judge call(s) (or the month's limit of {MONTH_CALL_CAP}) was used"
+            out["why"] = f"this run's limit of {per_run} judge call(s) (or the month's limit of {cap}) was used"
             break
         chunk = waiting[start:start + ITEMS_PER_CALL]
         calls_left[0] -= 1
         out["calls"] += 1
         if usage is not None:
-            usage.charge(COUNTER, 1)
+            usage.charge(counter, 1)
         try:
             verdicts = judge_batch(judge, context, chunk)
             out["judge"] = str(getattr(judge, "last_route", "") or "") or out["judge"]                  # F14 item 13: the summary names who judged (provider/model, or claude)
@@ -120,11 +127,11 @@ def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage
             out["why"] = f"the pool had no answer ({type(exc).__name__}: {str(exc)[:100]})"
             break
         missing = [i for i in range(len(chunk)) if i not in verdicts]
-        if missing and calls_left[0] > 0 and (usage is None or usage.month_used(COUNTER) < MONTH_CALL_CAP):      # F18 N9: a model that answered for only some of a batch (Voice #66: 13 of 18 for one brand) is asked ONCE more for just the ones it skipped
+        if missing and calls_left[0] > 0 and (usage is None or usage.month_used(counter) < cap):      # F18 N9: a model that answered for only some of a batch (Voice #66: 13 of 18 for one brand) is asked ONCE more for just the ones it skipped
             calls_left[0] -= 1
             out["calls"] += 1
             if usage is not None:
-                usage.charge(COUNTER, 1)
+                usage.charge(counter, 1)
             try:
                 again = judge_batch(judge, context, [chunk[i] for i in missing])
                 for j, i in enumerate(missing):

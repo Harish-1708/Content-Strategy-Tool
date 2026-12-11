@@ -168,7 +168,8 @@ def reddit_lane(path="research.yaml"):
         return "always"
 
 
-REDDIT_NO_LOGIN_ACTOR = "trudax/reddit-scraper-lite"
+REDDIT_NO_LOGIN_ACTOR = "hyperbach/apify-reddit-api"                    # F26 2.1: trudax/reddit-scraper-lite v6 (2026-11-12) refuses a search without a login cookie, so it is no longer a no-login actor; this one documents that it runs logged out, search included
+REDDIT_NO_LOGIN_BACKUPS = ("aolmo/reddit-lite",)                         # tried after it, in order (searches only inside a named community)
 
 
 def reddit_fallback_actor(path="research.yaml"):
@@ -604,6 +605,23 @@ def cycle_start(ends):
         return ""
 
 
+def _next_starts(readings, history_start):
+    """[(key number, the first cycle start on or after the history's start)]: a key whose CURRENT cycle began before the history did counts from its next cycle (its `ends` date)."""
+    out = []
+    for i, r in enumerate((x for x in readings if x is not None), 1):
+        if not r.get("ends"):
+            continue
+        start = cycle_start(r["ends"])
+        out.append((i, start if (history_start and start and start >= history_start) else str(r["ends"])[:10]))
+    return out
+
+
+def first_countable_date(readings, history_start):
+    """The first day a day-by-day window can be counted (F26 2.6): the LATEST of every key's first cycle start that is not before the history's start. '' when no key states its cycle."""
+    days = [d for _, d in _next_starts(readings, history_start)]
+    return max(days) if days else ""
+
+
 def reconcile_lines(readings, daily, today, price=0.005):
     """F24 2.6: what the item counters can and cannot say about what Apify billed. The counters are ONE shared figure per calendar month; each key is billed on its own cycle (the cycles end on different days), so the billed total and the counters cover different periods and are NOT compared directly.
     What can be said: items counted since the earliest cycle start, priced at the highest item price (0.005), are a CEILING for the money those items can have cost; Apify's billed total above that ceiling means something other than counted items was billed (start fees, compute, proxies) or the counters missed items. Billed total at or under the ceiling is consistent, nothing more.
@@ -619,11 +637,16 @@ def reconcile_lines(readings, daily, today, price=0.005):
     lines = ["  reconcile: the counters are one shared figure per calendar month; the keys' billing cycles start " + ", ".join(f"key {i}: {cycle_start(r['ends'])}" for i, r in enumerate((x for x in readings if x is not None), 1) if r.get("ends"))
              + ", so the billed total and the monthly counters cover different periods and are not compared as they are"]
     if not daily or min(daily) > earliest:
-        lines.append("  reconcile: the day-by-day item history " + (f"starts {min(daily)}" if daily else "is empty (it begins with this version)") + f", after the earliest cycle start ({earliest}): the window cannot be counted yet; the first run after the history reaches {earliest} does it")
+        first = first_countable_date(readings, min(daily) if daily else "")
+        lines.append("  reconcile: the day-by-day item history " + (f"starts {min(daily)}" if daily else "is empty (it begins with this version)") + f", AFTER the earliest cycle start ({earliest}), and it only ever grows forward from its start, so that start can never be reached backwards. "
+                     + (f"The window can first be counted by the first run on or after {first}: from then on every key's current cycle began after the history did" if first else "The window can first be counted once every key has begun a cycle after the history started")
+                     + (f" ({'; '.join(f'key {i}: next cycle starts {d}' for i, d in _next_starts(readings, min(daily) if daily else ''))})" if first else ""))
         return lines
     items = sum(v for day, v in daily.items() if earliest <= day <= today)
-    ceiling = round(items * price, 2)
-    verdict = "consistent (the billed total is at or under the ceiling)" if billed <= ceiling + 0.005 else "OVER the ceiling: something other than counted items was billed (start fees, compute, proxies), or the counters missed items"
+    ceiling = items * price
+    keys_read = sum(1 for r in readings if r is not None)
+    items_ceiling = items * price
+    verdict = "consistent (the billed total is at or under the ceiling, allowing a cent of rounding for each key's reading)" if billed <= items_ceiling + 0.005 * keys_read else "OVER the ceiling: something other than counted items was billed (start fees, compute, proxies), or the counters missed items"
     lines.append(f"  reconcile: {items:g} item(s) counted from {earliest} to {today}, priced at the highest item price ({price}) = ${ceiling:.2f} at most; Apify billed ${billed:.2f} across the keys' cycles: {verdict}")
     return lines
 
@@ -645,9 +668,10 @@ def delta_lines(readings, previous, lifetime_items, today, price=0.005):
         return [f"  reconcile (since the last reading, {previous.get('at', '?')}): key(s) {', '.join(map(str, unread))} could not be read, so the interval is not compared"]
     billed = round(sum(b - a for a, b in zip(before, now_used)), 2)
     items = max(0.0, float(lifetime_items) - float(previous.get("items") or 0))
-    ceiling = round(items * price, 2)
-    verdict = "consistent (billed is at or under the ceiling)" if billed <= ceiling + 0.005 else "OVER the ceiling: something other than counted items was billed (start fees, compute, proxies), or the counters missed items"
-    return [f"  reconcile (since the last reading, {previous.get('at', '?')}): Apify billed +${billed:.2f}; the counters added {items:g} item(s), at the highest item price ({price}) = ${ceiling:.2f} at most: {verdict}"]
+    ceiling = items * price
+    delta_tol = 0.005 * 2 * len(now_used)                                                      # both readings are given to the cent: each can be half a cent off, so the difference of two readings per key can be a cent off
+    verdict = "consistent (billed is at or under the ceiling, allowing the half cent each reading can be off by)" if billed <= items * price + delta_tol else "OVER the ceiling: something other than counted items was billed (start fees, compute, proxies), or the counters missed items"
+    return [f"  reconcile (since the last reading, {previous.get('at', '?')}): Apify billed +${billed:.2f}; the counters added {items:g} item(s), at the highest item price ({price}) = ${ceiling:.3f} at most (readings are to the cent): {verdict}"]
 
 
 def best_key_left(client):

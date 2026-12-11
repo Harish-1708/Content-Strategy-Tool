@@ -24,7 +24,7 @@ def _read_text(path):
 def add_parsers(sub, common):
     p = sub.add_parser("batch3", help="forecasting (TimesFM), the CLIP stock corpus, MoneyPrinterTurbo drafts (off until a host is ready) and the Concat gate")
     common(p)
-    p.add_argument("--action", choices=["forecast", "stock-index", "stock-search", "mpt-drafts", "mpt-hooks", "mpt-status", "openmontage", "concat-discover", "concat-gate", "concat-auto"], required=True)
+    p.add_argument("--action", choices=["forecast", "stock-index", "stock-search", "mpt-drafts", "mpt-hooks", "mpt-status", "avif-proof", "openmontage", "concat-discover", "concat-gate", "concat-auto"], required=True)
     p.add_argument("--brand", default="all")
     p.add_argument("--query", default="", help="stock-search: the script line or idea to find a picture for")
     p.add_argument("--hooks", default="", help="mpt-hooks: other opening lines, separated by |")
@@ -331,7 +331,9 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
     for slug in _slugs(args):
         last = store.read_extra(slug, "last_brief")
         run = OM.Manifest(f"openmontage-{slug}-{now[:10]}", Path(args.data_dir) / slug / "extras" / "openmontage_run.json", now)
-        step = run.start("script check", "brief", {"brand": slug})
+        run.data["brief"] = (last or {}).get("id", "")                                                  # F26 1.7: the manifest names the brief it was made from
+        run.data["brief_title"] = (last or {}).get("title", "")
+        step = run.start("script check", "brief", {"brand": slug, "brief": (last or {}).get("id", "")})
         ok_script = bool(last and last.get("status") == "ready" and not [v for v in (last.get("violations") or []) if v.get("severity") == "error"])
         run.finish(step, output="ready" if ok_script else "not ready", ok=ok_script, note="" if ok_script else "no brief, or its status is not 'ready', or it has an error violation: nothing is rendered from it")
         corpus = OM.StockCorpus(Path(args.data_dir) / slug / "extras" / "stock_corpus.json")
@@ -353,7 +355,7 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
             code = code or 1
             continue
         if best["name"].startswith("storyboard slideshow"):                                                 # MoneyPrinterTurbo is not reachable and the scored choice is the slideshow: it renders, it does not stop
-            rc = _render_slideshow(slug, store, run, kw.get("runner"), kw.get("fetch"))
+            rc = _render_slideshow(slug, store, run, kw.get("runner"), kw.get("fetch"), args=args, now=now)
             run.close(now)
             code = code or rc
             continue
@@ -381,7 +383,7 @@ def _slideshow_candidate(store, slug, corpus):
             "capability": round(0.4 + 0.4 * cover + 0.2 * held, 2), "terms": 1.0}
 
 
-def _render_slideshow(slug, store, run, runner=None, fetch=None):
+def _render_slideshow(slug, store, run, runner=None, fetch=None, args=None, now=""):
     import subprocess
     from . import storyboard_render as SR
     boards = [b for b in ((store.read_extra(slug, "storyboard") or {}).get("boards") or []) if isinstance(b, dict) and b.get("status") == "ok"]
@@ -398,8 +400,20 @@ def _render_slideshow(slug, store, run, runner=None, fetch=None):
     lengths = [SR.probe_seconds(r["video"]) for r in made] if runner is None else [r["seconds"] for r in made]
     whole = [x for x in lengths if x]
     run.finish(step, output=f"{len(whole)} of {len(made)} clip(s) have a readable length", ok=len(whole) == len(made) and bool(made), note="")
+    if made and args is not None and CG_keep(args):                                                       # F26 item 13: a slideshow draft is kept in the brand's Drive folder (Drafts) like every other draft, not only in the 7-day run artifact
+        links = {}
+        note = _keep_drafts(slug, args, [{"label": f"slideshow {i}", "path": r["video"], "passed": True} for i, r in enumerate(made, 1)], now, links)
+        print(f"openmontage: {slug}: {note}")
     print(f"openmontage: {slug}: MoneyPrinterTurbo was not the scored choice, so the storyboard slideshow rendered {len(made)} silent clip(s) to {outdir}" + (f"; {len(bad)} failed: {bad[0][:120]}" if bad else ""))
     return 0 if made and not bad else 1
+
+
+def CG_keep(args):
+    """Drafts are kept in Drive unless mpt.yaml says keep_in_drive: false (it is true by default)."""
+    try:
+        return bool(MPT.load_config(getattr(args, "mpt_config", "mpt.yaml"))["keep_in_drive"])
+    except Exception:                                                                       # noqa: BLE001
+        return True
 
 
 def argparse_copy(args, action):
@@ -409,7 +423,41 @@ def argparse_copy(args, action):
     return new
 
 
+def run_avif_proof(args, store, now, **kw):
+    """F26 P4b: proves, on the machine that runs it, that an AVIF picture is opened and turned into a real JPEG before MoneyPrinterTurbo sees it. No brand, no catalogue entry and no decision are needed: the proof makes a real AVIF file with the same
+    picture library the drafts use, sends it through the very function that prepares every draft picture (draft_media.fetch_pictures) as if a shop CDN had served it, and opens what comes out. Says PASSED or FAILED, and why."""
+    import io
+    import tempfile
+    try:
+        from PIL import Image, features
+    except ImportError:
+        print("avif-proof: FAILED: the Pillow picture library is not installed here")
+        return 1
+    if not features.check("avif"):
+        print("avif-proof: FAILED: this Pillow build cannot read AVIF (the drafts would drop AVIF pictures here): the pinned Pillow must be 11.3 or newer")
+        return 1
+    buf = io.BytesIO()
+    Image.linear_gradient("L").resize((900, 1200)).convert("RGB").save(buf, "AVIF", quality=60)
+    avif = buf.getvalue()
+    if avif[4:12] not in (b"ftypavif", b"ftypavis"):
+        print("avif-proof: FAILED: the test file is not an AVIF")
+        return 1
+    converted, out = [], Path(tempfile.mkdtemp(prefix="avif-proof-"))
+    got, notes = DM.fetch_pictures([("https://cdn.example/products/robe.jpg", "proof")], out, lambda u: avif, converted=converted)
+    if not got:
+        print(f"avif-proof: FAILED: the AVIF picture was dropped: {'; '.join(notes)}")
+        return 1
+    data = Path(got[0][0]).read_bytes()
+    with Image.open(io.BytesIO(data)) as im:
+        fmt, size = im.format, im.size
+    ok = fmt == "JPEG" and data[:2] == b"\xff\xd8" and any("AVIF" in c for c in converted)
+    print(f"avif-proof: {'PASSED' if ok else 'FAILED'}: an AVIF picture ({len(avif)} bytes) served under a .jpg name came out as a real {fmt} {size[0]}x{size[1]} ({'; '.join(converted) or 'no conversion note'}); Pillow {Image.__version__}")
+    return 0 if ok else 1
+
+
 def run_batch3(args, store, now, **kw):
+    if args.action == "avif-proof":
+        return run_avif_proof(args, store, now)
     if args.action == "openmontage":
         return run_openmontage(args, store, now, **{k: v for k, v in kw.items() if k in ("environ", "http", "fetch", "probe", "sleep", "getter")})
     if args.action == "forecast":

@@ -818,6 +818,22 @@ def apify_rows(platform, url, client, usage=None, now="", keys=4, environ=None):
                 refreshed_note = " (and a token refreshed from the stored session was refused too)"
         else:
             refreshed_note = f" (a refresh from the stored session was tried: {why or 'it gave back the same token'})"
+    if last is not None and platform == "reddit":                                                      # v25 (F26 2.1): the token actor refused every token: the documented no-login actors read the same public page without any login
+        from . import reddit_posts as RP
+        sub_m = __import__("re").search(r"reddit\.com/r/([A-Za-z0-9_]+)", str(url))
+        tried = []
+        for alt in RP.NO_LOGIN_ACTORS:
+            try:
+                items = client.run(alt, RP.no_login_payload((sub_m.group(1) if sub_m else "reddit"), sub_m.group(1) if sub_m else "", count), max_items=count, max_cost_usd=APIFY_PAGE_CEILING)
+            except Exception as exc:                                                         # noqa: BLE001
+                tried.append(f"{alt}: {type(exc).__name__}: {str(exc)[:120]}")
+                continue
+            if any(RP.normalize_post(d) for d in (items or []) if isinstance(d, dict)):
+                actor, last, refreshed_note = alt, None, f" (the token actor refused: {last[1][:120]}; read through the no-login actor {alt})"
+                break
+            tried.append(f"{alt}: no usable post")
+        else:
+            refreshed_note += " (the no-login actors failed too: " + "; ".join(tried) + ")"
     if last is not None:
         from . import voice as VOICE2
         claims = VOICE2.reddit_token_report(os.environ if environ is None else environ) if platform == "reddit" else []

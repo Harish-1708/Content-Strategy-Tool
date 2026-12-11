@@ -92,6 +92,8 @@ _OFFERS = re.compile(
     r"\b\d{1,3}\s*%\s*off\b|\bsave\s+(?:up to\s+)?\$?\d+\s*%?|\b(?:buy|get)\s+(?:one|1|two|2|three|3)\s+(?:get|free)\b|\bbogo\b|\bfree\s+(?:shipping|delivery|returns|gift)\b|"
     r"\b(?:discount|promo|coupon|voucher|referral)\s+code\b|\buse\s+code\b|\bcoupon\b|\b(?:flash|final|clearance|holiday|summer|winter)\s+sale\b|\bon\s+sale\b|"
     r"\blimited[- ]time\s+(?:offer|deal|discount|price)\b|(?<![\w$])\$\d+(?:\.\d\d)?\s+off\b|\bmoney[- ]back\s+guarantee\b|\bfree\s+trial\b", re.I)
+SEVERITY_OFFER_CONDITION = "error"
+_OFFER_CONDITION = re.compile(r"\b(?:over|above|minimum(?:\s+spend)?(?:\s+of)?|spend(?:ing)?|orders?\s+of|min\.?)\s+\$\s?(\d{1,6}(?:,\d{3})*(?:\.\d\d)?)", re.I)      # F26: the threshold of an offer ("over $128") is part of the offer
 _MATERIAL = re.compile(r"(\d{1,3})\s*%\s*((?:[A-Za-z][A-Za-z-]*\s+){0,2}?)(" + "|".join(_FIBRES) + r")\b", re.I)
 _POCKETS = re.compile(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\s+(?:[A-Za-z]+\s+)?pockets?\b", re.I)
 _NUTRITION = re.compile(r"(\d+(?:\.\d+)?)\s*(g|mg|grams?)\s*(?:of\s+)?(protein|sugars?|fib(?:er|re)|fat|carbs?|carbohydrates?|sodium|caffeine)\b|"
@@ -157,6 +159,12 @@ def check_text(text, evidence, claims=(), claim_rules=None):
     for phrase, m in _spans(text, _OFFERS):
         seen_offer_spans.append(m.span())
         flag("offer_not_provided", "error", f"the offer '{phrase.strip()}' was not provided: state no offer, discount or guarantee unless the brief allows it", phrase)
+    for phrase, m in _spans(text, _OFFER_CONDITION):                      # F26 2.5: "30% off all orders over $128": a condition the allowed offer does not state is not allowed, even when $128 is a real catalogue price
+        if any(0 <= m.start() - s <= 80 for s, _e in seen_offer_spans):
+            amount = float(m.group(1).replace(",", ""))
+            if not any(f"{amount:g}" in a or f"{amount:.2f}" in a for a in allowed):
+                flag("offer_not_provided", SEVERITY_OFFER_CONDITION, f"the offer condition '{phrase.strip()}' is not part of the offer the brief allows: state the offer exactly as the site shows it, with no minimum spend it does not state", phrase)
+                seen_offer_spans.append(m.span())
     for phrase, m in _spans(text, _MONEY):
         if any(s <= m.start() < e or s < m.end() <= e for s, e in seen_offer_spans):
             continue                                                     # "$10 off" is an offer, already reported

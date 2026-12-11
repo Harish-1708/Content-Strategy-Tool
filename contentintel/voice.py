@@ -476,13 +476,16 @@ class ApifyVoice:
             notes.append(f"reddit: the Reddit actor failed ({self._hide(scrub(str(exc), 160))}); the public Reddit archive is asked instead")
         if actor and self.committed_usd + self.ceiling("reddit") <= self.run_usd_cap and not self.reddit_fallback_tried:
             self.reddit_fallback_tried = True
-            try:
-                raw = self.apify.run(actor, {"searches": [topic], "searchPosts": True, "searchComments": False, "skipComments": True, "maxItems": n, "maxPostCount": n, "sort": "top"}, max_items=n, max_cost_usd=self.ceiling("reddit"))
-                notes.append(f"reddit: the no-login actor {actor} returned {len(raw)} post(s) for {topic!r}")
-                if raw:
-                    return raw
-            except Exception as exc2:                                             # noqa: BLE001
-                notes.append(f"reddit: the no-login actor {actor} failed too: {exc2.__class__.__name__}: {self._hide(scrub(str(exc2), 300))}; asking the public Reddit archive")
+            from .apify import REDDIT_NO_LOGIN_BACKUPS
+            for alt in [actor] + [a for a in REDDIT_NO_LOGIN_BACKUPS if a != actor]:       # F26: the configured no-login actor, then its backups, each under the same call ceiling
+                try:
+                    raw = self.apify.run(alt, {"searches": [topic], "searchPosts": True, "searchComments": False, "skipComments": True, "maxItems": n, "maxPostCount": n, "sort": "top"}, max_items=n, max_cost_usd=self.ceiling("reddit"))
+                    notes.append(f"reddit: the no-login actor {alt} returned {len(raw)} post(s) for {topic!r}")
+                    if raw:
+                        return raw
+                except Exception as exc2:                                         # noqa: BLE001
+                    notes.append(f"reddit: the no-login actor {alt} failed too: {exc2.__class__.__name__}: {self._hide(scrub(str(exc2), 300))}")
+            notes.append("reddit: asking the public Reddit archive")
         rows, said = reddit_archive.search(topic, n, http=self.archive_http)
         notes.append(f"reddit: {said}")
         return rows or None

@@ -53,10 +53,10 @@ def bring_in(store, brand, snaps, now, run_id, terms, lane_ok, judge_for, usage=
     """(rows saved, lines): the two tiers applied to what the Observatory found, then one collected record with the kept rows (the ones the store already holds are not saved again)."""
     items = items_for(store, brand.slug, snaps, now, days)
     if not items:
-        return 0, [f"{brand.slug}: the Observatory has nothing new to bring in (no competitor candidates or notable changes yet); judge allowance: 0 of this brand's {SJ.CALLS_PER_RUN} call(s) used (the allowance is per brand, not shared)"]
+        return 0, [f"{brand.slug}: the Observatory has nothing new to bring in (no competitor candidates or notable changes yet); judge allowance: 0 of this brand's {SJ.OBS_CALLS_PER_RUN} call(s) used (the allowance is per brand, not shared)"]
     cache = SJ.load_cache(store, brand.slug, now)
-    calls_left = calls_left if calls_left is not None else [SJ.CALLS_PER_RUN]
-    two = SJ.run(brand.slug, items, terms, lane_ok, judge_for, cache, now, calls_left=calls_left, usage=usage)
+    calls_left = calls_left if calls_left is not None else [SJ.OBS_CALLS_PER_RUN]
+    two = SJ.run(brand.slug, items, terms, lane_ok, judge_for, cache, now, calls_left=calls_left, usage=usage, counter=SJ.OBS_COUNTER, cap=SJ.OBS_MONTH_CALL_CAP, per_run=SJ.OBS_CALLS_PER_RUN)
     SJ.save_cache(store, brand.slug, cache)
     known = {i.get("item_id") for rec in store.read_collected(brand.slug) for i in rec.get("items", [])}
     rows = [row_of(i, "priority") for i in two["priority"]] + [row_of(i, "judged") for i in two["judged"]]
@@ -65,7 +65,7 @@ def bring_in(store, brand, snaps, now, run_id, terms, lane_ok, judge_for, usage=
         store.append_collected(brand.slug, {"at": now, "run": run_id, "source": SOURCE, "key": C._key(SOURCE, ["observatory"]), "seeds": {"observatory": len(items)},
                                             "via": "observatory", "from_site_data": len(fresh), "from_links": 0, "items": fresh})
     line = (f"{brand.slug}: {len(items)} Observatory finding(s): {len(two['priority'])} priority (shares a word with the brand's own terms), {len(two['judged'])} judged useful by the pool, "
-            f"{two['dropped']} dropped, {two['unjudged']} left for the next run" + (f"; {len(rows) - len(fresh)} of the kept ones were already in the Idea Bank and are not saved again (by design: one item per finding)" if len(rows) > len(fresh) else "") + (f" ({two['why']})" if two["why"] else "") + (f"; judge: {two['judge']}" if two.get("judge") else "") + f"; judge allowance: {two['calls']} of this brand's {SJ.CALLS_PER_RUN} call(s) used (the allowance is per brand, not shared)" + f"; {len(fresh)} new item(s) saved for the Idea Bank")
+            f"{two['dropped']} dropped, {two['unjudged']} left for the next run" + (f"; {len(rows) - len(fresh)} of the kept ones were already in the Idea Bank and are not saved again (by design: one item per finding)" if len(rows) > len(fresh) else "") + (f" ({two['why']})" if two["why"] else "") + (f"; judge: {two['judge']}" if two.get("judge") else "") + f"; judge allowance: {two['calls']} of this brand's {SJ.OBS_CALLS_PER_RUN} call(s) used (the allowance is per brand, not shared)" + f"; {len(fresh)} new item(s) saved for the Idea Bank")
     return len(fresh), [line]
 
 
@@ -90,7 +90,7 @@ def run_observatory_ideas(args, store, now, judge=None):
     for slug in list_brand_slugs(args.brands_dir) if args.brand == "all" else [args.brand]:
         brand = load_brand(slug, args.brands_dir)
         terms = AF.terms_from_files(args.brands_dir, slug, store, include_competitors=True)
-        added, lines = bring_in(store, brand, snaps, now, run_id, terms, _lane_ok, judge or (lambda: None), usage=usage, calls_left=allowance.setdefault(slug, [SJ.CALLS_PER_RUN]), days=args.days)
+        added, lines = bring_in(store, brand, snaps, now, run_id, terms, _lane_ok, judge or (lambda: None), usage=usage, calls_left=allowance.setdefault(slug, [SJ.OBS_CALLS_PER_RUN]), days=args.days)
         total += added
         for line in lines:
             print(line)

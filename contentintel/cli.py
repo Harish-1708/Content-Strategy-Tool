@@ -146,7 +146,7 @@ def build_parser():
     p.add_argument("--include-maybe", action="store_true", help="also use rows marked Maybe")
     p.add_argument("--kind", choices=["video", "static", "carousel", "cuts"], default="", help="what the concepts are: video (the default), static images for a designer, carousels of cards, or cuts (edits of the footage inventory); a revision keeps its brief's kind")
     p.add_argument("--for", dest="for_person", default="", help="who the brief is for (shown at the top of the document)")
-    p.add_argument("--offer", default="", help="the ONE offer for this brief, exactly as written in the brand's claim_rules.allowed_offers (the guard list: any other offer is an error); blank means no offer is stated")
+    p.add_argument("--offer", default="", help="the ONE offer for this brief, as the brand's own site states it today (the tool reads the site fresh and prints the offer only when the site shows every number in it; otherwise it is dropped and reported as an error); blank means no offer is stated")
     p.add_argument("--revise", default="", help="revise a saved brief (for example BR-0001) that needs review: the checks' and the reviewer's problems are fixed, each round saved as a new brief that says which one it revises")
     p.add_argument("--rounds", type=int, default=2, help="with --revise: at most this many rounds, stopping as soon as a brief is ready")
     p.add_argument("--research-config", default="research.yaml")

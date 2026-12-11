@@ -24,6 +24,17 @@ PER_QUERY = 10
 MAX_QUERIES = 4
 MAX_ACTOR_CALLS = 3                    # per BRAND (F20 M17): a single count for the whole run let the first brand use all 3, so the next two brands never asked the actor and read 0 posts (Collect #86: DeFi used the 3 calls, DudeRobe and Swoveralls got the archive alone, which timed out, and the step exited 1)
 ACTOR_CEILING_USD = 0.25
+# v25 (F26 2.1): trudax/reddit-scraper-lite v6 (2026-11-12) answers "Invalid input" to a search unless it gets a Reddit login cookie (the reddit_session value; the page never mentions token_v2) and refuses the token we hold. The two actors below are the actors' own
+# documented drop-ins that need NO login at all (their pages say so): tried in this order, only after the token actor refused, each under the same per-call money ceiling, then the public archive as before. No cookie is sent to them.
+NO_LOGIN_ACTORS = ("hyperbach/apify-reddit-api", "aolmo/reddit-lite")
+
+
+def no_login_payload(query, subreddit, n):
+    """The input of the no-login actors: a search INSIDE a named community (logged-out search elsewhere is refused by Reddit to servers, the pages say), or, with no community, the query as a start URL search page is not supported, so a plain `searches` run."""
+    payload = {"searches": [query], "searchPosts": True, "searchComments": False, "skipComments": True, "maxItems": n, "maxPostCount": n, "sort": "top"}
+    if subreddit:
+        payload["searchCommunityName"] = subreddit
+    return payload
 
 
 def queries_for(cfg, brand_name=""):
@@ -54,7 +65,10 @@ def normalize_post(d, term=""):
     url = str(d.get("url") or d.get("link") or d.get("permalink") or "")
     if url.startswith("/"):
         url = "https://www.reddit.com" + url
-    ident = str(d.get("id") or d.get("parsedId") or "").strip()
+    kind = str(d.get("dataType") or d.get("record_type") or "post").strip().lower()
+    if kind not in ("post", "posts", "t3", "submission", ""):                                      # v25: the no-login actors also return comment, community, user and summary ("target") rows: only posts are kept
+        return None
+    ident = re.sub(r"^t3_", "", str(d.get("id") or d.get("parsedId") or "").strip())
     if not ident:
         m = re.search(r"/comments/([a-z0-9]+)", url)
         ident = m.group(1) if m else ""
@@ -64,12 +78,12 @@ def normalize_post(d, term=""):
         text = ""
     if not ident or not (title or text):
         return None
-    sub = str(d.get("subreddit") or d.get("communityName") or d.get("parsedCommunityName") or "").strip()
+    sub = str(d.get("subreddit") or d.get("communityName") or d.get("parsedCommunityName") or d.get("community") or "").strip()
     return C._row(SOURCE, ident, handle=re.sub(r"^r/", "", sub), title=title, text=text or title,
                   url=url if url.startswith("http") else f"https://www.reddit.com/comments/{ident}/",
-                  posted_at=C._iso(d.get("createdAt") or d.get("created_utc") or d.get("createdAtISO")),
+                  posted_at=C._iso(d.get("createdAt") or d.get("created_utc") or d.get("createdAtISO") or d.get("created_at")),
                   likes=C._first_number(d.get("score"), d.get("upVotes")),
-                  comments=C._first_number(d.get("numComments"), d.get("numberOfComments"), d.get("num_comments")),
+                  comments=C._first_number(d.get("numComments"), d.get("numberOfComments"), d.get("num_comments"), d.get("comments_total")),
                   found_via=term)
 
 
@@ -141,6 +155,24 @@ def _read_with_actor(apify, token, query, subreddit, n):
     return apify.run(ACTOR, payload, max_items=n, max_cost_usd=ACTOR_CEILING_USD)
 
 
+def _read_no_login(apify, query, subreddit, n):
+    """(raw rows, actor id, notes): the no-login actors in order; the first one that returns at least one post wins; the notes say what each refused. Raises the last error when every one failed."""
+    notes, last = [], None
+    for actor in NO_LOGIN_ACTORS:
+        try:
+            raw = apify.run(actor, no_login_payload(query, subreddit, n), max_items=n, max_cost_usd=ACTOR_CEILING_USD)
+        except Exception as exc:                                                        # noqa: BLE001 - one actor's refusal is a note, then the next
+            last = exc
+            notes.append(f"{actor} refused ({exc.__class__.__name__}: {str(exc)[:160]})")
+            continue
+        if any(normalize_post(d, query) for d in raw if isinstance(d, dict)):
+            return raw, actor, notes
+        notes.append(f"{actor} returned no usable post")
+    if last is not None and len(notes) == len(NO_LOGIN_ACTORS) and all("refused" in x for x in notes):
+        raise last
+    return [], "", notes
+
+
 def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), archive_http=None, per_query=PER_QUERY, actor_state=None):
     """(saved_new, notes) for one brand. Nothing to search for: a plain line saying what to add. `actor_state` is shared by all brands of one run, so one broken actor call stops the actor for the whole run."""
     pairs = queries_for(cfg, getattr(brand, "name", "") or brand.slug)
@@ -155,13 +187,29 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
         if apify is not None and not state.get("dead") and state.get("calls_" + brand.slug, 0) < MAX_ACTOR_CALLS:
             state["calls_" + brand.slug] = state.get("calls_" + brand.slug, 0) + 1
             try:
+                if state.get("token_actor_dead"):                                         # the token actor already refused this run: go straight to the lane that answered, no second wasted call
+                    raise RuntimeError("the token actor refused earlier in this run")
                 raw = _read_with_actor(apify, tokens[0] if tokens else "", query, sub, per_query)
                 rows = [r for r in (normalize_post(d, query) for d in raw if isinstance(d, dict)) if r]
                 via = "apify"
                 notes.append(f"{brand.slug}: the Reddit actor returned {len(raw)} item(s) for {query!r}{' in r/' + sub if sub else ''}, {len(rows)} usable")
-            except Exception as exc:                                                    # noqa: BLE001 - a refusal or an outage is a note, then the archive
-                state["dead"] = True
-                notes.append(f"{brand.slug}: the Reddit actor failed ({exc.__class__.__name__}: {str(exc)[:300]}); it is left alone for the rest of this run and the public archive is used")
+            except Exception as exc:                                                    # noqa: BLE001 - a refusal or an outage is a note, then the no-login actors, then the archive
+                notes.append(f"{brand.slug}: the Reddit actor failed ({exc.__class__.__name__}: {str(exc)[:300]})")
+                try:
+                    raw, used, said_n = _read_no_login(apify, query, sub, per_query) if not state.get("no_login_dead") else ([], "", [])
+                except Exception as exc2:                                               # noqa: BLE001
+                    raw, used, said_n = [], "", [f"every no-login actor failed ({exc2.__class__.__name__}: {str(exc2)[:200]})"]
+                    state["no_login_dead"] = True
+                notes.extend(f"{brand.slug}: {x}" for x in said_n)
+                rows = [r for r in (normalize_post(d, query) for d in raw if isinstance(d, dict)) if r]
+                if rows:
+                    via = "apify-no-login"
+                    state["lane"] = used
+                    state["token_actor_dead"] = True
+                    notes.append(f"{brand.slug}: the no-login actor {used} returned {len(raw)} item(s) for {query!r}{' in r/' + sub if sub else ''}, {len(rows)} usable")
+                else:
+                    state["dead"] = True
+                    notes.append(f"{brand.slug}: the Reddit actors are left alone for the rest of this run and the public archive is used")
         elif apify is None and not state.get("said_no_apify"):
             state["said_no_apify"] = True
             notes.append("no APIFY_TOKEN: the Reddit actor was not used; the public archive is the only route")

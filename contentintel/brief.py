@@ -17,6 +17,7 @@ import re
 from . import claimcheck
 from . import connections as CONN
 from . import motion_prompts as MOTION
+from . import offers as OFFERS
 from . import openverse as OPENVERSE
 from . import pace as PACE
 from . import videometa as VMETA
@@ -56,6 +57,8 @@ REVISE_ADDENDUM = (" You are REVISING a brief that was checked and sent back. Fi
                    "never restate a blocked claim (replace it with something approved), and return the full revised brief in the same JSON shape."
                    + " The ASK is what every hook must confirm: speak to the person the ask names (the buyer) about the product being given, and never write a concept as if that person were the one RECEIVING the product unless the ask says so.")
 
+ASK_ADDENDUM = (" THE ASK decides who every concept speaks to. Read the ask first: the person it names is who each hook, headline and script addresses (the BUYER, the person who decides to buy, unless the ask clearly says that person only RECEIVES the product). "
+                "Write no concept as if that person were the one receiving the product unless the ask says so, and make every hook confirm the ask, not only the key message. Fill objective, audience and key_message in every brief: none may be empty.")
 AWARENESS = ("Unaware", "Cold", "Warm")
 KINDS = ("video", "static", "carousel", "cuts")
 DEFAULT_SIZE = {"video": "9:16 1080x1920", "static": "4:5 1080x1350", "carousel": "4:5 1080x1350", "cuts": "9:16 1080x1920"}
@@ -69,12 +72,12 @@ KIND_ADDENDA = {"video": "",
                 "cuts": " This brief is for CUTS: every concept is an edit of the brand's EXISTING footage, not a new shoot. \"script\" holds the voiceover and on-screen lines, and every concept carries \"clips\": a list, in playing order, of {\"clip\": \"FT-xxxxxx\", \"start\": 0.0, \"end\": 4.0} "
                         "taken only from the footage list below, each part inside its clip's own length; \"format\" names the total length, for example 30 second cut.",
                 "carousel": " This brief is for CAROUSELS: every concept is a set of cards. \"hook\" is the first card's headline, \"script\" holds the cards, one per line, numbered (Slide 1: ...), at least three, and \"format\" is for example carousel 4:5."}
-BRIEF_SYSTEM = BRIEF_SYSTEM + FIELDS_ADDENDUM
+BRIEF_SYSTEM = BRIEF_SYSTEM + FIELDS_ADDENDUM + ASK_ADDENDUM
 
 REPAIR_SYSTEM = (
     "You fix a creative brief that broke some of its rules. Return the full corrected brief as JSON in exactly the same shape, changing "
-    "only what is needed to fix each listed problem, and keeping everything else word for word. Obey every rule exactly. A banned word or phrase may not appear ANYWHERE, "
-    "not even inside a 'never' line that forbids it: rewrite that line without the word (for example 'Never use the banned category term' is not allowed to name it). "
+    "only what is needed to fix each listed problem, and keeping everything else word for word. Obey every rule exactly. A banned word or phrase may not appear in anything creators will SAY or SHOW "
+    "(hooks, scripts, headlines, visual directions, calls to action); a 'never' line or a Don't that FORBIDS it may quote it ('Never say loungewear' is valid). "
     "When the problems say the brief does not speak to the person the ask is for, rewrite the hook, headline, subline and script of each named concept so it is plainly for that person.")
 
 JUDGE_SYSTEM = (
@@ -156,6 +159,13 @@ def extras_text(store, brand, items, *, motion=None, assets=None):
     got = [a for a in (assets or [])[:6] if a.get("url")]
     if got:
         parts.append("Licence-safe references the team may use (credit line shown):\n" + "\n".join(f"- {a['title']} [{a['license'].upper()}] {a['page'] or a['url']} | credit: {OPENVERSE.credit_line(a)}"[:260] for a in got))
+    try:
+        from . import learning as LEARN
+        block = LEARN.public_learning_block(store, brand.slug)
+    except Exception:                                                          # noqa: BLE001 - extra evidence never stops a brief
+        block = ""
+    if block:
+        parts.append(block)
     return "\n\n".join(parts)
 
 
@@ -342,9 +352,22 @@ _AUDIENCE_WORDS = {
 _ASK_AUDIENCE = re.compile(r"\bfor\s+(?:my\s+|our\s+|the\s+|all\s+|your\s+)?(" + "|".join(f"(?P<{k}>{v})" for k, v in _AUDIENCE_WORDS.items()) + r")\b", re.I)
 
 
+_ALL_WORDS = "|".join(f"(?P<{k}>{v})" for k, v in _AUDIENCE_WORDS.items())
+_ROLE_PERSON = re.compile(r"\b(?:buyers?|shoppers?|recipients?|receivers?)\s*[:=-]\s*(?:my\s+|our\s+|the\s+)?(?:" + _ALL_WORDS + r")\b", re.I)
+_ROLE_PERSON2 = re.compile(r"\b(?:" + _ALL_WORDS.replace("?P<", "?P<r_") + r")\s+(?:who\s+(?:are\s+)?)?(?:buy|buying|shop|shopping|receiving|receive|get)\b", re.I)
+
+
 def ask_audience(ask):
-    """The person the ask names as the audience or recipient ('a holiday gift for mums' -> 'mum'), or '' when it names none of the known ones. Code, not opinion: only an exact word is read."""
-    m = _ASK_AUDIENCE.search(" ".join(str(ask or "").split()))
+    """The person the ask names as the audience or recipient ('a holiday gift for mums' -> 'mum'), or '' when it names none of the known ones. Code, not opinion: only an exact word is read.
+    When the ask states a role for a person ('buyer: mums', 'mums buying for husbands', 'recipient: dads') THAT person is the audience, not whoever follows the first 'for'."""
+    text_ = " ".join(str(ask or "").split())
+    m = _ROLE_PERSON.search(text_)
+    if m:
+        return next((k for k in _AUDIENCE_WORDS if m.group(k)), "")
+    m2 = _ROLE_PERSON2.search(text_)
+    if m2:
+        return next((k for k in _AUDIENCE_WORDS if m2.group("r_" + k)), "")
+    m = _ASK_AUDIENCE.search(text_)
     return next((k for k in _AUDIENCE_WORDS if m and m.group(k)), "")
 
 
@@ -360,6 +383,39 @@ def _strings_of(value):
             yield from _strings_of(inner)
 
 
+_ROLE_BUYER = re.compile(r"\b(?:buyer|buyers|shopper|shoppers)\s*[:=-]|\b(?:mums?|moms?|mothers?|dads?|wives|wife|husbands?|grandmas?|grandpas?)\s+(?:who\s+(?:are\s+)?(?:buy|buying|shop|shopping)|buying|shopping)\b|\bfor\s+\w+\s+to\s+(?:buy|give|gift)\b|\bwritten\s+to\s+the\s+buyer\b", re.I)
+_ROLE_RECIPIENT = re.compile(r"\b(?:recipient|recipients|receiver|receivers)\s*[:=-]|\b(?:mums?|moms?|mothers?|dads?|wives|wife|husbands?|grandmas?|grandpas?)\s+(?:receiving|who\s+(?:receive|get|are\s+given))\b|\bgift\s+(?:to|for)\s+(?:a\s+|the\s+|my\s+)?(?:mums?|moms?|mothers?|dads?)\b.{0,30}\b(?:from|given\s+by)\b", re.I)
+
+
+def ask_role(ask):
+    """F26 2.4: 'buyer' or 'recipient' when the ask SAYS which one the named person is ('mums buying', 'buyer: mums', 'for mums to give'; 'recipient: mums', 'mums receiving'), '' when it does not. 'A holiday gift for mums' says neither, and the tool does not guess:
+    it is ambiguous (the mum may be the one who buys or the one who gets it), so the owner puts the word in the ask (or in the brief's rules folder) and every concept is then held to it."""
+    text_ = " ".join(str(ask or "").split())
+    buyer, recipient = bool(_ROLE_BUYER.search(text_)), bool(_ROLE_RECIPIENT.search(text_))
+    return "buyer" if buyer and not recipient else "recipient" if recipient and not buyer else ""
+
+
+_THIRD_PERSON = re.compile(r"\b(?:gift(?:ing|s)?\s+(?:for|to)|give(?:s|n)?\s+(?:it\s+)?to|present\s+for|for)\s+(?:your\s+|the\s+|a\s+|his\s+|her\s+)?(?:" + _AUDIENCE_WORDS["mum"] + "|" + _AUDIENCE_WORDS["dad"] + "|" + _AUDIENCE_WORDS["wife"] + "|" + _AUDIENCE_WORDS["husband"] + r")\b", re.I)
+
+
+def role_findings(brief, ask):
+    """When the ask names the role (ask_role), a BUYER ask needs every concept to speak TO the person (second person: you/your) and not only ABOUT them as someone a gift is for; a RECIPIENT ask needs the person framed as the one who gets it (named, not addressed as the shopper)."""
+    role, who = ask_role(ask), ask_audience(ask)
+    if not role or not who:
+        return []
+    words = re.compile(r"\b(" + _AUDIENCE_WORDS[who] + r")\b", re.I)
+    out = []
+    for n, concept in enumerate(brief.get("concepts") or [], start=1):
+        text_ = " ".join(_strings_of(concept))
+        if role == "buyer" and not re.search(r"\b(you|your|you're|you've)\b", text_, re.I):
+            out.append({"where": f"concept {n} ({concept.get('name', '')})", "rule": "ask_role", "severity": "error",
+                        "message": f"the ask says the {who} is the BUYER: speak TO her (you, your) in the hook and script, not about her as someone a gift is for"})
+        if role == "recipient" and words.search(text_) and re.search(r"\b(you|your)\b[^.]{0,40}\b(buy|order|shop|pick)\b", text_, re.I) and not _THIRD_PERSON.search(text_) and not words.search(" ".join(str(concept.get(k) or "") for k in ("hook", "alt_hook"))):
+            out.append({"where": f"concept {n} ({concept.get('name', '')})", "rule": "ask_role", "severity": "error",
+                        "message": f"the ask says the {who} RECEIVES the product: do not write the hook as if she were the shopper"})
+    return out
+
+
 def ask_findings(brief, ask):
     """F24 2.1 (Brief #20 was asked for 'a holiday gift for mums' and four of its five concepts spoke to men and dads and the reviewer alone noticed): when the ask names who the brief is for, EVERY concept must name that person
     somewhere in its own words. An error finding per concept that does not, so the repair pass is told which concept to rewrite, before the brief is saved. No audience in the ask, no finding."""
@@ -372,7 +428,22 @@ def ask_findings(brief, ask):
         if not any(words.search(t) for t in _strings_of(concept)):
             out.append({"where": f"concept {n} ({concept.get('name', '')})", "rule": "ask_audience", "severity": "error",
                         "message": f"the ask is for {who}s and this concept never names or speaks to them: rewrite its hook, headline and script so it is plainly for them"})
-    return out
+    return out + role_findings(brief, ask)
+
+
+_PROHIBITION = re.compile(r"^\W*(?:never|don'?t|do not|dont|avoid|no|not|without|nothing|stop|skip)\b", re.I)
+
+
+def is_prohibition(line):
+    """F26 2.16: a line that FORBIDS something (it opens with never, don't, do not, avoid, no, not, without ...)."""
+    return bool(_PROHIBITION.search(str(line or "")))
+
+
+def _without_quoted_bans(violations, line):
+    """A 'never' (or Don'ts) line may QUOTE a banned word to forbid it ('never say loungewear'): the ban applies to what creators will say or show, not to the line that forbids it (BR-0010 failed on exactly this). Only a line that opens as a prohibition gets this; banned characters and every other rule still apply to it."""
+    if not is_prohibition(line):
+        return violations
+    return [v for v in violations if v.rule != "banned_phrase"]
 
 
 def check_brief(brief, ruleset, products, claims=()):
@@ -395,7 +466,7 @@ def check_brief(brief, ruleset, products, claims=()):
             if concept.get(field):
                 add(f"{label} {field}", rules_mod.check_text(ruleset, concept[field], scope="copy"))
         for line in concept.get("never") or []:
-            add(f"{label} never", rules_mod.check_text(ruleset, line, scope="copy"))
+            add(f"{label} never", _without_quoted_bans(rules_mod.check_text(ruleset, line, scope="copy"), line))
         for field in ("script", "visual_direction", "cta"):
             add(f"{label} {field.replace('_', ' ')}", rules_mod.check_text(ruleset, concept[field], scope="copy"))
         if concept["product"]:
@@ -407,7 +478,8 @@ def check_brief(brief, ruleset, products, claims=()):
                 add(f"{label} product", rules_mod.check_product(ruleset, record))
     for field in ("dos", "donts", "deliverables"):
         for line in brief[field]:
-            add(field, rules_mod.check_text(ruleset, line, scope="copy"))
+            found_here = rules_mod.check_text(ruleset, line, scope="copy")
+            add(field, _without_quoted_bans(found_here, line) if field == "donts" else found_here)
     # what a creator will say or show must be true: every claim backed by the catalogue, the register or this brief's allowed list
     claim_rules = ruleset.rules.get("claim_rules") or {}
     everything = claimcheck.evidence_for(products.values())
@@ -578,7 +650,7 @@ def drop_contradicted(review, brief, stored_reviews, violations):
 
 def _open_problems(violations, bank_findings, review):
     """(errors left, 1 when the reviewer says revise): what decides whether a brief is ready, counted one way for the status and for the automatic revision."""
-    return (len(errors_of(violations)) + len(errors_of(bank_findings)), 1 if review.get("verdict") == "revise" else 0)
+    return (len([v for v in errors_of(violations) if v.get("rule") != "offer_unverified"]) + len(errors_of(bank_findings)), 1 if review.get("verdict") == "revise" else 0)          # an offer the site did not show cannot be fixed by rewriting: it counts for the status, not for the automatic revision
 
 
 def _left_text(violations):
@@ -855,7 +927,7 @@ def allowed_offers(ruleset):
     return [str(o) for o in ((ruleset.rules.get("claim_rules") or {}).get("allowed_offers") or []) if str(o).strip()]
 
 
-def finish_brief(brief, kind, for_person, offer, items, ruleset):
+def finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check=None):
     """What the model does not decide, filled in by code: the kind, who it is for, the ONE offer (only the one given to the brief, never a default and never written into the code) and where it goes, a size for every concept, a link for every reference and the
     'done when' checklist. Returns the findings about the offer (an offer the rules do not allow is an error: the claims gate would flag it too)."""
     kind = kind if kind in KINDS else "video"
@@ -868,7 +940,16 @@ def finish_brief(brief, kind, for_person, offer, items, ruleset):
         c["reference_links"] = [{"id": r, "url": (by_id.get(r) or {}).get("url", "")} for r in c.get("references", [])]
     brief["done_when"] = done_when(brief)
     findings = []
-    if offer and offer.lower() not in {a.lower() for a in allowed}:
+    for field in ("objective", "audience", "key_message"):                              # v25 (F26 2.2): BR-0012 came back with these three empty and nothing flagged it; an empty one is a rule ERROR on the finished brief, so the automatic revision is told to fill it
+        if not str(brief.get(field) or "").strip():
+            findings.append({"where": field, "rule": "brief_field_empty", "severity": "error",
+                             "message": f"the brief's {field.replace('_', ' ')} is empty: write it (one or two sentences) so creators and the reviewer know it"})
+    if offer_check is not None and not offer_check.get("verified", True):                                  # F26 2.5: the brand's own site, read fresh, did not show this offer: it is not printed, and that is an ERROR the brief carries
+        findings.append({"where": "offer", "rule": "offer_unverified", "severity": "error",
+                         "message": f"the offer '{offer_check.get('asked', '')}' could not be verified on the brand's own site just now, so it is not in this brief: {offer_check.get('reason', '')}"})
+    elif offer and offer_check is not None and offer_check.get("verified"):
+        pass                                                                                    # verified against the site today: the site, not a stored list, is the authority
+    elif offer and offer.lower() not in {a.lower() for a in allowed}:
         findings.append({"where": "offer", "rule": "offer_not_allowed", "severity": "error",
                          "message": f"the offer '{offer}' is not one of this brief's allowed offers" + (f" ({'; '.join(allowed)})" if allowed else " (the rules allow no offer: add it to claim_rules.allowed_offers once the canon verifies it)")})
     return findings
@@ -904,7 +985,7 @@ def _seo_client(claude):
 
 
 def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for, settings, budget, now, drive=None,
-               include_maybe=False, request_id="", revise_of=None, kind="", for_person="", offer=""):
+               include_maybe=False, request_id="", revise_of=None, kind="", for_person="", offer="", offer_http=None):
     """Write, check and save one brief from the approved items. Returns the saved record. Raises BriefError with the fix if it cannot."""
     state = catalogue_state(brand.slug, store, now)
     if not state["usable"]:
@@ -927,6 +1008,16 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     for_person = for_person or prior.get("for", "")
     offer = offer or prior.get("offer", "")
     allowed = allowed_offers(ruleset)
+    offer_check = OFFERS.check(getattr(brand, "domain", ""), offer, http=offer_http, now=now) if offer else None                 # F26 2.5: fresh read of the brand's own site, every time an offer is asked for
+    if offer_check is not None:
+        offer_check["asked"] = " ".join(str(offer).split())
+        offer = offer_check["offer"]                                                                                          # what is not verified is dropped here: nothing downstream can print it
+    import copy
+    import dataclasses
+    live_rules = copy.deepcopy(ruleset.rules)
+    live_rules.setdefault("claim_rules", {})["allowed_offers"] = ([offer_check["site_phrase"], offer] if offer_check and offer_check.get("verified") and offer else [])      # the allowed-offer list of THIS brief is what the site showed today (never a stored one): the claims gate flags any other offer in the copy
+    ruleset = dataclasses.replace(ruleset, rules=live_rules)
+    allowed = allowed_offers(ruleset)
     extras += KIND_ADDENDA.get(kind, "") and ("\n\n" + KIND_ADDENDA[kind].strip())
     footage_clips = FOOTAGE.load(store, brand.slug).get("clips", []) if kind == "cuts" else []
     if kind == "cuts":
@@ -942,12 +1033,12 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     seo_info, seo_note = SEO.ensure(store, brand.slug, _seo_client(claude_for(settings.brief_models[0])), material=seo_material, now=now)
     if SEO.prompt_block(seo_info):
         extras += "\n\n" + SEO.prompt_block(seo_info)
-    if offer and " ".join(offer.split()).lower() in {a.lower() for a in allowed}:                  # only an offer the rules allow is ever put in front of the writer; any other is an error finding below
+    if offer and (offer_check is not None or " ".join(offer.split()).lower() in {a.lower() for a in allowed}):                  # only an offer the rules allow is ever put in front of the writer; any other is an error finding below
         extras += f"\n\nThe ONE offer for this brief, stated exactly as written and placed once ({OFFER_PLACEMENT.get(kind, OFFER_PLACEMENT['video'])}): {' '.join(offer.split())}"
     revise = {"brief": revise_of["content"], "problems": revision_problems(revise_of)} if revise_of else None
     def finish(brief, violations):
         """Everything done to a written brief before it is assessed: the offer, the customer quotes, the footage cuts. Used for the first version and for every automatic revision."""
-        offer_findings = finish_brief(brief, kind, for_person, offer, items, ruleset)
+        offer_findings = finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check)
         by_review = {r["id"]: r for r in stored_reviews}
         for c in brief["concepts"]:
             if c.get("quote") and c["quote"].get("review_id") in by_review:
@@ -1038,8 +1129,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     notes += picture_notes
     record = {"id": store.next_brief_id(brand.slug), "brief": brief_name, "ask": " ".join(ask.split()), "created": now,
               "status": "needs review" if (errors_of(won["violations"]) or errors_of(bank_findings) or review["verdict"] == "revise") else "ready", "items": [i["id"] for i in items],
-              "used_items": [i["id"] for i in shown], "violations": won["violations"], "models": [won["model"]]
-              + [c["model"] for c in candidates if c is not won], "notes": notes, "drive_link": "", "title": won["brief"]["title"],
+              "used_items": [i["id"] for i in shown], "violations": won["violations"], "models": [won.get("built_by", won["model"])]
+              + [c.get("built_by", c["model"]) for c in candidates if c is not won], "offer_check": offer_check or {}, "claude_models_configured": [c["model"] for c in candidates], "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief", "notes": notes, "drive_link": "", "title": won["brief"]["title"],
               "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"],
               "built_by": won.get("built_by", won["model"]), "revision": ((revise_of or {}).get("revision") or 0) + 1 if revise_of else 0, "revision_of": (revise_of or {}).get("id", "")}
     reconcile_used_items(record)

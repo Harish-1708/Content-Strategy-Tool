@@ -293,6 +293,49 @@ def engagement_report(ads, posts, own_handles=()):
 # command
 # ---------------------------------------------------------------------------------------
 
+PROXY_LABEL = "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts): it says what people react to, NOT what sold; no Ads Manager export is used or needed"
+
+
+def public_learning(store, slug):
+    """F26 items 8, 14, 18: Stage 6 learning built ONLY on public signal, labelled as the proxy it is. Per-ad matching stays STRICT (link, near-identical text, or 4+ shared distinctive words on the same Page); when that is too thin (it is, today) nothing is invented:
+    the lesson comes from the page-level baselines (the brand's own Page against the Pages of the others it is compared with) and from the retention read. Returns {'label', 'per_ad', 'own', 'others', 'retention', 'lines'}; lines are empty when there is no signal at all."""
+    eng = store.read_extra(slug, "engagement") or {}
+    ret = store.read_extra(slug, "youtube_retention") or {}
+    key = re.sub(r"[^a-z0-9]+", "", str(slug).lower())
+    pages = [p for p in eng.get("page_level") or [] if isinstance(p, dict)]
+    own = next((p for p in pages if p.get("page") == key or key.startswith(str(p.get("page"))) or str(p.get("page")).startswith(key)), None)
+    others = [p for p in pages if p is not own]
+    ads, matched = int(eng.get("ads") or 0), int(eng.get("matched") or 0)
+    per_ad = {"ads": ads, "matched": matched, "share": round(matched / ads, 4) if ads else 0.0, "thin": ads == 0 or matched / ads < 0.05}
+    lines = []
+    if per_ad["thin"] and ads:
+        lines.append(f"Per-ad matching is too thin to learn from ({matched} of {ads} ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.")
+    if own and others:
+        top = max(others, key=lambda p: p.get("median_reactions") or 0)
+        mine, theirs = own.get("median_reactions") or 0, top.get("median_reactions") or 0
+        verdict = ("above" if mine > theirs else "below" if mine < theirs else "level with")
+        lines.append(f"Own Page ({own['page']}, {own['posts']} posts): median {mine:g} reactions / {own.get('median_comments') or 0:g} comments / {own.get('median_shares') or 0:g} shares; the strongest compared Page ({top['page']}, {top['posts']} posts) has a median of {theirs:g} reactions, so the own Page sits {verdict} it.")
+        lines.append("Lesson (a proxy): " + ("keep what the own posts already do; their typical reaction is at or above the compared Pages." if mine >= theirs else "the compared Pages get more reactions per post: study their post format and caption shape before the next concepts."))
+    elif own:
+        lines.append(f"Own Page ({own['page']}, {own['posts']} posts): median {own.get('median_reactions') or 0:g} reactions / {own.get('median_comments') or 0:g} comments; no other Page has 3+ posts to compare against yet.")
+    elif others:
+        lines.append("No own-Page baseline yet (the brand's Page has fewer than 3 collected posts with counts); compared Pages: " + "; ".join(f"{p['page']} median {p.get('median_reactions') or 0:g} reactions" for p in others[:3]))
+    retention = {}
+    if ret.get("first_third") is not None and ret.get("last_third") is not None:
+        retention = {"first_third": ret["first_third"], "mid_third": ret.get("mid_third"), "last_third": ret["last_third"], "peak_at": ret.get("peak_at"), "kind": ret.get("kind", "")}
+        weakest = min(("opening", ret["first_third"]), ("middle", ret.get("mid_third") if ret.get("mid_third") is not None else 1.0), ("end", ret["last_third"]), key=lambda x: x[1])
+        lines.append(f"Retention read (one public video, 'Most replayed' graph, relative replay interest): opening {ret['first_third']:.0%}, middle {ret.get('mid_third') or 0:.0%}, end {ret['last_third']:.0%} of the peak; the weakest stretch is the {weakest[0]}" + ("; the hook is where to work." if weakest[0] == "opening" else "."))
+    return {"label": PROXY_LABEL, "per_ad": per_ad, "own": own or {}, "others": others, "retention": retention, "lines": lines}
+
+
+def public_learning_block(store, slug):
+    """The few lines a brief writer is given ('' when there is no signal): direction only, labelled as a proxy, with no number to be stated in copy."""
+    got = public_learning(store, slug)
+    if not got["lines"]:
+        return ""
+    return "What the brand's own public engagement says (" + PROXY_LABEL.split(" (")[0] + "; use as direction only, state no number from it in the brief):\n" + "\n".join("- " + x for x in got["lines"])
+
+
 def sample_rows():
     """Invented figures that exercise every verdict (used by `learn --action sample` and the tests; never stored)."""
     base = {"concept": "", "format": "video", "clicks": 0.0, "date": "2026-01-01", "post_url": ""}
@@ -307,7 +350,7 @@ def sample_rows():
 def add_parsers(sub, common):
     p = sub.add_parser("learn", help="Stage 6 learning: import ad results, show the brand memory (winners, losers, too early), plan and judge experiments, match public engagement to ads; 'sample' runs it all on invented figures")
     common(p)
-    p.add_argument("--action", choices=["import", "memory", "engagement", "retention", "sample"], default="memory")
+    p.add_argument("--action", choices=["import", "memory", "engagement", "retention", "public", "sample"], default="memory")
     p.add_argument("--brand", default="")
     p.add_argument("--file", default="", help="import: the ads-manager export (CSV); default imports/<brand>-ad-results.csv; retention: YouTube Studio's audience-retention CSV")
     p.add_argument("--url", default="", help="retention: a public YouTube video URL; reads yt-dlp's open-source 'Most replayed' graph instead of a Studio CSV")
@@ -347,6 +390,15 @@ def run_learn(args, store, now):
         save(store, args.brand, data, now)
         print(f"{args.brand}: read {len(rows)} result row(s) from {path} ({skipped} skipped: no ad name or no spend), {added} new; the store holds {len(data['results'])}")
         return 0 if rows else 1
+    if args.action == "public":                                                      # F26: Stage 6 on public signal only, saved for the briefs
+        got = public_learning(store, args.brand)
+        print(f"{args.brand}: {got['label']}")
+        for line in got["lines"] or ["no public signal is stored yet: run learn --action engagement (and retention) first"]:
+            print(f"{args.brand}: {line}")
+        if got["lines"]:
+            store.write_extra(args.brand, "learning_public", dict(got, at=now))
+            print(f"{args.brand}: saved to data/{args.brand}/extras/learning_public.json")
+        return 0 if got["lines"] else 1
     if args.action == "memory":
         if not data.get("results"):
             print(f"{args.brand}: no results imported yet, so nothing has been learned (learn --action import)")
@@ -408,6 +460,11 @@ def run_learn(args, store, now):
         print(f"{args.brand}: {line}")
     store.write_extra(args.brand, "engagement", {"at": now, "ads": cov.get("ads"), "matched": cov.get("matched"), "share": cov.get("share"), "by_basis": dict(__import__("collections").Counter(m.get("basis", "text") for m in matches)), "page_level": page_level[:10], "lines": lines[:40]})
     print(f"{args.brand}: saved to data/{args.brand}/extras/engagement.json")
+    pub = public_learning(store, args.brand)                                          # F26: the public-signal lesson is refreshed with every engagement run
+    for line in pub["lines"]:
+        print(f"{args.brand}: {line}")
+    if pub["lines"]:
+        store.write_extra(args.brand, "learning_public", dict(pub, at=now))
     return 0
 
 
