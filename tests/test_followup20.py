@@ -580,6 +580,7 @@ def test_with_moneyprinterturbo_unreachable_the_scored_choice_is_the_storyboard_
     monkeypatch.chdir(tmp_path)
     store, args = _om_setup(tmp_path)
     monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/ffmpeg")
+    monkeypatch.setattr(B, "CG_keep", lambda a: False)          # F27: with the Drive copy on and no Drive secret the run now FAILS (tests/test_followup30.py); this test is about the render
     ran = []
     runner = lambda cmd, **kw: (ran.append(cmd), SimpleNamespace(returncode=0, stdout="", stderr=""))[1]   # noqa: E731
     code = B.run_openmontage(args, store, "2026-12-06T00:00:00Z", environ={}, runner=runner, fetch=lambda u: b"x" * 3000)

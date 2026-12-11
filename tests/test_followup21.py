@@ -225,7 +225,7 @@ def test_when_no_ad_matches_a_post_the_report_gives_the_page_level_signal_and_ne
     posts = [{"item_id": f"p{i}", "handle": "swoveralls", "text": "hello there friends", "likes": n, "comments": 1, "shares": 0} for i, n in enumerate((10, 20, 30))]
     ads = [{"item_id": "a1", "handle": "Swoveralls", "text": "Paid copy nobody repeats anywhere"}]
     sig = L.page_signal(ads, posts)
-    assert sig == [{"page": "swoveralls", "posts": 3, "ads": 1, "median_reactions": 20, "median_comments": 1, "median_shares": 0}]
+    assert sig == [{"page": "swoveralls", "posts": 3, "ads": 1, "own": False, "median_reactions": 20, "median_comments": 1, "median_shares": 0, "median_engagement": 22}]          # F27: own flag; engagement = 20 + 2 x 1 + 3 x 0
     lines, matches, cov = L.engagement_report(ads, posts)
     assert cov["matched"] == 0 and matches == [] and any(l.startswith("Page-level signal (not a per-ad match): 1 Page(s)") and "median 20 reactions" in l for l in lines)
     lines2, _m, _c = L.engagement_report(ads, [dict(p, likes=None) for p in posts])

@@ -194,7 +194,7 @@ def test_an_offer_is_verified_only_when_one_site_phrase_carries_every_number():
 def test_check_reads_the_site_every_time_and_drops_what_it_cannot_verify():
     reads = []
     got = OFF.check("duderobe.com", "20% off", http=lambda u: reads.append(u) or HOME, now=NOW)
-    assert got["offer"] == "" and not got["verified"] and reads == ["https://duderobe.com/"]
+    assert got["offer"] == "" and not got["verified"] and reads[0] == "https://duderobe.com/" and reads[1:] == [f"https://duderobe.com{p}" for p in OFF.EXTRA_PAGES]          # F27 2.9: not verified on the home page, so the collection and sale pages are read too, on the brand's own host only
     got2 = OFF.check("duderobe.com", "30% off", http=lambda u: HOME.replace("30%", "10%"), now=NOW)
     assert not got2["verified"] and "10% off sitewide" in got2["reason"]                                    # the discount changed on the site: the old one is no longer printable
     assert OFF.check("duderobe.com", "", http=lambda u: 1 / 0)["verified"]                                  # no offer asked, nothing read
@@ -340,7 +340,7 @@ class _YesJudge:
 
 
 def test_the_observatory_judge_has_its_own_counter_and_clears_the_204_backlog_without_touching_the_voice_allowance():
-    assert SJ.MONTH_CALL_CAP == 60 and SJ.OBS_COUNTER != SJ.COUNTER and SJ.OBS_MONTH_CALL_CAP >= 2 * -(-204 // SJ.ITEMS_PER_CALL) and SJ.OBS_CALLS_PER_RUN * 3 * SJ.ITEMS_PER_CALL >= 204
+    assert SJ.MONTH_CALL_CAP == 120 and SJ.OBS_COUNTER != SJ.COUNTER and SJ.OBS_MONTH_CALL_CAP >= 2 * -(-204 // SJ.ITEMS_PER_CALL) and SJ.OBS_CALLS_PER_RUN * 3 * SJ.ITEMS_PER_CALL >= 204
     usage, judge = _Usage(), _YesJudge()
     items = [{"title": f"Topic {i}"} for i in range(204)]
     out = SJ.run("b", items, [], lambda it, t: False, lambda: judge, {}, NOW, calls_left=[SJ.OBS_CALLS_PER_RUN * 2], usage=usage, counter=SJ.OBS_COUNTER, cap=SJ.OBS_MONTH_CALL_CAP, per_run=SJ.OBS_CALLS_PER_RUN * 2)
@@ -393,25 +393,90 @@ def test_the_marketing_score_weighs_resonance_most_and_trend_least():
     assert got["resonance"] == 1.0 and got["trend"] == 0.0
 
 
-def test_a_stored_reference_gets_the_marketing_judgment_and_the_best_are_ranked_first():
-    class Client:
-        def __init__(self):
-            self.asked = []
+class Judge:
+    """Answers the marketing batch call with scores read from the reference titles ('R0.9 O0.8 ...'); counts calls."""
 
-        def json_task(self, system, user, max_tokens):
-            self.asked.append(system)
-            assert system == INS.MARKETING_SYSTEM
-            hot = "HOT" in user
-            return {"resonance": 0.9 if hot else 0.2, "trend": 0.1, "originality": 0.8 if hot else 0.2, "trend_basis": "none given", "why": "people recognise it"}
-    old = [{"id": "a", "title": "dull", "mechanism": {"format": "f", "hook": "h"}}, {"id": "b", "title": "HOT", "mechanism": {"format": "f", "hook": "HOT hook"}, "signals": {"upvotes": 5}}]
+    def __init__(self):
+        self.batches, self.singles, self.asked = 0, 0, []
+
+    def json_task(self, system, user, max_tokens=None):
+        self.asked.append(system)
+        import re as _re
+        if system == INS.MARKETING_BATCH_SYSTEM:
+            self.batches += 1
+            rows = []
+            for n, m in enumerate(_re.finditer(r"Reference: (.*)", user), 1):
+                rows.append(self._score(m.group(1), n))
+            return {"items": rows}
+        assert system == INS.MARKETING_SYSTEM
+        self.singles += 1
+        return self._score(user.split("Reference (for understanding only): ", 1)[1].splitlines()[0], 1)
+
+    @staticmethod
+    def _score(title, n):
+        import re as _re
+        r = float(_re.search(r"R([\d.]+)", title).group(1))
+        o = float(_re.search(r"O([\d.]+)", title).group(1))
+        return {"n": n, "creative": "STORY" not in title, "resonance": r, "originality": o, "trend": 0.9, "trend_basis": "numbers given", "why": "w"}
+
+
+def test_a_stored_reference_gets_the_marketing_judgment_and_the_best_are_ranked_first():
+    old = [{"id": "a", "title": "dull R0.55 O0.55", "mechanism": {"format": "f", "hook": "h"}}, {"id": "b", "title": "HOT R0.95 O0.8", "mechanism": {"format": "f", "hook": "HOT hook"}, "signals": {"upvotes": 5}}]
     cfg = dict(INS.DEFAULTS, queries=[], inbox=[])
-    client = Client()
+    client = Judge()
     rec, lines = INS.run(cfg, client, [], [], NOW, previous={"items": old})
-    assert [i["id"] for i in rec["items"]] == ["b", "a"] and rec["items"][0]["marketing"]["verdict"] == "strong" and rec["items"][1]["marketing"]["verdict"] == "weak"
+    assert [i["id"] for i in rec["items"]] == ["b", "a"] and rec["items"][0]["marketing"]["verdict"] == "strong" and rec["items"][1]["marketing"]["verdict"] == "worth testing"
+    assert client.batches == 1 and client.singles == 0                                              # eight at a time, side by side
+    assert rec["items"][1]["marketing"]["trend"] is None and rec["items"][0]["marketing"]["trend"] == 0.9    # no public numbers: trend is not scored at all
     assert any("marketing judgment run on 2 stored" in x for x in lines)
-    again = Client()
+    again = Judge()
     INS.run(cfg, again, [], [], NOW, previous=rec)
     assert again.asked == []                                                                       # already judged ones are not judged twice
+
+
+def test_the_reject_line_sets_weak_and_non_creative_references_aside_with_the_reason_and_never_adapts_them():
+    """F27 2.3: 74 of 80 were 'worth testing' and none was rejected. Now a reference below the line is set aside WITH its reason, is never adapted (no pool spend), and is not gathered and judged again."""
+    refs = [{"id": f"r{n}", "source": "archive", "title": t, "text": "x", "url": f"http://u/{n}", "signals": {"upvotes": 40}} for n, t in
+            enumerate(["GOOD R0.9 O0.8", "FLAT R0.3 O0.6", "STORY R0.9 O0.9", "OKAY R0.6 O0.5"])]
+
+    class Client(Judge):
+        adapted = 0
+
+        def json_task(self, system, user, max_tokens=None):
+            if system == INS.MECH_SYSTEM:
+                return {"format": "f", "hook": "h", "structure": "s", "emotion": "e", "music_feel": "m", "occasions": [], "fit": 0.9, "why": "w"}
+            if system == INS.ADAPT_SYSTEM:
+                Client.adapted += 1
+                return {"concept": "c", "hook": "hook"}
+            return super().json_task(system, user, max_tokens)
+    cfg = dict(INS.DEFAULTS, queries=[], inbox=[], max_judged=10)
+    rec, lines = INS.run(cfg, Client(), refs, [{"slug": "x", "name": "X", "sells": "robes"}], NOW, previous={})
+    assert sorted(i["id"] for i in rec["items"]) == ["r0", "r3"] and Client.adapted == 2                         # only the two that pass are adapted
+    why = {a["id"]: a["reason"] for a in rec["set_aside"]}
+    assert set(why) == {"r1", "r2"} and "resonance 0.30 is below the 0.50 line" in why["r1"] and "not a creative mechanism" in why["r2"]
+    assert any("set aside with the reason recorded" in x for x in lines) and any("marketing score spread" in x for x in lines)
+    again, _ = INS.run(cfg, Client(), refs, [{"slug": "x", "name": "X", "sells": "robes"}], NOW, previous=rec)
+    assert {a["id"] for a in again["set_aside"]} == {"r1", "r2"} and sorted(i["id"] for i in again["items"]) == ["r0", "r3"]        # not gathered and judged a second time
+    assert "judged" not in rec and rec["judged_this_run"] == 4 and rec["marketing_judged"] == 2                  # the old 'judged' counter (it read 24 after a run that judged 80) is gone
+
+
+def test_a_judgment_made_by_an_older_prompt_is_made_again_and_the_archive_rows_give_real_numbers():
+    old = [{"id": "o", "title": "OLD R0.2 O0.2", "mechanism": {"format": "f", "hook": "h"}, "marketing": {"resonance": 0.8, "originality": 0.4, "trend": 0.2, "score": 0.59, "verdict": "worth testing"}}]
+    cfg = dict(INS.DEFAULTS, queries=[], inbox=[])
+    rec, _lines = INS.run(cfg, Judge(), [], [], NOW, previous={"items": old})
+    assert rec["items"] == [] and rec["set_aside"][0]["id"] == "o"                                  # the old 0.8 was the model's default: judged again, it falls below the line
+    rows = [{"id": "x1", "title": "a post", "body": "b", "url": "http://r/1", "score": 42, "numComments": 7, "createdAt": "2026-11-01T00:00:00Z", "subreddit": "ads"}]
+    refs, _ = INS.gather(dict(INS.DEFAULTS, queries=["q"], inbox=[], occasions=[]), "/nonexistent", [], lambda q, n: (rows, "ok"))
+    assert refs[0]["signals"] == {"upvotes": 42, "comments": 7, "posted": "2026-11-01", "community": "ads"}
+
+
+def test_unjudged_references_are_never_dropped_by_the_keep_cut():
+    class Silent:
+        def json_task(self, system, user, max_tokens=None):
+            raise RuntimeError("judge down")
+    items = [{"id": f"u{n}", "title": "t", "mechanism": {"format": "f", "hook": "h"}} for n in range(30)]
+    rec, lines = INS.run(dict(INS.DEFAULTS, queries=[], inbox=[]), Silent(), [], [], NOW, previous={"items": items})
+    assert len(rec["items"]) == 20 and len(rec["set_aside"]) == 10 and all("not judged" in a["reason"] for a in rec["set_aside"])          # kept up to 20, the rest recorded, none vanishes
 
 
 # ---- items 13 and 1.7 and P4b ------------------------------------------------------------------------------------------------------------------
@@ -426,7 +491,7 @@ def test_the_avif_proof_passes_on_a_pillow_that_reads_avif(capsys):
 def test_the_slideshow_draft_is_copied_to_drive_like_every_other_draft(tmp_path, monkeypatch):
     from contentintel import batch3_cli as B3
     kept = []
-    monkeypatch.setattr(B3, "_keep_drafts", lambda slug, args, results, now, links: kept.append((slug, [r["path"] for r in results])) or "1 draft(s) kept in Drive")
+    monkeypatch.setattr(B3, "_keep_drafts", lambda slug, args, results, now, links, failed=None: kept.append((slug, [r["path"] for r in results])) or "1 draft(s) kept in Drive")
     monkeypatch.setattr(B3, "CG_keep", lambda args: True)
     import contentintel.storyboard_render as SR
     monkeypatch.setattr(SR, "render_board", lambda b, outdir, fetch, runner=None: {"video": str(tmp_path / "v.mp4"), "seconds": 6})
@@ -434,6 +499,8 @@ def test_the_slideshow_draft_is_copied_to_drive_like_every_other_draft(tmp_path,
     store.write_extra("duderobe", "storyboard", {"boards": [{"status": "ok", "shots": []}]})
 
     class Run:
+        data = {}
+
         def start(self, *a, **k):
             return 0
 

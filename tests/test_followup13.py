@@ -250,7 +250,7 @@ def test_the_learn_command_imports_remembers_and_runs_on_sample_data(tmp_path, c
     assert LN.run_learn(SimpleNamespace(action="sample", brand="", file=""), store, NOW) == 0
     assert "experiment verdict: needs more data" in capsys.readouterr().out
     assert LN.run_learn(SimpleNamespace(action="import", brand="", file=""), store, NOW) == 1
-    assert LN.run_learn(SimpleNamespace(action="import", brand="demo", file="missing.csv"), store, NOW) == 1 and "no results export" in capsys.readouterr().out
+    assert LN.run_learn(SimpleNamespace(action="import", brand="demo", file="missing.csv"), store, NOW) == 1 and "dormant plumbing" in capsys.readouterr().out
     store.append_collected("demo", {"at": NOW, "source": "facebook", "items": [{"item_id": "facebook:9", "source": "facebook", "handle": "H", "text": "Same words here", "likes": 5}]})
     store.append_collected("demo", {"at": NOW, "source": "meta_ads", "items": [{"item_id": "meta_ads:1", "source": "meta_ads", "handle": "H", "text": "Same words here"}]})
     assert LN.run_learn(SimpleNamespace(action="engagement", brand="demo", file=""), store, NOW) == 0

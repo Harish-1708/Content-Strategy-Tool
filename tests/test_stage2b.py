@@ -634,7 +634,8 @@ def test_every_job_has_a_ranked_lane_of_its_own_whose_chain_names_only_approved_
     for path in ("contentintel/story_refresh.py", "contentintel/foundation.py", "contentintel/verify_claims.py"):
         used |= set(re.findall(r'for_job\(\w+, "(\w+)"\)', Path(path).read_text(encoding="utf-8")))
     from contentintel import stages as ST
-    assert 'SR.for_job(claude_for(settings.brief_models[0]), "brief_review")' in Path("contentintel/brief.py").read_text(encoding="utf-8")          # the reviewer is routed in brief.py
+    _brief_py = Path("contentintel/brief.py").read_text(encoding="utf-8")
+    assert 'review_client = claude_for(settings.brief_models[0])' in _brief_py and 'SR.for_job(review_client, "brief_review")' in _brief_py          # the reviewer is routed in brief.py
     used |= {s["job"] for s in ST.STAGES.values()} | {"brief", "brief_review", "seed_judge", "account_verify", "inspiration", "idea_score", "seo_terms"}
     assert 'claude.for_job("seo_terms")' in Path("contentintel/brief.py").read_text(encoding="utf-8")                                     # F22: the SEO port is routed in brief.py
     assert '"planning", args, store), "inspiration")' in Path("contentintel/intel_cli.py").read_text(encoding="utf-8")          # the inspiration lane is routed in intel_cli.py

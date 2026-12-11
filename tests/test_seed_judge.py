@@ -71,7 +71,7 @@ def test_the_judge_is_asked_in_small_batches_within_a_run_limit_and_a_month_limi
     full = R.Ledger({}, "2026-11")
     full.charge(SJ.COUNTER, SJ.MONTH_CALL_CAP)
     capped, asked2 = go([item("Cozy fresh topic")], Judge(), {}, [2], full)
-    assert capped["unjudged"] == 1 and "month's limit of 60" in capped["why"] and asked2 == []
+    assert capped["unjudged"] == 1 and "month's limit of 120" in capped["why"] and asked2 == []
     shared = [1]
     first, _ = go([item("Cozy x")], Judge(), {}, shared)
     second, asked3 = go([item("Cozy y")], Judge(), {}, shared)

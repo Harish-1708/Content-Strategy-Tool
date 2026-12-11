@@ -241,7 +241,7 @@ def test_the_mpt_command_is_off_by_default_renders_from_the_latest_ready_brief_a
     assert B3.run_mpt(args, store, NOW, environ={"MPT_URL": "https://mpt"}) == 0 and "MoneyPrinterTurbo is OFF" in capsys.readouterr().out
     B3.run_mpt(args_for(tmp_path, "--action", "mpt-status", "--mpt-config", str(cfgfile)), store, NOW, environ={})
     assert "MoneyPrinterTurbo is OFF; host NOT set; stock footage from pixabay" in capsys.readouterr().out
-    cfgfile.write_text("enabled: true\npoll_seconds: 1\n")
+    cfgfile.write_text("enabled: true\npoll_seconds: 1\nkeep_in_drive: false\n")          # F27: with Drive on and not configured the run now FAILS (tests/test_followup30.py); this test is about the render and the manifest
     http = Http([1])
     probe = lambda p: {"duration_s": 12, "width": 1080, "height": 1920, "bytes": 900_000, "has_audio": True}       # noqa: E731
     code = B3.run_mpt(args, store, NOW, environ={"MPT_URL": "https://mpt"}, http=http, fetch=lambda u: b"V" * 10, probe=probe, sleep=lambda s: None)
