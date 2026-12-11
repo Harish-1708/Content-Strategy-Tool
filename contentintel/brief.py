@@ -53,7 +53,8 @@ BRIEF_SYSTEM = (
     "and write natural speech with normal apostrophes in contractions (can't, doesn't, dad's).")
 
 REVISE_ADDENDUM = (" You are REVISING a brief that was checked and sent back. Fix every listed problem in the concepts it names, keep what was not criticised word for word, "
-                   "never restate a blocked claim (replace it with something approved), and return the full revised brief in the same JSON shape.")
+                   "never restate a blocked claim (replace it with something approved), and return the full revised brief in the same JSON shape."
+                   + " The ASK is what every hook must confirm: speak to the person the ask names (the buyer) about the product being given, and never write a concept as if that person were the one RECEIVING the product unless the ask says so.")
 
 AWARENESS = ("Unaware", "Cold", "Warm")
 KINDS = ("video", "static", "carousel", "cuts")
@@ -464,7 +465,7 @@ def counted_json(claude, budget, system, user, max_tokens):
 
 
 def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, extras="", revise=None):
-    """One model's brief: write, check against the rules, repair once. Returns (brief, violations, notes, calls used).
+    """One model's brief: write, check against the rules and the ask, repair (up to settings.brief_repair_passes passes, each one only if the last one left a rule error). Returns (brief, violations, notes, calls used).
     The writer is the ranked list for this job (lane brief_json: best measured first, backups behind it, Claude last); `revise` is {'brief': the previous brief, 'problems': [...]}: the brief is then revised, not written afresh."""
     claude = SR.for_job(claude, "brief")
     ids, handles = {i["id"] for i in items}, set(products)
@@ -519,6 +520,60 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
             notes.append("the repair made the brief worse and was not used" if passes == 1 else f"repair pass {passes} made the brief worse and was not used")
             break
     return brief, violations, notes, calls
+
+
+_SHOWN_FIELDS = ("hook", "alt_hook", "script", "cta", "angle", "visual_direction", "name")
+
+
+def shown_text(brief):
+    """Every text a creator is shown (NOT the dos, don'ts and never lists, which tell them what to avoid): the one place a claim or quote can actually be made."""
+    parts = [str(brief.get(k) or "") for k in ("title", "key_message", "objective", "offer")]
+    for c in brief.get("concepts", []) or []:
+        parts += [str(c.get(f) or "") for f in _SHOWN_FIELDS]
+        parts.append(str((c.get("quote") or {}).get("text") or ""))
+    return " ".join(parts).casefold()
+
+
+def reviewer_facts(brief, stored_reviews, violations):
+    """F25 2.4: what the tool's own exact checks already established, told to the reviewer so it does not 'find' it again. Only facts that are true of THIS brief are stated."""
+    facts = []
+    for n, c in enumerate(brief.get("concepts", []) or [], start=1):
+        q = c.get("quote") or {}
+        if q.get("text") and not REVIEWS.check_quotes({"concepts": [c]}, stored_reviews):
+            facts.append(f"concept {n}'s quote is word for word from stored review {q.get('review_id')} (verified by the tool, not invented)")
+    if not errors_of(violations):
+        facts.append("the claims gate found no endorsement, award, ranking, 'as seen on' or invented-quote claim in any text")
+    return facts
+
+
+def drop_contradicted(review, brief, stored_reviews, violations):
+    """F25 2.4: reviewer problems the tool's exact checks contradict are set aside, never silently: returns (review, [what was set aside and why]).
+    A quote problem is set aside when every quote in the brief verifies word for word; a claim problem that names a phrase is set aside when no text a creator is shown contains that phrase (it can only be in a Don'ts line). The verdict becomes a pass only when nothing else is left."""
+    problems = (review or {}).get("problems") or []
+    if not problems or review.get("verdict") != "revise":
+        return review, []
+    quote_ok = not any(str(v.get("rule", "")).startswith("quote") for v in violations) and not REVIEWS.check_quotes(brief, stored_reviews)
+    shown = shown_text(brief)
+    keep, dropped = [], []
+    for p in problems:
+        said = f"{p.get('where', '')} {p.get('issue', '')}".casefold()
+        phrases = [m.group(1).strip().casefold() for m in re.finditer(r"['\"]([^'\"]{4,80})['\"]", p.get("issue", ""))]
+        if quote_ok and "quote" in said and ("invent" in said or "verif" in said or "unverified" in said):
+            dropped.append(f"{p.get('where', '')}: {p.get('issue', '')} (every quote in the brief is word for word from a stored review)")
+        elif phrases and any(w in said for w in ("claim", "unverif", "endorse", "as seen")) and all(ph not in shown for ph in phrases):
+            dropped.append(f"{p.get('where', '')}: {p.get('issue', '')} (no text a creator is shown contains that phrase; it is only in a Don'ts line)")
+        else:
+            keep.append(p)
+    if not dropped:
+        return review, []
+    out = dict(review, problems=keep, dropped_problems=dropped)
+    checklist = dict(review.get("checklist") or {})
+    if "no_unverifiable_claim" in checklist and not errors_of(violations):
+        checklist["no_unverifiable_claim"] = True
+    out["checklist"] = checklist
+    if not keep and all(checklist.values()):
+        out["verdict"] = "pass"
+    return out, dropped
 
 
 def _open_problems(violations, bank_findings, review):
@@ -940,7 +995,11 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
             stats = VALIDATORS.summarise(bank)
             notes.append(f"validator bank: {stats['errors']} error(s) and {stats['warnings']} warning(s) ({', '.join(stats['rules'])})")
         rev = VALIDATORS.review(brief_obj, bank, SR.for_job(claude_for(settings.brief_models[0]), "brief_review"), rules_note=_rules_text(ruleset),
-                                backup=(claude_for(settings.brief_models[-1]) if len(settings.brief_models) > 1 and settings.brief_models[-1] != settings.brief_models[0] else None))
+                                backup=(claude_for(settings.brief_models[-1]) if len(settings.brief_models) > 1 and settings.brief_models[-1] != settings.brief_models[0] else None),
+                                ask=" ".join(str(ask or "").split()), facts=reviewer_facts(brief_obj, stored_reviews, found))
+        rev, set_aside = drop_contradicted(rev, brief_obj, stored_reviews, found)
+        if set_aside:
+            notes.append("reviewer problem(s) set aside because the tool's own exact checks contradict them: " + " | ".join(x[:220] for x in set_aside))
         notes.append(f"independent review: {rev['verdict']}" + ("".join(f"; {p['where']}: {p['issue']}" for p in rev["problems"][:4]) if rev["problems"] else "") + (f" ({rev['why']})" if rev.get("why") else ""))
         return found, bank, rev
 
@@ -964,7 +1023,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         saved_notes = len(notes)
         violations2, bank2, review2 = assess(brief2, violations2)
         after = _open_problems(violations2, bank2, review2)
-        if after <= before:
+        if after <= before and (after < before or len(review2.get("problems") or []) <= len(review.get("problems") or [])):          # F25 2.4: at the same error count and verdict, a revision that leaves MORE reviewer problems is no progress
             won["brief"], won["violations"], bank_findings, review = brief2, violations2, bank2, review2
             notes.append(f"automatic revision {round_no}: {after[0]} error(s) and {'a revise verdict' if after[1] else 'no revise verdict'} left (was {before[0]} and {'a revise verdict' if before[1] else 'none'})" + (f"; {'; '.join(model_notes2[:3])}" if model_notes2 else ""))
         else:

@@ -210,13 +210,21 @@ REVIEW_SYSTEM = (
     "In a static or carousel brief the hook is a HEADLINE, not a spoken hook: do not fault it for matching no known spoken-hook formula.")
 
 
-def review_prompt(brief, findings, rules_note=""):
-    lines = [f"Title: {brief.get('title', '')}", f"Key message: {brief.get('key_message', '')}"]
+def review_prompt(brief, findings, rules_note="", ask="", facts=()):
+    lines = []
+    if ask:
+        lines.append(f"THE ASK (judge hook_confirms_the_ask against THIS, not against the key message): {ask}")      # F25 2.4: the reviewer was never told the ask, so it judged the hooks against the key message and asked for hooks that contradicted the ask
+    lines += [f"Title: {brief.get('title', '')}", f"Key message: {brief.get('key_message', '')}"]
+    if brief.get("audience"):
+        lines.append(f"Audience the brief names: {brief.get('audience')} (say who BUYS and who RECEIVES; a hook must speak to the buyer)")
     for n, c in enumerate(brief.get("concepts", []), start=1):
         lines.append(f"Concept {n} ({c.get('format', '')}) {c.get('name', '')}\n  Hook: {c.get('hook', '')}\n  Script: {c.get('script', '')}\n  Visual direction: {c.get('visual_direction', '')}\n  Call to action: {c.get('cta', '')}")
     if rules_note:
         lines.append("Rules in force: " + rules_note[:1200])
     lines.append("Validator findings (exact checks already run): " + ("; ".join(f"{f['where']}: {f['message']}" for f in findings[:30]) if findings else "none"))
+    if facts:
+        lines.append("ALREADY CHECKED BY THE TOOL, so do not raise them as problems: " + "; ".join(facts))
+    lines.append("Lines in a Don'ts or never list tell creators what NOT to say or do; they are not claims the brief makes.")
     return "\n".join(lines)
 
 
@@ -232,9 +240,9 @@ def parse_review(out):
     return {"verdict": verdict, "problems": problems, "checklist": checklist}
 
 
-def review(brief, findings, judge, rules_note="", backup=None):
+def review(brief, findings, judge, rules_note="", backup=None, ask="", facts=()):
     """Ask the independent reviewer (a pool model through its own lane). Returns parse_review's dict, or {'verdict': 'unavailable', 'why': ...} when the model could not answer: a brief is never blocked by a reviewer that was down."""
-    prompt = review_prompt(brief, findings, rules_note)
+    prompt = review_prompt(brief, findings, rules_note, ask=ask, facts=facts)
     tried = []
     for limit, client in ((700, judge), (1800, judge), (1800, backup)):
         if client is None:

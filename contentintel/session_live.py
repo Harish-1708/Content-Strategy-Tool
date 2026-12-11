@@ -803,8 +803,25 @@ def apify_rows(platform, url, client, usage=None, now="", keys=4, environ=None):
             last = (type(exc).__name__, str(exc).replace(token, "[token]") if token else str(exc))
             if not (tokens and ("HTTP 400" in str(exc) or "sessionToken" in str(exc) or "Invalid input" in str(exc))):
                 break
+    refreshed_note = ""
+    if last is not None and tokens and "expired" in last[1].lower() and platform == "reddit":          # F25 2.5: the stored tokens are dead but the stored SESSION is not: ask Reddit for a fresh token with it, once, for this run only
+        from . import voice as VOICE
+        fresh, why = VOICE.reddit_refreshed_token(os.environ if environ is None else environ)
+        if fresh and fresh not in tokens:
+            payload = payload_of(url, count)
+            payload["sessionToken"] = fresh
+            try:
+                items = client.run(actor, payload, max_items=count, max_cost_usd=APIFY_PAGE_CEILING)
+                last, refreshed_note = None, " (read with a token refreshed from the stored session)"
+            except Exception as exc:                                                         # noqa: BLE001
+                last = (type(exc).__name__, str(exc).replace(fresh, "[token]"))
+                refreshed_note = " (and a token refreshed from the stored session was refused too)"
+        else:
+            refreshed_note = f" (a refresh from the stored session was tried: {why or 'it gave back the same token'})"
     if last is not None:
-        raise K.Failure(K.UPSTREAM_BROKEN, f"Apify could not read the page ({actor}): {last[0]}: {last[1][:400]}" + (f" (tried {len(tokens)} stored session token(s))" if tokens else "")) from None
+        from . import voice as VOICE2
+        claims = VOICE2.reddit_token_report(os.environ if environ is None else environ) if platform == "reddit" else []
+        raise K.Failure(K.UPSTREAM_BROKEN, f"Apify could not read the page ({actor}): {last[0]}: {last[1][:400]}" + (f" (tried {len(tokens)} stored session token(s))" if tokens else "") + refreshed_note + (f"; the stored cookies say: {'; '.join(claims)}" if claims else "")) from None
     if usage is not None:
         AB.charge(feature, usage, day, max(1, len(items or [])))
     rows = []
@@ -813,7 +830,7 @@ def apify_rows(platform, url, client, usage=None, now="", keys=4, environ=None):
             continue
         text = " ".join(str(it.get(k) or "") for k in ("text", "caption", "markdown", "description", "bio", "biography", "fullName", "title", "content", "postContent", "body", "selftext") if it.get(k)).strip()
         if text:
-            rows.append({"url": url, "final_url": str(it.get("url") or it.get("inputUrl") or url), "title": str(it.get("title") or it.get("fullName") or "")[:140], "text": text[:4000], "chars": len(text), "route": "apify", "actor": actor})
+            rows.append({"url": url, "final_url": str(it.get("url") or it.get("inputUrl") or url), "title": str(it.get("title") or it.get("fullName") or "")[:140], "text": text[:4000], "chars": len(text), "route": "apify", "actor": actor, **({"note": refreshed_note.strip(" ()")} if refreshed_note else {})})
     return rows
 
 

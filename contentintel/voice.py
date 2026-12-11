@@ -661,7 +661,79 @@ def reddit_session_tokens(environ):
             if c.get("name") == name and "reddit.com" in str(c.get("domain", "")) and str(c.get("value", "")).strip():
                 out.append(str(c["value"]).strip())
                 break
+    import time
+    now = time.time()
+    dead = [t for t in out if (_jwt_exp(t) or now + 1) < now]                                         # F25 2.5: a token whose OWN expiry claim has passed is tried last (offline check; nothing is dropped)
+    return [t for t in out if t not in dead] + dead
+
+
+def _jwt_exp(token):
+    """The expiry (epoch seconds) a token states about itself in its own claims, or None when it is not a token with a readable `exp`. Only the claims are read: nothing is sent anywhere and no value is returned or printed."""
+    try:
+        import base64
+        part = str(token).split(".")[1]
+        claims = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode("utf-8", "replace"))
+        return int(claims["exp"])
+    except Exception:                                                                                  # noqa: BLE001 - not a token, or no exp claim: simply unknown
+        return None
+
+
+def reddit_token_report(environ, now_epoch=None):
+    """F25 item 2.5: what each stored Reddit cookie says about its own expiry, without any value: ['token_v2 expired 2026-12-10 09:12 UTC (its own claim)', 'reddit_session: no expiry claim readable']."""
+    import time
+    from datetime import datetime, timezone
+    raw = (environ.get("REDDIT_SESSION_B64") or "").strip()
+    if not raw:
+        return []
+    try:
+        from .sessions import decode_session
+        cookies = decode_session(raw).get("cookies") or []
+    except Exception:                                                                                  # noqa: BLE001
+        return []
+    now_epoch = time.time() if now_epoch is None else now_epoch
+    out = []
+    for name in REDDIT_TOKEN_COOKIES:
+        for c in cookies:
+            if c.get("name") == name and "reddit.com" in str(c.get("domain", "")) and str(c.get("value", "")).strip():
+                exp = _jwt_exp(c["value"])
+                when = datetime.fromtimestamp(exp, timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if exp else ""
+                out.append(f"{name}: " + (f"{'expired' if exp < now_epoch else 'valid until'} {when} (its own claim)" if exp else "no expiry claim readable"))
+                break
     return out
+
+
+REDDIT_REFRESH_URL = "https://www.reddit.com/"
+
+
+def reddit_refreshed_token(environ, http=None):
+    """F25 item 2.5: a fresh token_v2 asked of Reddit with the STORED session (the same thing a browser does when it opens reddit.com with its cookies; Reddit answers with a new token_v2 cookie). Returns (token, reason): the token, "" when none could be had and why.
+    Nothing is stored (the secret is never rewritten: the new token lives for this run only) and nothing is printed. Unproven on a runner until a run shows it; a data-centre address may be refused (HTTP 403), which is then the reason."""
+    import urllib.error
+    import urllib.request
+    raw = (environ.get("REDDIT_SESSION_B64") or "").strip()
+    if not raw:
+        return "", "no stored Reddit session"
+    try:
+        from .sessions import decode_session
+        cookies = decode_session(raw).get("cookies") or []
+    except Exception:                                                                                  # noqa: BLE001
+        return "", "the stored Reddit session could not be read"
+    jar = "; ".join(f"{c['name']}={c['value']}" for c in cookies if "reddit.com" in str(c.get("domain", "")) and c.get("name") and c.get("value") is not None)
+    if "reddit_session=" not in jar:
+        return "", "the stored session holds no reddit_session cookie to refresh from"
+    request = urllib.request.Request(REDDIT_REFRESH_URL, headers={"Cookie": jar, "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36", "Accept": "text/html"})
+    try:
+        with (http or urllib.request.urlopen)(request, timeout=20) as response:
+            headers = response.headers.get_all("Set-Cookie") if hasattr(response.headers, "get_all") else []
+    except urllib.error.HTTPError as exc:
+        return "", f"Reddit answered HTTP {exc.code} to the refresh request"
+    except Exception as exc:                                                                           # noqa: BLE001
+        return "", f"the refresh request failed ({type(exc).__name__})"
+    for line in headers or []:
+        m = re.match(r"\s*token_v2=([^;]+)", str(line))
+        if m and m.group(1).strip():
+            return m.group(1).strip(), ""
+    return "", "Reddit's answer carried no new token_v2 cookie (the session may be signed out, or Reddit gave a challenge page)"
 
 
 REDDIT_BREAKER = 2                           # a Reddit actor that fails this many times in a row is not asked again in the same run
