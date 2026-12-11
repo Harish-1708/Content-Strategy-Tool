@@ -4,8 +4,16 @@ enabled: true
 min_fit: 0.6
 per_query: 8
 max_judged: 24
-# F26 N4: how many stored references get the marketing judgment (audience resonance, trend, originality) in one run; resonance counts even when the idea is not trending.
-marketing_per_run: 70
+# F26 N4: how many stored references get the marketing judgment (audience resonance, originality, trend) in one run; resonance counts even when the idea is not trending. They are judged eight at a time, side by side.
+marketing_per_run: 96
+# F27 2.3: THE REJECT LINE. A reference is set aside (with the reason recorded in data/_shared/inspiration.json under set_aside, never silently kept and never adapted) when
+#   - the judge says it is not a creative mechanism a marketer could reuse (a personal story, news, a question, a plain discussion), or
+#   - its resonance for the end audiences is below min_resonance, or
+#   - its marketing score is below reject_below.
+# Scores: strong 0.70 and up, worth testing 0.50 to 0.69, weak below 0.50. Trend is scored only when public numbers (upvotes, comments) exist for the reference; otherwise it is not scored at all.
+reject_below: 0.5
+min_resonance: 0.5
+require_creative: true
 # Mechanism queries for the public Reddit archive (free, no login). Generic on purpose: a mechanism, not a subject. Add your own.
 queries:
   - "POV nostalgia montage"

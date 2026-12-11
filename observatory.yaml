@@ -82,7 +82,9 @@ discovery:
   min_confidence: 0.7           # a match below this is kept as a "possible", not written to the competitor record
   agent_reach_calls: 12         # Instagram account searches and profile reads through OpenCLI per run (it runs only on a machine you control)
   judge: true                   # ask the AI for a second opinion on each candidate; every verdict waits for your review
-  judge_max: 16                 # candidates judged per run
+  judge_max: 16                 # candidates judged per run by the scheduled discovery (unchanged)
+  judge_run_max: 70             # candidates judged per brand by an explicit 'judge run' (F27 2.8: 130 candidates were waiting and 16 a run meant 5 dispatches; 70 clears the largest brand in one). Best score first
+  judge_minutes: 30             # the judge stops after this many minutes in a run and leaves the rest waiting (never aged out); the job's own limit is 60
 
 retry:                          # with the rest guard OFF (the default): how many times a refusing site is tried before it is marked failed and the run moves on
   attempts: 3                   # 1 to 10
