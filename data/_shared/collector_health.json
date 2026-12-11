@@ -1082,7 +1082,7 @@
     "ai:bazaarlink|gateway": {
       "acceptance": null,
       "consecutive_failures": 0,
-      "consecutive_successes": 9,
+      "consecutive_successes": 5,
       "history": [
         {
           "at": "2026-11-26T04:47:17Z",
@@ -1293,14 +1293,77 @@
           "items": 1,
           "ms": 5655,
           "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 15494,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 13025,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 8556,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 9152,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 19203,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 30203,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 4349,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 60950,
+          "ok": true
         }
       ],
       "last_error": {
-        "at": "2026-12-11T06:25:33Z",
-        "code": "TIMEOUT",
-        "message": "the gateway could not be reached: timed out"
+        "at": "2026-12-11T19:59:56Z",
+        "code": "UPSTREAM_BROKEN",
+        "message": "[499]: upstream error"
       },
-      "last_success": "2026-12-11T18:59:32Z",
+      "last_success": "2026-12-11T19:59:56Z",
       "pause": null,
       "route": "gateway",
       "source": "ai:bazaarlink",
@@ -1440,7 +1503,7 @@
     },
     "ai:cloudflare|gateway": {
       "acceptance": null,
-      "consecutive_failures": 21,
+      "consecutive_failures": 37,
       "consecutive_successes": 0,
       "history": [
         {
@@ -2989,12 +3052,173 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T18:59:32Z",
+        "at": "2026-12-11T19:59:56Z",
         "code": "RATE_LIMITED",
-        "message": "3 keys are paused by provider free limits, and the first comes back in about 1 minute. Add keys from more providers in Keys."
+        "message": "3 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
       },
       "last_success": "2026-12-11T17:52:37Z",
       "pause": null,
@@ -3004,7 +3228,7 @@
     },
     "ai:cloudflare|model:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "acceptance": null,
-      "consecutive_failures": 20,
+      "consecutive_failures": 44,
       "consecutive_successes": 0,
       "history": [
         {
@@ -3230,12 +3454,166 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T18:59:32Z",
+        "at": "2026-12-11T19:59:56Z",
         "code": "RATE_LIMITED",
-        "message": "2 keys are paused by provider free limits, and the first comes back in about 5 hours. Add keys from more providers in Keys."
+        "message": "4 keys are paused by provider free limits, and the first comes back in about 6 minutes. Add keys from more providers in Keys."
       },
       "last_success": "",
       "pause": null,
@@ -3245,7 +3623,7 @@
     },
     "ai:cohere|gateway": {
       "acceptance": null,
-      "consecutive_failures": 69,
+      "consecutive_failures": 90,
       "consecutive_successes": 0,
       "history": [
         {
@@ -4808,12 +5186,222 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T18:59:32Z",
+        "at": "2026-12-11T19:59:56Z",
         "code": "RATE_LIMITED",
-        "message": "3 keys are paused by provider free limits, and the first comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-r-plus-08-2024'; use \"auto\" to allow other models."
+        "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys. This request pinned model 'command-a-03-2025'; use \"auto\" to allow other models."
       },
       "last_success": "2026-12-02T20:01:49Z",
       "pause": null,
@@ -4823,7 +5411,7 @@
     },
     "ai:cohere|model:command-a-03-2025": {
       "acceptance": null,
-      "consecutive_failures": 12,
+      "consecutive_failures": 18,
       "consecutive_successes": 0,
       "history": [
         {
@@ -4958,12 +5546,54 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T18:59:32Z",
+        "at": "2026-12-11T19:59:56Z",
         "code": "RATE_LIMITED",
-        "message": "3 keys are paused by provider free limits, and the first comes back in about 10 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-03-2025'; use \"auto\" to allow other models."
+        "message": "4 keys are paused by provider free limits, and the first comes back in about 6 minutes. Add keys from more providers in Keys."
       },
       "last_success": "",
       "pause": null,
@@ -5172,7 +5802,7 @@
     },
     "ai:google|gateway": {
       "acceptance": null,
-      "consecutive_failures": 3,
+      "consecutive_failures": 8,
       "consecutive_successes": 0,
       "history": [
         {
@@ -5811,14 +6441,259 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 4108,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 4576,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 2075,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 2857,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 26055,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 39169,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T18:59:32Z",
+        "at": "2026-12-11T19:59:56Z",
         "code": "RATE_LIMITED",
-        "message": "3 keys are paused by provider free limits, and the first comes back in about 1 minute. Add keys from more providers in Keys."
+        "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
       },
-      "last_success": "2026-12-11T18:59:32Z",
+      "last_success": "2026-12-11T19:59:56Z",
       "pause": null,
       "route": "gateway",
       "source": "ai:google",
@@ -5826,7 +6701,7 @@
     },
     "ai:google|model:gemini-3.5-flash": {
       "acceptance": null,
-      "consecutive_failures": 8,
+      "consecutive_failures": 7,
       "consecutive_successes": 0,
       "history": [
         {
@@ -5891,12 +6766,54 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T18:59:32Z",
+        "at": "2026-12-11T19:59:56Z",
         "code": "RATE_LIMITED",
-        "message": "3 keys are paused by provider free limits, and the first comes back in about 10 minutes. Add keys from more providers in Keys."
+        "message": "4 keys are paused by provider free limits, and the first comes back in about 6 minutes. Add keys from more providers in Keys."
       },
       "last_success": "",
       "pause": null,
@@ -5907,7 +6824,7 @@
     "ai:groq|gateway": {
       "acceptance": null,
       "consecutive_failures": 0,
-      "consecutive_successes": 54,
+      "consecutive_successes": 116,
       "history": [
         {
           "at": "2026-12-08T14:52:40Z",
@@ -7742,6 +8659,454 @@
           "items": 1,
           "ms": 1177,
           "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1118,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1900,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 950,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1377,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 906,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 999,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1224,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1171,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1243,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1105,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 954,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1316,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1077,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1304,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 761,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1076,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 931,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1167,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 911,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1154,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 866,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 737,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 999,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1201,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 917,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1031,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 812,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 946,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 799,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 895,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1136,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1064,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 818,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1212,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 825,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1113,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1334,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 988,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 881,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 890,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1090,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 940,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1016,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 791,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1096,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1046,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 919,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 918,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 813,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 885,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1060,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1370,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1269,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1071,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1261,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1098,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1155,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1137,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1213,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1087,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1111,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 1266,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 764,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 970,
+          "ok": true
         }
       ],
       "last_error": {
@@ -7749,7 +9114,7 @@
         "code": "RATE_LIMITED",
         "message": "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
       },
-      "last_success": "2026-12-11T18:59:32Z",
+      "last_success": "2026-12-11T19:59:56Z",
       "pause": null,
       "route": "gateway",
       "source": "ai:groq",
@@ -8141,8 +9506,8 @@
     },
     "ai:kilo|gateway": {
       "acceptance": null,
-      "consecutive_failures": 3,
-      "consecutive_successes": 0,
+      "consecutive_failures": 0,
+      "consecutive_successes": 1,
       "history": [
         {
           "at": "2026-11-14T05:00:40Z",
@@ -9186,14 +10551,336 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 46606,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 50599,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 55202,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 52866,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 9899,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 8142,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 53000,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 58039,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 44259,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 57098,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 9545,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 19237,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 25782,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 11274,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 52318,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 43344,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 48905,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 23506,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 19605,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 9043,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 25338,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 25154,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 4469,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 9474,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 20237,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 7908,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 55894,
+          "ok": true
         }
       ],
       "last_error": {
-        "at": "2026-12-11T18:59:32Z",
-        "code": "RATE_LIMITED",
-        "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
+        "at": "2026-12-11T19:59:56Z",
+        "code": "UPSTREAM_BROKEN",
+        "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/kilo-auto/free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). Failover stopped bec"
       },
-      "last_success": "2026-12-11T18:59:32Z",
+      "last_success": "2026-12-11T19:59:56Z",
       "pause": null,
       "route": "gateway",
       "source": "ai:kilo",
@@ -11273,7 +12960,7 @@
     "ai:ovh|gateway": {
       "acceptance": null,
       "consecutive_failures": 0,
-      "consecutive_successes": 9,
+      "consecutive_successes": 10,
       "history": [
         {
           "at": "2026-12-07T10:35:45Z",
@@ -11337,10 +13024,17 @@
           "items": 1,
           "ms": 915,
           "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 15863,
+          "ok": true
         }
       ],
       "last_error": null,
-      "last_success": "2026-12-10T16:09:15Z",
+      "last_success": "2026-12-11T19:59:56Z",
       "pause": null,
       "route": "gateway",
       "source": "ai:ovh",
@@ -11477,7 +13171,7 @@
     "ai:pollinations|gateway": {
       "acceptance": null,
       "consecutive_failures": 0,
-      "consecutive_successes": 12,
+      "consecutive_successes": 14,
       "history": [
         {
           "at": "2026-11-25T07:35:51Z",
@@ -12577,6 +14271,90 @@
           "items": 1,
           "ms": 7115,
           "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 838,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 11757,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 10465,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 9022,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 9930,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 368,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 12873,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 10148,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 15126,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 9196,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 7831,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 8369,
+          "ok": true
         }
       ],
       "last_error": {
@@ -12584,7 +14362,7 @@
         "code": "UPSTREAM_BROKEN",
         "message": "unusable answer: the answer is not valid JSON"
       },
-      "last_success": "2026-12-11T18:59:32Z",
+      "last_success": "2026-12-11T19:59:56Z",
       "pause": null,
       "route": "gateway",
       "source": "ai:pollinations",
@@ -13148,7 +14926,7 @@
     "ai:zhipu|gateway": {
       "acceptance": null,
       "consecutive_failures": 0,
-      "consecutive_successes": 3,
+      "consecutive_successes": 1,
       "history": [
         {
           "at": "2026-11-14T05:00:40Z",
@@ -14115,18 +15893,305 @@
           "items": 1,
           "ms": 22095,
           "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 39347,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 50035,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 58790,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 31834,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 57342,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 52960,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 58602,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 35660,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 48867,
+          "ok": true
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "",
+          "items": 1,
+          "ms": 38230,
+          "ok": true
         }
       ],
       "last_error": {
-        "at": "2026-12-11T18:59:32Z",
+        "at": "2026-12-11T19:59:56Z",
         "code": "UPSTREAM_BROKEN",
-        "message": "unusable answer: the answer is not valid JSON"
+        "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: zhipu/glm-4.7-flash key1: timeout. Last error: The operation was aborted (zhipu, chat, 60s). Failover stopped be"
       },
-      "last_success": "2026-12-11T18:59:32Z",
+      "last_success": "2026-12-11T19:59:56Z",
       "pause": null,
       "route": "gateway",
       "source": "ai:zhipu",
-      "state": "healthy"
+      "state": "degraded"
     },
     "ai:zhipu|model:glm-4.7-flash": {
       "acceptance": null,
@@ -28425,12 +30490,26 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T19:59:56Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T18:59:32Z",
+        "at": "2026-12-11T19:59:56Z",
         "code": "RATE_LIMITED",
-        "message": "3 keys are paused by provider free limits, and the first comes back in about 10 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-reasoning-08-2025'; use \"auto\" to allow other models."
+        "message": "4 keys are paused by provider free limits, and the first comes back in about 6 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-reasoning-08-2025'; use \"auto\" to allow other models."
       },
       "last_success": "",
       "pause": null,

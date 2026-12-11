@@ -18044,17 +18044,18 @@
       }
     },
     "AR-0505": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
-      "decided_at": "",
-      "decided_by": "",
-      "decision": "",
+      "decided_at": "2026-12-11T19:59:56Z",
+      "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.85 + google/gemini-3.5-flash 0.80",
+      "decision": "approved",
       "id": "AR-0505",
       "item_ids": [
-        "ugcpreneur"
+        "ugcpreneur",
+        "universalyums"
       ],
       "lane": "competitor_intelligence",
-      "note": "",
+      "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
       "output": {
         "competitors": [
           {
@@ -18066,24 +18067,37 @@
             "reason": "The company posts about comfortable clothing items like hoodies and sweats, which are in a related loungewear category to DudeRobe's likely apparel focus.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "Universal Yums is a monthly snack subscription box featuring a different country each month.",
+              "1 of its items were judged relevant for this brand (average relevance 55)."
+            ],
+            "key": "universalyums",
+            "reason": "Both Defi Snacks and Universal Yums offer monthly snack subscription boxes, placing them in the same market segment.",
+            "relevant": true,
+            "suitability": "direct"
           }
         ]
       },
-      "reason": "this lane requires human review",
+      "reason": "decided approved automatically: groq/openai/gpt-oss-120b 0.85 + google/gemini-3.5-flash 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
       "route": {
         "model": "openai/gpt-oss-120b",
         "provider": "groq"
-      }
+      },
+      "reason_when_queued": "this lane requires human review"
     },
     "AR-0506": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0506",
       "item_ids": [
-        "ugcpreneur"
+        "ugcpreneur",
+        "universalyums"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18102,24 +18116,36 @@
             "reason": "The data show hoodie/clothing references and a rubric note of relevance, indicating partial relevance but not clear direct competition.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "monthly snack subscription box featuring a different country each month",
+              "Try unique snacks and candy from around the world"
+            ],
+            "key": "universalyums",
+            "reason": "Universal Yums offers international snack and candy subscription boxes, competing directly in the snack food market.",
+            "relevant": true,
+            "suitability": "direct"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "pollinations/openai-fast",
-        "provider": "pollinations"
+        "model": "gemini-3.5-flash",
+        "provider": "google"
       }
     },
     "AR-0507": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0507",
       "item_ids": [
-        "mymonob"
+        "mymonob",
+        "nutriest"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18134,6 +18160,17 @@
             "reason": "Both DudeRobe and mymonob appear to sell comfortable lounge/robe apparel, making them direct competitors.",
             "relevant": true,
             "suitability": "direct"
+          },
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "Public snippets describe Nutriest as offering organ supplements, freeze‑dried superfoods, and beef testicle products.",
+              "No information is provided about Defi Snacks' product category to confirm overlap."
+            ],
+            "key": "nutriest",
+            "reason": "Based on the available data, Nutriest focuses on supplements rather than snacks, making it unlikely to be a direct or adjacent competitor to Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
@@ -18144,14 +18181,15 @@
       }
     },
     "AR-0508": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0508",
       "item_ids": [
-        "mymonob"
+        "mymonob",
+        "nutriest"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18167,24 +18205,36 @@
             "reason": "The company produces lounge sets using Flex Terry, which competes for the same comfort-focused consumer market as DudeRobe.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.5,
+            "evidence": [
+              "Grass Fed Beef Organ Supplements - #1 In The EU",
+              "100% freeze-dried to optimally preserve nutrients, minerals, enzymes"
+            ],
+            "key": "nutriest",
+            "reason": "Nutriest specializes in freeze-dried beef organ supplements and superfoods, which is an adjacent product category to health and meat-based snacks.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.7-flash",
-        "provider": "zhipu"
+        "model": "gemini-3.5-flash",
+        "provider": "google"
       }
     },
     "AR-0509": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0509",
       "item_ids": [
-        "milaapproved"
+        "milaapproved",
+        "thelifeofjfar"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18200,6 +18250,17 @@
             "reason": "Milaapproved posts casual women's fashion content that overlaps with DudeRobe's likely focus on comfortable apparel, making it an adjacent competitor.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "public snippets: Are you looking to indulge a little bit but still want to be healthy and not stray that far off your diet? Here are my top three least guilty cheat meals!",
+              "website: not known"
+            ],
+            "key": "thelifeofjfar",
+            "reason": "The data only shows a content creator discussing cheat meals, with no indication they sell or produce snack products that would compete with Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
@@ -18210,14 +18271,15 @@
       }
     },
     "AR-0510": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0510",
       "item_ids": [
-        "milaapproved"
+        "milaapproved",
+        "thelifeofjfar"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18233,27 +18295,39 @@
             "reason": "Milaapproved targets women's fashion with two-piece sets, while DudeRobe targets men's loungewear.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.9,
+            "evidence": [
+              "seen in: tiktok",
+              "Here are my top three least guilty cheat meals!"
+            ],
+            "key": "thelifeofjfar",
+            "reason": "thelifeofjfar appears to be a TikTok content creator sharing meal recommendations rather than a business selling snack or food products.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.7-flash",
-        "provider": "zhipu"
+        "model": "gemini-3.5-flash",
+        "provider": "google"
       }
     },
     "AR-0511": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
-      "decided_at": "",
-      "decided_by": "",
-      "decision": "",
+      "decided_at": "2026-12-11T19:59:56Z",
+      "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.85 + google/gemini-3.5-flash 0.85",
+      "decision": "rejected",
       "id": "AR-0511",
       "item_ids": [
-        "ruthandnaomiboutique"
+        "ruthandnaomiboutique",
+        "everylittlecrumb"
       ],
       "lane": "competitor_intelligence",
-      "note": "",
+      "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
       "output": {
         "competitors": [
           {
@@ -18265,24 +18339,37 @@
             "reason": "The company sells Christmas pajamas, which overlap with DudeRobe's likely sleepwear/robe product category, making it an adjacent competitor.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "Follow along for more delicious and family friendly recipes that always work out!",
+              "The viral khaleeji dessert is so good! I made my own version"
+            ],
+            "key": "everylittlecrumb",
+            "reason": "The company posts family‑friendly recipes and desserts, with no indication it operates in the same market or product category as Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
-      "reason": "this lane requires human review",
+      "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.85 + google/gemini-3.5-flash 0.85 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
       "route": {
         "model": "openai/gpt-oss-120b",
         "provider": "groq"
-      }
+      },
+      "reason_when_queued": "this lane requires human review"
     },
     "AR-0512": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0512",
       "item_ids": [
-        "ruthandnaomiboutique"
+        "ruthandnaomiboutique",
+        "everylittlecrumb"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18299,24 +18386,35 @@
             "reason": "The company sells Christmas PJs for families (specifically mentioning a mom and youngest), whereas DudeRobe is a men's loungewear brand.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "Follow along for more delicious and family friendly recipes that always work out!"
+            ],
+            "key": "everylittlecrumb",
+            "reason": "everylittlecrumb is a food content and recipe creator rather than a packaged snack manufacturer or brand.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.7-flash",
-        "provider": "zhipu"
+        "model": "gemini-3.5-flash",
+        "provider": "google"
       }
     },
     "AR-0513": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0513",
       "item_ids": [
-        "amyvafa"
+        "amyvafa",
+        "eatcheapandhealthy"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18332,6 +18430,18 @@
             "reason": "The provided data contains no indication that amyvafa offers similar products or targets the same market as DudeRobe.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "rubric score: 37 (low)",
+              "only 1 of its items was judged relevant for this brand (average relevance 58)",
+              "public snippet about cooking tips, no mention of DeFi or snacks business"
+            ],
+            "key": "eatcheapandhealthy",
+            "reason": "The data shows minimal relevance to Defi Snacks and focuses on food advice rather than a competing DeFi or snack product.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
@@ -18342,14 +18452,15 @@
       }
     },
     "AR-0514": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0514",
       "item_ids": [
-        "amyvafa"
+        "amyvafa",
+        "eatcheapandhealthy"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18367,27 +18478,40 @@
             "reason": "The company has a low relevance score (36) and its public snippets discuss Gap and Free People, not DudeRobe's product.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "rubric score 37; 1 item judged relevant at average relevance 58",
+              "public snippet: 'FROM A PROFESSIONAL CHEF TO YOU: The tricks that anyone should know when they buy food.'",
+              "website not known; seen in reddit"
+            ],
+            "key": "eatcheapandhealthy",
+            "reason": "The company appears to provide general food-buying advice rather than sell snacks, and the low relevance score plus unknown website do not establish it as a competitor of Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.7-flash",
-        "provider": "zhipu"
+        "model": "kilo-auto/free",
+        "provider": "kilo"
       }
     },
     "AR-0515": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
-      "decided_at": "",
-      "decided_by": "",
-      "decision": "",
+      "decided_at": "2026-12-11T19:59:56Z",
+      "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.96 + kilo/kilo-auto/free 0.80",
+      "decision": "rejected",
       "id": "AR-0515",
       "item_ids": [
-        "itsamandaroe"
+        "itsamandaroe",
+        "friendscomedyworld"
       ],
       "lane": "competitor_intelligence",
-      "note": "",
+      "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
       "output": {
         "competitors": [
           {
@@ -18400,24 +18524,37 @@
             "reason": "Its focus on apparel that fits and flatters makes it an adjacent competitor to DudeRobe's clothing line, though not a direct robe specialist.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.96,
+            "evidence": [
+              "public snippets: This Dog’s Reaction Is Too Funny 😂🐶😂 ... #DogsOfTikTok #FunnyDogs #CuteDogs #DogLovers #PetVideos",
+              "seen in: tiktok"
+            ],
+            "key": "friendscomedyworld",
+            "reason": "The company produces comedic dog videos on TikTok, which bears no relation to the DeFi or snack market of Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
-      "reason": "this lane requires human review",
+      "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.96 + kilo/kilo-auto/free 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
       "route": {
         "model": "openai/gpt-oss-120b",
         "provider": "groq"
-      }
+      },
+      "reason_when_queued": "this lane requires human review"
     },
     "AR-0516": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0516",
       "item_ids": [
-        "itsamandaroe"
+        "itsamandaroe",
+        "friendscomedyworld"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18434,24 +18571,37 @@
             "reason": "The company sells women's anti-pooch and flattering clothing, while DudeRobe is a men's robe brand.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "website: not known",
+              "seen in: tiktok",
+              "Public snippets: This Dog’s Reaction Is Too Funny 😂🐶😂 🐶 #DogsOfTikTok #FunnyDogs #CuteDogs #DogLovers #PetVideos"
+            ],
+            "key": "friendscomedyworld",
+            "reason": "friendscomedyworld is a TikTok comedy and pet-content account posting dog videos, with no indication it sells snacks or operates in the food industry, so it does not compete with Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.7-flash",
-        "provider": "zhipu"
+        "model": "kilo-auto/free",
+        "provider": "kilo"
       }
     },
     "AR-0517": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0517",
       "item_ids": [
-        "selfloverainbow"
+        "selfloverainbow",
+        "healthycrunchgt"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18467,6 +18617,17 @@
             "reason": "The company posts cozy self‑care content that aligns loosely with DudeRobe's loungewear theme, but there is no clear evidence it sells robes or directly competes.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.62,
+            "evidence": [
+              "public snippets: \"¿Y por qué tendrías que elegir solo uno? 💚🫢 Cada antojo tiene su sabor y en Healthy Crunch tenemos opciones para todos tus momentos.\"",
+              "rubric score: 37, relevance_sum=61.0, 1 of its items were judged relevant for this brand"
+            ],
+            "key": "healthycrunchgt",
+            "reason": "The company markets snack-like products for cravings, placing it in a related snack category to Defi Snacks.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
@@ -18477,14 +18638,15 @@
       }
     },
     "AR-0518": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0518",
       "item_ids": [
-        "selfloverainbow"
+        "selfloverainbow",
+        "healthycrunchgt"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18501,25 +18663,36 @@
             "key": "selfloverainbow",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.5,
+            "evidence": [
+              "Cada antojo tiene su sabor y en Healthy Crunch tenemos opciones para todos tus momentos",
+              "1 of its items were judged relevant for this brand (average relevance 61)"
+            ],
+            "key": "healthycrunchgt",
+            "relevant": true,
+            "suitability": "direct"
           }
         ],
         "reason": "The only facts are one vague cozy self-care social post and no known website or apparel products, which is insufficient to establish selfloverainbow as a DudeRobe competitor."
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "model": "kilo-auto/free",
         "provider": "kilo"
       }
     },
     "AR-0519": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0519",
       "item_ids": [
-        "macwatfit"
+        "macwatfit",
+        "sodachipsetc"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18534,6 +18707,17 @@
             "reason": "The company markets loungewear sets, which aligns directly with DudeRobe's likely product category.",
             "relevant": true,
             "suitability": "direct"
+          },
+          {
+            "confidence": 0.9,
+            "evidence": [
+              "Public snippets refer to \"Produk Sodachips\" sold on Shopee Indonesia, indicating a physical snack product.",
+              "No website or DeFi-related information links this company to the Defi Snacks brand."
+            ],
+            "key": "sodachipsetc",
+            "reason": "The company appears to sell soda chips as a consumer snack, not a decentralized finance product, so it is not a competitor of Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
@@ -18544,14 +18728,15 @@
       }
     },
     "AR-0520": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0520",
       "item_ids": [
-        "macwatfit"
+        "macwatfit",
+        "sodachipsetc"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18568,24 +18753,36 @@
             "reason": "Macwatfit offers overlapping loungewear items, indicating adjacent competition in the broader loungewear market.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "Public snippets describe a ✨Pandora Gift Box✨ jewelled box and rare gems, not snacks",
+              "Website is not known"
+            ],
+            "key": "sodachipsetc",
+            "reason": "The available facts point to jewellery/gift boxes rather than snacks, and no website or snack-related evidence confirms competition with Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "pollinations/openai-fast",
-        "provider": "pollinations"
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "kilo"
       }
     },
     "AR-0521": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0521",
       "item_ids": [
-        "itsnatecampbell"
+        "itsnatecampbell",
+        "tworiverview"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18602,6 +18799,17 @@
             "reason": "The data describes an Instagram account with fashion hashtags but no brand website, suggesting it is an individual influencer rather than a clothing company competing with DudeRobe.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "public snippets: rating exotic snacks ... #snacks #exoticsnacks #snackreview",
+              "website: not known"
+            ],
+            "key": "tworiverview",
+            "reason": "The entity appears to be a TikTok snack reviewer rather than a snack producer, so it is not a direct or adjacent competitor to Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
@@ -18612,14 +18820,15 @@
       }
     },
     "AR-0522": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0522",
       "item_ids": [
-        "itsnatecampbell"
+        "itsnatecampbell",
+        "tworiverview"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18637,6 +18846,21 @@
             "reason": "The data indicate a generic men's fashion/inspiration presence with no explicit robe brand alignment, suggesting adjacent but not a direct competitor.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.42,
+            "evidence": [
+              "website: not known",
+              "seen in: tiktok",
+              "public snippets: rating exotic snacks (america doesn’t have these) 👀 ft. @perfumesiren @bellascentdiary #mukbang #snacks #exoticsnacks #snackreview #chamoypickle",
+              "rubric score: 36",
+              "signals: engagement=0.0, kept_items=1.0, posts=3.0, relevance_sum=55.0",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 55)"
+            ],
+            "key": "tworiverview",
+            "reason": "Tworiverview appears to be a TikTok content creator focusing on exotic snack ratings, not a snack brand or retailer, so it is not a direct competitor to Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
@@ -18647,14 +18871,15 @@
       }
     },
     "AR-0523": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0523",
       "item_ids": [
-        "modernrevivaltn"
+        "modernrevivaltn",
+        "beaniescoffeett"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18670,6 +18895,16 @@
             "reason": "The company mentions selling clothes, giving some overlap with DudeRobe's apparel focus, but there is no specific evidence of robes or direct competition.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "All in handy single servings, these are perfect for popping in your bag and taking on-the-go!"
+            ],
+            "key": "beaniescoffeett",
+            "reason": "The product is a single‑serving, on‑the‑go snack, which places it in a similar snack category to Defi Snacks, though the specific focus on coffee makes it an adjacent rather than direct competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
@@ -18680,14 +18915,15 @@
       }
     },
     "AR-0524": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0524",
       "item_ids": [
-        "modernrevivaltn"
+        "modernrevivaltn",
+        "beaniescoffeett"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18702,24 +18938,40 @@
             "reason": "The company is described as a general shop selling a variety of items including candles and decorations, which does not indicate a specialized focus on loungewear like DudeRobe.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.55,
+            "evidence": [
+              "public snippets: All in handy single servings, these are perfect for popping in your bag and taking on-the-go! #Beanies #VarietyPack",
+              "name: beaniescoffeett",
+              "website: not known",
+              "seen in: instagram",
+              "signals: engagement=0.0, kept_items=1.0, posts=1.0, relevance_sum=57.0",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 57)"
+            ],
+            "key": "beaniescoffeett",
+            "reason": "The item markets a single-serve beverage/snack alternative and is not clearly a snack brand, placing it in an adjacent market rather than a direct snack competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "gemma-4-31b-it",
-        "provider": "google"
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
       }
     },
     "AR-0525": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0525",
       "item_ids": [
-        "deandreotey"
+        "deandreotey",
+        "acadodistribution"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18735,6 +18987,17 @@
             "reason": "The available data does not show that deandreotey offers products or services competing with DudeRobe's apparel.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.72,
+            "evidence": [
+              "All in handy single servings, these are perfect for popping in your bag and taking on-the-go! #Beanies #VarietyPack",
+              "1 of its items were judged relevant for this brand (average relevance 56)"
+            ],
+            "key": "acadodistribution",
+            "reason": "The company sells single‑serve snack items that match the product type of Defi Snacks, indicating a direct competitive relationship.",
+            "relevant": true,
+            "suitability": "direct"
           }
         ]
       },
@@ -18745,14 +19008,15 @@
       }
     },
     "AR-0526": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0526",
       "item_ids": [
-        "deandreotey"
+        "deandreotey",
+        "acadodistribution"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18770,24 +19034,36 @@
             "reason": "The entity appears to be a social media user or profile rather than a company, indicated by the lack of a website and social media metrics.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "All in handy single servings, these are perfect for popping in your bag and taking on-the-go! #Beanies #VarietyPack",
+              "1 of its items were judged relevant for this brand (average relevance 56)"
+            ],
+            "key": "acadodistribution",
+            "reason": "It appears to sell single-serving, on-the-go snack variety packs, which may overlap with Defi Snacks, but the available details are too limited to confirm direct competition.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.7-flash",
-        "provider": "zhipu"
+        "model": "bazaarlink/auto:free",
+        "provider": "bazaarlink"
       }
     },
     "AR-0527": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0527",
       "item_ids": [
-        "shein"
+        "shein",
+        "noknokghana"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18803,6 +19079,17 @@
             "reason": "The data indicates SHEIN's product focus differs from DudeRobe's, suggesting it is not a direct competitor.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "public snippets: \"Snack time just got crunchier! 😍 From classic roasted seeds to bold, cheesy and spicy flavours, there’s a Rifai crunch for every craving.\"",
+              "seen in: instagram"
+            ],
+            "key": "noknokghana",
+            "reason": "The Instagram snippet shows noknokghana markets snack products, placing it in the same general market as Defi Snacks and making it an adjacent competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
@@ -18813,14 +19100,15 @@
       }
     },
     "AR-0528": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0528",
       "item_ids": [
-        "shein"
+        "shein",
+        "noknokghana"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18837,24 +19125,36 @@
             "reason": "SHEIN sells high heels and kids' pants, while DudeRobe sells robes; the items were judged not relevant.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "Snack time just got crunchier! ... roasted seeds ... cheesy and spicy flavours",
+              "1 of its items were judged relevant for this brand (average relevance 56)"
+            ],
+            "key": "noknokghana",
+            "reason": "This company promotes crunchy snack products with savoury flavours, directly overlapping with Defi Snacks' snack category.",
+            "relevant": true,
+            "suitability": "direct"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.7-flash",
-        "provider": "zhipu"
+        "model": "bazaarlink/auto:free",
+        "provider": "bazaarlink"
       }
     },
     "AR-0529": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0529",
       "item_ids": [
-        "highlandrobe"
+        "highlandrobe",
+        "thecravestudio"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18870,6 +19170,16 @@
             "reason": "highlandrobe markets robes, which are the same product category as DudeRobe, making it a direct competitor.",
             "relevant": true,
             "suitability": "direct"
+          },
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "public snippets: 🍫✨ 3 Healthy Brownies, 3 Delicious Ways to Indulge! Who says brownies can’t be made with wholesome ingredients? 🤎🌿 Discover three irresistible brownie recipes"
+            ],
+            "key": "thecravestudio",
+            "reason": "The company posts about healthy brownie snacks, which aligns with the snack focus implied by the brand Defi Snacks, suggesting an adjacent market.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
@@ -18880,14 +19190,15 @@
       }
     },
     "AR-0530": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0530",
       "item_ids": [
-        "highlandrobe"
+        "highlandrobe",
+        "thecravestudio"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18903,24 +19214,38 @@
             "reason": "Both companies sell robes, placing them in direct competition for the same customer base.",
             "relevant": true,
             "suitability": "direct"
+          },
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "rubric: 1 of its items were judged relevant for this brand (average relevance 54)",
+              "snippet: '3 Healthy Brownies, 3 Delicious Ways to Indulge!' with 'wholesome ingredients'",
+              "snippet: 'Discover three irresistible brownie recipes'",
+              "website: not known; engagement=0.0; posts=1.0"
+            ],
+            "key": "thecravestudio",
+            "reason": "The.crave.studio shares healthy brownie and wholesome-indulgence recipes, placing it in the adjacent snack-food content space, but the unknown website and single low-engagement post mean it is not confirmed as a direct commercial rival.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.7-flash",
-        "provider": "zhipu"
+        "model": "kilo-auto/free",
+        "provider": "kilo"
       }
     },
     "AR-0531": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0531",
       "item_ids": [
-        "merakicomfy"
+        "merakicomfy",
+        "mildlyinfuriating"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18936,6 +19261,17 @@
             "reason": "Meraki.comfy sells breathable homewear similar to DudeRobe's robe/loungewear offering, making it a direct competitor.",
             "relevant": true,
             "suitability": "direct"
+          },
+          {
+            "confidence": 0.42,
+            "evidence": [
+              "Snacks handed out to 6 year olds after a soccer game.",
+              "My school thinks this fills up hungry high schoolers. So lunches are free for schools in my city and surrounding cities."
+            ],
+            "key": "mildlyinfuriating",
+            "reason": "The data shows the company distributes snacks, which places it in the broader snack market, but there is no indication it operates in the same niche or branding as Defi Snacks.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
@@ -18946,14 +19282,15 @@
       }
     },
     "AR-0532": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0532",
       "item_ids": [
-        "merakicomfy"
+        "merakicomfy",
+        "mildlyinfuriating"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -18969,24 +19306,38 @@
             "reason": "merakicomfy sells homewear which may overlap with DudeRobe's robe category, but limited relevance suggests adjacent competition.",
             "relevant": true,
             "suitability": "adjacent"
+          },
+          {
+            "confidence": 0.45,
+            "evidence": [
+              "website: not known",
+              "seen in: reddit",
+              "public snippets describe snacks for 6-year-olds, free school lunches, and a corner-bar menu with no prices",
+              "1 item judged relevant at average relevance 57, rubric score 36"
+            ],
+            "key": "mildlyinfuriating",
+            "reason": "The records only show generic snack mentions on Reddit with no website or brand tie to Defi Snacks, so it does not appear to be a competing snack company.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.5-flash",
-        "provider": "zhipu"
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "kilo"
       }
     },
     "AR-0533": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0533",
       "item_ids": [
-        "biramcouture"
+        "biramcouture",
+        "fruitystories36"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -19002,6 +19353,17 @@
             "reason": "The company sells a robe product that was judged relevant to DudeRobe, indicating a direct overlap in product category.",
             "relevant": true,
             "suitability": "direct"
+          },
+          {
+            "confidence": 0.9,
+            "evidence": [
+              "Public snippets reference orange juice animation (#fruitstory etc.)",
+              "No mention of snacks, DeFi, finance, or crypto related to Defi Snacks"
+            ],
+            "key": "fruitystories36",
+            "reason": "The company's content focuses on fruit animation on TikTok and shows no connection to DeFi or snack products, so it is not a competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
@@ -19012,14 +19374,15 @@
       }
     },
     "AR-0534": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0534",
       "item_ids": [
-        "biramcouture"
+        "biramcouture",
+        "fruitystories36"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -19036,24 +19399,40 @@
             "reason": "The company sells a 'robe marinière' (navy dress) and has a low relevance score, indicating it is not a competitor to a men's loungewear brand.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.35,
+            "evidence": [
+              "website: not known",
+              "seen in: tiktok",
+              "public snippets: The Orange Juice Pt 1 #fruitstory #aistory #fruitdrama #fruitanimation #tiktokusa",
+              "signals: engagement=0.0, kept_items=1.0, posts=6.0, relevance_sum=53.0",
+              "rubric score: 36",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 53)"
+            ],
+            "key": "fruitystories36",
+            "reason": "There is no evidence that fruitystories36 is a snack brand or direct competitor to Defi Snacks; it appears to be a TikTok content account with fruit-themed content.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
       "reason": "this lane requires human review",
       "route": {
-        "model": "glm-4.7-flash",
-        "provider": "zhipu"
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
       }
     },
     "AR-0535": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0535",
       "item_ids": [
-        "robefan9292939299091"
+        "robefan9292939299091",
+        "musubusu"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -19070,6 +19449,17 @@
             "reason": "The data describes a fan TikTok account posting about a robe, with no indication of selling or competing products, so it is not a competitor of DudeRobe.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "public snippets: ASMR Viral Dry Chips Eating | ASMR Viral Dry Chips Eating",
+              "rubric score: relevance_sum=57.0 (1 of its items judged relevant for this brand)"
+            ],
+            "key": "musubusu",
+            "reason": "The company creates ASMR content about eating dry chips, indicating it operates in the snack space, making it an adjacent competitor to Defi Snacks, though evidence is limited.",
+            "relevant": true,
+            "suitability": "adjacent"
           }
         ]
       },
@@ -19080,14 +19470,15 @@
       }
     },
     "AR-0536": {
-      "created": "2026-12-11T18:59:32Z",
+      "created": "2026-12-11T19:59:56Z",
       "data_class": "internal",
       "decided_at": "",
       "decided_by": "",
       "decision": "",
       "id": "AR-0536",
       "item_ids": [
-        "robefan9292939299091"
+        "robefan9292939299091",
+        "musubusu"
       ],
       "lane": "competitor_intelligence",
       "note": "",
@@ -19103,6 +19494,1228 @@
             "reason": "The entity is a TikTok fan account, not a clothing retailer.",
             "relevant": false,
             "suitability": "not_competitor"
+          },
+          {
+            "confidence": 0.65,
+            "evidence": [
+              "rubric score: 36",
+              "relevance_sum: 57",
+              "1 of its items were judged relevant for this brand (average relevance 57)",
+              "public snippets: ASMR Viral Dry Chips Eating"
+            ],
+            "key": "musubusu",
+            "reason": "The company appears to sell chips/snacks (ASMR dry chips) and has some relevance to Defi Snacks, indicating a direct competition overlap.",
+            "relevant": true,
+            "suitability": "direct"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
+      }
+    },
+    "AR-0537": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "2026-12-11T19:59:56Z",
+      "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.92 + bazaarlink/bazaarlink/auto:free 0.90",
+      "decision": "rejected",
+      "id": "AR-0537",
+      "item_ids": [
+        "starchysounds"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.92,
+            "evidence": [
+              "public snippets: Crunching! #asmrsounds #chunks #asmrcrunch #odlysatisfying #crunchasmr",
+              "signals: engagement=0.0, kept_items=1.0, posts=1.0, relevance_sum=57.0"
+            ],
+            "key": "starchysounds",
+            "reason": "The company creates ASMR crunch sound content on Instagram, which is unrelated to the DeFi-focused brand Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.92 + bazaarlink/bazaarlink/auto:free 0.90 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+      "reason_when_queued": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0538": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0538",
+      "item_ids": [
+        "starchysounds"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.9,
+            "evidence": [
+              "public snippets are ASMR crunching sounds, not snack products",
+              "website not known",
+              "no product or food offering is described"
+            ],
+            "key": "starchysounds",
+            "reason": "starchysounds is an ASMR/crunching audio content account, not a snack brand, so it is not a competitor to Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "bazaarlink/auto:free",
+        "provider": "bazaarlink"
+      }
+    },
+    "AR-0539": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0539",
+      "item_ids": [
+        "bitecalbox"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.42,
+            "evidence": [
+              "public snippets: \"Knowledge is the most underrated fitness tool 🧠 Knowing your 'healthy' smoothie has 250 kcal? Game changer...\"",
+              "signals: seen in instagram, engagement=0.0, kept_items=1.0, posts=1.0"
+            ],
+            "key": "bitecalbox",
+            "reason": "The company focuses on fitness and calorie‑counting content rather than selling snack products, making it an adjacent but not direct competitor to Defi Snacks.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0540": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0540",
+      "item_ids": [
+        "bitecalbox"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "Knowledge is the most underrated fitness tool 🧠 Knowing your 'healthy' smoothie has 250 kcal? Game changer. Knowing you have 400 kcal left at the end of the day"
+            ],
+            "key": "bitecalbox",
+            "reason": "The company focuses on fitness and nutrition, which is adjacent to the health snack market.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "Mistral-Small-3.2-24B-Instruct-2506",
+        "provider": "ovh"
+      }
+    },
+    "AR-0541": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0541",
+      "item_ids": [
+        "sandracavazost"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.9,
+            "evidence": [
+              "public snippets: \"Crackers de Semillas Keto ...\" (food product)",
+              "website: not known, no indication of relation to Defi Snacks"
+            ],
+            "key": "sandracavazost",
+            "reason": "The company appears to sell keto seed crackers, which are unrelated to the Defi Snacks brand.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0542": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0542",
+      "item_ids": [
+        "sandracavazost"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.62,
+            "evidence": [
+              "Crackers de Semillas Keto - 1 tza (120 gr) de harina de almendras - 1/4 tza o 1/2 tza de mix de semillas (chía, calabaza, girasol)",
+              "1 of its items were judged relevant for this brand (average relevance 56)",
+              "seen in: tiktok"
+            ],
+            "key": "sandracavazost",
+            "reason": "It provides keto seed cracker recipe content that overlaps with Defi Snacks' likely snack category, but it is not confirmed as a commercial snack brand or product, so it is adjacent rather than a direct competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "bazaarlink/auto:free",
+        "provider": "bazaarlink"
+      }
+    },
+    "AR-0543": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0543",
+      "item_ids": [
+        "bitsmithagencyllc"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "name: Bitsmith Agency, LLC",
+              "website: not known",
+              "public snippets: FREE social media strategy call ... #contentmarketing"
+            ],
+            "key": "bitsmithagencyllc",
+            "reason": "Bitsmith Agency is a marketing agency, not a snack or DeFi product, so it does not compete with Defi Snacks.",
+            "relevant": true,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0544": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0544",
+      "item_ids": [
+        "bitsmithagencyllc"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "it is one of the brand's benchmark names",
+              "its items were judged not relevant",
+              "an ad of theirs has run 42 days"
+            ],
+            "key": "bitsmithagencyllc",
+            "reason": "Bitsmith Agency, LLC is described as a benchmark item for Defi Snacks and items were judged not relevant, indicating it is not a real competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
+      }
+    },
+    "AR-0545": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0545",
+      "item_ids": [
+        "inspobyrio"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "Website: not known",
+              "Seen in: instagram",
+              "Public snippets: snack board ideas for weekend parties"
+            ],
+            "key": "inspobyrio",
+            "reason": "The data shows inspobyrio is an Instagram account sharing snack board ideas, unrelated to the DeFi-focused brand Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0546": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0546",
+      "item_ids": [
+        "inspobyrio"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "website: not known",
+              "seen in: instagram",
+              "public snippets: Weekend Snack Board ideas",
+              "1 of its items were judged relevant for this brand (average relevance 51)",
+              "signals: engagement=0.0, posts=1.0"
+            ],
+            "key": "inspobyrio",
+            "reason": "An Instagram snack-ideas account exists with no stated product line, suggesting topical relevance but not a direct selling competitor to Defi Snacks.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
+      }
+    },
+    "AR-0547": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0547",
+      "item_ids": [
+        "squishylicious"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.92,
+            "evidence": [
+              "public snippets: Crunchy & Gooey Squishy ASMR 🤤🫧... #Squishylicious #SquishyASMR #CrunchySquish #OddlySatisfying",
+              "signals: engagement=0.0, kept_items=1.0, posts=2.0, relevance_sum=52.0"
+            ],
+            "key": "squishylicious",
+            "reason": "The company focuses on ASMR videos of squishy items, which bears no relation to the DeFi‑or snack‑related business of Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0548": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0548",
+      "item_ids": [
+        "squishylicious"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "public snippets show 'Crunchy & Gooey Squishy ASMR' and '#SquishyASMR'",
+              "website is not known",
+              "rubric score is based on 1 item with average relevance 52"
+            ],
+            "key": "squishylicious",
+            "reason": "The available facts describe a squishy ASMR TikTok account, not a snack brand, so it is not a real competitor to Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "bazaarlink/auto:free",
+        "provider": "bazaarlink"
+      }
+    },
+    "AR-0549": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0549",
+      "item_ids": [
+        "witchesvspatriarchy"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "Public snippet describes a bakery making \"Fuck Ice cookies\" and mentions a local bakery, unrelated to Defi Snacks.",
+              "Rubric score is low (35) and only one item was judged relevant with average relevance 50, indicating weak relevance."
+            ],
+            "key": "witchesvspatriarchy",
+            "reason": "The company appears to be a bakery with no connection to the Defi Snacks brand, so it is not a competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0550": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0550",
+      "item_ids": [
+        "witchesvspatriarchy"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "Brand is Defi Snacks, website defi-snacks.com",
+              "WitchesVsPatriarchy snippet describes a bakery making cookies that sell out",
+              "Rubric score 35 with one item flagged relevant at average relevance 50"
+            ],
+            "key": "witchesvspatriarchy",
+            "reason": "No facts show overlapping products, geography, or customers between a snack brand and a bakery, so they are not competitors.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0551": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0551",
+      "item_ids": [
+        "juliabouvierr"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "Video inspired by: @radiantwithri #crunchy #crunchygirl #nontoxic #lowtox #nontoxicliving",
+              "once you go crunchy….you never go back"
+            ],
+            "key": "juliabouvierr",
+            "reason": "The Instagram content emphasizes crunchy, non‑toxic snacks, suggesting a health‑focused snack offering that could appeal to the same audience as Defi Snacks, though the exact product line is unclear.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0552": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0552",
+      "item_ids": [
+        "juliabouvierr"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "website: not known",
+              "seen in: instagram",
+              "public snippets: Once you go crunchy….you never go back ✨ Video inspired by: @radiantwithri #crunchy #crunchygirl #nontoxic #lowtox #nontoxicliving",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 51)"
+            ],
+            "key": "juliabouvierr",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0553": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0553",
+      "item_ids": [
+        "mabsasmr"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "All the crunches #asmr #soap #crunchy #mabs_asmr"
+            ],
+            "key": "mabsasmr",
+            "reason": "The company is an ASMR content creator, not a snack producer, so it does not compete with Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0554": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0554",
+      "item_ids": [
+        "mabsasmr"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "public snippets: 'All the crunches #asmr #soap #crunchy #mabs_asmr'",
+              "brand: Defi Snacks, website defi-snacks.com"
+            ],
+            "key": "mabsasmr",
+            "reason": "mabs_asmr is an ASMR account focused on crunchy soap, not a snack brand, so it does not compete with Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0555": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0555",
+      "item_ids": [
+        "yaidymakes"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.62,
+            "evidence": [
+              "public snippets: \"Cabbage Rolls 🥬#sugarfree #lowcarb #prediabetes\"",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 50)"
+            ],
+            "key": "yaidymakes",
+            "reason": "The company posts sugar‑free, low‑carb food items, which aligns with Defi Snacks' likely health‑focused snack market, making it an adjacent competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0556": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0556",
+      "item_ids": [
+        "yaidymakes"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.35,
+            "evidence": [
+              "seen in: tiktok",
+              "website: not known",
+              "public snippets: Cabbage Rolls 🥬#sugarfree #lowcarb #prediabetes Healthy and delicious cabbage rolls that are sugar-free and super low in carbs. Perfect for a complete dinner th",
+              "1 of its items were judged relevant for this brand (average relevance 50)"
+            ],
+            "key": "yaidymakes",
+            "reason": "yaidymakes appears to be a TikTok account sharing a sugar-free/low-carb cabbage roll dinner recipe, with no website or snack product evidence to show it competes with Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0557": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0557",
+      "item_ids": [
+        "namasteorganic"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.92,
+            "evidence": [
+              "Public snippets describe making pancakes and mini dorayaki, with no mention of finance, crypto, or snack products related to Defi Snacks."
+            ],
+            "key": "namasteorganic",
+            "reason": "The company posts about cooking desserts and has no apparent connection to the Defi Snacks brand, so it is not a competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0558": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0558",
+      "item_ids": [
+        "namasteorganic"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.35,
+            "evidence": [
+              "website: not known",
+              "engagement=0.0, posts=1.0, kept_items=1.0",
+              "snippets describe making mini dorayaki and pancakes at home on Sunday morning"
+            ],
+            "key": "namasteorganic",
+            "reason": "The only facts are a single low-engagement Instagram post about home-made pancakes and dorayaki with no known website, so there is no evidence it is a commercial snack brand competing with Defi Snacks.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0559": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0559",
+      "item_ids": [
+        "shein"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "its items were judged not relevant",
+              "it is one of the brand's benchmark names",
+              "SHEIN is a fast‑fashion retailer offering clothing and accessories"
+            ],
+            "key": "shein",
+            "reason": "SHEIN operates in the broader fashion market and is listed as a benchmark for DudeRobe, suggesting an adjacent competitive relationship despite unclear direct overlap.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0560": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0560",
+      "item_ids": [
+        "shein"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.75,
+            "evidence": [
+              "SHEIN snippets show women's heeled mule sandals and girls' kids' carrot pants",
+              "rubric reason: its items were judged not relevant",
+              "SHEIN is listed as a benchmark name, not evidence of competition",
+              "ad longevity of 154 days is a proxy for ad performance, not a competition signal"
+            ],
+            "key": "shein",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0561": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0561",
+      "item_ids": [
+        "highlandrobe"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "name: highlandrobe",
+              "public snippets: '#highlandcow #highlandcows #cosy #robe'",
+              "rubric: 1 of its items were judged relevant for this brand"
+            ],
+            "key": "highlandrobe",
+            "reason": "The company’s name and social media tags reference robes, indicating it sells similar products to DudeRobe.",
+            "relevant": true,
+            "suitability": "direct"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0562": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0562",
+      "item_ids": [
+        "highlandrobe"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.35,
+            "evidence": [
+              "TikTok snippets include #robe and #cosy",
+              "Rubric notes 1 item judged relevant for this brand (average relevance 50)"
+            ],
+            "key": "highlandrobe",
+            "reason": "highlandrobe appears to sell cosy robes, placing it in the adjacent robe/loungewear space rather than directly competing with DudeRobe's hoodie-style robes, but the unknown website and minimal engagement make this uncertain.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0563": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0563",
+      "item_ids": [
+        "merakicomfy"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "public snippets: Dreamy Natural Fiber Homewear | Lune Set ... 100% cotton breathable",
+              "rubric score: 35, relevance_sum=51, 1 of its items were judged relevant for this brand"
+            ],
+            "key": "merakicomfy",
+            "reason": "Merakicomfy sells breathable cotton homewear, which aligns with DudeRobe's loungewear/robe market, making it a direct competitor.",
+            "relevant": true,
+            "suitability": "direct"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0564": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0564",
+      "item_ids": [
+        "merakicomfy"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.42,
+            "evidence": [
+              "Dreamy Natural Fiber Homewear | Lune Set ... Material: 100% breathable co",
+              "1 of its items were judged relevant for this brand (average relevance 51)",
+              "website: not known; seen in: instagram; engagement=0.0"
+            ],
+            "key": "merakicomfy",
+            "reason": "Meraki.comfy sells breathable cotton homewear/loungewear sets, which overlaps with DudeRobe's at-home comfort apparel but differs in product form (set versus robe-hoodie) and apparent market, so it is an adjacent rather than direct competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0565": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0565",
+      "item_ids": [
+        "biramcouture"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.7,
+            "evidence": [
+              "public snippets: \"Robe marinière ton sur ton magnifique\"",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 51)"
+            ],
+            "key": "biramcouture",
+            "reason": "biramcouture sells a robe that matches DudeRobe's product category, indicating a direct competitive relationship.",
+            "relevant": true,
+            "suitability": "direct"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0566": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0566",
+      "item_ids": [
+        "biramcouture"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.45,
+            "evidence": [
+              "snippet: 'Robe marinière ton sur ton magnifique' with hashtags #senegalaise_tik_tok #cotedivoire #ganbienne #malitiktok #france",
+              "signals: engagement=0.0, kept_items=1.0, posts=1.0, relevance_sum=51.0",
+              "website: not known"
+            ],
+            "key": "biramcouture",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0567": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0567",
+      "item_ids": [
+        "robefan9292939299091"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "Website not known",
+              "Public snippet mentions a robe in a concert context, not a business",
+              "No indication of product sales or brand offering similar to DudeRobe"
+            ],
+            "key": "robefan9292939299091",
+            "reason": "The data shows only a social media fan account mentioning a robe, with no evidence of a competing apparel business.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0568": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0568",
+      "item_ids": [
+        "robefan9292939299091"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.95,
+            "evidence": [
+              "public snippets: Nana Cruel - Robe #concierto #extremoduro #robeiniesta #rock #viral",
+              "name: robe._fan9292939299091",
+              "seen in: tiktok",
+              "engagement=0.0, posts=1.0"
+            ],
+            "key": "robefan9292939299091",
+            "reason": "This TikTok account is a fan page for the Spanish rock musician Robe/Extremoduro, not a clothing brand, so it does not compete with DudeRobe's apparel.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0569": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "2026-12-11T19:59:56Z",
+      "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.92 + kilo/kilo-auto/free 0.80",
+      "decision": "rejected",
+      "id": "AR-0569",
+      "item_ids": [
+        "atelierbuba"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.92,
+            "evidence": [
+              "Personalized Magazine Templates for Canva",
+              "turn memories into a personal magazine"
+            ],
+            "key": "atelierbuba",
+            "reason": "Atelierbuba provides magazine template services, which are unrelated to Swoveralls' apparel business.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.92 + kilo/kilo-auto/free 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+      "reason_when_queued": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0570": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0570",
+      "item_ids": [
+        "atelierbuba"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "Atelier Buba: Personalized Magazine Templates for Canva",
+              "Turn memories into a personal magazine. Fill the Canva template with their stories and photos, print it"
+            ],
+            "key": "atelierbuba",
+            "reason": "Atelier Buba sells digital Canva magazine templates, which is unrelated to Swoveralls' apparel/overalls brand, so it is not a competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0571": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0571",
+      "item_ids": [
+        "outfitlab49"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "public snippets: Family Mafia 3.0 #outfit #style #family #mafia #outfitidea"
+            ],
+            "key": "outfitlab49",
+            "reason": "The data only shows generic outfit content on TikTok with no indication of selling overalls or similar products to Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0572": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0572",
+      "item_ids": [
+        "outfitlab49"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.2,
+            "evidence": [
+              "seen in: tiktok",
+              "signals: relevance_sum=61.0",
+              "rubric score: 37",
+              "public snippets: Family Mafia 3.0 #outfit"
+            ],
+            "key": "outfitlab49",
+            "reason": "The data describes a TikTok account with low relevance scores and focuses on hashtags rather than selling similar products.",
+            "relevant": false,
+            "suitability": "not_competitor"
           }
         ]
       },
@@ -19111,7 +20724,2019 @@
         "model": "glm-4.7-flash",
         "provider": "zhipu"
       }
+    },
+    "AR-0573": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0573",
+      "item_ids": [
+        "notakarenkaren"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "Public snippet mentions gaming, nostalgia, and an event in Greensboro, with no reference to clothing or apparel.",
+              "Rubric relevance sum is 62 for only one item, indicating minimal relevance to the brand."
+            ],
+            "key": "notakarenkaren",
+            "reason": "The available data shows no connection to the fashion or apparel market that Swoveralls operates in, so it is not a competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0574": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0574",
+      "item_ids": [
+        "notakarenkaren"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "1 of its items were judged relevant for this brand (average relevance 62)",
+              "Public snippets mention nostalgia and fun but don't clearly indicate competing products"
+            ],
+            "key": "notakarenkaren",
+            "reason": "Notakarenkaren appears to have some product overlap with Swoveralls based on one relevant item, but insufficient evidence to confirm direct competition.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "glm-4.5-flash",
+        "provider": "zhipu"
+      }
+    },
+    "AR-0575": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0575",
+      "item_ids": [
+        "annaiannaiannaianna"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "\"#cozyoutfit #loungewear #comfylook\"",
+              "\"1 of its items were judged relevant for this brand (average relevance 61)\""
+            ],
+            "key": "annaiannaiannaianna",
+            "reason": "The company posts loungewear content that aligns with Swoveralls' casual apparel focus, indicating an adjacent market overlap.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0576": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0576",
+      "item_ids": [
+        "annaiannaiannaianna"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "1 item judged relevant for Swoveralls with average relevance 61",
+              "Public snippets include #cozyoutfit, #loungewear, #comfylook"
+            ],
+            "key": "annaiannaiannaianna",
+            "reason": "annaiannaiannaianna appears to sell comfortable clothing similar to Swoveralls but with limited evidence of direct competition.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "glm-4.5-flash",
+        "provider": "zhipu"
+      }
+    },
+    "AR-0577": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0577",
+      "item_ids": [
+        "sierramsanchez"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "public snippet: \"the overalls needed their moment 👖🤎 @levis @urbanoutfitters #womensfashion#fallfashion#cutecasual#fallvibes\"",
+              "rubric note: 1 of its items were judged relevant for this brand (average relevance 59)"
+            ],
+            "key": "sierramsanchez",
+            "reason": "The company posts about overalls and tags fashion brands, indicating activity in the same product category as Swoveralls.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0578": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0578",
+      "item_ids": [
+        "sierramsanchez"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "the overalls needed their moment 👖🤎 @levis @urbanoutfitters"
+            ],
+            "key": "sierramsanchez",
+            "reason": "The snippet suggests the entity is an Instagram user or influencer posting about overalls from other brands like Levi's and Urban Outfitters rather than a competing brand.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "gemma-4-26b-a4b-it",
+        "provider": "google"
+      }
+    },
+    "AR-0579": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0579",
+      "item_ids": [
+        "lorilynngranger0"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.72,
+            "evidence": [
+              "Backroads & bonfires 🔥🌄 ✨SHOP✨ for my overalls, tee, and sneakers 😊 https://liketk.it/6tEgD",
+              "1 of its items were judged relevant for this brand (average relevance 60)"
+            ],
+            "key": "lorilynngranger0",
+            "reason": "The company promotes overalls, which are the same product category as Swoveralls, indicating a direct competitive relationship.",
+            "relevant": true,
+            "suitability": "direct"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0580": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0580",
+      "item_ids": [
+        "lorilynngranger0"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.7,
+            "evidence": [
+              "1 of its items were judged relevant for this brand (average relevance 60)",
+              "Backroads & bonfires 🔥🌄 ✨SHOP✨ for my overalls, tee, and sneakers 😊",
+              "Country chic, western style, casual country outfit, fall western out"
+            ],
+            "key": "lorilynngranger0",
+            "reason": "lorilynngranger0 sells overalls similar to Swoveralls and has been identified as having relevant items for the brand.",
+            "relevant": true,
+            "suitability": "direct"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "glm-4.5-flash",
+        "provider": "zhipu"
+      }
+    },
+    "AR-0581": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0581",
+      "item_ids": [
+        "tenbytwoo"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.35,
+            "evidence": [
+              "Hood up, worries down. Your everyday comfort, redefined. 💙 #TenByTwoo #HoodieSeason #EverydayBasics #ComfortWear WinterEssentials"
+            ],
+            "key": "tenbytwoo",
+            "reason": "Tenbytwoo markets hoodies and comfort wear, which are related apparel categories but not directly overalls, making it at best an adjacent offering.",
+            "relevant": false,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0582": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0582",
+      "item_ids": [
+        "tenbytwoo"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.45,
+            "evidence": [
+              "\"Your everyday comfort, redefined.\"",
+              "#HoodieSeason #EverydayBasics #ComfortWear",
+              "1 of its items were judged relevant for this brand (average relevance 58)"
+            ],
+            "key": "tenbytwoo",
+            "reason": "tenbytwoo is a comfort/everyday-basics brand centered on hoodies, whereas Swoveralls sells sweater overalls, so they share the casual comfort-wear space but not the same specific product.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0583": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "2026-12-11T19:59:56Z",
+      "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.85 + kilo/nvidia/nemotron-3.5-super-vl:free 0.80",
+      "decision": "rejected",
+      "id": "AR-0583",
+      "item_ids": [
+        "chloeapproved"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "public snippets: Me every few months when I remember overalls exist 🙌🏼 ... Overalls & bag: @madewell Tank: @the_everly_co"
+            ],
+            "key": "chloeapproved",
+            "reason": "The source appears to be an Instagram influencer mentioning overalls rather than a brand that sells them, so it is not a direct or adjacent competitor to Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.85 + kilo/nvidia/nemotron-3.5-super-vl:free 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+      "reason_when_queued": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0584": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0584",
+      "item_ids": [
+        "chloeapproved"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "Overalls & bag: @madewell",
+              "code:CHLOEJ 20% off",
+              "seen in: instagram",
+              "website: not known",
+              "1 of its items were judged relevant for this brand (average relevance 55)"
+            ],
+            "key": "chloeapproved",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0585": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0585",
+      "item_ids": [
+        "siwusus"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "Public snippet describes a keychain product for dads",
+              "Rubric note: 1 of its items was judged relevant for this brand (average relevance 55)"
+            ],
+            "key": "siwusus",
+            "reason": "The company appears to sell keychains, which are unrelated to the apparel focus of Swoveralls, making it not a competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0586": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0586",
+      "item_ids": [
+        "siwusus"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.9,
+            "evidence": [
+              "siwusus sells a keychain",
+              "Swoveralls sells overalls (inferred from brand name)"
+            ],
+            "key": "siwusus",
+            "reason": "Swoveralls sells overalls while siwusus sells a keychain, which are different product categories.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "glm-4.7-flash",
+        "provider": "zhipu"
+      }
+    },
+    "AR-0587": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0587",
+      "item_ids": [
+        "sugaricedtea"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "public snippets are hashtags about Father's Day gift ideas, no mention of clothing or overalls",
+              "website not known, no product information linking to Swoveralls"
+            ],
+            "key": "sugaricedtea",
+            "reason": "The available data shows only generic gift‑related hashtags and no indication that sugaricedtea sells overalls or similar apparel, so it is unlikely to be a competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0588": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0588",
+      "item_ids": [
+        "sugaricedtea"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.9,
+            "evidence": [
+              "Name implies a beverage brand (sugar iced tea)",
+              "Public snippets show Father's Day gift guide hashtags"
+            ],
+            "key": "sugaricedtea",
+            "reason": "The company name suggests a beverage brand, and the public snippets show gift guide hashtags rather than clothing or overalls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "glm-4.7-flash",
+        "provider": "zhipu"
+      }
+    },
+    "AR-0589": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0589",
+      "item_ids": [
+        "husbandfinds"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.92,
+            "evidence": [
+              "public snippets: After a long day, all I want is 5 minutes on the sofa… #DadLife #ParentingHumor #ParentsOfTikTok #DadTok #ToddlerLife"
+            ],
+            "key": "husbandfinds",
+            "reason": "The data describes a TikTok parenting humor account with no indication of selling overalls or apparel, so it is not a competitor to Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0590": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0590",
+      "item_ids": [
+        "husbandfinds"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "rubric score: 36",
+              "1 of its items were judged relevant for this brand (average relevance 55)",
+              "parenting-themed content with #DadLife, #ParentingHumor, #ParentsOfTikTok, #DadTok, #ToddlerLife"
+            ],
+            "key": "husbandfinds",
+            "reason": "husbandfinds shows some relevance to Swoveralls with parenting-themed content and one relevant item, but without knowing Swoveralls' specific offerings, it's difficult to determine direct competition.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "glm-4.5-flash",
+        "provider": "zhipu"
+      }
+    },
+    "AR-0591": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0591",
+      "item_ids": [
+        "cannguyen3326"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.2,
+            "evidence": [
+              "website: not known",
+              "public snippet about dad gifts, no mention of clothing or overalls"
+            ],
+            "key": "cannguyen3326",
+            "reason": "There is no evidence the entity sells overalls or related apparel, so it is unlikely to be a competitor of Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0592": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0592",
+      "item_ids": [
+        "cannguyen3326"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.7,
+            "evidence": [
+              "let him wear it every day",
+              "giftfordad"
+            ],
+            "key": "cannguyen3326",
+            "reason": "The company sells wearable gifts for fathers, but there is no evidence that these products are overalls or directly compete with Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "gemma-4-31b-it",
+        "provider": "google"
+      }
+    },
+    "AR-0593": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0593",
+      "item_ids": [
+        "veicoloagencycom"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.85,
+            "evidence": [
+              "Static Ads for Fashion Brands: 15 Examples That Still Beat ... indicates the company creates ads for fashion brands",
+              "The entry lists the company as veicolo‑agency.com with no known website and a low rubric score (36) and only one item judged relevant"
+            ],
+            "key": "veicoloagencycom",
+            "reason": "The data shows veicolo‑agency.com is an advertising agency for fashion brands, not a retailer of overalls, so it is not a competitor of Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0594": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0594",
+      "item_ids": [
+        "veicoloagencycom"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.5,
+            "evidence": [
+              "Creates static ads for fashion brands",
+              "1 item judged relevant with average relevance 55"
+            ],
+            "key": "veicoloagencycom",
+            "reason": "Veicolo-agency.com provides advertising services for fashion brands, making them an adjacent competitor to Swoveralls.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "glm-4.5-flash",
+        "provider": "zhipu"
+      }
+    },
+    "AR-0595": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0595",
+      "item_ids": [
+        "roamory"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "public snippets contain only mood hashtags, no mention of clothing or overalls",
+              "rubric note: 1 of its items were judged relevant for this brand (average relevance 56) but no product details provided"
+            ],
+            "key": "roamory",
+            "reason": "There is no clear evidence that Roamory offers products comparable to Swoveralls, so it cannot be considered a competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0596": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0596",
+      "item_ids": [
+        "roamory"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "website: not known",
+              "public snippets: My kind of peaceful #cozyvibes #twilightvibes #moodyaesthetic #rainydayvibes",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 56)",
+              "signals: engagement=0.0, kept_items=1.0, posts=1.0"
+            ],
+            "key": "roamory",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0597": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0597",
+      "item_ids": [
+        "cosyvera"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.92,
+            "evidence": [
+              "Public snippets mention spooky Sundays, pancakes, and hashtags like #cozyvibes #fallvibes, with no reference to clothing or overalls."
+            ],
+            "key": "cosyvera",
+            "reason": "The available data shows only lifestyle content unrelated to Swoveralls' likely apparel focus, indicating no competitive relationship.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0598": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0598",
+      "item_ids": [
+        "cosyvera"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.5,
+            "evidence": [
+              "public snippets show only lifestyle content about spooky Sundays, sleepy hollow, pancakes, and cozy/fall/Halloween hashtags",
+              "no apparel, overalls, sweatpants, or Swoveralls-like products are mentioned",
+              "website is not known",
+              "rubric score is 36 with one item flagged at average relevance 53"
+            ],
+            "key": "cosyvera",
+            "reason": "Cosyvera appears to be a TikTok lifestyle account posting cozy seasonal content with no evidence of selling overalls or apparel, so it is not a competitor of Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0599": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0599",
+      "item_ids": [
+        "barringtonmireille"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "public snippets: you just gotta keep living, sunny couch hangout in denim overalls ☀️ #denimoveralls",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 54)"
+            ],
+            "key": "barringtonmireille",
+            "reason": "The company posts content about denim overalls, which directly overlaps with Swoveralls' product category.",
+            "relevant": true,
+            "suitability": "direct"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0600": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0600",
+      "item_ids": [
+        "barringtonmireille"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "website not known",
+              "seen only in TikTok with engagement=0.0",
+              "public snippet is a consumer-style post about denim overalls and couch hangout",
+              "1 item flagged relevant with average relevance 54"
+            ],
+            "key": "barringtonmireille",
+            "reason": "No evidence shows barringtonmireille is a company selling competing overalls; the only signal is a TikTok denim-overalls post, which is at most adjacent and unverified.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0601": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0601",
+      "item_ids": [
+        "nescaf"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.93,
+            "evidence": [
+              "Name: NESCAFÉ",
+              "Public snippets reference coffee mugs and a coffee brand"
+            ],
+            "key": "nescaf",
+            "reason": "NESCAFÉ is a coffee brand and does not sell apparel like overalls, so it is not a competitor of Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0602": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0602",
+      "item_ids": [
+        "nescaf"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "NESCAFÉ appears to be a coffee brand based on public snippets",
+              "Only 1 item was judged relevant with moderate relevance score (55)",
+              "No direct overlap in product categories mentioned"
+            ],
+            "key": "nescaf",
+            "reason": "NESCAFÉ is a coffee brand while Swoveralls appears to be in a different industry, likely clothing.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "glm-4.5-flash",
+        "provider": "zhipu"
+      }
+    },
+    "AR-0603": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0603",
+      "item_ids": [
+        "steffyweffy28"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.7,
+            "evidence": [
+              "public snippets: \"am I crazy or did I just feel a breeze in the air #falloutfits #outfitideas #outfitinspo #fall #fallfashion\""
+            ],
+            "key": "steffyweffy28",
+            "reason": "The data only shows generic outfit posts on TikTok with no indication of selling overalls or related apparel, so it is unlikely to be a competitor of Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0604": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0604",
+      "item_ids": [
+        "steffyweffy28"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "seen in: tiktok",
+              "website: not known",
+              "public snippets are TikTok posts about #falloutfits, #outfitideas, #outfitinspo, #fallfashion",
+              "signals: engagement=0.0, kept_items=1.0, posts=3.0"
+            ],
+            "key": "steffyweffy28",
+            "reason": "steffyweffy28 appears to be a TikTok fashion content creator posting outfit ideas rather than a company selling apparel or sweater overalls, so it is not a competitor of Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0605": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0605",
+      "item_ids": [
+        "talia164679"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.7,
+            "evidence": [
+              "denim overalls with no top, dancing in the backyard on a sunny fall day #denimoveralls",
+              "1 of its items were judged relevant for this brand (average relevance 54)",
+              "seen in: tiktok"
+            ],
+            "key": "talia164679",
+            "reason": "The account posts denim overalls, which are the same product category as Swoveralls, indicating a direct competitive relationship.",
+            "relevant": true,
+            "suitability": "direct"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0606": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0606",
+      "item_ids": [
+        "talia164679"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.8,
+            "evidence": [
+              "public snippet: 'denim overalls with no top, dancing in the backyard on a sunny fall day #denimoveralls'",
+              "seen in: tiktok; website: not known; posts=1.0; engagement=0.0"
+            ],
+            "key": "talia164679",
+            "reason": "talia164679 is a TikTok user posting about denim overalls, not a company selling competing apparel, so it is not a competitor of Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0607": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0607",
+      "item_ids": [
+        "meeshcollective"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "1 of its items were judged relevant for this brand (average relevance 56)",
+              "forever a 90s overall girl @Tillys #levis #tillys #overalls"
+            ],
+            "key": "meeshcollective",
+            "reason": "The account posts about overalls, indicating an adjacent relationship but not a direct competing retailer.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0608": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0608",
+      "item_ids": [
+        "meeshcollective"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "forever a 90s overall girl @Tillys #levis #tillys #overalls",
+              "1 of its items were judged relevant for this brand (average relevance 56)"
+            ],
+            "key": "meeshcollective",
+            "reason": "meeshcollective is associated with overalls content, which is adjacent to Swoveralls' sweater overalls, but the minimal data and unknown website prevent confirming it as a direct competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0609": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0609",
+      "item_ids": [
+        "planetunya"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.42,
+            "evidence": [
+              "seen in: tiktok",
+              "I swagged her out😮💨 #swag #outfitinspo #planetunya #sisters #baggyclothes",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 53)"
+            ],
+            "key": "planetunya",
+            "reason": "The data shows a fashion‑related TikTok presence with a relevant item, suggesting a nearby market segment but not a direct overlap with Swoveralls.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0610": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0610",
+      "item_ids": [
+        "planetunya"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.5,
+            "evidence": [
+              "rubric score: 36",
+              "seen in: tiktok",
+              "signals: engagement=0.0, kept_items=1.0, posts=1.0, relevance_sum=53.0",
+              "1 of its items were judged relevant for this brand (average relevance 53)",
+              "public snippets: I swagged her out😮💨 #swag #outfitinspo #planetunya #sisters #baggyclothes"
+            ],
+            "key": "planetunya",
+            "reason": "Planetunya shows baggy-clothes oriented content and limited relevance to Swoveralls, suggesting an adjacent rather than direct competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
+      }
+    },
+    "AR-0611": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0611",
+      "item_ids": [
+        "theandreac"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "public snippets: \"it always hitsssss 🥰😩💞 #baggyontight #styletips #inspo #theandreac\"",
+              "no product or category information linking theandreac to overalls or apparel"
+            ],
+            "key": "theandreac",
+            "reason": "The data provides no indication that theandreac sells overalls or related clothing, so it is unlikely to be a competitor of Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0612": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0612",
+      "item_ids": [
+        "theandreac"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "website: not known",
+              "seen in: tiktok",
+              "public snippets: it always hitsssss 🥰😩💞 #baggyontight #styletips #inspo #theandreac",
+              "signals: engagement=0.0, kept_items=1.0, posts=1.0, relevance_sum=53.0",
+              "rubric score: 36; 1 of its items were judged relevant for this brand"
+            ],
+            "key": "theandreac",
+            "reason": "Theandreac appears to be a fashion content creator/influencer with related fashion hashtags, not a product or company selling Swoveralls, suggesting an adjacent but not direct competitor role.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
+      }
+    },
+    "AR-0613": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0613",
+      "item_ids": [
+        "lenapoguexx"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "public snippets: Me core #sweatpantshoodie #clean #mecore #fyppppppppppppppppppppppppppppppppppp #comfystyle",
+              "signals: engagement=0.0, kept_items=1.0, posts=1.0, relevance_sum=56.0"
+            ],
+            "key": "lenapoguexx",
+            "reason": "The only content references sweatpants and hoodies, with no indication of overalls or similar products, suggesting it is not a competitor to Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0614": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0614",
+      "item_ids": [
+        "lenapoguexx"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "website: not known",
+              "seen in: tiktok",
+              "public snippets: Me core #sweatpantshoodie #clean #mecore #comfystyle",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 56)"
+            ],
+            "key": "lenapoguexx",
+            "reason": "The data identifies a TikTok creator posting comfy-style content, but with no known website or product offering it cannot be confirmed as a real competitor to Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "bazaarlink/auto:free",
+        "provider": "bazaarlink"
+      }
+    },
+    "AR-0615": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0615",
+      "item_ids": [
+        "madysenbrikell"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.3,
+            "evidence": [
+              "Public snippet only mentions dress code and tags other fashion brands, with no indication of selling overalls or similar apparel.",
+              "No website or product information linking madysenbrikell to Swoveralls' product category."
+            ],
+            "key": "madysenbrikell",
+            "reason": "There is no evidence that madysenbrikell offers products comparable to Swoveralls, so it is not a competitor.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0616": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0616",
+      "item_ids": [
+        "madysenbrikell"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.2,
+            "evidence": [
+              "No product or service information provided",
+              "Snippet mentions casual dress and tags other brands, no direct comparison to Swoveralls"
+            ],
+            "key": "madysenbrikell",
+            "reason": "The available data does not establish that madysenbrikell offers competing products or services.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "bazaarlink/auto:free",
+        "provider": "bazaarlink"
+      }
+    },
+    "AR-0617": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0617",
+      "item_ids": [
+        "fitforadventure20"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "Public snippet mentions \"These are the kind of sweatpants that make a simple outfit look intentional\" and tags #SKIMS.",
+              "Rubric note: 1 of its items was judged relevant for this brand (average relevance 57)."
+            ],
+            "key": "fitforadventure20",
+            "reason": "The company sells sweatpants, a casual apparel category related to overalls, making it an adjacent rather than direct competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0618": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0618",
+      "item_ids": [
+        "fitforadventure20"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.52,
+            "evidence": [
+              "key: fitforadventure20",
+              "name: fit.for.adventure2.0",
+              "website: not known",
+              "rubric score: 36",
+              "relevance_sum=57.0",
+              "seen in: tiktok",
+              "public snippets: These are the kind of sweatpants that make a simple outfit look intentional. : #SKIMS #SKIMSStyle #CozyOutfit #EverydayStyle #TikTokShopFallDealsForYou | These are the kind of sweatpants that make a simple outfit look intentional. : #SKIMS #SKIMSStyle #CozyOutfit #EverydayStyle #TikTokShopFallDealsForYou"
+            ],
+            "key": "fitforadventure20",
+            "reason": "The data describe sweatpants and a loungewear-oriented context rather than overalls, suggesting adjacent but not direct competition with Swoveralls.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
+      }
+    },
+    "AR-0619": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0619",
+      "item_ids": [
+        "thelightasooke"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "public snippets: Creating beautiful family moments, one Aso-Oke outfit at a time... custom Aso-Oke family outfits",
+              "rubric: 1 of its items were judged relevant for this brand (average relevance 57)"
+            ],
+            "key": "thelightasooke",
+            "reason": "Both brands operate in the apparel space, but thelightasooke focuses on custom Aso‑Oke family outfits rather than the overalls that Swoveralls sells, making them an adjacent rather than direct competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0620": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0620",
+      "item_ids": [
+        "thelightasooke"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.5,
+            "evidence": [
+              "public snippets: custom Aso-Oke family outfits for Mum, Dad and little ones",
+              "brand: Swoveralls, website swoveralls.com",
+              "rubric relevance average 57 for one item"
+            ],
+            "key": "thelightasooke",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ],
+        "reason": "thelightasooke makes custom traditional Aso-Oke family outfits, which is a different apparel category from Swoveralls, so they are not competitors."
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "kilo-auto/free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0621": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0621",
+      "item_ids": [
+        "dailylook"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.62,
+            "evidence": [
+              "public snippets: Get styled for every occasion with Dailylook #outfitinspo #closetstaples #officechic | Realistic Mom Outfits",
+              "rubric score: 36; 1 of its items were judged relevant for this brand (average relevance 53)"
+            ],
+            "key": "dailylook",
+            "reason": "Dailylook provides fashion outfit content and likely sells clothing, placing it in the same broader apparel market as Swoveralls, though not specifically overalls.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0622": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0622",
+      "item_ids": [
+        "dailylook"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.55,
+            "evidence": [
+              "rubric score: 36",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 53)",
+              "seen in: tiktok",
+              "public snippets: Get styled for every occasion with Dailylook #outfitinspo #closetstaples #officechic"
+            ],
+            "key": "dailylook",
+            "reason": "There is some relevance indicating Dailylook relates to fashion, but no explicit product overlap with Swoveralls is shown, making it an adjacent rather than direct competitor.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
+      }
+    },
+    "AR-0623": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0623",
+      "item_ids": [
+        "yiselurrutiaa"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.7,
+            "evidence": [
+              "public snippets: Overalls are so cutesy 🤭 #overalls #ootd",
+              "website: not known",
+              "signals: engagement=0.0, kept_items=1.0, posts=2.0"
+            ],
+            "key": "yiselurrutiaa",
+            "reason": "The data describes an Instagram user posting about overalls rather than a business that sells overalls, so it is not a competitor to Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0624": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0624",
+      "item_ids": [
+        "yiselurrutiaa"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.35,
+            "evidence": [
+              "name: yisel.urrutiaa",
+              "website: not known",
+              "seen in: instagram",
+              "public snippets: Overalls are so cutesy 🤭 #overalls #ootd"
+            ],
+            "key": "yiselurrutiaa",
+            "reason": "This entry refers to an individual with Instagram content about overalls, not a company selling or competing in Swoveralls' market.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
+      }
+    },
+    "AR-0625": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0625",
+      "item_ids": [
+        "thatcrazyjonesclan"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.7,
+            "evidence": [
+              "public snippets: \"Shop the overalls here!! #walmartaffiliate #walmartgirl #overalls\"",
+              "signals: engagement=0.0, kept_items=1.0, posts=2.0, relevance_sum=56.0"
+            ],
+            "key": "thatcrazyjonesclan",
+            "reason": "The account promotes overalls via Walmart affiliate links, indicating it targets the same product category as Swoveralls but operates as an affiliate rather than a direct brand.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0626": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0626",
+      "item_ids": [
+        "thatcrazyjonesclan"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.7,
+            "evidence": [
+              "website: not known",
+              "seen in: instagram",
+              "public snippets: Shop the overalls here!! #walmartaffiliate #walmartgirl #overalls"
+            ],
+            "key": "thatcrazyjonesclan",
+            "reason": "The entity is an Instagram affiliate account linking to Walmart overalls, with no evidence it is a company selling its own products, so it is not a real competitor to Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "bazaarlink/auto:free",
+        "provider": "bazaarlink"
+      }
+    },
+    "AR-0627": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0627",
+      "item_ids": [
+        "queenactivation"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.4,
+            "evidence": [
+              "cozy outfits but make it cute💖 #ootd #cozy #fashion"
+            ],
+            "key": "queenactivation",
+            "reason": "The only available data shows a fashion‑focused TikTok presence with generic cozy outfits, which is loosely related to Swoveralls' apparel category but does not specifically target overalls.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0628": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0628",
+      "item_ids": [
+        "queenactivation"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.55,
+            "evidence": [
+              "seen in: tiktok",
+              "public snippets: cozy outfits but make it cute💖 #ootd #cozy #fashion",
+              "website: not known"
+            ],
+            "key": "queenactivation",
+            "reason": "The account posts fashion outfits, but there is no explicit product or brand overlap with Swoveralls.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "pollinations/openai-fast",
+        "provider": "pollinations"
+      }
+    },
+    "AR-0629": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0629",
+      "item_ids": [
+        "shelbycoloringpages"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.93,
+            "evidence": [
+              "public snippets: \"Finally finished my cozy fashion book ... Book: cozy fashion by @Jade Summer Coloring Books\""
+            ],
+            "key": "shelbycoloringpages",
+            "reason": "The company produces fashion-themed coloring books, not apparel, so it does not compete with Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0630": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0630",
+      "item_ids": [
+        "shelbycoloringpages"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.7,
+            "evidence": [
+              "seen in: tiktok",
+              "website: not known",
+              "why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 53)",
+              "public snippets: Finally finished my cozy fashion book ... Book: cozy fashion by @Jade Summer Coloring Books Marke"
+            ],
+            "key": "shelbycoloringpages",
+            "reason": "shelbycoloringpages appears to be a TikTok account sharing coloring-book content with no known website and no apparel offering, so there is no basis to treat it as a competitor of Swoveralls.",
+            "relevant": false,
+            "suitability": "not_competitor"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "kilo"
+      }
+    },
+    "AR-0631": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0631",
+      "item_ids": [
+        "lifestylebyvalerie1"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "rubric score: 36; why the rubric listed it: 1 of its items were judged relevant for this brand (average relevance 56)",
+              "public snippets: \"#fashioninspo #CasualChic\""
+            ],
+            "key": "lifestylebyvalerie1",
+            "reason": "The account shares fashion‑focused posts that could attract Swoveralls' target audience, though it is not specifically an overall retailer.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq"
+      }
+    },
+    "AR-0632": {
+      "created": "2026-12-11T19:59:56Z",
+      "data_class": "internal",
+      "decided_at": "",
+      "decided_by": "",
+      "decision": "",
+      "id": "AR-0632",
+      "item_ids": [
+        "lifestylebyvalerie1"
+      ],
+      "lane": "competitor_intelligence",
+      "note": "",
+      "output": {
+        "competitors": [
+          {
+            "confidence": 0.6,
+            "evidence": [
+              "rubric score: 36",
+              "1 of its items were judged relevant for this brand (average relevance 56)",
+              "fashion-related social media content with hashtags like #WinterStyle, #CozySeason, #fashioninspo, #CasualChic"
+            ],
+            "key": "lifestylebyvalerie1",
+            "reason": "lifestylebyvalerie1 appears to be in the fashion space with at least one relevant item to Swoveralls, but lacks sufficient information to confirm direct competition.",
+            "relevant": true,
+            "suitability": "adjacent"
+          }
+        ]
+      },
+      "reason": "this lane requires human review",
+      "route": {
+        "model": "glm-4.5-flash",
+        "provider": "zhipu"
+      }
     }
   },
-  "next": 537
+  "next": 633
 }
