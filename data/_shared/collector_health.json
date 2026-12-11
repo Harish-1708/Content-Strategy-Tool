@@ -844,7 +844,7 @@
   },
   "ai:aihorde|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "consecutive_successes": 0,
    "history": [
     {
@@ -986,10 +986,17 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-11T13:41:48Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-11T06:28:15Z",
+    "at": "2026-12-11T13:41:48Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -1061,7 +1068,7 @@
   "ai:bazaarlink|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 2,
    "history": [
     {
      "at": "2026-11-26T04:47:17Z",
@@ -1216,6 +1223,13 @@
      "items": 1,
      "ms": 19766,
      "ok": true
+    },
+    {
+     "at": "2026-12-11T13:40:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 67542,
+     "ok": true
     }
    ],
    "last_error": {
@@ -1223,11 +1237,11 @@
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-11T06:27:05Z",
+   "last_success": "2026-12-11T13:40:40Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:bazaarlink",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:claude|gateway": {
    "acceptance": null,
@@ -1364,64 +1378,8 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 8,
+   "consecutive_successes": 16,
    "history": [
-    {
-     "at": "2026-12-07T02:35:48Z",
-     "code": "",
-     "items": 1,
-     "ms": 1876,
-     "ok": true
-    },
-    {
-     "at": "2026-12-07T02:35:48Z",
-     "code": "",
-     "items": 1,
-     "ms": 5117,
-     "ok": true
-    },
-    {
-     "at": "2026-12-07T02:35:48Z",
-     "code": "",
-     "items": 1,
-     "ms": 4114,
-     "ok": true
-    },
-    {
-     "at": "2026-12-07T02:35:48Z",
-     "code": "",
-     "items": 1,
-     "ms": 1745,
-     "ok": true
-    },
-    {
-     "at": "2026-12-07T02:35:48Z",
-     "code": "",
-     "items": 1,
-     "ms": 4311,
-     "ok": true
-    },
-    {
-     "at": "2026-12-07T10:25:36Z",
-     "code": "",
-     "items": 1,
-     "ms": 2587,
-     "ok": true
-    },
-    {
-     "at": "2026-12-07T10:47:21Z",
-     "code": "",
-     "items": 1,
-     "ms": 1064,
-     "ok": true
-    },
-    {
-     "at": "2026-12-07T11:07:06Z",
-     "code": "",
-     "items": 1,
-     "ms": 2632,
-     "ok": true
-    },
     {
      "at": "2026-12-07T12:25:10Z",
      "code": "",
@@ -2765,6 +2723,62 @@
      "items": 1,
      "ms": 1628,
      "ok": true
+    },
+    {
+     "at": "2026-12-11T13:41:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 554,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T13:41:56Z",
+     "code": "",
+     "items": 1,
+     "ms": 421,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T13:41:57Z",
+     "code": "",
+     "items": 1,
+     "ms": 415,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T13:41:58Z",
+     "code": "",
+     "items": 1,
+     "ms": 1058,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T13:41:59Z",
+     "code": "",
+     "items": 1,
+     "ms": 2431,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T13:42:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 978,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T13:42:14Z",
+     "code": "",
+     "items": 1,
+     "ms": 32722,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T13:42:47Z",
+     "code": "",
+     "items": 1,
+     "ms": 27792,
+     "ok": true
     }
    ],
    "last_error": {
@@ -2772,7 +2786,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-11T13:18:29Z",
+   "last_success": "2026-12-11T13:42:47Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -9520,8 +9534,8 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-11-25T07:35:51Z",
@@ -10502,6 +10516,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-11T13:43:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 27260,
+     "ok": true
     }
    ],
    "last_error": {
@@ -10509,7 +10530,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-11T05:21:47Z",
+   "last_success": "2026-12-11T13:43:15Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:pollinations",
