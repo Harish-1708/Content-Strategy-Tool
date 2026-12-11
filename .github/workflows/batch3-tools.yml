@@ -3,6 +3,8 @@ name: Batch 3 tools
 # Forecasting (TimesFM 3.0: forecast, anomalies, momentum, Idea Bank timeliness), the CLIP stock corpus, and the MoneyPrinterTurbo status.
 # MoneyPrinterTurbo itself needs a running host and is OFF (mpt.yaml); only its status is shown here. Nothing here calls a paid service and nothing is published.
 on:
+  schedule:
+    - cron: "11 8 * * 4"          # F27 9.7: Thursdays 08:11 UTC, the day after the weekly Collect: the forecast runs BY ITSELF every week, says how many weekly points each series has and how many it still needs, and forecasts the first week a series has enough (12). No manual step.
   workflow_dispatch:
     inputs:
       action:
@@ -41,7 +43,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Install TimesFM (CPU)
-        if: inputs.action == 'forecast'
+        if: (inputs.action || 'forecast') == 'forecast'
         continue-on-error: true
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -50,7 +52,7 @@ jobs:
           python -c "import timesfm3; print('timesfm3 module found at', timesfm3.__file__)"
 
       - name: Install the CLIP model (CPU)
-        if: startsWith(inputs.action, 'stock')
+        if: startsWith(inputs.action || 'forecast', 'stock')
         continue-on-error: true
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -62,11 +64,13 @@ jobs:
 
       - name: Run it
         env:
-          ACTION: ${{ inputs.action }}
-          BRAND: ${{ inputs.brand }}
-          QUERY: ${{ inputs.query }}
+          ACTION: ${{ inputs.action || 'forecast' }}
+          BRAND: ${{ inputs.brand || 'all' }}
+          QUERY: ${{ inputs.query || '' }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}          # mpt-status reports whether it is configured and makes ONE real test search (name only, never the value)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}          # F27 7.13: the openmontage action copies its slideshow drafts to the brand's Drive folder (Drafts); the secrets already exist (the MPT job uses the same two)
+          IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
         run: |
           set -o pipefail
           python -m contentintel batch3 --action "$ACTION" --brand "${BRAND:-all}" --query "$QUERY"

@@ -44,7 +44,7 @@ on:
         options: [monitor, stop, reset]
         default: monitor
       what:
-        description: "corpus, instagram, reddit, judge, agentreach, controls: what to do (each action uses the ones that apply to it and falls back to its usual default for the rest)"
+        description: "what to do inside an action (each action uses the ones that apply to it and falls back to its usual default for the rest). For action=judge choose run (judge the waiting candidates now; the default youtube judges nothing and only lists), list, approve or reject"
         type: choice
         options: [youtube, outliers, search, stats, read, deepread, channelpages, crawl, feeds, trending, collect, compare, check, run, list, approve, reject, show, set, reset, subtitle, hot, node, user, profile, posts, tweets, thread, jobs, subreddit, health, install]
         default: youtube

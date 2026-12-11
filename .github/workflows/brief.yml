@@ -107,8 +107,10 @@ jobs:
       - name: Refresh the story bank first
         if: inputs.refresh_story_bank
         continue-on-error: true
+        timeout-minutes: 50               # F27 2.4: the step ends before the job's 60 minutes, so the Save and Sheets steps always run
         shell: bash
         env:
+          PYTHONUNBUFFERED: "1"           # F27 2.4: the log streams live (it was held back until the process ended, so a slow brief looked like a hang)
           BRAND: ${{ inputs.brand }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
