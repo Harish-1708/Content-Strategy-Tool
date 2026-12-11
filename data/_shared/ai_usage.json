@@ -7451,6 +7451,11 @@
       "requests": 1,
       "tokens": 44
      },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 175,
+      "tokens": 74514
+     },
      "story_extract_json": {
       "cost_usd": 0.0,
       "requests": 21,
@@ -7465,17 +7470,17 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 27,
-      "tokens_in": 59518,
-      "tokens_out": 1959
+      "requests": 202,
+      "tokens_in": 116694,
+      "tokens_out": 19297
      }
     },
     "cost_usd": 0.0,
     "failures": 2,
-    "latency_ms": 78905,
-    "requests": 27,
-    "tokens_in": 59518,
-    "tokens_out": 1959
+    "latency_ms": 664564,
+    "requests": 202,
+    "tokens_in": 116694,
+    "tokens_out": 19297
    },
    "cohere": {
     "by_lane": {
