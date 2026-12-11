@@ -4,6 +4,8 @@ enabled: true
 min_fit: 0.6
 per_query: 8
 max_judged: 24
+# F26 N4: how many stored references get the marketing judgment (audience resonance, trend, originality) in one run; resonance counts even when the idea is not trending.
+marketing_per_run: 70
 # Mechanism queries for the public Reddit archive (free, no login). Generic on purpose: a mechanism, not a subject. Add your own.
 queries:
   - "POV nostalgia montage"
