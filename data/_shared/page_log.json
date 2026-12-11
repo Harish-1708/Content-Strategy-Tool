@@ -5,10 +5,6 @@
   "tiktok": 113
  },
  "days": {
-  "2026-11-26": {
-   "meta_ads": 18,
-   "tiktok": 2
-  },
   "2026-11-27": {
    "instagram": 1,
    "meta_ads": 7,
@@ -67,17 +63,14 @@
    "instagram": 2,
    "meta_ads": 46,
    "tiktok": 3
+  },
+  "2026-12-11": {
+   "instagram": 1,
+   "tiktok": 1
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-06T02:36:15Z",
-    "by": "footage",
-    "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
-    "pages": 1,
-    "state": "error"
-   },
    {
     "at": "2026-12-06T02:36:15Z",
     "by": "footage",
@@ -138,6 +131,13 @@
     "at": "2026-12-10T22:51:31Z",
     "by": "acceptance",
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: danvalapar Amamos Snoopy ☝️ #snoopy #peanuts #girls",
+    "pages": 1,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-11T11:49:40Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: sassisammi68 Who’s that girl 🧒—⁉️in overalls —-well—surprised I…",
     "pages": 1,
     "state": "ok"
    }
@@ -216,13 +216,6 @@
   ],
   "tiktok": [
    {
-    "at": "2026-12-03T09:08:05Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: realrecipeshacks On Thursday,October 16th,when CBS permieres the ne",
-    "pages": 1,
-    "state": "ok"
-   },
-   {
     "at": "2026-12-04T07:07:42Z",
     "by": "acceptance",
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: fun.clip238 #BalliBotMagos #TredingReels #TredingReels #ForYou",
@@ -284,19 +277,26 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: comedy.store4 #cop #bodycam #pattymayo",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-11T11:49:40Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: user.1298745 #fypシ゚viral #blowthisup #xyzbca #viral #forupage",
+    "pages": 1,
+    "state": "ok"
    }
   ]
  },
  "last": {
-  "instagram": "2026-12-10T22:51:31Z",
+  "instagram": "2026-12-11T11:49:40Z",
   "meta_ads": "2026-12-10T05:07:52Z",
-  "tiktok": "2026-12-10T22:51:31Z"
+  "tiktok": "2026-12-11T11:49:40Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-10T22:51:31Z",
+   "at": "2026-12-11T11:49:40Z",
    "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: danvalapar Amamos Snoopy ☝️ #snoopy #peanuts #girls",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: sassisammi68 Who’s that girl 🧒—⁉️in overalls —-well—surprised I…",
    "pages": 1,
    "state": "ok"
   },
@@ -308,9 +308,9 @@
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-10T22:51:31Z",
+   "at": "2026-12-11T11:49:40Z",
    "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: comedy.store4 #cop #bodycam #pattymayo",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: user.1298745 #fypシ゚viral #blowthisup #xyzbca #viral #forupage",
    "pages": 1,
    "state": "ok"
   }
