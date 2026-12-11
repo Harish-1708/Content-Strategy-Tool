@@ -734,8 +734,8 @@
   },
   "ai:aihorde|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-27T14:28:54Z",
@@ -855,10 +855,17 @@
      "items": 1,
      "ms": 4871,
      "ok": true
+    },
+    {
+     "at": "2026-12-11T01:59:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-08T15:21:45Z",
+    "at": "2026-12-11T01:59:45Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -908,7 +915,7 @@
   },
   "ai:bazaarlink|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "consecutive_successes": 0,
    "history": [
     {
@@ -1036,10 +1043,17 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-11T01:58:03Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-10T11:42:10Z",
+    "at": "2026-12-11T01:58:03Z",
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
@@ -1047,7 +1061,7 @@
    "pause": null,
    "route": "gateway",
    "source": "ai:bazaarlink",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:claude|gateway": {
    "acceptance": null,
@@ -1170,99 +1184,8 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 12,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 1695,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 2407,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 6969,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 2142,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T05:01:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 1921,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T13:57:49Z",
-     "code": "",
-     "items": 1,
-     "ms": 1195,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T13:57:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 859,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T13:57:57Z",
-     "code": "",
-     "items": 1,
-     "ms": 844,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T13:57:58Z",
-     "code": "",
-     "items": 1,
-     "ms": 742,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T13:57:59Z",
-     "code": "",
-     "items": 1,
-     "ms": 903,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T13:58:00Z",
-     "code": "",
-     "items": 1,
-     "ms": 965,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T13:58:01Z",
-     "code": "",
-     "items": 1,
-     "ms": 777,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T13:58:02Z",
-     "code": "",
-     "items": 1,
-     "ms": 689,
-     "ok": true
-    },
     {
      "at": "2026-12-05T13:58:02Z",
      "code": "",
@@ -2571,14 +2494,105 @@
      "items": 1,
      "ms": 444,
      "ok": true
+    },
+    {
+     "at": "2026-12-11T01:57:53Z",
+     "code": "",
+     "items": 1,
+     "ms": 1144,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:57:54Z",
+     "code": "",
+     "items": 1,
+     "ms": 893,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:57:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 589,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:57:56Z",
+     "code": "",
+     "items": 1,
+     "ms": 708,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:57:57Z",
+     "code": "",
+     "items": 1,
+     "ms": 1184,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:57:59Z",
+     "code": "",
+     "items": 1,
+     "ms": 925,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:58:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 1339,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:58:01Z",
+     "code": "",
+     "items": 1,
+     "ms": 910,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:58:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 1173,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:59:34Z",
+     "code": "",
+     "items": 1,
+     "ms": 581,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:59:35Z",
+     "code": "",
+     "items": 1,
+     "ms": 717,
+     "ok": true
+    },
+    {
+     "at": "2026-12-11T01:59:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-11T02:01:57Z",
+     "code": "",
+     "items": 1,
+     "ms": 26683,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-10T06:26:17Z",
+    "at": "2026-12-11T01:59:45Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "unusable answer: answer.items has fewer than 1 items"
+    "message": "unusable answer: answer.concepts has fewer than 1 items"
    },
-   "last_success": "2026-12-10T16:09:15Z",
+   "last_success": "2026-12-11T02:01:57Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -4611,22 +4625,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 2,
+   "consecutive_successes": 3,
    "history": [
-    {
-     "at": "2026-12-05T19:28:38Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-05T19:28:38Z",
-     "code": "",
-     "items": 1,
-     "ms": 1054,
-     "ok": true
-    },
     {
      "at": "2026-12-05T19:28:38Z",
      "code": "RATE_LIMITED",
@@ -6012,6 +6012,20 @@
      "items": 1,
      "ms": 365,
      "ok": true
+    },
+    {
+     "at": "2026-12-11T01:59:45Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-11T01:59:45Z",
+     "code": "",
+     "items": 1,
+     "ms": 7279,
+     "ok": true
     }
    ],
    "last_error": {
@@ -6019,7 +6033,7 @@
     "code": "RATE_LIMITED",
     "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-10T16:09:15Z",
+   "last_success": "2026-12-11T01:59:45Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -6411,8 +6425,8 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 2,
+   "consecutive_failures": 2,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-14T05:00:40Z",
@@ -7218,12 +7232,26 @@
      "items": 1,
      "ms": 853,
      "ok": true
+    },
+    {
+     "at": "2026-12-11T01:59:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-11T02:01:57Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-10T06:26:17Z",
-    "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
+    "at": "2026-12-11T02:01:57Z",
+    "code": "RATE_LIMITED",
+    "message": "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
    },
    "last_success": "2026-12-10T16:09:15Z",
    "pause": null,
@@ -9078,8 +9106,8 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_failures": 2,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-25T07:35:51Z",
@@ -10004,10 +10032,38 @@
      "items": 1,
      "ms": 26095,
      "ok": true
+    },
+    {
+     "at": "2026-12-11T01:59:45Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-11T01:59:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-11T02:01:57Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-11T02:01:57Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-10T11:44:17Z",
+    "at": "2026-12-11T02:01:57Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },

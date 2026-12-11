@@ -1,0 +1,259 @@
+{
+ "ask": "Create a static ad brief for DudeRobe as a holiday gift for mums, using the approved Idea Bank items",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json)",
+ "content": {
+  "audience": "Mums shopping for husbands or dads during the holidays",
+  "concepts": [
+   {
+    "alt_hook": "The gift he can't say no to",
+    "angle": "Practical solution for the man who claims he wants nothing",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop now",
+    "format": "static image 4:5",
+    "hook": "The gift he can't say no to",
+    "name": "Husband Gift - The DudeRobe",
+    "never": [
+     "no exclamation marks",
+     "no em dash",
+     "no pastel colors",
+     "no references to relaxation activities"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {
+     "attribution": "Donna, 2026-12-09 (judge.me widget on the product page, 5 stars, RV-ccb779a6)",
+     "review_id": "RV-ccb779a6",
+     "text": "For granddaughter and now I want one. They are great"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "The gift he can't say no to\\nThe DudeRobe for the holidays\\nShop now\\n30% off",
+    "size": "4:5 1080x1350",
+    "tests": "Hook effectiveness",
+    "visual_direction": "Living room scene with holiday lights, mum handing the robe to husband who smiles, robe clearly visible"
+   },
+   {
+    "alt_hook": "Wrap yourself in cozy confidence",
+    "angle": "A gift that lets mums enjoy the same comfort they give others",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop now",
+    "format": "static image 4:5",
+    "hook": "Mum, you deserve comfort",
+    "name": "Mum Treat - Mom & LittleDude Bundle",
+    "never": [
+     "no pastel colors",
+     "no references to relaxation activities"
+    ],
+    "product": "the-mom-me-bundle",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mum, you deserve comfort\\nThe Mom & LittleDude Bundle keeps you warm this holiday\\nShop now\\n30% off",
+    "size": "4:5 1080x1350",
+    "tests": "Image layout appeal",
+    "visual_direction": "Cozy bedroom setting, mum wearing the bundle, holiday décor in background"
+   },
+   {
+    "alt_hook": "A gift that matches her style",
+    "angle": "Stylish comfort for the mum who does it all",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop now",
+    "format": "static image 4:5",
+    "hook": "Mum is always giving",
+    "name": "SheRobe - Gift for Mum",
+    "never": [
+     "no cursive type",
+     "no group-of-bros poses",
+     "no pastel colors",
+     "no references to relaxation activities"
+    ],
+    "product": "the-sherobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mum is always giving\\nGive her the perfect robe for the holidays\\nShop now\\n30% off",
+    "size": "4:5 1080x1350",
+    "tests": "Copy resonance with female shoppers",
+    "visual_direction": "Elegant living area, mum wearing The SheRobe, subtle holiday accents"
+   },
+   {
+    "alt_hook": "The freedom to choose his comfort",
+    "angle": "Provides choice for mums uncertain about size or style",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop now",
+    "format": "static image 4:5",
+    "hook": "Not sure which robe? Give a thoughtful gift",
+    "name": "Robe Gift for Him",
+    "never": [
+     "no em dash",
+     "no exclamation marks",
+     "no pastel colors",
+     "no references to relaxation activities"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Not sure which robe? Give a thoughtful gift\\nLet him pick the perfect comfortable robe\\nShop now\\n30% off",
+    "size": "4:5 1080x1350",
+    "tests": "CTA click-through rate",
+    "visual_direction": "Festive product graphic, simple background"
+   }
+  ],
+  "deliverables": [
+   "4 static 4:5 images with the specified copy and layout",
+   "Source files and 1:1 social crop versions if needed",
+   "Final assets delivered in 1080x1350 PNG/JPG"
+  ],
+  "done_when": [
+   "All 4 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 4:5 1080x1350",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each image keeps its layout: headline, subline, call to action, offer in its place"
+  ],
+  "donts": [
+   "Do not mention Shark Tank or any unverified endorsements",
+   "Do not use exclamation marks, em dashes, or pastel colors",
+   "Do not show shirtless poses or group bros",
+   "Do not include false price data or unverified claims"
+  ],
+  "dos": [
+   "Ensure 4:5 static image layouts with clear hierarchy (headline, subline, offer, call to action)",
+   "Keep tone warm, practical, and confident; avoid banned words",
+   "Use only approved product handles and the 30% off offer",
+   "No claims beyond the approved product facts; avoid unverifiable endorsements"
+  ],
+  "for": "",
+  "held_back": [],
+  "key_message": "DudeRobe delivers comfort and practicality in one robe, a gift dad will actually wear.",
+  "kind": "static",
+  "notes_for_creators": "Align with DudeRobe brand voice; avoid language that references home attire concepts; emphasize comfort and practicality; ensure 30% off appears clearly; use the given URL reference IB-0341 for all concepts.",
+  "objective": "Drive holiday gift interest among mums shopping for husbands/dads, showcasing DudeRobe as a practical, comfortable and stylish gift across four static 4:5 ads.",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "DudeRobe Holiday Gift Brief for Mums",
+  "tone": "Warm, practical, confident"
+ },
+ "created": "2026-12-11T01:59:36Z",
+ "drive_link": "https://drive.google.com/file/d/1su-xjmhjbH5c6TgGvwMtL4fCP-04I-mG/view",
+ "id": "BR-0011",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "notes": [
+  "writer: the pool (lane brief_json)",
+  "one repair pass: 0 rule error(s) and 0 warning(s) left (rules and claims); validator bank: 0 error(s) and 1 warning(s) (alt_hook_same); reviewer: revise (5 problem(s), the same finding as the validator bank when they name the same text); status needs review because of the reviewer asked for a revision (the same sentence the summary line gives, after the validator bank and the reviewer ran)",
+  "SEO terms: fresh (0 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "12 typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written",
+  "independent review: revise; Concept 1 Script: Contains invented customer quote not verified; All concepts Hook/Copy: Claim 'As seen on Shark Tank' may be unverifiable; Overall Hook: Hooks do not directly confirm the ask to shop",
+  "1 typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written",
+  "validator bank: 0 error(s) and 1 warning(s) (alt_hook_same)",
+  "independent review: revise; Concept 1 (Husband Gift - The DudeRobe), alt hook: The alt hook is identical to the hook, so there is no alternate headline to test against.; Concept 2 (Mum Treat - Mom & LittleDude Bundle), hook: The hook 'Mum, you deserve comfort' does not confirm the key message that DudeRobe is a gift dad will actually wear.; Concept 3 (SheRobe - Gift for Mum), hook: The hook 'Mum is always giving' is about gifting a robe to mum, not about the Dad gift, so it does not confirm the ask.; Concept 4 (Robe Gift for Him), hook: The hook 'Not sure which robe? Give a thoughtful gift' is generic gift advice and does not confirm the key message that Dad will actually wear the robe.",
+  "automatic revision 1: 0 error(s) and a revise verdict left (was 0 and a revise verdict); one repair pass: 0 rule error(s) and 0 warning(s) left (rules and claims only; the validator bank and the reviewer run after the repair and are counted in the summary line)",
+  "automatic revision 2 made the brief worse (1 error(s) against 0) and was not used"
+ ],
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": false,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": false
+  },
+  "problems": [
+   {
+    "issue": "The alt hook is identical to the hook, so there is no alternate headline to test against.",
+    "where": "Concept 1 (Husband Gift - The DudeRobe), alt hook"
+   },
+   {
+    "issue": "The hook 'Mum, you deserve comfort' does not confirm the key message that DudeRobe is a gift dad will actually wear.",
+    "where": "Concept 2 (Mum Treat - Mom & LittleDude Bundle), hook"
+   },
+   {
+    "issue": "The hook 'Mum is always giving' is about gifting a robe to mum, not about the Dad gift, so it does not confirm the ask.",
+    "where": "Concept 3 (SheRobe - Gift for Mum), hook"
+   },
+   {
+    "issue": "The hook 'Not sure which robe? Give a thoughtful gift' is generic gift advice and does not confirm the key message that Dad will actually wear the robe.",
+    "where": "Concept 4 (Robe Gift for Him), hook"
+   },
+   {
+    "issue": "'Festive product graphic, simple background' is too vague about which product, setting, and holiday treatment the creator should shoot.",
+    "where": "Concept 4 (Robe Gift for Him), visual direction"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "rules_digest": "cf93419e47a7",
+ "rules_version": 1,
+ "status": "needs review",
+ "title": "DudeRobe Holiday Gift Brief for Mums",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [
+  {
+   "message": "the alt hook is the same as the hook: there is nothing to test against",
+   "rule": "alt_hook_same",
+   "severity": "warning",
+   "where": "concept 1 (Husband Gift - The DudeRobe) alt hook"
+  }
+ ],
+ "violations": []
+}
