@@ -2171,7 +2171,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -2372,7 +2373,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -2439,7 +2441,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.85 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -3479,7 +3482,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.82 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -3714,7 +3718,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided rejected automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.92 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -4322,7 +4327,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.85 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -4388,7 +4394,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -4721,7 +4728,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-20b 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -4787,7 +4795,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-20b 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -4854,7 +4863,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-20b 0.90 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -5058,7 +5068,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-20b 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -5124,7 +5135,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided rejected automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + openrouter/openrouter/free 0.97 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -5259,7 +5271,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -5392,7 +5405,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: groq/openai/gpt-oss-120b 0.80 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
@@ -5526,7 +5540,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: groq/openai/gpt-oss-120b 0.85 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
@@ -6134,7 +6149,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
@@ -6402,7 +6418,8 @@
      }
     ]
    },
-   "reason": "this lane requires human review",
+   "reason": "decided approved automatically: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 + groq/openai/gpt-oss-120b 0.85 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
