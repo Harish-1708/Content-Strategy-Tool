@@ -84,11 +84,12 @@ class IdeaBankSettings:
     brief_repair_passes: int = 3                       # F24 2.1: repair passes for rule and claim errors (stops at no error left, a pass that makes it worse, or the call limit)
     brief_auto_revisions: int = 2                      # F24 2.1: automatic revisions when the checks or the reviewer still reject the brief (0 = leave it to a person)
     brief_images_per_item: int = 1
+    brief_budget_minutes: int = 35                     # F27 2.4: the wall-clock budget of ONE brief (every model call in it); Brief #23 took 57 minutes of free-pool calls and was cancelled by the 1-hour job limit the moment it finished. 0 = no budget
     extra: dict = field(default_factory=dict)
 
 
 _IDEABANK_KEYS = {"enabled", "sources", "max_new_per_run", "score_batch", "max_scoring_calls", "max_scoring_seconds", "save_assets", "save_videos",
-                  "image_max_mb", "video_max_mb", "claude_monthly_calls", "min_relevance", "skip_own_brand", "fetch_videos", "video_fetches_per_run", "video_timeout_seconds", "max_per_technique", "refresh_links", "link_refreshes_per_run", "vision", "vision_calls_per_run", "vision_batch",
+                  "brief_budget_minutes", "image_max_mb", "video_max_mb", "claude_monthly_calls", "min_relevance", "skip_own_brand", "fetch_videos", "video_fetches_per_run", "video_timeout_seconds", "max_per_technique", "refresh_links", "link_refreshes_per_run", "vision", "vision_calls_per_run", "vision_batch",
                     "enrich_calls_per_run", "enrich_batch", "cover_lookups_per_run"}
 _PLANNER_KEYS = {"max_keywords", "max_hashtags", "max_queries", "max_questions", "max_pages"}
 _BRIEF_KEYS = {"models", "max_concepts", "max_calls", "images_per_item", "repair_passes", "auto_revisions"}

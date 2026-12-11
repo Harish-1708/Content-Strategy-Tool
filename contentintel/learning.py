@@ -1,8 +1,9 @@
 """Stage 6 learning machinery: results in, brand memory out, experiments judged, public engagement matched to ads.
 
-Built and tested on SAMPLE data (no brand has real results in the store yet): the day a real export is imported the same code runs on it. Nothing here names a brand, an angle or a product: every group name comes from the rows.
+Stage 6 learns from PUBLIC ENGAGEMENT (reactions, comments and shares on public posts, plus the public retention curve of a video), labelled a proxy everywhere it is shown. That is the live path, run by Collect and the Research tools. Nothing here names a brand, an angle or a product: every group name comes from the rows.
 
- 1. Results import: an ads-manager export (CSV) becomes rows {ad, concept, angle, format, spend, impressions, clicks, purchases, revenue, date}, kept per brand and never added twice.
+ 1. Results intake (DORMANT PLUMBING, F27 2.11): the intake takes rows {ad, concept, angle, format, spend, impressions, clicks, purchases, revenue, date} from a CSV, kept per brand and never added twice. NO workflow runs it, no document asks for it and nobody is asked for an export: the owner decided Stage 6 learns from public engagement only.
+    It is kept so that results from any source, if they ever exist, plug into the same brand memory and experiment judging below without a rebuild; the name of the action says so.
  2. Brand memory: rows grouped by angle / format / concept; a group is called a WINNER or a LOSER only when it has enough spend and impressions to say so, otherwise it is "too early" and says how much more is needed.
  3. Experiments: a plan (hypothesis, metric, variants, the sample each arm needs) and a verdict from a two-proportion test; never a winner declared on a small sample.
  4. Public engagement: each ad is matched to the organic post it came from where one exists (same Page, same words), own organic posts are listed with their reactions, comments and shares, and the COVERAGE (how many ads had a post) is stated.
@@ -214,7 +215,18 @@ def _word_overlap(a, b):
     return len(wa & wb) / min(len(wa), len(wb))
 
 
-def page_signal(ads, posts, min_posts=3):
+def own_page_keys(slug, brands_dir="brands"):
+    """The keys the brand's own Page can carry: its slug and its name, lower-cased with no spaces or punctuation (read from the brand's own file, nothing named here)."""
+    keys = {re.sub(r"[^a-z0-9]+", "", str(slug).lower())}
+    try:
+        from .brands import load_brand
+        keys.add(re.sub(r"[^a-z0-9]+", "", load_brand(slug, brands_dir).name.lower()))
+    except Exception:                                                                    # noqa: BLE001 - the slug alone is enough
+        pass
+    return {k for k in keys if k}
+
+
+def page_signal(ads, posts, min_posts=3, own_keys=()):
     """F18 item 24: what public engagement exists when no ad repeats a post's words. Per Page that has both ads and at least `min_posts` collected posts with a reaction count: the median reactions, comments and shares of its posts, and its ads. It is a PAGE-level signal, labelled as such, never counted as a matched ad."""
     import statistics
     by_page = {}
@@ -224,16 +236,18 @@ def page_signal(ads, posts, min_posts=3):
         for key in _page_keys(post):
             by_page.setdefault(key, []).append(post)
     out, seen = [], set()
-    for ad in ads:
-        for key in _page_keys(ad):
-            group = by_page.get(key) or []
-            if len(group) >= min_posts and key not in seen:
-                seen.add(key)
-                n_ads = sum(1 for a in ads if key in _page_keys(a))
-                out.append({"page": key, "posts": len(group), "ads": n_ads,
-                            "median_reactions": statistics.median(p.get("likes") or 0 for p in group),
-                            "median_comments": statistics.median(p.get("comments") or 0 for p in group),
-                            "median_shares": statistics.median(p.get("shares") or 0 for p in group)})
+    own = {str(k) for k in own_keys if k}
+    keys = [k for ad in ads for k in _page_keys(ad)] + [k for k in by_page if k in own]               # F27 7.8: the brand's OWN Page is always measured, even when none of its posts was matched to an ad
+    for key in keys:
+        group = by_page.get(key) or []
+        if len(group) >= min_posts and key not in seen:
+            seen.add(key)
+            n_ads = sum(1 for a in ads if key in _page_keys(a))
+            out.append({"page": key, "posts": len(group), "ads": n_ads, "own": key in own,
+                        "median_reactions": statistics.median(p.get("likes") or 0 for p in group),
+                        "median_comments": statistics.median(p.get("comments") or 0 for p in group),
+                        "median_shares": statistics.median(p.get("shares") or 0 for p in group),
+                        "median_engagement": statistics.median((p.get("likes") or 0) + 2 * (p.get("comments") or 0) + 3 * (p.get("shares") or 0) for p in group)})    # a comment says more than a reaction and a share more than a comment: 1 : 2 : 3, a stated weighting
     return sorted(out, key=lambda r: -r["median_reactions"])
 
 
@@ -293,7 +307,7 @@ def engagement_report(ads, posts, own_handles=()):
 # command
 # ---------------------------------------------------------------------------------------
 
-PROXY_LABEL = "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts): it says what people react to, NOT what sold; no Ads Manager export is used or needed"
+PROXY_LABEL = "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed"
 
 
 def public_learning(store, slug):
@@ -303,7 +317,7 @@ def public_learning(store, slug):
     ret = store.read_extra(slug, "youtube_retention") or {}
     key = re.sub(r"[^a-z0-9]+", "", str(slug).lower())
     pages = [p for p in eng.get("page_level") or [] if isinstance(p, dict)]
-    own = next((p for p in pages if p.get("page") == key or key.startswith(str(p.get("page"))) or str(p.get("page")).startswith(key)), None)
+    own = next((p for p in pages if p.get("own")), None) or next((p for p in pages if p.get("page") == key or key.startswith(str(p.get("page"))) or str(p.get("page")).startswith(key)), None)
     others = [p for p in pages if p is not own]
     ads, matched = int(eng.get("ads") or 0), int(eng.get("matched") or 0)
     per_ad = {"ads": ads, "matched": matched, "share": round(matched / ads, 4) if ads else 0.0, "thin": ads == 0 or matched / ads < 0.05}
@@ -315,6 +329,8 @@ def public_learning(store, slug):
         mine, theirs = own.get("median_reactions") or 0, top.get("median_reactions") or 0
         verdict = ("above" if mine > theirs else "below" if mine < theirs else "level with")
         lines.append(f"Own Page ({own['page']}, {own['posts']} posts): median {mine:g} reactions / {own.get('median_comments') or 0:g} comments / {own.get('median_shares') or 0:g} shares; the strongest compared Page ({top['page']}, {top['posts']} posts) has a median of {theirs:g} reactions, so the own Page sits {verdict} it.")
+        if own.get("median_engagement") is not None and top.get("median_engagement") is not None:
+            lines.append(f"Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page {own['median_engagement']:g} against {top['median_engagement']:g} for the strongest compared Page.")
         lines.append("Lesson (a proxy): " + ("keep what the own posts already do; their typical reaction is at or above the compared Pages." if mine >= theirs else "the compared Pages get more reactions per post: study their post format and caption shape before the next concepts."))
     elif own:
         lines.append(f"Own Page ({own['page']}, {own['posts']} posts): median {own.get('median_reactions') or 0:g} reactions / {own.get('median_comments') or 0:g} comments; no other Page has 3+ posts to compare against yet.")
@@ -348,11 +364,11 @@ def sample_rows():
 
 
 def add_parsers(sub, common):
-    p = sub.add_parser("learn", help="Stage 6 learning: import ad results, show the brand memory (winners, losers, too early), plan and judge experiments, match public engagement to ads; 'sample' runs it all on invented figures")
+    p = sub.add_parser("learn", help="Stage 6 learning from PUBLIC engagement (engagement, retention, public); memory shows winners and losers when results rows exist; 'sample' runs it on invented figures; 'import' is dormant plumbing that no workflow runs")
     common(p)
     p.add_argument("--action", choices=["import", "memory", "engagement", "retention", "public", "sample"], default="memory")
     p.add_argument("--brand", default="")
-    p.add_argument("--file", default="", help="import: the ads-manager export (CSV); default imports/<brand>-ad-results.csv; retention: YouTube Studio's audience-retention CSV")
+    p.add_argument("--file", default="", help="retention: YouTube Studio's audience-retention CSV (import, dormant: a results CSV from any source)")
     p.add_argument("--url", default="", help="retention: a public YouTube video URL; reads yt-dlp's open-source 'Most replayed' graph instead of a Studio CSV")
     p.add_argument("--seconds", type=float, default=0.0, help="retention: the video's length in seconds (so the hook is read at 5 s)")
 
@@ -383,7 +399,7 @@ def run_learn(args, store, now):
     if args.action == "import":
         path = Path(args.file or f"imports/{args.brand}-ad-results.csv")
         if not path.is_file():
-            print(f"{args.brand}: no results export at {path}: upload the ads-manager export (CSV) there or name another file")
+            print(f"{args.brand}: no results file at {path}. The results intake is dormant plumbing: nothing asks for it and no export is needed (Stage 6 learns from public engagement: learn --action engagement / retention / public)")
             return 1
         rows, skipped = parse_results_csv(path.read_text(encoding="utf-8", errors="replace"))
         data["results"], added = merge_results(data.get("results", []), rows)
@@ -455,10 +471,11 @@ def run_learn(args, store, now):
     ads = [i for i in collected if i.get("source") == "meta_ads"]
     posts = [i for i in collected if i.get("source") in ("facebook", "instagram", "tiktok")]
     lines, matches, cov = engagement_report(ads, posts)
-    page_level = page_signal(ads, posts)
+    own_keys = own_page_keys(args.brand, getattr(args, "brands_dir", "brands"))
+    page_level = page_signal(ads, posts, own_keys=own_keys)
     for line in lines:
         print(f"{args.brand}: {line}")
-    store.write_extra(args.brand, "engagement", {"at": now, "ads": cov.get("ads"), "matched": cov.get("matched"), "share": cov.get("share"), "by_basis": dict(__import__("collections").Counter(m.get("basis", "text") for m in matches)), "page_level": page_level[:10], "lines": lines[:40]})
+    store.write_extra(args.brand, "engagement", {"at": now, "ads": cov.get("ads"), "matched": cov.get("matched"), "share": cov.get("share"), "by_basis": dict(__import__("collections").Counter(m.get("basis", "text") for m in matches)), "page_level": page_level[:40], "own_keys": sorted(own_keys), "lines": lines[:40]})
     print(f"{args.brand}: saved to data/{args.brand}/extras/engagement.json")
     pub = public_learning(store, args.brand)                                          # F26: the public-signal lesson is refreshed with every engagement run
     for line in pub["lines"]:

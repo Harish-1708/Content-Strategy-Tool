@@ -17,6 +17,7 @@ import yaml
 
 CONFIG_FILE = "bakeoff.yaml"
 PARITY_AT, SPEED_FACTOR = 0.9, 2.0
+SPEED_ABS_S = 3.0            # F27 9.5: a plain curl takes ~0.5 s, so 'within 2x of curl' is under 1 s and no rendering engine can pass it (Lightpanda 1.58 s and agent-browser 2.04 s were NO-GO on that alone). The collectors already wait 8-30 s per page, so an engine ALSO passes when its median is under this many seconds (bakeoff.yaml `speed_abs_seconds`). The old ratio still passes too. Obscura (26.58 s) fails both.
 MIN_BASE_WORDS = 150    # F19 M14: a plain read with fewer words than this is a stub or a block page, not the page: nothing is compared against it
 CHECK_WORDS = ("verify you are human", "captcha", "are you a robot", "access denied", "unusual traffic", "just a moment")
 
@@ -124,7 +125,9 @@ def run_bakeoff(config, *, runner=subprocess.run, clock=time.monotonic, urls=Non
         r["parity"] = round(statistics.mean(parities), 3) if parities else 0.0
         r["gain"] = round(statistics.mean(gains), 3) if gains else 0.0                # the share of the words it saw that the plain read did NOT: what rendering the page adds
         answers_ok = (r["answered"] / r["tried"]) >= (base.get("answered", 0) / base["tried"] if base.get("tried") else 1)
-        fast_ok = not base.get("median_seconds") or r["median_seconds"] <= SPEED_FACTOR * base["median_seconds"]
+        abs_s = float(config.get("speed_abs_seconds", SPEED_ABS_S))
+        r["speed_rule"] = ("ratio" if (not base.get("median_seconds") or r["median_seconds"] <= SPEED_FACTOR * base["median_seconds"]) else "absolute" if r["median_seconds"] <= abs_s else "")
+        fast_ok = bool(r["speed_rule"])
         r["verdict"] = "GO" if (answers_ok and r["parity"] >= PARITY_AT and fast_ok and r["checks"] <= base.get("checks", 0)) else "NO-GO"
         if not parities and base.get("thin"):
             r["verdict"] = "NOT COMPARABLE"                                                      # F19 M14: the plain read was a stub everywhere, so the words cannot say anything either way
@@ -132,7 +135,7 @@ def run_bakeoff(config, *, runner=subprocess.run, clock=time.monotonic, urls=Non
 
 
 def format_report(report, urls):
-    lines = [f"Browser bake-off on {len(urls)} public address(es); no login, no stealth, no puzzle solving. Gate: answers at least as often as the current engine, sees at least {int(PARITY_AT * 100)}% of its words, median time within {SPEED_FACTOR:g}x."]
+    lines = [f"Browser bake-off on {len(urls)} public address(es); no login, no stealth, no puzzle solving. Gate: answers at least as often as the current engine, sees at least {int(PARITY_AT * 100)}% of its words, median time within {SPEED_FACTOR:g}x of it OR under {SPEED_ABS_S:g} s."]
     for name, r in report.items():
         if not r["ran"]:
             lines.append(f"  {name}: NOT RUN: {r['why']}")

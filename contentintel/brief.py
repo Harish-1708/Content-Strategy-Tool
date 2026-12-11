@@ -13,6 +13,7 @@
 import io
 import json
 import re
+import time
 
 from . import claimcheck
 from . import connections as CONN
@@ -398,21 +399,36 @@ def ask_role(ask):
 _THIRD_PERSON = re.compile(r"\b(?:gift(?:ing|s)?\s+(?:for|to)|give(?:s|n)?\s+(?:it\s+)?to|present\s+for|for)\s+(?:your\s+|the\s+|a\s+|his\s+|her\s+)?(?:" + _AUDIENCE_WORDS["mum"] + "|" + _AUDIENCE_WORDS["dad"] + "|" + _AUDIENCE_WORDS["wife"] + "|" + _AUDIENCE_WORDS["husband"] + r")\b", re.I)
 
 
+_HOOK_FIELDS = ("hook", "alt_hook", "headline", "subline", "script", "cta")
+_SHOPPER = re.compile(r"\b(?:you|your)\b[^.!?]{0,50}\b(?:buy|buying|order|ordering|shop|shopping|pick(?:ing)? out|gift|gifting|give|giving|surprise|surprising|get (?:him|her|them|your \w+)|find (?:him|her|them|the perfect))\b", re.I)
+_RECEIVER = re.compile(r"\b(?:treat yourself|for you\b|you deserve|you(?:'ll| will) (?:love|be wearing|unwrap|open|feel)|your new (?:robe|\w+)|unwrap(?:ping)? (?:your|this)|wear(?:ing)? it yourself|just for you)\b", re.I)
+
+
+def _voice_text(concept):
+    return " ".join(str(concept.get(k) or "") for k in _HOOK_FIELDS)
+
+
 def role_findings(brief, ask):
-    """When the ask names the role (ask_role), a BUYER ask needs every concept to speak TO the person (second person: you/your) and not only ABOUT them as someone a gift is for; a RECIPIENT ask needs the person framed as the one who gets it (named, not addressed as the shopper)."""
+    """When the ask names the role (ask_role), every concept's OWN words (hook, alt hook, headline, subline, script, call to action) are held to it. A BUYER ask: she is spoken TO as the shopper (you/your) and never sold to as the one who gets the product
+    ('treat yourself', 'for you', 'your new robe'). A RECIPIENT ask: she is the one who receives it and is never addressed as the shopper ('you buy', 'you order', 'surprise him'). Exact patterns, not opinion (F27 7.4: the first check only looked for any 'you' anywhere). When the ask names no role there is
+    no check: the tool does not guess which of the two it meant."""
     role, who = ask_role(ask), ask_audience(ask)
     if not role or not who:
         return []
-    words = re.compile(r"\b(" + _AUDIENCE_WORDS[who] + r")\b", re.I)
     out = []
     for n, concept in enumerate(brief.get("concepts") or [], start=1):
-        text_ = " ".join(_strings_of(concept))
-        if role == "buyer" and not re.search(r"\b(you|your|you're|you've)\b", text_, re.I):
-            out.append({"where": f"concept {n} ({concept.get('name', '')})", "rule": "ask_role", "severity": "error",
-                        "message": f"the ask says the {who} is the BUYER: speak TO her (you, your) in the hook and script, not about her as someone a gift is for"})
-        if role == "recipient" and words.search(text_) and re.search(r"\b(you|your)\b[^.]{0,40}\b(buy|order|shop|pick)\b", text_, re.I) and not _THIRD_PERSON.search(text_) and not words.search(" ".join(str(concept.get(k) or "") for k in ("hook", "alt_hook"))):
-            out.append({"where": f"concept {n} ({concept.get('name', '')})", "rule": "ask_role", "severity": "error",
-                        "message": f"the ask says the {who} RECEIVES the product: do not write the hook as if she were the shopper"})
+        voice = _voice_text(concept)
+        where = f"concept {n} ({concept.get('name', '')})"
+        if role == "buyer":
+            if not re.search(r"\b(you|your|you're|you've)\b", voice, re.I):
+                out.append({"where": where, "rule": "ask_role", "severity": "error",
+                            "message": f"the ask says the {who} is the BUYER: speak TO her (you, your) in the hook and script, not about her as someone a gift is for"})
+            elif _RECEIVER.search(voice) and not _SHOPPER.search(voice):
+                out.append({"where": where, "rule": "ask_role", "severity": "error",
+                            "message": f"the ask says the {who} is the BUYER: this concept sells to her as the one who GETS the product ('{_RECEIVER.search(voice).group(0)}'); write it to her as the person choosing and giving it"})
+        elif role == "recipient" and _SHOPPER.search(voice) and not _RECEIVER.search(voice) and not re.search(r"\b(" + _AUDIENCE_WORDS[who] + r")\b", voice, re.I):          # 'you can give Mum a gift' speaks to the giver and names her: right; 'you ... buy your husband' with no mention of her speaks to HER as the shopper
+            out.append({"where": where, "rule": "ask_role", "severity": "error",
+                        "message": f"the ask says the {who} RECEIVES the product: do not write the hook as if she were the shopper ('{_SHOPPER.search(voice).group(0)[:60]}')"})
     return out
 
 
@@ -506,10 +522,39 @@ def _violation_lines(violations):
     return "\n".join(f"- {v['where']}: {v['message']}" for v in violations)
 
 
+MIN_REVISION_SECONDS = 300                                                                     # F27 2.4: a revision and its review take minutes on the free pool: below this there is no point starting one
+_CLOCK = {"deadline": None, "laps": [], "routes": [], "step": "writer"}                                                       # F27 2.4: one brief's wall-clock budget and the time each step took
+
+
+def time_left():
+    """Seconds left in this brief's budget (None when no budget is set)."""
+    return None if _CLOCK["deadline"] is None else _CLOCK["deadline"] - time.monotonic()
+
+
+def _roles():
+    """{'writer': [...], 'reviewer': [...], 'reviser': [...]}: the provider/model that answered each call of this brief, by role (F27 7.3: the record names who wrote, who reviewed and who revised, not only whether the pool or Claude)."""
+    out = {}
+    for step, route in _CLOCK["routes"]:
+        role = "reviser" if step.startswith("reviser") else step
+        if route:
+            out.setdefault(role, [])
+            if route not in out[role]:
+                out[role].append(route)
+    return out
+
+
+def lap(name, started):
+    """Record how long a step took, so the next slow brief says where its time went."""
+    _CLOCK["laps"].append((name, round(time.monotonic() - started)))
+
+
 def counted_json(claude, budget, system, user, max_tokens):
     """F23 2.1: ONE model call for the brief that counts against the month's Claude limit only when CLAUDE answered it. The ranked free-pool lane is always asked first; Claude is the last route. When the
     month's allowance is gone the pool may still answer (Claude is simply not asked); only a pool with no usable answer AND no allowance left is the 'limit reached' error. Brief #19 failed because the
     count was taken before the pool was tried, so at 300 the pool was never reached. A pool answer is given back (it is not a Claude call). A plain client with no lanes keeps the old rule."""
+    left = time_left()
+    if left is not None and left <= 0:
+        raise BriefError("this brief's time budget is used up, so no further model call was made")
     routed = getattr(claude, "_routed", claude)                                              # the job client wraps the routed one; the allowance belongs to the routed client
     pool = hasattr(routed, "allow_claude")
     claude_ok = budget.take()
@@ -533,6 +578,7 @@ def counted_json(claude, budget, system, user, max_tokens):
         raise
     if claude_ok and pool and not answered_by_claude():
         budget.give_back()                                                                   # the free pool answered: not a Claude call
+    _CLOCK["routes"].append((_CLOCK["step"], str(getattr(routed, "last_route", "") or "")))             # F27 7.3: who ANSWERED this call (provider/model, or claude/model), by step
     return raw
 
 
@@ -933,7 +979,18 @@ def finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check=Non
     kind = kind if kind in KINDS else "video"
     allowed = allowed_offers(ruleset)
     offer = " ".join(str(offer or "").split())                                          # the offer comes from the brief's input each time; allowed_offers in the rules is only the GUARD LIST it is checked against
-    brief.update({"kind": kind, "for": " ".join(str(for_person or "").split())[:80], "offer": offer, "offer_placement": OFFER_PLACEMENT[kind] if offer else ""})
+    brief.update({"kind": kind, "offer": offer, "offer_placement": OFFER_PLACEMENT[kind] if offer else ""})
+    who = " ".join(str(for_person or "").split())[:80]
+    if who:
+        brief["for"] = who
+    else:
+        brief.pop("for", None)                                                          # F27 2.5: nobody was named, so the record carries no empty 'for' (the Word brief prints it only when it is given)
+    count = len(brief["concepts"])
+    fixed = []
+    for line in brief.get("deliverables") or []:                                       # F27 2.5: BR-0013's own deliverables said 'All 6 concept(s)' for 5 concepts: the model copied a number; the count is always the real one
+        fixed.append(re.sub(r"\b(\d+|one|two|three|four|five|six|seven|eight)\b(\s+(?:concepts?|ad concepts?|creative concepts?)(?:\(s\))?)", lambda m: str(count) + m.group(2), str(line), flags=re.I) if "concept" in str(line).lower() else line)
+    if fixed:
+        brief["deliverables"] = fixed
     by_id = {i["id"]: i for i in items}
     for c in brief["concepts"]:
         c["size"] = c.get("size") or DEFAULT_SIZE[kind]
@@ -987,6 +1044,9 @@ def _seo_client(claude):
 def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for, settings, budget, now, drive=None,
                include_maybe=False, request_id="", revise_of=None, kind="", for_person="", offer="", offer_http=None):
     """Write, check and save one brief from the approved items. Returns the saved record. Raises BriefError with the fix if it cannot."""
+    minutes = getattr(settings, "brief_budget_minutes", 0) or 0
+    _CLOCK["deadline"] = (time.monotonic() + minutes * 60) if minutes > 0 else None                # F27 2.4: the whole brief has a wall-clock budget; the job's own limit is never what ends it
+    _CLOCK["laps"], _CLOCK["routes"], _CLOCK["step"] = [], [], "writer"
     state = catalogue_state(brand.slug, store, now)
     if not state["usable"]:
         raise BriefError("the catalogue cannot be used right now: " + " ".join(state["reasons"]))
@@ -1053,14 +1113,21 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     for model in settings.brief_models:
         client = claude_for(model)
         seen_calls, seen_notes = len(getattr(client, "calls", [])), len(getattr(client, "notes", []))
+        lap_started = time.monotonic()
+        _CLOCK["step"], seen_routes = "writer", len(_CLOCK["routes"])
         try:
             brief, violations, model_notes, used = write_brief(client, brand, ask, items, products, ruleset, settings, budget, extras, revise=revise)
+            lap("writer", lap_started)
         except BriefError as exc:
             notes.append(f"{model}: {exc}" + "".join(f" [{n}]" for n in list(getattr(client, "notes", []))[seen_notes:][:4]))
             continue
         violations = finish(brief, violations)
         route = list(getattr(client, "calls", []))[seen_calls:]
-        built_by = ("the pool (lane brief_json)" if route and set(route) == {"gateway"} else "Claude (the pool had no usable answer)" if route and "gateway" not in route else "the pool, then Claude" if route else model)
+        answered = [r for st, r in _CLOCK["routes"][seen_routes:] if r]
+        actual = answered[-1] if answered else ""                                                          # the provider/model that answered the call whose text was used
+        built_by = ("the pool (lane brief_json)" if route and set(route) == {"gateway"} else "Claude (the pool had no usable answer)" if route and "gateway" not in route else "the pool, then Claude" if route else model if not hasattr(client, "calls") else "not recorded (the routed client recorded no call for this draft)")          # a plain Claude client has no router: its configured model IS the writer; a routed client that recorded nothing is said to have recorded nothing
+        if actual:
+            built_by += f": {actual}"
         model_notes = [f"writer: {built_by}"] + [n for n in list(getattr(client, "notes", []))[seen_notes:]] + model_notes          # why the pool did not write it is in the brief's notes, not only in the log
         calls += used
         candidates.append({"model": model, "brief": brief, "violations": violations, "notes": model_notes, "built_by": built_by})
@@ -1085,16 +1152,21 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         if bank:
             stats = VALIDATORS.summarise(bank)
             notes.append(f"validator bank: {stats['errors']} error(s) and {stats['warnings']} warning(s) ({', '.join(stats['rules'])})")
-        rev = VALIDATORS.review(brief_obj, bank, SR.for_job(claude_for(settings.brief_models[0]), "brief_review"), rules_note=_rules_text(ruleset),
+        _CLOCK["step"] = "reviewer"
+        review_client = claude_for(settings.brief_models[0])
+        rev = VALIDATORS.review(brief_obj, bank, SR.for_job(review_client, "brief_review"), rules_note=_rules_text(ruleset),
                                 backup=(claude_for(settings.brief_models[-1]) if len(settings.brief_models) > 1 and settings.brief_models[-1] != settings.brief_models[0] else None),
                                 ask=" ".join(str(ask or "").split()), facts=reviewer_facts(brief_obj, stored_reviews, found))
+        _CLOCK["routes"].append(("reviewer", str(getattr(getattr(review_client, "_routed", review_client), "last_route", "") or "")))
         rev, set_aside = drop_contradicted(rev, brief_obj, stored_reviews, found)
         if set_aside:
             notes.append("reviewer problem(s) set aside because the tool's own exact checks contradict them: " + " | ".join(x[:220] for x in set_aside))
         notes.append(f"independent review: {rev['verdict']}" + ("".join(f"; {p['where']}: {p['issue']}" for p in rev["problems"][:4]) if rev["problems"] else "") + (f" ({rev['why']})" if rev.get("why") else ""))
         return found, bank, rev
 
+    lap_started = time.monotonic()
     won["violations"], bank_findings, review = assess(won["brief"], won["violations"])
+    lap("checks and reviewer", lap_started)
     for round_no in range(1, settings.brief_auto_revisions + 1):
         # F24 2.1: a brief the checks or the reviewer still reject is REVISED by the tool itself (the same revise path a person starts with "revise"), up to brief_auto_revisions times, instead of being saved for a person to fix.
         before = _open_problems(won["violations"], bank_findings, review)
@@ -1103,6 +1175,12 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         if calls >= settings.brief_max_calls:
             notes.append(f"automatic revision {round_no} not run: the {settings.brief_max_calls}-call limit for one brief is used")
             break
+        left = time_left()
+        if left is not None and left < MIN_REVISION_SECONDS:
+            notes.append(f"automatic revision {round_no} not run: only {max(0, round(left))} second(s) are left of this brief's {minutes}-minute time budget (a revision and its review need about {MIN_REVISION_SECONDS // 60} minutes); the brief as it stands is kept and listed as needing review")
+            break
+        lap_started = time.monotonic()
+        _CLOCK["step"], seen_routes2 = f"reviser {round_no}", len(_CLOCK["routes"])
         problem_record = {"violations": won["violations"], "validator_findings": bank_findings, "review": review}
         try:
             brief2, violations2, model_notes2, used2 = write_brief(claude_for(won["model"]), brand, ask, items, products, ruleset, settings, budget, extras, revise={"brief": won["brief"], "problems": revision_problems(problem_record)})
@@ -1113,14 +1191,20 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         violations2 = finish(brief2, violations2)
         saved_notes = len(notes)
         violations2, bank2, review2 = assess(brief2, violations2)
+        lap(f"automatic revision {round_no}", lap_started)
         after = _open_problems(violations2, bank2, review2)
         if after <= before and (after < before or len(review2.get("problems") or []) <= len(review.get("problems") or [])):          # F25 2.4: at the same error count and verdict, a revision that leaves MORE reviewer problems is no progress
             won["brief"], won["violations"], bank_findings, review = brief2, violations2, bank2, review2
+            revised_by = [r for st, r in _CLOCK["routes"][seen_routes2:] if r and st.startswith("reviser")]
+            if revised_by:
+                won["built_by"] = f"{won.get('built_by', won['model']).split(':')[0]}, revised by {revised_by[-1]}"          # F27 7.3: built_by names who wrote the brief that WON, including its revisions
             notes.append(f"automatic revision {round_no}: {after[0]} error(s) and {'a revise verdict' if after[1] else 'no revise verdict'} left (was {before[0]} and {'a revise verdict' if before[1] else 'none'})" + (f"; {'; '.join(model_notes2[:3])}" if model_notes2 else ""))
         else:
             del notes[saved_notes:]
             notes.append(f"automatic revision {round_no} made the brief worse ({after[0]} error(s) against {before[0]}) and was not used")
             break
+    if _CLOCK["laps"]:
+        notes.append("time spent: " + ", ".join(f"{n} {sec}s" for n, sec in _CLOCK["laps"]) + (f"; budget {minutes} minute(s)" if minutes else "; no time budget"))
     rules_version, rules_before = VALIDATORS.note_rules_version(store, brand.slug, ruleset.digest, now)
     if rules_before:
         notes.append(f"the brief rules changed since the last brief: version {rules_before} -> {rules_version}")
@@ -1130,8 +1214,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     record = {"id": store.next_brief_id(brand.slug), "brief": brief_name, "ask": " ".join(ask.split()), "created": now,
               "status": "needs review" if (errors_of(won["violations"]) or errors_of(bank_findings) or review["verdict"] == "revise") else "ready", "items": [i["id"] for i in items],
               "used_items": [i["id"] for i in shown], "violations": won["violations"], "models": [won.get("built_by", won["model"])]
-              + [c.get("built_by", c["model"]) for c in candidates if c is not won], "offer_check": offer_check or {}, "claude_models_configured": [c["model"] for c in candidates], "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief", "notes": notes, "drive_link": "", "title": won["brief"]["title"],
-              "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"],
+              + [c.get("built_by", c["model"]) for c in candidates if c is not won], "offer_check": offer_check or {}, "claude_models_configured": [c["model"] for c in candidates], "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).", "notes": notes, "drive_link": "", "title": won["brief"]["title"],
+              "roles": _roles(), "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"],
               "built_by": won.get("built_by", won["model"]), "revision": ((revise_of or {}).get("revision") or 0) + 1 if revise_of else 0, "revision_of": (revise_of or {}).get("id", "")}
     reconcile_used_items(record)
     last_repair = max([i for i, n in enumerate(record["notes"]) if re.match(r"(one repair pass|repair pass \d+): \d+ rule error", n)] or [-1])

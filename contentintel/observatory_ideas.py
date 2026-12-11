@@ -35,7 +35,34 @@ def items_for(store, slug, snaps, now, days=14):
                 continue
             out.append({"key": f"event:{ev['event_id']}", "title": f"{site.get('name') or site['id']}: {ev.get('summary', '')}"[:200], "summary": str(ev.get("summary", "")),
                         "url": report._where(ev) or (f"https://{site['domain']}" if site.get("domain") else ""), "at": ev.get("at", now), "handle": site.get("name") or site["id"], "what": str(ev.get("type", "change"))})
+    out += hot_items(store, slug, now, days)
     return out
+
+
+def _age_days(at, now):
+    from . import seed_judge as _sj
+    return _sj._days(at, now)
+
+
+def hot_items(store, slug, now, days=14):
+    """F27 (7 item 12): what the research channels (v2ex, bilibili, youtube and github searches through Agent-Reach) saved as collected records used to wait there for ever: no step judged them. They are findings now, so the same two tiers
+    (a word of the brand's own terms = priority; otherwise the pool judge; never Claude) decide which become Idea Bank items, and the ones older than the window are recorded as aged out (aged_out) instead of piling up unjudged."""
+    out = []
+    for rec in store.read_collected(slug):
+        if rec.get("source") != "agent_reach_research" or _age_days(rec.get("at", ""), now) > days:
+            continue
+        for it in rec.get("items", []):
+            if it.get("item_id") and (it.get("title") or it.get("text")):
+                out.append({"key": f"hot:{str(it['item_id']).replace(':', '-')}", "title": f"{it.get('details') or 'research channel'}: {str(it.get('title') or it.get('text'))[:160]}", "summary": str(it.get("text") or "")[:300],
+                            "url": it.get("url", ""), "at": rec.get("at", now), "handle": it.get("handle") or "", "what": str(it.get("details") or "research channel hot item")})
+    return out
+
+
+def aged_out(store, slug, snaps, now, days=14):
+    """[{key, title, at}] the notable or major findings that are OLDER than the window and so never reach the judge (F27 2.8): they are recorded with the reason instead of silently falling out of sight."""
+    inside = {i["key"] for i in items_for(store, slug, snaps, now, days)}
+    return [{"key": i["key"], "title": i["title"], "at": i["at"], "reason": f"older than the {days}-day window of the bring-in step, so it was not judged: run observatory-ideas with --days {max(days * 4, 60)} to bring it in"}
+            for i in items_for(store, slug, snaps, now, 3650) if i["key"] not in inside]
 
 
 def waiting_count(store, slug, snaps, now, days=14):
@@ -94,5 +121,12 @@ def run_observatory_ideas(args, store, now, judge=None):
         total += added
         for line in lines:
             print(line)
+        old_ones = aged_out(store, slug, snaps, now, args.days)
+        if old_ones:
+            kept = (store.read_extra(slug, "observatory_aged_out") or {}).get("items", [])
+            have = {x.get("key") for x in kept}
+            merged = (kept + [x for x in old_ones if x["key"] not in have])[-300:]
+            store.write_extra(slug, "observatory_aged_out", {"note": "findings older than the bring-in window: recorded here with the reason, never silently dropped", "items": merged})
+            print(f"{slug}: {len(old_ones)} finding(s) are older than the {args.days}-day window and were NOT judged; they are recorded in extras/observatory_aged_out.json with the reason (widen --days to bring them in)")
     store.save_usage(usage.usage)                                                          # spent is spent: judge calls counted against the month
     return 0

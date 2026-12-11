@@ -256,9 +256,9 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
         manifest.close(now)
         if local_ok:
             print(MPT.materials_verdict(_read_text(environ.get("MPT_LOG", "/tmp/mpt.log"))))      # F19 M8: the server's own log decides, so a stock retry cannot pass for a brand-pictures draft
-        links, drive_note = {}, ""
+        links, drive_note, drive_failed = {}, "", []
         if cfg["keep_in_drive"] and any(r.get("path") for r in results):
-            drive_note = _keep_drafts(slug, args, results, now, links)
+            drive_note = _keep_drafts(slug, args, results, now, links, drive_failed)
             print(f"mpt: {slug}: {drive_note}")
         for r in results:
             if r["label"] in links:
@@ -268,19 +268,26 @@ def run_mpt(args, store, now, *, environ=None, http=MPT.default_http, fetch=None
         store.write_extra(slug, "mpt_drafts", kept)
         for r in results:
             print(f"mpt: {slug}: {r['label']}: " + (f"error: {r['error']}" if r.get("error") else f"task {r.get('task_id')} done" + (f", {'passed' if r.get('passed') else 'FAILED'} the quality gate" + ("" if r.get("passed") else f" ({'; '.join(r.get('failures', []))})") if "passed" in r else "")))
-        code = code or (1 if any(r.get("error") or r.get("passed") is False for r in results) else 0)
+        if drive_failed:
+            print(f"mpt: {slug}: FAILED: {len(drive_failed)} draft(s) were not kept in Drive ({', '.join(map(str, drive_failed))}): the run is marked failed so it is seen")
+        code = code or (1 if drive_failed or any(r.get("error") or r.get("passed") is False for r in results) else 0)
     return code
 
 
-def _keep_drafts(slug, args, results, now, links):
-    """F16 item 13: copy the finished drafts to the brand's Drive folder (Drafts). Says what happened; never raises."""
+def _keep_drafts(slug, args, results, now, links, failed=None):
+    """F16 item 13: copy the finished drafts to the brand's Drive folder (Drafts). Says what happened; never raises. F27 7.13: a draft that was meant to be kept and was not (no Drive secret, a Drive error, a failed upload) is
+    ADDED to `failed` so the run can fail: a Drive failure is no longer a success with a polite line."""
     from . import cli as CLI
     from . import drive as D
+    failed = failed if failed is not None else []
+    wanted = [r.get("label") for r in results if r.get("path") and r.get("passed") is not False]
     try:
         client, missing = CLI._drive()
     except D.DriveError as exc:
+        failed.extend(wanted)
         return f"the drafts were NOT copied to Drive ({str(exc)[:120]}); they stay in the run artifact for 7 days"
     if client is None:
+        failed.extend(wanted)
         return f"the drafts were NOT copied to Drive: the {missing} secret is not set; they stay in the run artifact for 7 days"
     try:
         from .brands import load_brand
@@ -289,6 +296,8 @@ def _keep_drafts(slug, args, results, now, links):
         name = slug
     got, errors = DM.keep_in_drive(client, name, results, lambda p: Path(p).read_bytes(), now)
     links.update(got)
+    if errors:
+        failed.extend([k for k in errors if k != "*"] or wanted)
     return f"{len(got)} draft(s) kept in Drive ({name} / Drafts)" + (f"; NOT kept: {'; '.join(f'{k}: {v}' for k, v in errors.items())}" if errors else "")
 
 
@@ -401,9 +410,13 @@ def _render_slideshow(slug, store, run, runner=None, fetch=None, args=None, now=
     whole = [x for x in lengths if x]
     run.finish(step, output=f"{len(whole)} of {len(made)} clip(s) have a readable length", ok=len(whole) == len(made) and bool(made), note="")
     if made and args is not None and CG_keep(args):                                                       # F26 item 13: a slideshow draft is kept in the brand's Drive folder (Drafts) like every other draft, not only in the 7-day run artifact
-        links = {}
-        note = _keep_drafts(slug, args, [{"label": f"slideshow {i}", "path": r["video"], "passed": True} for i, r in enumerate(made, 1)], now, links)
+        links, drive_failed = {}, []
+        note = _keep_drafts(slug, args, [{"label": f"slideshow {i}", "path": r["video"], "passed": True} for i, r in enumerate(made, 1)], now, links, drive_failed)
         print(f"openmontage: {slug}: {note}")
+        run.data["drive_links"] = links                                                                 # F27 7.13: the manifest records where each slideshow draft went
+        if drive_failed:
+            print(f"openmontage: {slug}: FAILED: {len(drive_failed)} slideshow draft(s) were not kept in Drive: the run is marked failed so it is seen")
+            return 1
     print(f"openmontage: {slug}: MoneyPrinterTurbo was not the scored choice, so the storyboard slideshow rendered {len(made)} silent clip(s) to {outdir}" + (f"; {len(bad)} failed: {bad[0][:120]}" if bad else ""))
     return 0 if made and not bad else 1
 
@@ -437,8 +450,14 @@ def run_avif_proof(args, store, now, **kw):
         print("avif-proof: FAILED: this Pillow build cannot read AVIF (the drafts would drop AVIF pictures here): the pinned Pillow must be 11.3 or newer")
         return 1
     buf = io.BytesIO()
-    Image.linear_gradient("L").resize((900, 1200)).convert("RGB").save(buf, "AVIF", quality=60)
+    import random
+    rnd = random.Random(26)                                                      # F27 2.1: a plain gradient squeezes to under 2,000 bytes with the runner's encoder, below the drafts' own "too small to be a picture" gate; a noisy picture of a fixed seed cannot
+    noise = Image.frombytes("RGB", (480, 640), bytes(rnd.getrandbits(8) for _ in range(480 * 640 * 3))).resize((900, 1200))
+    noise.save(buf, "AVIF", quality=60)
     avif = buf.getvalue()
+    if len(avif) < 4000:
+        print(f"avif-proof: FAILED: the test AVIF is only {len(avif)} bytes, so it would not exercise the real path (the drafts drop anything under 2,000 bytes as 'too small to be a picture')")
+        return 1
     if avif[4:12] not in (b"ftypavif", b"ftypavis"):
         print("avif-proof: FAILED: the test file is not an AVIF")
         return 1

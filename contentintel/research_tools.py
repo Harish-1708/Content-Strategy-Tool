@@ -227,8 +227,9 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 worst = max(worst, 0)
                 print(f"{slug}: {args.mode} {topic or 'trending'!r}: {exc.code}: {exc.message}" + (f" (the last30days engine had also failed: {external.last_error})" if external.last_error else ""))
                 items, status, which = [], {}, "none"                                  # the Apify lane still runs below: one reader failing does not silence the other
+            discover_seeds = (_seed_keywords(args, store, slug) or VOICE.topics_for(brand, store, limit=3)) if args.mode == "discover" else []          # F27 2.2: DeFi and DudeRobe had NO seed phrase, so their Reddit discover asked nothing ('no phrase to ask'): the brand's own catalogue topics and name are the fallback
             if args.mode == "discover" and status.get("reddit") in VOICE.FAILED:                # F17 N10: the engine's own Reddit read failed: the free public archive is asked for the brand's market phrases, and the line says so
-                got, note = VOICE.archive_discover(_seed_keywords(args, store, slug), http=getattr(builtin, "archive_http", None))
+                got, note = VOICE.archive_discover(discover_seeds, http=getattr(builtin, "archive_http", None))
                 items = list(items) + got
                 status = {**status, "reddit": f"{status['reddit']} -> {note}" if got else f"{status['reddit']} (the public archive had nothing on-topic either)"}
                 print(f"{slug}: discover: Reddit read failed ({status['reddit'].split(' ->')[0]}); {note}")
@@ -236,7 +237,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                     from . import apify as AP2
                     raw_pool = AP2.build_apify(environ if environ is not None else os.environ) if actor_pool is None else actor_pool
                     pool = AP2.capped(raw_pool, store, now, _collect_apify_cap(args))
-                    got2, note2 = VOICE.actor_discover(_seed_keywords(args, store, slug), pool, VOICE.reddit_session_tokens(environ if environ is not None else os.environ))
+                    got2, note2 = VOICE.actor_discover(discover_seeds, pool, VOICE.reddit_session_tokens(environ if environ is not None else os.environ))
                     items = list(items) + got2
                     spent = AP2.settle_items(raw_pool, store, now, 0, "the Reddit actor in discover")
                     print(f"{slug}: discover: {note2}" + (f"; {spent}" if spent else ""))
@@ -264,6 +265,8 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 trending_lane = (keep_other + [x for x in trending_lane if (x.get("url") or x.get("title")) not in seen_t])[:TRENDING_CAP]
             kept, fresh = VOICE.merge(kept, to_merge, now)
             total_new += fresh
+            if args.mode == "discover":
+                print(f"{slug}: discover save: {len(items)} item(s) came in; {len(to_merge)} are about this brand's world: {fresh} NEW to the voice and {len(to_merge) - fresh} already in it (not saved twice); the rest went to the trending lane or were dropped, as the line above says")          # F27 2.2: what landed, in one line
             for it in items:
                 run_entities[it.get("entity") or ""] = run_entities.get(it.get("entity") or "", 0) + 1
             if apify_lane is not None:

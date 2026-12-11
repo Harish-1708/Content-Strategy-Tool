@@ -210,10 +210,29 @@ def analyse_brand(store, slug, *, model_fn=None, horizon=4, ideas=()):
     return out
 
 
+def readiness_line(slug, analysis):
+    """F27 9.7: plainly, how many weekly points the longest series has, how many it still needs, and the week the first honest forecast can run (it runs by itself: the weekly schedule needs no person)."""
+    from datetime import date, timedelta
+    best = max(analysis["series"].items(), key=lambda kv: kv[1]["points"])
+    name, pts = best[0], best[1]["points"]
+    if pts >= MIN_HISTORY:
+        return f"forecast readiness: {slug}: the longest series ('{name}') has {pts} weekly points, at least {MIN_HISTORY} are needed: ENOUGH, forecast above"
+    need = MIN_HISTORY - pts
+    try:
+        today = date.fromisoformat(str(analysis.get("at") or "")[:10])
+    except ValueError:
+        today = date.today()
+    first = today - timedelta(days=today.weekday()) + timedelta(weeks=need)
+    return (f"forecast readiness: {slug}: the longest series ('{name}') has {pts} weekly points of the {MIN_HISTORY} needed: {need} more week(s). If a collected record lands every week, the first honest forecast runs in the week of {first.isoformat()}; "
+            f"this workflow runs every Thursday by itself and will make it then, with no step for anyone")
+
+
 def format_report(slug, analysis, gate=None):
     lines = [f"forecast: {slug}: method {analysis['method']}" + (f"; backtest {gate['gate']}: the model beat the naive baseline on {gate['model_wins']} of {gate['tested']} held-out series ({int(gate['share'] * 100)}%, needs {int(GATE_SHARE * 100)}%), {gate['seconds']} s" if gate else "; no backtest was run, so the model is NOT trusted over the baseline")]
     if not analysis["series"]:
         lines.append(f"forecast: {slug}: no series yet (nothing collected, no voice, no Observatory series)")
+    else:
+        lines.append(readiness_line(slug, analysis))
     for name, s in analysis["series"].items():
         f, m = s["forecast"], s["momentum"]
         lines.append(f"forecast: {slug}: {name}: {s['points']} weeks, " + (f"next {len(f['values'])}: {f['values']} ({f['method']})" if f["values"] else f["note"]) + f"; momentum {m['label']} ({m['change']:+.0%})" + (f"; {len(s['anomalies'])} anomaly(ies) at week index {[a['index'] for a in s['anomalies']][:5]}" if s["anomalies"] else ""))

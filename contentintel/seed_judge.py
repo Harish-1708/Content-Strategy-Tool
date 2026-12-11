@@ -12,7 +12,7 @@ CALLS_PER_RUN = 6                                               # F16 N9: was 2 
 ITEMS_PER_CALL = 12
 CACHE_DAYS = 30
 CACHE_MAX = 300
-MONTH_CALL_CAP = 60                                             # Voice discover's own courtesy allowance (unchanged)
+MONTH_CALL_CAP = 120                                            # Voice discover's own allowance on its OWN counter: raised from 60 (F27: Voice discover #84 on 11 December had used all 60, so 6 topics per brand went unjudged); no other feature draws on this counter
 COUNTER = "seed_judge_calls"
 # F26 2.17: the Observatory's findings have their OWN counter and allowance, so clearing the 204 waiting findings cannot use up the Voice judge's 60 (and the Voice judge cannot use up the Observatory's). 204 findings = 17 batches of 12; a partial answer is asked once more,
 # so 34 calls is the worst case for the whole backlog; 12 calls a run per brand covers 144 findings per brand per run; 80 a month leaves room for what the Observatory finds afterwards. Small calls (a few hundred tokens each) on the free pool's own ranked lane.

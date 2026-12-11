@@ -155,20 +155,35 @@ def _read_with_actor(apify, token, query, subreddit, n):
     return apify.run(ACTOR, payload, max_items=n, max_cost_usd=ACTOR_CEILING_USD)
 
 
-def _read_no_login(apify, query, subreddit, n):
-    """(raw rows, actor id, notes): the no-login actors in order; the first one that returns at least one post wins; the notes say what each refused. Raises the last error when every one failed."""
+def _read_no_login(apify, query, subreddit, n, state=None, slug="", first_counted=True):
+    """(raw rows, actor id, notes): the no-login actors in order; the first one that returns at least one post wins; the notes say what each refused. Raises the last error when every one failed.
+    F27 2.6: every actor RUN counts against the brand's allowance in `state` (MAX_ACTOR_CALLS a brand), so the worst case is that many paid runs, not three per search; the community-only actor (aolmo) is asked only when a community is named
+    or the first actor refused, never after the first actor simply found nothing."""
     notes, last = [], None
     for actor in NO_LOGIN_ACTORS:
+        counted = first_counted and actor == NO_LOGIN_ACTORS[0]                     # the run the search was already admitted for
+        if state is not None and not counted and state.get("calls_" + slug, 0) >= MAX_ACTOR_CALLS:
+            notes.append(f"{actor} not asked: this brand's {MAX_ACTOR_CALLS} actor runs for this Collect are used")
+            break
+        if actor != NO_LOGIN_ACTORS[0] and last is None and not subreddit:
+            notes.append(f"{actor} not asked: it searches only inside a named community and none is named")
+            continue
+        if state is not None and not counted:
+            state["calls_" + slug] = state.get("calls_" + slug, 0) + 1
         try:
             raw = apify.run(actor, no_login_payload(query, subreddit, n), max_items=n, max_cost_usd=ACTOR_CEILING_USD)
         except Exception as exc:                                                        # noqa: BLE001 - one actor's refusal is a note, then the next
+            if exc.__class__.__name__ == "ProviderConfigError":                         # the month's shared cap said no: nothing was run or paid, so nothing is counted and the other actor is not tried
+                if state is not None and not counted:
+                    state["calls_" + slug] = state.get("calls_" + slug, 0) - 1
+                raise
             last = exc
             notes.append(f"{actor} refused ({exc.__class__.__name__}: {str(exc)[:160]})")
             continue
         if any(normalize_post(d, query) for d in raw if isinstance(d, dict)):
             return raw, actor, notes
         notes.append(f"{actor} returned no usable post")
-    if last is not None and len(notes) == len(NO_LOGIN_ACTORS) and all("refused" in x for x in notes):
+    if last is not None and all("refused" in x or "not asked" in x for x in notes):
         raise last
     return [], "", notes
 
@@ -194,9 +209,10 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
                 via = "apify"
                 notes.append(f"{brand.slug}: the Reddit actor returned {len(raw)} item(s) for {query!r}{' in r/' + sub if sub else ''}, {len(rows)} usable")
             except Exception as exc:                                                    # noqa: BLE001 - a refusal or an outage is a note, then the no-login actors, then the archive
+                token_ran = not state.get("token_actor_dead")                           # F27 2.6: when the token actor really ran for this search, the no-login run after it is a second paid run and is counted
                 notes.append(f"{brand.slug}: the Reddit actor failed ({exc.__class__.__name__}: {str(exc)[:300]})")
                 try:
-                    raw, used, said_n = _read_no_login(apify, query, sub, per_query) if not state.get("no_login_dead") else ([], "", [])
+                    raw, used, said_n = _read_no_login(apify, query, sub, per_query, state, brand.slug, first_counted=not token_ran) if not state.get("no_login_dead") else ([], "", [])
                 except Exception as exc2:                                               # noqa: BLE001
                     raw, used, said_n = [], "", [f"every no-login actor failed ({exc2.__class__.__name__}: {str(exc2)[:200]})"]
                     state["no_login_dead"] = True

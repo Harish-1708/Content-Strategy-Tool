@@ -804,6 +804,7 @@ def apify_rows(platform, url, client, usage=None, now="", keys=4, environ=None):
             if not (tokens and ("HTTP 400" in str(exc) or "sessionToken" in str(exc) or "Invalid input" in str(exc))):
                 break
     refreshed_note = ""
+    session_state = "accepted by the token actor" if (platform == "reddit" and tokens and last is None) else ""                # F27 2.6: the read may pass through a no-login actor, so the stored session's own health is reported on its own
     if last is not None and tokens and "expired" in last[1].lower() and platform == "reddit":          # F25 2.5: the stored tokens are dead but the stored SESSION is not: ask Reddit for a fresh token with it, once, for this run only
         from . import voice as VOICE
         fresh, why = VOICE.reddit_refreshed_token(os.environ if environ is None else environ)
@@ -829,17 +830,24 @@ def apify_rows(platform, url, client, usage=None, now="", keys=4, environ=None):
                 tried.append(f"{alt}: {type(exc).__name__}: {str(exc)[:120]}")
                 continue
             if any(RP.normalize_post(d) for d in (items or []) if isinstance(d, dict)):
-                actor, last, refreshed_note = alt, None, f" (the token actor refused: {last[1][:120]}; read through the no-login actor {alt})"
+                actor, refreshed_note = alt, f" (the token actor refused: {last[1][:120]}; read through the no-login actor {alt})"
+                session_state = "REFUSED by the token actor (it needs a fresh reddit_session: re-capture Reddit in Sessions when the Reddit lines in Collect stop being read by the token actor and you want it back); the read above did not need it"
+                last = None
                 break
             tried.append(f"{alt}: no usable post")
         else:
             refreshed_note += " (the no-login actors failed too: " + "; ".join(tried) + ")"
+            session_state = "REFUSED by the token actor, and the no-login actors failed too"
     if last is not None:
         from . import voice as VOICE2
         claims = VOICE2.reddit_token_report(os.environ if environ is None else environ) if platform == "reddit" else []
         raise K.Failure(K.UPSTREAM_BROKEN, f"Apify could not read the page ({actor}): {last[0]}: {last[1][:400]}" + (f" (tried {len(tokens)} stored session token(s))" if tokens else "") + refreshed_note + (f"; the stored cookies say: {'; '.join(claims)}" if claims else "")) from None
     if usage is not None:
         AB.charge(feature, usage, day, max(1, len(items or [])))
+    if platform == "reddit" and not session_state:
+        session_state = "not tried (no stored Reddit session)" if not tokens else ""
+    if session_state:
+        refreshed_note += f" [stored session for the token actor: {session_state}]"
     rows = []
     for it in (items or [])[:1]:
         if not isinstance(it, dict):

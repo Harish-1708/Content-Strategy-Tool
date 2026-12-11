@@ -1417,7 +1417,7 @@ def _acceptance_context(args, store, registry, now):
         elif src == "reddit" and _sl.reddit_held():
             ctx.missing[(src, "apify")] = "on hold by the owner's decision (Apify's Reddit needs a residential proxy, about 8 dollars a GB, which would use the 20 dollar month up too fast; research.yaml apify.reddit_hold)"
         else:
-            ctx.observatory_checks[(src, "apify")] = (lambda p=platform, u=url: (lambda rows: (len(rows), f"{p}: Apify read {len(rows)} item(s) of {u} ({rows[0]['actor']})") if rows else (0, "the actor ran but returned nothing"))(_sl.apify_rows(p, u, apify)))
+            ctx.observatory_checks[(src, "apify")] = (lambda p=platform, u=url: (lambda rows: (len(rows), f"{p}: Apify read {len(rows)} item(s) of {u} ({rows[0]['actor']})" + (f"; {rows[0]['note']}" if rows[0].get("note") else "")) if rows else (0, "the actor ran but returned nothing"))(_sl.apify_rows(p, u, apify)))
     try:                                                         # why a Reddit route cannot be checked here, in plain words (never a failure)
         from .observatory import acceptance_checks as _oc
         from .observatory import config as _ocfg

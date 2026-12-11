@@ -19,7 +19,9 @@ _OFFER_RE = re.compile("|".join(f"(?:{p})" for p in OFFER_PATTERNS), re.I)
 
 def _plain(html):
     """Visible text, one line per block element (div, p, li, br, headings ...): two offers in two blocks never run together into one phrase, and an inline tag (b, strong, span, a) does not split a phrase."""
+    metas = re.findall(r'(?is)<meta\b[^>]*?(?:name|property)=["\'](?:description|og:description|og:title|twitter:description)["\'][^>]*?content=["\']([^"\']+)["\']', str(html or "")) + re.findall(r'(?is)<title[^>]*>(.*?)</title>', str(html or ""))     # a banner drawn by JavaScript is not in the text, but the page's own title and description often carry the offer
     html = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", str(html or ""))
+    html = ("\n".join(metas) + "\n" + html) if metas else html
     html = re.sub(r"(?i)</?(?:div|p|li|ul|ol|br|h[1-6]|section|article|header|footer|nav|tr|td|table|button|aside|main)\b[^>]*>", "\n", html)
     html = re.sub(r"(?s)<[^>]+>", " ", html)
     html = html.replace("&nbsp;", " ").replace("&amp;", "&").replace("&#37;", "%")
@@ -66,28 +68,87 @@ def _numbers(text, pattern):
     return {re.sub(r"[^\d.]", "", m) for m in re.findall(pattern, str(text or ""))}
 
 
+_STOP = {"a", "an", "the", "on", "your", "all", "any", "of", "to", "and", "or", "for", "off", "when", "you", "our", "this", "that", "is", "are", "at", "in", "from", "orders", "order", "items", "item", "sitewide", "everything", "storewide", "site", "wide", "entire", "store"}
+_CONDITION_WORDS = {"with", "over", "above", "minimum", "min", "spend", "spending", "first", "new", "customers", "customer", "code", "subscribers", "subscriber", "members", "member", "email", "newsletter", "select", "selected", "some", "bundle", "bundles", "only", "if", "when", "buy", "plus", "more", "least", "than", "under", "below", "excludes", "except", "exclusions"}
+_UNIT = re.compile(r"(\d+(?:\.\d\d)?)\s*(%|\+)?")
+
+
+def _main_and_conditions(text):
+    """(main amounts, conditions): the first percentage or dollar amount of an offer is its MAIN amount; every other number ('3+', 'over $128') and every restricting word ('with', 'over', 'first order', 'code', 'bundle'...) is a CONDITION."""
+    t = " ".join(str(text or "").lower().split())
+    t = re.sub(r"\b(?:no|without|not|zero)\s+(?:\w+\s+){0,2}?(?:code|codes|minimum|min|spend|exclusions)\b(?:\s+(?:needed|required|necessary))?", " ", t)           # 'no code needed', 'no minimum spend' state that there is NO condition
+    main = []
+    m = re.search(r"(\d+(?:\.\d\d)?)\s*%|\$\s*(\d+(?:\.\d\d)?)", t)
+    if m:
+        main = [m.group(1) or m.group(2)]
+    nums = [re.sub(r"[^\d.]", "", x) for x in re.findall(r"\d+(?:\.\d\d)?", t)]
+    rest = list(nums)
+    for x in main:
+        if x in rest:
+            rest.remove(x)
+    words = {w for w in re.findall(r"[a-z]+", t) if w in _CONDITION_WORDS}
+    return main, {f"#{x}" for x in rest} | words
+
+
+def _content_words(text):
+    return {w for w in re.findall(r"[a-z]+", str(text or "").lower()) if w not in _STOP and w not in _CONDITION_WORDS and len(w) > 1}
+
+
 def verify(offer, site):
-    """(ok, site_phrase, reason). Every percentage and dollar amount of the offer must sit in ONE site phrase."""
+    """(ok, site_phrase, reason). The offer is verified only when ONE site phrase carries the SAME main amount, the SAME conditions (every number and restricting word: 'with 3+ robes', 'over $128', 'first order', 'code') and, for an offer with no number at all ('free shipping'),
+    the same wording. A plain '40% off' is NOT verified by '40% off with 3+ robes': the site's condition would be dropped from the ad. 'sitewide', 'everything' and 'storewide' are the same scope."""
     offer = " ".join(str(offer or "").split())
     if not offer:
         return True, "", ""
     if site.get("error") and not site.get("offers"):
         return False, "", f"the brand's site could not be checked right now ({site['error']})"
-    needed = _numbers(offer, r"(\d+(?:\.\d\d)?)")                                           # every number the offer states (percent, dollars, '2+' conditions) must sit in ONE site phrase
+    o_main, o_cond = _main_and_conditions(offer)
+    o_words = _content_words(offer)
+    near = []
     for phrase in site.get("offers") or []:
-        if needed and needed <= _numbers(phrase, r"(\d+(?:\.\d\d)?)"):
+        p_main, p_cond = _main_and_conditions(phrase)
+        if o_main != p_main:
+            continue
+        if o_main:
+            if o_cond == p_cond:
+                return True, phrase, ""
+            near.append(f"'{phrase}' (its conditions: {', '.join(sorted(p_cond)) or 'none'}; yours: {', '.join(sorted(o_cond)) or 'none'})")
+        elif o_words and o_words <= _content_words(phrase) and o_cond == p_cond:                 # no number at all ('free shipping'): the offer's own words must all be on the site, with the same conditions
             return True, phrase, ""
-    if not needed:
-        return False, "", f"the offer '{offer}' states no number, so it cannot be matched to anything on the site"
     shown = "; ".join(site.get("offers") or []) or "none"
-    return False, "", f"the site's offers today are: {shown}. None of them carries every number in '{offer}' (a threshold such as 'over $128' must be on the site to be stated)"
+    if near:
+        return False, "", f"the site's offers today are: {shown}. The one with the same amount carries different conditions than '{offer}': " + "; ".join(near) + ". State the offer exactly with the site's conditions, or leave the conditions out of the claim only if the site shows it without them"
+    return False, "", f"the site's offers today are: {shown}. None of them matches '{offer}' (the amount, every condition such as 'over $128' or 'with 3+ robes', and for an offer with no number the wording must all be on the site)"
+
+
+EXTRA_PAGES = ("/collections/all", "/collections", "/pages/sale", "/products")
+
+
+def read_more(domain, site, http=None, now=""):
+    """F27 2.9: when the home page does not show the offer, the brand's collection and sale pages are read too (up to four more, plain GET, the brand's own host only) and their offers are added, each marked with the page it came from."""
+    domain = re.sub(r"^https?://", "", str(domain or "").strip()).strip("/")
+    pages, offers = [site.get("url", "")], list(site.get("offers") or [])
+    for path in EXTRA_PAGES:
+        url = f"https://{domain}{path}"
+        try:
+            found = parse_offers((http or _get)(url))
+        except Exception:                                                                    # noqa: BLE001 - a page that is not there is simply not a source
+            continue
+        pages.append(url)
+        for phrase in found:
+            if phrase.lower() not in {x.lower() for x in offers}:
+                offers.append(phrase)
+    return {**site, "offers": offers, "pages_read": pages, "error": "" if offers else site.get("error", "")}
 
 
 def check(domain, offer, http=None, now=""):
-    """{'offer': what may be printed ('' when not verified), 'verified': bool, 'site_phrase', 'reason', 'checked_at', 'site_offers'}."""
+    """{'offer': what may be printed ('' when not verified), 'verified': bool, 'site_phrase', 'reason', 'checked_at', 'site_offers', 'pages_read'}."""
     offer = " ".join(str(offer or "").split())
     if not offer:
-        return {"offer": "", "verified": True, "site_phrase": "", "reason": "", "checked_at": now, "site_offers": []}
+        return {"offer": "", "verified": True, "site_phrase": "", "reason": "", "checked_at": now, "site_offers": [], "pages_read": []}
     site = read_site(domain, http, now)
     ok, phrase, reason = verify(offer, site)
-    return {"offer": offer if ok else "", "verified": ok, "site_phrase": phrase, "reason": reason, "checked_at": now, "site_offers": site.get("offers", [])}
+    if not ok:
+        site = read_more(domain, site, http, now)                                            # the home page did not settle it: the collection and sale pages are read as well
+        ok, phrase, reason = verify(offer, site)
+    return {"offer": offer if ok else "", "verified": ok, "site_phrase": phrase, "reason": reason, "checked_at": now, "site_offers": site.get("offers", []), "pages_read": site.get("pages_read") or [site.get("url", "")]}

@@ -14,22 +14,31 @@ import yaml
 CONFIG = "inspiration.yaml"
 SHARED = Path("_shared") / "inspiration.json"
 KEEP = 80
-DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 70, "queries": [], "occasions": [], "inbox": []}
+DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "queries": [], "occasions": [], "inbox": []}
+MARKETING_VERSION = 2                                                                # F27 2.3: a judgment made by an older prompt is made again (the first one gave 0.8 resonance to 77 of 80 references)
+BATCH = 8                                                                            # references judged side by side in ONE call, so the model has to rank them against each other
 
 MECH_SYSTEM = ("You study short-form social creatives for their MECHANISM, not their subject. Given one reference (text, a description, or a link with the owner's note), say what makes it work in a way that could be reused "
                "by ANY brand: the format, the hook, the structure, the emotion, the feel of the music, and the occasions or seasons it fits. Ignore whether the subject relates to any particular brand; a nostalgia montage "
                "about holidays is a mechanism (a POV hook, a montage of small warm moments, one song) that works for gifts, summer, back-to-school and more. Answer JSON only: "
                '{"format": "...", "hook": "...", "structure": "...", "emotion": "...", "music_feel": "...", "occasions": ["..."], "fit": 0.0 to 1.0 for how reusable the mechanism is, "why": "one sentence"}')
-MARKETING_SYSTEM = ("You are a senior marketing strategist judging a creative MECHANISM (not its subject) for any brand, from the point of view of the people who would watch it. Score three things from 0.0 to 1.0: "
-                    "\"resonance\" (would real audiences connect with this: does it touch a feeling, a shared experience or a tension people recognise? Resonance counts fully even when the idea is not trending), "
-                    "\"trend\" (is it riding something rising right now: use the public numbers given if any; if none are given say so in trend_basis and score only what you can know), and "
-                    "\"originality\" (is it out of the box: a fresh angle rather than the format everybody already copies?). Judge the mechanism only; ignore whether the subject relates to any brand. Be strict: most references are ordinary. "
-                    'Answer JSON only: {"resonance": 0.0, "trend": 0.0, "originality": 0.0, "trend_basis": "numbers used or none given", "why": "one sentence a marketer would say"}')
+MARKETING_SYSTEM = ("You are a senior marketing strategist judging whether a creative MECHANISM is worth testing in ads and social content, from the point of view of the end audiences named below. Be strict: most references are ordinary, and many are not creative mechanisms at all. "
+                    "Answer: \"creative\" (true only if it is a repeatable creative format, hook or structure a marketer could reuse in an ad or a branded post; false for a personal story, a news item, a question, a rant, a plain discussion or a joke with no reusable shape), "
+                    "\"resonance\" 0.0 to 1.0 (would the end audiences below actually stop, feel something and react: a shared experience, a tension, a want they recognise. 0.2 = they would scroll past, 0.5 = decent, 0.8 = rare. Counts fully even when the idea is not trending), "
+                    "\"originality\" 0.0 to 1.0 (out of the box: a fresh angle rather than the format everybody copies), and \"trend\" 0.0 to 1.0 only if public numbers are given (otherwise null: do not guess). "
+                    'Answer JSON only: {"creative": true, "resonance": 0.0, "originality": 0.0, "trend": null, "trend_basis": "numbers used or none given", "why": "one sentence a marketer would say"}')
+MARKETING_BATCH_SYSTEM = (MARKETING_SYSTEM.split(" Answer: ")[0] + " You are given several references at once: RANK them against each other. Use the whole range. In any group of eight, at most two may score resonance above 0.7, and no more than three may share the same number; "
+                          "if they really are all strong or all weak, say so in \"why\". Per reference answer: \"creative\" (true only for a reusable creative format, hook or structure; false for a personal story, news, a question, a rant or a plain discussion), "
+                          "\"resonance\", \"originality\" (0.0 to 1.0) and \"trend\" (0.0 to 1.0 only when public numbers are given for that reference, otherwise null), \"trend_basis\" and \"why\" (one sentence). "
+                          'Answer JSON only: {"items": [{"n": 1, "creative": true, "resonance": 0.0, "originality": 0.0, "trend": null, "trend_basis": "none given", "why": "..."}]} with one entry per reference, numbered as given.')
 W_RESONANCE, W_ORIGINALITY, W_TREND = 0.55, 0.30, 0.15                      # resonance weighs most and trend least on purpose: an idea people connect with counts even when it is not trending
 STRONG, TEST = 0.7, 0.5
 
 
-def marketing_score(resonance, originality, trend):
+def marketing_score(resonance, originality, trend=None):
+    """Weighted score. With no trend (no public numbers behind it) trend is NOT scored: the other two are scaled to fill the whole range."""
+    if trend is None:
+        return round((W_RESONANCE * resonance + W_ORIGINALITY * originality) / (W_RESONANCE + W_ORIGINALITY), 3)
     return round(W_RESONANCE * resonance + W_ORIGINALITY * originality + W_TREND * trend, 3)
 
 
@@ -37,27 +46,82 @@ def marketing_verdict(score):
     return "strong" if score >= STRONG else "worth testing" if score >= TEST else "weak"
 
 
-def parse_marketing(raw):
-    """{'resonance', 'trend', 'originality', 'score', 'verdict', 'trend_basis', 'why'} from the model's answer, or None. Every number comes from the model's answer; there is no default for a missing one."""
+def parse_marketing(raw, has_numbers=True):
+    """{'resonance', 'trend', 'originality', 'score', 'verdict', 'creative', 'trend_basis', 'why', 'v'} from the model's answer, or None. Every number comes from the model's answer; there is no default for a missing one. Without public numbers trend is not scored."""
     if not isinstance(raw, dict):
         return None
     try:
-        r, t, o = (max(0.0, min(1.0, float(raw[k]))) for k in ("resonance", "trend", "originality"))
+        r, o = (max(0.0, min(1.0, float(raw[k]))) for k in ("resonance", "originality"))
+        t = max(0.0, min(1.0, float(raw["trend"]))) if has_numbers and raw.get("trend") is not None else None
+        if has_numbers and "trend" not in raw:
+            return None
     except (KeyError, TypeError, ValueError):
         return None
+    creative = raw.get("creative")
+    creative = creative if isinstance(creative, bool) else None
     score = marketing_score(r, o, t)
-    return {"resonance": r, "trend": t, "originality": o, "score": score, "verdict": marketing_verdict(score), "trend_basis": str(raw.get("trend_basis", ""))[:120], "why": str(raw.get("why", ""))[:200]}
+    basis = str(raw.get("trend_basis", ""))[:120] if t is not None else "no public numbers: trend not scored"
+    return {"resonance": r, "trend": t, "originality": o, "score": score, "verdict": marketing_verdict(score), "creative": creative, "trend_basis": basis, "why": str(raw.get("why", ""))[:200], "v": MARKETING_VERSION}
 
 
-def judge_marketing(client, mech, ref):
+def rejection(market, cfg):
+    """'' when the reference stays, else the plain reason it is set aside (recorded with it, never silent)."""
+    if not market:
+        return ""
+    if cfg.get("require_creative", True) and market.get("creative") is False:
+        return "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)"
+    if market["resonance"] < float(cfg.get("min_resonance", 0.5)):
+        return f"resonance {market['resonance']:.2f} is below the {float(cfg.get('min_resonance', 0.5)):.2f} line: the end audiences would scroll past it"
+    if market["score"] < float(cfg.get("reject_below", 0.5)):
+        return f"marketing score {market['score']:.2f} is below the {float(cfg.get('reject_below', 0.5)):.2f} line"
+    return ""
+
+
+def _numbers(ref):
     signals = ref.get("signals") or {}
-    shown = ", ".join(f"{k} {v}" for k, v in signals.items() if v not in (None, "")) or "none given"
-    user = (f"Mechanism: format {mech.get('format', '')}; hook {mech.get('hook', '')}; structure {mech.get('structure', '')}; emotion {mech.get('emotion', '')}; music {mech.get('music_feel', '')}; occasions {', '.join(mech.get('occasions') or [])}.\n"
-            f"Reference (for understanding only): {ref.get('title', '')}\nPublic numbers: {shown}")
+    return ", ".join(f"{k} {v}" for k, v in signals.items() if v not in (None, "", 0)) or ""
+
+
+def _mech_text(mech):
+    return f"format {mech.get('format', '')}; hook {mech.get('hook', '')}; structure {mech.get('structure', '')}; emotion {mech.get('emotion', '')}; music {mech.get('music_feel', '')}; occasions {', '.join(mech.get('occasions') or [])}"
+
+
+def audiences_text(brands):
+    """The end audiences the lane works for, from the brand folders (brand-agnostic): who buys what."""
+    rows = [f"- people who buy {b.get('name', '')}" + (f" ({b['sells'][:120]})" if b.get("sells") else "") for b in brands or []]
+    return "End audiences:\n" + "\n".join(rows) if rows else "End audiences: general social-media viewers"
+
+
+def judge_marketing(client, mech, ref, audiences=""):
+    shown = _numbers(ref)
+    user = (f"{audiences}\nMechanism: {_mech_text(mech)}.\nReference (for understanding only): {ref.get('title', '')}\nPublic numbers: {shown or 'none given'}")
     try:
-        return parse_marketing(client.json_task(MARKETING_SYSTEM, user, 400))
+        return parse_marketing(client.json_task(MARKETING_SYSTEM, user, 400), has_numbers=bool(shown))
     except Exception:                                                                       # noqa: BLE001 - an unjudged item stays unjudged, never given a default score
         return None
+
+
+def judge_many(client, entries, audiences=""):
+    """{id: marketing or None} for entries [(id, mech, ref)], BATCH at a time, each group judged side by side so the scores spread; a reference the group answer skipped is asked once on its own."""
+    out = {}
+    for i in range(0, len(entries), BATCH):
+        group = entries[i:i + BATCH]
+        body = "\n\n".join(f"{n}. Mechanism: {_mech_text(m)}.\n   Reference: {r.get('title', '')}\n   Public numbers: {_numbers(r) or 'none given'}" for n, (_id, m, r) in enumerate(group, 1))
+        got = {}
+        try:
+            raw = client.json_task(MARKETING_BATCH_SYSTEM, f"{audiences}\n\n{body}", 200 * len(group) + 200)
+            for row in (raw.get("items") if isinstance(raw, dict) else None) or []:
+                try:
+                    n = int(row.get("n"))
+                except (AttributeError, TypeError, ValueError):
+                    continue
+                if 1 <= n <= len(group):
+                    got[n] = parse_marketing(row, has_numbers=bool(_numbers(group[n - 1][2])))
+        except Exception:                                                                   # noqa: BLE001 - the group is asked one by one below
+            got = {}
+        for n, (key, mech, ref) in enumerate(group, 1):
+            out[key] = got.get(n) or judge_marketing(client, mech, ref, audiences)
+    return out
 
 
 ADAPT_SYSTEM = ("Adapt a creative MECHANISM to one brand. Keep the structure, the emotion and the music feel; replace the subject with moments from the brand's own world and products. Never copy the reference, never state a fact "
@@ -108,7 +172,7 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year=""):
         rows, said = archive_search(q, cfg["per_query"])
         notes.append(said)
         for r in rows:
-            add("archive", r.get("title"), r.get("body"), r.get("url", ""), {"upvotes": r.get("score") or r.get("upVotes"), "comments": r.get("num_comments") or r.get("numberOfComments"), "posted": str(r.get("created_utc") or r.get("createdAt") or "")[:10]})
+            add("archive", r.get("title"), r.get("body"), r.get("url", ""), {"upvotes": r.get("score") or r.get("upVotes"), "comments": r.get("numComments") or r.get("num_comments") or r.get("numberOfComments"), "posted": str(r.get("createdAt") or r.get("created_utc") or "")[:10], "community": r.get("subreddit")})          # F27 2.3: the archive rows say numComments and createdAt: the old keys never matched, which is why trend had no numbers
     for slug in brand_slugs:
         try:
             dropped = json.loads((Path(data_dir) / slug / "extras" / "reddit_dropped.json").read_text(encoding="utf-8")).get("dropped", [])
@@ -162,13 +226,26 @@ def adapt(client, mech, ref, brand):
             "cta": str(got.get("cta", ""))[:100], "claims_needed": [str(c)[:100] for c in (got.get("claims_needed") or [])][:4], "status": "proposal: nothing here is canon, posted or sent"}, ""
 
 
+SET_ASIDE_KEEP = 300
+
+
+def _aside(entry, reason, now, market=None):
+    return {"id": entry.get("id", ""), "title": str(entry.get("title", ""))[:160], "url": entry.get("url", ""), "source": entry.get("source", ""), "set_aside_at": now, "reason": reason[:200],
+            **({"marketing": {k: market.get(k) for k in ("score", "resonance", "originality", "creative", "verdict")}} if market else {})}
+
+
 def run(cfg, client, refs, brands, now, *, previous=None):
-    """The saved record: each reference judged on mechanism (kept at `min_fit` or more), then adapted for EVERY brand. Returns (record, lines)."""
+    """The saved record: each reference judged on mechanism (kept at `min_fit` or more), then on marketing (resonance, originality, trend with real numbers or not at all), and only then adapted for EVERY brand.
+    A reference below the reject line is SET ASIDE with its reason recorded (never silently kept, never silently lost). Returns (record, lines)."""
     lines, kept, judged = [], [], 0
-    earlier = {i.get("id") for i in (previous or {}).get("items", [])} | {i.get("url") for i in (previous or {}).get("items", []) if i.get("url")}
+    previous = previous or {}
+    gone = [a for a in (previous.get("set_aside") or []) if isinstance(a, dict)]
+    earlier = {i.get("id") for i in previous.get("items", [])} | {i.get("url") for i in previous.get("items", []) if i.get("url")} | {a.get("id") for a in gone} | {a.get("url") for a in gone if a.get("url")}
     fresh = [r for r in refs if r["id"] not in earlier and not (r.get("url") and r["url"] in earlier)]
     todo = fresh[:cfg["max_judged"]]
-    lines.append(f"inspiration: {len(refs)} reference(s) gathered; {len(refs) - len(fresh)} already kept in an earlier run (skipped); {len(fresh) - len(todo)} over this run's limit of {cfg['max_judged']} (not judged now, gathered again next run); {len(todo)} judged now")
+    aside_new = []
+    audiences = audiences_text(brands)
+    lines.append(f"inspiration: {len(refs)} reference(s) gathered; {len(refs) - len(fresh)} already kept" + (" or set aside" if gone else "") + f" in an earlier run (skipped); {len(fresh) - len(todo)} over this run's limit of {cfg['max_judged']} (not judged now, gathered again next run); {len(todo)} judged now")
     for ref in todo:
         try:
             mech = parse_mechanism(client.json_task(MECH_SYSTEM, f"Reference ({ref['source']}): {ref['title']}\n{ref['text']}\n{ref['url']}", 500))
@@ -180,10 +257,18 @@ def run(cfg, client, refs, brands, now, *, previous=None):
             lines.append(f"inspiration: {ref['id']}: no usable answer")
         elif mech["fit"] < cfg["min_fit"]:
             lines.append(f"inspiration: {ref['id']}: mechanism fit {mech['fit']:.2f}, below {cfg['min_fit']:.2f}: set aside ({mech['why'][:80]})")
+            aside_new.append(_aside(ref, f"mechanism fit {mech['fit']:.2f} is below the {cfg['min_fit']:.2f} line", now))
         else:
             kept.append((ref, mech))
+    marks = judge_many(client, [(ref["id"], mech, ref) for ref, mech in kept], audiences)               # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
     items = []
     for ref, mech in kept:
+        market = marks.get(ref["id"])
+        reason = rejection(market, cfg)
+        if reason:
+            aside_new.append(_aside(ref, reason, now, market))
+            lines.append(f"inspiration: {ref['id']} set aside: {reason}")
+            continue
         per_brand, why = {}, []
         for b in brands:
             got, miss = adapt(client, mech, ref, b)
@@ -191,25 +276,47 @@ def run(cfg, client, refs, brands, now, *, previous=None):
                 per_brand[b["slug"]] = got
             else:
                 why.append(miss)
-        market = judge_marketing(client, mech, ref)
         items.append({"id": ref["id"], "source": ref["source"], "title": ref["title"], "url": ref["url"], "found_at": now, "mechanism": mech, "adapted": per_brand, "not_adapted": why, "signals": ref.get("signals") or {}, **({"marketing": market} if market else {})})
         lines.append(f"inspiration: {ref['id']} ({ref['source']}): {mech['format'][:50]} / {mech['hook'][:60]}: fit {mech['fit']:.2f}, adapted for {len(per_brand)} of {len(brands)} brand(s)")
-    old = [i for i in (previous or {}).get("items", []) if i.get("id") not in {x["id"] for x in items}]
-    budget = int(cfg.get("marketing_per_run", 70))
-    done = 0
-    for it in old:                                                                  # F26 N4: the references already stored get the marketing judgment too (those without one, up to marketing_per_run a run)
-        if "marketing" not in it and done < budget and it.get("mechanism"):
-            done += 1
-            got = judge_marketing(client, it["mechanism"], {"title": it.get("title", ""), "signals": it.get("signals") or {}})
+    old = [i for i in previous.get("items", []) if i.get("id") not in {x["id"] for x in items}]
+    need = [i for i in old if i.get("mechanism") and (i.get("marketing") or {}).get("v") != MARKETING_VERSION]            # the stored ones get the (new) marketing judgment too, up to marketing_per_run a run
+    need = need[:int(cfg.get("marketing_per_run", 96))]
+    if need:
+        again = judge_many(client, [(i["id"], i["mechanism"], {"title": i.get("title", ""), "signals": i.get("signals") or {}}) for i in need], audiences)
+        for it in need:
+            got = again.get(it["id"])
             if got:
                 it["marketing"] = got
-    if done:
-        lines.append(f"inspiration: marketing judgment run on {done} stored reference(s): " + ", ".join(f"{k} {n}" for k, n in sorted(__import__('collections').Counter(i["marketing"]["verdict"] for i in old if i.get("marketing")).items())))
+        lines.append(f"inspiration: marketing judgment run on {len(need)} stored reference(s): " + ", ".join(f"{k} {n}" for k, n in sorted(__import__('collections').Counter(i["marketing"]["verdict"] for i in need if i.get("marketing")).items())))
+    kept_old = []
+    for it in old:
+        reason = rejection(it.get("marketing") if (it.get("marketing") or {}).get("v") == MARKETING_VERSION else None, cfg)
+        if reason:
+            aside_new.append(_aside(it, reason, now, it.get("marketing")))
+            lines.append(f"inspiration: {it['id']} (stored) set aside: {reason}")
+        else:
+            kept_old.append(it)
+    old = kept_old
     for it in items:
         if it.get("marketing"):
-            lines.append(f"inspiration: {it['id']} marketing: {it['marketing']['verdict']} ({it['marketing']['score']:.2f}: resonance {it['marketing']['resonance']:.2f}, originality {it['marketing']['originality']:.2f}, trend {it['marketing']['trend']:.2f}): {it['marketing']['why'][:100]}")
-    ranked = sorted(items + old, key=lambda i: -(i.get("marketing") or {}).get("score", -1))
-    items, old = [i for i in ranked if i in items], [i for i in ranked if i in old]
-    record = {"note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and adapted per brand; nothing is canon, posted or sent", "updated_at": now, "judged": judged, "items": (items + old)[:KEEP]}
-    lines.append(f"inspiration: {judged} reference(s) judged on mechanism, {len(items)} kept, {len(brands)} brand(s) adapted for each")
+            lines.append(f"inspiration: {it['id']} marketing: {it['marketing']['verdict']} ({it['marketing']['score']:.2f}: resonance {it['marketing']['resonance']:.2f}, originality {it['marketing']['originality']:.2f}, {'trend ' + format(it['marketing']['trend'], '.2f') if it['marketing']['trend'] is not None else 'trend not scored'}): {it['marketing']['why'][:100]}")
+    pool = items + old
+    judged_pool = sorted([i for i in pool if i.get("marketing")], key=lambda i: -i["marketing"]["score"])
+    unjudged = [i for i in pool if not i.get("marketing")]                                    # never dropped just because the judge failed: kept after the judged ones (up to 20) and judged on a later run
+    kept_all = judged_pool[:KEEP] + unjudged[:20]
+    for i in judged_pool[KEEP:]:
+        aside_new.append(_aside(i, f"cut: ranked {judged_pool.index(i) + 1} of {len(judged_pool)}, below the {KEEP}-reference line", now, i.get("marketing")))
+    for i in unjudged[20:]:
+        aside_new.append(_aside(i, "not judged (the marketing judge gave no answer) and over the 20 unjudged references the list holds; gathered again later", now))
+    scores = [i["marketing"]["score"] for i in kept_all if i.get("marketing")] + [a["marketing"]["score"] for a in aside_new if a.get("marketing")]
+    if scores:
+        edges = [(0, .3), (.3, .5), (.5, .6), (.6, .7), (.7, 1.01)]
+        lines.append("inspiration: marketing score spread (this run's judged and set-aside references: " + str(len(scores)) + "): " + ", ".join(f"{lo:.1f}-{min(hi, 1):.1f}: {sum(1 for x in scores if lo <= x < hi)}" for lo, hi in edges))
+    if aside_new:
+        reasons = __import__("collections").Counter(a["reason"].split(" is below")[0].split(" (")[0][:60] for a in aside_new)
+        lines.append(f"inspiration: {len(aside_new)} reference(s) set aside with the reason recorded: " + "; ".join(f"{n} x {r}" for r, n in reasons.most_common(4)))
+    record = {"note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent", "updated_at": now, "judged_this_run": judged,
+              "marketing_judged": sum(1 for i in kept_all if i.get("marketing")), "marketing_version": MARKETING_VERSION, "reject_line": {k: cfg.get(k) for k in ("reject_below", "min_resonance", "require_creative", "min_fit")},
+              "items": kept_all, "set_aside": (aside_new + gone)[:SET_ASIDE_KEEP]}
+    lines.append(f"inspiration: {judged} reference(s) judged on mechanism this run, {len(items)} new one(s) kept, {len(kept_all)} in the list ({record['marketing_judged']} with a marketing judgment), {len(record['set_aside'])} set aside in all, {len(brands)} brand(s) adapted for each")
     return record, lines
