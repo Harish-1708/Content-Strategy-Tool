@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T16:14:34Z",
+ "at": "2026-12-11T05:27:29Z",
  "checked": 14,
  "month": "2026-12",
  "ok": true,
@@ -10,8 +10,8 @@
    "ledger_usd": 0.0,
    "provider": "aihorde",
    "status": "ok",
-   "tokens_in": 28877,
-   "tokens_out": 5989,
+   "tokens_in": 32834,
+   "tokens_out": 6552,
    "why": ""
   },
   {
@@ -20,8 +20,8 @@
    "ledger_usd": 0.0,
    "provider": "anyapi",
    "status": "ok",
-   "tokens_in": 4544,
-   "tokens_out": 30372,
+   "tokens_in": 4590,
+   "tokens_out": 30549,
    "why": ""
   },
   {
@@ -30,18 +30,18 @@
    "ledger_usd": 0.0,
    "provider": "bazaarlink",
    "status": "ok",
-   "tokens_in": 39509,
-   "tokens_out": 92047,
+   "tokens_in": 39599,
+   "tokens_out": 92057,
    "why": ""
   },
   {
-   "expected_usd": 8e-05,
-   "lanes_usd": 8e-05,
-   "ledger_usd": 8e-05,
+   "expected_usd": 0.00016,
+   "lanes_usd": 0.00016,
+   "ledger_usd": 0.00016,
    "provider": "claude",
    "status": "ok",
-   "tokens_in": 36,
-   "tokens_out": 8,
+   "tokens_in": 72,
+   "tokens_out": 16,
    "why": ""
   },
   {
@@ -50,8 +50,8 @@
    "ledger_usd": 0.0,
    "provider": "cloudflare",
    "status": "ok",
-   "tokens_in": 660857,
-   "tokens_out": 79727,
+   "tokens_in": 692370,
+   "tokens_out": 80648,
    "why": ""
   },
   {
@@ -70,8 +70,8 @@
    "ledger_usd": 0.0,
    "provider": "google",
    "status": "ok",
-   "tokens_in": 6790,
-   "tokens_out": 174,
+   "tokens_in": 6806,
+   "tokens_out": 176,
    "why": ""
   },
   {
@@ -80,8 +80,8 @@
    "ledger_usd": 0.0,
    "provider": "groq",
    "status": "ok",
-   "tokens_in": 350606,
-   "tokens_out": 386009,
+   "tokens_in": 355008,
+   "tokens_out": 389417,
    "why": ""
   },
   {
@@ -90,8 +90,8 @@
    "ledger_usd": 0.0,
    "provider": "kilo",
    "status": "ok",
-   "tokens_in": 69912,
-   "tokens_out": 161203,
+   "tokens_in": 69958,
+   "tokens_out": 161253,
    "why": ""
   },
   {
@@ -100,8 +100,8 @@
    "ledger_usd": 0.0,
    "provider": "openrouter",
    "status": "ok",
-   "tokens_in": 184401,
-   "tokens_out": 574468,
+   "tokens_in": 184655,
+   "tokens_out": 575192,
    "why": ""
   },
   {
@@ -120,8 +120,8 @@
    "ledger_usd": 0.0,
    "provider": "pollinations",
    "status": "ok",
-   "tokens_in": 82649,
-   "tokens_out": 131406,
+   "tokens_in": 91869,
+   "tokens_out": 131416,
    "why": ""
   },
   {
@@ -130,8 +130,8 @@
    "ledger_usd": 0.0,
    "provider": "requesty",
    "status": "ok",
-   "tokens_in": 44251,
-   "tokens_out": 53188,
+   "tokens_in": 44259,
+   "tokens_out": 53223,
    "why": ""
   },
   {
@@ -140,8 +140,8 @@
    "ledger_usd": 0.0,
    "provider": "zhipu",
    "status": "ok",
-   "tokens_in": 5406,
-   "tokens_out": 16762,
+   "tokens_in": 5418,
+   "tokens_out": 16956,
    "why": ""
   }
  ],
