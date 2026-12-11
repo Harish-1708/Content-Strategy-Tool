@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T23:00:21Z",
+    "checked_at": "2026-12-11T06:06:56Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,12 +13,12 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T23:00:21Z",
-    "days_left": 357,
+    "checked_at": "2026-12-11T06:06:56Z",
+    "days_left": 356,
     "evidence": {
       "body_ids": [
         "splash-screen",
-        "mount_0_0_5Q",
+        "mount_0_0_AH",
         "B:0",
         "right_rail_container",
         "B:1",
@@ -62,7 +62,7 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 392,
+      "scripts": 380,
       "status": 200,
       "text_chars": 0,
       "title": "Facebook",
@@ -70,7 +70,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-12-03",
-    "proved_on": "2026-12-10T23:00:21Z",
+    "proved_on": "2026-12-11T06:06:56Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state [session read from the secret FACEBOOK_SESSION_B64]",
     "state": "ACCEPTED",
@@ -78,22 +78,22 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-11T02:48:45Z",
-    "days_left": 364,
+    "checked_at": "2026-12-11T06:06:56Z",
+    "days_left": 356,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
     },
-    "expires_on": "2027-12-10",
+    "expires_on": "2027-12-03",
     "proved_on": "2026-12-11T02:48:45Z",
     "proved_via": "browser",
-    "reason": "the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
-    "state": "ACCEPTED",
-    "unconfirmed_streak": 0
+    "reason": "the page gave no sign of being logged in or logged out (it may be an error or a half-drawn page), so it is not counted as a refusal and the proof is kept; it is looked at again on the next check, and after 3 such checks in a row it is treated as refused (this is check 1) [session read from the secret INSTAGRAM_SESSION_B64]",
+    "state": "UNCONFIRMED",
+    "unconfirmed_streak": 1
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T23:00:21Z",
+    "checked_at": "2026-12-11T06:06:56Z",
     "days_left": 336,
     "evidence": {
       "body_ids": [],
@@ -158,8 +158,8 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T23:00:21Z",
-    "days_left": 173,
+    "checked_at": "2026-12-11T06:06:56Z",
+    "days_left": 172,
     "evidence": {
       "body_ids": [
         "shreddit-skip-link",
@@ -189,8 +189,7 @@
         "reddit_supported_media_codecs",
         "rlas3",
         "session_tracker",
-        "token_v2",
-        "wwrbucket"
+        "token_v2"
       ],
       "cookies_sent": [
         "FPID",
@@ -213,7 +212,7 @@
         "token_v2"
       ],
       "fetched_with": "browser",
-      "html_chars": 424884,
+      "html_chars": 424873,
       "html_truncated": false,
       "landed": "https://www.reddit.com/settings/",
       "logged_in_found": [
@@ -241,7 +240,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2026-12-10T23:00:21Z",
+    "proved_on": "2026-12-11T06:06:56Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state [session read from the secret REDDIT_SESSION_B64]",
     "state": "ACCEPTED",
@@ -249,14 +248,14 @@
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T23:00:21Z",
+    "checked_at": "2026-12-11T06:06:56Z",
     "days_left": 151,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2026-12-10T23:00:21Z",
+    "proved_on": "2026-12-11T06:06:56Z",
     "proved_via": "browser",
     "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret TIKTOK_SESSION_B64]",
     "state": "ACCEPTED",
@@ -264,7 +263,7 @@
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T23:00:21Z",
+    "checked_at": "2026-12-11T06:06:56Z",
     "days_left": 336,
     "evidence": {
       "body_ids": [
@@ -298,7 +297,7 @@
         "twid"
       ],
       "fetched_with": "browser",
-      "html_chars": 47220,
+      "html_chars": 47213,
       "html_truncated": false,
       "landed": "https://x.com/home",
       "logged_in_found": [],
@@ -335,7 +334,7 @@
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-10T23:00:21Z",
+    "checked_at": "2026-12-11T06:06:56Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
