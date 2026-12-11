@@ -324,6 +324,20 @@ sources:
         experimental: true
         note: >-
           Boss job searches through OpenCLI in a logged-in browser on a machine you control.
+      v2ex:
+        tier: official_api
+        access_type: site_data
+        login: none
+        experimental: true
+        note: >-
+          V2EX's public JSON API: hot topics, a node's topics, one topic with its replies, a user's profile. No login and no browser.
+      bilibili:
+        tier: official_api
+        access_type: site_data
+        login: none
+        experimental: true
+        note: >-
+          Bilibili's public web API: search, hot videos, one video and its subtitles. No login and no browser; it may refuse a data-centre address.
 
   competitor_stores:
     kind: collector
