@@ -394,7 +394,7 @@ def test_stage1_the_sources_yaml_count_is_what_the_file_declares_and_every_sourc
     from contentintel import sources as S
     registry = S.load_sources(str(ROOT / "sources.yaml"))
     declared = yaml.safe_load((ROOT / "sources.yaml").read_text(encoding="utf-8"))["sources"]
-    assert len(registry.sources) == len(declared) == 17 and sum(len(s.routes) for s in registry.sources.values()) == 43
+    assert len(registry.sources) == len(declared) == 17 and sum(len(s.routes) for s in registry.sources.values()) == 45
     assert all(s.routes for s in registry.sources.values())
 
 

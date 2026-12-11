@@ -614,3 +614,34 @@ def test_the_last_repair_note_carries_the_final_checks_sentence_the_summary_line
     note = [n for n in record["notes"] if n.startswith("one repair pass")]
     assert note and "0 rule error(s)" in note[0] and "validator bank: " in note[0] and "(the same sentence the summary line gives, after the validator bank and the reviewer ran)" in note[0]
     assert "rules and claims only" not in note[0]                    # the early wording is replaced by the final counts
+
+
+# ---- v24 (F25 2.4): the reviewer sees the ask; what the exact checks contradict is set aside in the open -----------------------------------
+
+FALSE_ALARM = {"verdict": "revise", "checklist": {"no_unverifiable_claim": False},
+               "problems": [{"where": "Concept 1 Script", "issue": "Contains invented customer quote not verified"}, {"where": "All concepts Hook/Copy", "issue": "Claim 'As seen on Shark Tank' may be unverifiable"}]}
+
+
+def test_the_reviewer_is_given_the_ask_and_its_false_alarms_are_set_aside_in_the_open(store, swov, ruleset, usable):
+    claude = claude_with(good_brief(), FALSE_ALARM)
+    record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude}, settings=IB.IdeaBankSettings(brief_auto_revisions=0), ask="Father's Day gifting")
+    review_prompt = [c[1] for c in claude.json_calls if "independent reviewer" in c[0]][0]
+    assert "THE ASK (judge hook_confirms_the_ask against THIS, not against the key message): Father's Day gifting" in review_prompt and "ALREADY CHECKED BY THE TOOL" in review_prompt
+    assert record["review"]["verdict"] == "pass" and record["review"]["problems"] == [] and len(record["review"]["dropped_problems"]) == 2 and record["status"] == "ready"
+    assert any(n.startswith("reviewer problem(s) set aside because the tool's own exact checks contradict them") and "Shark Tank" in n for n in record["notes"])
+
+
+def test_a_revision_that_leaves_more_reviewer_problems_at_the_same_error_count_is_not_used(store, swov, ruleset, usable):
+    one = {"verdict": "revise", "problems": [{"where": "concept 1", "issue": "The hook is vague"}], "checklist": {}}
+    three = {"verdict": "revise", "problems": [{"where": "concept 1", "issue": "The hook is vague"}, {"where": "concept 2", "issue": "Nor is this one"}, {"where": "concept 3", "issue": "Nor this"}], "checklist": {}}
+    claude = claude_with(good_brief(), one, good_brief(title="Worse"), three)
+    record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude}, settings=IB.IdeaBankSettings(brief_auto_revisions=1))
+    assert record["content"]["title"] != "Worse" and len(record["review"]["problems"]) == 1
+
+
+def test_the_automatic_revision_is_told_the_ask_decides_what_a_hook_must_confirm(store, swov, ruleset, usable):
+    claude = claude_with(good_brief(), REVISE, good_brief(title="Revised"), PASS)
+    make(store, swov, ruleset, {"claude-sonnet-5-5": claude}, settings=IB.IdeaBankSettings(), ask="A holiday gift for mums")
+    revise_call = [c for c in claude.json_calls if "You are REVISING" in c[0]][0]
+    assert "The ASK is what every hook must confirm" in revise_call[0] and "never write a concept as if that person were the one RECEIVING the product" in revise_call[0]
+    assert "The brief to revise" in revise_call[1] and "A holiday gift for mums" in revise_call[1]
