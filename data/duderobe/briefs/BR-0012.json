@@ -1,0 +1,232 @@
+{
+ "ask": "Create a static ad brief for DudeRobe as a holiday gift for mums, using the approved Idea Bank items",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json)",
+ "content": {
+  "audience": "",
+  "concepts": [
+   {
+    "alt_hook": "A holiday gift idea for mums: a comfortable robe for the husband who wants nothing",
+    "angle": "Practicality",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "Mums, give your husband a DudeRobe as his holiday gift",
+    "name": "Practical Gift for Mum's Husband",
+    "never": [
+     "showing a bathroom interior",
+     "using pastel colors"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Mums, give your husband a DudeRobe as his holiday gift\nSubline: For mums giving a holiday gift to their husband who says he wants nothing\nCall to Action: Shop Now\nOffer: 30% off\nProduct: luxury-mens-hooded-bathrobe",
+    "size": "1080x1350",
+    "tests": "Whether the emphasis on practicality resonates with mums",
+    "visual_direction": "Image of a man wearing a DudeRobe, with a happy expression"
+   },
+   {
+    "alt_hook": "Mums, shop holiday gifts for your husband and kids with matching robes",
+    "angle": "Family bonding",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "Holiday gifts for mums to give the family: matching DudeRobes",
+    "name": "Cozy Gift for the Family",
+    "never": [
+     "showing a single person",
+     "using a serif font"
+    ],
+    "product": "the-family-bundle-1",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Holiday gifts for mums to give the family: matching DudeRobes\nSubline: For mums giving holiday gifts to their husband and kids to wear at home\nCall to Action: Shop Now\nOffer: 30% off\nProduct: the-family-bundle-1",
+    "size": "1080x1350",
+    "tests": "Whether the emphasis on family bonding resonates with mums",
+    "visual_direction": "Image of a family wearing matching DudeRobes, with a warm and cozy atmosphere"
+   },
+   {
+    "alt_hook": "For mums: add his name to his holiday gift robe",
+    "angle": "Thoughtfulness",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "Mum, personalize a DudeRobe as a holiday gift for him",
+    "name": "Personalized Gift for Mum's Husband",
+    "never": [
+     "showing a group of people",
+     "using a script font"
+    ],
+    "product": "the-couple-bundle-1",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Mum, personalize a DudeRobe as a holiday gift for him\nSubline: For mums adding his name to a personalized holiday gift for him\nCall to Action: Shop Now\nOffer: 30% off\nProduct: the-couple-bundle-1",
+    "size": "1080x1350",
+    "tests": "Whether the emphasis on personalization resonates with mums",
+    "visual_direction": "Image of a man wearing a personalized DudeRobe, with a happy expression"
+   },
+   {
+    "alt_hook": "Give your husband a holiday gift he will wear daily, mums",
+    "angle": "Quality",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "For mums buying a holiday gift, a quality DudeRobe for your husband",
+    "name": "Quality Gift for the Discerning Husband",
+    "never": [
+     "showing a low-quality image",
+     "using a bold font"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: For mums buying a holiday gift, a quality DudeRobe for your husband\nSubline: For mums giving a quality robe as a holiday gift for their husband\nCall to Action: Shop Now\nOffer: 30% off\nProduct: luxury-mens-hooded-bathrobe",
+    "size": "1080x1350",
+    "tests": "Whether the emphasis on quality resonates with mums",
+    "visual_direction": "Image of a man wearing a luxury DudeRobe, with a sophisticated atmosphere"
+   },
+   {
+    "alt_hook": "Mum, a holiday gift card lets him pick his own DudeRobe",
+    "angle": "Convenience",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop Now",
+    "format": "static image 4:5",
+    "hook": "What mums can give him for the holidays: a DudeRobe gift card",
+    "name": "Gift Card for the Hard-to-Shop-For Husband",
+    "never": [
+     "showing a physical product",
+     "using an italic font"
+    ],
+    "product": "the-couple-bundle-1",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: What mums can give him for the holidays: a DudeRobe gift card\nSubline: For mums giving a holiday gift card so he can choose his DudeRobe\nCall to Action: Shop Now\nOffer: 30% off\nProduct: the-couple-bundle-1",
+    "size": "1080x1350",
+    "tests": "Whether the emphasis on convenience resonates with mums",
+    "visual_direction": "Image of a gift card, with a happy expression"
+   }
+  ],
+  "deliverables": [],
+  "done_when": [
+   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 1080x1350",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each image keeps its layout: headline, subline, call to action, offer in its place"
+  ],
+  "donts": [],
+  "dos": [],
+  "for": "",
+  "held_back": [],
+  "key_message": "",
+  "kind": "static",
+  "notes_for_creators": "",
+  "objective": "",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "DudeRobe Holiday Gift for Mums",
+  "tone": ""
+ },
+ "created": "2026-12-11T06:27:39Z",
+ "drive_link": "https://drive.google.com/file/d/15tH1HtDTv4rGMfV7C3R7w1HL6lOLZXWC/view",
+ "id": "BR-0012",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "notes": [
+  "writer: the pool (lane brief_json)",
+  "one repair pass: 0 rule error(s) and 0 warning(s) left (rules and claims); validator bank: 0 error(s) and 0 warning(s); reviewer: pass; status ready (the same sentence the summary line gives, after the validator bank and the reviewer ran)",
+  "SEO terms: fresh (1 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "independent review: revise; Concept 1, Hook and Script, Headline and Subline, and other concepts' similar fields: The hook does not confirm the ask, which is to create a static ad brief for DudeRobe as a holiday gift for mums.",
+  "independent review: pass",
+  "automatic revision 1: 0 error(s) and no revise verdict left (was 0 and a revise verdict)"
+ ],
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": true,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [],
+  "verdict": "pass"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "rules_digest": "cf93419e47a7",
+ "rules_version": 1,
+ "status": "ready",
+ "title": "DudeRobe Holiday Gift for Mums",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [],
+ "violations": []
+}
