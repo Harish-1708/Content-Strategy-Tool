@@ -184,7 +184,7 @@ def test_an_expired_reddit_token_is_said_plainly_and_the_no_login_actor_is_asked
     items, notes = lv.run("overalls", reddit_backup=True)
     text = "\n".join(notes)
     assert lv.reddit_token_expired and "has probably expired: refresh REDDIT_SESSION_B64" in text and "Every other source and brand is still tried" in text
-    assert "EXPIRED.TOKEN" not in text and ("trudax/reddit-scraper-lite", False) in asked
+    assert "EXPIRED.TOKEN" not in text and ("hyperbach/apify-reddit-api", False) in asked
     assert [i["title"] for i in items if i["source"] == "reddit"] == ["Overalls are back"]
 
 

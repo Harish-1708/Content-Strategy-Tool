@@ -216,7 +216,7 @@ def test_the_reddit_probe_failure_names_the_refresh_result_and_what_the_cookies_
         SL.apify_rows("reddit", "https://www.reddit.com/r/x/", client, now="2026-12-11T10:00:00Z", environ=env)
     msg = str(e.value.message if hasattr(e.value, "message") else e.value)
     assert "tried 2 stored session token(s)" in msg and "a refresh from the stored session was tried: Reddit answered HTTP 403" in msg
-    assert "token_v2: expired 1970-01-01 00:00 UTC (its own claim)" in msg and "SECRETSESSION9" not in msg and len(sent) == 2
+    assert "token_v2: expired 1970-01-01 00:00 UTC (its own claim)" in msg and "SECRETSESSION9" not in msg and [t for t in sent if t] == ["SECRETSESSION9", _jwt(10)] and "the no-login actors failed too" in msg
 
 
 # ---- 2.4 the reviewer is told the ask and what the tool already checked; its contradicted problems are set aside, in the open ---------------------

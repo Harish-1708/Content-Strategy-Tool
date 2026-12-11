@@ -249,7 +249,7 @@ def test_real_hook_lines_from_the_brands_own_briefs_raise_no_false_alarm():
         everything = CC.evidence_for(records)
         entries = json.load(open(FIXTURES / hooks, encoding="utf-8"))
         entries = entries if isinstance(entries, list) else entries.get("hooks") or list(entries.values())
-        rules = RU.load_ruleset(BRIEFS_DIR / {"swoveralls": "swoveralls-new-audience", "duderobe": "duderobe-swipe-to-robe"}[slug] / "rules.yaml").rules.get("claim_rules") or {}
+        rules = with_offer(RU.load_ruleset(BRIEFS_DIR / {"swoveralls": "swoveralls-new-audience", "duderobe": "duderobe-swipe-to-robe"}[slug] / "rules.yaml")).rules.get("claim_rules") or {}
         found = []
         for entry in entries:
             text = entry if isinstance(entry, str) else " ".join(str(v) for v in entry.values() if isinstance(v, str))
@@ -257,9 +257,16 @@ def test_real_hook_lines_from_the_brands_own_briefs_raise_no_false_alarm():
         assert found == [], (slug, found)
 
 
+def with_offer(ruleset, offer="30% off"):
+    """The DudeRobe rules as they are used in a brief: v25 stores NO offer in the rules file (an offer is verified on the brand's site each time); the brief puts the verified one into the claim rules for that brief only."""
+    import dataclasses
+    return dataclasses.replace(ruleset, rules={**ruleset.rules, "claim_rules": {**(ruleset.rules.get("claim_rules") or {}), "allowed_offers": [offer]}})
+
+
 def test_the_duderobe_offer_is_flagged_without_the_brief_allowing_it_and_allowed_with_it():
-    ruleset = RU.load_ruleset(BRIEFS_DIR / "duderobe-swipe-to-robe" / "rules.yaml")
-    assert ruleset.rules["claim_rules"] == {"allowed_offers": ["30% off"]}
+    stored = RU.load_ruleset(BRIEFS_DIR / "duderobe-swipe-to-robe" / "rules.yaml")
+    assert stored.rules["claim_rules"] == {"allowed_offers": []}                                       # F26: no offer is stored as a fact
+    ruleset = with_offer(stored)
     assert ("offer_not_provided", "error") in rules_of("30% OFF THE DUDEROBE.", claim_rules=None)
     assert rules_of("30% OFF THE DUDEROBE.", claim_rules=ruleset.rules["claim_rules"]) == []
 
@@ -343,7 +350,7 @@ def test_a_claim_is_checked_against_the_concepts_own_product(store, swov, rulese
 
 def test_the_brand_register_is_used_inside_a_brief():
     brand = load_brand("duderobe", BRANDS_DIR)
-    ruleset = RU.load_ruleset(BRIEFS_DIR / "duderobe-swipe-to-robe" / "rules.yaml")
+    ruleset = with_offer(RU.load_ruleset(BRIEFS_DIR / "duderobe-swipe-to-robe" / "rules.yaml"))
     brief = BR.clean_brief({"concepts": [{"hook": "As seen on Shark Tank: the DudeRobe", "references": ["IB-0001"]}, {"hook": "30% OFF THE DUDEROBE.", "references": ["IB-0001"]},
                                          {"hook": "Featured in Vogue", "references": ["IB-0001"]}]}, {"IB-0001"}, set(), 8)[0]
     found = [(v["where"], v["rule"], v["severity"]) for v in BR.check_brief(brief, ruleset, {}, brand.claims)]
@@ -405,7 +412,7 @@ def test_the_facts_line_states_only_what_the_catalogue_states():
 def test_the_approved_claims_in_the_prompt_are_only_the_licensed_ones():
     brand = replace(load_brand("duderobe", BRANDS_DIR), claims=[{"id": "a", "text": "As seen on Shark Tank", "status": "licensed"}, {"id": "b", "text": "Voted best robe", "status": "prohibited"},
                                                                 {"id": "c", "text": "Pending claim", "status": "pending"}])
-    ruleset = RU.load_ruleset(BRIEFS_DIR / "duderobe-swipe-to-robe" / "rules.yaml")
+    ruleset = with_offer(RU.load_ruleset(BRIEFS_DIR / "duderobe-swipe-to-robe" / "rules.yaml"))
     text = BR.claim_lines(brand, ruleset, {})
     assert "Approved claims you may use word for word: As seen on Shark Tank" in text and "Voted best robe" not in text and "Pending claim" not in text
     assert "Allowed offers: 30% off" in text and "- (none)" in text

@@ -853,14 +853,14 @@ def test_the_offer_is_only_what_the_brief_is_given_and_only_an_allowed_one_reach
     import dataclasses
     rules = dataclasses.replace(ruleset, rules={**ruleset.rules, "claim_rules": {**(ruleset.rules.get("claim_rules") or {}), "allowed_offers": [allowed]}})
     ok = claude_with(good_brief(), {"verdict": "pass", "problems": [], "checklist": {}})
-    rec = make(store, swov, rules, {"claude-sonnet-5-5": ok}, offer=allowed)
+    rec = make(store, swov, rules, {"claude-sonnet-5-5": ok}, offer=allowed, offer_http=lambda u: "<p>20% off your first order. No code needed.</p>")        # F26: an offer is verified on the brand's own site each time (here a stand-in page)
     assert rec["content"]["offer"] == allowed and f"placed once ({BR.OFFER_PLACEMENT['video']}): {allowed}" in ok.json_calls[0][1]
     none = claude_with(good_brief(), {"verdict": "pass", "problems": [], "checklist": {}})
     rec2 = make(store, swov, rules, {"claude-sonnet-5-5": none})
     assert rec2["content"]["offer"] == "" and "The ONE offer for this brief" not in none.json_calls[0][1]                                      # one allowed offer is not used unless it is given
     bad = claude_with(good_brief(), {"verdict": "pass", "problems": [], "checklist": {}})
-    rec3 = make(store, swov, rules, {"claude-sonnet-5-5": bad}, offer=NOT_ALLOWED)
-    assert "The ONE offer for this brief" not in bad.json_calls[0][1] and any(v["rule"] == "offer_not_allowed" for v in rec3["violations"]) and rec3["status"] == "needs review"   # an offer outside the guard list never reaches the writer and the brief is flagged
+    rec3 = make(store, swov, rules, {"claude-sonnet-5-5": bad}, offer=NOT_ALLOWED, offer_http=lambda u: "<p>20% off your first order. No code needed.</p>")
+    assert "The ONE offer for this brief" not in bad.json_calls[0][1] and any(v["rule"] == "offer_unverified" for v in rec3["violations"]) and rec3["status"] == "needs review"   # an offer outside the guard list never reaches the writer and the brief is flagged
     assert "50%" not in " ".join(allowed_offers for allowed_offers in BR.allowed_offers(rules))
 
 

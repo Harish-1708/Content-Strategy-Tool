@@ -348,7 +348,7 @@ READINGS = [{"used": 2.0, "limit": 5.0, "ends": "2026-12-20"}, {"used": 2.0, "li
 def test_the_reconciliation_says_the_counters_and_the_billing_cover_different_periods_and_waits_for_history():
     lines = APIFY.reconcile_lines(READINGS, {}, "2026-12-10")
     text = "\n".join(lines)
-    assert "key 1: 2026-11-20, key 2: 2026-11-15, key 3: 2026-11-18, key 4: 2026-12-01" in text and "not compared as they are" in text and "is empty (it begins with this version)" in text and "cannot be counted yet" in text
+    assert "key 1: 2026-11-20, key 2: 2026-11-15, key 3: 2026-11-18, key 4: 2026-12-01" in text and "not compared as they are" in text and "is empty (it begins with this version)" in text and "can first be counted by the first run on or after 2027-01-01" in text
     assert "starts 2026-12-02" in "\n".join(APIFY.reconcile_lines(READINGS, {"2026-12-02": 5}, "2026-12-10"))
 
 
@@ -377,9 +377,9 @@ def test_the_reconciliation_since_the_last_reading_compares_the_billing_with_the
     prev = {"at": "2026-12-10", "used": [2.0, 2.0, 2.0, 3.45], "items": 1000}
     now = [{"used": 2.5, "limit": 5.0}, {"used": 2.0, "limit": 5.0}, {"used": 2.1, "limit": 5.0}, {"used": 3.45, "limit": 5.0}]
     text = "\n".join(APIFY.delta_lines(now, prev, 1200, "2026-12-11"))
-    assert "Apify billed +$0.60" in text and "counters added 200 item(s)" in text and "= $1.00 at most" in text and "consistent" in text and "OVER" not in text
+    assert "Apify billed +$0.60" in text and "counters added 200 item(s)" in text and "= $1.000 at most" in text and "consistent" in text and "OVER" not in text
     over = "\n".join(APIFY.delta_lines(now, prev, 1050, "2026-12-11"))
-    assert "= $0.25 at most" in over and "OVER the ceiling" in over
+    assert "= $0.250 at most" in over and "OVER the ceiling" in over
     renewed = "\n".join(APIFY.delta_lines([{"used": 0.1, "limit": 5.0}] + now[1:], prev, 1200, "2026-12-11"))
     assert "key(s) 1 renewed their cycle" in renewed and "cannot be compared" in renewed and "billed +" not in renewed
     assert "no earlier reading is stored yet" in "\n".join(APIFY.delta_lines(now, None, 5, "2026-12-11"))
@@ -594,12 +594,12 @@ def test_a_failure_out_of_the_pool_that_is_not_a_provider_answer_is_not_counted_
     assert budget.used == 5
 
 
-def test_the_repair_is_told_a_banned_word_may_not_hide_in_a_never_line():
-    assert "not even inside a 'never' line" in BR.REPAIR_SYSTEM and "plainly for that person" in BR.REPAIR_SYSTEM
+def test_a_never_line_may_quote_the_banned_word_to_forbid_it_and_the_repair_is_told_so():
+    assert "may quote it" in BR.REPAIR_SYSTEM and "not even inside" not in BR.REPAIR_SYSTEM and "plainly for that person" in BR.REPAIR_SYSTEM
     never_line = good_brief(concepts=[concept(never=["Never use the word 'loungewear'"])])
     ruleset_path = ROOT / "briefs" / "duderobe-swipe-to-robe" / "rules.yaml"
     found = BR.check_brief(BR.clean_brief(never_line, {"IB-0001", "IB-0002"}, {"swoveralls-navy"}, 8)[0], RU.load_ruleset(ruleset_path), {"swoveralls-navy": {"handle": "swoveralls-navy", "status": "active"}}, ())
-    assert any(v["rule"] == "banned_phrase" and v["where"].endswith("never") and "loungewear" in v["message"] for v in found)             # the exact BR-0010 finding: the banned word named inside a "never" line
+    assert not any(v["rule"] == "banned_phrase" and v["where"].endswith("never") for v in found)             # F26: the exact BR-0010 finding is no longer raised: "Never use the word 'loungewear'" forbids the word, it does not say it
 
 
 def test_a_failure_of_the_automatic_revision_never_loses_the_brief_already_written(store, swov, ruleset, usable):
