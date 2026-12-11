@@ -3027,7 +3027,7 @@ MUTATIONS = [
      'the repair is not told what may be said'),
     ('u36-prompt-main', 'contentintel/brief.py', 'f"{claim_lines(brand, ruleset, products)}\\n\\nRules for this brief:', 'f"Rules for this brief:',
      'the first draft is not told what may be said'),
-    ('u36-duderobe-offer', 'briefs/duderobe-swipe-to-robe/rules.yaml', '    - "30% off"', '    - "20% off"',
+    ('u36-duderobe-offer', 'briefs/duderobe-swipe-to-robe/rules.yaml', '  allowed_offers: []', '  allowed_offers:\n    - "20% off"',
      "DudeRobe's own offer is flagged"),
     # ---- Stage 1: source health, the collector contract, evidence, acceptance and safety
     ("s1-url-internal-hosts-allowed", "contentintel/safety.py",
