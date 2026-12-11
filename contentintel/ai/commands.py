@@ -291,6 +291,13 @@ def run_ai(args, store, health, now):
         return 0 if rec["ok"] else 1
     if action == "review":
         q = review_mod.ReviewQueue(Path(store.data_dir) / "_shared" / "ai_review.json")
+        if getattr(args, "correct_reasons", False):
+            lines, changed = review_mod.correct_stale_reasons(q, confirm=bool(getattr(args, "confirm_rewrite", False)))
+            for line in lines:
+                print(line)
+            if changed:
+                q.save()
+            return 0
         if args.approve or args.reject:
             rid, decision = (args.approve, "approved") if args.approve else (args.reject, "rejected")
             if not args.by:

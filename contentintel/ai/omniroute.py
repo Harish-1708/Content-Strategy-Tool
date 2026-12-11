@@ -50,6 +50,7 @@ class OmniRouteSidecar:
         launcher = entry_point(self.dir)
         if launcher is None:
             raise OmniRouteError(f"OmniRoute is not installed at {self.dir} (the workflow runs `npm install omniroute@{PINNED_VERSION}` there)")
+        data_dir = Path(data_dir).resolve()                                             # F25 item 2.1: an ABSOLUTE data folder. A relative one was read again from the server's own working folder by the reset tool, which looked for the database at <cwd>/<relative path> (a doubled path) and found nothing
         self.base_url, self.log_path = f"http://127.0.0.1:{port}", Path(log_path)
         self._launch = (port, data_dir, log_path)
         self.starts_made += 1
@@ -86,6 +87,7 @@ class OmniRouteSidecar:
     def reset_password_and_restart(self, runner=subprocess.run):
         """F17 item 10, third and last start: with the server stopped, set the management password straight in OmniRoute's own database with its shipped reset tool (`bin/reset-password.mjs --password-stdin`, the data folder it was started with), then start it again on that same folder. A stored password that is not the one the start was given (whatever put it there) can no longer lock the run out. Returns self, ready."""
         port, data_dir, log_path = self._launch
+        data_dir = Path(data_dir).resolve()                                             # the same absolute folder the server was started on, whatever working folder the tool runs in
         self.stop()
         launcher = entry_point(self.dir)
         tool = Path(launcher).parent / "reset-password.mjs"
@@ -98,7 +100,8 @@ class OmniRouteSidecar:
         done = runner(["node", str(tool), "--password-stdin"], input=self.password, env=env, cwd=str(Path(data_dir).parent / (Path(data_dir).name + "-cwd")), capture_output=True, text=True, timeout=60)
         if done.returncode != 0:
             said = ((done.stdout or "") + (done.stderr or "")).replace(self.password, "[hidden]").strip().replace("\n", " | ")[-300:]
-            raise OmniRouteError(f"OmniRoute's reset-password tool failed (exit {done.returncode}): {said}")
+            found = [str(p) for p in sorted(Path(data_dir).parent.rglob("storage.sqlite"))[:4]]
+            raise OmniRouteError(f"OmniRoute's reset-password tool failed (exit {done.returncode}): {said}" + (f" [the tool was given the data folder {data_dir}; database file(s) found under its parent folder: {', '.join(found) or 'none'}]" if "not found" in said.lower() else ""))
         self._opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
         return self.start(port, data_dir, log_path).wait_ready()
 

@@ -51,3 +51,37 @@ class ReviewQueue:
         item.setdefault("reason_when_queued", item.get("reason", ""))
         item["reason"] = (f"decided {decision} automatically: {who.removeprefix(AUTO_PREFIX).strip(': ')} ({note})" if str(who).startswith(AUTO_PREFIX) else f"decided {decision} by {who}" + (f" ({note})" if note else ""))
         return item
+
+
+QUEUED_REASON = "this lane requires human review"
+STALE_REASONS_EXPECTED = 17          # F25 P4c: the count found in the saved data at b0b8863 (AR-0065 to AR-0191); a different count is reported, never forced
+
+
+def stale_reasons(queue):
+    """Decided items whose reason is still the text they were queued with (decided before the M11 fix wrote the deciding party): [(id, what the reason should read)]."""
+    out = []
+    for rid, item in sorted(queue.data["items"].items()):
+        if item.get("decision") and item.get("reason") == QUEUED_REASON and item.get("decided_by"):
+            who, note, decision = str(item["decided_by"]), item.get("note", ""), item["decision"]
+            fixed = (f"decided {decision} automatically: {who.removeprefix(AUTO_PREFIX).strip(': ')} ({note})" if who.startswith(AUTO_PREFIX) else f"decided {decision} by {who}" + (f" ({note})" if note else ""))
+            out.append((rid, fixed))
+    return out
+
+
+def correct_stale_reasons(queue, confirm=False):
+    """F25 P4c: give the older decided items the reason the M11 fix gives new ones, EXACTLY the wording decide() writes. Off by default: without confirm it only says what it would change and writes nothing. The decision, who decided, when and the note are never touched; the queued reason is kept in reason_when_queued. Returns (lines, changed)."""
+    found = stale_reasons(queue)
+    if not found:
+        return ["no decided item still carries the reason it was queued with: nothing to correct"], 0
+    lines = [f"{len(found)} decided item(s) still carry the reason \"{QUEUED_REASON}\" ({found[0][0]} to {found[-1][0]})" + ("" if len(found) == STALE_REASONS_EXPECTED else f" (the owner's list had {STALE_REASONS_EXPECTED}; this is what the saved data holds now)")]
+    for rid, fixed in found[:3]:
+        lines.append(f"  {rid}: would read: {fixed[:150]}")
+    if not confirm:
+        lines.append("WOULD change the reason text only (no change made: add --confirm-rewrite / the confirm_rewrite input to make it)")
+        return lines, 0
+    for rid, fixed in found:
+        item = queue.data["items"][rid]
+        item.setdefault("reason_when_queued", item["reason"])
+        item["reason"] = fixed
+    lines.append(f"CHANGED {len(found)} reason(s); decisions, deciders, times and notes are unchanged")
+    return lines, len(found)
