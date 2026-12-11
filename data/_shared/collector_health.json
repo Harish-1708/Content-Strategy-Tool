@@ -844,8 +844,8 @@
     },
     "ai:aihorde|gateway": {
       "acceptance": null,
-      "consecutive_failures": 0,
-      "consecutive_successes": 1,
+      "consecutive_failures": 1,
+      "consecutive_successes": 0,
       "history": [
         {
           "at": "2026-11-27T14:28:54Z",
@@ -1007,10 +1007,17 @@
           "items": 1,
           "ms": 16940,
           "ok": true
+        },
+        {
+          "at": "2026-12-11T20:56:10Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T17:52:20Z",
+        "at": "2026-12-11T20:56:10Z",
         "code": "UPSTREAM_BROKEN",
         "message": "unusable answer: the answer is not valid JSON"
       },
@@ -1503,7 +1510,7 @@
     },
     "ai:cloudflare|gateway": {
       "acceptance": null,
-      "consecutive_failures": 37,
+      "consecutive_failures": 22,
       "consecutive_successes": 0,
       "history": [
         {
@@ -3213,12 +3220,19 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T20:58:47Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T19:59:56Z",
+        "at": "2026-12-11T20:58:47Z",
         "code": "RATE_LIMITED",
-        "message": "3 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
+        "message": "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
       },
       "last_success": "2026-12-11T17:52:37Z",
       "pause": null,
@@ -3228,7 +3242,7 @@
     },
     "ai:cloudflare|model:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "acceptance": null,
-      "consecutive_failures": 44,
+      "consecutive_failures": 21,
       "consecutive_successes": 0,
       "history": [
         {
@@ -3608,12 +3622,19 @@
           "items": 0,
           "ms": 0,
           "ok": false
+        },
+        {
+          "at": "2026-12-11T20:56:10Z",
+          "code": "RATE_LIMITED",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T19:59:56Z",
+        "at": "2026-12-11T20:56:10Z",
         "code": "RATE_LIMITED",
-        "message": "4 keys are paused by provider free limits, and the first comes back in about 6 minutes. Add keys from more providers in Keys."
+        "message": "1 key is paused by provider free limits and comes back in about 3 hours. Add keys from more providers in Keys. This request pinned model '@cf/meta/llama-3.3-70b-instruct-fp8-fast'; use \"auto\" to allow other models."
       },
       "last_success": "",
       "pause": null,
@@ -6824,7 +6845,7 @@
     "ai:groq|gateway": {
       "acceptance": null,
       "consecutive_failures": 0,
-      "consecutive_successes": 116,
+      "consecutive_successes": 55,
       "history": [
         {
           "at": "2026-12-08T14:52:40Z",
@@ -9107,6 +9128,20 @@
           "items": 1,
           "ms": 970,
           "ok": true
+        },
+        {
+          "at": "2026-12-11T20:56:10Z",
+          "code": "BAD_INPUT",
+          "items": 0,
+          "ms": 0,
+          "ok": null
+        },
+        {
+          "at": "2026-12-11T20:56:10Z",
+          "code": "",
+          "items": 1,
+          "ms": 6570,
+          "ok": true
         }
       ],
       "last_error": {
@@ -9114,7 +9149,7 @@
         "code": "RATE_LIMITED",
         "message": "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
       },
-      "last_success": "2026-12-11T19:59:56Z",
+      "last_success": "2026-12-11T20:56:10Z",
       "pause": null,
       "route": "gateway",
       "source": "ai:groq",
@@ -10873,14 +10908,28 @@
           "items": 1,
           "ms": 55894,
           "ok": true
+        },
+        {
+          "at": "2026-12-11T20:56:10Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T20:58:47Z",
+          "code": "",
+          "items": 1,
+          "ms": 37495,
+          "ok": true
         }
       ],
       "last_error": {
-        "at": "2026-12-11T19:59:56Z",
+        "at": "2026-12-11T20:56:10Z",
         "code": "UPSTREAM_BROKEN",
         "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/kilo-auto/free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). Failover stopped bec"
       },
-      "last_success": "2026-12-11T19:59:56Z",
+      "last_success": "2026-12-11T20:58:47Z",
       "pause": null,
       "route": "gateway",
       "source": "ai:kilo",
@@ -13170,8 +13219,8 @@
     },
     "ai:pollinations|gateway": {
       "acceptance": null,
-      "consecutive_failures": 0,
-      "consecutive_successes": 14,
+      "consecutive_failures": 2,
+      "consecutive_successes": 0,
       "history": [
         {
           "at": "2026-11-25T07:35:51Z",
@@ -14355,10 +14404,38 @@
           "items": 1,
           "ms": 8369,
           "ok": true
+        },
+        {
+          "at": "2026-12-11T20:56:10Z",
+          "code": "BAD_INPUT",
+          "items": 0,
+          "ms": 0,
+          "ok": null
+        },
+        {
+          "at": "2026-12-11T20:56:10Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
+        },
+        {
+          "at": "2026-12-11T20:58:47Z",
+          "code": "BAD_INPUT",
+          "items": 0,
+          "ms": 0,
+          "ok": null
+        },
+        {
+          "at": "2026-12-11T20:58:47Z",
+          "code": "UPSTREAM_BROKEN",
+          "items": 0,
+          "ms": 0,
+          "ok": false
         }
       ],
       "last_error": {
-        "at": "2026-12-11T17:52:20Z",
+        "at": "2026-12-11T20:58:47Z",
         "code": "UPSTREAM_BROKEN",
         "message": "unusable answer: the answer is not valid JSON"
       },

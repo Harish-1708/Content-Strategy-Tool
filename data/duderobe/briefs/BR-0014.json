@@ -1,0 +1,247 @@
+{
+ "ask": "Create a static ad brief for DudeRobe as a holiday gift for mums, using the approved Idea Bank items",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json): kilo/kilo-auto/free",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "Adults (spouses, children, friends) looking for a holiday gift for the mum in their life",
+  "concepts": [
+   {
+    "alt_hook": "Give her the comfort she deserves this holiday season",
+    "angle": "Practical comfort for busy mums",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Shop the bundle now",
+    "format": "static image 4:5",
+    "hook": "Still searching for a cozy holiday gift for the mum who does it all?",
+    "name": "Practical Comfort Bundle",
+    "never": [
+     "no pastel background",
+     "no bathroom setting"
+    ],
+    "product": "the-mom-me-bundle",
+    "quote": {
+     "attribution": "MIchelle, 2026-12-10 (judge.me widget on the product page, 5 stars, RV-528bb76e)",
+     "review_id": "RV-528bb76e",
+     "text": "Honestly the most comfortable robe to hang out in!!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Still searching for a cozy holiday gift for the mum who does it all?\nSubline: The Mom & LittleDude bundle pairs a soft robe with a matching kids version for family moments.\nQuote: \"Honestly the most comfortable robe to hang out in!!\"\nCTA: Shop the bundle now",
+    "size": "4:5 1080x1350",
+    "tests": "Hook resonance with gift‑givers",
+    "visual_direction": "Warm indoor setting with a mum wearing the robe, holding a child in the matching kids robe; soft lighting, holiday décor, brand colors only"
+   },
+   {
+    "alt_hook": "A robe that feels as good as a hug",
+    "angle": "Premium quality that feels personal",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Discover the SheRobe",
+    "format": "static image 1:1",
+    "hook": "This holiday, wrap mum in a robe she'll actually want to wear",
+    "name": "Quality Comfort for Mum",
+    "never": [
+     "no stock‑photo happy couple",
+     "no cursive or script type"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Terry Ravanell, 2026-12-10 (judge.me widget on the product page, 5 stars, RV-bbdaefb8)",
+     "review_id": "RV-bbdaefb8",
+     "text": "My husband loves this robe! It is warm enough to go outside and has a hood. He raved over the inside pocket!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: This holiday, wrap mum in a robe she'll actually want to wear\nSubline: The SheRobe offers premium softness and deep pockets for everyday ease.\nQuote: \"My husband loves this robe! It is warm enough to go outside and has a hood. He raved over the inside pocket!\"\nCTA: Discover the SheRobe",
+    "size": "1:1 1080x1080",
+    "tests": "Image composition impact on perceived quality",
+    "visual_direction": "Cozy living‑room scene, mum relaxed on a sofa wearing the SheRobe, holiday lights in background; clear product focus, no cursive text"
+   },
+   {
+    "alt_hook": "Give her the freedom to pick her perfect cozy robe",
+    "angle": "Flexibility for uncertain shoppers",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get a gift card today",
+    "format": "static image 9:16",
+    "hook": "Not sure which robe she'll love? Let her choose",
+    "name": "Flexible Gift Choice",
+    "never": [
+     "no mention of discounts",
+     "no exclamation marks"
+    ],
+    "product": "the-mom-me-bundle",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Headline: Not sure which robe she'll love? Let her choose\nSubline: A DudeRobe gift card lets mum select the style that fits her best.\nCTA: Get a gift card today",
+    "size": "9:16 1080x1920",
+    "tests": "CTA click‑through rate",
+    "visual_direction": "Festive background with a gift card graphic, holiday ornaments, and subtle brand colors; focus on the card image, no pastel tones"
+   }
+  ],
+  "deliverables": [
+   "Three static image files in specified sizes",
+   "Copy files with headline, subline, CTA, and quote where used",
+   "Style guide for typography and color usage"
+  ],
+  "done_when": [
+   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 4:5 1080x1350, 1:1 1080x1080, 9:16 1080x1920",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each image keeps its layout: headline, subline, call to action, offer in its place"
+  ],
+  "donts": [
+   "Use pastel colors or gradients",
+   "Include bathroom settings",
+   "Use em dash or exclamation points",
+   "Add any offers, discounts or codes",
+   "Quote or edit customer reviews"
+  ],
+  "dos": [
+   "Use brand colors consistently",
+   "Highlight the holiday theme with tasteful décor",
+   "Include a clear CTA",
+   "Show real product details",
+   "Incorporate approved SEO terms naturally"
+  ],
+  "held_back": [],
+  "key_message": "DudeRobe delivers practical comfort and quality that makes the perfect holiday present for mums",
+  "kind": "static",
+  "notes_for_creators": "All copy must address the gift‑giver, not the mum directly. Keep language warm and festive, avoid prohibited words and punctuation. Use the exact review text for any quoted copy. Ensure no pastel palettes or flat lighting. Follow the \"never\" lists for each concept.",
+  "objective": "Increase awareness and consideration of DudeRobe as a thoughtful holiday gift for mums, driving traffic to product pages and gift options",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "Holiday Gift for Mum - Static Ad Brief",
+  "tone": "Warm, sincere, festive"
+ },
+ "created": "2026-12-11T20:55:59Z",
+ "drive_link": "https://drive.google.com/file/d/1WZYg8m5oU6TzPU8Jmy4UQx-87xxBOWvP/view",
+ "id": "BR-0014",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "the pool (lane brief_json): kilo/kilo-auto/free"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "writer: the pool (lane brief_json): kilo/kilo-auto/free",
+  "one repair pass: 1 rule error(s) and 3 warning(s) left (rules and claims); validator bank: 0 error(s) and 0 warning(s); reviewer: pass; status needs review because of a rule or claim error (the same sentence the summary line gives, after the validator bank and the reviewer ran)",
+  "SEO terms: fresh (1 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "5 typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written",
+  "independent review: pass",
+  "time spent: writer 238s, checks and reviewer 20s; budget 35 minute(s)"
+ ],
+ "offer_check": {
+  "asked": "30% off everything. Order by Dec 20 for Christmas delivery.",
+  "checked_at": "2026-12-11T20:55:59Z",
+  "offer": "",
+  "pages_read": [
+   "https://duderobe.com/"
+  ],
+  "reason": "the brand's site could not be checked right now (HTTPError: HTTP Error 403: Forbidden)",
+  "site_offers": [],
+  "site_phrase": "",
+  "verified": false
+ },
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": true,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [],
+  "verdict": "pass"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "pollinations/pollinations/openai-fast"
+  ],
+  "writer": [
+   "groq/openai/gpt-oss-120b",
+   "kilo/kilo-auto/free"
+  ]
+ },
+ "rules_digest": "4dfcc03b99ba",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "Holiday Gift for Mum - Static Ad Brief",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [],
+ "violations": [
+  {
+   "message": "Contains exclamation point (brand-voice contexts only) (2x)",
+   "rule": "banned_char",
+   "severity": "warn",
+   "where": "concept 1 (Practical Comfort Bundle) script"
+  },
+  {
+   "message": "Contains exclamation point (brand-voice contexts only) (2x)",
+   "rule": "banned_char",
+   "severity": "warn",
+   "where": "concept 2 (Quality Comfort for Mum) script"
+  },
+  {
+   "message": "'most comfortable' is a boast the catalogue does not back; keep it only if you can prove it",
+   "rule": "superlative_unproven",
+   "severity": "warn",
+   "where": "concept 1 (Practical Comfort Bundle) script"
+  },
+  {
+   "message": "the offer '30% off everything. Order by Dec 20 for Christmas delivery.' could not be verified on the brand's own site just now, so it is not in this brief: the brand's site could not be checked right now (HTTPError: HTTP Error 403: Forbidden)",
+   "rule": "offer_unverified",
+   "severity": "error",
+   "where": "offer"
+  }
+ ]
+}
