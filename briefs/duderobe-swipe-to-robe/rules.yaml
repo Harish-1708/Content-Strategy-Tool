@@ -20,9 +20,9 @@ product_rules:
   allowed_statuses: [active]
 
 claim_rules:
-  # The offer the brief itself states ("30% OFF THE DUDEROBE"). Any other offer, price, number or claim in a generated brief is flagged.
-  allowed_offers:
-    - "30% off"
+  # F26: an offer is NEVER stored here as a fact. Discounts change (10%, 20%, 30% or more or less), so the tool reads the brand's own site fresh every time a brief is given an offer
+  # and allows only what the site shows that day (contentintel/offers.py); an offer it cannot verify is dropped and reported as an error. This list stays empty on purpose.
+  allowed_offers: []
 
 judgement_rules:
   - "No spa lighting or anything soft, even, cool or sterile."
