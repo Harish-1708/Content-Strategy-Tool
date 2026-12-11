@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-11T02:42:18Z",
+ "file": "https://www.youtube.com/watch?v=_4D31xgTi0o",
+ "first_third": 0.099,
+ "kind": "heatmap",
+ "last_third": 0.293,
+ "lines": [
+  "retention (open-source 'Most replayed', relative replay interest, not the share of viewers still watching): first third 10%, middle third 27%, last third 29% of the peak.",
+  "retention: the most replayed moment is at 96s; the quietest stretch of the first half is at 58s.",
+  "retention: replay interest is lowest in the opening third: look at the hook."
+ ],
+ "mid_third": 0.272,
+ "peak_at": 95.7,
+ "points": 100
+}
