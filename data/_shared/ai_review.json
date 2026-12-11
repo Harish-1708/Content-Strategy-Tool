@@ -10466,7 +10466,3204 @@
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
    }
+  },
+  "AR-0313": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-11T13:18:29Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.80 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80",
+   "decision": "approved",
+   "id": "AR-0313",
+   "item_ids": [
+    "yogabars"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "its wording overlaps the brand's market words (chocolate, protein)",
+       "Dark Chocolate & Cranberry Muesli 400g Yoga Bar—clean protein your way"
+      ],
+      "key": "yogabars",
+      "reason": "Yogabars offers protein snack bars with chocolate, matching Defi Snacks' market focus, making it a direct competitor.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "decided approved automatically: groq/openai/gpt-oss-120b 0.80 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0314": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0314",
+   "item_ids": [
+    "yogabars"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "average relevance 64",
+       "wording overlaps the brand's market words (chocolate, protein)"
+      ],
+      "key": "yogabars",
+      "reason": "Yogabars has a high average relevance score and its product descriptions overlap with Defi Snacks' market words, indicating a direct competition.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0315": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0315",
+   "item_ids": [
+    "realbalanced"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "My daily low-carb snack that I can make in 2 mins #keto #ketosnacks",
+       "Real Balanced: Easy & Delicious Recipes ... Perfect meals with big flavo"
+      ],
+      "key": "realbalanced",
+      "reason": "Real Balanced markets low‑carb snack options, placing it in the same snack category as Defi Snacks.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0316": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0316",
+   "item_ids": [
+    "realbalanced"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "low-carb snack",
+       "keto",
+       "ketosnacks",
+       "recipes"
+      ],
+      "key": "realbalanced",
+      "reason": "The company realbalanced is likely a competitor of Defi Snacks because it offers low-carb snack recipes and appears in searches related to keto snacks.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0317": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0317",
+   "item_ids": [
+    "theconsciousbarchocolate"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.62,
+      "evidence": [
+       "its wording overlaps the brand's market words (chocolate)",
+       "1 of its items were judged relevant for this brand (average relevance 80)"
+      ],
+      "key": "theconsciousbarchocolate",
+      "reason": "The Conscious Bar Chocolate sells chocolate snack bars, overlapping the snack market of Defi Snacks, making it an adjacent competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0318": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0318",
+   "item_ids": [
+    "theconsciousbarchocolate"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "average relevance 80",
+       "wording overlaps the brand's market words (chocolate)"
+      ],
+      "key": "theconsciousbarchocolate",
+      "reason": "The company's ad has run for 36 days and its wording overlaps with the brand's market words, indicating a direct competition in the chocolate market.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0319": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0319",
+   "item_ids": [
+    "flomattress"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.99,
+      "evidence": [
+       "Name: Flo Mattress",
+       "Public snippet describes mattresses and quality checks",
+       "No mention of snacks, DeFi, or related products"
+      ],
+      "key": "flomattress",
+      "reason": "Flo Mattress sells mattresses, which are unrelated to the Defi Snacks brand.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0320": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0320",
+   "item_ids": [
+    "flomattress"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.0,
+      "evidence": [
+       "Not all mattresses are made the same",
+       "mattress deli"
+      ],
+      "key": "flomattress",
+      "reason": "The company flomattress appears to be a mattress manufacturer and does not show any relation to snacks.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0321": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-11T13:18:29Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.92 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80",
+   "decision": "rejected",
+   "id": "AR-0321",
+   "item_ids": [
+    "tropicalsmoothiecafe"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.92,
+      "evidence": [
+       "public snippets: NEW COLD BREW SMOOTHIE ... Salted Caramel Javablender, made with Chobani® Sweet Cream Zero Sugar.",
+       "public snippets: START YOUR DAY WITH PROTEIN Babe wake up! You’re about to have a tasty, protein-packed morning!"
+      ],
+      "key": "tropicalsmoothiecafe",
+      "reason": "Tropical Smoothie Cafe sells smoothies and coffee drinks, which are unrelated to the Defi Snacks brand.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.92 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0322": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0322",
+   "item_ids": [
+    "tropicalsmoothiecafe"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "its items were judged not relevant",
+       "NEW COLD BREW SMOOTHIE",
+       "START YOUR DAY WITH PROTEIN"
+      ],
+      "key": "tropicalsmoothiecafe",
+      "reason": "The company's products and advertisements focus on smoothies and cafe items, which are different from Defi Snacks' offerings.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0323": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-11T13:18:29Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.86 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80",
+   "decision": "approved",
+   "id": "AR-0323",
+   "item_ids": [
+    "lairdsuperfood"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.86,
+      "evidence": [
+       "public snippets: \"Real food, real fuel 10g plant protein, 6g fiber and adaptogens in a Superfoods bar. Your trail snack, sorted.\"",
+       "why the rubric listed it: \"its wording overlaps the brand's market words (protein)\""
+      ],
+      "key": "lairdsuperfood",
+      "reason": "Laird Superfood sells protein‑rich snack bars, placing it in the same market segment as Defi Snacks.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "decided approved automatically: groq/openai/gpt-oss-120b 0.86 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0324": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0324",
+   "item_ids": [
+    "lairdsuperfood"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "10g plant protein",
+       "trail snack",
+       "relevance_sum=83.0"
+      ],
+      "key": "lairdsuperfood",
+      "reason": "Laird Superfood's product overlaps with Defi Snacks' market words, such as protein, and has a high relevance score.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0325": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-11T13:18:29Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.95 + openrouter/openrouter/free 0.90",
+   "decision": "rejected",
+   "id": "AR-0325",
+   "item_ids": [
+    "whirlpool"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.95,
+      "evidence": [
+       "Whirlpool is described as a fridge manufacturer (e.g., \"Nugget ice has arrived ... from a Whirlpool® fridge\").",
+       "The public snippets discuss ice makers and drinks, not snack products."
+      ],
+      "key": "whirlpool",
+      "reason": "Whirlpool sells appliances, not snack foods, so it is not a competitor of Defi Snacks.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.95 + openrouter/openrouter/free 0.90 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0326": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0326",
+   "item_ids": [
+    "whirlpool"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.9,
+      "evidence": [
+       "its items were judged not relevant",
+       "it is one of the brand's benchmark names"
+      ],
+      "key": "whirlpool",
+      "reason": "Whirlpool is explicitly judged not relevant for Defi Snacks and is used only as a benchmark name, with no snack product overlap indicated.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0327": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0327",
+   "item_ids": [
+    "bustle"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "Public snippets mention fiber supplements, probiotics, digestive enzymes and functional sodas, not snack foods.",
+       "Rubric score is low (40) and only 1 item was judged relevant with average relevance 73."
+      ],
+      "key": "bustle",
+      "reason": "Bustle offers gut‑health supplements rather than snack products, making it at best an adjacent offering to Defi Snacks.",
+      "relevant": false,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0328": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0328",
+   "item_ids": [
+    "bustle"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 73)",
+       "From fiber supplements and probiotics to digestive enzymes and functional sodas, find your gut health needs at @CVSpharmacy #ad"
+      ],
+      "key": "bustle",
+      "reason": "Bustle was judged relevant for one gut health item related to Defi Snacks, but lacks direct snack product overlap, making it an adjacent rather than direct competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0329": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0329",
+   "item_ids": [
+    "palmsies22"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.72,
+      "evidence": [
+       "rubric: 1 of its items were judged relevant for this brand (average relevance 58); its wording overlaps the brand's market words (chocolate)",
+       "public snippet: \"@healthycrunch spectacular give me 14 of them… #nutfree #nutfreesnacks\""
+      ],
+      "key": "palmsies22",
+      "reason": "Palmsies22 markets nut‑free chocolate snacks, overlapping Defi Snacks' product category and thus is a direct competitor.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0330": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0330",
+   "item_ids": [
+    "palmsies22"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "relevance_sum=58.0",
+       "nutfree",
+       "nutfreesnacks",
+       "chocolate"
+      ],
+      "key": "palmsies22",
+      "reason": "The company's social media posts mention nut-free snacks and chocolate, which overlaps with Defi Snacks' market, indicating a potential direct competitor.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0331": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0331",
+   "item_ids": [
+    "oasiafarms"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "its wording overlaps the brand's market words (superfood)",
+       "1 of its items were judged relevant for this brand (average relevance 61)",
+       "public snippet mentions Fat choy, a wild algae used as food"
+      ],
+      "key": "oasiafarms",
+      "reason": "Oasiafarms offers superfood algae products, which are related to health snacks but not clearly snack items, making it an adjacent competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0332": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0332",
+   "item_ids": [
+    "oasiafarms"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "average relevance 61",
+       "wording overlaps the brand's market words (superfood)"
+      ],
+      "key": "oasiafarms",
+      "reason": "Oasiafarms has relevant items and market wording overlap with Defi Snacks, but the relevance is not extremely high.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0333": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0333",
+   "item_ids": [
+    "notaevon"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "\"easiest health hack in history!! #bio #creatorsearchinsights #superfood\"",
+       "\"1 of its items were judged relevant for this brand (average relevance 58)\"",
+       "\"seen in: tiktok\""
+      ],
+      "key": "notaevon",
+      "reason": "The only link to Defi Snacks is a superfood mention on TikTok, with no clear evidence of snack products, making it at best an adjacent health‑related brand.",
+      "relevant": false,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0334": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0334",
+   "item_ids": [
+    "notaevon"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "relevance_sum=58.0",
+       "superfood"
+      ],
+      "key": "notaevon",
+      "reason": "Notaevon is considered a potential adjacent competitor due to its relevance score and use of the market word 'superfood', but the low rubric score and unknown website reduce confidence.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0335": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0335",
+   "item_ids": [
+    "chocolatelovershop"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "its wording overlaps the brand's market words (chocolate)",
+       "public snippet describes custom chocolate gifts"
+      ],
+      "key": "chocolatelovershop",
+      "reason": "The company sells chocolate products, which may overlap with Defi Snacks' snack category, making it an adjacent competitor despite limited information.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0336": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0336",
+   "item_ids": [
+    "chocolatelovershop"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "average relevance 54",
+       "wording overlaps the brand's market words (chocolate)",
+       "customized chocolate"
+      ],
+      "key": "chocolatelovershop",
+      "reason": "The company's signals and public snippets suggest a strong relevance to the Defi Snacks brand, with a focus on chocolate products.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0337": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-11T13:18:29Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.85 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80",
+   "decision": "approved",
+   "id": "AR-0337",
+   "item_ids": [
+    "nudgefoods"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.85,
+      "evidence": [
+       "12g protein, no refined sugar, zero chill",
+       "its wording overlaps the brand's market words (protein)",
+       "1 of its items were judged relevant for this brand (average relevance 56)"
+      ],
+      "key": "nudgefoods",
+      "reason": "Nudgefoods sells protein‑rich, no‑refined‑sugar snacks that match Defi Snacks' market positioning, making it a direct competitor.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "decided approved automatically: groq/openai/gpt-oss-120b 0.85 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0338": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0338",
+   "item_ids": [
+    "nudgefoods"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "12g protein",
+       "overlaps the brand's market words (protein)"
+      ],
+      "key": "nudgefoods",
+      "reason": "The company's product has similar characteristics to Defi Snacks, such as high protein content, indicating a direct competition.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0339": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0339",
+   "item_ids": [
+    "shwetasakode"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.78,
+      "evidence": [
+       "public snippets: comment word “SNACK” and I’ll send you all these delicious homemade snack recipes straight into your DM! … Poha Chiwda … Peri Peri Roasted Makhana … No Sugar",
+       "seen in: instagram; no mention of blockchain, DeFi, or any financial product"
+      ],
+      "key": "shwetasakode",
+      "reason": "The entity provides homemade snack recipes on Instagram and shows no connection to the Defi Snacks brand's likely crypto/DeFi focus, so it is not a competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0340": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0340",
+   "item_ids": [
+    "shwetasakode"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "relevance_sum=56.0",
+       "wording overlaps the brand's market words (chocolate)",
+       "homemade snack recipes"
+      ],
+      "key": "shwetasakode",
+      "reason": "The company's social media presence and homemade snack recipes suggest a potential adjacent competitor to Defi Snacks, but the lack of direct information about their products and website reduces confidence.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0341": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0341",
+   "item_ids": [
+    "taigberg"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "relevance_sum=55.0",
+       "wording overlaps the brand's market words (superfood)"
+      ],
+      "key": "taigberg",
+      "reason": "Taigberg is likely an adjacent competitor due to its relevant item and overlapping market words, but the low rubric score and unknown website reduce confidence.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0342": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0342",
+   "item_ids": [
+    "taigberg"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "rubric score: 38",
+       "relevance_sum=55.0",
+       "wording overlaps brand's market words (superfood)",
+       "1 of its items were judged relevant for this brand"
+      ],
+      "key": "taigberg",
+      "reason": "Taigberg shows limited relevance and low rubric score, indicating it is not a direct competitor but an adjacent health‑focused brand.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0343": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0343",
+   "item_ids": [
+    "katiefanggg"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 66)"
+      ],
+      "key": "katiefanggg",
+      "reason": "The only evidence of relevance is a single item, insufficient to confirm direct competition.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-20b",
+    "provider": "groq"
+   }
+  },
+  "AR-0344": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0344",
+   "item_ids": [
+    "katiefanggg"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.5,
+      "evidence": [
+       "1 of its items were judged relevant",
+       "average relevance 66"
+      ],
+      "key": "katiefanggg",
+      "reason": "The company katiefanggg has some relevant items but its low rubric score and unknown website suggest it is not a direct competitor to Defi Snacks.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0345": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0345",
+   "item_ids": [
+    "sandcloud"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.62,
+      "evidence": [
+       "public snippets: ... our #1 Holiday Best Seller ... 2-in-1 Towel Bag ... Perfect for your beach goers ..."
+      ],
+      "key": "sandcloud",
+      "reason": "Sandcloud appears to sell beach towels and related accessories, which do not overlap with DudeRobe's likely focus on robes or loungewear.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0346": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0346",
+   "item_ids": [
+    "sandcloud"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "2-in-1 Towel Bag",
+       "beach goers"
+      ],
+      "key": "sandcloud",
+      "reason": "Sand Cloud's products, such as the 2-in-1 Towel Bag, appear to be similar to DudeRobe's offerings, suggesting a direct competitive relationship.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0347": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0347",
+   "item_ids": [
+    "oodie"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "Oodie sells oversized wearable blankets & accessories"
+      ],
+      "key": "oodie",
+      "reason": "No evidence that DudeRobe offers comparable products",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-20b",
+    "provider": "groq"
+   }
+  },
+  "AR-0348": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0348",
+   "item_ids": [
+    "oodie"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "Oversized Wearable Blankets & Accessories",
+       "benchmark names",
+       "research search"
+      ],
+      "key": "oodie",
+      "reason": "Oodie appears to be a direct competitor to DudeRobe as it offers similar products and is listed as a benchmark name.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0349": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-11T13:18:29Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-20b 0.90 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80",
+   "decision": "approved",
+   "id": "AR-0349",
+   "item_ids": [
+    "cavalierplv"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.9,
+      "evidence": [
+       "\"Need a robe that you can walk the streets of Broadway and people whistle at you?\"",
+       "\"Or one to chill all day at home or maybe pop into town for a quick glass of win\""
+      ],
+      "key": "cavalierplv",
+      "reason": "The public snippets indicate cavalierplv sells robes, making it a direct competitor to DudeRobe.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "decided approved automatically: groq/openai/gpt-oss-20b 0.90 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-20b",
+    "provider": "groq"
+   }
+  },
+  "AR-0350": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0350",
+   "item_ids": [
+    "cavalierplv"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "average relevance 83",
+       "1 of its items were judged relevant"
+      ],
+      "key": "cavalierplv",
+      "reason": "The company's item was judged highly relevant to the DudeRobe brand with an average relevance score of 83.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0351": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0351",
+   "item_ids": [
+    "luisaferart"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "\"Cozy blankets, scented candles, good food\"",
+       "\"My favorite place will always be home\""
+      ],
+      "key": "luisaferart",
+      "reason": "The available data shows luisaferart focuses on home comfort items like blankets and candles, with no indication of selling robes, so it is not a competitor of DudeRobe.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-20b",
+    "provider": "groq"
+   }
+  },
+  "AR-0352": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0352",
+   "item_ids": [
+    "luisaferart"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "rubric score: 40",
+       "relevance_sum=76.0",
+       "1 of its items were judged relevant"
+      ],
+      "key": "luisaferart",
+      "reason": "The company luisaferart has a low rubric score and its relevance to DudeRobe is based on a single item, suggesting it is not a direct competitor.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0353": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0353",
+   "item_ids": [
+    "daniellejuliesp"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "public snippets mention \"matching outfits, family fashion\""
+      ],
+      "key": "daniellejuliesp",
+      "reason": "The company sells family matching outfits, which is related to apparel but not specifically robes, so it is an adjacent competitor rather than a direct one.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-20b",
+    "provider": "groq"
+   }
+  },
+  "AR-0354": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0354",
+   "item_ids": [
+    "daniellejuliesp"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "average relevance 77",
+       "family matching outfits",
+       "family fashion"
+      ],
+      "key": "daniellejuliesp",
+      "reason": "The company's content focuses on family matching outfits and fashion, which is not directly related to the DudeRobe brand.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0355": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0355",
+   "item_ids": [
+    "simplysanfordco"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "public snippets mention cozy home, Christmas decor, evening routine"
+      ],
+      "key": "simplysanfordco",
+      "reason": "No evidence that simplysanfordco sells robes or apparel related to DudeRobe",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-20b",
+    "provider": "groq"
+   }
+  },
+  "AR-0356": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0356",
+   "item_ids": [
+    "simplysanfordco"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "1 of its items were judged relevant",
+       "cozy girls are thriving rn",
+       "cozyvibes"
+      ],
+      "key": "simplysanfordco",
+      "reason": "The company has relevant items and uses cozy-related hashtags, suggesting a possible adjacent market presence.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0357": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0357",
+   "item_ids": [
+    "mallowkinkids"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.9,
+      "evidence": [
+       "Matching family tees loading... 🦌🎄 The cutest 2027 holiday vibe. #familychristmas #christmasoutfit #matchingfamily #toddlerfashion #momtok"
+      ],
+      "key": "mallowkinkids",
+      "reason": "The brand appears to sell toddler and family apparel, whereas DudeRobe likely targets adult men.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-20b",
+    "provider": "groq"
+   }
+  },
+  "AR-0358": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0358",
+   "item_ids": [
+    "mallowkinkids"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "average relevance 67",
+       "1 of its items were judged relevant"
+      ],
+      "key": "mallowkinkids",
+      "reason": "The company's relevance score and relevant item suggest a connection, but the context of family tees and holiday outfits does not directly compete with DudeRobe's products.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0359": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0359",
+   "item_ids": [
+    "bymaruoeow7"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "rubric score: 38, relevance_sum=65.0 (1 item judged relevant)",
+       "public snippets talk about cozy winter night, warm soup, fireplace, #cozyvibe"
+      ],
+      "key": "bymaruoeow7",
+      "reason": "The only evidence links the company to a general cozy lifestyle theme, not directly to robes or apparel, making it at best an adjacent competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0360": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0360",
+   "item_ids": [
+    "bymaruoeow7"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "average relevance 65",
+       "1 of its items were judged relevant"
+      ],
+      "key": "bymaruoeow7",
+      "reason": "The company bymaruoeow7 has a high average relevance score and one of its items was judged relevant, suggesting a possible connection to the DudeRobe brand, but the lack of direct information about their products or services makes it an adjacent competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0361": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0361",
+   "item_ids": [
+    "sewingtips26"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "public snippets: \"Create your own comfy lounge set with this easy sewing pattern!\"",
+       "rubric note: 1 of its items were judged relevant for this brand (average relevance 64)"
+      ],
+      "key": "sewingtips26",
+      "reason": "The company provides DIY sewing patterns for lounge wear, which is related to DudeRobe's product category but does not sell finished garments, making it an adjacent competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0362": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0362",
+   "item_ids": [
+    "sewingtips26"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "Create your own comfy lounge set",
+       "sewing pattern"
+      ],
+      "key": "sewingtips26",
+      "reason": "The company provides sewing patterns for lounge sets, which is related to the brand's product category, but there is no direct evidence of competition.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0363": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-11T13:18:29Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.80 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80",
+   "decision": "approved",
+   "id": "AR-0363",
+   "item_ids": [
+    "oficialpereztony86"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "ComentaROBE para recibir el enlace de compra en un mensaje Yo lo uso como una bata masculina cómoda para estar en casa con un estilo relajado",
+       "1 of its items were judged relevant for this brand (average relevance 63)"
+      ],
+      "key": "oficialpereztony86",
+      "reason": "The company sells a men's bathrobe similar to DudeRobe's product line, indicating direct competition.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "decided approved automatically: groq/openai/gpt-oss-120b 0.80 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0364": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0364",
+   "item_ids": [
+    "oficialpereztony86"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "ComentaROBE",
+       "bata masculina cómoda",
+       "relevance_sum=63.0"
+      ],
+      "key": "oficialpereztony86",
+      "reason": "The company's item was judged relevant for DudeRobe with an average relevance score of 63, and its description mentions a robe, which is a similar product to DudeRobe.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0365": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0365",
+   "item_ids": [
+    "mcloutfitsindia"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.62,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 67)",
+       "Introducing MCL OUTFITS – Family Combo Collection ... Perfect matching outfit"
+      ],
+      "key": "mcloutfitsindia",
+      "reason": "MCL Outfits sells family matching apparel, which is related to DudeRobe's clothing market but not the same product type, making it an adjacent competitor.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0366": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0366",
+   "item_ids": [
+    "mcloutfitsindia"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "average relevance 67",
+       "1 of its items were judged relevant"
+      ],
+      "key": "mcloutfitsindia",
+      "reason": "The company's relevance score and mention of specific products suggest some connection to the brand, but the context implies a focus on family outfits, which may not directly compete with DudeRobe.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0367": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0367",
+   "item_ids": [
+    "brianareyes8"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "public snippets: MEN LIKE TO BE COZY TOO 👌🏼😂 #cozyrobe #freshforwinter #tiktokshopblackfriday"
+      ],
+      "key": "brianareyes8",
+      "reason": "The content references \"cozy robe\" hashtags, indicating the company sells robes that directly overlap with DudeRobe's product category.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0368": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0368",
+   "item_ids": [
+    "brianareyes8"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "#cozyrobe",
+       "average relevance 58"
+      ],
+      "key": "brianareyes8",
+      "reason": "The company's posts contain hashtags related to cozy robes and have a high average relevance score, indicating a potential direct competition with DudeRobe.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0369": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0369",
+   "item_ids": [
+    "sidehustlegranddad44"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "Public snippet: \"This robe got me feeling like I’m in a 5-star hotel at home. #MensStyle #MensComfort #SelfCareForMen #RelaxMode\"",
+       "Rubric note: 1 of its items were judged relevant for this brand (average relevance 59)"
+      ],
+      "key": "sidehustlegranddad44",
+      "reason": "The company promotes a robe product that directly overlaps with DudeRobe's core offering, indicating it is a direct competitor despite limited additional information.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0370": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0370",
+   "item_ids": [
+    "sidehustlegranddad44"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "1 of its items were judged relevant",
+       "mentions #MensStyle #MensComfort #SelfCareForMen #RelaxMode"
+      ],
+      "key": "sidehustlegranddad44",
+      "reason": "The company has posted content related to men's comfort and self-care, which aligns with the DudeRobe brand, but the low rubric score and lack of website information reduce confidence.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0371": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0371",
+   "item_ids": [
+    "itsthemcfarlands"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "public snippets: fashion trends come and go, but Dad Style is forever ... #dad #dadstyle #dadfit #comedy #meme"
+      ],
+      "key": "itsthemcfarlands",
+      "reason": "The data shows the account focuses on dad‑style memes and fashion commentary rather than selling products like DudeRobe, so it is unlikely to be a competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0372": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0372",
+   "item_ids": [
+    "itsthemcfarlands"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "average relevance 60",
+       "fashion trends",
+       "Dad Style"
+      ],
+      "key": "itsthemcfarlands",
+      "reason": "The company itsthemcfarlands is likely an adjacent competitor to DudeRobe due to its relevance score and content related to fashion trends and dad style.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0373": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0373",
+   "item_ids": [
+    "brindasalmari"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "1 of its items were judged relevant",
+       "Linen one-piece",
+       "everyday look"
+      ],
+      "key": "brindasalmari",
+      "reason": "The company's product is a linen one-piece, which is adjacent to DudeRobe's product line, and has been judged relevant with an average relevance score of 58.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0374": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0374",
+   "item_ids": [
+    "brindasalmari"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.65,
+      "evidence": [
+       "Linen one-piece ✨ Beautiful neckline embroidery 🌸 Light, elegant & effortlessly comfortable — perfect for your everyday look 🤍 DM for more details 💌 #brindasalm",
+       "1 of its items were judged relevant for this brand (average relevance 58)"
+      ],
+      "key": "brindasalmari",
+      "reason": "The rubric judged one of its items relevant for this brand with an average relevance score of 58.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0375": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0375",
+   "item_ids": [
+    "ushihaiiisha"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.62,
+      "evidence": [
+       "kept_items=1.0, relevance_sum=61.0 (1 of its items judged relevant for this brand)",
+       "\"giant plush hoodie. It's like a robe but not a robe.\""
+      ],
+      "key": "ushihaiiisha",
+      "reason": "The company offers a plush hoodie described as similar to a robe, indicating an adjacent product category to DudeRobe's robe offerings.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0376": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0376",
+   "item_ids": [
+    "ushihaiiisha"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "giant plush hoodie",
+       "It's like a robe but not a robe",
+       "1 of its items were judged relevant"
+      ],
+      "key": "ushihaiiisha",
+      "reason": "The company's item is similar to a robe, which is relevant to the DudeRobe brand, but it's not a direct robe product.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0377": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0377",
+   "item_ids": [
+    "allbirds"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.95,
+      "evidence": [
+       "Allbirds shoes",
+       "Swoveralls website"
+      ],
+      "key": "allbirds",
+      "reason": "Allbirds sells shoes, while Swoveralls sells overalls, so there is no product overlap.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-20b",
+    "provider": "groq"
+   }
+  },
+  "AR-0378": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0378",
+   "item_ids": [
+    "allbirds"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "benchmark names",
+       "research search",
+       "public snippets about shoes"
+      ],
+      "key": "allbirds",
+      "reason": "Allbirds is considered a competitor due to its presence in benchmarks, research searches, and public snippets that mention shoes, which is a related product category to Swoveralls.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0379": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-11T13:18:29Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.90 + openrouter/qwen/qwen3-coder:free 0.95",
+   "decision": "rejected",
+   "id": "AR-0379",
+   "item_ids": [
+    "hairmenstylez"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.9,
+      "evidence": [
+       "Public snippet mentions hairstyles for kids, not apparel.",
+       "No indication of selling overalls or related clothing."
+      ],
+      "key": "hairmenstylez",
+      "reason": "Hairmenstylez offers hair styling services, which do not compete with Swoveralls' apparel offerings.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.90 + openrouter/qwen/qwen3-coder:free 0.95 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0380": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0380",
+   "item_ids": [
+    "hairmenstylez"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.95,
+      "evidence": [
+       "Little Style Icons! ✂️😎 From classic cuts to trendy fades, there's a perfect look for every little superstar."
+      ],
+      "key": "hairmenstylez",
+      "reason": "hairmenstylez is a children's hair styling service, not an apparel brand like Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "qwen/qwen3-coder:free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0381": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0381",
+   "item_ids": [
+    "fitsbyconnor"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "public snippets: grwm ! how i style baggy oversized clothes for comfort and swag !! #styling #inspo #sweatpants #sweatpantsoutfit #fashion"
+      ],
+      "key": "fitsbyconnor",
+      "reason": "The data shows fitsbyconnor focuses on baggy oversized clothing and sweatpants, with no indication of selling overalls like Swoveralls, making it at best an adjacent fashion brand.",
+      "relevant": false,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0382": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0382",
+   "item_ids": [
+    "fitsbyconnor"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "rubric score 38",
+       "relevance_sum 66.0",
+       "public snippet about baggy oversized clothes and sweatpants",
+       "1 of its items judged relevant for this brand"
+      ],
+      "key": "fitsbyconnor",
+      "reason": "Low rubric score and relevance indicate limited relevance to Swoveralls, and the content focuses on baggy oversized clothes rather than overalls, suggesting it is not a direct competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0383": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0383",
+   "item_ids": [
+    "mirtaloncar"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "Public snippet shows a German-language post about an outfit set, with no mention of overalls or a product line.",
+       "No website or product information is provided; only Instagram activity is noted."
+      ],
+      "key": "mirtaloncar",
+      "reason": "The data provides no indication that this entity sells or manufactures overalls, so it is not a competitor of Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0384": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0384",
+   "item_ids": [
+    "mirtaloncar"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "1 of its items were judged relevant for this brand",
+       "average relevance 63"
+      ],
+      "key": "mirtaloncar",
+      "reason": "The company mirtaloncar has some relevant items but lacks clear evidence of being a direct competitor to Swoveralls.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0385": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0385",
+   "item_ids": [
+    "sassysandrak"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "public snippets: Showing off my outfit of the day ... #outfitoftheday ... (no mention of overalls or selling products)"
+      ],
+      "key": "sassysandrak",
+      "reason": "The data describes a personal Instagram outfit post with no indication that the account sells clothing comparable to Swoveralls, so it is not a competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0386": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0386",
+   "item_ids": [
+    "sassysandrak"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "website: not known",
+       "seen in: instagram",
+       "Showing off my outfit of the day for my size 14 midsize 51 year old body"
+      ],
+      "key": "sassysandrak",
+      "reason": "The data shows an individual Instagram outfit post with no evidence of a company selling competing apparel products.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0387": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0387",
+   "item_ids": [
+    "crazywiglady"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "Website not known; no product information provided.",
+       "Public snippet mentions leggings and hail damage, not overalls or related apparel."
+      ],
+      "key": "crazywiglady",
+      "reason": "The data shows no indication that crazywiglady sells overalls or similar products, so it is unlikely to be a competitor of Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0388": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0388",
+   "item_ids": [
+    "crazywiglady"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "relevance_sum=65.0",
+       "1 of its items were judged relevant"
+      ],
+      "key": "crazywiglady",
+      "reason": "The company has a relevance score and a relevant item, but the context suggests it may be a personal or lifestyle brand rather than a direct competitor to Swoveralls.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0389": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0389",
+   "item_ids": [
+    "transfans1"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "website: not known",
+       "rubric score: 38, relevance_sum 66 from only 1 item judged relevant",
+       "public snippets focus on trans‑glow‑up content, no mention of clothing or overalls"
+      ],
+      "key": "transfans1",
+      "reason": "The data shows no indication that transfans1 offers products similar to Swoveralls, so it is unlikely to be a competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0390": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0390",
+   "item_ids": [
+    "transfans1"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.5,
+      "evidence": [
+       "1 of its items were judged relevant for this brand",
+       "average relevance 66"
+      ],
+      "key": "transfans1",
+      "reason": "The company has some relevant items, but its low rubric score and unknown website suggest it may not be a direct competitor to Swoveralls.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0391": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0391",
+   "item_ids": [
+    "stephhcampbell"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "public snippets: These are my overalls… #traitors #loveisland #robrausch #snakewrangler #halloweencostume"
+      ],
+      "key": "stephhcampbell",
+      "reason": "The entry appears to be an individual TikTok user posting personal photos of overalls, not a company that sells overalls and thus is not a competitor to Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0392": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0392",
+   "item_ids": [
+    "stephhcampbell"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "These are my overalls…",
+       "rubric score 38",
+       "1 of its items judged relevant for this brand (average relevance 66)"
+      ],
+      "key": "stephhcampbell",
+      "reason": "Mentions overalls but has low rubric score and limited engagement, indicating only indirect relevance.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0393": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0393",
+   "item_ids": [
+    "gudiyausa1"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.55,
+      "evidence": [
+       "rubric score: 38, relevance_sum=66.0 (1 of its items judged relevant for this brand)",
+       "public snippets mention \"Christmas outfits\" and being \"stylish, cozy, and festive\""
+      ],
+      "key": "gudiyausa1",
+      "reason": "The company appears to sell festive clothing items, which are adjacent to Swoveralls' apparel focus, but there is no specific evidence it sells overalls.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0394": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0394",
+   "item_ids": [
+    "gudiyausa1"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "average relevance 66",
+       "1 of its items were judged relevant"
+      ],
+      "key": "gudiyausa1",
+      "reason": "The company has a high average relevance score and at least one item judged relevant to the Swoveralls brand.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0395": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0395",
+   "item_ids": [
+    "mommit"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "Elder millennials - explain how to do the wide pants / no tights trend as a casual dressing mom I’m in my 40s with kids.",
+       "1 of its items were judged relevant for this brand (average relevance 67)"
+      ],
+      "key": "mommit",
+      "reason": "Mommit provides fashion‑related content aimed at casual dressing, which is loosely related to Swoveralls' apparel focus but lacks clear product overlap.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0396": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0396",
+   "item_ids": [
+    "mommit"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "wide pants trend",
+       "casual dressing mom"
+      ],
+      "key": "mommit",
+      "reason": "The company mommit is mentioned in the context of a fashion trend related to wide pants, which could be adjacent to Swoveralls' product offerings.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0397": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0397",
+   "item_ids": [
+    "ivonnecruz2525"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.0,
+      "evidence": [
+       "public snippets mention JLO's lip balm",
+       "no mention of Swoveralls or similar products"
+      ],
+      "key": "ivonnecruz2525",
+      "reason": "The company's public snippets mention a lip balm product, which is unrelated to the Swoveralls brand.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0398": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0398",
+   "item_ids": [
+    "ivonnecruz2525"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.9,
+      "evidence": [
+       "public snippets: JLO’s new limited edition beso lip balm for the holidays. Be Like | JLO’s new limited edition beso lip balm for the holidays. Be Like",
+       "seen in: tiktok",
+       "rubric score: 38, relevance_sum: 67.0"
+      ],
+      "key": "ivonnecruz2525",
+      "reason": "The account is a TikTok profile posting about a celebrity lip balm product, not an overalls or apparel brand competing with Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0399": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0399",
+   "item_ids": [
+    "oglmove"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "everydaycomfortwear",
+       "builtinbra",
+       "rubric score: 38",
+       "relevance_sum: 64.0"
+      ],
+      "key": "oglmove",
+      "reason": "The company oglmove is likely a competitor of Swoveralls due to its similar product offerings and high relevance score.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0400": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0400",
+   "item_ids": [
+    "oglmove"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.5,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 64)",
+       "everydaycomfortwear",
+       "cozy days, polished looks, and absolutely no outfit compromises",
+       "bratops #builtinbra"
+      ],
+      "key": "oglmove",
+      "reason": "Oglmove focuses on everyday comfort wear including built-in bra tops, which may overlap with Swoveralls' comfort-oriented apparel but does not explicitly mention overalls.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0401": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0401",
+   "item_ids": [
+    "briannalotz"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "Winter loungewear you’ll never want to take off ... #winterloungewear #loungeset #amazonfinds"
+      ],
+      "key": "briannalotz",
+      "reason": "The data shows an influencer promoting winter loungewear, not a brand that sells overalls or directly competes with Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0402": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0402",
+   "item_ids": [
+    "briannalotz"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "Winter loungewear",
+       "loungeset",
+       "relevance_sum=67.0"
+      ],
+      "key": "briannalotz",
+      "reason": "The company briannalotz is likely an adjacent competitor because it promotes winter loungewear, which is related to Swoveralls' products, but there is no direct evidence of competition.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0403": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0403",
+   "item_ids": [
+    "shein"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "public snippets: ... Jumpsuit Women's Rompers Jumpers Overalls ...",
+       "rubric score mentions it as a benchmark name for the brand"
+      ],
+      "key": "shein",
+      "reason": "SHEIN offers jumpsuits and overalls, directly overlapping with Swoveralls' core product category.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0404": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0404",
+   "item_ids": [
+    "shein"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "Elenzga Multicolor Plant Print Jumpsuit Women's Rompers Jumpers Overalls",
+       "benchmark names",
+       "ads=73.0"
+      ],
+      "key": "shein",
+      "reason": "Shein is considered a direct competitor due to its similar product offerings, such as overalls, and its presence in benchmarks and ads.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0405": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0405",
+   "item_ids": [
+    "mizzenandmaincom"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "public snippets: A Father's Day Clothing Guide: Gifts + Outfits for Dad Tips for choosing Father's Day clothing gifts · Focus on fit and comfort first",
+       "signals: kept_items=1.0, relevance_sum=58.0"
+      ],
+      "key": "mizzenandmaincom",
+      "reason": "The company provides clothing guidance and items, placing it in a related apparel market to Swoveralls, though not specifically overalls.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0406": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0406",
+   "item_ids": [
+    "mizzenandmaincom"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "1 of its items were judged relevant",
+       "relevance_sum=58.0"
+      ],
+      "key": "mizzenandmaincom",
+      "reason": "The company has at least one item judged relevant to the Swoveralls brand with a high average relevance score.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0407": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0407",
+   "item_ids": [
+    "gqcom"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "public snippets: GQ's Father's Day Gift Guide, ... good denim"
+      ],
+      "key": "gqcom",
+      "reason": "GQ is a media outlet offering gift ideas, not a clothing brand that sells products competing with Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0408": {
+   "created": "2026-12-11T13:18:29Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0408",
+   "item_ids": [
+    "gqcom"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "1 of its items were judged relevant",
+       "wording overlaps the brand's market words (gift)"
+      ],
+      "key": "gqcom",
+      "reason": "The company gqcom is a media outlet providing gift guides and does not directly compete with Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
   }
  },
- "next": 313
+ "next": 409
 }
