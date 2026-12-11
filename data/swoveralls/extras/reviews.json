@@ -1023,6 +1023,16 @@
   }
  },
  "count": 307,
+ "counters_corrected": {
+  "at": "2026-12-11T09:36:20Z",
+  "now": {
+   "whitespace_only_changed": 24,
+   "widget_labels_stripped": 188
+  },
+  "was": {
+   "widget_labels_stripped": 212
+  }
+ },
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [
   {
@@ -4620,6 +4630,7 @@
   "the rendered product page itself (reviews written into the page, no app request)"
  ],
  "updated": "2026-12-10T13:03:01Z",
+ "whitespace_only_changed": 24,
  "widget_header_dropped": 56,
- "widget_labels_stripped": 212
+ "widget_labels_stripped": 188
 }

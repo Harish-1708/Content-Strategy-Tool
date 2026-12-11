@@ -278,6 +278,16 @@
   }
  },
  "count": 20,
+ "counters_corrected": {
+  "at": "2026-12-11T09:36:20Z",
+  "now": {
+   "whitespace_only_changed": 4,
+   "widget_labels_stripped": 0
+  },
+  "was": {
+   "widget_labels_stripped": 4
+  }
+ },
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [
   {
@@ -509,5 +519,6 @@
   "storefront.trustshop.io (found by watching the product page's own requests)"
  ],
  "updated": "2026-12-10T13:03:01Z",
- "widget_labels_stripped": 4
+ "whitespace_only_changed": 4,
+ "widget_labels_stripped": 0
 }
