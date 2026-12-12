@@ -23543,7 +23543,406 @@
     "model": "openrouter/free",
     "provider": "openrouter"
    }
+  },
+  "AR-0657": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-12T05:21:47Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.92 + openrouter/openrouter/free 0.85",
+   "decision": "rejected",
+   "id": "AR-0657",
+   "item_ids": [
+    "ravindrajourney"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.92,
+      "evidence": [
+       "Public snippet talks about tea, mindful moments, and hashtags like #MindfulMoments #ChaiPeCharcha, with no mention of clothing or overalls."
+      ],
+      "key": "ravindrajourney",
+      "reason": "The company's Instagram content focuses on tea and mindfulness, which does not align with Swoveralls' apparel business.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.92 + openrouter/openrouter/free 0.85 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0658": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0658",
+   "item_ids": [
+    "ravindrajourney"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.85,
+      "evidence": [
+       "Sometimes all it takes to reset the day is a hot cup of tea and a quiet pause.",
+       "#MindfulMoments #ChaiPeCharcha #TeaBreak"
+      ],
+      "key": "ravindrajourney",
+      "reason": "The provided snippet is about tea and mindful moments with no apparel products, providing no evidence it competes with Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0659": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0659",
+   "item_ids": [
+    "7thearthstudios"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.62,
+      "evidence": [
+       "rubric score 35 with relevance_sum=52 indicating 1 item judged relevant for Swoveralls",
+       "public snippet describes clothing style (organic fabric, silhouette, boxy top, structured below)",
+       "seen in meta_ads with ads=1.0"
+      ],
+      "key": "7thearthstudios",
+      "reason": "The company sells apparel with a focus on silhouettes and structured garments, making it an adjacent competitor to Swoveralls' clothing line.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0660": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0660",
+   "item_ids": [
+    "7thearthstudios"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.6,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 52)",
+       "Public snippet: The Silhouette That Holds. 520gsm Organic. Good style isn’t about more pieces. It’s about the shape they make together. Boxy on top. Wide and structured below."
+      ],
+      "key": "7thearthstudios",
+      "reason": "The company has a relevant item and the snippet describes garment shape similar to overalls, indicating direct competition.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0661": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0661",
+   "item_ids": [
+    "planetsisco"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "public snippets mention only a shopping bag and no apparel",
+       "no website or product info linking to overalls or clothing"
+      ],
+      "key": "planetsisco",
+      "reason": "The available data only references a shopping bag and provides no indication that planetsisco sells overalls or related apparel, so it is unlikely to be a competitor of Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0662": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0662",
+   "item_ids": [
+    "planetsisco"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 52)"
+      ],
+      "key": "planetsisco",
+      "reason": "The rubric explicitly judged one of planetsisco's items as relevant for Swoveralls based on an average relevance score of 52.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0663": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0663",
+   "item_ids": [
+    "hmblindo"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "public snippets: \"...butuh some comfort...\"",
+       "rubric score: 35, relevance_sum: 50.0"
+      ],
+      "key": "hmblindo",
+      "reason": "The data only mentions comfort and favorite products without specifying overalls or related apparel, so there is insufficient evidence to consider hmbl.indo a direct or adjacent competitor to Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0664": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0664",
+   "item_ids": [
+    "hmblindo"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "website: not known",
+       "1 of its items were judged relevant for this brand (average relevance 50)",
+       "kayaknya kamu butuh some comfort, deh! Makanya, hmbl mau bagi-bagi produk favorit"
+      ],
+      "key": "hmblindo",
+      "reason": "The snippets mention comfort products but provide no evidence hmbl.indo sells overalls or comparable apparel to Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0665": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0665",
+   "item_ids": [
+    "jesslourx"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "public snippets: \"BELLY APPROVED ✨🤎 Comfy, cosy & perfect for autumn season 🍂🍁 @Matalan Online These Co-ords are stunnnning for autumn!!! Perfect for everyday wear, comfortable\"",
+       "seen in: tiktok"
+      ],
+      "key": "jesslourx",
+      "reason": "The data only shows generic fashion promotion on TikTok with no indication of selling overalls, making it unlikely to be a direct or adjacent competitor to Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0666": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0666",
+   "item_ids": [
+    "jesslourx"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.65,
+      "evidence": [
+       "website: not known",
+       "seen in: tiktok",
+       "@Matalan Online These Co-ords are stunnnning for autumn!!! Perfect for everyday wear, comfortable"
+      ],
+      "key": "jesslourx",
+      "reason": "The block shows a TikTok post promoting Matalan co-ords with no evidence jesslourx sells overalls or similar products as a competing brand.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
+  },
+  "AR-0667": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0667",
+   "item_ids": [
+    "quaasiafashionfinds"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "public snippets: SpongeBob vibes, yellow bows, and the cutest little boots 💛💙 These girls understood the assignment!",
+       "signals: engagement=0.0, kept_items=1.0, posts=1.0, relevance_sum=51.0"
+      ],
+      "key": "quaasiafashionfinds",
+      "reason": "The available data only mentions SpongeBob-themed outfits and boots, with no indication that the company sells overalls or directly competes with Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0668": {
+   "created": "2026-12-12T05:21:47Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0668",
+   "item_ids": [
+    "quaasiafashionfinds"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.4,
+      "evidence": [
+       "Rubric score 35 (low) indicates limited relevance to Swoveralls",
+       "Relevance sum 51 with only 1 item judged relevant for this brand",
+       "Public snippet mentions SpongeBob vibes, yellow bows and cute boots, not overalls"
+      ],
+      "key": "quaasiafashionfinds",
+      "reason": "The brand sells overalls while the company's described items and low relevance suggest it is not a direct competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openrouter/free",
+    "provider": "openrouter"
+   }
   }
  },
- "next": 657
+ "next": 669
 }

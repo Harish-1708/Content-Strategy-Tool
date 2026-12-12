@@ -7927,22 +7927,22 @@
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 5,
+      "requests": 6,
       "tokens": 0
      }
     },
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 5,
+      "requests": 6,
       "tokens_in": 0,
       "tokens_out": 0
      }
     },
     "cost_usd": 0.0,
-    "failures": 5,
+    "failures": 6,
     "latency_ms": 0,
-    "requests": 5,
+    "requests": 6,
     "tokens_in": 0,
     "tokens_out": 0
    },
@@ -7950,22 +7950,22 @@
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 5,
+      "requests": 6,
       "tokens": 0
      }
     },
     "by_model": {
      "command-a-03-2025": {
       "cost_usd": 0.0,
-      "requests": 5,
+      "requests": 6,
       "tokens_in": 0,
       "tokens_out": 0
      }
     },
     "cost_usd": 0.0,
-    "failures": 5,
+    "failures": 6,
     "latency_ms": 0,
-    "requests": 5,
+    "requests": 6,
     "tokens_in": 0,
     "tokens_out": 0
    },
@@ -7973,39 +7973,39 @@
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 12,
-      "tokens": 9698
+      "requests": 18,
+      "tokens": 14786
      }
     },
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 12,
-      "tokens_in": 5463,
-      "tokens_out": 4235
+      "requests": 18,
+      "tokens_in": 8280,
+      "tokens_out": 6506
      }
     },
     "cost_usd": 0.0,
     "failures": 0,
-    "latency_ms": 11859,
-    "requests": 12,
-    "tokens_in": 5463,
-    "tokens_out": 4235
+    "latency_ms": 18429,
+    "requests": 18,
+    "tokens_in": 8280,
+    "tokens_out": 6506
    },
    "openrouter": {
     "by_lane": {
      "competitor_intelligence": {
       "cost_usd": 0.0,
-      "requests": 14,
-      "tokens": 44809
+      "requests": 20,
+      "tokens": 55912
      }
     },
     "by_model": {
      "openrouter/free": {
       "cost_usd": 0.0,
-      "requests": 12,
-      "tokens_in": 4937,
-      "tokens_out": 31571
+      "requests": 18,
+      "tokens_in": 7461,
+      "tokens_out": 40150
      },
      "qwen/qwen3-coder:free": {
       "cost_usd": 0.0,
@@ -8016,10 +8016,10 @@
     },
     "cost_usd": 0.0,
     "failures": 2,
-    "latency_ms": 1641203,
-    "requests": 14,
-    "tokens_in": 5757,
-    "tokens_out": 39052
+    "latency_ms": 1763618,
+    "requests": 20,
+    "tokens_in": 8281,
+    "tokens_out": 47631
    }
   }
  }
