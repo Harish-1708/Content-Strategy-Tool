@@ -107,10 +107,10 @@ jobs:
       - name: Refresh the story bank first
         if: inputs.refresh_story_bank
         continue-on-error: true
-        timeout-minutes: 50               # F27 2.4: the step ends before the job's 60 minutes, so the Save and Sheets steps always run
+        timeout-minutes: 10               # F28 R10: the refresh is a side job; 10 minutes of the job's 60 (the v26 timeout of 50 was put HERE by mistake and the brief step had none)
         shell: bash
         env:
-          PYTHONUNBUFFERED: "1"           # F27 2.4: the log streams live (it was held back until the process ended, so a slow brief looked like a hang)
+          PYTHONUNBUFFERED: "1"
           BRAND: ${{ inputs.brand }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
@@ -124,8 +124,10 @@ jobs:
       - name: Write the brief
         id: brief
         continue-on-error: true
+        timeout-minutes: 42               # F28 R10: the step that ran 57 minutes (Brief #23) now ends at 42, before the job's 60, so Sheets and Save always run. The brief's own budget (brief_budget_minutes, 35) stops NEW model calls; this is the hard stop for a call that overruns it
         shell: bash
         env:
+          PYTHONUNBUFFERED: "1"           # the log streams live (it was held back until the process ended, so a slow brief looked like a hang)
           BRAND: ${{ inputs.brand }}
           BRIEF: ${{ inputs.brief }}
           ASK: ${{ inputs.ask }}

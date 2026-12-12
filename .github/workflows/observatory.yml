@@ -131,7 +131,7 @@ concurrency:
 jobs:
   observatory:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120          # F28 R2: the judge run has an 80-minute budget of its own (observatory.yaml judge_minutes), so the job limit must be larger or a judge dispatch is cancelled before it saves
     env:
       FREEAPI_ENCRYPTION_KEY: ${{ secrets.FREEAPI_ENCRYPTION_KEY }}
       FREEAPI_ADMIN_PASSWORD: ${{ secrets.FREEAPI_ADMIN_PASSWORD }}

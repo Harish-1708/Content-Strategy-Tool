@@ -8,7 +8,7 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [probe-transcribe, transcribe, bakeoff, agent-browser-trial]
+        options: [probe-transcribe, transcribe, bakeoff, agent-browser-trial, engine-proof]
         default: probe-transcribe
       brand:
         description: "transcribe: the brand folder name"
@@ -70,7 +70,7 @@ jobs:
           ffmpeg -version | head -1
 
       - name: Install Lightpanda (bake-off engine)
-        if: inputs.action == 'bakeoff'
+        if: inputs.action == 'bakeoff' || inputs.action == 'engine-proof'
         continue-on-error: true
         run: |
           mkdir -p "$HOME/bin"
@@ -90,21 +90,27 @@ jobs:
           "$HOME/bin/obscura" --help | head -5
 
       - name: Install agent-browser (bake-off engine, public pages only)
-        if: inputs.action == 'bakeoff' || inputs.action == 'agent-browser-trial'
+        if: inputs.action == 'bakeoff' || inputs.action == 'agent-browser-trial' || inputs.action == 'engine-proof'
         continue-on-error: true
         run: |
           npm install -g agent-browser
           agent-browser install --with-deps
 
+      - name: Install Chromium for Playwright (the engine-proof fall-back engine)
+        if: inputs.action == 'engine-proof'
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
       - name: Cache VibeASR (the CPU build of VibeVoice-ASR and its model)
-        if: inputs.action != 'bakeoff' && inputs.action != 'agent-browser-trial' && vars.VIBEASR_COMMAND == ''
+        if: inputs.action != 'bakeoff' && inputs.action != 'agent-browser-trial' && inputs.action != 'engine-proof' && vars.VIBEASR_COMMAND == ''
         uses: actions/cache@v5
         with:
           path: ~/VibeASR.cpp
           key: vibeasr-v2
 
       - name: Install VibeVoice-ASR (microsoft/VibeASR.cpp, MIT licence, CPU only)
-        if: inputs.action != 'bakeoff' && inputs.action != 'agent-browser-trial' && vars.VIBEASR_COMMAND == ''
+        if: inputs.action != 'bakeoff' && inputs.action != 'agent-browser-trial' && inputs.action != 'engine-proof' && vars.VIBEASR_COMMAND == ''
         run: |
           # The earlier step was `continue-on-error`, which turned exit 127 (a command not found: the removed `huggingface-cli`) into a green check. A failure now writes an ERROR annotation, a line in the job summary
           # and VIBEASR_INSTALL_ERROR, which the probe prints on VibeVoice's own line. The run still goes on, because the other three backends do not depend on this.
@@ -142,7 +148,7 @@ jobs:
           espeak-ng -w data/_probe/probe_speech.wav "This is a test of the transcription chain. One, two, three." && ls -la data/_probe/probe_speech.wav
 
       - name: Install the local transcription backup (Faster-Whisper)
-        if: inputs.action != 'bakeoff' && inputs.action != 'agent-browser-trial'
+        if: inputs.action != 'bakeoff' && inputs.action != 'agent-browser-trial' && inputs.action != 'engine-proof'
         continue-on-error: true
         run: pip install "faster-whisper==1.1.1" "av==13.1.0"          # a pinned, compatible pair: the unpinned install broke with "unexpected keyword argument metadata_errors"
 
@@ -169,6 +175,7 @@ jobs:
             probe-transcribe) python -m contentintel stage --action probe-transcribe 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
             transcribe) python -m contentintel stage --action transcribe --brand "$BRAND" --url "$URL" --source "$SOURCE" --language "$LANGUAGE" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
             agent-browser-trial) python -m contentintel agent-browser-trial --site "$TRIAL_SITE" --url "$URL" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
+            engine-proof) python -m contentintel.engines proof $(echo "$BAKEOFF_URLS" | tr ',' ' ') 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
             bakeoff) python -m contentintel stage --action bakeoff --bakeoff-urls "$BAKEOFF_URLS" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
           esac
 
