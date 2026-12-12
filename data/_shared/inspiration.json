@@ -1256,6 +1256,96 @@
    "adapted": {
     "defi_snacks": {
      "claims_needed": [
+      "The crunch level is comparable to a 2000s hip‑hop beat drop"
+     ],
+     "concept": "Snack‑by‑Snack Micro‑Review",
+     "cta": "Drop a comment with your favorite Defi flavor and hit subscribe for the next taste‑track review!",
+     "hook": "Defi Snacks’ crunch is so addictive it’s practically a beat‑drop in your mouth!",
+     "moments": [
+      "First bite: the snap that echoes the opening hook of a 2000s hip‑hop track.",
+      "Flavor burst: a savory chorus that layers salt, spice, and a hint of nostalgia.",
+      "Texture contrast: the buttery bridge that smooths the crunch into a silky finish.",
+      "Packaging pop: the bright, glossy design that feels like a vinyl sleeve.",
+      "Second snack: a sweet counterpart that flips the rhythm with caramel and sea‑salt."
+     ],
+     "music_feel": "glossy 2000s‑era hip‑hop/R&B production with crisp vocal delivery and melodic br",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [
+      "The product is made from premium cotton",
+      "The product is eco‑friendly"
+     ],
+     "concept": "DudeRobe Track‑by‑Track Review",
+     "cta": "Grab your DudeRobe now and feel the beat of comfort.",
+     "hook": "DudeRobe’s fabric feels like a glossy 2000s R&B beat—smooth, crisp, and nostalgic.",
+     "moments": [
+      "Unboxing: the packaging hits a crisp hook that sets the tone.",
+      "First wear: the fit slides in like a melodic bridge, instantly comfortable.",
+      "Delivery: the speed feels like a punchy drop, arriving faster than expected."
+     ],
+     "music_feel": "glossy 2000s‑era hip‑hop/R&B production with crisp vocal delivery and melodic br",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [
+      "The Swooveralls 'Swoosh' motif is the most unforgettable hook in 2000s-inspired hip-hop."
+     ],
+     "concept": "Swooveralls Sound Review",
+     "cta": "Drop a comment if you feel the Swoosh vibe!",
+     "hook": "The Swooveralls 'Swoosh' motif is the most unforgettable hook in 2000s-inspired hip-hop.",
+     "moments": [
+      "Track 1 – The Swoosh Intro: crisp vocal hook, boom‑bap beat, nostalgic feel.",
+      "Track 2 – The Swooveralls Beat: smooth bassline, melodic bridge, playful flow.",
+      "Track 3 – The Swooveralls Bridge: glitchy synth, crisp vocal ad‑libs, nostalgic hook – overall 8/10."
+     ],
+     "music_feel": "glossy 2000s‑era hip‑hop/R&B production with crisp vocal delivery and melodic br",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-12T05:45:24Z",
+   "id": "archive-28a01bde",
+   "marketing": {
+    "creative": true,
+    "originality": 0.33,
+    "resonance": 0.8,
+    "score": 0.644,
+    "trend": 0.7,
+    "trend_basis": "comments 19 vs upvotes 6; strong debate signals; niche topic with high engagement",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "Bold stance format fuels discussion among music fans and can drive share-through controversy and advocacy."
+   },
+   "mechanism": {
+    "emotion": "passionate, nostalgic, playful, opinionated",
+    "fit": 0.92,
+    "format": "Track-by-track micro-review with bold stance and motif-driven hooks; two or more tracks analyzed in a single post/video,",
+    "hook": "Lead with a strong claim about a distinctive sonic element (e.g., a quirky motif or the beat) to spark debate (Transformers motif; 'china town type beat').",
+    "music_feel": "glossy 2000s-era hip-hop/R&B production; crisp vocal delivery; melodic bridges; ",
+    "occasions": [
+     "fan debates and discussions",
+     "album retrospectives and anniversaries",
+     "nostalgia-driven social posts",
+     "playlist curation and throwback challeng"
+    ],
+    "structure": "Open with stance; quick, track-specific notes on what stands out (verses/flow, beat, bridge); brief comparison or contrast; conclude with a verdict/rating.",
+    "why": "It's a reusable, bite-sized format that provokes opinions through concrete sonic notes and a provocative motif, adaptable to any artist or album."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 19,
+    "community": "ChrisBrown",
+    "posted": "2026-03-02",
+    "upvotes": 6
+   },
+   "source": "archive",
+   "title": "Lets Talk About Graffiti: I wanna start discussions about his albums since nobody I know wants to discuss Chris Brown's music.",
+   "url": "https://www.reddit.com/r/ChrisBrown/comments/1risd2f/lets_talk_about_graffiti_i_wanna_start/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [
       "taste and quality of Defi Snacks",
       "variety of flavors and products offered by Defi Snacks"
      ],
@@ -2058,6 +2148,108 @@
    "source": "archive",
    "title": "Sandbox Philosophy and the Thoughtful Creator Renaissance: Why 2026 YouTube is Quietly Shifting Toward Depth Over Slop",
    "url": "https://www.reddit.com/r/HotTakeYouTubers/comments/1unrpz6/sandbox_philosophy_and_the_thoughtful_creator/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [
+      "All submissions are original user-generated content shared with permission.",
+      "Remasters use lossless archival masters and are genuinely upscaled to 4K.",
+      "Original creators will be credited and contacted before publication."
+     ],
+     "concept": "Snackstalgia Remastered",
+     "cta": "Send us your forgotten snack-time clips—we’ll remaster them daily at 21:00 GMT and credit every orig",
+     "hook": "Turning old, low-res snack-time clips into a glowing 4K shared memory—preserving every crumb and laugh.",
+     "moments": [
+      "A camcorder clip of a late-night snack table, restored to show every crumb and grin.",
+      "A flip-phone video of the first bite, now warm and vivid in 4K.",
+      "Two friends splitting a bag, with their laughter rebuilt frame by frame.",
+      "A 2008 birthday snack spread, colors brought back to life.",
+      "A golden-hour vending machine run, remastered as a tiny epic.",
+      "The original creator’s name pinned beneath the fresh upload."
+     ],
+     "music_feel": "Uplifting, warm orchestral swells with soft synth pads—grand yet intimate, like ",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [
+      "‘4K restoration’ quality standard",
+      "‘Lossless archival masters’ used for upscaling",
+      "Consistent daily uploads at 21:00 GMT"
+     ],
+     "concept": "Comfort Rewind",
+     "cta": "Send us your old robe moments and watch them live again—restored every day at 21:00 GMT.",
+     "hook": "Bringing old, low-res lounging memories back as a crisp, warm 4K experience—nostalgia in comfort.",
+     "moments": [
+      "A grainy 90s home video of someone slipping into a robe after a long day, restored to rich, warm detail.",
+      "A VHS clip of a lazy Sunday morning with coffee and a robe, now sharp and glowing.",
+      "A family holiday recording where everyone is in robes, upscaled from blurry to beautifully clear.",
+      "An early webcam video of a cozy movie night, stabilized and remastered.",
+      "A community-submitted clip of a robe’s ‘first wear,’ preserved like a cinematic memory."
+     ],
+     "music_feel": "Uplifting, warm, nostalgic score—gentle piano and soft strings building to a swe",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [
+      "All restorations are made from original source tapes or files",
+      "Every original uploader is credited and contacted before publishing",
+      "The archive is stored in lossless digital format"
+     ],
+     "concept": "Swoveralls Time Capsule",
+     "cta": "Submit your forgotten Swoveralls clips at swoveralls.com/rewind—two restored every day at 21:00 GMT.",
+     "hook": "Every memory deserves to be seen clearly—your Swoveralls history, remastered for tomorrow.",
+     "moments": [
+      "An old camcorder tape, worn and dusty, labeled with a Sharpie date",
+      "A 4:3 clip of a backyard gathering, a faded Swoveralls logo barely visible in the grain",
+      "The footage stutters, then expands to widescreen as sharpness blooms across every detail",
+      "A close-up of hands holding the same tape, now digitized, and a quiet smile",
+      "On-screen text: 'Sent in by @vintagevee—thank you for preserving this day.'",
+      "A countdown to the next upload: two restorations every evening at 21:00 GMT"
+     ],
+     "music_feel": "Warm, expansive orchestral swell with a subtle lo-fi texture at first, blooming ",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-12T05:45:24Z",
+   "id": "archive-d8ecd532",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.85,
+    "score": 0.61,
+    "trend": 0.15,
+    "trend_basis": "low engagement (4 upvotes, 2 comments) suggests niche or slow burn; but long-term nostalgia framing could grow",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "Heritage-focused, premium-quality remasters tap into nostalgia while honoring creators, a scalable platform for communities."
+   },
+   "mechanism": {
+    "emotion": "Nostalgic, warm, reverent, community-driven—making viewers feel that their share",
+    "fit": 0.9,
+    "format": "Daily remastered video series: restoring and upscaling old user-generated content, releasing two restored clips per day ",
+    "hook": "Turning old, low-res community memories into a premium 4K experience—'nostalgia in motion.' The promise of preserving and honoring the past.",
+    "music_feel": "Uplifting nostalgic scores that amplify emotional resonance—likely epic, sweepin",
+    "occasions": [
+     "anniversary or milestone campaigns",
+     "year-end retrospectives",
+     "product heritage moments",
+     "community appreciation events",
+     "launch of a new edition or remastered pr"
+    ],
+    "structure": "Consistent daily uploads at a fixed time (21:00 GMT), quality over speed, using lossless archival masters, with a call for community engagement and original creators.",
+    "why": "Because any brand can transform its archived user content into a premium daily nostalgia ritual that builds community and emotional loyalty."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 2,
+    "community": "CoDCompetitive",
+    "posted": "2025-12-17",
+    "upvotes": 4
+   },
+   "source": "archive",
+   "title": "[YTPROJECT] Fragmovies Remastered — Nostalgia in Motion",
+   "url": "https://www.reddit.com/r/CoDCompetitive/comments/1ppa7cu/ytproject_fragmovies_remastered_nostalgia_in/"
   },
   {
    "adapted": {
@@ -3380,6 +3572,96 @@
   {
    "adapted": {
     "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Defi Nostalgia",
+     "cta": "Share your own snack revival moment in the comments.",
+     "hook": "I decided to reach for Defi Snacks and it’s bringing me so much joy",
+     "moments": [
+      "I first loved the simple snap of the Defi Snacks wrapper during late-night study breaks.",
+      "Back then, price and the hunt for a store felt like barriers—long lines and friction kept me from reaching for it.",
+      "Over time the ritual faded as access stayed awkward and I found less space for small comforts.",
+      "Now rediscovery is easy again—one quick online add-to-cart or a short detour on the way home.",
+      "The tiny moment of joy arrives with the wrapper crackle and a quiet, content smile when I take the first bite."
+     ],
+     "music_feel": "Soft lo-fi or warm ambient synth with a gentle nostalgic pulse.",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "The Return to Comfort",
+     "cta": "Rediscover your downtime.",
+     "hook": "I decided to start wearing a robe again and it’s bringing me so much joy",
+     "moments": [
+      "Thinking back to those oversized hotel robes from childhood trips where I felt completely cozy",
+      "The years of just using a towel that never stayed put or feeling a draft the second I stepped out of the shower",
+      "The moment I put on my DudeRobe and realized I didn't have to choose between comfort and coverage",
+      "That first quiet morning coffee, wrapped up and feeling completely at ease in my own house"
+     ],
+     "music_feel": "Soft lo-fi with a warm ambient synth and a gentle, nostalgic pulse",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [
+      "Swoveralls have functional pockets",
+      "Swoveralls can be worn as an alternative to pants",
+      "Swoveralls remain comfortable after being stored for a while"
+     ],
+     "concept": "Re-Discovery Comfort",
+     "cta": "Pull them out. Put them on. Let the joy come back.",
+     "hook": "I decided to give my Swoveralls another shot, and it’s bringing me so much joy.",
+     "moments": [
+      "Back when I first wore them, it was that perfect afternoon where I didn’t have to choose between cozy and put-together —",
+      "Then life got busy and I told myself real pants were necessary, so they got pushed deeper into the drawer.",
+      "Now, with nowhere urgent to be, I pulled them out again — and suddenly the easiest choice I’ve made all week.",
+      "Small joy: slow coffee in the morning, my phone in one pocket, a snack in the other, still in my Swoveralls, and no need"
+     ],
+     "music_feel": "Soft lo-fi with warm ambient synth and a gentle nostalgic pulse, like a favorite",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-12T05:45:24Z",
+   "id": "archive-6bfe185f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.75,
+    "score": 0.525,
+    "trend": 0.25,
+    "trend_basis": "upvotes 38 vs comments 2; high passive engagement but limited discussion; indicates steady but not surging trend",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "Relatable nostalgia hook with a simple narrative arc scales easily and taps into universal feelings of rewatch joy."
+   },
+   "mechanism": {
+    "emotion": "Warm nostalgia, relief, bittersweet time-passing, and quiet contentment",
+    "fit": 0.9,
+    "format": "First-person confessional text post or video with a simple emotional status update as the opening line",
+    "hook": "Opening with a bare emotional statement: 'I decided to rewatch [thing] and it’s bringing me so much joy' — instantly familiar, low-key, and curiosity-driving",
+    "music_feel": "Soft lo-fi or warm ambient synth with a gentle nostalgic pulse — the sound of sc",
+    "occasions": [
+     "Streaming-library drops",
+     "Back-to-school transitions",
+     "Anniversary or 'it’s been X years' momen",
+     "Seasonal rewatches (winter holidays, sum",
+     "Product relaunches or reissues"
+    ],
+    "structure": "Past connection (when you first loved it) → the barriers that ended it (cost, access, inconvenience) → the present re-discovery (it's suddenly easy again) → a concrete small moment of joy from the rev",
+    "why": "This mechanism works for any brand with a beloved past product or piece of content, because it turns a personal return into a universal story of rediscovery and comfort."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 2,
+    "community": "BokuNoHeroAcademia",
+    "posted": "2026-06-13",
+    "upvotes": 38
+   },
+   "source": "archive",
+   "title": "I’m decided to rewatch the anime and it’s bringing me so much joy",
+   "url": "https://www.reddit.com/r/BokuNoHeroAcademia/comments/1u52zta/im_decided_to_rewatch_the_anime_and_its_bringing/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
      "claims_needed": [
       "taste is superior to other snack brands",
       "price is affordable",
@@ -3469,6 +3751,99 @@
    "source": "archive",
    "title": "Thoughts on the entire game: the issues and a short review on each route (a whopping 4500 words)",
    "url": "https://www.reddit.com/r/LastDefenseAcademy/comments/1u2vcs6/thoughts_on_the_entire_game_the_issues_and_a/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [
+      "Flavor descriptors and taste notes that would need tasting verification",
+      "Packaging features claimed on the product (reclosable, recyclable) would need verification",
+      "Any health or nutrition claims about the snacks would require verification",
+      "Claims about the brand’s voice or character authenticity should be verifiable"
+     ],
+     "concept": "First Bite Impressions",
+     "cta": "Drop your own first impressions or tell me which Defi Snack you’d want to see next.",
+     "hook": "I'm trying Defi Snacks for the first time, so everything is fresh in my mind.",
+     "moments": [
+      "First: Packaging visuals and product art—colors, typography, and shelf presence that catch the eye.",
+      "Secondly: Brand voice in copy and playful banter on the packaging—tone that feels warm and approachable.",
+      "Third: Unboxing and tasting flow—ease of opening, aroma, bite release, and how the texture meets expectations.",
+      "Fourth: Aftertaste and feeling—how the snack lands emotionally and what it makes me think about the Defi world."
+     ],
+     "music_feel": "not applicable (text post)",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "First DudeRobe Feel",
+     "cta": "Tell me about your first DudeRobe moment—I’d love to compare notes.",
+     "hook": "I’m writing this during my first pass with the DudeRobe, so everything is still fresh in my mind.",
+     "moments": [
+      "Safety note: no spoilers, no verdicts, no hurry—just me, the DudeRobe, and some warm rambling.",
+      "First: that first look. The DudeRobe arrives without a script, and I already like the vibe.",
+      "Secondly: the way it settles in around me—or maybe I settle into it—and suddenly the day feels a little softer.",
+      "Thirdly: the small details. I keep noticing little things I want to come back to, like inside jokes forming between me a",
+      "I’m already planning a second pass, because first impressions are just the opening scene."
+     ],
+     "music_feel": "not applicable (text post); if voiced, warm, low-key, and cozy narration.",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [
+      "Fit is comfortable",
+      "Pockets are roomy",
+      "Fabric is breathable"
+     ],
+     "concept": "First Wear Vibes",
+     "cta": "Try them out and feel the comfort yourself.",
+     "hook": "I'm writing this during my first wear, so everything is fresh in my mind.",
+     "moments": [
+      "First, the fit feels like a gentle hug that stays in place.",
+      "Secondly, the pockets are surprisingly roomy, perfect for my phone and keys.",
+      "Third, the fabric feels breathable and soft against my skin."
+     ],
+     "music_feel": "Not applicable",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-12T05:45:24Z",
+   "id": "archive-ca9fab7c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.28,
+    "resonance": 0.6,
+    "score": 0.512,
+    "trend": 0.65,
+    "trend_basis": "more comments (17) than upvotes (10); discussion-heavy during launch-week threads",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "Structured micro-sections cater to debate-loving audiences and early-access readers seeking digestible takeaways."
+   },
+   "mechanism": {
+    "emotion": "enthusiastic, affectionate, warmly rambly",
+    "fit": 0.8,
+    "format": "Text-based, live-first impressions post with a clear, labeled micro-structure and a safety note at the top.",
+    "hook": "I'm writing this during my first playthrough, so everything is fresh in my mind.",
+    "music_feel": "not applicable (text post); if voiceover, warm, low-key, cozy narration",
+    "occasions": [
+     "new game releases and launch week thread",
+     "first-impression or diary-style reviews",
+     "spoiler-aware discussion threads",
+     "product or media launches that benefit f"
+    ],
+    "structure": "Opening safety/disclaimer; three labeled micro-sections (First, Secondly, Third) that zoom in on core elements (graphics/voice acting, banter/dialogue flow, controls or camera); casual, rambling progr",
+    "why": "The mechanism uses a modular, live-impression format with a disclaimer and three focused micro-sections, making it easy to reuse for any brand or product."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 17,
+    "community": "Pricefield",
+    "posted": "2026-03-12",
+    "upvotes": 10
+   },
+   "source": "archive",
+   "title": "[Spoilers][DE][TW/CW] First impressions",
+   "url": "https://www.reddit.com/r/Pricefield/comments/1rrefgj/spoilersdetwcw_first_impressions/"
   },
   {
    "adapted": {
@@ -3642,8 +4017,8 @@
    "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
   }
  ],
- "judged_this_run": 24,
- "marketing_judged": 41,
+ "judged_this_run": 13,
+ "marketing_judged": 45,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "reject_line": {
@@ -3653,6 +4028,134 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-f4dcc76e",
+   "reason": "mechanism fit 0.55 is below the 0.60 line",
+   "set_aside_at": "2026-12-12T05:45:24Z",
+   "source": "archive",
+   "title": "[Short] THE NEW HOUSE (Supernatural Horror / Suspense) - 10-12 Pages",
+   "url": "https://www.reddit.com/r/ProduceMyScript/comments/1uzq3k7/short_the_new_house_supernatural_horror_suspense/"
+  },
+  {
+   "id": "archive-0a0f608b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.1,
+    "score": 0.16,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-12T05:45:24Z",
+   "source": "archive",
+   "title": "Unique RuneScape Videos to Watch From the Month of March 2026",
+   "url": "https://www.reddit.com/r/runescape/comments/1swiu1t/unique_runescape_videos_to_watch_from_the_month/"
+  },
+  {
+   "id": "archive-ac52fa30",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.3,
+    "score": 0.383,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-12T05:45:24Z",
+   "source": "archive",
+   "title": "MGMT Database: UK Drill × Anime × Gaming Fusion Manifold",
+   "url": "https://www.reddit.com/r/joker_sacs/comments/1qax56m/mgmt_database_uk_drill_anime_gaming_fusion/"
+  },
+  {
+   "id": "archive-f8cdc27f",
+   "marketing": {
+    "creative": false,
+    "originality": 0.3,
+    "resonance": 0.2,
+    "score": 0.208,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-12T05:45:24Z",
+   "source": "archive",
+   "title": "My last viewing of Spider-Man: Brand New Day",
+   "url": "https://www.reddit.com/r/marvelstudios/comments/1vvxwoa/my_last_viewing_of_spiderman_brand_new_day/"
+  },
+  {
+   "id": "archive-adc25bd0",
+   "marketing": {
+    "creative": false,
+    "originality": 0.2,
+    "resonance": 0.1,
+    "score": 0.168,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-12T05:45:24Z",
+   "source": "archive",
+   "title": "KEFINE ARNAR: Hybrid Planar Precision",
+   "url": "https://www.reddit.com/r/IemReviews/comments/1tncru1/kefine_arnar_hybrid_planar_precision/"
+  },
+  {
+   "id": "archive-0945ade7",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.1,
+    "score": 0.122,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-12T05:45:24Z",
+   "source": "archive",
+   "title": "VideoClawBot Review: I Used it for 3 Days (My Results)",
+   "url": "https://www.reddit.com/r/ShareAiPrompts/comments/1te9z0h/videoclawbot_review_i_used_it_for_3_days_my/"
+  },
+  {
+   "id": "archive-65c9161a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.1,
+    "score": 0.153,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-12T05:45:24Z",
+   "source": "archive",
+   "title": "Video ClawBot Review: I Used it for 3 Days (My Results)",
+   "url": "https://www.reddit.com/r/ShareAiPrompts/comments/1teas1r/video_clawbot_review_i_used_it_for_3_days_my/"
+  },
+  {
+   "id": "archive-9ab3aa43",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.2,
+    "score": 0.178,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-12T05:45:24Z",
+   "source": "archive",
+   "title": "Did Santa bring you a new iPhone? I built two apps to help you make 2026 your best year yet",
+   "url": "https://www.reddit.com/r/iosapps/comments/1pvnpqu/did_santa_bring_you_a_new_iphone_i_built_two_apps/"
+  },
+  {
+   "id": "archive-842746d9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.4,
+    "score": 0.513,
+    "verdict": "worth testing"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-12T05:45:24Z",
+   "source": "archive",
+   "title": "Field Guide to Modern NPC's #2",
+   "url": "https://www.reddit.com/r/CoherencePhysics/comments/1tsucjs/field_guide_to_modern_npcs_2/"
+  },
   {
    "id": "archive-c4969504",
    "reason": "mechanism fit 0.20 is below the 0.60 line",
@@ -4540,5 +5043,5 @@
    "url": "https://www.reddit.com/r/LetYourGeekSideshow/comments/1ufh99n/sideshow_quiz_which_iconic_summer_blockbuster_are/"
   }
  ],
- "updated_at": "2026-12-11T18:00:27Z"
+ "updated_at": "2026-12-12T05:45:24Z"
 }

@@ -7923,6 +7923,29 @@
    }
   },
   "2026-12-12": {
+   "bazaarlink": {
+    "by_lane": {
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 13,
+      "tokens": 33371
+     }
+    },
+    "by_model": {
+     "bazaarlink/auto:free": {
+      "cost_usd": 0.0,
+      "requests": 13,
+      "tokens_in": 7749,
+      "tokens_out": 25622
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 330463,
+    "requests": 13,
+    "tokens_in": 7749,
+    "tokens_out": 25622
+   },
    "cloudflare": {
     "by_lane": {
      "competitor_intelligence": {
@@ -7975,6 +7998,11 @@
       "cost_usd": 0.0,
       "requests": 18,
       "tokens": 14786
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens": 7927
      }
     },
     "by_model": {
@@ -7983,14 +8011,20 @@
       "requests": 18,
       "tokens_in": 8280,
       "tokens_out": 6506
+     },
+     "openai/gpt-oss-20b": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens_in": 1532,
+      "tokens_out": 6395
      }
     },
     "cost_usd": 0.0,
-    "failures": 0,
-    "latency_ms": 18429,
-    "requests": 18,
-    "tokens_in": 8280,
-    "tokens_out": 6506
+    "failures": 1,
+    "latency_ms": 25829,
+    "requests": 23,
+    "tokens_in": 9812,
+    "tokens_out": 12901
    },
    "openrouter": {
     "by_lane": {
@@ -8020,6 +8054,52 @@
     "requests": 20,
     "tokens_in": 8281,
     "tokens_out": 47631
+   },
+   "pollinations": {
+    "by_lane": {
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 26202
+     }
+    },
+    "by_model": {
+     "pollinations/openai-fast": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens_in": 5946,
+      "tokens_out": 20256
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 3,
+    "latency_ms": 133855,
+    "requests": 12,
+    "tokens_in": 5946,
+    "tokens_out": 20256
+   },
+   "requesty": {
+    "by_lane": {
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 1035
+     }
+    },
+    "by_model": {
+     "requesty/google/gemma-4-31b-it": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 296,
+      "tokens_out": 739
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 21579,
+    "requests": 1,
+    "tokens_in": 296,
+    "tokens_out": 739
    }
   }
  }
