@@ -1,0 +1,43 @@
+"""One line per AI job for the run summary (F29 5.3): which provider answered it, why that provider (the measured order it came from), and what fell back.
+
+Read from two files the platform already keeps: data/_shared/ai_usage.json (every call: provider, lane, ok or failed) and data/_shared/ai_rankings.json (the order the retest or the daily health run measured, with its date). Nothing is invented: a job with no calls today is not listed, and a job with no measured order says its order is the seeded one."""
+import json
+from pathlib import Path
+
+
+def _read(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def job_lines(shared_dir, now):
+    """['AI job <lane>: answered by <provider> (N of M calls) ...'] for every lane that was called today, best-used provider first."""
+    usage = (_read(Path(shared_dir) / "ai_usage.json").get("days") or {}).get(str(now)[:10]) or {}
+    ranks = _read(Path(shared_dir) / "ai_rankings.json")
+    per = {}
+    for provider, b in usage.items():
+        for lane, lb in (b.get("by_lane") or {}).items():
+            per.setdefault(lane, {})[provider] = (int(lb.get("requests", 0)), int(b.get("failures", 0)), int(b.get("requests", 0)))
+    out = []
+    for lane in sorted(per):
+        rows = sorted(per[lane].items(), key=lambda kv: -kv[1][0])
+        total = sum(v[0] for _p, v in rows)
+        top = rows[0]
+        job = (ranks.get("jobs") or {}).get(lane) or {}
+        order = [r.get("provider") for r in job.get("ranking") or []]
+        why = (f"first in the order measured {str(job.get('generated_at') or ranks.get('measured_at') or '')[:10]} (" + " > ".join(order[:3]) + ")") if order and order[0] == top[0] \
+            else ("the measured order puts " + str(order[0]) + " first, but it did not answer most calls (a fallback took over)" if order else "no measured order for this job: the seeded order is used")
+        fell = [f"{p} {v[0]}" for p, v in rows[1:]]
+        out.append(f"AI job {lane}: answered by {top[0]} ({top[1][0]} of {total} call(s)); why: {why}; others used: " + (", ".join(fell) if fell else "none"))
+    return out
+
+
+def print_jobs(shared_dir=None, now=""):
+    if not shared_dir:
+        return
+    from datetime import datetime, timezone
+    now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for line in job_lines(shared_dir, now):
+        print(line)
