@@ -148,7 +148,7 @@ DEFAULTS = {
         "enabled": True, "min_score": 35, "auto_monitor_score": 65, "auto_monitor_max": 50, "max_monitored": 100, "probe_max": 8,
         "min_appearances": 1, "lookup_max": 8,
         # who a candidate is, from several sources, and an AI second opinion beside the rubric (a person reviews every verdict)
-        "enrich": True, "enrich_max": 8, "min_confidence": 0.7, "agent_reach_calls": 12, "judge": True, "judge_max": 16, "judge_run_max": 70, "judge_minutes": 30,
+        "enrich": True, "enrich_max": 8, "min_confidence": 0.7, "agent_reach_calls": 12, "judge": True, "judge_max": 16, "judge_run_max": 40, "judge_minutes": 80,
     },
     "youtube": {"daily_unit_cap": 3000, "max_channels": 25, "videos_per_channel": 50, "search_calls_per_run": 2, "min_videos_for_median": 4,
                 "outlier_min_multiple": 2.0, "trend_window_days": 7, "trend_min_hours": 12, "trend_min_multiple": 2.0},
@@ -183,7 +183,7 @@ _RANGES = {   # (section, key): (minimum, maximum)
     ("social", "max_per_competitor"): (0, 6), ("social", "min_change_pct"): (0, 100), ("social", "max_discovery_per_run"): (0, 60), ("feeds", "max_items"): (10, 5000), ("retry", "attempts"): (1, 10), ("retry", "backoff_seconds"): (0, 60), ("crawl", "max_pages"): (1, 200), ("crawl", "depth"): (0, 6),
     ("discovery", "min_score"): (0, 100), ("discovery", "auto_monitor_score"): (0, 100), ("discovery", "auto_monitor_max"): (0, 50),
     ("discovery", "max_monitored"): (1, 100), ("discovery", "probe_max"): (0, 50), ("discovery", "lookup_max"): (0, 50), ("discovery", "min_appearances"): (1, 100),
-    ("discovery", "enrich_max"): (0, 30), ("discovery", "min_confidence"): (0.3, 0.99), ("discovery", "agent_reach_calls"): (0, 60), ("discovery", "judge_max"): (0, 200), ("discovery", "judge_run_max"): (0, 200), ("discovery", "judge_minutes"): (1, 45),
+    ("discovery", "enrich_max"): (0, 30), ("discovery", "min_confidence"): (0.3, 0.99), ("discovery", "agent_reach_calls"): (0, 60), ("discovery", "judge_max"): (0, 200), ("discovery", "judge_run_max"): (0, 200), ("discovery", "judge_minutes"): (1, 110),
     ("youtube", "daily_unit_cap"): (0, 10000), ("youtube", "max_channels"): (0, 200), ("youtube", "videos_per_channel"): (4, 500),
     ("youtube", "search_calls_per_run"): (0, 20), ("youtube", "min_videos_for_median"): (4, 50), ("youtube", "outlier_min_multiple"): (1, 20),
     ("youtube", "trend_window_days"): (1, 60), ("youtube", "trend_min_hours"): (1, 168), ("youtube", "trend_min_multiple"): (1, 100),

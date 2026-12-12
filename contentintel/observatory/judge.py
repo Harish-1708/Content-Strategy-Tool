@@ -102,6 +102,9 @@ def judge_candidates(router, brand, candidates, entities, now, budget_seconds=No
         missing = keys - set(got)
         if missing:
             notes.append(f"the AI gave no usable verdict for {len(missing)} of {len(batch)} candidate(s)")
+    spent = clock() - began
+    if candidates and verdicts:
+        notes.append(f"judge throughput: {len(verdicts)} verdict(s) from {len(candidates)} candidate(s) in {spent / 60:.1f} min = {len(verdicts) / max(spent / 60, 0.01):.2f} a minute")
     return verdicts, notes
 
 

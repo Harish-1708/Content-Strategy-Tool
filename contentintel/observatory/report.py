@@ -64,6 +64,50 @@ def discovery_file(store, slug):
     return _sites_file(store, slug).with_name("discovery.json")
 
 
+def dedupe_candidates(cands):
+    """(records, removed). F28 R1: ONE record per key. When a key appears more than once (the doubled saves of judge #58 and #59), the record with the newest last_seen is kept and any field it lacks is filled from the older copies, so a verdict or a decision that only an older copy carried is not lost. Order of first appearance is kept."""
+    by_key, order = {}, []
+    for c in cands:
+        k = c.get("key")
+        if not k:
+            continue
+        if k not in by_key:
+            by_key[k] = [c]
+            order.append(k)
+        else:
+            by_key[k].append(c)
+    out, removed = [], 0
+    for k in order:
+        copies = by_key[k]
+        if len(copies) == 1:
+            out.append(copies[0])
+            continue
+        removed += len(copies) - 1
+        copies = sorted(copies, key=lambda c: str(c.get("last_seen") or ""), reverse=True)
+        best = dict(copies[0])
+        for older in copies[1:]:
+            for f, v in older.items():
+                if best.get(f) in (None, "", [], {}) and v not in (None, "", [], {}):
+                    best[f] = v
+        out.append(best)
+    return out, removed
+
+
+def repair_discovery(store, slug, now):
+    """Dedupe the brand's discovery file on disk. Returns the number of duplicate rows removed (0 and no write when it is already clean)."""
+    path = discovery_file(store, slug)
+    if not path.is_file():
+        return 0
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    cands, removed = dedupe_candidates([c for c in data.get("candidates", []) if isinstance(c, dict)])
+    if removed:
+        write_discovery(store, slug, {"candidates": cands}, data.get("updated_at") or now)
+    return removed
+
+
 def read_discovery(store, slug):
     """The discovery book for a brand: {'updated_at', 'candidates': [...]}. Missing or damaged means empty."""
     path = Path(store.dir(slug, create=False)) / "observatory" / "discovery.json"
@@ -71,14 +115,14 @@ def read_discovery(store, slug):
         data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     except (OSError, ValueError):
         data = {}
-    return {"updated_at": data.get("updated_at", ""), "candidates": [c for c in data.get("candidates", []) if isinstance(c, dict) and c.get("key")]}
+    return {"updated_at": data.get("updated_at", ""), "candidates": dedupe_candidates([c for c in data.get("candidates", []) if isinstance(c, dict) and c.get("key")])[0]}
 
 
 def write_discovery(store, slug, book, now):
     path = discovery_file(store, slug)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"updated_at": now, "candidates": book["candidates"]}, indent=1, sort_keys=True), encoding="utf-8")
+    tmp.write_text(json.dumps({"updated_at": now, "candidates": dedupe_candidates(book["candidates"])[0]}, indent=1, sort_keys=True), encoding="utf-8")
     tmp.replace(path)
 
 

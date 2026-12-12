@@ -116,6 +116,10 @@ def run(args, store, ledger, now):
     snaps = SnapshotStore(args.data_dir)
     try:
         brands = _brands(args) if args.action != "history" else []
+        for brand in brands:                                                         # F28 R1: a doubled discovery file (judge #58/#59) heals itself before anything reads it; the line says how many rows were repaired
+            fixed = report.repair_discovery(store, brand.slug, now) if args.action not in ("plan", "status", "history", "report") else 0
+            if fixed:
+                print(f"{brand.name}: repaired the discovery file: {fixed} duplicate row(s) removed (one record per competitor key; the newest copy kept, fields only an older copy had are kept).")
         if args.action == "plan":
             return _show_plan(args, store, settings, brands)
         if args.action == "discover":
@@ -553,15 +557,17 @@ def _save_ai_state(usage, review, ledger, store):
     aic.save_state(usage, review, ledger, store, "live")
 
 
-def _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now, cap_key="judge_max"):
+def _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now, cap_key="judge_max", budget_seconds=None):
     """({key: verdict}, notes): the AI's opinion on strong candidates that have none yet. Never raises: no answer means no verdict."""
     cfg = settings["discovery"]
     ok, why = SV.allowed(settings, "ai_gateway", "discovery")
     if not ok:
         return {}, [f"AI judge not used: {why}"]
     known = {c["key"]: c for c in book["candidates"]}
-    pool = [e for e in sorted(entities.values(), key=lambda e: -scores[e["key"]][0]) if scores[e["key"]][0] >= cfg["min_score"]
-            and not (known.get(e["key"]) or {}).get("ai") and not (known.get(e["key"]) or {}).get("ai_rejected")][:cfg.get(cap_key, cfg["judge_max"])]
+    eligible = [e for e in sorted(entities.values(), key=lambda e: -scores[e["key"]][0]) if scores[e["key"]][0] >= cfg["min_score"]
+                and not (known.get(e["key"]) or {}).get("ai") and not (known.get(e["key"]) or {}).get("ai_rejected")]
+    pool = eligible[:cfg.get(cap_key, cfg["judge_max"])]
+    over_cap = len(eligible) - len(pool)
     if not pool:
         above = [e for e in entities.values() if scores[e["key"]][0] >= cfg["min_score"]]
         # F19 N7: only entities that really have no verdict can be "the best one without a verdict": the ones below the floor that already carry one (or were rejected) are left out of that figure
@@ -572,13 +578,14 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
     side = None
     try:
         router, usage, review, side, notes = _judge_stack(args, store, ledger, now)
-        verdicts, jnotes = judge_mod.judge_candidates(router, brand, candidates, entities, now, budget_seconds=int(cfg.get("judge_minutes", 30)) * 60)
+        verdicts, jnotes = judge_mod.judge_candidates(router, brand, candidates, entities, now, budget_seconds=budget_seconds if budget_seconds is not None else int(cfg.get("judge_minutes", 80)) * 60 // max(1, len(_brands(args))))        # F28 R2: this is a share, never the whole run's time for ONE brand
         if not JUDGE_ROUTER:
             _save_ai_state(usage, review, ledger, store)
         elif hasattr(usage, "save"):
             usage.save()
             review.save()
-        return verdicts, [n.replace("APPLICATION: ", "AI layer: ") for n in notes] + jnotes + ([f"AI judge: {judge_mod.counts_line(verdicts)}"] if verdicts else [])
+        aged = [f"AI judge: aged out this run: 0 (the judge never drops a candidate for age); {over_cap} more waiting over this run's cap of {cfg.get(cap_key, cfg['judge_max'])}, first in line next run"]
+        return verdicts, [n.replace("APPLICATION: ", "AI layer: ") for n in notes] + jnotes + ([f"AI judge: {judge_mod.counts_line(verdicts)}"] if verdicts else []) + aged
     except Exception as exc:                                                    # noqa: BLE001  (the judge is an extra; discovery must go on without it)
         return {}, [f"AI judge skipped: {exc.__class__.__name__}: {str(exc)[:160]}"]
     finally:
@@ -591,13 +598,17 @@ def _judge_command(args, store, ledger, settings, brands, now):
     what = args.what if args.what in ("list", "approve", "reject", "run") else "list"
     if what != args.what:
         print(f"judge: what={args.what!r} is not one of the judge's choices (list, run, approve, reject), so the LIST is shown and nothing is judged: set what=run to judge the waiting candidates now")      # F27: Observatory #55 was dispatched with the form's other default (youtube) and judged nothing
-    for brand in brands:
+    import time as _time
+    deadline = _time.monotonic() + int(settings["discovery"].get("judge_minutes", 80)) * 60            # F28 R2: ONE budget for the whole run, shared fairly
+    for idx, brand in enumerate(brands):
         book = report.read_discovery(store, brand.slug)
         if what == "run":
             entities = discovery.extract_entities(store, brand, now)
             keywords = discovery.brand_keywords(store, brand)
             scores = {k: discovery.score_entity(e, keywords) for k, e in entities.items()}
-            judged, notes = _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now, cap_key="judge_run_max")
+            share = max(60, int((deadline - _time.monotonic()) / (len(brands) - idx)))                     # what is left / brands still to do: brand three is always reached
+            judged, notes = _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now, cap_key="judge_run_max", budget_seconds=share)
+            notes.append(f"time share: {share // 60} min for {brand.name} ({len(brands) - idx} brand(s) still to do when it started)")
             discovery.merge(book, entities, scores, settings, now, judged=judged)           # creates any candidate that is new and attaches the verdicts the way discover does
             report.write_discovery(store, brand.slug, book, now)
             print(f"{brand.name}: {judge_mod.counts_line(judged)}")
