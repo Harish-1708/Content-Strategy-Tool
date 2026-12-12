@@ -21,3 +21,5 @@
 {"at": "2026-12-08T16:14:33Z", "cached": 8, "credits": {}, "deferred": 0, "failed": 0, "planned": 8, "run": "8504df13", "searched": 0, "skipped": 0}
 {"at": "2026-12-11T18:17:26Z", "cached": 0, "credits": {"serper_dev": 8}, "deferred": 0, "failed": 0, "planned": 8, "run": "e58ba708", "searched": 8, "skipped": 0}
 {"at": "2026-12-11T18:17:26Z", "cached": 0, "credits": {"serper_dev": 8}, "deferred": 0, "failed": 0, "planned": 8, "run": "0e993493", "searched": 8, "skipped": 0}
+{"at": "2026-12-12T04:36:50Z", "cached": 0, "credits": {"tavily": 8}, "deferred": 0, "failed": 0, "planned": 8, "run": "70d2a05e", "searched": 8, "skipped": 0}
+{"at": "2026-12-12T04:36:50Z", "cached": 8, "credits": {}, "deferred": 0, "failed": 0, "planned": 8, "run": "2a4a0595", "searched": 0, "skipped": 0}

@@ -1,7 +1,7 @@
 {
  "1821manmade.com": {
-  "delay": 40,
-  "updated": "2026-12-11T18:17:26Z"
+  "delay": 60,
+  "updated": "2026-12-12T04:36:50Z"
  },
  "ahead.africa": {
   "delay": 5,
@@ -31,6 +31,10 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "brindas.com.sg": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "business.meta.com": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
@@ -42,6 +46,10 @@
  "callie.com": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
+ },
+ "canada.ca": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
  },
  "cavaathleisure.com": {
   "delay": 5,
@@ -63,6 +71,10 @@
   "delay": 5,
   "updated": "2026-12-07T16:31:54Z"
  },
+ "crunch.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "cuddleclones.com": {
   "delay": 5,
   "updated": "2026-12-07T16:31:54Z"
@@ -70,6 +82,10 @@
  "cutterbuck.com": {
   "delay": 5,
   "updated": "2026-12-11T18:17:26Z"
+ },
+ "danielreith.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
  },
  "deandreotey.dr-leonardo.com": {
   "delay": 5,
@@ -91,6 +107,10 @@
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
  },
+ "eatbetterco.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "emmafy.com": {
   "delay": 5,
   "updated": "2026-12-11T18:17:26Z"
@@ -98,6 +118,10 @@
  "freethesheep.com": {
   "delay": 5,
   "updated": "2026-12-11T18:17:26Z"
+ },
+ "gillettesindia.com": {
+  "delay": 40,
+  "updated": "2026-12-12T04:36:50Z"
  },
  "graingang.in": {
   "delay": 5,
@@ -118,6 +142,10 @@
  "healthycrunch.com": {
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
+ },
+ "highlandrobe.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
  },
  "howdysnax.com": {
   "delay": 5,
@@ -155,6 +183,10 @@
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
  },
+ "liquiddeath.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "lunoraeg.com": {
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
@@ -171,6 +203,10 @@
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
  },
+ "mireille.world": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "misaanjh.com": {
   "delay": 5,
   "updated": "2026-12-07T02:35:48Z"
@@ -182,6 +218,10 @@
  "mycarpe.com": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
+ },
+ "mymonob.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
  },
  "nobero.com": {
   "delay": 5,
@@ -303,6 +343,10 @@
   "delay": 5,
   "updated": "2026-12-11T18:17:26Z"
  },
+ "theryanbrooks.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "thesnkrdaddy.com": {
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
@@ -327,6 +371,10 @@
   "delay": 5,
   "updated": "2026-12-11T18:17:26Z"
  },
+ "undrgoods.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "universalyums.com": {
   "delay": 5,
   "updated": "2026-12-11T18:17:26Z"
@@ -347,6 +395,10 @@
   "delay": 5,
   "updated": "2026-12-07T12:25:10Z"
  },
+ "veicolo-agency.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "whirlpool.com": {
   "delay": 60,
   "updated": "2026-12-08T16:14:33Z"
@@ -359,9 +411,17 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "www.brindas.com.sg": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "www.callie.com": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
+ },
+ "www.canada.ca": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
  },
  "www.chloe.com": {
   "delay": 5,
@@ -370,6 +430,14 @@
  "www.chubbiesshorts.com": {
   "delay": 5,
   "updated": "2026-12-05T05:01:11Z"
+ },
+ "www.crunch.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
+ "www.danielreith.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
  },
  "www.grapesfromcalifornia.com": {
   "delay": 40,
@@ -403,6 +471,10 @@
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
  },
+ "www.mireille.world": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "www.peanutbutter.com": {
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
@@ -435,6 +507,10 @@
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
  },
+ "www.theryanbrooks.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
+ },
  "www.threads.com": {
   "delay": 5,
   "updated": "2026-12-05T19:28:38Z"
@@ -446,6 +522,10 @@
  "www.universalyums.com": {
   "delay": 5,
   "updated": "2026-12-11T18:17:26Z"
+ },
+ "www.veicolo-agency.com": {
+  "delay": 5,
+  "updated": "2026-12-12T04:36:50Z"
  },
  "www.zomato.com": {
   "delay": 60,
