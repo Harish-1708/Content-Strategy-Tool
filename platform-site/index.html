@@ -1,24 +1,63 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelson control page (built, not switched on)</title>
-<style>body{font:16px system-ui;margin:2rem auto;max-width:34rem;padding:0 1rem}label{display:block;margin:.8rem 0 .2rem}input,select,button{font:inherit;padding:.4rem;width:100%;box-sizing:border-box}pre{background:#f4f4f4;padding:.6rem;white-space:pre-wrap}</style></head>
-<body><h1>Decide an item</h1>
-<p>This page writes one decision row into the brand's Sheet through the write API. It holds no data and no secret: the token is typed here and kept only in this tab.</p>
-<label>Write API address<input id="api" placeholder="https://your-service.run.app"></label>
-<label>Token<input id="tok" type="password" autocomplete="off"></label>
-<label>Brand slug<input id="brand"></label>
-<label>Item id<input id="id"></label>
-<label>Decision<select id="dec"><option>approve</option><option>reject</option><option>use</option><option>skip</option></select></label>
+<style>
+body{font:16px system-ui;margin:2rem auto;max-width:44rem;padding:0 1rem;color:#1b1b1b}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:1.6rem}
+label{display:block;margin:.7rem 0 .2rem;font-size:.9rem;color:#444}
+input,select,button{font:inherit;padding:.45rem;width:100%;box-sizing:border-box}
+button{width:auto;cursor:pointer}.row{display:flex;gap:.6rem}.row>*{flex:1}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin-top:.6rem}th,td{border-bottom:1px solid #ddd;padding:.3rem .4rem;text-align:left;vertical-align:top}
+.tabs button{margin-right:.4rem;background:#eee;border:1px solid #ccc}.tabs button.on{background:#1b1b1b;color:#fff}
+pre{background:#f4f4f4;padding:.6rem;white-space:pre-wrap}.note{font-size:.85rem;color:#555}
+</style></head>
+<body><h1>Kelson control page</h1>
+<p class="note">Built and tested, <b>not switched on</b>: the running platform is still GitHub Actions and the brand Sheets. This page holds no data and no secret. The token is typed here and lives only in this browser tab. It talks to the write API (Cloud Run or the no-card Cloudflare Worker: the same address shape).</p>
+<div class="row"><div><label>Write API address<input id="api" placeholder="https://your-service.example"></label></div>
+<div><label>Token<input id="tok" type="password" autocomplete="off"></label></div>
+<div><label>Brand slug<input id="brand" placeholder="swoveralls"></label></div></div>
+<p class="tabs"><button id="t-dec" class="on">Decisions</button><button id="t-ctl">Controls</button></p>
+
+<section id="s-dec">
+<h2>Decide an item</h2>
+<div class="row"><div><label>Item id<input id="id" placeholder="BR-0014"></label></div>
+<div><label>Decision<select id="dec"><option>approve</option><option>reject</option><option>use</option><option>skip</option></select></label></div></div>
 <label>Note<input id="note"></label>
-<p><button id="go">Write the decision</button></p><pre id="out"></pre>
+<p><button id="go-dec">Write the decision</button> <button id="rd-dec">Show the latest decisions</button></p>
+</section>
+
+<section id="s-ctl" hidden>
+<h2>Set a control</h2>
+<div class="row"><div><label>Control key<input id="ckey" placeholder="judge_run_max"></label></div><div><label>Value<input id="cval"></label></div></div>
+<p class="note">Writing a control records the request in the Controls tab. It changes nothing by itself: the workflows read the tab only after the owner switches this platform on.</p>
+<p><button id="go-ctl">Write the control</button> <button id="rd-ctl">Show the latest controls</button></p>
+</section>
+
+<pre id="out"></pre><div id="list"></div>
 <script>
-document.getElementById("go").onclick = async () => {
-  const v = id => document.getElementById(id).value.trim();
-  const out = document.getElementById("out");
-  try {
-    const r = await fetch(v("api").replace(/\/$/, "") + "/write", {method: "POST", headers: {"Authorization": "Bearer " + document.getElementById("tok").value, "Content-Type": "application/json"},
-      body: JSON.stringify({action: "decision", brand: v("brand"), tab: "Decisions", values: {id: v("id"), decision: v("dec"), note: v("note"), by: "control page"}})});
-    out.textContent = r.status + " " + await r.text();
-  } catch (e) { out.textContent = "could not reach the API: " + e; }
-};
+const $ = (id) => document.getElementById(id);
+const v = (id) => $(id).value.trim();
+const base = () => v("api").replace(/\/$/, "");
+const hdr = () => ({"Authorization": "Bearer " + $("tok").value, "Content-Type": "application/json"});
+const show = (t) => { $("out").textContent = t; };
+function table(rows) {
+  const el = $("list"); el.textContent = "";
+  if (!rows || !rows.length) { el.textContent = "(no rows yet)"; return; }
+  const t = document.createElement("table"), cols = Object.keys(rows[0]);
+  const h = t.insertRow(); cols.forEach((c) => { const th = document.createElement("th"); th.textContent = c; h.appendChild(th); });
+  rows.forEach((r) => { const tr = t.insertRow(); cols.forEach((c) => { tr.insertCell().textContent = r[c] ?? ""; }); });   // textContent: a cell is shown as text, never as markup
+  el.appendChild(t);
+}
+async function call(path, opts) {
+  try { const r = await fetch(base() + path, opts); const j = await r.json(); show(r.status + " " + JSON.stringify(j).slice(0, 400)); return j; }
+  catch (e) { show("could not reach the API: " + e); return null; }
+}
+const read = async (tab) => { const j = await call("/read?brand=" + encodeURIComponent(v("brand")) + "&tab=" + tab + "&limit=50", {headers: hdr()}); if (j && j.ok) table(j.rows); };
+const write = (body) => call("/write", {method: "POST", headers: hdr(), body: JSON.stringify(body)});
+$("go-dec").onclick = () => write({action: "decision", brand: v("brand"), tab: "Decisions", values: {id: v("id"), decision: v("dec"), note: v("note"), by: "control page"}});
+$("go-ctl").onclick = () => write({action: "control", brand: v("brand"), tab: "Controls", values: {key: v("ckey"), value: v("cval"), by: "control page"}});
+$("rd-dec").onclick = () => read("Decisions");
+$("rd-ctl").onclick = () => read("Controls");
+const pick = (on) => { $("s-dec").hidden = on !== "dec"; $("s-ctl").hidden = on !== "ctl"; $("t-dec").className = on === "dec" ? "on" : ""; $("t-ctl").className = on === "ctl" ? "on" : ""; $("list").textContent = ""; };
+$("t-dec").onclick = () => pick("dec"); $("t-ctl").onclick = () => pick("ctl");
 </script></body></html>
