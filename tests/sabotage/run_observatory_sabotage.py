@@ -55,7 +55,7 @@ MUTATIONS = [
     ("discovery-overrides-person", OBS + "discovery.py", '        if c.get("decided_by") == "person":\n            continue                                                  # a person\'s choice is final',
      '        if False:\n            continue', "automatic scoring undoes a person's decision"),
     ("discovery-no-auto-cap", OBS + "discovery.py", 'and auto < cfg["auto_monitor_max"] and watching < cfg["max_monitored"]):', "):", "more than 6 competitors are added automatically"),
-    ("report-drops-websiteless-candidates", OBS + "report.py", 'if isinstance(c, dict) and c.get("key")]}', 'if isinstance(c, dict) and c.get("domain")]}', "candidates without a website vanish on save"),
+    ("report-drops-websiteless-candidates", OBS + "report.py", 'if isinstance(c, dict) and c.get("key")])[0]}', 'if isinstance(c, dict) and c.get("domain")])[0]}', "candidates without a website vanish on save"),
     ("decisions-saved-in-dry-run", OBS + "report.py", "    if changed and save:", "    if changed:", "a dry run changes what is monitored"),
     ("changes-removal-unconfirmed", OBS + "changes.py", '            if pending[key]["count"] >= c["removal_confirm_runs"]:', "            if True:", "a product missing once is called removed"),
     ("changes-tiny-price-noise", OBS + "changes.py", '            pct = _pct(o["price_min"], n["price_min"])\n            if pct is not None and abs(pct) >= c["price_change_min_pct"]:', '            pct = _pct(o["price_min"], n["price_min"])\n            if pct is not None:', "sub-threshold price changes are reported as events"),
@@ -82,7 +82,7 @@ MUTATIONS = [
     ("judge-data-inside-instructions", OBS + "judge.py", "context=context_for(batch, entities), ", "context=(), ", "collected text is not passed as fenced data"),
     ("judge-decision-always-approved", OBS + "commands.py", '"approved" if what == "approve" else "rejected"', '"approved"', "rejecting a verdict records an approval"),
     ("judge-approved-verdict-replaced", OBS + "discovery.py", ' and (c.get("ai") or {}).get("review") != "approved":', ":", "a newer unreviewed verdict replaces an approved one"),
-    ("judge-asks-again-after-rejection", OBS + "commands.py", ' and not (known.get(e["key"]) or {}).get("ai_rejected")][:cfg.get(cap_key, cfg["judge_max"])]', "][:cfg.get(cap_key, cfg[\"judge_max\"])]", "a rejected verdict is asked for again"),
+    ("judge-asks-again-after-rejection", OBS + "commands.py", ' and not (known.get(e["key"]) or {}).get("ai_rejected")]\n    pool = eligible[:cfg.get(cap_key, cfg["judge_max"])]', "]\n    pool = eligible[:cfg.get(cap_key, cfg[\"judge_max\"])]", "a rejected verdict is asked for again"),
     ("judge-verdict-ignored-by-merge", OBS + "discovery.py", "        blocked = judge.blocks_auto_add(c)", "        blocked = False", "the AI cannot stop an addition"),
     ("discovery-unprobed-added", OBS + "discovery.py", 'c.get("shopify") is not None and not blocked', "not blocked", "a site never checked is added"),
     # ---- multi-source discovery ----
@@ -998,9 +998,11 @@ from update70_mutations import U81A as _U81A          # Update 78 v25, follow-up
 MUTATIONS.extend(_U81A)
 from update70_mutations import U82A as _U82A          # Update 79 v26, follow-up 27
 MUTATIONS.extend(_U82A)
+from update70_mutations import U83A as _U83A          # Update 80 v27, follow-up 28
+MUTATIONS.extend(_U83A)
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}
@@ -1113,6 +1115,7 @@ def main():
             if status in ("BAD", "SURVIVED"):
                 print("          " + tail.replace("\n", "\n          ")[-300:], flush=True)
     bad = [r for r in results if r[1] != "CAUGHT"]
+    print(f"\nGRAND TOTAL: {len(results)} deliberate bug(s) tried, {len(results) - len(bad)} caught, {len(bad)} not caught or broken")
     print(f"\n{len(results) - len(bad)} of {len(results)} caught" + ("" if not bad else f"; NOT caught or broken: {', '.join(r[0] for r in bad)}"))
     write_summary(results, bad)
     return 1 if bad else 0

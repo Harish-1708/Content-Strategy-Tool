@@ -1328,7 +1328,7 @@ U80A = [
     ('u80-br-drop-verdict', 'contentintel/brief.py', 'if not keep and all(checklist.values()):', 'if False:', 'a review with nothing left never becomes a pass'),
     ('u80-br-assess-ask', 'contentintel/brief.py', 'ask=" ".join(str(ask or "").split()), facts=reviewer_facts(', 'ask="", facts=reviewer_facts(', 'the reviewer is not told the ask again'),
     ('u80-br-tiebreak', 'contentintel/brief.py', '(after < before or len(review2.get("problems") or []) <= len(review.get("problems") or []))', 'True', 'a revision with more reviewer problems is used again'),
-    ('u80-br-addendum', 'contentintel/brief.py', '" The ASK is what every hook must confirm:', '" The brief is what every hook must confirm:', 'the revision is not told the ask is the judge'),
+    ('u80-br-addendum', 'contentintel/brief.py', '"Make every hook confirm the ask, not only the key message.', '"Make every hook confirm the brief, not only the key message.', 'the writer is not told every hook must confirm the ask'),
     ('u80-va-ask-prompt', 'contentintel/validators.py', '    if ask:\n        lines.append(f"THE ASK', '    if False:\n        lines.append(f"THE ASK', 'the review prompt omits the ask'),
     ('u80-va-facts-prompt', 'contentintel/validators.py', '    if facts:\n        lines.append("ALREADY CHECKED', '    if False:\n        lines.append("ALREADY CHECKED', 'the review prompt omits what the tool already checked'),
     ('u80-rev-confirm', 'contentintel/ai/review.py', '    if not confirm:\n        lines.append("WOULD change', '    if False:\n        lines.append("WOULD change', "the stale-reason correction rewrites without the owner's confirmation"),
@@ -1384,7 +1384,7 @@ U81A = [
 
 # Update 79 v26, follow-up 27
 U82A = [
-    ('u82-offer-conditions', 'contentintel/offers.py', '            if o_cond == p_cond:\n                return True, phrase, ""', '            if True:\n                return True, phrase, ""', 'an offer is verified without its conditions matching'),
+    ('u82-offer-conditions', 'contentintel/offers.py', '            if p_cond <= o_cond and all(', '            if True or all(', 'an offer is verified without its conditions matching'),
     ('u82-offer-extra-pages', 'contentintel/offers.py', 'EXTRA_PAGES = ("/collections/all", "/collections", "/pages/sale", "/products")', 'EXTRA_PAGES = ()', 'only the home page is read'),
     ('u82-offer-read-more', 'contentintel/offers.py', '    if not ok:\n        site = read_more(domain, site, http, now)', '    if False:\n        site = read_more(domain, site, http, now)', 'the collection pages are never read'),
     ('u82-bakeoff-abs', 'contentintel/bakeoff.py', 'SPEED_ABS_S = 3.0 ', 'SPEED_ABS_S = 0.0 ', 'the absolute speed allowance is gone'),
@@ -1394,13 +1394,33 @@ U82A = [
     ('u82-insp-resonance', 'contentintel/inspiration.py', '    if market["resonance"] < float(cfg.get("min_resonance", 0.5)):', '    if False:', 'a low-resonance reference is never set aside'),
     ('u82-insp-score', 'contentintel/inspiration.py', '    if market["score"] < float(cfg.get("reject_below", 0.5)):', '    if False:', 'a low-scoring reference is never set aside'),
     ('u82-voice-cap', 'contentintel/seed_judge.py', 'MONTH_CALL_CAP = 120', 'MONTH_CALL_CAP = 60', 'the Voice judge cap is back to 60'),
-    ('u82-judge-run-max', 'contentintel/observatory/config.py', '"judge_run_max": 70', '"judge_run_max": 16', 'the judge run is back to 16 a run'),
+    ('u82-judge-run-max', 'contentintel/observatory/config.py', '"judge_run_max": 40', '"judge_run_max": 16', 'the judge run is back to 16 a run'),
     ('u82-judge-budget', 'contentintel/observatory/judge.py', '        if budget_seconds and clock() - began > budget_seconds:', '            if False:', 'the judge never stops at its time budget'),
     ('u82-brief-for', 'contentintel/brief.py', '        brief.pop("for", None)', '        brief["for"] = who', 'an empty for is written into the record'),
-    ('u82-brief-count', 'contentintel/brief.py', 'lambda m: str(count) + m.group(2)', 'lambda m: m.group(0)', "the deliverables keep the model's number"),
+    ('u82-brief-count', 'contentintel/brief.py', 'lambda m: m.group(0).replace(m.group(1), str(count), 1), str(line), count=1) if', 'lambda m: m.group(0), str(line), count=1) if', "the deliverables keep the model's number"),
     ('u82-hot-items', 'contentintel/observatory_ideas.py', '        if rec.get("source") != "agent_reach_research" or _age_days(rec.get("at", ""), now) > days:', '        if True:', 'research channel items are never findings'),
     ('u82-engagement', 'contentintel/learning.py', '(p.get("likes") or 0) + 2 * (p.get("comments") or 0) + 3 * (p.get("shares") or 0) for p in group', '(p.get("likes") or 0) for p in group', 'engagement counts reactions only'),
     ('u82-forecast-schedule', '.github/workflows/batch3-tools.yml', '    - cron: "11 8 * * 4"', '    - cron: "11 8 * * 9"', 'the forecast no longer runs weekly'),
     ('u82-drive-fail', 'contentintel/batch3_cli.py', '    if client is None:\n        failed.extend(wanted)', '    if client is None:', 'a missing Drive secret does not fail the draft'),
     ('u82-actor-calls', 'contentintel/reddit_posts.py', 'MAX_ACTOR_CALLS = 3 ', 'MAX_ACTOR_CALLS = 30 ', 'a brand may use 30 actor runs'),
+]
+
+
+# Update 80 v27, follow-up 28
+U83A = [
+    ('u83-merge-appends', '.github/scripts/merge-json-conflict.py', '    for k in list(o) + [k for k in m if k not in o]:', '    for k in list(o) + list(m):', 'the conflict merger appends this run\'s copy of a record the other run already saved'),
+    ('u83-dedupe-removed', 'contentintel/observatory/report.py', '        removed += len(copies) - 1', '        removed += 0', 'the count of duplicate rows removed is not kept'),
+    ('u83-dedupe-newest', 'contentintel/observatory/report.py', 'copies = sorted(copies, key=lambda c: str(c.get("last_seen") or ""), reverse=True)', 'copies = sorted(copies, key=lambda c: str(c.get("last_seen") or ""))', 'the OLDEST copy of a duplicated candidate is kept'),
+    ('u83-inspiration-regather', 'contentintel/inspiration.py', '    if reason.startswith(NOT_A_VERDICT):\n        return True', '    if reason.startswith(NOT_A_VERDICT):\n        return False', 'a reference that was never judged is not gathered again'),
+    ('u83-voice-reddit-id', 'contentintel/voice.py', '        return "reddit:" + m.group(1).lower()', '        return "reddit:" + u', 'the same Reddit thread under two address spellings is two threads'),
+    ('u83-seed-min-fit', 'contentintel/seed_judge.py', 'yes = fit >= MIN_FIT and bool(', 'yes = True or bool(', 'a weak fit still counts as a yes'),
+    ('u83-engine-chrome-last', 'contentintel/engines.py', '    if names[-1] != "chrome":', '    if False:', 'a chain that does not end with Chrome is accepted'),
+    ('u83-engine-force-fail', 'contentintel/engines.py', '        if name in force_fail:', '        if False:', 'the forced failure that proves the fall-back is ignored'),
+    ('u83-engine-block-page', 'contentintel/engines.py', '    return (False, f"the page shows a check (\'{hit}\')") if hit else (True, "")', '    return (True, "")', 'a page that shows a check counts as a read'),
+    ('u83-brief-timeout-step', '.github/workflows/brief.yml', 'timeout-minutes: 42 ', 'timeout-minutes: 420 ', 'the brief step has no usable hard stop'),
+    ('u83-brief-no-default-buyer', 'contentintel/brief.py', 'do NOT assume one fixed role', 'assume the buyer', 'the writer is told to assume the buyer'),
+    ('u83-brief-role-from-framing', 'contentintel/brief.py', '    label = str((concept or {}).get("framing") or "").strip().lower()', '    label = ""', 'a concept is not held to the framing it declared'),
+    ('u83-brief-count-lines', 'contentintel/brief.py', '_COUNT_LINE.sub(lambda m: m.group(0).replace(m.group(1), str(count), 1), str(line), count=1) if', '_COUNT_LINE.sub(lambda m: "9", str(line), count=1) if', 'the deliverables count is rewritten wrongly'),
+    ('u83-apify-estimate', 'contentintel/apify_budget.py', '"estimate_usd": round(int(items or 0) * price, 4)', '"estimate_usd": 0.0', 'the Apify spend is always zero'),
+    ('u83-aged-line', 'contentintel/observatory/commands.py', 'aged out this run: 0', 'aged out this run: 1', 'the judge reports a candidate aged out that it never drops'),
 ]
