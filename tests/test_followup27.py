@@ -643,5 +643,5 @@ def test_the_automatic_revision_is_told_the_ask_decides_what_a_hook_must_confirm
     claude = claude_with(good_brief(), REVISE, good_brief(title="Revised"), PASS)
     make(store, swov, ruleset, {"claude-sonnet-5-5": claude}, settings=IB.IdeaBankSettings(), ask="A holiday gift for mums")
     revise_call = [c for c in claude.json_calls if "You are REVISING" in c[0]][0]
-    assert "The ASK is what every hook must confirm" in revise_call[0] and "never write a concept as if that person were the one RECEIVING the product" in revise_call[0]
+    assert "Keep each concept's framing" in revise_call[0] and "do NOT assume one fixed role" in revise_call[0] and "the buyer (the person who decides to buy), unless" not in revise_call[0]
     assert "The brief to revise" in revise_call[1] and "A holiday gift for mums" in revise_call[1]

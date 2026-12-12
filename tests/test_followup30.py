@@ -114,9 +114,9 @@ def test_the_judge_stops_at_its_time_budget_and_says_how_many_wait():
 
 def test_the_judge_run_cap_is_separate_from_the_review_cap_and_wide_enough_for_the_backlog():
     d = OC.DEFAULTS["discovery"]
-    assert d["judge_run_max"] == 70 and d["judge_max"] == 16 and d["judge_minutes"] == 30
+    assert d["judge_run_max"] == 40 and d["judge_max"] == 16 and d["judge_minutes"] == 80
     text = (ROOT / "observatory.yaml").read_text()
-    assert re.search(r"^\s+judge_run_max:\s*70", text, re.M) and re.search(r"^\s+judge_minutes:\s*30", text, re.M)
+    assert re.search(r"^\s+judge_run_max:\s*40", text, re.M) and re.search(r"^\s+judge_minutes:\s*80", text, re.M)
 
 
 # ---- hot items (item 12)

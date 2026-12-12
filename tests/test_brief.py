@@ -50,7 +50,10 @@ def concept(**over):
 def good_brief(**over):
     base = {"title": "Father's Day comfort", "objective": "Win gift orders", "audience": "adults buying for dad", "key_message": "Comfort he will wear",
             "tone": "warm", "concepts": [concept(), concept(name="Dad reacts", hook="Dad opens his sweatpants", references=["IB-0002"])],
-            "dos": ["Show the pockets"], "donts": ["Do not show denim"], "deliverables": ["2 videos"], "notes_for_creators": "Keep it real"}
+            "dos": ["Show the pockets"], "donts": ["Do not show denim"], "deliverables": ["2 videos"], "notes_for_creators": "Keep it real",
+            "framing": {"decision": "buyer", "who": "adults buying for dad", "why": "the ask names Father's Day gifts, so the shopper is the one reading", "confidence": 0.9, "alternatives": []}}
+    for c_ in base["concepts"]:
+        c_.setdefault("framing", "buyer")
     base.update(over)
     return base
 

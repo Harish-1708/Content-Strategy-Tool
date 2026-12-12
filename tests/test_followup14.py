@@ -498,3 +498,20 @@ def test_cross_brand_ideas_name_the_formula_where_it_wins_where_it_is_unused_and
     assert kinds["ig:1"]["kind"] == "wins in several brands" and kinds["ig:1"]["wins_in"] == ["a", "b"] and kinds["ig:1"]["unused_in"] == ["c"] and kinds["ig:1"]["winning_items"] == {"a": ["IB-1"]}
     assert kinds["ig:2"]["kind"] == "could transfer" and kinds["ig:2"]["unused_in"] == ["a", "c"] and "own voice" in kinds["ig:2"]["adapt"]
     assert F.cross_brand(reports[:1])["note"] and cross["winning_in_several_brands"] == ["ig:1"]
+
+
+def test_when_the_first_no_login_actor_fails_the_backup_actor_is_asked_and_its_posts_are_used():
+    """F28: pinned so that a Voice discover that asks only the first no-login actor is caught (u81-voice-backups was not caught by the narrowed test run)."""
+    from contentintel.apify import REDDIT_NO_LOGIN_ACTOR, REDDIT_NO_LOGIN_BACKUPS
+    from contentintel.providers import ProviderError
+    asked = []
+
+    class Apify:
+        def run(self, actor, payload, *, max_items, max_cost_usd, **kw):
+            asked.append(actor)
+            if actor == REDDIT_NO_LOGIN_BACKUPS[0]:
+                return [{"title": "Overalls from the backup actor", "body": "Reddit post text", "url": "https://www.reddit.com/r/x/comments/zz9/t/", "upVotes": 5, "numberOfComments": 1}]
+            raise ProviderError("Apify: the actor run ended FAILED")
+    items, notes = _reddit_lane(Apify()).run("overalls", reddit_backup=True)
+    assert REDDIT_NO_LOGIN_BACKUPS[0] in asked and asked.index(REDDIT_NO_LOGIN_ACTOR) < asked.index(REDDIT_NO_LOGIN_BACKUPS[0])
+    assert [i["title"] for i in items if i["source"] == "reddit"] == ["Overalls from the backup actor"]
