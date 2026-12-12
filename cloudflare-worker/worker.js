@@ -5,6 +5,7 @@
 //   POST /write              -> append one row                                (same header)
 // Secrets (Worker secrets, never in chat): WRITE_API_TOKEN (24+ characters), GOOGLE_SERVICE_ACCOUNT_JSON. Variables: SHEETS_JSON ({"brand": "spreadsheetId"} the same ids as sheets.yaml), ALLOWED_ORIGIN.
 // Optional KV binding LOCKS keeps the per-caller lock-out across the Worker's instances; without it the lock-out is per instance (weaker, and said so in /healthz).
+import GENERATED_SHEETS from "./sheets.generated.json" with { type: "json" };
 export const ACTIONS = {
   decision: { tabs: ["Decisions"], columns: ["id", "decision", "note", "by"] },
   control: { tabs: ["Controls"], columns: ["key", "value", "by"] },
@@ -57,7 +58,7 @@ export class Guard {
   async allowed(header, caller = "unknown") {
     const mine = await this._get(caller);
     if (mine.length >= LOCK_AFTER) return [false, "locked: too many wrong tokens from this address, wait five minutes"];
-    if (!this.token || this.token.length < 24) return [false, "the service has no token of at least 24 characters configured, so it refuses every write"];
+    if (!this.token || this.token.length < 24 || new Set(this.token).size < 10) return [false, "the service has no strong token (24+ characters, at least 10 different ones) configured, so it refuses every write"];          // F29: without a shared lock-out store a weak token would be guessable, so a weak token is refused outright
     const sent = String(header || "").startsWith("Bearer ") ? String(header).slice(7) : "";
     if (!safeEqual(sent, this.token)) { mine.push(this.now()); await this._put(caller, mine); return [false, "wrong token"]; }
     return [true, ""];
@@ -84,7 +85,7 @@ export async function accessToken(keyJson, fetchFn = fetch, now = () => Math.flo
 }
 
 export function sheetsApi(env, fetchFn = fetch) {
-  const ids = JSON.parse(env.SHEETS_JSON || "{}");
+  const ids = { ...GENERATED_SHEETS, ...JSON.parse(env.SHEETS_JSON || "{}") };          // F29: the brand sheet ids come from sheets.yaml (built into sheets.generated.json); SHEETS_JSON is only an optional override
   const call = async (token, method, path, body) => {
     const r = await fetchFn("https://sheets.googleapis.com/v4/spreadsheets/" + path, { method, headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
     const j = await r.json().catch(() => ({}));

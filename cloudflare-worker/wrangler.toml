@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 ALLOWED_ORIGIN = ""                  # the Pages address of the front end, once it exists
-SHEETS_JSON = "{}"                   # {"swoveralls": "<id from sheets.yaml>", "duderobe": "...", "defi_snacks": "..."}  (ids are not secrets)
+SHEETS_JSON = "{}"                   # OPTIONAL override only. The brand sheet ids are read from sheets.generated.json, which build-sheets.py writes from sheets.yaml (a test fails when it is out of date). Nothing to fill in by hand.
 
 # Secrets, added in the dashboard (Settings > Variables > Secrets), never here and never in chat:
 #   WRITE_API_TOKEN              24+ random characters
