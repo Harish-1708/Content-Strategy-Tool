@@ -4017,7 +4017,7 @@
    "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
   }
  ],
- "judged_this_run": 13,
+ "judged_this_run": 6,
  "marketing_judged": 45,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -4028,6 +4028,96 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-d703a80a",
+   "marketing": {
+    "creative": false,
+    "originality": 0.1,
+    "resonance": 0.2,
+    "score": 0.148,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-12T11:22:11Z",
+   "source": "archive",
+   "title": "What's new in e-commerce? 🔥 Week of August 3rd, 2026",
+   "url": "https://www.reddit.com/r/ShopifyeCommerce/comments/1veode6/whats_new_in_ecommerce_week_of_august_3rd_2026/"
+  },
+  {
+   "id": "archive-dedc5d62",
+   "marketing": {
+    "creative": false,
+    "originality": 0.2,
+    "resonance": 0.1,
+    "score": 0.145,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-12T11:22:11Z",
+   "source": "archive",
+   "title": "The UGC roadmap for beginners in 2026",
+   "url": "https://www.reddit.com/r/TheSideShift/comments/1uwe6r2/the_ugc_roadmap_for_beginners_in_2026/"
+  },
+  {
+   "id": "archive-31436484",
+   "marketing": {
+    "creative": false,
+    "originality": 0.3,
+    "resonance": 0.1,
+    "score": 0.153,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-12T11:22:11Z",
+   "source": "archive",
+   "title": "There are a thousand posts about how to create a digital product. I've never seen one that talks about the marketing grind that happens after.",
+   "url": "https://www.reddit.com/r/passive_income/comments/1sbrvae/there_are_a_thousand_posts_about_how_to_create_a/"
+  },
+  {
+   "id": "archive-5584bdab",
+   "marketing": {
+    "creative": false,
+    "originality": 0.1,
+    "resonance": 0.0,
+    "score": 0.03,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-12T11:22:11Z",
+   "source": "archive",
+   "title": "Wasted so much time stuck at 300 before I finally saw what was wrong",
+   "url": "https://www.reddit.com/r/contentcreation/comments/1rzr56r/wasted_so_much_time_stuck_at_300_before_i_finally/"
+  },
+  {
+   "id": "archive-1a9fb6a4",
+   "marketing": {
+    "creative": false,
+    "originality": 0.1,
+    "resonance": 0.0,
+    "score": 0.037,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-12T11:22:11Z",
+   "source": "archive",
+   "title": "Months of hitting 200 on everything before I finally saw what was wrong",
+   "url": "https://www.reddit.com/r/shortsAlgorithm/comments/1s1kuuy/months_of_hitting_200_on_everything_before_i/"
+  },
+  {
+   "id": "archive-34767e1f",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-12T11:22:11Z",
+   "source": "archive",
+   "title": "SelfCloner Review: I Used it for 5 Days (My Results)",
+   "url": "https://www.reddit.com/r/ShareAiPrompts/comments/1u2szhj/selfcloner_review_i_used_it_for_5_days_my_results/"
+  },
   {
    "id": "archive-f4dcc76e",
    "reason": "mechanism fit 0.55 is below the 0.60 line",
@@ -5043,5 +5133,5 @@
    "url": "https://www.reddit.com/r/LetYourGeekSideshow/comments/1ufh99n/sideshow_quiz_which_iconic_summer_blockbuster_are/"
   }
  ],
- "updated_at": "2026-12-12T05:45:24Z"
+ "updated_at": "2026-12-12T11:22:11Z"
 }
