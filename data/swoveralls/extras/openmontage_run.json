@@ -3,18 +3,13 @@
  "brief_title": "Swoveralls Carousel Ad Concepts for Meta",
  "cost_usd": 0.0,
  "drive_links": {
-  "slideshow 1": "https://drive.google.com/file/d/1dw915ZsWpaaYc1Cl2UqkQ90ilE8zq87N/view",
-  "slideshow 2": "https://drive.google.com/file/d/1GjfrPCSsTVbrgdWMjiEpUBIuAhJ66Nj0/view",
-  "slideshow 3": "https://drive.google.com/file/d/1K6c3nLydBuPZo2Ywd6kClo1M-RhgvlS2/view",
-  "slideshow 4": "https://drive.google.com/file/d/1GANPJVAjTtFJDfLau1SvWXYJ9fQ_TMq9/view",
   "slideshow 5": "https://drive.google.com/file/d/1hTrJoykdbCljnLjCUq79kWjK8brj94H_/view",
-  "slideshow 6": "https://drive.google.com/file/d/1BnvGce0zhguPrVTe4HFcYtLRdoxSh-ek/view",
-  "slideshow 7": "https://drive.google.com/file/d/1eA-emZUPDg30YVx77Kul-n6ga7nBr16a/view",
   "slideshow 8": "https://drive.google.com/file/d/1w2yj167G_hx9gqzrqrGAn5l1yHuYgsG3/view"
  },
- "ended": "2026-12-12T06:46:39Z",
+ "ended": "2026-12-12T12:25:46.100000Z",
  "run": "openmontage-swoveralls-2026-12-12",
- "started": "2026-12-12T06:46:39Z",
+ "seconds": 69.1,
+ "started": "2026-12-12T12:24:37Z",
  "status": "complete",
  "steps": [
   {
@@ -60,7 +55,7 @@
    "note": "",
    "output": "8 clip(s) made, 0 failed",
    "provider": "",
-   "seconds": 88.664,
+   "seconds": 66.338,
    "status": "ok",
    "step": "render",
    "tool": "storyboard slideshow"
@@ -72,7 +67,7 @@
    "note": "",
    "output": "8 of 8 clip(s) have a readable length",
    "provider": "",
-   "seconds": 0.362,
+   "seconds": 0.388,
    "status": "ok",
    "step": "quality gate",
    "tool": "clip length"

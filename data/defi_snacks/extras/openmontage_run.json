@@ -2,9 +2,10 @@
  "brief": "",
  "brief_title": "",
  "cost_usd": 0.0,
- "ended": "2026-12-12T06:46:39Z",
+ "ended": "2026-12-12T12:24:37.003000Z",
  "run": "openmontage-defi_snacks-2026-12-12",
- "started": "2026-12-12T06:46:39Z",
+ "seconds": 0.003,
+ "started": "2026-12-12T12:24:37Z",
  "status": "stopped",
  "steps": [
   {
