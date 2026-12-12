@@ -20,14 +20,14 @@ IDENTITY_FIELDS = ("key", "id", "item_id", "site_id", "url")
 
 
 def identity_field(*lists):
-    """The field that identifies a record in EVERY given list (all dicts, all carrying it, unique inside each list), or None."""
+    """The field that identifies a record in EVERY given list (all dicts, all carrying it), or None. Duplicates inside a list do not matter here: merge_keyed removes them first (F29: two already-duplicated files used to fall back to appending, which duplicated them again)."""
     for field in IDENTITY_FIELDS:
         ok = True
         for items in lists:
             if not items:
                 continue
             vals = [x.get(field) if isinstance(x, dict) else None for x in items]
-            if any(v in (None, "") for v in vals) or len({json.dumps(v) for v in vals}) != len(vals):
+            if any(v in (None, "") for v in vals):
                 ok = False
                 break
         if ok and any(lists):
@@ -35,9 +35,28 @@ def identity_field(*lists):
     return None
 
 
+def dedupe_by(field, items):
+    """One record per identity inside ONE list: the copy with the newest last_seen wins (the later one when none has it), and a field only an older copy had is kept."""
+    best, order = {}, []
+    for x in items or []:
+        k = json.dumps(x[field])
+        if k not in best:
+            best[k] = dict(x)
+            order.append(k)
+            continue
+        old, new = best[k], dict(x)
+        keep, other = (new, old) if str(new.get("last_seen") or "") >= str(old.get("last_seen") or "") else (old, new)
+        for f, v in other.items():
+            if keep.get(f) in (None, "", [], {}) and v not in (None, "", [], {}):
+                keep[f] = v
+        best[k] = keep
+    return [best[k] for k in order]
+
+
 def merge_keyed(field, base, other, mine):
     """One record per identity. Order: the other run's records, then this run's new ones. A record deleted by one run and left alone by the other stays deleted."""
-    b = {json.dumps(x[field]): x for x in (base or [])}
+    base, other, mine = dedupe_by(field, base), dedupe_by(field, other), dedupe_by(field, mine)
+    b = {json.dumps(x[field]): x for x in base}
     o = {json.dumps(x[field]): x for x in other}
     m = {json.dumps(x[field]): x for x in mine}
     out = []
