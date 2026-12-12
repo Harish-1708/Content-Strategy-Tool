@@ -865,7 +865,7 @@
   },
   "ai:aihorde|gateway": {
    "acceptance": null,
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "consecutive_successes": 0,
    "history": [
     {
@@ -1056,12 +1056,19 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-12T06:53:13Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-12T06:17:26Z",
-    "code": "TIMEOUT",
-    "message": "AI Horde had no worker answer within 90 seconds (the job was cancelled)"
+    "at": "2026-12-12T06:53:13Z",
+    "code": "UPSTREAM_BROKEN",
+    "message": "unusable answer: the answer is not valid JSON"
    },
    "last_success": "2026-12-11T17:55:50Z",
    "pause": null,
@@ -11909,7 +11916,7 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 8,
+   "consecutive_failures": 9,
    "consecutive_successes": 0,
    "history": [
     {
@@ -13164,10 +13171,24 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-12T06:53:13Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-12T06:53:13Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-12T06:17:26Z",
+    "at": "2026-12-12T06:53:13Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -13179,8 +13200,8 @@
   },
   "ai:requesty|gateway": {
    "acceptance": null,
-   "consecutive_failures": 3,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-12-03T09:53:04Z",
@@ -13601,6 +13622,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-12T06:53:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 9294,
+     "ok": true
     }
    ],
    "last_error": {
@@ -13608,7 +13636,7 @@
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-11T05:21:47Z",
+   "last_success": "2026-12-12T06:53:13Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:requesty",
