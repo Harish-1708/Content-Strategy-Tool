@@ -191,6 +191,31 @@
  },
  "created": "2026-12-11T06:27:39Z",
  "drive_link": "https://drive.google.com/file/d/15tH1HtDTv4rGMfV7C3R7w1HL6lOLZXWC/view",
+ "framing": {
+  "alternatives": [
+   "buyer"
+  ],
+  "ask_states_role": "no",
+  "confidence": null,
+  "decision": "unclear",
+  "derived_afterwards": true,
+  "evidence": [
+   "concept 1: shopper wording 'your husband a DudeRobe as his holiday gift A holi'; no receiver wording",
+   "concept 2: no shopper wording; no receiver wording",
+   "concept 3: no shopper wording; no receiver wording",
+   "concept 4: shopper wording 'your husband Give your husband a holiday gift'; no receiver wording",
+   "concept 5: no shopper wording; no receiver wording"
+  ],
+  "per_concept": [
+   "buyer",
+   "unclear",
+   "unclear",
+   "buyer",
+   "unclear"
+  ],
+  "who": "mum",
+  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 2 concept(s) read as buyer, 3 concept(s) read as unclear"
+ },
  "id": "BR-0012",
  "items": [
   "IB-0341"

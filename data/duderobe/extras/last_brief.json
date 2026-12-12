@@ -1,25 +1,26 @@
 {
  "brief": {
-  "audience": "Adults (spouses, children, friends) looking for a holiday gift for the mum in their life",
+  "audience": "Women buying gifts for men during the holiday season",
   "concepts": [
    {
-    "alt_hook": "Give her the comfort she deserves this holiday season",
-    "angle": "Practical comfort for busy mums",
+    "alt_hook": "For the man who wants nothing, a holiday gift he will actually use",
+    "angle": "Gift buyers want a unique present that the man will actually use",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Shop the bundle now",
+    "cta": "Give the gift of comfort",
     "format": "static image 4:5",
-    "hook": "Still searching for a cozy holiday gift for the mum who does it all?",
-    "name": "Practical Comfort Bundle",
+    "framing": "buyer",
+    "hook": "He says he wants nothing. This holiday gift proves otherwise",
+    "name": "He Says He Wants Nothing",
     "never": [
-     "no pastel background",
-     "no bathroom setting"
+     "No exclamation marks",
+     "No pastel colors"
     ],
-    "product": "the-mom-me-bundle",
+    "product": "indoorcamo",
     "quote": {
-     "attribution": "MIchelle, 2026-12-10 (judge.me widget on the product page, 5 stars, RV-528bb76e)",
-     "review_id": "RV-528bb76e",
-     "text": "Honestly the most comfortable robe to hang out in!!"
+     "attribution": "Donna, 2026-12-09 (judge.me widget on the product page, 5 stars, RV-ccb779a6)",
+     "review_id": "RV-ccb779a6",
+     "text": "For granddaughter and now I want one. They are great"
     },
     "reference_links": [
      {
@@ -30,29 +31,30 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Headline: Still searching for a cozy holiday gift for the mum who does it all?\nSubline: The Mom & LittleDude bundle pairs a soft robe with a matching kids version for family moments.\nQuote: \"Honestly the most comfortable robe to hang out in!!\"\nCTA: Shop the bundle now",
+    "script": "He says he wants nothing. This holiday gift proves otherwise\nThe gift that keeps on giving\nGive the gift of comfort",
     "size": "4:5 1080x1350",
-    "tests": "Hook resonance with gift‑givers",
-    "visual_direction": "Warm indoor setting with a mum wearing the robe, holding a child in the matching kids robe; soft lighting, holiday décor, brand colors only"
+    "tests": "Does a direct claim about a man wanting nothing resonate with gift buyers?",
+    "visual_direction": "Show a man in a living room, wearing the IndoorCamo™ Limited Edition DudeRobe, holding a mug, natural lighting, solid color background, no pastel hues"
    },
    {
-    "alt_hook": "A robe that feels as good as a hug",
-    "angle": "Premium quality that feels personal",
-    "awareness": "Unaware",
+    "alt_hook": "This holiday gift keeps giving long after the holidays",
+    "angle": "Gift buyers want a present that offers lasting value",
+    "awareness": "Cold",
     "clips": [],
-    "cta": "Discover the SheRobe",
-    "format": "static image 1:1",
-    "hook": "This holiday, wrap mum in a robe she'll actually want to wear",
-    "name": "Quality Comfort for Mum",
+    "cta": "Give the gift of comfort",
+    "format": "static image 4:5",
+    "framing": "buyer",
+    "hook": "A holiday gift he will wear every single day",
+    "name": "The Gift That Keeps on Giving",
     "never": [
-     "no stock‑photo happy couple",
-     "no cursive or script type"
+     "No bathroom interior",
+     "No group‑of‑bros poses"
     ],
-    "product": "the-sherobe",
+    "product": "luxury-mens-hooded-bathrobe",
     "quote": {
-     "attribution": "Terry Ravanell, 2026-12-10 (judge.me widget on the product page, 5 stars, RV-bbdaefb8)",
-     "review_id": "RV-bbdaefb8",
-     "text": "My husband loves this robe! It is warm enough to go outside and has a hood. He raved over the inside pocket!"
+     "attribution": "Donna, 2026-12-09 (judge.me widget on the product page, 5 stars, RV-ccb779a6)",
+     "review_id": "RV-ccb779a6",
+     "text": "For granddaughter and now I want one. They are great"
     },
     "reference_links": [
      {
@@ -63,26 +65,31 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Headline: This holiday, wrap mum in a robe she'll actually want to wear\nSubline: The SheRobe offers premium softness and deep pockets for everyday ease.\nQuote: \"My husband loves this robe! It is warm enough to go outside and has a hood. He raved over the inside pocket!\"\nCTA: Discover the SheRobe",
-    "size": "1:1 1080x1080",
-    "tests": "Image composition impact on perceived quality",
-    "visual_direction": "Cozy living‑room scene, mum relaxed on a sofa wearing the SheRobe, holiday lights in background; clear product focus, no cursive text"
+    "script": "A holiday gift he will wear every single day\nA robe he'll wear every day\nGive the gift of comfort",
+    "size": "4:5 1080x1350",
+    "tests": "Will highlighting daily use increase perceived value?",
+    "visual_direction": "Show a man on a porch in winter, wearing the Luxury‑Mens‑Hooded‑Bathrobe, warm natural light, solid background, no harsh lighting"
    },
    {
-    "alt_hook": "Give her the freedom to pick her perfect cozy robe",
-    "angle": "Flexibility for uncertain shoppers",
-    "awareness": "Warm",
+    "alt_hook": "The holiday gift that looks good and feels comfortable",
+    "angle": "Gift buyers want a present that looks good and feels good",
+    "awareness": "Cold",
     "clips": [],
-    "cta": "Get a gift card today",
-    "format": "static image 9:16",
-    "hook": "Not sure which robe she'll love? Let her choose",
-    "name": "Flexible Gift Choice",
+    "cta": "Give the gift of comfort",
+    "format": "static image 4:5",
+    "framing": "buyer",
+    "hook": "Give him a holiday gift with real style",
+    "name": "Give Him the Gift of Style",
     "never": [
-     "no mention of discounts",
-     "no exclamation marks"
+     "No stock‑photo happy‑couple hand holding",
+     "No faux‑bro humor"
     ],
-    "product": "the-mom-me-bundle",
-    "quote": {},
+    "product": "indoorcamo",
+    "quote": {
+     "attribution": "Donna, 2026-12-09 (judge.me widget on the product page, 5 stars, RV-ccb779a6)",
+     "review_id": "RV-ccb779a6",
+     "text": "For granddaughter and now I want one. They are great"
+    },
     "reference_links": [
      {
       "id": "IB-0341",
@@ -92,43 +99,83 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Headline: Not sure which robe she'll love? Let her choose\nSubline: A DudeRobe gift card lets mum select the style that fits her best.\nCTA: Get a gift card today",
-    "size": "9:16 1080x1920",
-    "tests": "CTA click‑through rate",
-    "visual_direction": "Festive background with a gift card graphic, holiday ornaments, and subtle brand colors; focus on the card image, no pastel tones"
+    "script": "Give him a holiday gift with real style\nComfort meets fashion\nGive the gift of comfort",
+    "size": "4:5 1080x1350",
+    "tests": "Does emphasizing style appeal to gift buyers?",
+    "visual_direction": "Show a man in a living room, wearing the IndoorCamo™ Limited Edition DudeRobe, with a framed photo of him, natural lighting, solid color background"
+   },
+   {
+    "alt_hook": "His holiday gift is sorted. It is The DudeRobe",
+    "angle": "Gift buyers want a present that feels special for the holidays",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Give the gift of comfort",
+    "format": "static image 4:5",
+    "framing": "buyer",
+    "hook": "Still searching for his holiday gift?",
+    "name": "The Ultimate Holiday Present",
+    "never": [
+     "No soft lighting",
+     "No harsh lighting"
+    ],
+    "product": "indoorcamo",
+    "quote": {
+     "attribution": "Donna, 2026-12-09 (judge.me widget on the product page, 5 stars, RV-ccb779a6)",
+     "review_id": "RV-ccb779a6",
+     "text": "For granddaughter and now I want one. They are great"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Still searching for his holiday gift?\nA robe he'll love all year\nGive the gift of comfort",
+    "size": "4:5 1080x1350",
+    "tests": "Will a holiday‑themed message increase click‑through?",
+    "visual_direction": "Show a man in a living room with a Christmas tree, wearing the IndoorCamo™ Limited Edition DudeRobe, natural lighting, solid background, no harsh lighting"
    }
   ],
   "deliverables": [
-   "Three static image files in specified sizes",
-   "Copy files with headline, subline, CTA, and quote where used",
-   "Style guide for typography and color usage"
+   "final design files in PNG and JPG"
   ],
   "done_when": [
-   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
-   "Every concept is delivered at its own size: 4:5 1080x1350, 1:1 1080x1080, 9:16 1080x1920",
+   "All 4 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 4:5 1080x1350",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each image keeps its layout: headline, subline, call to action, offer in its place"
   ],
   "donts": [
-   "Use pastel colors or gradients",
-   "Include bathroom settings",
-   "Use em dash or exclamation points",
-   "Add any offers, discounts or codes",
-   "Quote or edit customer reviews"
+   "Use exclamation marks",
+   "Use em dashes",
+   "Mention prohibited categories (e.g., personal care items)",
+   "Show bathroom interiors or group‑of‑bros poses",
+   "Use faux‑bro humor or stock‑photo happy‑couple hand holding"
   ],
   "dos": [
-   "Use brand colors consistently",
-   "Highlight the holiday theme with tasteful décor",
-   "Include a clear CTA",
-   "Show real product details",
-   "Incorporate approved SEO terms naturally"
+   "Use the brand's approved claim \"As seen on Shark Tank\"",
+   "Incorporate SEO terms naturally such as \"husband gift\" and \"Christmas gift\"",
+   "Show the product in a warm, natural setting without soft lighting",
+   "Keep copy concise and avoid exclamation marks"
   ],
+  "framing": {
+   "alternatives": [
+    "recipient"
+   ],
+   "confidence": 0.9,
+   "decision": "buyer",
+   "who": "women buying gifts for men",
+   "why": "brand's per‑persona proof points highlight women buying gifts for men"
+  },
   "held_back": [],
-  "key_message": "DudeRobe delivers practical comfort and quality that makes the perfect holiday present for mums",
+  "key_message": "DudeRobe is the ultimate gift that men will actually use and love",
   "kind": "static",
-  "notes_for_creators": "All copy must address the gift‑giver, not the mum directly. Keep language warm and festive, avoid prohibited words and punctuation. Use the exact review text for any quoted copy. Ensure no pastel palettes or flat lighting. Follow the \"never\" lists for each concept.",
-  "objective": "Increase awareness and consideration of DudeRobe as a thoughtful holiday gift for mums, driving traffic to product pages and gift options",
+  "notes_for_creators": "Follow brand guidelines for color palette and typography. Ensure all text is left‑aligned and avoid center‑aligned long‑form copy. Use solid colors, no gradients, and no pastel hues. Keep sleeves fully visible and avoid any floppy sleeve look.",
+  "objective": "Promote DudeRobe as the ideal holiday gift for men who claim they want nothing, encouraging women to give a present they will actually use",
   "offer": "",
   "offer_placement": "",
   "seo": {
@@ -148,34 +195,16 @@
    ],
    "title": "every year dads say they want comfortable robes"
   },
-  "title": "Holiday Gift for Mum - Static Ad Brief",
-  "tone": "Warm, sincere, festive"
+  "title": "DudeRobe Holiday Gift Static Ad Brief",
+  "tone": "confident, friendly"
  },
- "created": "2026-12-11T20:55:59Z",
- "id": "BR-0014",
+ "created": "2026-12-12T06:06:38Z",
+ "id": "BR-0015",
  "status": "needs review",
- "title": "Holiday Gift for Mum - Static Ad Brief",
+ "title": "DudeRobe Holiday Gift Static Ad Brief",
  "violations": [
   {
-   "message": "Contains exclamation point (brand-voice contexts only) (2x)",
-   "rule": "banned_char",
-   "severity": "warn",
-   "where": "concept 1 (Practical Comfort Bundle) script"
-  },
-  {
-   "message": "Contains exclamation point (brand-voice contexts only) (2x)",
-   "rule": "banned_char",
-   "severity": "warn",
-   "where": "concept 2 (Quality Comfort for Mum) script"
-  },
-  {
-   "message": "'most comfortable' is a boast the catalogue does not back; keep it only if you can prove it",
-   "rule": "superlative_unproven",
-   "severity": "warn",
-   "where": "concept 1 (Practical Comfort Bundle) script"
-  },
-  {
-   "message": "the offer '30% off everything. Order by Dec 20 for Christmas delivery.' could not be verified on the brand's own site just now, so it is not in this brief: the brand's site could not be checked right now (HTTPError: HTTP Error 403: Forbidden)",
+   "message": "the offer '🎁 30% off sitewide' could not be verified on the brand's own site just now, so it is not in this brief: the brand's site could not be checked right now (HTTPError: HTTP Error 403: Forbidden)",
    "rule": "offer_unverified",
    "severity": "error",
    "where": "offer"

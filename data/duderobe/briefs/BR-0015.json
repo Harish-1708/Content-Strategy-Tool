@@ -1,0 +1,294 @@
+{
+ "ask": "Create a static ad brief for DudeRobe as a holiday gift, using the approved Idea Bank items",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json), revised by openrouter/openrouter/free",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "Women buying gifts for men during the holiday season",
+  "concepts": [
+   {
+    "alt_hook": "For the man who wants nothing, a holiday gift he will actually use",
+    "angle": "Gift buyers want a unique present that the man will actually use",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Give the gift of comfort",
+    "format": "static image 4:5",
+    "framing": "buyer",
+    "hook": "He says he wants nothing. This holiday gift proves otherwise",
+    "name": "He Says He Wants Nothing",
+    "never": [
+     "No exclamation marks",
+     "No pastel colors"
+    ],
+    "product": "indoorcamo",
+    "quote": {
+     "attribution": "Donna, 2026-12-09 (judge.me widget on the product page, 5 stars, RV-ccb779a6)",
+     "review_id": "RV-ccb779a6",
+     "text": "For granddaughter and now I want one. They are great"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "He says he wants nothing. This holiday gift proves otherwise\nThe gift that keeps on giving\nGive the gift of comfort",
+    "size": "4:5 1080x1350",
+    "tests": "Does a direct claim about a man wanting nothing resonate with gift buyers?",
+    "visual_direction": "Show a man in a living room, wearing the IndoorCamo™ Limited Edition DudeRobe, holding a mug, natural lighting, solid color background, no pastel hues"
+   },
+   {
+    "alt_hook": "This holiday gift keeps giving long after the holidays",
+    "angle": "Gift buyers want a present that offers lasting value",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Give the gift of comfort",
+    "format": "static image 4:5",
+    "framing": "buyer",
+    "hook": "A holiday gift he will wear every single day",
+    "name": "The Gift That Keeps on Giving",
+    "never": [
+     "No bathroom interior",
+     "No group‑of‑bros poses"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {
+     "attribution": "Donna, 2026-12-09 (judge.me widget on the product page, 5 stars, RV-ccb779a6)",
+     "review_id": "RV-ccb779a6",
+     "text": "For granddaughter and now I want one. They are great"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "A holiday gift he will wear every single day\nA robe he'll wear every day\nGive the gift of comfort",
+    "size": "4:5 1080x1350",
+    "tests": "Will highlighting daily use increase perceived value?",
+    "visual_direction": "Show a man on a porch in winter, wearing the Luxury‑Mens‑Hooded‑Bathrobe, warm natural light, solid background, no harsh lighting"
+   },
+   {
+    "alt_hook": "The holiday gift that looks good and feels comfortable",
+    "angle": "Gift buyers want a present that looks good and feels good",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Give the gift of comfort",
+    "format": "static image 4:5",
+    "framing": "buyer",
+    "hook": "Give him a holiday gift with real style",
+    "name": "Give Him the Gift of Style",
+    "never": [
+     "No stock‑photo happy‑couple hand holding",
+     "No faux‑bro humor"
+    ],
+    "product": "indoorcamo",
+    "quote": {
+     "attribution": "Donna, 2026-12-09 (judge.me widget on the product page, 5 stars, RV-ccb779a6)",
+     "review_id": "RV-ccb779a6",
+     "text": "For granddaughter and now I want one. They are great"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Give him a holiday gift with real style\nComfort meets fashion\nGive the gift of comfort",
+    "size": "4:5 1080x1350",
+    "tests": "Does emphasizing style appeal to gift buyers?",
+    "visual_direction": "Show a man in a living room, wearing the IndoorCamo™ Limited Edition DudeRobe, with a framed photo of him, natural lighting, solid color background"
+   },
+   {
+    "alt_hook": "His holiday gift is sorted. It is The DudeRobe",
+    "angle": "Gift buyers want a present that feels special for the holidays",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Give the gift of comfort",
+    "format": "static image 4:5",
+    "framing": "buyer",
+    "hook": "Still searching for his holiday gift?",
+    "name": "The Ultimate Holiday Present",
+    "never": [
+     "No soft lighting",
+     "No harsh lighting"
+    ],
+    "product": "indoorcamo",
+    "quote": {
+     "attribution": "Donna, 2026-12-09 (judge.me widget on the product page, 5 stars, RV-ccb779a6)",
+     "review_id": "RV-ccb779a6",
+     "text": "For granddaughter and now I want one. They are great"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Still searching for his holiday gift?\nA robe he'll love all year\nGive the gift of comfort",
+    "size": "4:5 1080x1350",
+    "tests": "Will a holiday‑themed message increase click‑through?",
+    "visual_direction": "Show a man in a living room with a Christmas tree, wearing the IndoorCamo™ Limited Edition DudeRobe, natural lighting, solid background, no harsh lighting"
+   }
+  ],
+  "deliverables": [
+   "final design files in PNG and JPG"
+  ],
+  "done_when": [
+   "All 4 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 4:5 1080x1350",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each image keeps its layout: headline, subline, call to action, offer in its place"
+  ],
+  "donts": [
+   "Use exclamation marks",
+   "Use em dashes",
+   "Mention prohibited categories (e.g., personal care items)",
+   "Show bathroom interiors or group‑of‑bros poses",
+   "Use faux‑bro humor or stock‑photo happy‑couple hand holding"
+  ],
+  "dos": [
+   "Use the brand's approved claim \"As seen on Shark Tank\"",
+   "Incorporate SEO terms naturally such as \"husband gift\" and \"Christmas gift\"",
+   "Show the product in a warm, natural setting without soft lighting",
+   "Keep copy concise and avoid exclamation marks"
+  ],
+  "framing": {
+   "alternatives": [
+    "recipient"
+   ],
+   "confidence": 0.9,
+   "decision": "buyer",
+   "who": "women buying gifts for men",
+   "why": "brand's per‑persona proof points highlight women buying gifts for men"
+  },
+  "held_back": [],
+  "key_message": "DudeRobe is the ultimate gift that men will actually use and love",
+  "kind": "static",
+  "notes_for_creators": "Follow brand guidelines for color palette and typography. Ensure all text is left‑aligned and avoid center‑aligned long‑form copy. Use solid colors, no gradients, and no pastel hues. Keep sleeves fully visible and avoid any floppy sleeve look.",
+  "objective": "Promote DudeRobe as the ideal holiday gift for men who claim they want nothing, encouraging women to give a present they will actually use",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "DudeRobe Holiday Gift Static Ad Brief",
+  "tone": "confident, friendly"
+ },
+ "created": "2026-12-12T06:06:38Z",
+ "drive_link": "https://drive.google.com/file/d/1ocWA0ZJeVIdIeQYZypD7qlaYiTPLW5_u/view",
+ "framing": {
+  "alternatives": [
+   "recipient"
+  ],
+  "confidence": 0.9,
+  "decision": "buyer",
+  "who": "women buying gifts for men",
+  "why": "brand's per‑persona proof points highlight women buying gifts for men"
+ },
+ "framing_gaps": [],
+ "id": "BR-0015",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "the pool (lane brief_json), revised by openrouter/openrouter/free"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "writer: the pool (lane brief_json): groq/openai/gpt-oss-120b",
+  "one repair pass: 4 rule error(s) and 0 warning(s) left (rules and claims only; the validator bank and the reviewer run after the repair and are counted in the summary line)",
+  "repair pass 2: 1 rule error(s) and 0 warning(s) left (rules and claims); validator bank: 0 error(s) and 0 warning(s); reviewer: pass; status needs review because of a rule or claim error (the same sentence the summary line gives, after the validator bank and the reviewer ran)",
+  "SEO terms: fresh (2 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "5 typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written",
+  "independent review: revise; Concept 1: The hook is identical to the CTA and does not explicitly confirm the specific 'holiday gift' context requested in the ask.; Concept 2: The hook is a generic phrase that does not confirm the specific 'holiday gift' context requested in the ask.; Concept 3: The hook is generic and does not confirm the specific 'holiday gift' context requested in the ask.; Concept 4: The hook is generic and does not confirm the specific 'holiday gift' context requested in the ask.",
+  "independent review: pass",
+  "automatic revision 1: 0 error(s) and no revise verdict left (was 0 and a revise verdict)",
+  "time spent: writer 993s, checks and reviewer 24s, automatic revision 1 1044s; budget 35 minute(s)"
+ ],
+ "offer_check": {
+  "asked": "🎁 30% off sitewide",
+  "checked_at": "2026-12-12T06:06:38Z",
+  "offer": "",
+  "pages_read": [
+   "https://duderobe.com/"
+  ],
+  "reason": "the brand's site could not be checked right now (HTTPError: HTTP Error 403: Forbidden)",
+  "site_offers": [],
+  "site_phrase": "",
+  "site_phrase_page": "",
+  "verified": false
+ },
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": true,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [],
+  "verdict": "pass"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "aihorde/aihorde/any",
+   "bazaarlink/bazaarlink/auto:free"
+  ],
+  "reviser": [
+   "openrouter/openrouter/free"
+  ],
+  "writer": [
+   "ovh/gpt-oss-20b",
+   "groq/openai/gpt-oss-120b"
+  ]
+ },
+ "rules_digest": "4dfcc03b99ba",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "DudeRobe Holiday Gift Static Ad Brief",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [],
+ "violations": [
+  {
+   "message": "the offer '🎁 30% off sitewide' could not be verified on the brand's own site just now, so it is not in this brief: the brand's site could not be checked right now (HTTPError: HTTP Error 403: Forbidden)",
+   "rule": "offer_unverified",
+   "severity": "error",
+   "where": "offer"
+  }
+ ]
+}

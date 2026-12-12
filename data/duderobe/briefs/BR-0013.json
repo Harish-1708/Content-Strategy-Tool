@@ -212,6 +212,31 @@
  },
  "created": "2026-12-11T13:42:03Z",
  "drive_link": "https://drive.google.com/file/d/1Hkviv-0_NlRhoxEncXIdR3EdPokJJcS9/view",
+ "framing": {
+  "alternatives": [
+   "buyer"
+  ],
+  "ask_states_role": "no",
+  "confidence": null,
+  "decision": "unclear",
+  "derived_afterwards": true,
+  "evidence": [
+   "concept 1: no shopper wording; no receiver wording",
+   "concept 2: shopper wording 'You can give Mum a personalized holiday gift'; no receiver wording",
+   "concept 3: no shopper wording; no receiver wording",
+   "concept 4: shopper wording 'You want Mum comfortable this holiday, so gift'; no receiver wording",
+   "concept 5: shopper wording 'you buying'; receiver wording 'For you'"
+  ],
+  "per_concept": [
+   "unclear",
+   "buyer",
+   "unclear",
+   "buyer",
+   "unclear"
+  ],
+  "who": "mum",
+  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 3 concept(s) read as unclear, 2 concept(s) read as buyer"
+ },
  "id": "BR-0013",
  "items": [
   "IB-0341"

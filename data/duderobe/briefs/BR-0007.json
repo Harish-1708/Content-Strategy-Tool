@@ -130,6 +130,27 @@
  },
  "created": "2026-12-05T07:16:29Z",
  "drive_link": "https://drive.google.com/file/d/1bvT1MmvSTiGW5WrIz6KtPCXOazeE4xhC/view",
+ "framing": {
+  "alternatives": [
+   "buyer"
+  ],
+  "ask_states_role": "no",
+  "confidence": null,
+  "decision": "unclear",
+  "derived_afterwards": true,
+  "evidence": [
+   "concept 1: no shopper wording; no receiver wording",
+   "concept 2: no shopper wording; no receiver wording",
+   "concept 3: shopper wording 'you want to give her the best Give the gift'; no receiver wording"
+  ],
+  "per_concept": [
+   "unclear",
+   "unclear",
+   "buyer"
+  ],
+  "who": "mum",
+  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 2 concept(s) read as unclear, 1 concept(s) read as buyer"
+ },
  "id": "BR-0007",
  "items": [
   "IB-0341"

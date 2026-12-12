@@ -73,6 +73,21 @@
  },
  "created": "2026-12-05T19:21:22Z",
  "drive_link": "https://drive.google.com/file/d/1KSt5BkdOMbca5gdWk_7DmkN8byuli_8t/view",
+ "framing": {
+  "alternatives": [],
+  "ask_states_role": "no",
+  "confidence": null,
+  "decision": "unclear",
+  "derived_afterwards": true,
+  "evidence": [
+   "concept 1: no shopper wording; no receiver wording"
+  ],
+  "per_concept": [
+   "unclear"
+  ],
+  "who": "mum",
+  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 1 concept(s) read as unclear"
+ },
  "id": "BR-0009",
  "items": [
   "IB-0341"
