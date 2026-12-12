@@ -146,23 +146,26 @@
  "created": "2026-12-01T08:13:49Z",
  "drive_link": "https://drive.google.com/file/d/1SBmZQ_5SxW8luCl-O68dtK7NenigwKuA/view",
  "framing": {
-  "alternatives": [],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "alternatives": [
+   "Recipient: the hooks could be read as addressing the person unwrapping, especially in concept 3 where the family is on screen",
+   "Self: a shopper treating themselves, though nothing in the wording supports this"
+  ],
+  "confidence": 0.82,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording"
+   "'The gift he says he wants nothing for' speaks to someone stuck shopping for a hard-to-buy-for dad. Dad is the recipient shown in the slides.",
+   "'The present that makes her smile' and 'The gift that turns his day' promise the giver a payoff. The scenes show her choosing and handing over the robe, so the viewer is the person giving.",
+   "'The present that fits the whole house' and 'brings everyone together' pitch a bundle to the person buying for the family. The family on screen could also be read as the recipients, so this is slightl"
   ],
   "per_concept": [
-   "unclear",
-   "unclear",
-   "unclear"
+   "buyer",
+   "buyer",
+   "buyer"
   ],
-  "who": "",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 3 concept(s) read as unclear"
+  "who": "The holiday shopper choosing a robe as a gift for someone else (dad, partner, family)",
+  "why": "The ask and audience line are about 'holiday gifts' and 'looking for holiday gifts', and the hooks describe 'the gift' from the giver's side, ending in a gift card and a 30% off 'Shop Now'."
  },
  "id": "BR-0002",
  "items": [

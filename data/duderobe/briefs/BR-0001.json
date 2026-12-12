@@ -143,23 +143,26 @@
  "created": "2026-11-28T02:54:26Z",
  "drive_link": "https://drive.google.com/file/d/1L7Qj3ntguDYPJtAFz6-xf_EX2TYMXCMG/view",
  "framing": {
-  "alternatives": [],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "alternatives": [
+   "The man himself buying for himself (weak: every line talks about him as 'he')",
+   "A gift giver choosing a matched DudeRobe and SheRobe set (the SheRobe CTA in Concept 2 is ambiguous)"
+  ],
+  "confidence": 0.85,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording"
+   "'The gift he actually wears' and 'Because he says he wants nothing' describe the recipient as 'he' and pitch the robe as a gift.",
+   "'A robe that fits his style' and 'Because he says he wants nothing' speak about him, not to him. The 'Get the SheRobe' CTA does not fit a male recipient and may be an error, or may be meant for the gi",
+   "The hook 'Camo that stays in the house' is neutral, but the script's 'Because he says he wants nothing' places the reader as the person choosing for him. 'The indoor camo for fans' could also read as "
   ],
   "per_concept": [
-   "unclear",
-   "unclear",
-   "unclear"
+   "buyer",
+   "buyer",
+   "buyer"
   ],
-  "who": "",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 3 concept(s) read as unclear"
+  "who": "The woman (or other gift giver) shopping for a man who says he wants nothing",
+  "why": "The audience line names 'the women who buy gifts for them', the objective frames the product as 'the perfect gift', and every script refers to the recipient in the third person ('The gift he actually wears', 'Because he says he wants nothing')."
  },
  "id": "BR-0001",
  "items": [
