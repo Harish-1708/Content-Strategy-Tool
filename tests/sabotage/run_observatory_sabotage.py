@@ -82,7 +82,7 @@ MUTATIONS = [
     ("judge-data-inside-instructions", OBS + "judge.py", "context=context_for(batch, entities), ", "context=(), ", "collected text is not passed as fenced data"),
     ("judge-decision-always-approved", OBS + "commands.py", '"approved" if what == "approve" else "rejected"', '"approved"', "rejecting a verdict records an approval"),
     ("judge-approved-verdict-replaced", OBS + "discovery.py", ' and (c.get("ai") or {}).get("review") != "approved":', ":", "a newer unreviewed verdict replaces an approved one"),
-    ("judge-asks-again-after-rejection", OBS + "commands.py", ' and not (known.get(e["key"]) or {}).get("ai_rejected")]\n    pool = eligible[:cfg.get(cap_key, cfg["judge_max"])]', "]\n    pool = eligible[:cfg.get(cap_key, cfg[\"judge_max\"])]", "a rejected verdict is asked for again"),
+    ("judge-asks-again-after-rejection", OBS + "commands.py", ' and not (known.get(e["key"]) or {}).get("ai_rejected")]\n    if budget_seconds is None:', "]\n    if budget_seconds is None:", "a rejected verdict is asked for again"),
     ("judge-verdict-ignored-by-merge", OBS + "discovery.py", "        blocked = judge.blocks_auto_add(c)", "        blocked = False", "the AI cannot stop an addition"),
     ("discovery-unprobed-added", OBS + "discovery.py", 'c.get("shopify") is not None and not blocked', "not blocked", "a site never checked is added"),
     # ---- multi-source discovery ----
@@ -1000,9 +1000,11 @@ from update70_mutations import U82A as _U82A          # Update 79 v26, follow-up
 MUTATIONS.extend(_U82A)
 from update70_mutations import U83A as _U83A          # Update 80 v27, follow-up 28
 MUTATIONS.extend(_U83A)
+from update70_mutations import U84A as _U84A          # Update 81 v28, follow-up 29
+MUTATIONS.extend(_U84A)
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}

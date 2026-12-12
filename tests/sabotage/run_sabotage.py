@@ -4485,6 +4485,20 @@ def select_chunk(items, chunk):
     return [m for k, m in enumerate(items) if k % n == i - 1]
 
 
+def _slice_summary(label, tried, caught, started, note=""):
+    """F29 5.12: one line per slice with its counts, in the log, the step summary and a small JSON file the totals job adds up. A slice that never started its checks says so (tried 0, started false) instead of looking like a quiet pass."""
+    line = (f"SLICE {label or 'all'}: " + (f"{caught} of {tried} deliberate bug(s) caught" if started else "NEVER STARTED ITS CHECKS (the clean copy did not pass or nothing was selected)") + (f" {note}" if note else ""))
+    print(line, flush=True)
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write("### " + line + "\n")
+    out = os.environ.get("SABOTAGE_SLICE_JSON")
+    if out:
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        Path(out).write_text(json.dumps({"slice": label or "all", "tried": tried, "caught": caught, "started": started}), encoding="utf-8")
+
+
 def main():
     from retargets69 import apply as _apply_retargets
     MUTATIONS[:], parked = _apply_retargets(MUTATIONS)
@@ -4499,6 +4513,7 @@ def main():
     print(f"Clean copy: {'PASS' if code == 0 else 'FAIL'}  ({tail})")
     if code != 0:
         print("The unmodified project fails its own tests; fix that before sabotage testing.")
+        _slice_summary(os.environ.get("SABOTAGE_CHUNK", ""), 0, 0, False)
         return 1
     only = tuple(p for p in (sys.argv[1] if len(sys.argv) > 1 else "").split(",")) or ("",)   # "u14-,u15-": ids starting with any of these
     chosen = select_chunk([m for m in MUTATIONS if m[0].startswith(only)], os.environ.get("SABOTAGE_CHUNK", ""))          # SABOTAGE_CHUNK=3/12: one slice of the whole set, so it can be split across jobs
@@ -4529,6 +4544,8 @@ def main():
         print(f"{mark}{mid:<{width}}  {status:<8} {what}{extra}")
     caught = sum(1 for r in results if r[1] == "CAUGHT")
     print(f"\n{caught} of {len(results)} deliberate bugs were caught by the tests.")
+    print(f"GRAND TOTAL (this slice): {len(results)} deliberate bug(s) tried, {caught} caught, {len(results) - caught} not caught or broken")
+    _slice_summary(os.environ.get("SABOTAGE_CHUNK", ""), len(results), caught, bool(results), "" if results else "(no mutation was selected for this slice)")
     bad = [r for r in results if r[1] != "CAUGHT"]
     if bad:
         print("Not caught: " + ", ".join(r[0] for r in bad))
