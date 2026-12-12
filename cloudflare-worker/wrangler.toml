@@ -1,0 +1,13 @@
+# The no-card write API (F28 R9). NOT deployed. To switch it on (only when the owner says "move"): Cloudflare dashboard > Workers & Pages > Create > Worker (free plan, no card), connect this repository, root directory `cloudflare-worker`.
+name = "kelson-write-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = ""                  # the Pages address of the front end, once it exists
+SHEETS_JSON = "{}"                   # {"swoveralls": "<id from sheets.yaml>", "duderobe": "...", "defi_snacks": "..."}  (ids are not secrets)
+
+# Secrets, added in the dashboard (Settings > Variables > Secrets), never here and never in chat:
+#   WRITE_API_TOKEN              24+ random characters
+#   GOOGLE_SERVICE_ACCOUNT_JSON  the same key the Sheets sync already uses (give it Editor on each brand sheet: it already has it)
+# Optional, for a lock-out shared across instances: a free KV namespace bound as LOCKS.
