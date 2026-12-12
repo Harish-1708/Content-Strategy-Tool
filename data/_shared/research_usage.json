@@ -1,88 +1,88 @@
 {
- "apify_billed_last": {
-  "at": "2026-12-12",
-  "items": 2433,
-  "used": [
-   4.8718,
-   4.7222,
-   0.1472,
-   0.0
-  ]
- },
- "apify_daily": {
-  "2026-12-10": 9,
-  "2026-12-11": 37,
-  "2026-12-12": 107
- },
- "days": {
-  "2026-12-01": {
-   "voice_apify_items": 134
+  "apify_billed_last": {
+    "at": "2026-12-12",
+    "items": 2433,
+    "used": [
+      4.8718,
+      4.7222,
+      0.1472,
+      0.0
+    ]
   },
-  "2026-12-02": {
-   "apify_analyze_comments_items": 8,
-   "apify_reddit_backup_items": 50,
-   "voice_apify_items": 134
+  "apify_daily": {
+    "2026-12-10": 9,
+    "2026-12-11": 37,
+    "2026-12-12": 116
   },
-  "2026-12-03": {
-   "apify_reddit_backup_items": 44,
-   "voice_apify_items": 116
+  "days": {
+    "2026-12-01": {
+      "voice_apify_items": 134
+    },
+    "2026-12-02": {
+      "apify_analyze_comments_items": 8,
+      "apify_reddit_backup_items": 50,
+      "voice_apify_items": 134
+    },
+    "2026-12-03": {
+      "apify_reddit_backup_items": 44,
+      "voice_apify_items": 116
+    }
+  },
+  "lifetime": {
+    "agent_reach_youtube": 72,
+    "apify_analyze_comments_items": 20,
+    "apify_items": 2549,
+    "apify_reddit_backup_items": 94,
+    "claude_calls": 22,
+    "collected_items": 4652,
+    "deep_research_tasks": 1,
+    "exa": 72,
+    "exa_mcp": 68,
+    "observatory_judge_calls": 4,
+    "seed_judge_calls": 72,
+    "serpapi": 82,
+    "serper_dev": 386,
+    "tavily": 106,
+    "voice_apify_items": 892
+  },
+  "months": {
+    "2026-10": {
+      "claude_calls": 7,
+      "collected_items": 740,
+      "deep_research_tasks": 1,
+      "serpapi": 6,
+      "serper_dev": 39,
+      "tavily": 6
+    },
+    "2026-11": {
+      "agent_reach_youtube": 36,
+      "apify_analyze_comments_items": 12,
+      "apify_items": 959,
+      "claude_calls": 7,
+      "collected_items": 2592,
+      "exa": 36,
+      "exa_mcp": 35,
+      "seed_judge_calls": 1,
+      "serpapi": 40,
+      "serper_dev": 97,
+      "tavily": 40,
+      "voice_apify_items": 508
+    },
+    "2026-12": {
+      "agent_reach_youtube": 36,
+      "apify_analyze_comments_items": 8,
+      "apify_items": 1590,
+      "apify_reddit_backup_items": 94,
+      "claude_calls": 8,
+      "collected_items": 1320,
+      "exa": 36,
+      "exa_mcp": 33,
+      "observatory_judge_calls": 4,
+      "seed_judge_calls": 71,
+      "serpapi": 36,
+      "serper_dev": 250,
+      "tavily": 60,
+      "voice_apify_items": 384
+    }
   }
- },
- "lifetime": {
-  "agent_reach_youtube": 70,
-  "apify_analyze_comments_items": 20,
-  "apify_items": 2540,
-  "apify_reddit_backup_items": 94,
-  "claude_calls": 22,
-  "collected_items": 4649,
-  "deep_research_tasks": 1,
-  "exa": 70,
-  "exa_mcp": 66,
-  "observatory_judge_calls": 4,
-  "seed_judge_calls": 72,
-  "serpapi": 80,
-  "serper_dev": 386,
-  "tavily": 104,
-  "voice_apify_items": 892
- },
- "months": {
-  "2026-10": {
-   "claude_calls": 7,
-   "collected_items": 740,
-   "deep_research_tasks": 1,
-   "serpapi": 6,
-   "serper_dev": 39,
-   "tavily": 6
-  },
-  "2026-11": {
-   "agent_reach_youtube": 36,
-   "apify_analyze_comments_items": 12,
-   "apify_items": 959,
-   "claude_calls": 7,
-   "collected_items": 2592,
-   "exa": 36,
-   "exa_mcp": 35,
-   "seed_judge_calls": 1,
-   "serpapi": 40,
-   "serper_dev": 97,
-   "tavily": 40,
-   "voice_apify_items": 508
-  },
-  "2026-12": {
-   "agent_reach_youtube": 34,
-   "apify_analyze_comments_items": 8,
-   "apify_items": 1581,
-   "apify_reddit_backup_items": 94,
-   "claude_calls": 8,
-   "collected_items": 1317,
-   "exa": 34,
-   "exa_mcp": 31,
-   "observatory_judge_calls": 4,
-   "seed_judge_calls": 71,
-   "serpapi": 34,
-   "serper_dev": 250,
-   "tavily": 58,
-   "voice_apify_items": 384
-  }
- }
 }
