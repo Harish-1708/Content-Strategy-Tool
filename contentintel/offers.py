@@ -110,7 +110,7 @@ def verify(offer, site):
         return False, "", f"the brand's site could not be checked right now ({site['error']})"
     o_main, o_cond = _main_and_conditions(offer)
     o_words = _content_words(offer)
-    site_words = {c for ph in site.get("offers") or [] for c in _main_and_conditions(ph)[1]}
+    site_words = {c for ph in site.get("offers") or [] if _main_and_conditions(ph)[0] == o_main for c in _main_and_conditions(ph)[1]}          # F29 5.5: an extra condition word must come from a statement that carries the SAME main amount: a word from an unrelated offer ('free shipping over $75') can no longer vouch for it
     near = []
     for phrase in site.get("offers") or []:
         p_main, p_cond = _main_and_conditions(phrase)

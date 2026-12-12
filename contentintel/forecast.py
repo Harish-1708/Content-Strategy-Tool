@@ -91,9 +91,35 @@ def backtest(series_list, model_fn, *, horizon=4, season=0, clock=time.monotonic
     return {"tested": tested, "model_wins": wins, "share": share, "gate": gate, "seconds": seconds}
 
 
+SHORT_MIN = 6                    # F29: from this many weekly points a LABELLED short-history estimate is made (not TimesFM, never presented as it); below it nothing is invented
+
+
+def short_history(values, horizon):
+    """A straight-line fit through the weekly points we have, with the uncertainty stated: the band is the fit's own residual spread widened for each week ahead (about 95%). It is NOT the TimesFM forecast and says so; the TimesFM forecast starts at MIN_HISTORY points. Values are never clipped to look better and never invented: they come from the line."""
+    n = len(values)
+    xs = list(range(n))
+    mx, my = sum(xs) / n, sum(values) / n
+    sxx = sum((x - mx) ** 2 for x in xs)
+    slope = sum((x - mx) * (y - my) for x, y in zip(xs, values)) / sxx
+    icpt = my - slope * mx
+    resid = [y - (icpt + slope * x) for x, y in zip(xs, values)]
+    sd = (sum(r * r for r in resid) / max(1, n - 2)) ** 0.5
+    out, lo, hi = [], [], []
+    for h in range(1, horizon + 1):
+        mid = icpt + slope * (n - 1 + h)
+        half = 1.96 * sd * (1 + h / n) ** 0.5
+        out.append(round(mid, 4))
+        lo.append(round(mid - half, 4))
+        hi.append(round(mid + half, 4))
+    return {"method": "short_history", "values": out, "lower": lo, "upper": hi,
+            "note": f"SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through {n} weekly points (TimesFM needs {MIN_HISTORY}); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast"}
+
+
 def forecast(series, horizon=4, *, model_fn=None, season=0):
     """{method, values, note}. Uses the model when one is given, else the naive baseline, and says which; too little history returns method 'none'."""
     values = [float(v) for v in series]
+    if SHORT_MIN <= len(values) < MIN_HISTORY:
+        return short_history(values, horizon)
     if len(values) < MIN_HISTORY:
         return {"method": "none", "values": [], "note": f"not enough history: {len(values)} point(s), at least {MIN_HISTORY} are needed"}
     if model_fn is not None:
@@ -235,7 +261,7 @@ def format_report(slug, analysis, gate=None):
         lines.append(readiness_line(slug, analysis))
     for name, s in analysis["series"].items():
         f, m = s["forecast"], s["momentum"]
-        lines.append(f"forecast: {slug}: {name}: {s['points']} weeks, " + (f"next {len(f['values'])}: {f['values']} ({f['method']})" if f["values"] else f["note"]) + f"; momentum {m['label']} ({m['change']:+.0%})" + (f"; {len(s['anomalies'])} anomaly(ies) at week index {[a['index'] for a in s['anomalies']][:5]}" if s["anomalies"] else ""))
+        lines.append(f"forecast: {slug}: {name}: {s['points']} weeks, " + (f"next {len(f['values'])}: {f['values']} ({f['method']})" + (f" band {f['lower']} to {f['upper']}; {f['note']}" if f.get("lower") else "") if f["values"] else f["note"]) + f"; momentum {m['label']} ({m['change']:+.0%})" + (f"; {len(s['anomalies'])} anomaly(ies) at week index {[a['index'] for a in s['anomalies']][:5]}" if s["anomalies"] else ""))
     for t in analysis["timeliness"][:10]:
         lines.append(f"forecast: {slug}: idea {t['id']}: {t['timeliness']}" + (f" (signal: {t['signal']})" if t["signal"] else ""))
     return lines

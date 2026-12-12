@@ -50,9 +50,20 @@ def _days(a, b):
         return 10 ** 6
 
 
+EXPIRED = {}                                                                                  # slug -> how many old-format yes verdicts the last load expired
+
+
+def firm_yes(v):
+    """A stored YES counts only when it carries a fit at or above the line and a named connection (F29: yes verdicts written before the strict judge had neither, and passed as yes)."""
+    return not v.get("yes") or (float(v.get("fit", 0) or 0) >= MIN_FIT and bool(str(v.get("connection") or "").strip()))
+
+
 def load_cache(store, slug, now):
     data = store.read_extra(slug, "seed_judgments") or {}
-    return {k: v for k, v in (data.get("verdicts") or {}).items() if isinstance(v, dict) and "yes" in v and _days(v.get("at", ""), now) <= CACHE_DAYS}
+    live = {k: v for k, v in (data.get("verdicts") or {}).items() if isinstance(v, dict) and "yes" in v and _days(v.get("at", ""), now) <= CACHE_DAYS}
+    firm = {k: v for k, v in live.items() if firm_yes(v)}
+    EXPIRED[slug] = len(live) - len(firm)                                                     # an old-format yes is expired, so that topic is judged again under the strict rule; an old NO stays (a no needs no connection)
+    return firm
 
 
 def save_cache(store, slug, cache):
@@ -60,7 +71,7 @@ def save_cache(store, slug, cache):
     store.write_extra(slug, "seed_judgments", {"note": "what the pool judge said about each discovered topic (could it help this brand), kept 30 days so a topic is never judged twice", "verdicts": keep})
 
 
-def parse(out, n):
+def parse(out, n, detail=None):
     """{index: True|False} for the topics the answer covers; a topic it does not cover, or covers unclearly, is absent (never assumed yes)."""
     verdicts = {}
     rows = out.get("verdicts") if isinstance(out, dict) else None
@@ -73,14 +84,19 @@ def parse(out, n):
                 except (TypeError, ValueError):
                     fit = 0.0
                 yes = fit >= MIN_FIT and bool(str(row.get("connection") or "").strip())
+            if detail is not None and ("fit" in row or "connection" in row):
+                try:
+                    detail[row["i"]] = {"fit": round(float(row.get("fit", 0.0)), 2), "connection": str(row.get("connection") or "")[:120]}
+                except (TypeError, ValueError):
+                    detail[row["i"]] = {"fit": 0.0, "connection": str(row.get("connection") or "")[:120]}
             verdicts[row["i"]] = yes
     return verdicts
 
 
-def judge_batch(judge, context, items):
+def judge_batch(judge, context, items, detail=None):
     """One call: {index: bool} for the items (may be partial). Raises whatever the client raises."""
     lines = [f"{i}. {str(it.get('title') or it.get('topic') or '')[:140]}" for i, it in enumerate(items)]
-    return parse(judge.json_task(SYSTEM, context + "\n\nTopics:\n" + "\n".join(lines), 600), len(items))
+    return parse(judge.json_task(SYSTEM, context + "\n\nTopics:\n" + "\n".join(lines), 600), len(items), detail)
 
 
 def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage=None, counter=COUNTER, cap=None, per_run=None):
@@ -129,7 +145,8 @@ def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage
         if usage is not None:
             usage.charge(counter, 1)
         try:
-            verdicts = judge_batch(judge, context, chunk)
+            detail = {}
+            verdicts = judge_batch(judge, context, chunk, detail)
             out["judge"] = str(getattr(judge, "last_route", "") or "") or out["judge"]                  # F14 item 13: the summary names who judged (provider/model, or claude)
         except Exception as exc:                                                            # noqa: BLE001
             out["unjudged"] += len(waiting) - start
@@ -142,10 +159,13 @@ def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage
             if usage is not None:
                 usage.charge(counter, 1)
             try:
-                again = judge_batch(judge, context, [chunk[i] for i in missing])
+                d2 = {}
+                again = judge_batch(judge, context, [chunk[i] for i in missing], d2)
                 for j, i in enumerate(missing):
                     if j in again:
                         verdicts[i] = again[j]
+                        if j in d2:
+                            detail[i] = d2[j]
                         out["retry_answered"] += 1
                 out["retried"] += len(missing)
             except Exception:                                                               # noqa: BLE001 - the retry is a bonus
@@ -154,7 +174,7 @@ def run(slug, items, terms, lane_ok, judge_for, cache, now, *, calls_left, usage
             if i not in verdicts:
                 out["unjudged"] += 1
                 continue
-            cache[key_of(it)] = {"yes": verdicts[i], "at": str(now)[:10]}
+            cache[key_of(it)] = {"yes": verdicts[i], "at": str(now)[:10], **(detail.get(i) or {})}
             if verdicts[i]:
                 out["judged"].append(it)
                 out["new_yes"] += 1

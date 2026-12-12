@@ -427,13 +427,15 @@ def concept_role(concept, ask_role_):
     if ask_role_:
         return ask_role_
     label = str((concept or {}).get("framing") or "").strip().lower()
-    return "buyer" if label in ("buyer", "shopper", "gifter", "giver") else "recipient" if label in ("recipient", "receiver") else ""
+    return "buyer" if label in ("buyer", "shopper", "gifter", "giver") else "recipient" if label in ("recipient", "receiver") else "self" if label in ("self", "myself", "themselves", "self-purchase", "yourself") else ""
 
 
 def role_findings(brief, ask):
     """Every concept's OWN words (hook, alt hook, headline, subline, script, call to action) are held to its role: the role the ask states (ask_role), else the framing the tool decided for that concept. A BUYER concept speaks TO the person as the shopper (you/your) and never
     sells to her as the one who gets the product ('treat yourself', 'for you'). A RECIPIENT concept is never addressed as the shopper ('you buy', 'you order'). Exact patterns, nothing brand-specific. A concept with no role (self-purchase, another role) has no check."""
     ask_role_, who = ask_role(ask), ask_audience(ask)
+    fr = brief.get("framing") if isinstance(brief.get("framing"), dict) else {}
+    who_words = sorted({w for w in re.findall(r"[a-z]{3,}", str(fr.get("who") or "").lower()) if w not in {"the", "and", "for", "who", "buying", "gifts", "gift", "women", "men", "people"}})[:6]    # F29: when the ask names no known relative, the audience words come from the tool's own recorded framing ('who'), not from a fixed list
     out = []
     for n, concept in enumerate(brief.get("concepts") or [], start=1):
         role = concept_role(concept, ask_role_)
@@ -449,7 +451,10 @@ def role_findings(brief, ask):
             elif _RECEIVER.search(voice) and not _SHOPPER.search(voice):
                 out.append({"where": where, "rule": "ask_role", "severity": "error",
                             "message": f"this concept is framed as speaking to the BUYER ({label}): it sells to her as the one who GETS the product ('{_RECEIVER.search(voice).group(0)}'); write it to her as the person choosing and giving it"})
-        elif role == "recipient" and _SHOPPER.search(voice) and not _RECEIVER.search(voice) and not (who and re.search(r"\b(" + _AUDIENCE_WORDS[who] + r")\b", voice, re.I)):
+        elif role == "self" and (_THIRD_PERSON.search(voice) or re.search(r"\bgift(?:ing|s)?\s+(?:for|to)\s+(?:him|her|them|someone|somebody|your\s+\w+)\b", voice, re.I)):
+            out.append({"where": where, "rule": "ask_role", "severity": "error",
+                        "message": "this concept is framed as someone buying for THEMSELVES, but its words are a gift for another person ('" + (_THIRD_PERSON.search(voice) or re.search(r"\bgift(?:ing|s)?\s+(?:for|to)\s+\w+", voice, re.I)).group(0)[:60] + "'): write it to the person as the one who gets the product"})
+        elif role == "recipient" and _SHOPPER.search(voice) and not _RECEIVER.search(voice) and not (who and re.search(r"\b(" + _AUDIENCE_WORDS[who] + r")\b", voice, re.I)) and not (not who and who_words and re.search(r"\b(" + "|".join(who_words) + r")\b", voice, re.I)):
             out.append({"where": where, "rule": "ask_role", "severity": "error",
                         "message": f"this concept is framed as speaking to the RECIPIENT ({label}): do not write the hook as if she were the shopper ('{_SHOPPER.search(voice).group(0)[:60]}')"})
     return out
@@ -460,8 +465,8 @@ def framing_findings(brief):
     out = []
     fr = brief.get("framing")
     if not isinstance(fr, dict) or not str(fr.get("decision") or "").strip() or not str(fr.get("why") or "").strip():
-        out.append({"where": "framing", "rule": "framing_missing", "severity": "warning",
-                    "message": "the brief does not record which framing was chosen (who the hooks speak to and in what role) and the evidence for it"})
+        out.append({"where": "framing", "rule": "framing_missing", "severity": "error",
+                    "message": "the brief does not record which framing was chosen (who the hooks speak to and in what role) and the evidence for it: a brief without it is not ready"})
     for n, concept in enumerate(brief.get("concepts") or [], start=1):
         if not str((concept or {}).get("framing") or "").strip():
             out.append({"where": f"concept {n} ({(concept or {}).get('name', '')})", "rule": "framing_missing", "severity": "warning", "message": "this concept does not label its framing"})
@@ -500,6 +505,59 @@ def relabel_stored(store, slug):
     return done
 
 
+REDECIDE_SYSTEM = ("You read a finished creative brief and decide WHO its concepts speak to, from the evidence in the brief itself: the ask's own words, the brand, the audience line, and the wording of each hook and script. Do not assume one fixed role. "
+                   "For each concept say whether it speaks to the BUYER (the person deciding to buy), the RECIPIENT (the person receiving it), someone buying for THEMSELVES, or another role, in one or two words. If the evidence does not settle it, say 'unclear' for that concept and list the readings that are possible. "
+                   "Answer JSON only: {\"framing\": {\"decision\": \"one or two words\", \"who\": \"the person the hooks speak to\", \"why\": \"one sentence naming the evidence\", \"confidence\": 0.0, \"alternatives\": [\"other readings, or none\"]}, "
+                   "\"concepts\": [{\"n\": 1, \"framing\": \"buyer or recipient or self or unclear\", \"why\": \"the words that show it\"}]}")
+
+
+def redecide_framing(record, brand_name, client):
+    """F29: the framing of an older brief decided the way a new brief's framing is, by the model from the brief's OWN evidence (not a code guess). Returns the framing record with per-concept labels, or None when no usable answer came (the code-derived label then stands, said so)."""
+    content = record.get("content") or {}
+    lines = [f"Brand: {brand_name}", f"The ask: {record.get('ask') or ''}", f"Audience line: {content.get('audience') or ''}", f"Objective: {content.get('objective') or ''}"]
+    for n, c in enumerate(content.get("concepts") or [], start=1):
+        lines.append(f"Concept {n} ({c.get('name', '')}): hook: {c.get('hook', '')} | alt hook: {c.get('alt_hook', '')} | script: {str(c.get('script', ''))[:400]} | cta: {c.get('cta', '')}")
+    try:
+        got = client.json_task(REDECIDE_SYSTEM, "\n".join(lines), 900)
+    except Exception:                                                                       # noqa: BLE001
+        return None
+    fr = got.get("framing") if isinstance(got, dict) else None
+    if not isinstance(fr, dict) or not str(fr.get("decision") or "").strip():
+        return None
+    try:
+        conf = max(0.0, min(1.0, float(fr.get("confidence"))))
+    except (TypeError, ValueError):
+        conf = None
+    alts = fr.get("alternatives") if isinstance(fr.get("alternatives"), list) else [fr.get("alternatives")]
+    per = {}
+    for row in got.get("concepts") or []:
+        if isinstance(row, dict) and isinstance(row.get("n"), int):
+            per[row["n"]] = (str(row.get("framing") or "unclear")[:30].lower(), str(row.get("why") or "")[:200])
+    count = len(content.get("concepts") or [])
+    return {"decision": str(fr.get("decision"))[:60].lower(), "who": str(fr.get("who") or "")[:120], "why": str(fr.get("why") or "")[:400], "confidence": conf,
+            "alternatives": [str(a)[:160] for a in alts if a and str(a).lower() != "none"][:3], "derived_afterwards": False, "decided_afterwards_by_model": True,
+            "per_concept": [per.get(n, ("unclear", ""))[0] for n in range(1, count + 1)], "evidence": [per.get(n, ("", ""))[1] for n in range(1, count + 1)]}
+
+
+def redecide_stored(store, slug, brand_name, client, limit=20):
+    """Every saved brief whose framing was only worked out by code (or is missing) is decided by the model from its own evidence, at most `limit` a run (each is one pool call). Returns [(id, decision, per_concept) or (id, None, reason)]. The brief text is never changed; a brief with no answer keeps its code label."""
+    out = []
+    for record in store.list_briefs(slug):
+        fr = record.get("framing") or {}
+        if fr.get("decided_afterwards_by_model") or (fr.get("decision") and not fr.get("derived_afterwards")) or not (record.get("content") or {}).get("concepts"):
+            continue
+        if len(out) >= limit:
+            break
+        got = redecide_framing(record, brand_name, client)
+        if got is None:
+            out.append((record["id"], None, "no usable answer: the code-derived label stands"))
+            continue
+        record["framing"] = got
+        store.write_brief(slug, record)
+        out.append((record["id"], got["decision"], got["per_concept"]))
+    return out
+
+
 def ask_findings(brief, ask):
     """F24 2.1 (Brief #20 was asked for 'a holiday gift for mums' and four of its five concepts spoke to men and dads and the reviewer alone noticed): when the ask names who the brief is for, EVERY concept must name that person
     somewhere in its own words. An error finding per concept that does not, so the repair pass is told which concept to rewrite, before the brief is saved. No audience in the ask, no finding."""
@@ -518,9 +576,15 @@ def ask_findings(brief, ask):
 _PROHIBITION = re.compile(r"^\W*(?:never|don'?t|do not|dont|avoid|no|not|without|nothing|stop|skip)\b", re.I)
 
 
+_CLAUSES = re.compile(r"[.!?;\n]+|\s+\bbut\b\s+|\s+\binstead\b\s+|\s+\bthen\b\s+|\s+\band (?=(?:say|use|write|show|call|mention|add|include|put|try)\b)|\s*[-\u2013\u2014]+\s+(?=\w)|,\s*(?=(?:say|use|write|show|call|mention|add|include|put|try)\b)|:\s*", re.I)
+_NOT_A_BAN = re.compile(r"^\W*(?:never mind|no problem|no worries|not only|not just|no matter|nothing but|without a doubt)\b", re.I)
+
+
 def is_prohibition(line):
-    """F26 2.16: a line that FORBIDS something (it opens with never, don't, do not, avoid, no, not, without ...)."""
-    return bool(_PROHIBITION.search(str(line or "")))
+    """F26 2.16, closed in F29: a line that FORBIDS something. EVERY clause of it must open as a prohibition (never, don't, do not, avoid, no, not, without ...): 'Never say loungewear, say loungewear sets' or 'No problem: loungewear is soft' is NOT one, so a banned word cannot reach creators by riding behind a 'never'. 'Never mind' and 'no problem' are not prohibitions."""
+    text = str(line or "")
+    clauses = [c for c in _CLAUSES.split(text) if c and c.strip(" \t\"'()")]
+    return bool(clauses) and all(_PROHIBITION.search(c) and not _NOT_A_BAN.search(c) for c in clauses)
 
 
 def _without_quoted_bans(violations, line):
@@ -616,6 +680,21 @@ def lap(name, started):
     _CLOCK["laps"].append((name, round(time.monotonic() - started)))
 
 
+def _call_within_budget(claude, system, user, max_tokens, left):
+    """F29 5.5: the 35-minute budget is REAL: one model call may not run past what is left of it. A call still running when the budget ends is given up (BriefError, which the revision loop turns into 'the version before it is kept', so the work done so far is saved and the summary says what was cut). With no budget the call is made directly, as before."""
+    if left is None:
+        return claude.json_task(system, user, max_tokens=max_tokens)
+    from concurrent.futures import ThreadPoolExecutor, TimeoutError as _Timeout
+    pool_ = ThreadPoolExecutor(max_workers=1)
+    fut = pool_.submit(claude.json_task, system, user, max_tokens=max_tokens)
+    try:
+        return fut.result(timeout=max(1.0, left))
+    except _Timeout:
+        raise BriefError(f"this brief's time budget ended while the {_CLOCK.get('step') or 'model'} call was still running (it was given up after {max(1, round(left))} second(s); work saved so far is kept)") from None
+    finally:
+        pool_.shutdown(wait=False)
+
+
 def counted_json(claude, budget, system, user, max_tokens):
     """F23 2.1: ONE model call for the brief that counts against the month's Claude limit only when CLAUDE answered it. The ranked free-pool lane is always asked first; Claude is the last route. When the
     month's allowance is gone the pool may still answer (Claude is simply not asked); only a pool with no usable answer AND no allowance left is the 'limit reached' error. Brief #19 failed because the
@@ -633,7 +712,7 @@ def counted_json(claude, budget, system, user, max_tokens):
         routed.last_route = ""
     answered_by_claude = lambda: str(getattr(routed, "last_route", "")).startswith("claude")       # noqa: E731
     try:
-        raw = claude.json_task(system, user, max_tokens=max_tokens)
+        raw = _call_within_budget(claude, system, user, max_tokens, left)
     except ProviderError as exc:
         if claude_ok and pool and not answered_by_claude():
             budget.give_back()                                                               # Claude was never reached: not a Claude call
@@ -718,6 +797,19 @@ def shown_text(brief):
         parts += [str(c.get(f) or "") for f in _SHOWN_FIELDS]
         parts.append(str((c.get("quote") or {}).get("text") or ""))
     return " ".join(parts).casefold()
+
+
+def diversity_line(brief):
+    """F29 5.5: how different the concepts are, stated in the summary: distinct references, distinct quotes and distinct hooks across the concepts. Two concepts built on the same reference AND the same quote are named as repeats. Counted from the saved text, never judged."""
+    concepts = [c for c in (brief.get("concepts") or []) if isinstance(c, dict)]
+    if not concepts:
+        return ""
+    refs = [tuple(sorted(str(r) for r in (c.get("references") or []))) for c in concepts]
+    quotes = [" ".join(str((c.get("quote") or {}).get("text") or "").split()).casefold() for c in concepts]
+    hooks = [" ".join(str(c.get("hook") or "").split()).casefold() for c in concepts]
+    same = [f"{a + 1} and {b + 1}" for a in range(len(concepts)) for b in range(a + 1, len(concepts)) if refs[a] and refs[a] == refs[b] and quotes[a] == quotes[b]]
+    return (f"concept variety: {len(concepts)} concept(s) use {len(set(refs))} different reference set(s), {len({q for q in quotes if q})} different quote(s) and {len(set(hooks))} different hook(s)"
+            + (f"; REPEATS (same references and same quote): concept {', '.join(same[:3])}" if same else ""))
 
 
 def reviewer_facts(brief, stored_reviews, violations):
@@ -1306,6 +1398,9 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
               + [c.get("built_by", c["model"]) for c in candidates if c is not won], "offer_check": offer_check or {}, "claude_models_configured": [c["model"] for c in candidates], "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).", "notes": notes, "drive_link": "", "title": won["brief"]["title"],
               "roles": _roles(), "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"], "framing": won["brief"].get("framing"), "framing_gaps": framing_findings(won["brief"]),
               "built_by": won.get("built_by", won["model"]), "revision": ((revise_of or {}).get("revision") or 0) + 1 if revise_of else 0, "revision_of": (revise_of or {}).get("id", "")}
+    if record["status"] == "ready" and any(f.get("severity") == "error" for f in framing_findings(won["brief"])):               # F29 5.5: a brief that does not record which framing was chosen, and why, is not ready
+        record["status"] = "needs review"
+        notes.append("the brief records no framing decision (who the hooks speak to, in what role, and the evidence): it cannot be ready until it does")
     reconcile_used_items(record)
     last_repair = max([i for i, n in enumerate(record["notes"]) if re.match(r"(one repair pass|repair pass \d+): \d+ rule error", n)] or [-1])
     record["notes"] = [(re.sub(r"^(one repair pass|repair pass \d+):.*", lambda m: f"{m.group(1)}: {checks_text(record)} (the same sentence the summary line gives, after the validator bank and the reviewer ran)", n) if i == last_repair else n) for i, n in enumerate(record["notes"])]          # F15 item 6: the LAST repair note carries the final counts

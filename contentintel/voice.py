@@ -320,6 +320,7 @@ def merge(existing, items, now):
         return f"{i.get('entity', '')}|" + (canonical_url(i.get("url")) or f"{i['source']}:{i['title']}")      # the same thread under two competitors is kept for each of them; the same thread under two spellings of its address is ONE
 
     by_url = {}
+    collapsed = 0
     for i in (existing or {}).get("items", []):                                               # F28 R6: stored copies of one thread under different spellings of its address collapse to ONE (the earliest first_seen, the larger weight)
         k = key_of(i)
         if k in by_url:
@@ -327,6 +328,7 @@ def merge(existing, items, now):
             keep["first_seen"] = min(str(keep.get("first_seen") or other.get("first_seen") or ""), str(other.get("first_seen") or keep.get("first_seen") or ""))
             keep["last_seen"] = max(str(keep.get("last_seen") or ""), str(other.get("last_seen") or ""))
             by_url[k] = keep
+            collapsed += 1
         else:
             by_url[k] = i
     fresh = 0
@@ -340,8 +342,23 @@ def merge(existing, items, now):
             old.update(last_seen=now)
             if it["weight"] > old.get("weight", 0):
                 old.update(engagement=it["engagement"], weight=it["weight"])
-    kept = sorted(by_url.values(), key=lambda i: (-i.get("weight", 0), i.get("title", "")))[:KEEP]
-    return {"updated": now, "items": kept}, fresh
+    ordered = sorted(by_url.values(), key=lambda i: (-i.get("weight", 0), i.get("title", "")))
+    kept = ordered[:KEEP]
+    prev = (existing or {}).get("merge_stats") or {}
+    stats = {"run": now, "collapsed": collapsed + (prev.get("collapsed", 0) if prev.get("run") == now else 0), "cut": len(ordered) - len(kept) + (prev.get("cut", 0) if prev.get("run") == now else 0),
+             "fresh": fresh + (prev.get("fresh", 0) if prev.get("run") == now else 0), "start": prev.get("start") if prev.get("run") == now else len((existing or {}).get("items", []))}
+    return {"updated": now, "items": kept, "merge_stats": stats}, fresh      # F29: what the run removed and why travels with the saved voice, and the summary prints it
+
+
+def removal_line(slug, voice):
+    """'<brand>: voice count A -> B ...': every item the run removed, by reason, so a count that falls is always explained (F29). 'other' must be 0: anything else means an item left for a reason this line does not know, and it is said loudly."""
+    st = (voice or {}).get("merge_stats") or {}
+    if not st:
+        return ""
+    after = len((voice or {}).get("items", []))
+    other = st["start"] + st["fresh"] - st["collapsed"] - st["cut"] - after
+    return (f"{slug}: voice count {st['start']} -> {after}: +{st['fresh']} new, -{st['collapsed']} stored duplicate(s) collapsed (the same thread under another address spelling; the earliest first-seen and the larger engagement kept), "
+            f"-{st['cut']} cut over the {KEEP}-item cap (lowest engagement first), -{other} unexplained" + ("" if other == 0 else " (THIS SHOULD BE 0: something else removed items)"))
 
 
 def _words(text):
@@ -365,7 +382,7 @@ def prompt_lines(voice, limit=5):
     return "\n".join(f"- ({i['source']}, {i['weight']} engagement) {i['title']}" + (f": {i['summary'][:160]}" if i.get("summary") else "") for i in top if i.get("title"))
 
 
-GENERIC_LABELS = {"core", "merch", "kids", "other", "accessories", "gift", "gifts", "sale", "new", "bundle", "bundles", "all", "default", "uncategorised", "uncategorized"}
+GENERIC_LABELS = {"core", "merch", "kids", "bottoms", "bottom", "tops", "top", "apparel", "clothing", "clothes", "wear", "other", "accessories", "gift", "gifts", "sale", "new", "bundle", "bundles", "all", "default", "uncategorised", "uncategorized"}
 
 
 def topics_for(brand, store, extra=(), limit=5, seeds=()):

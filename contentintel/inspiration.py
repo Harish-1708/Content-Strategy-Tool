@@ -124,7 +124,7 @@ def judge_many(client, entries, audiences=""):
 
 
 ADAPT_SYSTEM = ("Adapt a creative MECHANISM to one brand. Keep the structure, the emotion and the music feel; replace the subject with moments from the brand's own world and products. Never copy the reference, never state a fact "
-                "about the brand that is not given. Answer JSON only: "
+                "about the brand that is not given. Write the brand's name exactly as given, letter for letter. List in claims_needed every product claim you used. Answer JSON only: "
                 '{"concept": "a short name", "hook": "the opening line", "moments": ["3 to 6 short moments"], "music_feel": "...", "cta": "...", "claims_needed": ["any claim that would need verifying"]}')
 
 
@@ -169,6 +169,10 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year=""):
     notes = []
     for q in queries:
         rows, said = archive_search(q, cfg["per_query"])
+        if not rows and any(w in str(said).lower() for w in ("timed out", "timeout", "unavailable", "503", "502", "504")):   # F29: a query that timed out is asked once more before it is given up, and what it cost is said
+            rows2, said2 = archive_search(q, cfg["per_query"])
+            notes.append(f"inspiration: the archive query {q!r} failed ({said}); asked once more: " + (f"{len(rows2)} row(s) came back" if rows2 else f"still nothing ({said2}); it is skipped this run and the other queries' references are kept"))
+            rows, said = rows2, said2
         notes.append(said)
         for r in rows:
             add("archive", r.get("title"), r.get("body"), r.get("url", ""), {"upvotes": r.get("score") or r.get("upVotes"), "comments": r.get("numComments") or r.get("num_comments") or r.get("numberOfComments"), "posted": str(r.get("createdAt") or r.get("created_utc") or "")[:10], "community": r.get("subreddit")})          # F27 2.3: the archive rows say numComments and createdAt: the old keys never matched, which is why trend had no numbers
@@ -197,6 +201,37 @@ def parse_mechanism(raw):
             "music_feel": str(raw.get("music_feel", ""))[:80], "occasions": [str(o)[:40] for o in (raw.get("occasions") or [])][:8], "fit": max(0.0, min(1.0, fit)), "why": str(raw.get("why", ""))[:200]}
 
 
+_STOP = {"with", "that", "this", "from", "your", "have", "more", "made", "best", "free", "most", "than", "they", "them", "their", "into", "only", "every", "ever"}
+
+
+def _words(text):
+    import re
+    return [w for w in re.findall(r"[a-z0-9']+", str(text).lower()) if len(w) >= 4 and w not in _STOP]
+
+
+def misspelt_brand(text, name):
+    """A near-miss of the brand's name inside `text` (one extra or changed letter), else ''. The name must be written exactly as the brand's own record has it (F29)."""
+    import difflib
+    import re
+    want = str(name).lower().split()
+    if not want:
+        return ""
+    toks = re.findall(r"[A-Za-z0-9'&.-]+", str(text))
+    n = len(want)
+    for i in range(0, max(0, len(toks) - n + 1)):
+        seen = " ".join(toks[i:i + n])
+        if seen.lower() != " ".join(want) and difflib.SequenceMatcher(None, seen.lower(), " ".join(want)).ratio() >= 0.85:
+            return seen
+    return ""
+
+
+def claim_supported(claim, evidence):
+    """True when every content word of the claim is in the brand's own evidence (its catalogue titles and its approved claims): a claim the brand never made is not supported (F29)."""
+    ev = " ".join(_words(evidence))
+    need = _words(claim)
+    return bool(need) and all(w[:5] in ev for w in need)
+
+
 def brand_input(slug, data_dir, brands_dir="brands"):
     """What the adaptation is given about a brand: its name and what its catalogue sells. Nothing else is assumed."""
     from .brands import load_brand
@@ -209,7 +244,11 @@ def brand_input(slug, data_dir, brands_dir="brands"):
         titles = [str(p.get("title", "")) for p in (data.values() if isinstance(data, dict) else data) if isinstance(p, dict) and not p.get("excluded")][:8]
     except (OSError, ValueError):
         titles = []
-    return {"slug": slug, "name": name, "sells": ", ".join(t for t in titles if t)}
+    try:
+        approved = [str(c.get("text") or c.get("claim") or c.get("statement") or "") if isinstance(c, dict) else str(c) for c in load_brand(slug, brands_dir).claims]
+    except Exception:                                                                       # noqa: BLE001
+        approved = []
+    return {"slug": slug, "name": name, "sells": ", ".join(t for t in titles if t), "evidence": ", ".join(t for t in titles if t) + " " + " ".join(approved)}
 
 
 def adapt(client, mech, ref, brand):
@@ -221,11 +260,31 @@ def adapt(client, mech, ref, brand):
         return None, f"{brand['slug']}: {exc.__class__.__name__}"
     if not isinstance(got, dict) or not (got.get("hook") or got.get("concept")):
         return None, f"{brand['slug']}: no usable adaptation"
-    return {"concept": str(got.get("concept", ""))[:80], "hook": str(got.get("hook", ""))[:160], "moments": [str(m)[:120] for m in (got.get("moments") or [])][:6], "music_feel": str(got.get("music_feel", ""))[:80],
-            "cta": str(got.get("cta", ""))[:100], "claims_needed": [str(c)[:100] for c in (got.get("claims_needed") or [])][:4], "status": "proposal: nothing here is canon, posted or sent"}, ""
+    out = {"concept": str(got.get("concept", ""))[:80], "hook": str(got.get("hook", ""))[:160], "moments": [str(m)[:120] for m in (got.get("moments") or [])][:6], "music_feel": str(got.get("music_feel", ""))[:80],
+           "cta": str(got.get("cta", ""))[:100], "claims_needed": [str(c)[:100] for c in (got.get("claims_needed") or [])][:4], "status": "proposal: nothing here is canon, posted or sent"}
+    wrong = misspelt_brand(" ".join([out["concept"], out["hook"], out["cta"]] + out["moments"]), brand["name"])
+    if wrong:                                                                                # F29: the brand's name must be exact
+        return None, f"{brand['slug']}: the adaptation wrote the brand as '{wrong}' instead of '{brand['name']}'"
+    evidence = brand.get("evidence") or brand.get("sells") or ""
+    unsupported = [c for c in out["claims_needed"] if not claim_supported(c, evidence)]
+    if unsupported:                                                                          # F29: no product claim may be invented: one the brand's catalogue or approved claims do not support blocks the adaptation
+        return None, f"{brand['slug']}: claim(s) not verifiable from the brand's catalogue or approved claims: " + "; ".join(unsupported)
+    return out, ""
 
 
 SET_ASIDE_KEEP = 300
+
+
+def _unique_aside(new, stay):
+    """This run's set-asides first, then the earlier ones that are still set aside (not gathered again yet): ONE entry per reference id, so a reference that was gathered again and set aside again appears once (F29)."""
+    out, seen = [], set()
+    for a in list(new) + list(stay):
+        k = a.get("id") or a.get("url")
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(a)
+    return out
 
 
 def _aside(entry, reason, now, market=None):
@@ -306,6 +365,10 @@ def run(cfg, client, refs, brands, now, *, previous=None):
                 per_brand[b["slug"]] = got
             else:
                 why.append(miss)
+        if not per_brand and why:                                                           # F29: nothing survived the brand-name and claims check: the reference is set aside with the reasons, never kept as an empty proposal
+            aside_new.append(_aside(ref, "no adaptation survived the brand-name and claims check: " + " | ".join(why)[:140], now))
+            lines.append(f"inspiration: {ref['id']} set aside: no adaptation survived the brand-name and claims check ({'; '.join(why)[:200]})")
+            continue
         items.append({"id": ref["id"], "source": ref["source"], "title": ref["title"], "url": ref["url"], "found_at": now, "mechanism": mech, "adapted": per_brand, "not_adapted": why, "signals": ref.get("signals") or {}, **({"marketing": market} if market else {})})
         lines.append(f"inspiration: {ref['id']} ({ref['source']}): {mech['format'][:50]} / {mech['hook'][:60]}: fit {mech['fit']:.2f}, adapted for {len(per_brand)} of {len(brands)} brand(s)")
     old = [i for i in previous.get("items", []) if i.get("id") not in {x["id"] for x in items}]
@@ -341,13 +404,13 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     scores = [i["marketing"]["score"] for i in kept_all if i.get("marketing")] + [a["marketing"]["score"] for a in aside_new if a.get("marketing")]
     if scores:
         edges = [(0, .3), (.3, .5), (.5, .6), (.6, .7), (.7, 1.01)]
-        lines.append("inspiration: marketing score spread (this run's judged and set-aside references: " + str(len(scores)) + "): " + ", ".join(f"{lo:.1f}-{min(hi, 1):.1f}: {sum(1 for x in scores if lo <= x < hi)}" for lo, hi in edges))
+        lines.append("inspiration: marketing score spread (the whole kept list of " + str(len(kept_all)) + " plus this run's " + str(len(aside_new)) + " set aside, " + str(len(scores)) + " scored in all; this run judged " + str(judged) + "): " + ", ".join(f"{lo:.1f}-{min(hi, 1):.1f}: {sum(1 for x in scores if lo <= x < hi)}" for lo, hi in edges))
     if aside_new:
         reasons = __import__("collections").Counter(a["reason"].split(" is below")[0].split(" (")[0][:60] for a in aside_new)
-        lines.append(f"inspiration: {len(aside_new)} reference(s) set aside with the reason recorded: " + "; ".join(f"{n} x {r}" for r, n in reasons.most_common(4)))
+        lines.append(f"inspiration: {len(aside_new)} reference(s) set aside with the reason recorded (this run; {len(reasons)} reason group(s), all shown, adding up to {sum(reasons.values())}): " + "; ".join(f"{n} x {r}" for r, n in reasons.most_common()))
     record = {"note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent", "updated_at": now, "judged_this_run": judged,
               "marketing_judged": sum(1 for i in kept_all if i.get("marketing")), "marketing_version": MARKETING_VERSION, "reject_line": {k: cfg.get(k) for k in ("reject_below", "min_resonance", "require_creative", "min_fit")},
-              "items": kept_all, "set_aside": (aside_new + gone)[:SET_ASIDE_KEEP]}
+              "items": kept_all, "set_aside": _unique_aside(aside_new, stay + [a for a in gone if a not in stay and a.get("id") not in {r["id"] for r in todo}])[:SET_ASIDE_KEEP]}
     c = summary_counts(record)                                                           # F28 R3: every figure below is counted FROM THE RECORD that is saved, never from a running tally
     lines.append(f"inspiration: {c['judged_this_run']} reference(s) judged on mechanism this run, {len(items)} new one(s) kept, {c['in_list']} in the list ({c['judged']} judged on marketing + {c['awaiting_judgment']} awaiting judgment; the list holds up to {KEEP} judged and 20 awaiting), "
                  f"{c['set_aside']} set aside in all: " + ("; ".join(f"{n} x {r}" for r, n in sorted(c["set_aside_by_reason"].items(), key=lambda kv: -kv[1])) or "none") + f"; {len(brands)} brand(s) adapted for each")

@@ -4,6 +4,7 @@ Order (from bakeoff.yaml > chain): the fast engines first (agent-browser, then L
 enough different words (the bake-off's own floor) and none of the block-page phrases. Anything else (not installed, a timeout, an empty or blocked answer) goes to the next engine and is RECORDED, so
 a run summary can say which engine read the page and which ones failed first. Public pages only: nothing here logs in, hides what the browser is or solves a check; a page that shows a check is reported as a check.
 Obscura is not in the chain: Bake-off #32 measured it NO-GO (1 of 9 pages, 16.43 s median, 33 % of the words), so it stays a bake-off candidate only. `force_fail` makes named engines fail on purpose, which is how the fall-back is proven live."""
+import re
 import sys
 import time
 
@@ -28,13 +29,52 @@ def load_chain(path=bakeoff.CONFIG_FILE):
     return [(n, engines[n]) for n in names], int(data.get("min_baseline_words", bakeoff.MIN_BASE_WORDS))
 
 
+_HIDDEN = re.compile(r"<(script|style|noscript|template|svg)\b.*?</\1\s*>", re.I | re.S)
+_TAGS = re.compile(r"<[^>]+>")
+_TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
+CHALLENGE_MAX_WORDS = 300    # a real challenge page is a stub: a page with more visible words than this is a page, whatever a footer or a script says
+
+
+def visible_text(html):
+    """What a person would read: the page with scripts, styles, templates, svg and every tag removed (F29 R2: 'captcha' inside a normal shop page's SCRIPT text is not a check)."""
+    return " ".join(_TAGS.sub(" ", _HIDDEN.sub(" ", html or "")).split())
+
+
+def check_hit(html):
+    """(phrase, where, context) for a REAL challenge page, else ('', '', ''). A check phrase counts only in the page's TITLE, or in its VISIBLE text when that text is a stub (under CHALLENGE_MAX_WORDS words)."""
+    m = _TITLE.search(html or "")
+    title = " ".join(_TAGS.sub(" ", m.group(1)).split()).lower() if m else ""
+    for w in bakeoff.CHECK_WORDS:
+        if w in title:
+            return w, "title", title[:120]
+    text = visible_text(html)
+    low = text.lower()
+    if len(text.split()) < CHALLENGE_MAX_WORDS:
+        for w in bakeoff.CHECK_WORDS:
+            i = low.find(w)
+            if i >= 0:
+                return w, "visible text", text[max(0, i - 60): i + 80]
+    return "", "", ""
+
+
+def raw_hits(html):
+    """The check words found anywhere in the raw source (scripts included), with the context of the first hit: the diagnosis a NOT PROVEN needs, and the proof that a word was only in source."""
+    low = (html or "").lower()
+    out = []
+    for w in bakeoff.CHECK_WORDS:
+        i = low.find(w)
+        if i >= 0:
+            out.append({"word": w, "context": " ".join((html or "")[max(0, i - 50): i + 70].split())})
+    return out
+
+
 def usable(html, min_words):
-    """(ok, why): a real page has enough different words and no block-page phrase."""
-    text = (html or "").lower()
-    if len(bakeoff.words(html)) < min_words:
-        return False, f"only {len(bakeoff.words(html))} different words (needs {min_words})"
-    hit = next((w for w in bakeoff.CHECK_WORDS if w in text), "")
-    return (False, f"the page shows a check ('{hit}')") if hit else (True, "")
+    """(ok, why): a real page has enough different words (counted on what is READ, not on script text) and is not a challenge page (see check_hit)."""
+    n = len(bakeoff.words(visible_text(html)))
+    if n < min_words:
+        return False, f"only {n} different words in the visible text (needs {min_words})"
+    hit, where, _ctx = check_hit(html)
+    return (False, f"the page shows a check ('{hit}' in its {where})") if hit else (True, "")
 
 
 def read_page(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, force_fail=(), runner=None, clock=time.monotonic):
@@ -43,15 +83,16 @@ def read_page(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, force_fail=(), ru
     tried = []
     for name, engine in chain:
         if name in force_fail:
-            tried.append({"engine": name, "ok": False, "seconds": 0.0, "why": "forced to fail for the fall-back proof"})
+            tried.append({"engine": name, "ok": False, "seconds": 0.0, "why": "forced to fail for the fall-back proof", "words_raw": 0, "words_visible": 0, "source_check_words": [], "text_start": ""})
             continue
         html, secs, why = bakeoff.run_engine(engine, url, clock=clock, **kw)
+        dbg = {"words_raw": len(bakeoff.words(html)) if html else 0, "words_visible": len(bakeoff.words(visible_text(html))) if html else 0, "source_check_words": raw_hits(html) if html else [], "text_start": visible_text(html)[:1500] if html else ""}
         if html is not None:
             ok, why = usable(html, min_words)
             if ok:
-                tried.append({"engine": name, "ok": True, "seconds": secs, "why": ""})
+                tried.append({"engine": name, "ok": True, "seconds": secs, "why": "", **dbg})
                 return {"html": html, "engine": name, "seconds": secs, "tried": tried, "fell_back": len(tried) > 1}
-        tried.append({"engine": name, "ok": False, "seconds": secs, "why": why})
+        tried.append({"engine": name, "ok": False, "seconds": secs, "why": why, **dbg})
     return {"html": "", "engine": "", "seconds": 0.0, "tried": tried, "fell_back": True}
 
 
@@ -76,11 +117,12 @@ def chrome_dump(url):
             browser.close()
 
 
-def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None):
+def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug_dir="debug/engine-proof"):
     """The live proof: every address read once normally, then once with the first fast engine FORCED to fail (the fall-back must carry the read), then once with every fast engine forced to fail (Chrome alone). Returns (ok, lines)."""
     chain, min_words = load_chain(config)
     fast = [n for n, _ in chain if n != "chrome"]
     ok = True
+    saved = {}
     for url in urls:
         normal = read_page(url, chain, min_words, runner=runner)
         out(f"engine-proof: {url}: normal: {describe(normal)}")
@@ -89,8 +131,19 @@ def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None):
         alone = read_page(url, chain, min_words, force_fail=fast, runner=runner)
         out(f"engine-proof: {url}: all fast engines forced to fail: {describe(alone)}")
         good = bool(normal["engine"]) and bool(one["engine"]) and one["fell_back"] and alone["engine"] == "chrome"
+        for label, r in (("normal", normal), ("first forced", one), ("all fast forced", alone)):
+            for t in r["tried"]:
+                out(f"engine-proof: {url}: [{label}] {t['engine']}: {'ok' if t['ok'] else 'failed'} in {t['seconds']} s, {t['words_visible']} visible words ({t['words_raw']} in source)" + (f", source-only check words: {', '.join(h['word'] for h in t['source_check_words'])}" if t["source_check_words"] else "") + (f": {t['why']}" if t["why"] else ""))
         out(f"engine-proof: {url}: {'PROVEN' if good else 'NOT PROVEN'}: fall-back chain " + ("answered at every step" if good else "did not answer at every step"))
+        saved[url] = {"proven": good, "normal": normal["tried"], "first_forced": one["tried"], "all_fast_forced": alone["tried"]}
         ok = ok and good
+    if debug_dir and saved:                                                                 # F29 R2: a NOT PROVEN can always be diagnosed: per engine the words, the check-word context and the start of the visible text
+        import json
+        import os
+        os.makedirs(debug_dir, exist_ok=True)
+        with open(os.path.join(debug_dir, "engine-proof.json"), "w", encoding="utf-8") as fh:
+            json.dump(saved, fh, indent=1)
+        out(f"engine-proof: debug saved to {debug_dir}/engine-proof.json (uploaded as the engine-proof-debug artifact)")
     return ok, urls
 
 

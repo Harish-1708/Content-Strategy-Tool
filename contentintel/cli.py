@@ -749,6 +749,15 @@ def _brief(args, store):
     brand = load_brand(args.brand, args.brands_dir)
     for bid, decision, per in brief_mod.relabel_stored(store, brand.slug):                   # F28: every brief run first gives the older briefs their framing record (derived by code from their own words, text unchanged)
         print(f"{brand.slug}: {bid}: framing recorded afterwards from its own words: {decision} ({', '.join(per)})")
+    if (os.environ.get("ANTHROPIC_API_KEY") or "").strip():                                  # F29: the older briefs are then DECIDED by the model from their own evidence (the free pool first, Claude last), in this same run: no full brief is needed for it to take effect
+        try:
+            settings0 = ib_mod.load_settings(args.research_config)
+            csettings0 = collectors_mod.load_collector_settings(args.research_config)
+            client0 = _job_client(_routed(_claude(csettings0, settings0.brief_models[0]), "brief", args, store), "brief")
+            for bid, decision, per in brief_mod.redecide_stored(store, brand.slug, brand.name, client0):
+                print(f"{brand.slug}: {bid}: framing re-decided from its own evidence: {decision} ({', '.join(per) if isinstance(per, list) else per})")
+        except Exception as exc:                                                              # noqa: BLE001 - the code-derived labels stand
+            print(f"{brand.slug}: framing re-decide skipped: {exc.__class__.__name__}: {str(exc)[:120]}")
     if getattr(args, "relabel", False):
         return 0
     if not args.brief:
@@ -808,6 +817,9 @@ def _brief(args, store):
         return 1
     print(f"Brief {record['id']} ({record['status']}): {record['title']}")
     print(_brief_summary_line(record))
+    variety = brief_mod.diversity_line(record.get("content") or {})
+    if variety:
+        print(f"  {variety}")
     print(f"  saved in the repository as data/{brand.slug}/briefs/{record['id']}.docx" + (f" and in Drive: {record['drive_link']}" if record["drive_link"] else ""))
     for note in record["notes"]:
         print(f"  note: {note}")
@@ -1499,17 +1511,27 @@ def apify_budget_lines(apify):
     return apify_mod.budget_report(apify)[0] if apify is not None else []
 
 
+_RUN = {}
+
+
 def main(argv=None):
     from . import apify_budget as _apify_budget
+    _RUN.clear()
     del _apify_budget.LEDGER[:]                                                              # F28: this run's Apify spend starts at zero and is printed when the run ends
     try:
         return _main(argv)
     finally:
         _apify_budget.print_spend()
+        try:                                                                                 # F29 5.3: per AI job today, who answered, why, what fell back
+            from .ai import job_report as _job_report
+            _job_report.print_jobs(str(Path(_RUN["data_dir"]) / "_shared") if _RUN.get("data_dir") else None)
+        except Exception:                                                                    # noqa: BLE001 - a report line never fails a run
+            pass
 
 
 def _main(argv=None):
     args = build_parser().parse_args(argv)
+    _RUN["data_dir"] = args.data_dir
     store = Store(args.data_dir)
     try:
         if args.cmd == "sync":

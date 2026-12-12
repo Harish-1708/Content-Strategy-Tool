@@ -1080,7 +1080,7 @@ def settle_images(browser, site_cfg):
         if drawn and ((not now["spinner"] and steady >= patience - 1) or steady >= patience + 1):
             return ""
         if blank > 0 and steady >= cfg.get("stall_polls", 8):                       # nothing at all changed for this many polls although the blank tiles were visited: the grid has stalled (Acceptance #18: 7 images and 17 blank tiles for the whole 60 s), so it is read as it stands instead of waited for
-            return (f"the grid stalled: {last[0]} of {last[1]} images drawn, {blank} blank tile(s), nothing changed for {steady} polls ({waited} s) although the blank tiles were visited; it was read as it stood"
+            return (f"the grid stalled: {last[0]} of {last[1]} images drawn, {blank} blank tile(s), nothing changed for {steady} polls ({waited} s) although the blank tiles were visited; it was read as it stood (the 'of N images' counts only tiles that drew an image, so '6 of 6' with blank tiles means the images that exist were read and the blank tiles never drew; the blank tiles are what stalled)"
                     + (", spinner still showing" if now["spinner"] else ""))
         if waited >= cfg["max_seconds"]:
             return (f"the grid was still filling in after {cfg['max_seconds']} s ({last[0]} of {last[1]} images drawn"

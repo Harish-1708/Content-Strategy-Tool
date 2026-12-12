@@ -113,6 +113,7 @@ def spend_lines(ledger=None):
     total = round(sum(r["estimate_usd"] for r in rows), 4)
     ceilings = round(sum(float(r["ceiling_usd"] or 0) for r in rows), 2)
     out = [f"apify spend this run: about {total:.4f} dollars for {sum(r['items'] for r in rows)} item(s) in {len(rows)} call(s) (items x the listed price; the calls' own ceilings add up to {ceilings:.2f} dollars, so this run cannot have spent more than that)"]
+    out.append("apify spend this run: this is an ESTIMATE and a FLOOR: it counts items x the listed price only; actor start fees and compute units are not in it, so the real bill can be higher (the Apify console is the truth; the ledger ran about 4 to 5 cents a call under it on measured runs). Do not read it as a ceiling")
     out += [f"apify spend this run:   {actor}: {a['calls']} call(s), {a['items']} item(s), about {a['usd']:.4f} dollars" + ("" if a["priced"] else " (price ASSUMED at 0.005 an item)") for actor, a in sorted(by.items())]
     return out
 

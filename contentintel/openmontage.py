@@ -73,7 +73,29 @@ class Manifest:
     def __init__(self, run, path=None, now=""):
         self.data = {"run": run, "started": now, "steps": [], "status": "running"}
         self.path = Path(path) if path else None
+        self._t0 = time.monotonic()
+        self._archive_previous()
         self._save()
+
+    def _archive_previous(self):
+        """Run history is APPEND-ONLY (F29): the record this run is about to replace is first appended, whole, to <name>_history.jsonl next to it, so a later run (a skipped one, a failed one) never deletes an earlier complete record or the Drive links it holds. A record already in the history is not added twice."""
+        if self.path is None or not self.path.is_file():
+            return
+        try:
+            old = json.loads(self.path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return
+        if not isinstance(old, dict) or not old.get("run"):
+            return
+        hist = self.path.with_name(self.path.stem + "_history.jsonl")
+        line = json.dumps(old, sort_keys=True)
+        try:
+            have = hist.read_text(encoding="utf-8").splitlines() if hist.is_file() else []
+        except OSError:
+            have = []
+        if line not in have:
+            with open(hist, "a", encoding="utf-8") as fh:
+                fh.write(line + "\n")
 
     def _save(self):
         if self.path is not None:
@@ -101,7 +123,15 @@ class Manifest:
     def close(self, now=""):
         if self.data["status"] == "running":
             self.data["status"] = "complete"
-        self.data["ended"] = now
+        elapsed = round(time.monotonic() - self._t0, 3)
+        ended = now
+        try:                                                                                       # F29: `ended` is the start plus the time the run really took (it equalled `started` because the same `now` was passed to both)
+            from datetime import datetime, timedelta
+            began = datetime.fromisoformat(str(self.data["started"]).replace("Z", "+00:00"))
+            ended = (began + timedelta(seconds=elapsed)).isoformat().replace("+00:00", "Z")
+        except (ValueError, TypeError):
+            pass
+        self.data["ended"], self.data["seconds"] = ended, elapsed
         self.data["cost_usd"] = round(sum(s.get("cost_usd", 0.0) for s in self.data["steps"]), 6)
         self._save()
         return self.data

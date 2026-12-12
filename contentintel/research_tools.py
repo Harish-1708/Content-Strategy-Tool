@@ -216,6 +216,8 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
         kept = store.read_extra(slug, "voice") or {}
         total_new = 0
         judge_cache = SJ.load_cache(store, slug, now) if args.mode == "discover" else {}
+        if args.mode == "discover" and SJ.EXPIRED.get(slug):
+            print(f"{slug}: seed judge: {SJ.EXPIRED[slug]} stored YES verdict(s) from before the strict judge carried no fit or named connection, so they expired and those topics are judged again (stored NO verdicts stay); {len(judge_cache)} verdict(s) still stand")
         judge_usage = research_mod.Ledger(store.load_usage(), now[:7]) if args.mode == "discover" else None
         trending_lane = list((kept or {}).get("trending", [])) if isinstance(kept, dict) else []          # the small capped lane of trending topics (never audience voice)
         run_entities = {}
@@ -323,6 +325,8 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
             if trending_lane:
                 kept["trending"] = trending_lane                                       # the merges above build a new voice file: the capped trending lane is put back
             store.write_extra(slug, "voice", kept)
+            if kept.get("merge_stats"):
+                print(VOICE.removal_line(slug, kept))
             top = VOICE.prompt_lines(kept, 3)
             kept["seed_topics"] = VOICE.seed_topics({"items": list(kept.get("items", [])) + list(kept.get("trending", []))})          # the saved voice AND the small trending lane
             store.write_extra(slug, "voice", kept)
