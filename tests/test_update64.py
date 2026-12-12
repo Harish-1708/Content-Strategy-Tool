@@ -1071,7 +1071,7 @@ def test_discovery_seeds_have_two_tiers_a_shared_word_is_priority_and_a_pool_jud
     class Judge:
         def json_task(self, system, user, max_tokens=None):
             asked.append(user)
-            return {"verdicts": [{"i": i, "could_help": "hoodie" in line.lower()} for i, line in enumerate(user.split("Topics:\n")[1].splitlines())]}
+            return {"verdicts": [{"i": i, "could_help": "hoodie" in line.lower(), "fit": 0.9, "connection": "the same shopper"} for i, line in enumerate(user.split("Topics:\n")[1].splitlines())]}
     args = cli.build_parser().parse_args(["voice", "--brand", "swoveralls", "--mode", "discover", "--seed", "--data-dir", str(tmp_path / "data"), "--brands-dir", "brands"])
     RT.run_voice(args, store_, NOW, runner=discovery, environ={}, judge=lambda: Judge())
     out = capsys.readouterr().out

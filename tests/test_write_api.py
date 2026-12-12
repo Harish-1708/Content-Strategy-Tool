@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("write_api", ROOT / "cloudrun" / "write-api" / "server.py")
 W = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(W)
-TOKEN = "t" * 30
+TOKEN = "k7Qx2mZp9Lw4Vb8Nc3Rt6Yh1Fs5Dg0"
 GOOD = {"action": "decision", "brand": "swoveralls", "tab": "Decisions", "values": {"id": "BR-1", "decision": "approve"}}
 
 

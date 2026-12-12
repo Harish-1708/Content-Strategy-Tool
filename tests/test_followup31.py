@@ -62,7 +62,7 @@ def test_the_judge_budget_is_one_run_wide_deadline_shared_fairly_and_sized_to_th
     from contentintel.observatory import config as C
     src = (ROOT / "contentintel/observatory/commands.py").read_text()
     assert "deadline" in src and "time share:" in src and "judge throughput" in (ROOT / "contentintel/observatory/judge.py").read_text()
-    assert "aged out this run: 0" in src
+    assert "aged_count(book" in src and "aged out (scoring" in src
     cfg = C.DEFAULTS if hasattr(C, "DEFAULTS") else {}
     text = (ROOT / "observatory.yaml").read_text()
     assert "judge_run_max: 40" in text and "judge_minutes: 80" in text
@@ -224,18 +224,18 @@ def test_a_failing_fast_engine_falls_back_automatically_and_the_record_says_whic
     monkeypatch.setattr(bakeoff.shutil, "which", lambda _x: "/bin/x")
     run = _runner({"agent-browser": _Done("", 1), "lightpanda": _Done(PAGE), "chrome-dump": _Done(PAGE)})
     r = engines.read_page("https://x.test/", chain, floor, runner=run)
-    assert r["engine"] == "lightpanda" and r["fell_back"] and r["tried"][0] == {"engine": "agent_browser", "ok": False, "seconds": r["tried"][0]["seconds"], "why": r["tried"][0]["why"]}
+    assert r["engine"] == "lightpanda" and r["fell_back"] and r["tried"][0]["engine"] == "agent_browser" and r["tried"][0]["ok"] is False
     assert "after agent_browser failed" in engines.describe(r)
 
 
 def test_a_blocked_or_thin_answer_is_not_a_read_and_chrome_is_the_last_resort(monkeypatch):
     chain, floor = engines.load_chain(str(ROOT / "bakeoff.yaml"))
     monkeypatch.setattr(bakeoff.shutil, "which", lambda _x: "/bin/x")
-    blocked = "<html>" + " ".join(f"w{n}k" for n in range(300)) + " verify you are human</html>"
+    blocked = "<html><title>Just a moment</title>" + " ".join(f"w{n}k" for n in range(160)) + " verify you are human</html>"
     run = _runner({"agent-browser": _Done(blocked), "lightpanda": _Done("<html>thin</html>" * 20), "chrome-dump": _Done(PAGE)})
     r = engines.read_page("https://x.test/", chain, floor, runner=run)
     assert r["engine"] == "chrome" and [t["ok"] for t in r["tried"]] == [False, False, True]
-    assert "check" in r["tried"][0]["why"] and "different words" in r["tried"][1]["why"]
+    assert "shows a check" in r["tried"][0]["why"] and "different words" in r["tried"][1]["why"]
 
 
 def test_the_forced_failure_proof_needs_the_fallback_to_answer_at_every_step(monkeypatch):

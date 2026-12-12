@@ -957,3 +957,13 @@ def test_the_seo_port_writes_terms_and_a_title_into_the_brief_asks_once_and_a_pe
 def test_a_plain_claude_client_is_never_handed_the_seo_job_directly(store, swov, ruleset, usable):
     rec = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief())})
     assert "seo" not in rec["content"] and any("no AI client is available in this run" in n for n in rec["notes"])
+
+
+def test_a_brief_that_records_no_framing_decision_is_not_ready_and_says_why(store, swov, ruleset, usable):
+    ans = {"verdict": "pass", "problems": [], "checklist": {"hook_confirms_the_ask": True}}
+    bare = good_brief()
+    del bare["framing"]
+    rec = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(bare, ans)})
+    assert rec["status"] == "needs review" and any("records no framing decision" in n for n in rec["notes"])
+    fine = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief(), ans)})
+    assert fine["status"] == "ready" and not any("records no framing decision" in n for n in fine["notes"])
