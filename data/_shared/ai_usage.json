@@ -8088,30 +8088,30 @@
      },
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens": 1036
+      "requests": 6,
+      "tokens": 3241
      }
     },
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 22,
-      "tokens_in": 15626,
-      "tokens_out": 16565
+      "requests": 23,
+      "tokens_in": 16078,
+      "tokens_out": 17137
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 22,
-      "tokens_in": 14432,
-      "tokens_out": 23316
+      "requests": 24,
+      "tokens_in": 14913,
+      "tokens_out": 24016
      }
     },
     "cost_usd": 0.0,
-    "failures": 8,
-    "latency_ms": 69376,
-    "requests": 44,
-    "tokens_in": 30058,
-    "tokens_out": 39881
+    "failures": 9,
+    "latency_ms": 72197,
+    "requests": 47,
+    "tokens_in": 30991,
+    "tokens_out": 41153
    },
    "kilo": {
     "by_lane": {
@@ -8275,29 +8275,29 @@
      },
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens": 1592
+      "requests": 6,
+      "tokens": 2771
      }
     },
     "by_model": {
      "pollinations/mistral": {
       "cost_usd": 0.0,
-      "requests": 13,
-      "tokens_in": 34844,
+      "requests": 14,
+      "tokens_in": 35432,
       "tokens_out": 0
      },
      "pollinations/openai-fast": {
       "cost_usd": 0.0,
-      "requests": 25,
-      "tokens_in": 40360,
+      "requests": 26,
+      "tokens_in": 40951,
       "tokens_out": 20256
      }
     },
     "cost_usd": 0.0,
-    "failures": 29,
-    "latency_ms": 142469,
-    "requests": 38,
-    "tokens_in": 75204,
+    "failures": 31,
+    "latency_ms": 143452,
+    "requests": 40,
+    "tokens_in": 76383,
     "tokens_out": 20256
    },
    "requesty": {

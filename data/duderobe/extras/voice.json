@@ -3738,7 +3738,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-12T06:53:01Z",
-   "last_seen": "2026-12-12T06:53:01Z",
+   "last_seen": "2026-12-12T12:30:32Z",
    "mode": "discover",
    "published": "2026-08-17",
    "source": "reddit",
@@ -3934,7 +3934,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-12T06:53:01Z",
-   "last_seen": "2026-12-12T06:53:01Z",
+   "last_seen": "2026-12-12T12:30:32Z",
    "mode": "discover",
    "published": "2026-08-03",
    "source": "reddit",
@@ -5368,7 +5368,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-11T17:52:05Z",
-   "last_seen": "2026-12-12T06:53:01Z",
+   "last_seen": "2026-12-12T12:30:32Z",
    "mode": "discover",
    "published": "2026-09-10",
    "source": "reddit",
@@ -8543,6 +8543,13 @@
    "weight": 0
   }
  ],
+ "merge_stats": {
+  "collapsed": 0,
+  "cut": 0,
+  "fresh": 0,
+  "run": "2026-12-12T12:30:32Z",
+  "start": 478
+ },
  "seed_topics": [
   "Meet the coziest thing you’ll wear all winter 🎄 This hooded and heated Grinch robe is basically a wearable blanket, floo",
   "First way just feels wrong 😭#fashiontiktok #outfitsinspo #styletips #ootd #outfitideas vid inspo from @⋆˚࿔ 𝐚𝐛𝐛𝐲 ᥫ᭡ 💋ྀིྀི",
@@ -8561,5 +8568,5 @@
    "weight": 8
   }
  ],
- "updated": "2026-12-12T06:53:01Z"
+ "updated": "2026-12-12T12:30:32Z"
 }

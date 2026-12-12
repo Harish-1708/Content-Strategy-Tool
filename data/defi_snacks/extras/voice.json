@@ -8375,7 +8375,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-11T17:52:05Z",
-   "last_seen": "2026-12-12T06:53:01Z",
+   "last_seen": "2026-12-12T12:30:32Z",
    "mode": "discover",
    "published": "2025-12-30",
    "source": "reddit",
@@ -9237,7 +9237,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-11T17:52:05Z",
-   "last_seen": "2026-12-12T06:53:01Z",
+   "last_seen": "2026-12-12T12:30:32Z",
    "mode": "discover",
    "published": "2026-02-23",
    "source": "reddit",
@@ -10711,6 +10711,13 @@
    "weight": 0
   }
  ],
+ "merge_stats": {
+  "collapsed": 0,
+  "cut": 0,
+  "fresh": 0,
+  "run": "2026-12-12T12:30:32Z",
+  "start": 566
+ },
  "seed_topics": [
   "sibling movie night >>>>",
   "Sour candy challenge 😀😀😀#funny #funnyvideo #scared #scary #foyou",
@@ -10719,6 +10726,24 @@
   "Extreme Gigantic Spicy Snacks! 🥵 #fyp #viral #spicy #challenge"
  ],
  "trending": [
+  {
+   "at": "2026-12-12T12:30:32Z",
+   "cluster": "r/PumpCoins",
+   "source": "reddit",
+   "tier": "judged",
+   "title": "$USOS New Meme Coin! United States Oil Supply! with a backstory! Invest today!",
+   "url": "https://www.reddit.com/r/PumpCoins/comments/1tes9fv/usos_new_meme_coin_united_states_oil_supply_with/",
+   "weight": 1
+  },
+  {
+   "at": "2026-12-12T12:30:32Z",
+   "cluster": "r/financialbooklet",
+   "source": "reddit",
+   "tier": "judged",
+   "title": "📊 📈 Financial Market Update - Wednesday, February 11, 2026 - Top 2 Stories You Need to Know",
+   "url": "https://www.reddit.com/r/financialbooklet/comments/1r1u214/financial_market_update_wednesday_february_11/",
+   "weight": 1
+  },
   {
    "at": "2026-12-12T06:53:01Z",
    "cluster": "",
@@ -10783,24 +10808,6 @@
    "weight": 4
   },
   {
-   "at": "2026-12-12T06:53:01Z",
-   "cluster": "r/PumpCoins",
-   "source": "reddit",
-   "tier": "judged",
-   "title": "$USOS New Meme Coin! United States Oil Supply! with a backstory! Invest today!",
-   "url": "https://www.reddit.com/r/PumpCoins/comments/1tes9fv/usos_new_meme_coin_united_states_oil_supply_with/",
-   "weight": 1
-  },
-  {
-   "at": "2026-12-12T06:53:01Z",
-   "cluster": "r/financialbooklet",
-   "source": "reddit",
-   "tier": "judged",
-   "title": "📊 📈 Financial Market Update - Wednesday, February 11, 2026 - Top 2 Stories You Need to Know",
-   "url": "https://www.reddit.com/r/financialbooklet/comments/1r1u214/financial_market_update_wednesday_february_11/",
-   "weight": 1
-  },
-  {
    "at": "2026-12-11T17:55:25Z",
    "cluster": "",
    "source": "hackernews",
@@ -10810,5 +10817,5 @@
    "weight": 1243
   }
  ],
- "updated": "2026-12-12T06:53:01Z"
+ "updated": "2026-12-12T12:30:32Z"
 }

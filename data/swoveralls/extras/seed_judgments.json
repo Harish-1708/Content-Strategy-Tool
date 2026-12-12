@@ -9,6 +9,12 @@
    "at": "2026-12-05",
    "yes": false
   },
+  "as a man, how can i be less scary?": {
+   "at": "2026-12-12",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "attention costs 100k": {
    "at": "2026-12-07",
    "yes": false
@@ -740,6 +746,12 @@
   "pill": {
    "at": "2026-11-25",
    "yes": false
+  },
+  "rto and why it is happening": {
+   "at": "2026-12-12",
+   "connection": "comfortable office attire",
+   "fit": 0.7,
+   "yes": true
   },
   "ten hn": {
    "at": "2026-12-11",

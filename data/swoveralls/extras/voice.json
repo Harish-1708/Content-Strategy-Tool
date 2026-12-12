@@ -578,7 +578,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-03T12:17:51Z",
-   "last_seen": "2026-12-11T17:55:25Z",
+   "last_seen": "2026-12-12T12:30:32Z",
    "mode": "collected",
    "published": "2020-12-22T12:05:00.000Z",
    "source": "reddit",
@@ -7486,6 +7486,13 @@
    "weight": 0
   }
  ],
+ "merge_stats": {
+  "collapsed": 0,
+  "cut": 0,
+  "fresh": 0,
+  "run": "2026-12-12T12:30:32Z",
+  "start": 432
+ },
  "seed_topics": [
   "Which are your favs?! 💕 #sewing #sew #handmadeclothes #dancetrend #tomfoolerysdiner",
   "Just a newbie who is still in disbelief she made these 🥹 Meet: The Seabreeze Tie Pant 🌊☁️🪡 This one challenged me, pushe",
@@ -7494,6 +7501,15 @@
   "ai-job-search-dev/ai-job-search (72K stars) - 55 open issues"
  ],
  "trending": [
+  {
+   "at": "2026-12-12T12:30:32Z",
+   "cluster": "r/remotework",
+   "source": "reddit",
+   "tier": "judged",
+   "title": "RTO and why it is happening",
+   "url": "https://www.reddit.com/r/remotework/comments/1n2bgrn/rto_and_why_it_is_happening/",
+   "weight": 3966
+  },
   {
    "at": "2026-12-12T06:53:01Z",
    "cluster": "r/femalefashionadvice",
@@ -7522,5 +7538,5 @@
    "weight": 88
   }
  ],
- "updated": "2026-12-12T06:53:01Z"
+ "updated": "2026-12-12T12:30:32Z"
 }
