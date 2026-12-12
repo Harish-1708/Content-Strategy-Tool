@@ -2,7 +2,7 @@
 import { generateKeyPairSync } from "node:crypto";
 import { handle, validate, neutralise, Guard, sheetsApi, headerFor } from "../../cloudflare-worker/worker.js";
 
-const TOKEN = "t".repeat(30);
+const TOKEN = "k7Qx2mZp9Lw4Vb8Nc3Rt6Yh1Fs5Dg0";
 const out = {};
 const req = (method, path, body, token = TOKEN, ip = "1.1.1.1") => new Request("https://w.example" + path, { method, headers: { Authorization: "Bearer " + token, "CF-Connecting-IP": ip }, body: body ? JSON.stringify(body) : undefined });
 const good = { action: "decision", brand: "swoveralls", tab: "Decisions", values: { id: "BR-1", decision: "approve" } };
@@ -19,6 +19,7 @@ const deps2 = { api, guard: new Guard(TOKEN, () => 0) };
 for (let i = 0; i < 10; i++) await handle(req("POST", "/write", good, "x".repeat(30), "9.9.9.9"), env, deps2);
 out.locked = (await handle(req("POST", "/write", good, TOKEN, "9.9.9.9"), env, deps2)).status;
 out.other_caller = (await handle(req("POST", "/write", good, TOKEN, "2.2.2.2"), env, deps2)).status;
+out.weak_token = (await handle(req("POST", "/write", good, "t".repeat(30)), { WRITE_API_TOKEN: "t".repeat(30) }, { api })).status;
 out.short_token = (await handle(req("POST", "/write", good, "short"), { WRITE_API_TOKEN: "short" }, { api })).status;
 out.bad_tab = validate({ ...good, tab: "Secrets" })[1];
 out.bad_col = validate({ ...good, values: { id: "1", formula: "=1" } })[1];
