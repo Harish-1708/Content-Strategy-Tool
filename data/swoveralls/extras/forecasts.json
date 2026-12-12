@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:25:43Z",
+ "at": "2026-12-12T12:49:08Z",
  "backtest": {
   "gate": "NOT ENOUGH SERIES",
   "model_wins": 0,
@@ -72,9 +72,26 @@
   "found by instagram": {
    "anomalies": [],
    "forecast": {
-    "method": "none",
-    "note": "not enough history: 8 point(s), at least 12 are needed",
-    "values": []
+    "lower": [
+     -5.216,
+     -4.2286,
+     -3.0236,
+     -1.63
+    ],
+    "method": "short_history",
+    "note": "SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through 8 weekly points (TimesFM needs 12); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast",
+    "upper": [
+     159.4303,
+     169.3239,
+     178.9998,
+     188.4872
+    ],
+    "values": [
+     77.1071,
+     82.5476,
+     87.9881,
+     93.4286
+    ]
    },
    "momentum": {
     "before": 45.5,
@@ -87,9 +104,26 @@
   "found by meta_ads": {
    "anomalies": [],
    "forecast": {
-    "method": "none",
-    "note": "not enough history: 8 point(s), at least 12 are needed",
-    "values": []
+    "lower": [
+     -0.9053,
+     -10.6001,
+     -19.8677,
+     -28.7651
+    ],
+    "method": "short_history",
+    "note": "SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through 8 weekly points (TimesFM needs 12); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast",
+    "upper": [
+     322.3339,
+     330.1239,
+     337.4867,
+     344.4794
+    ],
+    "values": [
+     160.7143,
+     159.7619,
+     158.8095,
+     157.8571
+    ]
    },
    "momentum": {
     "before": 162.0,
@@ -132,9 +166,26 @@
   "found by tiktok": {
    "anomalies": [],
    "forecast": {
-    "method": "none",
-    "note": "not enough history: 7 point(s), at least 12 are needed",
-    "values": []
+    "lower": [
+     -19.8383,
+     -24.1419,
+     -28.1446,
+     -31.8906
+    ],
+    "method": "short_history",
+    "note": "SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through 7 weekly points (TimesFM needs 12); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast",
+    "upper": [
+     163.2668,
+     170.0704,
+     176.5731,
+     182.8192
+    ],
+    "values": [
+     71.7143,
+     72.9643,
+     74.2143,
+     75.4643
+    ]
    },
    "momentum": {
     "before": 0.0,
@@ -146,48 +197,6 @@
   }
  },
  "timeliness": [
-  {
-   "change": 0.0,
-   "id": "IB-1183",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-1184",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-1185",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-1186",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-1187",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-1188",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-1189",
-   "signal": "",
-   "timeliness": "unknown"
-  },
   {
    "change": 0.0,
    "id": "IB-1190",
@@ -503,6 +512,48 @@
   {
    "change": 0.0,
    "id": "IB-1242",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1243",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1244",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1245",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1246",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1247",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1248",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1249",
    "signal": "",
    "timeliness": "unknown"
   }
