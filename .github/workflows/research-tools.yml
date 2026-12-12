@@ -119,6 +119,10 @@ jobs:
             echo "ffmpeg install attempt $attempt failed"
             sleep 5
           done
+          if ! { command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; }; then   # F29 5.12: the apt mirrors failed (slice 2/12 of Sabotage #1448); a static build from PyPI/GitHub, which the runner can reach, is the second route
+            echo "apt could not install ffmpeg: trying the static build"
+            pip install -q static-ffmpeg && python -c "import static_ffmpeg, os; static_ffmpeg.add_paths(); import shutil; print(os.path.dirname(shutil.which('ffmpeg') or ''))" > /tmp/ffbin.txt && [ -s /tmp/ffbin.txt ] && { export PATH="$(cat /tmp/ffbin.txt):$PATH"; echo "$(cat /tmp/ffbin.txt)" >> "$GITHUB_PATH"; }
+          fi
           command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || { echo "ffmpeg or ffprobe is missing after 3 attempts: failing this run"; exit 1; }
           ffmpeg -version | head -1
           ffprobe -version | head -1

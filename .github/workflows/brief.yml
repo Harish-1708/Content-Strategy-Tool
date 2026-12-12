@@ -47,6 +47,10 @@ on:
         description: "Also use rows marked Maybe"
         type: boolean
         default: false
+      framing_only:
+        description: "Only (re)decide the framing of the brand's SAVED briefs from their own evidence (BR-0001 onwards) and stop: no brief is written, no Sheet is read. The rules folder is still required by the form but is not used."
+        type: boolean
+        default: false
       refresh_story_bank:
         description: "Refresh the brand's story bank from public sources first (it only ever ADDS unverified facts and conflicts; a failure never stops the brief)"
         type: boolean
@@ -138,6 +142,7 @@ jobs:
           ROUNDS: ${{ inputs.rounds }}
           REQUEST_ID: ${{ inputs.request_id }}
           INCLUDE_MAYBE: ${{ inputs.include_maybe }}
+          FRAMING_ONLY: ${{ inputs.framing_only }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
@@ -152,6 +157,7 @@ jobs:
           if [ -n "$OFFER" ]; then args+=(--offer "$OFFER"); fi
           if [ -n "$REVISE" ]; then args+=(--revise "$REVISE" --rounds "${ROUNDS:-2}"); fi
           if [ "$INCLUDE_MAYBE" = "true" ]; then args+=(--include-maybe); fi
+          if [ "$FRAMING_ONLY" = "true" ]; then args+=(--relabel); fi
           { echo "### Brief"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           python -m contentintel brief "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           code=${PIPESTATUS[0]}

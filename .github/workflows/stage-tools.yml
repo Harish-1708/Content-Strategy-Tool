@@ -179,6 +179,15 @@ jobs:
             bakeoff) python -m contentintel stage --action bakeoff --bakeoff-urls "$BAKEOFF_URLS" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
           esac
 
+      - name: Keep the engine-proof debug (per engine - words, check-word context, start of the visible text)
+        if: always() && inputs.action == 'engine-proof'
+        uses: actions/upload-artifact@v6
+        with:
+          name: engine-proof-debug
+          path: debug/engine-proof/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Save the data
         if: always()          # every action that writes data (the step saves only what exists and changed): one failing step never loses a run's data
         run: |
