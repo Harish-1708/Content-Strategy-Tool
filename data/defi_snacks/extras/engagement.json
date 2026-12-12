@@ -1,6 +1,6 @@
 {
  "ads": 1095,
- "at": "2026-12-10T05:49:30Z",
+ "at": "2026-12-12T11:46:35Z",
  "by_basis": {
   "words": 5
  },
@@ -11,6 +11,20 @@
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
  "matched": 5,
- "page_level": [],
+ "own_keys": [
+  "defisnacks"
+ ],
+ "page_level": [
+  {
+   "ads": 0,
+   "median_comments": 3.0,
+   "median_engagement": 145.5,
+   "median_reactions": 133.5,
+   "median_shares": 2.0,
+   "own": true,
+   "page": "defisnacks",
+   "posts": 40
+  }
+ ],
  "share": 0.0
 }

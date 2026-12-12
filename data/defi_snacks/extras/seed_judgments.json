@@ -1,10 +1,6 @@
 {
  "note": "what the pool judge said about each discovered topic (could it help this brand), kept 30 days so a topic is never judged twice",
  "verdicts": {
-  "$usos new meme coin! united states oil supply! with a backstory! invest today!": {
-   "at": "2026-12-11",
-   "yes": true
-  },
   "ai nsa 2015": {
    "at": "2026-12-05",
    "yes": false
@@ -25,10 +21,6 @@
    "at": "2026-12-02",
    "yes": false
   },
-  "bend me over, take me hard from behind, then unload every thick drop deep in my hole": {
-   "at": "2026-12-11",
-   "yes": true
-  },
   "cloudflare 1.1.1.1 belgium": {
    "at": "2026-12-12",
    "yes": false
@@ -37,168 +29,72 @@
    "at": "2026-12-04",
    "yes": false
   },
-  "competitor noticed: a_bite_better": {
-   "at": "2026-12-05",
-   "yes": true
-  },
-  "competitor noticed: ahead france": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: ann_aknows": {
-   "at": "2026-12-05",
-   "yes": true
-  },
   "competitor noticed: aussiefitness": {
    "at": "2026-12-07",
    "yes": false
   },
-  "competitor noticed: balancedbyelii": {
-   "at": "2026-12-05",
-   "yes": true
-  },
   "competitor noticed: bootylicious muffins": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: chocolush7a": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: daily.healthy.supp": {
-   "at": "2026-12-06",
-   "yes": true
-  },
-  "competitor noticed: defisnacks_": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: dianasnourishedlife": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: doctorzahiri": {
-   "at": "2026-12-07",
-   "yes": true
-  },
-  "competitor noticed: easyrecipegram": {
-   "at": "2026-12-05",
-   "yes": true
-  },
-  "competitor noticed: echosoflife1": {
-   "at": "2026-12-07",
+   "at": "2026-12-12",
+   "connection": "compare with Bootylicious Muffins",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: elcomparaymon": {
    "at": "2026-12-07",
    "yes": false
   },
-  "competitor noticed: eryn carroll": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: flavourful.spoonss": {
-   "at": "2026-12-06",
-   "yes": true
-  },
-  "competitor noticed: good protein": {
-   "at": "2026-12-08",
-   "yes": true
-  },
-  "competitor noticed: graingang.in": {
-   "at": "2026-12-06",
-   "yes": true
-  },
-  "competitor noticed: grapes from california": {
-   "at": "2026-12-04",
-   "yes": true
-  },
   "competitor noticed: graza": {
-   "at": "2026-12-04",
+   "at": "2026-12-12",
+   "connection": "compare with Graza",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: howdysnax": {
-   "at": "2026-12-04",
+   "at": "2026-12-12",
+   "connection": "compare with Howdysnax",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: hu kitchen": {
-   "at": "2026-12-04",
+   "at": "2026-12-12",
+   "connection": "compare with Hu Kitchen",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: hungryroot": {
-   "at": "2026-12-06",
+   "at": "2026-12-12",
+   "connection": "compare with Hungryroot",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: jackearly": {
    "at": "2026-12-07",
    "yes": false
   },
-  "competitor noticed: judithcudworth": {
-   "at": "2026-12-06",
-   "yes": true
-  },
   "competitor noticed: kiddikind": {
-   "at": "2026-12-04",
+   "at": "2026-12-12",
+   "connection": "compare with KiddiKind",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: liquid death": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: liquid youth nutrition": {
-   "at": "2026-12-06",
-   "yes": true
-  },
-  "competitor noticed: mealplans": {
-   "at": "2026-12-06",
-   "yes": true
-  },
-  "competitor noticed: minimums.se": {
-   "at": "2026-12-08",
-   "yes": true
-  },
-  "competitor noticed: muse": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: nanatastycom": {
-   "at": "2026-12-06",
-   "yes": true
-  },
-  "competitor noticed: nicole.dawna": {
-   "at": "2026-12-07",
-   "yes": true
-  },
-  "competitor noticed: nutridoo": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: off the farm bars": {
-   "at": "2026-12-07",
+   "at": "2026-12-12",
+   "connection": "compare with Liquid Death",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: panaceapalm": {
    "at": "2026-12-07",
    "yes": false
   },
-  "competitor noticed: power of the almond": {
-   "at": "2026-12-04",
-   "yes": true
-  },
   "competitor noticed: powerplate_101": {
    "at": "2026-12-07",
    "yes": false
   },
   "competitor noticed: purposefuel foods": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: rockyyfnybx": {
-   "at": "2026-12-05",
-   "yes": true
-  },
-  "competitor noticed: sarahsplates": {
-   "at": "2026-12-06",
+   "at": "2026-12-12",
+   "connection": "compare with Purposefuel Foods",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: semveta": {
@@ -206,80 +102,36 @@
    "yes": false
   },
   "competitor noticed: shop flavcity": {
-   "at": "2026-12-07",
-   "yes": true
-  },
-  "competitor noticed: skippy peanut butter": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: stars + honey": {
-   "at": "2026-12-06",
-   "yes": true
-  },
-  "competitor noticed: sunfeast farmlite": {
-   "at": "2026-12-04",
+   "at": "2026-12-12",
+   "connection": "compare with Shop FlavCity",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: the conscious bar": {
-   "at": "2026-12-07",
-   "yes": true
-  },
-  "competitor noticed: the pretzel company": {
-   "at": "2026-12-08",
+   "at": "2026-12-12",
+   "connection": "compare with The Conscious Bar",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: the whole truth foods": {
-   "at": "2026-12-06",
-   "yes": true
-  },
-  "competitor noticed: thehealthycrunch.co": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: thesouthfactory": {
-   "at": "2026-12-06",
+   "at": "2026-12-12",
+   "connection": "compare with The Whole Truth Foods",
+   "fit": 0.8,
    "yes": true
   },
   "competitor noticed: things0fbeauty": {
    "at": "2026-12-06",
    "yes": false
   },
-  "competitor noticed: this_tribe_of_ours": {
-   "at": "2026-12-04",
-   "yes": true
-  },
   "competitor noticed: troovyfoods": {
-   "at": "2026-12-06",
-   "yes": true
-  },
-  "competitor noticed: vegansupply": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "competitor noticed: zomato": {
-   "at": "2026-12-04",
-   "yes": true
-  },
-  "dario amodei llms trace act": {
-   "at": "2026-12-11",
+   "at": "2026-12-12",
+   "connection": "compare with troovyfoods",
+   "fit": 0.8,
    "yes": true
   },
   "dario oss models": {
    "at": "2026-12-02",
    "yes": false
-  },
-  "dfw events - 6/23/2026 to 6/28/2026": {
-   "at": "2026-12-11",
-   "yes": true
-  },
-  "evangelion ui": {
-   "at": "2026-12-11",
-   "yes": true
-  },
-  "github sponsors 1k 1k": {
-   "at": "2026-12-11",
-   "yes": true
   },
   "gpt-6.3 astra": {
    "at": "2026-12-12",
@@ -317,14 +169,6 @@
    "at": "2026-12-07",
    "yes": false
   },
-  "nano banana 3": {
-   "at": "2026-12-11",
-   "yes": true
-  },
-  "nsa": {
-   "at": "2026-12-11",
-   "yes": true
-  },
   "nsa advises": {
    "at": "2026-12-02",
    "yes": false
@@ -341,10 +185,6 @@
    "at": "2026-12-05",
    "yes": false
   },
-  "ten hn": {
-   "at": "2026-12-11",
-   "yes": true
-  },
   "trust people talk": {
    "at": "2026-12-02",
    "yes": false
@@ -352,10 +192,6 @@
   "warren buffett has died": {
    "at": "2026-12-02",
    "yes": false
-  },
-  "📊 📈 financial market update - wednesday, february 11, 2026 - top 2 stories you need to know": {
-   "at": "2026-12-11",
-   "yes": true
   }
  }
 }

@@ -1,0 +1,26 @@
+{
+ "at": "2026-12-12T11:46:35Z",
+ "label": "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed",
+ "lines": [
+  "Per-ad matching is too thin to learn from (5 of 1095 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Own Page (defisnacks, 40 posts): median 133.5 reactions / 3 comments; no other Page has 3+ posts to compare against yet."
+ ],
+ "others": [],
+ "own": {
+  "ads": 0,
+  "median_comments": 3.0,
+  "median_engagement": 145.5,
+  "median_reactions": 133.5,
+  "median_shares": 2.0,
+  "own": true,
+  "page": "defisnacks",
+  "posts": 40
+ },
+ "per_ad": {
+  "ads": 1095,
+  "matched": 5,
+  "share": 0.0046,
+  "thin": true
+ },
+ "retention": {}
+}

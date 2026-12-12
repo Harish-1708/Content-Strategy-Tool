@@ -1,39 +1,48 @@
 {
  "ads": 1320,
- "at": "2026-12-10T05:49:30Z",
+ "at": "2026-12-12T11:46:35Z",
  "by_basis": {},
  "lines": [
   "Public engagement matched to 0 of 1320 ad(s) (0% coverage); a proxy only.",
   "Why: 547 of the 1320 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 3 Page(s) have both ads and 3+ collected posts; swoveralls: 35 posts, median 113 reactions / 8 comments / 0 shares, 248 ad(s); madepants: 3 posts, median 23 reactions / 15 comments / 0 shares, 125 ad(s); dollarshaveclub: 3 posts, median 2 reactions / 7 comments / 0 shares, 9 ad(s)",
+  "Page-level signal (not a per-ad match): 3 Page(s) have both ads and 3+ collected posts; swoveralls: 38 posts, median 111 reactions / 6 comments / 1 shares, 248 ad(s); madepants: 3 posts, median 23 reactions / 15 comments / 0 shares, 125 ad(s); dollarshaveclub: 6 posts, median 1.5 reactions / 6.5 comments / 0 shares, 9 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
  "matched": 0,
+ "own_keys": [
+  "swoveralls"
+ ],
  "page_level": [
   {
    "ads": 248,
-   "median_comments": 8,
-   "median_reactions": 113,
-   "median_shares": 0,
+   "median_comments": 6.0,
+   "median_engagement": 129.5,
+   "median_reactions": 111.0,
+   "median_shares": 1.0,
+   "own": true,
    "page": "swoveralls",
-   "posts": 35
+   "posts": 38
   },
   {
    "ads": 125,
    "median_comments": 15,
+   "median_engagement": 72,
    "median_reactions": 23,
    "median_shares": 0,
+   "own": false,
    "page": "madepants",
    "posts": 3
   },
   {
    "ads": 9,
-   "median_comments": 7,
-   "median_reactions": 2,
-   "median_shares": 0,
+   "median_comments": 6.5,
+   "median_engagement": 16.0,
+   "median_reactions": 1.5,
+   "median_shares": 0.0,
+   "own": false,
    "page": "dollarshaveclub",
-   "posts": 3
+   "posts": 6
   }
  ],
  "share": 0.0
