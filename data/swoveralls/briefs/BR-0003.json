@@ -117,6 +117,33 @@
  },
  "created": "2026-11-26T04:46:59Z",
  "drive_link": "https://drive.google.com/file/d/10vVfwW7GWIKsqNIyknTw3wpf4LVzcHTV/view",
+ "framing": {
+  "alternatives": [],
+  "ask_states_role": "no",
+  "confidence": null,
+  "decision": "unclear",
+  "derived_afterwards": true,
+  "evidence": [
+   "concept 1: no shopper wording; no receiver wording",
+   "concept 2: no shopper wording; no receiver wording",
+   "concept 3: no shopper wording; no receiver wording",
+   "concept 4: no shopper wording; no receiver wording",
+   "concept 5: no shopper wording; no receiver wording",
+   "concept 6: no shopper wording; no receiver wording",
+   "concept 7: no shopper wording; no receiver wording"
+  ],
+  "per_concept": [
+   "unclear",
+   "unclear",
+   "unclear",
+   "unclear",
+   "unclear",
+   "unclear",
+   "unclear"
+  ],
+  "who": "",
+  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 7 concept(s) read as unclear"
+ },
  "id": "BR-0003",
  "items": [
   "IB-0053",

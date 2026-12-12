@@ -249,6 +249,37 @@
  },
  "created": "2026-11-27T15:03:09Z",
  "drive_link": "https://drive.google.com/file/d/1v5bU9jEBDpeFvSn1GWt_i_w9d7nrgvIr/view",
+ "framing": {
+  "alternatives": [
+   "recipient"
+  ],
+  "ask_states_role": "no",
+  "confidence": null,
+  "decision": "unclear",
+  "derived_afterwards": true,
+  "evidence": [
+   "concept 1: no shopper wording; no receiver wording",
+   "concept 2: no shopper wording; receiver wording 'Your new go'",
+   "concept 3: no shopper wording; no receiver wording",
+   "concept 4: no shopper wording; no receiver wording",
+   "concept 5: no shopper wording; no receiver wording",
+   "concept 6: no shopper wording; no receiver wording",
+   "concept 7: no shopper wording; no receiver wording",
+   "concept 8: no shopper wording; no receiver wording"
+  ],
+  "per_concept": [
+   "unclear",
+   "recipient",
+   "unclear",
+   "unclear",
+   "unclear",
+   "unclear",
+   "unclear",
+   "unclear"
+  ],
+  "who": "",
+  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 7 concept(s) read as unclear, 1 concept(s) read as recipient"
+ },
  "id": "BR-0005",
  "items": [
   "IB-0053",

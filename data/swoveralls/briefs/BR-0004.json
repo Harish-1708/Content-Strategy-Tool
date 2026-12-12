@@ -202,6 +202,29 @@
  },
  "created": "2026-11-27T14:28:34Z",
  "drive_link": "https://drive.google.com/file/d/1PKHqhBlSgOiTaaX8P9r19Ylh8A-G7Qi9/view",
+ "framing": {
+  "alternatives": [],
+  "ask_states_role": "no",
+  "confidence": null,
+  "decision": "unclear",
+  "derived_afterwards": true,
+  "evidence": [
+   "concept 1: no shopper wording; no receiver wording",
+   "concept 2: no shopper wording; no receiver wording",
+   "concept 3: no shopper wording; no receiver wording",
+   "concept 4: no shopper wording; no receiver wording",
+   "concept 5: no shopper wording; no receiver wording"
+  ],
+  "per_concept": [
+   "unclear",
+   "unclear",
+   "unclear",
+   "unclear",
+   "unclear"
+  ],
+  "who": "",
+  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 5 concept(s) read as unclear"
+ },
  "id": "BR-0004",
  "items": [
   "IB-0053",

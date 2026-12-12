@@ -116,6 +116,36 @@
  },
  "created": "2026-11-25T07:37:45Z",
  "drive_link": "https://drive.google.com/file/d/1MOaMKx2V6u53X862_7UkfLLrRwH5pMQi/view",
+ "framing": {
+  "alternatives": [
+   "The whole brief is meant for a single new audience (the Comfort Switcher test), so the Father's Day concepts may be intended as seasonal variations aimed at the",
+   "Concepts 4 and 5 could partly speak to dads' families in general (spouse or kids) rather than a single buyer type."
+  ],
+  "confidence": 0.85,
+  "decided_afterwards_by_model": true,
+  "decision": "mixed",
+  "derived_afterwards": false,
+  "evidence": [
+   "'I still cant pick' is first person shopper voice, plus 'Find your fit' and 'size chart to find your perfect match' point to the wearer choosing for themselves.",
+   "'you will want to live in' and 'Try the comfort' address the person who would wear them.",
+   "'Forget the bouquet this year', 'Add a ribbon, watch his face light up', 'Give comfort this Father's Day' speak to a giver; dad is 'he'.",
+   "'For the dad who says he is fine' and 'Help him unwind' address someone who cares about dad and would purchase for him.",
+   "'Gifts dads secretly hate' and 'Shop the gift he will love' target the gift shopper, with dad as a third person.",
+   "'You hand him Swoveralls' and 'Give him comfort' put the viewer in the giver's role.",
+   "'Keep the tradition going' and year-by-year gifting speak to the person giving, with 'he' as the recipient."
+  ],
+  "per_concept": [
+   "self",
+   "self",
+   "buyer",
+   "buyer",
+   "buyer",
+   "buyer",
+   "buyer"
+  ],
+  "who": "Concepts 1-2 speak to a person buying for themselves; concepts 3-7 speak to a gift buyer (someone buying for dad) rather",
+  "why": "Concepts 1-2 use 'I still cant pick', 'you will want to live in', 'Find your fit', while concepts 3-7 use 'Forget the bouquet', 'Give comfort this Father's Day', 'You hand him Swoveralls', and 'Help him unwind', addressing a giver about 'he/him'."
+ },
  "id": "BR-0001",
  "items": [
   "IB-0053",
