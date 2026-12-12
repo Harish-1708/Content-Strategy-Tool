@@ -6,6 +6,7 @@ runs: 3
 speed_abs_seconds: 3.0       # F27 9.5: an engine also passes the speed gate when its median is under this many seconds (a rendering engine cannot beat a plain curl 2x); Obscura at 26.58 s still fails
 min_baseline_words: 150      # F19 M14: a plain read with fewer different words than this is a stub or a block page, not the page: it is left out of the parity and gain figures and the run says so (Bake-off #30's plain read took 0.09 s, with no security words, where #29's took 0.39 s)
 urls: []
+chain: [agent_browser, lightpanda, chrome]   # F28 R11: the order contentintel.engines reads a public page in: the two engines that measured GO in Bake-off #32 first, Chrome last as the automatic fall-back. Obscura is NOT in it (NO-GO: 1 of 9 pages, 16.43 s median, 33 % of the words); it stays below as a bake-off candidate only
 engines:
   current:
     label: The engine the collectors use today (a plain public read)

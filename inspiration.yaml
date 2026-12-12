@@ -28,3 +28,4 @@ inbox:
   - url: "https://www.instagram.com/reels/DgbAJY-vDkS/"
     title: "POV: one more christmas in the 90s (nostalgia montage reel)"
     note: "A POV nostalgia hook over the first seconds, then a fast montage of small warm 90s moments (ice-skating, N64 by the tree, a corded phone, family dinner, a CRT with Rudolph, a slow dance by the fireplace), one Christmas song throughout, a VHS home-video look. The pattern, not Christmas: a POV nostalgia hook, a montage of small warm moments, one song underneath."
+regather_days: 30               # F28 R3: a reference set aside for what it is (not a creative mechanism, low resonance, low score, cut for size) is not gathered again for this many days, then it is judged fresh; one that was never judged (no model answer) is gathered again at the next run
