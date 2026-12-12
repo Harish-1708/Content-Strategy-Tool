@@ -93,19 +93,32 @@ def dedupe_candidates(cands):
     return out, removed
 
 
-def repair_discovery(store, slug, now):
-    """Dedupe the brand's discovery file on disk. Returns the number of duplicate rows removed (0 and no write when it is already clean)."""
+def repair_report(store, slug, now):
+    """Dedupe the brand's discovery file on disk and say exactly what was found and kept: {'rows', 'unique', 'removed', 'keyless', 'extra_keys', 'wrote'}. Everything that is not a duplicate stays: rows without a key are kept as they are (they cannot be matched, so they are never merged or dropped)
+    and so are any top-level keys other than the candidates (F29 R1). No write when the file is already clean."""
     path = discovery_file(store, slug)
     if not path.is_file():
-        return 0
+        return {"rows": 0, "unique": 0, "removed": 0, "keyless": 0, "extra_keys": [], "wrote": False}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return 0
-    cands, removed = dedupe_candidates([c for c in data.get("candidates", []) if isinstance(c, dict)])
+        return {"rows": 0, "unique": 0, "removed": 0, "keyless": 0, "extra_keys": [], "wrote": False}
+    rows = [c for c in data.get("candidates", []) if isinstance(c, dict)]
+    keyed, keyless = [c for c in rows if c.get("key")], [c for c in rows if not c.get("key")]
+    cands, removed = dedupe_candidates(keyed)
+    extras = sorted(k for k in data if k not in ("candidates", "updated_at"))
     if removed:
-        write_discovery(store, slug, {"candidates": cands}, data.get("updated_at") or now)
-    return removed
+        out = {k: v for k, v in data.items() if k != "candidates"}
+        out["updated_at"], out["candidates"] = data.get("updated_at") or now, cands + keyless
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
+        tmp.replace(path)
+    return {"rows": len(rows), "unique": len(cands), "removed": removed, "keyless": len(keyless), "extra_keys": extras, "wrote": bool(removed)}
+
+
+def repair_discovery(store, slug, now):
+    """The number of duplicate rows removed (see repair_report)."""
+    return repair_report(store, slug, now)["removed"]
 
 
 def read_discovery(store, slug):
@@ -115,14 +128,15 @@ def read_discovery(store, slug):
         data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     except (OSError, ValueError):
         data = {}
-    return {"updated_at": data.get("updated_at", ""), "candidates": dedupe_candidates([c for c in data.get("candidates", []) if isinstance(c, dict) and c.get("key")])[0]}
+    return {**{k: v for k, v in data.items() if k not in ("updated_at", "candidates")}, "updated_at": data.get("updated_at", ""), "candidates": dedupe_candidates([c for c in data.get("candidates", []) if isinstance(c, dict) and c.get("key")])[0]}
 
 
 def write_discovery(store, slug, book, now):
     path = discovery_file(store, slug)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"updated_at": now, "candidates": dedupe_candidates(book["candidates"])[0]}, indent=1, sort_keys=True), encoding="utf-8")
+    extras = {k: v for k, v in book.items() if k not in ("updated_at", "candidates")}            # F29: a save keeps any other top-level key the book carries
+    tmp.write_text(json.dumps({**extras, "updated_at": now, "candidates": dedupe_candidates(book["candidates"])[0]}, indent=1, sort_keys=True), encoding="utf-8")
     tmp.replace(path)
 
 

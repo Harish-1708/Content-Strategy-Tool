@@ -198,6 +198,9 @@ def sync_reviews(book, review_queue):
 def blocks_auto_add(c):
     """True when a confident, not-rejected verdict says this is not a competitor. A verdict can stop an automatic addition; it can never cause one."""
     v = c.get("ai") or {}
+    second = v.get("second")
+    if isinstance(second, dict) and (second.get("agrees") is False or float(second.get("confidence", 1.0)) < AUTO_DECIDE_CONFIDENCE) and not (v.get("auto") or {}).get("decided"):
+        return False                                                                          # F29: two providers that DISAGREE (or a second one that is not firm) go to a person WITHOUT demoting the candidate: only agreement at the firm level, or a person's word, can block
     return bool(v) and v.get("relevant") is False and v.get("review") != "rejected" and float(v.get("confidence", 1.0)) >= STOP_CONFIDENCE
 
 

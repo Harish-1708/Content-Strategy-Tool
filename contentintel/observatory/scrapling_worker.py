@@ -514,6 +514,23 @@ class Worker:
             out["final_url"] = current
             return resp
 
+    def _rendered(self, url, out, page):
+        """The page as a browser draws it, when the plain read was a near-empty shell: agent-browser, then Lightpanda, then Chrome (contentintel.engines). The first engine that gives a real page wins; what was tried is recorded on the result
+        (out['read_by'], out['engine_tried']). A page that shows a check is not taken: nothing here solves one or hides what the browser is. Any failure leaves the plain read exactly as it was."""
+        try:
+            from .. import engines
+            chain, floor = engines.load_chain()
+            got = engines.read_page(url, chain, floor)
+            out["engine_tried"] = [{k: t[k] for k in ("engine", "ok", "seconds", "why")} for t in got["tried"]]
+            if got["engine"]:
+                better = htmlx.parse_page(got["html"], out.get("final_url", url), self.job.get("max_chars", 20000))
+                if len(better["text"].split()) > len(page["text"].split()):
+                    out["read_by"], out["fell_back"] = got["engine"], got["fell_back"]
+                    return better
+        except Exception as exc:                                                           # noqa: BLE001 - the plain read stands
+            out["engine_error"] = exc.__class__.__name__
+        return page
+
     def _read(self, resp, url, out, adv):
         body = bytes(resp.body or b"")
         html = body.decode("utf-8", errors="replace")
@@ -521,6 +538,8 @@ class Worker:
         if self.job.get("return_html"):                                                    # only a stored-session check asks for the raw page: it judges logged-in markers that are not in the text
             _keep_raw(out, html)
         page = htmlx.parse_page(html, out.get("final_url", url), self.job.get("max_chars", 20000))
+        if int(resp.status) == 200 and not self.job.get("return_html") and self.job.get("engine_fallback", True) and len(page["text"].split()) < THIN_PAGE_WORDS:
+            page = self._rendered(url, out, page)                                          # F29: a 200 answer with almost no words is a page that draws itself in the browser: the fast engines, then Chrome, are asked for the drawn page
         if signals.looks_like_login_wall(body, page["title"]):
             out["error"] = {"code": "UPSTREAM_BROKEN", "message": f"{url} shows only a login page", "robots_path": False}
             return out
@@ -549,6 +568,7 @@ class Worker:
         return out
 
 
+THIN_PAGE_WORDS = 60                                                                     # a plain read with fewer words than this is a shell, not the page
 RAW_PAGE_CAP = 2_000_000                                                                 # the most of a page's code a stored-session check keeps: logged-in markers can sit deep inside it
 
 

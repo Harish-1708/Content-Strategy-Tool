@@ -117,9 +117,13 @@ def run(args, store, ledger, now):
     try:
         brands = _brands(args) if args.action != "history" else []
         for brand in brands:                                                         # F28 R1: a doubled discovery file (judge #58/#59) heals itself before anything reads it; the line says how many rows were repaired
-            fixed = report.repair_discovery(store, brand.slug, now) if args.action not in ("plan", "status", "history", "report") else 0
-            if fixed:
-                print(f"{brand.name}: repaired the discovery file: {fixed} duplicate row(s) removed (one record per competitor key; the newest copy kept, fields only an older copy had are kept).")
+            if args.action in ("plan", "status", "history", "report"):
+                continue
+            rep = report.repair_report(store, brand.slug, now)
+            if args.action not in ("discover", "judge", "decide", "corpus") and not rep["removed"]:
+                continue                                                               # the line is printed for every action that reads the discovery file, and for any action that actually repaired it
+            print(f"{brand.name}: discovery file checked: {rep['rows']} row(s), {rep['unique']} unique key(s), {rep['removed']} duplicate row(s) removed" + (" (repaired: the newest copy of each kept, fields only an older copy had are kept)" if rep["removed"] else " (already clean, nothing written)")
+                  + (f"; {rep['keyless']} row(s) without a key kept as they are" if rep["keyless"] else "") + (f"; other top-level key(s) kept: {', '.join(rep['extra_keys'])}" if rep["extra_keys"] else ""))
         if args.action == "plan":
             return _show_plan(args, store, settings, brands)
         if args.action == "discover":
@@ -557,6 +561,40 @@ def _save_ai_state(usage, review, ledger, store):
     aic.save_state(usage, review, ledger, store, "live")
 
 
+def _share(args, cfg):
+    """Seconds this brand may use: the time left on the run's ONE deadline divided by the brands still to do (F29: the same maths for discover and for the judge command, so a brand judged inside discover is never given the whole budget again). Never more than what is left."""
+    import time as _time
+    now_m = _time.monotonic()
+    if args is None or not hasattr(args, "__dict__"):
+        return int(cfg.get("judge_minutes", 80)) * 60
+    if getattr(args, "_judge_deadline", None) is None:
+        args._judge_deadline = now_m + int(cfg.get("judge_minutes", 80)) * 60
+        args._judge_left = max(1, len(_brands(args)))
+    left = max(1, args._judge_left)
+    args._judge_left = left - 1
+    return max(0, int((args._judge_deadline - now_m) / left))
+
+
+def aged_count(book, min_score, now, days):
+    """Candidates scoring at or above the floor that still have no verdict and were last seen more than `days` days ago, COUNTED FROM THE SAVED RECORDS (F29: this line used to print a fixed 0). They are still judged when they are reached; the count shows how stale the waiting list is."""
+    from datetime import datetime, timedelta
+    def when(text):
+        try:
+            return datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    cut = when(now)
+    if cut is None:
+        return 0
+    cut = cut - timedelta(days=days)
+    n = 0
+    for cand in book.get("candidates", []):
+        seen = when(cand.get("last_seen"))
+        if seen and seen < cut and float(cand.get("score", 0)) >= min_score and not cand.get("ai") and not cand.get("ai_rejected"):
+            n += 1
+    return n
+
+
 def _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now, cap_key="judge_max", budget_seconds=None):
     """({key: verdict}, notes): the AI's opinion on strong candidates that have none yet. Never raises: no answer means no verdict."""
     cfg = settings["discovery"]
@@ -566,7 +604,11 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
     known = {c["key"]: c for c in book["candidates"]}
     eligible = [e for e in sorted(entities.values(), key=lambda e: -scores[e["key"]][0]) if scores[e["key"]][0] >= cfg["min_score"]
                 and not (known.get(e["key"]) or {}).get("ai") and not (known.get(e["key"]) or {}).get("ai_rejected")]
-    pool = eligible[:cfg.get(cap_key, cfg["judge_max"])]
+    if budget_seconds is None:
+        budget_seconds = _share(args, cfg)
+    rate = float(cfg.get("judge_rate_per_min", 1.3))                                          # F29: the cap can never promise more verdicts than this brand's time share allows at the measured rate (1.33 a minute in judge #59)
+    fits = max(0, int(budget_seconds / 60 * rate))
+    pool = eligible[:min(cfg.get(cap_key, cfg["judge_max"]), fits)]
     over_cap = len(eligible) - len(pool)
     if not pool:
         above = [e for e in entities.values() if scores[e["key"]][0] >= cfg["min_score"]]
@@ -578,13 +620,16 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
     side = None
     try:
         router, usage, review, side, notes = _judge_stack(args, store, ledger, now)
-        verdicts, jnotes = judge_mod.judge_candidates(router, brand, candidates, entities, now, budget_seconds=budget_seconds if budget_seconds is not None else int(cfg.get("judge_minutes", 80)) * 60 // max(1, len(_brands(args))))        # F28 R2: this is a share, never the whole run's time for ONE brand
+        verdicts, jnotes = judge_mod.judge_candidates(router, brand, candidates, entities, now, budget_seconds=budget_seconds)                                                    # F29: one run-wide deadline, the same share maths for discover and the judge command
         if not JUDGE_ROUTER:
             _save_ai_state(usage, review, ledger, store)
         elif hasattr(usage, "save"):
             usage.save()
             review.save()
-        aged = [f"AI judge: aged out this run: 0 (the judge never drops a candidate for age); {over_cap} more waiting over this run's cap of {cfg.get(cap_key, cfg['judge_max'])}, first in line next run"]
+        aged_n = aged_count(book, cfg["min_score"], now, int(cfg.get("aged_days", 30)))
+        aged = [f"AI judge: aged out (scoring {cfg['min_score']}+, no verdict, not seen for {int(cfg.get('aged_days', 30))}+ days; counted from the saved records): {aged_n}; the judge never drops a candidate for age, they stay waiting. "
+                f"Waiting over this run's cap ({len(pool)} of {len(eligible)} asked; cap {cfg.get(cap_key, cfg['judge_max'])}, time share {budget_seconds // 60} min at {rate:g} verdicts a minute): {over_cap}, first in line next run",
+                f"AI judge: shared pool impact: {len(pool) * 2} provider call(s) asked for ({len(pool)} first opinions + a second opinion each), spread by the router across the job's ranked list; nothing else's allowance is used"]
         return verdicts, [n.replace("APPLICATION: ", "AI layer: ") for n in notes] + jnotes + ([f"AI judge: {judge_mod.counts_line(verdicts)}"] if verdicts else []) + aged
     except Exception as exc:                                                    # noqa: BLE001  (the judge is an extra; discovery must go on without it)
         return {}, [f"AI judge skipped: {exc.__class__.__name__}: {str(exc)[:160]}"]
@@ -598,17 +643,14 @@ def _judge_command(args, store, ledger, settings, brands, now):
     what = args.what if args.what in ("list", "approve", "reject", "run") else "list"
     if what != args.what:
         print(f"judge: what={args.what!r} is not one of the judge's choices (list, run, approve, reject), so the LIST is shown and nothing is judged: set what=run to judge the waiting candidates now")      # F27: Observatory #55 was dispatched with the form's other default (youtube) and judged nothing
-    import time as _time
-    deadline = _time.monotonic() + int(settings["discovery"].get("judge_minutes", 80)) * 60            # F28 R2: ONE budget for the whole run, shared fairly
     for idx, brand in enumerate(brands):
         book = report.read_discovery(store, brand.slug)
         if what == "run":
             entities = discovery.extract_entities(store, brand, now)
             keywords = discovery.brand_keywords(store, brand)
             scores = {k: discovery.score_entity(e, keywords) for k, e in entities.items()}
-            share = max(60, int((deadline - _time.monotonic()) / (len(brands) - idx)))                     # what is left / brands still to do: brand three is always reached
-            judged, notes = _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now, cap_key="judge_run_max", budget_seconds=share)
-            notes.append(f"time share: {share // 60} min for {brand.name} ({len(brands) - idx} brand(s) still to do when it started)")
+            judged, notes = _judge_entities(args, store, ledger, settings, brand, entities, scores, book, now, cap_key="judge_run_max")
+            notes.append(f"time share: {(getattr(args, '_judge_deadline', 0) and 'one run-wide deadline of ' + str(int(settings['discovery'].get('judge_minutes', 80))) + ' min') or ''}, {len(brands) - idx} brand(s) still to do when {brand.name} started")
             discovery.merge(book, entities, scores, settings, now, judged=judged)           # creates any candidate that is new and attaches the verdicts the way discover does
             report.write_discovery(store, brand.slug, book, now)
             print(f"{brand.name}: {judge_mod.counts_line(judged)}")
