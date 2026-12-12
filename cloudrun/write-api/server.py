@@ -49,8 +49,8 @@ class Guard:
         if len(mine) >= LOCK_AFTER:
             return False, "locked: too many wrong tokens from this address, wait five minutes"
         sent = header[7:] if str(header or "").startswith("Bearer ") else ""
-        if not self.token or len(self.token) < 24:
-            return False, "the service has no token of at least 24 characters configured, so it refuses every write"
+        if not self.token or len(self.token) < 24 or len(set(self.token)) < 10:
+            return False, "the service has no strong token (24+ characters, at least 10 different ones) configured, so it refuses every write"
         if not hmac.compare_digest(sent.encode(), self.token.encode()):
             mine.append(now)
             return False, "wrong token"
