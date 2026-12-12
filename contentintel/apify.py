@@ -396,10 +396,17 @@ class Apify(Provider):
         uses sync only for a small ask (max_items at most SYNC_MAX_ITEMS) and async for anything
         bigger; "sync" and "async" force one way."""
         if mode == "sync" or (mode == "auto" and max_items <= SYNC_MAX_ITEMS):
-            return self._run_sync_or_recover(actor, payload, max_items=max_items, max_cost_usd=max_cost_usd,
-                                             timeout=timeout, poll_interval=poll_interval, max_wait=max_wait)
-        return self._run_async(actor, payload, max_items=max_items, max_cost_usd=max_cost_usd,
-                               poll_interval=poll_interval, max_wait=max_wait)
+            got = self._run_sync_or_recover(actor, payload, max_items=max_items, max_cost_usd=max_cost_usd,
+                                            timeout=timeout, poll_interval=poll_interval, max_wait=max_wait)
+        else:
+            got = self._run_async(actor, payload, max_items=max_items, max_cost_usd=max_cost_usd,
+                                  poll_interval=poll_interval, max_wait=max_wait)
+        try:
+            from . import apify_budget as _AB
+            _AB.record_call(actor, len(got) if isinstance(got, (list, tuple)) else 0, max_cost_usd)          # F28: the run's spend is printed at its end
+        except Exception:                                                                    # noqa: BLE001 - counting never breaks a read
+            pass
+        return got
 
     def _split_payload(self, payload):
         """One payload per target: a payload naming several hashtags, profiles or search queries

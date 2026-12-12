@@ -140,7 +140,7 @@ def build_parser():
     p = sub.add_parser("brief", help="write a creative brief from the Idea Bank rows marked Use")
     _common(p)
     p.add_argument("--brand", required=True)
-    p.add_argument("--brief", required=True, help="the rules folder name under briefs/, for example swoveralls-new-audience")
+    p.add_argument("--brief", default="", help="the rules folder name under briefs/, for example swoveralls-new-audience (not needed with --relabel)")
     p.add_argument("--ask", default="", help="what the brief is for, in your own words")
     p.add_argument("--request", default="", help="only use items found by this request")
     p.add_argument("--include-maybe", action="store_true", help="also use rows marked Maybe")
@@ -149,6 +149,7 @@ def build_parser():
     p.add_argument("--offer", default="", help="the ONE offer for this brief, as the brand's own site states it today (the tool reads the site fresh and prints the offer only when the site shows every number in it; otherwise it is dropped and reported as an error); blank means no offer is stated")
     p.add_argument("--revise", default="", help="revise a saved brief (for example BR-0001) that needs review: the checks' and the reviewer's problems are fixed, each round saved as a new brief that says which one it revises")
     p.add_argument("--rounds", type=int, default=2, help="with --revise: at most this many rounds, stopping as soon as a brief is ready")
+    p.add_argument("--relabel", action="store_true", help="give every saved brief that has no framing record one, worked out by code from its own words (no model call, the text is not changed)")
     p.add_argument("--research-config", default="research.yaml")
     p.add_argument("--sheets-config", default="sheets.yaml")
     p.add_argument("--briefs-dir", default="briefs")
@@ -746,6 +747,13 @@ def _run_request(args, store, brand, request, settings, csettings, claude, budge
 
 def _brief(args, store):
     brand = load_brand(args.brand, args.brands_dir)
+    for bid, decision, per in brief_mod.relabel_stored(store, brand.slug):                   # F28: every brief run first gives the older briefs their framing record (derived by code from their own words, text unchanged)
+        print(f"{brand.slug}: {bid}: framing recorded afterwards from its own words: {decision} ({', '.join(per)})")
+    if getattr(args, "relabel", False):
+        return 0
+    if not args.brief:
+        print("Error: say which rules folder to use (--brief)")
+        return 1
     path = Path(args.briefs_dir) / args.brief / "rules.yaml"
     if not path.is_file():
         print(f"Error: there is no rules file {path}")
@@ -1492,6 +1500,15 @@ def apify_budget_lines(apify):
 
 
 def main(argv=None):
+    from . import apify_budget as _apify_budget
+    del _apify_budget.LEDGER[:]                                                              # F28: this run's Apify spend starts at zero and is printed when the run ends
+    try:
+        return _main(argv)
+    finally:
+        _apify_budget.print_spend()
+
+
+def _main(argv=None):
     args = build_parser().parse_args(argv)
     store = Store(args.data_dir)
     try:

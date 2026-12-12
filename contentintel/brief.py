@@ -55,11 +55,16 @@ BRIEF_SYSTEM = (
     "and write natural speech with normal apostrophes in contractions (can't, doesn't, dad's).")
 
 REVISE_ADDENDUM = (" You are REVISING a brief that was checked and sent back. Fix every listed problem in the concepts it names, keep what was not criticised word for word, "
-                   "never restate a blocked claim (replace it with something approved), and return the full revised brief in the same JSON shape."
-                   + " The ASK is what every hook must confirm: speak to the person the ask names (the buyer) about the product being given, and never write a concept as if that person were the one RECEIVING the product unless the ask says so.")
+                   "never restate a blocked claim (replace it with something approved), and return the full revised brief in the same JSON shape, including the \"framing\" keys. "
+                   "Keep each concept's framing (who it speaks to and in what role) as the brief recorded it unless a listed problem says the framing is wrong.")
 
-ASK_ADDENDUM = (" THE ASK decides who every concept speaks to. Read the ask first: the person it names is who each hook, headline and script addresses (the BUYER, the person who decides to buy, unless the ask clearly says that person only RECEIVES the product). "
-                "Write no concept as if that person were the one receiving the product unless the ask says so, and make every hook confirm the ask, not only the key message. Fill objective, audience and key_message in every brief: none may be empty.")
+FRAMING_JSON = ("\"framing\": {\"decision\": \"buyer or recipient or self or another role in one or two words\", \"who\": \"the person the hooks speak to\", \"why\": \"one sentence naming the EVIDENCE you used: the ask's own words, a brand rule, "
+                "the brand's voice or audience, the occasion\", \"confidence\": 0.0, \"alternatives\": [\"another reading you considered, or none\"]}")
+ASK_ADDENDUM = (" THE ASK decides who every concept speaks to, and YOU work that out from the evidence you are given (the ask's own words, the brand's rules and voice, the audience and the occasion): do NOT assume one fixed role. "
+                "Decide, for this brand and this ask, whether each concept speaks to the BUYER (the person who decides to buy), the RECIPIENT (the person who receives it), someone buying for THEMSELVES, or another role, and write every hook, headline and script in that role's voice. "
+                "Record the decision at the top level of the JSON as " + FRAMING_JSON + ", and put \"framing\": \"<the same decision word>\" inside EVERY concept. "
+                "If the evidence genuinely supports two or more readings (confidence below 0.7), do not pick one silently: write concepts for the strongest readings, label each concept with its own framing, and list the other reading under \"alternatives\". "
+                "Make every hook confirm the ask, not only the key message. Fill objective, audience and key_message in every brief: none may be empty.")
 AWARENESS = ("Unaware", "Cold", "Warm")
 KINDS = ("video", "static", "carousel", "cuts")
 DEFAULT_SIZE = {"video": "9:16 1080x1920", "static": "4:5 1080x1350", "carousel": "4:5 1080x1350", "cuts": "9:16 1080x1920"}
@@ -287,7 +292,7 @@ def clean_brief(raw, item_ids, handles, max_concepts):
                          "quote": ({"review_id": text((entry.get("quote") or {}).get("review_id"), 20), "text": text((entry.get("quote") or {}).get("text"), 500)} if isinstance(entry.get("quote"), dict) and text((entry.get("quote") or {}).get("text")) else {}),
                          "hook": text(entry.get("hook"), 400), "script": text(entry.get("script"), 1500, lines=True),
                          "visual_direction": text(entry.get("visual_direction"), 800), "cta": text(entry.get("cta"), 200),
-                         "product": product, "references": refs})
+                         "product": product, "references": refs, "framing": text(entry.get("framing"), 40).lower()})
     if not concepts:
         raise BriefError("the brief has no usable concepts: " + _shape_of(raw))
     if len(concepts) > max_concepts:
@@ -300,6 +305,15 @@ def clean_brief(raw, item_ids, handles, max_concepts):
              "donts": [text(d, 240) for d in raw.get("donts") or [] if text(d)][:10],
              "deliverables": [text(d, 240) for d in raw.get("deliverables") or [] if text(d)][:10],
              "notes_for_creators": text(raw.get("notes_for_creators"), 1500), "held_back": held_back}
+    fr = raw.get("framing")
+    if isinstance(fr, dict):                                                                # F28: the tool's own framing decision and the evidence for it travel with the brief
+        try:
+            conf = max(0.0, min(1.0, float(fr.get("confidence"))))
+        except (TypeError, ValueError):
+            conf = None
+        alts = fr.get("alternatives") if isinstance(fr.get("alternatives"), list) else [fr.get("alternatives")]
+        brief["framing"] = {"decision": text(fr.get("decision"), 60).lower(), "who": text(fr.get("who"), 120), "why": text(fr.get("why"), 400), "confidence": conf,
+                            "alternatives": [text(a_, 160) for a_ in alts if text(a_) and text(a_).lower() != "none"][:3]}
     bare = [c for c in brief["concepts"] if not c["never"]]
     if bare and brief["donts"]:                                                        # a Never list the writer left empty (BR-0005: 0 of 8 carousel concepts had one) takes the brief's own Don'ts, so no concept goes out with no Never
         for c in bare:
@@ -401,35 +415,89 @@ _THIRD_PERSON = re.compile(r"\b(?:gift(?:ing|s)?\s+(?:for|to)|give(?:s|n)?\s+(?:
 
 _HOOK_FIELDS = ("hook", "alt_hook", "headline", "subline", "script", "cta")
 _SHOPPER = re.compile(r"\b(?:you|your)\b[^.!?]{0,50}\b(?:buy|buying|order|ordering|shop|shopping|pick(?:ing)? out|gift|gifting|give|giving|surprise|surprising|get (?:him|her|them|your \w+)|find (?:him|her|them|the perfect))\b", re.I)
-_RECEIVER = re.compile(r"\b(?:treat yourself|for you\b|you deserve|you(?:'ll| will) (?:love|be wearing|unwrap|open|feel)|your new (?:robe|\w+)|unwrap(?:ping)? (?:your|this)|wear(?:ing)? it yourself|just for you)\b", re.I)
+_RECEIVER = re.compile(r"\b(?:treat yourself|for you\b|you deserve|you(?:'ll| will) (?:love|be wearing|unwrap|open|feel)|your new \w+|unwrap(?:ping)? (?:your|this)|wear(?:ing)? it yourself|just for you)\b", re.I)
 
 
 def _voice_text(concept):
     return " ".join(str(concept.get(k) or "") for k in _HOOK_FIELDS)
 
 
+def concept_role(concept, ask_role_):
+    """The role a concept is held to: the ask's own stated role when it names one, otherwise the framing the tool itself decided for THAT concept (F28: the tool auto-decides per brand and ask, and every concept is then held to what it declared)."""
+    if ask_role_:
+        return ask_role_
+    label = str((concept or {}).get("framing") or "").strip().lower()
+    return "buyer" if label in ("buyer", "shopper", "gifter", "giver") else "recipient" if label in ("recipient", "receiver") else ""
+
+
 def role_findings(brief, ask):
-    """When the ask names the role (ask_role), every concept's OWN words (hook, alt hook, headline, subline, script, call to action) are held to it. A BUYER ask: she is spoken TO as the shopper (you/your) and never sold to as the one who gets the product
-    ('treat yourself', 'for you', 'your new robe'). A RECIPIENT ask: she is the one who receives it and is never addressed as the shopper ('you buy', 'you order', 'surprise him'). Exact patterns, not opinion (F27 7.4: the first check only looked for any 'you' anywhere). When the ask names no role there is
-    no check: the tool does not guess which of the two it meant."""
-    role, who = ask_role(ask), ask_audience(ask)
-    if not role or not who:
-        return []
+    """Every concept's OWN words (hook, alt hook, headline, subline, script, call to action) are held to its role: the role the ask states (ask_role), else the framing the tool decided for that concept. A BUYER concept speaks TO the person as the shopper (you/your) and never
+    sells to her as the one who gets the product ('treat yourself', 'for you'). A RECIPIENT concept is never addressed as the shopper ('you buy', 'you order'). Exact patterns, nothing brand-specific. A concept with no role (self-purchase, another role) has no check."""
+    ask_role_, who = ask_role(ask), ask_audience(ask)
     out = []
     for n, concept in enumerate(brief.get("concepts") or [], start=1):
+        role = concept_role(concept, ask_role_)
+        if not role:
+            continue
         voice = _voice_text(concept)
         where = f"concept {n} ({concept.get('name', '')})"
+        label = f"the {who}" if who else "the person it speaks to"
         if role == "buyer":
             if not re.search(r"\b(you|your|you're|you've)\b", voice, re.I):
                 out.append({"where": where, "rule": "ask_role", "severity": "error",
-                            "message": f"the ask says the {who} is the BUYER: speak TO her (you, your) in the hook and script, not about her as someone a gift is for"})
+                            "message": f"this concept is framed as speaking to the BUYER ({label}): speak TO her (you, your) in the hook and script, not about her as someone a gift is for"})
             elif _RECEIVER.search(voice) and not _SHOPPER.search(voice):
                 out.append({"where": where, "rule": "ask_role", "severity": "error",
-                            "message": f"the ask says the {who} is the BUYER: this concept sells to her as the one who GETS the product ('{_RECEIVER.search(voice).group(0)}'); write it to her as the person choosing and giving it"})
-        elif role == "recipient" and _SHOPPER.search(voice) and not _RECEIVER.search(voice) and not re.search(r"\b(" + _AUDIENCE_WORDS[who] + r")\b", voice, re.I):          # 'you can give Mum a gift' speaks to the giver and names her: right; 'you ... buy your husband' with no mention of her speaks to HER as the shopper
+                            "message": f"this concept is framed as speaking to the BUYER ({label}): it sells to her as the one who GETS the product ('{_RECEIVER.search(voice).group(0)}'); write it to her as the person choosing and giving it"})
+        elif role == "recipient" and _SHOPPER.search(voice) and not _RECEIVER.search(voice) and not (who and re.search(r"\b(" + _AUDIENCE_WORDS[who] + r")\b", voice, re.I)):
             out.append({"where": where, "rule": "ask_role", "severity": "error",
-                        "message": f"the ask says the {who} RECEIVES the product: do not write the hook as if she were the shopper ('{_SHOPPER.search(voice).group(0)[:60]}')"})
+                        "message": f"this concept is framed as speaking to the RECIPIENT ({label}): do not write the hook as if she were the shopper ('{_SHOPPER.search(voice).group(0)[:60]}')"})
     return out
+
+
+def framing_findings(brief):
+    """F28 (auto-decide): what is missing from the brief's framing record (which framing was chosen and why; a label on each concept). Returned as plain findings; the saved record carries them as `framing_gaps` and the Word brief says 'not recorded' (they are not rule errors: the brief is usable, the owner just cannot see the reasoning)."""
+    out = []
+    fr = brief.get("framing")
+    if not isinstance(fr, dict) or not str(fr.get("decision") or "").strip() or not str(fr.get("why") or "").strip():
+        out.append({"where": "framing", "rule": "framing_missing", "severity": "warning",
+                    "message": "the brief does not record which framing was chosen (who the hooks speak to and in what role) and the evidence for it"})
+    for n, concept in enumerate(brief.get("concepts") or [], start=1):
+        if not str((concept or {}).get("framing") or "").strip():
+            out.append({"where": f"concept {n} ({(concept or {}).get('name', '')})", "rule": "framing_missing", "severity": "warning", "message": "this concept does not label its framing"})
+    return out[:6]
+
+
+def derive_framing(record):
+    """F28: the framing of a brief that was written BEFORE the tool recorded one, worked out by CODE from the brief's own words (no model call, nothing invented). Each concept is labelled by the voice its own hook and script use: the shopper patterns say 'buyer', the
+    receiver patterns say 'recipient', both or neither say 'unclear'. The record carries the evidence (the matched phrase) per concept and says plainly that it was derived afterwards from the text, not decided by the writer."""
+    content = record.get("content") or {}
+    ask = record.get("ask") or ""
+    stated = ask_role(ask)
+    labels, evidence = [], []
+    for n, concept in enumerate(content.get("concepts") or [], start=1):
+        voice = _voice_text(concept)
+        shop, recv = _SHOPPER.search(voice), _RECEIVER.search(voice)
+        label = "buyer" if shop and not recv else "recipient" if recv and not shop else "unclear"
+        labels.append(label)
+        evidence.append(f"concept {n}: " + (f"shopper wording '{shop.group(0)[:50]}'" if shop else "no shopper wording") + "; " + (f"receiver wording '{recv.group(0)}'" if recv else "no receiver wording"))
+    counts = {k: labels.count(k) for k in dict.fromkeys(labels)}
+    decision = max(counts, key=counts.get) if counts else "unclear"
+    return {"decision": decision, "who": ask_audience(ask) or "", "derived_afterwards": True, "ask_states_role": stated or "no",
+            "why": "worked out afterwards from the concepts' own words, not decided by the writer: " + ", ".join(f"{v} concept(s) read as {k}" for k, v in counts.items()),
+            "per_concept": labels, "evidence": evidence, "confidence": None, "alternatives": [k for k in counts if k != decision]}
+
+
+def relabel_stored(store, slug):
+    """Give every saved brief of this brand that has no framing record one (derive_framing). Returns the ids labelled. The brief text itself is never changed."""
+    done = []
+    for record in store.list_briefs(slug):
+        if isinstance(record.get("framing"), dict) and record["framing"].get("decision"):
+            continue
+        record["framing"] = derive_framing(record)
+        store.write_brief(slug, record)
+        done.append((record["id"], record["framing"]["decision"], record["framing"]["per_concept"]))
+    return done
 
 
 def ask_findings(brief, ask):
@@ -769,6 +837,17 @@ def build_docx(brief, brand, meta, items, images, violations, ruleset, notes):
         if brief[key]:
             doc.add_heading(label, 1)
             doc.add_paragraph(brief[key])
+    fr = brief.get("framing")
+    if not (isinstance(fr, dict) and fr.get("decision")):
+        doc.add_heading("Framing", 1)
+        doc.add_paragraph("The writer did not record which framing it chose (who the hooks speak to and in what role) or why.")
+    if isinstance(fr, dict) and fr.get("decision"):
+        doc.add_heading("Framing (decided by the tool)", 1)
+        doc.add_paragraph(f"Speaks to: {fr.get('who') or fr['decision']}  |  role: {fr['decision']}" + (f"  |  confidence {fr['confidence']:.0%}" if isinstance(fr.get("confidence"), float) else ""))
+        if fr.get("why"):
+            doc.add_paragraph(f"Why: {fr['why']}")
+        if fr.get("alternatives"):
+            doc.add_paragraph("Other readings considered: " + "; ".join(fr["alternatives"]))
     if brief.get("offer"):
         doc.add_heading("Offer", 1)
         doc.add_paragraph(f"{brief['offer']}  (shown once, in this place: {brief['offer_placement']})")
@@ -973,6 +1052,18 @@ def allowed_offers(ruleset):
     return [str(o) for o in ((ruleset.rules.get("claim_rules") or {}).get("allowed_offers") or []) if str(o).strip()]
 
 
+_COUNT_WORD = r"(\d+|one|two|three|four|five|six|seven|eight)"
+_COUNT_LINE = re.compile(r"\b(?:all\s+)?" + _COUNT_WORD + r"\b(\s+(?:concepts?|ad concepts?|creative concepts?)(?:\(s\))?)\b(?!\s+(?:per|for|from|of|in|each|that|which|to test|already|every|a\b))", re.I)
+
+
+def fix_concept_counts(lines, count):
+    """The deliverable lines with the number of concepts made the real one. Only a line that STATES how many concepts the brief holds ('All 6 concept(s) are made') is changed; a line that mentions concepts in another sense ('five concepts per week') is left exactly as written (F28 R10)."""
+    out = []
+    for line in lines:
+        out.append(_COUNT_LINE.sub(lambda m: m.group(0).replace(m.group(1), str(count), 1), str(line), count=1) if "concept" in str(line).lower() else line)
+    return out
+
+
 def finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check=None):
     """What the model does not decide, filled in by code: the kind, who it is for, the ONE offer (only the one given to the brief, never a default and never written into the code) and where it goes, a size for every concept, a link for every reference and the
     'done when' checklist. Returns the findings about the offer (an offer the rules do not allow is an error: the claims gate would flag it too)."""
@@ -986,9 +1077,7 @@ def finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check=Non
     else:
         brief.pop("for", None)                                                          # F27 2.5: nobody was named, so the record carries no empty 'for' (the Word brief prints it only when it is given)
     count = len(brief["concepts"])
-    fixed = []
-    for line in brief.get("deliverables") or []:                                       # F27 2.5: BR-0013's own deliverables said 'All 6 concept(s)' for 5 concepts: the model copied a number; the count is always the real one
-        fixed.append(re.sub(r"\b(\d+|one|two|three|four|five|six|seven|eight)\b(\s+(?:concepts?|ad concepts?|creative concepts?)(?:\(s\))?)", lambda m: str(count) + m.group(2), str(line), flags=re.I) if "concept" in str(line).lower() else line)
+    fixed = fix_concept_counts(brief.get("deliverables") or [], count)                  # F27 2.5: BR-0013's own deliverables said 'All 6 concept(s)' for 5 concepts: the model copied a number; the count is always the real one
     if fixed:
         brief["deliverables"] = fixed
     by_id = {i["id"]: i for i in items}
@@ -1215,7 +1304,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
               "status": "needs review" if (errors_of(won["violations"]) or errors_of(bank_findings) or review["verdict"] == "revise") else "ready", "items": [i["id"] for i in items],
               "used_items": [i["id"] for i in shown], "violations": won["violations"], "models": [won.get("built_by", won["model"])]
               + [c.get("built_by", c["model"]) for c in candidates if c is not won], "offer_check": offer_check or {}, "claude_models_configured": [c["model"] for c in candidates], "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).", "notes": notes, "drive_link": "", "title": won["brief"]["title"],
-              "roles": _roles(), "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"],
+              "roles": _roles(), "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"], "framing": won["brief"].get("framing"), "framing_gaps": framing_findings(won["brief"]),
               "built_by": won.get("built_by", won["model"]), "revision": ((revise_of or {}).get("revision") or 0) + 1 if revise_of else 0, "revision_of": (revise_of or {}).get("id", "")}
     reconcile_used_items(record)
     last_repair = max([i for i, n in enumerate(record["notes"]) if re.match(r"(one repair pass|repair pass \d+): \d+ rule error", n)] or [-1])

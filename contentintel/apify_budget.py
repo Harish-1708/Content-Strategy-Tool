@@ -85,3 +85,38 @@ def report(keys=4):
     for f, v in p.items():
         lines.append(f"  {f}: {v['usd']:.2f} dollars" + (f" = {v['items']} items a month at most {COST_PER_ITEM[f]} each, {v['per_day']} a day at most" if v["items"] else " kept in reserve"))
     return lines
+
+
+# ---- F28: what one run spent (printed at the end of every run that called Apify) ----------------------------------------------------------------------------------------
+ACTOR_COST = {"clockworks/tiktok-scraper": 0.005, "clockworks/tiktok-comments-scraper": 0.001, "trudax/reddit-scraper-lite": 0.0034, "khadinakbar/x-tweet-scraper": 0.002,
+              "harvestapi/linkedin-company-posts": 0.002}                     # per item, from the actor pages listed above; any other actor is priced at the 0.005 assumption and says so
+LEDGER = []
+
+
+def record_call(actor, items, max_cost_usd=None):
+    """One Apify call: its actor, the items it returned and the ceiling it was given (Apify itself stops a call at that ceiling)."""
+    price = ACTOR_COST.get(str(actor), 0.005)
+    LEDGER.append({"actor": str(actor), "items": int(items or 0), "estimate_usd": round(int(items or 0) * price, 4), "ceiling_usd": max_cost_usd, "priced": str(actor) in ACTOR_COST})
+
+
+def spend_lines(ledger=None):
+    """['apify spend this run: ...'] : calls, items, an estimate (items x the listed price) and the sum of the per-call ceilings, per actor and in all. [] when Apify was not called."""
+    rows = LEDGER if ledger is None else ledger
+    if not rows:
+        return []
+    by = {}
+    for r in rows:
+        a = by.setdefault(r["actor"], {"calls": 0, "items": 0, "usd": 0.0, "priced": r["priced"]})
+        a["calls"] += 1
+        a["items"] += r["items"]
+        a["usd"] += r["estimate_usd"]
+    total = round(sum(r["estimate_usd"] for r in rows), 4)
+    ceilings = round(sum(float(r["ceiling_usd"] or 0) for r in rows), 2)
+    out = [f"apify spend this run: about {total:.4f} dollars for {sum(r['items'] for r in rows)} item(s) in {len(rows)} call(s) (items x the listed price; the calls' own ceilings add up to {ceilings:.2f} dollars, so this run cannot have spent more than that)"]
+    out += [f"apify spend this run:   {actor}: {a['calls']} call(s), {a['items']} item(s), about {a['usd']:.4f} dollars" + ("" if a["priced"] else " (price ASSUMED at 0.005 an item)") for actor, a in sorted(by.items())]
+    return out
+
+
+def print_spend():
+    for line in spend_lines():
+        print(line)

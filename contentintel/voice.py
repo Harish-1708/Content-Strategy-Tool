@@ -302,12 +302,33 @@ def gather(settings, topic, *, mode="research", peers=(), depth="quick", now="",
     return items, status, which
 
 
+def canonical_url(url):
+    """F28 R6: ONE address per thread. A Reddit thread is its comments id whatever the host (www, old, np, mobile), path tail, query or trailing slash; any other address loses its scheme, 'www.', query, fragment and trailing slash. '' stays ''. (Discover #85/#86 counted three old Swoveralls threads as new because the same thread arrived under another spelling of its address.)"""
+    u = str(url or "").strip()
+    if not u:
+        return ""
+    m = re.search(r"reddit\.com/(?:r/[^/]+/)?comments/([a-z0-9]+)", u, re.I) or re.search(r"redd\.it/([a-z0-9]+)", u, re.I)
+    if m:
+        return "reddit:" + m.group(1).lower()
+    u = re.sub(r"^https?://(?:www\.|m\.)?", "", u, flags=re.I)
+    return re.sub(r"\?[^#]*", "", u).rstrip("/").lower()                                  # the query goes, the fragment stays (a TikTok comment is video#c-id: two comments under one video are two items)
+
+
 def merge(existing, items, now):
     """Add voice items to a brand's kept voice (data/<brand>/extras/voice.json): the same address is kept once with the larger engagement; the most engaged KEEP items stay."""
     def key_of(i):
-        return f"{i.get('entity', '')}|" + (i["url"] or f"{i['source']}:{i['title']}")      # the same thread under two competitors is kept for each of them
+        return f"{i.get('entity', '')}|" + (canonical_url(i.get("url")) or f"{i['source']}:{i['title']}")      # the same thread under two competitors is kept for each of them; the same thread under two spellings of its address is ONE
 
-    by_url = {key_of(i): i for i in (existing or {}).get("items", [])}
+    by_url = {}
+    for i in (existing or {}).get("items", []):                                               # F28 R6: stored copies of one thread under different spellings of its address collapse to ONE (the earliest first_seen, the larger weight)
+        k = key_of(i)
+        if k in by_url:
+            keep, other = (by_url[k], i) if by_url[k].get("weight", 0) >= i.get("weight", 0) else (i, by_url[k])
+            keep["first_seen"] = min(str(keep.get("first_seen") or other.get("first_seen") or ""), str(other.get("first_seen") or keep.get("first_seen") or ""))
+            keep["last_seen"] = max(str(keep.get("last_seen") or ""), str(other.get("last_seen") or ""))
+            by_url[k] = keep
+        else:
+            by_url[k] = i
     fresh = 0
     for it in items:
         key = key_of(it)

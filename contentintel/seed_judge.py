@@ -20,9 +20,11 @@ OBS_COUNTER = "observatory_judge_calls"
 OBS_MONTH_CALL_CAP = 80
 OBS_CALLS_PER_RUN = 12
 
-SYSTEM = ("You help a marketing team decide which trending topics could be useful to ONE brand. For each numbered topic say whether a marketer for this brand could turn it into content, an angle or a search idea "
-          "that reaches the brand's audience. Say yes only when there is a real connection to what the brand sells, who it sells to or the interests of that audience; say no for unrelated news, politics, "
-          "technology or sport with no link to the brand. Answer ONLY with JSON: {\"verdicts\": [{\"i\": 0, \"could_help\": true or false}]} with one entry per topic and no other text.")
+MIN_FIT = 0.6                                                   # F28 R6: a yes needs a fit of at least this AND a named connection
+SYSTEM = ("You help a marketing team decide which trending topics could be useful to ONE brand. Be STRICT: most topics are not useful. For each numbered topic say whether a marketer for this brand could turn it into content, an angle or a search idea "
+          "that reaches the brand's audience. Say yes only when you can NAME a concrete connection to what the brand sells, who it sells to or the interests of that audience (write it in \"connection\", a few words); if you cannot name one, answer false. "
+          "Say no for unrelated news, politics, technology, sport, adult content, a word that only happens to match (a topic that uses a brand's word in another sense) and general chatter. \"fit\" is 0.0 to 1.0 (0.5 = a stretch, 0.8 = clearly useful). "
+          "Answer ONLY with JSON: {\"verdicts\": [{\"i\": 0, \"could_help\": true or false, \"fit\": 0.0, \"connection\": \"...\"}]} with one entry per topic and no other text.")
 
 
 def key_of(item):
@@ -64,7 +66,14 @@ def parse(out, n):
     rows = out.get("verdicts") if isinstance(out, dict) else None
     for row in rows if isinstance(rows, list) else []:
         if isinstance(row, dict) and isinstance(row.get("i"), int) and 0 <= row["i"] < n and isinstance(row.get("could_help"), bool):
-            verdicts[row["i"]] = row["could_help"]
+            yes = row["could_help"]
+            if yes and ("fit" in row or "connection" in row):                                  # F28 R6: a yes with a fit under the line, or with no named connection, is a no (an answer with neither field is read as before)
+                try:
+                    fit = float(row.get("fit", 1.0))
+                except (TypeError, ValueError):
+                    fit = 0.0
+                yes = fit >= MIN_FIT and bool(str(row.get("connection") or "").strip())
+            verdicts[row["i"]] = yes
     return verdicts
 
 

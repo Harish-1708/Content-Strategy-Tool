@@ -14,7 +14,7 @@ import yaml
 CONFIG = "inspiration.yaml"
 SHARED = Path("_shared") / "inspiration.json"
 KEEP = 80
-DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "queries": [], "occasions": [], "inbox": []}
+DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": []}
 MARKETING_VERSION = 2                                                                # F27 2.3: a judgment made by an older prompt is made again (the first one gave 0.8 resonance to 77 of 80 references)
 BATCH = 8                                                                            # references judged side by side in ONE call, so the model has to rank them against each other
 
@@ -27,8 +27,7 @@ MARKETING_SYSTEM = ("You are a senior marketing strategist judging whether a cre
                     "\"resonance\" 0.0 to 1.0 (would the end audiences below actually stop, feel something and react: a shared experience, a tension, a want they recognise. 0.2 = they would scroll past, 0.5 = decent, 0.8 = rare. Counts fully even when the idea is not trending), "
                     "\"originality\" 0.0 to 1.0 (out of the box: a fresh angle rather than the format everybody copies), and \"trend\" 0.0 to 1.0 only if public numbers are given (otherwise null: do not guess). "
                     'Answer JSON only: {"creative": true, "resonance": 0.0, "originality": 0.0, "trend": null, "trend_basis": "numbers used or none given", "why": "one sentence a marketer would say"}')
-MARKETING_BATCH_SYSTEM = (MARKETING_SYSTEM.split(" Answer: ")[0] + " You are given several references at once: RANK them against each other. Use the whole range. In any group of eight, at most two may score resonance above 0.7, and no more than three may share the same number; "
-                          "if they really are all strong or all weak, say so in \"why\". Per reference answer: \"creative\" (true only for a reusable creative format, hook or structure; false for a personal story, news, a question, a rant or a plain discussion), "
+MARKETING_BATCH_SYSTEM = (MARKETING_SYSTEM.split(" Answer: ")[0] + " You are given several references at once. Score EACH ONE on its own against the scale above (F28 R3: no ranking and no quota, so the spread of scores is the model's honest reading and not an instruction: if all eight are weak, score all eight weak, and if all eight are strong, score all eight strong; put the reason in \"why\"). Per reference answer: \"creative\" (true only for a reusable creative format, hook or structure; false for a personal story, news, a question, a rant or a plain discussion), "
                           "\"resonance\", \"originality\" (0.0 to 1.0) and \"trend\" (0.0 to 1.0 only when public numbers are given for that reference, otherwise null), \"trend_basis\" and \"why\" (one sentence). "
                           'Answer JSON only: {"items": [{"n": 1, "creative": true, "resonance": 0.0, "originality": 0.0, "trend": null, "trend_basis": "none given", "why": "..."}]} with one entry per reference, numbered as given.')
 W_RESONANCE, W_ORIGINALITY, W_TREND = 0.55, 0.30, 0.15                      # resonance weighs most and trend least on purpose: an idea people connect with counts even when it is not trending
@@ -234,13 +233,44 @@ def _aside(entry, reason, now, market=None):
             **({"marketing": {k: market.get(k) for k in ("score", "resonance", "originality", "creative", "verdict")}} if market else {})}
 
 
+NOT_A_VERDICT = ("not judged",)                                                              # set aside for a MISSING answer: not a judgment of the reference, so it is gathered again at once
+
+
+def regatherable(aside, cfg, now):
+    """True when a set-aside reference may be gathered and judged again: at once when it was never judged (no answer), else after `regather_days` (inspiration.yaml, default 30). A reference cut only for the list's size keeps its judgment and is re-judged after that interval."""
+    reason = str(aside.get("reason") or "")
+    if reason.startswith(NOT_A_VERDICT):
+        return True
+    try:
+        from datetime import datetime
+        then = datetime.fromisoformat(str(aside.get("set_aside_at") or "").replace("Z", "+00:00"))
+        here = datetime.fromisoformat(str(now).replace("Z", "+00:00"))
+        return (here - then).days >= int(cfg.get("regather_days", 30))
+    except (ValueError, TypeError):
+        return False
+
+
+def summary_counts(record):
+    """The counts the run prints, taken from the SAME record that is saved (F28 R3), so a printed number can never differ from the saved file."""
+    items, aside = record.get("items", []), record.get("set_aside", [])
+    judged = sum(1 for i in items if i.get("marketing"))
+    groups = {}
+    for a in aside:
+        r = str(a.get("reason") or "")
+        g = ("not a creative mechanism" if r.startswith("not a creative") else "resonance below the line" if r.startswith("resonance") else "marketing score below the line" if r.startswith("marketing score")
+             else "mechanism fit below the line" if r.startswith("mechanism fit") else "cut for the list's size" if r.startswith("cut:") else "never judged" if r.startswith("not judged") else "other")
+        groups[g] = groups.get(g, 0) + 1
+    return {"in_list": len(items), "judged": judged, "awaiting_judgment": len(items) - judged, "set_aside": len(aside), "set_aside_by_reason": groups, "judged_this_run": record.get("judged_this_run", 0)}
+
+
 def run(cfg, client, refs, brands, now, *, previous=None):
     """The saved record: each reference judged on mechanism (kept at `min_fit` or more), then on marketing (resonance, originality, trend with real numbers or not at all), and only then adapted for EVERY brand.
     A reference below the reject line is SET ASIDE with its reason recorded (never silently kept, never silently lost). Returns (record, lines)."""
     lines, kept, judged = [], [], 0
     previous = previous or {}
     gone = [a for a in (previous.get("set_aside") or []) if isinstance(a, dict)]
-    earlier = {i.get("id") for i in previous.get("items", [])} | {i.get("url") for i in previous.get("items", []) if i.get("url")} | {a.get("id") for a in gone} | {a.get("url") for a in gone if a.get("url")}
+    stay = [a for a in gone if not regatherable(a, cfg, now)]                                  # F28 R3: a set-aside reference is not gathered again for `regather_days` (30); one that was never judged (no answer) is gathered again at once
+    earlier = {i.get("id") for i in previous.get("items", [])} | {i.get("url") for i in previous.get("items", []) if i.get("url")} | {a.get("id") for a in stay} | {a.get("url") for a in stay if a.get("url")}
     fresh = [r for r in refs if r["id"] not in earlier and not (r.get("url") and r["url"] in earlier)]
     todo = fresh[:cfg["max_judged"]]
     aside_new = []
@@ -305,9 +335,9 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     unjudged = [i for i in pool if not i.get("marketing")]                                    # never dropped just because the judge failed: kept after the judged ones (up to 20) and judged on a later run
     kept_all = judged_pool[:KEEP] + unjudged[:20]
     for i in judged_pool[KEEP:]:
-        aside_new.append(_aside(i, f"cut: ranked {judged_pool.index(i) + 1} of {len(judged_pool)}, below the {KEEP}-reference line", now, i.get("marketing")))
+        aside_new.append(_aside(i, f"cut: ranked {judged_pool.index(i) + 1} of {len(judged_pool)}, below the {KEEP}-reference line (kept judged; looked at again after {cfg.get('regather_days', 30)} days)", now, i.get("marketing")))
     for i in unjudged[20:]:
-        aside_new.append(_aside(i, "not judged (the marketing judge gave no answer) and over the 20 unjudged references the list holds; gathered again later", now))
+        aside_new.append(_aside(i, "not judged (the marketing judge gave no answer) and over the 20 unjudged references the list holds; it is gathered again at the next run", now))
     scores = [i["marketing"]["score"] for i in kept_all if i.get("marketing")] + [a["marketing"]["score"] for a in aside_new if a.get("marketing")]
     if scores:
         edges = [(0, .3), (.3, .5), (.5, .6), (.6, .7), (.7, 1.01)]
@@ -318,5 +348,7 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     record = {"note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent", "updated_at": now, "judged_this_run": judged,
               "marketing_judged": sum(1 for i in kept_all if i.get("marketing")), "marketing_version": MARKETING_VERSION, "reject_line": {k: cfg.get(k) for k in ("reject_below", "min_resonance", "require_creative", "min_fit")},
               "items": kept_all, "set_aside": (aside_new + gone)[:SET_ASIDE_KEEP]}
-    lines.append(f"inspiration: {judged} reference(s) judged on mechanism this run, {len(items)} new one(s) kept, {len(kept_all)} in the list ({record['marketing_judged']} with a marketing judgment), {len(record['set_aside'])} set aside in all, {len(brands)} brand(s) adapted for each")
+    c = summary_counts(record)                                                           # F28 R3: every figure below is counted FROM THE RECORD that is saved, never from a running tally
+    lines.append(f"inspiration: {c['judged_this_run']} reference(s) judged on mechanism this run, {len(items)} new one(s) kept, {c['in_list']} in the list ({c['judged']} judged on marketing + {c['awaiting_judgment']} awaiting judgment; the list holds up to {KEEP} judged and 20 awaiting), "
+                 f"{c['set_aside']} set aside in all: " + ("; ".join(f"{n} x {r}" for r, n in sorted(c["set_aside_by_reason"].items(), key=lambda kv: -kv[1])) or "none") + f"; {len(brands)} brand(s) adapted for each")
     return record, lines

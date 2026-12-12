@@ -337,6 +337,7 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
     except MPT.MptOff as exc:
         reachable, why = False, str(exc)
     code = 0
+    outcomes = {}                                                                                       # F28 R5: one outcome per brand: rendered / skipped (not an error) / FAILED (an error)
     for slug in _slugs(args):
         last = store.read_extra(slug, "last_brief")
         run = OM.Manifest(f"openmontage-{slug}-{now[:10]}", Path(args.data_dir) / slug / "extras" / "openmontage_run.json", now)
@@ -358,14 +359,23 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         step = run.start("choose renderer", "score", {"candidates": [c["name"] for c in candidates]})
         run.finish(step, output=best["name"] if best else "none", ok=best is not None, note="; ".join(f"{r['name']} {r['score']}" for r in ranking))
         print(f"openmontage: {slug}: renderer ranking: " + "; ".join(f"{r['name']} {r['score']}" + ("" if r.get("healthy", True) else " (not reachable)") for r in ranking))
-        if not ok_script or best is None:
-            print(f"openmontage: {slug}: stopped before rendering: " + ("the brief is not ready" if not ok_script else why))
+        if not reachable:
+            print(f"openmontage: {slug}: MoneyPrinterTurbo is not reachable, so it scores 0.0 and the slideshow renderer is chosen when it can run: {why}")             # F28 R5: the reason, in the run
+        if not ok_script:
+            outcomes[slug] = ("skipped", "the brief is not ready (nothing to render; this is not an error)")
+            print(f"openmontage: {slug}: stopped before rendering: the brief is not ready")
+            run.close(now)
+            continue
+        if best is None:
+            outcomes[slug] = ("FAILED", f"no renderer can run: {why if not reachable else 'none scored'}")
+            print(f"openmontage: {slug}: stopped before rendering: " + outcomes[slug][1])
             run.close(now)
             code = code or 1
             continue
         if best["name"].startswith("storyboard slideshow"):                                                 # MoneyPrinterTurbo is not reachable and the scored choice is the slideshow: it renders, it does not stop
             rc = _render_slideshow(slug, store, run, kw.get("runner"), kw.get("fetch"), args=args, now=now)
             run.close(now)
+            outcomes[slug] = ("rendered", "slideshow draft(s) made") if rc == 0 else ("FAILED", "the slideshow render or its Drive copy failed (see the lines above)")
             code = code or rc
             continue
         sub = argparse_copy(args, "mpt-drafts")                                                       # the manifest stays OPEN across the render (F14 item 37: it was closed before the render, so the render and the gate were never in it)
@@ -377,7 +387,13 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         failed_gate = [d for d in drafts if d.get("passed") is False]
         run.finish(step, output=f"{len([d for d in drafts if d.get('passed')])} passed, {len(failed_gate)} failed", ok=not failed_gate and bool(drafts), note="; ".join(f"{d.get('label')}: {', '.join(d.get('failures') or [])}" for d in failed_gate)[:300])
         run.close(now)
+        outcomes[slug] = ("rendered", f"{len(drafts)} draft(s)") if rc == 0 else ("FAILED", "the render step reported an error")
         code = code or rc
+    for slug, (what, detail) in outcomes.items():
+        print(f"openmontage: outcome: {slug}: {what}: {detail}")
+    if outcomes and all(w == "skipped" for w, _d in outcomes.values()):
+        print("openmontage: nothing was rendered: no brand has a ready brief. That is reported as a failure so a scheduled run is never green with no work done.")
+        code = code or 1
     return code
 
 

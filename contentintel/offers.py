@@ -80,18 +80,24 @@ def _main_and_conditions(text):
     main = []
     m = re.search(r"(\d+(?:\.\d\d)?)\s*%|\$\s*(\d+(?:\.\d\d)?)", t)
     if m:
-        main = [m.group(1) or m.group(2)]
+        main = [(m.group(1) or m.group(2)) + ("%" if m.group(1) else "$")]            # F28 R4: the unit is part of the amount: 30% and $30 are different offers
     nums = [re.sub(r"[^\d.]", "", x) for x in re.findall(r"\d+(?:\.\d\d)?", t)]
     rest = list(nums)
     for x in main:
-        if x in rest:
-            rest.remove(x)
+        if x[:-1] in rest:
+            rest.remove(x[:-1])
     words = {w for w in re.findall(r"[a-z]+", t) if w in _CONDITION_WORDS}
     return main, {f"#{x}" for x in rest} | words
 
 
+_FILLER = {"offer", "offers", "deal", "deals", "special", "sale", "limited", "time", "now", "today", "only", "no", "not", "example", "enjoy", "get", "save", "extra", "plus"}
+
+
 def _content_words(text):
-    return {w for w in re.findall(r"[a-z]+", str(text or "").lower()) if w not in _STOP and w not in _CONDITION_WORDS and len(w) > 1}
+    """The SUBJECT words of an offer ('robes', 'pants', 'christmas'): not the amount, not the condition words, not the label before a colon ('Offer:'), not filler ('deal', 'today')."""
+    t = re.sub(r"^[^:]{0,30}:\s*", "", str(text or "").lower())
+    t = re.sub(r"\b(?:no|without|not|zero)\s+(?:\w+\s+){0,2}?(?:code|codes|minimum|min|spend|exclusions)\b(?:\s+(?:needed|required|necessary))?", " ", t)           # 'no code needed' states that there is NO condition: its words are not subject words
+    return {w for w in re.findall(r"[a-z]+", t) if w not in _STOP and w not in _CONDITION_WORDS and w not in _FILLER and len(w) > 1}
 
 
 def verify(offer, site):
@@ -104,14 +110,19 @@ def verify(offer, site):
         return False, "", f"the brand's site could not be checked right now ({site['error']})"
     o_main, o_cond = _main_and_conditions(offer)
     o_words = _content_words(offer)
+    site_words = {c for ph in site.get("offers") or [] for c in _main_and_conditions(ph)[1]}
     near = []
     for phrase in site.get("offers") or []:
         p_main, p_cond = _main_and_conditions(phrase)
         if o_main != p_main:
             continue
         if o_main:
-            if o_cond == p_cond:
-                return True, phrase, ""
+            missing = o_words - _content_words(phrase)
+            if missing:                                                                    # F28 R4: '30% off robes' is NOT verified by '30% off pants': the offer's own subject words must be on the site's phrase
+                near.append(f"'{phrase}' (has the same amount but not the words {', '.join(sorted(missing))})")
+                continue
+            if p_cond <= o_cond and all(not c.startswith("#") and c in site_words for c in o_cond - p_cond):
+                return True, phrase, ""                                                    # F28 R4: nothing the site restricts is dropped; an extra WORD the site states elsewhere does not false-reject (an extra number would)
             near.append(f"'{phrase}' (its conditions: {', '.join(sorted(p_cond)) or 'none'}; yours: {', '.join(sorted(o_cond)) or 'none'})")
         elif o_words and o_words <= _content_words(phrase) and o_cond == p_cond:                 # no number at all ('free shipping'): the offer's own words must all be on the site, with the same conditions
             return True, phrase, ""
@@ -128,6 +139,7 @@ def read_more(domain, site, http=None, now=""):
     """F27 2.9: when the home page does not show the offer, the brand's collection and sale pages are read too (up to four more, plain GET, the brand's own host only) and their offers are added, each marked with the page it came from."""
     domain = re.sub(r"^https?://", "", str(domain or "").strip()).strip("/")
     pages, offers = [site.get("url", "")], list(site.get("offers") or [])
+    came_from = {x.lower(): site.get("url", "") for x in offers}
     for path in EXTRA_PAGES:
         url = f"https://{domain}{path}"
         try:
@@ -138,7 +150,8 @@ def read_more(domain, site, http=None, now=""):
         for phrase in found:
             if phrase.lower() not in {x.lower() for x in offers}:
                 offers.append(phrase)
-    return {**site, "offers": offers, "pages_read": pages, "error": "" if offers else site.get("error", "")}
+                came_from[phrase.lower()] = url                                           # F28 R4: each phrase says which page it came from
+    return {**site, "offers": offers, "pages_read": pages, "came_from": came_from, "error": "" if offers else site.get("error", "")}
 
 
 def check(domain, offer, http=None, now=""):
@@ -151,4 +164,5 @@ def check(domain, offer, http=None, now=""):
     if not ok:
         site = read_more(domain, site, http, now)                                            # the home page did not settle it: the collection and sale pages are read as well
         ok, phrase, reason = verify(offer, site)
-    return {"offer": offer if ok else "", "verified": ok, "site_phrase": phrase, "reason": reason, "checked_at": now, "site_offers": site.get("offers", []), "pages_read": site.get("pages_read") or [site.get("url", "")]}
+    return {"offer": offer if ok else "", "verified": ok, "site_phrase": phrase, "reason": reason, "checked_at": now, "site_offers": site.get("offers", []), "pages_read": site.get("pages_read") or [site.get("url", "")],
+            "site_phrase_page": (site.get("came_from") or {}).get(phrase.lower(), site.get("url", "")) if ok and phrase else ""}
