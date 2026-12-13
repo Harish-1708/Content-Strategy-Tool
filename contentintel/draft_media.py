@@ -1,5 +1,6 @@
 """What a draft video is made FROM (Follow-up 16, N1, N2, N3, N5): the words it speaks, the words it searches footage with, the brand's own pictures, and where the finished draft is kept.
 Nothing here names a brand: every function takes the brand slug and reads that brand's own saved files, so a new brand needs no code (N14)."""
+import hashlib
 import re
 import urllib.parse
 from pathlib import Path
@@ -311,9 +312,28 @@ def keep_in_drive(drive, brand_name, results, read_bytes, now):
         data = read_bytes(path)
         try:
             fid = existing.get(name)
-            if not fid:
-                fid = drive.upload(folder, name, data, "video/mp4")
-            drive.verify(fid, data)
+            if fid:
+                try:
+                    drive.verify(fid, data)
+                except D.DriveMismatch:                                                    # follow-up 30: the same name holds an EARLIER, different render (a same-day re-run): it is kept, and this render is sent beside it under a name with its checksum, never dropped
+                    fid = None
+                    stem, dot, ext = Path(path).name.rpartition(".")
+                    name = D.safe_name(f"{now[:10]} {stem} {hashlib.md5(data).hexdigest()[:6]}{dot}{ext}")
+                    fid = existing.get(name)
+            for attempt in (1, 2):                                                          # a copy that does not match is trashed and sent once more before it counts as lost
+                if not fid:
+                    fid = drive.upload(folder, name, data, "video/mp4")
+                try:
+                    drive.verify(fid, data)
+                    break
+                except D.DriveMismatch:
+                    if attempt == 2:
+                        raise
+                    try:
+                        drive.trash(fid)
+                    except D.DriveError:
+                        pass
+                    fid = None
             links[r["label"]] = f"https://drive.google.com/file/d/{fid}/view"
         except D.DriveError as exc:
             errors[r["label"]] = str(exc)[:160]

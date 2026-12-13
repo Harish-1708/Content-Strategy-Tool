@@ -216,6 +216,8 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
         kept = store.read_extra(slug, "voice") or {}
         total_new = 0
         judge_cache = SJ.load_cache(store, slug, now) if args.mode == "discover" else {}
+        if args.mode == "discover" and not SJ.EXPIRED.get(slug):
+            print(f"{slug}: seed judge: 0 stored YES verdict(s) expired this run (every stored yes already carries a fit and a named connection); {len(judge_cache)} verdict(s) still stored", flush=True)
         if args.mode == "discover" and SJ.EXPIRED.get(slug):
             print(f"{slug}: seed judge: {SJ.EXPIRED[slug]} stored YES verdict(s) from before the strict judge carried no fit or named connection, so they expired and those topics are judged again (stored NO verdicts stay); {len(judge_cache)} verdict(s) still stand")
         judge_usage = research_mod.Ledger(store.load_usage(), now[:7]) if args.mode == "discover" else None
@@ -258,6 +260,9 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 print(f"{slug}: {len(to_merge)} discovered item(s) are about this brand's world and were saved; of the {other_all} that are not: {len(two['priority'])} share a word with the brand's own terms (priority), {len(two['judged'])} were judged useful to the brand by a pool model ({two['cached']} from earlier judgments), {two['dropped']} were judged not useful and dropped, {two['unjudged']} could not be judged this run" + (f" ({two['why']})" if two["why"] else "") + f"; {two['calls']} judge call(s)" + (f" (judge: {two['judge']})" if two.get("judge") else "")
                       + (f"; judged NOW (new verdicts saved): {two['new_yes'] + two['new_no']} ({two['new_yes']} yes, {two['new_no']} no)" if (two["new_yes"] + two["new_no"]) else "")
                       + f"; asked once more for {two.get('retried', 0)} topic(s) the first answer skipped: {two.get('retry_answered', 0)} answered" + ("" if two["calls"] else " (no judge call was made this run: the allowance or the month's judge limit was used, so nothing was skipped to ask again)") + f"; the lane keeps at most {TRENDING_CAP}, topics only, never audience voice")
+                yes_n = sum(1 for v in judge_cache.values() if isinstance(v, dict) and v.get("yes"))
+                print(f"{slug}: seed judge yes-rate: {yes_n} yes of {len(judge_cache)} stored verdict(s) ({round(100 * yes_n / len(judge_cache)) if judge_cache else 0}%); new this run: {two['new_yes']} yes, {two['new_no']} no; examples judged yes: "
+                      + ("; ".join(str(o.get("title") or o.get("topic") or "")[:60] for o in two["judged"][:3]) or "none this run"), flush=True)
                 tier_of = {SJ.key_of(o): "priority" for o in two["priority"]} | {SJ.key_of(o): "judged" for o in two["judged"]}
                 other = two["priority"] + two["judged"]
                 trending_lane = [x for x in trending_lane if x.get("tier") == "judged" or _lane_ok(x, terms)]          # an old lane is cleaned by the same rule (what the judge said yes to earlier stays)
@@ -329,6 +334,9 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 print(VOICE.removal_line(slug, kept))
             top = VOICE.prompt_lines(kept, 3)
             kept["seed_topics"] = VOICE.seed_topics({"items": list(kept.get("items", [])) + list(kept.get("trending", []))})          # the saved voice AND the small trending lane
+            kept, monitor_lines = VOICE.monitor(kept, store.load_latest(slug) or {}, judge)            # follow-up 30 4.3: expected vs got, retired labels dropped, corrected terms kept, said every run
+            for line in monitor_lines:
+                print(f"{slug}: {line}")
             store.write_extra(slug, "voice", kept)
             if args.seed and args.mode == "discover":
                 print(f"{slug}: " + seed_auto_seeds(store, slug, kept["seed_topics"]))

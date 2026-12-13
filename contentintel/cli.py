@@ -754,8 +754,7 @@ def _brief(args, store):
             settings0 = ib_mod.load_settings(args.research_config)
             csettings0 = collectors_mod.load_collector_settings(args.research_config)
             client0 = _job_client(_routed(_claude(csettings0, settings0.brief_models[0]), "brief", args, store), "brief")
-            for bid, decision, per in brief_mod.redecide_stored(store, brand.slug, brand.name, client0):
-                print(f"{brand.slug}: {bid}: framing re-decided from its own evidence: {decision} ({', '.join(per) if isinstance(per, list) else per})")
+            brief_mod.redecide_stored(store, brand.slug, brand.name, client0, say=lambda line: print(line, flush=True))
         except Exception as exc:                                                              # noqa: BLE001 - the code-derived labels stand
             print(f"{brand.slug}: framing re-decide skipped: {exc.__class__.__name__}: {str(exc)[:120]}")
     if getattr(args, "relabel", False):

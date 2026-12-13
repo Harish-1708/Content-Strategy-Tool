@@ -14,7 +14,7 @@ import yaml
 CONFIG = "inspiration.yaml"
 SHARED = Path("_shared") / "inspiration.json"
 KEEP = 80
-DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": []}
+DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25}}
 MARKETING_VERSION = 2                                                                # F27 2.3: a judgment made by an older prompt is made again (the first one gave 0.8 resonance to 77 of 80 references)
 BATCH = 8                                                                            # references judged side by side in ONE call, so the model has to rank them against each other
 
@@ -166,11 +166,13 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year=""):
             ref = {"url": ref}
         add("inbox", ref.get("title") or ref.get("note") or ref.get("url"), ref.get("note", "") + " " + ref.get("text", ""), ref.get("url", ""))
     queries = list(cfg["queries"]) + [f"{o} nostalgia montage" for o in cfg["occasions"]] + [f"{o} POV" for o in cfg["occasions"]]
-    notes = []
+    notes, retries, retry_ok = [], 0, 0
     for q in queries:
         rows, said = archive_search(q, cfg["per_query"])
         if not rows and any(w in str(said).lower() for w in ("timed out", "timeout", "unavailable", "503", "502", "504")):   # F29: a query that timed out is asked once more before it is given up, and what it cost is said
             rows2, said2 = archive_search(q, cfg["per_query"])
+            retries += 1
+            retry_ok += 1 if rows2 else 0
             notes.append(f"inspiration: the archive query {q!r} failed ({said}); asked once more: " + (f"{len(rows2)} row(s) came back" if rows2 else f"still nothing ({said2}); it is skipped this run and the other queries' references are kept"))
             rows, said = rows2, said2
         notes.append(said)
@@ -185,6 +187,10 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year=""):
             it = d.get("item") or {}
             if d.get("why") == "off-topic":
                 add("set-aside", it.get("title"), it.get("text") or it.get("body"), it.get("url", ""))
+    from collections import Counter
+    by_source = Counter(r["source"] for r in out)
+    notes.append(f"inspiration: archive query retry: {retries} timed-out quer{'y' if retries == 1 else 'ies'} asked once more, {retry_ok} answered" if retries else "inspiration: archive query retry: 0 (no query timed out this run)")
+    notes.append("inspiration: where the candidates came from: " + (", ".join(f"{n} from {src}" for src, n in sorted(by_source.items())) or "nowhere (0 gathered)") + f"; {len(queries)} cross-industry mechanism/occasion quer{'y' if len(queries) == 1 else 'ies'} asked, {len(cfg['inbox'])} owner-inbox reference(s), {len(brand_slugs)} brand(s) checked for set-aside posts")
     return out[:cfg["max_judged"] * 2], notes
 
 
@@ -322,11 +328,52 @@ def summary_counts(record):
     return {"in_list": len(items), "judged": judged, "awaiting_judgment": len(items) - judged, "set_aside": len(aside), "set_aside_by_reason": groups, "judged_this_run": record.get("judged_this_run", 0)}
 
 
+
+def _quantiles(values):
+    v = sorted(values)
+    pick = lambda q: v[min(len(v) - 1, int(round(q * (len(v) - 1))))]            # noqa: E731
+    return {"n": len(v), "min": v[0], "p25": pick(.25), "median": pick(.5), "p75": pick(.75), "max": v[-1]}
+
+
+def tune_line(previous, cfg, scores, watch_survived, watch_regret, kept_n, judged_n, now):
+    """Follow-up 30 4.2: the 0.5 line is the STARTING line, and it is measured and self-tuning inside stated bounds (tune.min..tune.max, at most tune.step a run).
+    Evidence: the score spread of this run, and what kept references later do: those that were kept NEAR the line (within 0.1) are watched; one that is later set aside by a stricter re-judgment is a regret, one that is still in the list is a survivor.
+    Rules (only when tune.min_evidence watched references have an outcome): regret rate >= tune.regret_rate_up raises the line one step; no regret at all while the run keeps fewer than 15% of what it judged lowers it one step (never below min), because the evidence shows the line is stricter than the quality needs. The brand-name and claims checks and the resonance line are NOT touched.
+    Returns (new_line, tuning record, [lines]); the old line, the new line and why are printed every run."""
+    t = cfg.get("tune") or {}
+    old = float((previous or {}).get("line", cfg.get("reject_below", 0.5)))
+    lo, hi, step = float(t.get("min", .45)), float(t.get("max", .60)), float(t.get("step", .02))
+    survived = int((previous or {}).get("survived", 0)) + watch_survived
+    regret = int((previous or {}).get("regret", 0)) + watch_regret
+    n_out = survived + regret
+    new, why = old, f"kept as it is: {n_out} of the {int(t.get('min_evidence', 20))} outcomes needed so far ({survived} kept near the line still in the list, {regret} later set aside)"
+    if t.get("enabled", True) is not False and n_out >= int(t.get("min_evidence", 20)):
+        rate = regret / n_out
+        if rate >= float(t.get("regret_rate_up", .25)) and old < hi:
+            new, why = min(hi, round(old + step, 2)), f"raised: {regret} of {n_out} references kept near the line were later set aside ({rate:.0%}), so the line was too loose"
+        elif regret == 0 and judged_n and kept_n / judged_n < .15 and old > lo:
+            new, why = max(lo, round(old - step, 2)), f"lowered: none of {n_out} references kept near the line was later set aside and only {kept_n} of {judged_n} judged were kept, so the line was stricter than the quality needs (never below {lo:.2f})"
+        else:
+            why = f"kept as it is: {regret} of {n_out} kept near the line were later set aside ({rate:.0%}), inside the {float(t.get('regret_rate_up', .25)):.0%} band"
+        if new != old:
+            survived = regret = 0                                                      # a move starts a fresh count: the evidence is for the OLD line
+    elif t.get("enabled", True) is False:
+        why = "self-tuning is switched off in the config: the line stays"
+    spread = _quantiles(scores) if scores else {}
+    hist = list((previous or {}).get("history") or [])[-29:] + [{"at": now, "line": new, "old": old, "spread": spread, "kept": kept_n, "judged": judged_n}]
+    rec = {"line": new, "start": float(cfg.get("reject_below", .5)), "bounds": [lo, hi], "survived": survived, "regret": regret, "history": hist}
+    sp = (f"score spread this run: {spread['n']} scored, min {spread['min']:.2f}, 25% {spread['p25']:.2f}, median {spread['median']:.2f}, 75% {spread['p75']:.2f}, max {spread['max']:.2f}" if spread else "score spread this run: none (nothing was scored)")
+    return new, rec, [f"inspiration: keep line (self-tuning, bounds {lo:.2f} to {hi:.2f}, starting line {rec['start']:.2f}): old {old:.2f}, new {new:.2f}, why: {why}; {sp}"]
+
+
 def run(cfg, client, refs, brands, now, *, previous=None):
     """The saved record: each reference judged on mechanism (kept at `min_fit` or more), then on marketing (resonance, originality, trend with real numbers or not at all), and only then adapted for EVERY brand.
     A reference below the reject line is SET ASIDE with its reason recorded (never silently kept, never silently lost). Returns (record, lines)."""
     lines, kept, judged = [], [], 0
     previous = previous or {}
+    cfg = dict(cfg)
+    if (cfg.get("tune") or {}).get("enabled", True) is not False and (previous.get("tuning") or {}).get("line") is not None:
+        cfg["reject_below"] = float(previous["tuning"]["line"])                                    # the line this run judges by is the one the evidence of the earlier runs set
     gone = [a for a in (previous.get("set_aside") or []) if isinstance(a, dict)]
     stay = [a for a in gone if not regatherable(a, cfg, now)]                                  # F28 R3: a set-aside reference is not gathered again for `regather_days` (30); one that was never judged (no answer) is gathered again at once
     earlier = {i.get("id") for i in previous.get("items", [])} | {i.get("url") for i in previous.get("items", []) if i.get("url")} | {a.get("id") for a in stay} | {a.get("url") for a in stay if a.get("url")}
@@ -381,11 +428,12 @@ def run(cfg, client, refs, brands, now, *, previous=None):
             if got:
                 it["marketing"] = got
         lines.append(f"inspiration: marketing judgment run on {len(need)} stored reference(s): " + ", ".join(f"{k} {n}" for k, n in sorted(__import__('collections').Counter(i["marketing"]["verdict"] for i in need if i.get("marketing")).items())))
-    kept_old = []
+    kept_old, stored_aside_ids = [], set()
     for it in old:
         reason = rejection(it.get("marketing") if (it.get("marketing") or {}).get("v") == MARKETING_VERSION else None, cfg)
         if reason:
             aside_new.append(_aside(it, reason, now, it.get("marketing")))
+            stored_aside_ids.add(it["id"])
             lines.append(f"inspiration: {it['id']} (stored) set aside: {reason}")
         else:
             kept_old.append(it)
@@ -405,11 +453,26 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     if scores:
         edges = [(0, .3), (.3, .5), (.5, .6), (.6, .7), (.7, 1.01)]
         lines.append("inspiration: marketing score spread (the whole kept list of " + str(len(kept_all)) + " plus this run's " + str(len(aside_new)) + " set aside, " + str(len(scores)) + " scored in all; this run judged " + str(judged) + "): " + ", ".join(f"{lo:.1f}-{min(hi, 1):.1f}: {sum(1 for x in scores if lo <= x < hi)}" for lo, hi in edges))
+    watch = set((previous.get("tuning") or {}).get("watch") or [])
+    in_list = {i["id"] for i in kept_all}
+    stored_set_aside = stored_aside_ids
+    watch_regret = len([w for w in watch if w in stored_set_aside and w not in in_list])
+    watch_survived = len([w for w in watch if w in in_list])
+    judged_scores = [i["marketing"]["score"] for i in items if i.get("marketing")] + [a["marketing"]["score"] for a in aside_new if a.get("marketing") and a.get("id") in {r["id"] for r in todo}]
+    new_line, tuning, tune_lines = tune_line(previous.get("tuning"), cfg, judged_scores, watch_survived, watch_regret, len(items), len(judged_scores), now)
+    tuning["watch"] = [i["id"] for i in kept_all if i.get("marketing") and i["marketing"]["score"] < new_line + 0.1][:200]
+    lines += tune_lines
+    refused_adapt = sum(1 for a in aside_new if str(a.get("reason", "")).startswith("no adaptation survived"))
+    refused_scored = sum(1 for a in aside_new if "score" in str(a.get("reason", "")) or "resonance" in str(a.get("reason", "")))
+    refused_creative = sum(1 for a in aside_new if "not a creative mechanism" in str(a.get("reason", "")))
+    lines.append(f"inspiration: rejections this run: {refused_adapt} by the brand-name/claims check, {refused_scored} by the score/resonance line, {refused_creative} as not a creative mechanism" + (" (0 means the check ran and found nothing to refuse)" if not (refused_adapt or refused_scored or refused_creative) else ""))
+    top = sorted([i for i in kept_all if i.get("marketing")], key=lambda i: -i["marketing"]["score"])[:4]
+    lines.append("inspiration: top 4 of the kept list: " + ("; ".join(f"{i['marketing']['score']:.2f} {i.get('mechanism', {}).get('format', '')[:40] or i.get('title', '')[:40]} ({i.get('source', '?')})" for i in top) if top else "none (no kept reference has a marketing score yet)"))
     if aside_new:
         reasons = __import__("collections").Counter(a["reason"].split(" is below")[0].split(" (")[0][:60] for a in aside_new)
         lines.append(f"inspiration: {len(aside_new)} reference(s) set aside with the reason recorded (this run; {len(reasons)} reason group(s), all shown, adding up to {sum(reasons.values())}): " + "; ".join(f"{n} x {r}" for r, n in reasons.most_common()))
     record = {"note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent", "updated_at": now, "judged_this_run": judged,
-              "marketing_judged": sum(1 for i in kept_all if i.get("marketing")), "marketing_version": MARKETING_VERSION, "reject_line": {k: cfg.get(k) for k in ("reject_below", "min_resonance", "require_creative", "min_fit")},
+              "marketing_judged": sum(1 for i in kept_all if i.get("marketing")), "marketing_version": MARKETING_VERSION, "reject_line": {k: cfg.get(k) for k in ("reject_below", "min_resonance", "require_creative", "min_fit")}, "tuning": tuning,
               "items": kept_all, "set_aside": _unique_aside(aside_new, stay + [a for a in gone if a not in stay and a.get("id") not in {r["id"] for r in todo}])[:SET_ASIDE_KEEP]}
     c = summary_counts(record)                                                           # F28 R3: every figure below is counted FROM THE RECORD that is saved, never from a running tally
     lines.append(f"inspiration: {c['judged_this_run']} reference(s) judged on mechanism this run, {len(items)} new one(s) kept, {c['in_list']} in the list ({c['judged']} judged on marketing + {c['awaiting_judgment']} awaiting judgment; the list holds up to {KEEP} judged and 20 awaiting), "

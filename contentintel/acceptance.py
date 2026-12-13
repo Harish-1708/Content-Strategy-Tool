@@ -77,7 +77,9 @@ def build_probes(ctx, wanted=None):
             skip = ctx.missing.get(key, "")
             if src.id in ("meta_ads", "tiktok", "instagram", "deep_research") and rt.name in ("browser", "apify"):
                 backend = "apify" if rt.name == "apify" else "browser"
-                if ctx.collect_check is None:
+                if src.id in PARKED:
+                    skip = PARKED[src.id]                                                       # follow-up 30 4.4: parked by Harish's decision: not run, not asked for, not a failure
+                elif ctx.collect_check is None:
                     skip = skip or "no collection check on this machine"
                 probes.append(Probe(src.id, "check", rt.name, None if skip else (lambda s=src.id, b=backend: row_result(ctx.collect_check(s, b))), skip))
             elif src.id == "web_search":
@@ -113,6 +115,10 @@ def _clause_cut(text, limit):
     """A live message kept to `limit` characters, cut at the end of a clause and never in the middle of a word (scrub() cuts at the character)."""
     from .read_gate import _tidy
     return _tidy(text, limit)
+
+
+# Follow-up 30 4.4 (2026-12-13): Gemini deep research is PARKED by Harish's decision. Acceptance does not run it, does not ask for cookies and does not count a login wall as a failure; the job is covered by the free pool.
+PARKED = {"deep_research": "parked by Harish's decision (2026-12-13): Gemini is not asked for cookies and its login wall is not treated as a failure; the job is covered by the free provider pool"}
 
 
 def run_acceptance(probes, *, health, store, now, version, run_id, clock=time.monotonic, platform=None):

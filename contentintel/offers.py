@@ -47,6 +47,94 @@ def _get(url):
         return resp.read(1_500_000).decode("utf-8", "replace")
 
 
+ROUTE_NAMES = ("normal read", "engine chain", "page reader", "owner allows the runner")
+
+
+class RouteReader:
+    """Follow-up 30 4.1: an offer page that answers 403 (or a check page) is tried by a measured chain of HONEST routes, in this order, switching on its own:
+    1. the normal read (this tool's own plain identity, KelsonOfferCheck/1.0); 2. the engine chain (agent-browser, then Lightpanda, then Chrome: real engines, each announcing itself as what it is);
+    3. a page reader (Jina Reader, when the JINA_API_KEY secret is set: it is a service that fetches pages for you under its own name); 4. the owner allows the runner (only the site's owner can do this: it is
+    recorded as the way out when 1-3 all fail). A disguised second browser identity (pretending to be another client to get past a block) is NOT a route: it is not built, by design.
+    Every attempt (route, result, why it switched) lands in `attempts`; `winner` is the route that read the page (later pages go straight to it). Nothing here prints an offer: an offer is only ever printed after verify()."""
+
+    def __init__(self, normal=None, engine=None, reader=None, jina_key=None):
+        self.normal, self.engine, self.reader = normal or _get, engine or _engine_read, reader or _jina_read
+        self.jina_key = jina_key
+        self.attempts, self.winner = [], ""
+
+    def _log(self, url, route, ok, why=""):
+        self.attempts.append({"url": url, "route": route, "ok": bool(ok), "why": str(why)[:160]})
+
+    def __call__(self, url):
+        order = [self.winner] if self.winner else []
+        order += [r for r in ROUTE_NAMES[:3] if r not in order]
+        last = ""
+        for route in order:
+            try:
+                if route == "normal read":
+                    html = self.normal(url)
+                elif route == "engine chain":
+                    html = self.engine(url)
+                else:
+                    html = self.reader(url, self.jina_key) if self.jina_key is not None else self.reader(url, _jina_key())
+            except Exception as exc:                                                       # noqa: BLE001 - a refused or failed route is recorded and the next one is tried
+                last = f"{type(exc).__name__}: {str(exc)[:100]}"
+                self._log(url, route, False, last)
+                continue
+            if _is_check_page(html):
+                last = "the page shows a check page, not the shop"
+                self._log(url, route, False, last)
+                continue
+            if not parse_offers(html) and len(_plain(html).split()) < 60:
+                last = "the route returned almost no text"
+                self._log(url, route, False, last)
+                continue
+            self._log(url, route, True)
+            self.winner = route
+            return html
+        self._log(url, "owner allows the runner", False, "only the site's owner can allow the runner (all other routes failed: " + (last or "nothing was read") + ")")
+        raise OfferReadError("; ".join(f"{a['route']}: {a['why'] or 'ok'}" for a in self.attempts if a["url"] == url and not a["ok"]))
+
+    def lines(self):
+        out = []
+        for a in self.attempts:
+            out.append(f"offer read: {a['route']} {'read the page' if a['ok'] else 'did not (' + a['why'] + '), switching' if a['route'] != 'owner allows the runner' else 'is the only way left (' + a['why'] + ')'} [{a['url']}]")
+        return out
+
+
+class OfferReadError(Exception):
+    pass
+
+
+def _is_check_page(html):
+    low = (html or "")[:6000].lower()
+    return any(k in low for k in ("just a moment", "verify you are human", "attention required", "access denied", "are you a robot", "enable javascript and cookies"))
+
+
+def _jina_key():
+    import os
+    return os.environ.get("JINA_API_KEY", "")
+
+
+def _jina_read(url, key):
+    """The page reader: r.jina.ai returns the page as text. Used only when the JINA_API_KEY secret exists; with no key this route says so and is skipped."""
+    if not key:
+        raise OfferReadError("not configured: no JINA_API_KEY secret (route skipped, nothing was sent)")
+    req = urllib.request.Request("https://r.jina.ai/" + url, headers={"Authorization": f"Bearer {key}", "Accept": "text/plain", "User-Agent": "KelsonOfferCheck/1.0"})
+    with urllib.request.urlopen(req, timeout=40) as resp:                                  # noqa: S310 - the brand's own public page through the page reader
+        return resp.read(1_500_000).decode("utf-8", "replace")
+
+
+def _engine_read(url):
+    """The engine chain (agent-browser -> Lightpanda -> Chrome) reads the page; raises when no engine could."""
+    from . import engines
+    chain, min_words = engines.load_chain()
+    got = engines.read_page(url, chain, min_words)
+    if not got.get("html"):
+        raise OfferReadError(engines.describe(got))
+    return got["html"]
+
+
 def read_site(domain, http=None, now=""):
     """{'checked_at', 'url', 'offers': [...], 'error': ''}: the brand's home page read right now; never raises."""
     domain = re.sub(r"^https?://", "", str(domain or "").strip()).strip("/")
@@ -159,10 +247,15 @@ def check(domain, offer, http=None, now=""):
     offer = " ".join(str(offer or "").split())
     if not offer:
         return {"offer": "", "verified": True, "site_phrase": "", "reason": "", "checked_at": now, "site_offers": [], "pages_read": []}
+    routes = None if http is not None else RouteReader()                                     # follow-up 30 4.1: the measured chain of honest routes (a test or caller may pass its own reader)
+    http = http or routes
     site = read_site(domain, http, now)
     ok, phrase, reason = verify(offer, site)
     if not ok:
         site = read_more(domain, site, http, now)                                            # the home page did not settle it: the collection and sale pages are read as well
         ok, phrase, reason = verify(offer, site)
-    return {"offer": offer if ok else "", "verified": ok, "site_phrase": phrase, "reason": reason, "checked_at": now, "site_offers": site.get("offers", []), "pages_read": site.get("pages_read") or [site.get("url", "")],
+    attempts = routes.attempts if routes is not None else []
+    if routes is not None and not ok and not any(a["ok"] for a in attempts):
+        reason = (reason + " " if reason else "") + "Every read route failed, so the offer is left blank for review (never guessed)."
+    return {"attempts": attempts, "attempt_lines": routes.lines() if routes is not None else [], "offer": offer if ok else "", "verified": ok, "site_phrase": phrase, "reason": reason, "checked_at": now, "site_offers": site.get("offers", []), "pages_read": site.get("pages_read") or [site.get("url", "")],
             "site_phrase_page": (site.get("came_from") or {}).get(phrase.lower(), site.get("url", "")) if ok and phrase else ""}

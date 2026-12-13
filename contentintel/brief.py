@@ -511,14 +511,14 @@ REDECIDE_SYSTEM = ("You read a finished creative brief and decide WHO its concep
                    "\"concepts\": [{\"n\": 1, \"framing\": \"buyer or recipient or self or unclear\", \"why\": \"the words that show it\"}]}")
 
 
-def redecide_framing(record, brand_name, client):
+def redecide_framing(record, brand_name, client, timeout=None):
     """F29: the framing of an older brief decided the way a new brief's framing is, by the model from the brief's OWN evidence (not a code guess). Returns the framing record with per-concept labels, or None when no usable answer came (the code-derived label then stands, said so)."""
     content = record.get("content") or {}
     lines = [f"Brand: {brand_name}", f"The ask: {record.get('ask') or ''}", f"Audience line: {content.get('audience') or ''}", f"Objective: {content.get('objective') or ''}"]
     for n, c in enumerate(content.get("concepts") or [], start=1):
         lines.append(f"Concept {n} ({c.get('name', '')}): hook: {c.get('hook', '')} | alt hook: {c.get('alt_hook', '')} | script: {str(c.get('script', ''))[:400]} | cta: {c.get('cta', '')}")
     try:
-        got = client.json_task(REDECIDE_SYSTEM, "\n".join(lines), 900)
+        got = _call_within_budget(client, REDECIDE_SYSTEM, "\n".join(lines), 900, timeout)
     except Exception:                                                                       # noqa: BLE001
         return None
     fr = got.get("framing") if isinstance(got, dict) else None
@@ -539,22 +539,33 @@ def redecide_framing(record, brand_name, client):
             "per_concept": [per.get(n, ("unclear", ""))[0] for n in range(1, count + 1)], "evidence": [per.get(n, ("", ""))[1] for n in range(1, count + 1)]}
 
 
-def redecide_stored(store, slug, brand_name, client, limit=20):
-    """Every saved brief whose framing was only worked out by code (or is missing) is decided by the model from its own evidence, at most `limit` a run (each is one pool call). Returns [(id, decision, per_concept) or (id, None, reason)]. The brief text is never changed; a brief with no answer keeps its code label."""
-    out = []
-    for record in store.list_briefs(slug):
-        fr = record.get("framing") or {}
-        if fr.get("decided_afterwards_by_model") or (fr.get("decision") and not fr.get("derived_afterwards")) or not (record.get("content") or {}).get("concepts"):
-            continue
-        if len(out) >= limit:
+def redecide_stored(store, slug, brand_name, client, limit=20, per_call=90, total=720, say=None):
+    """Every saved brief whose framing was only worked out by code (or is missing) is decided by the model from its own evidence. FOLLOW-UP 30 (Brief #26/#27 hung for 42 minutes with an empty log): every model call is now given up after `per_call` seconds and the brief skipped (it is tried again next run), the whole pass stops after `total` seconds and says what it left, and a progress line is said BEFORE every call so a hang shows where it stopped. Returns [(id, decision, per_concept) or (id, None, reason)]; the brief text is never changed."""
+    import time as _time
+    say = say or (lambda line: None)
+    started, out = _time.monotonic(), []
+    todo = [r for r in store.list_briefs(slug)
+            if (r.get("content") or {}).get("concepts") and not (r.get("framing") or {}).get("decided_afterwards_by_model")
+            and (not (r.get("framing") or {}).get("decision") or (r.get("framing") or {}).get("derived_afterwards"))]
+    say(f"{slug}: framing re-decide: {len(todo)} saved brief(s) still carry a code-derived or missing framing; {per_call}s a call, {total}s in all, at most {limit}")
+    for n, record in enumerate(todo, start=1):
+        left = total - (_time.monotonic() - started)
+        if len(out) >= limit or left < 5:
+            say(f"{slug}: framing re-decide stopped: {len(todo) - n + 1} brief(s) left for the next run ({'the call limit' if len(out) >= limit else 'the time budget'} ended), nothing lost")
             break
-        got = redecide_framing(record, brand_name, client)
+        say(f"{slug}: {record['id']}: asking the model for its framing ({n} of {len(todo)}, {round(_time.monotonic() - started)}s used)")
+        t0 = _time.monotonic()
+        got = redecide_framing(record, brand_name, client, timeout=min(per_call, left))
         if got is None:
-            out.append((record["id"], None, "no usable answer: the code-derived label stands"))
+            out.append((record["id"], None, f"no usable answer in {round(_time.monotonic() - t0)}s (slow provider or unusable reply): the code-derived label stands and it is tried again next run"))
+            say(f"{slug}: {record['id']}: " + out[-1][2])
             continue
         record["framing"] = got
         store.write_brief(slug, record)
         out.append((record["id"], got["decision"], got["per_concept"]))
+        say(f"{slug}: {record['id']}: framing re-decided from its own evidence: {got['decision']} ({', '.join(got['per_concept'])}) in {round(_time.monotonic() - t0)}s")
+    decided = sum(1 for o in out if o[1])
+    say(f"{slug}: framing re-decide done: {decided} decided, {len(out) - decided} not answered, {max(0, len(todo) - len(out))} not reached, {round(_time.monotonic() - started)}s")
     return out
 
 
@@ -1252,6 +1263,10 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     offer_check = OFFERS.check(getattr(brand, "domain", ""), offer, http=offer_http, now=now) if offer else None                 # F26 2.5: fresh read of the brand's own site, every time an offer is asked for
     if offer_check is not None:
         offer_check["asked"] = " ".join(str(offer).split())
+        for _line in offer_check.get("attempt_lines") or []:                                                                  # follow-up 30 4.1: every read attempt (route, result, why it switched) is in the run summary
+            print(_line, flush=True)
+        if offer_check.get("attempts") and not any(a["ok"] for a in offer_check["attempts"]):
+            print(f"offer read: EVERY route failed for '{offer_check['asked']}': the offer is left blank for review, never printed unverified", flush=True)
         offer = offer_check["offer"]                                                                                          # what is not verified is dropped here: nothing downstream can print it
     import copy
     import dataclasses

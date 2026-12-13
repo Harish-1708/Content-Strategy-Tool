@@ -385,6 +385,72 @@ def prompt_lines(voice, limit=5):
 GENERIC_LABELS = {"core", "merch", "kids", "bottoms", "bottom", "tops", "top", "apparel", "clothing", "clothes", "wear", "other", "accessories", "gift", "gifts", "sale", "new", "bundle", "bundles", "all", "default", "uncategorised", "uncategorized"}
 
 
+def _brand_vocab(latest):
+    """The words the brand's OWN data uses: product titles, families and types. Nothing is hardcoded to a brand."""
+    words = set()
+    cats = {}
+    for p in (latest.get("products") or {}).values():
+        if isinstance(p, dict) and not p.get("excluded"):
+            for field in ("title", "family", "type", "name"):
+                words.update(w for w in re.findall(r"[a-z]{4,}", str(p.get(field) or "").lower()))
+            if p.get("category"):
+                cats.setdefault(str(p["category"]).lower(), []).append(str(p.get("family") or p.get("title") or ""))
+    return words, cats
+
+
+def corrected_terms(label, family_names, judge=None):
+    """What to search for INSTEAD of a generic category label: the model proposes shopper-search terms from the brand's own product names (best measured provider, Claude last); with no usable answer the product family names themselves are used. Returns (terms, how)."""
+    names = [n for n in dict.fromkeys(str(n).strip() for n in family_names) if n][:6]
+    if judge is not None and names:
+        try:
+            got = judge().json_task("You turn a shop's generic category label into 2 or 3 specific phrases a real shopper would type into a search box, using ONLY the shop's own product names given. Never return the label itself. Answer JSON only: {\"terms\": [\"...\"]}",
+                                    f"Label: {label}\nProduct names: {'; '.join(names)}", 200)
+            terms = [str(t).strip() for t in (got or {}).get("terms", []) if str(t).strip() and str(t).strip().lower() != str(label).lower()][:3]
+            if terms:
+                return terms, "the model, from the brand's own product names"
+        except Exception:                                                                    # noqa: BLE001 - the fallback below stands
+            pass
+    return names[:3], "the brand's own product family names (no usable model answer)"
+
+
+def monitor(voice, latest, judge=None):
+    """The quality monitor (follow-up 30 4.3), brand-agnostic: expected = what the brand's own data is about; got = what the stored voice holds. A stored item collected under a RETIRED generic label (a shop category like 'bottoms', which finds unrelated things such as a film) is dropped, a suggested topic that is only such a label word is dropped, and corrected terms are derived from the brand's own products and kept for the next search. Returns (voice, lines). Never silent: a clean bank says so."""
+    vocab, cats = _brand_vocab(latest or {})
+    generic = {c for c in cats if c in GENERIC_LABELS}
+    items = list((voice or {}).get("items", []))
+    drop, kept_items = {}, []
+    for it in items:
+        label = str(it.get("topic") or "").lower()
+        if label in GENERIC_LABELS:
+            drop[label] = drop.get(label, 0) + 1
+        else:
+            kept_items.append(it)
+    voice = dict(voice or {})
+    voice["items"] = kept_items
+    corrected = {}
+    for label in sorted(set(drop) | generic):
+        terms, how = corrected_terms(label, cats.get(label) or [], judge)
+        if terms:
+            corrected[label] = (terms, how)
+    lines = []
+    if drop:
+        lines.append("voice quality monitor: got " + ", ".join(f"{n} stored item(s) found under the generic label '{k}'" for k, n in sorted(drop.items())) + f", expected items about the brand's own products; dropped {sum(drop.values())} (a category label finds unrelated things)")
+    else:
+        lines.append("voice quality monitor: expected items found through specific topics; got 0 items under a generic category label: nothing to drop")
+    for label, (terms, how) in sorted(corrected.items()):
+        lines.append(f"voice quality monitor: corrected search term(s) for '{label}': {', '.join(terms)} (from {how}); used from the next search, re-checked then")
+    voice["corrected_terms"] = list(dict.fromkeys(t for terms, _h in corrected.values() for t in terms))[:6]
+    bad_words = {w for g in (generic | {g for g in GENERIC_LABELS}) for w in [g] if w not in vocab}
+    keep_topics, off = [], []
+    for t in (voice.get("seed_topics") or []):
+        words = set(re.findall(r"[a-z]{3,}", str(t).lower()))
+        (off if words & bad_words and not (words & vocab) else keep_topics).append(t)
+    if off:
+        lines.append(f"voice quality monitor: {len(off)} suggested topic(s) dropped as off-topic (they hinge on a generic label word the brand's own products never use): " + "; ".join(str(o)[:60] for o in off))
+    voice["seed_topics"] = keep_topics
+    return voice, lines
+
+
 def topics_for(brand, store, extra=(), limit=5, seeds=()):
     """Topics to ask about for a brand, from its own catalogue (its biggest product categories) and its name: nothing is hardcoded to a brand."""
     latest = store.load_latest(brand.slug) or {}
@@ -395,7 +461,8 @@ def topics_for(brand, store, extra=(), limit=5, seeds=()):
     labels = [c for c, _ in sorted(cats.items(), key=lambda kv: -kv[1]) if c and len(c) >= 4 and c.lower() not in GENERIC_LABELS]
     room = max(1, int(limit) - len(extra) - 1)
     # what people search for beats the shop's own category labels ('core', 'merch', 'kids' say nothing to an audience): the brand's seed keywords first, then real category names
-    out = list(dict.fromkeys([*(str(s).strip() for s in seeds if str(s).strip()), *labels]))[:room]
+    corrected = list((store.read_extra(brand.slug, "voice") or {}).get("corrected_terms") or []) if hasattr(store, "read_extra") else []          # the quality monitor's replacement terms for retired generic labels
+    out = list(dict.fromkeys([*(str(s).strip() for s in seeds if str(s).strip()), *corrected, *labels]))[:room]
     return list(dict.fromkeys([*extra, *out, brand.name]))
 
 
