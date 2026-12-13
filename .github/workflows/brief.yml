@@ -166,6 +166,8 @@ jobs:
 
       - name: Update Google Sheets
         id: sheets
+        if: ${{ !inputs.framing_only }}            # FOLLOW-UP 31 RF1: a framing-only run is the FAST path: it re-decides the stored briefs and saves them; the Sheets sync (the ~30 minutes after the framing pass in Brief #29/#30, with a Sheets read-quota 429) belongs to the next full run
+        timeout-minutes: 15
         continue-on-error: true
         shell: bash
         env:

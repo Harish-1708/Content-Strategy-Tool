@@ -206,7 +206,16 @@ jobs:
         env:
           SABOTAGE_CHUNK: ${{ matrix.chunk }}
           SABOTAGE_WORKERS: "4"
+          SABOTAGE_SLICE_JSON: slice-out/slice.json
         run: python tests/sabotage/run_observatory_sabotage.py
+      - name: Keep this slice's counts for the totals job
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: sabotage-obs-slice-${{ strategy.job-index }}
+          path: slice-out/slice.json
+          if-no-files-found: warn
+          retention-days: 7
 
   sabotage-full-main:
     if: ${{ inputs.sabotage_full }}
@@ -256,14 +265,20 @@ jobs:
           retention-days: 7
   sabotage-full-total:
     if: ${{ always() && inputs.sabotage_full }}
-    needs: sabotage-full-main
+    needs: [sabotage-full-main, sabotage-full-observatory]
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"          # FOLLOW-UP 31 RF8: actions/download-artifact@v6 still ran on Node 20 (a deprecation warning on every full run): GitHub's own switch runs it on Node 24
     steps:
       - uses: actions/download-artifact@v6
         with:
           pattern: sabotage-slice-*
           path: slices
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: sabotage-obs-slice-*
+          path: obs-slices
       - name: GRAND TOTAL of the main slices
         shell: bash
         run: |
@@ -274,10 +289,14 @@ jobs:
           caught = sum(r["caught"] for r in rows)
           never = [r["slice"] for r in rows if not r["started"]]
           print(f"GRAND TOTAL (main): {len(rows)} of 12 slice(s) reported; {tried} deliberate bug(s) tried, {caught} caught, {tried - caught} not caught or broken")
+          obs = [json.load(open(f)) for f in sorted(glob.glob("obs-slices/*/slice.json"))]
+          otried = sum(r["tried"] for r in obs)
+          ocaught = sum(r["caught"] for r in obs)
+          print(f"GRAND TOTAL (observatory): {len(obs)} of 6 slice(s) reported; {otried} deliberate bug(s) tried, {ocaught} caught, {otried - ocaught} not caught or broken")
           for r in rows:
-              print(f"  slice {r['slice']}: {r['caught']} of {r['tried']} caught" + ("" if r["started"] else " (NEVER STARTED ITS CHECKS)"))
+              print(f"  slice {r['slice']}: {r['caught']} of {r['tried']} caught" + ("" if r["started"] else " (PENDING / NO VERDICT: its checks had not started when the totals ran)"))
           if len(rows) < 12:
               print(f"  {12 - len(rows)} slice(s) left no counts at all: they did not get as far as the checks")
-          if never or len(rows) < 12 or caught != tried:
+          if never or len(rows) < 12 or caught != tried or len(obs) < 6 or ocaught != otried:
               raise SystemExit(1)
           PY
