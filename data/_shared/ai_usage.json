@@ -8377,24 +8377,24 @@
           },
           "seed_judge_json": {
             "cost_usd": 0.0,
-            "requests": 5,
-            "tokens": 3589
+            "requests": 6,
+            "tokens": 4098
           }
         },
         "by_model": {
           "aihorde/any": {
             "cost_usd": 0.0,
-            "requests": 16,
-            "tokens_in": 8744,
-            "tokens_out": 7046
+            "requests": 17,
+            "tokens_in": 8814,
+            "tokens_out": 7485
           }
         },
         "cost_usd": 0.0,
-        "failures": 16,
-        "latency_ms": 255728,
-        "requests": 16,
-        "tokens_in": 8744,
-        "tokens_out": 7046
+        "failures": 17,
+        "latency_ms": 275114,
+        "requests": 17,
+        "tokens_in": 8814,
+        "tokens_out": 7485
       },
       "anyapi": {
         "by_lane": {
@@ -8443,15 +8443,15 @@
             "requests": 16,
             "tokens": 33402
           },
-          "inspiration_json": {
-            "cost_usd": 0.0,
-            "requests": 2,
-            "tokens": 6571
-          },
           "idea_score_json": {
             "cost_usd": 0.0,
             "requests": 1,
             "tokens": 11018
+          },
+          "inspiration_json": {
+            "cost_usd": 0.0,
+            "requests": 2,
+            "tokens": 6571
           },
           "seed_judge_json": {
             "cost_usd": 0.0,
@@ -8645,8 +8645,8 @@
           },
           "seed_judge_json": {
             "cost_usd": 0.0,
-            "requests": 7,
-            "tokens": 0
+            "requests": 8,
+            "tokens": 384
           },
           "competitor_intelligence": {
             "cost_usd": 0.0,
@@ -8663,17 +8663,17 @@
           },
           "openai/gpt-oss-20b": {
             "cost_usd": 0.0,
-            "requests": 35,
-            "tokens_in": 26916,
-            "tokens_out": 34940
+            "requests": 17,
+            "tokens_in": 10653,
+            "tokens_out": 16023
           }
         },
         "cost_usd": 0.0,
         "failures": 44,
-        "latency_ms": 111931,
-        "requests": 94,
-        "tokens_in": 58045,
-        "tokens_out": 63596
+        "latency_ms": 45263,
+        "requests": 33,
+        "tokens_in": 21139,
+        "tokens_out": 26095
       },
       "kilo": {
         "by_lane": {
@@ -8884,41 +8884,41 @@
             "requests": 32,
             "tokens": 27814
           },
-          "inspiration_json": {
-            "cost_usd": 0.0,
-            "requests": 2,
-            "tokens": 1563
-          },
           "idea_score_json": {
             "cost_usd": 0.0,
             "requests": 24,
             "tokens": 75788
           },
+          "inspiration_json": {
+            "cost_usd": 0.0,
+            "requests": 2,
+            "tokens": 1563
+          },
           "seed_judge_json": {
             "cost_usd": 0.0,
-            "requests": 8,
-            "tokens": 4475
+            "requests": 10,
+            "tokens": 4850
           }
         },
         "by_model": {
           "pollinations/mistral": {
             "cost_usd": 0.0,
-            "requests": 17,
-            "tokens_in": 14668,
+            "requests": 18,
+            "tokens_in": 14854,
             "tokens_out": 0
           },
           "pollinations/openai-fast": {
             "cost_usd": 0.0,
-            "requests": 17,
-            "tokens_in": 14709,
+            "requests": 18,
+            "tokens_in": 14898,
             "tokens_out": 0
           }
         },
         "cost_usd": 0.0,
-        "failures": 34,
-        "latency_ms": 12610,
-        "requests": 34,
-        "tokens_in": 29377,
+        "failures": 36,
+        "latency_ms": 13553,
+        "requests": 36,
+        "tokens_in": 29752,
         "tokens_out": 0
       },
       "requesty": {

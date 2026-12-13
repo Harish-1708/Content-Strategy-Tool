@@ -1,4 +1,12 @@
 {
+ "corrected_terms": [
+  "Swoveralls",
+  "Corduroy Swoveralls",
+  "Grid Fleece Swoveralls",
+  "Kids Swoveralls",
+  "Good At Naps Hat",
+  "Free Your Waistband Beanie"
+ ],
  "items": [
   {
    "cluster": "",
@@ -259,7 +267,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-03T12:17:51Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "collected",
    "published": "2026-03-08T02:21:25.000Z",
    "source": "reddit",
@@ -393,7 +401,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-03T12:17:51Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "collected",
    "published": "2025-08-28T12:55:00.000Z",
    "source": "reddit",
@@ -411,7 +419,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-29",
    "source": "instagram comment",
@@ -541,7 +549,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-29",
    "source": "instagram comment",
@@ -578,7 +586,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-03T12:17:51Z",
-   "last_seen": "2026-12-12T12:30:32Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "collected",
    "published": "2020-12-22T12:05:00.000Z",
    "source": "reddit",
@@ -596,7 +604,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-29",
    "source": "instagram comment",
@@ -709,7 +717,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -869,13 +877,33 @@
    "weight": 1285
   },
   {
+   "cluster": "Cozy, just the right amount of thickness, flexible but also durable material, loads of pockets for storage. Ws all aroun",
+   "engagement": {
+    "comments": 3,
+    "likes": 147,
+    "shares": 11,
+    "views": 960
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "research",
+   "published": "2026-12-11",
+   "source": "tiktok",
+   "summary": "Cozy, just the right amount of thickness, flexible but also durable material, loads of pockets for storage. Ws all around. #overalls #overallsoutfits #winterwear #sweatpants #tiktokshopholidayhaul",
+   "title": "Cozy, just the right amount of thickness, flexible but also durable material, loads of pockets for storage. Ws all around. #overalls #overal",
+   "topic": "sweatpant overalls",
+   "url": "https://www.tiktok.com/@cartoonconnoisseur/video/7717996504702553357",
+   "weight": 960
+  },
+  {
    "cluster": "",
    "engagement": {
     "likes": 859
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -888,11 +916,28 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 856
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Jack Swallow for the dub",
+   "topic": "generic high‑engagement",
+   "url": "https://www.instagram.com/p/DganNaiJb00/#c-5fde0ab4",
+   "weight": 856
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "likes": 823
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-29",
    "source": "instagram comment",
@@ -1047,7 +1092,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -1064,7 +1109,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -1101,7 +1146,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-29",
    "source": "instagram comment",
@@ -1138,7 +1183,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -1247,6 +1292,23 @@
    "weight": 287
   },
   {
+   "cluster": "",
+   "engagement": {
+    "likes": 280
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Definitely another pronouns for Palestinian",
+   "topic": "generic high‑engagement",
+   "url": "https://www.instagram.com/p/DganNaiJb00/#c-bce078f9",
+   "weight": 280
+  },
+  {
    "cluster": "taxueseek/argo (265 stars) - 2 open issues",
    "engagement": {
     "open_issues": 0,
@@ -1271,7 +1333,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-29",
    "source": "instagram comment",
@@ -1284,29 +1346,11 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 92,
-    "points": 258
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-19",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Mercury 3: Diffusion at scale",
-   "topic": "merch",
-   "url": "https://www.inceptionlabs.ai/blog/introducing-mercury-3",
-   "weight": 258
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "likes": 236
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -1317,58 +1361,58 @@
    "weight": 236
   },
   {
-   "cluster": "",
+   "cluster": "Imagine your favorite pair of sweatpants, but in overall form! 🤩 Swoveralls combine ultimate comfort with a cute, relaxe",
    "engagement": {
-    "num_comments": 58,
-    "points": 212
+    "comments": 0,
+    "likes": 5,
+    "shares": 0,
+    "views": 228
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "research",
-   "published": "2026-10-25",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Moderna and Merck say their mRNA cancer vaccine cut death, recurrence by 42%",
-   "topic": "merch",
-   "url": "https://arstechnica.com/health/2026/10/personalized-mrna-cancer-vaccine-cut-melanoma-death-recurrence-by-42/",
-   "weight": 212
+   "published": "2026-12-03",
+   "source": "tiktok",
+   "summary": "Imagine your favorite pair of sweatpants, but in overall form! 🤩 Swoveralls combine ultimate comfort with a cute, relaxed fit. Perfect for lounging, running errands, traveling or just about anything in between. Comfy, cozy and effortlessly cute! #Swoveralls #ComfyOutfit #Loungewear #overalls #cuteoutfits",
+   "title": "Imagine your favorite pair of sweatpants, but in overall form! 🤩 Swoveralls combine ultimate comfort with a cute, relaxed fit. Perfect for l",
+   "topic": "Swoveralls",
+   "url": "https://www.tiktok.com/@southern_treasures/video/7715131166025600287",
+   "weight": 228
   },
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 193,
-    "points": 196
+    "likes": 224
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-10",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
    "summary": "",
-   "title": "CoreWeave bond yield tops 16% as AI credit stress rises",
-   "topic": "core",
-   "url": "https://www.cnbc.com/2026/11/06/coreweave-bond-yield-tops-16percent-as-ai-credit-stress-rises.html",
-   "weight": 196
+   "title": "Pin me, Queen girly💅🏻✨🤏🏻🤏🏻🤏🏻💖💖 whenever you style, any outfit, you never disappoint anyone",
+   "topic": "3 ways to style",
+   "url": "https://www.instagram.com/p/Dg2XZxQsgqJ/#c-15f1d58e",
+   "weight": 224
   },
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 53,
-    "points": 195
+    "likes": 213
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-27",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
    "summary": "",
-   "title": "Show HN: Marelleo, an open-source story box I built for my kids using ESP32",
-   "topic": "kids",
-   "url": "https://zebra.rodeo/en/blog/marelleo/",
-   "weight": 195
+   "title": "I think the Fanta joke went over most people's heads here 😅",
+   "topic": "generic high‑engagement",
+   "url": "https://www.instagram.com/p/DganNaiJb00/#c-5ccd0eb9",
+   "weight": 213
   },
   {
    "cluster": "Gymshark in trademark battle that threatens future of small fitness business",
@@ -1413,7 +1457,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -1460,78 +1504,6 @@
    "topic": "sweatpant overalls",
    "url": "https://www.tiktok.com/@funny_farm_ranch/video/7711876501104282893",
    "weight": 161
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 53,
-    "points": 151
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-05",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Being a kid making games in the early 2000s",
-   "topic": "kids",
-   "url": "https://jaytholen.net/teengamedev/",
-   "weight": 151
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 151,
-    "points": 82
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-13",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Mercedes-Benz to halt 'all future investments' in Germany",
-   "topic": "merch",
-   "url": "https://www.ft.com/content/f4a1fd87-9abc-4965-963a-a5349dbfdab7",
-   "weight": 151
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 129,
-    "points": 141
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-03",
-   "source": "hackernews",
-   "summary": "",
-   "title": "macOS 27 does not support CoreStorage volumes",
-   "topic": "core",
-   "url": "https://wadetregaskis.com/macos-27-golden-gate-does-not-actually-support-corestorage-or-hfs-volumes/",
-   "weight": 141
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 126,
-    "points": 86
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-26",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Cognitive Mercantilism: AI panic resembles fears of early capitalism",
-   "topic": "merch",
-   "url": "https://contraptions.venkateshrao.com/p/cognitive-mercantilism",
-   "weight": 126
   },
   {
    "cluster": "Gymshark’s soft motion",
@@ -1626,20 +1598,38 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 90,
-    "points": 38
+    "num_comments": 62,
+    "score": 88
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-18",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "collected",
+   "published": "2026-08-19T00:32:38Z",
+   "source": "reddit",
+   "summary": "Elder millennials - explain how to do the wide pants / no tights trend as a casual dressing mom I’m in my 40s with kids. I have a fine body, I’m not in great shape but confident enough. I want to embrace the move away from leggings but stay comfortable. I am loving how the 20 something girls dress in a sort of man repeller style. They dgaf about looking nice for men. I have wide leg sweatpants I l",
+   "title": "Elder millennials - explain how to do the wide pants / no tights trend as a casual dressing mom",
+   "topic": "",
+   "url": "https://www.reddit.com/r/Mommit/comments/1vs7325/elder_millennials_explain_how_to_do_the_wide/",
+   "via": "",
+   "weight": 88
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 87
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
    "summary": "",
-   "title": "Kids are outsmarting social media bans. That's not a problem we need to solve",
-   "topic": "kids",
-   "url": "https://www.technologyreview.com/2026/10/16/1146834/kids-are-outsmarting-social-media-bans-thats-not-a-problem-we-need-to-solve/",
-   "weight": 90
+   "title": "I will always choose chik fil a because it has the lowest chance of any of that money going to the LGBTQ",
+   "topic": "generic high‑engagement",
+   "url": "https://www.instagram.com/p/DganNaiJb00/#c-a70660db",
+   "weight": 87
   },
   {
    "cluster": "The DudeRobe combines the comfort of a hoodie with the absorbent, towel-like feel of a bathrobe. Featuring a hood, attac",
@@ -1702,42 +1692,6 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 26,
-    "points": 73
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-14",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Show HN: Fursoy – Out-of-order RV64IMAFDV core in SystemVerilog (Linux 6.6)",
-   "topic": "core",
-   "url": "https://github.com/FURSOY/fursoy-cpu",
-   "weight": 73
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 17,
-    "points": 72
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-25",
-   "source": "hackernews",
-   "summary": "",
-   "title": "LISPy things you can do in 64K bytes of core (2019)",
-   "topic": "core",
-   "url": "https://t3x.org/lisp64k/index.html",
-   "weight": 72
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "comments": 2,
     "likes": 72
    },
@@ -1751,6 +1705,23 @@
    "title": "Twinning in grey and 🌲 green French terry overalls! The cutest/coziest overalls out there! Stop into @shoptessareed or D",
    "topic": "sweatpant overalls",
    "url": "https://www.instagram.com/p/CJdy9SVnmp6/",
+   "weight": 72
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 72
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "wtf even is that thing? I think Jack Swallow for sure",
+   "topic": "generic high‑engagement",
+   "url": "https://www.instagram.com/p/DganNaiJb00/#c-16eb0b17",
    "weight": 72
   },
   {
@@ -1774,6 +1745,23 @@
   {
    "cluster": "",
    "engagement": {
+    "likes": 64
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "What should I call u baddie or cutiee becuz u never fail to slay",
+   "topic": "3 ways to style",
+   "url": "https://www.instagram.com/p/Dg2XZxQsgqJ/#c-527d023f",
+   "weight": 64
+  },
+  {
+   "cluster": "",
+   "engagement": {
     "comments": 4,
     "likes": 57
    },
@@ -1788,24 +1776,6 @@
    "topic": "sweatpant overalls",
    "url": "https://www.instagram.com/p/CKT2K9_H6gS/",
    "weight": 57
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 11,
-    "points": 56
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-17",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Ad-tech company was a delivery system for \"mercenary spyware\"",
-   "topic": "merch",
-   "url": "https://pluralistic.net/2026/10/17/mercenary-spyware/#discover-tech",
-   "weight": 56
   },
   {
    "cluster": "",
@@ -1844,42 +1814,6 @@
    "weight": 49
   },
   {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 28,
-    "points": 48
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-30",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Ask HN: What's it like working at Google nowadays? Core teams like Search, Ads?",
-   "topic": "core",
-   "url": "https://news.ycombinator.com/item?id=50306776",
-   "weight": 48
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 31,
-    "points": 48
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-25",
-   "source": "hackernews",
-   "summary": "",
-   "title": "UTS #39: Unicode Security Mechanisms",
-   "topic": "merch",
-   "url": "https://unicode.org/reports/tr39/",
-   "weight": 48
-  },
-  {
    "cluster": "if you’re also picky about robes and just haven’t found the right one then trust me, I get it. @DudeRobe",
    "engagement": {
     "comments": 0,
@@ -1900,24 +1834,6 @@
    "weight": 48
   },
   {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 23,
-    "points": 47
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-28",
-   "source": "hackernews",
-   "summary": "",
-   "title": "GitHub saw 7.4B commits in Sep., adding 4M CPU cores+160 PB storage to keep up",
-   "topic": "core",
-   "url": "https://thenewstack.io/github-7-4b-commits-september/",
-   "weight": 47
-  },
-  {
    "cluster": "Burger and chips for breakfast",
    "engagement": {
     "num_comments": 46,
@@ -1936,6 +1852,40 @@
    "weight": 46
   },
   {
+   "cluster": "",
+   "engagement": {
+    "likes": 43
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Mental illness must always be properly acknowledged, identified, diagnosed, and appropriately treated. It must never be ignored, excused, encouraged, exploited, normalized or celebrated.",
+   "topic": "generic high‑engagement",
+   "url": "https://www.instagram.com/p/DganNaiJb00/#c-6f0d78fc",
+   "weight": 43
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 42
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Captain Crack Sparrow.",
+   "topic": "generic high‑engagement",
+   "url": "https://www.instagram.com/p/DganNaiJb00/#c-28e2ec9f",
+   "weight": 42
+  },
+  {
    "cluster": "r/specialed",
    "engagement": {
     "num_comments": 21,
@@ -1943,7 +1893,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-07T02:20:10Z",
-   "last_seen": "2026-12-12T06:53:01Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "discover",
    "published": "2026-03-04",
    "source": "reddit",
@@ -1992,6 +1942,23 @@
    "weight": 39
   },
   {
+   "cluster": "",
+   "engagement": {
+    "likes": 37
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Didn't know Temu made a version of Jack Sparrow...",
+   "topic": "generic high‑engagement",
+   "url": "https://www.instagram.com/p/DganNaiJb00/#c-61c75b4a",
+   "weight": 37
+  },
+  {
    "cluster": "#swoveralls #overalls #trousers#comfort #grey",
    "engagement": {
     "comments": 0,
@@ -2018,7 +1985,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-13",
    "source": "instagram comment",
@@ -2053,7 +2020,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-13",
    "source": "instagram comment",
@@ -2070,7 +2037,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -2139,24 +2106,6 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 28,
-    "points": 13
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-19",
-   "source": "hackernews",
-   "summary": "",
-   "title": "I will give one of my SpaceX shares to every kid in America",
-   "topic": "kids",
-   "url": "https://twitter.com/elonmusk/status/2112089556615123114",
-   "weight": 28
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "comments": 0,
     "likes": 27
    },
@@ -2179,7 +2128,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-17",
    "source": "instagram comment",
@@ -2228,24 +2177,6 @@
    "weight": 26
   },
   {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 11,
-    "points": 25
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-04",
-   "source": "hackernews",
-   "summary": "",
-   "title": "TScert: A Sound Core for TypeScript",
-   "topic": "core",
-   "url": "https://github.com/cristianoc/TScert",
-   "weight": 25
-  },
-  {
    "cluster": "r/Plushophile",
    "engagement": {
     "num_comments": 7,
@@ -2253,7 +2184,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-07T02:20:10Z",
-   "last_seen": "2026-12-12T06:53:01Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "discover",
    "published": "2025-12-21",
    "source": "reddit",
@@ -2360,7 +2291,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -2466,8 +2397,25 @@
     "likes": 16
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Ayy slayy girll💋💋",
+   "topic": "3 ways to style",
+   "url": "https://www.instagram.com/p/Dg2XZxQsgqJ/#c-6b74efe9",
+   "weight": 16
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 16
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -2538,7 +2486,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -2555,7 +2503,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -2586,38 +2534,19 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 2,
-    "points": 12
+    "likes": 12
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-09",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
    "summary": "",
-   "title": "Tiny Core Linux",
-   "topic": "core",
-   "url": "http://tinycorelinux.net/",
+   "title": "Why do you keep making me fall for you😍😍",
+   "topic": "3 ways to style",
+   "url": "https://www.instagram.com/p/Dg2XZxQsgqJ/#c-54c0aca6",
    "weight": 12
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 1,
-    "points": 11
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-17",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Lithos-metal: Qwen3.8-27B on 40-core M5 Max at 168 tokens/s",
-   "topic": "core",
-   "url": "https://github.com/lithos-ai/lithos-metal",
-   "weight": 11
   },
   {
    "cluster": "",
@@ -2662,7 +2591,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-13",
    "source": "instagram comment",
@@ -2697,7 +2626,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -2705,24 +2634,6 @@
    "title": "I couldn’t love this more😍",
    "topic": "dress code contrast",
    "url": "https://www.instagram.com/p/DgGDLtgPm7o/#c-4e4de7b0",
-   "weight": 10
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 8,
-    "points": 10
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-26",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Init – a Rust agent harness that recompiles and hot-swaps its own core mid-task",
-   "topic": "core",
-   "url": "https://initlabs.si/",
    "weight": 10
   },
   {
@@ -2768,7 +2679,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2025-04-15",
    "source": "instagram comment",
@@ -2799,19 +2710,35 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 0,
-    "points": 9
+    "likes": 9
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-07",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
    "summary": "",
-   "title": "Google, Meta and TikTok Sue to Block Law Curbing Addictive Social Media for Kids",
-   "topic": "kids",
-   "url": "https://www.kqed.org/news/12108703/google-meta-and-tiktok-sue-to-block-california-law-curbing-addictive-social-media-for-kids",
+   "title": "ACG…. low-quality acrylic💩",
+   "topic": "quarantine couture",
+   "url": "https://www.instagram.com/p/DgpvzL6IKc_/#c-3c72c92f",
+   "weight": 9
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 9
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Iook nice but style your background",
+   "topic": "kids fashion trend",
+   "url": "https://www.instagram.com/p/Dg2Stt6yr_O/#c-cd67e4df",
    "weight": 9
   },
   {
@@ -2821,7 +2748,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-24",
    "source": "instagram comment",
@@ -2838,7 +2765,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-24",
    "source": "instagram comment",
@@ -2867,6 +2794,23 @@
    "weight": 9
   },
   {
+   "cluster": "",
+   "engagement": {
+    "likes": 9
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Slayyyyyyyyy🔥🔥🔥",
+   "topic": "3 ways to style",
+   "url": "https://www.instagram.com/p/Dg2XZxQsgqJ/#c-3350bb37",
+   "weight": 9
+  },
+  {
    "cluster": "Where do u guys get ur oodies from?",
    "engagement": {
     "num_comments": 9,
@@ -2891,7 +2835,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-13",
    "source": "instagram comment",
@@ -2900,24 +2844,6 @@
    "topic": "Telugu personal reel",
    "url": "https://www.instagram.com/p/DfrrfTBy_qN/#c-d5313722",
    "weight": 9
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 3,
-    "points": 8
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-30",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Chinese AI chipmaker Iluvatar CoreX says new GPU matches Nvidia's H200",
-   "topic": "core",
-   "url": "https://www.scmp.com/tech/tech-war/article/3372598/ai-chipmaker-iluvatar-corex-says-new-gpu-matches-nvidias-h200-home-grown-push-accelerates",
-   "weight": 8
   },
   {
    "cluster": "",
@@ -2976,24 +2902,6 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 2,
-    "points": 8
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-05",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Show HN: Kids Shelf, your kids' own little internet",
-   "topic": "kids",
-   "url": "https://kidsshelf.org/",
-   "weight": 8
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "comments": 0,
     "likes": 7
    },
@@ -3030,101 +2938,11 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 1,
-    "points": 7
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-02",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Florida jet crash victims IDd as tech entrepreneur, toddler kids, wife and nanny",
-   "topic": "kids",
-   "url": "https://nypost.com/2026/11/02/us-news/florida-learjet-crash-victims-idd-as-tech-entrepreneur-toddler-kids-wife-nanny/",
-   "weight": 7
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 0,
-    "points": 7
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-23",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Greece enacts social media ban for kids under 15",
-   "topic": "kids",
-   "url": "https://www.engadget.com/2295143/greece-enacts-social-media-ban-for-kids-under-15/",
-   "weight": 7
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 0,
-    "points": 7
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-20",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Is CoreWeave the Silicon Valley Bank of 2026?",
-   "topic": "core",
-   "url": "https://www.ft.com/content/4fb42dd7-a72c-4e20-9e7c-cdc9d3215159",
-   "weight": 7
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 0,
-    "points": 7
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-07",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Italy's Privacy Chief Warns EU: Don't Spy on Kids to Protect Them",
-   "topic": "kids",
-   "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10317555",
-   "weight": 7
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 3,
-    "points": 7
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-12",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Kids and Parents Are Protesting Google's Classroom AI",
-   "topic": "kids",
-   "url": "https://www.motherjones.com/politics/2026/11/google-ai-protests-students-parents-families-new-york-nationwide-search-lawsuit/",
-   "weight": 7
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "likes": 7
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-12",
    "source": "instagram comment",
@@ -3141,7 +2959,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -3150,24 +2968,6 @@
    "topic": "dress code contrast",
    "url": "https://www.instagram.com/p/DgGDLtgPm7o/#c-1fe45e45",
    "weight": 7
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 0,
-    "points": 6
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-06",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Google, Meta and TikTok sue California to block law protecting kids from harms",
-   "topic": "kids",
-   "url": "https://www.euronews.com/2026/11/06/google-meta-and-tiktok-sue-california-to-block-law-protecting-kids-from-social-media-harms",
-   "weight": 6
   },
   {
    "cluster": "How to clean random brown spots on oodie?",
@@ -3190,56 +2990,19 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 0,
-    "points": 6
+    "likes": 5
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-12",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
    "summary": "",
-   "title": "Memory safety bugs in Rust std/core",
-   "topic": "core",
-   "url": "https://forge-blog.github.io/posts/rust-std-memory-safety/",
-   "weight": 6
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 0,
-    "points": 6
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-19",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Musk pledges to give a share of his SpaceX company to 'every kid in America'",
-   "topic": "kids",
-   "url": "https://apnews.com/article/musk-spacex-anthropic-donation-ai-b3312da37a0e340be275295073055e00",
-   "weight": 6
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 6,
-    "points": 5
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-04",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Show HN: Aggregate Finance, your financial data in a spreadsheet you own",
-   "topic": "merch",
-   "url": "https://app.aggregatefi.com/",
-   "weight": 6
+   "title": "Areyy areyyy😍😍",
+   "topic": "3 ways to style",
+   "url": "https://www.instagram.com/p/Dg2XZxQsgqJ/#c-20bcb3bb",
+   "weight": 5
   },
   {
    "cluster": "",
@@ -3248,7 +3011,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-12",
    "source": "instagram comment",
@@ -3265,7 +3028,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-12",
    "source": "instagram comment",
@@ -3282,7 +3045,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-12",
    "source": "instagram comment",
@@ -3317,7 +3080,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -3334,7 +3097,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-12",
    "source": "instagram comment",
@@ -3347,110 +3110,19 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 0,
-    "points": 5
+    "likes": 5
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-30",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
    "summary": "",
-   "title": "OpenAI's latest discoveries spark a backlash and Help My kid hates AI",
-   "topic": "kids",
-   "url": "https://text.npr.org/nx-s1-6022556",
+   "title": "♡ 𝑩𝒃𝒈, 𝒚𝒐𝒖 𝒅𝒊𝒅𝒏'𝒕 𝒄𝒐𝒎𝒆 𝒕𝒐 𝒑𝒍𝒂𝒚, 𝒚𝒐𝒖 𝒄𝒂𝒎𝒆 𝒕𝒐 𝒔𝒍𝒂𝒚. ♡🔥",
+   "topic": "3 ways to style",
+   "url": "https://www.instagram.com/p/Dg2XZxQsgqJ/#c-b81d6cad",
    "weight": 5
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 0,
-    "points": 5
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-05",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Show HN: Strive and Seek – original merch for builders, hackers and founders",
-   "topic": "merch",
-   "url": "https://shopstriveandseek.com/",
-   "weight": 5
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 2,
-    "points": 4
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-28",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Accelerating Ubuntu Core Desktop",
-   "topic": "core",
-   "url": "https://jnsgr.uk/2026/10/accelerating-ubuntu-core-desktop",
-   "weight": 4
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 0,
-    "points": 4
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-12",
-   "source": "hackernews",
-   "summary": "",
-   "title": "CoreWeave Is Accelerating to Escape Velocity Thanks to GPU Shortages",
-   "topic": "core",
-   "url": "https://www.nextplatform.com/cloud/2026/11/12/coreweave-is-accelerating-to-escape-velocity-thanks-to-gpu-shortages/5309222",
-   "weight": 4
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 1,
-    "points": 4
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-26",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Greece passes social media ban for kids under 15",
-   "topic": "kids",
-   "url": "https://www.dw.com/en/greece-joins-countries-putting-age-limits-on-social-media-banning-access-for-kids-under-15/a-79739606",
-   "weight": 4
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 1,
-    "points": 4
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-05",
-   "source": "hackernews",
-   "summary": "",
-   "title": "The Hanoi Lake Where Kids Hustle American Tourists for English Lessons",
-   "topic": "kids",
-   "url": "https://www.wsj.com/lifestyle/travel/the-hanoi-lake-where-kids-hustle-american-tourists-for-english-lessons-eacf435e",
-   "weight": 4
   },
   {
    "cluster": "",
@@ -3459,7 +3131,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-12",
    "source": "instagram comment",
@@ -3512,7 +3184,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -3529,7 +3201,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-02-19",
    "source": "instagram comment",
@@ -3546,7 +3218,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -3563,7 +3235,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -3598,7 +3270,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -3615,7 +3287,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -3632,7 +3304,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -3649,7 +3321,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-21",
    "source": "web comment",
@@ -3666,7 +3338,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -3701,7 +3373,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-21",
    "source": "web comment",
@@ -3718,7 +3390,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -3734,8 +3406,25 @@
     "likes": 2
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-05",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Looks great and Love your assistant! ❤️❤️❤️",
+   "topic": "Comfort narrative",
+   "url": "https://www.instagram.com/p/DgkViUEh-zp/#c-606a7bca",
+   "weight": 2
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 2
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -3748,19 +3437,18 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 0,
-    "points": 2
+    "likes": 2
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-17",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
    "summary": "",
-   "title": "Playbook for recovering frozen merchant funds",
-   "topic": "merch",
-   "url": "https://guigui19833.github.io/fintech-redirect/",
+   "title": "Mammut.. Polartec thermal pro",
+   "topic": "quarantine couture",
+   "url": "https://www.instagram.com/p/DgpvzL6IKc_/#c-90cfd7a7",
    "weight": 2
   },
   {
@@ -3770,7 +3458,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -3786,8 +3474,25 @@
     "likes": 2
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Sealskinz x",
+   "topic": "quarantine couture",
+   "url": "https://www.instagram.com/p/DgpvzL6IKc_/#c-e689af01",
+   "weight": 2
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 2
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -3800,47 +3505,11 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 2,
-    "points": 1
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-31",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Should your SaaS use a PSP like Stripe or a MOR like Paddle?",
-   "topic": "merch",
-   "url": "https://proximal-forger-2c2.notion.site/Merchant-of-Record-vs-PSP-40176a015679811f8befc1fba62baf57",
-   "weight": 2
-  },
-  {
-   "cluster": "",
-   "engagement": {
-    "num_comments": 2,
-    "points": 1
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-30",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Show HN: Opencommerce – OpenRouter for commerce, one API for AI agents to buy",
-   "topic": "merch",
-   "url": "https://opencommerce.sh",
-   "weight": 2
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "likes": 2
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -3853,19 +3522,18 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 0,
-    "points": 2
+    "likes": 2
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-31",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-05-24",
+   "source": "instagram comment",
    "summary": "",
-   "title": "What is Blocus how have the calls that worry merchants and police reached Spain",
-   "topic": "merch",
-   "url": "https://www.democrata.es/en/current-events/what-is-blocus-and-how-have-the-calls-that-worry-merchants-and-police-arrived-in-spain/amp/",
+   "title": "Super sexy 😍",
+   "topic": "Hashtag Hook",
+   "url": "https://www.instagram.com/p/DYuoHNyCwdq/#c-2fed6089",
    "weight": 2
   },
   {
@@ -3875,7 +3543,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -3892,7 +3560,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -3909,7 +3577,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-02-19",
    "source": "instagram comment",
@@ -3926,7 +3594,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -3943,7 +3611,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -3960,7 +3628,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -3976,8 +3644,42 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "@the.overshoot da best",
+   "topic": "quarantine couture",
+   "url": "https://www.instagram.com/p/DgpvzL6IKc_/#c-127e88b9",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Astarflah",
+   "topic": "kids fashion trend",
+   "url": "https://www.instagram.com/p/Dg2Stt6yr_O/#c-0ffd9237",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -3993,8 +3695,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Bro you look like Jennie in black pink group 👉",
+   "topic": "kids fashion trend",
+   "url": "https://www.instagram.com/p/Dg2Stt6yr_O/#c-880b4a28",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-08-06",
    "source": "instagram comment",
@@ -4011,7 +3730,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -4027,8 +3746,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Chinese brands have been at the top for quite some time now, both in terms of variety and quality. Honestly, most of the brands mentioned here already feel a little outdated.",
+   "topic": "quarantine couture",
+   "url": "https://www.instagram.com/p/DgpvzL6IKc_/#c-64d86906",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-08-06",
    "source": "instagram comment",
@@ -4045,7 +3781,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -4096,7 +3832,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4113,7 +3849,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2025-05-15",
    "source": "instagram comment",
@@ -4146,8 +3882,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Haces envios? Vivo en Barcelona",
+   "topic": "layering mix & match",
+   "url": "https://www.instagram.com/p/Dgfsk4-I-U-/#c-23a5defe",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -4164,7 +3917,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4181,7 +3934,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-18",
    "source": "instagram comment",
@@ -4198,7 +3951,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4215,7 +3968,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4232,7 +3985,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -4245,19 +3998,18 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 1,
-    "points": 1
+    "likes": 1
    },
    "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-11-02",
-   "source": "hackernews",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
    "summary": "",
-   "title": "I wear your company's merch at Corgi Coffee,London UK for the days you book",
-   "topic": "merch",
-   "url": "https://corgiboy.co.uk/",
+   "title": "Keren banget kak Shanum 🔥😍",
+   "topic": "kids fashion trend",
+   "url": "https://www.instagram.com/p/Dg2Stt6yr_O/#c-52cb538b",
    "weight": 1
   },
   {
@@ -4267,7 +4019,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-29",
    "source": "instagram comment",
@@ -4284,7 +4036,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4301,7 +4053,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4318,7 +4070,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4335,7 +4087,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4352,7 +4104,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -4360,6 +4112,23 @@
    "title": "Make they day with you na 😂😂",
    "topic": "comedy skit",
    "url": "https://www.instagram.com/p/Df6qZaAsvS8/#c-b59f1442",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Me encanta todo Seba!!!",
+   "topic": "quarantine couture",
+   "url": "https://www.instagram.com/p/DgpvzL6IKc_/#c-fbf0d519",
    "weight": 1
   },
   {
@@ -4404,7 +4173,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -4420,8 +4189,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "My everyday uniform!! I love it!",
+   "topic": "holiday gratitude",
+   "url": "https://www.instagram.com/p/DgqeGbGhxy4/#c-bfc1eefb",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -4438,7 +4224,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -4455,7 +4241,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -4472,7 +4258,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-12",
    "source": "instagram comment",
@@ -4489,7 +4275,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-12",
    "source": "instagram comment",
@@ -4506,7 +4292,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4523,7 +4309,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4539,8 +4325,42 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-09-30",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Omg overalls and flats !!! I had NOT thought of that. Will be stealing 😍",
+   "topic": "overalls makeover",
+   "url": "https://www.instagram.com/p/Dd655sURwbu/#c-40826478",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-09-30",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Omg those overalls make you look like a kid. 😉😉🫶",
+   "topic": "overalls makeover",
+   "url": "https://www.instagram.com/p/Dd655sURwbu/#c-9d7f9121",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4570,29 +4390,11 @@
   {
    "cluster": "",
    "engagement": {
-    "num_comments": 0,
-    "points": 1
-   },
-   "entity": "",
-   "first_seen": "2026-11-15T05:08:45Z",
-   "last_seen": "2026-11-15T05:08:45Z",
-   "mode": "research",
-   "published": "2026-10-26",
-   "source": "hackernews",
-   "summary": "",
-   "title": "Show HN: Extending X402 for MoR fiat payments and budget attenuation",
-   "topic": "merch",
-   "url": "https://github.com/mceleri/attenuated-agent-budgets",
-   "weight": 1
-  },
-  {
-   "cluster": "",
-   "engagement": {
     "likes": 1
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2025-05-15",
    "source": "instagram comment",
@@ -4609,7 +4411,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-23",
    "source": "web comment",
@@ -4626,7 +4428,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-03-09",
    "source": "web comment",
@@ -4660,7 +4462,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-11",
    "source": "web comment",
@@ -4676,8 +4478,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "That’s me in the penfield",
+   "topic": "quarantine couture",
+   "url": "https://www.instagram.com/p/DgpvzL6IKc_/#c-0f9c3fbd",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -4693,8 +4512,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-05-24",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Tolle sexy Beine 🔥🔥❤️❤️❤️",
+   "topic": "Hashtag Hook",
+   "url": "https://www.instagram.com/p/DYuoHNyCwdq/#c-becc556e",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -4710,8 +4546,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Ugh. I feel this so much. Must be something in the air 😞",
+   "topic": "holiday gratitude",
+   "url": "https://www.instagram.com/p/DgqeGbGhxy4/#c-33f44726",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4727,8 +4580,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-09",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Where is the cardigan from?",
+   "topic": "Mom uniform overalls",
+   "url": "https://www.instagram.com/p/DgvJX8oto5Q/#c-3371d5f2",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-18",
    "source": "instagram comment",
@@ -4745,7 +4615,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4762,7 +4632,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -4779,7 +4649,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2025-04-12",
    "source": "instagram comment",
@@ -4796,7 +4666,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "web comment",
@@ -4813,7 +4683,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-17",
    "source": "instagram comment",
@@ -4830,7 +4700,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4847,7 +4717,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -4863,8 +4733,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-02",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Ватсапқа жаз , ватсапқа жаз дейбергенше. Жазасалсаң боладығой. Күн суытты , алар едікқой.",
+   "topic": "direct contact",
+   "url": "https://www.instagram.com/p/DgbqqQdoZlv/#c-a6e4c4af",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -4881,7 +4768,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -4897,8 +4784,25 @@
     "likes": 1
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "قربونت خیلی کیوتی فقد معنی آهنگ و میدونی😂🔥",
+   "topic": "empty brand post",
+   "url": "https://www.instagram.com/p/DgaLM6MsgQq/#c-7431b7ec",
+   "weight": 1
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 1
+   },
+   "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-31",
    "source": "instagram comment",
@@ -4915,7 +4819,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -4932,7 +4836,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -4949,7 +4853,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -4966,7 +4870,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -4983,7 +4887,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -5000,7 +4904,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -5017,7 +4921,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -5034,7 +4938,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-20",
    "source": "instagram comment",
@@ -5051,7 +4955,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-19",
    "source": "instagram comment",
@@ -5083,7 +4987,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -5100,7 +5004,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -5117,7 +5021,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-16",
    "source": "instagram comment",
@@ -5134,7 +5038,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -5151,7 +5055,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-23",
    "source": "web comment",
@@ -5168,7 +5072,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -5185,7 +5089,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -5202,7 +5106,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "web comment",
@@ -5219,7 +5123,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -5236,7 +5140,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -5253,7 +5157,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -5276,6 +5180,23 @@
    "title": "BIGGEST GYMSHARK SALE TO DATE | try on haul, all my ...",
    "topic": "Swoveralls",
    "url": "https://www.youtube.com/watch?v=_zPpZsMCEmo",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-05",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Beautiful ❤️❤️❤️",
+   "topic": "Comfort narrative",
+   "url": "https://www.instagram.com/p/DgkViUEh-zp/#c-b83ab479",
    "weight": 0
   },
   {
@@ -5324,6 +5245,21 @@
    "weight": 0
   },
   {
+   "cluster": "Comfy FAQs",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "research",
+   "published": "2026-12-12",
+   "source": "grounding",
+   "summary": "Swoveralls are gender neutral. casual, relaxed-fit, yet thoughtfully constructed onesie that most folks find incredibly comfy and natural to wear.",
+   "title": "Comfy FAQs",
+   "topic": "Swoveralls",
+   "url": "https://swoveralls.com/pages/comfy-faqs?srsltid=AY6E960OayTCZvLJizWdgwXu_3SM607rNr3dHXjRxze-5HWksjis5CT0",
+   "weight": 0
+  },
+  {
    "cluster": "Comfyalls - Boobies",
    "engagement": {},
    "entity": "",
@@ -5360,7 +5296,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-20",
    "source": "instagram comment",
@@ -5377,7 +5313,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-18",
    "source": "instagram comment",
@@ -5453,8 +5389,42 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-02",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Dónde puedo conseguir",
+   "topic": "direct contact",
+   "url": "https://www.instagram.com/p/DgbqqQdoZlv/#c-2fdf99d8",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-06",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Euch alles Gute und einen schönen zweiten Advent ☺️😊",
+   "topic": "family storytelling",
+   "url": "https://www.instagram.com/p/Dgm30nGOwBu/#c-fa7ab9a3",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-18",
    "source": "instagram comment",
@@ -5480,6 +5450,23 @@
    "weight": 0
   },
   {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-11-29",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Fofura meu Deus ❤️",
+   "topic": "kids fashion fun",
+   "url": "https://www.instagram.com/p/DgVbkJERnnm/#c-31330624",
+   "weight": 0
+  },
+  {
    "cluster": "Forest Green Corduroy Overalls | Soft Cord ...",
    "engagement": {},
    "entity": "",
@@ -5501,7 +5488,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-16",
    "source": "instagram comment",
@@ -5518,7 +5505,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -5535,7 +5522,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -5567,7 +5554,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-21",
    "source": "web comment",
@@ -5584,7 +5571,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-11",
    "source": "web comment",
@@ -5679,7 +5666,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-31",
    "source": "instagram comment",
@@ -5696,7 +5683,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-31",
    "source": "instagram comment",
@@ -5713,7 +5700,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-08-06",
    "source": "instagram comment",
@@ -5730,7 +5717,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -5747,7 +5734,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -5764,7 +5751,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-17",
    "source": "instagram comment",
@@ -5781,7 +5768,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-31",
    "source": "instagram comment",
@@ -5798,7 +5785,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-29",
    "source": "instagram comment",
@@ -5815,7 +5802,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-18",
    "source": "instagram comment",
@@ -5831,8 +5818,42 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "I never wanted to be someone that badly. You are the coolest girl ever 🤌🏻",
+   "topic": "outfit styling",
+   "url": "https://www.instagram.com/p/DgakTXlTZaE/#c-0d86c31d",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-12",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "I wanna try this trend to every one is doing it😍😍😍😍",
+   "topic": "kids fashion trend",
+   "url": "https://www.instagram.com/p/Dg2Stt6yr_O/#c-78826b0c",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-08-06",
    "source": "instagram comment",
@@ -5849,7 +5870,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-31",
    "source": "instagram comment",
@@ -5857,6 +5878,91 @@
    "title": "It chokes mee!!",
    "topic": "Only wearing this till spring",
    "url": "https://www.instagram.com/reel/DfJWyf2vViC/#c-52158825",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "It’s beautiful, I like your way of dressing, very stylish, cool/skateboard style 🛹 ✨👍",
+   "topic": "outfit styling",
+   "url": "https://www.instagram.com/p/DgakTXlTZaE/#c-2cad8127",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "I’m wearing that bracelet but mine is the knecklace 😂",
+   "topic": "holiday gratitude",
+   "url": "https://www.instagram.com/p/DgqeGbGhxy4/#c-15cd2a99",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "J'adore 🔥🔥🔥",
+   "topic": "layering mix & match",
+   "url": "https://www.instagram.com/p/Dgfsk4-I-U-/#c-aaccb0db",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "J'adore 😍 canon 👍 les capuches sont vendues combien ?",
+   "topic": "layering mix & match",
+   "url": "https://www.instagram.com/p/Dgfsk4-I-U-/#c-6abc253a",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Juste wowww",
+   "topic": "layering mix & match",
+   "url": "https://www.instagram.com/p/Dgfsk4-I-U-/#c-eb869195",
    "weight": 0
   },
   {
@@ -5881,7 +5987,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -5898,7 +6004,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-17",
    "source": "instagram comment",
@@ -5915,7 +6021,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-05",
    "source": "instagram comment",
@@ -5932,7 +6038,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-08-18",
    "source": "instagram comment",
@@ -5949,7 +6055,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-01-25",
    "source": "instagram comment",
@@ -5965,8 +6071,76 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Love the color and fabrics of this pants ❤️",
+   "topic": "discount",
+   "url": "https://www.instagram.com/p/DgemtQmt7lK/#c-13fc5a57",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Love the effortless style and comfort! 👌✨",
+   "topic": "discount",
+   "url": "https://www.instagram.com/p/DgemtQmt7lK/#c-abba9bea",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Love the fit and style of these pants! So versatile, sophisticated and effortlessly classy 😍🖤",
+   "topic": "discount",
+   "url": "https://www.instagram.com/p/DgemtQmt7lK/#c-3f435996",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Love the outfit 🖤🖤🖤",
+   "topic": "discount",
+   "url": "https://www.instagram.com/p/DgemtQmt7lK/#c-9704d09a",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-02-19",
    "source": "instagram comment",
@@ -5983,7 +6157,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -5991,6 +6165,23 @@
    "title": "Main a jaaun kya apni pe",
    "topic": "funny pet content",
    "url": "https://www.instagram.com/p/DfZBr2IM5ke/#c-7b9b4c37",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-11-29",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "MashaAllah MashaAllah ❤️",
+   "topic": "kids fashion fun",
+   "url": "https://www.instagram.com/p/DgVbkJERnnm/#c-6df9bb94",
    "weight": 0
   },
   {
@@ -6045,7 +6236,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-11",
    "source": "web comment",
@@ -6062,7 +6253,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-11",
    "source": "web comment",
@@ -6078,8 +6269,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "My most stylish follow",
+   "topic": "outfit styling",
+   "url": "https://www.instagram.com/p/DgakTXlTZaE/#c-1e8e6d8b",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-08-06",
    "source": "instagram comment",
@@ -6096,7 +6304,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-20",
    "source": "instagram comment",
@@ -6128,7 +6336,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-02T13:33:10Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -6144,8 +6352,42 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Nice pants bro👏looks stylish and comfortable",
+   "topic": "discount",
+   "url": "https://www.instagram.com/p/DgemtQmt7lK/#c-00c4fb0e",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Nice pants by Coofandy😍",
+   "topic": "discount",
+   "url": "https://www.instagram.com/p/DgemtQmt7lK/#c-49944c5f",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -6162,7 +6404,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -6179,7 +6421,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -6213,8 +6455,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-02",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Outfit 🤍",
+   "topic": "Overalls collection hook",
+   "url": "https://www.instagram.com/p/Dgdc94lB56j/#c-21d1461e",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -6261,7 +6520,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -6272,13 +6531,28 @@
    "weight": 0
   },
   {
+   "cluster": "Preorder",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "research",
+   "published": "2026-12-10",
+   "source": "grounding",
+   "summary": "Dancing Skeletons, Cosmic, Buffalo Plaid, Something 90s and Trash Panda, all in Swoveralls. Preorder yours $110.00 ★★★★★. Same relaxed, stretchy, waistband- ...",
+   "title": "Preorder",
+   "topic": "Swoveralls",
+   "url": "https://swoveralls.com/pages/preorder?srsltid=AY6E961ckWJhtPDKNnJqOP7bYuVVCFveeEVEBHfVzkjGq8793oRNJSyu",
+   "weight": 0
+  },
+  {
    "cluster": "",
    "engagement": {
     "likes": 0
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-05-18",
    "source": "instagram comment",
@@ -6295,7 +6569,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-17",
    "source": "instagram comment",
@@ -6312,7 +6586,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-17",
    "source": "instagram comment",
@@ -6329,7 +6603,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-16",
    "source": "instagram comment",
@@ -6421,7 +6695,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -6429,6 +6703,23 @@
    "title": "Sebastian so adorable as always and Good job Uncle",
    "topic": "mom life",
    "url": "https://www.instagram.com/p/DgDHPj0BZ1C/#c-53b3a2b5",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-05-24",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Sehr sehr schick",
+   "topic": "Hashtag Hook",
+   "url": "https://www.instagram.com/p/DYuoHNyCwdq/#c-18ed30db",
    "weight": 0
   },
   {
@@ -6453,7 +6744,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-11",
    "source": "web comment",
@@ -6470,7 +6761,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -6478,6 +6769,23 @@
    "title": "So cute !!",
    "topic": "fall fashion",
    "url": "https://www.instagram.com/p/DgEVzxVSeXv/#c-4e514c04",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "So cute❤️",
+   "topic": "holiday gratitude",
+   "url": "https://www.instagram.com/p/DgqeGbGhxy4/#c-6af4d928",
    "weight": 0
   },
   {
@@ -6511,6 +6819,38 @@
    "weight": 0
   },
   {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Stylish panda 👏",
+   "topic": "discount",
+   "url": "https://www.instagram.com/p/DgemtQmt7lK/#c-ab158ab5",
+   "weight": 0
+  },
+  {
+   "cluster": "Sweatpants + overalls SWOVERALLS  Living in my ...",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "research",
+   "published": "",
+   "source": "grounding",
+   "summary": "Sweatpants + overalls SWOVERALLS Living in my ...",
+   "title": "Sweatpants + overalls SWOVERALLS Living in my ...",
+   "topic": "sweatpant overalls",
+   "url": "https://www.instagram.com/reel/DgT-NwegNde/",
+   "weight": 0
+  },
+  {
    "cluster": "Sweatpants met overalls. The rest is comfort history.",
    "engagement": {},
    "entity": "",
@@ -6538,6 +6878,21 @@
    "title": "Swoveralls Men's Unisex Super Soft Sweatpant Overalls",
    "topic": "sweatpant overalls",
    "url": "https://www.macys.com/shop/product/swoveralls-mens-unisex-super-soft-sweatpant-overalls?ID=16647181",
+   "weight": 0
+  },
+  {
+   "cluster": "Swoveralls Midnight Black Sweatpant Overalls Adult Unisex Size Xs ...",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "research",
+   "published": "2026-11-25",
+   "source": "grounding",
+   "summary": "The ultimate comfort piece combining the relaxed fit of your favorite sweatpants with classic overall styling. Soft, stretchy French terry fleece blend (55% ...",
+   "title": "Swoveralls Midnight Black Sweatpant Overalls Adult Unisex Size Xs ...",
+   "topic": "sweatpant overalls",
+   "url": "https://poshmark.com/listing/Swoveralls-Midnight-Black-Sweatpant-Overalls-Adult-Unisex-Size-XS-Lounge-Jogger-6afb46808091ef6250c15cff?srsltid=AY6E963WFSPumx6fY2Nkoe4mH9XO5cP7I50AXG9WiTSzPswWWIIe8See",
    "weight": 0
   },
   {
@@ -6682,7 +7037,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-08-06",
    "source": "instagram comment",
@@ -6699,7 +7054,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-23",
    "source": "web comment",
@@ -6716,7 +7071,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-20",
    "source": "instagram comment",
@@ -6733,7 +7088,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-16",
    "source": "instagram comment",
@@ -6809,8 +7164,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "The checkered Vans with the denim overalls and that chunky beanie are such a fun mix, love the gold jewelry too ✨",
+   "topic": "outfit styling",
+   "url": "https://www.instagram.com/p/DgakTXlTZaE/#c-8a7b454a",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-16",
    "source": "instagram comment",
@@ -6827,7 +7199,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-11",
    "source": "web comment",
@@ -6843,8 +7215,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "These pants look amazing😍🔥",
+   "topic": "discount",
+   "url": "https://www.instagram.com/p/DgemtQmt7lK/#c-f65d17ed",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -6861,7 +7250,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -6878,7 +7267,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "web comment",
@@ -6889,13 +7278,28 @@
    "weight": 0
   },
   {
+   "cluster": "Vintage 80s Bib Snap Elephant Sweatpant Overalls",
+   "engagement": {},
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "research",
+   "published": "2026-12-02",
+   "source": "grounding",
+   "summary": "A unique pair of 80s snap button overalls featuring a light blue and yellow retro color scheme. Cotton material and ideal for a warmer and cozy feel.",
+   "title": "Vintage 80s Bib Snap Elephant Sweatpant Overalls",
+   "topic": "sweatpant overalls",
+   "url": "https://www.ebay.com/itm/407367677390",
+   "weight": 0
+  },
+  {
    "cluster": "",
    "engagement": {
     "likes": 0
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-08-06",
    "source": "instagram comment",
@@ -6927,7 +7331,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-31",
    "source": "instagram comment",
@@ -6959,7 +7363,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-17",
    "source": "instagram comment",
@@ -6976,7 +7380,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -6992,8 +7396,42 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Witam, prosze link do sklepu .",
+   "topic": "layering mix & match",
+   "url": "https://www.instagram.com/p/Dgfsk4-I-U-/#c-adb3ce51",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-03",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Witam.. jaka cena zestawu. Jak.mozna zamówić? :🙂",
+   "topic": "layering mix & match",
+   "url": "https://www.instagram.com/p/Dgfsk4-I-U-/#c-1646ee96",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -7010,7 +7448,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -7027,7 +7465,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-11",
    "source": "web comment",
@@ -7043,8 +7481,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-11-27",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Wow your extremely tomboyish and beautiful in those overalls 😊 awesome video! ☺️",
+   "topic": "overalls fashion moment",
+   "url": "https://www.instagram.com/p/DgOezY6turx/#c-6a030409",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -7060,8 +7515,42 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "You are DARLING!!",
+   "topic": "holiday gratitude",
+   "url": "https://www.instagram.com/p/DgqeGbGhxy4/#c-c3fbe6e9",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-07",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "You are better!! Serving others always helps bring up the mood!! Do your chicken enchiladas!!",
+   "topic": "holiday gratitude",
+   "url": "https://www.instagram.com/p/DgqeGbGhxy4/#c-17b4255c",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-18",
    "source": "instagram comment",
@@ -7078,7 +7567,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-31",
    "source": "instagram comment",
@@ -7110,7 +7599,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-08-06",
    "source": "instagram comment",
@@ -7145,7 +7634,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-16",
    "source": "instagram comment",
@@ -7162,7 +7651,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "web comment",
@@ -7208,8 +7697,59 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-02",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Кандай адеми жылы бар размер барма екен",
+   "topic": "direct contact",
+   "url": "https://www.instagram.com/p/DgbqqQdoZlv/#c-dea89eab",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-02",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Канша екен",
+   "topic": "direct contact",
+   "url": "https://www.instagram.com/p/DgbqqQdoZlv/#c-55cbbe4b",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-02",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "Размерлері ше?",
+   "topic": "direct contact",
+   "url": "https://www.instagram.com/p/DgbqqQdoZlv/#c-19ea9f51",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-16",
    "source": "instagram comment",
@@ -7220,13 +7760,30 @@
    "weight": 0
   },
   {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-11-29",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "اكزكززززز اني والله😍😍😍",
+   "topic": "kids fashion fun",
+   "url": "https://www.instagram.com/p/DgVbkJERnnm/#c-10a0350b",
+   "weight": 0
+  },
+  {
    "cluster": "This year for Father's Day, the kids and I decided ...",
    "engagement": {
     "likes": 0
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-23",
    "source": "web comment",
@@ -7243,7 +7800,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-20",
    "source": "instagram comment",
@@ -7259,8 +7816,42 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-11-29",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "اوى جونم",
+   "topic": "kids fashion fun",
+   "url": "https://www.instagram.com/p/DgVbkJERnnm/#c-2eb4c348",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "اینقدر نیا اکسپلورم آخرش میام بگیرمتا 🫵🏻",
+   "topic": "empty brand post",
+   "url": "https://www.instagram.com/p/DgaLM6MsgQq/#c-42aedc54",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -7277,7 +7868,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -7293,8 +7884,59 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-11-29",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنتَ خَيْرُ الْوَارِثِينَ",
+   "topic": "kids fashion fun",
+   "url": "https://www.instagram.com/p/DgVbkJERnnm/#c-7d84dc6f",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-11-29",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "قلبوشيي 🥹☺️",
+   "topic": "kids fashion fun",
+   "url": "https://www.instagram.com/p/DgVbkJERnnm/#c-6327a961",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "لباس فرار از زندان",
+   "topic": "empty brand post",
+   "url": "https://www.instagram.com/p/DgaLM6MsgQq/#c-b25450e6",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-24",
    "source": "instagram comment",
@@ -7311,7 +7953,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-05-17",
    "source": "instagram comment",
@@ -7327,8 +7969,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "❌️AI✅️IR",
+   "topic": "empty brand post",
+   "url": "https://www.instagram.com/p/DgaLM6MsgQq/#c-f5cdc979",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-22",
    "source": "instagram comment",
@@ -7339,13 +7998,30 @@
    "weight": 0
   },
   {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-12-01",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "❤️❤️❤️❤️",
+   "topic": "empty brand post",
+   "url": "https://www.instagram.com/p/DgaLM6MsgQq/#c-d5bf56f8",
+   "weight": 0
+  },
+  {
    "cluster": "POV: Dad says he doesn't need anything for Father's Day ...",
    "engagement": {
     "likes": 0
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-18",
    "source": "web comment",
@@ -7362,7 +8038,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-10-20",
    "source": "instagram comment",
@@ -7379,7 +8055,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-23",
    "source": "instagram comment",
@@ -7395,8 +8071,25 @@
     "likes": 0
    },
    "entity": "",
+   "first_seen": "2026-12-13T09:10:09Z",
+   "last_seen": "2026-12-13T09:10:09Z",
+   "mode": "comments",
+   "published": "2026-05-24",
+   "source": "instagram comment",
+   "summary": "",
+   "title": "🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥",
+   "topic": "Hashtag Hook",
+   "url": "https://www.instagram.com/p/DYuoHNyCwdq/#c-ab5176fb",
+   "weight": 0
+  },
+  {
+   "cluster": "",
+   "engagement": {
+    "likes": 0
+   },
+   "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -7413,7 +8106,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-27T13:56:38Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-11-06",
    "source": "instagram comment",
@@ -7430,7 +8123,7 @@
    },
    "entity": "",
    "first_seen": "2026-11-15T13:02:54Z",
-   "last_seen": "2026-12-03T12:17:51Z",
+   "last_seen": "2026-12-13T09:10:09Z",
    "mode": "comments",
    "published": "2026-06-11",
    "source": "web comment",
@@ -7489,14 +8182,13 @@
  "merge_stats": {
   "collapsed": 0,
   "cut": 0,
-  "fresh": 0,
-  "run": "2026-12-12T12:30:32Z",
+  "fresh": 87,
+  "run": "2026-12-13T09:10:09Z",
   "start": 432
  },
  "seed_topics": [
   "Which are your favs?! 💕 #sewing #sew #handmadeclothes #dancetrend #tomfoolerysdiner",
   "Just a newbie who is still in disbelief she made these 🥹 Meet: The Seabreeze Tie Pant 🌊☁️🪡 This one challenged me, pushe",
-  "Its VENGEANCE time! —————————— New gymshark drop code \"stetics\" . . . #collection #fy #gym #fyp #explore",
   "Made my own Pilates pants using organic cotton fabric 🤍🧵 let me know if I should make a PDF pattern #sewingpattern #sewi",
   "ai-job-search-dev/ai-job-search (72K stars) - 55 open issues"
  ],
@@ -7538,5 +8230,5 @@
    "weight": 88
   }
  ],
- "updated": "2026-12-12T12:30:32Z"
+ "updated": "2026-12-13T09:10:09Z"
 }
