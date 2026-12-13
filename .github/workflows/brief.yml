@@ -109,7 +109,7 @@ jobs:
 
 
       - name: Refresh the story bank first
-        if: inputs.refresh_story_bank
+        if: inputs.refresh_story_bank && !inputs.framing_only
         continue-on-error: true
         timeout-minutes: 10               # F28 R10: the refresh is a side job; 10 minutes of the job's 60 (the v26 timeout of 50 was put HERE by mistake and the brief step had none)
         shell: bash
