@@ -1056,7 +1056,7 @@ U73AM = [                       # Update 73 v15 (follow-up 16): the inspiration 
     ('u73am-adaptkeys', 'contentintel/formulas.py', '(sorted(info) or sorted(wins_in))', 'sorted(info)', 'adapt note is blank without targets'),
     ('u73am-omni', 'contentintel/ai/commands.py', 'unique = secrets.token_hex(4)', 'unique = "fixed"', 'OmniRoute reuses its data dir'),
     ('u73am-blocked', 'contentintel/mpt.py', '        if blocked and n in blocked:', '        if False:', 'a storyboard-blocked concept is rendered'),
-    ('u73am-drive-verify', 'contentintel/draft_media.py', '            drive.verify(fid, data)\n', '            pass\n', 'a Drive copy is never verified'),
+    ('u73am-drive-verify', 'contentintel/draft_media.py', '                    drive.verify(fid, data)\n                    break\n', '                    pass\n                    break\n', 'a Drive copy is never verified'),
     ('u73am-seo-cache', 'contentintel/draft_media.py', '        if terms:\n            return terms, {"source": "seo_lens keyword_research"', '        if terms and False:\n            return terms, {"source": "seo_lens keyword_research"', 'SEO terms are ignored'),
 ]
 
@@ -1335,8 +1335,8 @@ U80A = [
     ('u80-rev-pending', 'contentintel/ai/review.py', 'if item.get("decision") and item.get("reason") == QUEUED_REASON and item.get("decided_by"):', 'if item.get("reason") == QUEUED_REASON:', 'a still-waiting item is treated as a stale decided one'),
     ('u80-rev-keep', 'contentintel/ai/review.py', 'item.setdefault("reason_when_queued", item["reason"])', 'pass', 'the queued reason is lost by the correction'),
     ('u80-rev-wf-default', '.github/workflows/ai-review-admin.yml', '        type: boolean\n        default: false', '        type: boolean\n        default: true', 'the stale-reason rewrite is ON by default in the workflow'),
-    ('u80-om-manifest-b3', '.github/workflows/batch3-tools.yml', 'data/*/extras/mpt_manifest.json data/*/extras/openmontage_run.json\n', 'data/*/extras/mpt_manifest.json\n', 'the OpenMontage manifest is not saved by Batch 3 tools'),
-    ('u80-om-manifest-mpt', '.github/workflows/mpt-job.yml', 'data/*/extras/mpt_manifest.json data/*/extras/openmontage_run.json\n', 'data/*/extras/mpt_manifest.json\n', 'the OpenMontage manifest is not saved by the MPT job'),
+    ('u80-om-manifest-b3', '.github/workflows/batch3-tools.yml', 'data/*/extras/mpt_manifest.json data/*/extras/openmontage_run.json data/*/extras/openmontage_run_history.jsonl', 'data/*/extras/mpt_manifest.json data/*/extras/openmontage_run_history.jsonl', 'the OpenMontage manifest is not saved by Batch 3 tools'),
+    ('u80-om-manifest-mpt', '.github/workflows/mpt-job.yml', 'data/*/extras/mpt_manifest.json data/*/extras/openmontage_run.json data/*/extras/openmontage_run_history.jsonl', 'data/*/extras/mpt_manifest.json data/*/extras/openmontage_run_history.jsonl', 'the OpenMontage manifest is not saved by the MPT job'),
     ('u80-rd-order', 'contentintel/voice.py', '    return [t for t in out if t not in dead] + dead\n', '    return out\n', 'an expired-by-claim Reddit token is tried first again'),
 ]
 
@@ -1439,7 +1439,7 @@ U84A = [
     ('u84-history-skip', 'contentintel/openmontage.py', '        if not isinstance(old, dict) or not old.get("run"):', '        if True:', 'the old run record is not kept before it is replaced'),
     ('u84-voice-unexplained', 'contentintel/voice.py', '    other = st["start"] + st["fresh"] - st["collapsed"] - st["cut"] - after', '    other = 0', 'an unexplained voice removal is hidden'),
     ('u84-aged-real', 'contentintel/observatory/commands.py', '        if seen and seen < cut and float(cand.get("score", 0)) >= min_score and not cand.get("ai") and not cand.get("ai_rejected"):', '        if seen and seen < cut and float(cand.get("score", 0)) >= min_score:', 'the aged-out count includes candidates that were judged'),
-    ('u84-redecide-skip', 'contentintel/brief.py', '(fr.get("decision") and not fr.get("derived_afterwards"))', 'False', 'a brief whose framing was decided when it was written is decided again'),
+    ('u84-redecide-skip', 'contentintel/brief.py', '            and (not (r.get("framing") or {}).get("decision") or (r.get("framing") or {}).get("derived_afterwards"))]', '            ]', 'a brief whose framing was decided when it was written is decided again'),
     ('u84-redecide-code-label', 'contentintel/brief.py', 'record["framing"] = got\n', 'pass\n', 'the model\'s framing for an old brief is not saved'),
     ('u84-routes-silent', 'contentintel/routes.py', 'NO ROUTE DELIVERED ANYTHING', 'nothing came back', 'a read where every route failed does not say so'),
     ('u84-routes-first-wins', 'contentintel/routes.py', '        if got:\n            tried.append((name, f"{len(got)} item(s)"))', '        if False:\n            tried.append((name, f"{len(got)} item(s)"))', 'a route that returned items is passed over for the next'),
@@ -1452,3 +1452,22 @@ U84A = [
     ('u84-never-line', 'contentintel/brief.py', '    return bool(clauses) and all(_PROHIBITION.search(c) and not _NOT_A_BAN.search(c) for c in clauses)', '    return bool(clauses) and bool(_PROHIBITION.search(clauses[0]))', 'a banned word rides behind a never line into creator text'),
 ]
 
+U85A = [
+    ('u85-redecide-timeout', 'contentintel/brief.py', 'got = redecide_framing(record, brand_name, client, timeout=min(per_call, left))', 'got = redecide_framing(record, brand_name, client, timeout=None)', 'a hanging model call is not cut off per brief'),
+    ('u85-redecide-budget', 'contentintel/brief.py', "        if len(out) >= limit or left < 5:", "        if False:", 'the re-decide pass ignores its time budget and call limit'),
+    ('u85-redecide-progress', 'contentintel/brief.py', 'asking the model for its framing ({n} of {len(todo)}', 'asking ({n} of {len(todo)}', 'the progress line before each call is lost'),
+    ('u85-redecide-skip', 'contentintel/brief.py', '            continue\n        record["framing"] = got', '            pass\n        record["framing"] = got', 'a brief the model did not answer has its framing overwritten with nothing'),
+    ('u85-monitor-drop', 'contentintel/voice.py', '        if label in GENERIC_LABELS:\n            drop[label] = drop.get(label, 0) + 1', '        if False:\n            drop[label] = drop.get(label, 0) + 1', 'stored items under a generic label (bottoms) are kept'),
+    ('u85-offer-switch', 'contentintel/offers.py', '                last = f"{type(exc).__name__}: {str(exc)[:100]}"\n                self._log(url, route, False, last)\n                continue', '                raise', 'a refused route stops the chain instead of switching'),
+    ('u85-offer-checkpage', 'contentintel/offers.py', '            if _is_check_page(html):', '            if False:', 'a check page is taken as the shop page'),
+    ('u85-offer-lastway', 'contentintel/offers.py', '        self._log(url, "owner allows the runner", False,', '        self._log(url, "owner allows the runner", True,', 'the last-way-out entry claims success'),
+    ('u85-tune-up', 'contentintel/inspiration.py', '        if rate >= float(t.get("regret_rate_up", .25)) and old < hi:', '        if False:', 'regretted keeps never raise the line'),
+    ('u85-tune-step', 'contentintel/inspiration.py', '            new, why = min(hi, round(old + step, 2)),', '            new, why = min(hi, round(old + 0.3, 2)),', 'the line jumps instead of moving one bounded step'),
+    ('u85-tune-down', 'contentintel/inspiration.py', '        elif regret == 0 and judged_n and kept_n / judged_n < .15 and old > lo:', '        elif judged_n and old > lo:', 'the line is lowered without evidence of no regret'),
+    ('u85-tune-apply', 'contentintel/inspiration.py', '        cfg["reject_below"] = float(previous["tuning"]["line"])', '        pass', 'the tuned line is computed but never used'),
+    ('u85-drive-retry', 'contentintel/draft_media.py', '                    if attempt == 2:\n                        raise', '                    if True:\n                        raise', 'a cut-short copy is not sent a second time'),
+    ('u85-drive-collide', 'contentintel/draft_media.py', '                except D.DriveMismatch:                                                    #', '                except ZeroDivisionError:                                                  #', 'a same-name earlier render makes the new draft count as lost'),
+    ('u85-history-union', '.github/scripts/push-with-retry.sh', '        *.jsonl)', '        *.jsonl_off)', 'a history conflict keeps one side only'),
+    ('u85-history-commit', '.github/workflows/batch3-tools.yml', 'data/*/extras/openmontage_run_history.jsonl data/*/extras/mpt_manifest_history.jsonl', 'data/*/extras/mpt_manifest_history.jsonl', 'the run history file is never committed'),
+    ('u85-gemini-parked', 'contentintel/acceptance.py', '                if src.id in PARKED:', '                if False:', 'Gemini is asked about again although Harish parked it'),
+]

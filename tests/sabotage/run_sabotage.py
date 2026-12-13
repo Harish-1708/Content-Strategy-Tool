@@ -4485,6 +4485,16 @@ def select_chunk(items, chunk):
     return [m for k, m in enumerate(items) if k % n == i - 1]
 
 
+def _slice_pending(label, total, already):
+    """Follow-up 30 5.8: while a slice is still running its heading says INTERIM / PENDING, never a verdict-shaped line: the final 'SLICE x: N of M caught' line replaces it only when the slice has finished."""
+    line = f"SLICE {label or 'all'}: INTERIM, PENDING (no verdict yet): {total} deliberate bug(s) queued, {already} already recorded from an earlier start"
+    print(line, flush=True)
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write("### " + line + "\n")
+
+
 def _slice_summary(label, tried, caught, started, note=""):
     """F29 5.12: one line per slice with its counts, in the log, the step summary and a small JSON file the totals job adds up. A slice that never started its checks says so (tried 0, started false) instead of looking like a quiet pass."""
     line = (f"SLICE {label or 'all'}: " + (f"{caught} of {tried} deliberate bug(s) caught" if started else "NEVER STARTED ITS CHECKS (the clean copy did not pass or nothing was selected)") + (f" {note}" if note else ""))
@@ -4527,6 +4537,7 @@ def main():
                 done[rec["id"]] = rec
     todo = [m for m in chosen if m[0] not in done]
     results = [(r["id"], r["status"], r["detail"], r["what"]) for r in done.values() if r["id"] in {m[0] for m in chosen}]
+    _slice_pending(os.environ.get("SABOTAGE_CHUNK", ""), len(chosen), len(done))
     with ThreadPoolExecutor(max_workers=int(os.environ.get("SABOTAGE_WORKERS", "4"))) as pool:
         futures = [pool.submit(one, m) for m in todo]
         for fut in as_completed(futures):
