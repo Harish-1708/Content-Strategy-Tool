@@ -18,6 +18,7 @@ resolve_conflicts() {
     for f in $(git diff --name-only --diff-filter=U); do
       case "$f" in
         *.json) python3 "$here/merge-json-conflict.py" "$f" || git checkout --theirs -- "$f" ;;
+        *.jsonl) python3 -c 'import sys; p=sys.argv[1]; seen=[]; [seen.append(l) for l in open(p, encoding="utf-8").read().splitlines() if l.strip() and not l.startswith(("<<<<<<<", "=======", ">>>>>>>")) and l not in seen]; open(p, "w", encoding="utf-8").write("\n".join(seen) + "\n")' "$f" ;;          # an append-only history file: BOTH sides' lines are kept, never one chosen
         *) git checkout --theirs -- "$f" ;;
       esac
       git add -f -- "$f"
