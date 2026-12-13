@@ -118,6 +118,26 @@ def spend_lines(ledger=None):
     return out
 
 
+def key_lines(environ=None, build=None, report=None):
+    """FOLLOW-UP 31 RF9: what is LEFT on every Apify key, printed right under the run's spend line (a read of Apify's own account endpoint: it costs nothing). Never fails a run: when it cannot be read the line says why."""
+    import os
+    try:
+        if build is None or report is None:
+            from . import apify as _apify
+            build, report = build or _apify.build_apify, report or _apify.budget_report
+        client = build(environ if environ is not None else os.environ)
+        if client is None:
+            return ["apify per-key remaining: no Apify key is set in this run"]
+        lines, _left = report(client)
+        return ["apify per-key remaining: " + ln.strip() for ln in lines]
+    except Exception as exc:                                                              # noqa: BLE001 - a report line never fails a run
+        return [f"apify per-key remaining: could not be read ({exc.__class__.__name__}: {str(exc)[:100]})"]
+
+
 def print_spend():
-    for line in spend_lines():
+    lines = spend_lines()
+    for line in lines:
         print(line)
+    if lines:                                                                             # Apify was called in this run: the money left per key is shown with the spend
+        for line in key_lines():
+            print(line)

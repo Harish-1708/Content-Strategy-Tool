@@ -157,14 +157,33 @@ def run_acceptance(probes, *, health, store, now, version, run_id, clock=time.mo
 READER_NAMES = {("competitor_pages", "reader"): " [Jina Reader]"}
 
 
+def classify_failure(code, detail):
+    """FOLLOW-UP 31 RF13: WHY a route failed and WHO acts, in plain words: a quota resets by itself, a rate limit resets by itself, a missing session is Harish's call, a refused key or permission needs Harish. Never a cookie refresh on a theory."""
+    text = f"{code} {detail}".lower()
+    if "quota" in text or "quotaexceeded" in text or "credits" in text or "402" in text:
+        return "QUOTA: it resets by itself (daily) or needs credits; nothing is refreshed, the route is tried again next run"
+    if "429" in text or "rate limit" in text or "too many" in text:
+        return "RATE LIMIT: it clears by itself; the route is tried again next run, nothing is refreshed"
+    if "no " in text and "session" in text or "not set up" in text or "not saved" in text or "login" in text:
+        return "MISSING SESSION: Harish's call (his cookie or session, GitHub Secrets only); nothing is refreshed here"
+    if "401" in text or "403" in text or "forbidden" in text or "permission" in text or "api key" in text:
+        return "PERMISSION: the key or its permission needs Harish; nothing is retried round it"
+    return "UNCLASSIFIED: see the detail; not a quota, rate limit, session or permission"
+
+
+GEMINI_LINE = "  Gemini deep research: PARKED by Harish's decision (2026-12-13): not run, no cookie asked for, not a failure; the free provider pool covers the job"
+
+
 def format_results(results):
-    lines = ["Acceptance: one small live call per route (passed routes become healthy; skipped ones stay unverified)"]
+    lines = ["Acceptance: one small live call per route (passed routes become healthy; skipped ones stay unverified)", GEMINI_LINE]
     for r in results:
         label = f"{r['source']} / {r['route']} / {r['action']}"
         label += READER_NAMES.get((r["source"], r["route"]), "")                           # F17 item 20: the route is called `reader` in every line, so a search for 'jina' never found it although it ran and passed in #32 and #33
         tail = (f"{r['items']} item(s) in {r['elapsed_ms']} ms" if r["status"] == "passed"
                 else f"{r['code']}: {r['detail']}" if r["status"] == "failed" else r["detail"])
         lines.append(f"  {label:<52} {r['status'].upper():<8} {tail}"[:230])
+        if r["status"] == "failed":
+            lines.append(f"      why and who acts: {classify_failure(r.get('code', ''), r.get('detail', ''))}")
     passed = sum(r["status"] == "passed" for r in results)
     failed = sum(r["status"] == "failed" for r in results)
     lines.append(f"  {passed} passed, {failed} failed, {len(results) - passed - failed} skipped")

@@ -42,6 +42,17 @@ def load_config(path=CONFIG):
     return cfg
 
 
+def stock_lines(cfg, environ):
+    """FOLLOW-UP 31 RF4: the stock-footage route in plain words. Pexels was dropped on 2026-12-10 (it issues no new keys) and is NEVER asked for; Pixabay is the route: set or not set by NAME only (the value is never printed).
+    An older line from a renderer that still says 'add PEXELS_API_KEY / PIXABAY_API_KEY' is answered here: only PIXABAY_API_KEY matters."""
+    pix = bool((environ.get("PIXABAY_API_KEY") or "").strip())
+    src = stock_source(cfg, environ)
+    if pix:
+        return [f"stock footage: PIXABAY_API_KEY is SET; footage is fetched from {src} (Pexels is dropped: no PEXELS_API_KEY is needed or asked for)"]
+    return ["stock footage: PIXABAY_API_KEY is NOT SET, so no stock clips can be fetched; the slideshow of the brand's own pictures still renders. Add the PIXABAY_API_KEY secret in GitHub Secrets (free, no card, pixabay.com/api/docs). "
+            "Pexels is dropped: no PEXELS_API_KEY is needed or asked for"]
+
+
 def stock_source(cfg, environ):
     """Where MoneyPrinterTurbo takes its stock footage from: 'pexels' or 'pixabay' (both free, no card). `auto` uses Pexels when a Pexels key exists and otherwise PIXABAY: Pexels has paused new key issuance (checked 2026-11-23),
     so Pixabay is the default until a Pexels key can be created. The keys themselves live in MoneyPrinterTurbo's own configuration on the host, not in this tool."""

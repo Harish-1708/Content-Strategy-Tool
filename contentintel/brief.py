@@ -511,19 +511,37 @@ REDECIDE_SYSTEM = ("You read a finished creative brief and decide WHO its concep
                    "\"concepts\": [{\"n\": 1, \"framing\": \"buyer or recipient or self or unclear\", \"why\": \"the words that show it\"}]}")
 
 
-def redecide_framing(record, brand_name, client, timeout=None):
+def redecide_framing(record, brand_name, client, timeout=None, why_out=None):
     """F29: the framing of an older brief decided the way a new brief's framing is, by the model from the brief's OWN evidence (not a code guess). Returns the framing record with per-concept labels, or None when no usable answer came (the code-derived label then stands, said so)."""
     content = record.get("content") or {}
     lines = [f"Brand: {brand_name}", f"The ask: {record.get('ask') or ''}", f"Audience line: {content.get('audience') or ''}", f"Objective: {content.get('objective') or ''}"]
     for n, c in enumerate(content.get("concepts") or [], start=1):
         lines.append(f"Concept {n} ({c.get('name', '')}): hook: {c.get('hook', '')} | alt hook: {c.get('alt_hook', '')} | script: {str(c.get('script', ''))[:400]} | cta: {c.get('cta', '')}")
-    try:
-        got = _call_within_budget(client, REDECIDE_SYSTEM, "\n".join(lines), 900, timeout)
-    except Exception:                                                                       # noqa: BLE001
+    why_out = why_out if why_out is not None else []
+    routed = getattr(client, "_routed", getattr(getattr(client, "inner", None), "_routed", client))
+    got = None
+    for attempt in (1, 2):                                                                  # FOLLOW-UP 31 RF1: a FAST failure (a refused or unusable reply) is asked once more (the pool moves on to its next provider); a timeout is never asked again on the same client (the first call may still be running)
+        t0 = __import__("time").monotonic()
+        try:
+            got = _call_within_budget(client, REDECIDE_SYSTEM, "\n".join(lines), 900, timeout)
+        except Exception as exc:                                                            # noqa: BLE001 - the reason is KEPT (Brief #29/#30 said only 'no usable answer' 13 times)
+            notes = [str(n) for n in (getattr(routed, "notes", None) or [])][-1:]
+            route = str(getattr(routed, "last_route", "") or "no provider answered")
+            why_out.append(f"attempt {attempt}: {exc.__class__.__name__}: {str(exc)[:140]} (last route: {route}{'; ' + notes[0][:160] if notes else ''}) after {round(__import__('time').monotonic() - t0)}s")
+            if "time budget" in str(exc) or "given up after" in str(exc) or attempt == 2:
+                return None
+            continue
+        fr = got.get("framing") if isinstance(got, dict) else None
+        if isinstance(fr, dict) and str(fr.get("decision") or "").strip():
+            why_out.append(f"attempt {attempt}: answered by {getattr(routed, 'last_route', '') or 'the pool'} in {round(__import__('time').monotonic() - t0)}s")
+            break
+        why_out.append(f"attempt {attempt}: the reply was not a usable framing (no 'decision'; keys: {', '.join(sorted(got)[:6]) if isinstance(got, dict) else type(got).__name__}) from {getattr(routed, 'last_route', '') or 'the pool'}")
+        got = None
+        if attempt == 2:
+            return None
+    if got is None:
         return None
-    fr = got.get("framing") if isinstance(got, dict) else None
-    if not isinstance(fr, dict) or not str(fr.get("decision") or "").strip():
-        return None
+    fr = got.get("framing")
     try:
         conf = max(0.0, min(1.0, float(fr.get("confidence"))))
     except (TypeError, ValueError):
@@ -539,7 +557,7 @@ def redecide_framing(record, brand_name, client, timeout=None):
             "per_concept": [per.get(n, ("unclear", ""))[0] for n in range(1, count + 1)], "evidence": [per.get(n, ("", ""))[1] for n in range(1, count + 1)]}
 
 
-def redecide_stored(store, slug, brand_name, client, limit=20, per_call=90, total=720, say=None):
+def redecide_stored(store, slug, brand_name, client, limit=20, per_call=100, total=720, say=None):
     """Every saved brief whose framing was only worked out by code (or is missing) is decided by the model from its own evidence. FOLLOW-UP 30 (Brief #26/#27 hung for 42 minutes with an empty log): every model call is now given up after `per_call` seconds and the brief skipped (it is tried again next run), the whole pass stops after `total` seconds and says what it left, and a progress line is said BEFORE every call so a hang shows where it stopped. Returns [(id, decision, per_concept) or (id, None, reason)]; the brief text is never changed."""
     import time as _time
     say = say or (lambda line: None)
@@ -555,15 +573,16 @@ def redecide_stored(store, slug, brand_name, client, limit=20, per_call=90, tota
             break
         say(f"{slug}: {record['id']}: asking the model for its framing ({n} of {len(todo)}, {round(_time.monotonic() - started)}s used)")
         t0 = _time.monotonic()
-        got = redecide_framing(record, brand_name, client, timeout=min(per_call, left))
+        why = []
+        got = redecide_framing(record, brand_name, client, timeout=min(per_call, left), why_out=why)
         if got is None:
-            out.append((record["id"], None, f"no usable answer in {round(_time.monotonic() - t0)}s (slow provider or unusable reply): the code-derived label stands and it is tried again next run"))
+            out.append((record["id"], None, f"no usable answer in {round(_time.monotonic() - t0)}s: the code-derived label stands and it is tried again next run. Why: " + (" | ".join(why) or "no reason was reported")))
             say(f"{slug}: {record['id']}: " + out[-1][2])
             continue
         record["framing"] = got
         store.write_brief(slug, record)
         out.append((record["id"], got["decision"], got["per_concept"]))
-        say(f"{slug}: {record['id']}: framing re-decided from its own evidence: {got['decision']} ({', '.join(got['per_concept'])}) in {round(_time.monotonic() - t0)}s")
+        say(f"{slug}: {record['id']}: framing re-decided from its own evidence: {got['decision']} ({', '.join(got['per_concept'])}) in {round(_time.monotonic() - t0)}s; {' | '.join(why)}")
     decided = sum(1 for o in out if o[1])
     say(f"{slug}: framing re-decide done: {decided} decided, {len(out) - decided} not answered, {max(0, len(todo) - len(out))} not reached, {round(_time.monotonic() - started)}s")
     return out
@@ -695,15 +714,22 @@ def _call_within_budget(claude, system, user, max_tokens, left):
     """F29 5.5: the 35-minute budget is REAL: one model call may not run past what is left of it. A call still running when the budget ends is given up (BriefError, which the revision loop turns into 'the version before it is kept', so the work done so far is saved and the summary says what was cut). With no budget the call is made directly, as before."""
     if left is None:
         return claude.json_task(system, user, max_tokens=max_tokens)
-    from concurrent.futures import ThreadPoolExecutor, TimeoutError as _Timeout
-    pool_ = ThreadPoolExecutor(max_workers=1)
-    fut = pool_.submit(claude.json_task, system, user, max_tokens=max_tokens)
-    try:
-        return fut.result(timeout=max(1.0, left))
-    except _Timeout:
-        raise BriefError(f"this brief's time budget ended while the {_CLOCK.get('step') or 'model'} call was still running (it was given up after {max(1, round(left))} second(s); work saved so far is kept)") from None
-    finally:
-        pool_.shutdown(wait=False)
+    import threading
+    box = {}
+
+    def _work():
+        try:
+            box["value"] = claude.json_task(system, user, max_tokens=max_tokens)
+        except BaseException as exc:                                                       # noqa: BLE001 - handed back to the caller, never lost in the thread
+            box["error"] = exc
+    worker = threading.Thread(target=_work, daemon=True, name="budgeted-model-call")      # FOLLOW-UP 31 RF1: a DAEMON thread: a call given up on can no longer keep the whole process alive at exit (Brief #29/#30 ended their work at ~12 min but the step ran 24-37 min waiting for the abandoned calls)
+    worker.start()
+    worker.join(timeout=max(1.0, left))
+    if worker.is_alive():
+        raise BriefError(f"this brief's time budget ended while the {_CLOCK.get('step') or 'model'} call was still running (it was given up after {max(1, round(left))} second(s); work saved so far is kept)")
+    if "error" in box:
+        raise box["error"]
+    return box.get("value")
 
 
 def counted_json(claude, budget, system, user, max_tokens):
@@ -1267,6 +1293,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
             print(_line, flush=True)
         if offer_check.get("attempts") and not any(a["ok"] for a in offer_check["attempts"]):
             print(f"offer read: EVERY route failed for '{offer_check['asked']}': the offer is left blank for review, never printed unverified", flush=True)
+        if offer_check.get("adopted"):
+            print(f"offer read: asked '{offer_check['asked']}', the site says '{offer_check['offer']}': the brief uses the site's phrase ({offer_check['reason']})", flush=True)     # FOLLOW-UP 31 RF12: the brief USES the live offer and says where it came from
         offer = offer_check["offer"]                                                                                          # what is not verified is dropped here: nothing downstream can print it
     import copy
     import dataclasses

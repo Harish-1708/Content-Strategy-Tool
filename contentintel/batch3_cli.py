@@ -331,6 +331,8 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
     It never publishes: no step does."""
     environ = environ if environ is not None else os.environ
     cfg = MPT.load_config(args.mpt_config)
+    for _line in MPT.stock_lines(cfg, environ):
+        print(_line)                                                                                    # FOLLOW-UP 31 RF4: which stock-footage route is configured, said plainly (a name, never a value); Pexels is dropped
     try:
         MPT.ensure_on(cfg, environ)
         reachable = True

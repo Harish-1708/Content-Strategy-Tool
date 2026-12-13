@@ -220,6 +220,31 @@ def verify(offer, site):
     return False, "", f"the site's offers today are: {shown}. None of them matches '{offer}' (the amount, every condition such as 'over $128' or 'with 3+ robes', and for an offer with no number the wording must all be on the site)"
 
 
+_GENERIC_OFFER_WORDS = frozenset({"week", "weekend", "today", "now", "tonight", "this", "only", "limited", "time", "sale", "ends", "hurry", "shop", "your", "all", "site", "store"})    # words that name WHEN or HOW BROADLY, never a product: the site may carry them when the ask does not
+
+
+def adopt(offer, site):
+    """FOLLOW-UP 31 RF12 (Brief #32): an asked offer that is NOT verified word for word, but whose MAIN AMOUNT the site itself states ('50% off 2+ robes' asked; the site says '50% off 2+'), is not a reason to fail the whole brief:
+    the brief uses the SITE's own phrase, exactly as the site shows it (so its conditions stay bound to the same statement), and says so. Returns (site_phrase, page it came from) or ('', ''). Never invents: only a phrase read from the site is ever returned,
+    and an offer with no number ('free shipping') is never adopted (there is no amount to tie it to)."""
+    o_main, _o_cond = _main_and_conditions(" ".join(str(offer or "").split()))
+    if not o_main:
+        return "", ""
+    o_words = _content_words(offer)
+    best = None
+    for phrase in site.get("offers") or []:
+        if _main_and_conditions(phrase)[0] != o_main:
+            continue
+        if (_content_words(phrase) - o_words - _GENERIC_OFFER_WORDS) or _main_and_conditions(phrase)[1] != _main_and_conditions(offer)[1]:       # the site's phrase names something the ask does not ('30% off pants' for '30% off robes') or restricts differently ('over $128'): a DIFFERENT subject or condition is never swapped in
+            continue
+        missing = len(o_words - _content_words(phrase))
+        if best is None or missing < best[0]:
+            best = (missing, phrase)
+    if best is None:
+        return "", ""
+    return best[1], (site.get("came_from") or {}).get(best[1].lower(), site.get("url", ""))
+
+
 EXTRA_PAGES = ("/collections/all", "/collections", "/pages/sale", "/products")
 
 
@@ -254,8 +279,14 @@ def check(domain, offer, http=None, now=""):
     if not ok:
         site = read_more(domain, site, http, now)                                            # the home page did not settle it: the collection and sale pages are read as well
         ok, phrase, reason = verify(offer, site)
+    adopted = ""
+    if not ok:
+        adopted, adopted_from = adopt(offer, site)
+        if adopted:
+            ok, phrase = True, adopted
+            reason = f"the asked offer '{offer}' is not on the site word for word, so the brief uses the site's own phrase for the same amount: '{adopted}' (from {adopted_from or 'the home page'}); the site's wording and conditions are kept exactly"
     attempts = routes.attempts if routes is not None else []
     if routes is not None and not ok and not any(a["ok"] for a in attempts):
         reason = (reason + " " if reason else "") + "Every read route failed, so the offer is left blank for review (never guessed)."
-    return {"attempts": attempts, "attempt_lines": routes.lines() if routes is not None else [], "offer": offer if ok else "", "verified": ok, "site_phrase": phrase, "reason": reason, "checked_at": now, "site_offers": site.get("offers", []), "pages_read": site.get("pages_read") or [site.get("url", "")],
+    return {"attempts": attempts, "attempt_lines": routes.lines() if routes is not None else [], "adopted": bool(adopted), "offer": (adopted or offer) if ok else "", "verified": ok, "site_phrase": phrase, "reason": reason, "checked_at": now, "site_offers": site.get("offers", []), "pages_read": site.get("pages_read") or [site.get("url", "")],
             "site_phrase_page": (site.get("came_from") or {}).get(phrase.lower(), site.get("url", "")) if ok and phrase else ""}

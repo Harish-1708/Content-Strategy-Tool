@@ -753,7 +753,7 @@ def _brief(args, store):
         try:
             settings0 = ib_mod.load_settings(args.research_config)
             csettings0 = collectors_mod.load_collector_settings(args.research_config)
-            client0 = _job_client(_routed(_claude(csettings0, settings0.brief_models[0]), "brief", args, store), "brief")
+            client0 = _job_client(_routed(_claude(csettings0, settings0.brief_models[0]), "brief", args, store), "framing")           # FOLLOW-UP 31 RF1/RF3: the framing question is a short yes/no-style classification: it has its OWN ranked lane (framing_json), not the long-brief lane that timed out 13 times
             brief_mod.redecide_stored(store, brand.slug, brand.name, client0, say=lambda line: print(line, flush=True))
         except Exception as exc:                                                              # noqa: BLE001 - the code-derived labels stand
             print(f"{brand.slug}: framing re-decide skipped: {exc.__class__.__name__}: {str(exc)[:120]}")

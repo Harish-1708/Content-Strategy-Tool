@@ -439,7 +439,10 @@ def monitor(voice, latest, judge=None):
         lines.append("voice quality monitor: expected items found through specific topics; got 0 items under a generic category label: nothing to drop")
     for label, (terms, how) in sorted(corrected.items()):
         lines.append(f"voice quality monitor: corrected search term(s) for '{label}': {', '.join(terms)} (from {how}); used from the next search, re-checked then")
-    voice["corrected_terms"] = list(dict.fromkeys(t for terms, _h in corrected.values() for t in terms))[:6]
+    fresh = list(dict.fromkeys(t for terms, _h in corrected.values() for t in terms))[:6]
+    previous = [str(t) for t in ((voice or {}).get("corrected_terms") or [])]
+    voice["corrected_terms"] = fresh or previous[:6]                                                  # FOLLOW-UP 31 RF6: terms already corrected stay in use when this run found nothing new to correct (they were wiped before)
+    lines.append("voice quality monitor: corrected search terms in use: " + (", ".join(voice["corrected_terms"]) + (" (new this run)" if fresh else " (kept from an earlier run)") if voice["corrected_terms"] else "none (the brand's own category names are already specific)"))
     bad_words = {w for g in (generic | {g for g in GENERIC_LABELS}) for w in [g] if w not in vocab}
     keep_topics, off = [], []
     for t in (voice.get("seed_topics") or []):
@@ -448,6 +451,8 @@ def monitor(voice, latest, judge=None):
     if off:
         lines.append(f"voice quality monitor: {len(off)} suggested topic(s) dropped as off-topic (they hinge on a generic label word the brand's own products never use): " + "; ".join(str(o)[:60] for o in off))
     voice["seed_topics"] = keep_topics
+    generic_left = sum(1 for it in voice.get("items", []) if str(it.get("topic") or "").lower() in GENERIC_LABELS) + sum(1 for t in keep_topics if set(re.findall(r"[a-z]{3,}", str(t).lower())) & bad_words and not set(re.findall(r"[a-z]{3,}", str(t).lower())) & vocab)
+    lines.append(f"voice quality monitor: final check: {generic_left} stored item(s) or suggested topic(s) still hinge on a generic category label (expected 0)" + ("" if not generic_left else ": NEEDS ATTENTION"))
     return voice, lines
 
 
