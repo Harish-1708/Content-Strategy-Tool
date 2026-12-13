@@ -193,28 +193,28 @@
  "drive_link": "https://drive.google.com/file/d/1PLvN5GbDDkvmMu1EGqf0oWXj8LGObk2V/view",
  "framing": {
   "alternatives": [
-   "buyer"
-  ],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
-  "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording",
-   "concept 4: shopper wording 'you care with a high-quality gift   Headline: Give'; no receiver wording",
-   "concept 5: no shopper wording; no receiver wording"
-  ],
-  "per_concept": [
-   "unclear",
-   "unclear",
-   "unclear",
-   "buyer",
    "unclear"
   ],
-  "who": "mum",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 4 concept(s) read as unclear, 1 concept(s) read as buyer"
+  "confidence": 0.8,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
+  "evidence": [
+   "The hook 'Get the perfect gift for the man who has everything' implies the buyer is purchasing for someone else",
+   "The hook 'Give a gift that's truly one-of-a-kind' and the option to personalize imply the buyer is purchasing for someone else, likely a dad",
+   "The hook 'Redefined comfort for the modern man' could imply either the buyer is purchasing for themselves or someone else, but the subline 'Give the gift of comfort and style with DudeRobe' suggests b",
+   "The hook 'Give the gift of quality and comfort' and the subline 'DudeRobe is the perfect gift for the man in your life' imply the buyer is purchasing for someone else",
+   "The hook 'Give the gift of choice with a DudeRobe gift card' implies the buyer is purchasing for someone else, giving them the freedom to choose their own gift"
+  ],
+  "per_concept": [
+   "buyer",
+   "buyer",
+   "unclear",
+   "buyer",
+   "buyer"
+  ],
+  "who": "the person deciding to buy for mum's special man or the man in their life",
+  "why": "The ask mentions creating a static ad brief for DudeRobe as a holiday gift for mums, and the audience line is missing but the concepts imply the buyer is purchasing for someone else"
  },
  "id": "BR-0010",
  "items": [

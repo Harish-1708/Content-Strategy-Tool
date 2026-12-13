@@ -192,29 +192,27 @@
  "created": "2026-12-11T06:27:39Z",
  "drive_link": "https://drive.google.com/file/d/15tH1HtDTv4rGMfV7C3R7w1HL6lOLZXWC/view",
  "framing": {
-  "alternatives": [
-   "buyer"
-  ],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "alternatives": [],
+  "confidence": 0.97,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: shopper wording 'your husband a DudeRobe as his holiday gift A holi'; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording",
-   "concept 4: shopper wording 'your husband Give your husband a holiday gift'; no receiver wording",
-   "concept 5: no shopper wording; no receiver wording"
+   "'Mums, give your husband a DudeRobe as his holiday gift' / 'For mums giving a holiday gift to their husband'",
+   "'Holiday gifts for mums to give the family' / 'For mums giving holiday gifts to their husband and kids'",
+   "'Mum, personalize a DudeRobe as a holiday gift for him' / 'For mums adding his name to a personalized holiday gift for him'",
+   "'For mums buying a holiday gift... for your husband' / 'Give your husband a holiday gift he will wear daily, mums'",
+   "'What mums can give him for the holidays: a DudeRobe gift card' / 'For mums giving a holiday gift card so he can choose'"
   ],
   "per_concept": [
    "buyer",
-   "unclear",
-   "unclear",
    "buyer",
-   "unclear"
+   "buyer",
+   "buyer",
+   "buyer"
   ],
-  "who": "mum",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 2 concept(s) read as buyer, 3 concept(s) read as unclear"
+  "who": "Mums shopping for a holiday gift for their husband (and kids)",
+  "why": "The ask, every headline and subline, and both alt hooks explicitly address 'mums' as the person giving the gift, never the wearer."
  },
  "id": "BR-0012",
  "items": [

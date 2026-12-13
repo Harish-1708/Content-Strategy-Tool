@@ -71,18 +71,18 @@
  "drive_link": "https://drive.google.com/file/d/1sgSBLZH4HKiHXPStgpl2uU3PZEnWbWZv/view",
  "framing": {
   "alternatives": [],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "confidence": 1.0,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: no shopper wording; no receiver wording"
+   "Hooks like 'give him something he’ll actually use' speak directly to the gift-giver's dilemma."
   ],
   "per_concept": [
-   "unclear"
+   "buyer"
   ],
-  "who": "",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 1 concept(s) read as unclear"
+  "who": "Women buying for husbands or dads",
+  "why": "The audience line and hooks specifically address the struggle of buying for men who claim to want nothing."
  },
  "id": "BR-0004",
  "items": [

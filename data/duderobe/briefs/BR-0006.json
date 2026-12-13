@@ -131,23 +131,25 @@
  "created": "2026-12-05T07:16:29Z",
  "drive_link": "https://drive.google.com/file/d/1PcWJrjxLvmf6vxLJuZinV7_1M0gOZ_B1/view",
  "framing": {
-  "alternatives": [],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
-  "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording"
-  ],
-  "per_concept": [
-   "unclear",
-   "unclear",
+  "alternatives": [
    "unclear"
   ],
-  "who": "mum",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 3 concept(s) read as unclear"
+  "confidence": 0.8,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer or recipient or self",
+  "derived_afterwards": false,
+  "evidence": [
+   "The hook 'The gift she'll actually use this season' and subline 'Mom & LittleDude bundle - cozy robes for her and the little one' suggest the ad is speaking to the buyer about the recipient (mom).",
+   "The hook 'Let Mom pick her perfect comfort' and subline 'DudeRobe gift card - the choice she'll love' indicate the ad is speaking to the buyer about the recipient (mom) again.",
+   "The hook 'When he says he wants nothing, give him this' could imply the ad speaks to the buyer about a recipient (him), but the brand is DudeRobe, which might suggest the ad is actually for the buyer "
+  ],
+  "per_concept": [
+   "recipient",
+   "recipient",
+   "unclear"
+  ],
+  "who": "the person the hooks speak to",
+  "why": "The audience line mentions women shopping for gifts for their mothers or for themselves, indicating multiple potential roles."
  },
  "id": "BR-0006",
  "items": [

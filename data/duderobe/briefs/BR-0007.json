@@ -132,24 +132,25 @@
  "drive_link": "https://drive.google.com/file/d/1bvT1MmvSTiGW5WrIz6KtPCXOazeE4xhC/view",
  "framing": {
   "alternatives": [
-   "buyer"
+   "Self-buyers for the SheRobe concept",
+   "Recipient-facing if read as gift-reveal copy"
   ],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "confidence": 0.85,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: shopper wording 'you want to give her the best Give the gift'; no receiver wording"
+   "'The gift she'll actually use this season,' 'Wrap Mom in comfort,' 'cozy robes for her and the little one' — the shopper is addressed as the one wrapping and gifting to Mom",
+   "'Let Mom pick her perfect comfort,' 'the choice she'll love,' 'Buy a gift card today' — third-person 'Mom' and a purchase CTA to the giver",
+   "'When you want to give her the best,' 'the ultimate comfort gift for mom,' 'Shop the SheRobe now' — 'you' gives, 'her/mom' receives"
   ],
   "per_concept": [
-   "unclear",
-   "unclear",
+   "buyer",
+   "buyer",
    "buyer"
   ],
-  "who": "mum",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 2 concept(s) read as unclear, 1 concept(s) read as buyer"
+  "who": "women buying holiday gifts for their mothers (or themselves)",
+  "why": "The ask specifies 'holiday gift for mums,' the audience line names women shopping for their mothers or themselves, and every hook and CTA is written in the giver's voice ('The gift she'll actually use,' 'Let Mom pick,' 'Shop the SheRobe now')."
  },
  "id": "BR-0007",
  "items": [

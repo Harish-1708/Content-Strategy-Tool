@@ -160,23 +160,25 @@
  "created": "2026-12-11T20:55:59Z",
  "drive_link": "https://drive.google.com/file/d/1WZYg8m5oU6TzPU8Jmy4UQx-87xxBOWvP/view",
  "framing": {
-  "alternatives": [],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "alternatives": [
+   "Could partly read as self if a mum sees it and buys for herself, but the language is gift-directed"
+  ],
+  "confidence": 0.9,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording"
+   "'Still searching for a cozy holiday gift for the mum who does it all?' and 'Give her the comfort she deserves' speak to the shopper about a recipient; bundle with kids version implies family gift-give",
+   "'wrap mum in a robe she'll actually want to wear' and 'Discover the SheRobe' address the gift-giver; the quote oddly praises a husband's robe, which muddies but doesn't shift the framing.",
+   "'Not sure which robe she'll love? Let her choose' and 'lets mum select the style' speak to a shopper deciding on behalf of the recipient."
   ],
   "per_concept": [
-   "unclear",
-   "unclear",
-   "unclear"
+   "buyer",
+   "buyer",
+   "buyer"
   ],
-  "who": "mum",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 3 concept(s) read as unclear"
+  "who": "Gift-givers shopping for the mum in their life (spouses, children, friends)",
+  "why": "The ask, audience line, and every hook address the shopper ('Still searching...', 'wrap mum in...', 'Let her choose'), positioning the mum as the third-party recipient."
  },
  "id": "BR-0014",
  "items": [

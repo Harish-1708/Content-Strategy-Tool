@@ -131,24 +131,24 @@
  "drive_link": "https://drive.google.com/file/d/1MTLJGKnoaBzOptlSdtLV3AtMQubDUR5H/view",
  "framing": {
   "alternatives": [
-   "buyer"
+   "other readings, or none"
   ],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "confidence": 0.0,
+  "decided_afterwards_by_model": true,
+  "decision": "one or two words",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: shopper wording 'you for the coziest gift'; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording"
+   "The hooks and script address the person buying the gift for someone who said they want nothing.",
+   "The hooks and script target the person buying a gift for someone who appreciates practical comfort.",
+   "The hooks and script focus on the person buying a gift for the whole family."
   ],
   "per_concept": [
-   "unclear",
    "buyer",
-   "unclear"
+   "buyer",
+   "buyer"
   ],
-  "who": "",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 2 concept(s) read as unclear, 1 concept(s) read as buyer"
+  "who": "the person the hooks speak to",
+  "why": "one sentence naming the evidence"
  },
  "id": "BR-0003",
  "items": [

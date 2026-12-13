@@ -131,23 +131,26 @@
  "created": "2026-12-03T13:18:51Z",
  "drive_link": "https://drive.google.com/file/d/10AkmkS48n6mcX0dqMloWfWjFAbkds2O0/view",
  "framing": {
-  "alternatives": [],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "alternatives": [
+   "recipient-facing for Concept 1 where the hook addresses 'she'",
+   "self-buyer for the 'or for themselves' slice"
+  ],
+  "confidence": 0.72,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording"
+   "'The gift she'll actually use' and 'Wrap Mom in comfort' — the shopper is told what she'll use, addressed about Mom",
+   "'Let Mom pick her perfect comfort' and 'Give her the freedom to choose' — the giver is instructed to hand over choice",
+   "'When he says he wants nothing, give him this' — buyer addressing a male recipient, but 'him' conflicts with the mum-gift ask; readings: buyer (a woman gifting a man), recipient (the man himself), sel"
   ],
   "per_concept": [
-   "unclear",
-   "unclear",
+   "buyer",
+   "buyer",
    "unclear"
   ],
-  "who": "mum",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 3 concept(s) read as unclear"
+  "who": "women buying gifts for their mothers or themselves",
+  "why": "The ask targets mums as holiday gifts and the audience line names women shopping for mothers or themselves, so the hooks are written to the gift-giver."
  },
  "id": "BR-0005",
  "items": [
