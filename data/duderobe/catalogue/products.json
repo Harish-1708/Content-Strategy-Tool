@@ -2088,7 +2088,7 @@
      "title": "Black / L-XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 39307877875793,
      "options": [
@@ -2633,7 +2633,7 @@
      "title": "Black / L-XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 39369897508945,
      "options": [
@@ -2738,7 +2738,7 @@
      "title": "Grey / Extra Small"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974048030,
      "options": [
@@ -2810,7 +2810,7 @@
      "title": "Rose / Extra Small"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974179102,
      "options": [
@@ -2882,7 +2882,7 @@
      "title": "Mauve / Extra Small"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974310174,
      "options": [
