@@ -8508,22 +8508,27 @@
             "cost_usd": 0.0,
             "requests": 1,
             "tokens": 2913
+          },
+          "competitor_intelligence": {
+            "cost_usd": 0.0,
+            "requests": 44,
+            "tokens": 22968
           }
         },
         "by_model": {
           "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
             "cost_usd": 0.0,
-            "requests": 16,
-            "tokens_in": 9518,
-            "tokens_out": 524
+            "requests": 53,
+            "tokens_in": 26436,
+            "tokens_out": 4346
           }
         },
         "cost_usd": 0.0,
         "failures": 16,
-        "latency_ms": 24090,
-        "requests": 16,
-        "tokens_in": 9518,
-        "tokens_out": 524
+        "latency_ms": 125401,
+        "requests": 53,
+        "tokens_in": 26436,
+        "tokens_out": 4346
       },
       "cohere": {
         "by_lane": {
@@ -8536,18 +8541,23 @@
             "cost_usd": 0.0,
             "requests": 1,
             "tokens": 0
+          },
+          "competitor_intelligence": {
+            "cost_usd": 0.0,
+            "requests": 24,
+            "tokens": 0
           }
         },
         "by_model": {
           "command-a-03-2025": {
             "cost_usd": 0.0,
-            "requests": 16,
+            "requests": 31,
             "tokens_in": 0,
             "tokens_out": 0
           },
           "command-a-reasoning-08-2025": {
             "cost_usd": 0.0,
-            "requests": 16,
+            "requests": 10,
             "tokens_in": 0,
             "tokens_out": 0
           },
@@ -8565,9 +8575,9 @@
           }
         },
         "cost_usd": 0.0,
-        "failures": 64,
+        "failures": 57,
         "latency_ms": 0,
-        "requests": 64,
+        "requests": 57,
         "tokens_in": 0,
         "tokens_out": 0
       },
@@ -8587,14 +8597,19 @@
             "cost_usd": 0.0,
             "requests": 7,
             "tokens": 386
+          },
+          "competitor_intelligence": {
+            "cost_usd": 0.0,
+            "requests": 7,
+            "tokens": 2624
           }
         },
         "by_model": {
           "gemini-3.5-flash": {
             "cost_usd": 0.0,
-            "requests": 16,
-            "tokens_in": 4530,
-            "tokens_out": 140
+            "requests": 18,
+            "tokens_in": 1967,
+            "tokens_out": 524
           },
           "gemma-4-26b-a4b-it": {
             "cost_usd": 0.0,
@@ -8604,17 +8619,17 @@
           },
           "gemma-4-31b-it": {
             "cost_usd": 0.0,
-            "requests": 16,
-            "tokens_in": 5146,
-            "tokens_out": 346
+            "requests": 10,
+            "tokens_in": 3146,
+            "tokens_out": 303
           }
         },
         "cost_usd": 0.0,
-        "failures": 48,
-        "latency_ms": 182123,
-        "requests": 48,
-        "tokens_in": 12197,
-        "tokens_out": 893
+        "failures": 35,
+        "latency_ms": 182004,
+        "requests": 41,
+        "tokens_in": 5722,
+        "tokens_out": 865
       },
       "groq": {
         "by_lane": {
@@ -8632,28 +8647,33 @@
             "cost_usd": 0.0,
             "requests": 7,
             "tokens": 0
+          },
+          "competitor_intelligence": {
+            "cost_usd": 0.0,
+            "requests": 50,
+            "tokens": 33281
           }
         },
         "by_model": {
           "openai/gpt-oss-120b": {
             "cost_usd": 0.0,
-            "requests": 16,
-            "tokens_in": 10486,
-            "tokens_out": 10072
+            "requests": 59,
+            "tokens_in": 31129,
+            "tokens_out": 28656
           },
           "openai/gpt-oss-20b": {
             "cost_usd": 0.0,
-            "requests": 16,
-            "tokens_in": 10486,
-            "tokens_out": 15806
+            "requests": 35,
+            "tokens_in": 26916,
+            "tokens_out": 34940
           }
         },
         "cost_usd": 0.0,
-        "failures": 32,
-        "latency_ms": 44863,
-        "requests": 32,
-        "tokens_in": 20972,
-        "tokens_out": 25878
+        "failures": 44,
+        "latency_ms": 111931,
+        "requests": 94,
+        "tokens_in": 58045,
+        "tokens_out": 63596
       },
       "kilo": {
         "by_lane": {
@@ -8666,26 +8686,31 @@
             "cost_usd": 0.0,
             "requests": 2,
             "tokens": 0
+          },
+          "competitor_intelligence": {
+            "cost_usd": 0.0,
+            "requests": 2,
+            "tokens": 0
           }
         },
         "by_model": {
           "kilo-auto/free": {
             "cost_usd": 0.0,
-            "requests": 16,
+            "requests": 10,
             "tokens_in": 3614,
             "tokens_out": 20152
           },
           "nvidia/nemotron-3.5-super-vl:free": {
             "cost_usd": 0.0,
-            "requests": 16,
+            "requests": 10,
             "tokens_in": 3206,
             "tokens_out": 18092
           }
         },
         "cost_usd": 0.0,
-        "failures": 32,
+        "failures": 20,
         "latency_ms": 429423,
-        "requests": 32,
+        "requests": 20,
         "tokens_in": 6820,
         "tokens_out": 38244
       },
@@ -8945,14 +8970,19 @@
             "cost_usd": 0.0,
             "requests": 3,
             "tokens": 0
+          },
+          "competitor_intelligence": {
+            "cost_usd": 0.0,
+            "requests": 3,
+            "tokens": 3105
           }
         },
         "by_model": {
           "glm-4.5-flash": {
             "cost_usd": 0.0,
-            "requests": 16,
-            "tokens_in": 1991,
-            "tokens_out": 3415
+            "requests": 10,
+            "tokens_in": 1207,
+            "tokens_out": 1703
           },
           "glm-4.6v-flash": {
             "cost_usd": 0.0,
@@ -8962,17 +8992,17 @@
           },
           "glm-4.7-flash": {
             "cost_usd": 0.0,
-            "requests": 16,
-            "tokens_in": 612,
-            "tokens_out": 2499
+            "requests": 14,
+            "tokens_in": 1042,
+            "tokens_out": 3859
           }
         },
         "cost_usd": 0.0,
-        "failures": 48,
-        "latency_ms": 203023,
-        "requests": 48,
-        "tokens_in": 3043,
-        "tokens_out": 6981
+        "failures": 32,
+        "latency_ms": 189714,
+        "requests": 33,
+        "tokens_in": 2689,
+        "tokens_out": 6629
       }
     }
   }
