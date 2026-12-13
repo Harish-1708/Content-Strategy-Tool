@@ -36,6 +36,7 @@ class Lane:
     max_tokens: int
     min_confidence: float
     needs: tuple = ("text",)                    # what the job needs a model to be able to do (text, vision, tools): a model that cannot is never tried for this lane, whatever else is available
+    timeout_seconds: int = 0                    # FOLLOW-UP 31 RF1: how long ONE provider may take for this lane's call (0 = the provider's own, at least 90 s). A short-answer lane sets it small, so a provider that hangs costs seconds, not the whole call budget
     use_pool: bool = True                       # after its own preferred routes, the lane may draw on the shared pool (every approved model, available everywhere)
 
 
@@ -56,7 +57,7 @@ def load_lanes(path=DEFAULT_PATH, registry=None):
     for name, d in raw["lanes"].items():
         where = f"lanes.{name}"
         allowed = ("description", "max_data_class", "chain", "claude_fallback", "claude_leads", "output", "forbid", "review", "review_sample_every",
-                   "allow_experimental", "max_tokens", "min_confidence", "claude_model", "use_pool", "needs")
+                   "allow_experimental", "max_tokens", "min_confidence", "claude_model", "use_pool", "needs", "timeout_seconds")
         extra = sorted(set(d) - set(allowed))
         if extra:
             raise LaneError(f"{where}: unknown setting(s) {', '.join(extra)}")
@@ -87,6 +88,8 @@ def load_lanes(path=DEFAULT_PATH, registry=None):
         claude_model = str(d.get("claude_model", "claude-haiku-5-5"))
         if registry is not None and d.get("claude_fallback") and not registry.model_ok("claude", claude_model):
             raise LaneError(f"{where}.claude_model {claude_model!r} is not an approved Claude model")
+        if "timeout_seconds" in d and not (isinstance(d["timeout_seconds"], int) and not isinstance(d["timeout_seconds"], bool) and 5 <= d["timeout_seconds"] <= 120):
+            raise LaneError(f"{where}.timeout_seconds must be a whole number of seconds from 5 to 120")
         if "use_pool" in d and not isinstance(d["use_pool"], bool):
             raise LaneError(f"{where}.use_pool must be true or false")
         needs = d.get("needs", ["text"])
@@ -99,7 +102,7 @@ def load_lanes(path=DEFAULT_PATH, registry=None):
                          claude_fallback=bool(d.get("claude_fallback", False)), claude_model=claude_model, claude_leads=bool(d.get("claude_leads", False)), output=output,
                          forbid=tuple(d.get("forbid") or ()), review=review, review_sample_every=int(d.get("review_sample_every", 0) or 0),
                          allow_experimental=bool(d.get("allow_experimental", False)), max_tokens=int(d.get("max_tokens", 1200)), min_confidence=float(mc),
-                         use_pool=bool(d.get("use_pool", True)), needs=tuple(dict.fromkeys(needs)))
+                         use_pool=bool(d.get("use_pool", True)), timeout_seconds=int(d.get("timeout_seconds", 0)), needs=tuple(dict.fromkeys(needs)))
     return out
 
 

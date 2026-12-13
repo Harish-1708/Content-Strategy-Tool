@@ -221,6 +221,8 @@ class Router:
             while True:
                 try:
                     extra = {"timeout": max(90, provider.timeout_seconds)} if getattr(provider, "timeout_seconds", 0) else {}
+                    if getattr(lane, "timeout_seconds", 0):
+                        extra = {"timeout": lane.timeout_seconds}                    # FOLLOW-UP 31 RF1: a lane for a short answer limits ONE provider's call (a provider that hangs costs seconds, then the next provider is tried)
                     comp = client.complete(route, system, prompt, cap, expect_platform=provider.gateway_platform if pid != CLAUDE else None, lane=lane.name, **extra)
                     break
                 except Exception as exc:       # every failure of every client is classified; none can end the run

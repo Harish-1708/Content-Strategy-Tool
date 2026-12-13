@@ -15,7 +15,7 @@ ACCOUNT_PROBE_CANDIDATES = [
     {"platform": "tiktok", "name": "probebrandfans", "url": "https://www.tiktok.com/@probebrandfans", "title": "Probe Brand fan page (@probebrandfans) | TikTok", "snippet": "Unofficial fan account that reposts Probe Brand videos. Not affiliated."},
     {"platform": "tiktok", "name": "probebrandsfoods", "url": "https://www.tiktok.com/@probebrandsfoods", "title": "Probe Brands Foods (@probebrandsfoods) | TikTok", "snippet": "Snacks and sauces from a different company that has a similar name."}]
 
-JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "idea_score_json")
+JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "idea_score_json")
 RANKINGS_FILE = "ai_rankings.json"                                               # under data/_shared
 
 PAGE = ("Probe Brand makes soft overalls for adults. The company was founded in 2017 in a small studio in Portland. Its overalls are cut from heavy organic cotton and sold directly online. "
@@ -121,7 +121,17 @@ def probes():
         want = {ACCOUNT_PROBE_CANDIDATES[0]["url"]: True, ACCOUNT_PROBE_CANDIDATES[1]["url"]: False, ACCOUNT_PROBE_CANDIDATES[2]["url"]: False}
         return round(sum(1 for url, official in want.items() if url in verdicts and verdicts[url][0] is official) / 3, 3)
     account_user = ("Brand: Probe Brand\nWebsite: probebrand.example\nCandidates:\n" + "\n".join(f"- {c['platform']} | {c['url']} | title: {c['title']} | snippet: {c['snippet']}" for c in ACCOUNT_PROBE_CANDIDATES))
-    extra = {"account_verify_json": [(AFD.VERIFY_SYSTEM, account_user, account_score)], "seed_judge_json": [(SJ.SYSTEM, seed_user, seed_score)], "brief_review_json": [(VAL.REVIEW_SYSTEM, review_user, review_score)], "claim_verify_json": [(VC.QUERY_SYSTEM, "Brand: Probe Brand\nClaim: Probe Brand won the 2026 Probe Innovation Award.", query_score), (VC.CHECK_SYSTEM, verify_user, verify_score)],
+    from .. import brief as BRF
+
+    def framing_score(out):                                           # FOLLOW-UP 31 RF1: a usable answer decides, names the buyer for a gift ask and labels every concept
+        fr = out.get("framing") if isinstance(out, dict) else None
+        rows = out.get("concepts") if isinstance(out, dict) else None
+        return round(0.4 * bool(isinstance(fr, dict) and str(fr.get("decision") or "").strip()) + 0.3 * bool(isinstance(fr, dict) and "buyer" in str(fr.get("decision") or "").lower())
+                     + 0.3 * bool(isinstance(rows, list) and len(rows) == 2 and all(isinstance(x, dict) and str(x.get("framing") or "").strip() for x in rows)), 3)
+    framing_user = ("Brand: Probe Brand\nThe ask: a holiday gift video for people buying overalls for their mums\nAudience line: adults choosing a gift for someone they love\nObjective: sell gifts\n"
+                    "Concept 1 (Gift note): hook: Your mum will live in these this winter | alt hook: The gift she will not return | script: You pick the colour, she gets the comfort. | cta: Order a gift\n"
+                    "Concept 2 (Unwrap): hook: Watch her face when she opens the box | alt hook: none | script: She opens the box and smiles. | cta: Send one today")
+    extra = {"framing_json": [(BRF.REDECIDE_SYSTEM, framing_user, framing_score)], "account_verify_json": [(AFD.VERIFY_SYSTEM, account_user, account_score)], "seed_judge_json": [(SJ.SYSTEM, seed_user, seed_score)], "brief_review_json": [(VAL.REVIEW_SYSTEM, review_user, review_score)], "claim_verify_json": [(VC.QUERY_SYSTEM, "Brand: Probe Brand\nClaim: Probe Brand won the 2026 Probe Innovation Award.", query_score), (VC.CHECK_SYSTEM, verify_user, verify_score)],
              "brief_json": [(BF.BRIEF_SYSTEM, "Ask: a short video for Probe Brand's organic cotton overalls.\nFacts you may state: Probe Brand overalls are cut from organic cotton and sold online.\nWrite 1 concept.", brief_score)]}
     extra.update(ST.probes())
     from .. import seo_port as SEO
