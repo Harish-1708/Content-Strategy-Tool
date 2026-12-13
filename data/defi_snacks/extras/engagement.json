@@ -1,30 +1,30 @@
 {
- "ads": 1095,
- "at": "2026-12-12T11:46:35Z",
+ "ads": 1155,
+ "at": "2026-12-13T07:35:55Z",
  "by_basis": {
-  "words": 5
+  "words": 6
  },
  "lines": [
-  "Public engagement matched to 5 of 1095 ad(s) (0% coverage); a proxy only.",
+  "Public engagement matched to 6 of 1155 ad(s) (1% coverage); a proxy only.",
   "Page-level signal: no Page has both ads and 3+ collected posts that carry reaction counts, so there is nothing to learn from yet",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
- "matched": 5,
+ "matched": 6,
  "own_keys": [
   "defisnacks"
  ],
  "page_level": [
   {
    "ads": 0,
-   "median_comments": 3.0,
-   "median_engagement": 145.5,
-   "median_reactions": 133.5,
-   "median_shares": 2.0,
+   "median_comments": 3,
+   "median_engagement": 126,
+   "median_reactions": 120,
+   "median_shares": 1,
    "own": true,
    "page": "defisnacks",
-   "posts": 40
+   "posts": 43
   }
  ],
- "share": 0.0
+ "share": 0.01
 }

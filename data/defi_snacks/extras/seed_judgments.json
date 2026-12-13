@@ -41,8 +41,32 @@
    "at": "2026-12-04",
    "yes": false
   },
+  "competitor noticed: a_bite_better": {
+   "at": "2026-12-13",
+   "connection": "snack competitor account; audience overlap",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: ahead france": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: ann_aknows": {
+   "at": "2026-12-13",
+   "connection": "snack competitor account; audience overlap",
+   "fit": 0.5,
+   "yes": false
+  },
   "competitor noticed: aussiefitness": {
    "at": "2026-12-07",
+   "yes": false
+  },
+  "competitor noticed: balancedbyelii": {
+   "at": "2026-12-13",
+   "connection": "healthy food creator; snack audience overlap",
+   "fit": 0.5,
    "yes": false
   },
   "competitor noticed: bootylicious muffins": {
@@ -51,8 +75,92 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: chocolush7a": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: daily.healthy.supp": {
+   "at": "2026-12-13",
+   "connection": "health supplement niche; wellness snack audience",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: defisnacks_": {
+   "at": "2026-12-13",
+   "connection": "own brand handle; self-mention",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: dianasnourishedlife": {
+   "at": "2026-12-13",
+   "connection": "healthy food creator; snack audience overlap",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: doctorzahiri": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.1,
+   "yes": false
+  },
+  "competitor noticed: drgreghealth": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: easyrecipegram": {
+   "at": "2026-12-13",
+   "connection": "recipe content; snack recipe angles",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: echosoflife1": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.1,
+   "yes": false
+  },
   "competitor noticed: elcomparaymon": {
    "at": "2026-12-07",
+   "yes": false
+  },
+  "competitor noticed: eryn carroll": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: flavourful.spoonss": {
+   "at": "2026-12-13",
+   "connection": "snack/food competitor; recipe angle",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: flo mattress": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.1,
+   "yes": false
+  },
+  "competitor noticed: good protein": {
+   "at": "2026-12-13",
+   "connection": "protein snack competitor; category comparison",
+   "fit": 0.6,
+   "yes": true
+  },
+  "competitor noticed: graingang.in": {
+   "at": "2026-12-13",
+   "connection": "grain snack competitor; category angle",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: grapes from california": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: graza": {
@@ -83,10 +191,22 @@
    "at": "2026-12-07",
    "yes": false
   },
+  "competitor noticed: judithcudworth": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: kiddikind": {
    "at": "2026-12-12",
    "connection": "compare with KiddiKind",
    "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: laird superfood": {
+   "at": "2026-12-13",
+   "connection": "better-for-you snack brand competitor",
+   "fit": 0.6,
    "yes": true
   },
   "competitor noticed: liquid death": {
@@ -95,8 +215,68 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: liquid youth nutrition": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: mealplans": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: minimums.se": {
+   "at": "2026-12-13",
+   "connection": "snack brand competitor; category angle",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: muse": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.1,
+   "yes": false
+  },
+  "competitor noticed: nanatastycom": {
+   "at": "2026-12-13",
+   "connection": "snack competitor account; audience overlap",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: nicole.dawna": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.2,
+   "yes": false
+  },
+  "competitor noticed: nutridoo": {
+   "at": "2026-12-13",
+   "connection": "direct snack competitor to benchmark",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: nutriest": {
+   "at": "2026-12-13",
+   "connection": "nutrition creator; healthy snack audience",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: off the farm bars": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: panaceapalm": {
    "at": "2026-12-07",
+   "yes": false
+  },
+  "competitor noticed: power of the almond": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: powerplate_101": {
@@ -109,6 +289,30 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: realbalanced": {
+   "at": "2026-12-13",
+   "connection": "healthy snack brand competitor; audience overlap",
+   "fit": 0.6,
+   "yes": true
+  },
+  "competitor noticed: rockyyfnybx": {
+   "at": "2026-12-13",
+   "connection": "snack competitor account; audience overlap",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: ryanbrooks__": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: sarahsplates": {
+   "at": "2026-12-13",
+   "connection": "food creator, snack recipe angle",
+   "fit": 0.5,
+   "yes": false
+  },
   "competitor noticed: semveta": {
    "at": "2026-12-07",
    "yes": false
@@ -119,10 +323,52 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: sivanskitchen": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: skippy peanut butter": {
+   "at": "2026-12-13",
+   "connection": "peanut butter snack pairing/integration content",
+   "fit": 0.6,
+   "yes": true
+  },
+  "competitor noticed: spiru paw": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.2,
+   "yes": false
+  },
+  "competitor noticed: stars + honey": {
+   "at": "2026-12-13",
+   "connection": "snack brand competitor to benchmark",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: sunfeast farmlite": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: the conscious bar": {
    "at": "2026-12-12",
    "connection": "compare with The Conscious Bar",
    "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: the conscious bar chocolate": {
+   "at": "2026-12-13",
+   "connection": "better-for-you chocolate snack competitor",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: the pretzel company": {
+   "at": "2026-12-13",
+   "connection": "snack competitor, salty snack angle",
+   "fit": 0.6,
    "yes": true
   },
   "competitor noticed: the whole truth foods": {
@@ -131,8 +377,26 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: thehealthycrunch.co": {
+   "at": "2026-12-13",
+   "connection": "healthy snack competitor to benchmark",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: thesouthfactory": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: things0fbeauty": {
    "at": "2026-12-06",
+   "yes": false
+  },
+  "competitor noticed: this_tribe_of_ours": {
+   "at": "2026-12-13",
+   "connection": "snack/lifestyle competitor; audience overlap",
+   "fit": 0.5,
    "yes": false
   },
   "competitor noticed: troovyfoods": {
@@ -140,6 +404,30 @@
    "connection": "compare with troovyfoods",
    "fit": 0.8,
    "yes": true
+  },
+  "competitor noticed: universal yums": {
+   "at": "2026-12-13",
+   "connection": "snack subscription competitor; benchmark/compare angle",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: vegansupply": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: yogabars": {
+   "at": "2026-12-13",
+   "connection": "protein/snack bar competitor; category comparison content",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: zomato": {
+   "at": "2026-12-13",
+   "connection": "...",
+   "fit": 0.0,
+   "yes": false
   },
   "dario amodei llms trace act": {
    "at": "2026-12-12",

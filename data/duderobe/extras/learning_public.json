@@ -1,15 +1,25 @@
 {
- "at": "2026-12-12T11:46:35Z",
+ "at": "2026-12-13T07:35:55Z",
  "label": "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed",
  "lines": [
-  "Per-ad matching is too thin to learn from (0 of 856 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
-  "Own Page (duderobe, 13 posts): median 3 reactions / 1 comments / 0 shares; the strongest compared Page (cozyearth, 6 posts) has a median of 7 reactions, so the own Page sits below it.",
-  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 9 against 30 for the strongest compared Page.",
+  "Per-ad matching is too thin to learn from (0 of 916 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Own Page (duderobe, 13 posts): median 3 reactions / 1 comments / 0 shares; the strongest compared Page (barefootdreams, 6 posts) has a median of 10.5 reactions, so the own Page sits below it.",
+  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 9 against 16 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts."
  ],
  "others": [
   {
-   "ads": 65,
+   "ads": 77,
+   "median_comments": 0.5,
+   "median_engagement": 16.0,
+   "median_reactions": 10.5,
+   "median_shares": 1.5,
+   "own": false,
+   "page": "barefootdreams",
+   "posts": 6
+  },
+  {
+   "ads": 69,
    "median_comments": 9.0,
    "median_engagement": 30.0,
    "median_reactions": 7.0,
@@ -19,18 +29,18 @@
    "posts": 6
   },
   {
-   "ads": 54,
+   "ads": 64,
    "median_comments": 0.0,
    "median_engagement": 8.0,
    "median_reactions": 6.0,
    "median_shares": 0.0,
    "own": false,
    "page": "chubbies",
-   "posts": 6
+   "posts": 12
   }
  ],
  "own": {
-  "ads": 24,
+  "ads": 31,
   "median_comments": 1,
   "median_engagement": 9,
   "median_reactions": 3,
@@ -40,7 +50,7 @@
   "posts": 13
  },
  "per_ad": {
-  "ads": 856,
+  "ads": 916,
   "matched": 0,
   "share": 0.0,
   "thin": true
