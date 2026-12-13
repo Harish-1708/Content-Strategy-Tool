@@ -31,7 +31,7 @@ def test_a_hanging_model_call_is_given_up_the_brief_skipped_and_the_run_goes_on_
     start = time.monotonic()
     out = B.redecide_stored(store, "duderobe", "Brand", _Mixed(), per_call=1, total=60, say=said.append)
     assert time.monotonic() - start < 5.5
-    assert [o[1] for o in out] == ["buyer", None, "buyer"] and "slow provider" in out[1][2]
+    assert [o[1] for o in out] == ["buyer", None, "buyer"] and "given up after" in out[1][2] and "Why: attempt 1" in out[1][2]
     text = "\n".join(said)
     assert "3 saved brief(s) still carry a code-derived or missing framing" in text and "BR-0002: asking the model for its framing (2 of 3" in text
     assert "framing re-decide done: 2 decided, 1 not answered, 0 not reached" in text

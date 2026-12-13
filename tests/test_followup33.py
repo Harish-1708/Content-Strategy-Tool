@@ -143,7 +143,7 @@ def test_the_main_sabotage_runner_prints_slice_counts_and_says_when_a_slice_neve
 
 def test_the_workflows_install_ffmpeg_from_a_static_build_when_apt_fails_and_sum_the_main_slices():
     tests_yml = (ROOT / ".github/workflows/tests.yml").read_text()
-    assert tests_yml.count("static-ffmpeg") >= 4 and "sabotage-full-total" in tests_yml and "GRAND TOTAL (main)" in tests_yml and "NEVER STARTED ITS CHECKS" in tests_yml
+    assert tests_yml.count("static-ffmpeg") >= 4 and "sabotage-full-total" in tests_yml and "GRAND TOTAL (main)" in tests_yml and "PENDING / NO VERDICT" in tests_yml
     assert "framing_only" in (ROOT / ".github/workflows/brief.yml").read_text()
 
 

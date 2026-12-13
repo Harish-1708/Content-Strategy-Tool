@@ -18,6 +18,7 @@ PERFECT = {"story_extract_json": {"facts": [{"fact": "Probe Brand was founded in
            "foundation_json": {"text": "Probe Brand makes soft overalls for adults. " * 12, "needs_input": ["named competitors"], "claims_used": []},
            "claim_verify_json": [{"queries": ["Probe Brand 2026 Probe Innovation Award"]}, {"verdict": "supports", "quote": "Probe Brand won the 2026 Probe Innovation Award, the awarding body announced on 3 March 2026.", "about_brand": True}],
            "brief_json": {"title": "Organic overalls", "concepts": [{"name": "Soft"}]}}
+PERFECT["framing_json"] = {"framing": {"decision": "buyer", "who": "the person buying the gift", "why": "the hooks tell the buyer what the recipient gets", "confidence": 0.9, "alternatives": ["recipient"]}, "concepts": [{"n": 1, "framing": "buyer", "why": "You pick the colour"}, {"n": 2, "framing": "recipient", "why": "Watch her face"}]}
 PERFECT["seed_judge_json"] = {"verdicts": [{"i": 0, "could_help": True}, {"i": 1, "could_help": False}, {"i": 2, "could_help": False}]}
 PERFECT["brief_review_json"] = {"verdict": "revise", "problems": [{"where": "concept 1", "issue": "an unverifiable claim: best in the world"}], "checklist": {"no_unverifiable_claim": False}}
 PERFECT["account_verify_json"] = {"verdicts": [{"url": "https://www.tiktok.com/@probebrand", "official": True, "reason": "its snippet names Probe Brand and its website"}, {"url": "https://www.tiktok.com/@probebrandfans", "official": False, "reason": "an unofficial fan page"},
