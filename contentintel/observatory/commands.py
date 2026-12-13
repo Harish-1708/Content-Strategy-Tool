@@ -614,7 +614,10 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
         above = [e for e in entities.values() if scores[e["key"]][0] >= cfg["min_score"]]
         # F19 N7: only entities that really have no verdict can be "the best one without a verdict": the ones below the floor that already carry one (or were rejected) are left out of that figure
         left = [scores[e["key"]][0] for e in entities.values() if scores[e["key"]][0] < cfg["min_score"] and not (known.get(e["key"]) or {}).get("ai") and not (known.get(e["key"]) or {}).get("ai_rejected")]
-        return {}, [f"AI judge: nothing new to judge: all {len(above)} entit(ies) scoring {cfg['min_score']} or more already have a verdict (or were rejected earlier); the best-scoring entity below the floor with no verdict scores {max(left) if left else 'n/a'}, under the {cfg['min_score']} floor ({len(entities)} found in all)"]
+        return {}, [f"AI judge: nothing new to judge: all {len(above)} entit(ies) scoring {cfg['min_score']} or more already have a verdict (or were rejected earlier); the best-scoring entity below the floor with no verdict scores {max(left) if left else 'n/a'}, under the {cfg['min_score']} floor ({len(entities)} found in all)",
+                    "AI judge: throughput: n/a, nothing was judged this run (0 verdicts, so no verdicts-a-minute figure exists)",
+                    f"AI judge: aged out (scoring {cfg['min_score']}+, no verdict, not seen for {int(cfg.get('aged_days', 30))}+ days; counted from the saved records): {aged_count(book, cfg['min_score'], now, int(cfg.get('aged_days', 30)))}",
+                    "AI judge: shared pool impact: 0 provider call(s) asked for (nothing was judged)"]
     candidates = [{"key": e["key"], "name": e["name"], "domain": e["domain"], "score": scores[e["key"]][0], "sources": sorted(e["sources"]), "signals": {k: round(v, 1) for k, v in e["signals"].items()},
                    "reasons": scores[e["key"]][1]} for e in pool]
     side = None
