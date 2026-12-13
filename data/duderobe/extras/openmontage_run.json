@@ -2,10 +2,10 @@
  "brief": "BR-0015",
  "brief_title": "DudeRobe Holiday Gift Static Ad Brief",
  "cost_usd": 0.0,
- "ended": "2026-12-12T12:24:37.003000Z",
- "run": "openmontage-duderobe-2026-12-12",
+ "ended": "2026-12-13T06:47:46.003000Z",
+ "run": "openmontage-duderobe-2026-12-13",
  "seconds": 0.003,
- "started": "2026-12-12T12:24:37Z",
+ "started": "2026-12-13T06:47:46Z",
  "status": "stopped",
  "steps": [
   {
