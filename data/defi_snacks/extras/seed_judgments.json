@@ -47,9 +47,27 @@
    "fit": 0.5,
    "yes": false
   },
+  "competitor noticed: achaarlibrary": {
+   "at": "2026-12-13",
+   "connection": "snack competitor",
+   "fit": 0.7,
+   "yes": true
+  },
   "competitor noticed: ahead france": {
    "at": "2026-12-13",
    "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: alignhabits": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: andre.monroe.heal": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
    "fit": 0.0,
    "yes": false
   },
@@ -63,10 +81,28 @@
    "at": "2026-12-07",
    "yes": false
   },
+  "competitor noticed: aylennpark": {
+   "at": "2026-12-13",
+   "connection": "snack competitor",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: ayline.ea": {
+   "at": "2026-12-13",
+   "connection": "snack competitor",
+   "fit": 0.7,
+   "yes": true
+  },
   "competitor noticed: balancedbyelii": {
    "at": "2026-12-13",
    "connection": "healthy food creator; snack audience overlap",
    "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: batati.being.batati": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: bootylicious muffins": {
@@ -75,11 +111,41 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: bustle": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: cesare_shapable": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: chobani": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated to Defi Snacks's core product/audience.",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: chocolush7a": {
    "at": "2026-12-13",
    "connection": "...",
    "fit": 0.0,
    "yes": false
+  },
+  "competitor noticed: christinabassrosse": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: crunchwithdee": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis and snack trends",
+   "fit": 0.9,
+   "yes": true
   },
   "competitor noticed: daily.healthy.supp": {
    "at": "2026-12-13",
@@ -99,10 +165,22 @@
    "fit": 0.5,
    "yes": false
   },
+  "competitor noticed: dietstudiobynishi": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis and diet-focused audience",
+   "fit": 0.8,
+   "yes": true
+  },
   "competitor noticed: doctorzahiri": {
    "at": "2026-12-13",
    "connection": "",
    "fit": 0.1,
+   "yes": false
+  },
+  "competitor noticed: dr.poojareddy": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: drgreghealth": {
@@ -144,6 +222,12 @@
    "connection": "",
    "fit": 0.1,
    "yes": false
+  },
+  "competitor noticed: getgraza": {
+   "at": "2026-12-13",
+   "connection": "snack competitor",
+   "fit": 0.7,
+   "yes": true
   },
   "competitor noticed: good protein": {
    "at": "2026-12-13",
@@ -209,6 +293,12 @@
    "fit": 0.6,
    "yes": true
   },
+  "competitor noticed: leemamahajan": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: liquid death": {
    "at": "2026-12-12",
    "connection": "compare with Liquid Death",
@@ -220,6 +310,12 @@
    "connection": "...",
    "fit": 0.0,
    "yes": false
+  },
+  "competitor noticed: makayla_thomas_fit": {
+   "at": "2026-12-13",
+   "connection": "snack competitor",
+   "fit": 0.7,
+   "yes": true
   },
   "competitor noticed: mealplans": {
    "at": "2026-12-13",
@@ -238,6 +334,12 @@
    "connection": "",
    "fit": 0.1,
    "yes": false
+  },
+  "competitor noticed: namitasatheesh": {
+   "at": "2026-12-13",
+   "connection": "snack competitor",
+   "fit": 0.7,
+   "yes": true
   },
   "competitor noticed: nanatastycom": {
    "at": "2026-12-13",
@@ -283,6 +385,12 @@
    "at": "2026-12-07",
    "yes": false
   },
+  "competitor noticed: protein_type": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: purposefuel foods": {
    "at": "2026-12-12",
    "connection": "compare with Purposefuel Foods",
@@ -304,6 +412,12 @@
   "competitor noticed: ryanbrooks__": {
    "at": "2026-12-13",
    "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: santhosh_prem": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
    "fit": 0.0,
    "yes": false
   },
@@ -353,6 +467,24 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: sustagen anz": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: tastyshreds": {
+   "at": "2026-12-13",
+   "connection": "snack competitor",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: thatrecipe.us": {
+   "at": "2026-12-13",
+   "connection": "snack competitor",
+   "fit": 0.7,
+   "yes": true
+  },
   "competitor noticed: the conscious bar": {
    "at": "2026-12-12",
    "connection": "compare with The Conscious Bar",
@@ -389,6 +521,12 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: thestomachdoc": {
+   "at": "2026-12-13",
+   "connection": "snack competitor",
+   "fit": 0.7,
+   "yes": true
+  },
   "competitor noticed: things0fbeauty": {
    "at": "2026-12-06",
    "yes": false
@@ -404,6 +542,12 @@
    "connection": "compare with troovyfoods",
    "fit": 0.8,
    "yes": true
+  },
+  "competitor noticed: u_santabarbchoc": {
+   "at": "2026-12-13",
+   "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: universal yums": {
    "at": "2026-12-13",

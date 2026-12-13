@@ -1,12 +1,12 @@
 {
  "ads": 1155,
- "at": "2026-12-13T07:35:55Z",
+ "at": "2026-12-13T11:31:00Z",
  "by_basis": {
   "words": 6
  },
  "lines": [
   "Public engagement matched to 6 of 1155 ad(s) (1% coverage); a proxy only.",
-  "Page-level signal: no Page has both ads and 3+ collected posts that carry reaction counts, so there is nothing to learn from yet",
+  "Page-level signal (not a per-ad match): 1 Page(s) have both ads and 3+ collected posts; theconsciousbar: 5 posts, median 33 reactions / 0 comments / 0 shares, 10 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
@@ -17,13 +17,23 @@
  "page_level": [
   {
    "ads": 0,
-   "median_comments": 3,
-   "median_engagement": 126,
-   "median_reactions": 120,
-   "median_shares": 1,
+   "median_comments": 2.0,
+   "median_engagement": 69.0,
+   "median_reactions": 69.0,
+   "median_shares": 1.0,
    "own": true,
    "page": "defisnacks",
-   "posts": 43
+   "posts": 46
+  },
+  {
+   "ads": 10,
+   "median_comments": 0,
+   "median_engagement": 33,
+   "median_reactions": 33,
+   "median_shares": 0,
+   "own": false,
+   "page": "theconsciousbar",
+   "posts": 5
   }
  ],
  "share": 0.01

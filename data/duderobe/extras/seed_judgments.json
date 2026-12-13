@@ -33,8 +33,104 @@
    "at": "2026-12-04",
    "yes": false
   },
+  "competitor noticed: ainewcomer": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: alexanukem": {
+   "at": "2026-12-13",
+   "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: barefoot dreams": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: brianna.lotz": {
+   "at": "2026-12-13",
+   "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: carpe": {
+   "at": "2026-12-13",
+   "connection": "irrelevant",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: cava_athleisure": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: cavalierplv": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: chubbies": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: contare sleep & lounge": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: cozy earth": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis",
+   "fit": 0.8,
+   "yes": true
+  },
   "competitor noticed: cozynightvibes": {
    "at": "2026-12-08",
+   "yes": false
+  },
+  "competitor noticed: cozystylefinds_": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: cuddle clones": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: daniel.reith": {
+   "at": "2026-12-13",
+   "connection": "Personal name unrelated to brand category",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: daniellejuliesp": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: deandreotey": {
+   "at": "2026-12-13",
+   "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: drewfromladue": {
+   "at": "2026-12-13",
+   "connection": "No clear connection to brand",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: dude wipes": {
@@ -49,21 +145,285 @@
    "at": "2026-12-08",
    "yes": false
   },
+  "competitor noticed: fantomcomfort": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: florida -dress your home": {
+   "at": "2026-12-13",
+   "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: gymshark": {
+   "at": "2026-12-13",
+   "connection": "Major competitor in activewear/loungewear",
+   "fit": 0.9,
+   "yes": true
+  },
+  "competitor noticed: highlandrobe": {
+   "at": "2026-12-13",
+   "connection": "Direct competitor in robes/loungewear",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: hohohome._": {
+   "at": "2026-12-13",
+   "connection": "Competitor in fashion/loungewear space",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: imlollypopinsta": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: indy.vreuls": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: ivyshop086": {
+   "at": "2026-12-13",
+   "connection": "Competitor in fashion/loungewear space",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: jackiesueandco": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: jugiguere": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: luisaferart": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: lunora_eg": {
+   "at": "2026-12-13",
+   "connection": "Competitor in fashion/loungewear space",
+   "fit": 0.7,
+   "yes": true
+  },
   "competitor noticed: maddy_.visuals": {
    "at": "2026-12-08",
+   "yes": false
+  },
+  "competitor noticed: marinagudov": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: matthewasherelol": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: michaeltjacob": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: mirta_loncar": {
+   "at": "2026-12-13",
+   "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: misaanjh": {
+   "at": "2026-12-13",
+   "connection": "Personal name unrelated to brand category",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: mymonob": {
+   "at": "2026-12-13",
+   "connection": "Direct competitor in loungewear/pants market",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: niravastra.ee": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: nobero": {
+   "at": "2026-12-13",
+   "connection": "Direct competitor in loungewear/pants market",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: ogl_move": {
+   "at": "2026-12-13",
+   "connection": "irrelevant",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: oodie": {
+   "at": "2026-12-13",
+   "connection": "Major competitor in wearable blankets/robes category",
+   "fit": 0.85,
+   "yes": true
+  },
+  "competitor noticed: peth.": {
+   "at": "2026-12-13",
+   "connection": "Competitor in fashion/loungewear space",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: popflex_active": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: prettypickedd": {
    "at": "2026-12-08",
    "yes": false
   },
+  "competitor noticed: rachellekaii_": {
+   "at": "2026-12-13",
+   "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: sabinagilman1998": {
    "at": "2026-12-08",
+   "yes": false
+  },
+  "competitor noticed: sand cloud": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: savvyy": {
+   "at": "2026-12-13",
+   "connection": "irrelevant",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: sexy little robe": {
    "at": "2026-12-05",
    "yes": false
+  },
+  "competitor noticed: shein": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: shoebox.designs": {
+   "at": "2026-12-13",
+   "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: slumberjill.in": {
+   "at": "2026-12-13",
+   "connection": "Direct competitor in sleep/loungewear space",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: snoozeband": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: sophie.olivine.artist": {
+   "at": "2026-12-13",
+   "connection": "Artist unrelated to apparel/loungewear",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: the mitten state": {
+   "at": "2026-12-13",
+   "connection": "irrelevant",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: the oodie": {
+   "at": "2026-12-13",
+   "connection": "competitor analysis",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: the.slower.life": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: thebaldcomb.shop": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: thedudecloset": {
+   "at": "2026-12-13",
+   "connection": "Direct competitor selling similar men's loungewear/robes",
+   "fit": 0.9,
+   "yes": true
+  },
+  "competitor noticed: thesnkrdaddy": {
+   "at": "2026-12-13",
+   "connection": "Competitor in fashion/loungewear space",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: tomatosuperstar": {
+   "at": "2026-12-13",
+   "connection": "competitor comparison for robes_and_tops",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: ugcpreneur": {
+   "at": "2026-12-13",
+   "connection": "UGC entrepreneur targeting similar audience",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: undrgoods": {
+   "at": "2026-12-13",
+   "connection": "Competitor in fashion/loungewear space",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: vanessawoodscarmody": {
+   "at": "2026-12-13",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: x suit": {
+   "at": "2026-12-13",
+   "connection": "irrelevant",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: xyxx": {
+   "at": "2026-12-13",
+   "connection": "Competitor in fashion/loungewear space",
+   "fit": 0.7,
+   "yes": true
   },
   "dario amodei llms trace act": {
    "at": "2026-12-11",

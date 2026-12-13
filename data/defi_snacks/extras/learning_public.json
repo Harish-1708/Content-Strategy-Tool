@@ -1,20 +1,33 @@
 {
- "at": "2026-12-13T07:35:55Z",
+ "at": "2026-12-13T11:31:00Z",
  "label": "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed",
  "lines": [
   "Per-ad matching is too thin to learn from (6 of 1155 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
-  "Own Page (defisnacks, 43 posts): median 120 reactions / 3 comments; no other Page has 3+ posts to compare against yet."
+  "Own Page (defisnacks, 46 posts): median 69 reactions / 2 comments / 1 shares; the strongest compared Page (theconsciousbar, 5 posts) has a median of 33 reactions, so the own Page sits above it.",
+  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 69 against 33 for the strongest compared Page.",
+  "Lesson (a proxy): keep what the own posts already do; their typical reaction is at or above the compared Pages."
  ],
- "others": [],
+ "others": [
+  {
+   "ads": 10,
+   "median_comments": 0,
+   "median_engagement": 33,
+   "median_reactions": 33,
+   "median_shares": 0,
+   "own": false,
+   "page": "theconsciousbar",
+   "posts": 5
+  }
+ ],
  "own": {
   "ads": 0,
-  "median_comments": 3,
-  "median_engagement": 126,
-  "median_reactions": 120,
-  "median_shares": 1,
+  "median_comments": 2.0,
+  "median_engagement": 69.0,
+  "median_reactions": 69.0,
+  "median_shares": 1.0,
   "own": true,
   "page": "defisnacks",
-  "posts": 43
+  "posts": 46
  },
  "per_ad": {
   "ads": 1155,

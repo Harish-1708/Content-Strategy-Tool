@@ -1,11 +1,11 @@
 {
  "ads": 1380,
- "at": "2026-12-13T07:35:55Z",
+ "at": "2026-12-13T11:31:00Z",
  "by_basis": {},
  "lines": [
   "Public engagement matched to 0 of 1380 ad(s) (0% coverage); a proxy only.",
   "Why: 575 of the 1380 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; lululemon: 3 posts, median 1754 reactions / 1857 comments / 168 shares, 52 ad(s); swoveralls: 43 posts, median 109 reactions / 5 comments / 1 shares, 261 ad(s); gymshark: 3 posts, median 44 reactions / 3 comments / 1 shares, 110 ad(s); madepants: 3 posts, median 23 reactions / 15 comments / 0 shares, 130 ad(s); dollarshaveclub: 6 posts, median 1.5 reactions / 6.5 comments / 0 shares, 9 ad(s)",
+  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; lululemon: 3 posts, median 1754 reactions / 1857 comments / 168 shares, 52 ad(s); swoveralls: 46 posts, median 108.5 reactions / 4 comments / 1.5 shares, 261 ad(s); gymshark: 6 posts, median 44 reactions / 3 comments / 1 shares, 110 ad(s); madepants: 3 posts, median 23 reactions / 15 comments / 0 shares, 130 ad(s); dollarshaveclub: 6 posts, median 1.5 reactions / 6.5 comments / 0 shares, 9 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
@@ -26,23 +26,23 @@
   },
   {
    "ads": 261,
-   "median_comments": 5,
-   "median_engagement": 117,
-   "median_reactions": 109,
-   "median_shares": 1,
+   "median_comments": 4.0,
+   "median_engagement": 109.0,
+   "median_reactions": 108.5,
+   "median_shares": 1.5,
    "own": true,
    "page": "swoveralls",
-   "posts": 43
+   "posts": 46
   },
   {
    "ads": 110,
-   "median_comments": 3,
-   "median_engagement": 61,
-   "median_reactions": 44,
-   "median_shares": 1,
+   "median_comments": 3.0,
+   "median_engagement": 61.0,
+   "median_reactions": 44.0,
+   "median_shares": 1.0,
    "own": false,
    "page": "gymshark",
-   "posts": 3
+   "posts": 6
   },
   {
    "ads": 130,

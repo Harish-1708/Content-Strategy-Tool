@@ -1,10 +1,10 @@
 {
- "at": "2026-12-13T07:35:55Z",
+ "at": "2026-12-13T11:31:00Z",
  "label": "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed",
  "lines": [
   "Per-ad matching is too thin to learn from (0 of 1380 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
-  "Own Page (swoveralls, 43 posts): median 109 reactions / 5 comments / 1 shares; the strongest compared Page (lululemon, 3 posts) has a median of 1754 reactions, so the own Page sits below it.",
-  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 117 against 5783 for the strongest compared Page.",
+  "Own Page (swoveralls, 46 posts): median 108.5 reactions / 4 comments / 1.5 shares; the strongest compared Page (lululemon, 3 posts) has a median of 1754 reactions, so the own Page sits below it.",
+  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 109 against 5783 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts.",
   "Retention read (one public video, 'Most replayed' graph, relative replay interest): opening 10%, middle 27%, end 29% of the peak; the weakest stretch is the opening; the hook is where to work."
  ],
@@ -21,13 +21,13 @@
   },
   {
    "ads": 110,
-   "median_comments": 3,
-   "median_engagement": 61,
-   "median_reactions": 44,
-   "median_shares": 1,
+   "median_comments": 3.0,
+   "median_engagement": 61.0,
+   "median_reactions": 44.0,
+   "median_shares": 1.0,
    "own": false,
    "page": "gymshark",
-   "posts": 3
+   "posts": 6
   },
   {
    "ads": 130,
@@ -52,13 +52,13 @@
  ],
  "own": {
   "ads": 261,
-  "median_comments": 5,
-  "median_engagement": 117,
-  "median_reactions": 109,
-  "median_shares": 1,
+  "median_comments": 4.0,
+  "median_engagement": 109.0,
+  "median_reactions": 108.5,
+  "median_shares": 1.5,
   "own": true,
   "page": "swoveralls",
-  "posts": 43
+  "posts": 46
  },
  "per_ad": {
   "ads": 1380,
