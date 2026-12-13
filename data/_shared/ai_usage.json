@@ -8377,24 +8377,24 @@
      },
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 10,
-      "tokens": 7207
+      "requests": 11,
+      "tokens": 7753
      }
     },
     "by_model": {
      "aihorde/any": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 31899,
-      "tokens_out": 12874
+      "requests": 33,
+      "tokens_in": 31969,
+      "tokens_out": 13350
      }
     },
     "cost_usd": 0.0,
-    "failures": 30,
-    "latency_ms": 599141,
-    "requests": 32,
-    "tokens_in": 31899,
-    "tokens_out": 12874
+    "failures": 31,
+    "latency_ms": 612186,
+    "requests": 33,
+    "tokens_in": 31969,
+    "tokens_out": 13350
    },
    "anyapi": {
     "by_lane": {
@@ -8660,8 +8660,8 @@
      },
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 11,
-      "tokens": 1558
+      "requests": 12,
+      "tokens": 1942
      }
     },
     "by_model": {
@@ -8673,17 +8673,17 @@
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 24,
-      "tokens_in": 23021,
-      "tokens_out": 33094
+      "requests": 25,
+      "tokens_in": 23188,
+      "tokens_out": 33311
      }
     },
     "cost_usd": 0.0,
     "failures": 46,
-    "latency_ms": 66441,
-    "requests": 41,
-    "tokens_in": 33981,
-    "tokens_out": 43866
+    "latency_ms": 66944,
+    "requests": 42,
+    "tokens_in": 34148,
+    "tokens_out": 44083
    },
    "kilo": {
     "by_lane": {
@@ -8921,29 +8921,29 @@
      },
      "seed_judge_json": {
       "cost_usd": 0.0,
-      "requests": 14,
-      "tokens": 7080
+      "requests": 16,
+      "tokens": 7455
      }
     },
     "by_model": {
      "pollinations/mistral": {
       "cost_usd": 0.0,
-      "requests": 29,
-      "tokens_in": 41627,
+      "requests": 30,
+      "tokens_in": 41813,
       "tokens_out": 0
      },
      "pollinations/openai-fast": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 45566,
+      "requests": 33,
+      "tokens_in": 45755,
       "tokens_out": 0
      }
     },
     "cost_usd": 0.0,
-    "failures": 61,
-    "latency_ms": 22926,
-    "requests": 61,
-    "tokens_in": 87193,
+    "failures": 63,
+    "latency_ms": 23915,
+    "requests": 63,
+    "tokens_in": 87568,
     "tokens_out": 0
    },
    "requesty": {

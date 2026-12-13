@@ -928,7 +928,7 @@
   },
   "ai:aihorde|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "consecutive_successes": 0,
    "history": [
     {
@@ -1476,12 +1476,19 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-13T12:17:26Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-13T11:59:05Z",
+    "at": "2026-12-13T12:17:26Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "unusable answer: answer is missing 'items'"
+    "message": "unusable answer: the answer is not valid JSON"
    },
    "last_success": "2026-12-13T11:58:33Z",
    "pause": null,
@@ -8513,15 +8520,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 5,
+   "consecutive_successes": 6,
    "history": [
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 917,
-     "ok": true
-    },
     {
      "at": "2026-12-11T19:59:56Z",
      "code": "",
@@ -9914,6 +9914,13 @@
      "items": 1,
      "ms": 3811,
      "ok": true
+    },
+    {
+     "at": "2026-12-13T12:17:26Z",
+     "code": "",
+     "items": 1,
+     "ms": 503,
+     "ok": true
     }
    ],
    "last_error": {
@@ -9921,7 +9928,7 @@
     "code": "RATE_LIMITED",
     "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-13T11:53:25Z",
+   "last_success": "2026-12-13T12:17:26Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -15200,23 +15207,9 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 86,
+   "consecutive_failures": 88,
    "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-10T11:41:42Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-10T11:41:42Z",
-     "code": "",
-     "items": 1,
-     "ms": 26252,
-     "ok": true
-    },
     {
      "at": "2026-12-10T11:43:42Z",
      "code": "UPSTREAM_BROKEN",
@@ -16602,10 +16595,24 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-13T12:17:26Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-13T12:17:26Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-13T11:58:33Z",
+    "at": "2026-12-13T12:17:26Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
