@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T09:33:07Z",
+ "at": "2026-12-13T12:36:09Z",
  "backtest": {
   "gate": "NOT ENOUGH SERIES",
   "model_wins": 0,
@@ -197,30 +197,6 @@
   }
  },
  "timeliness": [
-  {
-   "change": 0.0,
-   "id": "IB-1233",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-1234",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-1235",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-1236",
-   "signal": "",
-   "timeliness": "unknown"
-  },
   {
    "change": 0.0,
    "id": "IB-1237",
@@ -554,6 +530,30 @@
   {
    "change": 0.0,
    "id": "IB-1292",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1293",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1294",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1295",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1296",
    "signal": "",
    "timeliness": "unknown"
   }
