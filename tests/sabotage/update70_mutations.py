@@ -1443,7 +1443,7 @@ U84A = [
     ('u84-redecide-code-label', 'contentintel/brief.py', 'record["framing"] = got\n', 'pass\n', 'the model\'s framing for an old brief is not saved'),
     ('u84-routes-silent', 'contentintel/routes.py', 'NO ROUTE DELIVERED ANYTHING', 'nothing came back', 'a read where every route failed does not say so'),
     ('u84-routes-first-wins', 'contentintel/routes.py', '        if got:\n            tried.append((name, f"{len(got)} item(s)"))', '        if False:\n            tried.append((name, f"{len(got)} item(s)"))', 'a route that returned items is passed over for the next'),
-    ('u84-brief-call-budget', 'contentintel/brief.py', '        return fut.result(timeout=max(1.0, left))', '        return fut.result()', 'one model call can run past the brief time budget'),
+    ('u84-brief-call-budget', 'contentintel/brief.py', '    worker.join(timeout=max(1.0, left))', '    worker.join()', 'one model call can run past the brief time budget'),
     ('u84-brief-variety', 'contentintel/brief.py', 'if refs[a] and refs[a] == refs[b] and quotes[a] == quotes[b]]', 'if False]', 'two concepts built on the same reference and quote are not named as repeats'),
     ('u84-offer-binding', 'contentintel/offers.py', 'if ph in () or _main_and_conditions(ph)[0] == o_main' if False else 'for ph in site.get("offers") or [] if _main_and_conditions(ph)[0] == o_main for c in', 'for ph in site.get("offers") or [] for c in', 'a condition from an unrelated offer vouches for this offer'),
     ('u84-grid-notice', 'contentintel/collectors.py', "counts only tiles that drew an image, so '6 of 6'", "counts tiles, so '6 of 6'", 'the stalled-grid notice stops explaining what N of N images means'),
@@ -1453,7 +1453,7 @@ U84A = [
 ]
 
 U85A = [
-    ('u85-redecide-timeout', 'contentintel/brief.py', 'got = redecide_framing(record, brand_name, client, timeout=min(per_call, left))', 'got = redecide_framing(record, brand_name, client, timeout=None)', 'a hanging model call is not cut off per brief'),
+    ('u85-redecide-timeout', 'contentintel/brief.py', 'got = redecide_framing(record, brand_name, client, timeout=min(per_call, left), why_out=why)', 'got = redecide_framing(record, brand_name, client, timeout=None, why_out=why)', 'a hanging model call is not cut off per brief'),
     ('u85-redecide-budget', 'contentintel/brief.py', "        if len(out) >= limit or left < 5:", "        if False:", 'the re-decide pass ignores its time budget and call limit'),
     ('u85-redecide-progress', 'contentintel/brief.py', 'asking the model for its framing ({n} of {len(todo)}', 'asking ({n} of {len(todo)}', 'the progress line before each call is lost'),
     ('u85-redecide-skip', 'contentintel/brief.py', '            continue\n        record["framing"] = got', '            pass\n        record["framing"] = got', 'a brief the model did not answer has its framing overwritten with nothing'),
@@ -1471,3 +1471,21 @@ U85A = [
     ('u85-history-commit', '.github/workflows/batch3-tools.yml', 'data/*/extras/openmontage_run_history.jsonl data/*/extras/mpt_manifest_history.jsonl', 'data/*/extras/mpt_manifest_history.jsonl', 'the run history file is never committed'),
     ('u85-gemini-parked', 'contentintel/acceptance.py', '                if src.id in PARKED:', '                if False:', 'Gemini is asked about again although Harish parked it'),
 ]
+
+U86A = [
+    ('u86-redecide-retry', 'contentintel/brief.py', '            if "time budget" in str(exc) or "given up after" in str(exc) or attempt == 2:', '            if True:', 'a fast failure is not asked once more'),
+    ('u86-daemon-call', 'contentintel/brief.py', 'worker = threading.Thread(target=_work, daemon=True, name="budgeted-model-call")', 'worker = threading.Thread(target=_work, daemon=False, name="budgeted-model-call")', 'an abandoned model call keeps the process alive at exit'),
+    ('u86-framing-lane', 'contentintel/cli.py', '"brief", args, store), "framing")', '"brief", args, store), "brief")', 'the framing re-decide shares the long-brief lane again'),
+    ('u86-lane-timeout-yaml', 'ai_lanes.yaml', '    timeout_seconds: 20      #', '    timeout_seconds: 0      #', 'the framing lane has no per-provider timeout'),
+    ('u86-lane-timeout-router', 'contentintel/ai/router.py', 'extra = {"timeout": lane.timeout_seconds}', 'extra = {}', 'the router ignores the lane timeout'),
+    ('u86-framing-only-sheets', '.github/workflows/brief.yml', 'if: ${{ !inputs.framing_only }}            #', 'if: ${{ true }}            #', 'a framing-only run runs the Sheets sync again'),
+    ('u86-offer-subject', 'contentintel/offers.py', '        if (_content_words(phrase) - o_words - _GENERIC_OFFER_WORDS) or ', '        if False and (_content_words(phrase) - o_words - _GENERIC_OFFER_WORDS) or ', 'a different subject is swapped into the offer'),
+    ('u86-offer-adopt', 'contentintel/offers.py', '        adopted, adopted_from = adopt(offer, site)', '        adopted, adopted_from = "", ""', 'the brief never uses the site\'s own phrase'),
+    ('u86-stock-line', 'contentintel/mpt.py', '    pix = bool((environ.get("PIXABAY_API_KEY") or "").strip())', '    pix = True', 'the stock line says Pixabay is set when it is not'),
+    ('u86-accept-classify', 'contentintel/acceptance.py', '    if "quota" in text or "quotaexceeded" in text or "credits" in text or "402" in text:', '    if False:', 'a quota failure is not named a quota'),
+    ('u86-accept-gemini', 'contentintel/acceptance.py', 'skipped ones stay unverified)", GEMINI_LINE]', 'skipped ones stay unverified)"]', 'Acceptance no longer says Gemini is parked'),
+    ('u86-totals-needs', '.github/workflows/tests.yml', 'needs: [sabotage-full-main, sabotage-full-observatory]', 'needs: sabotage-full-main', 'the totals job does not wait for the observatory slices'),
+    ('u86-apify-keys', 'contentintel/apify_budget.py', '        for line in key_lines():', '        for line in []:', 'the per-key money left is not printed'),
+    ('u86-voice-keep', 'contentintel/voice.py', 'voice["corrected_terms"] = fresh or previous[:6]', 'voice["corrected_terms"] = fresh', 'earlier corrected terms are wiped'),
+]
+
