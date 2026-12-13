@@ -251,34 +251,34 @@
  "drive_link": "https://drive.google.com/file/d/1v5bU9jEBDpeFvSn1GWt_i_w9d7nrgvIr/view",
  "framing": {
   "alternatives": [
-   "recipient"
-  ],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
-  "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; receiver wording 'Your new go'",
-   "concept 3: no shopper wording; no receiver wording",
-   "concept 4: no shopper wording; no receiver wording",
-   "concept 5: no shopper wording; no receiver wording",
-   "concept 6: no shopper wording; no receiver wording",
-   "concept 7: no shopper wording; no receiver wording",
-   "concept 8: no shopper wording; no receiver wording"
-  ],
-  "per_concept": [
-   "unclear",
-   "recipient",
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear",
    "unclear"
   ],
-  "who": "",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 7 concept(s) read as unclear, 1 concept(s) read as recipient"
+  "confidence": 0.8,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer and recipient and self",
+  "derived_afterwards": false,
+  "evidence": [
+   "The hook asks about choosing a color, implying the person is buying for themselves or someone else.",
+   "The script describes the product as something you can 'actually live in', implying the person is buying for themselves.",
+   "The hook mentions giving a 'bouquet that fits' for Father's Day, implying the person is buying for someone else.",
+   "The script describes the product as something 'he reaches for comfort' after a long day, implying the person is buying for themselves.",
+   "The hook and script describe the surprise and reaction of the recipient, implying the person is buying for someone else.",
+   "The hook mentions 'another Swoveralls surprise' and the script describes the recipient's reaction, implying the person is buying for someone else.",
+   "The hook and script describe giving a 'practical gift' that the recipient will actually want, implying the person is buying for someone else.",
+   "The hook and script describe the recipient's initial reluctance and subsequent delight, implying the person is buying for someone else."
+  ],
+  "per_concept": [
+   "buyer or recipient",
+   "self",
+   "buyer for recipient",
+   "self",
+   "buyer for recipient",
+   "buyer for recipient",
+   "buyer for recipient",
+   "buyer for recipient"
+  ],
+  "who": "comfort-seekers, functional-fashion fans, and gift shoppers",
+  "why": "The audience line mentions comfort-seekers, functional-fashion fans, and gift shoppers looking for practical Father’s Day ideas."
  },
  "id": "BR-0005",
  "items": [

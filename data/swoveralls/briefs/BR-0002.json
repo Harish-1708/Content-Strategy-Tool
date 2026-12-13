@@ -118,31 +118,33 @@
  "created": "2026-11-26T04:46:59Z",
  "drive_link": "https://drive.google.com/file/d/191bhh_VZK16Sf1WrBycXTPu-wO0Q-j-S/view",
  "framing": {
-  "alternatives": [],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "alternatives": [
+   "other readings, or none"
+  ],
+  "confidence": 0.0,
+  "decided_afterwards_by_model": true,
+  "decision": "one or two words",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording",
-   "concept 4: no shopper wording; no receiver wording",
-   "concept 5: no shopper wording; no receiver wording",
-   "concept 6: no shopper wording; no receiver wording",
-   "concept 7: no shopper wording; no receiver wording"
+   "The hook and script focus on personal choice and fit, indicating the buyer for themselves.",
+   "The hook and script emphasize personal comfort and longevity, indicating the buyer for themselves.",
+   "The hook and script focus on giving a gift, indicating the buyer for someone else.",
+   "The hook and script focus on a gift for a dad, indicating the buyer for someone else.",
+   "The hook and script focus on gifts for a dad, indicating the buyer for someone else.",
+   "The hook and script focus on a gift for a dad, indicating the buyer for someone else.",
+   "The hook and script focus on a recurring gift for a dad, indicating the buyer for someone else."
   ],
   "per_concept": [
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear"
+   "self",
+   "self",
+   "buyer",
+   "buyer",
+   "buyer",
+   "buyer",
+   "buyer"
   ],
-  "who": "",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 7 concept(s) read as unclear"
+  "who": "the person the hooks speak to",
+  "why": "one sentence naming the evidence"
  },
  "id": "BR-0002",
  "items": [

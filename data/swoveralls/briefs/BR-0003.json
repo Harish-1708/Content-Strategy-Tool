@@ -118,31 +118,33 @@
  "created": "2026-11-26T04:46:59Z",
  "drive_link": "https://drive.google.com/file/d/10vVfwW7GWIKsqNIyknTw3wpf4LVzcHTV/view",
  "framing": {
-  "alternatives": [],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
+  "alternatives": [
+   "RECIPIENT"
+  ],
+  "confidence": 0.8,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
   "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording",
-   "concept 4: no shopper wording; no receiver wording",
-   "concept 5: no shopper wording; no receiver wording",
-   "concept 6: no shopper wording; no receiver wording",
-   "concept 7: no shopper wording; no receiver wording"
+   "The hook and script focus on the difficulty of choosing between colors, implying the buyer is making a decision.",
+   "The script emphasizes living in Swoveralls, suggesting the focus is on the person wearing them, likely buying for themselves.",
+   "The hook and script frame Swoveralls as a gift, indicating the target is the person giving the gift.",
+   "The script is about helping someone else unwind, implying the buyer is purchasing for another person.",
+   "The hook and script compare Swoveralls to other gifts, suggesting the target is the person making the purchasing decision.",
+   "The script is about giving a gift to someone who says they don't need anything, indicating the target is the person giving the gift.",
+   "The script is about keeping a tradition of giving Swoveralls as a gift, implying the target is the person making the purchasing decision."
   ],
   "per_concept": [
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear"
+   "buyer",
+   "self",
+   "buyer",
+   "buyer",
+   "buyer",
+   "buyer",
+   "buyer"
   ],
-  "who": "",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 7 concept(s) read as unclear"
+  "who": "the person deciding to buy",
+  "why": "The ask is for a new-audience creative brief, and the objective is to introduce Swoveralls to this audience, indicating the target is the person making the purchasing decision."
  },
  "id": "BR-0003",
  "items": [

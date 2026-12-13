@@ -203,27 +203,29 @@
  "created": "2026-11-27T14:28:34Z",
  "drive_link": "https://drive.google.com/file/d/1PKHqhBlSgOiTaaX8P9r19Ylh8A-G7Qi9/view",
  "framing": {
-  "alternatives": [],
-  "ask_states_role": "no",
-  "confidence": null,
-  "decision": "unclear",
-  "derived_afterwards": true,
-  "evidence": [
-   "concept 1: no shopper wording; no receiver wording",
-   "concept 2: no shopper wording; no receiver wording",
-   "concept 3: no shopper wording; no receiver wording",
-   "concept 4: no shopper wording; no receiver wording",
-   "concept 5: no shopper wording; no receiver wording"
-  ],
-  "per_concept": [
-   "unclear",
-   "unclear",
-   "unclear",
-   "unclear",
+  "alternatives": [
    "unclear"
   ],
-  "who": "",
-  "why": "worked out afterwards from the concepts' own words, not decided by the writer: 5 concept(s) read as unclear"
+  "confidence": 0.8,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer and recipient and self",
+  "derived_afterwards": false,
+  "evidence": [
+   "The hook 'Which shade will you pick' and the script suggest the ad is speaking directly to the person making the purchase for themselves.",
+   "The hook 'Made to live in' and the script focus on comfort and features, suggesting the ad is speaking to the person who will wear the Swoveralls.",
+   "The hook 'A gift that rolls' and the script suggest the ad is speaking to the person buying a gift for someone else.",
+   "The hook 'For the dad who says he's fine' and the script suggest the ad is speaking about the person who will receive the Swoveralls, likely from a family member or partner.",
+   "The hook 'Gifts dads secretly hate' and the script suggest the ad is speaking to the person buying a gift for a dad, warning them away from typical gifts and towards Swoveralls."
+  ],
+  "per_concept": [
+   "self",
+   "self",
+   "buyer",
+   "recipient",
+   "buyer"
+  ],
+  "who": "the person the hooks speak to",
+  "why": "The ask's own words, the brand, the audience line, and the wording of each hook and script provide evidence for multiple roles."
  },
  "id": "BR-0004",
  "items": [
