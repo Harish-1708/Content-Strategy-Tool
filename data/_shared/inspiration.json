@@ -4017,7 +4017,7 @@
    "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
   }
  ],
- "judged_this_run": 6,
+ "judged_this_run": 1,
  "marketing_judged": 45,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -4028,6 +4028,21 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-1cf7659b",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-13T06:53:49Z",
+   "source": "archive",
+   "title": "How a 19-Year-Old Car Creator Is Learning to Capture Exotic Cars With Just a Phone",
+   "url": "https://www.reddit.com/r/u_Overall_Syllabub_478/comments/1ptzkp0/how_a_19yearold_car_creator_is_learning_to/"
+  },
   {
    "id": "archive-d703a80a",
    "marketing": {
@@ -5133,5 +5148,51 @@
    "url": "https://www.reddit.com/r/LetYourGeekSideshow/comments/1ufh99n/sideshow_quiz_which_iconic_summer_blockbuster_are/"
   }
  ],
- "updated_at": "2026-12-12T11:22:11Z"
+ "tuning": {
+  "bounds": [
+   0.45,
+   0.6
+  ],
+  "history": [
+   {
+    "at": "2026-12-13T06:53:49Z",
+    "judged": 1,
+    "kept": 0,
+    "line": 0.5,
+    "old": 0.5,
+    "spread": {
+     "max": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 1,
+     "p25": 0.0,
+     "p75": 0.0
+    }
+   }
+  ],
+  "line": 0.5,
+  "regret": 0,
+  "start": 0.5,
+  "survived": 0,
+  "watch": [
+   "archive-d59e5472",
+   "archive-aa5166d4",
+   "archive-217f7b9d",
+   "archive-3da4e0f6",
+   "archive-5c6f332a",
+   "archive-11",
+   "archive-0b95bd6c",
+   "set-aside-49cd6f1a",
+   "archive-5",
+   "archive-755a6680",
+   "archive-6",
+   "archive-e9aaae35",
+   "archive-6bfe185f",
+   "archive-661e28c5",
+   "archive-ca9fab7c",
+   "set-aside-76b7bde9",
+   "archive-728bda9d"
+  ]
+ },
+ "updated_at": "2026-12-13T06:53:49Z"
 }
