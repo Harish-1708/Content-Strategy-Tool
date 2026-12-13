@@ -371,7 +371,7 @@ def test_the_brief_workflow_refreshes_the_story_bank_first_and_a_failure_never_s
     names = [s.get("name") for s in steps]
     assert names.index("Refresh the story bank first") < names.index("Write the brief")
     step = steps[names.index("Refresh the story bank first")]
-    assert step["continue-on-error"] is True and step["if"] == "inputs.refresh_story_bank" and "python -m contentintel canon --action refresh" in step["run"]
+    assert step["continue-on-error"] is True and step["if"] == "inputs.refresh_story_bank && !inputs.framing_only" and "python -m contentintel canon --action refresh" in step["run"]
     assert step["env"]["SERPER_API_KEY"] == "${{ secrets.SERPER_API_KEY }}" and step["env"]["ANTHROPIC_API_KEY"] == "${{ secrets.ANTHROPIC_API_KEY }}"
 
 

@@ -181,6 +181,14 @@ def ctx(reg, **kw):
     return c
 
 
+def test_gemini_deep_research_is_parked_by_harishs_decision_and_never_checked(tmp_path):
+    """Follow-up 30 4.4: the Gemini route is built as a probe but SKIPPED with the parked reason; its check is never called, so no cookie is asked for and a login wall is not a failure."""
+    c = ctx(shipped(), providers=("serper_dev",))
+    probes = [p for p in A.build_probes(c) if p.source == "deep_research"]
+    assert probes and all(p.skip == A.PARKED["deep_research"] and p.run is None for p in probes)
+    assert ("deep_research", "browser") not in c.seen
+
+
 def keys(probes):
     return [(p.source, p.route, p.action) for p in probes]
 
@@ -199,7 +207,7 @@ def test_one_probe_per_enabled_route_that_has_something_to_check(tmp_path):
     assert not [kk for kk in k if kk[0] == "reddit_public"]                                                  # a planned source has nothing to check yet
     assert {kk[2] for kk in k if kk[0] in ("competitor_stores", "competitor_pages")} == {"catalogue_walk", "read_sitemap", "read_page", "read_feed", "read_via_reader", "read_social_profile"}
     assert not [kk for kk in k if kk[0].startswith("video_")]                                      # video downloads are judged on real items, not a probe
-    assert all(p.skip == "" for p in probes if p.source not in ("competitor_stores", "competitor_pages", "reddit", "agent_reach_research", "x_posts", "linkedin_posts") and not p.route.startswith("agent_reach"))      # only the routes that need a machine you control are skipped
+    assert all(p.skip == "" for p in probes if p.source not in ("deep_research", "competitor_stores", "competitor_pages", "reddit", "agent_reach_research", "x_posts", "linkedin_posts") and not p.route.startswith("agent_reach"))      # only the routes that need a machine you control are skipped                                    # deep_research is parked by Harish's decision (follow-up 30): its probe is skipped with that reason
     assert all("OBSERVATORY_CONTACT" in p.skip for p in probes if p.source in ("competitor_stores", "competitor_pages", "reddit", "agent_reach_research") and p.route != "apify")
     assert {(p.source, p.skip) for p in probes if p.route == "apify" and p.source in ("reddit", "x_posts", "linkedin_posts")} == {("reddit", "no key: set APIFY_TOKEN"), ("x_posts", "no key: set APIFY_TOKEN"), ("linkedin_posts", "no key: set APIFY_TOKEN")}        # the three new Apify read routes are probes too     # nothing to check them against in this test
 

@@ -169,7 +169,8 @@ def test_an_empty_judge_pool_says_why_instead_of_printing_nothing(monkeypatch):
     scores = {"a": (90, []), "b": (55, []), "c": (39, [])}
     book = {"candidates": [{"key": "a", "ai": {"x": 1}}, {"key": "b", "ai": {"x": 1}}]}
     verdicts, notes = OC._judge_entities(None, None, None, settings, None, entities, scores, book, "now")
-    assert verdicts == {} and len(notes) == 1
+    assert verdicts == {} and len(notes) == 4                      # follow-up 30: the nothing-to-judge line plus the three explicit zero lines (throughput n/a, aged-out 0, pool impact 0)
+    assert any("throughput: n/a" in n for n in notes) and any("pool impact: 0" in n for n in notes)
     assert "nothing new to judge: all 2 entit(ies) scoring 40 or more already have a verdict" in notes[0] and "scores 39" in notes[0] and "3 found in all" in notes[0]
 
 

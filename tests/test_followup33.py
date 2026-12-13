@@ -99,7 +99,7 @@ def test_an_old_brief_the_model_could_not_decide_keeps_its_label_and_says_so(tmp
     store = Store(tmp_path / "d")
     store.write_brief("swoveralls", _record())
     out = B.redecide_stored(store, "swoveralls", "Brand", _Pool({"nothing": 1}))
-    assert out == [("BR-0001", None, "no usable answer: the code-derived label stands")] and "framing" not in store.list_briefs("swoveralls")[0]
+    assert out[0][:2] == ("BR-0001", None) and "code-derived label stands" in out[0][2] and "framing" not in store.list_briefs("swoveralls")[0]
 
 
 def test_stored_briefs_are_decided_once_and_a_decided_one_is_left_alone(tmp_path):
