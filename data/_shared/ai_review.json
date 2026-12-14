@@ -64,7 +64,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0031"
   },
   "AR-0003": {
    "created": "2026-11-11T11:11:57Z",
@@ -331,7 +333,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0095"
   },
   "AR-0011": {
    "created": "2026-11-11T11:11:57Z",
@@ -399,7 +403,9 @@
    "route": {
     "model": "claude-haiku-5-5",
     "provider": "claude"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0112"
   },
   "AR-0013": {
    "created": "2026-11-11T11:11:57Z",
@@ -599,7 +605,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0112"
   },
   "AR-0019": {
    "created": "2026-12-03T17:05:16Z",
@@ -1671,7 +1679,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0188"
   },
   "AR-0051": {
    "created": "2026-12-03T17:05:16Z",
@@ -2041,7 +2051,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0262"
   },
   "AR-0062": {
    "created": "2026-12-03T17:05:16Z",
@@ -2109,7 +2121,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0064"
   },
   "AR-0064": {
    "created": "2026-12-05T05:01:11Z",
@@ -2243,7 +2257,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0068"
   },
   "AR-0068": {
    "created": "2026-12-05T05:01:11Z",
@@ -2309,7 +2325,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0070"
   },
   "AR-0070": {
    "created": "2026-12-05T05:01:11Z",
@@ -2514,7 +2532,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0076"
   },
   "AR-0076": {
    "created": "2026-12-05T05:01:11Z",
@@ -2580,7 +2600,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0078"
   },
   "AR-0078": {
    "created": "2026-12-05T05:01:11Z",
@@ -2647,7 +2669,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0080"
   },
   "AR-0080": {
    "created": "2026-12-05T05:01:11Z",
@@ -2749,7 +2773,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0083"
   },
   "AR-0083": {
    "created": "2026-12-05T05:01:11Z",
@@ -2819,7 +2845,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0085"
   },
   "AR-0085": {
    "created": "2026-12-05T05:01:11Z",
@@ -2887,7 +2915,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0087"
   },
   "AR-0087": {
    "created": "2026-12-05T05:01:11Z",
@@ -2954,7 +2984,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0089"
   },
   "AR-0089": {
    "created": "2026-12-05T05:01:11Z",
@@ -3020,7 +3052,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0091"
   },
   "AR-0091": {
    "created": "2026-12-05T05:01:11Z",
@@ -3086,7 +3120,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0093"
   },
   "AR-0093": {
    "created": "2026-12-05T05:01:11Z",
@@ -3152,7 +3188,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0095"
   },
   "AR-0095": {
    "created": "2026-12-05T05:01:11Z",
@@ -3218,7 +3256,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0097"
   },
   "AR-0097": {
    "created": "2026-12-05T05:01:11Z",
@@ -3284,7 +3324,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0384"
   },
   "AR-0099": {
    "created": "2026-12-05T05:01:11Z",
@@ -3317,7 +3359,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0384"
   },
   "AR-0100": {
    "created": "2026-12-05T05:01:11Z",
@@ -3351,7 +3395,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0101"
   },
   "AR-0101": {
    "created": "2026-12-05T05:01:11Z",
@@ -3420,7 +3466,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0103"
   },
   "AR-0103": {
    "created": "2026-12-05T05:01:11Z",
@@ -3553,7 +3601,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0107"
   },
   "AR-0107": {
    "created": "2026-12-05T05:01:11Z",
@@ -3620,7 +3670,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0402"
   },
   "AR-0109": {
    "created": "2026-12-05T05:01:11Z",
@@ -3654,7 +3706,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0402"
   },
   "AR-0110": {
    "created": "2026-12-05T05:01:11Z",
@@ -3790,7 +3844,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0114"
   },
   "AR-0114": {
    "created": "2026-12-05T05:01:11Z",
@@ -3857,7 +3913,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0116"
   },
   "AR-0116": {
    "created": "2026-12-05T05:01:11Z",
@@ -3923,7 +3981,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0118"
   },
   "AR-0118": {
    "created": "2026-12-05T05:01:11Z",
@@ -3991,7 +4051,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0120"
   },
   "AR-0120": {
    "created": "2026-12-05T05:01:11Z",
@@ -4060,7 +4122,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0122"
   },
   "AR-0122": {
    "created": "2026-12-05T05:01:11Z",
@@ -4129,7 +4193,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0124"
   },
   "AR-0124": {
    "created": "2026-12-05T05:01:11Z",
@@ -4197,7 +4263,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0126"
   },
   "AR-0126": {
    "created": "2026-12-05T05:01:11Z",
@@ -4264,7 +4332,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0128"
   },
   "AR-0128": {
    "created": "2026-12-05T19:28:38Z",
@@ -4467,7 +4537,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0134"
   },
   "AR-0134": {
    "created": "2026-12-05T19:28:38Z",
@@ -4533,7 +4605,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0136"
   },
   "AR-0136": {
    "created": "2026-12-05T19:28:38Z",
@@ -4599,7 +4673,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0138"
   },
   "AR-0138": {
    "created": "2026-12-05T19:28:38Z",
@@ -4665,7 +4741,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0140"
   },
   "AR-0140": {
    "created": "2026-12-05T19:28:38Z",
@@ -4935,7 +5013,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0148"
   },
   "AR-0148": {
    "created": "2026-12-05T19:28:38Z",
@@ -5004,7 +5084,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0150"
   },
   "AR-0150": {
    "created": "2026-12-05T19:28:38Z",
@@ -5208,7 +5290,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0156"
   },
   "AR-0156": {
    "created": "2026-12-05T19:28:38Z",
@@ -5342,7 +5426,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0160"
   },
   "AR-0160": {
    "created": "2026-12-07T02:35:48Z",
@@ -5477,7 +5563,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0164"
   },
   "AR-0164": {
    "created": "2026-12-07T02:35:48Z",
@@ -5612,7 +5700,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0168"
   },
   "AR-0168": {
    "created": "2026-12-07T02:35:48Z",
@@ -5679,7 +5769,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0170"
   },
   "AR-0170": {
    "created": "2026-12-07T02:35:48Z",
@@ -5745,7 +5837,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0172"
   },
   "AR-0172": {
    "created": "2026-12-07T02:35:48Z",
@@ -5813,7 +5907,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0174"
   },
   "AR-0174": {
    "created": "2026-12-07T02:35:48Z",
@@ -5883,7 +5979,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0176"
   },
   "AR-0176": {
    "created": "2026-12-07T02:35:48Z",
@@ -5951,7 +6049,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0178"
   },
   "AR-0178": {
    "created": "2026-12-07T02:35:48Z",
@@ -6019,7 +6119,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0180"
   },
   "AR-0180": {
    "created": "2026-12-07T02:35:48Z",
@@ -6086,7 +6188,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0182"
   },
   "AR-0182": {
    "created": "2026-12-07T02:35:48Z",
@@ -6221,7 +6325,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0186"
   },
   "AR-0186": {
    "created": "2026-12-07T12:25:10Z",
@@ -6289,7 +6395,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0188"
   },
   "AR-0188": {
    "created": "2026-12-07T12:25:10Z",
@@ -6356,7 +6464,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0190"
   },
   "AR-0190": {
    "created": "2026-12-07T12:25:10Z",
@@ -6489,7 +6599,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0194"
   },
   "AR-0194": {
    "created": "2026-12-07T12:25:10Z",
@@ -6555,7 +6667,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0196"
   },
   "AR-0196": {
    "created": "2026-12-07T12:25:10Z",
@@ -6621,7 +6735,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0198"
   },
   "AR-0198": {
    "created": "2026-12-07T12:25:10Z",
@@ -6687,7 +6803,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0200"
   },
   "AR-0200": {
    "created": "2026-12-08T07:11:08Z",
@@ -6821,7 +6939,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0204"
   },
   "AR-0204": {
    "created": "2026-12-08T07:11:08Z",
@@ -6888,7 +7008,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0206"
   },
   "AR-0206": {
    "created": "2026-12-08T07:11:08Z",
@@ -6956,7 +7078,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0400"
   },
   "AR-0208": {
    "created": "2026-12-08T07:11:08Z",
@@ -6989,7 +7113,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0400"
   },
   "AR-0209": {
    "created": "2026-12-08T07:11:08Z",
@@ -7022,7 +7148,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0210"
   },
   "AR-0210": {
    "created": "2026-12-08T07:11:08Z",
@@ -7087,7 +7215,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0212"
   },
   "AR-0212": {
    "created": "2026-12-08T07:11:08Z",
@@ -7155,7 +7285,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0214"
   },
   "AR-0214": {
    "created": "2026-12-08T07:11:08Z",
@@ -7223,7 +7355,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0216"
   },
   "AR-0216": {
    "created": "2026-12-08T07:11:08Z",
@@ -7290,7 +7424,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0218"
   },
   "AR-0218": {
    "created": "2026-12-08T16:14:33Z",
@@ -7357,7 +7493,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0220"
   },
   "AR-0220": {
    "created": "2026-12-08T16:14:33Z",
@@ -7425,7 +7563,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0222"
   },
   "AR-0222": {
    "created": "2026-12-08T16:14:33Z",
@@ -7492,7 +7632,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0224"
   },
   "AR-0224": {
    "created": "2026-12-08T16:14:33Z",
@@ -7559,7 +7701,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0226"
   },
   "AR-0226": {
    "created": "2026-12-08T16:14:33Z",
@@ -7626,7 +7770,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0228"
   },
   "AR-0228": {
    "created": "2026-12-08T16:14:33Z",
@@ -7692,7 +7838,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0230"
   },
   "AR-0230": {
    "created": "2026-12-08T16:14:33Z",
@@ -7757,7 +7905,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0232"
   },
   "AR-0232": {
    "created": "2026-12-08T16:14:33Z",
@@ -7825,7 +7975,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0234"
   },
   "AR-0234": {
    "created": "2026-12-08T16:14:33Z",
@@ -7896,7 +8048,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0236"
   },
   "AR-0236": {
    "created": "2026-12-08T16:14:33Z",
@@ -7964,7 +8118,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0238"
   },
   "AR-0238": {
    "created": "2026-12-08T16:14:33Z",
@@ -8032,7 +8188,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0240"
   },
   "AR-0240": {
    "created": "2026-12-08T16:14:33Z",
@@ -8099,7 +8257,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0242"
   },
   "AR-0242": {
    "created": "2026-12-08T16:14:33Z",
@@ -8165,7 +8325,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0244"
   },
   "AR-0244": {
    "created": "2026-12-08T16:14:33Z",
@@ -8233,7 +8395,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0246"
   },
   "AR-0246": {
    "created": "2026-12-08T16:14:33Z",
@@ -8299,7 +8463,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0248"
   },
   "AR-0248": {
    "created": "2026-12-08T16:14:33Z",
@@ -8432,7 +8598,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0252"
   },
   "AR-0252": {
    "created": "2026-12-08T16:14:33Z",
@@ -8498,7 +8666,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0254"
   },
   "AR-0254": {
    "created": "2026-12-08T16:14:33Z",
@@ -8565,7 +8735,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0256"
   },
   "AR-0256": {
    "created": "2026-12-08T16:14:33Z",
@@ -8633,7 +8805,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0258"
   },
   "AR-0258": {
    "created": "2026-12-08T16:14:33Z",
@@ -8700,7 +8874,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0260"
   },
   "AR-0260": {
    "created": "2026-12-08T16:14:33Z",
@@ -8767,7 +8943,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0262"
   },
   "AR-0262": {
    "created": "2026-12-08T16:14:33Z",
@@ -8833,7 +9011,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0264"
   },
   "AR-0264": {
    "created": "2026-12-08T16:14:33Z",
@@ -8900,7 +9080,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0266"
   },
   "AR-0266": {
    "created": "2026-12-08T16:14:33Z",
@@ -8968,7 +9150,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0268"
   },
   "AR-0268": {
    "created": "2026-12-08T16:14:33Z",
@@ -9035,7 +9219,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0270"
   },
   "AR-0270": {
    "created": "2026-12-08T16:14:33Z",
@@ -9101,7 +9287,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0272"
   },
   "AR-0272": {
    "created": "2026-12-08T16:14:33Z",
@@ -9169,7 +9357,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0274"
   },
   "AR-0274": {
    "created": "2026-12-08T16:14:33Z",
@@ -9236,7 +9426,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0276"
   },
   "AR-0276": {
    "created": "2026-12-08T16:14:33Z",
@@ -9303,7 +9495,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0278"
   },
   "AR-0278": {
    "created": "2026-12-08T16:14:33Z",
@@ -9368,7 +9562,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0280"
   },
   "AR-0280": {
    "created": "2026-12-08T16:14:33Z",
@@ -9434,7 +9630,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0282"
   },
   "AR-0282": {
    "created": "2026-12-08T16:14:33Z",
@@ -9500,7 +9698,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0284"
   },
   "AR-0284": {
    "created": "2026-12-08T16:14:33Z",
@@ -9567,7 +9767,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0286"
   },
   "AR-0286": {
    "created": "2026-12-08T16:14:33Z",
@@ -9634,7 +9836,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0288"
   },
   "AR-0288": {
    "created": "2026-12-08T16:14:33Z",
@@ -9700,7 +9904,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0290"
   },
   "AR-0290": {
    "created": "2026-12-08T16:14:33Z",
@@ -9768,7 +9974,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0292"
   },
   "AR-0292": {
    "created": "2026-12-08T16:14:33Z",
@@ -9834,7 +10042,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0294"
   },
   "AR-0294": {
    "created": "2026-12-08T16:14:33Z",
@@ -9900,7 +10110,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0296"
   },
   "AR-0296": {
    "created": "2026-12-08T16:14:33Z",
@@ -9970,7 +10182,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0298"
   },
   "AR-0298": {
    "created": "2026-12-08T16:14:33Z",
@@ -10037,7 +10251,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0300"
   },
   "AR-0300": {
    "created": "2026-12-08T16:14:33Z",
@@ -10104,7 +10320,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0302"
   },
   "AR-0302": {
    "created": "2026-12-08T16:14:33Z",
@@ -10170,7 +10388,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0304"
   },
   "AR-0304": {
    "created": "2026-12-08T16:14:33Z",
@@ -10235,7 +10455,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0306"
   },
   "AR-0306": {
    "created": "2026-12-08T16:14:33Z",
@@ -10302,7 +10524,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0308"
   },
   "AR-0308": {
    "created": "2026-12-08T16:14:33Z",
@@ -10367,7 +10591,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0310"
   },
   "AR-0310": {
    "created": "2026-12-08T16:14:33Z",
@@ -10433,7 +10659,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0312"
   },
   "AR-0312": {
    "created": "2026-12-08T16:14:33Z",
@@ -10565,7 +10793,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0316"
   },
   "AR-0316": {
    "created": "2026-12-11T13:18:29Z",
@@ -10633,7 +10863,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0318"
   },
   "AR-0318": {
    "created": "2026-12-11T13:18:29Z",
@@ -10700,7 +10932,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0320"
   },
   "AR-0320": {
    "created": "2026-12-11T13:18:29Z",
@@ -10969,7 +11203,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0328"
   },
   "AR-0328": {
    "created": "2026-12-11T13:18:29Z",
@@ -11035,7 +11271,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0330"
   },
   "AR-0330": {
    "created": "2026-12-11T13:18:29Z",
@@ -11104,7 +11342,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0332"
   },
   "AR-0332": {
    "created": "2026-12-11T13:18:29Z",
@@ -11171,7 +11411,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0334"
   },
   "AR-0334": {
    "created": "2026-12-11T13:18:29Z",
@@ -11237,7 +11479,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0336"
   },
   "AR-0336": {
    "created": "2026-12-11T13:18:29Z",
@@ -11372,7 +11616,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0340"
   },
   "AR-0340": {
    "created": "2026-12-11T13:18:29Z",
@@ -11439,7 +11685,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0342"
   },
   "AR-0342": {
    "created": "2026-12-11T13:18:29Z",
@@ -11506,7 +11754,9 @@
    "route": {
     "model": "openai/gpt-oss-20b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0344"
   },
   "AR-0344": {
    "created": "2026-12-11T13:18:29Z",
@@ -11571,7 +11821,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0346"
   },
   "AR-0346": {
    "created": "2026-12-11T13:18:29Z",
@@ -11636,7 +11888,9 @@
    "route": {
     "model": "openai/gpt-oss-20b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0348"
   },
   "AR-0348": {
    "created": "2026-12-11T13:18:29Z",
@@ -11770,7 +12024,9 @@
    "route": {
     "model": "openai/gpt-oss-20b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0352"
   },
   "AR-0352": {
    "created": "2026-12-11T13:18:29Z",
@@ -11836,7 +12092,9 @@
    "route": {
     "model": "openai/gpt-oss-20b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0354"
   },
   "AR-0354": {
    "created": "2026-12-11T13:18:29Z",
@@ -11902,7 +12160,9 @@
    "route": {
     "model": "openai/gpt-oss-20b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0356"
   },
   "AR-0356": {
    "created": "2026-12-11T13:18:29Z",
@@ -11968,7 +12228,9 @@
    "route": {
     "model": "openai/gpt-oss-20b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0358"
   },
   "AR-0358": {
    "created": "2026-12-11T13:18:29Z",
@@ -12034,7 +12296,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0360"
   },
   "AR-0360": {
    "created": "2026-12-11T13:18:29Z",
@@ -12100,7 +12364,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0362"
   },
   "AR-0362": {
    "created": "2026-12-11T13:18:29Z",
@@ -12234,7 +12500,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0366"
   },
   "AR-0366": {
    "created": "2026-12-11T13:18:29Z",
@@ -12299,7 +12567,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0368"
   },
   "AR-0368": {
    "created": "2026-12-11T13:18:29Z",
@@ -12365,7 +12635,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0370"
   },
   "AR-0370": {
    "created": "2026-12-11T13:18:29Z",
@@ -12430,7 +12702,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0372"
   },
   "AR-0372": {
    "created": "2026-12-11T13:18:29Z",
@@ -12498,7 +12772,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0374"
   },
   "AR-0374": {
    "created": "2026-12-11T13:18:29Z",
@@ -12564,7 +12840,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0376"
   },
   "AR-0376": {
    "created": "2026-12-11T13:18:29Z",
@@ -12631,7 +12909,9 @@
    "route": {
     "model": "openai/gpt-oss-20b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0378"
   },
   "AR-0378": {
    "created": "2026-12-11T13:18:29Z",
@@ -12763,7 +13043,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0382"
   },
   "AR-0382": {
    "created": "2026-12-11T13:18:29Z",
@@ -12831,7 +13113,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0384"
   },
   "AR-0384": {
    "created": "2026-12-11T13:18:29Z",
@@ -12896,7 +13180,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0386"
   },
   "AR-0386": {
    "created": "2026-12-11T13:18:29Z",
@@ -12963,7 +13249,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0388"
   },
   "AR-0388": {
    "created": "2026-12-11T13:18:29Z",
@@ -13030,7 +13318,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0390"
   },
   "AR-0390": {
    "created": "2026-12-11T13:18:29Z",
@@ -13095,7 +13385,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0392"
   },
   "AR-0392": {
    "created": "2026-12-11T13:18:29Z",
@@ -13162,7 +13454,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0394"
   },
   "AR-0394": {
    "created": "2026-12-11T13:18:29Z",
@@ -13228,7 +13522,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0396"
   },
   "AR-0396": {
    "created": "2026-12-11T13:18:29Z",
@@ -13294,7 +13590,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0398"
   },
   "AR-0398": {
    "created": "2026-12-11T13:18:29Z",
@@ -13363,7 +13661,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0400"
   },
   "AR-0400": {
    "created": "2026-12-11T13:18:29Z",
@@ -13430,7 +13730,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0402"
   },
   "AR-0402": {
    "created": "2026-12-11T13:18:29Z",
@@ -13497,7 +13799,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0560"
   },
   "AR-0404": {
    "created": "2026-12-11T13:18:29Z",
@@ -13531,7 +13835,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0560"
   },
   "AR-0405": {
    "created": "2026-12-11T13:18:29Z",
@@ -13564,7 +13870,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0406"
   },
   "AR-0406": {
    "created": "2026-12-11T13:18:29Z",
@@ -13629,7 +13937,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0408"
   },
   "AR-0408": {
    "created": "2026-12-11T13:18:29Z",
@@ -13706,7 +14016,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0410"
   },
   "AR-0410": {
    "created": "2026-12-11T18:59:32Z",
@@ -13794,7 +14106,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0412"
   },
   "AR-0412": {
    "created": "2026-12-11T18:59:32Z",
@@ -13888,7 +14202,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0414"
   },
   "AR-0414": {
    "created": "2026-12-11T18:59:32Z",
@@ -14071,7 +14387,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0418"
   },
   "AR-0418": {
    "created": "2026-12-11T18:59:32Z",
@@ -14160,7 +14478,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0420"
   },
   "AR-0420": {
    "created": "2026-12-11T18:59:32Z",
@@ -14251,7 +14571,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0422"
   },
   "AR-0422": {
    "created": "2026-12-11T18:59:32Z",
@@ -14345,7 +14667,9 @@
    "route": {
     "model": "openrouter/free",
     "provider": "openrouter"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0424"
   },
   "AR-0424": {
    "created": "2026-12-11T18:59:32Z",
@@ -14436,7 +14760,9 @@
    "route": {
     "model": "openrouter/free",
     "provider": "openrouter"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0426"
   },
   "AR-0426": {
    "created": "2026-12-11T18:59:32Z",
@@ -14524,7 +14850,9 @@
    "route": {
     "model": "openrouter/free",
     "provider": "openrouter"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0428"
   },
   "AR-0428": {
    "created": "2026-12-11T18:59:32Z",
@@ -14615,7 +14943,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0430"
   },
   "AR-0430": {
    "created": "2026-12-11T18:59:32Z",
@@ -14705,7 +15035,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0432"
   },
   "AR-0432": {
    "created": "2026-12-11T18:59:32Z",
@@ -14795,7 +15127,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0434"
   },
   "AR-0434": {
    "created": "2026-12-11T18:59:32Z",
@@ -14881,7 +15215,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0436"
   },
   "AR-0436": {
    "created": "2026-12-11T18:59:32Z",
@@ -14973,7 +15309,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0438"
   },
   "AR-0438": {
    "created": "2026-12-11T18:59:32Z",
@@ -15064,7 +15402,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0440"
   },
   "AR-0440": {
    "created": "2026-12-11T18:59:32Z",
@@ -19615,7 +19955,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0540"
   },
   "AR-0540": {
    "created": "2026-12-11T19:59:56Z",
@@ -19680,7 +20022,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0542"
   },
   "AR-0542": {
    "created": "2026-12-11T19:59:56Z",
@@ -19748,7 +20092,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0544"
   },
   "AR-0544": {
    "created": "2026-12-11T19:59:56Z",
@@ -19816,7 +20162,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0546"
   },
   "AR-0546": {
    "created": "2026-12-11T19:59:56Z",
@@ -19885,7 +20233,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0548"
   },
   "AR-0548": {
    "created": "2026-12-11T19:59:56Z",
@@ -19952,7 +20302,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0550"
   },
   "AR-0550": {
    "created": "2026-12-11T19:59:56Z",
@@ -20019,7 +20371,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0552"
   },
   "AR-0552": {
    "created": "2026-12-11T19:59:56Z",
@@ -20085,7 +20439,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0554"
   },
   "AR-0554": {
    "created": "2026-12-11T19:59:56Z",
@@ -20151,7 +20507,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0556"
   },
   "AR-0556": {
    "created": "2026-12-11T19:59:56Z",
@@ -20218,7 +20576,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0558"
   },
   "AR-0558": {
    "created": "2026-12-11T19:59:56Z",
@@ -20286,7 +20646,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0560"
   },
   "AR-0560": {
    "created": "2026-12-11T19:59:56Z",
@@ -20354,7 +20716,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0562"
   },
   "AR-0562": {
    "created": "2026-12-11T19:59:56Z",
@@ -20420,7 +20784,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0564"
   },
   "AR-0564": {
    "created": "2026-12-11T19:59:56Z",
@@ -20487,7 +20853,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0566"
   },
   "AR-0566": {
    "created": "2026-12-11T19:59:56Z",
@@ -20554,7 +20922,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0568"
   },
   "AR-0568": {
    "created": "2026-12-11T19:59:56Z",
@@ -20688,7 +21058,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0572"
   },
   "AR-0572": {
    "created": "2026-12-11T19:59:56Z",
@@ -20756,7 +21128,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0574"
   },
   "AR-0574": {
    "created": "2026-12-11T19:59:56Z",
@@ -20822,7 +21196,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0576"
   },
   "AR-0576": {
    "created": "2026-12-11T19:59:56Z",
@@ -20888,7 +21264,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0578"
   },
   "AR-0578": {
    "created": "2026-12-11T19:59:56Z",
@@ -20953,7 +21331,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0580"
   },
   "AR-0580": {
    "created": "2026-12-11T19:59:56Z",
@@ -21019,7 +21399,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0582"
   },
   "AR-0582": {
    "created": "2026-12-11T19:59:56Z",
@@ -21154,7 +21536,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0586"
   },
   "AR-0586": {
    "created": "2026-12-11T19:59:56Z",
@@ -21220,7 +21604,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0588"
   },
   "AR-0588": {
    "created": "2026-12-11T19:59:56Z",
@@ -21285,7 +21671,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0590"
   },
   "AR-0590": {
    "created": "2026-12-11T19:59:56Z",
@@ -21352,7 +21740,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0592"
   },
   "AR-0592": {
    "created": "2026-12-11T19:59:56Z",
@@ -21418,7 +21808,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0594"
   },
   "AR-0594": {
    "created": "2026-12-11T19:59:56Z",
@@ -21484,7 +21876,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0596"
   },
   "AR-0596": {
    "created": "2026-12-11T19:59:56Z",
@@ -21550,7 +21944,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0598"
   },
   "AR-0598": {
    "created": "2026-12-11T19:59:56Z",
@@ -21618,7 +22014,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0600"
   },
   "AR-0600": {
    "created": "2026-12-11T19:59:56Z",
@@ -21686,7 +22084,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0602"
   },
   "AR-0602": {
    "created": "2026-12-11T19:59:56Z",
@@ -21752,7 +22152,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0604"
   },
   "AR-0604": {
    "created": "2026-12-11T19:59:56Z",
@@ -21821,7 +22223,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0606"
   },
   "AR-0606": {
    "created": "2026-12-11T19:59:56Z",
@@ -21887,7 +22291,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0608"
   },
   "AR-0608": {
    "created": "2026-12-11T19:59:56Z",
@@ -21954,7 +22360,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0610"
   },
   "AR-0610": {
    "created": "2026-12-11T19:59:56Z",
@@ -22023,7 +22431,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0612"
   },
   "AR-0612": {
    "created": "2026-12-11T19:59:56Z",
@@ -22092,7 +22502,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0614"
   },
   "AR-0614": {
    "created": "2026-12-11T19:59:56Z",
@@ -22160,7 +22572,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0616"
   },
   "AR-0616": {
    "created": "2026-12-11T19:59:56Z",
@@ -22226,7 +22640,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0618"
   },
   "AR-0618": {
    "created": "2026-12-11T19:59:56Z",
@@ -22297,7 +22713,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0620"
   },
   "AR-0620": {
    "created": "2026-12-11T19:59:56Z",
@@ -22364,7 +22782,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0622"
   },
   "AR-0622": {
    "created": "2026-12-11T19:59:56Z",
@@ -22433,7 +22853,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0624"
   },
   "AR-0624": {
    "created": "2026-12-11T19:59:56Z",
@@ -22501,7 +22923,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0626"
   },
   "AR-0626": {
    "created": "2026-12-11T19:59:56Z",
@@ -22567,7 +22991,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0628"
   },
   "AR-0628": {
    "created": "2026-12-11T19:59:56Z",
@@ -22633,7 +23059,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0630"
   },
   "AR-0630": {
    "created": "2026-12-11T19:59:56Z",
@@ -22701,7 +23129,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0632"
   },
   "AR-0632": {
    "created": "2026-12-11T19:59:56Z",
@@ -22770,7 +23200,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0634"
   },
   "AR-0634": {
    "created": "2026-12-12T04:36:50Z",
@@ -22836,7 +23268,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0636"
   },
   "AR-0636": {
    "created": "2026-12-12T04:36:50Z",
@@ -22902,7 +23336,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0638"
   },
   "AR-0638": {
    "created": "2026-12-12T04:36:50Z",
@@ -22968,7 +23404,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0640"
   },
   "AR-0640": {
    "created": "2026-12-12T04:36:50Z",
@@ -23034,7 +23472,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0642"
   },
   "AR-0642": {
    "created": "2026-12-12T04:36:50Z",
@@ -23102,7 +23542,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0644"
   },
   "AR-0644": {
    "created": "2026-12-12T04:36:50Z",
@@ -23169,7 +23611,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0646"
   },
   "AR-0646": {
    "created": "2026-12-12T04:36:50Z",
@@ -23235,7 +23679,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0648"
   },
   "AR-0648": {
    "created": "2026-12-12T04:36:50Z",
@@ -23302,7 +23748,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0650"
   },
   "AR-0650": {
    "created": "2026-12-12T04:36:50Z",
@@ -23371,7 +23819,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0652"
   },
   "AR-0652": {
    "created": "2026-12-12T04:36:50Z",
@@ -23440,7 +23890,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0654"
   },
   "AR-0654": {
    "created": "2026-12-12T04:36:50Z",
@@ -23507,7 +23959,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0656"
   },
   "AR-0656": {
    "created": "2026-12-12T04:36:50Z",
@@ -23642,7 +24096,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0660"
   },
   "AR-0660": {
    "created": "2026-12-12T05:21:47Z",
@@ -23708,7 +24164,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0662"
   },
   "AR-0662": {
    "created": "2026-12-12T05:21:47Z",
@@ -23773,7 +24231,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0664"
   },
   "AR-0664": {
    "created": "2026-12-12T05:21:47Z",
@@ -23840,7 +24300,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0666"
   },
   "AR-0666": {
    "created": "2026-12-12T05:21:47Z",
@@ -23907,7 +24369,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0668"
   },
   "AR-0668": {
    "created": "2026-12-12T05:21:47Z",
@@ -23974,7 +24438,9 @@
    "route": {
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0670"
   },
   "AR-0670": {
    "created": "2026-12-13T08:53:58Z",
@@ -24042,7 +24508,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0672"
   },
   "AR-0672": {
    "created": "2026-12-13T08:53:58Z",
@@ -24108,7 +24576,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0674"
   },
   "AR-0674": {
    "created": "2026-12-13T08:53:58Z",
@@ -24242,7 +24712,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0678"
   },
   "AR-0678": {
    "created": "2026-12-13T08:53:58Z",
@@ -24378,7 +24850,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0682"
   },
   "AR-0682": {
    "created": "2026-12-13T08:53:58Z",
@@ -24444,7 +24918,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0684"
   },
   "AR-0684": {
    "created": "2026-12-13T08:53:58Z",
@@ -24510,7 +24986,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0686"
   },
   "AR-0686": {
    "created": "2026-12-13T08:53:58Z",
@@ -24577,7 +25055,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0688"
   },
   "AR-0688": {
    "created": "2026-12-13T08:53:58Z",
@@ -24644,7 +25124,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0690"
   },
   "AR-0690": {
    "created": "2026-12-13T08:53:58Z",
@@ -24710,7 +25192,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0692"
   },
   "AR-0692": {
    "created": "2026-12-13T08:53:58Z",
@@ -24777,7 +25261,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0694"
   },
   "AR-0694": {
    "created": "2026-12-13T08:53:58Z",
@@ -24843,7 +25329,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0696"
   },
   "AR-0696": {
    "created": "2026-12-13T08:53:58Z",
@@ -24909,7 +25397,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0698"
   },
   "AR-0698": {
    "created": "2026-12-13T08:53:58Z",
@@ -24976,7 +25466,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0700"
   },
   "AR-0700": {
    "created": "2026-12-13T08:53:58Z",
@@ -25043,7 +25535,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0702"
   },
   "AR-0702": {
    "created": "2026-12-13T08:53:58Z",
@@ -25110,7 +25604,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0704"
   },
   "AR-0704": {
    "created": "2026-12-13T08:53:58Z",
@@ -25177,7 +25673,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0706"
   },
   "AR-0706": {
    "created": "2026-12-13T08:53:58Z",
@@ -25244,7 +25742,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0708"
   },
   "AR-0708": {
    "created": "2026-12-13T08:53:58Z",
@@ -25310,7 +25810,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0710"
   },
   "AR-0710": {
    "created": "2026-12-13T08:53:58Z",
@@ -25376,7 +25878,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0712"
   },
   "AR-0712": {
    "created": "2026-12-13T08:53:58Z",
@@ -25443,7 +25947,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0714"
   },
   "AR-0714": {
    "created": "2026-12-13T08:53:58Z",
@@ -25508,7 +26014,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0716"
   },
   "AR-0716": {
    "created": "2026-12-13T08:53:58Z",
@@ -25574,7 +26082,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0718"
   },
   "AR-0718": {
    "created": "2026-12-13T08:53:58Z",
@@ -25640,7 +26150,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0720"
   },
   "AR-0720": {
    "created": "2026-12-13T08:53:58Z",
@@ -25707,7 +26219,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0722"
   },
   "AR-0722": {
    "created": "2026-12-13T08:53:58Z",
@@ -25774,7 +26288,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0724"
   },
   "AR-0724": {
    "created": "2026-12-13T08:53:58Z",
@@ -25840,7 +26356,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0726"
   },
   "AR-0726": {
    "created": "2026-12-13T08:53:58Z",
@@ -25973,7 +26491,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0730"
   },
   "AR-0730": {
    "created": "2026-12-13T08:53:58Z",
@@ -26038,7 +26558,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0732"
   },
   "AR-0732": {
    "created": "2026-12-13T08:53:58Z",
@@ -26104,7 +26626,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0734"
   },
   "AR-0734": {
    "created": "2026-12-13T08:53:58Z",
@@ -26170,7 +26694,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0736"
   },
   "AR-0736": {
    "created": "2026-12-13T08:53:58Z",
@@ -26237,7 +26763,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0738"
   },
   "AR-0738": {
    "created": "2026-12-13T08:53:58Z",
@@ -26304,7 +26832,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0740"
   },
   "AR-0740": {
    "created": "2026-12-13T08:53:58Z",
@@ -26370,7 +26900,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0742"
   },
   "AR-0742": {
    "created": "2026-12-13T08:53:58Z",
@@ -26436,7 +26968,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0744"
   },
   "AR-0744": {
    "created": "2026-12-13T08:53:58Z",
@@ -26503,7 +27037,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0746"
   },
   "AR-0746": {
    "created": "2026-12-13T08:53:58Z",
@@ -26571,7 +27107,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0748"
   },
   "AR-0748": {
    "created": "2026-12-13T08:53:58Z",
@@ -26637,7 +27175,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0750"
   },
   "AR-0750": {
    "created": "2026-12-13T08:53:58Z",
@@ -26703,7 +27243,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0752"
   },
   "AR-0752": {
    "created": "2026-12-13T08:53:58Z",
@@ -26769,7 +27311,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0754"
   },
   "AR-0754": {
    "created": "2026-12-13T08:53:58Z",
@@ -26836,7 +27380,9 @@
    "route": {
     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "provider": "cloudflare"
-   }
+   },
+   "superseded_at": "2026-12-14T17:21:50Z",
+   "superseded_by": "AR-0756"
   },
   "AR-0756": {
    "created": "2026-12-13T08:53:58Z",
