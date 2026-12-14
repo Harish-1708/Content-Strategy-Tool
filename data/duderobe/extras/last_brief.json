@@ -1,20 +1,20 @@
 {
  "brief": {
-  "audience": "Women buying gifts for their mums, focusing on those who value comfort and practicality.",
+  "audience": "People buying a Christmas gift for their mum who want something practical and comfortable.",
   "concepts": [
    {
-    "alt_hook": "Give the gift of comfort this Christmas",
+    "alt_hook": "What to get mum when she says she has everything",
     "angle": "Mum's comfort",
     "awareness": "Warm",
     "clips": [],
-    "cta": "Get your SheRobe now and make this Christmas special",
+    "cta": "Get your SheRobe now and make mum's Christmas special",
     "format": "30 second vertical video",
     "framing": "recipient",
-    "hook": "This Christmas, give mum the gift of cozy comfort",
+    "hook": "For the mum who says she wants nothing this Christmas",
     "name": "Cozy Christmas Gift",
     "never": [
-     "showing the robe in a bathroom",
-     "using pastel colors"
+     "showing the robe as casual at-home clothing",
+     "referencing a relaxation retreat"
     ],
     "product": "the-sherobe",
     "quote": {},
@@ -27,24 +27,24 @@
     "references": [
      "IB-0341"
     ],
-    "script": "This Christmas, give mum the gift of cozy comfort\nShe's always there for you, now it's time to get her something special\nIntroducing the SheRobe, a comfortable robe for women\nMade with soft materials, it's the perfect gift for any mum\nGet 30% off sitewide, use it to make this Christmas one to remember",
+    "script": "For the mum who says she wants nothing this Christmas\nShe's always there for you, now it's time to get her something special\nIntroducing the SheRobe, a comfortable robe for women\nIt has a permanently attached belt and deep pockets\nGet 30% off sitewide, including the SheRobe, and make this Christmas one to remember",
     "size": "9:16 1080x1920",
-    "tests": "Whether the SheRobe is seen as a desirable gift for mum",
-    "visual_direction": "Show a mum wearing the SheRobe, with a warm and cozy background"
+    "tests": "Whether the SheRobe is seen as a desirable Christmas gift for mum",
+    "visual_direction": "Show a mum relaxing in a SheRobe, with a warm and cozy background"
    },
    {
-    "alt_hook": "Mum deserves a gift that's both practical and comfortable",
+    "alt_hook": "A practical gift mum will use every day",
     "angle": "Practicality",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Get your SheRobe now and make this Christmas special",
+    "cta": "Get your SheRobe now and make mum's Christmas special",
     "format": "30 second vertical video",
     "framing": "recipient",
-    "hook": "This Christmas, give mum a gift that's both practical and comfortable",
+    "hook": "Mum's Christmas gift she'll actually wear",
     "name": "Practical Gift for Mum",
     "never": [
-     "showing the robe in a sterile environment",
-     "using faux-bro humor"
+     "showing the robe as a fashion item only",
+     "framing the robe as a health trend"
     ],
     "product": "the-sherobe",
     "quote": {},
@@ -57,24 +57,24 @@
     "references": [
      "IB-0341"
     ],
-    "script": "This Christmas, give mum a gift that's both practical and comfortable\nThe SheRobe is the perfect choice, with its permanently attached belt and deep pockets\nIt's the gift that keeps on giving, all year round\nGet 30% off sitewide, and make this Christmas one to remember",
+    "script": "Get mum a gift that's both practical and comfortable\nThe SheRobe has a permanently attached belt and deep pockets\nIt's a comfortable robe she can wear every day\nGet 30% off sitewide, including the SheRobe, and make this Christmas one to remember",
     "size": "9:16 1080x1920",
-    "tests": "Whether the practical features of the SheRobe are seen as desirable",
-    "visual_direction": "Show a mum using the practical features of the SheRobe"
+    "tests": "Whether the SheRobe's practical features are seen as a key benefit",
+    "visual_direction": "Show a mum using the SheRobe's practical features, such as the belt and pockets"
    },
    {
-    "alt_hook": "Mum deserves a gift that's made with quality and comfort in mind",
+    "alt_hook": "The Christmas gift mum didn't know she needed",
     "angle": "Quality",
     "awareness": "Unaware",
     "clips": [],
-    "cta": "Get your SheRobe now and make this Christmas special",
+    "cta": "Get your SheRobe now and make mum's Christmas special",
     "format": "30 second vertical video",
     "framing": "recipient",
-    "hook": "This Christmas, give mum a gift that's made with quality and comfort in mind",
+    "hook": "Give mum comfort she can wear this Christmas",
     "name": "Quality Gift for Mum",
     "never": [
-     "showing the robe in a messy environment",
-     "using cursive type"
+     "showing the robe as a cheap or low-quality option",
+     "framing the robe as part of a ceremonial routine"
     ],
     "product": "the-sherobe",
     "quote": {},
@@ -87,13 +87,15 @@
     "references": [
      "IB-0341"
     ],
-    "script": "This Christmas, give mum a gift that's made with quality and comfort in mind\nThe SheRobe is the perfect choice, with its soft and durable design\nIt's the gift that will make her feel special, all year round\nGet 30% off sitewide, and make this Christmas one to remember",
+    "script": "Give mum the gift of comfort this Christmas\nThe SheRobe is a comfortable robe with a permanently attached belt and deep pockets\nIt's a practical choice for everyday wear\nGet 30% off sitewide, including the SheRobe, and make this Christmas one to remember",
     "size": "9:16 1080x1920",
-    "tests": "Whether the quality of the SheRobe is seen as a desirable feature",
-    "visual_direction": "Show a mum wearing the SheRobe, with a focus on the quality of the materials"
+    "tests": "Whether the SheRobe is seen as a high-quality gift option",
+    "visual_direction": "Show a mum relaxing in a SheRobe, with a focus on the quality of the materials"
    }
   ],
-  "deliverables": [],
+  "deliverables": [
+   "3 x 30 second vertical videos at 9:16 1080x1920"
+  ],
   "done_when": [
    "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
    "Every concept is delivered at its own size: 9:16 1080x1920",
@@ -102,22 +104,29 @@
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
-  "donts": [],
-  "dos": [],
+  "donts": [
+   "Do not use unverifiable claims",
+   "Do not use banned words or characters"
+  ],
+  "dos": [
+   "Use the SheRobe product handle",
+   "Show the permanently attached belt and deep pockets",
+   "State the offer exactly as 30% off sitewide"
+  ],
   "framing": {
    "alternatives": [
     "buyer"
    ],
-   "confidence": 0.8,
+   "confidence": 0.7,
    "decision": "recipient",
-   "who": "the person the hooks speak to",
-   "why": "the ask's own words, the brand's rules and voice, the audience and the occasion"
+   "who": "mum receiving the gift",
+   "why": "The ask is Christmas gifting a robe for mum and the concepts address her as the recipient."
   },
   "held_back": [],
-  "key_message": "The SheRobe is the ultimate comfortable and practical gift for mums this Christmas.",
+  "key_message": "The SheRobe is a comfortable, practical Christmas gift for mum, available with 30% off sitewide.",
   "kind": "video",
-  "notes_for_creators": "Please ensure that all concepts are revised to remove exclamation points and to use hook formulas with evidence of performance.",
-  "objective": "To create engaging content that highlights the SheRobe as the perfect Christmas gift for mums, emphasizing comfort, practicality, and quality.",
+  "notes_for_creators": "Keep hooks in the first two seconds. Use the offer sticker on the opening shot and again on the end card.",
+  "objective": "Drive Christmas gift purchases of the SheRobe for mums, using the 30% off sitewide offer.",
   "offer": "30% off sitewide",
   "offer_placement": "a sticker on the opening shot and again on the end card",
   "seo": {
@@ -138,10 +147,10 @@
    "title": "every year dads say they want comfortable robes"
   },
   "title": "DudeRobe Christmas Gift for Mum",
-  "tone": "Warm, heartfelt, and practical"
+  "tone": "Warm, practical and direct."
  },
- "created": "2026-12-14T15:01:26Z",
- "id": "BR-0017",
+ "created": "2026-12-14T21:42:48Z",
+ "id": "BR-0018",
  "status": "needs review",
  "title": "DudeRobe Christmas Gift for Mum",
  "violations": []
