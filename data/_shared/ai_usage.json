@@ -9045,24 +9045,93 @@
     "by_lane": {
      "framing_json": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens": 2727
+      "requests": 6,
+      "tokens": 5796
      }
     },
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 2173,
-      "tokens_out": 554
+      "requests": 6,
+      "tokens_in": 4508,
+      "tokens_out": 1288
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 1,
+    "latency_ms": 41709,
+    "requests": 6,
+    "tokens_in": 4508,
+    "tokens_out": 1288
+   },
+   "kilo": {
+    "by_lane": {
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 3743
+     }
+    },
+    "by_model": {
+     "kilo-auto/free": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens_in": 1863,
+      "tokens_out": 1880
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 2,
+    "latency_ms": 8701,
+    "requests": 2,
+    "tokens_in": 1863,
+    "tokens_out": 1880
+   },
+   "ovh": {
+    "by_lane": {
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 936
+     }
+    },
+    "by_model": {
+     "Mistral-Small-3.2-24B-Instruct-2506": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 634,
+      "tokens_out": 302
      }
     },
     "cost_usd": 0.0,
     "failures": 0,
-    "latency_ms": 20798,
-    "requests": 3,
-    "tokens_in": 2173,
-    "tokens_out": 554
+    "latency_ms": 5230,
+    "requests": 1,
+    "tokens_in": 634,
+    "tokens_out": 302
+   },
+   "zhipu": {
+    "by_lane": {
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 0
+     }
+    },
+    "by_model": {
+     "glm-4.7-flash": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 1,
+    "latency_ms": 0,
+    "requests": 1,
+    "tokens_in": 0,
+    "tokens_out": 0
    }
   }
  }

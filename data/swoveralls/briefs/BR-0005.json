@@ -250,35 +250,33 @@
  "created": "2026-11-27T15:03:09Z",
  "drive_link": "https://drive.google.com/file/d/1v5bU9jEBDpeFvSn1GWt_i_w9d7nrgvIr/view",
  "framing": {
-  "alternatives": [
-   "unclear"
-  ],
+  "alternatives": [],
   "confidence": 0.8,
   "decided_afterwards_by_model": true,
-  "decision": "buyer and recipient and self",
+  "decision": "mixed",
   "derived_afterwards": false,
   "evidence": [
-   "The hook asks about choosing a color, implying the person is buying for themselves or someone else.",
-   "The script describes the product as something you can 'actually live in', implying the person is buying for themselves.",
-   "The hook mentions giving a 'bouquet that fits' for Father's Day, implying the person is buying for someone else.",
-   "The script describes the product as something 'he reaches for comfort' after a long day, implying the person is buying for themselves.",
-   "The hook and script describe the surprise and reaction of the recipient, implying the person is buying for someone else.",
-   "The hook mentions 'another Swoveralls surprise' and the script describes the recipient's reaction, implying the person is buying for someone else.",
-   "The hook and script describe giving a 'practical gift' that the recipient will actually want, implying the person is buying for someone else.",
-   "The hook and script describe the recipient's initial reluctance and subsequent delight, implying the person is buying for someone else."
+   "The script focuses on the individual's dilemma of choosing a color, implying the ad speaks to someone buying for themselves.",
+   "The hook and script emphasize living in comfort, suggesting the ad targets someone looking for personal comfort.",
+   "The hook and script frame Swoveralls as a gift for Father's Day, implying the ad targets someone buying for another person.",
+   "The script shows a person unwinding after work, indicating the ad speaks to someone seeking personal comfort.",
+   "The script depicts a gift-giving scenario, suggesting the ad targets someone buying for another person.",
+   "The hook and script imply a recurring gift-giving tradition, indicating the ad targets someone buying for another person.",
+   "The script positions Swoveralls as a practical gift, suggesting the ad targets someone buying for another person.",
+   "The script shows a gift-giving scenario, indicating the ad targets someone buying for another person."
   ],
   "per_concept": [
-   "buyer or recipient",
    "self",
-   "buyer for recipient",
    "self",
-   "buyer for recipient",
-   "buyer for recipient",
-   "buyer for recipient",
-   "buyer for recipient"
+   "buyer",
+   "self",
+   "buyer",
+   "buyer",
+   "buyer",
+   "buyer"
   ],
-  "who": "comfort-seekers, functional-fashion fans, and gift shoppers",
-  "why": "The audience line mentions comfort-seekers, functional-fashion fans, and gift shoppers looking for practical Father’s Day ideas."
+  "who": "Comfort-seekers, functional-fashion fans, and gift shoppers",
+  "why": "The audience line mentions Comfort-seekers, functional-fashion fans, and gift shoppers looking for practical Father’s Day ideas."
  },
  "id": "BR-0005",
  "items": [

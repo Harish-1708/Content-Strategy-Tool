@@ -118,21 +118,19 @@
  "created": "2026-11-26T04:46:59Z",
  "drive_link": "https://drive.google.com/file/d/191bhh_VZK16Sf1WrBycXTPu-wO0Q-j-S/view",
  "framing": {
-  "alternatives": [
-   "other readings, or none"
-  ],
-  "confidence": 0.0,
+  "alternatives": [],
+  "confidence": 0.8,
   "decided_afterwards_by_model": true,
-  "decision": "one or two words",
+  "decision": "mixed",
   "derived_afterwards": false,
   "evidence": [
-   "The hook and script focus on personal choice and fit, indicating the buyer for themselves.",
-   "The hook and script emphasize personal comfort and longevity, indicating the buyer for themselves.",
-   "The hook and script focus on giving a gift, indicating the buyer for someone else.",
-   "The hook and script focus on a gift for a dad, indicating the buyer for someone else.",
-   "The hook and script focus on gifts for a dad, indicating the buyer for someone else.",
-   "The hook and script focus on a gift for a dad, indicating the buyer for someone else.",
-   "The hook and script focus on a recurring gift for a dad, indicating the buyer for someone else."
+   "The script mentions 'I still cant pick' between colors, indicating the speaker is choosing for themselves.",
+   "The script says 'sweatpants Swoveralls you will want to live in', implying the wearer's personal desire for comfort.",
+   "The concept is about gifting Swoveralls to someone else, with the script saying 'Give comfort this Father's Day'.",
+   "The hook says 'For the dad who says he is fine', and the script is about helping him unwind, indicating the buyer is making a decision for someone else.",
+   "The script says 'Gifts dads secretly hate, Swoveralls instead', showing the buyer is making a choice for someone else.",
+   "The script says 'Give him comfort at swoveralls.com', indicating the buyer is making a decision for someone else.",
+   "The script says 'Keep the tradition going at swoveralls.com', implying the buyer is making a repeated gift choice for someone else."
   ],
   "per_concept": [
    "self",
@@ -143,8 +141,8 @@
    "buyer",
    "buyer"
   ],
-  "who": "the person the hooks speak to",
-  "why": "one sentence naming the evidence"
+  "who": "comfort seekers and gift givers",
+  "why": "The brief mentions 'Comfort seekers, functionality advocates, and ethical-manufacturing advocates' and concepts like 'The Gift He Actually Wants' and 'Dads Bouquet Surprise' show a focus on gifting."
  },
  "id": "BR-0002",
  "items": [

@@ -203,29 +203,27 @@
  "created": "2026-11-27T14:28:34Z",
  "drive_link": "https://drive.google.com/file/d/1PKHqhBlSgOiTaaX8P9r19Ylh8A-G7Qi9/view",
  "framing": {
-  "alternatives": [
-   "unclear"
-  ],
+  "alternatives": [],
   "confidence": 0.8,
   "decided_afterwards_by_model": true,
-  "decision": "buyer and recipient and self",
+  "decision": "mixed",
   "derived_afterwards": false,
   "evidence": [
-   "The hook 'Which shade will you pick' and the script suggest the ad is speaking directly to the person making the purchase for themselves.",
-   "The hook 'Made to live in' and the script focus on comfort and features, suggesting the ad is speaking to the person who will wear the Swoveralls.",
-   "The hook 'A gift that rolls' and the script suggest the ad is speaking to the person buying a gift for someone else.",
-   "The hook 'For the dad who says he's fine' and the script suggest the ad is speaking about the person who will receive the Swoveralls, likely from a family member or partner.",
-   "The hook 'Gifts dads secretly hate' and the script suggest the ad is speaking to the person buying a gift for a dad, warning them away from typical gifts and towards Swoveralls."
+   "The hook 'Which shade will you pick' suggests the buyer choosing for themselves.",
+   "The hook 'Made to live in' and 'Comfort that stays' suggest the recipient enjoying the product.",
+   "The hook 'A gift that rolls' and 'Wrapped with ribbon' suggest buying for someone else.",
+   "The hook 'For the dad who says he's fine' suggests buying for a dad, implying the recipient.",
+   "The hook 'Gifts dads secretly hate' suggests the buyer making a purchase decision."
   ],
   "per_concept": [
    "self",
    "self",
-   "buyer",
+   "recipient",
    "recipient",
    "buyer"
   ],
-  "who": "the person the hooks speak to",
-  "why": "The ask's own words, the brand, the audience line, and the wording of each hook and script provide evidence for multiple roles."
+  "who": "various",
+  "why": "The concepts speak to different people based on the context and wording."
  },
  "id": "BR-0004",
  "items": [
