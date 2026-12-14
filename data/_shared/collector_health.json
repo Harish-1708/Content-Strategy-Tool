@@ -12629,16 +12629,9 @@
   },
   "ai:openrouter|gateway": {
    "acceptance": null,
-   "consecutive_failures": 57,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-08T16:14:33Z",
-     "code": "",
-     "items": 1,
-     "ms": 2342,
-     "ok": true
-    },
     {
      "at": "2026-12-08T16:14:33Z",
      "code": "",
@@ -14031,6 +14024,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-14T08:07:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 8373,
+     "ok": true
     }
    ],
    "last_error": {
@@ -14038,7 +14038,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is empty"
    },
-   "last_success": "2026-12-12T05:21:47Z",
+   "last_success": "2026-12-14T08:07:00Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:openrouter",

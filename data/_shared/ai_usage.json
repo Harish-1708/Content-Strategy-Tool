@@ -9153,6 +9153,29 @@
     "tokens_in": 1863,
     "tokens_out": 1880
    },
+   "openrouter": {
+    "by_lane": {
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 349
+     }
+    },
+    "by_model": {
+     "openrouter/free": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 84,
+      "tokens_out": 265
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 8373,
+    "requests": 1,
+    "tokens_in": 84,
+    "tokens_out": 265
+   },
    "ovh": {
     "by_lane": {
      "conflict_check_json": {
