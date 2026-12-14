@@ -119,9 +119,9 @@ def test_a_stock_clip_that_cannot_be_cut_falls_back_to_a_plain_card(tmp_path):
     assert r["stock_used"] == 0 and any("could not be cut in" in n for n in r["notes"])
 
 
-def test_openmontage_reads_the_concepts_from_the_brief_key_and_joins_the_phrases():
+def test_openmontage_reads_the_concepts_from_the_brief_key_and_passes_the_phrases_whole():
     src = (ROOT / "contentintel" / "batch3_cli.py").read_text(encoding="utf-8")
-    assert '(last.get("brief") or last.get("content") or {})' in src and '", ".join(DM.terms_for(c, ()))' in src
+    assert '(last.get("brief") or last.get("content") or {})' in src and "lambda c: DM.terms_for(c, ())," in src
     assert "SCL.download(recorded" in src and "stock=stock_by_concept.get" in src
 
 
