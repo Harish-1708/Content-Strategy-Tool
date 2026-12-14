@@ -1519,3 +1519,23 @@ U87A = [
     ('u87-jina-line', 'contentintel/offers.py', "{'SET' if _jina_key() else 'NOT SET'}", "{'SET'}", 'the offer log says the Jina key is set when it is not'),
 ]
 
+
+U88A = [
+    ('u88-rules-check', '.github/workflows/brief.yml', 'if [ "$IN_FRAMING_ONLY" != "true" ] && [ ! -f "briefs/$IN_BRIEF/rules.yaml" ]; then', 'if false; then', 'a missing rules folder is only found after 8 minutes of spend'),
+    ('u88-rules-for-brand', 'contentintel/rules.py', '        if m and m.group(1) == slug:', '        if m:', 'the error lists another brand\'s rules folders'),
+    ('u88-mixed-reconcile', 'contentintel/brief.py', '    if result["decision"] == "mixed" and len(distinct) == 1 and', '    if False and len(distinct) == 1 and', 'BR-0006 stays stuck on a rejected mixed answer'),
+    ('u88-mixed-conf', 'contentintel/brief.py', 'result["confidence"] = round(min(result["confidence"], 0.7), 2)', 'pass', 'a reconciled answer keeps the model\'s full confidence'),
+    ('u88-mixed-record', 'contentintel/brief.py', '        result["reconciled_from_mixed"] = True', '        pass', 'the reconciliation is not written into the record'),
+    ('u88-stock-concepts', 'contentintel/batch3_cli.py', '(last.get("brief") or last.get("content") or {})', '(last.get("content") or {})', 'the stock search reads no concepts (0 clips)'),
+    ('u88-stock-phrases', 'contentintel/batch3_cli.py', '", ".join(DM.terms_for(c, ()))', 'DM.terms_for(c, ())', 'the footage phrases are searched as a list repr'),
+    ('u88-stock-zero-line', 'contentintel/stock_clips.py', '            if not hits:\n                empty.append(', '            if False:\n                empty.append(', 'a zero-hit search is silent'),
+    ('u88-stock-size', 'contentintel/stock_clips.py', 'if not data or len(data) < 5000 or len(data) > MAX_BYTES:', 'if not data:', 'a tiny or huge download is used as a clip'),
+    ('u88-stock-cut', 'contentintel/storyboard_render.py', 'use_stock = pool.pop(0) if (still_path is None and pool) else None', 'use_stock = None', 'downloaded clips are never cut into the slideshow'),
+    ('u88-stock-fallback', 'contentintel/storyboard_render.py', '        if use_stock and done.returncode != 0:', '        if False:', 'a clip that cannot be cut stops the whole concept'),
+    ('u88-stock-credit', 'contentintel/storyboard_render.py', '            credits.append({"shot": n, "stock_clip": use_stock.get("id")', '            credits.append({"shot": n, "stock": use_stock.get("id")', 'a stock clip is used without its credit'),
+    ('u88-stock-wired', 'contentintel/batch3_cli.py', 'SCL.download(recorded, outdir / "stock", fetch or _fetch) if recorded else ({}, [])', '({}, [])', 'the slideshow ignores the recorded clips'),
+    ('u88-decisions-retry', 'contentintel/sheets.py', 'ib.read_decisions(ws, call=_call)', 'ib.read_decisions(ws)', 'the Decisions read gives up at the first 429'),
+    ('u88-decisions-cache', 'contentintel/sheets.py', '        cached = _load_decisions_cache(store, brand.slug)\n        if cached is None:', '        cached = None\n        if cached is None:', 'a failed read loses the last good Decisions'),
+    ('u88-tests-summary', '.github/workflows/tests.yml', '"### Tests: $(grep', '"### Tests (count): $(grep', 'the exact test count line is not in the summary'),
+    ('u88-queue', '.github/workflows/brief.yml', 'group: catalogue-data', 'group: brief-${{ github.run_id }}', 'Brief runs write data while another run does'),
+]
