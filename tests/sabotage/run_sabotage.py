@@ -4488,16 +4488,12 @@ def select_chunk(items, chunk):
 def _slice_pending(label, total, already):
     """Follow-up 30 5.8: while a slice is still running its heading says INTERIM / PENDING, never a verdict-shaped line: the final 'SLICE x: N of M caught' line replaces it only when the slice has finished."""
     line = f"SLICE {label or 'all'}: INTERIM, PENDING (no verdict yet): {total} deliberate bug(s) queued, {already} already recorded from an earlier start"
-    print(line, flush=True)
-    path = os.environ.get("GITHUB_STEP_SUMMARY")
-    if path:
-        with open(path, "a", encoding="utf-8") as fh:
-            fh.write("### " + line + "\n")
+    print(line, flush=True)                                                                  # FOLLOW-UP 32 RF8: the INTERIM heading stays in the job LOG only; the step summary carries the final verdict alone, so no 'PENDING' line sits above a finished slice
 
 
 def _slice_summary(label, tried, caught, started, note=""):
     """F29 5.12: one line per slice with its counts, in the log, the step summary and a small JSON file the totals job adds up. A slice that never started its checks says so (tried 0, started false) instead of looking like a quiet pass."""
-    line = (f"SLICE {label or 'all'}: " + (f"{caught} of {tried} deliberate bug(s) caught" if started else "NEVER STARTED ITS CHECKS (the clean copy did not pass or nothing was selected)") + (f" {note}" if note else ""))
+    line = (f"SLICE {label or 'all'}: " + (f"{caught} of {tried} deliberate bug(s) caught (FINAL: this line replaces the interim 'PENDING' heading printed in the log when the slice began)" if started else "NEVER STARTED ITS CHECKS (the clean copy did not pass or nothing was selected)") + (f" {note}" if note else ""))
     print(line, flush=True)
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
