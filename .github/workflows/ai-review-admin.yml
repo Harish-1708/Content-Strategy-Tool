@@ -47,6 +47,15 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
+      - name: Count the review pile and set aside older duplicates (nothing deleted or decided)
+        run: |
+          set -o pipefail
+          { echo "### AI review queue: the pile"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          code=0
+          python -m contentintel ai review --pile 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
       - name: Save the data
         if: always()
         run: |
