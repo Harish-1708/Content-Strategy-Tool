@@ -171,6 +171,8 @@ def classify_failure(code, detail):
     return "UNCLASSIFIED: see the detail; not a quota, rate limit, session or permission"
 
 
+PARKED_SITES_LINE = ("  Boss and Xiaohongshu: PARKED (no setup possible on a hosted runner): they are read only through OpenCLI in a browser a person has logged in to, on a machine you control, so they are not run, no login or cookie is asked for, and they are not a failure; "
+                     "they are set up only when Harish provides that machine, and until then nothing is claimed for them")
 GEMINI_LINE = "  Gemini deep research: PARKED by Harish's decision (2026-12-13): not run, no cookie asked for, not a failure; the free provider pool covers the job"
 
 
@@ -200,9 +202,31 @@ def format_results(results, environ=None):
     failed = sum(r["status"] == "failed" for r in results)
     lines.append(f"  {passed} passed, {failed} failed, {len(results) - passed - failed} skipped")
     lines += denominator_lines(results)
+    lines += fallback_lines(results)
+    lines.append(PARKED_SITES_LINE)
     from . import matrix_count
     lines.append(matrix_count.line("."))
     return "\n".join(lines)
+
+
+def fallback_lines(results):
+    """FOLLOW-UP 40 item 11: for each source with a failed or skipped route, which OTHER routes the same run listed for it and what each did, or the plain statement that no second route exists. Nothing is worked around: a second route is only another honest route
+    (never a disguised identity, never a login the owner has not given); this line only reports what is configured and how it did."""
+    by = {}
+    for r in results:
+        by.setdefault(r["source"], []).append(r)
+    out = []
+    for source, rows in by.items():
+        bad = [r for r in rows if r["status"] in ("failed", "skipped")]
+        if not bad:
+            continue
+        for b in bad:
+            others = [r for r in rows if r is not b]
+            if not others:
+                out.append(f"  fallback for {source}/{b['route']} ({b['status']}): no second route is configured for this source: it is read only through this route, so while it {b['status']} the source is unread (explicit; no evasion, no disguised identity is used or planned)")
+            else:
+                out.append(f"  fallback for {source}/{b['route']} ({b['status']}): other route(s) in this run: " + ", ".join(f"{o['route']} {o['status'].upper()}" for o in others) + (" (the source is still read)" if any(o["status"] == "passed" for o in others) else " (none passed: the source is unread)"))
+    return out or ["  fallbacks: no route failed or was skipped in this run (explicit zero)"]
 
 
 def denominator_lines(results):
