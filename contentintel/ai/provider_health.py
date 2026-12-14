@@ -77,7 +77,16 @@ def fresh(stamp, now, stale_days):
 
 
 # ---- discovery --------------------------------------------------------------------------------------------------------------------------------------
-def discover(registry, clients, cfg):
+NOT_CHAT = ("embed", "rerank", "whisper", "tts", "stt", "moderation", "guard", "diffusion", "flux", "sdxl", "dall-e", "text-to-image", "speech")
+
+
+def is_chat_model_id(model_id):
+    """FOLLOW-UP 32 (Provider health #19/#20 dropped the same dead ovh/Qwen3-Embedding-8B again): an embedding, rerank, speech or image model is never a candidate for a JSON text lane; the provider lists them next to its chat models."""
+    low = str(model_id).lower()
+    return not any(word in low for word in NOT_CHAT)
+
+
+def discover(registry, clients, cfg, dead_ids=()):
     """{provider: [live model ids not yet in the registry]} for every enabled provider that publishes a list and is flagged for it (direct.discover_free: only ids that end in :free; direct.discover_all: every id of a
     keyless free endpoint). A provider whose list cannot be read is left out (its pinned models are still probed)."""
     out = {}
@@ -97,7 +106,7 @@ def discover(registry, clients, cfg):
         if d.get("discover_free"):
             ids = [i for i in ids if i.endswith(":free")]
         known = {m.id for m in p.models}
-        fresh_ids = [i for i in ids if i not in known][: cfg["max_discovered_per_provider"]]
+        fresh_ids = [i for i in ids if i not in known and is_chat_model_id(i) and f"{pid}/{i}" not in set(dead_ids)][: cfg["max_discovered_per_provider"]]      # FOLLOW-UP 32: never a non-chat model, never one already proven dead
         if fresh_ids:
             out[pid] = fresh_ids
     return out
@@ -252,7 +261,7 @@ def run_health(router, lanes, registry, *, probes, discovered, now, cfg, health_
     working = {k for k, v in probes.items() if v["ok"]}
     # the routes each job lists TODAY (the chain after the overlay): dead ones among them are candidates to drop
     current = {name: [(r["provider"], r["model"]) for r in router._routes(lanes[name]) if r["provider"] != "claude"] for name in scored}
-    drop_candidates = sorted({k for name in current for k in current[name] if k in dead})
+    drop_candidates = sorted({k for name in current for k in current[name] if k in dead or (not is_chat_model_id(k[1]) and not probes.get(k, {}).get("ok"))})      # FOLLOW-UP 32: a listed embedding/rerank/speech model that does not answer is dropped like a dead one
     top_new = {}
     for name, rows in scored.items():
         top_new[name] = [(r["provider"], r["model"]) for _s, r, _p in rows]
@@ -274,7 +283,8 @@ def run_health(router, lanes, registry, *, probes, discovered, now, cfg, health_
         if budget > 0:
             allowed_drop.append(k)
             budget -= 1
-            swaps.append(f"dropped dead {k[0]}/{k[1]} ({dead[k]['class']}: {dead[k]['error'][:60]})")
+            _why = dead.get(k) or {"class": "not a chat model", "error": "an embedding, rerank or speech model listed in a text lane and not answering"}
+            swaps.append(f"dropped dead {k[0]}/{k[1]} ({_why['class']}: {str(_why['error'])[:60]})")
         else:
             flagged.append(f"swap cap reached: {k[0]}/{k[1]} is dead and stays listed until the next run")
     for k in add_candidates:

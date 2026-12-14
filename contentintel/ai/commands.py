@@ -427,7 +427,11 @@ def _health(args, lanes, router, usage, review, health, store, now, mode, client
         print("AI health needs live mode (do not pass --mock): a scripted stand-in probes nothing")
         return 2
     cfg = ph.load_config(args.health_config)
-    discovered = ph.discover(router.registry, clients, cfg)
+    try:
+        _dead_ids = set(json.loads((Path(store.data_dir) / "_shared" / "ai_model_dead.json").read_text(encoding="utf-8")))            # FOLLOW-UP 32: a model on the dead ledger is never discovered again
+    except (OSError, ValueError, AttributeError):
+        _dead_ids = set()
+    discovered = ph.discover(router.registry, clients, cfg, dead_ids=_dead_ids)
     live_lists = ph.list_live_models(router.registry, clients)
     router.registry = ph.with_discovered(router.registry, discovered)
     router.pool = list(router.pool) + [{"provider": pid, "model": mid, "gateway_model": mid} for pid, ids in discovered.items() for mid in ids]

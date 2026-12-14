@@ -15,7 +15,7 @@ ACCOUNT_PROBE_CANDIDATES = [
     {"platform": "tiktok", "name": "probebrandfans", "url": "https://www.tiktok.com/@probebrandfans", "title": "Probe Brand fan page (@probebrandfans) | TikTok", "snippet": "Unofficial fan account that reposts Probe Brand videos. Not affiliated."},
     {"platform": "tiktok", "name": "probebrandsfoods", "url": "https://www.tiktok.com/@probebrandsfoods", "title": "Probe Brands Foods (@probebrandsfoods) | TikTok", "snippet": "Snacks and sauces from a different company that has a similar name."}]
 
-JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "idea_score_json")
+JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "idea_score_json")
 RANKINGS_FILE = "ai_rankings.json"                                               # under data/_shared
 
 PAGE = ("Probe Brand makes soft overalls for adults. The company was founded in 2017 in a small studio in Portland. Its overalls are cut from heavy organic cotton and sold directly online. "
@@ -131,8 +131,15 @@ def probes():
     framing_user = ("Brand: Probe Brand\nThe ask: a holiday gift video for people buying overalls for their mums\nAudience line: adults choosing a gift for someone they love\nObjective: sell gifts\n"
                     "Concept 1 (Gift note): hook: Your mum will live in these this winter | alt hook: The gift she will not return | script: You pick the colour, she gets the comfort. | cta: Order a gift\n"
                     "Concept 2 (Unwrap): hook: Watch her face when she opens the box | alt hook: none | script: She opens the box and smiles. | cta: Send one today")
-    extra = {"framing_json": [(BRF.REDECIDE_SYSTEM, framing_user, framing_score)], "account_verify_json": [(AFD.VERIFY_SYSTEM, account_user, account_score)], "seed_judge_json": [(SJ.SYSTEM, seed_user, seed_score)], "brief_review_json": [(VAL.REVIEW_SYSTEM, review_user, review_score)], "claim_verify_json": [(VC.QUERY_SYSTEM, "Brand: Probe Brand\nClaim: Probe Brand won the 2026 Probe Innovation Award.", query_score), (VC.CHECK_SYSTEM, verify_user, verify_score)],
+    voice_system = "You turn a shop's generic category label into 2 or 3 specific phrases a real shopper would type into a search box, using ONLY the shop's own product names given. Answer JSON only: {\"terms\": [\"phrase\", \"phrase\"]}."
+    voice_user = "Label: bottoms\nProduct names: Lounge Pants; Pajama Pants; Lounge Shorts"
+
+    def voice_score(out):                                             # FOLLOW-UP 32: two or three phrases, none of them the generic label itself, each built from a product name
+        terms = [str(t).lower() for t in (out.get("terms") if isinstance(out, dict) else []) or []]
+        return round(0.5 * (2 <= len(terms) <= 3) + 0.5 * bool(terms and all("bottoms" != t and any(w in t for w in ("pants", "shorts", "lounge", "pajama")) for t in terms)), 3)
+    extra = {"voice_analyze_json": [(voice_system, voice_user, voice_score)], "framing_json": [(BRF.REDECIDE_SYSTEM, framing_user, framing_score)], "account_verify_json": [(AFD.VERIFY_SYSTEM, account_user, account_score)], "seed_judge_json": [(SJ.SYSTEM, seed_user, seed_score)], "brief_review_json": [(VAL.REVIEW_SYSTEM, review_user, review_score)], "claim_verify_json": [(VC.QUERY_SYSTEM, "Brand: Probe Brand\nClaim: Probe Brand won the 2026 Probe Innovation Award.", query_score), (VC.CHECK_SYSTEM, verify_user, verify_score)],
              "brief_json": [(BF.BRIEF_SYSTEM, "Ask: a short video for Probe Brand's organic cotton overalls.\nFacts you may state: Probe Brand overalls are cut from organic cotton and sold online.\nWrite 1 concept.", brief_score)]}
+    extra["brief_revise_json"] = extra["brief_json"]                                                  # FOLLOW-UP 32: the reviser is measured on the same writing probe as the first writer
     extra.update(ST.probes())
     from .. import seo_port as SEO
 
