@@ -1661,3 +1661,16 @@ U95A = [
     ('u95-acc-still-read', 'contentintel/acceptance.py', '(" (the source is still read)" if any(o["status"] == "passed" for o in others) else " (none passed: the source is unread)")', '" (the source is still read)"', 'a source whose other routes all failed is called still read'),
     ('u95-acc-parked', 'contentintel/acceptance.py', '    lines.append(PARKED_SITES_LINE)\n', '', 'Boss and Xiaohongshu are not named in the Acceptance report'),
 ]
+
+
+U96A = [
+    ('u96-iu-self', 'contentintel/inuse_audit.py', 'p != dpath and p.name != "inuse_audit.py" and ', 'p != dpath and ', 'the audit counts itself as a caller'),
+    ('u96-iu-defined-only', 'contentintel/inuse_audit.py', 'status = "DEFINED ONLY (no production caller, no workflow)"', 'status = "IN USE (wired)"', 'a feature nothing calls is called in use'),
+    ('u96-iu-notfound', 'contentintel/inuse_audit.py', 'out.append((label, repo, "NOT FOUND", f"the code is not in {defined}"))', 'out.append((label, repo, "IN USE (wired)", f"the code is not in {defined}"))', 'a missing feature is called in use'),
+    ('u96-iu-exit', 'contentintel/inuse_audit.py', 'return 0 if all(r[2].startswith("IN USE") for r in rows) and not any', 'return 0 if True and not any', 'the audit exits green with a gap'),
+    ('u96-lane-last', 'contentintel/inuse_audit.py', 'elif pos and pos[0] != len(chain) - 1:', 'elif False:', 'a lane with Claude ahead of a free route is not flagged'),
+    ('u96-lane-leads', 'contentintel/inuse_audit.py', 'if lane.get("claude_leads"):', 'if False:', 'a lane where Claude leads on purpose is not said'),
+    ('u96-pm-private', 'contentintel/premove.py', 'not re.search(r"BEGIN (RSA |EC )?PRIVATE KEY|\\"private_key\\"", wr)', 'True', 'a private key in the config passes the pre-move check'),
+    ('u96-pm-count', 'contentintel/premove.py', '    out.append(f"pre-move check: {sum(1 for r in rows if r[1])} of {len(rows)} pass")\n', '', 'the pre-move check prints no count'),
+    ('u96-wf-premove', '.github/workflows/in-use-audit.yml', 'python -m contentintel.premove', 'echo premove', 'the audit workflow does not run the pre-move check'),
+]
