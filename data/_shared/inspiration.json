@@ -171,6 +171,79 @@
   },
   {
    "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Enigma",
+     "cta": "Join the conversation and unravel the mystery of DudeRobe",
+     "hook": "What if the comfort you've been searching for has been hiding in plain sight?",
+     "moments": [
+      "A late-night conversation with friends about the perfect lounging experience",
+      "A glimpse of a DudeRobe wearer walking down the street, exuding confidence",
+      "A close-up of a person wrapping themselves in a DudeRobe, feeling an unexpected sense of security",
+      "A community forum discussing the merits of different materials and designs",
+      "A person trying on a DudeRobe for the first time, eyes widening in surprise"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Enigma",
+     "cta": "Join the conversation and uncover the truth about Swoveralls",
+     "hook": "What if the most comfortable clothing is also the most misunderstood?",
+     "moments": [
+      "A close-up of a person wearing Swoveralls, with an unexpected glow in the background",
+      "A community forum discussing the versatility of Swoveralls",
+      "A person trying on Swoveralls for the first time, with a look of surprise",
+      "A behind-the-scenes look at the design process of Swoveralls",
+      "A group of friends wearing Swoveralls, with a cityscape at sunset in the background"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-14T18:40:47Z",
+   "id": "archive-736fe6cb",
+   "marketing": {
+    "creative": true,
+    "originality": 0.9,
+    "resonance": 0.8,
+    "score": 0.74,
+    "trend": 0.2,
+    "trend_basis": "9 upvotes, 18 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This deep dive analysis with a mix of mystery and community discussion could be reused to create engaging content for our audiences, such as exploring the lore behind Defi Snacks, DudeRobe, or Swovera"
+   },
+   "mechanism": {
+    "emotion": "Curiosity, intrigue, and a sense of discovery",
+    "fit": 0.8,
+    "format": "A deep dive analysis with a mix of mystery, investigation, and community discussion",
+    "hook": "A provocative question that challenges the conventional wisdom and encourages readers to think differently",
+    "music_feel": "None",
+    "occasions": [
+     "mystery reveals",
+     "plot twists",
+     "community discussions"
+    ],
+    "structure": "A narrative that starts with a problem, introduces a new perspective, and invites readers to reconsider their assumptions",
+    "why": "This mechanism works because it encourages readers to engage with the content on a deeper level, think critically, and participate in a community-driven discussion, making it reusable for any brand th"
+   },
+   "not_adapted": [
+    "defi_snacks: the adaptation wrote the brand as 'Defi Snacks'' instead of 'Defi Snacks'"
+   ],
+   "signals": {
+    "comments": 18,
+    "community": "EldenRingLoreTalk",
+    "posted": "2026-03-24",
+    "upvotes": 9
+   },
+   "source": "archive",
+   "title": "Lore (deep dive): Iji The Traitor, or “why” Iji is covered in black flames",
+   "url": "https://www.reddit.com/r/EldenRingLoreTalk/comments/1s2nfy2/lore_deep_dive_iji_the_traitor_or_why_iji_is/"
+  },
+  {
+   "adapted": {
     "defi_snacks": {
      "claims_needed": [
       "Defi Snacks are made with high-quality ingredients",
@@ -1341,6 +1414,205 @@
    "source": "archive",
    "title": "Lets Talk About Graffiti: I wanna start discussions about his albums since nobody I know wants to discuss Chris Brown's music.",
    "url": "https://www.reddit.com/r/ChrisBrown/comments/1risd2f/lets_talk_about_graffiti_i_wanna_start/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Munchies",
+     "cta": "Gather your loved ones and make some unforgettable memories with Defi Snacks",
+     "hook": "Remember the good old days when a simple snack could bring us all together?",
+     "moments": [
+      "Sharing a bag of Defi Snacks at a family picnic",
+      "Laughing with friends over a plate of Defi Snacks at a backyard BBQ",
+      "Enjoying a quiet night in with a favorite Defi Snacks treat",
+      "Creating new memories with loved ones over a delicious Defi Snacks snack"
+     ],
+     "music_feel": "Warm and uplifting",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Get your DudeRobe and start creating your own unforgettable moments",
+     "hook": "I still remember the first time I slipped into my favorite DudeRobe after a long day",
+     "moments": [
+      "laughing with friends while lounging in DudeRobe",
+      "having a movie marathon wrapped up in a cozy DudeRobe",
+      "enjoying a warm cup of coffee on a chilly morning in my DudeRobe"
+     ],
+     "music_feel": "mellow and heartwarming",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Swoveralls Moments",
+     "cta": "Share your favorite Swoveralls moments with us",
+     "hook": "I still remember the first time I wore my Swoveralls",
+     "moments": [
+      "laughing with friends at a music festival while wearing Swoveralls",
+      "having a family picnic in the park with everyone wearing their favorite Swoveralls",
+      "creating art projects with friends while wearing comfortable Swoveralls",
+      "attending a concert and dancing the night away in Swoveralls"
+     ],
+     "music_feel": "upbeat and nostalgic",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-14T18:40:47Z",
+   "id": "archive-23605738",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.635,
+    "trend": 0.1,
+    "trend_basis": "13 upvotes, 2 comments on 2026-06-19",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This nostalgia-driven personal story with an embedded video could resonate with our audiences who value community and shared experiences, such as those who buy Defi Snacks, DudeRobe, or Swoveralls, by"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia, fondness, and a sense of community",
+    "fit": 0.8,
+    "format": "Nostalgia-driven personal story with embedded video",
+    "hook": "Personal connection to a game and its community",
+    "music_feel": "Not specified, but likely emotive and uplifting",
+    "occasions": [
+     "Anniversary of a game",
+     "Throwback Thursday",
+     "Community engagement"
+    ],
+    "structure": "Introduction to a nostalgic video, followed by a personal anecdote",
+    "why": "The mechanism of sharing a personal, nostalgic story with a relatable hook can be reused by any brand to create an emotional connection with their audience."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 2,
+    "community": "TeraOnline",
+    "posted": "2026-06-19",
+    "upvotes": 13
+   },
+   "source": "archive",
+   "title": "Sharing my favorite Tera AMV/GMV, a very special and emotional one for me, while I'm diving back into the game! (\"The Girls of Tera Online #2\", made by RocDisjo",
+   "url": "https://www.reddit.com/r/TeraOnline/comments/1u9ygn4/sharing_my_favorite_tera_amvgmv_a_very_special/"
+  },
+  {
+   "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "The Quiet Turn",
+     "cta": "See the Swoveralls we almost gave up on.",
+     "hook": "I almost deleted Swoveralls a hundred times.",
+     "moments": [
+      "In the beginning, I couldn’t stop refreshing the page.",
+      "Then the numbers stopped moving. The silence got loud.",
+      "I sat with the box that used to feel like a win, and it felt wrong.",
+      "I asked the one question I’d been avoiding: What is Swoveralls really for?",
+      "I changed one thing, then another, until it finally felt true."
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-14T18:40:47Z",
+   "id": "archive-bf2ce6f9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "trend": 0.2,
+    "trend_basis": "9 upvotes, 1 comment in tiktokcreatorclub",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This reflective blog post format with a relatable confession of struggle could resonate with our audiences who value authenticity and self-improvement, such as those who buy Defi Snacks, DudeRobe, or "
+   },
+   "mechanism": {
+    "emotion": "Vulnerability, frustration, and determination",
+    "fit": 0.8,
+    "format": "A personal, reflective blog post",
+    "hook": "A relatable, attention-grabbing confession of struggle",
+    "music_feel": "None",
+    "occasions": [
+     "entrepreneurship",
+     "content creation",
+     "self-improvement"
+    ],
+    "structure": "A narrative of failure, followed by a turning point",
+    "why": "The mechanism of sharing a personal struggle and transformation can be reused by any brand to create an authentic and engaging story that resonates with their audience."
+   },
+   "not_adapted": [
+    "defi_snacks: the adaptation wrote the brand as ''Defi Snacks' instead of 'Defi Snacks'",
+    "duderobe: the adaptation wrote the brand as 'DudeRobe.' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 1,
+    "community": "tiktokcreatorclub",
+    "posted": "2025-12-19",
+    "upvotes": 9
+   },
+   "source": "archive",
+   "title": "My videos died at 290 views until I changed these 5 things",
+   "url": "https://www.reddit.com/r/tiktokcreatorclub/comments/1pqfol2/my_videos_died_at_290_views_until_i_changed_these/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "I Conquered Defi Snacks",
+     "cta": "Join me in the Defi Snacks adventure!",
+     "hook": "I just ate my way through the entire Defi Snacks menu and lived to tell the tale!",
+     "moments": [
+      "Discovering the perfect combo of flavors",
+      "Laughing at my own snack attacks",
+      "Sharing Defi Snacks with friends and family",
+      "Creating my own Defi Snacks challenge"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-14T18:40:47Z",
+   "id": "archive-102d6cf3",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "trend": 0.2,
+    "trend_basis": "30 upvotes, 4 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The achievement post format with a personal challenge completion, humor, and sense of accomplishment could be reused to create engaging ads and social content for Defi Snacks, DudeRobe, and Swoveralls"
+   },
+   "mechanism": {
+    "emotion": "Excitement, humor, and sense of accomplishment",
+    "fit": 0.8,
+    "format": "Achievement post with personal anecdotes and reviews",
+    "hook": "Personal challenge completion with a twist of humor",
+    "music_feel": "None",
+    "occasions": [
+     "Personal milestones",
+     "Challenges",
+     "Community sharing"
+    ],
+    "structure": "Introduction, struggle, favorite experiences, and reviews",
+    "why": "The mechanism of sharing a personal challenge completion with humorous anecdotes and reviews can be reused by any brand to create engaging content around achievements and community sharing."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is comfortable; DudeRobe is versatile; DudeRobe is durable",
+    "swoveralls: the adaptation wrote the brand as 'Swoveralls.' instead of 'Swoveralls'"
+   ],
+   "signals": {
+    "comments": 4,
+    "community": "Fantasy",
+    "posted": "2026-03-17",
+    "upvotes": 30
+   },
+   "source": "archive",
+   "title": "I finished the 2025 Bingo card!",
+   "url": "https://www.reddit.com/r/Fantasy/comments/1rvulfg/i_finished_the_2025_bingo_card/"
   },
   {
    "adapted": {
@@ -3041,6 +3313,90 @@
   {
    "adapted": {
     "defi_snacks": {
+     "claims_needed": [],
+     "concept": "The Defi Snacks Tell-All: A Chronological Betrayal",
+     "cta": "Demand the truth. Keep watching.",
+     "hook": "Inside the Defi Snacks betrayal: the tell-all they don't want you to see.",
+     "moments": [
+      "The beginning: the day Defi Snacks first asked for our trust.",
+      "The middle: the moments where their promises started to crack.",
+      "The turn: the evidence that they had been holding back all along.",
+      "The end: the confrontation that ended in silence instead of answers."
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "The Robe Tells All",
+     "cta": "Press play for the full confession — DudeRobe has receipts.",
+     "hook": "DudeRobe finally breaks its silence — “I was never the first choice.”",
+     "moments": [
+      "The day DudeRobe arrived, it believed the wait was over.",
+      "The mornings it sat on the hook while the old habit got picked instead.",
+      "The evening it heard itself called a “backup” for the first time.",
+      "The night the light went off and no one reached for it.",
+      "The last silence — a door closed, a brand left hanging."
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "The Swoveralls Betrayal",
+     "cta": "Tell your version before the brand's memory becomes the only one.",
+     "hook": "They erased my name from the brand they swore was mine.",
+     "moments": [
+      "I pitched Swoveralls on a handshake, and they promised my name would be on every piece.",
+      "Then they started calling it 'our' brand, and the origin story quietly forgot the room where it all began.",
+      "At launch, I stood in the back while my credit was reduced to 'inspiring consultant.'",
+      "Now every Swoveralls story is told without a single mention of the person who made it happen."
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-14T18:40:47Z",
+   "id": "archive-9e7ebc13",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.8,
+    "score": 0.56,
+    "trend": 0.4,
+    "trend_basis": "upvotes 48, comments 16",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The tell-all interview format with a dramatic title could work well for our Defi Snacks, DudeRobe, and Swoveralls audiences, as it taps into their desire for inside information and conflict resolution"
+   },
+   "mechanism": {
+    "emotion": "Anger, frustration, and betrayal",
+    "fit": 0.8,
+    "format": "A tell-all interview with a chronological account",
+    "hook": "A dramatic and attention-grabbing title with a promise of inside information",
+    "music_feel": "None",
+    "occasions": [
+     "conflict resolution",
+     "behind-the-scenes stories",
+     "industry exposés"
+    ],
+    "structure": "A linear narrative with a clear beginning, middle, and end",
+    "why": "The mechanism of a dramatic, tell-all interview can be reused by any brand looking to create a sense of intrigue and exclusivity, regardless of the subject matter."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 16,
+    "community": "EnglishPumpkinParty",
+    "posted": "2026-08-04",
+    "upvotes": 48
+   },
+   "source": "archive",
+   "title": "FuLL BREAKDOWN OF THE BOWMAN SITuATION!",
+   "url": "https://www.reddit.com/r/EnglishPumpkinParty/comments/1vfgczg/full_breakdown_of_the_bowman_situation/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
      "claims_needed": [
       "Defi Snacks offers customizable snack options",
       "Defi Snacks provides healthy snack alternatives"
@@ -4017,8 +4373,8 @@
    "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
   }
  ],
- "judged_this_run": 0,
- "marketing_judged": 45,
+ "judged_this_run": 10,
+ "marketing_judged": 50,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "reject_line": {
@@ -4028,6 +4384,60 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-ef413045",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are healthy; Defi Snacks are flavorful | dud",
+   "set_aside_at": "2026-12-14T18:40:47Z",
+   "source": "archive",
+   "title": "My videos died at 300 views until I changed these things",
+   "url": "https://www.reddit.com/r/TikTokshop/comments/1po18wl/my_videos_died_at_300_views_until_i_changed_these/"
+  },
+  {
+   "id": "archive-f4bf4ec3",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: the adaptation wrote the brand as 'Defi Snacks.' instead of 'Defi Snacks' | duderobe: the adaptation wrote the brand as 'DudeRo",
+   "set_aside_at": "2026-12-14T18:40:47Z",
+   "source": "archive",
+   "title": "Posted for months under 500 views then fixed these problems",
+   "url": "https://www.reddit.com/r/InstagramEmpire/comments/1pnczb8/posted_for_months_under_500_views_then_fixed/"
+  },
+  {
+   "id": "archive-7492fd70",
+   "marketing": {
+    "creative": false,
+    "originality": 0.4,
+    "resonance": 0.6,
+    "score": 0.48,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-14T18:40:47Z",
+   "source": "archive",
+   "title": "I cheated on my boyfriend in my dream and it helped me realize something",
+   "url": "https://www.reddit.com/r/Dreams/comments/1uyyv06/i_cheated_on_my_boyfriend_in_my_dream_and_it/"
+  },
+  {
+   "id": "archive-d13d5af1",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: the adaptation wrote the brand as ''Defi Snacks' instead of 'Defi Snacks' | duderobe: the adaptation wrote the brand as 'DudeRo",
+   "set_aside_at": "2026-12-14T18:40:47Z",
+   "source": "archive",
+   "title": "Post WWE SmackDown Discussion Thread - May 8th, 2026!",
+   "url": "https://www.reddit.com/r/SquaredCircle/comments/1t7swf1/post_wwe_smackdown_discussion_thread_may_8th_2026/"
+  },
+  {
+   "id": "archive-158b2dcc",
+   "marketing": {
+    "creative": false,
+    "originality": 0.2,
+    "resonance": 0.5,
+    "score": 0.395,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-14T18:40:47Z",
+   "source": "archive",
+   "title": "Just finished the show do the first time. Thoughts, comments and questions.",
+   "url": "https://www.reddit.com/r/HaltAndCatchFire/comments/1s698ub/just_finished_the_show_do_the_first_time_thoughts/"
+  },
   {
    "id": "archive-1cf7659b",
    "marketing": {
@@ -5176,12 +5586,27 @@
     "line": 0.5,
     "old": 0.5,
     "spread": {}
+   },
+   {
+    "at": "2026-12-14T18:40:47Z",
+    "judged": 7,
+    "kept": 5,
+    "line": 0.5,
+    "old": 0.5,
+    "spread": {
+     "max": 0.74,
+     "median": 0.62,
+     "min": 0.395,
+     "n": 7,
+     "p25": 0.56,
+     "p75": 0.62
+    }
    }
   ],
   "line": 0.5,
   "regret": 0,
   "start": 0.5,
-  "survived": 17,
+  "survived": 34,
   "watch": [
    "archive-d59e5472",
    "archive-aa5166d4",
@@ -5189,6 +5614,7 @@
    "archive-3da4e0f6",
    "archive-5c6f332a",
    "archive-11",
+   "archive-9e7ebc13",
    "archive-0b95bd6c",
    "set-aside-49cd6f1a",
    "archive-5",
@@ -5202,5 +5628,5 @@
    "archive-728bda9d"
   ]
  },
- "updated_at": "2026-12-13T11:17:36Z"
+ "updated_at": "2026-12-14T18:40:47Z"
 }
