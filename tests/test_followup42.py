@@ -279,3 +279,88 @@ def test_the_acceptance_report_prints_the_fallback_lines_and_parks_boss_and_xiao
     text = ACC.format_results([_r("x_posts", "apify", "failed", code="403", detail="forbidden")], {})
     assert "fallback for x_posts/apify (failed): no second route is configured" in text
     assert "Boss and Xiaohongshu: PARKED (no setup possible on a hosted runner)" in text and "no login or cookie is asked for" in text and "not a failure" in text
+
+
+# --- items 9 and 10: the in-use audit (static wiring evidence) --------------------------------------------------------------------------------
+
+from pathlib import Path                                                # noqa: E402
+from contentintel import inuse_audit as IU                              # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def test_every_outside_repo_feature_in_the_real_repository_is_called_by_production_code():
+    rows = {(r[1], r[0]): r for r in IU.audit(REPO)}
+    assert len(rows) == len(IU.ENTRIES) >= 17
+    bad = [r for r in rows.values() if not r[2].startswith("IN USE")]
+    assert bad == []                                                    # ArcReel's ledger and storyboard, OpenMontage's choice, manifest and gates, Agent-Reach, Scrapling, FreeLLMAPI, the skills: all wired
+    om = {r[0]: r for r in IU.audit(REPO) if r[1] == "OpenMontage"}
+    assert "contentintel/batch3_cli.py" in om["pipeline manifest: every step, hash in, hash out"][3] and "contentintel/ai/router.py" in om["scored provider choice (seven weighted dimensions)"][3]
+    assert "contentintel/mpt.py" in om["quality gates between steps"][3]
+
+
+def test_a_feature_nothing_calls_is_defined_only_and_a_missing_one_is_not_found(tmp_path):
+    (tmp_path / "contentintel" / "ai").mkdir(parents=True)
+    (tmp_path / "tests").mkdir()
+    (tmp_path / ".github" / "workflows").mkdir(parents=True)
+    (tmp_path / "contentintel" / "openmontage.py").write_text("def choose(c):\n    return c\n\nclass Manifest:\n    pass\n")
+    (tmp_path / "contentintel" / "other.py").write_text("import contentintel.openmontage as OM\nx = OM.choose([1])\n")
+    (tmp_path / "contentintel" / "inuse_audit.py").write_text("OM.Manifest(\n")                    # the audit never counts itself
+    got = {r[0]: r for r in IU.audit(tmp_path)}
+    assert got["scored provider choice (seven weighted dimensions)"][2] == "IN USE (wired)" and "contentintel/other.py" in got["scored provider choice (seven weighted dimensions)"][3]
+    assert got["pipeline manifest: every step, hash in, hash out"][2].startswith("DEFINED ONLY") and "not in use" in got["pipeline manifest: every step, hash in, hash out"][3]
+    assert got["billing ledger: price catalogue of every model"][2] == "NOT FOUND"
+    text = "\n".join(IU.lines(tmp_path))
+    assert "static wiring evidence" in text and "not that a live run used it" in text and "1 of 17 feature(s) wired, 1 defined only" in text
+
+
+def test_the_audit_workflow_is_manual_read_only_and_exits_non_zero_for_a_gap():
+    wf = (REPO / ".github" / "workflows" / "in-use-audit.yml").read_text(encoding="utf-8")
+    assert "workflow_dispatch" in wf and "contents: read" in wf and "python -m contentintel.inuse_audit" in wf and "secrets." not in wf
+    assert IU.main.__code__.co_consts and "return 0 if all(" in Path(IU.__file__).read_text(encoding="utf-8")
+
+
+# --- item 8: the Phase 2 pre-move check --------------------------------------------------------------------------------------------------------
+
+from contentintel import premove as PM                                  # noqa: E402
+
+
+def test_every_pre_move_check_passes_on_the_real_repository_and_names_only_secret_names():
+    rows = PM.checks(REPO)
+    assert len(rows) == 11 and [r for r in rows if not r[1]] == []
+    text = "\n".join(PM.lines(REPO))
+    assert "pre-move check: 11 of 11 pass" in text and "WRITE_API_TOKEN, GOOGLE_SERVICE_ACCOUNT_JSON; optional KV LOCKS; none is needed or asked now" in text
+    assert "waits for Harish saying \"move\"" in text and "no card" in text and "BEGIN" not in text
+    assert "only the switch-on can prove:" in text and "the first real write from the page" in text
+
+
+def test_a_missing_piece_fails_its_check_and_a_secret_value_in_the_config_is_refused(tmp_path):
+    (tmp_path / "cloudflare-worker").mkdir()
+    (tmp_path / "cloudflare-worker" / "worker.js").write_text('"/healthz" "/read" ACTIONS token.length < 24 size < 10 env.LOCKS per instance')
+    (tmp_path / "cloudflare-worker" / "wrangler.toml").write_text("# WRITE_API_TOKEN GOOGLE_SERVICE_ACCOUNT_JSON\n\"private_key\": \"x\"")
+    got = {r[0]: r for r in PM.checks(tmp_path)}
+    assert got["Worker present with /healthz, /read and a write route"][1] and got["Worker refuses a weak token (24+ characters, 10+ different)"][1]
+    assert not got["wrangler.toml names the secrets and holds no secret value"][1]                       # a private key in the config fails
+    assert not got["Pages front end exists (read view and decision/controls forms)"][1] and not got["brand sheet ids come from one generated file"][1]
+    assert sum(1 for r in got.values() if r[1]) < 11
+
+
+def test_the_audit_workflow_also_runs_the_pre_move_check():
+    wf = (REPO / ".github" / "workflows" / "in-use-audit.yml").read_text(encoding="utf-8")
+    assert "python -m contentintel.premove" in wf
+
+
+# --- item 17: the AI lanes audit ---------------------------------------------------------------------------------------------------------------
+
+def test_the_lanes_audit_says_where_claude_stands_in_every_lane_and_flags_one_that_is_not_last(tmp_path):
+    rows = {r[0]: r for r in IU.lane_audit(REPO)}
+    assert rows["strategic_reasoning"][1].startswith("Claude LEADS on purpose") and rows["strategic_reasoning"][2] == 0
+    assert "Claude is the LAST fallback" in rows["research_extraction"][1] and rows["research_extraction"][2] == 5
+    assert not any("IN THE CHAIN" in r[1] for r in rows.values())                       # no lane in the repository has Claude ahead of a free route
+    (tmp_path / "ai_lanes.yaml").write_text("lanes:\n  a:\n    chain:\n      - {provider: claude, model: m}\n      - {provider: groq, model: g}\n  b:\n    chain:\n      - {provider: groq, model: g}\n      - {provider: claude, model: m}\n  c:\n    claude_leads: true\n    chain: []\n  d:\n    chain:\n      - {provider: groq, model: g}\n")
+    got = {r[0]: r[1] for r in IU.lane_audit(tmp_path)}
+    assert got["a"] == "Claude is IN THE CHAIN at position 1 of 2 (not last: a flag)" and got["b"] == "Claude is LAST in the chain (after the free routes)"
+    assert got["c"].startswith("Claude LEADS") and got["d"].startswith("NO Claude fallback in the lane itself")
+    text = "\n".join(IU.lane_lines(tmp_path))
+    assert "4 lane(s): 1 with Claude last, 1 where Claude leads on purpose, 1 without a Claude fallback, 1 flagged" in text and "never by hand" in text
+    assert IU.lane_lines(tmp_path / "nowhere") == ["ai lanes audit: ai_lanes.yaml not found (explicit)"]
