@@ -27415,7 +27415,277 @@
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
    }
+  },
+  "AR-0757": {
+   "created": "2026-12-14T17:35:19Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-14T17:35:19Z",
+   "decided_by": "auto-judge: cohere/command-a-03-2025 0.80 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80",
+   "decision": "approved",
+   "id": "AR-0757",
+   "item_ids": [
+    "susiewhouk"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 83)",
+       "its wording overlaps the brand's market words (chocolate, superfood)",
+       "public snippets mention turning chocolate into a superfood, aligning with Defi Snacks' focus on snacks and superfoods"
+      ],
+      "key": "susiewhouk",
+      "reason": "Susiewho.uk shares thematic overlap with Defi Snacks in promoting chocolate as a superfood, though its direct product relevance is unclear.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "decided approved automatically: cohere/command-a-03-2025 0.80 + cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast 0.80 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "command-a-03-2025",
+    "provider": "cohere"
+   }
+  },
+  "AR-0758": {
+   "created": "2026-12-14T17:35:19Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0758",
+   "item_ids": [
+    "susiewhouk"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "average relevance 83",
+       "wording overlaps the brand's market words (chocolate, superfood)"
+      ],
+      "key": "susiewhouk",
+      "reason": "The company's content overlaps with Defi Snacks' market words, suggesting a related but not direct competitive relationship.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0759": {
+   "created": "2026-12-14T17:35:19Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0759",
+   "item_ids": [
+    "thejasonmisener"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "Uses keywords 'protein' and 'superfood' in public snippets",
+       "1 of its items were judged relevant for this brand (average relevance 79)",
+       "Wording overlaps the brand's market words"
+      ],
+      "key": "thejasonmisener",
+      "reason": "The company uses similar health and nutrition-focused keywords and has content judged relevant to the brand, suggesting it targets a similar audience.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "command-a-03-2025",
+    "provider": "cohere"
+   }
+  },
+  "AR-0760": {
+   "created": "2026-12-14T17:35:19Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0760",
+   "item_ids": [
+    "thejasonmisener"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "overlaps the brand's market words (protein, superfood)",
+       "1 of its items were judged relevant for this brand (average relevance 79)"
+      ],
+      "key": "thejasonmisener",
+      "reason": "The company's public snippets and rubric score indicate a strong relevance to the Defi Snacks brand, suggesting a direct competitive relationship.",
+      "relevant": true,
+      "suitability": "direct"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0761": {
+   "created": "2026-12-14T17:35:19Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0761",
+   "item_ids": [
+    "healthlab104"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "1 of its items were judged relevant for this brand (average relevance 88)",
+       "its wording overlaps the brand's market words (superfood)",
+       "focuses on health-related content, similar to Defi Snacks' potential market"
+      ],
+      "key": "healthlab104",
+      "reason": "Healthlab104 shares thematic overlap with Defi Snacks in promoting health-related products, particularly superfoods, though its direct product offerings are unclear.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "command-a-03-2025",
+    "provider": "cohere"
+   }
+  },
+  "AR-0762": {
+   "created": "2026-12-14T17:35:19Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0762",
+   "item_ids": [
+    "healthlab104"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "superfood",
+       "heart-healthy lifestyle",
+       "relevance_sum=88.0"
+      ],
+      "key": "healthlab104",
+      "reason": "Healthlab104 is likely an adjacent competitor because its content overlaps with Defi Snacks' market words and has a high relevance score, but there's no direct evidence of competing snack products.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
+  },
+  "AR-0763": {
+   "created": "2026-12-14T17:35:19Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0763",
+   "item_ids": [
+    "yourfantasy01"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "no website provided",
+       "no direct mention of robes or similar products",
+       "public snippets focus on cozy homes and aesthetics, not specific products"
+      ],
+      "key": "yourfantasy01",
+      "reason": "There is insufficient evidence to suggest yourfantasy01 competes with DudeRobe, as it lacks a clear product focus and direct relevance to robes or similar items.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "command-a-03-2025",
+    "provider": "cohere"
+   }
+  },
+  "AR-0764": {
+   "created": "2026-12-14T17:35:19Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0764",
+   "item_ids": [
+    "yourfantasy01"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.64,
+      "evidence": [
+       "average relevance 64",
+       "1 of its items were judged relevant"
+      ],
+      "key": "yourfantasy01",
+      "reason": "The company yourfantasy01 has a relevance score of 64, but there is no clear indication that it is a direct or adjacent competitor to DudeRobe.",
+      "relevant": true,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "provider": "cloudflare"
+   }
   }
  },
- "next": 757
+ "next": 765
 }

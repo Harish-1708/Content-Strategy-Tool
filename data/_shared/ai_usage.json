@@ -9114,6 +9114,11 @@
       "requests": 4,
       "tokens": 16222
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2080
+     },
      "framing_json": {
       "cost_usd": 0.0,
       "requests": 9,
@@ -9138,17 +9143,40 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 46,
-      "tokens_in": 78237,
-      "tokens_out": 5460
+      "requests": 50,
+      "tokens_in": 79926,
+      "tokens_out": 5851
      }
     },
     "cost_usd": 0.0,
     "failures": 1,
-    "latency_ms": 222344,
-    "requests": 46,
-    "tokens_in": 78237,
-    "tokens_out": 5460
+    "latency_ms": 230414,
+    "requests": 50,
+    "tokens_in": 79926,
+    "tokens_out": 5851
+   },
+   "cohere": {
+    "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2179
+     }
+    },
+    "by_model": {
+     "command-a-03-2025": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens_in": 1598,
+      "tokens_out": 581
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 9826,
+    "requests": 4,
+    "tokens_in": 1598,
+    "tokens_out": 581
    },
    "groq": {
     "by_lane": {
