@@ -737,7 +737,27 @@ def check_brief(brief, ruleset, products, claims=()):
     for n, concept in enumerate(brief["concepts"], start=1):
         for f in youtube_lint.lint_concept(concept):
             found.append({"where": f"concept {n} ({concept['name']}) YouTube", "rule": f["rule"], "severity": f["severity"], "message": f["message"]})
-    return found
+    return _collapse_repeats(found)
+
+
+def _collapse_repeats(found):
+    """FOLLOW-UP 34 §2.4: the same claim_status warning ('licensed but its usage guidelines have not been received') was saved seven times for one claim. One line per claim now, with where it appears; errors and every other rule are untouched."""
+    out, index = [], {}
+    for f in found:
+        if f["rule"] != "claim_status" or f["severity"] == "error":
+            out.append(f)
+            continue
+        key = (f["rule"], f["message"])
+        if key in index:
+            index[key]["_where"].append(f["where"])
+            continue
+        index[key] = {**f, "_where": [f["where"]]}
+        out.append(index[key])
+    for f in out:
+        places = f.pop("_where", None)
+        if places and len(places) > 1:
+            f["where"] = f"{places[0]} (and {len(places) - 1} more place(s): {'; '.join(places[1:4])}{'...' if len(places) > 4 else ''})"
+    return out
 
 
 def errors_of(violations):
@@ -1010,6 +1030,9 @@ def _open_problems(violations, bank_findings, review):
 def _left_text(violations):
     """What is left after the checks, counted the same way everywhere (the repair note, the run's one-line summary): errors and warnings apart, so two lines about one brief can never disagree (Brief #14: "6 rule problem(s) left" beside "0 rule problem(s) left")."""
     errors = len(errors_of(violations))
+    unsupported = len([v for v in errors_of(violations) if v.get("rule") == "offer_unverified"])
+    if unsupported:                                                                                   # FOLLOW-UP 34 §1.3: Brief #41 said 'revision left 0 errors' while its saved violations carried an offer error; the two are one truth now
+        return f"{errors - unsupported} rule error(s) a rewrite can fix, {unsupported} offer error(s) the site did not back (a rewrite cannot fix those: the offer line must be removed or verified) and {len(violations) - errors} warning(s) left"
     return f"{errors} rule error(s) and {len(violations) - errors} warning(s) left"
 
 

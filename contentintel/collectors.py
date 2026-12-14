@@ -2055,8 +2055,13 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
             return settings.items_per_run
         return min(settings.items_per_run, settings.monthly_items - ledger.month_used("collected_items"))
 
+    route_log = {}                                       # FOLLOW-UP 34 §3.1: source -> [(route, outcome)] for the 'collector routes' summary line: every read says what was tried and what it fell back to
+
     def seen(source, route, *, exc=None, items=0, message=""):
         """Tell the health ledger how a route just did. Nothing happens without a ledger, or in a dry run."""
+        if not dry_run:
+            outcome = (f"failed: {exc.__class__.__name__}: {str(exc)[:80]}" if exc is not None else f"{items} item(s)" if items else "returned nothing")
+            route_log.setdefault(source, []).append((route, outcome))
         if health is None or dry_run:
             return
         if exc is not None:
@@ -2351,6 +2356,12 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
     result.deferred["waiting"] = [f"{e['brand']} {e['source']}: {e.get('label', '')} "
                                   f"(deferral {e.get('deferrals', 1)} of {DEFERRED_MAX_DEFERRALS}, "
                                   f"last {str(e.get('last_deferred', ''))[:10]})" for e in queue.get("entries", [])]
+    for _source, _tries in sorted(route_log.items()):                                       # one line per source: what was tried, in order, what delivered, and whether it was a fallback
+        _won = next((r for r, o in _tries if o.endswith("item(s)") and not o.startswith("0")), "")
+        _steps = "; ".join(f"{r}: {o}" for r, o in _tries)
+        result.notes.append(f"collector routes: {_source}: " + (f"delivered by {_won}" + ("" if _tries[0][0] == _won else " (a fallback: the first route did not deliver)") if _won else "NO ROUTE DELIVERED") + f" ({_steps})")
+    if not route_log and not dry_run:
+        result.notes.append("collector routes: no read was made in this run (n/a)")
     return result
 
 

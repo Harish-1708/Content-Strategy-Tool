@@ -34,12 +34,36 @@ def search(term, key, get, per_page=5):
     return hits, ""
 
 
+_SKIP = {"the", "and", "with", "for", "your", "from", "into", "that", "this", "video", "videos", "clip", "footage", "free", "stock"}
+
+
+def _w(text):
+    import re as _r
+    return {x for x in _r.findall(r"[a-z]{3,}", str(text).lower()) if x not in _SKIP}
+
+
+def _topic_words(concept, phrases):
+    """The words that make a clip about THIS concept: its product, name, angle, visual direction and the phrases searched. Derived from the concept itself, no brand or product word list."""
+    own = " ".join(str((concept or {}).get(k) or "") for k in ("product", "name", "angle", "visual_direction")) + " " + " ".join(phrases)
+    return {x.rstrip("s") for x in _w(own)}
+
+
+def relevant(hit, topic):
+    """A hit is used only when at least one of its tags (stem) is one of the concept's words."""
+    tags = {x.rstrip("s") for x in _w(hit.get("tags", ""))}
+    return bool(tags & topic)
+
+
 def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3):
     """Search the footage phrases of every concept. Returns (clips, lines): every clip once (by id), and the lines that say what was searched and found per concept (an explicit 0 when nothing)."""
     clips, lines, seen = [], [], set()
     for n, concept in enumerate(concepts, start=1):
-        phrases = [p.strip() for p in str(terms_for(concept)).split(",") if p.strip()][:limit_terms]
+        raw = terms_for(concept)
+        raw = ", ".join(str(x) for x in raw) if isinstance(raw, (list, tuple)) else str(raw)           # a list of phrases or one comma text; never walked character by character (Batch 3 #29 searched 's', 'w', 'o')
+        phrases = [p.strip() for p in raw.split(",") if len(p.strip()) > 2][:limit_terms]
         found = 0
+        off_topic = []
+        topic = _topic_words(concept, phrases)
         why = ""
         empty = []
         for phrase in phrases:
@@ -49,11 +73,16 @@ def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3):
             if not hits:
                 empty.append(phrase)
             for h in hits[:per_term]:
+                if not relevant(h, topic):
+                    off_topic.append(f"{h.get('id')} ('{str(h.get('tags'))[:40]}')")
+                    continue
                 if h["id"] not in seen:
                     seen.add(h["id"])
                     clips.append({**h, "concept": n, "licence": LICENCE, "credit": f"{h['user']} on Pixabay ({h['page']})".strip()})
                     found += 1
         lines.append(f"stock clips: {slug}: concept {n}: searched {', '.join(phrases) or 'nothing (no footage phrase)'}: {found} clip(s) found" + (f"; stopped: {why}" if why else ""))
+        if off_topic:
+            lines.append(f"stock clips: {slug}: concept {n}: {len(off_topic)} hit(s) left out as not about this concept (their tags share no word with its product, angle or footage phrases): " + "; ".join(off_topic[:4]))
         for phrase in empty:                                                                  # a zero-hit phrase is named, right after the concept's line
             lines.append(f"stock clips: {slug}: concept {n}: Pixabay answered HTTP 200 for '{phrase}' with no usable clip (no hit, or a hit without a downloadable file)")
     lines.append(f"stock clips: {slug}: {len(clips)} clip(s) found in all (Pixabay, licence kept with each; nothing published)")

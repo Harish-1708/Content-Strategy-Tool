@@ -374,7 +374,7 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         if ok_script:                                                                                    # FOLLOW-UP 32 RF4: the Pixabay clips for this brief's concepts, found and recorded with their licence (0 is printed as 0, with the reason)
             from . import stock_clips as SCL
             try:
-                _clips, _lines = SCL.gather(slug, (((last.get("brief") or last.get("content") or {})).get("concepts") or []), lambda c: ", ".join(DM.terms_for(c, ())), environ.get("PIXABAY_API_KEY", ""), MPT.default_get_json)
+                _clips, _lines = SCL.gather(slug, (((last.get("brief") or last.get("content") or {})).get("concepts") or []), lambda c: DM.terms_for(c, ()), environ.get("PIXABAY_API_KEY", ""), MPT.default_get_json)
                 SCL.save(Path(args.data_dir) / slug / "extras" / "stock_clips.json", slug, _clips, now)
             except Exception as exc:                                                                     # noqa: BLE001 - a footage search never stops the render
                 _lines = [f"stock clips: {slug}: the search could not run ({exc.__class__.__name__}: {str(exc)[:120]}); the slideshow of the brand's own pictures still renders"]
@@ -440,6 +440,7 @@ def _render_slideshow(slug, store, run, runner=None, fetch=None, args=None, now=
         from . import stock_clips as SCL
         recorded = [c for c in ((store.read_extra(slug, "stock_clips") or {}).get("clips") or []) if isinstance(c, dict) and c.get("url")]
         got, dl_lines = SCL.download(recorded, outdir / "stock", fetch or _fetch) if recorded else ({}, [])
+        print(f"openmontage: {slug}: stock footage note: any 'add PEXELS_API_KEY' wording printed by the upstream renderer is STALE UPSTREAM text (it is not in this repository; Pexels is dropped and only PIXABAY_API_KEY is used). Whether that upstream text can be suppressed has not been tested, so nothing is claimed either way")
         for _l in dl_lines:
             print(f"openmontage: {slug}: {_l}")
         for c in recorded:

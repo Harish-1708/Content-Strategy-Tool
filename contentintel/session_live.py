@@ -499,9 +499,11 @@ def format_report(rows, offline=False, discovery=""):
         left = "" if r["days_left"] == "" else (" (less than a day left)" if r["days_left"] == 0 else f" ({r['days_left']} day(s) left)")
         expiry = f"; expires {r['expires_on']}{left}" if r["expires_on"] else ""
         proof = f"; last proved {r['proved_on'][:10]}" + (f" (through {r['proved_via']}, not the browser)" if r.get("proved_via") == "twscrape" else "") if r.get("proved_on") else ""
-        lines.append(f"  {r['label']:<{width}}  {r['state']:<12} {r['reason']}{expiry}{proof}")
+        _ev = evidence_lines(r) if not offline else []
+        _checked = "" if offline else "; checked in this run: " + ("yes (the verdict is from the page read just now)" if _ev else f"no (shown from what is stored; last proved {str(r.get('proved_on') or 'never')[:16] or 'never'})")          # FOLLOW-UP 34 §12.2: one truth per session, never merged with another run's check
+        lines.append(f"  {r['label']:<{width}}  {r['state']:<12} {r['reason']}{expiry}{proof}{_checked}")
         if not offline:
-            lines.extend(evidence_lines(r))
+            lines.extend(_ev)
             lines.extend("      " + dl for dl in (r.get("debug_lines") or []))                      # FOLLOW-UP 32 RF13: the full debug evidence of a state that judged nothing
     counts = {}
     for r in rows:

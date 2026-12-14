@@ -4,6 +4,7 @@ Order (from bakeoff.yaml > chain): the fast engines first (agent-browser, then L
 enough different words (the bake-off's own floor) and none of the block-page phrases. Anything else (not installed, a timeout, an empty or blocked answer) goes to the next engine and is RECORDED, so
 a run summary can say which engine read the page and which ones failed first. Public pages only: nothing here logs in, hides what the browser is or solves a check; a page that shows a check is reported as a check.
 Obscura is not in the chain: Bake-off #32 measured it NO-GO (1 of 9 pages, 16.43 s median, 33 % of the words), so it stays a bake-off candidate only. `force_fail` makes named engines fail on purpose, which is how the fall-back is proven live."""
+import os
 import re
 import sys
 import time
@@ -117,6 +118,36 @@ def chrome_dump(url):
             browser.close()
 
 
+def compare_engines(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, runner=None, clock=time.monotonic, pages_dir=""):
+    """FOLLOW-UP 34 §3.2 (DudeRobe 685 vs 233 words): EVERY engine of the chain reads the page, not only the first usable one, and each page's visible text is saved (pages_dir/<engine>.txt) so the words can be compared.
+    Returns {'rows': [{engine, ok, seconds, words_visible, why}], 'chosen': first usable engine, 'fullest': engine with most visible words, 'gap': words fuller - chosen, 'lines': [...]}.
+    The chain itself still takes the FIRST usable engine (speed); this says plainly when a later engine saw clearly more."""
+    kw = {"runner": runner} if runner else {}
+    rows, lines = [], []
+    for name, engine in chain:
+        html, secs, why = bakeoff.run_engine(engine, url, clock=clock, **kw)
+        words = len(bakeoff.words(visible_text(html))) if html else 0
+        ok, why2 = usable(html, min_words) if html is not None else (False, why)
+        rows.append({"engine": name, "ok": bool(ok), "seconds": secs, "words_visible": words, "why": "" if ok else why2})
+        if html and pages_dir:
+            os.makedirs(pages_dir, exist_ok=True)
+            with open(os.path.join(pages_dir, f"{name}.txt"), "w", encoding="utf-8") as fh:
+                fh.write(visible_text(html))
+    usable_rows = [r for r in rows if r["ok"]]
+    chosen = usable_rows[0] if usable_rows else None
+    fullest = max(rows, key=lambda r: r["words_visible"]) if rows and max(r["words_visible"] for r in rows) else None
+    gap = (fullest["words_visible"] - chosen["words_visible"]) if (chosen and fullest) else 0
+    for r in rows:
+        lines.append(f"engine-compare: {url}: {r['engine']}: {'ok' if r['ok'] else 'not usable'} in {r['seconds']} s, {r['words_visible']} visible words" + (f" ({r['why']})" if r["why"] else ""))
+    if chosen and fullest and gap > max(50, chosen["words_visible"] // 2):
+        lines.append(f"engine-compare: {url}: VERDICT: the chain takes the first usable engine ({chosen['engine']}, {chosen['words_visible']} words) but {fullest['engine']} saw {fullest['words_visible']} words: {gap} more. The first-OK rule can miss page text; pages saved for comparison" + (f" in {pages_dir}" if pages_dir else ""))
+    elif chosen:
+        lines.append(f"engine-compare: {url}: VERDICT: the first usable engine ({chosen['engine']}, {chosen['words_visible']} words) is within the fullest read ({fullest['engine'] if fullest else '?'}, {fullest['words_visible'] if fullest else 0} words)")
+    else:
+        lines.append(f"engine-compare: {url}: VERDICT: no engine gave a usable page")
+    return {"rows": rows, "chosen": chosen["engine"] if chosen else "", "fullest": fullest["engine"] if fullest else "", "gap": gap, "lines": lines}
+
+
 def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug_dir="debug/engine-proof"):
     """The live proof: every address read once normally, then once with the first fast engine FORCED to fail (the fall-back must carry the read), then once with every fast engine forced to fail (Chrome alone). Returns (ok, lines)."""
     chain, min_words = load_chain(config)
@@ -135,11 +166,14 @@ def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug
             for t in r["tried"]:
                 out(f"engine-proof: {url}: [{label}] {t['engine']}: {'ok' if t['ok'] else 'failed'} in {t['seconds']} s, {t['words_visible']} visible words ({t['words_raw']} in source)" + (f", source-only check words: {', '.join(h['word'] for h in t['source_check_words'])}" if t["source_check_words"] else "") + (f": {t['why']}" if t["why"] else ""))
         out(f"engine-proof: {url}: {'PROVEN' if good else 'NOT PROVEN'}: fall-back chain " + ("answered at every step" if good else "did not answer at every step"))
-        saved[url] = {"proven": good, "normal": normal["tried"], "first_forced": one["tried"], "all_fast_forced": alone["tried"]}
+        import re as _re
+        cmp_ = compare_engines(url, chain, min_words, runner=runner, pages_dir=os.path.join(debug_dir, "pages", _re.sub(r"[^a-z0-9]+", "-", url.lower()).strip("-")[:60]) if debug_dir else "")
+        for _l in cmp_["lines"]:
+            out(_l)
+        saved[url] = {"compare": cmp_["rows"], "chosen": cmp_["chosen"], "fullest": cmp_["fullest"], "gap_words": cmp_["gap"], "proven": good, "normal": normal["tried"], "first_forced": one["tried"], "all_fast_forced": alone["tried"]}
         ok = ok and good
     if debug_dir and saved:                                                                 # F29 R2: a NOT PROVEN can always be diagnosed: per engine the words, the check-word context and the start of the visible text
         import json
-        import os
         os.makedirs(debug_dir, exist_ok=True)
         with open(os.path.join(debug_dir, "engine-proof.json"), "w", encoding="utf-8") as fh:
             json.dump(saved, fh, indent=1)
