@@ -9041,28 +9041,94 @@
    }
   },
   "2026-12-14": {
+   "aihorde": {
+    "by_lane": {
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2511
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 2878
+     }
+    },
+    "by_model": {
+     "aihorde/any": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens_in": 3307,
+      "tokens_out": 2082
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 3,
+    "latency_ms": 120471,
+    "requests": 5,
+    "tokens_in": 3307,
+    "tokens_out": 2082
+   },
+   "bazaarlink": {
+    "by_lane": {
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 3720
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 16681
+     }
+    },
+    "by_model": {
+     "bazaarlink/auto:free": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens_in": 5570,
+      "tokens_out": 14831
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 171920,
+    "requests": 3,
+    "tokens_in": 5570,
+    "tokens_out": 14831
+   },
    "cloudflare": {
     "by_lane": {
      "framing_json": {
       "cost_usd": 0.0,
-      "requests": 6,
-      "tokens": 5796
+      "requests": 8,
+      "tokens": 7538
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 8779
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 621
      }
     },
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 6,
-      "tokens_in": 4508,
-      "tokens_out": 1288
+      "requests": 12,
+      "tokens_in": 15196,
+      "tokens_out": 1742
      }
     },
     "cost_usd": 0.0,
     "failures": 1,
-    "latency_ms": 41709,
-    "requests": 6,
-    "tokens_in": 4508,
-    "tokens_out": 1288
+    "latency_ms": 61659,
+    "requests": 12,
+    "tokens_in": 15196,
+    "tokens_out": 1742
    },
    "kilo": {
     "by_lane": {
@@ -9089,37 +9155,41 @@
    },
    "ovh": {
     "by_lane": {
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 0
+     },
      "framing_json": {
       "cost_usd": 0.0,
       "requests": 1,
       "tokens": 936
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4103
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 0
      }
     },
     "by_model": {
+     "DeepSeek-V4.1-Flash-1017": {
+      "cost_usd": 0.0,
+      "requests": 7,
+      "tokens_in": 1071,
+      "tokens_out": 3032
+     },
      "Mistral-Small-3.2-24B-Instruct-2506": {
       "cost_usd": 0.0,
       "requests": 1,
       "tokens_in": 634,
       "tokens_out": 302
-     }
-    },
-    "cost_usd": 0.0,
-    "failures": 0,
-    "latency_ms": 5230,
-    "requests": 1,
-    "tokens_in": 634,
-    "tokens_out": 302
-   },
-   "zhipu": {
-    "by_lane": {
-     "framing_json": {
-      "cost_usd": 0.0,
-      "requests": 1,
-      "tokens": 0
-     }
-    },
-    "by_model": {
-     "glm-4.7-flash": {
+     },
+     "Olala-v1.0-mini-7A1B": {
       "cost_usd": 0.0,
       "requests": 1,
       "tokens_in": 0,
@@ -9127,9 +9197,89 @@
      }
     },
     "cost_usd": 0.0,
+    "failures": 7,
+    "latency_ms": 14160,
+    "requests": 9,
+    "tokens_in": 1705,
+    "tokens_out": 3334
+   },
+   "pollinations": {
+    "by_lane": {
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 8181
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2688
+     }
+    },
+    "by_model": {
+     "pollinations/mistral": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens_in": 5429,
+      "tokens_out": 0
+     },
+     "pollinations/openai-fast": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens_in": 5440,
+      "tokens_out": 0
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 8,
+    "latency_ms": 2766,
+    "requests": 8,
+    "tokens_in": 10869,
+    "tokens_out": 0
+   },
+   "requesty": {
+    "by_lane": {
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1518
+     }
+    },
+    "by_model": {
+     "requesty/google/gemma-4-31b-it": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens_in": 427,
+      "tokens_out": 1091
+     }
+    },
+    "cost_usd": 0.0,
     "failures": 1,
+    "latency_ms": 31024,
+    "requests": 2,
+    "tokens_in": 427,
+    "tokens_out": 1091
+   },
+   "zhipu": {
+    "by_lane": {
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     }
+    },
+    "by_model": {
+     "glm-4.7-flash": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 2,
     "latency_ms": 0,
-    "requests": 1,
+    "requests": 2,
     "tokens_in": 0,
     "tokens_out": 0
    }
