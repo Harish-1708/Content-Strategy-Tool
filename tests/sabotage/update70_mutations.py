@@ -1632,3 +1632,19 @@ U93A = [
     ('u93-apify-order', 'contentintel/apify.py', 'return sorted(enumerate(self.clients), key=ends)', 'return list(enumerate(self.clients))', 'the key about to lapse is not spent first'),
     ('u93-apify-wired', 'contentintel/apify.py', '    lines = lines + bounds_lines(readings)\n', '', 'the budget report prints no bounds lines'),
 ]
+
+
+U94A = [
+    ('u94-pf-same-site', 'contentintel/page_fallback.py', 'not (host == site or host.endswith("." + site))', 'False', 'links to other sites are kept as rows'),
+    ('u94-pf-nav', 'contentintel/page_fallback.py', 'or _NAV.match(title.strip())', '', 'navigation links are kept as rows'),
+    ('u94-pf-nonumbers', 'contentintel/page_fallback.py', 'found_via="page_reader", details="read through', 'found_via="page_reader", likes=1, details="read through', 'the page reader invents a like count'),
+    ('u94-pf-nokey', 'contentintel/page_fallback.py', 'return [], ["not tried: JINA_API_KEY is NOT SET in this run"]', 'return [], []', 'a missing reader key is not said'),
+    ('u94-pf-failed-page', 'contentintel/page_fallback.py', '        except Exception as exc:                                                         # noqa: BLE001 - one page failing is said and the next is tried\n            steps.append', '        except Exception as exc:                                                         # noqa: BLE001 - one page failing is said and the next is tried\n            raise\n            steps.append', 'one failed page stops the fallback'),
+    ('u94-pf-wall', 'contentintel/collectors.py', 'if not parts and not blocked_here and not dry_run and task.payload.get("urls")', 'if not parts and not dry_run and task.payload.get("urls")', 'the reader is asked after a login wall or challenge'),
+    ('u94-pf-wired', 'contentintel/cli.py', 'page_reader=__import__("contentintel.youtube_collect", fromlist=["x"]).default_page_reader(os.environ)', 'page_reader=None', 'the Collect command never gives the collectors a page reader'),
+    ('u94-pf-label', 'contentintel/collectors.py', 'items from the page reader (a fallback: address and title only, no numbers)', 'items', 'a page-reader result is not labelled'),
+    ('u94-src-zero', 'contentintel/inspiration.py', '            line += f"; 0 kept because: {why}"', '            pass', 'a source with 0 kept gives no reason'),
+    ('u94-src-key', 'contentintel/intel_cli.py', 'said["youtube"] = "YOUTUBE_API_KEY is not set in this run (the key\'s name only; nothing was asked)"', 'pass', 'a missing YouTube key is not named in the per-source line'),
+    ('u94-src-wired', 'contentintel/intel_cli.py', '    for line in INS.source_lines(record, gathered, said):', '    for line in []:', 'the Inspiration command prints no per-source lines'),
+    ('u94-src-judged', 'contentintel/inspiration.py', 'judged = sum(1 for i in kept if i.get("marketing")) + sum(1 for a in away if a.get("marketing"))', 'judged = 0', 'per-source judged counts are always 0'),
+]

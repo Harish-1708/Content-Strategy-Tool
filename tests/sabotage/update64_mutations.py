@@ -52,7 +52,7 @@ U64 = [
     ('u64-co-secondary-note', 'contentintel/collectors.py', '    if second.get("filled") or second.get("added"):', '    if False:', 'the run does not say what the second reader did'),
     ('u64-co-secondary-pass', 'contentintel/collectors.py', 'cursor=page_log["cursor"].get(site, 0), secondary=secondary)', 'cursor=page_log["cursor"].get(site, 0))', 'the collector does not hand the reader on'),
     ('u64-cli-secondary', 'contentintel/cli.py', '    return second_mod.make_reader(settings, collectors_mod._row) if settings is not None else None', '    return None', 'the command line never builds the second reader'),
-    ('u64-cli-secondary-arg', 'contentintel/cli.py', '        secondary=_secondary_reader(args))', '        secondary=None)', 'a collect run is not given the second reader'),
+    ('u64-cli-secondary-arg', 'contentintel/cli.py', '        secondary=_secondary_reader(args), page_reader=', '        secondary=None, page_reader=', 'a collect run is not given the second reader'),
     ('u64-cli-hooks', 'contentintel/cli.py', 'video_facts=video_facts, pace_fn=pace_fn, motion_entries=motion_entries)', 'video_facts=None, pace_fn=None, motion_entries=None)', 'the Idea Bank run gets no video facts or pace'),
     ('u64-pm-exact', 'contentintel/page_match.py', '    if topic_c == name_c:\n        return EXACT', '    if topic_c == name_c:\n        return TOKEN', 'an exact name is only a shared word'),
     ('u64-pm-category', 'contentintel/page_match.py', '    if len(topic_t) <= 1:\n        return False', '    if len(topic_t) <= 1:\n        return True', "a one-word brand's own page is called a lookalike"),
