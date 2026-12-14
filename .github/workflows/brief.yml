@@ -94,6 +94,19 @@ jobs:
       BLUESMINDS_API_KEY: ${{ secrets.BLUESMINDS_API_KEY }}
       BAZAARLINK_API_KEY: ${{ secrets.BAZAARLINK_API_KEY }}
     steps:
+      - name: Check the inputs before anything is spent
+        env:
+          IN_ASK: ${{ inputs.ask }}
+          IN_REVISE: ${{ inputs.revise }}
+          IN_FRAMING_ONLY: ${{ inputs.framing_only }}
+          IN_OFFER: ${{ inputs.offer }}
+        run: |
+          if [ "$IN_FRAMING_ONLY" != "true" ] && [ -z "${IN_REVISE// }" ] && [ -z "${IN_ASK// }" ]; then
+            echo "::error title=Input missing::The 'ask' input is empty. A new brief needs 'ask' (what the brief is for, in your own words). Nothing was run and no provider was used. Re-dispatch with 'ask' filled in (and 'offer' if the brief should use a live offer)."
+            exit 1
+          fi
+          echo "Inputs checked: ask $([ -n "${IN_ASK// }" ] && echo SET || echo 'blank (revise or framing-only run)'); offer $([ -n "${IN_OFFER// }" ] && echo "SET (read fresh from the brand's site)" || echo 'blank (no offer stated)')."
+
       - uses: actions/checkout@v6
 
       - uses: actions/setup-python@v6
