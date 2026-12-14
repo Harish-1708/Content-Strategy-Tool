@@ -1578,3 +1578,21 @@ U90A = [
     ('u90-hook-headline', 'contentintel/brief.py', '    if kind in VALIDATORS.HEADLINE_KINDS:\n        return []', '    if False:\n        return []', 'a static headline is rewritten as if it were a spoken hook'),
 ]
 
+
+U91A = [
+    ('u91-phrase-abbrev', 'contentintel/offers.py', '(?<=\\b[A-Za-z])\\.)"', '(?<=\\b[A-Za-z])X)"', 'a site phrase with U.S. is cut at the first full stop'),
+    ('u91-phrase-stop', 'contentintel/offers.py', 'r"\\bfree\\s+(?:shipping|delivery)\\b" + _STOP + "{0,40}",', 'r"\\bfree\\s+(?:shipping|delivery)\\b[^<>\\n]{0,40}",', 'a sentence end no longer ends a free-shipping phrase'),
+    ('u91-sheets-live-line', 'contentintel/sheets.py', 'cache used: no; the last-good copy was refreshed', 'refreshed', 'a live Decisions read says nothing about the cache'),
+    ('u91-sheets-cache-yes', 'contentintel/sheets.py', 'is used and the run says so; cache used: YES")', 'is used and the run says so")', 'a fallback read does not say the cache was used'),
+    ('u91-judge-na', 'contentintel/observatory/judge.py', 'notes.append("judge throughput: n/a (0 candidates were asked', 'notes.append("(0 candidates were asked', 'a run with nothing judged is silent about throughput'),
+    ('u91-judge-second', 'contentintel/observatory/judge.py', 'notes.append(f"judge second provider: ', 'notes.append(f"second: ', 'the second-provider counts are not printed'),
+    ('u91-denominator', 'contentintel/acceptance.py', '    lines += denominator_lines(results)', '    lines += []', 'the Acceptance denominator is not named check by check'),
+    ('u91-denominator-skip', 'contentintel/acceptance.py', 'a skipped route is NOT a pass and not proof of a fallback', 'a skipped route is a pass', 'a skip is read as a pass'),
+    ('u91-matrix-wired', 'contentintel/acceptance.py', '    lines.append(matrix_count.line("."))', '    pass', 'the matrix recount is not printed'),
+    ('u91-matrix-status', 'contentintel/matrix_count.py', 'out[cells[2]] += 1', 'out["Connected"] += 1', 'every matrix row is counted as Connected'),
+    ('u91-matrix-missing', 'contentintel/matrix_count.py', '                    if not (root / ref).exists():', '                    if False:', 'a Connected row naming a file that is not there is not noticed'),
+    ('u91-stage6-before', 'contentintel/learning.py', 'was = f"{b_matched} of {b_ads} ads matched at {str(before.get(\'at\', \'\'))[:10]}" if b_ads is not None else "no earlier engagement run saved"', 'was = "no earlier engagement run saved"', 'Stage 6 never says what coverage was before'),
+    ('u91-stage6-changed', 'contentintel/learning.py', 'the lesson lines are the same as the last run" if before_lesson == after_lesson', 'the lesson lines are the same as the last run" if True', 'Stage 6 always says the lesson did not change'),
+    ('u91-stage6-wired', 'contentintel/learning.py', '    for line in stage6_lines(args.brand, before_eng, cov, matches, posts, page_level, before_lesson, pub["lines"]):', '    for line in []:', 'the Collect run prints no per-brand Stage 6 lines'),
+]
+
