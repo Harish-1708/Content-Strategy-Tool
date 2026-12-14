@@ -1947,7 +1947,7 @@ def skip_details(site, exc, opened):
 
 def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg, ledger_cls, sources, now,
                 run_id, configs=None, dry_run=False, root="brands", apify=None, claude=None, backend="browser", region=None,
-                health=None, registry=None, fresh=False, page_finder=None, secondary=None, ignore_gap=False):
+                health=None, registry=None, fresh=False, page_finder=None, secondary=None, ignore_gap=False, page_reader=None):
     """Plan and run collection tasks for each brand, within the caps in `settings`.
 
     backend: browser (the default), apify (Apify only) or fallback (the browser first, Apify when
@@ -2310,6 +2310,14 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                                   "(a screenshot was saved; run Recon to see what the site sends)"
                                   if route == "browser" else "Apify returned no readable items")
                     seen(task.source, route, message=errors[-1])
+                if not parts and not blocked_here and not dry_run and task.payload.get("urls") and task.source != "deep_research":          # FOLLOW-UP 39 item 2: the page reader is the last honest route; never after a login wall or a challenge
+                    from . import page_fallback as PF
+                    pf_rows, pf_steps = PF.read_task(task, page_reader)
+                    if pf_rows:
+                        seen(task.source, "page_reader", items=len(pf_rows))
+                        parts.append(("page_reader", pf_rows, {"pages_planned": 1, "pages_total": 1, "routes": {"page_reader": len(pf_rows)}, "common": 0, "json": 0, "links": len(pf_rows), "unreadable": 0}))
+                    else:
+                        route_log.setdefault(task.source, []).append(("page_reader", "returned nothing (" + "; ".join(pf_steps) + ")"))
                 if parts:
                     route, rows, stats = parts[0]
                     via = route
@@ -2345,6 +2353,8 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                                  if "+" in via else
                                  f"{len(rows)} items via Apify" + (f" (the browser failed: {errors[0][:100]})" if errors else "")
                                  if via == "apify" else
+                                 f"{len(rows)} items from the page reader (a fallback: address and title only, no numbers)"
+                                 if via == "page_reader" else
                                  f"{len(rows)} items ({stats['json']} from the site's data, {stats['links']} only from page links)"
                                  + (" - the site rate-limited further scrolling, so this is the first page of results only"
                                     if stats.get("rate_limited") else "")

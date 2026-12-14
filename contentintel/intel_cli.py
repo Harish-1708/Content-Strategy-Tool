@@ -269,6 +269,21 @@ def run_inspiration(args, store, now, client=None, archive=None):
     record, lines = INS.run(cfg, client, refs, brands, now, previous=previous)
     for line in lines:
         print(line)
+    gathered = {}
+    for r in refs:
+        gathered[r["source"]] = gathered.get(r["source"], 0) + 1
+    said = {}
+    if yt_search is None:
+        said["youtube"] = "YOUTUBE_API_KEY is not set in this run (the key's name only; nothing was asked)"
+    if web_search is None:
+        for s in ("web", "tiktok", "instagram"):
+            said[s] = "SERPER_API_KEY is not set in this run (nothing was asked)"
+    else:
+        for n in notes:
+            if str(n).startswith("inspiration: web query") and "failed" in str(n):
+                said.setdefault("web", "a search failed this run: " + str(n)[:140])
+    for line in INS.source_lines(record, gathered, said):                                                  # FOLLOW-UP 39 item 1: per source, from the saved record, a 0 always has its exact reason
+        print(line)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
     return 0

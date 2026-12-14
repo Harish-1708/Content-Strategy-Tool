@@ -392,6 +392,38 @@ def summary_counts(record):
 
 
 
+SOURCES_SHOWN = ("reddit", "youtube", "web", "tiktok", "instagram", "archive")           # a source with nothing at all is still named, with its exact reason, so a 0 is never silent
+
+
+def source_lines(record, gathered=None, said=None):
+    """FOLLOW-UP 39 item 1: per source, counted FROM THE SAVED RECORD: how many were kept (judged on marketing / awaiting), how many set aside and why, and for a source with 0 kept the exact reason.
+    `gathered` is {source: rows gathered this run}; `said` is {source: why nothing was gathered} (no key, no search, a failed query). Never a bare zero."""
+    gathered, said = dict(gathered or {}), dict(said or {})
+    items, aside = record.get("items", []), record.get("set_aside", [])
+    names = list(SOURCES_SHOWN) + sorted({str(x.get("source", "")) for x in items + aside if x.get("source")} - set(SOURCES_SHOWN))
+    out = []
+    for s in names:
+        kept = [i for i in items if i.get("source") == s]
+        away = [a for a in aside if a.get("source") == s]
+        if not (kept or away or gathered.get(s) or said.get(s)) and s not in ("youtube", "web", "tiktok", "instagram"):
+            continue
+        judged = sum(1 for i in kept if i.get("marketing")) + sum(1 for a in away if a.get("marketing"))
+        reasons = {}
+        for a in away:
+            r = str(a.get("reason") or "")
+            g = ("not a creative mechanism" if r.startswith("not a creative") else "resonance below the line" if r.startswith("resonance") else "marketing score below the line" if r.startswith("marketing score")
+                 else "mechanism fit below the line" if r.startswith("mechanism fit") else "cut for the list's size" if r.startswith("cut:") else "never judged" if r.startswith("not judged") else "other")
+            reasons[g] = reasons.get(g, 0) + 1
+        mech = sum(1 for i in kept if i.get("mechanism"))
+        adapted = sum(1 for i in kept if i.get("adapted"))
+        line = f"inspiration: source {s}: gathered this run {gathered.get(s, 0)}; in the list {len(kept)} (mechanism {mech}, adapted for brands {adapted}); judged on marketing {judged}; set aside {len(away)}" + (" (" + ", ".join(f"{n} x {r}" for r, n in sorted(reasons.items(), key=lambda kv: -kv[1])) + ")" if reasons else "")
+        if not kept:
+            why = said.get(s) or ("nothing was gathered from it this run and none is stored" if not gathered.get(s) and not away else "all " + str(len(away)) + " stored set aside (" + ", ".join(sorted(reasons)) + ")" if away and not gathered.get(s) else "gathered " + str(gathered.get(s, 0)) + " but none survived the mechanism and marketing lines: see the set-aside reasons")
+            line += f"; 0 kept because: {why}"
+        out.append(line)
+    return out
+
+
 def _quantiles(values):
     v = sorted(values)
     pick = lambda q: v[min(len(v) - 1, int(round(q * (len(v) - 1))))]            # noqa: E731
