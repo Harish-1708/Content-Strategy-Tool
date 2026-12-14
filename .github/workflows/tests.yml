@@ -212,13 +212,16 @@ jobs:
           SABOTAGE_CHUNK: ${{ matrix.chunk }}
           SABOTAGE_WORKERS: "4"
           SABOTAGE_SLICE_JSON: slice-out/slice.json
+          SABOTAGE_CATCH_JSON: slice-out/catch_map.json     # FOLLOW-UP 37 item 13: which test file caught each bug; committed as tests/sabotage/catch_map.json it makes the next run walk each bug's own catching file first
         run: python tests/sabotage/run_observatory_sabotage.py
       - name: Keep this slice's counts for the totals job
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: sabotage-obs-slice-${{ strategy.job-index }}
-          path: slice-out/slice.json
+          path: |
+            slice-out/slice.json
+            slice-out/catch_map.json
           if-no-files-found: warn
           retention-days: 7
 
