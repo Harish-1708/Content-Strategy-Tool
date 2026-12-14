@@ -386,7 +386,18 @@ def _discover(args, store, ledger, settings, brands, now):
     if totals["brands"]:
         print(f"Discovery, run total over {totals['brands']} brand(s): {totals['on_file']} possible competitor(s) on file in all ({totals['seen']} seen this run, {totals['earlier']} kept from earlier runs and not seen again this time); "
               f"{totals['kept']} candidate(s) kept, {totals['monitoring']} being monitored, {totals['weak']} too weak to list.")        # F20 C2/N6: the discovery counts line, the sibling of the judge run-total line    if run_verdicts:
-        print(f"AI judge, run total over {len(brands)} brand(s): {judge_mod.counts_line(run_verdicts)}")        # F19 N6: the one aggregate line (the per-brand lines above are its parts)
+        print(f"AI judge, run total over {len(brands)} brand(s): {judge_mod.counts_line(run_verdicts)}")
+        try:                                                                                        # FOLLOW-UP 35 §3.6: the pile in numbers every run; older duplicates for one company are set aside (nothing deleted or decided)
+            from ..ai import review as _rv
+            _q = _rv.ReviewQueue(Path(store.data_dir) / "_shared" / "ai_review.json")
+            _marked = _rv.supersede_older(_q, now)
+            if _marked:
+                _q.save()
+            print(f"judge pile policy: {_marked} older undecided item(s) set aside this run (a newer undecided item about the same company exists)")
+            for _l in _rv.pile_lines(_q):
+                print(_l)
+        except Exception as exc:                                                                    # noqa: BLE001 - the pile line never stops the run
+            print(f"judge pile: could not be counted ({exc.__class__.__name__}: {str(exc)[:80]})")        # F19 N6: the one aggregate line (the per-brand lines above are its parts)
     return 0
 
 
