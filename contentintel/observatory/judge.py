@@ -99,6 +99,8 @@ def judge_candidates(router, brand, candidates, entities, now, budget_seconds=No
             note = _auto_decide(router, brand, cand, entities, verdicts[key], now)
             if note:
                 notes.append(note)
+                if not verdicts[key].get("auto"):
+                    verdicts[key]["left_reason"] = left_reason(note)
         missing = keys - set(got)
         if missing:
             notes.append(f"the AI gave no usable verdict for {len(missing)} of {len(batch)} candidate(s)")
@@ -107,9 +109,39 @@ def judge_candidates(router, brand, candidates, entities, now, budget_seconds=No
         notes.append(f"judge throughput: {len(verdicts)} verdict(s) from {len(candidates)} candidate(s) in {spent / 60:.1f} min = {len(verdicts) / max(spent / 60, 0.01):.2f} a minute")
     else:
         notes.append("judge throughput: n/a (0 candidates were asked: nothing stood above the floor, or the queue was empty)")
+    notes.append(auto_decide_outcome(verdicts))
     seconds = [v["second"] for v in verdicts.values() if v.get("second")]
     notes.append(f"judge second provider: {len(seconds)} second answer(s) asked, {sum(1 for s in seconds if s.get('agrees'))} agreed with the first, {sum(1 for s in seconds if not s.get('agrees'))} disagreed (a disagreement stays with a person), {sum(1 for s in seconds if s.get('agrees') and s.get('confidence', 0) >= AUTO_DECIDE_CONFIDENCE)} at or above {AUTO_DECIDE_CONFIDENCE}")
     return verdicts, notes
+
+
+def left_reason(note):
+    """FOLLOW-UP 40 item 3: the named reason a verdict was left for a person, from the note the auto-decide step wrote for it."""
+    text = str(note)
+    return ("the brand itself: never decided by the judge" if "this is the brand itself" in text
+            else "no second provider could be asked" if "no second provider could be asked" in text
+            else f"first answer below {AUTO_DECIDE_CONFIDENCE:.1f}: both answers shown to a person" if "(below" in text
+            else "the second provider disagreed or was not firm" if "did not agree firmly" in text
+            else "the automatic decision could not be recorded" if "could not record" in text
+            else "other")
+
+
+def auto_decide_outcome(verdicts):
+    """One line, every run, counted from the verdicts themselves: how many were decided by two agreeing providers (approved and rejected) and how many were left for a person, by named reason. An explicit zero when nothing was judged. It never decides anything."""
+    vs = list(verdicts.values())
+    if not vs:
+        return "judge auto-decide outcome: n/a (0 verdicts this run)"
+    auto = [v for v in vs if v.get("auto")]
+    approved = sum(1 for v in auto if (v["auto"] or {}).get("decided") == "approved")
+    reasons = {}
+    for v in vs:
+        if v.get("auto"):
+            continue
+        r = v.get("left_reason") or ("the first answer needed no review: nothing to decide" if v.get("review") != "pending" else "no second opinion was recorded")
+        reasons[r] = reasons.get(r, 0) + 1
+    left = len(vs) - len(auto)
+    return (f"judge auto-decide outcome: {len(vs)} verdict(s): {len(auto)} decided by two agreeing providers at {AUTO_DECIDE_CONFIDENCE:.1f} or more ({approved} approved, {len(auto) - approved} rejected; a person's decision replaces theirs), {left} left for a person"
+            + (": " + "; ".join(f"{n} x {r}" for r, n in sorted(reasons.items(), key=lambda kv: -kv[1])) if reasons else " (explicit zero)"))
 
 
 def is_the_brand_itself(brand, c):
