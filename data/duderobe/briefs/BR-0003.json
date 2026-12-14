@@ -130,25 +130,23 @@
  "created": "2026-12-02T13:45:40Z",
  "drive_link": "https://drive.google.com/file/d/1MTLJGKnoaBzOptlSdtLV3AtMQubDUR5H/view",
  "framing": {
-  "alternatives": [
-   "other readings, or none"
-  ],
-  "confidence": 0.0,
+  "alternatives": [],
+  "confidence": 0.9,
   "decided_afterwards_by_model": true,
-  "decision": "one or two words",
+  "decision": "buyer",
   "derived_afterwards": false,
   "evidence": [
-   "The hooks and script address the person buying the gift for someone who said they want nothing.",
-   "The hooks and script target the person buying a gift for someone who appreciates practical comfort.",
-   "The hooks and script focus on the person buying a gift for the whole family."
+   "He said he wants nothing, so we gave him this",
+   "Looking for a gift that feels personal",
+   "Want a gift that covers everyone"
   ],
   "per_concept": [
    "buyer",
    "buyer",
    "buyer"
   ],
-  "who": "the person the hooks speak to",
-  "why": "one sentence naming the evidence"
+  "who": "person buying gifts for partners, parents or friends",
+  "why": "People buying gifts for partners, parents or friends who appreciate practical comfort"
  },
  "id": "BR-0003",
  "items": [

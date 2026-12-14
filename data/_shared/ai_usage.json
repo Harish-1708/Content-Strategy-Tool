@@ -9039,6 +9039,31 @@
     "tokens_in": 3242,
     "tokens_out": 7529
    }
+  },
+  "2026-12-14": {
+   "cloudflare": {
+    "by_lane": {
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 2727
+     }
+    },
+    "by_model": {
+     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens_in": 2173,
+      "tokens_out": 554
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 20798,
+    "requests": 3,
+    "tokens_in": 2173,
+    "tokens_out": 554
+   }
   }
  }
 }
