@@ -217,6 +217,21 @@ def _youtube_mechanism_search(api, now):
     return search
 
 
+def _web_mechanism_search(env):
+    """(query, site, n) -> (rows, said) from the public web search (Serper), or None with no SERPER_API_KEY. `site` '' is the open web; 'tiktok.com' and 'instagram.com' ask the search engine for the public pages it lists on that site."""
+    key = str(env.get("SERPER_API_KEY") or "").strip()
+    if not key:
+        return None
+    from .providers import SerperDev
+    provider = SerperDev(key)
+
+    def search(q, site, n):
+        query = f"site:{site} {q}" if site else f"{q} creative idea examples"
+        hits = provider.search(query, num=n)
+        return [{"title": h.title, "snippet": h.snippet, "url": h.url, "date": h.date} for h in hits], "public search, no login, no post opened"
+    return search
+
+
 def run_inspiration(args, store, now, client=None, archive=None):
     """F16 N4: the inspiration lane. References from outside the brands' own corner (the owner's inbox, public archive queries, posts the brand filter set aside) are judged on creative MECHANISM and adapted to EVERY brand
     folder; saved as data/_shared/inspiration.json (proposals only). Brand-agnostic: the brand list is the folders under brands/."""
@@ -232,12 +247,13 @@ def run_inspiration(args, store, now, client=None, archive=None):
     yt_api = YT.default_api(os.environ, args.data_dir, now)
     yt_search = None if yt_api is None else _youtube_mechanism_search(yt_api, now)                      # FOLLOW-UP 37 item 1: YouTube is a source of mechanism references (official API, same item shape); no key means the line says so
     day = int(now[8:10]) + 31 * int(now[5:7]) if len(str(now)) >= 10 else 0
-    refs, notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day)
+    web_search = _web_mechanism_search(os.environ)                                                       # FOLLOW-UP 38 item 1: the open web, TikTok and Instagram through the public search (Serper), same item shape
+    refs, notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day, web_search=web_search)
     print(f"inspiration: {len(refs)} reference(s) to judge from {len({r['source'] for r in refs})} source kind(s); {len(brands)} brand(s) to adapt for")
     for n in notes[:6]:
         print(f"inspiration: {n}")
     for n in notes[6:]:
-        if n.startswith(("inspiration: YouTube", "inspiration: where the candidates came from")):                 # the YouTube source and the per-source counts are always shown, never cut by the six-line cap
+        if n.startswith(("inspiration: YouTube", "inspiration: web", "inspiration: where the candidates came from")):                 # the YouTube source and the per-source counts are always shown, never cut by the six-line cap
             print(n)
     if client is None:
         from . import cli as CLI

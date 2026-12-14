@@ -533,13 +533,23 @@ class ApifyPool:
         """One usage reading per key (None where unreadable), in key order."""
         return [c.usage() if hasattr(c, "usage") else None for c in self.clients]
 
+    def _order(self):
+        """[(index, client)]: keys with no money left first (skipped at once, nothing spent, their note is said), then the key whose cycle ends SOONEST (what a key does not spend lapses, so the one about to lapse is spent first); a key with no readable end date, or with an unreadable usage, keeps its place after the dated ones, in key order.
+        Failover is unchanged: a refused or empty key still moves on to the next."""
+        def ends(pair):
+            reading = pair[1].usage() if hasattr(pair[1], "usage") else None
+            if reading and reading["limit"] - reading["used"] < 0.25:
+                return (0, "", pair[0])                                                   # no money left: skipped without spending, first, so its "has $x left" note is still said as before
+            return (1, reading["ends"], pair[0]) if reading and reading.get("ends") else (2, "", pair[0])
+        return sorted(enumerate(self.clients), key=ends)
+
     def _note(self, text):
         if text not in self.events:                                                       # the events are the run's only record: each is said once
             self.events.append(text)
 
     def run(self, actor, payload, *, max_items, max_cost_usd, timeout=280, **kwargs):
         last, short = None, False
-        for i, client in enumerate(self.clients):
+        for i, client in self._order():
             if i in self.dropped:
                 continue
             later = any(j > i and j not in self.dropped for j in range(len(self.clients)))
@@ -583,6 +593,36 @@ def build_apify(environ):
     return Apify(tokens[0]) if len(tokens) == 1 else ApifyPool(tokens)
 
 
+KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 5.0, 20.0, 0.05      # Harish's stated budget: $5 per key per month, $20 across the four keys, nothing carried forward; a reading that differs is SAID, never acted on
+
+
+def bounds_lines(readings, today=""):
+    """FOLLOW-UP 38 item 12: the allowance bounds checked against what Apify itself reports, every run. One line per key (its allowance against the expected $5, the days until its cycle ends, and whether it is the next to lapse: spend it first), and one for the total against $20.
+    A key whose reported end date has already passed is called stale, not spent. Nothing here changes a cap or spends anything."""
+    from datetime import date
+    try:
+        now = date.fromisoformat(str(today)[:10]) if today else date.today()
+    except ValueError:
+        now = date.today()
+    lines, live = [], [(n, r) for n, r in enumerate(readings, 1) if r is not None]
+    soonest = min((r["ends"] for _n, r in live if r.get("ends") and r["limit"] - r["used"] > 0), default="")
+    for n, r in enumerate(readings, 1):
+        if r is None:
+            lines.append(f"  apify bounds key {n}: usage could not be read: no bound can be checked for this key (explicit)")
+            continue
+        within = abs(r["limit"] - KEY_ALLOWANCE_USD) <= ALLOWANCE_TOLERANCE_USD
+        try:
+            days = (date.fromisoformat(r["ends"]) - now).days if r.get("ends") else None
+        except ValueError:
+            days = None
+        when = "no cycle end date reported" if days is None else f"cycle ends {r['ends']} ({days} day(s))" if days >= 0 else f"cycle end {r['ends']} is already past: the reading is stale, nothing is spent on it until Apify reports a new cycle"
+        spent_first = " ; next to lapse with money left: spent first" if soonest and r.get("ends") == soonest and r["limit"] - r["used"] > 0 else ""
+        lines.append(f"  apify bounds key {n}: allowance ${r['limit']:.2f} against the expected ${KEY_ALLOWANCE_USD:.2f}: " + ("within bounds" if within else "DIFFERENT (said only: no cap was changed)") + f"; ${max(0.0, r['limit'] - r['used']):.2f} left; {when}{spent_first}")
+    total = sum(r["limit"] for _n, r in live)
+    lines.append(f"  apify bounds total: ${total:.2f} across {len(live)} readable key(s) against the expected ${TOTAL_ALLOWANCE_USD:.2f} for four keys: " + ("within bounds" if len(live) == 4 and abs(total - TOTAL_ALLOWANCE_USD) <= 4 * ALLOWANCE_TOLERANCE_USD else "not comparable or different (said only)"))
+    return lines
+
+
 def budget_report(client):
     """(lines to print, dollars left in all keys or None). The remaining Apify money in this monthly cycle, per key and in total, as Apify itself reports it; every month is its own budget and nothing is carried forward."""
     readings = client.usages() if hasattr(client, "usages") else [client.usage() if hasattr(client, "usage") else None]
@@ -595,6 +635,7 @@ def budget_report(client):
     if not known:
         return ["Apify budget: Apify did not report the money left, so only the item counters guard the spending (the item allowances still apply):"] + lines, None
     left = sum(max(0.0, r["limit"] - r["used"]) for r in known)
+    lines = lines + bounds_lines(readings)
     ends = {r["ends"] for r in known if r["ends"]}
     different = "; the keys' cycles end on different days (see each key), so this total is not one window" if len(ends) > 1 else ""
     return [f"Apify budget this cycle (each key's allowance is per monthly cycle and nothing carries forward): ${left:.2f} left of ${sum(r['limit'] for r in known):.2f} across {len(known)} key(s){different}"] + lines, left
