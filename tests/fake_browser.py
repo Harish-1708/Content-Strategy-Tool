@@ -235,6 +235,7 @@ class FakeClaude:
         self.json_answers, self.json_calls = [], []
         self.technique_answers, self.enrich_answers, self.vision_answers = [], [], []          # the three newer kinds of question, answered apart
         self.technique_calls, self.enrich_calls, self.vision_calls = [], [], []
+        self.hook_repair_answers, self.hook_repair_calls = [], []                              # FOLLOW-UP 35 §2.3: the hook-repair question is answered apart, so it never takes a brief or reviewer answer
 
     def complete(self, system, user, max_tokens=None):
         self.complete_calls.append((system, user, max_tokens))
@@ -250,7 +251,8 @@ class FakeClaude:
         return answer
 
     def json_task(self, system, user, max_tokens=None):
-        for marker, calls, answers, empty in (("You group advertising", self.technique_calls, self.technique_answers, {"groups": []}),
+        for marker, calls, answers, empty in (("You rewrite short video hooks", self.hook_repair_calls, self.hook_repair_answers, {"hooks": []}),
+                                              ("You group advertising", self.technique_calls, self.technique_answers, {"groups": []}),
                                               ("You help a creative team act on an idea", self.enrich_calls, self.enrich_answers, {"items": []})):
             if system.startswith(marker):
                 calls.append((system, user, max_tokens))
