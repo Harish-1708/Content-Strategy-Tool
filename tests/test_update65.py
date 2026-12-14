@@ -1005,7 +1005,7 @@ def test_three_keys_make_a_fifteen_dollar_month_reported_per_key_with_nothing_ca
     pool.clients = [A.Apify("a", http=_limits_http(5.0, 5)), A.Apify("b", http=_limits_http(2.0, 5)), A.Apify("c", http=_limits_http(0.5, 5, ends="2026-12-04T00:00:00.000Z"))]
     lines, left = A.budget_report(pool)
     assert left == 7.5 and lines[0] == "Apify budget this cycle (each key's allowance is per monthly cycle and nothing carries forward): $7.50 left of $15.00 across 3 key(s); the keys' cycles end on different days (see each key), so this total is not one window"
-    assert lines[1:] == ["  key 1: $5.00 of $5.00 used, cycle ends 2026-12-01", "  key 2: $2.00 of $5.00 used, cycle ends 2026-12-01", "  key 3: $0.50 of $5.00 used, cycle ends 2026-12-04"]
+    assert lines[1:4] == ["  key 1: $5.00 of $5.00 used, cycle ends 2026-12-01", "  key 2: $2.00 of $5.00 used, cycle ends 2026-12-01", "  key 3: $0.50 of $5.00 used, cycle ends 2026-12-04"] and all(l.startswith("  apify bounds") for l in lines[4:])
 
 
 def test_the_apify_lane_does_not_ask_when_apify_reports_less_money_left_than_the_ceiling():
