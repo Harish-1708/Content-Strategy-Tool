@@ -178,7 +178,7 @@ def test_the_collect_workflow_offers_fresh_and_only_a_real_collect_uses_it():
 
 def test_every_skipped_test_is_listed_with_its_reason_in_the_github_log_and_the_wheel_test_has_what_it_needs():
     tests = (ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
-    assert re.search(r"run: python -m pytest -q -rs\b", tests)
+    assert re.search(r"python -m pytest -q -rs\b", tests)
     dev = (ROOT / "requirements-dev.txt").read_text(encoding="utf-8")
     assert re.search(r"(?m)^setuptools>=", dev) and re.search(r"(?m)^wheel>=", dev)
 

@@ -494,7 +494,7 @@ def test_the_slideshow_draft_is_copied_to_drive_like_every_other_draft(tmp_path,
     monkeypatch.setattr(B3, "_keep_drafts", lambda slug, args, results, now, links, failed=None: kept.append((slug, [r["path"] for r in results])) or "1 draft(s) kept in Drive")
     monkeypatch.setattr(B3, "CG_keep", lambda args: True)
     import contentintel.storyboard_render as SR
-    monkeypatch.setattr(SR, "render_board", lambda b, outdir, fetch, runner=None: {"video": str(tmp_path / "v.mp4"), "seconds": 6})
+    monkeypatch.setattr(SR, "render_board", lambda b, outdir, fetch, runner=None, stock=None: {"video": str(tmp_path / "v.mp4"), "seconds": 6})
     store = Store(tmp_path / "d")
     store.write_extra("duderobe", "storyboard", {"boards": [{"status": "ok", "shots": []}]})
 
