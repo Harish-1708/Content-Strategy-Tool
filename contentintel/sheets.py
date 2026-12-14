@@ -1018,6 +1018,7 @@ def fetch_decisions(brand, store, *, key_json, share_emails, config, folder_id=N
     try:
         got = ib.read_decisions(ws, call=_call)                                           # a refused read (429) is waited out and retried: 20s, 65s, 65s, 65s, 65s
         _save_decisions_cache(store, brand.slug, got)
+        print(f"{brand.slug}: Idea Bank decisions read live ({len(got)} decision(s)); cache used: no; the last-good copy was refreshed (a refused read is retried 20s, 65s, 65s, 65s, 65s, and only then is the last-good copy used)")        # FOLLOW-UP 36: said every run, so the 429 path is read without waiting for an event
         return got
     except ib.IdeaBankError as exc:
         raise SheetsError(str(exc)) from exc
@@ -1025,7 +1026,7 @@ def fetch_decisions(brand, store, *, key_json, share_emails, config, folder_id=N
         cached = _load_decisions_cache(store, brand.slug)
         if cached is None:
             raise
-        print(f"{brand.slug}: the Idea Bank read failed after every retry ({str(exc)[:100]}); the last good read of {cached['saved_at']} ({len(cached['decisions'])} decisions) is used and the run says so")
+        print(f"{brand.slug}: the Idea Bank read failed after every retry ({str(exc)[:100]}); the last good read of {cached['saved_at']} ({len(cached['decisions'])} decisions) is used and the run says so; cache used: YES")
         return cached["decisions"]
 
 

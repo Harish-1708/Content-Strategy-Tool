@@ -7,12 +7,13 @@ When the site cannot be read (network, block, nothing recognisable) nothing is v
 import re
 import urllib.request
 
+_STOP = r"(?:[^.!?<>\n]|(?<=\b[A-Za-z])\.)"     # a full stop ends a phrase, EXCEPT the one after a single letter ('U.S.', 'U.K.'): Brief #41 printed 'Free shipping on all U' for 'Free shipping on all U.S. orders'
 OFFER_PATTERNS = (
-    r"\d{1,2}\s*%\s*off\b[^.!?<>\n]{0,70}",
-    r"\bbuy\s+\d+\s*,?\s*get\b[^.!?<>\n]{0,50}",
-    r"\bfree\s+[a-z][a-z \-]{1,30}?\s+with\s+\d+\+?[^.!?<>\n]{0,30}",
-    r"(?<![\w$])\$\d+(?:\.\d\d)?\s+off\b[^.!?<>\n]{0,50}",
-    r"\bfree\s+(?:shipping|delivery)\b[^.!?<>\n]{0,40}",
+    r"\d{1,2}\s*%\s*off\b" + _STOP + "{0,70}",
+    r"\bbuy\s+\d+\s*,?\s*get\b" + _STOP + "{0,50}",
+    r"\bfree\s+[a-z][a-z \-]{1,30}?\s+with\s+\d+\+?" + _STOP + "{0,30}",
+    r"(?<![\w$])\$\d+(?:\.\d\d)?\s+off\b" + _STOP + "{0,50}",
+    r"\bfree\s+(?:shipping|delivery)\b" + _STOP + "{0,40}",
 )
 _OFFER_RE = re.compile("|".join(f"(?:{p})" for p in OFFER_PATTERNS), re.I)
 

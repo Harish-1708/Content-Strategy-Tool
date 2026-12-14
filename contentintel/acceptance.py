@@ -199,4 +199,21 @@ def format_results(results, environ=None):
     passed = sum(r["status"] == "passed" for r in results)
     failed = sum(r["status"] == "failed" for r in results)
     lines.append(f"  {passed} passed, {failed} failed, {len(results) - passed - failed} skipped")
+    lines += denominator_lines(results)
+    from . import matrix_count
+    lines.append(matrix_count.line("."))
     return "\n".join(lines)
+
+
+def denominator_lines(results):
+    """FOLLOW-UP 36 RF13b: the denominator named check by check. 'N of M' is never left as a bare number: the routes in each group are listed by name, a skip is not counted as a pass, and a route that did not run in this run is
+    said not to be proved by it (a stored verdict is not a check made now)."""
+    groups = {"passed": [], "failed": [], "skipped": []}
+    for r in results:
+        groups.setdefault(r["status"], []).append(f"{r['source']}/{r['route']}")
+    out = [f"  denominator: {len(results)} route check(s) were listed in this run:"]
+    for status in ("passed", "failed", "skipped"):
+        names = groups.get(status, [])
+        out.append(f"    {status} ({len(names)}): " + (", ".join(names) if names else "none (explicit zero)"))
+    out.append("  a skipped route is NOT a pass and not proof of a fallback: it was not asked in this run, so its health is whatever an earlier run proved (see the last-proved time on its own line)")
+    return out

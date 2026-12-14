@@ -471,6 +471,8 @@ def run_learn(args, store, now):
     ads = [i for i in collected if i.get("source") == "meta_ads"]
     posts = [i for i in collected if i.get("source") in ("facebook", "instagram", "tiktok")]
     lines, matches, cov = engagement_report(ads, posts)
+    before_eng = store.read_extra(args.brand, "engagement") or {}                       # FOLLOW-UP 36: kept so the per-brand Stage 6 line can say before and after
+    before_lesson = (store.read_extra(args.brand, "learning_public") or {}).get("lines") or []
     own_keys = own_page_keys(args.brand, getattr(args, "brands_dir", "brands"))
     page_level = page_signal(ads, posts, own_keys=own_keys)
     for line in lines:
@@ -480,9 +482,30 @@ def run_learn(args, store, now):
     pub = public_learning(store, args.brand)                                          # F26: the public-signal lesson is refreshed with every engagement run
     for line in pub["lines"]:
         print(f"{args.brand}: {line}")
+    for line in stage6_lines(args.brand, before_eng, cov, matches, posts, page_level, before_lesson, pub["lines"]):
+        print(line)
     if pub["lines"]:
         store.write_extra(args.brand, "learning_public", dict(pub, at=now))
     return 0
+
+
+def stage6_lines(slug, before, cov, matches, posts, page_level, before_lesson, after_lesson):
+    """FOLLOW-UP 36 §3.8: the per-brand Stage 6 line, printed on every Collect with explicit zeros: coverage before and after, how the matches were made, the public posts it had to match against, the Pages compared, and whether what learning says changed.
+    Public engagement only (a proxy); nothing here is an Ads Manager, GA4, Search Console or store figure."""
+    by_source = {}
+    for post in posts:
+        by_source[post.get("source", "?")] = by_source.get(post.get("source", "?"), 0) + 1
+    bases = {}
+    for m in matches:
+        bases[m.get("basis", "text")] = bases.get(m.get("basis", "text"), 0) + 1
+    b_ads, b_matched = before.get("ads"), before.get("matched")
+    was = f"{b_matched} of {b_ads} ads matched at {str(before.get('at', ''))[:10]}" if b_ads is not None else "no earlier engagement run saved"
+    ads, matched = int(cov.get("ads") or 0), int(cov.get("matched") or 0)
+    delta = (matched - int(b_matched)) if b_matched is not None else None
+    own = sum(1 for p in page_level if isinstance(p, dict) and p.get("own"))
+    return [f"{slug}: Stage 6 (public engagement, a proxy): coverage before: {was}; after: {matched} of {ads} ads matched" + (f" ({delta:+d})" if delta is not None else "") + f"; matched by {', '.join(f'{k} {v}' for k, v in sorted(bases.items())) or 'no basis (0 matched)'}",
+            f"{slug}: Stage 6 signal: {len(posts)} public post(s) to match against ({', '.join(f'{k} {v}' for k, v in sorted(by_source.items())) or 'none: 0 from facebook, instagram, tiktok'}); {len(page_level)} Page(s) compared, own Page found: {'yes' if own else 'no'}",
+            f"{slug}: Stage 6 what learning changed: " + ("no lesson lines before or after (explicit zero)" if not before_lesson and not after_lesson else "the lesson lines are the same as the last run" if before_lesson == after_lesson else f"the lesson changed ({len(before_lesson)} line(s) before, {len(after_lesson)} now)")]
 
 
 def youtube_cookie_file(text, path=None):
