@@ -31,4 +31,8 @@ inbox:
 # FOLLOW-UP 37 item 1: YouTube is a second source of mechanism references (the official Data API's most-viewed videos for a mechanism query, same item shape as the archive). A rotating window of these queries is asked each day so the keywords are fresh; 505 quota units per run at 5 queries. Needs YOUTUBE_API_KEY (SET); without it the source says so and the archive and inbox carry on.
 youtube_queries_per_run: 5
 youtube_per_query: 6
+# FOLLOW-UP 38 item 1: the open web, TikTok and Instagram are asked through the public search (Serper key SERPER_API_KEY; `site:` searches, only public pages the search engine already lists; no login, no post opened). A rotating window of the same mechanism queries, a different window from YouTube's; 2 queries x 3 sites = 6 searches a run. Add or remove a site here; '' is the open web.
+web_queries_per_run: 2
+web_per_query: 5
+web_sites: ["", "tiktok.com", "instagram.com"]
 regather_days: 30               # F28 R3: a reference set aside for what it is (not a creative mechanism, low resonance, low score, cut for size) is not gathered again for this many days, then it is judged fresh; one that was never judged (no model answer) is gathered again at the next run
