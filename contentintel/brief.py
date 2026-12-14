@@ -603,6 +603,17 @@ def _framing_from_answer(got, content):
             "per_concept": [per.get(n, ("unclear", ""))[0] for n in range(1, count + 1)], "evidence": [per.get(n, ("", ""))[1] for n in range(1, count + 1)]}
     result["per_concept"] = [_canonical_label(x) for x in result["per_concept"]]
     result["decision"] = _canonical_label(result["decision"], allow_mixed=True)
+    distinct = {x for x in result["per_concept"] if x in FRAMING_VALUES and x != "unclear"}
+    if result["decision"] == "mixed" and len(distinct) == 1 and not [x for x in result["per_concept"] if x not in FRAMING_VALUES]:
+        # FOLLOW-UP 33 (BR-0006, Brief #37/#39): the model said 'mixed' but its OWN per-concept labels agree on one audience (recipient, recipient, unclear). The labels are the evidence: the
+        # decision follows them, the confidence is lowered, and the reconciliation is written into the record so it can be checked. Nothing is hardcoded to a brand.
+        only = next(iter(distinct))
+        unclear_n = sum(1 for x in result["per_concept"] if x == "unclear")
+        result["alternatives"] = (result["alternatives"] + [f"model first answered 'mixed'; its own per-concept labels agree on '{only}' ({unclear_n} unclear)"])[:3]
+        result["decision"] = only
+        if isinstance(result.get("confidence"), (int, float)):
+            result["confidence"] = round(min(result["confidence"], 0.7), 2)
+        result["reconciled_from_mixed"] = True
     return result, framing_problems(result)
 
 

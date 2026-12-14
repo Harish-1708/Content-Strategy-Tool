@@ -8,6 +8,7 @@ enforce them.
 import hashlib
 import json
 import re
+from pathlib import Path
 from dataclasses import dataclass, field
 
 import yaml
@@ -163,4 +164,18 @@ def check_product(ruleset, record):
         out.append(Violation("not_approved_product", "error",
                              "Product is not on this brief's approved list",
                              {"handle": record.get("handle")}))
+    return out
+
+
+def rules_folders_for(briefs_dir, slug):
+    """The names of the folders under briefs/ whose rules.yaml belongs to this brand (its `brand:` line), sorted. Read from the files, nothing hardcoded."""
+    import re as _re
+    out = []
+    for p in sorted(Path(briefs_dir).glob("*/rules.yaml")):
+        try:
+            m = _re.search(r"^brand:\s*[\"']?([A-Za-z0-9_-]+)", p.read_text(encoding="utf-8"), _re.M)
+        except OSError:
+            continue
+        if m and m.group(1) == slug:
+            out.append(p.parent.name)
     return out

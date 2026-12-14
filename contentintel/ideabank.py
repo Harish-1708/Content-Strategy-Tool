@@ -1584,9 +1584,10 @@ def normalise_decision(text):
     return ""
 
 
-def read_decisions(worksheet):
-    """{idea_id: {"decision": use|maybe|skip|"", "notes": text}} from the Idea Bank tab. The tool never writes these columns."""
-    values = worksheet.get_all_values()
+def read_decisions(worksheet, call=None):
+    """{idea_id: {"decision": use|maybe|skip|"", "notes": text}} from the Idea Bank tab. The tool never writes these columns.
+    call: the Sheets retry wrapper (FOLLOW-UP 33: Brief #39 read the tab with no retry, hit Google's per-minute READ quota (429) and went on with no Decisions)."""
+    values = call(worksheet.get_all_values) if call else worksheet.get_all_values()
     if not values:
         return {}
     header = [str(h).strip().lower() for h in values[0]]

@@ -41,16 +41,21 @@ def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3):
         phrases = [p.strip() for p in str(terms_for(concept)).split(",") if p.strip()][:limit_terms]
         found = 0
         why = ""
+        empty = []
         for phrase in phrases:
             hits, why = search(phrase, key, get, per_page=per_term)
             if why:
                 break
+            if not hits:
+                empty.append(phrase)
             for h in hits[:per_term]:
                 if h["id"] not in seen:
                     seen.add(h["id"])
                     clips.append({**h, "concept": n, "licence": LICENCE, "credit": f"{h['user']} on Pixabay ({h['page']})".strip()})
                     found += 1
         lines.append(f"stock clips: {slug}: concept {n}: searched {', '.join(phrases) or 'nothing (no footage phrase)'}: {found} clip(s) found" + (f"; stopped: {why}" if why else ""))
+        for phrase in empty:                                                                  # a zero-hit phrase is named, right after the concept's line
+            lines.append(f"stock clips: {slug}: concept {n}: Pixabay answered HTTP 200 for '{phrase}' with no usable clip (no hit, or a hit without a downloadable file)")
     lines.append(f"stock clips: {slug}: {len(clips)} clip(s) found in all (Pixabay, licence kept with each; nothing published)")
     return clips, lines
 
@@ -60,3 +65,27 @@ def save(path, slug, clips, now):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"slug": slug, "checked_at": now, "source": "pixabay", "licence": LICENCE, "count": len(clips), "clips": clips}, indent=1), encoding="utf-8")
     return path
+
+
+MAX_BYTES = 20 * 1024 * 1024
+
+
+def download(clips, outdir, fetch):
+    """Download the small file of every clip into outdir (<id>.mp4). fetch(url) -> bytes. Returns ({clip id: {path, ...}}, lines). A clip that cannot be fetched, or that is empty or larger than 20 MB, is left out and SAID."""
+    outdir = Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    got, lines = {}, []
+    for c in clips:
+        try:
+            data = fetch(c["url"])
+        except Exception as exc:                                                              # noqa: BLE001 - one clip failing never stops the rest
+            lines.append(f"stock clips: clip {c.get('id')}: not downloaded ({exc.__class__.__name__})")
+            continue
+        if not data or len(data) < 5000 or len(data) > MAX_BYTES:
+            lines.append(f"stock clips: clip {c.get('id')}: not used ({len(data or b'')} bytes: empty, too small to be a video, or over 20 MB)")
+            continue
+        path = outdir / f"{c['id']}.mp4"
+        path.write_bytes(data)
+        got[c["id"]] = {**c, "path": str(path), "bytes": len(data)}
+    lines.append(f"stock clips: {len(got)} of {len(clips)} clip(s) downloaded")
+    return got, lines

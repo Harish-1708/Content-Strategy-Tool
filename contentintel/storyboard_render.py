@@ -45,12 +45,21 @@ def shot_command(shot, still_path, out_path, text_file, ffmpeg="ffmpeg", font=""
     return [ffmpeg, "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=0x1c1c24:s={WIDTH}x{HEIGHT}:r={FPS}:d={secs:.2f}", "-vf", graph, "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-an", str(out_path)]
 
 
-def render_board(board, outdir, fetch, runner=subprocess.run, ffmpeg="ffmpeg"):
+def stock_command(shot, clip_path, out_path, text_file, ffmpeg="ffmpeg", font=""):
+    """FOLLOW-UP 33 §1.5: the ffmpeg command for a shot that has no still of the brand's own: a PIXABAY stock clip, scaled and cropped to the frame, cut to the shot's length (looped when shorter), silent, with the on-screen line burned in."""
+    secs = max(0.5, float(shot.get("seconds") or 3))
+    drawtext = f"drawtext=textfile='{text_file}':fontcolor=white:fontsize=64:line_spacing=12:box=1:boxcolor=black@0.55:boxborderw=24:x=(w-text_w)/2:y=h*0.72" + (f":fontfile='{font}'" if font else "")
+    graph = f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},fps={FPS},{drawtext},format=yuv420p"
+    return [ffmpeg, "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(clip_path), "-vf", graph, "-t", f"{secs:.2f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-an", str(out_path)]
+
+
+def render_board(board, outdir, fetch, runner=subprocess.run, ffmpeg="ffmpeg", stock=None):
     """Render one storyboard ({shots: [...]}) to <outdir>/concept-<n>.mp4. fetch(url) -> bytes. Returns {'video': path, 'seconds': float, 'shots': n, 'with_still': k, 'credits': [...], 'notes': [...]}. Raises RenderError when ffmpeg fails."""
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     no = board.get("concept_no", 1)
-    notes, credits, parts, with_still = [], [], [], 0
+    notes, credits, parts, with_still, stock_used = [], [], [], 0, 0
+    pool = list(stock or [])                                                                     # downloaded Pixabay clips for THIS concept; they fill the shots that have no still of the brand's own
     font = _font()
     for shot in board.get("shots") or []:
         n = shot["n"]
@@ -73,7 +82,16 @@ def render_board(board, outdir, fetch, runner=subprocess.run, ffmpeg="ffmpeg"):
         text_file = outdir / f"c{no}-s{n:02d}.txt"
         text_file.write_text(_wrap(shot.get("on_screen") or shot.get("spoken") or ""), encoding="utf-8")
         part = outdir / f"c{no}-s{n:02d}.mp4"
-        done = runner(shot_command(shot, still_path, part, text_file, ffmpeg, font), capture_output=True, text=True, timeout=180)
+        use_stock = pool.pop(0) if (still_path is None and pool) else None
+        command = stock_command(shot, use_stock["path"], part, text_file, ffmpeg, font) if use_stock else shot_command(shot, still_path, part, text_file, ffmpeg, font)
+        done = runner(command, capture_output=True, text=True, timeout=180)
+        if use_stock and done.returncode != 0:
+            notes.append(f"shot {n}: the stock clip {use_stock.get('id')} could not be cut in (exit {done.returncode}): a plain card is used")
+            done = runner(shot_command(shot, still_path, part, text_file, ffmpeg, font), capture_output=True, text=True, timeout=180)
+            use_stock = None
+        if use_stock:
+            stock_used += 1
+            credits.append({"shot": n, "stock_clip": use_stock.get("id"), "url": use_stock.get("page", ""), "license": use_stock.get("licence", ""), "credit": use_stock.get("credit", "")})
         if done.returncode != 0:
             raise RenderError(f"ffmpeg failed on shot {n} (exit {done.returncode}): {(done.stderr or '').strip()[-300:]}")
         parts.append(part)
@@ -86,7 +104,7 @@ def render_board(board, outdir, fetch, runner=subprocess.run, ffmpeg="ffmpeg"):
     if done.returncode != 0:
         raise RenderError(f"ffmpeg could not join the shots (exit {done.returncode}): {(done.stderr or '').strip()[-300:]}")
     (outdir / f"concept-{no}-credits.json").write_text(json.dumps({"concept": board.get("concept"), "credits": credits, "notes": notes}, indent=1), encoding="utf-8")
-    return {"video": str(video), "seconds": round(sum(float(s.get("seconds") or 0) for s in board["shots"]), 1), "shots": len(parts), "with_still": with_still, "credits": credits, "notes": notes}
+    return {"video": str(video), "seconds": round(sum(float(s.get("seconds") or 0) for s in board["shots"]), 1), "shots": len(parts), "with_still": with_still, "stock_used": stock_used, "credits": credits, "notes": notes}
 
 
 def probe_seconds(path, ffprobe="ffprobe", runner=subprocess.run):

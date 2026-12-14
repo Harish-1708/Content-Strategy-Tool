@@ -770,7 +770,8 @@ def _brief(args, store):
         return 1
     path = Path(args.briefs_dir) / args.brief / "rules.yaml"
     if not path.is_file():
-        print(f"Error: there is no rules file {path}")
+        found = rules_mod.rules_folders_for(Path(args.briefs_dir), brand.slug)                  # FOLLOW-UP 33 §1.4 (Brief #39 stopped after 8 minutes: the rules folder named was 'duderobe', the real one is 'duderobe-swipe-to-robe')
+        print(f"Error: there is no rules file {path}. The rules folder(s) for {brand.slug}: " + (", ".join(found) if found else "none") + ". Re-run with the 'brief' input set to one of them (rules belong to one brief, so none is substituted)")
         return 1
     ruleset = rules_mod.load_ruleset(path)
     if ruleset.brand != brand.slug:

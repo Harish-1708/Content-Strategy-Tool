@@ -986,6 +986,26 @@ def has_spreadsheet(brand, store, config):
     return bool(config.get(brand.slug) or (store.load_sheet_info(brand.slug) or {}).get("spreadsheet_id"))
 
 
+def _save_decisions_cache(store, slug, decisions):
+    import json as _json
+    import datetime as _dt
+    try:
+        path = Path(store.data_dir) / slug / "extras" / "decisions_cache.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_json.dumps({"saved_at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "decisions": decisions}, indent=1), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def _load_decisions_cache(store, slug):
+    import json as _json
+    try:
+        got = _json.loads((Path(store.data_dir) / slug / "extras" / "decisions_cache.json").read_text(encoding="utf-8"))
+        return got if isinstance(got.get("decisions"), dict) and got.get("saved_at") else None
+    except (OSError, ValueError):
+        return None
+
+
 def fetch_decisions(brand, store, *, key_json, share_emails, config, folder_id=None, connect_fn=connect):
     """{idea id: {decision, notes}} as a person filled them in on the brand's Idea Bank tab."""
     client, bot_email = connect_fn(key_json)
@@ -996,9 +1016,17 @@ def fetch_decisions(brand, store, *, key_json, share_emails, config, folder_id=N
     except gspread.exceptions.WorksheetNotFound as exc:
         raise SheetsError("the brand's sheet has no Idea Bank tab yet: run the Sheets update first") from exc
     try:
-        return ib.read_decisions(ws)
+        got = ib.read_decisions(ws, call=_call)                                           # a refused read (429) is waited out and retried: 20s, 65s, 65s, 65s, 65s
+        _save_decisions_cache(store, brand.slug, got)
+        return got
     except ib.IdeaBankError as exc:
         raise SheetsError(str(exc)) from exc
+    except SheetsError as exc:
+        cached = _load_decisions_cache(store, brand.slug)
+        if cached is None:
+            raise
+        print(f"{brand.slug}: the Idea Bank read failed after every retry ({str(exc)[:100]}); the last good read of {cached['saved_at']} ({len(cached['decisions'])} decisions) is used and the run says so")
+        return cached["decisions"]
 
 
 def fetch_rescues(brand, store, *, key_json, share_emails, config, folder_id=None, connect_fn=connect):

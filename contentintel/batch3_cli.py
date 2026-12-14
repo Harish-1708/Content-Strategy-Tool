@@ -374,7 +374,7 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         if ok_script:                                                                                    # FOLLOW-UP 32 RF4: the Pixabay clips for this brief's concepts, found and recorded with their licence (0 is printed as 0, with the reason)
             from . import stock_clips as SCL
             try:
-                _clips, _lines = SCL.gather(slug, ((last.get("content") or {}).get("concepts") or []), lambda c: DM.terms_for(c, ()), environ.get("PIXABAY_API_KEY", ""), MPT.default_get_json)
+                _clips, _lines = SCL.gather(slug, (((last.get("brief") or last.get("content") or {})).get("concepts") or []), lambda c: ", ".join(DM.terms_for(c, ())), environ.get("PIXABAY_API_KEY", ""), MPT.default_get_json)
                 SCL.save(Path(args.data_dir) / slug / "extras" / "stock_clips.json", slug, _clips, now)
             except Exception as exc:                                                                     # noqa: BLE001 - a footage search never stops the render
                 _lines = [f"stock clips: {slug}: the search could not run ({exc.__class__.__name__}: {str(exc)[:120]}); the slideshow of the brand's own pictures still renders"]
@@ -435,10 +435,23 @@ def _render_slideshow(slug, store, run, runner=None, fetch=None, args=None, now=
     boards = [b for b in ((store.read_extra(slug, "storyboard") or {}).get("boards") or []) if isinstance(b, dict) and b.get("status") == "ok"]
     step = run.start("render", "storyboard slideshow", {"boards": len(boards)})
     outdir, made, bad = Path("out") / "storyboard" / slug, [], []
+    stock_by_concept = {}
+    try:                                                                                              # FOLLOW-UP 33 §1.5: the Pixabay clips recorded for this brand fill the shots that have no still of the brand's own
+        from . import stock_clips as SCL
+        recorded = [c for c in ((store.read_extra(slug, "stock_clips") or {}).get("clips") or []) if isinstance(c, dict) and c.get("url")]
+        got, dl_lines = SCL.download(recorded, outdir / "stock", fetch or _fetch) if recorded else ({}, [])
+        for _l in dl_lines:
+            print(f"openmontage: {slug}: {_l}")
+        for c in recorded:
+            if c.get("id") in got:
+                stock_by_concept.setdefault(int(c.get("concept") or 0), []).append(got[c["id"]])
+    except Exception as exc:                                                                          # noqa: BLE001 - stock never stops the slideshow
+        print(f"openmontage: {slug}: stock clips could not be prepared ({exc.__class__.__name__}: {str(exc)[:100]}); the slideshow uses the brand's own pictures and plain cards")
     for b in boards:
         try:
-            r = SR.render_board(b, outdir, fetch or _fetch, runner=runner or subprocess.run)
+            r = SR.render_board(b, outdir, fetch or _fetch, runner=runner or subprocess.run, stock=stock_by_concept.get(int(b.get("concept_no") or 0)))
             made.append(r)
+            print(f"openmontage: {slug}: concept {b.get('concept_no')}: {r.get('stock_used', 0)} stock clip(s) cut in, {r.get('with_still', 0)} shot(s) from the brand's own pictures, {r.get('shots', 0) - r.get('stock_used', 0) - r.get('with_still', 0)} plain card(s)")
         except SR.RenderError as exc:
             bad.append(str(exc))
     run.finish(step, output=f"{len(made)} clip(s) made, {len(bad)} failed", ok=bool(made) and not bad, note="; ".join(bad)[:300])
