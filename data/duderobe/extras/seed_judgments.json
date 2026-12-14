@@ -25,6 +25,66 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "bilibili hot: “如果不帮 他妈妈会很难过吧”": {
+   "at": "2026-12-14",
+   "connection": "unrelated emotional content",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 《崩坏：星穹铁道》tga参展视频：「两片星空，一场邂逅」": {
+   "at": "2026-12-14",
+   "connection": "unrelated gaming content",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 《明日方舟：终末地》tga2026宣传pv": {
+   "at": "2026-12-14",
+   "connection": "unrelated gaming content",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 《鸣潮》tga2026宣传视频 | 隧铠充能已完毕": {
+   "at": "2026-12-14",
+   "connection": "unrelated gaming content",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 【独家】《镇魂街 第五季》第1集 王国行动【12月国创】": {
+   "at": "2026-12-14",
+   "connection": "unrelated anime content",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 【纪录片】人生一串 第四季 06 相契相忘": {
+   "at": "2026-12-14",
+   "connection": "unrelated documentary content",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 【萌黄一槽】旗木卡卡西·宇智波带土[神威连结]全技能爆料！神威空间接力选手上线！": {
+   "at": "2026-12-14",
+   "connection": "unrelated anime character content",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 我剪了个指甲，我家猫以为我的爪子被咬掉了": {
+   "at": "2026-12-14",
+   "connection": "unrelated pet humor",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 还原我车祸昏迷后做的梦": {
+   "at": "2026-12-14",
+   "connection": "unrelated personal story",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 零门槛看懂《复联5》！两万字讲透《复联4》后33部影视剧！进影院前必看！": {
+   "at": "2026-12-14",
+   "connection": "unrelated movie analysis",
+   "fit": 0.0,
+   "yes": false
+  },
   "cloudflare 1.1.1.1 belgium": {
    "at": "2026-12-12",
    "yes": false
@@ -57,6 +117,12 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: bymaruoeow7": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: carpe": {
    "at": "2026-12-13",
    "connection": "irrelevant",
@@ -74,6 +140,12 @@
    "connection": "competitor comparison for robes_and_tops",
    "fit": 0.8,
    "yes": true
+  },
+  "competitor noticed: chaddymang": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: chubbies": {
    "at": "2026-12-13",
@@ -205,6 +277,12 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: kidscorner_baby_clothing": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: luisaferart": {
    "at": "2026-12-13",
    "connection": "competitor comparison for robes_and_tops",
@@ -221,6 +299,12 @@
    "at": "2026-12-08",
    "yes": false
   },
+  "competitor noticed: mallowkin.kids": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: marinagudov": {
    "at": "2026-12-13",
    "connection": "",
@@ -230,6 +314,12 @@
   "competitor noticed: matthewasherelol": {
    "at": "2026-12-13",
    "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: mcloutfits.india": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
    "fit": 0.0,
    "yes": false
   },
@@ -281,6 +371,12 @@
    "fit": 0.85,
    "yes": true
   },
+  "competitor noticed: p.t.cosmin": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: peth.": {
    "at": "2026-12-13",
    "connection": "Competitor in fashion/loungewear space",
@@ -313,6 +409,12 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: saronavision": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: savvyy": {
    "at": "2026-12-13",
    "connection": "irrelevant",
@@ -332,6 +434,12 @@
   "competitor noticed: shoebox.designs": {
    "at": "2026-12-13",
    "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: slowghiblivibes": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
    "fit": 0.0,
    "yes": false
   },
@@ -377,6 +485,12 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: thecozygrump.us": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: thedudecloset": {
    "at": "2026-12-13",
    "connection": "Direct competitor selling similar men's loungewear/robes",
@@ -413,6 +527,18 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: whatsinlivscart": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: whereiskhatia": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: x suit": {
    "at": "2026-12-13",
    "connection": "irrelevant",
@@ -424,6 +550,12 @@
    "connection": "Competitor in fashion/loungewear space",
    "fit": 0.7,
    "yes": true
+  },
+  "competitor noticed: zanoon.boutique": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
   },
   "dario amodei llms trace act": {
    "at": "2026-12-11",

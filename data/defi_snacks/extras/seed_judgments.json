@@ -41,6 +41,12 @@
    "at": "2026-12-04",
    "yes": false
   },
+  "competitor noticed: _adatewithlife_": {
+   "at": "2026-12-14",
+   "connection": "unrelated influencer",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: a_bite_better": {
    "at": "2026-12-13",
    "connection": "snack competitor account; audience overlap",
@@ -62,6 +68,12 @@
   "competitor noticed: alignhabits": {
    "at": "2026-12-13",
    "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: amauryguichon": {
+   "at": "2026-12-14",
+   "connection": "unrelated chef",
    "fit": 0.0,
    "yes": false
   },
@@ -111,6 +123,12 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: brittany1wilson": {
+   "at": "2026-12-14",
+   "connection": "Unrelated personal name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: bustle": {
    "at": "2026-12-13",
    "connection": "No connection — competitor topic unrelated.",
@@ -129,6 +147,12 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: chocolatelovershop": {
+   "at": "2026-12-14",
+   "connection": "unrelated chocolate brand",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: chocolush7a": {
    "at": "2026-12-13",
    "connection": "...",
@@ -140,6 +164,12 @@
    "connection": "competitor analysis",
    "fit": 0.8,
    "yes": true
+  },
+  "competitor noticed: cirqnamics": {
+   "at": "2026-12-14",
+   "connection": "unrelated food science",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: crunchwithdee": {
    "at": "2026-12-13",
@@ -195,6 +225,12 @@
    "fit": 0.5,
    "yes": false
   },
+  "competitor noticed: eatcheapandhealthy": {
+   "at": "2026-12-14",
+   "connection": "Health-focused snack audience overlap",
+   "fit": 0.7,
+   "yes": true
+  },
   "competitor noticed: echosoflife1": {
    "at": "2026-12-13",
    "connection": "",
@@ -203,6 +239,12 @@
   },
   "competitor noticed: elcomparaymon": {
    "at": "2026-12-07",
+   "yes": false
+  },
+  "competitor noticed: emawinters": {
+   "at": "2026-12-14",
+   "connection": "unrelated nutritionist",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: eryn carroll": {
@@ -223,11 +265,23 @@
    "fit": 0.1,
    "yes": false
   },
+  "competitor noticed: foodpharmer": {
+   "at": "2026-12-14",
+   "connection": "unrelated food scientist",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: getgraza": {
    "at": "2026-12-13",
    "connection": "snack competitor",
    "fit": 0.7,
    "yes": true
+  },
+  "competitor noticed: glydeapp1": {
+   "at": "2026-12-14",
+   "connection": "Unrelated app name",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: good protein": {
    "at": "2026-12-13",
@@ -250,6 +304,12 @@
   "competitor noticed: graza": {
    "at": "2026-12-12",
    "connection": "compare with Graza",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: healthy_crunch_gt": {
+   "at": "2026-12-14",
+   "connection": "Healthy snack competitor, audience overlap",
    "fit": 0.8,
    "yes": true
   },
@@ -281,9 +341,45 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: kairo.bennet.heal": {
+   "at": "2026-12-14",
+   "connection": "Unrelated personal name",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: katiefanggg": {
+   "at": "2026-12-14",
+   "connection": "unrelated influencer",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: kiddikind": {
    "at": "2026-12-12",
    "connection": "compare with KiddiKind",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: knacksnacks": {
+   "at": "2026-12-14",
+   "connection": "Snack brand competitor, direct comparison",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: kongkow_yuktangerang": {
+   "at": "2026-12-14",
+   "connection": "Unrelated business name",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: krunch.with.k.vip": {
+   "at": "2026-12-14",
+   "connection": "Snack brand competitor, audience overlap",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: kurkure": {
+   "at": "2026-12-14",
+   "connection": "snack brand competitor",
    "fit": 0.8,
    "yes": true
   },
@@ -353,6 +449,12 @@
    "fit": 0.2,
    "yes": false
   },
+  "competitor noticed: nudge.foods": {
+   "at": "2026-12-14",
+   "connection": "unrelated healthy food brand",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: nutridoo": {
    "at": "2026-12-13",
    "connection": "direct snack competitor to benchmark",
@@ -375,6 +477,12 @@
    "at": "2026-12-07",
    "yes": false
   },
+  "competitor noticed: peachylifeandprofits": {
+   "at": "2026-12-14",
+   "connection": "unrelated lifestyle brand",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: power of the almond": {
    "at": "2026-12-13",
    "connection": "...",
@@ -388,6 +496,12 @@
   "competitor noticed: protein_type": {
    "at": "2026-12-13",
    "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: proteinplatekitchen": {
+   "at": "2026-12-14",
+   "connection": "unrelated healthy food brand",
    "fit": 0.0,
    "yes": false
   },
@@ -437,6 +551,12 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: shweta_sakode": {
+   "at": "2026-12-14",
+   "connection": "unrelated food influencer",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: sivanskitchen": {
    "at": "2026-12-13",
    "connection": "",
@@ -447,6 +567,18 @@
    "at": "2026-12-13",
    "connection": "peanut butter snack pairing/integration content",
    "fit": 0.6,
+   "yes": true
+  },
+  "competitor noticed: snacktrove.shop": {
+   "at": "2026-12-14",
+   "connection": "Competitor snack shop, direct market comparison",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: sodachips.etc": {
+   "at": "2026-12-14",
+   "connection": "Snack-related content, audience interest",
+   "fit": 0.7,
    "yes": true
   },
   "competitor noticed: spiru paw": {
@@ -470,6 +602,12 @@
   "competitor noticed: sustagen anz": {
    "at": "2026-12-13",
    "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: taigberg": {
+   "at": "2026-12-14",
+   "connection": "Unrelated personal name",
    "fit": 0.0,
    "yes": false
   },
@@ -566,6 +704,12 @@
    "connection": "protein/snack bar competitor; category comparison content",
    "fit": 0.7,
    "yes": true
+  },
+  "competitor noticed: yourfriendzeee": {
+   "at": "2026-12-14",
+   "connection": "Unrelated personal name",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: zomato": {
    "at": "2026-12-13",

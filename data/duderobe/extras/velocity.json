@@ -1,13 +1,13 @@
 {
  "combined": {
-  "direction": "speeding up",
+  "direction": "steady",
   "enough": true,
   "events": 151,
-  "momentum": 1.458,
-  "note": "speeding up: 69 event(s) in the last 2 weeks against 47 in the 2 before, over 5 week(s) of history",
-  "score": 0.646,
+  "momentum": 2.8,
+  "note": "steady: 69 event(s) in the last 2 weeks against 24 in the 2 before, over 5 week(s) of history",
+  "score": 0.839,
   "sites": 14,
-  "velocity": 1.5,
+  "velocity": -3.2,
   "weeks": 5
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
@@ -105,10 +105,10 @@
   "The Oodie": {
    "direction": "steady",
    "enough": true,
-   "momentum": 1.271,
-   "note": "steady: 60 event(s) in the last 2 weeks against 47 in the 2 before, over 5 week(s) of history",
-   "score": 0.595,
-   "velocity": -0.3,
+   "momentum": 2.44,
+   "note": "steady: 60 event(s) in the last 2 weeks against 24 in the 2 before, over 5 week(s) of history",
+   "score": 0.806,
+   "velocity": -5.0,
    "weeks": 5
   },
   "X Suit": {
@@ -139,5 +139,5 @@
    "weeks": 0
   }
  },
- "updated": "2026-12-13T11:41:31Z"
+ "updated": "2026-12-14T15:54:38Z"
 }
