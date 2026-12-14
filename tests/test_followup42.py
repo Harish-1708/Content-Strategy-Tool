@@ -214,3 +214,68 @@ def test_a_security_check_never_reaches_the_reader(tmp_path, store, swov, cfg, s
 def test_the_collect_command_gives_the_collectors_the_page_reader():
     src = open("contentintel/cli.py", encoding="utf-8").read()
     assert 'page_reader=__import__("contentintel.youtube_collect", fromlist=["x"]).default_page_reader(os.environ)' in src
+
+
+# --- item 3: the judge's auto-decide outcome, counted from the verdicts, every run --------------------------------------------------------------
+
+import test_followup16 as T16                                          # noqa: E402
+from contentintel.observatory import judge as J                        # noqa: E402
+
+
+def _outcome(tmp_path, first, second, cand=None):
+    queue, verdicts, notes, router = T16.judge_once(tmp_path, first, second, cand)
+    return [n for n in notes if n.startswith("judge auto-decide outcome")], verdicts, queue
+
+
+def test_the_outcome_line_counts_two_agreeing_providers_as_decided(tmp_path):
+    lines, verdicts, _q = _outcome(tmp_path, (0.9, True), (0.85, True))
+    assert lines == ["judge auto-decide outcome: 1 verdict(s): 1 decided by two agreeing providers at 0.8 or more (1 approved, 0 rejected; a person's decision replaces theirs), 0 left for a person (explicit zero)"]
+
+
+def test_each_way_a_verdict_stays_with_a_person_is_named(tmp_path):
+    cases = [((0.9, True), (0.9, False), "1 x the second provider disagreed or was not firm"),
+             ((0.9, True), (0.5, True), "1 x the second provider disagreed or was not firm"),
+             ((0.6, True), (0.9, True), "1 x first answer below 0.8: both answers shown to a person"),
+             ((0.9, True), None, "1 x no second provider could be asked")]
+    for first, second, expect in cases:
+        lines, _v, _q = _outcome(tmp_path, first, second)
+        assert "0 decided by two agreeing providers" in lines[0] and "1 left for a person: " + expect in lines[0], (first, second, lines)
+    brand_itself = {"key": "own", "name": "Defi Snacks", "domain": "defi-snacks.com", "score": 50, "sources": ["meta_ads"]}
+    lines, verdicts, queue = _outcome(tmp_path, (0.95, True), (0.95, True), brand_itself)
+    assert "1 x the brand itself: never decided by the judge" in lines[0] and queue.data["items"][verdicts["own"]["review_id"]].get("decision") in (None, "pending", "")
+
+
+def test_the_outcome_line_is_said_with_an_explicit_n_a_when_nothing_was_judged_and_never_decides():
+    assert J.auto_decide_outcome({}) == "judge auto-decide outcome: n/a (0 verdicts this run)"
+    assert J.left_reason("x: something odd") == "other"
+    mixed = {"a": {"auto": {"decided": "rejected"}}, "b": {"review": "none"}, "c": {"review": "pending"}}
+    text = J.auto_decide_outcome(mixed)
+    assert "3 verdict(s): 1 decided by two agreeing providers at 0.8 or more (0 approved, 1 rejected" in text and "2 left for a person" in text and "1 x the first answer needed no review: nothing to decide" in text and "1 x no second opinion was recorded" in text
+
+
+# --- item 11: Acceptance fallback lines and the parked sites -----------------------------------------------------------------------------------
+
+from contentintel import acceptance as ACC                             # noqa: E402
+
+
+def _r(source, route, status, **kw):
+    return {"source": source, "route": route, "action": "check", "status": status, "items": 1, "elapsed_ms": 5, "code": "", "detail": "", **kw}
+
+
+def test_a_source_with_only_one_route_says_no_second_route_exists_and_no_evasion_is_used():
+    lines = ACC.fallback_lines([_r("x_posts", "apify", "failed", code="403", detail="forbidden"), _r("reddit", "api", "passed")])
+    assert lines == ["  fallback for x_posts/apify (failed): no second route is configured for this source: it is read only through this route, so while it failed the source is unread (explicit; no evasion, no disguised identity is used or planned)"]
+
+
+def test_a_source_with_a_working_second_route_says_it_is_still_read_and_a_dead_pair_says_unread():
+    ok = ACC.fallback_lines([_r("meta_ads", "browser", "failed"), _r("meta_ads", "apify", "passed")])
+    assert ok == ["  fallback for meta_ads/browser (failed): other route(s) in this run: apify PASSED (the source is still read)"]
+    dead = ACC.fallback_lines([_r("tiktok", "browser", "skipped"), _r("tiktok", "apify", "failed")])
+    assert len(dead) == 2 and all("(none passed: the source is unread)" in l for l in dead)
+    assert ACC.fallback_lines([_r("reddit", "api", "passed")]) == ["  fallbacks: no route failed or was skipped in this run (explicit zero)"]
+
+
+def test_the_acceptance_report_prints_the_fallback_lines_and_parks_boss_and_xiaohongshu_without_asking_for_anything():
+    text = ACC.format_results([_r("x_posts", "apify", "failed", code="403", detail="forbidden")], {})
+    assert "fallback for x_posts/apify (failed): no second route is configured" in text
+    assert "Boss and Xiaohongshu: PARKED (no setup possible on a hosted runner)" in text and "no login or cookie is asked for" in text and "not a failure" in text
