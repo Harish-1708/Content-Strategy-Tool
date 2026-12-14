@@ -33,12 +33,48 @@
    "fit": 0.0,
    "yes": false
   },
+  "bilibili hot: “如果不帮 他妈妈会很难过吧”": {
+   "at": "2026-12-14",
+   "connection": "No",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 【独家】《镇魂街 第五季》第1集 王国行动【12月国创】": {
+   "at": "2026-12-14",
+   "connection": "No",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 我剪了个指甲，我家猫以为我的爪子被咬掉了": {
+   "at": "2026-12-14",
+   "connection": "No",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 还原我车祸昏迷后做的梦": {
+   "at": "2026-12-14",
+   "connection": "No",
+   "fit": 0.0,
+   "yes": false
+  },
+  "bilibili hot: 零门槛看懂《复联5》！两万字讲透《复联4》后33部影视剧！进影院前必看！": {
+   "at": "2026-12-14",
+   "connection": "No",
+   "fit": 0.0,
+   "yes": false
+  },
   "cloudflare 1.1.1.1 belgium": {
    "at": "2026-12-12",
    "yes": false
   },
   "cloudflare 2027": {
    "at": "2026-12-04",
+   "yes": false
+  },
+  "competitor noticed: .squishylicious": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: _adatewithlife_": {
@@ -51,6 +87,12 @@
    "at": "2026-12-13",
    "connection": "snack competitor account; audience overlap",
    "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: acadodistribution": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: achaarlibrary": {
@@ -114,6 +156,24 @@
   "competitor noticed: batati.being.batati": {
    "at": "2026-12-13",
    "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: beaniescoffeett": {
+   "at": "2026-12-14",
+   "connection": "snack + coffee pairing",
+   "fit": 0.7,
+   "yes": true
+  },
+  "competitor noticed: bitecalbox": {
+   "at": "2026-12-14",
+   "connection": "snack subscription box",
+   "fit": 0.8,
+   "yes": true
+  },
+  "competitor noticed: bitsmith agency, llc": {
+   "at": "2026-12-14",
+   "connection": "",
    "fit": 0.0,
    "yes": false
   },
@@ -210,6 +270,12 @@
   "competitor noticed: dr.poojareddy": {
    "at": "2026-12-13",
    "connection": "No connection — competitor topic unrelated.",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: drbergofficial": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
    "fit": 0.0,
    "yes": false
   },
@@ -331,6 +397,18 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: imomincanada": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: inspo_by_rio_": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: jackearly": {
    "at": "2026-12-07",
    "yes": false
@@ -338,6 +416,12 @@
   "competitor noticed: judithcudworth": {
    "at": "2026-12-13",
    "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: juliabouvierr": {
+   "at": "2026-12-14",
+   "connection": "",
    "fit": 0.0,
    "yes": false
   },
@@ -407,11 +491,29 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: lowcarb.yum": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: mabs_asmr": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: makayla_thomas_fit": {
    "at": "2026-12-13",
    "connection": "snack competitor",
    "fit": 0.7,
    "yes": true
+  },
+  "competitor noticed: marietiktokshopbestie": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: mealplans": {
    "at": "2026-12-13",
@@ -429,6 +531,12 @@
    "at": "2026-12-13",
    "connection": "",
    "fit": 0.1,
+   "yes": false
+  },
+  "competitor noticed: namaste_organic": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "competitor noticed: namitasatheesh": {
@@ -449,6 +557,12 @@
    "fit": 0.2,
    "yes": false
   },
+  "competitor noticed: notaevon": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: nudge.foods": {
    "at": "2026-12-14",
    "connection": "unrelated healthy food brand",
@@ -467,9 +581,21 @@
    "fit": 0.5,
    "yes": false
   },
+  "competitor noticed: oasiafarms": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: off the farm bars": {
    "at": "2026-12-13",
    "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: palmsies22": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
    "fit": 0.0,
    "yes": false
   },
@@ -480,6 +606,12 @@
   "competitor noticed: peachylifeandprofits": {
    "at": "2026-12-14",
    "connection": "unrelated lifestyle brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: pirirosebell": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
    "fit": 0.0,
    "yes": false
   },
@@ -593,6 +725,12 @@
    "fit": 0.7,
    "yes": true
   },
+  "competitor noticed: step_astep": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: sunfeast farmlite": {
    "at": "2026-12-13",
    "connection": "...",
@@ -616,6 +754,12 @@
    "connection": "snack competitor",
    "fit": 0.7,
    "yes": true
+  },
+  "competitor noticed: tatanutrikorner": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: thatrecipe.us": {
    "at": "2026-12-13",
@@ -647,11 +791,23 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: theeatbetterco": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: thehealthycrunch.co": {
    "at": "2026-12-13",
    "connection": "healthy snack competitor to benchmark",
    "fit": 0.7,
    "yes": true
+  },
+  "competitor noticed: thelifeofjfar": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: thesouthfactory": {
    "at": "2026-12-13",
@@ -675,11 +831,23 @@
    "fit": 0.5,
    "yes": false
   },
+  "competitor noticed: toodumbtobetrue": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: troovyfoods": {
    "at": "2026-12-12",
    "connection": "compare with troovyfoods",
    "fit": 0.8,
    "yes": true
+  },
+  "competitor noticed: tworiverview": {
+   "at": "2026-12-14",
+   "connection": "no connection",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: u_santabarbchoc": {
    "at": "2026-12-13",
@@ -696,6 +864,30 @@
   "competitor noticed: vegansupply": {
    "at": "2026-12-13",
    "connection": "...",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: wellbean.life": {
+   "at": "2026-12-14",
+   "connection": "healthy snack promotion",
+   "fit": 0.6,
+   "yes": true
+  },
+  "competitor noticed: whotfdolo": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: witchesvspatriarchy": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: yaidymakes": {
+   "at": "2026-12-14",
+   "connection": "",
    "fit": 0.0,
    "yes": false
   },

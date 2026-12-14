@@ -4,11 +4,11 @@
   "enough": false,
   "events": 9,
   "momentum": null,
-  "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+  "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
   "score": 0.5,
   "sites": 14,
   "velocity": null,
-  "weeks": 1
+  "weeks": 2
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
  "sites": {
@@ -16,19 +16,19 @@
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "Bootylicious Muffins": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "Eryn Carroll": {
    "direction": "unknown",
@@ -43,19 +43,19 @@
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "Graza": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "Howdysnax": {
    "direction": "unknown",
@@ -79,37 +79,37 @@
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "KiddiKind": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "Liquid Death": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "Purposefuel Foods": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "Semveta": {
    "direction": "unknown",
@@ -133,11 +133,11 @@
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   }
  },
- "updated": "2026-12-14T15:54:38Z"
+ "updated": "2026-12-14T18:20:58Z"
 }

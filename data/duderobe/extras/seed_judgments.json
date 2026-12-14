@@ -105,15 +105,39 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: amyvafa": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: barefoot dreams": {
    "at": "2026-12-13",
    "connection": "competitor analysis",
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: biramcouture": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: brianareyes_8": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: brianna.lotz": {
    "at": "2026-12-13",
    "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: brindas_almari": {
+   "at": "2026-12-14",
+   "connection": "",
    "fit": 0.0,
    "yes": false
   },
@@ -164,6 +188,12 @@
    "connection": "competitor analysis",
    "fit": 0.8,
    "yes": true
+  },
+  "competitor noticed: cozykind.us": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: cozynightvibes": {
    "at": "2026-12-08",
@@ -229,6 +259,18 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: frissonvale": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: ghiblifarmerliving": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: gymshark": {
    "at": "2026-12-13",
    "connection": "Major competitor in activewear/loungewear",
@@ -259,6 +301,24 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: isabodywear": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: itsamandaroe": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: itsthemcfarlands": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: ivyshop086": {
    "at": "2026-12-13",
    "connection": "Competitor in fashion/loungewear space",
@@ -277,6 +337,18 @@
    "fit": 0.8,
    "yes": true
   },
+  "competitor noticed: julieta_garo": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: kidoandco.sl": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: kidscorner_baby_clothing": {
    "at": "2026-12-14",
    "connection": "unrelated competitor name",
@@ -294,6 +366,12 @@
    "connection": "Competitor in fashion/loungewear space",
    "fit": 0.7,
    "yes": true
+  },
+  "competitor noticed: macwatfit": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: maddy_.visuals": {
    "at": "2026-12-08",
@@ -323,9 +401,27 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: meraki.comfy": {
+   "at": "2026-12-14",
+   "connection": "compare comfort features of DudeRobe vs meraki.comfy",
+   "fit": 0.6,
+   "yes": true
+  },
   "competitor noticed: michaeltjacob": {
    "at": "2026-12-13",
    "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: milaapproved": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: mimiscomfyclub": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
    "fit": 0.0,
    "yes": false
   },
@@ -341,11 +437,23 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: modernrevivaltn": {
+   "at": "2026-12-14",
+   "connection": "compare style and price of DudeRobe vs modernrevivaltn",
+   "fit": 0.6,
+   "yes": true
+  },
   "competitor noticed: mymonob": {
    "at": "2026-12-13",
    "connection": "Direct competitor in loungewear/pants market",
    "fit": 0.8,
    "yes": true
+  },
+  "competitor noticed: nandozeven": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: niravastra.ee": {
    "at": "2026-12-13",
@@ -358,6 +466,12 @@
    "connection": "Direct competitor in loungewear/pants market",
    "fit": 0.8,
    "yes": true
+  },
+  "competitor noticed: oficialpereztony86": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: ogl_move": {
    "at": "2026-12-13",
@@ -399,6 +513,18 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: robe._fan9292939299091": {
+   "at": "2026-12-14",
+   "connection": "highlight fan community and user-generated content for DudeRobe",
+   "fit": 0.5,
+   "yes": false
+  },
+  "competitor noticed: ruthandnaomiboutique": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: sabinagilman1998": {
    "at": "2026-12-08",
    "yes": false
@@ -421,6 +547,18 @@
    "fit": 0.0,
    "yes": false
   },
+  "competitor noticed: selfloverainbow": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: sewingtips26": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "competitor noticed: sexy little robe": {
    "at": "2026-12-05",
    "yes": false
@@ -434,6 +572,18 @@
   "competitor noticed: shoebox.designs": {
    "at": "2026-12-13",
    "connection": "No clear connection to brand",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: shopdecus": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "competitor noticed: simplysanfordco": {
+   "at": "2026-12-14",
+   "connection": "",
    "fit": 0.0,
    "yes": false
   },
@@ -508,6 +658,12 @@
    "connection": "competitor comparison for robes_and_tops",
    "fit": 0.8,
    "yes": true
+  },
+  "competitor noticed: u_shihaiiisha": {
+   "at": "2026-12-14",
+   "connection": "unrelated competitor name",
+   "fit": 0.0,
+   "yes": false
   },
   "competitor noticed: ugcpreneur": {
    "at": "2026-12-13",
@@ -665,6 +821,12 @@
    "at": "2026-12-12",
    "yes": false
   },
+  "the oodie: 13 new product page(s) in the sitemap": {
+   "at": "2026-12-14",
+   "connection": "analyze new product trends in cozy apparel for DudeRobe inspiration",
+   "fit": 0.5,
+   "yes": false
+  },
   "the oodie: announcement bar changed on https://theoodie.com/: now \"gifts under $60* | shop now ships fast: most orders dispatch next business day\"": {
    "at": "2026-12-08",
    "yes": false
@@ -685,8 +847,80 @@
    "at": "2026-12-08",
    "yes": false
   },
+  "the oodie: offers on https://theoodie.com/: added 29% off, 30% off; ended 33% off, black friday": {
+   "at": "2026-12-14",
+   "connection": "contrast cozy comfort of DudeRobe robes with The Oodie's blanket hoodies",
+   "fit": 0.7,
+   "yes": true
+  },
+  "the oodie: page page left the sitemap: https://theoodie.com/pages/black-friday": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "trust people talk": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "v2ex hot: [macos/ios] 做了个可以带原文例句复习英语单词的 app (送 30 个 pro 版 免费兑换码)": {
+   "at": "2026-12-14",
+   "connection": "English learning app ties to productivity and lifestyle content for DudeRobe's audience",
+   "fit": 0.8,
+   "yes": true
+  },
+  "v2ex hot: orca 很好，但它太重了，我做了轻量开源的原生 app「cove」，无 webview 套壳，支持原生 ios 和 android": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "v2ex hot: 三个年纪相仿的知名主播，却是截然不同的人生": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "v2ex hot: 不降薪找不到工作了吗？": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "v2ex hot: 买断的 1password 7 停止开发和维护了": {
+   "at": "2026-12-14",
+   "connection": "unrelated to apparel, loungewear, or lifestyle content",
+   "fit": 0.0,
+   "yes": false
+  },
+  "v2ex hot: 年后招聘市场行情会好一点吗？": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "v2ex hot: 求助, 发现家里人在赌博该怎么办": {
+   "at": "2026-12-14",
+   "connection": "unrelated to clothing, relaxation, or lifestyle products",
+   "fit": 0.0,
+   "yes": false
+  },
+  "v2ex hot: 现在中国的网络环境很奇怪，评论区戾气极重": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "v2ex hot: 真是离了大谱了，我司要求 redis 挂了的情况下应用必须正常运行": {
+   "at": "2026-12-14",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "v2ex hot: 请教一下海归入职地方国企的问题": {
+   "at": "2026-12-14",
+   "connection": "unrelated to fashion, comfort, or personal style interests",
+   "fit": 0.0,
    "yes": false
   },
   "warren buffett has died": {

@@ -197,6 +197,54 @@
    "key": "hot:agent_reach_research-github-23980931f3de",
    "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
    "title": "github search: Soi13/Overalls"
+  },
+  {
+   "at": "2026-11-30T16:28:07Z",
+   "key": "event:ob-ded885b4b6314bea",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "The Oodie: 2 new product page(s) in the sitemap"
+  },
+  {
+   "at": "2026-11-30T16:28:07Z",
+   "key": "event:ob-dc6aa7a6234a289a",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "The Oodie: New collection page: https://theoodie.com/collections/south-park"
+  },
+  {
+   "at": "2026-11-30T16:28:07Z",
+   "key": "event:ob-99626ac6ea4228ef",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "The Oodie: Announcement bar changed on https://theoodie.com/: now \"GIFTS UNDER $60 | SHOP NOW\""
+  },
+  {
+   "at": "2026-11-30T16:28:07Z",
+   "key": "event:ob-8ba034d9c1757fe5",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "The Oodie: New collection page: https://theoodie.com/collections/lap-weighted-blankets"
+  },
+  {
+   "at": "2026-11-30T16:28:07Z",
+   "key": "event:ob-7758d569b76112b3",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "The Oodie: New collection page: https://theoodie.com/collections/wwe"
+  },
+  {
+   "at": "2026-11-30T16:28:07Z",
+   "key": "event:ob-26d8817d919de359",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "The Oodie: New collection page: https://theoodie.com/collections/price-drop"
+  },
+  {
+   "at": "2026-11-30T16:28:07Z",
+   "key": "event:ob-206a8c5ef501be0a",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "The Oodie: New collection page: https://theoodie.com/collections/trending-now-1"
+  },
+  {
+   "at": "2026-11-30T16:28:07Z",
+   "key": "event:ob-1a7087dbaa71dfb0",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "The Oodie: Offers on https://theoodie.com/: added 33% off, last chance; ended 20% off, 25% off, 30% off, 31% off"
   }
  ],
  "note": "findings older than the bring-in window: recorded here with the reason, never silently dropped"
