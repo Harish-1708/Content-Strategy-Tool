@@ -278,6 +278,7 @@ def build_parser():
     p.add_argument("--reject", default="", help="review: reject this item id")
     p.add_argument("--by", default="", help="review: who decided")
     p.add_argument("--note", default="", help="review: why")
+    p.add_argument("--pile", action="store_true", help="review: print the review pile in numbers and set aside older duplicate items about one subject (nothing is deleted or decided)")
     p.add_argument("--correct-reasons", action="store_true", help="review: show the stale 'this lane requires human review' reasons on decided items and what they should read (changes nothing unless --confirm-rewrite)")
     p.add_argument("--confirm-rewrite", action="store_true", help="review --correct-reasons: really rewrite those reasons (OFF by default: only the owner orders it)")
     p.add_argument("--gateway-dir", default="gateway-src", help="the built, pinned gateway")

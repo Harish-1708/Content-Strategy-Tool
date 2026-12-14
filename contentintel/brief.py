@@ -850,6 +850,58 @@ def counted_json(claude, budget, system, user, max_tokens):
     return raw
 
 
+HOOK_REPAIR_SYSTEM = ("You rewrite short video hooks so each one follows ONE of the known hook formulas listed. Keep each hook's meaning and every fact, name, number and offer in it exactly; add no new claim, number, offer or superlative. "
+                      "A hook is spoken in about two seconds: at most 14 words. Answer JSON only: {\"hooks\": [{\"id\": string, \"hook\": string, \"formula\": the formula name you followed}]} with one entry per id given.")
+
+
+def _hook_targets(brief, library, kind=""):
+    """[(id, concept number, field, text)] for every hook or alt hook that matches none of the known formulas (the validator bank's hook_no_formula warning), spoken kinds only."""
+    if kind in VALIDATORS.HEADLINE_KINDS:
+        return []
+    out = []
+    for n, c in enumerate(brief.get("concepts") or [], start=1):
+        for field in ("hook", "alt_hook"):
+            text = str(c.get(field) or "").strip()
+            if text and library.classify(text, "instagram") is None:
+                out.append((f"c{n}.{field}", n, field, text))
+    return out
+
+
+def repair_hooks(brief, library, ruleset, claude, budget, limit=6):
+    """FOLLOW-UP 35 §2.3 (BR-0016: 3 hook_no_formula warnings, none of the 47 formulas): one extra call asks the reviser lane to rewrite the hooks that match no formula so they follow a formula it names. A rewrite is KEPT only when
+    the library now recognises it, the text rules find no error in it and it carries no number the old hook did not have; otherwise the hook stays as written and the line says why. Returns (notes, changed count)."""
+    targets = _hook_targets(brief, library, brief.get("kind", ""))[:limit]
+    if not targets:
+        return ["hook repair: every hook matches a known formula (0 needed repair)"], 0
+    shapes = [f"- {name}: {ex}" for platform, _fid, name, ex in library.examples() if platform == "instagram"][:14]
+    user = "Known hook formulas (name: worked example):\n" + "\n".join(shapes) + "\n\nHooks to rewrite (id: text; the concept's script starts: ...):\n" + "\n".join(
+        f"{i}: {t}  | script: {str((brief['concepts'][n - 1].get('script') or ''))[:120]}" for i, n, _f, t in targets)
+    try:
+        got = counted_json(claude, budget, HOOK_REPAIR_SYSTEM, user, 700)
+    except Exception as exc:                                                                              # noqa: BLE001 - a failed repair leaves the hooks as written
+        return [f"hook repair: {len(targets)} hook(s) match no known formula; the rewrite could not be asked ({exc.__class__.__name__}: {str(exc)[:100]}); hooks kept as written"], 0
+    answers = {str(h.get("id")): h for h in ((got or {}).get("hooks") or []) if isinstance(h, dict)} if isinstance(got, dict) else {}
+    changed, kept_why = [], []
+    for ident, n, field, old in targets:
+        new = " ".join(str((answers.get(ident) or {}).get("hook") or "").split())
+        digits = lambda s: set(re.findall(r"\d+", s))                                                   # noqa: E731
+        if not new:
+            kept_why.append(f"{ident}: no rewrite came back")
+        elif len(new.split()) > 14:
+            kept_why.append(f"{ident}: the rewrite was {len(new.split())} words")
+        elif not digits(new) <= digits(old):
+            kept_why.append(f"{ident}: the rewrite added a number")
+        elif [v for v in rules_mod.check_text(ruleset, new, scope="hook") if v.severity == "error"]:
+            kept_why.append(f"{ident}: the rewrite broke a text rule")
+        elif library.classify(new, "instagram") is None:
+            kept_why.append(f"{ident}: the rewrite still matches no formula")
+        else:
+            brief["concepts"][n - 1][field] = new
+            changed.append(f"{ident} now follows '{library.classify(new, 'instagram')['name']}'")
+    line = f"hook repair: {len(targets)} hook(s) matched no known formula; {len(changed)} rewritten" + (" (" + "; ".join(changed) + ")" if changed else "") + (f"; kept as written: {'; '.join(kept_why)}" if kept_why else "")
+    return [line], len(changed)
+
+
 def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, extras="", revise=None):
     """One model's brief: write, check against the rules and the ask, repair (up to settings.brief_repair_passes passes, each one only if the last one left a rule error). Returns (brief, violations, notes, calls used).
     The writer is the ranked list for this job (lane brief_json: best measured first, backups behind it, Claude last); `revise` is {'brief': the previous brief, 'problems': [...]}: the brief is then revised, not written afresh."""
@@ -1507,6 +1559,11 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         swapped = normalise_typography(brief_obj)
         if swapped:
             notes.append(f"{swapped} typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written")
+        try:
+            _hn, _hc = repair_hooks(brief_obj, library, ruleset, SR.for_job(claude_for(won["model"]), "brief_revise"), budget)           # FOLLOW-UP 35 §2.3
+            notes.extend(_hn)
+        except Exception as exc:                                                                                     # noqa: BLE001 - never stops a brief
+            notes.append(f"hook repair: not run ({exc.__class__.__name__}: {str(exc)[:100]})")
         bank = VALIDATORS.brief_bank(brief_obj, library)
         if bank:
             stats = VALIDATORS.summarise(bank)
