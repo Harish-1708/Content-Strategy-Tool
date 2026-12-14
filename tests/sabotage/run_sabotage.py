@@ -906,7 +906,7 @@ MUTATIONS = [
     ('collect-dry-run-really-runs', 'contentintel/collectors.py', '                if dry_run:\n                    picks = viable if backend == "extra" else viable[:1]', '                if False:\n                    picks = viable if backend == "extra" else viable[:1]',
      'a dry run opens browsers'),
     ('deep-dry-run-really-runs', 'contentintel/collectors.py', '                    if dry_run:\n                        deep_runs += 1', '                    if False:\n                        deep_runs += 1', 'a dry run starts a Deep Research report'),
-    ('cli-no-login-not-explained', 'contentintel/cli.py', '    if not [s for s in wanted if usable(s)]:', '    if False:', 'a run with no logins fails obscurely'),
+    ('cli-no-login-not-explained', 'contentintel/cli.py', '    if wanted and not [s for s in wanted if usable(s)]:', '    if False:', 'a run with no logins fails obscurely'),
     ('claude-prepare-forgets-the-brand', 'contentintel/claude_client.py', 'f"Brand context:\\n{context or \'(none given)\'}\\n\\nResearch question:\\n{question}"', 'f"Research question:\\n{question}"', 'the prompt is written without knowing the brand'),
     ('claude-answer-never-sees-geminis-question', 'contentintel/claude_client.py', 'f"{original_prompt}\\n\\nGemini\'s message:\\n{gemini_message}", self.max_tokens)', 'f"{original_prompt}", self.max_tokens)',
      'Claude answers a question it was never shown'),

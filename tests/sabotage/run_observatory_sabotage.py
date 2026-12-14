@@ -7,6 +7,7 @@ Run from the project root:   python tests/sabotage/run_observatory_sabotage.py
 Set SCRAPLING_PYTHON first to include the real-library worker tests. Exit code 0 only if the clean copy passes and every mutation is caught.
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -1016,12 +1017,15 @@ from update70_mutations import U90A as _U90A          # Update 87 v34, follow-up
 MUTATIONS.extend(_U90A)
 from update70_mutations import U91A as _U91A          # Update 88 v35, follow-up 36
 MUTATIONS.extend(_U91A)
+from update70_mutations import U92A as _U92A          # Update 89 v36, follow-up 37
+MUTATIONS.extend(_U92A)
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}
+CATCH_MAP = {}
 
 
 def related_tests(workdir, rel):
@@ -1038,9 +1042,35 @@ def related_tests(workdir, rel):
     return [f"tests/{name}" for _n, name in hits[:12]]
 
 
-def run_tests(workdir, rel=""):
+CATCH_MAP_FILE = Path(__file__).with_name("catch_map.json")
+
+
+def load_catch_map(path=None):
+    """FOLLOW-UP 37 item 13: {mutation id: the test file that caught it last time}. The mapped file runs FIRST (with -x a catch ends the check there), and every other test file still follows, so nothing is weakened: a
+    bug the mapped file no longer catches falls through to the same walk as before. A missing or unreadable map is an empty map."""
+    import json as _json
+    try:
+        data = _json.loads(Path(path or CATCH_MAP_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(k): str(v) for k, v in data.items() if isinstance(v, str) and v.startswith("tests/")} if isinstance(data, dict) else {}
+
+
+def caught_by(tail):
+    """The first test file named in a failing pytest run's output ('FAILED tests/test_x.py::name'), or ''."""
+    m = re.search(r"FAILED (tests/[\w./-]+?\.py)::", str(tail or ""))
+    return m.group(1) if m else ""
+
+
+def test_order(rel, mid, catch_map, related):
+    """The files to run first: the one that caught this bug last time (when a map names it), then the files that mention the module, then the rest (appended by the caller)."""
+    first = [catch_map[mid]] if mid in catch_map else []
+    return list(dict.fromkeys(first + list(related)))
+
+
+def run_tests(workdir, rel="", mid=""):
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
-    patterns = os.environ.get("SABOTAGE_TESTS", "").split() or [*(related_tests(workdir, rel) if rel else []), *TESTS, "tests/test_*.py"]                # the listed files FIRST (a break is usually caught there, quickly), then every other test file; SABOTAGE_TESTS narrows the run, for a slow machine
+    patterns = os.environ.get("SABOTAGE_TESTS", "").split() or [*test_order(rel, mid, CATCH_MAP, related_tests(workdir, rel) if rel else []), *TESTS, "tests/test_*.py"]                # the listed files FIRST (a break is usually caught there, quickly), then every other test file; SABOTAGE_TESTS narrows the run, for a slow machine
     if patterns == ["all"]:
         patterns = ["tests/test_*.py"]                                              # SABOTAGE_TESTS=all: every test file (slow: a check that nothing catches runs the whole suite)
     files = list(dict.fromkeys(str(p.relative_to(workdir)) for pat in patterns for p in sorted(workdir.glob(pat))))          # each file once, in order
@@ -1067,7 +1097,7 @@ def one(mutation):
         if text.count(old) != 1:
             return mid, "BAD", f"the text to break was found {text.count(old)} times in {rel}", why
         target.write_text(text.replace(old, new), encoding="utf-8")
-        passed, tail = run_tests(work, rel)
+        passed, tail = run_tests(work, rel, mid)
         return mid, ("SURVIVED" if passed else "CAUGHT"), tail, why
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1112,6 +1142,7 @@ def main():
     if os.environ.get("SABOTAGE_SET") == "updated":                              # only the checks written since Update 57 (the ones the live run never reached)
         MUTATIONS[:] = [m for m in MUTATIONS if m[0] in UPDATED_IDS]
     MUTATIONS[:] = select_chunk(MUTATIONS, os.environ.get("SABOTAGE_CHUNK", ""))      # SABOTAGE_CHUNK=3/6: one slice, so the run can be split across jobs
+    CATCH_MAP.update(load_catch_map())
     tmp, work = copy_project()
     try:
         ok, tail = run_tests(work)
@@ -1131,6 +1162,12 @@ def main():
             if status in ("BAD", "SURVIVED"):
                 print("          " + tail.replace("\n", "\n          ")[-300:], flush=True)
     bad = [r for r in results if r[1] != "CAUGHT"]
+    new_map = {mid: caught_by(tail) for mid, status, tail, _why in results if status == "CAUGHT" and caught_by(tail)}
+    print(f"catch map: {len(CATCH_MAP)} bug(s) had a mapped test file first; {len(new_map)} caught bug(s) named the file that caught them (commit the JSON below as tests/sabotage/catch_map.json to run each bug against its own catching file first next time; no check is dropped)")
+    if os.environ.get("SABOTAGE_CATCH_JSON"):
+        import json as _json
+        with open(os.environ["SABOTAGE_CATCH_JSON"], "w", encoding="utf-8") as fh:
+            _json.dump({**CATCH_MAP, **new_map}, fh, indent=0, sort_keys=True)
     print(f"\nGRAND TOTAL: {len(results)} deliberate bug(s) tried, {len(results) - len(bad)} caught, {len(bad)} not caught or broken")
     print(f"\n{len(results) - len(bad)} of {len(results)} caught" + ("" if not bad else f"; NOT caught or broken: {', '.join(r[0] for r in bad)}"))
     write_summary(results, bad)

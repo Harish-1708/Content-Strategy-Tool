@@ -1593,6 +1593,29 @@ U91A = [
     ('u91-matrix-missing', 'contentintel/matrix_count.py', '                    if not (root / ref).exists():', '                    if False:', 'a Connected row naming a file that is not there is not noticed'),
     ('u91-stage6-before', 'contentintel/learning.py', 'was = f"{b_matched} of {b_ads} ads matched at {str(before.get(\'at\', \'\'))[:10]}" if b_ads is not None else "no earlier engagement run saved"', 'was = "no earlier engagement run saved"', 'Stage 6 never says what coverage was before'),
     ('u91-stage6-changed', 'contentintel/learning.py', 'the lesson lines are the same as the last run" if before_lesson == after_lesson', 'the lesson lines are the same as the last run" if True', 'Stage 6 always says the lesson did not change'),
-    ('u91-stage6-wired', 'contentintel/learning.py', '    for line in stage6_lines(args.brand, before_eng, cov, matches, posts, page_level, before_lesson, pub["lines"]):', '    for line in []:', 'the Collect run prints no per-brand Stage 6 lines'),
+    ('u91-stage6-wired', 'contentintel/learning.py', '    for line in stage6_lines(args.brand, before_eng, cov, matches, posts, page_level, before_lesson, pub["lines"]) + [observatory_ideabank_line(store, args.brand)]:', '    for line in []:', 'the Collect run prints no per-brand Stage 6 lines'),
+]
+
+
+U92A = [
+    ('u92-yt-first-return', 'contentintel/youtube_collect.py', '            if rows:\n                return rows, tries, channel', '            if False:\n                return rows, tries, channel', 'the page reader is asked even when the official route delivered'),
+    ('u92-yt-nokey', 'contentintel/youtube_collect.py', 'tries.append(("data_api", "failed: YOUTUBE_API_KEY is NOT SET"))', 'pass', 'a missing key is not said'),
+    ('u92-yt-reader-nokey', 'contentintel/youtube_collect.py', 'tries.append(("page_reader", "failed: JINA_API_KEY is NOT SET"))', 'pass', 'a missing reader key is not said'),
+    ('u92-yt-fallback-word', 'contentintel/youtube_collect.py', '" (a fallback: the first route did not deliver)"', '""', 'a fallback is not called a fallback'),
+    ('u92-yt-links-only', 'contentintel/youtube_collect.py', '(links and titles only: views, likes and comments are not available on this route)', '', 'a links-only read is not labelled'),
+    ('u92-yt-zero', 'contentintel/youtube_collect.py', '0 channels (none in research.yaml social.youtube.channels, none linked from the home page): nothing to read (explicit zero)', 'nothing', 'a brand with no channel is silent'),
+    ('u92-yt-new', 'contentintel/youtube_collect.py', 'new = sum(1 for r in rows if r["item_id"] not in known)', 'new = len(rows)', 'every video is counted as new on every run'),
+    ('u92-yt-home', 'contentintel/youtube_collect.py', 'origin.setdefault(r, "the brand\'s home page")', 'pass', 'a channel linked from the brand home page is not used'),
+    ('u92-yt-dry', 'contentintel/youtube_collect.py', '            if dry_run:\n                lines.append', '            if False:\n                lines.append', 'a dry run reads the API'),
+    ('u92-yt-config', 'contentintel/collectors.py', '_keys(youtube, ("channels",), f"{where} social.youtube")', 'pass', 'any key is accepted under social.youtube'),
+    ('u92-yt-wired', 'contentintel/cli.py', '        for line in yt_mod.run(brands, store', '        for line in []: yt_mod.run(brands, store', 'the Collect command never runs the YouTube collector'),
+    ('u92-insp-rotate', 'contentintel/inspiration.py', 'start = (int(day_number) * k) % n', 'start = 0', 'the same five YouTube queries every day'),
+    ('u92-insp-source', 'contentintel/inspiration.py', 'add("youtube", r.get("title")', 'add("archive", r.get("title")', 'YouTube references are filed as archive posts'),
+    ('u92-insp-fail', 'contentintel/inspiration.py', 'rows, said = [], f"failed: {exc.__class__.__name__}: {str(exc)[:80]}"', 'raise', 'one failed YouTube query stops the whole gather'),
+    ('u92-map-first', 'tests/sabotage/run_observatory_sabotage.py', 'first = [catch_map[mid]] if mid in catch_map else []', 'first = []', 'the catch map is ignored'),
+    ('u92-map-rest', 'tests/sabotage/run_observatory_sabotage.py', '*TESTS, "tests/test_*.py"]                # the listed files FIRST', '*TESTS]                # the listed files FIRST', 'a bug the mapped file misses is not walked against the other files'),
+    ('u92-stage6-ib', 'contentintel/learning.py', 'str(i.get("source_item_id", "")).startswith("observatory:")]', 'str(i.get("source_item_id", "")).startswith("observatoryX:")]', 'Observatory items are never counted in the Idea Bank line'),
+    ('u92-stage6-ib-wired', 'contentintel/learning.py', '+ [observatory_ideabank_line(store, args.brand)]:', '+ []:', 'the Collect run prints no Observatory to Idea Bank line'),
+    ('u92-map-parse', 'tests/sabotage/run_observatory_sabotage.py', 'm = re.search(r"FAILED (tests/', 'm = re.search(r"PASSED (tests/', 'the catching file is never recorded'),
 ]
 
