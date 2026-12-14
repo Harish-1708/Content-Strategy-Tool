@@ -69,7 +69,7 @@
  },
  "cozyearth.com": {
   "delay": 5,
-  "updated": "2026-12-07T16:31:54Z"
+  "updated": "2026-12-14T22:21:39Z"
  },
  "crunch.com": {
   "delay": 5,
@@ -77,7 +77,7 @@
  },
  "cuddleclones.com": {
   "delay": 5,
-  "updated": "2026-12-07T16:31:54Z"
+  "updated": "2026-12-14T22:21:39Z"
  },
  "cutterbuck.com": {
   "delay": 5,
@@ -175,6 +175,10 @@
   "delay": 5,
   "updated": "2026-12-03T17:05:16Z"
  },
+ "kortneyandkarlee.com": {
+  "delay": 5,
+  "updated": "2026-12-14T22:21:39Z"
+ },
  "lilys.com": {
   "delay": 5,
   "updated": "2026-12-08T07:11:08Z"
@@ -193,7 +197,7 @@
  },
  "madepants.com": {
   "delay": 5,
-  "updated": "2026-12-07T16:31:54Z"
+  "updated": "2026-12-14T22:21:39Z"
  },
  "markable.ai": {
   "delay": 5,
@@ -240,8 +244,8 @@
   "updated": "2026-12-11T18:17:26Z"
  },
  "oglmove.com": {
-  "delay": 5,
-  "updated": "2026-12-08T07:11:08Z"
+  "delay": 60.0,
+  "updated": "2026-12-14T22:21:39Z"
  },
  "panaceapalm.com": {
   "delay": 5,
@@ -440,8 +444,8 @@
   "updated": "2026-12-12T04:36:50Z"
  },
  "www.grapesfromcalifornia.com": {
-  "delay": 40,
-  "updated": "2026-12-07T16:31:54Z"
+  "delay": 60,
+  "updated": "2026-12-14T22:21:39Z"
  },
  "www.graza.co": {
   "delay": 5,
@@ -452,8 +456,8 @@
   "updated": "2026-12-05T05:01:11Z"
  },
  "www.hungryroot.com": {
-  "delay": 5,
-  "updated": "2026-12-08T16:14:33Z"
+  "delay": 40,
+  "updated": "2026-12-14T22:21:39Z"
  },
  "www.lilys.com": {
   "delay": 5,
@@ -536,8 +540,8 @@
   "updated": "2026-12-05T05:01:11Z"
  },
  "yourwebsite.com": {
-  "delay": 40,
-  "updated": "2026-12-07T16:31:54Z"
+  "delay": 60,
+  "updated": "2026-12-14T22:21:39Z"
  },
  "zomato.com": {
   "delay": 5,

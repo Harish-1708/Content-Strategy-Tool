@@ -1,5 +1,37 @@
 {
- "catalogue": {},
+ "catalogue": {
+  "missing": {
+   "10010815529208": {
+    "count": 1,
+    "first_missing_at": "2026-12-14T22:21:39Z",
+    "handle": "troovy-potato-chips-masala-copy",
+    "id": 10010815529208,
+    "price": 180.0,
+    "title": "Troovy Potato Chips Masala",
+    "url": "https://troovyfoods.com/products/troovy-potato-chips-masala-copy"
+   },
+   "10010817954040": {
+    "count": 1,
+    "first_missing_at": "2026-12-14T22:21:39Z",
+    "handle": "troovy-potato-chips-tangy-tomato-copy",
+    "id": 10010817954040,
+    "price": 160.0,
+    "title": "Troovy Potato Chips Tangy Tomato",
+    "url": "https://troovyfoods.com/products/troovy-potato-chips-tangy-tomato-copy"
+   },
+   "9870153482488": {
+    "count": 1,
+    "first_missing_at": "2026-12-14T22:21:39Z",
+    "handle": "healthy-pizza-pasta-sauce-copy",
+    "id": 9870153482488,
+    "price": 234.4,
+    "title": "Troovy Pizza Pasta Sauce",
+    "url": "https://troovyfoods.com/products/healthy-pizza-pasta-sauce-copy"
+   }
+  },
+  "removed": {},
+  "updated_at": "2026-12-14T22:21:39Z"
+ },
  "shopify": {
   "checked_at": "2026-12-07T16:31:54Z",
   "is_store": true,

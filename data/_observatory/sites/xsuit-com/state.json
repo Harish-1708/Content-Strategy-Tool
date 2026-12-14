@@ -1,5 +1,19 @@
 {
- "catalogue": {},
+ "catalogue": {
+  "missing": {
+   "8806925271252": {
+    "count": 1,
+    "first_missing_at": "2026-12-14T22:21:39Z",
+    "handle": "xjacket-5-0-tuxedo-shawl-lapel",
+    "id": 8806925271252,
+    "price": 199.0,
+    "title": "xJacket 5.0 Tuxedo - Shawl Lapel",
+    "url": "https://xsuit.com/products/xjacket-5-0-tuxedo-shawl-lapel"
+   }
+  },
+  "removed": {},
+  "updated_at": "2026-12-14T22:21:39Z"
+ },
  "shopify": {
   "checked_at": "2026-12-07T16:31:54Z",
   "is_store": true,

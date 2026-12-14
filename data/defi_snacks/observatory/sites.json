@@ -41,6 +41,14 @@
    "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
   },
   {
+   "domain": "hukitchen.com",
+   "id": "hukitchen-com",
+   "kind": "store",
+   "name": "Hu Kitchen",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
    "domain": "hungryroot.com",
    "id": "hungryroot-com",
    "kind": "store",
@@ -73,6 +81,14 @@
    "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
   },
   {
+   "domain": "semveta.com",
+   "id": "semveta-com",
+   "kind": "store",
+   "name": "Semveta",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
    "domain": "threads.com",
    "id": "threads-com",
    "kind": "store",
@@ -87,7 +103,15 @@
    "name": "troovyfoods",
    "origin": "discovery",
    "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "zomato.com",
+   "id": "zomato-com",
+   "kind": "store",
+   "name": "Zomato",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
   }
  ],
- "updated_at": "2026-12-07T16:31:54Z"
+ "updated_at": "2026-12-14T22:21:39Z"
 }

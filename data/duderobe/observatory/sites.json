@@ -9,6 +9,14 @@
    "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
   },
   {
+   "domain": "cavaathleisure.com",
+   "id": "cavaathleisure-com",
+   "kind": "store",
+   "name": "cava_athleisure",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
    "domain": "chubbiesshorts.com",
    "id": "chubbiesshorts-com",
    "kind": "store",
@@ -45,6 +53,14 @@
    "id": "mycarpe-com",
    "kind": "store",
    "name": "Carpe",
+   "origin": "discovery",
+   "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
+  },
+  {
+   "domain": "oglmove.com",
+   "id": "oglmove-com",
+   "kind": "store",
+   "name": "ogl_move",
    "origin": "discovery",
    "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
   },
@@ -97,5 +113,5 @@
    "request_controls": "browser; session; TLS impersonation; canvas change; WebRTC block; cursor simulation; challenge solving; no images or fonts"
   }
  ],
- "updated_at": "2026-12-07T16:31:54Z"
+ "updated_at": "2026-12-14T22:21:39Z"
 }
