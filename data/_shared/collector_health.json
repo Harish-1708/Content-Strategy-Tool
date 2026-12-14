@@ -2782,85 +2782,8 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 8,
+   "consecutive_successes": 19,
    "history": [
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 1538,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 1836,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 1897,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 1725,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 1385,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 1783,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 2045,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 2987,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T13:18:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 1522,
-     "ok": true
-    },
     {
      "at": "2026-12-11T13:18:29Z",
      "code": "",
@@ -4183,6 +4106,83 @@
      "items": 1,
      "ms": 6190,
      "ok": true
+    },
+    {
+     "at": "2026-12-14T12:24:45Z",
+     "code": "",
+     "items": 1,
+     "ms": 835,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:24:46Z",
+     "code": "",
+     "items": 1,
+     "ms": 935,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:24:47Z",
+     "code": "",
+     "items": 1,
+     "ms": 833,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:24:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 812,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:24:50Z",
+     "code": "",
+     "items": 1,
+     "ms": 783,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:24:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 1274,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:24:53Z",
+     "code": "",
+     "items": 1,
+     "ms": 725,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:24:54Z",
+     "code": "",
+     "items": 1,
+     "ms": 703,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:25:10Z",
+     "code": "",
+     "items": 1,
+     "ms": 24672,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:25:35Z",
+     "code": "",
+     "items": 1,
+     "ms": 28290,
+     "ok": true
+    },
+    {
+     "at": "2026-12-14T12:26:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 28838,
+     "ok": true
     }
    ],
    "last_error": {
@@ -4190,7 +4190,7 @@
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-14T12:20:00Z",
+   "last_success": "2026-12-14T12:26:03Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",

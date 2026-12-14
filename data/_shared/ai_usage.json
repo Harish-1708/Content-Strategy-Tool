@@ -9099,6 +9099,11 @@
    },
    "cloudflare": {
     "by_lane": {
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 10858
+     },
      "framing_json": {
       "cost_usd": 0.0,
       "requests": 9,
@@ -9106,8 +9111,8 @@
      },
      "story_extract_json": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens": 8779
+      "requests": 11,
+      "tokens": 26226
      },
      "story_review_json": {
       "cost_usd": 0.0,
@@ -9118,17 +9123,17 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 13,
-      "tokens_in": 15853,
-      "tokens_out": 1956
+      "requests": 24,
+      "tokens_in": 41537,
+      "tokens_out": 4577
      }
     },
     "cost_usd": 0.0,
     "failures": 1,
-    "latency_ms": 67849,
-    "requests": 13,
-    "tokens_in": 15853,
-    "tokens_out": 1956
+    "latency_ms": 156549,
+    "requests": 24,
+    "tokens_in": 41537,
+    "tokens_out": 4577
    },
    "kilo": {
     "by_lane": {
