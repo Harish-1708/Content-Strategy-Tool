@@ -625,7 +625,7 @@ def test_every_job_has_a_ranked_lane_of_its_own_whose_chain_names_only_approved_
     from contentintel import services as SV
     from contentintel.ai import lanes as L, registry as R
     lanes = L.load_lanes("ai_lanes.yaml", R.load_registry("ai_providers.yaml"))                             # the loader refuses a route to a model nobody approved
-    assert set(SV.JOB_LANES) == {"foundation", "story_extract", "story_review", "conflict_check", "claim_verify", "brief", "competitor_ideas", "brief_review", "seed_judge", "account_verify", "framing", "creator_chain", "listen_learn", "voice_creative", "seo_lens", "seo_terms", "storyboard", "inspiration", "idea_score"}
+    assert set(SV.JOB_LANES) == {"foundation", "story_extract", "story_review", "conflict_check", "claim_verify", "brief", "competitor_ideas", "brief_review", "seed_judge", "account_verify", "framing", "brief_revise", "voice_analyze", "creator_chain", "listen_learn", "voice_creative", "seo_lens", "seo_terms", "storyboard", "inspiration", "idea_score"}
     for job, lane in SV.JOB_LANES.items():
         assert lane in lanes and len(lanes[lane].chain) >= 3 and len({(r["provider"], r["model"]) for r in lanes[lane].chain}) == len(lanes[lane].chain), job          # ranked backups, no repeats
         assert "RANKING NOT YET MEASURED" in lanes[lane].description, lane                                   # honest: the order is seeded, not measured, until the pool retest
@@ -636,7 +636,7 @@ def test_every_job_has_a_ranked_lane_of_its_own_whose_chain_names_only_approved_
     from contentintel import stages as ST
     _brief_py = Path("contentintel/brief.py").read_text(encoding="utf-8")
     assert 'review_client = claude_for(settings.brief_models[0])' in _brief_py and 'SR.for_job(review_client, "brief_review")' in _brief_py          # the reviewer is routed in brief.py
-    used |= {s["job"] for s in ST.STAGES.values()} | {"brief", "brief_review", "seed_judge", "account_verify", "framing", "inspiration", "idea_score", "seo_terms"}
+    used |= {s["job"] for s in ST.STAGES.values()} | {"brief", "brief_review", "seed_judge", "account_verify", "framing", "brief_revise", "voice_analyze", "inspiration", "idea_score", "seo_terms"}
     assert '"brief", args, store), "framing")' in Path("contentintel/cli.py").read_text(encoding="utf-8")                                   # FOLLOW-UP 31: the framing re-decide is routed on its own lane in cli.py
     assert 'claude.for_job("seo_terms")' in Path("contentintel/brief.py").read_text(encoding="utf-8")                                     # F22: the SEO port is routed in brief.py
     assert '"planning", args, store), "inspiration")' in Path("contentintel/intel_cli.py").read_text(encoding="utf-8")          # the inspiration lane is routed in intel_cli.py

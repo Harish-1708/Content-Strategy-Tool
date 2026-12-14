@@ -257,5 +257,7 @@ def test_a_sabotage_slice_heading_is_interim_pending_until_it_finishes(tmp_path,
     summary = tmp_path / "s.md"
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     mod._slice_pending("3/12", 40, 0)
+    assert not summary.exists() or "PENDING" not in summary.read_text()                         # FOLLOW-UP 32 RF8: the interim heading is in the log only
+    mod._slice_summary("3/12", 40, 40, True)
     text = summary.read_text()
-    assert "INTERIM, PENDING (no verdict yet)" in text and "caught" not in text.replace("deliberate bug(s) queued", "")
+    assert "40 of 40 deliberate bug(s) caught (FINAL:" in text and "interim 'PENDING' heading" in text and text.count("###") == 1

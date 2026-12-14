@@ -179,3 +179,10 @@ def no_real_provider_calls(monkeypatch):
 def _no_real_browser_for_the_sessions_proof(monkeypatch):
     """The sessions check proves TikTok and Instagram with a real browser when a run of the tool has one; the tests never start one (a test that wants the proof passes its own `opener`)."""
     monkeypatch.setenv("CONTENTINTEL_SESSIONS_BROWSER_PROOF", "0")
+
+
+@pytest.fixture(autouse=True)
+def _session_debug_goes_to_a_temporary_folder(tmp_path, monkeypatch):
+    """FOLLOW-UP 32: the session checks write their debug evidence to debug/session-debug; a test must never leave files in the repository."""
+    from contentintel import session_live
+    monkeypatch.setattr(session_live, "DEBUG_DIR", tmp_path / "session-debug")

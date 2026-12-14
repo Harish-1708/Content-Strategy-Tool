@@ -1401,3 +1401,21 @@ def test_the_report_prints_every_verdict_of_the_rendered_page_proof_and_evidence
     assert lines and "no title" in lines[0] and "cookies sent (names): none" in lines[1]
     assert SL.evidence_lines({"state": SL.ACCEPTED, "evidence": {"route": SL.PROOF_ROUTE, "polls": 2, "reloaded": False, "landed": "https://x/", "fetched_with": "browser (rendered page, stored cookies)", "browser_proof": "kept"}}) == [
         "      page: read with the browser (rendered page, stored cookies); 2 look(s) at the same page; landed on https://x/; kept"]
+
+
+def test_a_cannot_check_500_gets_debug_evidence_and_one_second_attempt_without_the_session_and_a_challenge_gets_none(settings, ledger, tmp_path, monkeypatch):
+    monkeypatch.setattr(SL, "DEBUG_DIR", tmp_path / "dbg")
+    err = {"ok": False, "status": 500, "final_url": "https://www.facebook.com/", "html": "", "error": {}}
+    worker = Worker(lambda item: err)
+    row = check("facebook", settings, ledger, worker, now="2026-12-14T10:00:00Z")
+    assert row["state"] == SL.CANNOT_CHECK and len(worker.jobs) == 2                                                          # the session read, then ONE read without it
+    assert "cookies_env" in json.dumps(worker.jobs[0]) and "cookies_env" not in json.dumps(worker.jobs[1])
+    ev = row["debug"]
+    assert ev["status"] == 500 and ev["second_attempt_without_session"]["status"] == 500 and "NO session" in ev["why"] and ev["cannot_check_streak"] >= 1
+    assert any(line.startswith("facebook debug: asked") for line in row["debug_lines"]) and (tmp_path / "dbg" / "facebook.json").is_file()
+    report = SL.format_report([row])
+    assert "facebook debug: why:" in report and "second attempt without the session: HTTP 500" in report
+    blocked = {"ok": False, "status": 0, "html": "", "error": {"code": "PLATFORM_BLOCKED", "message": "x.com refused (a bot-check or challenge page was shown)"}}
+    w2 = Worker(lambda item: blocked)
+    row2 = check("x", settings, ledger, w2, now="2026-12-14T10:00:00Z")
+    assert row2["state"] == SL.BLOCKED and len(w2.jobs) == 1 and "second_attempt_without_session" not in row2["debug"] and row2["debug"]["why"] == "no second attempt could be made"

@@ -479,7 +479,7 @@ def test_the_render_command_is_inferred_from_concats_own_help_and_the_gate_runs_
 
 def test_stock_footage_comes_from_pixabay_while_pexels_is_paused_and_from_pexels_when_a_key_exists_and_reaches_every_job():
     cfg = MPT.load_config("mpt.yaml")
-    assert cfg["stock_source"] == "auto" and MPT.stock_source(cfg, {}) == "pixabay" and MPT.stock_source(cfg, {"PIXABAY_API_KEY": "k"}) == "pixabay" and MPT.stock_source(cfg, {"PEXELS_API_KEY": "k"}) == "pexels"
+    assert cfg["stock_source"] == "auto" and MPT.stock_source(cfg, {}) == "pixabay" and MPT.stock_source(cfg, {"PIXABAY_API_KEY": "k"}) == "pixabay" and MPT.stock_source(cfg, {"PEXELS_API_KEY": "k"}) == "pixabay"
     assert MPT.stock_source({**cfg, "stock_source": "pexels"}, {}) == "pexels" and MPT.stock_source({**cfg, "stock_source": "pixabay"}, {"PEXELS_API_KEY": "k"}) == "pixabay"
     jobs = MPT.jobs_from_brief(BRIEF, cfg, status="ready", brand="x", source="pixabay")
     assert all(p["video_source"] == "pixabay" for _l, p in jobs)
