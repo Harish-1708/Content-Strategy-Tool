@@ -1,0 +1,291 @@
+{
+ "ask": "Christmas gifting robe for mum",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json), revised by ovh/Mistral-Small-3.2-24B-Instruct-2506, revised by cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "Women buying gifts for their mums, focusing on those who value comfort and practicality.",
+  "concepts": [
+   {
+    "alt_hook": "Give the gift of comfort this Christmas",
+    "angle": "Mum's comfort",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get your SheRobe now and make this Christmas special",
+    "format": "30 second vertical video",
+    "framing": "recipient",
+    "hook": "This Christmas, give mum the gift of cozy comfort",
+    "name": "Cozy Christmas Gift",
+    "never": [
+     "showing the robe in a bathroom",
+     "using pastel colors"
+    ],
+    "product": "the-sherobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "This Christmas, give mum the gift of cozy comfort\nShe's always there for you, now it's time to get her something special\nIntroducing the SheRobe, a comfortable robe for women\nMade with soft materials, it's the perfect gift for any mum\nGet 30% off sitewide, use it to make this Christmas one to remember",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the SheRobe is seen as a desirable gift for mum",
+    "visual_direction": "Show a mum wearing the SheRobe, with a warm and cozy background"
+   },
+   {
+    "alt_hook": "Mum deserves a gift that's both practical and comfortable",
+    "angle": "Practicality",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Get your SheRobe now and make this Christmas special",
+    "format": "30 second vertical video",
+    "framing": "recipient",
+    "hook": "This Christmas, give mum a gift that's both practical and comfortable",
+    "name": "Practical Gift for Mum",
+    "never": [
+     "showing the robe in a sterile environment",
+     "using faux-bro humor"
+    ],
+    "product": "the-sherobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "This Christmas, give mum a gift that's both practical and comfortable\nThe SheRobe is the perfect choice, with its permanently attached belt and deep pockets\nIt's the gift that keeps on giving, all year round\nGet 30% off sitewide, and make this Christmas one to remember",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the practical features of the SheRobe are seen as desirable",
+    "visual_direction": "Show a mum using the practical features of the SheRobe"
+   },
+   {
+    "alt_hook": "Mum deserves a gift that's made with quality and comfort in mind",
+    "angle": "Quality",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Get your SheRobe now and make this Christmas special",
+    "format": "30 second vertical video",
+    "framing": "recipient",
+    "hook": "This Christmas, give mum a gift that's made with quality and comfort in mind",
+    "name": "Quality Gift for Mum",
+    "never": [
+     "showing the robe in a messy environment",
+     "using cursive type"
+    ],
+    "product": "the-sherobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "This Christmas, give mum a gift that's made with quality and comfort in mind\nThe SheRobe is the perfect choice, with its soft and durable design\nIt's the gift that will make her feel special, all year round\nGet 30% off sitewide, and make this Christmas one to remember",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the quality of the SheRobe is seen as a desirable feature",
+    "visual_direction": "Show a mum wearing the SheRobe, with a focus on the quality of the materials"
+   }
+  ],
+  "deliverables": [],
+  "done_when": [
+   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "The offer is stated exactly as written (\"30% off sitewide\") and shown in one place only: a sticker on the opening shot and again on the end card",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [],
+  "dos": [],
+  "framing": {
+   "alternatives": [
+    "buyer"
+   ],
+   "confidence": 0.8,
+   "decision": "recipient",
+   "who": "the person the hooks speak to",
+   "why": "the ask's own words, the brand's rules and voice, the audience and the occasion"
+  },
+  "held_back": [],
+  "key_message": "The SheRobe is the ultimate comfortable and practical gift for mums this Christmas.",
+  "kind": "video",
+  "notes_for_creators": "Please ensure that all concepts are revised to remove exclamation points and to use hook formulas with evidence of performance.",
+  "objective": "To create engaging content that highlights the SheRobe as the perfect Christmas gift for mums, emphasizing comfort, practicality, and quality.",
+  "offer": "30% off sitewide",
+  "offer_placement": "a sticker on the opening shot and again on the end card",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "DudeRobe Christmas Gift for Mum",
+  "tone": "Warm, heartfelt, and practical"
+ },
+ "created": "2026-12-14T15:01:26Z",
+ "drive_link": "https://drive.google.com/file/d/1ZAuZc61FB2jeb2Mv0GbEwH3pq3T2GJgs/view",
+ "framing": {
+  "alternatives": [
+   "buyer"
+  ],
+  "confidence": 0.8,
+  "decision": "recipient",
+  "who": "the person the hooks speak to",
+  "why": "the ask's own words, the brand's rules and voice, the audience and the occasion"
+ },
+ "framing_gaps": [],
+ "id": "BR-0017",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "the pool (lane brief_json), revised by ovh/Mistral-Small-3.2-24B-Instruct-2506, revised by cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "variety: no customer quote is repeated inside this brief or against 10 quote(s) in the brand's saved briefs (0 replaced)",
+  "writer: the pool (lane brief_json): cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "SEO terms: fresh (4 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "validator bank: 0 error(s) and 6 warning(s) (hook_no_formula)",
+  "independent review: revise; Concept 1 (Cozy Christmas Gift), hook/script: The hook never mentions the robe, and the script's 'finest materials' and 'ultimate comfortable robe' are unverifiable claims.; Concept 2 (Practical Gift for Mum), hook: The hook only says 'get mum a gift' and doesn't mention Christmas or the robe, so it doesn't confirm the ask.; Concept 3 (Quality Gift for Mum), hook/script: The hook is too vague to confirm the Christmas gifting robe ask, and 'high-quality materials' is an unverifiable claim.",
+  "variety: no customer quote is repeated inside this brief or against 10 quote(s) in the brand's saved briefs (0 replaced)",
+  "validator bank: 0 error(s) and 6 warning(s) (hook_no_formula)",
+  "independent review: revise; Concept 1, 2, and 3 Hooks and Scripts and Calls to action and Visual directions and Titles and Key message: It uses exclamation points",
+  "automatic revision 1: 0 error(s) and a revise verdict left (was 3 and a revise verdict)",
+  "variety: no customer quote is repeated inside this brief or against 10 quote(s) in the brand's saved briefs (0 replaced)",
+  "validator bank: 0 error(s) and 6 warning(s) (hook_no_formula)",
+  "independent review: revise; Concept 1, 2 and 3 hooks and scripts: The hooks do not match any of the 47 known hook formulas, so there is no evidence about how these shapes perform",
+  "automatic revision 2: 0 error(s) and a revise verdict left (was 0 and a revise verdict)",
+  "time spent: writer 39s, checks and reviewer 119s, automatic revision 1 172s, automatic revision 2 402s; budget 35 minute(s)"
+ ],
+ "offer_check": {
+  "adopted": false,
+  "asked": "30% off sitewide",
+  "attempt_lines": [
+   "offer read: page reader (Jina): JINA_API_KEY is SET (name only; it is the third route and is used when the normal read and the engines did not deliver)",
+   "offer read: normal read read the page [https://duderobe.com/]"
+  ],
+  "attempts": [
+   {
+    "ok": true,
+    "route": "normal read",
+    "url": "https://duderobe.com/",
+    "why": ""
+   }
+  ],
+  "checked_at": "2026-12-14T15:01:26Z",
+  "offer": "30% off sitewide",
+  "pages_read": [
+   "https://duderobe.com/"
+  ],
+  "reason": "",
+  "site_offers": [
+   "Free shipping on all U",
+   "30% off sitewide",
+   "Free pants with 2+ robes",
+   "40% off with 3+ robes",
+   "30% off everything",
+   "Free shipping",
+   "30% OFF"
+  ],
+  "site_phrase": "30% off sitewide",
+  "site_phrase_page": "https://duderobe.com/",
+  "verified": true
+ },
+ "request_id": "",
+ "review": {
+  "checklist": {},
+  "problems": [
+   {
+    "issue": "The hooks do not match any of the 47 known hook formulas, so there is no evidence about how these shapes perform",
+    "where": "Concept 1, 2 and 3 hooks and scripts"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "bazaarlink/bazaarlink/auto:free",
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ],
+  "reviser": [
+   "ovh/Mistral-Small-3.2-24B-Instruct-2506",
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ],
+  "writer": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ]
+ },
+ "rules_digest": "4dfcc03b99ba",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "DudeRobe Christmas Gift for Mum",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Cozy Christmas Gift) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Cozy Christmas Gift) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Practical Gift for Mum) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Practical Gift for Mum) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (Quality Gift for Mum) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (Quality Gift for Mum) alt hook"
+  }
+ ],
+ "violations": []
+}

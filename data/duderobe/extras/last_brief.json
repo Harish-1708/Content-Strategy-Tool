@@ -1,51 +1,20 @@
 {
  "brief": {
-  "audience": "Adult children (25-45) shopping for their mothers, who value practical gifts that get daily use and want to avoid generic presents.",
+  "audience": "Women buying gifts for their mums, focusing on those who value comfort and practicality.",
   "concepts": [
    {
-    "alt_hook": "Stop guessing what mum wants. This is the robe she reaches for every morning.",
-    "angle": "practicality solves the 'wants nothing' problem",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Tap to shop the SheRobe and solve the 'wants nothing' gift problem",
-    "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "You say you want nothing, so this is the one thing you'll wear daily.",
-    "name": "She Says She Wants Nothing",
-    "never": [
-     "showing a mum in a bathroom",
-     "showing floppy sleeves",
-     "using pastel colour grading"
-    ],
-    "product": "the-sherobe",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "You say you want nothing, so this is the one thing you'll wear daily\nThe SheRobe: hooded, deep pockets, belt that stays put\nYou put it on Christmas morning and haven't taken it off\nCoffee, dog walks, late-night reading\nBuilt to help with comfort and practicality\nAs seen on Shark Tank",
-    "size": "9:16 1080x1920",
-    "tests": "whether a 'she says she wants nothing' opening drives higher hold rate than a comfort-first opening",
-    "visual_direction": "Open on giver holding wrapped box, cut to mum opening it, then quick cuts of her wearing the robe making coffee, stepping outside for the dog, reading on the couch, all in the same robe. Natural light, lived-in home, no staged poses."
-   },
-   {
-    "alt_hook": "Why buy three things when one robe does it all?",
-    "angle": "versatility and daily utility",
+    "alt_hook": "Give the gift of comfort this Christmas",
+    "angle": "Mum's comfort",
     "awareness": "Warm",
     "clips": [],
-    "cta": "Get the SheRobe that does the work of three layers",
+    "cta": "Get your SheRobe now and make this Christmas special",
     "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "One robe replaces your hoodie, your blanket, and your winter coat for quick trips outside.",
-    "name": "The Robe That Replaces Three Layers",
+    "framing": "recipient",
+    "hook": "This Christmas, give mum the gift of cozy comfort",
+    "name": "Cozy Christmas Gift",
     "never": [
-     "showing a mum in a bedroom",
-     "showing shirtless or towel-only shots"
+     "showing the robe in a bathroom",
+     "using pastel colors"
     ],
     "product": "the-sherobe",
     "quote": {},
@@ -58,31 +27,27 @@
     "references": [
      "IB-0341"
     ],
-    "script": "One robe replaces your hoodie, your blanket, and your winter coat for quick trips outside\nHood stays up, pockets hold phone and keys, cuffed sleeves stay dry\nYou wear it from 6 am coffee to midnight snack\nThe SheRobe: built to help with comfort and practicality\nAs seen on Shark Tank",
+    "script": "This Christmas, give mum the gift of cozy comfort\nShe's always there for you, now it's time to get her something special\nIntroducing the SheRobe, a comfortable robe for women\nMade with soft materials, it's the perfect gift for any mum\nGet 30% off sitewide, use it to make this Christmas one to remember",
     "size": "9:16 1080x1920",
-    "tests": "whether a 'replaces three layers' value stack outperforms a single-benefit comfort message",
-    "visual_direction": "Split screen or rapid sequence: mum in hoodie, then blanket, then coat, each transition wipes to her in the SheRobe doing the same activity. Text overlays label each layer being replaced. Warm indoor lighting, real home texture."
+    "tests": "Whether the SheRobe is seen as a desirable gift for mum",
+    "visual_direction": "Show a mum wearing the SheRobe, with a warm and cozy background"
    },
    {
-    "alt_hook": "The personalised gift that skips the 'what size' guesswork.",
-    "angle": "personalisation removes gifting friction",
-    "awareness": "Unaware",
+    "alt_hook": "Mum deserves a gift that's both practical and comfortable",
+    "angle": "Practicality",
+    "awareness": "Cold",
     "clips": [],
-    "cta": "Personalise a SheRobe and ship it in time for Christmas",
+    "cta": "Get your SheRobe now and make this Christmas special",
     "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "Add your initials and it becomes the only gift you cannot re-gift.",
-    "name": "Personalised Without the Guesswork",
+    "framing": "recipient",
+    "hook": "This Christmas, give mum a gift that's both practical and comfortable",
+    "name": "Practical Gift for Mum",
     "never": [
-     "showing a mum in a living room",
-     "showing cursive or script type on screen"
+     "showing the robe in a sterile environment",
+     "using faux-bro humor"
     ],
     "product": "the-sherobe",
-    "quote": {
-     "attribution": "Lesley, 2026-12-13 (judge.me widget on the product page, 5 stars, RV-ba61b0f0)",
-     "review_id": "RV-ba61b0f0",
-     "text": "Perfect present for my hard to buy for husband!"
-    },
+    "quote": {},
     "reference_links": [
      {
       "id": "IB-0341",
@@ -92,60 +57,69 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Add your initials and it becomes the only gift you cannot re-gift\nOne size fits most, no guesswork\nHooded, deep pockets, belt that never disappears\nThe SheRobe with personalisation: built to help with comfort and practicality\nAs seen on Shark Tank",
+    "script": "This Christmas, give mum a gift that's both practical and comfortable\nThe SheRobe is the perfect choice, with its permanently attached belt and deep pockets\nIt's the gift that keeps on giving, all year round\nGet 30% off sitewide, and make this Christmas one to remember",
     "size": "9:16 1080x1920",
-    "tests": "whether mentioning personalisation in the hook increases click-through from buyers worried about fit or taste",
-    "visual_direction": "Close up of embroidered initials on chest, pull back to mum wearing robe, smiling, touching the stitching. Cut to giver tapping 'add personalisation' on phone. Clean UI overlay, no decorative fonts."
+    "tests": "Whether the practical features of the SheRobe are seen as desirable",
+    "visual_direction": "Show a mum using the practical features of the SheRobe"
+   },
+   {
+    "alt_hook": "Mum deserves a gift that's made with quality and comfort in mind",
+    "angle": "Quality",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Get your SheRobe now and make this Christmas special",
+    "format": "30 second vertical video",
+    "framing": "recipient",
+    "hook": "This Christmas, give mum a gift that's made with quality and comfort in mind",
+    "name": "Quality Gift for Mum",
+    "never": [
+     "showing the robe in a messy environment",
+     "using cursive type"
+    ],
+    "product": "the-sherobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "This Christmas, give mum a gift that's made with quality and comfort in mind\nThe SheRobe is the perfect choice, with its soft and durable design\nIt's the gift that will make her feel special, all year round\nGet 30% off sitewide, and make this Christmas one to remember",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the quality of the SheRobe is seen as a desirable feature",
+    "visual_direction": "Show a mum wearing the SheRobe, with a focus on the quality of the materials"
    }
   ],
-  "deliverables": [
-   "3 vertical videos (9:16 1080x1920) at 30 seconds each",
-   "Each video delivered with main hook and alt hook as separate versions",
-   "All on-screen text compliant with brand guidelines",
-   "No banned words or characters in any asset"
-  ],
+  "deliverables": [],
   "done_when": [
    "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
    "Every concept is delivered at its own size: 9:16 1080x1920",
+   "The offer is stated exactly as written (\"30% off sitewide\") and shown in one place only: a sticker on the opening shot and again on the end card",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
-  "donts": [
-   "No em dashes",
-   "No exclamation points",
-   "No banned words",
-   "No bathroom primary setting",
-   "No floppy sleeves visible",
-   "No pastel colour grading",
-   "No cursive or script type",
-   "No center-aligned long copy",
-   "No stock couple or group poses",
-   "No faux-bro language"
-  ],
-  "dos": [
-   "Lead with the gifting problem, not the product features",
-   "Show the robe in real daily moments: coffee, dog, couch, porch",
-   "Use natural home lighting, no studio white",
-   "Keep on-screen text left-aligned, sans-serif, sentence case",
-   "Include the approved claim 'As seen on Shark Tank' once per video"
-  ],
+  "donts": [],
+  "dos": [],
   "framing": {
    "alternatives": [
-    "recipient"
+    "buyer"
    ],
-   "confidence": 0.85,
-   "decision": "buyer",
-   "who": "the adult child choosing the gift",
-   "why": "The ask specifies 'Christmas gifting robe for mum' ,  the purchaser decides, the mother receives; IB-0341 frames the gift for someone who claims they want nothing, which is the buyer's challenge."
+   "confidence": 0.8,
+   "decision": "recipient",
+   "who": "the person the hooks speak to",
+   "why": "the ask's own words, the brand's rules and voice, the audience and the occasion"
   },
   "held_back": [],
-  "key_message": "The SheRobe solves the 'she says she wants nothing' problem with a hooded robe she will actually wear every day.",
+  "key_message": "The SheRobe is the ultimate comfortable and practical gift for mums this Christmas.",
   "kind": "video",
-  "notes_for_creators": "The SheRobe is the women's hooded robe. Personalisation is an add-on (duderobe-personalization). The claim 'As seen on Shark Tank' is approved for use. Customer quote RV-ba61b0f0 is verbatim from the 9 Sept 2026 Judge.me export and may be used in concept 3. Do not state prices, discounts, or shipping offers. SEO terms to weave in naturally: robe, comfortable robe, christmas gift, quality robe, gift card, indoorcamo.",
-  "objective": "Create scroll-stopping vertical videos that position the SheRobe as the go-to Christmas gift for mums who say they want nothing, driving product page visits and purchases.",
-  "offer": "",
-  "offer_placement": "",
+  "notes_for_creators": "Please ensure that all concepts are revised to remove exclamation points and to use hook formulas with evidence of performance.",
+  "objective": "To create engaging content that highlights the SheRobe as the perfect Christmas gift for mums, emphasizing comfort, practicality, and quality.",
+  "offer": "30% off sitewide",
+  "offer_placement": "a sticker on the opening shot and again on the end card",
   "seo": {
    "edited_by_human": false,
    "made_at": "2026-12-10T04:37:42Z",
@@ -164,60 +138,11 @@
    "title": "every year dads say they want comfortable robes"
   },
   "title": "DudeRobe Christmas Gift for Mum",
-  "tone": "Warm, thoughtful, practical"
+  "tone": "Warm, heartfelt, and practical"
  },
- "created": "2026-12-14T12:24:56Z",
- "id": "BR-0016",
+ "created": "2026-12-14T15:01:26Z",
+ "id": "BR-0017",
  "status": "needs review",
  "title": "DudeRobe Christmas Gift for Mum",
- "violations": [
-  {
-   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
-   "rule": "claim_status",
-   "severity": "warn",
-   "where": "concept 1 (She Says She Wants Nothing) script"
-  },
-  {
-   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
-   "rule": "claim_status",
-   "severity": "warn",
-   "where": "concept 2 (The Robe That Replaces Three Layers) script"
-  },
-  {
-   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
-   "rule": "claim_status",
-   "severity": "warn",
-   "where": "concept 3 (Personalised Without the Guesswork) script"
-  },
-  {
-   "message": "the offer '50% off 2+' could not be verified on the brand's own site just now, so it is not in this brief: the site's offers today are: Free shipping on all U; 30% off sitewide; Free pants with 2+ robes; 40% off with 3+ robes; 30% off everything; Free shipping; 30% OFF; 15% off. None of them matches '50% off 2+' (the amount, every condition such as 'over $128' or 'with 3+ robes', and for an offer with no number the wording must all be on the site)",
-   "rule": "offer_unverified",
-   "severity": "error",
-   "where": "offer"
-  },
-  {
-   "message": "NEEDS_REVIEW: \"The claim 'As seen on Shark Tank' is approved for use.\": the ledger says unverified: read 2026-11-27: \"Less than three months after the Kickstarter launched, with no product even in the country yet, I was standing in front of the Sharks on national television pitching what would become the most popular men’s hooded robe ever made.\"",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "notes_for_creators"
-  },
-  {
-   "message": "NEEDS_REVIEW: \"As seen on Shark Tank\": the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC’s Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men’s Health, Esquire, Inked, and Newsweek.\"",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 1 (She Says She Wants Nothing) script"
-  },
-  {
-   "message": "NEEDS_REVIEW: \"As seen on Shark Tank\": the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC’s Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men’s Health, Esquire, Inked, and Newsweek.\"",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 2 (The Robe That Replaces Three Layers) script"
-  },
-  {
-   "message": "NEEDS_REVIEW: \"As seen on Shark Tank\": the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC’s Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men’s Health, Esquire, Inked, and Newsweek.\"",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 3 (Personalised Without the Guesswork) script"
-  }
- ]
+ "violations": []
 }
