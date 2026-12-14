@@ -103,8 +103,12 @@ def judge_candidates(router, brand, candidates, entities, now, budget_seconds=No
         if missing:
             notes.append(f"the AI gave no usable verdict for {len(missing)} of {len(batch)} candidate(s)")
     spent = clock() - began
-    if candidates and verdicts:
+    if candidates:                                                                           # FOLLOW-UP 36: said on EVERY run, with an explicit zero or n/a, so a run with nothing judged is read as such and not as a missing line
         notes.append(f"judge throughput: {len(verdicts)} verdict(s) from {len(candidates)} candidate(s) in {spent / 60:.1f} min = {len(verdicts) / max(spent / 60, 0.01):.2f} a minute")
+    else:
+        notes.append("judge throughput: n/a (0 candidates were asked: nothing stood above the floor, or the queue was empty)")
+    seconds = [v["second"] for v in verdicts.values() if v.get("second")]
+    notes.append(f"judge second provider: {len(seconds)} second answer(s) asked, {sum(1 for s in seconds if s.get('agrees'))} agreed with the first, {sum(1 for s in seconds if not s.get('agrees'))} disagreed (a disagreement stays with a person), {sum(1 for s in seconds if s.get('agrees') and s.get('confidence', 0) >= AUTO_DECIDE_CONFIDENCE)} at or above {AUTO_DECIDE_CONFIDENCE}")
     return verdicts, notes
 
 
