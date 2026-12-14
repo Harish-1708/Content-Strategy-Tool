@@ -3,6 +3,7 @@ size and confidence; report also saves data/<brand>/extras/creative_intel.json a
 gate runs the same bank, the same sample brief and the same golden set for every brand with no brand-specific code (the Defi gate)."""
 import argparse
 import json
+import os
 from pathlib import Path
 
 import yaml
@@ -205,6 +206,17 @@ def _keep_clips(args, made, now, drive_client=None):
     return f"{len(got)} clip(s) kept in Drive ({name} / Drafts)" + (": " + "; ".join(f"{k} {v}" for k, v in got.items()) if got else "") + (f"; NOT kept: {'; '.join(f'{k}: {v}' for k, v in errors.items())}" if errors else "")
 
 
+def _youtube_mechanism_search(api, now):
+    """(query, n) -> (rows, said) from the official YouTube search (the most-viewed videos for a mechanism query), each row in the corpus video shape."""
+    from .observatory import corpus as CORPUS
+
+    def search(q, n):
+        hits = api.search(q, "video", n)
+        ids = [h.get("id", {}).get("videoId") for h in hits if isinstance(h.get("id"), dict) and h["id"].get("videoId")]
+        return [CORPUS.video_record(it, now) for it in api.videos(ids)] if ids else [], "official YouTube search, most viewed"
+    return search
+
+
 def run_inspiration(args, store, now, client=None, archive=None):
     """F16 N4: the inspiration lane. References from outside the brands' own corner (the owner's inbox, public archive queries, posts the brand filter set aside) are judged on creative MECHANISM and adapted to EVERY brand
     folder; saved as data/_shared/inspiration.json (proposals only). Brand-agnostic: the brand list is the folders under brands/."""
@@ -216,10 +228,17 @@ def run_inspiration(args, store, now, client=None, archive=None):
         return 0
     slugs = list_brand_slugs(args.brands_dir)
     brands = [INS.brand_input(slug, args.data_dir, args.brands_dir) for slug in slugs]
-    refs, notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)))
+    from . import youtube_collect as YT
+    yt_api = YT.default_api(os.environ, args.data_dir, now)
+    yt_search = None if yt_api is None else _youtube_mechanism_search(yt_api, now)                      # FOLLOW-UP 37 item 1: YouTube is a source of mechanism references (official API, same item shape); no key means the line says so
+    day = int(now[8:10]) + 31 * int(now[5:7]) if len(str(now)) >= 10 else 0
+    refs, notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day)
     print(f"inspiration: {len(refs)} reference(s) to judge from {len({r['source'] for r in refs})} source kind(s); {len(brands)} brand(s) to adapt for")
     for n in notes[:6]:
         print(f"inspiration: {n}")
+    for n in notes[6:]:
+        if n.startswith(("inspiration: YouTube", "inspiration: where the candidates came from")):                 # the YouTube source and the per-source counts are always shown, never cut by the six-line cap
+            print(n)
     if client is None:
         from . import cli as CLI
         client = CLI._job_client(CLI._routed(CLI._claude(__import__("contentintel.collectors", fromlist=["x"]).load_collector_settings(getattr(args, "research_config", "research.yaml"))), "planning", args, store), "inspiration")

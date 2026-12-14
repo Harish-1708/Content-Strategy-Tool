@@ -14,7 +14,7 @@ import yaml
 CONFIG = "inspiration.yaml"
 SHARED = Path("_shared") / "inspiration.json"
 KEEP = 80
-DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25}}
+DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25}, "youtube_queries_per_run": 5, "youtube_per_query": 6}
 MARKETING_VERSION = 2                                                                # F27 2.3: a judgment made by an older prompt is made again (the first one gave 0.8 resonance to 77 of 80 references)
 BATCH = 8                                                                            # references judged side by side in ONE call, so the model has to rank them against each other
 
@@ -150,7 +150,19 @@ def _key(text):
     return re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip()[:90]
 
 
-def gather(cfg, data_dir, brand_slugs, archive_search, now_year=""):
+def youtube_queries(cfg, day_number):
+    """The mechanism and occasion queries asked of YouTube in THIS run: a rotating window over all of them (so the keywords are fresh each day and cover the whole list over time), `youtube_queries_per_run` of them. Derived from the same
+    configured queries as the archive, never a list of its own. Returns (queries, 'k of n, window starting at i')."""
+    allq = list(cfg["queries"]) + [f"{o} nostalgia montage" for o in cfg["occasions"]] + [f"{o} POV" for o in cfg["occasions"]]
+    n, k = len(allq), max(0, int(cfg.get("youtube_queries_per_run", 0)))
+    if not n or not k:
+        return [], "0 of 0 (no query or the YouTube source is set to 0)"
+    k = min(k, n)
+    start = (int(day_number) * k) % n
+    return [allq[(start + t) % n] for t in range(k)], f"{k} of {n}, window starting at {start}"
+
+
+def gather(cfg, data_dir, brand_slugs, archive_search, now_year="", youtube_search=None, day_number=0):
     """[{id, source, title, text, url}] the references to judge, freshest sources first: the owner's inbox, then archive posts for each configured mechanism query (and each occasion), then posts any brand's filter set aside.
     Read on every run: nothing is cached, so the lane follows what is current."""
     out, seen = [], set()
@@ -178,6 +190,20 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year=""):
         notes.append(said)
         for r in rows:
             add("archive", r.get("title"), r.get("body"), r.get("url", ""), {"upvotes": r.get("score") or r.get("upVotes"), "comments": r.get("numComments") or r.get("num_comments") or r.get("numberOfComments"), "posted": str(r.get("createdAt") or r.get("created_utc") or "")[:10], "community": r.get("subreddit")})          # F27 2.3: the archive rows say numComments and createdAt: the old keys never matched, which is why trend had no numbers
+    yq, window = youtube_queries(cfg, day_number)
+    yt_said = []
+    if youtube_search is None:
+        yt_said.append("inspiration: YouTube source: not used this run (no YouTube API key or search given)")
+    else:
+        for q in yq:
+            try:
+                rows, said = youtube_search(q, cfg.get("youtube_per_query", 6))
+            except Exception as exc:                                                       # noqa: BLE001 - a failed query is said and the others go on
+                rows, said = [], f"failed: {exc.__class__.__name__}: {str(exc)[:80]}"
+            yt_said.append(f"inspiration: YouTube query {q!r}: {len(rows)} row(s)" + (f" ({said})" if said else ""))
+            for r in rows:
+                add("youtube", r.get("title"), r.get("description_line") or r.get("text"), r.get("url", ""), {"views": r.get("views"), "likes": r.get("likes"), "comments": r.get("comments"), "posted": str(r.get("published_at") or "")[:10]})
+        yt_said.append(f"inspiration: YouTube source: {len(yq)} quer{'y' if len(yq) == 1 else 'ies'} asked ({window}); duplicates are dropped before judging")
     for slug in brand_slugs:
         try:
             dropped = json.loads((Path(data_dir) / slug / "extras" / "reddit_dropped.json").read_text(encoding="utf-8")).get("dropped", [])
@@ -190,6 +216,8 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year=""):
     from collections import Counter
     by_source = Counter(r["source"] for r in out)
     notes.append(f"inspiration: archive query retry: {retries} timed-out quer{'y' if retries == 1 else 'ies'} asked once more, {retry_ok} answered" if retries else "inspiration: archive query retry: 0 (no query timed out this run)")
+    notes.extend(yt_said)
+    by_source = Counter(r["source"] for r in out)
     notes.append("inspiration: where the candidates came from: " + (", ".join(f"{n} from {src}" for src, n in sorted(by_source.items())) or "nowhere (0 gathered)") + f"; {len(queries)} cross-industry mechanism/occasion quer{'y' if len(queries) == 1 else 'ies'} asked, {len(cfg['inbox'])} owner-inbox reference(s), {len(brand_slugs)} brand(s) checked for set-aside posts")
     return out[:cfg["max_judged"] * 2], notes
 

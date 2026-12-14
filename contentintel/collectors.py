@@ -244,7 +244,9 @@ def parse_collect_config(data, where):
             raise CollectError(f"{where} ads.pages item {n} must be a https://www.facebook.com/... address")
         pages.append(item.strip())
     social = data.get("social") or {}
-    _keys(social, ("tiktok", "instagram", "facebook", "reddit"), f"{where} social")
+    _keys(social, ("tiktok", "instagram", "facebook", "reddit", "youtube"), f"{where} social")
+    youtube = social.get("youtube") or {}
+    _keys(youtube, ("channels",), f"{where} social.youtube")
     tiktok = social.get("tiktok") or {}
     _keys(tiktok, ("hashtags", "profiles", "searches"), f"{where} social.tiktok")
     instagram = social.get("instagram") or {}
@@ -278,6 +280,7 @@ def parse_collect_config(data, where):
                    "searches": _strings(tiktok.get("searches"), f"{where} social.tiktok.searches")},
         "instagram": {"hashtags": _strings(instagram.get("hashtags"), f"{where} social.instagram.hashtags")},
         "facebook": {"pages": _strings(facebook.get("pages"), f"{where} social.facebook.pages")},
+        "youtube": {"channels": _strings(youtube.get("channels"), f"{where} social.youtube.channels")},
         "reddit": {"searches": _strings(reddit.get("searches"), f"{where} social.reddit.searches"),
                    "subreddits": _strings(reddit.get("subreddits"), f"{where} social.reddit.subreddits")},
         "deep_research": {"questions": _strings(deep.get("questions"), f"{where} deep_research.questions"),

@@ -1057,6 +1057,7 @@ def _collect(args, store):
         return 0
     browser_cfg = browser_mod.load_browser_settings(args.browser_config)
     wanted = [n.strip() for n in args.sources.split(",") if n.strip()] or list(collectors_mod.BROWSER_SOURCES)
+    wanted = [n for n in wanted if n != "youtube"] or ([] if args.sources.strip() == "youtube" else list(collectors_mod.BROWSER_SOURCES))     # youtube is its own collector (contentintel/youtube_collect.py), run after these
     unknown = [n for n in wanted if n not in collectors_mod.SOURCES]
     if unknown:
         print(f"Error: unknown source {', '.join(unknown)} (choose from {', '.join(collectors_mod.SOURCES)})")
@@ -1154,7 +1155,7 @@ def _collect(args, store):
         for r in bad:
             print(f"::error::{r['source']} check failed: {r['detail']}")
         return 1 if bad else 0
-    if not [s for s in wanted if usable(s)]:
+    if wanted and not [s for s in wanted if usable(s)]:
         print("Collection skipped: no login or key is set for any chosen source.")
         for s in wanted:
             site = collectors_mod.SITE_OF[s]
@@ -1177,6 +1178,14 @@ def _collect(args, store):
     _save_health(health_ledger, store, args)
     ledger = None if args.dry_run else research_mod.Ledger(store.load_usage(), now[:7])
     print(collectors_mod.format_collect_report(result, settings, ledger))
+    if "youtube" in (args.sources or "youtube") or not args.sources.strip():                 # FOLLOW-UP 37 item 2: YouTube is on by default (official route, then the page reader); a --sources list that leaves it out leaves it out
+        from . import offers as offers_mod
+        from . import youtube_collect as yt_mod
+        from .research import load_brand_research
+        env = os.environ
+        for line in yt_mod.run(brands, store, env=env, now=now, run_id=secrets.token_hex(4), configs={b.slug: load_brand_research(b, args.brands_dir)["collect"] for b in brands},
+                               get_home=offers_mod._get, api=yt_mod.default_api(env, store.data_dir, now), page_reader=yt_mod.default_page_reader(env), dry_run=bool(args.dry_run)):
+            print(line)
     for name in result.problems_for:
         print(f"::error::{name}: the login did not work. Re-export the dummy account's cookies (see browser.yaml)."
               if name != "apify" else "::error::apify: the token was rejected. Check the APIFY_TOKEN secret.")

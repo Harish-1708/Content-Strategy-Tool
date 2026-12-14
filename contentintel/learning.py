@@ -10,6 +10,7 @@ Stage 6 learns from PUBLIC ENGAGEMENT (reactions, comments and shares on public 
     It is a proxy: reactions, comments and shares are resonance, not conversion, and a dark post (an ad that never existed as a Page post) has no public counterpart at all. Both limits are written into every report."""
 import csv
 import os
+from pathlib import Path
 import difflib
 import io
 import math
@@ -482,11 +483,28 @@ def run_learn(args, store, now):
     pub = public_learning(store, args.brand)                                          # F26: the public-signal lesson is refreshed with every engagement run
     for line in pub["lines"]:
         print(f"{args.brand}: {line}")
-    for line in stage6_lines(args.brand, before_eng, cov, matches, posts, page_level, before_lesson, pub["lines"]):
+    for line in stage6_lines(args.brand, before_eng, cov, matches, posts, page_level, before_lesson, pub["lines"]) + [observatory_ideabank_line(store, args.brand)]:
         print(line)
     if pub["lines"]:
         store.write_extra(args.brand, "learning_public", dict(pub, at=now))
     return 0
+
+
+def observatory_ideabank_line(store, slug):
+    """FOLLOW-UP 37 item 5: how many Idea Bank items came from the Observatory (source_item_id 'observatory:...') and where they stand: kept, removed (judged not useful), anything else. Counted from the saved Idea Bank file now, with an explicit zero."""
+    import json as _json
+    path = Path(store.data_dir) / slug / "ideabank" / "items.json"
+    try:
+        data = _json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return f"{slug}: Stage 6 Observatory to Idea Bank: no Idea Bank file yet ({slug}/ideabank/items.json): 0 Observatory items (explicit zero)"
+    items = data.get("items", []) if isinstance(data, dict) else []
+    items = list(items.values()) if isinstance(items, dict) else list(items)
+    mine = [i for i in items if isinstance(i, dict) and str(i.get("source_item_id", "")).startswith("observatory:")]
+    states = {}
+    for i in mine:
+        states[i.get("state") or "no state"] = states.get(i.get("state") or "no state", 0) + 1
+    return (f"{slug}: Stage 6 Observatory to Idea Bank: {len(mine)} of {len(items)} Idea Bank item(s) came from the Observatory (" + (", ".join(f"{k} {v}" for k, v in sorted(states.items())) if mine else "0: explicit zero") + ")")
 
 
 def stage6_lines(slug, before, cov, matches, posts, page_level, before_lesson, after_lesson):
