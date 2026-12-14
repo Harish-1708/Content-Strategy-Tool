@@ -392,7 +392,7 @@
    "variant_count": 4,
    "variants": [
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 48201601810670,
      "options": [

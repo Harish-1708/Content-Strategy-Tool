@@ -449,7 +449,7 @@
      "title": "Desert Camo / L-XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50310722715934,
      "options": [
@@ -639,7 +639,7 @@
      "title": "Black / Youth (5-9 Year Old)"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 47532988793118,
      "options": [
@@ -2034,7 +2034,7 @@
      "title": "Grey / 2XL-3XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 47315796820254,
      "options": [
@@ -2900,7 +2900,7 @@
      "title": "Mauve / Small/Medium"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974342942,
      "options": [
