@@ -9294,22 +9294,27 @@
       "cost_usd": 0.0,
       "requests": 3,
       "tokens": 0
+     },
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 683
      }
     },
     "by_model": {
      "glm-4.7-flash": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 0,
-      "tokens_out": 0
+      "requests": 4,
+      "tokens_in": 70,
+      "tokens_out": 613
      }
     },
     "cost_usd": 0.0,
     "failures": 3,
-    "latency_ms": 0,
-    "requests": 3,
-    "tokens_in": 0,
-    "tokens_out": 0
+    "latency_ms": 30966,
+    "requests": 4,
+    "tokens_in": 70,
+    "tokens_out": 613
    }
   }
  }

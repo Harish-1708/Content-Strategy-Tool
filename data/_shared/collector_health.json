@@ -17816,16 +17816,9 @@
   },
   "ai:zhipu|gateway": {
    "acceptance": null,
-   "consecutive_failures": 6,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-03T10:24:02Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-03T10:24:55Z",
      "code": "RATE_LIMITED",
@@ -19218,6 +19211,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-14T13:28:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 30966,
+     "ok": true
     }
    ],
    "last_error": {
@@ -19225,7 +19225,7 @@
     "code": "RATE_LIMITED",
     "message": "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.7-flash'; use \"auto\" to allow other models."
    },
-   "last_success": "2026-12-13T08:53:58Z",
+   "last_success": "2026-12-14T13:28:07Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:zhipu",
