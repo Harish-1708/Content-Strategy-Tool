@@ -2,10 +2,10 @@
  "brief": "",
  "brief_title": "",
  "cost_usd": 0.0,
- "ended": "2026-12-14T07:21:27.012000Z",
+ "ended": "2026-12-14T12:55:36.003000Z",
  "run": "openmontage-defi_snacks-2026-12-14",
- "seconds": 0.012,
- "started": "2026-12-14T07:21:27Z",
+ "seconds": 0.003,
+ "started": "2026-12-14T12:55:36Z",
  "status": "stopped",
  "steps": [
   {
@@ -15,7 +15,7 @@
    "note": "no brief, or its status is not 'ready', or it has an error violation: nothing is rendered from it",
    "output": "not ready",
    "provider": "",
-   "seconds": 0.01,
+   "seconds": 0.0,
    "status": "failed",
    "step": "script check",
    "tool": "brief"
