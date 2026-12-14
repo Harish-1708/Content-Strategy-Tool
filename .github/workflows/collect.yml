@@ -243,6 +243,8 @@ jobs:
           TIKTOK_PASSWORD: ${{ secrets.TIKTOK_PASSWORD }}
           GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 34 §2.1: wired so the route that uses it can say SET (name only)
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}          # FOLLOW-UP 34 §2.1: wired so the route that uses it can say SET (name only)
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
@@ -390,6 +392,8 @@ jobs:
           BRAND: ${{ inputs.brand }}
           MODE: ${{ inputs.mode }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 34 §2.1: wired so the route that uses it can say SET (name only)
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}          # FOLLOW-UP 34 §2.1: wired so the route that uses it can say SET (name only)
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}

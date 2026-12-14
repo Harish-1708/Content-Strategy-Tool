@@ -99,6 +99,7 @@ jobs:
           set -o pipefail
           python -m pytest -q -rs -p no:cacheprovider 2>&1 | tee pytest.log          # -rs: every skipped test is listed with its reason in the log
           # FOLLOW-UP 33 §1.1: the exact count line goes into the run summary, so it can be read without opening the log
+          echo "::notice title=Tests::$(grep -E '[0-9]+ passed' pytest.log | tail -1)"          # an annotation too: it can be read through the API without opening the log
           { echo "### Tests: $(grep -E '^[0-9]+ (passed|failed)|[0-9]+ passed' pytest.log | tail -1)"; echo; echo "Skipped tests, with the reason each was skipped:"; grep -E '^SKIPPED' pytest.log | sed 's/^SKIPPED //' | sort | uniq -c | sort -rn | head -12; } >> "$GITHUB_STEP_SUMMARY"
 
   # The sabotage checks break the code on purpose to prove the tests notice. They are split so that no job comes near GitHub's six-hour limit.

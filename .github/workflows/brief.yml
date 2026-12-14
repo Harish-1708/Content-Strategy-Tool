@@ -151,6 +151,19 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
+      - name: Install the page engines for the offer read (only when an offer is given)
+        if: ${{ inputs.offer != '' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          # FOLLOW-UP 34 §2.2: Brief #41's offer read tried the engine chain and got 'agent-browser: exit 127 (not found)'. The same engines engine-proof uses are installed here, in the same order the chain tries them.
+          mkdir -p "$HOME/bin"
+          npm install -g agent-browser && agent-browser install --with-deps && echo "engine installed: agent-browser" || echo "engine NOT installed: agent-browser (the chain goes on to the next engine)"
+          curl -fL -o "$HOME/bin/lightpanda" https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86_64-linux && chmod a+x "$HOME/bin/lightpanda" && echo "engine installed: lightpanda" || echo "engine NOT installed: lightpanda (the chain goes on to the next engine)"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          python -m pip install playwright && python -m playwright install --with-deps chromium && echo "engine installed: chrome (playwright)" || echo "engine NOT installed: chrome (playwright)"
+
       - name: Write the brief
         id: brief
         continue-on-error: true
@@ -170,6 +183,7 @@ jobs:
           INCLUDE_MAYBE: ${{ inputs.include_maybe }}
           FRAMING_ONLY: ${{ inputs.framing_only }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 34 §2.1: the offer read's third route (Brief #41 printed 'JINA_API_KEY is NOT SET' because this line was missing)
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
           SHEET_SHARE_EMAIL: ${{ secrets.SHEET_SHARE_EMAIL }}

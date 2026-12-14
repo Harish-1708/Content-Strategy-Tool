@@ -180,6 +180,7 @@ jobs:
           TIKTOK_PASSWORD: ${{ secrets.TIKTOK_PASSWORD }}
           GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 34 §2.1: wired so the route that uses it can say SET (name only)
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
