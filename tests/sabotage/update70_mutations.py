@@ -1648,3 +1648,16 @@ U94A = [
     ('u94-src-wired', 'contentintel/intel_cli.py', '    for line in INS.source_lines(record, gathered, said):', '    for line in []:', 'the Inspiration command prints no per-source lines'),
     ('u94-src-judged', 'contentintel/inspiration.py', 'judged = sum(1 for i in kept if i.get("marketing")) + sum(1 for a in away if a.get("marketing"))', 'judged = 0', 'per-source judged counts are always 0'),
 ]
+
+
+U95A = [
+    ('u95-judge-outcome-wired', 'contentintel/observatory/judge.py', '    notes.append(auto_decide_outcome(verdicts))\n', '', 'the judge prints no auto-decide outcome line'),
+    ('u95-judge-reason-brand', 'contentintel/observatory/judge.py', 'else "no second provider could be asked" if "no second provider could be asked" in text', 'else "other" if "no second provider could be asked" in text', 'a verdict with no second provider is filed under other'),
+    ('u95-judge-reason-record', 'contentintel/observatory/judge.py', '                    verdicts[key]["left_reason"] = left_reason(note)', '                    pass', 'a verdict left for a person gets no named reason'),
+    ('u95-judge-outcome-count', 'contentintel/observatory/judge.py', 'auto = [v for v in vs if v.get("auto")]\n    approved = sum', 'auto = []\n    approved = sum', 'every verdict is counted as left for a person'),
+    ('u95-judge-outcome-na', 'contentintel/observatory/judge.py', 'return "judge auto-decide outcome: n/a (0 verdicts this run)"', 'return ""', 'an empty run says nothing about the outcome'),
+    ('u95-acc-wired', 'contentintel/acceptance.py', '    lines += fallback_lines(results)\n', '', 'Acceptance prints no fallback lines'),
+    ('u95-acc-single', 'contentintel/acceptance.py', 'if not others:\n                out.append(f"  fallback for {source}/{b[\'route\']} ({b[\'status\']}): no second route is configured', 'if False:\n                out.append(f"  fallback for {source}/{b[\'route\']} ({b[\'status\']}): no second route is configured', 'a single-route source claims another route exists'),
+    ('u95-acc-still-read', 'contentintel/acceptance.py', '(" (the source is still read)" if any(o["status"] == "passed" for o in others) else " (none passed: the source is unread)")', '" (the source is still read)"', 'a source whose other routes all failed is called still read'),
+    ('u95-acc-parked', 'contentintel/acceptance.py', '    lines.append(PARKED_SITES_LINE)\n', '', 'Boss and Xiaohongshu are not named in the Acceptance report'),
+]
