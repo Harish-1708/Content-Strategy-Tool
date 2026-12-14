@@ -1,0 +1,22 @@
+name: In-use audit
+# FOLLOW-UP 41 items 9 and 10: one click prints, per feature that came from an outside repository (ArcReel, OpenMontage, Agent-Reach, Scrapling, FreeLLMAPI, the skills), whether it is called by production code and named by a workflow.
+# The same click prints the Phase 2 pre-move check (item 8). Static evidence read from the repository files: nothing is called, nothing is spent, no secret is used, nothing is saved. Exit 1 when a feature is defined only or not found, so it is seen.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Print the in-use audit and the Phase 2 pre-move check
+        run: |
+          set -o pipefail
+          code=0
+          python -m contentintel.inuse_audit 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel.premove 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          exit "$code"
