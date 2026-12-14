@@ -164,6 +164,75 @@ def looks_like_challenge(status, html, title=""):
     return any(word in blob for word in CHALLENGE_WORDS)
 
 
+DEBUG_DIR = Path("debug") / "session-debug"
+CLASSES = (("login wall", ("log in", "sign in", "log into", "create new account")), ("checkpoint", ("checkpoint", "confirm your identity", "suspicious", "verify your account")),
+           ("error page", ("something went wrong", "server error", "internal server error", "this page isn't available", "service unavailable", "bad gateway")))
+
+
+def _page_class(status, html, title):
+    """What the page the worker saw WAS, in plain words: an error page (5xx), a challenge, a checkpoint, a login wall, empty or a normal page."""
+    blob = (str(title) + " " + str(html or "")[:30000]).lower()
+    if int(status or 0) >= 500:
+        return f"platform error page (HTTP {status})"
+    if looks_like_challenge(status, html, title):
+        return "bot-check / challenge page"
+    if not html:
+        return "empty answer (no page body)"
+    for name, words in CLASSES:
+        if any(w in blob for w in words):
+            return name
+    return "normal page with no login-wall, checkpoint or error marker"
+
+
+def _redact(text, session):
+    """The page sample with every cookie VALUE of the stored session removed (names stay): nothing secret is ever written."""
+    out = str(text or "")
+    try:
+        values = [str(v) for v in session.cookie_jar().values() if v and len(str(v)) >= 6]
+    except Exception:                                                                      # noqa: BLE001
+        values = []
+    for v in values:
+        out = out.replace(v, "[REDACTED]")
+    return out
+
+
+def debug_evidence(platform, spec, res, session, streak, second=None):
+    """FOLLOW-UP 32 RF13 (Facebook CANNOT CHECK 500 with no debug): everything that makes a CANNOT CHECK / BLOCKED diagnosable without guessing: the exact page asked for, the status and redirect chain, the worker/engine used, what the worker saw (title, class of page, markers), size, timing, the second attempt WITHOUT the session (is it the platform or the session?), a sanitised page sample on disk and the verdict on why. Names only for secrets."""
+    html = res.get("html") or ""
+    status = int(res.get("status") or 0)
+    ev = {"url_requested": spec["check_url"], "final_url": res.get("final_url") or spec["check_url"], "status": status, "redirects": list(res.get("redirects") or res.get("redirect_chain") or []) or ([res.get("final_url")] if res.get("final_url") and res.get("final_url") != spec["check_url"] else []),
+          "worker": res.get("fetched_with") or "Scrapling worker (stealth browser, stored session cookies by name)", "title": S.page_evidence(platform, res.get("final_url") or "", html, status, res.get("text") or "").get("title", ""),
+          "page_class": _page_class(status, html, ""), "bytes": len(html.encode("utf-8", "ignore")), "elapsed_ms": res.get("elapsed_ms") or res.get("duration_ms"), "worker_error": str((res.get("error") or {}).get("message") or "")[:200].split("Call log:")[0].strip(),
+          "cookies_sent_names": sorted(session.cookie_jar()) if session is not None else [], "cannot_check_streak": streak}
+    if second is not None:
+        s_html, s_status = second.get("html") or "", int(second.get("status") or 0)
+        ev["second_attempt_without_session"] = {"route": "same worker, no stored session (is the platform itself answering?)", "status": s_status, "page_class": _page_class(s_status, s_html, ""), "bytes": len(s_html.encode("utf-8", "ignore"))}
+        ev["why"] = ("the platform answers the same error to a visit with NO session as well, so this is the platform or this runner's address, not the stored session" if s_status == status and status >= 500 else
+                     "the same page loads without the session (status %s) but failed with it: look at the session (a bad or half-expired capture)" % s_status if s_status and s_status < 400 else
+                     "both attempts failed differently (with session %s, without %s): worker or network trouble, not judged" % (status, s_status))
+    else:
+        ev["why"] = "no second attempt could be made"
+    ev["who_acts_next"] = ("nobody needs to act on the cookie: the platform answered an error even without it; the check repeats every Acceptance run" if "NO session" in ev["why"] else "Harish only if the without-session page loads and the session still fails; otherwise nothing: the check repeats next run")
+    try:
+        DEBUG_DIR.mkdir(parents=True, exist_ok=True)
+        sample = _redact(html, session)[:4000]
+        (DEBUG_DIR / f"{platform}.html").write_text(sample, encoding="utf-8")
+        (DEBUG_DIR / f"{platform}.json").write_text(json.dumps(ev, indent=2, default=str), encoding="utf-8")
+        ev["artifact"] = f"{DEBUG_DIR}/{platform}.json and .html (the 'debug' artifact of this run; cookie values removed)"
+    except OSError as exc:
+        ev["artifact"] = f"could not be written ({exc.__class__.__name__})"
+    return ev
+
+
+def debug_lines(platform, ev):
+    """The evidence as printed lines (names only)."""
+    sec = ev.get("second_attempt_without_session") or {}
+    return [f"{platform} debug: asked {ev['url_requested']} -> final {ev['final_url']}, HTTP {ev['status']}, redirects {ev['redirects'] or 'none'}, {ev['bytes']} bytes, via {ev['worker']}",
+            f"{platform} debug: the worker saw: {ev['page_class']}; title '{str(ev['title'])[:80]}'; cookie names sent {', '.join(ev['cookies_sent_names']) or 'none'}; worker error '{ev['worker_error'] or 'none'}'",
+            f"{platform} debug: second attempt without the session: HTTP {sec.get('status', 'n/a')}, {sec.get('page_class', 'not made')}",
+            f"{platform} debug: why: {ev['why']}; who acts next: {ev['who_acts_next']}; cannot-check streak {ev['cannot_check_streak']}; evidence kept: {ev['artifact']}"]
+
+
 TWSCRAPE_SCRIPT = Path(__file__).resolve().parent / "x_twscrape_check.py"
 
 
@@ -297,7 +366,26 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
             row["evidence"] = {**got.get("evidence", {}), "fetched_with": "browser (rendered page, stored cookies)"}
             if got["state"] == UNCONFIRMED:
                 return _ambiguous(done, ledger, platform, got["reason"])
-            return done(got["state"], got["reason"])
+            if got["state"] != CANNOT_CHECK:
+                return done(got["state"], got["reason"])
+            unavailable = "the rendered-page proof could not open the page (" + str(got["reason"])[:160] + "), so the worker read below gives the evidence"
+    def _with_debug(result_row):
+        """Attach the debug evidence (and one second attempt WITHOUT the session) to a state that judged nothing."""
+        try:
+            second = None
+            try:
+                if result_row.get("state") == CANNOT_CHECK:                                 # a BLOCKED (challenge) page is never asked for again; a page that could not be read is tried once more WITHOUT the session
+                    second = _worker_page(platform, spec["check_url"], settings, contact, python, environ, runner, with_session=False, timeout=120)
+            except Exception:                                                              # noqa: BLE001 - the second attempt is evidence only
+                second = None
+            streak = int(((ledger.data.get(platform) or {}).get("cannot_check_streak", 1) or 1)) if ledger is not None else 1
+            ev = debug_evidence(platform, spec, res, session, streak, second)
+            result_row["debug"] = ev
+            result_row["debug_lines"] = debug_lines(platform, ev)
+        except Exception as exc:                                                           # noqa: BLE001 - a debug failure never changes the verdict
+            result_row["debug_lines"] = [f"{platform} debug: evidence could not be gathered ({exc.__class__.__name__}: {str(exc)[:120]})"]
+        return result_row
+
     try:
         res = _worker_page(platform, spec["check_url"], settings, contact, python, environ, runner, with_session=True)
     except K.Failure as exc:
@@ -309,7 +397,7 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
     row["evidence"] = {**_evidence(platform, res, session, plain), **({"browser_proof": "did not run: " + unavailable} if platform in BROWSER_PROOF and unavailable else {})}
     refused = "err_http_response_code_failure" in str(err.get("message", "")).lower()                  # the browser's own words for a platform that answers an automated visit with an error status
     if err and err.get("code") != "PLATFORM_BLOCKED" and not refused and not WALL.search(str(err.get("message", ""))) and int(status or 0) not in (401, 403) and not looks_like_challenge(status, html, row["evidence"]["title"]):
-        return done(CANNOT_CHECK, f"the Scrapling worker could not read the page cleanly ({humanise_error(err.get('code'), err.get('message', ''), platform)}), so nothing was judged; this is not the platform's answer")
+        return _with_debug(done(CANNOT_CHECK, f"the Scrapling worker could not read the page cleanly ({humanise_error(err.get('code'), err.get('message', ''), platform)}), so nothing was judged; this is not the platform's answer"))
     if err.get("code") == "PLATFORM_BLOCKED" or refused or looks_like_challenge(status, html, row["evidence"]["title"]):
         blocked = ((f"{spec['label']}: {humanise_error(err.get('code'), err.get('message', ''), platform)}, so the session itself could not be judged" if refused else
                     f"{spec['label']} showed a bot-check or challenge page to this runner, so the session itself could not be judged")
@@ -325,11 +413,11 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
             blocked += f". The last-resort twscrape check could not judge it either: {layered['detail']}"
             if "403" in layered["detail"]:
                 blocked += ". X has answered 403 to this runner's address on both routes (its web page and its profile interface) and has also accepted it (the check of 14 Nov 2026 reached x.com/home logged in), so it is intermittent: when it blocks, its session cannot be proved from GitHub's servers and only a different network address would change that"
-        return done(BLOCKED, blocked)
+        return _with_debug(done(BLOCKED, blocked))
     if not html:
         if status in (401, 403):
             return done(REJECTED, f"the site answered {status}: either it refused the session or it blocked this runner; capture a new session, and if it repeats the platform blocks runners")
-        return done(CANNOT_CHECK, f"the page could not be read ({err.get('code') or status or 'no answer'}): {err.get('message') or 'no page came back'}")
+        return _with_debug(done(CANNOT_CHECK, f"the page could not be read ({err.get('code') or status or 'no answer'}): {err.get('message') or 'no page came back'}"))
     ok, reason = S.check_logged_in(platform, final, html, status or 200, text=res.get("text"))
     if ok:
         return done(ACCEPTED, "the platform's own page showed a logged-in state" + (f" (read over plain HTTP because {why_plain})" if plain else ""))
@@ -414,6 +502,7 @@ def format_report(rows, offline=False, discovery=""):
         lines.append(f"  {r['label']:<{width}}  {r['state']:<12} {r['reason']}{expiry}{proof}")
         if not offline:
             lines.extend(evidence_lines(r))
+            lines.extend("      " + dl for dl in (r.get("debug_lines") or []))                      # FOLLOW-UP 32 RF13: the full debug evidence of a state that judged nothing
     counts = {}
     for r in rows:
         counts[r["state"]] = counts.get(r["state"], 0) + 1

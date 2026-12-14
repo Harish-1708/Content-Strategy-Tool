@@ -325,6 +325,14 @@ def run_concat(args, store, now, *, runner=subprocess.run, probe=OM.probe_video)
     return 0 if result["verdict"] == "GO" or (result["verdict"] == "NOT RUN" and args.action != "concat-auto") else 1
 
 
+def _why_not_ready(last):
+    """The exact unblock for a brief that stopped the render: no brief at all, its status, or the error violations it still carries (FOLLOW-UP 32 RF4: 'stopped not-ready' must not hide a fixable violation)."""
+    if not last:
+        return "no brief has been written for this brand: run Brief first"
+    errors = [f"{v.get('where', '?')}: {v.get('message', v.get('rule', ''))}"[:110] for v in (last.get("violations") or []) if v.get("severity") == "error"]
+    return f"brief {last.get('id', '?')} has status '{last.get('status', '?')}'" + (f" and {len(errors)} error violation(s): " + " | ".join(errors[:3]) if errors else "") + ("; revise it (Brief with 'revise' set) until it is ready" if last.get("status") != "ready" or errors else "")
+
+
 def run_openmontage(args, store, now, *, environ=None, **kw):
     """OPENMONTAGE AS A PIPELINE: script check -> stock corpus -> a SCORED choice of renderer -> render -> the quality gate, every step in one manifest (data/<brand>/extras/openmontage_run.json). It uses the pieces already built
     (openmontage.choose/score, StockCorpus, Manifest, quality_gate) and renders through MoneyPrinterTurbo: on a host (MPT_URL) or inside the job (workflows/mpt-job.yml). With no renderer reachable it stops after the scored choice and says so.
@@ -363,6 +371,17 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         print(f"openmontage: {slug}: renderer ranking: " + "; ".join(f"{r['name']} {r['score']}" + ("" if r.get("healthy", True) else " (not reachable)") for r in ranking))
         if not reachable:
             print(f"openmontage: {slug}: MoneyPrinterTurbo is not reachable, so it scores 0.0 and the slideshow renderer is chosen when it can run: {why}")             # F28 R5: the reason, in the run
+        if ok_script:                                                                                    # FOLLOW-UP 32 RF4: the Pixabay clips for this brief's concepts, found and recorded with their licence (0 is printed as 0, with the reason)
+            from . import stock_clips as SCL
+            try:
+                _clips, _lines = SCL.gather(slug, ((last.get("content") or {}).get("concepts") or []), lambda c: DM.terms_for(c, ()), environ.get("PIXABAY_API_KEY", ""), MPT.default_get_json)
+                SCL.save(Path(args.data_dir) / slug / "extras" / "stock_clips.json", slug, _clips, now)
+            except Exception as exc:                                                                     # noqa: BLE001 - a footage search never stops the render
+                _lines = [f"stock clips: {slug}: the search could not run ({exc.__class__.__name__}: {str(exc)[:120]}); the slideshow of the brand's own pictures still renders"]
+            for _l in _lines:
+                print(_l)
+        else:
+            print(f"openmontage: {slug}: no stock clips searched: the brief is not ready ({_why_not_ready(last)})")
         if not ok_script:
             outcomes[slug] = ("skipped", "the brief is not ready (nothing to render; this is not an error)")
             print(f"openmontage: {slug}: stopped before rendering: the brief is not ready")

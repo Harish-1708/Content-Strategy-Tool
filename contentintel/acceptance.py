@@ -160,7 +160,7 @@ READER_NAMES = {("competitor_pages", "reader"): " [Jina Reader]"}
 def classify_failure(code, detail):
     """FOLLOW-UP 31 RF13: WHY a route failed and WHO acts, in plain words: a quota resets by itself, a rate limit resets by itself, a missing session is Harish's call, a refused key or permission needs Harish. Never a cookie refresh on a theory."""
     text = f"{code} {detail}".lower()
-    if "quota" in text or "quotaexceeded" in text or "credits" in text or "402" in text:
+    if "quota" in text or "quotaexceeded" in text or "credits" in text or "402" in text or "monthly cap" in text or "over the cap" in text or "over cap" in text:
         return "QUOTA: it resets by itself (daily) or needs credits; nothing is refreshed, the route is tried again next run"
     if "429" in text or "rate limit" in text or "too many" in text:
         return "RATE LIMIT: it clears by itself; the route is tried again next run, nothing is refreshed"
@@ -174,8 +174,16 @@ def classify_failure(code, detail):
 GEMINI_LINE = "  Gemini deep research: PARKED by Harish's decision (2026-12-13): not run, no cookie asked for, not a failure; the free provider pool covers the job"
 
 
-def format_results(results):
-    lines = ["Acceptance: one small live call per route (passed routes become healthy; skipped ones stay unverified)", GEMINI_LINE]
+def secret_lines(environ=None):
+    """FOLLOW-UP 32: which of the secrets the routes use are SET, by NAME only (never a value), and the one that is closed for good."""
+    env = os.environ if environ is None else environ
+    state = lambda name: "SET" if str(env.get(name) or "").strip() else "NOT SET"                   # noqa: E731
+    return [f"  Secrets in use (names only): YOUTUBE_API_KEY {state('YOUTUBE_API_KEY')} (the official YouTube route); JINA_API_KEY {state('JINA_API_KEY')} (the page-reader route of the offer chain); PIXABAY_API_KEY {state('PIXABAY_API_KEY')} (stock footage)",
+            "  META_AD_LIBRARY_TOKEN: closed for good by Harish's decision (2026-12-14): the Meta Ad Library is read through the alternative routes only, never asked for"]
+
+
+def format_results(results, environ=None):
+    lines = ["Acceptance: one small live call per route (passed routes become healthy; skipped ones stay unverified)", GEMINI_LINE, *secret_lines(environ)]
     for r in results:
         label = f"{r['source']} / {r['route']} / {r['action']}"
         label += READER_NAMES.get((r["source"], r["route"]), "")                           # F17 item 20: the route is called `reader` in every line, so a search for 'jina' never found it although it ran and passed in #32 and #33
@@ -184,6 +192,10 @@ def format_results(results):
         lines.append(f"  {label:<52} {r['status'].upper():<8} {tail}"[:230])
         if r["status"] == "failed":
             lines.append(f"      why and who acts: {classify_failure(r.get('code', ''), r.get('detail', ''))}")
+        elif r["status"] == "skipped":                                                                # FOLLOW-UP 32: a skip is classified too (Apify cap, no credits, no session), never a bare 'skipped'
+            kind = classify_failure("", r.get("detail", ""))
+            if not kind.startswith("UNCLASSIFIED"):
+                lines.append(f"      why skipped and who acts: {kind}")
     passed = sum(r["status"] == "passed" for r in results)
     failed = sum(r["status"] == "failed" for r in results)
     lines.append(f"  {passed} passed, {failed} failed, {len(results) - passed - failed} skipped")

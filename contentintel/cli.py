@@ -433,6 +433,12 @@ def _seed_judge_client(args, store):
     return client.for_job("seed_judge") if callable(getattr(client, "for_job", None)) else None
 
 
+def _voice_analyze_client(args, store):
+    """The routed client for the voice quality monitor's term correction (its own ranked lane voice_analyze_json, pool only, never Claude), or None when the owner has not routed that purpose to the gateway."""
+    client = _routed(_NoClaude(), "autoseeds", args, store)
+    return client.for_job("voice_analyze") if callable(getattr(client, "for_job", None)) else None
+
+
 def _print_apify_budget(apify, backend, out=print):
     """The money Apify says is left, before any Apify call of this run: printed whenever Apify can be used (not for a browser-only run)."""
     if apify is not None and backend != "browser":
@@ -1601,7 +1607,7 @@ def _main(argv=None):
             _save_health(ledger, store, args)
             return code
         if args.cmd == "voice":
-            return tools_mod.run_voice(args, store, sync_mod.utc_now(), judge=lambda: _seed_judge_client(args, store))
+            return tools_mod.run_voice(args, store, sync_mod.utc_now(), judge=lambda: _seed_judge_client(args, store), analyze=lambda: _voice_analyze_client(args, store))
         if args.cmd == "analyze":
             return tools_mod.run_analyze(args, sync_mod.utc_now(), store=store)
         if args.cmd == "skills":

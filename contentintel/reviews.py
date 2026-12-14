@@ -226,7 +226,8 @@ def load(store, slug):
 
 
 def save(store, slug, reviews, now, collect=None, widget_dropped=0, labels_stripped=0, duplicates=0, whitespace=0):
-    store.write_extra(slug, "reviews", {"note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)", "updated": now,
+    kept_marker = (store.read_extra(slug, "reviews") or {}).get("counters_corrected")             # FOLLOW-UP 32 (Reviews #22 dropped the block): the record of the one-time counter correction is carried through every rewrite, never lost
+    store.write_extra(slug, "reviews", {**({"counters_corrected": kept_marker} if kept_marker else {}), "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)", "updated": now,
                                         "sources": sorted({r.get("source", "") for r in reviews if r.get("source")}), "count": len(reviews), "collect": collect or {}, **({"widget_header_dropped": int(widget_dropped)} if widget_dropped else {}), **({"widget_labels_stripped": int(labels_stripped)} if labels_stripped else {}), **({"duplicates_merged": int(duplicates)} if duplicates else {}), **({"whitespace_only_changed": int(whitespace)} if whitespace else {}), "reviews": reviews})
 
 

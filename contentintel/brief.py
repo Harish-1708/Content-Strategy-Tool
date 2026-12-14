@@ -507,8 +507,42 @@ def relabel_stored(store, slug):
 
 REDECIDE_SYSTEM = ("You read a finished creative brief and decide WHO its concepts speak to, from the evidence in the brief itself: the ask's own words, the brand, the audience line, and the wording of each hook and script. Do not assume one fixed role. "
                    "For each concept say whether it speaks to the BUYER (the person deciding to buy), the RECIPIENT (the person receiving it), someone buying for THEMSELVES, or another role, in one or two words. If the evidence does not settle it, say 'unclear' for that concept and list the readings that are possible. "
-                   "Answer JSON only: {\"framing\": {\"decision\": \"one or two words\", \"who\": \"the person the hooks speak to\", \"why\": \"one sentence naming the evidence\", \"confidence\": 0.0, \"alternatives\": [\"other readings, or none\"]}, "
-                   "\"concepts\": [{\"n\": 1, \"framing\": \"buyer or recipient or self or unclear\", \"why\": \"the words that show it\"}]}")
+                   "Answer JSON only: {\"framing\": {\"decision\": \"EXACTLY ONE of: buyer, recipient, self, unclear, mixed\", \"who\": \"a short phrase naming that person from the brief\", \"why\": \"a sentence quoting the evidence\", \"confidence\": 0.8, \"alternatives\": []}, "
+                   "\"concepts\": [{\"n\": 1, \"framing\": \"EXACTLY ONE of: buyer, recipient, self, unclear\", \"why\": \"the words from that concept that show it\"}]}. Never answer with two values joined by or/and/for, and never repeat these instructions as an answer. Use mixed (decision only) when the concepts really speak to different people.")
+
+
+FRAMING_VALUES = ("buyer", "recipient", "self", "unclear")
+_PLACEHOLDER_TEXT = ("one or two words", "one sentence naming", "the person the hooks speak to", "other readings, or none", "buyer or recipient or self or unclear", "the words that show it")
+
+
+def _canonical_label(value, allow_mixed=False):
+    """Tidy case/punctuation and the plain synonyms ('self-purchase', 'themselves', 'gift recipient') to a canonical value; anything compound or unknown is left as it is so framing_problems rejects it."""
+    v = re.sub(r"[^a-z ]", "", str(value or "").lower()).strip()
+    table = {"buyer": "buyer", "purchaser": "buyer", "recipient": "recipient", "receiver": "recipient", "gift recipient": "recipient", "self": "self", "themselves": "self", "themself": "self", "selfpurchase": "self", "unclear": "unclear", "mixed": "mixed" if allow_mixed else "unclear"}
+    return table.get(v, str(value or "").strip().lower())
+
+
+def framing_problems(fr):
+    """FOLLOW-UP 32 RF1: why a framing record must NOT be saved as a decision ([] when it is fine). The decision and every per-concept label must be ONE canonical value (buyer, recipient, self, unclear) or the honest word 'mixed' for the decision when the labelled concepts really differ; prompt text ('one or two words', 'one sentence naming the evidence') and compound values ('buyer or recipient', 'buyer and recipient and self', 'buyer for recipient') are never a decision, and a 0.0 confidence is never a decision."""
+    out = []
+    if not isinstance(fr, dict):
+        return ["not a framing record"]
+    decision = str(fr.get("decision") or "").strip().lower()
+    per = [str(x or "").strip().lower() for x in (fr.get("per_concept") or [])]
+    texts = " ".join(str(fr.get(k) or "") for k in ("decision", "who", "why")).lower() + " " + " ".join(str(a).lower() for a in (fr.get("alternatives") or []))
+    if any(ph in texts for ph in _PLACEHOLDER_TEXT):
+        out.append("prompt text was returned as if it were an answer")
+    if decision not in FRAMING_VALUES + ("mixed",):
+        out.append(f"decision '{decision[:40]}' is not one of {', '.join(FRAMING_VALUES)}, mixed")
+    bad = sorted({x for x in per if x not in FRAMING_VALUES})
+    if bad:
+        out.append("per-concept label(s) not canonical: " + ", ".join(b[:30] for b in bad))
+    if decision == "mixed" and len({x for x in per if x in FRAMING_VALUES}) < 2:
+        out.append("'mixed' with fewer than two different concept labels")
+    conf = fr.get("confidence")
+    if conf is not None and isinstance(conf, (int, float)) and conf <= 0.0 and decision != "unclear":
+        out.append("confidence 0.0 is not a decision")
+    return out
 
 
 def redecide_framing(record, brand_name, client, timeout=None, why_out=None):
@@ -533,14 +567,26 @@ def redecide_framing(record, brand_name, client, timeout=None, why_out=None):
             continue
         fr = got.get("framing") if isinstance(got, dict) else None
         if isinstance(fr, dict) and str(fr.get("decision") or "").strip():
-            why_out.append(f"attempt {attempt}: answered by {getattr(routed, 'last_route', '') or 'the pool'} in {round(__import__('time').monotonic() - t0)}s")
-            break
+            result, problems = _framing_from_answer(got, content)
+            if not problems:
+                why_out.append(f"attempt {attempt}: answered by {getattr(routed, 'last_route', '') or 'the pool'} in {round(__import__('time').monotonic() - t0)}s")
+                break
+            why_out.append(f"attempt {attempt}: rejected, not saved, asked again: " + "; ".join(problems) + f" (from {getattr(routed, 'last_route', '') or 'the pool'})")        # FOLLOW-UP 32 RF1
+            got = None
+            if attempt == 2:
+                return None
+            continue
         why_out.append(f"attempt {attempt}: the reply was not a usable framing (no 'decision'; keys: {', '.join(sorted(got)[:6]) if isinstance(got, dict) else type(got).__name__}) from {getattr(routed, 'last_route', '') or 'the pool'}")
         got = None
         if attempt == 2:
             return None
     if got is None:
         return None
+    return result
+
+
+def _framing_from_answer(got, content):
+    """The framing record from the model's answer, plus the reasons it must not be saved ([] when fine)."""
     fr = got.get("framing")
     try:
         conf = max(0.0, min(1.0, float(fr.get("confidence"))))
@@ -552,9 +598,14 @@ def redecide_framing(record, brand_name, client, timeout=None, why_out=None):
         if isinstance(row, dict) and isinstance(row.get("n"), int):
             per[row["n"]] = (str(row.get("framing") or "unclear")[:30].lower(), str(row.get("why") or "")[:200])
     count = len(content.get("concepts") or [])
-    return {"decision": str(fr.get("decision"))[:60].lower(), "who": str(fr.get("who") or "")[:120], "why": str(fr.get("why") or "")[:400], "confidence": conf,
+    result = {"decision": str(fr.get("decision"))[:60].lower(), "who": str(fr.get("who") or "")[:120], "why": str(fr.get("why") or "")[:400], "confidence": conf,
             "alternatives": [str(a)[:160] for a in alts if a and str(a).lower() != "none"][:3], "derived_afterwards": False, "decided_afterwards_by_model": True,
             "per_concept": [per.get(n, ("unclear", ""))[0] for n in range(1, count + 1)], "evidence": [per.get(n, ("", ""))[1] for n in range(1, count + 1)]}
+    result["per_concept"] = [_canonical_label(x) for x in result["per_concept"]]
+    result["decision"] = _canonical_label(result["decision"], allow_mixed=True)
+    return result, framing_problems(result)
+
+
 
 
 def redecide_stored(store, slug, brand_name, client, limit=20, per_call=100, total=720, say=None):
@@ -563,8 +614,10 @@ def redecide_stored(store, slug, brand_name, client, limit=20, per_call=100, tot
     say = say or (lambda line: None)
     started, out = _time.monotonic(), []
     todo = [r for r in store.list_briefs(slug)
-            if (r.get("content") or {}).get("concepts") and not (r.get("framing") or {}).get("decided_afterwards_by_model")
-            and (not (r.get("framing") or {}).get("decision") or (r.get("framing") or {}).get("derived_afterwards"))]
+            if (r.get("content") or {}).get("concepts") and (
+                (not (r.get("framing") or {}).get("decided_afterwards_by_model")
+                 and (not (r.get("framing") or {}).get("decision") or (r.get("framing") or {}).get("derived_afterwards")))
+                or ((r.get("framing") or {}).get("decided_afterwards_by_model") and framing_problems(r.get("framing"))))]
     say(f"{slug}: framing re-decide: {len(todo)} saved brief(s) still carry a code-derived or missing framing; {per_call}s a call, {total}s in all, at most {limit}")
     for n, record in enumerate(todo, start=1):
         left = total - (_time.monotonic() - started)
@@ -769,7 +822,7 @@ def counted_json(claude, budget, system, user, max_tokens):
 def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, extras="", revise=None):
     """One model's brief: write, check against the rules and the ask, repair (up to settings.brief_repair_passes passes, each one only if the last one left a rule error). Returns (brief, violations, notes, calls used).
     The writer is the ranked list for this job (lane brief_json: best measured first, backups behind it, Claude last); `revise` is {'brief': the previous brief, 'problems': [...]}: the brief is then revised, not written afresh."""
-    claude = SR.for_job(claude, "brief")
+    claude = SR.for_job(claude, "brief_revise" if revise else "brief")                            # FOLLOW-UP 32 RF3: a revision asks its OWN ranked lane
     ids, handles = {i["id"] for i in items}, set(products)
     calls, notes = 0, []
     calls += 1
@@ -834,6 +887,53 @@ def shown_text(brief):
         parts += [str(c.get(f) or "") for f in _SHOWN_FIELDS]
         parts.append(str((c.get("quote") or {}).get("text") or ""))
     return " ".join(parts).casefold()
+
+
+def _norm_quote(text):
+    return " ".join(str(text or "").split()).casefold()
+
+
+def quotes_used_before(records, skip_id=""):
+    """{normalised quote text: brief id} for every customer quote already used by a SAVED brief of the brand (the brief being revised is skipped)."""
+    used = {}
+    for rec in records:
+        if rec.get("id") == skip_id:
+            continue
+        for c in ((rec.get("content") or {}).get("concepts") or []):
+            text = _norm_quote((c.get("quote") or {}).get("text"))
+            if text:
+                used.setdefault(text, rec.get("id", "?"))
+    return used
+
+
+def enforce_variety(brief, stored_reviews, used_before):
+    """FOLLOW-UP 32 (Harish decided ENFORCE, 2026-12-14): no customer quote is silently reused. A concept whose quote is the same as an earlier concept's in this brief, or as one in a saved brief of the brand, gets a DIFFERENT stored review quote (word for word from a real review, five stars, the same pick as the writer was offered), and every replacement is reported. When no different verified quote exists the quote is kept AND the reuse is reported (never invented). Returns the report lines."""
+    concepts = [c for c in (brief.get("concepts") or []) if isinstance(c, dict)]
+    report, seen, changed = [], {}, 0
+    pool = REVIEWS.pick_for_prompt(stored_reviews, (), limit=10000)
+    taken = {_norm_quote((c.get("quote") or {}).get("text")) for c in concepts if (c.get("quote") or {}).get("text")}
+    for n, c in enumerate(concepts, start=1):
+        q = c.get("quote") or {}
+        key = _norm_quote(q.get("text"))
+        if not key:
+            continue
+        reason = f"the same quote as concept {seen[key]} of this brief" if key in seen else (f"already used in saved brief {used_before[key]}" if key in used_before else "")
+        if not reason:
+            seen[key] = n
+            continue
+        pick = next((r for r in pool if _norm_quote(REVIEWS.squash(r["body"])) not in taken and _norm_quote(REVIEWS.squash(r["body"])) not in used_before and _norm_quote(REVIEWS.squash(r["body"])) not in seen), None)
+        if pick is None:
+            report.append(f"variety: concept {n} reuses a quote ({reason}); no different verified review quote is left in the stored reviews, so it is KEPT and reported here, never invented")
+            continue
+        new_text = REVIEWS.squash(pick["body"])
+        c["quote"] = {"review_id": pick["id"], "text": new_text}
+        taken.add(_norm_quote(new_text))
+        seen[_norm_quote(new_text)] = n
+        changed += 1
+        report.append(f"variety: concept {n}'s quote was {reason}: replaced by a different one, word for word from stored review {pick['id']}")
+    if not changed and not report:
+        report.append(f"variety: no customer quote is repeated inside this brief or against {len(used_before)} quote(s) in the brand's saved briefs (0 replaced)")
+    return report
 
 
 def diversity_line(brief):
@@ -1324,6 +1424,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         """Everything done to a written brief before it is assessed: the offer, the customer quotes, the footage cuts. Used for the first version and for every automatic revision."""
         offer_findings = finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check)
         by_review = {r["id"]: r for r in stored_reviews}
+        notes.extend(enforce_variety(brief, stored_reviews, quotes_used_before(store.list_briefs(brand.slug), (revise_of or {}).get("id", ""))))                   # FOLLOW-UP 32: variety is ENFORCED, every replacement reported
         for c in brief["concepts"]:
             if c.get("quote") and c["quote"].get("review_id") in by_review:
                 c["quote"]["attribution"] = REVIEWS.attribution(by_review[c["quote"]["review_id"]])

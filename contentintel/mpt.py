@@ -59,7 +59,7 @@ def stock_source(cfg, environ):
     choice = cfg.get("stock_source", "auto")
     if choice in ("pexels", "pixabay"):
         return choice
-    return "pexels" if (environ.get("PEXELS_API_KEY") or "").strip() else "pixabay"
+    return "pixabay"                                                                             # FOLLOW-UP 32: Pexels is dropped; an old PEXELS_API_KEY in the environment no longer switches the source
 
 
 def default_get_json(url, timeout=20):

@@ -96,7 +96,7 @@ class RouteReader:
         raise OfferReadError("; ".join(f"{a['route']}: {a['why'] or 'ok'}" for a in self.attempts if a["url"] == url and not a["ok"]))
 
     def lines(self):
-        out = []
+        out = [f"offer read: page reader (Jina): JINA_API_KEY is {'SET' if _jina_key() else 'NOT SET'} (name only; it is the third route and is used when the normal read and the engines did not deliver)"]
         for a in self.attempts:
             out.append(f"offer read: {a['route']} {'read the page' if a['ok'] else 'did not (' + a['why'] + '), switching' if a['route'] != 'owner allows the runner' else 'is the only way left (' + a['why'] + ')'} [{a['url']}]")
         return out

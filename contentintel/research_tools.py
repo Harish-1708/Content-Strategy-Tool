@@ -166,7 +166,7 @@ def apify_usage_line(lane, led):
             + ("; no call was made: every ask was refused, see the notes above" if not lane.attempted else "") + ").")
 
 
-def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, environ=None, clock=None, judge=None, actor_pool=None):
+def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, environ=None, clock=None, judge=None, actor_pool=None, analyze=None):
     import os
     import time
     from . import research as research_mod
@@ -334,7 +334,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 print(VOICE.removal_line(slug, kept))
             top = VOICE.prompt_lines(kept, 3)
             kept["seed_topics"] = VOICE.seed_topics({"items": list(kept.get("items", [])) + list(kept.get("trending", []))})          # the saved voice AND the small trending lane
-            kept, monitor_lines = VOICE.monitor(kept, store.load_latest(slug) or {}, judge)            # follow-up 30 4.3: expected vs got, retired labels dropped, corrected terms kept, said every run
+            kept, monitor_lines = VOICE.monitor(kept, store.load_latest(slug) or {}, analyze or judge)            # follow-up 30 4.3: expected vs got, retired labels dropped, corrected terms kept, said every run
             for line in monitor_lines:
                 print(f"{slug}: {line}")
             store.write_extra(slug, "voice", kept)

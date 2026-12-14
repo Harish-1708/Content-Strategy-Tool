@@ -1,0 +1,62 @@
+"""FOLLOW-UP 32 RF4: stock footage from PIXABAY (free, key in the PIXABAY_API_KEY secret, name only ever printed). Pexels is dropped.
+
+For each concept of the brand's last ready brief, the footage phrases (draft_media.terms_for) are searched on Pixabay's video API; the clips found are recorded in
+data/<brand>/extras/stock_clips.json with their licence line and credit, and a clip's small file is downloaded to a draft folder when asked. NOTHING is published: a clip here is only
+material for a draft. A search that finds nothing is said, never forced: 0 clips is printed as 0 with the reason."""
+from __future__ import annotations
+
+import json
+import re
+import urllib.parse
+from pathlib import Path
+
+API = "https://pixabay.com/api/videos/"
+LICENCE = "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)"
+
+
+def search(term, key, get, per_page=5):
+    """[{id, url (small mp4), page, user, duration, tags, term}] for ONE phrase, or ([], why) when the call failed. `get(url)` returns (status, parsed JSON)."""
+    if not str(key or "").strip():
+        return [], "PIXABAY_API_KEY is not set in this run"
+    url = API + "?" + urllib.parse.urlencode({"key": key, "q": term, "per_page": max(3, int(per_page)), "safesearch": "true"})
+    try:
+        status, data = get(url)
+    except Exception as exc:                                                              # noqa: BLE001 - the reason is the answer
+        return [], f"{exc.__class__.__name__}: {re.sub(r'key=[^&\\s]+', 'key=[SET]', str(exc))[:120]}"
+    if status != 200 or not isinstance(data, dict):
+        return [], f"Pixabay answered HTTP {status}" + (" (rate limit: the search is repeated next run)" if status == 429 else "")
+    hits = []
+    for h in data.get("hits") or []:
+        vids = h.get("videos") or {}
+        pick = vids.get("tiny") or vids.get("small") or vids.get("medium") or {}
+        if pick.get("url"):
+            hits.append({"id": h.get("id"), "url": pick["url"], "page": h.get("pageURL") or "", "user": h.get("user") or "", "duration": h.get("duration"), "tags": str(h.get("tags") or "")[:120], "term": term})
+    return hits, ""
+
+
+def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3):
+    """Search the footage phrases of every concept. Returns (clips, lines): every clip once (by id), and the lines that say what was searched and found per concept (an explicit 0 when nothing)."""
+    clips, lines, seen = [], [], set()
+    for n, concept in enumerate(concepts, start=1):
+        phrases = [p.strip() for p in str(terms_for(concept)).split(",") if p.strip()][:limit_terms]
+        found = 0
+        why = ""
+        for phrase in phrases:
+            hits, why = search(phrase, key, get, per_page=per_term)
+            if why:
+                break
+            for h in hits[:per_term]:
+                if h["id"] not in seen:
+                    seen.add(h["id"])
+                    clips.append({**h, "concept": n, "licence": LICENCE, "credit": f"{h['user']} on Pixabay ({h['page']})".strip()})
+                    found += 1
+        lines.append(f"stock clips: {slug}: concept {n}: searched {', '.join(phrases) or 'nothing (no footage phrase)'}: {found} clip(s) found" + (f"; stopped: {why}" if why else ""))
+    lines.append(f"stock clips: {slug}: {len(clips)} clip(s) found in all (Pixabay, licence kept with each; nothing published)")
+    return clips, lines
+
+
+def save(path, slug, clips, now):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"slug": slug, "checked_at": now, "source": "pixabay", "licence": LICENCE, "count": len(clips), "clips": clips}, indent=1), encoding="utf-8")
+    return path
