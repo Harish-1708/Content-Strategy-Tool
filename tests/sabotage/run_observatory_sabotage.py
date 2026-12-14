@@ -1019,9 +1019,11 @@ from update70_mutations import U91A as _U91A          # Update 88 v35, follow-up
 MUTATIONS.extend(_U91A)
 from update70_mutations import U92A as _U92A          # Update 89 v36, follow-up 37
 MUTATIONS.extend(_U92A)
+from update70_mutations import U93A as _U93A          # Update 90 v37, follow-up 38
+MUTATIONS.extend(_U93A)
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}

@@ -1611,7 +1611,7 @@ U92A = [
     ('u92-yt-wired', 'contentintel/cli.py', '        for line in yt_mod.run(brands, store', '        for line in []: yt_mod.run(brands, store', 'the Collect command never runs the YouTube collector'),
     ('u92-insp-rotate', 'contentintel/inspiration.py', 'start = (int(day_number) * k) % n', 'start = 0', 'the same five YouTube queries every day'),
     ('u92-insp-source', 'contentintel/inspiration.py', 'add("youtube", r.get("title")', 'add("archive", r.get("title")', 'YouTube references are filed as archive posts'),
-    ('u92-insp-fail', 'contentintel/inspiration.py', 'rows, said = [], f"failed: {exc.__class__.__name__}: {str(exc)[:80]}"', 'raise', 'one failed YouTube query stops the whole gather'),
+    ('u92-insp-fail', 'contentintel/inspiration.py', '            except Exception as exc:                                                       # noqa: BLE001 - a failed query is said and the others go on\n                rows, said = [], f"failed: {exc.__class__.__name__}: {str(exc)[:80]}"', '            except Exception as exc:                                                       # noqa: BLE001 - a failed query is said and the others go on\n                raise', 'one failed YouTube query stops the whole gather'),
     ('u92-map-first', 'tests/sabotage/run_observatory_sabotage.py', 'first = [catch_map[mid]] if mid in catch_map else []', 'first = []', 'the catch map is ignored'),
     ('u92-map-rest', 'tests/sabotage/run_observatory_sabotage.py', '*TESTS, "tests/test_*.py"]                # the listed files FIRST', '*TESTS]                # the listed files FIRST', 'a bug the mapped file misses is not walked against the other files'),
     ('u92-stage6-ib', 'contentintel/learning.py', 'str(i.get("source_item_id", "")).startswith("observatory:")]', 'str(i.get("source_item_id", "")).startswith("observatoryX:")]', 'Observatory items are never counted in the Idea Bank line'),
@@ -1619,3 +1619,16 @@ U92A = [
     ('u92-map-parse', 'tests/sabotage/run_observatory_sabotage.py', 'm = re.search(r"FAILED (tests/', 'm = re.search(r"PASSED (tests/', 'the catching file is never recorded'),
 ]
 
+
+U93A = [
+    ('u93-web-rotate', 'contentintel/inspiration.py', 'start = (int(day_number) * k + 3) % n', 'start = 0', 'the same two open-web queries every day'),
+    ('u93-web-sites', 'contentintel/inspiration.py', '_SOURCE_OF_SITE = {"": "web", "tiktok.com": "tiktok", "instagram.com": "instagram"}', '_SOURCE_OF_SITE = {"": "web", "tiktok.com": "web", "instagram.com": "web"}', 'TikTok and Instagram references are filed as open-web'),
+    ('u93-web-fail', 'contentintel/inspiration.py', '            except Exception as exc:                                                       # noqa: BLE001 - a failed search is said and the others go on\n                rows, said = [], f"failed', '            except Exception as exc:                                                       # noqa: BLE001 - a failed search is said and the others go on\n                raise\n                rows, said = [], f"failed', 'one failed open-web search stops the whole gather'),
+    ('u93-web-nosearch', 'contentintel/inspiration.py', 'not used this run (no SERPER_API_KEY or search given)', 'not used', 'a missing search key is not explained'),
+    ('u93-web-wired', 'contentintel/intel_cli.py', 'web_search=web_search', 'web_search=None', 'the Inspiration command never runs the web sources'),
+    ('u93-web-prefix', 'contentintel/intel_cli.py', '"inspiration: web",', '"inspiration: webX",', 'the web source notes are not always printed'),
+    ('u93-apify-bounds-key', 'contentintel/apify.py', 'KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 5.0, 20.0, 0.05', 'KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 50.0, 20.0, 0.05', 'a wrong per-key allowance is not flagged'),
+    ('u93-apify-stale', 'contentintel/apify.py', 'if days >= 0 else f"cycle end', 'if True else f"cycle end', 'a past cycle end is not called stale'),
+    ('u93-apify-order', 'contentintel/apify.py', 'return sorted(enumerate(self.clients), key=ends)', 'return list(enumerate(self.clients))', 'the key about to lapse is not spent first'),
+    ('u93-apify-wired', 'contentintel/apify.py', '    lines = lines + bounds_lines(readings)\n', '', 'the budget report prints no bounds lines'),
+]
