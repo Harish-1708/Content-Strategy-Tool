@@ -109,6 +109,19 @@ jobs:
 
       - uses: actions/checkout@v6
 
+      - name: Check the rules folder before anything is spent
+        env:
+          IN_FRAMING_ONLY: ${{ inputs.framing_only }}
+          IN_BRIEF: ${{ inputs.brief }}
+          IN_BRAND: ${{ inputs.brand }}
+        run: |
+          if [ "$IN_FRAMING_ONLY" != "true" ] && [ ! -f "briefs/$IN_BRIEF/rules.yaml" ]; then
+            avail=$(ls -d briefs/*/ 2>/dev/null | sed 's#briefs/##;s#/##' | tr '\n' ' ')
+            echo "::error title=Rules folder missing::briefs/$IN_BRIEF/rules.yaml does not exist, so the run stops NOW, before any provider is used (Brief #39 lost 8 minutes to this). Folders that exist: $avail. Re-dispatch with the 'brief' input set to the one for brand $IN_BRAND."
+            exit 1
+          fi
+          echo "Rules folder checked: briefs/$IN_BRIEF/rules.yaml"
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
