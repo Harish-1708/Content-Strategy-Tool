@@ -1560,3 +1560,21 @@ U89A = [
     ('u89-engine-saves-pages', 'contentintel/engines.py', 'fh.write(visible_text(html))', 'fh.write("")', 'the compared pages are saved empty'),
     ('u89-engine-proof-wired', 'contentintel/engines.py', 'for _l in cmp_["lines"]:', 'for _l in []:', 'engine-proof never prints the word comparison'),
 ]
+
+
+U90A = [
+    ('u90-judge-probe-job', 'contentintel/ai/ranking.py', '    extra["competitor_intelligence"] = [(JDG.SYSTEM, judge_user, judge_score)]', '    extra["competitor_intelligence_off"] = [(JDG.SYSTEM, judge_user, judge_score)]', 'the Observatory judge lane is not measured by the ranking'),
+    ('u90-judge-probe-score', 'contentintel/ai/ranking.py', 'right == 2 and all(0.0 <= float(got[k].get("confidence", 0)) <= 1.0 for k in want)', 'True', 'a judge answer that gets a company wrong scores as if right'),
+    ('u90-pile-pending', 'contentintel/ai/review.py', 'return [i for i in self.data["items"].values() if not i["decision"] and not i.get("superseded_by")]', 'return [i for i in self.data["items"].values() if not i["decision"]]', 'a set-aside item is still asked of a person'),
+    ('u90-pile-group', 'contentintel/ai/review.py', 'for older in items[:-1]:', 'for older in items[:]:', 'every item of a company is set aside, including the newest'),
+    ('u90-pile-decided', 'contentintel/ai/review.py', 'if item.get("decision") or item.get("superseded_by") or len(item.get("item_ids") or []) != 1:', 'if item.get("superseded_by") or len(item.get("item_ids") or []) != 1:', 'a decided item is set aside'),
+    ('u90-pile-line', 'contentintel/ai/review.py', 'awaiting a person ({len(companies)} distinct subject(s))', 'waiting', 'the pile line stops counting people-waiting subjects'),
+    ('u90-pile-observatory', 'contentintel/observatory/commands.py', 'judge pile policy:', 'judge policy:', 'the Observatory run stops printing the pile policy line'),
+    ('u90-pile-workflow', '.github/workflows/ai-review-admin.yml', 'python -m contentintel ai review --pile', 'python -m contentintel ai review --correct-reasons', 'the admin workflow never counts the pile'),
+    ('u90-hook-repair-wired', 'contentintel/brief.py', '            _hn, _hc = repair_hooks(', '            _hn, _hc = [], 0; repair_hooks_unused = (', 'the brief never tries to repair a hook that matches no formula'),
+    ('u90-hook-number', 'contentintel/brief.py', 'elif not digits(new) <= digits(old):', 'elif False:', 'a hook rewrite may add a number that was not in the hook'),
+    ('u90-hook-formula', 'contentintel/brief.py', 'elif library.classify(new, "instagram") is None:', 'elif False:', 'a rewrite that still matches no formula is kept'),
+    ('u90-hook-len', 'contentintel/brief.py', 'elif len(new.split()) > 14:', 'elif False:', 'a rewrite longer than a spoken hook is kept'),
+    ('u90-hook-headline', 'contentintel/brief.py', '    if kind in VALIDATORS.HEADLINE_KINDS:\n        return []', '    if False:\n        return []', 'a static headline is rewritten as if it were a spoken hook'),
+]
+

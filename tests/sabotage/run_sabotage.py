@@ -3995,7 +3995,7 @@ MUTATIONS = [
      "        if item[\"decision\"]:\n            raise ValueError(", "        if False:\n            raise ValueError(",
      "a person's decision can be overwritten"),
     ("s2-rev-pending", "contentintel/ai/review.py",
-     "return [i for i in self.data[\"items\"].values() if not i[\"decision\"]]", "return list(self.data[\"items\"].values())",
+     "return [i for i in self.data[\"items\"].values() if not i[\"decision\"] and not i.get(\"superseded_by\")]", "return list(self.data[\"items\"].values())",
      "decided items stay pending"),
     ("s2-rev-bad-decision", "contentintel/ai/review.py",
      "        if decision not in (\"approved\", \"rejected\"):", "        if False:",
