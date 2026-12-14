@@ -15,7 +15,7 @@ ACCOUNT_PROBE_CANDIDATES = [
     {"platform": "tiktok", "name": "probebrandfans", "url": "https://www.tiktok.com/@probebrandfans", "title": "Probe Brand fan page (@probebrandfans) | TikTok", "snippet": "Unofficial fan account that reposts Probe Brand videos. Not affiliated."},
     {"platform": "tiktok", "name": "probebrandsfoods", "url": "https://www.tiktok.com/@probebrandsfoods", "title": "Probe Brands Foods (@probebrandsfoods) | TikTok", "snippet": "Snacks and sauces from a different company that has a similar name."}]
 
-JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "idea_score_json")
+JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "idea_score_json", "competitor_intelligence")
 RANKINGS_FILE = "ai_rankings.json"                                               # under data/_shared
 
 PAGE = ("Probe Brand makes soft overalls for adults. The company was founded in 2017 in a small studio in Portland. Its overalls are cut from heavy organic cotton and sold directly online. "
@@ -159,6 +159,20 @@ def probes():
         items = out.get("items") if isinstance(out, dict) else None
         return 0.0 if not items else round(min(1.0, len(IBK.clean_scores(out, {"p1", "p2"})) / 2), 3)
     extra["idea_score_json"] = [(IBK.SCORE_SYSTEM, "Brand: Probe Brand (probe.example).\n\nItems:\n- p1: Cozy robe unboxing with a POV hook, 60 days running\n- p2: 20% off everything code SAVE20", idea_score_probe)]
+    from ..observatory import judge as JDG
+
+    judge_keys = {"c1", "c2", "c3"}
+
+    def judge_score(out):                                            # FOLLOW-UP 35 §3.4: the Observatory judge lane is measured like every other job: a direct rival is relevant, a company that sells something else is not
+        got = JDG.parse_verdicts(out, judge_keys)
+        want = {"c1": True, "c3": False}
+        right = sum(1 for k, rel in want.items() if k in got and bool(got[k].get("relevant")) is rel)
+        return round(0.2 * (len(got) == 3) + 0.4 * right / 2 + 0.4 * (right == 2 and all(0.0 <= float(got[k].get("confidence", 0)) <= 1.0 for k in want)), 3)
+    judge_user = ("Judge each company in the data blocks below against this brand. Each block is labelled with the company's key; answer for every key.\n\nBrand: Probe Brand\nWebsite: probebrand.example\nCategory: soft organic cotton overalls and loungewear for adults\n\n"
+                  "=== company c1 ===\nkey: c1\nname: Cozy Overalls Co\nwebsite: cozyoveralls.example\npublic snippets: Soft cotton overalls and loungewear for adults, sold online | Free returns on overalls\n\n"
+                  "=== company c2 ===\nkey: c2\nname: Weekend Workwear\nwebsite: weekendwear.example\npublic snippets: Heavy duty work overalls for builders and farmers, also sells casual shirts\n\n"
+                  "=== company c3 ===\nkey: c3\nname: Quick Tyres\nwebsite: quicktyres.example\npublic snippets: Car tyre fitting and wheel balancing, open seven days\n")
+    extra["competitor_intelligence"] = [(JDG.SYSTEM, judge_user, judge_score)]
     return {**extra, "story_extract_json": [(SR.EXTRACT_SYSTEM, f"Brand: Probe Brand\nPage address: https://probe.example/about\nPage text:\n{PAGE}", _extract_score)],
             "story_review_json": [(SR.REVIEW_SYSTEM, f"Brand: Probe Brand\nSource: https://probe.example/about\n{items}", _review_score)],
             "conflict_check_json": [(SR.RELATION_SYSTEM, f"Brand: Probe Brand\n{pairs}", _conflict_score)],

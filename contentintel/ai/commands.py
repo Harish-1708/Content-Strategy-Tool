@@ -291,6 +291,15 @@ def run_ai(args, store, health, now):
         return 0 if rec["ok"] else 1
     if action == "review":
         q = review_mod.ReviewQueue(Path(store.data_dir) / "_shared" / "ai_review.json")
+        if getattr(args, "pile", False):                                                           # FOLLOW-UP 35: the pile in numbers; older duplicates for one company are set aside (policy ON; nothing deleted or decided)
+            before = review_mod.pile_lines(q)[0]
+            marked = review_mod.supersede_older(q, now)
+            print("before: " + before)
+            print(f"policy: {marked} older undecided item(s) about a subject that has a newer undecided item were set aside (superseded_by the newer one)")
+            print("after:  " + review_mod.pile_lines(q)[0])
+            if marked:
+                q.save()
+            return 0
         if getattr(args, "correct_reasons", False):
             lines, changed = review_mod.correct_stale_reasons(q, confirm=bool(getattr(args, "confirm_rewrite", False)))
             for line in lines:

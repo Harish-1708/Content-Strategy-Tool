@@ -34,7 +34,7 @@ class ReviewQueue:
         return rid
 
     def pending(self):
-        return [i for i in self.data["items"].values() if not i["decision"]]
+        return [i for i in self.data["items"].values() if not i["decision"] and not i.get("superseded_by")]
 
     def decide(self, rid, decision, who, now, note=""):
         if decision not in ("approved", "rejected"):
@@ -85,3 +85,34 @@ def correct_stale_reasons(queue, confirm=False):
         item["reason"] = fixed
     lines.append(f"CHANGED {len(found)} reason(s); decisions, deciders, times and notes are unchanged")
     return lines, len(found)
+
+
+def supersede_older(queue, now):
+    """FOLLOW-UP 35 §3.6 (the pile: 716 items awaiting a person for 400 companies, because every judge run queued a new item for a company it had already judged).
+    For each company, only the NEWEST undecided item still needs a person; every older undecided item about the same company is marked `superseded_by` the newest one. Nothing is deleted or decided: the older
+    items keep their output, a person can still decide any of them, and a decided item is never touched. Items about several companies at once are left alone. Returns the number newly marked."""
+    groups = {}
+    for item in sorted(queue.data["items"].values(), key=lambda i: (i.get("created", ""), i["id"])):
+        if item.get("decision") or item.get("superseded_by") or len(item.get("item_ids") or []) != 1:
+            continue
+        groups.setdefault((item.get("lane"), item["item_ids"][0]), []).append(item)
+    marked = 0
+    for items in groups.values():
+        for older in items[:-1]:
+            older["superseded_by"] = items[-1]["id"]
+            older["superseded_at"] = now
+            marked += 1
+    return marked
+
+
+def pile_lines(queue):
+    """The pile in numbers, every run: who must still decide what. Counted from the queue file itself."""
+    items = list(queue.data["items"].values())
+    waiting = [i for i in items if not i["decision"] and not i.get("superseded_by")]
+    set_aside = [i for i in items if not i["decision"] and i.get("superseded_by")]
+    auto = [i for i in items if i["decision"] and str(i.get("decided_by", "")).startswith(AUTO_PREFIX)]
+    person = [i for i in items if i["decision"] and not str(i.get("decided_by", "")).startswith(AUTO_PREFIX)]
+    companies = {(i.get("lane"), tuple(i.get("item_ids") or [])) for i in waiting}
+    oldest = min((i.get("created", "") for i in waiting), default="")
+    return [f"judge pile: {len(items)} item(s) in the review queue: {len(waiting)} awaiting a person ({len(companies)} distinct subject(s)), {len(set_aside)} older duplicate(s) set aside as superseded by a newer verdict for the same subject (nothing deleted, any can still be decided), "
+            f"{len(auto)} decided by two agreeing providers, {len(person)} decided by a person" + (f"; oldest awaiting item {oldest[:10]}" if oldest else "")]
