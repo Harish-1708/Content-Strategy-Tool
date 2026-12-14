@@ -107,3 +107,110 @@ def test_the_budget_report_prints_the_bounds_lines_on_every_apify_run():
             return {"used": 1.0, "limit": 5.0, "ends": "2026-12-20"}
     lines, left = A.budget_report(One())
     assert any(l.startswith("  apify bounds key 1:") for l in lines) and any("apify bounds total" in l for l in lines) and left == 4.0
+
+
+def test_source_lines_count_each_source_from_the_record_and_explain_every_zero():
+    record = {"items": [{"source": "reddit", "mechanism": {"format": "x"}, "adapted": {"a": 1}, "marketing": {"score": 0.7}}, {"source": "reddit", "mechanism": {"format": "y"}, "marketing": None}],
+              "set_aside": [{"source": "reddit", "reason": "resonance 0.30 is below the 0.50 line", "marketing": {"score": 0.4}}, {"source": "tiktok", "reason": "not a creative mechanism: a product ad"}]}
+    lines = INS.source_lines(record, {"reddit": 3, "tiktok": 1}, {"youtube": "YOUTUBE_API_KEY is not set in this run", "web": "SERPER_API_KEY is not set in this run"})
+    by = {l.split("source ")[1].split(":")[0]: l for l in lines}
+    assert "gathered this run 3; in the list 2 (mechanism 2, adapted for brands 1); judged on marketing 2; set aside 1 (1 x resonance below the line)" in by["reddit"] and "0 kept" not in by["reddit"]
+    assert "0 kept because: gathered 1 but none survived the mechanism and marketing lines" in by["tiktok"] and "1 x not a creative mechanism" in by["tiktok"]
+    assert "0 kept because: YOUTUBE_API_KEY is not set in this run" in by["youtube"] and "0 kept because: SERPER_API_KEY is not set in this run" in by["web"]
+    assert "0 kept because: nothing was gathered from it this run and none is stored" in by["instagram"] and "archive" not in by          # a quiet legacy source is not listed, the four live ones always are
+
+
+def test_the_inspiration_command_prints_the_per_source_lines_with_the_reason_for_each_missing_key(tmp_path, monkeypatch, capsys):
+    src = open("contentintel/intel_cli.py", encoding="utf-8").read()
+    assert "INS.source_lines(record, gathered, said)" in src and 'said["youtube"] = "YOUTUBE_API_KEY is not set in this run' in src and 'for s in ("web", "tiktok", "instagram"):' in src
+
+
+# --- item 2: the page reader as the last honest route of the older collectors ---------------------------------------------------------------
+
+import test_apify_backend as TA                                       # noqa: E402
+import test_collectors as TC                                          # noqa: E402
+from contentintel import collectors as COLL                           # noqa: E402
+from contentintel import page_fallback as PF                          # noqa: E402
+from contentintel import research as RES                              # noqa: E402
+
+cfg, settings, store = TA.cfg, TA.settings, TA.store
+
+
+def _collect(tmp_path, store_, brand, cfg_, settings_, factory, reader, sources=("meta_ads",)):
+    TA.write_research(tmp_path, brand, {"track_own_brand": False, **TA.ONE})
+    return COLL.run_collect([brand], store_, browser_factory=factory, creds=TA.CREDS, settings=settings_, browser_cfg=cfg_, ledger_cls=RES.Ledger, sources=list(sources), now=TA.NOW, run_id="run1",
+                            root=str(tmp_path / "brands"), apify=None, backend="browser", page_reader=reader)
+
+
+def test_link_rows_keep_only_same_site_titled_links_once_and_invent_no_numbers():
+    text = "[Log in](https://x.com/login) [A very good creative idea](https://x.com/ads/123) [A very good creative idea](https://x.com/ads/123) [Elsewhere entirely](https://other.com/a/b) [Short](https://x.com/a/1) [Second real post here](https://www.x.com/p/2)"
+    rows = PF.link_rows("meta_ads", "https://x.com/", text)
+    assert [r["url"] for r in rows] == ["https://x.com/ads/123", "https://www.x.com/p/2"]
+    assert all(r["found_via"] == "page_reader" and r["likes"] is None and r["views"] is None and "address and title only" in r["details"] for r in rows)
+
+
+def test_read_task_says_no_key_without_asking_and_carries_on_past_a_failed_page():
+    task = COLL.Task("meta_ads", "s", {"urls": ["https://x.com/a", "https://y.com/b"]}, "k")
+    assert PF.read_task(task, None) == ([], ["not tried: JINA_API_KEY is NOT SET in this run"])
+    asked = []
+
+    def reader(url):
+        asked.append(url)
+        if "x.com" in url:
+            raise RuntimeError("boom")
+        return "[Another good creative post](https://y.com/p/9)"
+    rows, steps = PF.read_task(task, reader)
+    assert asked == ["https://x.com/a", "https://y.com/b"] and len(rows) == 1 and steps[0].startswith("x.com: failed: RuntimeError: boom") and steps[1] == "y.com: 1 link row(s)"
+    assert PF.read_task(COLL.Task("tiktok", "s", {"hashtags": ["a"]}, "k"), reader) == ([], ["no public page address in this task (nothing to read)"])
+
+
+def test_a_collector_that_reads_nothing_falls_back_to_the_page_reader_and_the_routes_line_says_so(tmp_path, store, swov, cfg, settings):
+    asked = []
+
+    def reader(url):
+        asked.append(url)
+        return "[A creative ad worth saving](https://www.facebook.com/ads/library/?id=99) [Another good one here](https://www.facebook.com/ads/library/?id=100)"
+    f = TC.world(cfg, meta={})
+    result = _collect(tmp_path, store, swov, cfg, settings, f, reader)
+    line = [n for n in result.notes if n.startswith("collector routes: meta_ads")][0]
+    assert asked and "delivered by page_reader (a fallback: the first route did not deliver)" in line and "browser: " in line and "page_reader: 2 item(s)" in line
+
+
+def test_a_missing_reader_key_is_said_and_a_login_wall_never_reaches_the_reader(tmp_path, store, swov, cfg, settings):
+    f = TC.world(cfg, meta={})
+    result = _collect(tmp_path, store, swov, cfg, settings, f, None)
+    line = [n for n in result.notes if n.startswith("collector routes: meta_ads")][0]
+    assert "NO ROUTE DELIVERED" in line and "page_reader: returned nothing (not tried: JINA_API_KEY is NOT SET in this run)" in line
+    asked = []
+    f2 = TA.world(cfg)
+    TA.expired_instagram(cfg, f2)
+    result2 = _collect(tmp_path, store, swov, cfg, settings, f2, lambda u: asked.append(u) or "", sources=("instagram",))
+    assert asked == [] and not any("page_reader" in n for n in result2.notes if n.startswith("collector routes: instagram"))
+
+
+def test_navigation_links_are_not_rows_even_with_a_long_title():
+    rows = PF.link_rows("meta_ads", "https://x.com/", "[Log in to continue](https://x.com/accounts/login) [Privacy and cookies policy](https://x.com/privacy) [A real creative post](https://x.com/p/1)")
+    assert [r["url"] for r in rows] == ["https://x.com/p/1"]
+
+
+def test_the_report_labels_a_page_reader_result(tmp_path, store, swov, cfg, settings):
+    f = TC.world(cfg, meta={})
+    result = _collect(tmp_path, store, swov, cfg, settings, f, lambda u: "[A creative ad worth saving](https://www.facebook.com/ads/library/?id=99)")
+    detail = [r.detail for r in result.brands[swov.slug] if r.source == "meta_ads"][0]
+    assert "1 items from the page reader (a fallback: address and title only, no numbers)" in detail
+
+
+def test_a_security_check_never_reaches_the_reader(tmp_path, store, swov, cfg, settings, monkeypatch):
+    asked, hit = [], []
+
+    def wall(*a, **k):
+        hit.append(1)
+        raise COLL.Challenge("a security check came up")
+    monkeypatch.setattr(COLL, "run_browser_task", wall)
+    result = _collect(tmp_path, store, swov, cfg, settings, TC.world(cfg, meta={}), lambda u: asked.append(u) or "[A creative ad worth saving](https://www.facebook.com/ads/library/?id=99)")
+    assert hit and asked == [] and not any("page_reader" in n for n in result.notes if n.startswith("collector routes: meta_ads"))
+
+
+def test_the_collect_command_gives_the_collectors_the_page_reader():
+    src = open("contentintel/cli.py", encoding="utf-8").read()
+    assert 'page_reader=__import__("contentintel.youtube_collect", fromlist=["x"]).default_page_reader(os.environ)' in src
