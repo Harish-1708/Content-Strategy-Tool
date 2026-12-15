@@ -1,0 +1,463 @@
+"""Follow-up 43: the AI scout for Inspiration (section 8) and the Oracle backup runner (section 9)."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from contentintel import inspiration as INS  # noqa: E402
+from contentintel import scout as SC  # noqa: E402
+
+NOW = "2026-12-15T00:00:00Z"
+C = SC.controls({})
+
+
+class ScoutClient:
+    """A mocked provider: answers the angle step and the follow step from lists, records every prompt."""
+
+    def __init__(self, angles=None, follow=None, fail_angles=False, fail_follow=False):
+        self.angles, self.follow, self.calls = angles, follow, []
+        self.fail_angles, self.fail_follow = fail_angles, fail_follow
+        self.last_route = "groq/openai/gpt-oss-120b"
+
+    def json_task(self, system, user, max_tokens=None):
+        self.calls.append((system, user, max_tokens))
+        if system == SC.ANGLE_SYSTEM:
+            if self.fail_angles:
+                raise RuntimeError("provider down")
+            return {"angles": self.angles}
+        if system == SC.FOLLOW_SYSTEM:
+            if self.fail_follow:
+                raise RuntimeError("timeout")
+            return {"follow": self.follow or []}
+        raise AssertionError("unexpected prompt")
+
+
+def angle(name, *queries, why="tied to the evidence"):
+    return {"angle": name, "why": why, "queries": list(queries) or [f"{name} reel"]}
+
+
+# --- controls ----------------------------------------------------------------------------------------------------------------------------------
+
+def test_the_scout_controls_are_on_by_default_adjustable_and_printed():
+    assert C["scout_enabled"] is True and C["scout_max_queries"] == 24 and C["scout_max_rounds"] == 2
+    cfg = INS.load_config("inspiration.yaml")
+    assert SC.controls(cfg) == C and cfg["scout_enabled"] is True
+    low = SC.controls({"scout_enabled": False, "scout_max_queries": "3", "scout_angles": -4})
+    assert low["scout_enabled"] is False and low["scout_max_queries"] == 3 and low["scout_angles"] == 0
+    line = SC.controls_line(C)
+    assert "max_queries 24" in line and "max_rounds 2" in line and "deadline_seconds 240" in line and line.endswith("scout ON")
+    assert SC.controls_line(low).endswith("scout OFF")
+
+
+# --- deriving angles ---------------------------------------------------------------------------------------------------------------------------
+
+def test_angles_are_derived_from_the_brand_evidence_of_a_brand_the_code_has_never_seen(tmp_path):
+    brands, data = tmp_path / "brands", tmp_path / "data"
+    (brands / "zorblax").mkdir(parents=True)
+    (brands / "zorblax" / "story_bank_material.md").write_text("Founded by two beekeepers who hum while they work.")
+    (data / "zorblax" / "extras").mkdir(parents=True)
+    (data / "zorblax" / "extras" / "creative_intel.json").write_text(json.dumps({"winning": "slow honey pour"}))
+    inp = {"slug": "zorblax", "name": "Zorblax Honey Co", "sells": "wildflower honey, beeswax candles", "evidence": "wildflower honey, beeswax candles Raw and local"}
+    ev = SC.brand_evidence("zorblax", str(data), str(brands), NOW, inp)
+    for needle in ("Zorblax Honey Co", "wildflower honey", "beekeepers", "slow honey pour", "2026-12-15"):
+        assert needle in ev
+    client = ScoutClient([angle("slow pour satisfying close-ups", "slow pour asmr", "satisfying pour reel")])
+    got, lines = SC.derive(client, [ev], NOW, {}, C)
+    assert [a["angle"] for a in got] == ["slow pour satisfying close-ups"] and lines == []
+    system, user, tokens = client.calls[0]
+    assert "Zorblax Honey Co" in user and "beekeepers" in user and tokens == C["scout_max_tokens"] and "invent no facts" in system
+
+
+def test_the_scout_module_names_no_brand_product_occasion_emotion_or_industry():
+    src = Path(SC.__file__).read_text(encoding="utf-8").lower()
+    for word in ("swoveralls", "duderobe", "defi", "snack", "robe", "overall", "christmas", "halloween", "valentine", "nostalg", "wedding", "birthday", "summer", "winter", "food", "fashion", "gift"):
+        assert word not in src, word
+    yaml_text = Path("inspiration.yaml").read_text(encoding="utf-8").lower().split("follow-up 43 section 8")[1]
+    for word in ("swoveralls", "duderobe", "christmas", "gift"):
+        assert word not in yaml_text
+
+
+def test_a_failed_or_empty_angle_step_leaves_the_fixed_route_and_says_so():
+    got, lines = SC.derive(ScoutClient(fail_angles=True), ["Brand: X"], NOW, {}, C)
+    assert got == [] and "the angle step failed (RuntimeError: provider down)" in lines[0] and "fixed-query route carries on alone" in lines[0]
+    got, lines = SC.derive(ScoutClient([]), ["Brand: X"], NOW, {}, C)
+    assert got == [] and "returned no usable angle" in lines[0]
+    got, lines = SC.derive(ScoutClient([{"angle": "no queries", "queries": []}, {"queries": ["x y z w"]}, "junk", {"angle": "url", "queries": ["see http://a.b/c"]}]), ["Brand: X"], NOW, {}, C)
+    assert got == [] and "no usable angle" in lines[0]
+
+
+def test_variety_is_enforced_recent_angles_and_dead_ends_are_dropped_and_winners_come_first():
+    state = {"runs": [{"at": "2026-12-14", "angles": ["Warm Montage"]}],
+             "angle_stats": {SC._key("dead end idea"): {"angle": "dead end idea", "runs": 3, "gathered": 12, "kept": 0},
+                             SC._key("winner idea"): {"angle": "winner idea", "runs": 2, "gathered": 9, "kept": 4},
+                             SC._key("fresh idea"): {"angle": "fresh idea", "runs": 0, "gathered": 0, "kept": 0}}}
+    client = ScoutClient([angle("warm montage"), angle("dead end idea"), angle("fresh idea"), angle("winner idea")])
+    got, lines = SC.derive(client, ["Brand: X"], NOW, state, C)
+    assert [a["angle"] for a in got] == ["winner idea", "fresh idea"]
+    assert "dropped angle(s)" in lines[0] and "'warm montage' (used in one of the last 5 runs)" in lines[0] and "'dead end idea' (3 runs, 0 kept)" in lines[0]
+    user = client.calls[0][1]
+    assert "Warm Montage" in user and "winner idea" in user and "do not repeat" in user.lower()
+    got, lines = SC.derive(ScoutClient([angle("warm montage")]), ["Brand: X"], NOW, state, C)
+    assert got == [] and "every proposed angle was a repeat or a known dead end" in lines[-1]
+
+
+def test_the_angle_count_and_queries_per_angle_follow_the_owner_controls():
+    c = SC.controls({"scout_angles": 2, "scout_queries_per_angle": 1})
+    got, _ = SC.derive(ScoutClient([angle("a one", "q1 aaa", "q2 bbb"), angle("b two"), angle("c three")]), ["Brand: X"], NOW, {}, c)
+    assert len(got) == 2 and all(len(a["queries"]) == 1 for a in got)
+
+
+# --- following threads -------------------------------------------------------------------------------------------------------------------------
+
+def _web(counter=None):
+    def search(q, site, n):
+        if counter is not None:
+            counter.append((q, site))
+        return [{"title": f"{q} result {i} on {site or 'web'}", "snippet": "s", "url": f"https://x/{abs(hash(q)) % 999}/{i}"} for i in range(2)], ""
+    return search
+
+
+def test_round_one_asks_every_angle_and_every_ref_keeps_its_provenance():
+    asked = []
+    angles = [{"key": "a", "angle": "angle a", "queries": ["alpha query", "beta query"]}, {"key": "b", "angle": "angle b", "queries": ["gamma query"]}]
+    cfg = {**INS.DEFAULTS, "web_sites": ["", "tiktok.com"]}
+    refs, lines = SC.follow_threads(ScoutClient(), angles, cfg, SC.controls({"scout_max_rounds": 1}), set(), web_search=_web(asked))
+    assert len(asked) == 6 and len(refs) == 12
+    assert {r["source"] for r in refs} == {"web", "tiktok"}
+    one = next(r for r in refs if "alpha query" in r["title"])
+    assert one["scout"] == {"angle": "angle a", "angle_key": "a", "query": "alpha query", "parent": ""}
+    assert any("stopped: the round cap (1) was reached; 3 queries issued over 1 round(s); 12 candidate(s) handed to the judge" in l for l in lines)
+
+
+def test_duplicates_are_dropped_before_judging_against_other_sources_and_earlier_rounds():
+    angles = [{"key": "a", "angle": "angle a", "queries": ["same query"]}, {"key": "b", "angle": "angle b", "queries": ["same query"]}]
+    cfg = {**INS.DEFAULTS, "web_sites": [""]}
+    existing = {SC._key("same query result 0 on web")}
+    refs, lines = SC.follow_threads(ScoutClient(), angles, cfg, SC.controls({"scout_max_rounds": 1}), existing, web_search=_web())
+    assert [r["title"] for r in refs] == ["same query result 1 on web"]
+
+
+def test_the_query_cap_stops_the_search_and_is_named():
+    asked = []
+    angles = [{"key": "a", "angle": "angle a", "queries": [f"query {i} aaa" for i in range(10)]}]
+    cfg = {**INS.DEFAULTS, "web_sites": [""]}
+    refs, lines = SC.follow_threads(ScoutClient(), angles, cfg, SC.controls({"scout_max_queries": 4}), set(), web_search=_web(asked))
+    assert len(asked) == 4 and any("stopped: the query cap (4) was reached; 4 queries issued" in l for l in lines)
+
+
+def test_the_time_cap_stops_the_search_and_is_named():
+    ticks = iter(range(0, 1000, 100))
+    angles = [{"key": "a", "angle": "angle a", "queries": [f"query {i} aaa" for i in range(6)]}]
+    cfg = {**INS.DEFAULTS, "web_sites": [""]}
+    asked = []
+    refs, lines = SC.follow_threads(ScoutClient(), angles, cfg, SC.controls({"scout_deadline_seconds": 250}), set(), web_search=_web(asked), clock=lambda: next(ticks))
+    assert len(asked) == 2 and any("the time cap (250 s) was reached" in l for l in lines)
+
+
+def test_a_promising_result_is_followed_with_its_parent_kept_and_the_round_cap_holds():
+    asked = []
+    angles = [{"key": "a", "angle": "angle a", "queries": ["first query"]}]
+    cfg = {**INS.DEFAULTS, "web_sites": [""]}
+    first_id = None
+
+    class Follow(ScoutClient):
+        def json_task(self, system, user, max_tokens=None):
+            nonlocal first_id
+            first_id = user.split("\n")[0].split()[1]
+            self.follow = [{"id": first_id, "why": "strong hook", "queries": ["related song", "same mechanism elsewhere", "third ignored"]}, {"id": "not-a-result", "queries": ["x y z w"]}]
+            return super().json_task(system, user, max_tokens)
+    refs, lines = SC.follow_threads(Follow(), angles, cfg, SC.controls({"scout_max_rounds": 2}), set(), web_search=_web(asked))
+    followed = [r for r in refs if r["scout"]["parent"]]
+    assert [q for q, _s in asked] == ["first query", "related song", "same mechanism elsewhere"]
+    assert followed and all(r["scout"]["parent"] == first_id and r["scout"]["angle"] == "angle a" for r in followed)
+    assert any("round 2" in l for l in lines) and any("the model named no thread worth following" in l or "round cap" in l for l in lines)
+
+
+def test_a_failed_follow_step_keeps_what_was_found_and_a_round_with_nothing_new_stops():
+    angles = [{"key": "a", "angle": "angle a", "queries": ["first query"]}]
+    cfg = {**INS.DEFAULTS, "web_sites": [""]}
+    refs, lines = SC.follow_threads(ScoutClient(fail_follow=True), angles, cfg, C, set(), web_search=_web())
+    assert len(refs) == 2 and any("the follow-up step failed (RuntimeError); what was found is kept" in l for l in lines)
+    refs, lines = SC.follow_threads(ScoutClient(), angles, cfg, C, set(), web_search=lambda q, s, n: ([], ""))
+    assert refs == [] and any("stopped: a round found nothing new" in l for l in lines)
+
+
+def test_a_failing_source_is_said_and_the_others_go_on():
+    def bad_web(q, s, n):
+        raise ValueError("blocked")
+    angles = [{"key": "a", "angle": "angle a", "queries": ["a query"]}]
+    cfg = {**INS.DEFAULTS, "web_sites": [""]}
+    refs, lines = SC.follow_threads(ScoutClient(), angles, cfg, SC.controls({"scout_max_rounds": 1}), set(),
+                                    archive_search=lambda q, n: ([{"title": "archive hit", "body": "b", "url": "u", "score": 5}], ""), web_search=bad_web)
+    assert [r["source"] for r in refs] == ["archive"] and refs[0]["signals"] == {"upvotes": 5}
+    assert any("web ValueError (said, the others go on)" in l for l in lines)
+
+
+def test_the_two_routes_share_the_judging_cap_by_alternating():
+    a = [{"id": f"f{i}"} for i in range(3)]
+    b = [{"id": f"s{i}"} for i in range(2)]
+    assert [r["id"] for r in SC.merge(a, b)] == ["f0", "s0", "f1", "s1", "f2"]
+    assert SC.merge([], b) == b and SC.merge(a, []) == a
+
+
+# --- lines, evidence, state --------------------------------------------------------------------------------------------------------------------
+
+def test_the_chosen_model_line_says_chosen_why_and_any_fallback(tmp_path):
+    (tmp_path / "ai_rankings.json").write_text(json.dumps({"measured_at": "2026-12-01T00:00:00Z", "jobs": {"inspiration_scout_json": {"generated_at": "2026-12-10T00:00:00Z",
+                                                          "ranking": [{"provider": "mistral"}, {"provider": "groq"}, {"provider": "cohere"}]}}}))
+    assert SC.chosen_line(tmp_path, "mistral/m-large") == "inspiration scout model: mistral/m-large, first in the order measured 2026-12-10 (mistral > groq > cohere)"
+    fb = SC.chosen_line(tmp_path, "groq/g")
+    assert "puts mistral first, so a FALLBACK answered (rank 2 of 3)" in fb
+    assert "not in the measured order" in SC.chosen_line(tmp_path, "zhipu/z")
+    assert "Claude, the last resort" in SC.chosen_line(tmp_path, "claude/c")
+    assert SC.chosen_line(tmp_path, "") == "inspiration scout model: none answered (inspiration_scout_json); no measured choice to report"
+    assert "no measured order for inspiration_scout_json yet" in SC.chosen_line(tmp_path / "empty", "groq/g")
+
+
+def test_angle_lines_count_per_angle_from_the_saved_record_with_a_reason_for_zero():
+    refs = [{"id": "w-1", "scout": {"angle": "angle a", "angle_key": "a"}}, {"id": "w-2", "scout": {"angle": "angle a", "angle_key": "a"}}, {"id": "w-3", "scout": {"angle": "angle b", "angle_key": "b"}},
+            {"id": "w-4", "scout": {"angle": "angle c", "angle_key": "c"}}, {"id": "fixed-1"}]
+    record = {"items": [{"id": "w-1", "marketing": {"score": 0.7}}], "set_aside": [{"id": "w-3", "reason": "resonance 0.30 is below the line", "marketing": {"score": 0.2}}]}
+    lines, res = SC.angle_lines(refs, record)
+    assert "inspiration scout angle 'angle a': gathered 2; kept 1; judged on marketing 1; set aside 0" in lines[0] and "0 kept" not in lines[0]
+    assert "gathered 1; kept 0; judged on marketing 1; set aside 1; 0 kept because: everything was set aside (resonance 0.30 is below the line)" in lines[1]
+    assert "0 kept because: none of its candidates was judged this run" in lines[2]
+    assert res == {"a": {"angle": "angle a", "gathered": 2, "kept": 1}, "b": {"angle": "angle b", "gathered": 1, "kept": 0}, "c": {"angle": "angle c", "gathered": 1, "kept": 0}}
+
+
+def test_the_state_accumulates_per_angle_so_the_next_run_can_tune_and_the_staleness_is_flagged(tmp_path):
+    a = [{"key": "a", "angle": "angle a"}, {"key": "b", "angle": "angle b"}]
+    st = SC.save_state(str(tmp_path), "2026-12-01T00:00:00Z", {}, a, {"a": {"gathered": 4, "kept": 2}}, C)
+    st = SC.save_state(str(tmp_path), "2026-12-02T00:00:00Z", SC.load_state(str(tmp_path)), a, {"a": {"gathered": 3, "kept": 0}}, C)
+    s = SC.load_state(str(tmp_path))
+    assert s == st and s["angle_stats"]["a"] == {"angle": "angle a", "runs": 2, "gathered": 7, "kept": 2, "last_run": "2026-12-02"}
+    assert s["angle_stats"]["b"]["runs"] == 2 and s["angle_stats"]["b"]["kept"] == 0 and len(s["runs"]) == 2
+    assert "none stored yet" in SC.staleness_line({}, NOW, C)
+    assert "last derived 2026-12-02 (13 day(s) ago; refresh cadence 7 days); derived fresh now STALE" in SC.staleness_line(s, NOW, C)
+    assert "STALE" not in SC.staleness_line(s, "2026-12-05T00:00:00Z", C)
+    assert SC.load_state(str(tmp_path / "nowhere")) == {}
+
+
+# --- the whole Inspiration run -----------------------------------------------------------------------------------------------------------------
+
+MECH = {"format": "montage reel", "hook": "a hook", "structure": "hook then montage", "emotion": "warmth", "music_feel": "soft", "fit": 0.9, "why": "reusable"}
+
+
+class RunClient(ScoutClient):
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        self.mech_for = []
+
+    def json_task(self, system, user, max_tokens=None):
+        if system in (SC.ANGLE_SYSTEM, SC.FOLLOW_SYSTEM):
+            return super().json_task(system, user, max_tokens)
+        self.calls.append((system, user, max_tokens))
+        if system == INS.MECH_SYSTEM:
+            return MECH
+        if system.startswith(INS.MARKETING_SYSTEM.split(" Answer: ")[0][:40]):
+            return {"resonance": 0.8, "originality": 0.7, "trend": None, "why": "w", "items": [{"n": n, "resonance": 0.8, "originality": 0.7} for n in range(1, 9)]}
+        name = user.split("Brand: ")[1].split("\n")[0]
+        return {"concept": f"{name} idea", "hook": f"POV {name}", "moments": ["a", "b", "c"], "music_feel": "warm", "cta": "shop", "claims_needed": []}
+
+
+def _brands(tmp_path):
+    brands = tmp_path / "brands"
+    (brands / "qwv").mkdir(parents=True)
+    (brands / "qwv" / "brand.yaml").write_text("slug: qwv\nname: Qwv Labs\nplatform: shopify\ndomain: qwv.com\ncategory_schema: x\n")
+    (tmp_path / "fixed.yaml").write_text('queries: ["fixed route query"]\n')
+    return argparse.Namespace(brands_dir=str(brands), data_dir=str(tmp_path / "data"), inspiration_config=str(tmp_path / "fixed.yaml"), research_config="research.yaml")
+
+
+def test_the_inspiration_run_prints_the_scout_lines_merges_its_candidates_and_saves_the_tuning_state(tmp_path, capsys):
+    from contentintel import intel_cli
+    args = _brands(tmp_path)
+    client = RunClient(angles=[angle("quiet craft close-ups", "quiet craft closeup"), angle("tiny reveal timing", "tiny reveal")])
+    rc = intel_cli.run_inspiration(args, None, NOW, client=client, archive=lambda q, n: ([{"title": f"hit for {q}", "body": "b", "url": f"https://r/{abs(hash(q)) % 99}"}], ""))
+    out = capsys.readouterr().out
+    assert rc == 0
+    for needle in ("inspiration scout controls (owner settings, ON by default)", "inspiration scout angles: none stored yet", "inspiration scout model: groq/openai/gpt-oss-120b",
+                   "inspiration scout angles this run: quiet craft close-ups | tiny reveal timing", "inspiration scout: round 1:", "inspiration scout: stopped:",
+                   "inspiration scout angle 'quiet craft close-ups': gathered", "inspiration scout angle 'tiny reveal timing': gathered"):
+        assert needle in out, needle
+    st = SC.load_state(str(Path(args.data_dir)))
+    assert set(st["angle_stats"]) == {SC._key("quiet craft close-ups"), SC._key("tiny reveal timing")} and st["runs"][-1]["angles"] == ["quiet craft close-ups", "tiny reveal timing"]
+    saved = json.loads((Path(args.data_dir) / "_shared" / "inspiration.json").read_text())
+    assert saved["items"] and any("hit for quiet craft closeup" in (i.get("title") or "") for i in saved["items"])
+    out2 = intel_cli.run_inspiration(args, None, "2026-12-16T00:00:00Z", client=RunClient(angles=[angle("quiet craft close-ups", "x y z w")]), archive=lambda q, n: ([], ""))
+    out2 = capsys.readouterr().out
+    assert "inspiration scout angles: last derived 2026-12-15 (1 day(s) ago" in out2 and "dropped angle(s): 'quiet craft close-ups' (used in one of the last 5 runs)" in out2
+
+
+def test_a_scout_failure_never_fails_or_empties_the_run_and_the_fixed_route_is_said_to_carry_on(tmp_path, capsys):
+    from contentintel import intel_cli
+    args = _brands(tmp_path)
+    rc = intel_cli.run_inspiration(args, None, NOW, client=RunClient(fail_angles=True), archive=lambda q, n: ([{"title": "plain hit", "body": "b", "url": "https://r/1"}], ""))
+    out = capsys.readouterr().out
+    assert rc == 0 and "the angle step failed (RuntimeError: provider down)" in out and "fixed-query route carries on alone" in out
+    saved = json.loads((Path(args.data_dir) / "_shared" / "inspiration.json").read_text())
+    assert any(i.get("title") == "plain hit" for i in saved["items"]) and not (Path(args.data_dir) / SC.STATE).exists()
+
+
+def test_the_scout_can_be_switched_off_by_the_owner_and_says_so(tmp_path, capsys):
+    from contentintel import intel_cli
+    args = _brands(tmp_path)
+    cfgp = tmp_path / "off.yaml"
+    cfgp.write_text("scout_enabled: false\nqueries: [\"fixed route query\"]\n")
+    args.inspiration_config = str(cfgp)
+    client = RunClient(angles=[angle("never asked")])
+    rc = intel_cli.run_inspiration(args, None, NOW, client=client, archive=lambda q, n: ([{"title": "plain hit", "body": "b", "url": "https://r/1"}], ""))
+    out = capsys.readouterr().out
+    assert rc == 0 and "inspiration scout: switched off in inspiration.yaml (scout_enabled: false)" in out and not any(c[0] == SC.ANGLE_SYSTEM for c in client.calls)
+
+
+def test_the_scout_is_its_own_ranked_lane_with_claude_last_and_a_probe_that_scores_real_answers():
+    import yaml
+    from contentintel import services
+    from contentintel.ai import ranking as RK
+    lane = yaml.safe_load(Path("ai_lanes.yaml").read_text())["lanes"]["inspiration_scout_json"]
+    assert lane["claude_fallback"] is False and all(r["provider"] != "claude" for r in lane["chain"]) and len(lane["chain"]) >= 5
+    assert services.JOB_LANES["inspiration_scout"] == "inspiration_scout_json" and "inspiration_scout_json" in RK.JOBS
+    assert "inspiration_scout_json" in Path(".github/workflows/pool-retest.yml").read_text()
+    probe = RK.probes()["inspiration_scout_json"][0]
+    system, user, score = probe
+    good = {"angles": [angle("a one", "q aaa"), angle("b two", "q bbb"), angle("c three", "q ccc")]}
+    assert score(good) == 1.0 and score({"angles": [angle("a one", "q aaa")]}) == 0.5 and score({}) == 0.0 and score({"angles": [{"angle": "x"}]}) == 0.0
+
+
+# === section 9: the Oracle backup runner =========================================================================================================
+
+from contentintel import oracle_backup as OB  # noqa: E402
+
+OCFG = OB.load_config("runner.yaml")
+JOB = OCFG["jobs"]["inspiration"]
+T0 = "2026-12-14T08:00:00Z"                                 # the window opens
+RUN = lambda status, conclusion, at: {"status": status, "conclusion": conclusion, "created_at": at}   # noqa: E731
+
+
+def test_the_shipped_readiness_check_passes_and_prints_what_is_not_live_proven():
+    rows = OB.check(".")
+    assert all(ok for _n, ok, _d in rows), [r for r in rows if not r[1]]
+    out, ok = OB.lines(".")
+    assert ok and out[0] == f"oracle backup runner check: {len(rows)} of {len(rows)} pass" and "not live-proven: no Oracle account or VM exists yet (Harish's step A)" in out[-1]
+    assert OB.main(["check"]) == 0
+
+
+def test_the_check_catches_a_missing_file_a_leaked_value_a_changed_command_and_a_lost_lease_order(tmp_path):
+    import shutil
+    root = tmp_path / "r"
+    shutil.copytree(".github", root / ".github")
+    shutil.copytree("deploy", root / "deploy")
+    shutil.copy("runner.yaml", root / "runner.yaml")
+    assert all(ok for _n, ok, _d in OB.check(root, OB.load_config(root / "runner.yaml")))
+    (root / "deploy/oracle/rollback.sh").unlink()
+    assert not dict((n, ok) for n, ok, _d in OB.check(root, OB.load_config(root / "runner.yaml")))["deploy/oracle/rollback.sh is present"]
+    shutil.copy("deploy/oracle/rollback.sh", root / "deploy/oracle/rollback.sh")
+    (root / "deploy/oracle/setup.sh").write_text("#!/bin/bash\nexport GROQ_API_KEY=gsk_abcdefghijklmnop12345\n")
+    res = dict((n, d) for n, ok, d in OB.check(root, OB.load_config(root / "runner.yaml")) if not ok)
+    assert "value-like text in setup.sh" in res["no secret value in the deploy files (names only)"]
+    shutil.copy("deploy/oracle/setup.sh", root / "deploy/oracle/setup.sh")
+    cfg = OB.load_config(root / "runner.yaml")
+    cfg["jobs"]["inspiration"]["command"] = "python -m contentintel something-else"
+    assert "command not found in the workflow" in dict((n, d) for n, _ok, d in OB.check(root, cfg))["job inspiration: the workflow exists and runs the same command"]
+    body = (root / "deploy/oracle/takeover.sh").read_text().replace("lease acquire", "lease check")
+    (root / "deploy/oracle/takeover.sh").write_text(body)
+    assert not dict((n, ok) for n, ok, _d in OB.check(root, OB.load_config(root / "runner.yaml")))["takeover pushes through Git and leases before it runs (no double run)"]
+    (root / "deploy/oracle/env.names").write_text("lower_case=1\n")
+    assert not dict((n, ok) for n, ok, _d in OB.check(root, OB.load_config(root / "runner.yaml")))["env.names lists secret NAMES only"]
+
+
+def test_windows_repeat_from_the_anchor_and_the_key_names_the_window():
+    assert OB.window_key("inspiration", JOB, "2026-12-14T09:00:00Z") == "inspiration@2026-12-14T08:00:00Z"
+    assert OB.window_key("inspiration", JOB, "2026-12-21T07:59:00Z") == "inspiration@2026-12-14T08:00:00Z"
+    assert OB.window_key("inspiration", JOB, "2026-12-21T08:00:00Z") == "inspiration@2026-12-21T08:00:00Z"
+    assert OB.window_key("inspiration", JOB, "2026-12-01T00:00:00Z") == "inspiration@2026-11-30T08:00:00Z"
+
+
+def test_github_succeeded_means_the_vm_does_nothing_and_a_run_still_in_time_is_waited_for():
+    now = "2026-12-14T09:00:00Z"
+    assert OB.decide("inspiration", JOB, [RUN("completed", "success", "2026-12-14T08:01:00Z")], {}, now, OCFG)[0] == "skip"
+    act, why = OB.decide("inspiration", JOB, [RUN("in_progress", None, "2026-12-14T08:01:00Z")], {}, now, OCFG)
+    assert act == "wait" and "GitHub is on" in why
+    act, why = OB.decide("inspiration", JOB, [RUN("queued", None, "2026-12-14T08:50:00Z")], {}, now, OCFG)
+    assert act == "wait"
+    assert OB.decide("inspiration", JOB, [], {}, "2026-12-14T08:30:00Z", OCFG)[0] == "wait"
+    other_window = [RUN("completed", "success", "2026-12-07T08:01:00Z")]
+    assert OB.decide("inspiration", JOB, other_window, {}, "2026-12-14T08:30:00Z", OCFG)[0] == "wait"
+
+
+def test_a_queue_a_failure_or_a_missed_window_is_taken_over_with_the_reason_named():
+    act, why = OB.decide("inspiration", JOB, [RUN("queued", None, "2026-12-14T08:01:00Z")], {}, "2026-12-14T09:00:00Z", OCFG)
+    assert act == "take" and "queued inspiration@2026-12-14T08:00:00Z for 59 minutes (limit 45)" in why
+    act, why = OB.decide("inspiration", JOB, [RUN("completed", "failure", "2026-12-14T08:01:00Z")], {}, "2026-12-14T09:00:00Z", OCFG)
+    assert act == "take" and "ended 'failure'" in why
+    assert OB.decide("inspiration", JOB, [RUN("completed", "timed_out", "2026-12-14T08:01:00Z")], {}, "2026-12-14T09:00:00Z", OCFG)[0] == "take"
+    act, why = OB.decide("inspiration", JOB, [], {}, "2026-12-14T10:00:00Z", OCFG)
+    assert act == "take" and "has no run of inspiration@2026-12-14T08:00:00Z, 120 minutes after the window opened (grace 90)" in why
+    assert OB.decide("inspiration", JOB, [RUN("completed", "failure", "2026-12-14T08:01:00Z")], {}, "2026-12-14T09:00:00Z", {**OCFG, "takeover_on_failure": False})[0] == "skip"
+    assert OB.decide("inspiration", JOB, [], {}, "2026-12-14T10:00:00Z", {**OCFG, "enabled": False}) == ("skip", "the backup runner is switched off in runner.yaml (enabled: false)")
+
+
+def test_a_window_is_never_run_twice_across_runners_done_and_lease_are_respected():
+    key = "inspiration@2026-12-14T08:00:00Z"
+    now = "2026-12-14T10:00:00Z"
+    done = {"done": {key: {"by": "oracle-vm", "at": "2026-12-14T09:30:00Z"}}}
+    act, why = OB.decide("inspiration", JOB, [], done, now, OCFG)
+    assert act == "skip" and "already done by oracle-vm" in why
+    held = {"held": {"key": key, "by": "github-actions", "expires_at": "2026-12-14T10:30:00Z"}}
+    act, why = OB.decide("inspiration", JOB, [], held, now, OCFG)
+    assert act == "skip" and "leased by github-actions" in why
+    expired = {"held": {"key": key, "by": "github-actions", "expires_at": "2026-12-14T09:30:00Z"}}
+    assert OB.decide("inspiration", JOB, [], expired, now, OCFG)[0] == "take"
+    ok, lease = OB.acquire({}, "inspiration", JOB, "oracle-vm", now, OCFG)
+    assert ok and lease["held"]["by"] == "oracle-vm" and lease["held"]["expires_at"] == "2026-12-14T11:00:00Z"
+    ok2, again = OB.acquire(lease, "inspiration", JOB, "github-actions", "2026-12-14T10:10:00Z", OCFG)
+    assert not ok2 and again["held"]["by"] == "oracle-vm"
+    assert OB.acquire(lease, "inspiration", JOB, "oracle-vm", "2026-12-14T10:10:00Z", OCFG)[0]
+    assert OB.acquire(lease, "inspiration", JOB, "github-actions", "2026-12-14T11:30:00Z", OCFG)[0]
+    fin = OB.finish(lease, "inspiration", JOB, "oracle-vm", "2026-12-14T10:20:00Z", True)
+    assert fin["held"] == {} and fin["done"][key]["by"] == "oracle-vm"
+    assert OB.acquire(fin, "inspiration", JOB, "github-actions", "2026-12-14T10:30:00Z", OCFG)[0] is False
+    failed = OB.finish(lease, "inspiration", JOB, "oracle-vm", "2026-12-14T10:20:00Z", False)
+    assert failed["held"] == {} and "done" not in failed and OB.acquire(failed, "inspiration", JOB, "github-actions", "2026-12-14T10:30:00Z", OCFG)[0]
+    many = {"done": {f"j@{i:03d}": {"by": "x", "at": "t"} for i in range(70)}}
+    assert len(OB.finish(many, "inspiration", JOB, "oracle-vm", now, True)["done"]) == 60
+
+
+def test_the_command_line_decides_leases_and_reports_a_github_outage_without_guessing(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    import shutil
+    shutil.copy(Path(__file__).resolve().parent.parent / "runner.yaml", "runner.yaml")
+    runs = {"workflow_runs": [{"status": "queued", "conclusion": None, "created_at": "2026-12-14T08:01:00Z"}]}
+    assert OB.main(["decide", "inspiration"], get=lambda url: runs, now="2026-12-14T09:00:00Z") == 0
+    assert "backup: inspiration: take: GitHub queued" in capsys.readouterr().out
+    assert OB.main(["decide", "inspiration"], get=lambda url: {"workflow_runs": [{"status": "completed", "conclusion": "success", "created_at": "2026-12-14T08:02:00Z"}]}, now="2026-12-14T09:00:00Z") == 10
+    capsys.readouterr()
+
+    def down(url):
+        raise OSError("no route")
+    assert OB.main(["decide", "inspiration"], get=down, now="2026-12-14T09:00:00Z") == 3 and "does not guess, it waits" in capsys.readouterr().out
+    assert OB.main(["decide", "nope"]) == 2
+    assert OB.main(["lease", "acquire", "inspiration"], now="2026-12-14T09:00:00Z") == 0
+    assert json.loads(Path("data/_shared/runner_lease.json").read_text())["held"]["by"] == "oracle-vm"
+    assert OB.main(["lease", "done", "inspiration"], now="2026-12-14T09:30:00Z") == 0
+    assert "inspiration@2026-12-14T08:00:00Z" in json.loads(Path("data/_shared/runner_lease.json").read_text())["done"]
+    assert OB.main(["lease", "acquire", "inspiration"], now="2026-12-14T09:40:00Z") == 11
+    assert OB.main(["decide", "inspiration"], get=lambda url: runs, now="2026-12-14T09:45:00Z") == 10
+    assert "already done by oracle-vm" in capsys.readouterr().out.splitlines()[-1]
+    assert OB.main(["bogus"]) == 2
+
+
+def test_fetch_runs_reads_the_public_github_list_and_the_steps_name_the_one_account_step():
+    seen = []
+    got = OB.fetch_runs("o/r", "inspiration.yml", lambda url: seen.append(url) or {"workflow_runs": [{"status": "completed", "conclusion": "success", "created_at": "t", "id": 9}]})
+    assert got == [{"status": "completed", "conclusion": "success", "created_at": "t"}] and seen == ["https://api.github.com/repos/o/r/actions/workflows/inspiration.yml/runs?per_page=20"]
+    text = "\n".join(OB.steps())
+    for needle in ("SETUP", "SWITCH", "ROLLBACK", "KEEPALIVE", "asks for a card to verify identity", "Never paste a value anywhere else", "GitHub Actions needs no change", "each window is recorded done once", "keepalive_minutes"):
+        assert needle in text or needle.replace("records", "recorded") in text, needle
+    assert OB.main(["steps"]) == 0
+
+
+def test_the_audit_workflow_runs_the_oracle_check():
+    assert "python -m contentintel.oracle_backup 2>&1 | tee -a \"$GITHUB_STEP_SUMMARY\" || code=$?" in Path(".github/workflows/in-use-audit.yml").read_text()
