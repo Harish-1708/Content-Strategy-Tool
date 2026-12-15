@@ -1808,3 +1808,12 @@ U103A = [
     ('u103-ap-shared', 'contentintel/apify_budget.py', 'return items("collect", keys) + COLLECT_RAISE + items("voice", keys)', 'return items("collect", keys) + COLLECT_RAISE', "Voice's reads eat Collect's allowance again"),
     ('u103-bf-wf', '.github/workflows/brand-fix.yml', 'python -m contentintel.brand_guard 2>&1 | tee', 'python -m contentintel.brand_guard --no-fix 2>&1 | tee', 'the Brand fix button only flags'),
 ]
+
+
+U104A = [
+    ('u104-ac-cap', 'contentintel/cli.py', 'if settings.apify_monthly_items - used < 1:', 'if settings.apify_monthly_items - used < -99999:', 'the Acceptance Apify probe reads with the shared cap used up'),
+    ('u104-ac-settle', 'contentintel/cli.py', 'apify_mod.settle_items(apify, store, now, before, f"the {p} Acceptance probe")', 'pass', 'the Acceptance Apify probe is never counted'),
+    ('u104-ar-free', 'contentintel/voice.py', "        if raw:                                                                            # FOLLOW-UP 49 item 2: the free archive costs no Apify money, so it is charged to NEITHER the Reddit share NOR the shared counter (it used to eat Collect's and Voice's cap)\n", '        if raw:\n            from . import apify_budget as AB\n            AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))\n', 'the free archive is charged to the shared counter'),
+    ('u104-nl-free', 'contentintel/voice.py', 'if not self.reddit_free_read:', 'if True:', 'free archive rows from the no-login route are charged'),
+    ('u104-nl-flag', 'contentintel/voice.py', 'self.reddit_free_read = bool(rows)', 'self.reddit_free_read = False', 'archive rows are never marked free'),
+]
