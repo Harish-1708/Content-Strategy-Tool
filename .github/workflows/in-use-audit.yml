@@ -21,4 +21,7 @@ jobs:
           python -m contentintel.premove 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           python -m contentintel.brand_guard 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           python -m contentintel.oracle_backup 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel.creative_plan 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel.browser_accounts 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel.rows_ledger 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           exit "$code"
