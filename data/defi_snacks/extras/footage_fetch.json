@@ -6,6 +6,11 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-15T01:27:39Z",
+   "why": "the browser read: careful mode: Instagram was last read at 16:52 UTC by acceptance (inside the 12 hour gap), so the profile was not read in a browser this run; Apify's profile read: ProviderConfigError: the month's shared Apify item cap is used up (1989 of 1900): no Apify read was made; the next route answers instead; yt-dlp's listing: ERROR: [instagram:user] DEFISnacks: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-09T02:21:13Z",
    "why": "the browser read: the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\"); Apify's profile read: ProviderConfigError: the month's shared Apify item cap is used up (1208 of 1200): no Apify read was made; the next route answers instead; yt-dlp's listing: ERROR: [instagram:user] DEFISnacks: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
   },
@@ -174,12 +179,6 @@
   {
    "account": "instagram DEFISnacks",
    "at": "2026-12-05T06:00:43Z",
-   "post": "DgBkvCkGx1G",
-   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-04T09:13:11Z",
    "post": "DgBkvCkGx1G",
    "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
   }
@@ -354,5 +353,5 @@
    "url": "https://www.tiktok.com/@defisnacks_/video/7716411835460750605"
   }
  },
- "updated": "2026-12-09T02:21:13Z"
+ "updated": "2026-12-15T01:27:39Z"
 }
