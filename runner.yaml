@@ -76,6 +76,7 @@ manual_only:
   brief: "a person asks for a brief; there is no schedule"
   stage-tools: "a person starts a stage by hand"
   in-use-audit: "a one-click audit a person starts"
+  brand-fix: "a one-click clean-up of wrong-brand data that a person starts"
   research-tools: "Voice and the other research tools run when a person starts them"
   request: "a person files a request"
 # A scheduled workflow that is deliberately not given a job goes here with its reason (empty: every scheduled workflow has a job).
