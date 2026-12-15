@@ -24,6 +24,15 @@ ENTRIES = [
     ("footage fetch (own channel posts)", "YouTube / Instagram skills", "contentintel/footage_fetch.py", r"^def |^class ", r"footage_fetch", r"contentintel footage|footage_cli"),
     ("free-model gateway", "FreeLLMAPI", "contentintel/ai/gateway.py", r"^def |^class ", r"ai\.gateway|from \.gateway|import gateway|gateway as", r"FreeLLMAPI|freeapi|ai-gateway|ai gateway"),
     ("Scrapling reader", "Scrapling", "contentintel/observatory/scrapling_worker.py", r"^def |^class ", r"scrapling_worker|worker_client", r"scrapling"),
+    ("audience voice (what people say, with real engagement)", "last30days (Batch 1)", "contentintel/voice.py", r"def build_plan\(", r"from \. import voice|import voice as|VOICE\.", r"contentintel research-tools|contentintel \"\$\{args|Research tools"),
+    ("video facts for each item (views, likes, captions, who posted)", "yt-dlp (Batch 1)", "contentintel/videofetch.py", r"def video_page\(", r"videofetch", r"Research tools|contentintel collect|contentintel \"\$\{args"),
+    ("YouTube reader through yt-dlp", "yt-dlp (Batch 1)", "contentintel/ytdlp_youtube.py", r"class YtDlpYouTube", r"ytdlp_youtube", r"Research tools|contentintel observatory|contentintel acceptance|acceptance"),
+    ("video pace measured on each saved video (method from ReelMimic, re-written)", "ReelMimic (Batch 1)", "contentintel/pace.py", r"def probe\(", r"PACE\.|import pace|from \. import pace", r"Research tools|contentintel collect|contentintel \"\$\{args"),
+    ("motion style read from a video's frames (method from ReelMimic, re-written)", "ReelMimic (Batch 1)", "contentintel/motion_style.py", r"def read_frames\(", r"import motion_style|from \. import motion_style|motion_style as", r"Research tools"),
+    ("free-capacity catalogue (data only)", "OmniRoute (Batch 1)", "contentintel/poolcatalog.py", r"def parse\(", r"POOL\.|import poolcatalog|from \. import poolcatalog", r"Research tools"),
+    ("OmniRoute as part of the free provider pool (installed by the ai-pool step)", "OmniRoute (Batch 1)", "contentintel/ai/connect.py", r"^def |^class ", r"ai\.connect\b|from \.connect import|from \. import connect\b|from \.ai import connect\b", r"ai-pool"),
+    ("licence-safe pictures and sounds", "Openverse (Batch 1)", "contentintel/openverse.py", r"def search\(", r"OPENVERSE\.|import openverse|from \. import openverse|from \.\. import openverse", r"Research tools|contentintel research"),
+    ("motion formats from the 703 prompts (data only)", "Opus-5.5 video prompts (Batch 1)", "contentintel/motion_prompts.py", r"def read\(", r"MOTION\.|import motion_prompts|from \. import motion_prompts", r"Research tools|contentintel brief|brief"),
     ("skills registry (Batch 2 skills)", "agent skills repos", "contentintel/skills.py", r"def catalogue\(", r"SK\.catalogue\(", r"contentintel skills|batch2"),
 ]
 
