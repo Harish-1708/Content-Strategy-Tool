@@ -63,10 +63,10 @@ def test_the_web_search_is_only_built_with_a_key_and_asks_site_searches():
 
 def test_the_apify_bounds_are_checked_against_what_apify_reports_and_only_said():
     from contentintel import apify as A
-    readings = [{"used": 4.9, "limit": 5.0, "ends": "2026-12-15"}, {"used": 0.5, "limit": 5.0, "ends": "2026-12-20"}, {"used": 4.2, "limit": 4.0, "ends": "2026-12-01"}, None]
+    readings = [{"used": 4.5, "limit": 5.0, "ends": "2026-12-15"}, {"used": 0.5, "limit": 5.0, "ends": "2026-12-20"}, {"used": 4.2, "limit": 4.0, "ends": "2026-12-01"}, None]
     lines = A.bounds_lines(readings, "2026-12-14")
     text = "\n".join(lines)
-    assert "key 1: allowance $5.00 against the expected $5.00: within bounds; $0.10 left; cycle ends 2026-12-15 (1 day(s)) ; next to lapse with money left: spent first" in text
+    assert "key 1: allowance $5.00 against the expected $5.00: within bounds; $0.50 left; cycle ends 2026-12-15 (1 day(s)) ; next to lapse with money left: spent first" in text
     assert "key 2: allowance $5.00" in text and "within bounds; $4.50 left; cycle ends 2026-12-20 (6 day(s))" in text and "spent first" not in lines[1]
     assert "key 3: allowance $4.00 against the expected $5.00: DIFFERENT (said only: no cap was changed)" in text and "already past: the reading is stale, nothing is spent on it" in text
     assert "key 4: usage could not be read: no bound can be checked for this key (explicit)" in text
@@ -107,7 +107,7 @@ def test_the_budget_report_prints_the_bounds_lines_on_every_apify_run():
         def usage(self):
             return {"used": 1.0, "limit": 5.0, "ends": "2026-12-20"}
     lines, left = A.budget_report(One())
-    assert any(l.startswith("  apify bounds key 1:") for l in lines) and any("apify bounds total" in l for l in lines) and left == 4.0
+    assert any(l.startswith("  apify bounds key 1") for l in lines) and any("apify bounds total" in l for l in lines) and left == 4.0
 
 
 def test_source_lines_count_each_source_from_the_record_and_explain_every_zero():
@@ -447,3 +447,77 @@ def test_a_brand_name_that_contains_another_brands_name_is_not_a_finding_and_a_p
 def test_the_audit_workflow_runs_the_wrong_brand_monitor_and_keeps_the_exit_code():
     wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
     assert "python -m contentintel.brand_guard 2>&1 | tee -a \"$GITHUB_STEP_SUMMARY\" || code=$?" in wf
+
+
+# --- Follow-up 44 section 10 and item 12: which Apify account each key is, and a $0 key is never "spent first" -------------------------------------
+
+def test_a_key_with_less_than_the_smallest_call_left_is_never_called_spent_first_and_is_said_to_be_skipped():
+    from contentintel import apify as A
+    readings = [{"used": 4.996, "limit": 5.0, "ends": "2026-12-15"}, {"used": 4.81, "limit": 5.0, "ends": "2026-12-18"}, {"used": 0.53, "limit": 5.0, "ends": "2027-01-01"}]
+    lines = A.bounds_lines(readings, "2026-12-14")
+    assert "$0.00 left; cycle ends 2026-12-15 (1 day(s)) ; $0.00 is below the $0.25 smallest call: nothing is spent on this key" in lines[0] and "spent first" not in lines[0]
+    assert "$0.19 left" in lines[1] and "$0.19 is below the $0.25 smallest call: nothing is spent on this key" in lines[1] and "spent first" not in lines[1]
+    assert "$4.47 left; cycle ends 2027-01-01 (18 day(s)) ; next to lapse with money left: spent first" in lines[2]
+
+
+def test_every_bounds_line_names_the_account_of_its_key_or_says_plainly_why_not():
+    from contentintel import apify as A
+    readings = [{"used": 1.0, "limit": 5.0, "ends": "2026-12-20"}, {"used": 1.0, "limit": 5.0, "ends": "2026-12-21"}, None, {"used": 1.0, "limit": 5.0, "ends": "2026-12-22"}]
+    who = [{"username": "alice_a", "email": "alice@example.com", "error": ""}, {"username": "", "email": "", "error": "ProviderError: 401 unauthorised"}, {"username": "carol", "email": "", "error": ""}, None]
+    lines = A.bounds_lines(readings, "2026-12-14", identities=who)
+    assert lines[0].startswith("  apify bounds key 1 (account alice_a, alice@example.com): allowance $5.00")
+    assert lines[1].startswith("  apify bounds key 2 (account: could not be read (ProviderError: 401 unauthorised)): allowance $5.00")
+    assert lines[2] == "  apify bounds key 3 (account carol): usage could not be read: no bound can be checked for this key (explicit)"
+    assert lines[3].startswith("  apify bounds key 4 (account: not asked): allowance $5.00")
+    assert lines[4].startswith("  apify bounds total:")
+    assert not any("apify bounds key 1 (" in l for l in A.bounds_lines(readings, "2026-12-14"))                         # no identities asked: the line is as it was
+
+
+def test_the_identity_is_read_from_apifys_users_me_cached_never_prints_the_key_and_a_failure_is_said(monkeypatch):
+    from contentintel import apify as A
+    from contentintel.providers import ProviderError
+    calls = []
+    key = A.Apify("apify_api_SECRETVALUE123")
+
+    def ok(self, method, url, **kw):
+        calls.append(url)
+        return {"data": {"username": "bob_b", "email": "bob@example.com", "token": "apify_api_SECRETVALUE123"}}
+    monkeypatch.setattr(A.Apify, "_call", ok)
+    who = key.identity()
+    assert who == {"username": "bob_b", "email": "bob@example.com", "error": ""} and calls == [f"{key.base}/users/me"] and key.identity() is who and len(calls) == 1
+    assert "SECRETVALUE" not in A.identity_text(who)
+    bad = A.Apify("apify_api_OTHERSECRET999")
+
+    def fail(self, method, url, **kw):
+        raise ProviderError("401 bad key apify_api_OTHERSECRET999")
+    monkeypatch.setattr(A.Apify, "_call", fail)
+    w = bad.identity()
+    assert w["username"] == "" and w["error"].startswith("ProviderError") and "OTHERSECRET999" not in A.identity_text(w)
+    empty = A.Apify("k3")
+    monkeypatch.setattr(A.Apify, "_call", lambda self, m, u, **kw: {"data": {}})
+    assert "names no username or email" in empty.identity()["error"]
+
+
+def test_the_budget_report_carries_every_keys_account_and_an_unreadable_one_does_not_stop_the_rest():
+    from contentintel import apify as A
+
+    class K:
+        def __init__(self, ident, reading):
+            self.i, self.r, self.usage_error = ident, reading, ""
+
+        def usage(self):
+            return self.r
+
+        def identity(self):
+            return self.i
+
+    class Pool:
+        def __init__(self, keys):
+            self.clients = keys
+
+        def usages(self):
+            return [k.usage() for k in self.clients]
+    ok = {"used": 1.0, "limit": 5.0, "ends": "2026-12-30"}
+    lines, left = A.budget_report(Pool([K({"username": "u1", "email": "e1@x.io", "error": ""}, ok), K({"username": "", "email": "", "error": "TimeoutError: slow"}, ok)]))
+    bounds = [l for l in lines if "apify bounds key" in l]
+    assert "(account u1, e1@x.io)" in bounds[0] and "(account: could not be read (TimeoutError: slow))" in bounds[1] and left == 8.0

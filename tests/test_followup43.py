@@ -454,10 +454,125 @@ def test_fetch_runs_reads_the_public_github_list_and_the_steps_name_the_one_acco
     got = OB.fetch_runs("o/r", "inspiration.yml", lambda url: seen.append(url) or {"workflow_runs": [{"status": "completed", "conclusion": "success", "created_at": "t", "id": 9}]})
     assert got == [{"status": "completed", "conclusion": "success", "created_at": "t"}] and seen == ["https://api.github.com/repos/o/r/actions/workflows/inspiration.yml/runs?per_page=20"]
     text = "\n".join(OB.steps())
-    for needle in ("SETUP", "SWITCH", "ROLLBACK", "KEEPALIVE", "asks for a card to verify identity", "Never paste a value anywhere else", "GitHub Actions needs no change", "each window is recorded done once", "keepalive_minutes"):
+    for needle in ("SETUP", "SWITCH", "SWITCH ON / OFF", "bash deploy/oracle/setup.sh", "ROLLBACK", "KEEPALIVE", "asks for a card to verify identity", "Never paste a value anywhere else", "GitHub Actions needs no change", "each window is recorded done once", "keepalive_minutes"):
         assert needle in text or needle.replace("records", "recorded") in text, needle
     assert OB.main(["steps"]) == 0
 
 
 def test_the_audit_workflow_runs_the_oracle_check():
     assert "python -m contentintel.oracle_backup 2>&1 | tee -a \"$GITHUB_STEP_SUMMARY\" || code=$?" in Path(".github/workflows/in-use-audit.yml").read_text()
+
+
+# === Follow-up 44: wiring, sample-size guard ======================================================================================================
+
+def test_the_inspiration_workflow_passes_the_youtube_and_search_keys_by_name_so_the_run_cannot_say_not_set():
+    wf = Path(".github/workflows/inspiration.yml").read_text()
+    assert "YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}" in wf and "SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}" in wf
+
+
+def test_one_run_that_judged_a_handful_cannot_move_the_keep_line_and_says_why():
+    prev = {"line": 0.5, "survived": 25, "regret": 0}
+    cfg = {**INS.DEFAULTS}
+    new, rec, lines = INS.tune_line(prev, cfg, [0.4], 0, 0, 0, 1, NOW)
+    assert new == 0.5 and "judged only 1 (kept 0), fewer than the 8 needed before one run may lower the line (sample-size guard" in lines[0] and "old 0.50, new 0.50" in lines[0]
+    new, rec, lines = INS.tune_line(prev, cfg, [0.4] * 12, 0, 0, 0, 12, NOW)
+    assert new == 0.48 and "lowered" in lines[0]
+    new, _r, _l = INS.tune_line(prev, {**cfg, "tune": {**cfg["tune"], "min_judged": 1}}, [0.4], 0, 0, 0, 1, NOW)
+    assert new == 0.48                                                                      # the guard is an owner control
+
+
+# === Follow-up 44 section 5: every scheduled job is seeded ======================================================================================
+
+def test_every_scheduled_workflow_has_a_seeded_job_and_every_command_is_one_the_real_cli_parses():
+    from contentintel import cli
+    scheduled = {p.name for p in Path(".github/workflows").glob("*.yml") if "schedule:" in p.read_text()}
+    assert len(OCFG["jobs"]) >= 12 and scheduled == {j["workflow"] for j in OCFG["jobs"].values()}
+    parser = cli.build_parser()
+    for name, job in OCFG["jobs"].items():
+        args = job["command"].replace("python -u -m contentintel ", "").replace("python -m contentintel ", "").split()
+        parser.parse_args(args)                                                         # SystemExit would fail the test: the command is a real one
+        text = (Path(".github/workflows") / job["workflow"]).read_text()
+        assert OB.same_code(job["command"], text) and OB.cron_matches(job, text)[0], name
+    for needed in ("inspiration", "collect", "observatory", "acceptance", "research", "creative-intel", "provider-health", "catalogue-sync", "batch3-tools"):
+        assert needed in OCFG["jobs"]
+    assert set(OCFG["manual_only"]) >= {"brief", "stage-tools", "in-use-audit", "research-tools"}
+
+
+def test_a_monthly_window_opens_on_the_anchor_day_and_a_cron_that_disagrees_with_its_anchor_is_caught():
+    job = OCFG["jobs"]["story-bank-refresh"]
+    assert OB.window_key("story-bank-refresh", job, "2026-12-15T00:00:00Z") == "story-bank-refresh@2026-12-02T05:17:00Z"
+    assert OB.window_key("story-bank-refresh", job, "2026-12-02T05:16:00Z") == "story-bank-refresh@2026-11-02T05:17:00Z"
+    assert OB.window_key("story-bank-refresh", job, "2027-01-03T00:00:00Z") == "story-bank-refresh@2027-01-02T05:17:00Z"
+    assert OB.window_of(job, "2026-12-15T00:00:00Z")[1].isoformat().startswith("2027-01-02T05:17")
+    assert OB.window_key("story-bank-refresh", job, "2027-01-01T00:00:00Z") == "story-bank-refresh@2026-12-02T05:17:00Z"
+    text = (Path(".github/workflows") / job["workflow"]).read_text()
+    assert OB.cron_matches({**job, "anchor": "2026-12-03T05:17:00Z"}, text)[0] is False
+    assert OB.cron_matches({**job, "anchor": "2026-12-02T06:17:00Z"}, text)[0] is False
+    assert OB.cron_matches({**job, "monthly": False, "period_hours": 168}, text)[0] is False
+    weekly = (Path(".github/workflows") / "inspiration.yml").read_text()
+    assert OB.cron_matches({**OCFG["jobs"]["inspiration"], "anchor": "2026-12-15T08:00:00Z"}, weekly)[0] is False           # a Tuesday anchor for a Monday cron
+    assert OB.cron_matches({**OCFG["jobs"]["inspiration"], "period_hours": 24}, weekly)[0] is False
+    six = (Path(".github/workflows") / "sync.yml").read_text()
+    assert OB.cron_matches({**OCFG["jobs"]["catalogue-sync"], "period_hours": 12}, six)[0] is False and OB.cron_matches({**OCFG["jobs"]["catalogue-sync"], "anchor": "2026-12-15T01:17:00Z"}, six)[0] is False
+    assert OB.cron_matches(OCFG["jobs"]["inspiration"], "no schedule here") == (False, "no cron in the workflow")
+    assert OB.cron_matches({**OCFG["jobs"]["catalogue-sync"], "anchor": "2026-12-15T05:18:00Z"}, six)[0] is False and "minute" in OB.cron_matches({**OCFG["jobs"]["catalogue-sync"], "anchor": "2026-12-15T05:18:00Z"}, six)[1]
+    assert OB.same_code("python -m contentintel collect --all --nope", (Path(".github/workflows") / "collect.yml").read_text()) is False
+
+
+def test_the_check_catches_a_secret_name_missing_from_env_names_a_manual_job_with_a_schedule_and_an_unseeded_scheduled_workflow(tmp_path):
+    import shutil
+    root = tmp_path / "r"
+    shutil.copytree(".github", root / ".github")
+    shutil.copytree("deploy", root / "deploy")
+    shutil.copy("runner.yaml", root / "runner.yaml")
+    names = (root / "deploy/oracle/env.names").read_text().replace("GROQ_API_KEY\n", "")
+    (root / "deploy/oracle/env.names").write_text(names)
+    res = {n: d for n, ok, d in OB.check(root, OB.load_config(root / "runner.yaml")) if not ok}
+    assert "GROQ_API_KEY" in res["env.names lists every secret NAME the seeded workflows pass"]
+    shutil.copy("deploy/oracle/env.names", root / "deploy/oracle/env.names")
+    (root / ".github/workflows/brief.yml").write_text((root / ".github/workflows/brief.yml").read_text().replace("on:\n", "on:\n  schedule:\n    - cron: \"0 1 * * *\"\n", 1))
+    assert any("manual-only brief" in n for n, ok, _d in OB.check(root, OB.load_config(root / "runner.yaml")) if not ok)
+    shutil.copy(".github/workflows/brief.yml", root / ".github/workflows/brief.yml")
+    cfg = OB.load_config(root / "runner.yaml")
+    del cfg["jobs"]["collect"]
+    res = {n: d for n, ok, d in OB.check(root, cfg) if not ok}
+    assert "not seeded: collect.yml" in res["every scheduled workflow is seeded (nothing silently left out)"]
+    cfg2 = OB.load_config(root / "runner.yaml")
+    cfg2["manual_only"]["brief"] = ""
+    assert any("manual-only brief" in n for n, ok, _d in OB.check(root, cfg2) if not ok)
+
+
+def test_switching_the_runner_off_in_runner_yaml_stops_every_decision_and_the_steps_name_on_and_off():
+    off = {**OCFG, "enabled": False}
+    for name, job in OCFG["jobs"].items():
+        assert OB.decide(name, job, [], {}, "2026-12-20T00:00:00Z", off)[0] == "skip", name
+        assert OB.decide(name, job, [], {}, "2026-12-20T00:00:00Z", OCFG)[0] in ("take", "wait"), name
+    assert OB.load_config("/nonexistent.yaml")["enabled"] is True
+
+
+def test_the_brand_name_with_punctuation_a_quote_or_a_possessive_is_not_called_misspelt_but_a_real_typo_still_is():
+    for text in ("Love Swoveralls.", "Swoveralls' pockets", "\"Swoveralls\" rock", "Swoveralls’s fit", "(swoveralls), always", "Swoveralls!"):
+        assert INS.misspelt_brand(text, "Swoveralls") == "", text
+    assert INS.misspelt_brand("Swovralls rock", "Swoveralls") == "Swovralls" and INS.misspelt_brand("Swoverals.", "Swoveralls") == "Swoverals."
+    assert INS.misspelt_brand("Ben & Jerry's rocks", "Ben & Jerry's") == "" and INS.misspelt_brand("Zorblax Honeys Co", "Zorblax Honey Co") == "Zorblax Honeys Co"
+    assert INS.misspelt_brand("anything", "") == ""
+
+
+def test_the_daily_health_run_measures_every_ranked_job_including_the_scout_lane():
+    from contentintel.ai import ranking as RK
+    text = Path("contentintel/ai/provider_health.py").read_text()
+    assert "for name in rk.JOBS:" in text and "inspiration_scout_json" in RK.JOBS and "inspiration_scout_json" in RK.probes()
+    assert "inspiration_scout_json" in Path(".github/workflows/pool-retest.yml").read_text()
+
+
+def test_the_scout_raises_the_judging_cap_by_its_candidates_so_adding_it_never_halves_the_fixed_route(tmp_path, capsys):
+    from contentintel import intel_cli
+    args = _brands(tmp_path)
+    (tmp_path / "fixed.yaml").write_text('queries: ["q one", "q two", "q three"]\nmax_judged: 2\nscout_extra_judged: 3\n')
+    client = RunClient(angles=[angle("angle one", "scout q1", "scout q2")])
+    rc = intel_cli.run_inspiration(args, None, NOW, client=client, archive=lambda q, n: ([{"title": f"hit {q} {i}", "body": "b", "url": f"https://r/{abs(hash(q)) % 999}/{i}"} for i in range(3)], ""))
+    out = capsys.readouterr().out
+    assert rc == 0 and "inspiration scout: judging cap 2 + 3 for the scout's candidates = 5" in out
+    mech_calls = [c for c in client.calls if c[0] == INS.MECH_SYSTEM]
+    assert len(mech_calls) == 5 and sum("scout q" in c[1] for c in mech_calls) >= 2 and sum("hit q " in c[1] for c in mech_calls) >= 2
+    assert SC.controls({"scout_extra_judged": 7})["scout_extra_judged"] == 7 and SC.controls({})["scout_extra_judged"] == 24
