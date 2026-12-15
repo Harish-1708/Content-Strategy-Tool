@@ -1674,3 +1674,17 @@ U96A = [
     ('u96-pm-count', 'contentintel/premove.py', '    out.append(f"pre-move check: {sum(1 for r in rows if r[1])} of {len(rows)} pass")\n', '', 'the pre-move check prints no count'),
     ('u96-wf-premove', '.github/workflows/in-use-audit.yml', 'python -m contentintel.premove', 'echo premove', 'the audit workflow does not run the pre-move check'),
 ]
+
+
+U97A = [
+    ('u97-bg-short', 'contentintel/brand_guard.py', 'if len(t) >= MIN_TERM', 'if len(t) >= 0', 'a three-letter brand term matches ordinary words'),
+    ('u97-bg-word', 'contentintel/brand_guard.py', '(?<![A-Za-z0-9])', '', 'a brand name inside a longer word is flagged'),
+    ('u97-bg-stale', 'contentintel/brand_guard.py', '        if old.parent.name not in by:\n', '        if False:\n', 'a fixed brand keeps its old flags'),
+    ('u97-bg-own', 'contentintel/brand_guard.py', 'if any(t.lower() in o or o in t.lower() for o in own):', 'if False:', 'a shared word is flagged'),
+    ('u97-bg-exit', 'contentintel/brand_guard.py', 'return 1 if fnd else 0', 'return 0', 'the monitor exits green with a finding'),
+    ('u97-bg-wf', '.github/workflows/in-use-audit.yml', 'python -m contentintel.brand_guard', 'echo brandguard', 'the audit workflow does not run the monitor'),
+    ('u97-jr-closing', 'contentintel/ai/job_report.py', '    closing = closing_line(shared_dir, now)\n    if closing:', '    closing = ""\n    if closing:', 'the closing line about Claude is never printed'),
+    ('u97-jr-notused', 'contentintel/ai/job_report.py', '"; Claude: not used"', '""', 'a job line does not say Claude was unused'),
+    ('u97-iu-batch1', 'contentintel/inuse_audit.py', '"last30days (Batch 1)"', '"last30days"', 'last30days loses its Batch 1 label'),
+    ('u97-iu-openverse', 'contentintel/inuse_audit.py', '"Openverse (Batch 1)", "contentintel/openverse.py"', '"Openverse (Batch 1)", "contentintel/openverse_missing.py"', 'Openverse is looked for in the wrong file'),
+]
