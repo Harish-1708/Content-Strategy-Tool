@@ -867,6 +867,17 @@ def _hook_targets(brief, library, kind=""):
     return out
 
 
+def hook_shapes_block(library, kind=""):
+    """FOLLOW-UP 46 item 6 (the stronger generator): the writer is SHOWN the known hook formulas up front, so its first hooks already follow one (Brief #45 wrote six that matched none and needed repair). Spoken kinds only; '' for a headline kind or when no example is known.
+    Examples show the SHAPE: the writer is told to copy no number, name or claim from them."""
+    if kind in VALIDATORS.HEADLINE_KINDS or library is None:
+        return ""
+    shapes = [f"- {name}: {ex}" for platform, _fid, name, ex in library.examples() if platform == "instagram"][:14]
+    if not shapes:
+        return ""
+    return ("Hook shapes: every spoken hook and alt_hook MUST follow ONE of these formulas, in at most 14 words. The examples show the shape only: copy no number, name, offer or claim from them.\n" + "\n".join(shapes))
+
+
 HOOK_REPAIR_ROUNDS = 3                                                                                  # item 6: a hook that still matches no formula is asked again (with what was wrong), then one at a time; every round stays inside the brief's call budget and time
 
 
@@ -955,7 +966,7 @@ def gap_lines(brief, kind="", reviews_available=True):
     return out
 
 
-def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, extras="", revise=None):
+def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, extras="", revise=None, shapes=""):
     """One model's brief: write, check against the rules and the ask, repair (up to settings.brief_repair_passes passes, each one only if the last one left a rule error). Returns (brief, violations, notes, calls used).
     The writer is the ranked list for this job (lane brief_json: best measured first, backups behind it, Claude last); `revise` is {'brief': the previous brief, 'problems': [...]}: the brief is then revised, not written afresh."""
     claude = SR.for_job(claude, "brief_revise" if revise else "brief")                            # FOLLOW-UP 32 RF3: a revision asks its OWN ranked lane
@@ -963,7 +974,7 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
     calls, notes = 0, []
     calls += 1
     try:
-        prompt = build_prompt(brand, ask, items, products, ruleset, settings.brief_max_concepts, extras)
+        prompt = build_prompt(brand, ask, items, products, ruleset, settings.brief_max_concepts, extras) + ("\n\n" + shapes if shapes else "")
         if revise:
             prompt += ("\n\nThe brief to revise:\n" + json.dumps(revise["brief"], ensure_ascii=False)[:9000] + "\n\nProblems found by the checks and the independent reviewer (fix each):\n"
                        + "\n".join(f"- {p}" for p in revise["problems"][:40]))
@@ -1070,6 +1081,48 @@ def enforce_variety(brief, stored_reviews, used_before):
     if not changed and not report:
         report.append(f"variety: no customer quote is repeated inside this brief or against {len(used_before)} quote(s) in the brand's saved briefs (0 replaced)")
     return report
+
+
+def fill_gaps(brief, stored_reviews, used_before, footage_clips=(), kind="", fill_quotes=True, fill_clips=True):
+    """FOLLOW-UP 46 item 6: a gap the writer left is FILLED from real material, never invented, and every fill is reported. A concept with no customer quote gets a different stored review quote (the same five-star pick as the writer was offered, word for word,
+    not used by another concept or in a saved brief); a CUTS concept with no clips gets the footage clips not yet used by any concept (the first seconds of each, up to 4 s; when all are used, the least used). With nothing to fill from, the gap stays and the line says so.
+    Owner controls: brief_fill_quotes, brief_fill_clips (ON by default). Returns the report lines."""
+    concepts = [c for c in (brief.get("concepts") or []) if isinstance(c, dict)]
+    out = []
+    if fill_quotes and kind != "headline":
+        pool = REVIEWS.pick_for_prompt(stored_reviews, (), limit=10000)
+        taken = {_norm_quote((c.get("quote") or {}).get("text")) for c in concepts if (c.get("quote") or {}).get("text")}
+        for n, c in enumerate(concepts, start=1):
+            if str((c.get("quote") or {}).get("text") or "").strip():
+                continue
+            pick = next((r for r in pool if _norm_quote(REVIEWS.squash(r["body"])) not in taken and _norm_quote(REVIEWS.squash(r["body"])) not in used_before), None)
+            if pick is None:
+                if pool:
+                    out.append(f"gap kept: concept {n} has no customer quote and no different verified review quote is left (never invented)")
+                continue
+            text = REVIEWS.squash(pick["body"])
+            c["quote"] = {"review_id": pick["id"], "text": text}
+            taken.add(_norm_quote(text))
+            out.append(f"gap filled: concept {n} had no customer quote: given one word for word from stored review {pick['id']}")
+    if fill_clips and kind == "cuts" and footage_clips:
+        use = {}
+        for c in concepts:
+            for part in c.get("clips") or []:
+                use[part.get("clip")] = use.get(part.get("clip"), 0) + 1
+        for n, c in enumerate(concepts, start=1):
+            if c.get("clips"):
+                continue
+            usable = [x for x in footage_clips if float(x.get("seconds") or 0) > 0]
+            if not usable:
+                out.append(f"gap kept: cuts concept {n} lists no clips and the footage inventory has no clip with a length")
+                continue
+            order = sorted(usable, key=lambda x: (use.get(x["id"], 0), usable.index(x)))
+            chosen = order[:3]
+            c["clips"] = [{"clip": x["id"], "start": 0.0, "end": round(min(4.0, float(x["seconds"])), 1)} for x in chosen]
+            for x in chosen:
+                use[x["id"]] = use.get(x["id"], 0) + 1
+            out.append(f"gap filled: cuts concept {n} listed no clips: given the first seconds of {', '.join(x['id'] for x in chosen)} from the footage inventory (a person can re-cut them)")
+    return out
 
 
 def diversity_line(brief):
@@ -1520,6 +1573,10 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     canon_reg, canon_block, canon_notes = canon_layer(store, brand.slug)
     candidates, notes, calls = [], [], 0
     extras = extras_text(store, brand, items, motion=_motion_for(ask, items), assets=_assets_of(store, brand)) + (("\n\n" + canon_block) if canon_block else "")
+    try:                                                                                                       # FOLLOW-UP 46 item 6: the writer sees the hook formulas before it writes
+        _shapes = hook_shapes_block(FORMULAS.load_library(CONN.external_dir(), brand=brand.slug), kind)
+    except Exception:                                                                                          # noqa: BLE001 - a missing library never stops a brief
+        _shapes = ""
     prior = (revise_of or {}).get("content") or {}
     kind = kind or prior.get("kind") or "video"                                                             # a revision keeps the kind, the recipient and the offer of the brief it revises unless told otherwise
     for_person = for_person or prior.get("for", "")
@@ -1564,6 +1621,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         offer_findings = finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check)
         by_review = {r["id"]: r for r in stored_reviews}
         notes.extend(enforce_variety(brief, stored_reviews, quotes_used_before(store.list_briefs(brand.slug), (revise_of or {}).get("id", ""))))                   # FOLLOW-UP 32: variety is ENFORCED, every replacement reported
+        notes.extend(fill_gaps(brief, stored_reviews, quotes_used_before(store.list_briefs(brand.slug), (revise_of or {}).get("id", "")), footage_clips, kind,
+                               fill_quotes=bool(getattr(settings, "brief_fill_quotes", True)), fill_clips=bool(getattr(settings, "brief_fill_clips", True))))                  # FOLLOW-UP 46 item 6: an empty quote or an empty cut is filled from real material and said
         for c in brief["concepts"]:
             if c.get("quote") and c["quote"].get("review_id") in by_review:
                 c["quote"]["attribution"] = REVIEWS.attribution(by_review[c["quote"]["review_id"]])
@@ -1580,7 +1639,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         lap_started = time.monotonic()
         _CLOCK["step"], seen_routes = "writer", len(_CLOCK["routes"])
         try:
-            brief, violations, model_notes, used = write_brief(client, brand, ask, items, products, ruleset, settings, budget, extras, revise=revise)
+            brief, violations, model_notes, used = write_brief(client, brand, ask, items, products, ruleset, settings, budget, extras, revise=revise, shapes=_shapes)
             lap("writer", lap_started)
         except BriefError as exc:
             notes.append(f"{model}: {exc}" + "".join(f" [{n}]" for n in list(getattr(client, "notes", []))[seen_notes:][:4]))
@@ -1653,7 +1712,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         _CLOCK["step"], seen_routes2 = f"reviser {round_no}", len(_CLOCK["routes"])
         problem_record = {"violations": won["violations"], "validator_findings": bank_findings, "review": review}
         try:
-            brief2, violations2, model_notes2, used2 = write_brief(claude_for(won["model"]), brand, ask, items, products, ruleset, settings, budget, extras, revise={"brief": won["brief"], "problems": revision_problems(problem_record)})
+            brief2, violations2, model_notes2, used2 = write_brief(claude_for(won["model"]), brand, ask, items, products, ruleset, settings, budget, extras, revise={"brief": won["brief"], "problems": revision_problems(problem_record)}, shapes=_shapes)
         except Exception as exc:                                                                 # noqa: BLE001 - the brief already written is never lost to a failure of its revision
             notes.append(f"automatic revision {round_no} failed ({str(exc)[:160]}); the version before it is kept")
             break

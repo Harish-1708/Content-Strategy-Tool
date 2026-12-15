@@ -109,6 +109,16 @@ def save(path, slug, clips, now):
     return path
 
 
+def credits_text(slug, used, now=""):
+    """FOLLOW-UP 46 item 10: the credit and licence of every stock clip cut into a draft, as a plain text a person can attach to the draft: one block per clip (id, credit line, page, licence). Pixabay needs no attribution; the credit is kept anyway. '' when no clip was used."""
+    used = [c for c in used if isinstance(c, dict)]
+    if not used:
+        return ""
+    head = [f"Stock footage credits for {slug} ({str(now)[:10] or 'undated'}): {len(used)} clip(s) cut into the draft", f"Licence: {LICENCE}", ""]
+    body = [f"- clip {c.get('id')}: {c.get('credit') or 'no credit line recorded'}; page {c.get('page') or 'n/a'}; concept {c.get('concept')}; licence kept: {c.get('licence') or LICENCE}" for c in used]
+    return "\n".join(head + body) + "\n"
+
+
 MAX_BYTES = 20 * 1024 * 1024
 
 

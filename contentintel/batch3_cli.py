@@ -435,7 +435,7 @@ def _render_slideshow(slug, store, run, runner=None, fetch=None, args=None, now=
     boards = [b for b in ((store.read_extra(slug, "storyboard") or {}).get("boards") or []) if isinstance(b, dict) and b.get("status") == "ok"]
     step = run.start("render", "storyboard slideshow", {"boards": len(boards)})
     outdir, made, bad = Path("out") / "storyboard" / slug, [], []
-    stock_by_concept = {}
+    stock_by_concept, recorded, got, used_concepts = {}, [], {}, set()
     try:                                                                                              # FOLLOW-UP 33 §1.5: the Pixabay clips recorded for this brand fill the shots that have no still of the brand's own
         from . import stock_clips as SCL
         recorded = [c for c in ((store.read_extra(slug, "stock_clips") or {}).get("clips") or []) if isinstance(c, dict) and c.get("url")]
@@ -452,10 +452,24 @@ def _render_slideshow(slug, store, run, runner=None, fetch=None, args=None, now=
         try:
             r = SR.render_board(b, outdir, fetch or _fetch, runner=runner or subprocess.run, stock=stock_by_concept.get(int(b.get("concept_no") or 0)))
             made.append(r)
+            if r.get("stock_used", 0) > 0:
+                used_concepts.add(int(b.get("concept_no") or 0))
             print(f"openmontage: {slug}: concept {b.get('concept_no')}: {r.get('stock_used', 0)} stock clip(s) cut in, {r.get('with_still', 0)} shot(s) from the brand's own pictures, {r.get('shots', 0) - r.get('stock_used', 0) - r.get('with_still', 0)} plain card(s)")
         except SR.RenderError as exc:
             bad.append(str(exc))
     run.finish(step, output=f"{len(made)} clip(s) made, {len(bad)} failed", ok=bool(made) and not bad, note="; ".join(bad)[:300])
+    try:                                                                                              # FOLLOW-UP 46 item 10: the credit and licence of every stock clip that was cut in travel with the draft
+        from . import stock_clips as SCL2
+        _used = [c for c in recorded if int(c.get("concept") or 0) in used_concepts and c.get("id") in got]
+        _txt = SCL2.credits_text(slug, _used, now)
+        if _txt:
+            outdir.mkdir(parents=True, exist_ok=True)
+            (outdir / "credits.txt").write_text(_txt, encoding="utf-8")
+            print(f"openmontage: {slug}: credits and licence for {len(_used)} stock clip(s) written to {outdir / 'credits.txt'} (kept with the draft)")
+        else:
+            print(f"openmontage: {slug}: no stock clip was cut in, so there are no credits to write (explicit zero)")
+    except Exception as exc:                                                                          # noqa: BLE001 - credits never stop the slideshow
+        print(f"openmontage: {slug}: credits could not be written ({exc.__class__.__name__}: {str(exc)[:100]})")
     step = run.start("quality gate", "clip length", {"clips": len(made)})
     lengths = [SR.probe_seconds(r["video"]) for r in made] if runner is None else [r["seconds"] for r in made]
     whole = [x for x in lengths if x]

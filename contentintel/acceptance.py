@@ -202,11 +202,22 @@ def format_results(results, environ=None):
     failed = sum(r["status"] == "failed" for r in results)
     lines.append(f"  {passed} passed, {failed} failed, {len(results) - passed - failed} skipped")
     lines += denominator_lines(results)
+    lines += checked_lines(results)
     lines += fallback_lines(results)
     lines.append(PARKED_SITES_LINE)
     from . import matrix_count
     lines.append(matrix_count.line("."))
     return "\n".join(lines)
+
+
+def checked_lines(results):
+    """FOLLOW-UP 46 item 11: one line per route that says whether THIS run asked it ('checked in this run: yes' for a passed or failed route, 'no' for a skipped one, with the reason): a skipped route's health is only what an earlier run proved, never what this run saw.
+    Counted from the results; nothing is judged."""
+    out = ["  checked in this run (route by route):"]
+    for r in results:
+        asked = r["status"] in ("passed", "failed")
+        out.append(f"    {r['source']}/{r['route']}: checked in this run: " + ("yes" if asked else "no") + (f" ({r['status']})" if asked else f" (skipped: {str(r.get('detail') or 'no reason given')[:90]}; its health is whatever an earlier run proved)"))
+    return out
 
 
 def fallback_lines(results):
@@ -222,7 +233,9 @@ def fallback_lines(results):
             continue
         for b in bad:
             others = [r for r in rows if r is not b]
-            if not others:
+            if source in PARKED:                                                                   # FOLLOW-UP 46 item 19: the parked source says what covers its job, instead of 'no second route'
+                out.append(f"  fallback for {source}/{b['route']} ({b['status']}): PARKED by decision, not a gap: the free provider pool covers the job (Reddit and the other web sources are read by their own routes listed above); {PARKED[source][:110]}")
+            elif not others:
                 out.append(f"  fallback for {source}/{b['route']} ({b['status']}): no second route is configured for this source: it is read only through this route, so while it {b['status']} the source is unread (explicit; no evasion, no disguised identity is used or planned)")
             else:
                 out.append(f"  fallback for {source}/{b['route']} ({b['status']}): other route(s) in this run: " + ", ".join(f"{o['route']} {o['status'].upper()}" for o in others) + (" (the source is still read)" if any(o["status"] == "passed" for o in others) else " (none passed: the source is unread)"))
