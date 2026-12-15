@@ -45,6 +45,8 @@ jobs:
       API_AIRFORCE_API_KEY: ${{ secrets.API_AIRFORCE_API_KEY }}
       BLUESMINDS_API_KEY: ${{ secrets.BLUESMINDS_API_KEY }}
       BAZAARLINK_API_KEY: ${{ secrets.BAZAARLINK_API_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}       # FOLLOW-UP 44 3.1: the YouTube source of Inspiration and the scout needs it; the run said 'not set' (#12) because this line was missing
+      SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}         # the open web, TikTok and Instagram sources (public search) and the scout
     steps:
       - uses: actions/checkout@v6
 
