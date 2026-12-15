@@ -1,0 +1,18 @@
+# FOLLOW-UP 43 section 9: the BACKUP RUNNER (an Oracle Cloud Always Free VM) beside GitHub Actions. ON by default. GitHub Actions stays the main runner; the VM only takes a job over when GitHub missed it, queued it too long, or failed it.
+# Git and the Google Sheet / Drive stay the source of truth (the VM keeps no database of its own). Nothing here holds a secret: the VM reads secrets from its own environment file by NAME (see deploy/oracle/env.names).
+enabled: true
+# GitHub repository to watch ("owner/name"); empty = the GITHUB_REPOSITORY of the environment, else the git remote of the checkout.
+repo: ""
+queue_minutes: 45          # a GitHub run still queued after this long counts as a queue problem
+grace_minutes: 90          # a window with no GitHub run at all is "missed" this long after it opened
+takeover_on_failure: true  # a window whose GitHub run failed or timed out is tried once on the VM
+lease_minutes: 60          # how long one runner holds a job's lease; a lease that ran out is free
+keepalive_minutes: 30      # the VM's small periodic check (a few seconds of work, well inside the free limits)
+# The jobs the VM may run: the SAME commands the workflow runs. `workflow` is the file under .github/workflows; the command must appear in that workflow (the check proves it is the same code).
+# Windows repeat every period_hours from the anchor. Add a job here to give it a backup; nothing else changes.
+jobs:
+  inspiration:
+    workflow: inspiration.yml
+    command: python -m contentintel intel --action inspire --brand all
+    period_hours: 168
+    anchor: "2026-12-14T08:00:00Z"

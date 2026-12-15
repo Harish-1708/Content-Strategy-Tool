@@ -553,6 +553,26 @@ lanes:
     output: {format: json, schema: {type: object}}
     max_tokens: 8000
 
+  inspiration_scout_json:
+    description: "The inspiration SCOUT (Follow-up 43): from a brand's own evidence it writes fresh search angles and queries (and picks promising threads to follow) for the Inspiration lane. It only proposes; it never judges, approves or writes a brief. RANKING NOT YET MEASURED: the order is the inspiration lane's until the pool retest measures it."
+    max_data_class: internal
+    chain:
+      - {provider: bazaarlink, model: bazaarlink/auto:free}
+      - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+      - {provider: groq, model: openai/gpt-oss-120b}
+      - {provider: aihorde, model: aihorde/any}
+      - {provider: cohere, model: command-a-reasoning-08-2025}
+      - {provider: google, model: gemini-3.5-flash}
+      - {provider: openrouter, model: openrouter/free}
+      - {provider: zhipu, model: glm-4.7-flash}
+      - {provider: kilo, model: kilo-auto/free}
+      - {provider: ovh, model: Mistral-Small-3.2-24B-Instruct-2506}
+      - {provider: requesty, model: "requesty/google/gemma-4-31b-it"}
+      - {provider: pollinations, model: pollinations/openai-fast}
+    claude_fallback: false      # the module falls back to its own Claude client, under its own spending cap, when this lane (and the shared pool after it) has no answer
+    output: {format: json, schema: {type: object}}
+    max_tokens: 8000
+
   idea_score_json:
     description: "Idea Bank scoring (F17 M3): a batch of items scored for fit and idea strength. It had been sharing general_json, where Cloudflare answered with an empty object that passed the plain-object check (61 output tokens for 12 requests on 2026-12-04) and every batch came back unusable. This lane REQUIRES a non-empty items list with an id and a summary on each. RANKING NOT YET MEASURED: seeded with general_json's chain until the pool retest measures it."
     max_data_class: internal

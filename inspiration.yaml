@@ -36,3 +36,16 @@ web_queries_per_run: 2
 web_per_query: 5
 web_sites: ["", "tiktok.com", "instagram.com"]
 regather_days: 30               # F28 R3: a reference set aside for what it is (not a creative mechanism, low resonance, low score, cut for size) is not gathered again for this many days, then it is judged fresh; one that was never judged (no model answer) is gathered again at the next run
+# FOLLOW-UP 43 section 8: the AI scout. It thinks from each brand's own evidence, writes fresh search angles and queries every run (nothing cached is reused), searches the same public sources, follows promising threads within the bounds below, and hands its candidates to the same judging as the fixed queries above (both routes run). Every control is ON by default; the values used are printed each run. Set scout_enabled: false to switch it off.
+scout_enabled: true
+scout_angles: 6                 # angles kept per run
+scout_queries_per_angle: 2
+scout_max_queries: 24           # hard cap on searches per run, follow-ups included
+scout_max_rounds: 2             # round 1 = the angles' queries; each further round follows promising results
+scout_follow_per_round: 4
+scout_per_query: 5
+scout_deadline_seconds: 240
+scout_refresh_days: 7           # past this, the printed staleness flag says the self-tuning figures are old
+scout_drop_after: 3             # an angle that ran this many times with 0 kept ideas is dropped
+scout_recent_runs: 5            # an angle used in one of this many recent runs is not repeated
+scout_max_tokens: 1800
