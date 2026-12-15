@@ -862,3 +862,119 @@ def test_a_parked_source_says_what_covers_its_job_instead_of_no_second_route():
     res = [{"source": "deep_research", "action": "check", "route": "browser", "status": "skipped", "items": 0, "code": "", "detail": "parked", "elapsed_ms": 0}]
     line = ACC.fallback_lines(res)[0]
     assert line.startswith("  fallback for deep_research/browser (skipped): PARKED by decision, not a gap: the free provider pool covers the job") and "no second route is configured" not in line
+
+
+# --- Follow-up 47 item 19: the Creative Studio later plan and order -------------------------------------------------------------------------
+
+def test_the_creative_plan_is_complete_ordered_and_gated_and_prints_each_entrys_proof_line(capsys):
+    from contentintel import creative_plan as CP
+    plan = CP.load("creative_plan.yaml")
+    assert all(ok for ok, _ in CP.check(plan)) and len(CP.check(plan)) == 8
+    ls = CP.lines(plan)
+    assert ls[0].startswith("creative plan: 9 entries in order, gate CLOSED (batch3_proven=false, harish_go=false); nothing is built, installed or spent")
+    order = [ln.split(".")[1].split("(")[0].strip() for ln in ls if ln.startswith("creative ") and "." in ln.split(" ")[1]]
+    assert order == ["openfilm", "flick", "animate", "hypit", "lemo", "voicestudio_app", "qwen_image", "latentsync", "muapi"]
+    first = next(ln for ln in ls if ln.startswith("creative 1. openfilm"))
+    assert "gated by: Batch 3 not yet proven live (the big test); Harish's go not given; its own gate: a headless `openfilm render` trial" in first and "status: planned, not started" in first
+    assert sum(1 for ln in ls if ln.strip().startswith("the run must print: creative proof:")) == 9 and "ruflo" in ls[-1] and "open-seo" in ls[-1] and all(x in ls[-1] for x in CP.EXPECTED_PARKED)
+    assert "no Batch 4" in " ".join(ls).replace("No Batch", "no Batch") or "Batch 4, 6 or 7" in " ".join(ls)
+    opened = CP.lines({**plan, "batch3_proven": True, "harish_go": True})
+    assert "gate CLOSED" in CP.lines({**plan, "batch3_proven": True, "harish_go": False})[0] and "gate CLOSED" in CP.lines({**plan, "batch3_proven": False, "harish_go": True})[0]
+    assert "gate OPEN" in opened[0] and "its own gate:" in opened[3] and "Batch 3 not yet proven" not in opened[3]
+    assert CP.main(["creative_plan.yaml"]) == 0 and "8 of 8 checks pass" in capsys.readouterr().out
+
+
+def test_the_creative_plan_check_fails_when_an_entry_or_a_field_or_the_parked_list_is_wrong(tmp_path):
+    from contentintel import creative_plan as CP
+    plan = CP.load("creative_plan.yaml")
+    import copy
+    gone = copy.deepcopy(plan)
+    gone["repos"] = [r for r in gone["repos"] if r["id"] != "muapi"]
+    assert not CP.check(gone)[0][0] and not CP.check(gone)[1][0]
+    nofield = copy.deepcopy(plan)
+    nofield["repos"][0]["proof_line"] = ""
+    assert not CP.check(nofield)[2][0] and not CP.check(nofield)[3][0]
+    badproof = copy.deepcopy(plan)
+    badproof["repos"][1]["proof_line"] = "it worked"
+    assert not CP.check(badproof)[3][0]
+    dup = copy.deepcopy(plan)
+    dup["repos"][1]["rank"] = 1
+    assert not CP.check(dup)[1][0]
+    unparked = copy.deepcopy(plan)
+    unparked["parked_stay_parked"] = unparked["parked_stay_parked"][:-1]
+    assert not CP.check(unparked)[4][0]
+    noswitch = copy.deepcopy(plan)
+    noswitch["harish_go"] = "yes"
+    assert not CP.check(noswitch)[5][0]
+    assert CP.main([str(tmp_path / "missing.yaml")]) == 1
+
+
+def test_the_in_use_audit_workflow_prints_the_creative_plan():
+    wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
+    assert 'python -m contentintel.creative_plan 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?' in wf
+
+
+# --- Follow-up 47 section 13: dummy accounts for all four browsers; the password-backup proof route -----------------------------------------
+
+def test_browser_accounts_record_all_four_browsers_on_and_name_the_password_backup_event(capsys):
+    import copy
+    from contentintel import browser_accounts as BA
+    cfg = BA.load("browser_accounts.yaml")
+    text = Path("browser_accounts.yaml").read_text(encoding="utf-8")
+    assert all(ok for ok, _ in BA.check(cfg, text)) and len(BA.check(cfg, text)) == 6
+    ls = BA.lines(cfg)
+    assert ls[0].startswith("browser accounts: decision 2026-12-15: All browsers we use") and "No decision pending" in ls[0]
+    assert [ln.split(":")[0] for ln in ls[1:5]] == ["browser account agent-browser", "browser account lightpanda", "browser account obscura", "browser account chrome"]
+    assert all("dummy accounts ON" in ln and "not yet proven live" in ln for ln in ls[1:5])
+    assert ls[5].startswith("password backup proof: route:") and "needs a real backup" in ls[5]
+    assert BA.main(["browser_accounts.yaml"]) == 0 and "6 of 6 checks pass" in capsys.readouterr().out
+    off = copy.deepcopy(cfg)
+    off["browsers"][2]["dummy_accounts"] = False
+    assert not BA.check(off, text)[1][0]
+    three = copy.deepcopy(cfg)
+    three["browsers"] = three["browsers"][:3]
+    assert not BA.check(three, text)[0][0]
+    empty = copy.deepcopy(cfg)
+    empty["password_backup_proof"]["needed_event"] = ""
+    assert not BA.check(empty, text)[3][0]
+    assert not BA.check(cfg, text + "\npassword: hunter2")[5][0]
+    assert BA.main(["nope.yaml"]) == 1
+
+
+def test_the_in_use_audit_workflow_prints_the_browser_accounts():
+    wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
+    assert 'python -m contentintel.browser_accounts 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?' in wf
+
+
+# --- Follow-up 47 items 14 and 15: the per-row ledger -----------------------------------------------------------------------------------
+
+def test_rows_ledger_closes_every_named_row_with_evidence_or_an_exact_gate(capsys):
+    import copy
+    from contentintel import rows_ledger as RL
+    rows = RL.load("docs/rows-ledger.yaml")
+    assert all(ok for ok, _ in RL.check(rows)) and len(RL.check(rows)) == 5
+    ls = RL.lines(rows)
+    assert ls[0] == "rows ledger: 28 rows: 5 closed, 5 built (live proof owed), 14 gated on an exact event/date/data, 4 decided by a standing rule"
+    assert any(ln.startswith("row M16: GATED") and "waits for: 2027-01-01" in ln for ln in ls)
+    assert any(ln.startswith("row TimesFM: GATED") and "2027-01-04 (DudeRobe 2027-01-11)" in ln for ln in ls)
+    assert any(ln.startswith("row P4e: STANDING") and "not built by standing rule" in ln for ln in ls)
+    assert RL.main(["docs/rows-ledger.yaml"]) == 0 and "5 of 5 checks pass" in capsys.readouterr().out
+    gone = [r for r in rows if r["id"] != "M16"]
+    assert not RL.check(gone)[0][0]
+    dup = rows + [copy.deepcopy(rows[0])]
+    assert not RL.check(dup)[1][0]
+    bad = copy.deepcopy(rows)
+    bad[0]["kind"] = "done"
+    assert not RL.check(bad)[2][0]
+    nogate = copy.deepcopy(rows)
+    nogate[1]["gate"] = "none"
+    assert not RL.check(nogate)[4][0]
+    blank = copy.deepcopy(rows)
+    blank[2]["evidence"] = ""
+    assert not RL.check(blank)[3][0]
+    assert RL.main(["nope.yaml"]) == 1
+
+
+def test_the_in_use_audit_workflow_prints_the_rows_ledger():
+    wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
+    assert 'python -m contentintel.rows_ledger 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?' in wf
