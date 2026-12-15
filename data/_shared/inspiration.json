@@ -424,6 +424,68 @@
   {
    "adapted": {
     "defi_snacks": {
+     "claims_needed": [],
+     "concept": "DualCrave",
+     "cta": "Indulge in the thrill of taste with Defi Snacks",
+     "hook": "'Taste is how you thrive'",
+     "moments": [
+      "A flavor enthusiast overwhelmed by a kaleidoscope of tastes",
+      "A snack skeptic numb to the allure of a new Defi Snacks product",
+      "The enthusiast finds solace in a Defi Snacks flavor that awakens their senses",
+      "The skeptic is surprised by a Defi Snacks snack that reawakens their love for taste",
+      "The two meet and bond over their shared passion for Defi Snacks",
+      "Together, they explore the world of Defi Snacks and find a sense of belonging"
+     ],
+     "music_feel": "Quiet, pulsing electronic beats building into vibrant, energetic orchestral arra",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-15T12:09:18Z",
+   "id": "archive-0ab33d7e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.9,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.1,
+    "trend_basis": "5 upvotes, 3 comments on PubTips",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This dual-character contrast teaser with a tagline hook and alternating POV setup has a unique structure and emotion that could resonate with our target audiences, such as those who buy Defi Snacks, D"
+   },
+   "mechanism": {
+    "emotion": "Tension between numbness and overwhelm; the ache of being unseen, the relief of ",
+    "fit": 0.85,
+    "format": "Dual-character contrast teaser with a tagline hook and alternating POV setup",
+    "hook": "A high-stakes rule stated as a mantra—'What you feel is how you kill'—then two characters who each break it in opposite ways.",
+    "music_feel": "Quiet synth verses building into pulsing orchestral choruses; a track that oscil",
+    "occasions": [
+     "January fresh-start campaigns",
+     "back-to-school",
+     "graduation",
+     "mental health awareness moments",
+     "summer self-discovery"
+    ],
+    "structure": "Introduce a rule, then show two extremes through the same lens; each character's limitation becomes the other's strength; end with found family stakes.",
+    "why": "This works because it takes a universal human tension—some feel too little, some feel too much—and makes it a visible, plot-driving conflict any storyteller can borrow."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are comfortable; Swoveralls are versatile; Swoveralls are suitable for various activities and professions"
+   ],
+   "signals": {
+    "comments": 3,
+    "community": "PubTips",
+    "posted": "2026-08-18",
+    "upvotes": 5
+   },
+   "source": "archive",
+   "title": "[QCRIT] The Aether War, YA science-fantasy, 99k words, 1st attempt",
+   "url": "https://www.reddit.com/r/PubTips/comments/1vrvi8n/qcrit_the_aether_war_ya_sciencefantasy_99k_words/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
      "claims_needed": [
       "Defi Snacks are crunchy",
       "Defi Snacks have unique flavors"
@@ -501,6 +563,78 @@
    "source": "archive",
    "title": "POV: you fell into a ditch looking for Senses and The Summer Set",
    "url": "https://www.reddit.com/r/MarianasTrench/comments/1vd7ovo/pov_you_fell_into_a_ditch_looking_for_senses_and/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "DiveIntoFlavor",
+     "cta": "Join the flavor quest with Defi Snacks",
+     "hook": "Unravel the mystery, one bite at a time",
+     "moments": [
+      "Exploring the vibrant streets of a bustling city in search of the perfect snack",
+      "Discovering a hidden alleyway filled with exotic flavors",
+      "Uncovering the secrets of a ancient recipe",
+      "Racing against time to create the ultimate snack combination",
+      "Unlocking the door to a secret snack society"
+     ],
+     "music_feel": "Energetic and unpredictable, with a mix of electronic and world music elements",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Saga",
+     "cta": "Join the Swoveralls squad and unleash your inner adventurer",
+     "hook": "Get ready to swoop into adventure",
+     "moments": [
+      "Exploring a vibrant city in Swoveralls' statement piece",
+      "Solving a puzzle while lounging in cozy Swoveralls",
+      "Racing through a colorful obstacle course wearing Swoveralls",
+      "Discovering a hidden talent with friends all wearing Swoveralls",
+      "Unwinding with a relaxing Swoveralls night in"
+     ],
+     "music_feel": "Energetic and eclectic",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-15T12:09:18Z",
+   "id": "archive-0ed1fbf1",
+   "marketing": {
+    "creative": true,
+    "originality": 0.9,
+    "resonance": 0.8,
+    "score": 0.712,
+    "trend": 0.01,
+    "trend_basis": "1 upvote",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This anthology-style format with genre-switching, unique tone and style per episode, and dynamic music could create excitement among our target audiences, such as Defi Snacks, DudeRobe, and Swoveralls"
+   },
+   "mechanism": {
+    "emotion": "excitement",
+    "fit": 0.8,
+    "format": "['anthology-style', 'genre-switching']",
+    "hook": "unique tone and style per episode",
+    "music_feel": "dynamic and varied",
+    "occasions": [
+     "new season",
+     "special event",
+     "character introduction"
+    ],
+    "structure": "episodic with some carry-through elements",
+    "why": "The mechanism of switching genres and tone per episode can be reused by any brand to create a fresh and exciting storytelling experience, making it highly adaptable to different characters and setting"
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is comfortable; DudeRobe is suitable for lounging; DudeRobe is popular among gamers and festival-goers"
+   ],
+   "signals": {
+    "community": "DCU_",
+    "posted": "2026-08-22",
+    "upvotes": 1
+   },
+   "source": "archive",
+   "title": "Pitch for a Wonder Woman show",
+   "url": "https://www.reddit.com/r/DCU_/comments/1vvnmsn/pitch_for_a_wonder_woman_show/"
   },
   {
    "adapted": {
@@ -861,6 +995,80 @@
    "source": "archive",
    "title": "🌿🦉 POV: You found Rowlet’s Summer Life hideout ☀️✨",
    "url": "https://www.reddit.com/r/Meccha/comments/1vnsioj/pov_you_found_rowlets_summer_life_hideout/"
+  },
+  {
+   "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Help me find my perfect DudeRobe moment again, share your favorite comfort stories with me",
+     "hook": "I've been searching for what feels like an eternity since January 1st, 2020, for the perfect comfort that I once knew",
+     "moments": [
+      "Wearing the softest robe after a long day",
+      "Laughing with friends while lounging in our favorite DudeRobe",
+      "Snuggling up by the fireplace with a warm cup of coffee and my trusty DudeRobe",
+      "Having the best movie nights with my DudeRobe keeping me cozy",
+      "Realizing I lost my favorite DudeRobe on a trip and never found it again"
+     ],
+     "music_feel": "Soft, acoustic guitar with a slow emotional build and a subtle crackling firepla",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Swoveralls Search",
+     "cta": "Help me find this unforgettable Swoveralls memory, share your own stories and let's reminisce togeth",
+     "hook": "I've been searching for what feels like an eternity since January 1st, 2020, for the perfect Swoveralls moment that I just can't seem to find",
+     "moments": [
+      "Wearing Swoveralls on a family road trip",
+      "Laughing with friends while playing games in Swoveralls",
+      "Having a cozy movie night in Swoveralls",
+      "Creating art while wearing Swoveralls",
+      "Sharing Swoveralls with a loved one"
+     ],
+     "music_feel": "Soft, acoustic guitar with a slow emotional build and a subtle, uplifting rhythm",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-15T12:09:18Z",
+   "id": "archive-b0868b90",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "trend": 0.2,
+    "trend_basis": "1 upvote, 1 comment on Wattpad post",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This format's nostalgic and vulnerable tone, combined with its specific and engaging structure, could be leveraged to create compelling ads and social content that resonate with audiences who crave no"
+   },
+   "mechanism": {
+    "emotion": "Nostalgic, vulnerable, and gently hopeful—readers feel the ache of losing someth",
+    "fit": 0.9,
+    "format": "A first-person “help me find this” post that lists very specific plot details as bullet points, ending with an open requ",
+    "hook": "Opening with a specific emotional quest—finding a lost story—and a date, which instantly pulls in anyone who’s ever searched for something nostalgic.",
+    "music_feel": "Soft, wistful piano with a slow emotional build and a subtle digital pulse—like ",
+    "occasions": [
+     "Nostalgia-driven campaign moments",
+     "Book or fandom community events",
+     "Before a big announcement or relaunch",
+     "Seasonal reflection periods (end of year"
+    ],
+    "structure": "A rapid list of concrete, vivid plot beats that escalate from setup to conflict, then a cliffhanger-style plea for help with a link or screenshot.",
+    "why": "The mechanism—turning a personal lost-and-found quest into a shareable checklist of specific emotional beats—works for any brand that wants to spark collective memory and participation."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks has a customer service; Defi Snacks releases limited edition flavors; Defi Snacks has a variety of sweet and salty flavor combinations"
+   ],
+   "signals": {
+    "comments": 1,
+    "community": "Wattpad",
+    "posted": "2026-08-23",
+    "upvotes": 1
+   },
+   "source": "archive",
+   "title": "Trying to find an old Wattpad story — billionaire’s son + childhood friends/second chance romance",
+   "url": "https://www.reddit.com/r/Wattpad/comments/1vvu9q4/trying_to_find_an_old_wattpad_story_billionaires/"
   },
   {
    "adapted": {
@@ -4373,17 +4581,71 @@
    "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
   }
  ],
- "judged_this_run": 1,
- "marketing_judged": 50,
+ "judged_this_run": 9,
+ "marketing_judged": 53,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "reject_line": {
   "min_fit": 0.6,
   "min_resonance": 0.5,
-  "reject_below": 0.5,
+  "reject_below": 0.48,
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-20e53ea3",
+   "reason": "mechanism fit 0.00 is below the 0.60 line",
+   "set_aside_at": "2026-12-15T12:09:18Z",
+   "source": "archive",
+   "title": "I hope and you like funny girls with girl dick",
+   "url": "https://www.reddit.com/r/TgirlsFlexing/comments/1rofba8/i_hope_and_you_like_funny_girls_with_girl_dick/"
+  },
+  {
+   "id": "archive-cce720ce",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: perfect snack; guilt-free options | duderobe: claim(s) n",
+   "set_aside_at": "2026-12-15T12:09:18Z",
+   "source": "archive",
+   "title": "[QCRIT] The House Always Wins, YA Contemporary, 89K, Fifth Attempt",
+   "url": "https://www.reddit.com/r/PubTips/comments/1vsyghd/qcrit_the_house_always_wins_ya_contemporary_89k/"
+  },
+  {
+   "id": "archive-8ff52ae4",
+   "marketing": {
+    "creative": false,
+    "originality": 0.2,
+    "resonance": 0.2,
+    "score": 0.17,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-15T12:09:18Z",
+   "source": "archive",
+   "title": "Sabriel, by Garth Nix (bingo review 13/25)",
+   "url": "https://www.reddit.com/r/Fantasy/comments/1vuyo1m/sabriel_by_garth_nix_bingo_review_1325/"
+  },
+  {
+   "id": "archive-0a03620d",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.6,
+    "score": 0.465,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.47 is below the 0.48 line",
+   "set_aside_at": "2026-12-15T12:09:18Z",
+   "source": "archive",
+   "title": "My Workshop Mod Experiences",
+   "url": "https://www.reddit.com/r/SnootGame/comments/1vv98bj/my_workshop_mod_experiences/"
+  },
+  {
+   "id": "archive-50f44956",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks satisfies cravings; Defi Snacks has a variet",
+   "set_aside_at": "2026-12-15T12:09:18Z",
+   "source": "archive",
+   "title": "[M4F] I Shouldn't Have Ghosted My Online Dominatrix",
+   "url": "https://www.reddit.com/r/dirtypenpals/comments/1woc9ez/m4f_i_shouldnt_have_ghosted_my_online_dominatrix/"
+  },
   {
    "id": "archive-00a9c6fd",
    "marketing": {
@@ -5631,12 +5893,27 @@
      "p25": 0.115,
      "p75": 0.115
     }
+   },
+   {
+    "at": "2026-12-15T12:09:18Z",
+    "judged": 5,
+    "kept": 3,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {
+     "max": 0.725,
+     "median": 0.65,
+     "min": 0.17,
+     "n": 5,
+     "p25": 0.465,
+     "p75": 0.712
+    }
    }
   ],
   "line": 0.48,
   "regret": 0,
-  "start": 0.5,
-  "survived": 0,
+  "start": 0.48,
+  "survived": 17,
   "watch": [
    "archive-aa5166d4",
    "archive-217f7b9d",
@@ -5657,5 +5934,5 @@
    "archive-728bda9d"
   ]
  },
- "updated_at": "2026-12-15T04:20:09Z"
+ "updated_at": "2026-12-15T12:09:18Z"
 }
