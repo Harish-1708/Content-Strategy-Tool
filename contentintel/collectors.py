@@ -1947,7 +1947,7 @@ def skip_details(site, exc, opened):
 
 def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg, ledger_cls, sources, now,
                 run_id, configs=None, dry_run=False, root="brands", apify=None, claude=None, backend="browser", region=None,
-                health=None, registry=None, fresh=False, page_finder=None, secondary=None, ignore_gap=False, page_reader=None):
+                health=None, registry=None, fresh=False, page_finder=None, secondary=None, ignore_gap=False, page_reader=None, engine_reader=None, order_state=None):
     """Plan and run collection tasks for each brand, within the caps in `settings`.
 
     backend: browser (the default), apify (Apify only) or fallback (the browser first, Apify when
@@ -2312,12 +2312,18 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                     seen(task.source, route, message=errors[-1])
                 if not parts and not blocked_here and not dry_run and task.payload.get("urls") and task.source != "deep_research":          # FOLLOW-UP 39 item 2: the page reader is the last honest route; never after a login wall or a challenge
                     from . import page_fallback as PF
-                    pf_rows, pf_steps = PF.read_task(task, page_reader)
-                    if pf_rows:
-                        seen(task.source, "page_reader", items=len(pf_rows))
-                        parts.append(("page_reader", pf_rows, {"pages_planned": 1, "pages_total": 1, "routes": {"page_reader": len(pf_rows)}, "common": 0, "json": 0, "links": len(pf_rows), "unreadable": 0}))
-                    else:
-                        route_log.setdefault(task.source, []).append(("page_reader", "returned nothing (" + "; ".join(pf_steps) + ")"))
+                    _order, _order_line = PF.route_order(order_state if order_state is not None else {}, task.source)          # FOLLOW-UP 45 items 2 and 7: the page reader and the engine chain, best measured first for this site; the other is the next try
+                    result.notes.append(f"{brand.slug}: {_order_line}")
+                    for _route in _order:
+                        pf_rows, pf_steps = PF.read_task(task, page_reader) if _route == "page_reader" else PF.read_task_engines(task, engine_reader)
+                        _tried = not any(st.startswith("not tried") or st.startswith("no public page") for st in pf_steps)
+                        if _tried and order_state is not None:
+                            PF.record_route(order_state, task.source, _route, bool(pf_rows), now)
+                        if pf_rows:
+                            seen(task.source, _route, items=len(pf_rows))
+                            parts.append((_route, pf_rows, {"pages_planned": 1, "pages_total": 1, "routes": {_route: len(pf_rows)}, "common": 0, "json": 0, "links": len(pf_rows), "unreadable": 0}))
+                            break
+                        route_log.setdefault(task.source, []).append((_route, "returned nothing (" + "; ".join(pf_steps) + ")"))
                 if parts:
                     route, rows, stats = parts[0]
                     via = route
@@ -2355,6 +2361,8 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                                  if via == "apify" else
                                  f"{len(rows)} items from the page reader (a fallback: address and title only, no numbers)"
                                  if via == "page_reader" else
+                                 f"{len(rows)} items from the engine chain (a fallback: address and title only, no numbers)"
+                                 if via == "engine_chain" else
                                  f"{len(rows)} items ({stats['json']} from the site's data, {stats['links']} only from page links)"
                                  + (" - the site rate-limited further scrolling, so this is the first page of results only"
                                     if stats.get("rate_limited") else "")

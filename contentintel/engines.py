@@ -148,6 +148,44 @@ def compare_engines(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, runner=None
     return {"rows": rows, "chosen": chosen["engine"] if chosen else "", "fullest": fullest["engine"] if fullest else "", "gap": gap, "lines": lines}
 
 
+OBSCURA_EVIDENCE = "Bake-off #32: 1 of 9 pages read, 16.43 s median, 33 % of the words"
+
+
+def verdict_lines(saved, chain, min_gap=100):
+    """FOLLOW-UP 45 item 7: the verdicts, from what this proof measured (nothing is decided from memory). saved = {url: {'compare': rows, 'chosen', 'fullest', 'gap_words'}}.
+    Per engine: pages read / pages tried and the median visible words; the chain order the data supports (engines that read more pages, then more words, first; Chrome stays last as the automatic fall-back); the 685-vs-233 question answered
+    per page (did the engine the chain chose see clearly fewer words than a later one); and Obscura's standing: out of the chain with its evidence."""
+    names = [n for n, _ in chain]
+    stats = {n: {"ok": 0, "tried": 0, "words": []} for n in names}
+    lines = []
+    for url, rec in (saved or {}).items():
+        for row in rec.get("compare") or []:
+            st = stats.get(row.get("engine"))
+            if st is None:
+                continue
+            st["tried"] += 1
+            if row.get("ok"):
+                st["ok"] += 1
+                st["words"].append(int(row.get("words_visible") or 0))
+        gap = int(rec.get("gap_words") or 0)
+        if rec.get("fullest") and rec.get("chosen") and rec["fullest"] != rec["chosen"] and gap >= min_gap:
+            lines.append(f"engine verdict: {url}: the chain's choice ({rec['chosen']}) saw {gap} fewer visible words than {rec['fullest']}: the first usable engine is fast but not the fullest on this page")
+        elif rec.get("chosen"):
+            lines.append(f"engine verdict: {url}: the chain's choice ({rec['chosen']}) saw as many words as any other engine (within {min_gap})")
+    def median(xs):
+        xs = sorted(xs)
+        return xs[len(xs) // 2] if xs else 0
+    fast = [n for n in names if n != "chrome"]
+    ranked = sorted(fast, key=lambda n: (-(stats[n]["ok"] / stats[n]["tried"] if stats[n]["tried"] else 0), -median(stats[n]["words"]), names.index(n))) + [n for n in names if n == "chrome"]
+    for n in names:
+        st = stats[n]
+        lines.append(f"engine verdict: {n}: read {st['ok']} of {st['tried']} page(s), median {median(st['words'])} visible words")
+    measured = any(stats[n]["tried"] for n in names)
+    lines.append("engine verdict: order the data supports: " + " then ".join(ranked) + (" (the same as bakeoff.yaml chain)" if ranked == names else f" (bakeoff.yaml chain is {' then '.join(names)}: change it only if this repeats on the next proof)") if measured else "engine verdict: no page was read, so no order is supported")
+    lines.append("engine verdict: obscura: " + ("DROPPED from the chain, kept only as a bake-off candidate (" + OBSCURA_EVIDENCE + ")" if "obscura" not in names else "IN the chain: check its numbers"))
+    return lines
+
+
 def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug_dir="debug/engine-proof"):
     """The live proof: every address read once normally, then once with the first fast engine FORCED to fail (the fall-back must carry the read), then once with every fast engine forced to fail (Chrome alone). Returns (ok, lines)."""
     chain, min_words = load_chain(config)
@@ -172,6 +210,8 @@ def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug
             out(_l)
         saved[url] = {"compare": cmp_["rows"], "chosen": cmp_["chosen"], "fullest": cmp_["fullest"], "gap_words": cmp_["gap"], "proven": good, "normal": normal["tried"], "first_forced": one["tried"], "all_fast_forced": alone["tried"]}
         ok = ok and good
+    for _v in verdict_lines(saved, chain):
+        out(_v)
     if debug_dir and saved:                                                                 # F29 R2: a NOT PROVEN can always be diagnosed: per engine the words, the check-word context and the start of the visible text
         import json
         os.makedirs(debug_dir, exist_ok=True)

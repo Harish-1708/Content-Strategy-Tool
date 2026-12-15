@@ -1169,14 +1169,23 @@ def _collect(args, store):
     slugs = list_brand_slugs(args.brands_dir) if args.all else [args.brand]
     brands = [load_brand(slug, args.brands_dir) for slug in slugs]
     registry, health_ledger = _health(args, store)
+    from . import page_fallback as _pf
+    _order_state = _pf.load_order(store.data_dir)                                      # FOLLOW-UP 45 items 2 and 7: the measured fallback order per site (page reader / engine chain), read here, updated by the run, saved after it
+    _engine_reader = (lambda: None if os.environ.get("CONTENTINTEL_NO_ENGINE_CHAIN") else _pf.default_engine_reader())
     result = collectors_mod.run_collect(
         brands, store, browser_factory=factory, creds=creds, settings=settings, browser_cfg=browser_cfg,
         ledger_cls=research_mod.Ledger, sources=wanted, now=now, run_id=secrets.token_hex(4),
         dry_run=args.dry_run, root=args.brands_dir, apify=apify, claude=claude, backend=backend,
         region=args.region.strip() or None, health=health_ledger, registry=registry, fresh=bool(args.fresh), page_finder=_page_finder(claude, args), ignore_gap=bool(args.ignore_cooldown),
-        secondary=_secondary_reader(args), page_reader=__import__("contentintel.youtube_collect", fromlist=["x"]).default_page_reader(os.environ))
+        secondary=_secondary_reader(args), page_reader=__import__("contentintel.youtube_collect", fromlist=["x"]).default_page_reader(os.environ),
+        engine_reader=_engine_reader(), order_state=_order_state)
     _save_health(health_ledger, store, args)
     ledger = None if args.dry_run else research_mod.Ledger(store.load_usage(), now[:7])
+    if not args.dry_run and _order_state:
+        try:
+            _pf.save_order(store.data_dir, _order_state)
+        except OSError as exc:                                                         # noqa: BLE001 - the order is a help; a failed save is said, never a stop
+            print(f"fallback order: could not be saved ({exc.__class__.__name__})")
     print(collectors_mod.format_collect_report(result, settings, ledger))
     if "youtube" in (args.sources or "youtube") or not args.sources.strip():                 # FOLLOW-UP 37 item 2: YouTube is on by default (official route, then the page reader); a --sources list that leaves it out leaves it out
         from . import offers as offers_mod
@@ -1454,6 +1463,17 @@ def _acceptance_context(args, store, registry, now):
             ctx.missing[(src, "apify")] = "on hold by the owner's decision (Apify's Reddit needs a residential proxy, about 8 dollars a GB, which would use the 20 dollar month up too fast; research.yaml apify.reddit_hold)"
         else:
             ctx.observatory_checks[(src, "apify")] = (lambda p=platform, u=url: (lambda rows: (len(rows), f"{p}: Apify read {len(rows)} item(s) of {u} ({rows[0]['actor']})" + (f"; {rows[0]['note']}" if rows[0].get("note") else "")) if rows else (0, "the actor ran but returned nothing"))(_sl.apify_rows(p, u, apify)))
+    try:                                                         # FOLLOW-UP 45 item 11: the second honest route for X and LinkedIn, the public web search (snippets only)
+        from . import public_search_route as _ps
+        _serper = _search_providers(args, "discovery").get("serper_dev")
+        for src, (platform, url) in {"x_posts": ("x", "https://x.com/NASA"), "linkedin_posts": ("linkedin", "https://www.linkedin.com/company/nasa/")}.items():
+            if _serper is None:
+                ctx.missing[(src, "public_search")] = "no key: set SERPER_API_KEY (or search is switched off for discovery)"
+            else:
+                ctx.observatory_checks[(src, "public_search")] = (lambda p=platform, u=url: _ps.check(p, u, lambda q: _serper.search(q, num=10)))
+    except Exception as exc:                                     # noqa: BLE001 - a search that cannot be set up is a missing route, never a stop
+        for src in ("x_posts", "linkedin_posts"):
+            ctx.missing.setdefault((src, "public_search"), f"the public search could not be set up ({exc.__class__.__name__}: {str(exc)[:100]})")
     try:                                                         # why a Reddit route cannot be checked here, in plain words (never a failure)
         from .observatory import acceptance_checks as _oc
         from .observatory import config as _ocfg

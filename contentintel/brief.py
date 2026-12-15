@@ -867,39 +867,92 @@ def _hook_targets(brief, library, kind=""):
     return out
 
 
-def repair_hooks(brief, library, ruleset, claude, budget, limit=6):
-    """FOLLOW-UP 35 §2.3 (BR-0016: 3 hook_no_formula warnings, none of the 47 formulas): one extra call asks the reviser lane to rewrite the hooks that match no formula so they follow a formula it names. A rewrite is KEPT only when
-    the library now recognises it, the text rules find no error in it and it carries no number the old hook did not have; otherwise the hook stays as written and the line says why. Returns (notes, changed count)."""
+HOOK_REPAIR_ROUNDS = 3                                                                                  # item 6: a hook that still matches no formula is asked again (with what was wrong), then one at a time; every round stays inside the brief's call budget and time
+
+
+def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, shapes):
+    """One repair call for `targets`. Returns (changed list, {id: why kept}); raises nothing: a call that could not be made keeps every hook and says why."""
+    user = "Known hook formulas (name: worked example):\n" + "\n".join(shapes) + "\n\nHooks to rewrite (id: text; the concept's script starts: ...):\n" + "\n".join(
+        f"{i}: {t}  | script: {str((brief['concepts'][n - 1].get('script') or ''))[:120]}" + (f"  | last time: {why_by_id[i]}" if why_by_id.get(i) else "") for i, n, _f, t in targets)
+    try:
+        got = counted_json(claude, budget, HOOK_REPAIR_SYSTEM, user, 700)
+    except Exception as exc:                                                                              # noqa: BLE001 - a failed repair leaves the hooks as written
+        return [], {i: f"the rewrite could not be asked ({exc.__class__.__name__}: {str(exc)[:80]})" for i, _n, _f, _t in targets}
+    answers = {str(h.get("id")): h for h in ((got or {}).get("hooks") or []) if isinstance(h, dict)} if isinstance(got, dict) else {}
+    changed, kept_why = [], {}
+    digits = lambda x: set(re.findall(r"\d+", x))                                                       # noqa: E731
+    for ident, n, field, old in targets:
+        new = " ".join(str((answers.get(ident) or {}).get("hook") or "").split())
+        if not new:
+            kept_why[ident] = "no rewrite came back"
+        elif len(new.split()) > 14:
+            kept_why[ident] = f"the rewrite was {len(new.split())} words"
+        elif not digits(new) <= digits(old):
+            kept_why[ident] = "the rewrite added a number"
+        elif [v for v in rules_mod.check_text(ruleset, new, scope="hook") if v.severity == "error"]:
+            kept_why[ident] = "the rewrite broke a text rule"
+        elif library.classify(new, "instagram") is None:
+            kept_why[ident] = "the rewrite still matches no formula"
+        else:
+            brief["concepts"][n - 1][field] = new
+            changed.append(f"{ident} now follows '{library.classify(new, 'instagram')['name']}'")
+    return changed, kept_why
+
+
+def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_REPAIR_ROUNDS):
+    """FOLLOW-UP 35 §2.3 / FOLLOW-UP 45 item 6 (Brief #45: 6 hook_no_formula, repair blocked): the reviser lane is asked to rewrite the hooks that match no formula so they follow a formula it names.
+    Round 1 asks for all of them; round 2 asks again only for those still unrecognised and says why each failed; round 3 asks one hook at a time. A rewrite is KEPT only when the library recognises it, the text rules find no error and it carries no number the old hook did not have.
+    A round whose call cannot be made (budget, time, no provider) ends the repair and says so. Returns (notes, changed count)."""
     targets = _hook_targets(brief, library, brief.get("kind", ""))[:limit]
     if not targets:
         return ["hook repair: every hook matches a known formula (0 needed repair)"], 0
     shapes = [f"- {name}: {ex}" for platform, _fid, name, ex in library.examples() if platform == "instagram"][:14]
-    user = "Known hook formulas (name: worked example):\n" + "\n".join(shapes) + "\n\nHooks to rewrite (id: text; the concept's script starts: ...):\n" + "\n".join(
-        f"{i}: {t}  | script: {str((brief['concepts'][n - 1].get('script') or ''))[:120]}" for i, n, _f, t in targets)
-    try:
-        got = counted_json(claude, budget, HOOK_REPAIR_SYSTEM, user, 700)
-    except Exception as exc:                                                                              # noqa: BLE001 - a failed repair leaves the hooks as written
-        return [f"hook repair: {len(targets)} hook(s) match no known formula; the rewrite could not be asked ({exc.__class__.__name__}: {str(exc)[:100]}); hooks kept as written"], 0
-    answers = {str(h.get("id")): h for h in ((got or {}).get("hooks") or []) if isinstance(h, dict)} if isinstance(got, dict) else {}
-    changed, kept_why = [], []
-    for ident, n, field, old in targets:
-        new = " ".join(str((answers.get(ident) or {}).get("hook") or "").split())
-        digits = lambda s: set(re.findall(r"\d+", s))                                                   # noqa: E731
-        if not new:
-            kept_why.append(f"{ident}: no rewrite came back")
-        elif len(new.split()) > 14:
-            kept_why.append(f"{ident}: the rewrite was {len(new.split())} words")
-        elif not digits(new) <= digits(old):
-            kept_why.append(f"{ident}: the rewrite added a number")
-        elif [v for v in rules_mod.check_text(ruleset, new, scope="hook") if v.severity == "error"]:
-            kept_why.append(f"{ident}: the rewrite broke a text rule")
-        elif library.classify(new, "instagram") is None:
-            kept_why.append(f"{ident}: the rewrite still matches no formula")
-        else:
-            brief["concepts"][n - 1][field] = new
-            changed.append(f"{ident} now follows '{library.classify(new, 'instagram')['name']}'")
-    line = f"hook repair: {len(targets)} hook(s) matched no known formula; {len(changed)} rewritten" + (" (" + "; ".join(changed) + ")" if changed else "") + (f"; kept as written: {'; '.join(kept_why)}" if kept_why else "")
-    return [line], len(changed)
+    total, all_changed, why = len(targets), [], {}
+    used = 0
+    for rnd in range(1, max(1, rounds) + 1):
+        todo = [t for t in targets if t[0] not in {c.split(" ")[0] for c in all_changed}]
+        if not todo:
+            break
+        groups = [todo] if rnd < 3 else [[t] for t in todo]
+        stop = False
+        for grp in groups:
+            used += 1
+            changed, kept = _hook_round(brief, library, ruleset, claude, budget, grp, why, shapes)
+            all_changed += changed
+            why = {**why, **kept}
+            if any("could not be asked" in v for v in kept.values()):
+                stop = True
+                break
+        if stop:
+            break
+    left = {i: w for i, w in why.items() if i not in {c.split(" ")[0] for c in all_changed}}
+    line = (f"hook repair: {total} hook(s) matched no known formula; {len(all_changed)} rewritten in {used} call(s)" + (" (" + "; ".join(all_changed) + ")" if all_changed else "")
+            + (f"; kept as written: {'; '.join(f'{i}: {w}' for i, w in left.items())}" if left else ""))
+    return [line], len(all_changed)
+
+
+def gap_lines(brief, kind="", reviews_available=True):
+    """FOLLOW-UP 45 item 6: what the brief left empty or repeated, said plainly. A concept with no customer quote while stored reviews exist, a cuts concept with no clips and one reference carrying more than half the concepts are named (counted from the saved text; nothing is judged or changed)."""
+    concepts = [c for c in (brief.get("concepts") or []) if isinstance(c, dict)]
+    out = []
+    if reviews_available:
+        empty = [str(n) for n, c in enumerate(concepts, start=1) if not str((c.get("quote") or {}).get("text") or "").strip()]
+        if empty and kind != "headline":
+            out.append(f"gap: concept {', '.join(empty)} carry no customer quote although stored reviews exist")
+    if kind == "cuts":
+        no_clips = [str(n) for n, c in enumerate(concepts, start=1) if not c.get("clips")]
+        if no_clips:
+            out.append(f"gap: cuts concept {', '.join(no_clips)} list no clips")
+    if len(concepts) >= 3:
+        count = {}
+        for c in concepts:
+            for r in set(c.get("references") or []):
+                count[r] = count.get(r, 0) + 1
+        top = [(r, k) for r, k in count.items() if k * 2 > len(concepts)]
+        if top:
+            r, k = sorted(top, key=lambda x: -x[1])[0]
+            out.append(f"gap: reference {r} is the base of {k} of {len(concepts)} concepts (more than half)")
+    return out
 
 
 def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, extras="", revise=None):
@@ -1562,6 +1615,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         try:
             _hn, _hc = repair_hooks(brief_obj, library, ruleset, SR.for_job(claude_for(won["model"]), "brief_revise"), budget)           # FOLLOW-UP 35 §2.3
             notes.extend(_hn)
+            notes.extend(gap_lines(brief_obj, brief_obj.get("kind", ""), bool(stored_reviews)))
         except Exception as exc:                                                                                     # noqa: BLE001 - never stops a brief
             notes.append(f"hook repair: not run ({exc.__class__.__name__}: {str(exc)[:100]})")
         bank = VALIDATORS.brief_bank(brief_obj, library)

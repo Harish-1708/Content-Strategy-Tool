@@ -54,7 +54,19 @@ def relevant(hit, topic):
     return bool(tags & topic)
 
 
-def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3):
+MIN_PHRASE_FIT = 0.5                                                                      # FOLLOW-UP 45 item 10: the share of the SEARCHED PHRASE's words that a clip's tags must carry (a two-word phrase needs one of its words, a three-word phrase two)
+
+
+def phrase_fit(hit, phrase):
+    """The share (0 to 1) of the phrase's content words (stems) found in the hit's tags: 'soft cotton overalls' against tags 'cotton, fabric, texture' is 0.33 and is left out; a hit about the whole phrase is 1.0. A phrase with no content word fits nothing."""
+    want = {x.rstrip("s") for x in _w(phrase)}
+    if not want:
+        return 0.0
+    tags = {x.rstrip("s") for x in _w(hit.get("tags", ""))}
+    return len(want & tags) / len(want)
+
+
+def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3, min_fit=MIN_PHRASE_FIT):
     """Search the footage phrases of every concept. Returns (clips, lines): every clip once (by id), and the lines that say what was searched and found per concept (an explicit 0 when nothing)."""
     clips, lines, seen = [], [], set()
     for n, concept in enumerate(concepts, start=1):
@@ -73,8 +85,9 @@ def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3):
             if not hits:
                 empty.append(phrase)
             for h in hits[:per_term]:
-                if not relevant(h, topic):
-                    off_topic.append(f"{h.get('id')} ('{str(h.get('tags'))[:40]}')")
+                fit = phrase_fit(h, phrase)
+                if not relevant(h, topic) or fit < min_fit:
+                    off_topic.append(f"{h.get('id')} ('{str(h.get('tags'))[:40]}', {fit:.0%} of '{phrase}')")
                     continue
                 if h["id"] not in seen:
                     seen.add(h["id"])
@@ -82,7 +95,7 @@ def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3):
                     found += 1
         lines.append(f"stock clips: {slug}: concept {n}: searched {', '.join(phrases) or 'nothing (no footage phrase)'}: {found} clip(s) found" + (f"; stopped: {why}" if why else ""))
         if off_topic:
-            lines.append(f"stock clips: {slug}: concept {n}: {len(off_topic)} hit(s) left out as not about this concept (their tags share no word with its product, angle or footage phrases): " + "; ".join(off_topic[:4]))
+            lines.append(f"stock clips: {slug}: concept {n}: {len(off_topic)} hit(s) left out as not about this concept (their tags share no word with its product, angle or footage phrases, or carry under the minimum share of the searched phrase's words): " + "; ".join(off_topic[:4]))
         for phrase in empty:                                                                  # a zero-hit phrase is named, right after the concept's line
             lines.append(f"stock clips: {slug}: concept {n}: Pixabay answered HTTP 200 for '{phrase}' with no usable clip (no hit, or a hit without a downloadable file)")
     lines.append(f"stock clips: {slug}: {len(clips)} clip(s) found in all (Pixabay, licence kept with each; nothing published)")
