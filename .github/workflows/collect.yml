@@ -43,6 +43,10 @@ on:
         description: "Meta Ad Library ads (public pages, no login)"
         type: boolean
         default: true
+      use_youtube:
+        description: "YouTube channels (official API first, then the page reader); ON by default"
+        type: boolean
+        default: true
       use_tiktok:
         description: "TikTok posts (dummy account)"
         type: boolean
@@ -223,6 +227,7 @@ jobs:
           BRAND: ${{ inputs.brand }}
           USE_META_ADS: ${{ inputs.use_meta_ads }}
           USE_TIKTOK: ${{ inputs.use_tiktok }}
+          USE_YOUTUBE: ${{ inputs.use_youtube }}
           USE_INSTAGRAM: ${{ inputs.use_instagram }}
           USE_DEEP_RESEARCH: ${{ inputs.use_deep_research }}
           MODE: ${{ inputs.mode }}
@@ -259,16 +264,18 @@ jobs:
           if [ "$USE_TIKTOK" != "false" ]; then sources="$sources,tiktok"; fi
           if [ "$USE_INSTAGRAM" != "false" ]; then sources="$sources,instagram"; fi
           if [ "$USE_DEEP_RESEARCH" = "true" ]; then sources="$sources,deep_research"; fi
+          ysources="${sources#,}"             # FOLLOW-UP 45 item 2 (Collect #97 never read YouTube: the list below left it out): YouTube is read on every plan and collect run unless use_youtube is switched off
+          if [ "$USE_YOUTUBE" != "false" ]; then ysources="${ysources:+$ysources,}youtube"; fi
           MODE="${MODE:-collect}"              # the weekly schedule has no inputs: it is a real run
           if [ "$MODE" != "test_deep_research" ] && [ "$MODE" != "seeds" ] && [ "$MODE" != "benchmarks" ] && [ "$MODE" != "rest" ] && [ -z "$sources" ]; then echo "No collector was ticked; nothing to do."; exit 0; fi
           case "$MODE" in
-            plan)               args+=(--sources "${sources#,}" --dry-run) ;;
+            plan)               args+=(--sources "$ysources" --dry-run) ;;
             seeds)              args+=(--seeds) ;;
             benchmarks)         args=(--find-pages) ;;
             check)              args=(--check --sources "${sources#,}") ;;
             recon)              args=(--recon --sources "${sources#,}") ;;
             test_deep_research) args=(--test-deep-research) ;;
-            collect)            args+=(--sources "${sources#,}") ;;
+            collect)            args+=(--sources "$ysources") ;;
             rest)               args=(--rest "${REST_ACCOUNT:-instagram}"); if [ -n "$REST_DAYS" ]; then args+=(--rest-days "$REST_DAYS"); fi ;;
             *) echo "Unknown mode: $MODE"; exit 1 ;;
           esac
