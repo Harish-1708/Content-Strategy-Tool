@@ -1,4 +1,5 @@
 """Follow-up 38 (Update 90 / v37): Inspiration reads the open web, TikTok and Instagram through the public search, in the shared item shape; behavioural."""
+import json
 import sys
 from pathlib import Path
 
@@ -299,6 +300,13 @@ def test_every_outside_repo_feature_in_the_real_repository_is_called_by_producti
     assert "contentintel/mpt.py" in om["quality gates between steps"][3]
 
 
+def test_the_six_batch_one_repositories_are_each_in_the_audit_and_wired():
+    batch1 = {r[1].split(" (")[0] for r in IU.audit(REPO) if "(Batch 1)" in r[1]}
+    assert batch1 == {"last30days", "yt-dlp", "ReelMimic", "OmniRoute", "Openverse", "Opus-5.5 video prompts"}
+    assert all(r[2] == "IN USE (wired)" for r in IU.audit(REPO) if "(Batch 1)" in r[1])
+    assert len(IU.ENTRIES) == 26
+
+
 def test_a_feature_nothing_calls_is_defined_only_and_a_missing_one_is_not_found(tmp_path):
     (tmp_path / "contentintel" / "ai").mkdir(parents=True)
     (tmp_path / "tests").mkdir()
@@ -311,7 +319,7 @@ def test_a_feature_nothing_calls_is_defined_only_and_a_missing_one_is_not_found(
     assert got["pipeline manifest: every step, hash in, hash out"][2].startswith("DEFINED ONLY") and "not in use" in got["pipeline manifest: every step, hash in, hash out"][3]
     assert got["billing ledger: price catalogue of every model"][2] == "NOT FOUND"
     text = "\n".join(IU.lines(tmp_path))
-    assert "static wiring evidence" in text and "not that a live run used it" in text and "1 of 17 feature(s) wired, 1 defined only" in text
+    assert "static wiring evidence" in text and "not that a live run used it" in text and f"1 of {len(IU.ENTRIES)} feature(s) wired, 1 defined only" in text
 
 
 def test_the_audit_workflow_is_manual_read_only_and_exits_non_zero_for_a_gap():
@@ -364,3 +372,78 @@ def test_the_lanes_audit_says_where_claude_stands_in_every_lane_and_flags_one_th
     text = "\n".join(IU.lane_lines(tmp_path))
     assert "4 lane(s): 1 with Claude last, 1 where Claude leads on purpose, 1 without a Claude fallback, 1 flagged" in text and "never by hand" in text
     assert IU.lane_lines(tmp_path / "nowhere") == ["ai lanes audit: ai_lanes.yaml not found (explicit)"]
+
+
+# --- item 17: every job line says whether Claude was used, and one closing line says how many jobs it answered ----------------------------------
+
+def test_each_job_line_says_whether_claude_was_used_and_a_closing_line_counts_them(tmp_path, capsys):
+    import json
+    from contentintel.ai import job_report as JR
+    (tmp_path / "ai_usage.json").write_text(json.dumps({"days": {"2026-12-12": {"groq": {"failures": 0, "by_lane": {"a_json": {"requests": 4}, "b_json": {"requests": 1}}},
+                                                                              "claude": {"failures": 0, "by_lane": {"b_json": {"requests": 2}}}}}}))
+    lines = JR.job_lines(tmp_path, "2026-12-12T10:00:00Z")
+    assert lines[0].endswith("; Claude: not used") and "AI job a_json: answered by groq (4 of 4 call(s))" in lines[0]
+    assert "AI job b_json: answered by claude (2 of 3 call(s))" in lines[1] and lines[1].endswith("; Claude (the last resort, or the lane's own lead): 2 call(s)")
+    assert JR.closing_line(tmp_path, "2026-12-12T10:00:00Z") == "AI jobs: 2 job(s) called today; Claude was used in 1 (b_json); every other job was answered by the free pool (lanes that lead with Claude by design are listed in the lanes audit)"
+    assert JR.closing_line(tmp_path, "2026-12-20T00:00:00Z") == ""
+    JR.print_jobs(str(tmp_path), "2026-12-12T10:00:00Z")
+    out = capsys.readouterr().out.splitlines()
+    assert len(out) == 3 and out[-1].startswith("AI jobs: 2 job(s) called today")
+
+
+# --- item 17: the wrong-brand-data monitor ------------------------------------------------------------------------------------------------------
+
+def _two_brands(tmp_path):
+    b, d = tmp_path / "brands", tmp_path / "data"
+    for slug, name, dom in (("alpha", "Alpha Goods", "alphagoods.com"), ("bravo", "Bravo Bites", "bravobites.com"), ("tiny", "Ab", "a.b")):
+        (b / slug).mkdir(parents=True)
+        (b / slug / "brand.yaml").write_text(f"slug: {slug}\nname: {name}\ndomain: {dom}\n")
+    return str(d), str(b), d
+
+
+def test_a_file_that_names_another_brand_is_flagged_and_written_down_without_deleting(tmp_path):
+    from contentintel import brand_guard as BG
+    data, brands, d = _two_brands(tmp_path)
+    (d / "alpha" / "ideabank").mkdir(parents=True)
+    (d / "bravo" / "briefs").mkdir(parents=True)
+    own = d / "alpha" / "ideabank" / "items.json"
+    own.write_text('{"x": "Alpha Goods makes it easy"}')
+    bad = d / "bravo" / "briefs" / "b1.md"
+    bad.write_text("Open on a shot of the AlphaGoods.com page. Then Bravo Bites.")
+    found = BG.scan(data, brands)
+    assert [(f[0], f[1], f[2]) for f in found] == [("bravo", "bravo/briefs/b1.md", "alpha")]
+    assert BG.correct(found, data) == [str(d / "bravo" / "wrong_brand_flags.json")]
+    flags = json.loads((d / "bravo" / "wrong_brand_flags.json").read_text())["flagged"]
+    assert flags[0]["names_brand"] == "alpha" and "Alpha" in flags[0]["snippet"] and bad.exists() and own.exists()
+    assert BG.lines(found, brands)[0] == "wrong-brand monitor: 1 file(s) of 3 brand(s) name another brand"
+    assert BG.main([data, brands]) == 1
+    bad.write_text("clean")
+    assert BG.main([data, brands]) == 0 and json.loads((d / "bravo" / "wrong_brand_flags.json").read_text()) == {"flagged": []} or not (d / "bravo" / "wrong_brand_flags.json").exists()
+
+
+def test_the_monitor_ignores_short_terms_whole_word_misses_and_a_brands_own_name(tmp_path):
+    from contentintel import brand_guard as BG
+    data, brands, d = _two_brands(tmp_path)
+    assert "tiny" in BG.brand_terms(brands) and BG.brand_terms(brands)["tiny"] == []
+    (d / "bravo" / "briefs").mkdir(parents=True)
+    (d / "bravo" / "briefs" / "a.md").write_text("A tab to the alphagoodsy thing; an Ab and an a.b link; Bravo Bites rocks")
+    assert BG.scan(data, brands) == []
+    assert BG.main([str(tmp_path / "nodata"), str(tmp_path / "nobrands")]) == 0
+
+
+def test_a_brand_name_that_contains_another_brands_name_is_not_a_finding_and_a_prefix_in_a_longer_word_is_ignored(tmp_path):
+    from contentintel import brand_guard as BG
+    data, brands, d = _two_brands(tmp_path)
+    (Path(brands) / "gamma").mkdir()
+    (Path(brands) / "gamma" / "brand.yaml").write_text("slug: gamma\nname: Alpha Goods Plus\ndomain: gammaplus.com\n")
+    (d / "gamma" / "briefs").mkdir(parents=True)
+    (d / "gamma" / "briefs" / "g.md").write_text("Alpha Goods Plus is the one")
+    assert BG.scan(data, brands) == []
+    (d / "bravo" / "briefs").mkdir(parents=True)
+    (d / "bravo" / "briefs" / "w.md").write_text("see xalphagoods and alphagoodsy only")
+    assert BG.scan(data, brands) == []
+
+
+def test_the_audit_workflow_runs_the_wrong_brand_monitor_and_keeps_the_exit_code():
+    wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
+    assert "python -m contentintel.brand_guard 2>&1 | tee -a \"$GITHUB_STEP_SUMMARY\" || code=$?" in wf
