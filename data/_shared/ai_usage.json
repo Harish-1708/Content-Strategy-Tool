@@ -9488,25 +9488,35 @@
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 8962
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens": 0
      }
     },
     "by_model": {
      "bazaarlink/auto:free": {
       "cost_usd": 0.0,
-      "requests": 6,
+      "requests": 11,
       "tokens_in": 2869,
       "tokens_out": 6093
      }
     },
     "cost_usd": 0.0,
-    "failures": 1,
+    "failures": 6,
     "latency_ms": 121138,
-    "requests": 6,
+    "requests": 11,
     "tokens_in": 2869,
     "tokens_out": 6093
    },
    "cloudflare": {
     "by_lane": {
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 7985
+     },
      "idea_score_json": {
       "cost_usd": 0.0,
       "requests": 3,
@@ -9521,22 +9531,27 @@
       "cost_usd": 0.0,
       "requests": 1,
       "tokens": 1568
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 15781
      }
     },
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 33,
-      "tokens_in": 21152,
-      "tokens_out": 3813
+      "requests": 41,
+      "tokens_in": 43503,
+      "tokens_out": 5228
      }
     },
     "cost_usd": 0.0,
     "failures": 3,
-    "latency_ms": 142159,
-    "requests": 33,
-    "tokens_in": 21152,
-    "tokens_out": 3813
+    "latency_ms": 194895,
+    "requests": 41,
+    "tokens_in": 43503,
+    "tokens_out": 5228
    },
    "groq": {
     "by_lane": {

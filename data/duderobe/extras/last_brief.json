@@ -1,53 +1,27 @@
 {
  "brief": {
-  "audience": "People buying a Christmas gift for their mum who want something practical and comfortable.",
+  "audience": "",
   "concepts": [
    {
-    "alt_hook": "What to get mum when she says she has everything",
-    "angle": "Mum's comfort",
+    "alt_hook": "Give mum the gift of comfort this Christmas",
+    "angle": "Practicality",
     "awareness": "Warm",
     "clips": [],
-    "cta": "Get your SheRobe now and make mum's Christmas special",
+    "cta": "Get The SheRobe for mum this Christmas",
     "format": "30 second vertical video",
     "framing": "recipient",
-    "hook": "For the mum who says she wants nothing this Christmas",
-    "name": "Cozy Christmas Gift",
-    "never": [
-     "showing the robe as casual at-home clothing",
-     "referencing a relaxation retreat"
-    ],
-    "product": "the-sherobe",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "For the mum who says she wants nothing this Christmas\nShe's always there for you, now it's time to get her something special\nIntroducing the SheRobe, a comfortable robe for women\nIt has a permanently attached belt and deep pockets\nGet 30% off sitewide, including the SheRobe, and make this Christmas one to remember",
-    "size": "9:16 1080x1920",
-    "tests": "Whether the SheRobe is seen as a desirable Christmas gift for mum",
-    "visual_direction": "Show a mum relaxing in a SheRobe, with a warm and cozy background"
-   },
-   {
-    "alt_hook": "A practical gift mum will use every day",
-    "angle": "Practicality",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Get your SheRobe now and make mum's Christmas special",
-    "format": "30 second vertical video",
-    "framing": "recipient",
-    "hook": "Mum's Christmas gift she'll actually wear",
+    "hook": "Mum doesn't want anything, but she needs this",
     "name": "Practical Gift for Mum",
     "never": [
-     "showing the robe as a fashion item only",
-     "framing the robe as a health trend"
+     "Never show a mum in a bathroom setting",
+     "Never use pastel colors"
     ],
     "product": "the-sherobe",
-    "quote": {},
+    "quote": {
+     "attribution": "Dina Berardino, 2026-12-13 (judge.me widget on the product page, 5 stars, RV-3c43ec80)",
+     "review_id": "RV-3c43ec80",
+     "text": "From the moment he put it on he loved it and the free sweatpants are amazing"
+    },
     "reference_links": [
      {
       "id": "IB-0341",
@@ -57,27 +31,31 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Get mum a gift that's both practical and comfortable\nThe SheRobe has a permanently attached belt and deep pockets\nIt's a comfortable robe she can wear every day\nGet 30% off sitewide, including the SheRobe, and make this Christmas one to remember",
+    "script": "Mum doesn't want anything, but she needs this. A comfortable robe that's built to help with cold winter mornings. The SheRobe is designed with practicality and style in mind, featuring a permanently attached belt and deep pockets. It's the perfect gift for mum this Christmas.",
     "size": "9:16 1080x1920",
-    "tests": "Whether the SheRobe's practical features are seen as a key benefit",
-    "visual_direction": "Show a mum using the SheRobe's practical features, such as the belt and pockets"
+    "tests": "Whether the audience responds to the practicality of the product",
+    "visual_direction": "Show a mum wearing The SheRobe, doing everyday activities like making breakfast or reading a book"
    },
    {
-    "alt_hook": "The Christmas gift mum didn't know she needed",
-    "angle": "Quality",
-    "awareness": "Unaware",
+    "alt_hook": "Mum deserves a comfortable robe this Christmas",
+    "angle": "Comfort",
+    "awareness": "Cold",
     "clips": [],
-    "cta": "Get your SheRobe now and make mum's Christmas special",
-    "format": "30 second vertical video",
+    "cta": "Get The SheRobe for mum this Christmas",
+    "format": "15 second vertical video",
     "framing": "recipient",
-    "hook": "Give mum comfort she can wear this Christmas",
-    "name": "Quality Gift for Mum",
+    "hook": "Nobody tells you that mum wants a comfortable robe",
+    "name": "Comfortable Robe for Mum",
     "never": [
-     "showing the robe as a cheap or low-quality option",
-     "framing the robe as part of a ceremonial routine"
+     "Never show a mum in a sterile environment",
+     "Never use a faux-bro tone"
     ],
     "product": "the-sherobe",
-    "quote": {},
+    "quote": {
+     "attribution": "Nicholas, 2026-12-11 (judge.me widget on the product page, 5 stars, RV-1b4c3407)",
+     "review_id": "RV-1b4c3407",
+     "text": "I love the robe, the fabric is a great weight, feels awesome, and for once I have a robe that fits me"
+    },
     "reference_links": [
      {
       "id": "IB-0341",
@@ -87,48 +65,63 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Give mum the gift of comfort this Christmas\nThe SheRobe is a comfortable robe with a permanently attached belt and deep pockets\nIt's a practical choice for everyday wear\nGet 30% off sitewide, including the SheRobe, and make this Christmas one to remember",
+    "script": "Nobody tells you that mum wants a comfortable robe. But we do. The SheRobe is designed to provide the ultimate comfort experience, with a focus on softness and warmth. It's the perfect gift for mum this Christmas.",
     "size": "9:16 1080x1920",
-    "tests": "Whether the SheRobe is seen as a high-quality gift option",
-    "visual_direction": "Show a mum relaxing in a SheRobe, with a focus on the quality of the materials"
+    "tests": "Whether the audience responds to the comfort of the product",
+    "visual_direction": "Show a close-up of The SheRobe's fabric, highlighting its softness and warmth"
+   },
+   {
+    "alt_hook": "Make this Christmas special with a thoughtful gift",
+    "angle": "Thoughtfulness",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Get The SheRobe for mum this Christmas",
+    "format": "60 second vertical video",
+    "framing": "recipient",
+    "hook": "Give mum a gift that shows you care this Christmas",
+    "name": "Thoughtful Gift for Mum",
+    "never": [
+     "Never show a mum in a group setting",
+     "Never use a script font"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "MIchelle, 2026-12-10 (judge.me widget on the product page, 5 stars, RV-d541db49)",
+     "review_id": "RV-d541db49",
+     "text": "I have been wearing it since I opened the bag. So comfortable!!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Give mum a gift that shows you care this Christmas. The SheRobe is built to help with cold winter mornings and features a permanently attached belt and deep pockets, making it a unique and thoughtful gift. As seen on Shark Tank, The SheRobe is a gift that mum will appreciate.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the audience responds to the thoughtfulness of the product",
+    "visual_direction": "Show a mum wearing The SheRobe, with a special moment of her using it"
    }
   ],
-  "deliverables": [
-   "3 x 30 second vertical videos at 9:16 1080x1920"
-  ],
+  "deliverables": [],
   "done_when": [
    "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
    "Every concept is delivered at its own size: 9:16 1080x1920",
-   "The offer is stated exactly as written (\"30% off sitewide\") and shown in one place only: a sticker on the opening shot and again on the end card",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
-  "donts": [
-   "Do not use unverifiable claims",
-   "Do not use banned words or characters"
-  ],
-  "dos": [
-   "Use the SheRobe product handle",
-   "Show the permanently attached belt and deep pockets",
-   "State the offer exactly as 30% off sitewide"
-  ],
-  "framing": {
-   "alternatives": [
-    "buyer"
-   ],
-   "confidence": 0.7,
-   "decision": "recipient",
-   "who": "mum receiving the gift",
-   "why": "The ask is Christmas gifting a robe for mum and the concepts address her as the recipient."
-  },
+  "donts": [],
+  "dos": [],
   "held_back": [],
-  "key_message": "The SheRobe is a comfortable, practical Christmas gift for mum, available with 30% off sitewide.",
+  "key_message": "",
   "kind": "video",
-  "notes_for_creators": "Keep hooks in the first two seconds. Use the offer sticker on the opening shot and again on the end card.",
-  "objective": "Drive Christmas gift purchases of the SheRobe for mums, using the 30% off sitewide offer.",
-  "offer": "30% off sitewide",
-  "offer_placement": "a sticker on the opening shot and again on the end card",
+  "notes_for_creators": "",
+  "objective": "",
+  "offer": "",
+  "offer_placement": "",
   "seo": {
    "edited_by_human": false,
    "made_at": "2026-12-10T04:37:42Z",
@@ -147,11 +140,48 @@
    "title": "every year dads say they want comfortable robes"
   },
   "title": "DudeRobe Christmas Gift for Mum",
-  "tone": "Warm, practical and direct."
+  "tone": ""
  },
- "created": "2026-12-14T21:42:48Z",
- "id": "BR-0018",
+ "created": "2026-12-15T13:55:27Z",
+ "id": "BR-0019",
  "status": "needs review",
  "title": "DudeRobe Christmas Gift for Mum",
- "violations": []
+ "violations": [
+  {
+   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
+   "rule": "claim_status",
+   "severity": "warn",
+   "where": "concept 3 (Thoughtful Gift for Mum) script"
+  },
+  {
+   "message": "the brief's objective is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "objective"
+  },
+  {
+   "message": "the brief's audience is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "audience"
+  },
+  {
+   "message": "the brief's key message is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "key_message"
+  },
+  {
+   "message": "the offer '50% off 2+' could not be verified on the brand's own site just now, so it is not in this brief: the site's offers today are: Free shipping on all U.S. orders; 30% off sitewide; Free pants with 2+ robes; 40% off with 3+ robes; 30% off everything; 30% OFF; 15% off. None of them matches '50% off 2+' (the amount, every condition such as 'over $128' or 'with 3+ robes', and for an offer with no number the wording must all be on the site)",
+   "rule": "offer_unverified",
+   "severity": "error",
+   "where": "offer"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"As seen on Shark Tank, The SheRobe is a gift that mum will appreciate.\": the ledger says unverified: read 2026-11-27: \"Less than three months after the Kickstarter launched, with no product even in the country yet, I was standing in front of the Sharks on national television pitching what would become the most popular men’s hooded robe ever made.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 3 (Thoughtful Gift for Mum) script"
+  }
+ ]
 }
