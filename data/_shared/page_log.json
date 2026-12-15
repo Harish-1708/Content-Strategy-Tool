@@ -65,18 +65,12 @@
    "tiktok": 2
   },
   "2026-12-15": {
+   "instagram": 1,
    "tiktok": 2
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-07T19:07:20Z",
-    "by": "footage",
-    "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
-    "pages": 1,
-    "state": "error"
-   },
    {
     "at": "2026-12-08T11:50:05Z",
     "by": "acceptance",
@@ -137,6 +131,13 @@
     "at": "2026-12-14T16:52:06Z",
     "by": "acceptance",
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: hemaradhakrishnan1301 Finally me To me it’s ok….Everything is A lesson…",
+    "pages": 1,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-15T15:42:13Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: flightsleep_ Comment “FLY” if you need this ✈️ #travel…",
     "pages": 1,
     "state": "ok"
    }
@@ -287,15 +288,15 @@
   ]
  },
  "last": {
-  "instagram": "2026-12-14T16:52:06Z",
+  "instagram": "2026-12-15T15:42:13Z",
   "meta_ads": "2026-12-13T06:59:13Z",
   "tiktok": "2026-12-15T12:56:29Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-14T16:52:06Z",
+   "at": "2026-12-15T15:42:13Z",
    "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: hemaradhakrishnan1301 Finally me To me it’s ok….Everything is A lesson…",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: flightsleep_ Comment “FLY” if you need this ✈️ #travel…",
    "pages": 1,
    "state": "ok"
   },

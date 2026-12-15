@@ -36,16 +36,16 @@
   },
   "agent_reach_research|github": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 2,
     "passed": true,
     "route_hash": "ff22832fd286",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 38,
+   "consecutive_successes": 39,
    "history": [
     {
      "at": "2026-11-10T09:28:50Z",
@@ -361,6 +361,13 @@
      "items": 2,
      "ms": 361,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 2,
+     "ms": 399,
+     "ok": true
     }
    ],
    "last_error": {
@@ -368,7 +375,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "the GitHub search through Agent-Reach returned nothing"
    },
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "github",
    "source": "agent_reach_research",
@@ -410,16 +417,16 @@
   },
   "agent_reach_research|web": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 1,
     "passed": true,
     "route_hash": "5536ca826d4b",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 38,
+   "consecutive_successes": 39,
    "history": [
     {
      "at": "2026-11-10T09:28:50Z",
@@ -693,10 +700,17 @@
      "items": 1,
      "ms": 31,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 39,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "web",
    "source": "agent_reach_research",
@@ -704,16 +718,16 @@
   },
   "agent_reach_research|youtube": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 2,
     "passed": true,
     "route_hash": "36e19a705283",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 46,
+   "consecutive_successes": 47,
    "history": [
     {
      "at": "2026-11-10T07:30:10Z",
@@ -1043,10 +1057,17 @@
      "items": 2,
      "ms": 1371,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 2,
+     "ms": 1555,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "youtube",
    "source": "agent_reach_research",
@@ -19795,16 +19816,16 @@
   },
   "claude|api": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 1,
     "passed": true,
     "route_hash": "b44667ef1e3b",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 44,
+   "consecutive_successes": 45,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -20120,10 +20141,17 @@
      "items": 1,
      "ms": 720,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 617,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "api",
    "source": "claude",
@@ -20131,24 +20159,17 @@
   },
   "competitor_pages|feed": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 10,
     "passed": true,
     "route_hash": "68389e2ec994",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
-   "consecutive_failures": 3,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-07T16:31:54Z",
-     "code": "NOT_FOUND",
-     "items": 0,
-     "ms": 5132,
-     "ok": null
-    },
     {
      "at": "2026-12-07T16:31:54Z",
      "code": "UPSTREAM_BROKEN",
@@ -21541,6 +21562,13 @@
      "items": 0,
      "ms": 240336,
      "ok": false
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 10,
+     "ms": 26550,
+     "ok": true
     }
    ],
    "last_error": {
@@ -21548,7 +21576,7 @@
     "code": "TIMEOUT",
     "message": "www.zomato.com did not answer within 20 seconds"
    },
-   "last_success": "2026-12-14T22:21:39Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "feed",
    "source": "competitor_pages",
@@ -21556,16 +21584,16 @@
   },
   "competitor_pages|reader": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 1,
     "passed": true,
     "route_hash": "fe9963ca8115",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 3,
+   "consecutive_successes": 4,
    "history": [
     {
      "at": "2026-11-10T08:40:20Z",
@@ -21930,6 +21958,13 @@
      "items": 1,
      "ms": 804,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 7369,
+     "ok": true
     }
    ],
    "last_error": {
@@ -21937,7 +21972,7 @@
     "code": "PLATFORM_BLOCKED",
     "message": "defi-snacks.com refused the reader (403)"
    },
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "reader",
    "source": "competitor_pages",
@@ -22879,16 +22914,16 @@
   },
   "competitor_pages|static_fetch": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 1,
     "passed": true,
     "route_hash": "6296f0307457",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 148,
+   "consecutive_successes": 149,
    "history": [
     {
      "at": "2026-11-10T08:40:20Z",
@@ -23932,10 +23967,17 @@
      "items": 1,
      "ms": 7477,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 5576,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T22:21:39Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "static_fetch",
    "source": "competitor_pages",
@@ -23943,16 +23985,16 @@
   },
   "competitor_stores|public_json": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 12,
     "passed": true,
     "route_hash": "5ce2837fdc77",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 166,
+   "consecutive_successes": 167,
    "history": [
     {
      "at": "2026-11-10T08:40:20Z",
@@ -25122,10 +25164,17 @@
      "items": 1,
      "ms": 480789,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 12,
+     "ms": 21199,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T22:21:39Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "public_json",
    "source": "competitor_stores",
@@ -25133,16 +25182,16 @@
   },
   "competitor_stores|sitemap": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 1,
     "passed": true,
     "route_hash": "39f3e6285060",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
-   "consecutive_failures": 1,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-11-10T08:40:20Z",
@@ -26172,6 +26221,13 @@
      "items": 0,
      "ms": 240352,
      "ok": false
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 15922,
+     "ok": true
     }
    ],
    "last_error": {
@@ -26179,7 +26235,7 @@
     "code": "TIMEOUT",
     "message": "www.zomato.com did not answer within 20 seconds"
    },
-   "last_success": "2026-12-14T22:21:39Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "sitemap",
    "source": "competitor_stores",
@@ -26485,16 +26541,16 @@
   },
   "instagram|apify": {
    "acceptance": {
-    "at": "2026-12-13T09:19:20Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 3,
     "passed": true,
     "route_hash": "a351da3e38b4",
-    "run": "d49b14d2",
-    "version": "765480b09521"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 31,
+   "consecutive_successes": 32,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -26782,6 +26838,13 @@
      "items": 30,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 9253,
+     "ok": true
     }
    ],
    "last_error": {
@@ -26789,7 +26852,7 @@
     "code": "NEED_SETUP",
     "message": "Apify rejected the API key (HTTP 401)"
    },
-   "last_success": "2026-12-13T11:22:08Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "apify",
    "source": "instagram",
@@ -26797,16 +26860,16 @@
   },
   "instagram|browser": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 3,
     "passed": true,
     "route_hash": "527ed9e31bc5",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 15,
+   "consecutive_successes": 16,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -27227,6 +27290,13 @@
      "items": 3,
      "ms": 260658,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 312248,
+     "ok": true
     }
    ],
    "last_error": {
@@ -27234,7 +27304,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "not read again (inside the 12 hour gap); footage's read at 02:21 UTC (3.5 h ago) ended with error: the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account M"
    },
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "browser",
    "source": "instagram",
@@ -27242,16 +27312,16 @@
   },
   "linkedin_posts|apify": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 1,
     "passed": true,
     "route_hash": "b16095bb008e",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 22,
+   "consecutive_successes": 23,
    "history": [
     {
      "at": "2026-11-24T15:45:14Z",
@@ -27483,6 +27553,13 @@
      "items": 1,
      "ms": 3970,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 4574,
+     "ok": true
     }
    ],
    "last_error": {
@@ -27490,24 +27567,52 @@
     "code": "UPSTREAM_BROKEN",
     "message": "answered, but nothing usable came back"
    },
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "apify",
    "source": "linkedin_posts",
    "state": "healthy"
   },
+  "linkedin_posts|public_search": {
+   "acceptance": {
+    "at": "2026-12-15T15:42:13Z",
+    "code": "",
+    "items": 3,
+    "passed": true,
+    "route_hash": "7bd3ba0b3c09",
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
+   },
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
+   "history": [
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 2528,
+     "ok": true
+    }
+   ],
+   "last_error": null,
+   "last_success": "2026-12-15T15:42:13Z",
+   "pause": null,
+   "route": "public_search",
+   "source": "linkedin_posts",
+   "state": "healthy"
+  },
   "meta_ads|apify": {
    "acceptance": {
-    "at": "2026-12-13T12:21:46Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 3,
     "passed": true,
     "route_hash": "dd95d9a5a05e",
-    "run": "8af234f5",
-    "version": "b7afb78214ae"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 21,
+   "consecutive_successes": 22,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -27774,6 +27879,13 @@
      "items": 3,
      "ms": 23362,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 16590,
+     "ok": true
     }
    ],
    "last_error": {
@@ -27781,7 +27893,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "via Apify: 1 items, 0 readable, 1 unreadable"
    },
-   "last_success": "2026-12-13T12:21:46Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "apify",
    "source": "meta_ads",
@@ -27789,16 +27901,16 @@
   },
   "meta_ads|browser": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 3,
     "passed": true,
     "route_hash": "f7196d3cbec6",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 3,
+   "consecutive_successes": 4,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -28485,6 +28597,13 @@
      "items": 3,
      "ms": 18827,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 15428,
+     "ok": true
     }
    ],
    "last_error": {
@@ -28492,7 +28611,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "login ok; 0 items (0 from the site's data, 0 only from page links) - stealth: 1 page(s) read as meta_ads through patchright with no proxy; human score 40/100; nothing could be read (run Recon to see what the site sends)"
    },
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "browser",
    "source": "meta_ads",
@@ -28500,16 +28619,16 @@
   },
   "reddit|apify": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 1,
     "passed": true,
     "route_hash": "ff92c1e45f18",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 10,
+   "consecutive_successes": 11,
    "history": [
     {
      "at": "2026-11-24T15:45:14Z",
@@ -28720,6 +28839,13 @@
      "items": 1,
      "ms": 29906,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 48893,
+     "ok": true
     }
    ],
    "last_error": {
@@ -28727,7 +28853,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "Apify could not read the page (trudax/reddit-scraper-lite): ProviderError: Apify: HTTP 400: run-failed: Actor run did not succeed (run ID: NeNXvEeIED2BlqVQF, status: FAILED). (run NeNXvEeIED2BlqVQF FAILED: the actor said: Invalid input) (last error in its log: [Status message]: Invalid input) (tried"
    },
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "apify",
    "source": "reddit",
@@ -28735,24 +28861,17 @@
   },
   "shopify_catalogue|public_json": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 12,
     "passed": true,
     "route_hash": "eab194e8386b",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 87,
+   "consecutive_successes": 88,
    "history": [
-    {
-     "at": "2026-11-15T06:31:50Z",
-     "code": "",
-     "items": 31,
-     "ms": 0,
-     "ok": true
-    },
     {
      "at": "2026-11-15T06:31:52Z",
      "code": "",
@@ -30145,6 +30264,13 @@
      "items": 59,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 12,
+     "ms": 337,
+     "ok": true
     }
    ],
    "last_error": {
@@ -30152,7 +30278,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "No brand profile at brands/all/brand.yaml"
    },
-   "last_success": "2026-12-15T11:35:44Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "public_json",
    "source": "shopify_catalogue",
@@ -30160,16 +30286,16 @@
   },
   "tiktok|apify": {
    "acceptance": {
-    "at": "2026-12-13T12:21:46Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 3,
     "passed": true,
     "route_hash": "193a208cfd17",
-    "run": "8af234f5",
-    "version": "b7afb78214ae"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 34,
+   "consecutive_successes": 35,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -30422,6 +30548,13 @@
      "items": 3,
      "ms": 9687,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 16593,
+     "ok": true
     }
    ],
    "last_error": {
@@ -30429,7 +30562,7 @@
     "code": "NEED_SETUP",
     "message": "Apify rejected the API key (HTTP 401)"
    },
-   "last_success": "2026-12-13T12:21:46Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "apify",
    "source": "tiktok",
@@ -30437,16 +30570,16 @@
   },
   "tiktok|browser": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
-    "items": 3,
+    "items": 1,
     "passed": true,
     "route_hash": "0a2f417e2c19",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 41,
+   "consecutive_successes": 42,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -30909,6 +31042,13 @@
      "items": 15,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -30916,7 +31056,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "the page opened but no ads or posts could be read (a screenshot was saved; run Recon to see what the site sends)"
    },
-   "last_success": "2026-12-15T12:56:29Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "browser",
    "source": "tiktok",
@@ -31536,16 +31676,16 @@
   },
   "web_search|agent_reach_youtube": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 3,
     "passed": true,
     "route_hash": "1f0d94a2e072",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 84,
+   "consecutive_successes": 86,
    "history": [
     {
      "at": "2026-11-10T07:30:10Z",
@@ -32148,10 +32288,24 @@
      "items": 3,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 2392,
+     "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "agent_reach_youtube",
    "source": "web_search",
@@ -32159,16 +32313,16 @@
   },
   "web_search|exa": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 3,
     "passed": true,
     "route_hash": "87f0d0d6e3b8",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 84,
+   "consecutive_successes": 86,
    "history": [
     {
      "at": "2026-11-10T07:30:10Z",
@@ -32771,10 +32925,24 @@
      "items": 3,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 2235,
+     "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "exa",
    "source": "web_search",
@@ -32782,16 +32950,16 @@
   },
   "web_search|exa_mcp": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
-    "items": 2,
+    "items": 3,
     "passed": true,
     "route_hash": "1751d5fc0e8b",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 43,
+   "consecutive_successes": 45,
    "history": [
     {
      "at": "2026-11-05T14:46:30Z",
@@ -33408,6 +33576,20 @@
      "items": 2,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 579,
+     "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -33415,7 +33597,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "Exa (free hosted search): the answer could not be read (8543 characters, it began: 'event: message data: {\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Title: Swoveralls | Original Sweatpant Overalls | Comfiest Overalls on Ear')"
    },
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "exa_mcp",
    "source": "web_search",
@@ -33423,16 +33605,16 @@
   },
   "web_search|serpapi": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 10,
     "passed": true,
     "route_hash": "a96d9854bcaf",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 88,
+   "consecutive_successes": 90,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -34063,10 +34245,24 @@
      "items": 10,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 8,
+     "ms": 2036,
+     "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 10,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "serpapi",
    "source": "web_search",
@@ -35499,16 +35695,16 @@
   },
   "web_search|tavily": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 3,
     "passed": true,
     "route_hash": "620cdae9419e",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 121,
+   "consecutive_successes": 123,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -36370,10 +36566,24 @@
      "items": 10,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 4450,
+     "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 3,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-15T03:36:04Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "tavily",
    "source": "web_search",
@@ -36381,16 +36591,16 @@
   },
   "x_posts|apify": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 1,
     "passed": true,
     "route_hash": "b36ad45df1c4",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 32,
+   "consecutive_successes": 33,
    "history": [
     {
      "at": "2026-11-24T15:45:14Z",
@@ -36622,27 +36832,62 @@
      "items": 1,
      "ms": 4373,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 5504,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "apify",
    "source": "x_posts",
    "state": "healthy"
   },
+  "x_posts|public_search": {
+   "acceptance": {
+    "at": "2026-12-15T15:42:13Z",
+    "code": "",
+    "items": 7,
+    "passed": true,
+    "route_hash": "d9118491d594",
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
+   },
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
+   "history": [
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 7,
+     "ms": 2125,
+     "ok": true
+    }
+   ],
+   "last_error": null,
+   "last_success": "2026-12-15T15:42:13Z",
+   "pause": null,
+   "route": "public_search",
+   "source": "x_posts",
+   "state": "healthy"
+  },
   "youtube_public|data_api": {
    "acceptance": {
-    "at": "2026-12-14T16:52:06Z",
+    "at": "2026-12-15T15:42:13Z",
     "code": "",
     "items": 1,
     "passed": true,
     "route_hash": "fb56758a33f6",
-    "run": "394c02ae",
-    "version": "31cb13f4b2dc"
+    "run": "6bba51bb",
+    "version": "46b6db7f75a8"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 44,
+   "consecutive_successes": 45,
    "history": [
     {
      "at": "2026-11-03T09:11:44Z",
@@ -36958,10 +37203,17 @@
      "items": 1,
      "ms": 88,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T15:42:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 130,
+     "ok": true
     }
    ],
    "last_error": null,
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T15:42:13Z",
    "pause": null,
    "route": "data_api",
    "source": "youtube_public",
