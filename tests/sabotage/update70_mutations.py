@@ -1208,7 +1208,7 @@ U77A = [
     ('u77-fill-skin', 'contentintel/draft_media.py', '    if skin > skin_above:', '    if False:', 'a skin-coloured figure passes as filler'),
     ('u77-fill-flat', 'contentintel/draft_media.py', '    if sd < flat_below:', '    if False:', 'a blank picture passes as filler'),
     ('u77-fill-accept', 'contentintel/draft_media.py', '            if not ok:\n                if rejected is not None:', '            if False:\n                if rejected is not None:', 'the filler check is never applied'),
-    ('u77-apify-raise', 'contentintel/collectors.py', 'AB.items("collect", AB.WORKING_KEYS) + AB.COLLECT_RAISE,', 'AB.items("collect", AB.WORKING_KEYS),', 'the built-in Apify cap falls back to 1200'),
+    ('u77-apify-raise', 'contentintel/collectors.py', 'AB.shared_items(AB.WORKING_KEYS),', 'AB.items("collect", AB.WORKING_KEYS),', 'the built-in Apify cap falls back to 1200'),
     ('u77-ret-line', 'contentintel/learning.py', 'this tool writes no chart image files (no retention_out folder)', 'this tool writes chart image files', 'the retention run stops saying where it writes'),
     ('u77-nostock-skip', 'contentintel/batch3_cli.py', 'elif not cfg["stock_fallback"]:', 'elif False:', 'a concept with no brand picture falls back to stock footage again'),
     ('u77-nostock-retry', 'contentintel/batch3_cli.py', '(MPT.stock_source(cfg, environ) if cfg["stock_fallback"] else "")', 'MPT.stock_source(cfg, environ)', 'a failed brand-pictures job is retried from stock footage again'),
@@ -1790,4 +1790,21 @@ U102A = [
     ('u102-rl-gate', 'contentintel/rows_ledger.py', 'str(r.get("gate")) != "none" for r in rows if r.get("kind") in ("built", "gated")', 'True for r in rows', 'a gated row with no exact gate passes'),
     ('u102-rl-kind', 'contentintel/rows_ledger.py', 'all(r.get("kind") in KINDS for r in rows)', 'True', 'a row with an unknown kind passes'),
     ('u102-wf-print', '.github/workflows/in-use-audit.yml', '          python -m contentintel.creative_plan 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?\n', '', 'the In-use audit stops printing the Creative plan'),
+]
+
+
+U103A = [
+    ('u103-bg-topic', 'contentintel/brand_guard.py', 'hit = names_other_brand(str(it.get("topic") or ""), slug, brands_dir, terms)', 'hit = names_other_brand(str(it.get("title") or ""), slug, brands_dir, terms)', 'an item is removed for naming a brand in its title, not for the topic that was asked'),
+    ('u103-bg-ps', 'contentintel/brand_guard.py', 'if say and names_other_brand(say, slug, brands_dir, terms):', 'if False and names_other_brand(say, slug, brands_dir, terms):', 'people_say lines naming another brand are never cleared'),
+    ('u103-bg-side', 'contentintel/brand_guard.py', '_side_add(data_dir, slug, "voice_items", gone)', 'pass', 'moved-out voice items are not kept anywhere'),
+    ('u103-bg-nofix', 'contentintel/brand_guard.py', '    else:\n        autofix = True\n', '    else:\n        autofix = False\n', 'the automatic fix is switched off by default'),
+    ('u103-bg-own', 'contentintel/brand_guard.py', 'if any(o in t.lower() or t.lower() in o for o in own):', 'if False:', 'a word shared with the own brand counts as another brand'),
+    ('u103-rt-jobs', 'contentintel/research_tools.py', '        jobs = _own_brand_jobs(jobs, slug, args, print) ', '        jobs = jobs ', 'a topic naming another brand is asked for every brand again'),
+    ('u103-rt-peers', 'contentintel/research_tools.py', '            peers = tuple(p for p, h in bad if not h)', '            peers = peers', 'another brand of the agency stays in the competitors'),
+    ('u103-rt-save', 'contentintel/research_tools.py', '            kept, _wrong = _quarantine_wrong_brand(kept, slug, args, store, print)', '            _wrong = []', "another brand's voice is saved as this brand's voice"),
+    ('u103-ib-voice', 'contentintel/ideabank.py', '        data, _gone = BG.quarantine_voice(brand.slug, data)', '        _gone = []', "the idea bank reads another brand's voice"),
+    ('u103-ap-clamp', 'contentintel/voice.py', 'self.per_run // REDDIT_RUN_SHARE) - self.reddit_used), self.shared_room())', 'self.per_run // REDDIT_RUN_SHARE) - self.reddit_used))', 'a Reddit ask ignores what is left of the shared counter'),
+    ('u103-ap-over', 'contentintel/research_tools.py', '> lane.shared_cap else ""))', '> lane.shared_cap + 99999 else ""))', 'going over the shared cap is not said'),
+    ('u103-ap-shared', 'contentintel/apify_budget.py', 'return items("collect", keys) + COLLECT_RAISE + items("voice", keys)', 'return items("collect", keys) + COLLECT_RAISE', "Voice's reads eat Collect's allowance again"),
+    ('u103-bf-wf', '.github/workflows/brand-fix.yml', 'python -m contentintel.brand_guard 2>&1 | tee', 'python -m contentintel.brand_guard --no-fix 2>&1 | tee', 'the Brand fix button only flags'),
 ]
