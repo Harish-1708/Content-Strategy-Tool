@@ -10699,15 +10699,8 @@
   "ai:kilo|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 2,
    "history": [
-    {
-     "at": "2026-12-05T19:20:02Z",
-     "code": "",
-     "items": 1,
-     "ms": 24023,
-     "ok": true
-    },
     {
      "at": "2026-12-05T19:20:26Z",
      "code": "",
@@ -12100,6 +12093,13 @@
      "items": 1,
      "ms": 21574,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T16:51:56Z",
+     "code": "",
+     "items": 1,
+     "ms": 4330,
+     "ok": true
     }
    ],
    "last_error": {
@@ -12107,11 +12107,11 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
    },
-   "last_success": "2026-12-15T13:14:58Z",
+   "last_success": "2026-12-15T16:51:56Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:kilo|model:kilo-auto/free": {
    "acceptance": null,
