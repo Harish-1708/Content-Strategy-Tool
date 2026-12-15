@@ -9457,6 +9457,31 @@
     "tokens_in": 70,
     "tokens_out": 613
    }
+  },
+  "2026-12-15": {
+   "bazaarlink": {
+    "by_lane": {
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2723
+     }
+    },
+    "by_model": {
+     "bazaarlink/auto:free": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens_in": 1215,
+      "tokens_out": 1508
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 56288,
+    "requests": 2,
+    "tokens_in": 1215,
+    "tokens_out": 1508
+   }
   }
  }
 }

@@ -4373,7 +4373,7 @@
    "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
   }
  ],
- "judged_this_run": 10,
+ "judged_this_run": 1,
  "marketing_judged": 50,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -4384,6 +4384,21 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-00a9c6fd",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.1,
+    "score": 0.115,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-15T04:20:09Z",
+   "source": "archive",
+   "title": "RRU- Passing the Torch [M22/F22] [M18/F18] [fiction] [oral] [piv] [riding] [blowjob] [cum shot]",
+   "url": "https://www.reddit.com/user/throwaway256897q6r72/comments/1v9b6a4/rru_passing_the_torch_m22f22_m18f18_fiction_oral/"
+  },
   {
    "id": "archive-ef413045",
    "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are healthy; Defi Snacks are flavorful | dud",
@@ -5601,14 +5616,28 @@
      "p25": 0.56,
      "p75": 0.62
     }
+   },
+   {
+    "at": "2026-12-15T04:20:09Z",
+    "judged": 1,
+    "kept": 0,
+    "line": 0.48,
+    "old": 0.5,
+    "spread": {
+     "max": 0.115,
+     "median": 0.115,
+     "min": 0.115,
+     "n": 1,
+     "p25": 0.115,
+     "p75": 0.115
+    }
    }
   ],
-  "line": 0.5,
+  "line": 0.48,
   "regret": 0,
   "start": 0.5,
-  "survived": 34,
+  "survived": 0,
   "watch": [
-   "archive-d59e5472",
    "archive-aa5166d4",
    "archive-217f7b9d",
    "archive-3da4e0f6",
@@ -5628,5 +5657,5 @@
    "archive-728bda9d"
   ]
  },
- "updated_at": "2026-12-14T18:40:47Z"
+ "updated_at": "2026-12-15T04:20:09Z"
 }
