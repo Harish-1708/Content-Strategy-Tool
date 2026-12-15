@@ -55,11 +55,42 @@ def context_for(batch, entities):
     return [(f"company {c['key']}", candidate_facts(c, entities.get(c["key"]))) for c in batch]
 
 
+def _as_bool(x):
+    """True/False from a real boolean or the words a model writes for one ('true', 'false'; 'yes' is not read); None when it is neither (the verdict is then unusable, never guessed)."""
+    if isinstance(x, bool):
+        return x
+    if isinstance(x, str) and x.strip().lower() in ("true", "false"):
+        return x.strip().lower() == "true"
+    return None
+
+
+def _as_confidence(x):
+    """A confidence between 0 and 1 from a number, a number written as text ('0.8', '80%') or a percentage (80); None when it is none of these. Never guesses a value."""
+    if isinstance(x, bool):
+        return None
+    if isinstance(x, str):
+        t = x.strip()
+        pct = t.endswith("%")
+        try:
+            x = float(t.rstrip("%").strip())
+        except ValueError:
+            return None
+        x = x / 100.0 if pct else x
+    if not isinstance(x, (int, float)):
+        return None
+    if 2 <= x <= 100:                                                                   # a percentage written as 80, not 0.8 (1.5 is neither: unusable)
+        x = x / 100.0
+    return float(x) if 0 <= x <= 1 else None
+
+
 def parse_verdicts(output, keys):
-    """{key: verdict} from the router's output, keeping only well-formed verdicts for keys that were asked about. A verdict the model made up a key for is dropped."""
+    """{key: verdict} from the router's output, keeping only well-formed verdicts for keys that were asked about. A verdict the model made up a key for is dropped.
+    A 'true' written as text and a confidence written as '0.8', '80%' or 80 are read as what they say (Provider health #21: the lane was rejected for these); anything else is still unusable and never guessed."""
     found = {}
     items = (output or {}).get("competitors", []) if isinstance(output, dict) else []
     for item in items:
+        if isinstance(item, dict):
+            item = {**item, "relevant": _as_bool(item.get("relevant")), "confidence": _as_confidence(item.get("confidence"))}          # 'true' as text and '80%' are read; anything else becomes None and is dropped below
         if not isinstance(item, dict) or item.get("key") not in keys or not isinstance(item.get("relevant"), bool):
             continue
         conf = item.get("confidence")
@@ -74,6 +105,10 @@ def parse_verdicts(output, keys):
     return found
 
 
+RETRY_NOTE = ("\n\nYour previous answer could not be used ({why}). Answer again with ONE JSON object only: {{\"competitors\": [{{\"key\": \"<the key>\", \"relevant\": true or false, \"confidence\": a number from 0 to 1, "
+              "\"suitability\": one of the allowed words, \"evidence\": [short quotes], \"reason\": \"one sentence\"}}]}} with no other text.")
+
+
 def judge_candidates(router, brand, candidates, entities, now, budget_seconds=None, clock=None):
     """({key: verdict}, [notes]). One router call per candidate (MAX_PER_CALL), so each verdict is reviewed on its own; a call nobody could answer leaves that candidate without a verdict."""
     import time
@@ -86,11 +121,20 @@ def judge_candidates(router, brand, candidates, entities, now, budget_seconds=No
             break
         batch = candidates[start:start + MAX_PER_CALL]
         keys = {c["key"] for c in batch}
-        res = router.run(LANE, data_class=DATA_CLASS, instructions=instructions(brand, batch), context=context_for(batch, entities), system=SYSTEM, now=now, item_ids=sorted(keys))
+        def ask(extra=""):
+            return router.run(LANE, data_class=DATA_CLASS, instructions=instructions(brand, batch) + extra, context=context_for(batch, entities), system=SYSTEM, now=now, item_ids=sorted(keys))
+        res = ask()
+        got = parse_verdicts(res.get("output"), keys) if res["status"] in ("ok", "needs_review") else {}
+        if not got and res["status"] in ("ok", "needs_review", "failed", "deferred"):                  # item 4 (health #21): an answer that could not be used is asked ONCE more, saying why; a second failure is said, never guessed
+            why = "no verdict for the asked key was well-formed" if res["status"] in ("ok", "needs_review") else str(res.get("reason", res["status"]))[:120]
+            res2 = ask(RETRY_NOTE.format(why=why))
+            got2 = parse_verdicts(res2.get("output"), keys) if res2["status"] in ("ok", "needs_review") else {}
+            notes.append(f"judge re-asked once for {len(batch)} candidate(s) after an unusable answer ({why}): " + ("recovered" if got2 else f"still unusable ({str(res2.get('reason', res2['status']))[:100]})"))
+            if got2:
+                res, got = res2, got2
         if res["status"] not in ("ok", "needs_review"):
             notes.append(f"no AI verdict for {len(batch)} candidate(s): {res.get('reason', res['status'])}")
             continue
-        got = parse_verdicts(res.get("output"), keys)
         route = res.get("route") or {}
         for key, v in got.items():
             verdicts[key] = {**v, "provider": route.get("provider", ""), "model": route.get("model", ""), "at": now, "review_id": res.get("review_id", ""),
