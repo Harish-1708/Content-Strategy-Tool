@@ -49,3 +49,4 @@ scout_refresh_days: 7           # past this, the printed staleness flag says the
 scout_drop_after: 3             # an angle that ran this many times with 0 kept ideas is dropped
 scout_recent_runs: 5            # an angle used in one of this many recent runs is not repeated
 scout_max_tokens: 1800
+scout_extra_judged: 24      # FOLLOW-UP 44 3.1: the judging cap (max_judged) is raised by the scout's candidates, at most this many, so adding the scout never halves what the fixed-query route could judge

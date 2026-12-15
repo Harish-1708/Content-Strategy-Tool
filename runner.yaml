@@ -16,3 +16,67 @@ jobs:
     command: python -m contentintel intel --action inspire --brand all
     period_hours: 168
     anchor: "2026-12-14T08:00:00Z"
+  collect:
+    workflow: collect.yml
+    command: python -m contentintel collect --all
+    period_hours: 168
+    anchor: "2026-12-09T07:41:00Z"
+  observatory:
+    workflow: observatory.yml
+    command: python -m contentintel observatory monitor --all
+    period_hours: 168
+    anchor: "2026-12-14T05:00:00Z"
+  acceptance:
+    workflow: acceptance.yml
+    command: python -m contentintel acceptance
+    period_hours: 168
+    anchor: "2026-12-10T06:17:00Z"
+  research:
+    workflow: research.yml
+    command: python -m contentintel research --all
+    period_hours: 168
+    anchor: "2026-12-14T07:11:00Z"
+  creative-intel:
+    workflow: creative-intel.yml
+    command: python -m contentintel intel --action refresh-library
+    period_hours: 168
+    anchor: "2026-12-14T07:00:00Z"
+  footage:
+    workflow: footage.yml
+    command: python -m contentintel footage --action fetch_and_scan --brand all
+    period_hours: 168
+    anchor: "2026-12-14T06:15:00Z"
+  batch3-tools:
+    workflow: batch3-tools.yml
+    command: python -m contentintel batch3 --action forecast --brand all
+    period_hours: 168
+    anchor: "2026-12-10T08:11:00Z"
+  reviews:
+    workflow: reviews.yml
+    command: python -m contentintel reviews --action collect --brand all
+    period_hours: 168
+    anchor: "2026-12-13T06:30:00Z"
+  provider-health:
+    workflow: provider-health.yml
+    command: python -u -m contentintel ai health --live
+    period_hours: 24
+    anchor: "2026-12-15T05:30:00Z"
+  catalogue-sync:
+    workflow: sync.yml
+    command: python -m contentintel sync --all --sitemap
+    period_hours: 6
+    anchor: "2026-12-15T00:17:00Z"
+  story-bank-refresh:
+    workflow: skills.yml
+    command: python -m contentintel canon --action refresh
+    monthly: true
+    anchor: "2026-12-02T05:17:00Z"
+# Workflows a person starts by hand have no window to miss, so the VM never takes them over (nothing to take: no schedule opened). Each says why; the check proves each has no schedule.
+manual_only:
+  brief: "a person asks for a brief; there is no schedule"
+  stage-tools: "a person starts a stage by hand"
+  in-use-audit: "a one-click audit a person starts"
+  research-tools: "Voice and the other research tools run when a person starts them"
+  request: "a person files a request"
+# A scheduled workflow that is deliberately not given a job goes here with its reason (empty: every scheduled workflow has a job).
+not_seeded: {}
