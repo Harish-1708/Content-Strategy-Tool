@@ -1054,7 +1054,7 @@
   },
   "ai:aihorde|gateway": {
    "acceptance": null,
-   "consecutive_failures": 6,
+   "consecutive_failures": 9,
    "consecutive_successes": 0,
    "history": [
     {
@@ -1847,10 +1847,31 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-15T13:13:19Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:14:58Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:16:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-14T21:43:35Z",
+    "at": "2026-12-15T13:16:45Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -3054,30 +3075,9 @@
   },
   "ai:cloudflare|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 4,
    "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-11T18:17:26Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-11T18:17:26Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-11T18:17:26Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-11T18:17:26Z",
      "code": "RATE_LIMITED",
@@ -4456,18 +4456,39 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-15T13:13:19Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:14:58Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:16:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-14T21:43:35Z",
+    "at": "2026-12-15T13:16:45Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast key1: timeout. Last error: The operation was aborted (cloudf"
+    "message": "unusable answer: answer.items has fewer than 1 items"
    },
    "last_success": "2026-12-14T21:43:02Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:cloudflare|model:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "acceptance": null,
@@ -8722,27 +8743,6 @@
      "at": "2026-12-11T19:59:56Z",
      "code": "",
      "items": 1,
-     "ms": 890,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 1090,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 940,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
      "ms": 1016,
      "ok": true
     },
@@ -10117,14 +10117,35 @@
      "items": 0,
      "ms": 0,
      "ok": null
+    },
+    {
+     "at": "2026-12-15T13:13:19Z",
+     "code": "",
+     "items": 1,
+     "ms": 3037,
+     "ok": true
+    },
+    {
+     "at": "2026-12-15T13:14:58Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:16:45Z",
+     "code": "",
+     "items": 1,
+     "ms": 1978,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-14T18:15:46Z",
+    "at": "2026-12-15T13:14:58Z",
     "code": "RATE_LIMITED",
-    "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
+    "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-14T18:21:08Z",
+   "last_success": "2026-12-15T13:16:45Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -10621,23 +10642,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 32,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-05T19:19:30Z",
-     "code": "",
-     "items": 1,
-     "ms": 15648,
-     "ok": true
-    },
-    {
-     "at": "2026-12-05T19:19:45Z",
-     "code": "",
-     "items": 1,
-     "ms": 5744,
-     "ok": true
-    },
     {
      "at": "2026-12-05T19:20:02Z",
      "code": "",
@@ -12023,14 +12030,28 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-15T13:14:58Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:14:58Z",
+     "code": "",
+     "items": 1,
+     "ms": 21574,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-14T07:06:08Z",
+    "at": "2026-12-15T13:14:58Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "unusable answer: the answer is not valid JSON"
+    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
    },
-   "last_success": "2026-12-11T20:58:47Z",
+   "last_success": "2026-12-15T13:14:58Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
@@ -15480,37 +15501,9 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 124,
+   "consecutive_failures": 128,
    "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 10148,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 15126,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 9196,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 7831,
-     "ok": true
-    },
     {
      "at": "2026-12-11T19:59:56Z",
      "code": "",
@@ -16882,10 +16875,38 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-15T13:13:19Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:13:19Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:16:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:16:45Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-14T21:43:35Z",
+    "at": "2026-12-15T13:16:45Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
@@ -16897,8 +16918,8 @@
   },
   "ai:requesty|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-12-03T09:53:04Z",
@@ -17900,18 +17921,46 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-15T13:13:19Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:14:58Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:16:45Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-15T13:18:50Z",
+     "code": "",
+     "items": 1,
+     "ms": 46857,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-14T21:43:35Z",
+    "at": "2026-12-15T13:16:45Z",
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-14T18:27:04Z",
+   "last_success": "2026-12-15T13:18:50Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:requesty",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:xkiro|gateway": {
    "acceptance": null,
@@ -30362,7 +30411,7 @@
     "version": "31cb13f4b2dc"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 40,
+   "consecutive_successes": 41,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -30818,6 +30867,13 @@
      "items": 3,
      "ms": 58925,
      "ok": true
+    },
+    {
+     "at": "2026-12-15T12:56:29Z",
+     "code": "",
+     "items": 15,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -30825,7 +30881,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "the page opened but no ads or posts could be read (a screenshot was saved; run Recon to see what the site sends)"
    },
-   "last_success": "2026-12-14T16:52:06Z",
+   "last_success": "2026-12-15T12:56:29Z",
    "pause": null,
    "route": "browser",
    "source": "tiktok",

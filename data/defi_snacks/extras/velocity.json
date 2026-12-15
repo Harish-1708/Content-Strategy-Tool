@@ -2,7 +2,7 @@
  "combined": {
   "direction": "unknown",
   "enough": false,
-  "events": 9,
+  "events": 197,
   "momentum": null,
   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
   "score": 0.5,
@@ -34,10 +34,10 @@
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 0
+   "weeks": 1
   },
   "Grapes From California": {
    "direction": "unknown",
@@ -61,19 +61,19 @@
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 0
+   "weeks": 1
   },
   "Hu Kitchen": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 0
+   "weeks": 1
   },
   "Hungryroot": {
    "direction": "unknown",
@@ -124,10 +124,10 @@
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 0
+   "weeks": 1
   },
   "troovyfoods": {
    "direction": "unknown",
@@ -139,5 +139,5 @@
    "weeks": 2
   }
  },
- "updated": "2026-12-14T18:20:58Z"
+ "updated": "2026-12-15T13:12:50Z"
 }
