@@ -978,3 +978,147 @@ def test_rows_ledger_closes_every_named_row_with_evidence_or_an_exact_gate(capsy
 def test_the_in_use_audit_workflow_prints_the_rows_ledger():
     wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
     assert 'python -m contentintel.rows_ledger 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?' in wf
+
+
+# --- Follow-up 48 item 12: why the shared Apify counter ran past its cap, and the guards ---------------------------------------------------
+
+def test_a_voice_reddit_ask_is_never_larger_than_what_is_left_of_the_shared_counter():
+    """Research tools #91 and #92 asked Reddit for 10 posts with 7 and 1 left under the shared cap: the Reddit ask size ignored the shared counter."""
+    from contentintel import research as R, voice as VOICE
+    asked = []
+
+    class Fake:
+        def run(self, actor, payload, *, max_items, max_cost_usd):
+            asked.append((actor, max_items))
+            return [{"title": f"t{i}", "url": f"https://x/{i}"} for i in range(max_items)]
+
+    led = R.Ledger({"months": {"2026-12": {"apify_items": 1880}}, "lifetime": {}}, "2026-12")
+    lane = VOICE.ApifyVoice(Fake(), led, per_run=160, monthly=1000, shared_cap=1900, normalize=lambda s, raw: (raw, 0), day="2026-12-14", keys=4)
+    lane.run("sweatpants", reddit_backup=True)
+    assert sum(n for _a, n in asked) <= 20, asked                                         # 1900 - 1880 left: TikTok 10 + Instagram 10 use it all
+    assert not [a for a, _n in asked if "reddit" in a.lower()]                            # and Reddit is not asked 10 more
+    assert lane.shared_room() == 0
+    led2 = R.Ledger({"months": {"2026-12": {"apify_items": 1893}}, "lifetime": {}}, "2026-12")
+    asked.clear()
+    lane2 = VOICE.ApifyVoice(Fake(), led2, per_run=160, monthly=1000, shared_cap=1900, normalize=lambda s, raw: (raw, 0), day="2026-12-14", keys=4)
+    lane2.run("sweatpants", share=0, reddit_backup=True)
+    assert asked == [("trudax/reddit-scraper-lite", 7)], asked                         # Reddit is asked for 7 (what is left), never its usual 10
+    assert lane2.shared_room() == 0                                                       # the 7 it read were charged: nothing is left, nothing passed
+
+
+def test_the_voice_usage_line_says_loudly_when_the_shared_cap_was_passed_and_is_silent_otherwise():
+    from contentintel import research as R, research_tools as RT, voice as VOICE
+    over = R.Ledger({"months": {"2026-12": {"apify_items": 1989, "voice_apify_items": 504}}, "lifetime": {}}, "2026-12")
+    ok = R.Ledger({"months": {"2026-12": {"apify_items": 1500, "voice_apify_items": 504}}, "lifetime": {}}, "2026-12")
+    lane = VOICE.ApifyVoice(object(), over, per_run=40, monthly=1000, shared_cap=1900)
+    line = RT.apify_usage_line(lane, over)
+    assert "OVER THE SHARED CAP by 89 item(s)" in line and "Collect's own share is not touched" in line
+    assert "OVER THE SHARED CAP" not in RT.apify_usage_line(VOICE.ApifyVoice(object(), ok, per_run=40, monthly=1000, shared_cap=1900), ok)
+
+
+def test_the_shared_cap_is_collects_1900_plus_voices_own_1000_so_voice_can_never_block_collect():
+    from contentintel import apify_budget as AB, collectors as C
+    assert AB.shared_items() == 2900 == C.DEFAULT_COLLECTORS["apify"]["monthly_items"]
+    assert AB.shared_items() - AB.items("voice") == AB.items("collect") + AB.COLLECT_RAISE == 1900             # whatever Voice uses (at most its 1000), Collect keeps 1900
+    assert (AB.items("collect") + AB.COLLECT_RAISE + AB.items("voice")) * 0.005 <= AB.MONTH_USD_PER_KEY * AB.WORKING_KEYS      # the money is inside the 20.00 plan at the highest item price
+
+
+# --- Follow-up 48: DudeRobe in DeFi's and Swoveralls' data: root cause, prevention and the fix --------------------------------------------------
+
+def _wb_world(tmp_path):
+    import json
+    brands = tmp_path / "brands"
+    for slug, name, dom in (("defi_snacks", "Defi Snacks", "defisnacks.com"), ("duderobe", "DudeRobe", "duderobe.com"), ("swoveralls", "Swoveralls", "swoveralls.com")):
+        (brands / slug).mkdir(parents=True)
+        (brands / slug / "brand.yaml").write_text(f"name: {name}\ndomain: {dom}\n", encoding="utf-8")
+    d = tmp_path / "data"
+    (d / "defi_snacks" / "extras").mkdir(parents=True)
+    (d / "defi_snacks" / "ideabank").mkdir(parents=True)
+    voice = {"items": [{"topic": "DudeRobe", "title": "robe haul", "url": "u1"}, {"topic": "Defi Snacks", "title": "crunch", "url": "u2"},
+                       {"topic": "snacks", "title": "a thread naming DudeRobe as a comparison", "url": "u3"}], "updated": "x"}
+    (d / "defi_snacks" / "extras" / "voice.json").write_text(json.dumps(voice), encoding="utf-8")
+    bank = {"next": 3, "items": {"IB-1": {"people_say": "truth bombs about the DudeRobe (apify instagram, 9 engagement)"}, "IB-2": {"people_say": "so crunchy (apify tiktok, 5 engagement)"}}}
+    (d / "defi_snacks" / "ideabank" / "items.json").write_text(json.dumps(bank), encoding="utf-8")
+    return d, brands
+
+
+def test_the_brand_fix_moves_the_other_brands_voice_and_clears_people_say_keeps_originals_and_is_idempotent(tmp_path):
+    import json
+    from contentintel import brand_guard as BG
+    d, brands = _wb_world(tmp_path)
+    out = BG.fix(str(d), str(brands))
+    assert out[0].startswith("brand-fix: defi_snacks: 1 audience-voice item(s) asked for another brand moved out") and "1 for duderobe" in out[0]
+    assert out[1].startswith("brand-fix: defi_snacks: 1 idea-bank `people_say` line(s) naming another brand cleared")
+    voice = json.loads((d / "defi_snacks" / "extras" / "voice.json").read_text())
+    assert [i["url"] for i in voice["items"]] == ["u2", "u3"]                      # a mention INSIDE a thread is not removed: only the asked topic decides
+    bank = json.loads((d / "defi_snacks" / "ideabank" / "items.json").read_text())["items"]
+    assert bank["IB-1"]["people_say"] == "" and bank["IB-2"]["people_say"].startswith("so crunchy")
+    side = json.loads((d / "defi_snacks" / "extras" / "wrong_brand_removed.json").read_text())
+    assert [i["url"] for i in side["voice_items"]] == ["u1"] and side["people_say"][0]["id"] == "IB-1" and "DudeRobe" in side["people_say"][0]["people_say"]
+    assert (d / "defi_snacks" / "extras" / "voice.json.before-brand-fix").is_file() and (d / "defi_snacks" / "ideabank" / "items.json.before-brand-fix").is_file()
+    assert BG.fix(str(d), str(brands)) == ["brand-fix: nothing to fix: no brand's audience voice or idea bank carries another brand's topic or words"]
+    assert BG.main([str(d), str(brands), "--no-fix"]) == 0
+
+
+def test_the_brand_guard_main_fixes_by_default_and_not_with_no_fix(tmp_path, capsys):
+    from contentintel import brand_guard as BG
+    d, brands = _wb_world(tmp_path)
+    assert BG.main([str(d), str(brands), "--no-fix"]) == 1                          # switched off: the monitor only flags (the idea bank names DudeRobe)
+    assert "audience-voice item(s) asked for another brand" not in capsys.readouterr().out
+    assert BG.main([str(d), str(brands)]) == 0                                       # ON by default: fixed, so the monitor finds nothing left
+    assert "audience-voice item(s) asked for another brand moved out" in capsys.readouterr().out
+
+
+def test_a_voice_topic_or_competitor_that_names_another_brand_is_asked_only_for_that_brand(tmp_path):
+    from contentintel import research_tools as RT
+    d, brands = _wb_world(tmp_path)
+
+    class A:
+        brands_dir = str(brands)
+    said = []
+    jobs = [("DudeRobe", ()), ("pants", ()), ("Defi Snacks", ())]
+    assert RT._own_brand_jobs(jobs, "defi_snacks", A, said.append) == [("pants", ()), ("Defi Snacks", ())]
+    assert said == ["defi_snacks: 'DudeRobe' names another brand (duderobe): not asked for this brand (a topic that names a brand is asked only for that brand)"]
+    assert RT._own_brand_jobs(jobs, "duderobe", A, said.append) == [("DudeRobe", ()), ("pants", ())]                      # for DudeRobe itself the DudeRobe topic is asked; DeFi's own name is skipped
+    said.clear()
+    assert RT._own_brand_jobs([("Defi Snacks", ("Gymshark", "DudeRobe"))], "defi_snacks", A, said.append) == [("Defi Snacks", ("Gymshark",))]
+    assert said and "DudeRobe" in said[0] and "another brand of the agency" in said[0]
+
+
+def test_voice_is_not_saved_for_the_wrong_brand_and_the_idea_bank_ignores_it(tmp_path):
+    import json
+    from contentintel import research_tools as RT, ideabank as IB, store as S
+    d, brands = _wb_world(tmp_path)
+    store = S.Store(str(d)) if hasattr(S, "Store") else None
+    voice = json.loads((d / "defi_snacks" / "extras" / "voice.json").read_text())
+
+    class A:
+        brands_dir = str(brands)
+    said = []
+    new, gone = RT._quarantine_wrong_brand(voice, "defi_snacks", A, store, said.append)
+    assert [i["url"] for i in new["items"]] == ["u2", "u3"] and [i["url"] for i in gone] == ["u1"] and "1 audience-voice item(s) were asked for another brand" in said[0]
+    assert store.read_extra("defi_snacks", "wrong_brand_removed")["voice_items"][0]["url"] == "u1"
+    brand = type("B", (), {"slug": "defi_snacks"})()
+    got = IB._voice_of(store, brand)
+    assert [i["url"] for i in got["items"]] == ["u2", "u3"]                          # the bank reads only this brand's voice, whatever is stored
+
+
+def test_the_brand_fix_workflow_runs_the_fix_with_write_access_and_saves_the_data():
+    wf = Path(".github/workflows/brand-fix.yml").read_text(encoding="utf-8")
+    assert "python -m contentintel.brand_guard 2>&1 | tee -a \"$GITHUB_STEP_SUMMARY\" || code=$?" in wf and "--no-fix" not in wf
+    assert "permissions:\n  contents: write" in wf and "git add -f data" in wf and "workflow_dispatch:" in wf and "schedule" not in wf
+    assert "brand-fix" in Path("runner.yaml").read_text(encoding="utf-8")
+
+
+def test_a_term_the_own_brand_contains_is_never_another_brand_and_the_own_name_is_not_another_brand(tmp_path):
+    from contentintel import brand_guard as BG
+    brands = tmp_path / "brands"
+    for slug, name, dom in (("duderobe", "Dude Robe", "duderobe.com"), ("robes", "Robe", "robe.io")):
+        (brands / slug).mkdir(parents=True)
+        (brands / slug / "brand.yaml").write_text(f"name: {name}\ndomain: {dom}\n", encoding="utf-8")
+    terms = BG.brand_terms(str(brands))
+    assert BG.names_other_brand("Dude Robe haul", "duderobe", terms=terms) is None                    # "Robe" is not found inside "Dude Robe" as another brand: the term is the own brand's word
+    assert BG.names_other_brand("the Robe shop", "duderobe", terms=terms) is None
+    assert BG.names_other_brand("the Robe shop", "robes", terms=terms) is None                         # its own name never counts
+    assert BG.names_other_brand("a Dude Robe sale", "robes", terms=terms) is None                  # shares the word Robe with the own brand: never a finding (the monitor's own rule)
+    assert BG.names_other_brand("a Dude Robe sale", "robes", terms={"robes": ["Shop"], "duderobe": ["Dude Robe"]}) == ("duderobe", "Dude Robe")

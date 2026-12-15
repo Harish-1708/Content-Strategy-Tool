@@ -275,11 +275,11 @@ def test_the_script_line_prints_whole_search_phrases_and_says_where_they_come_fr
 
 # ---- the Apify raise ----------------------------------------------------------------------------------------------------------------
 
-def test_the_apify_cap_is_raised_to_1900_from_the_reserve_and_the_other_caps_stay():
+def test_the_apify_cap_is_raised_to_2900_collect_1900_plus_voice_1000_from_the_reserve_and_the_other_caps_stay():
     from contentintel import apify_budget as AB
     from contentintel import collectors as C
     cfg = yaml.safe_load((ROOT / "research.yaml").read_text(encoding="utf-8"))["collectors"]["apify"]
-    assert cfg["monthly_items"] == C.DEFAULT_COLLECTORS["apify"]["monthly_items"] == AB.items("collect") + AB.COLLECT_RAISE == 1900
+    assert cfg["monthly_items"] == C.DEFAULT_COLLECTORS["apify"]["monthly_items"] == AB.shared_items() == AB.items("collect") + AB.COLLECT_RAISE + AB.items("voice") == 2900
     assert cfg["items_per_run"] == 30 and cfg["max_cost_per_run_usd"] == 1.0 and AB.plan(4)["collect"]["per_day"] == 160
     assert AB.COLLECT_RAISE * AB.COST_PER_ITEM["collect"] <= AB.plan(4)["reserve"]["usd"] and AB.plan(4)["voice"]["items"] == 1000
 

@@ -186,7 +186,7 @@ def test_the_pool_retest_workflow_is_manual_commits_only_its_own_files_and_sets_
     assert env["FREEAPI_ENCRYPTION_KEY"] and env["SAMBANOVA_API_KEY"] and env["ANTHROPIC_API_KEY"]
 
 
-NO_MODEL_JOBS = {("in-use-audit", "audit"): "reads repository files and prints the wiring, Phase 2 pre-move and AI lanes audits: no model, no network, no secret", ("mpt-job", "mpt"): "runs MoneyPrinterTurbo inside the job to make draft videos from a saved brief; the script comes from the brief, so no model is called",
+NO_MODEL_JOBS = {("brand-fix", "fix"): "moves another brand's audience-voice items out of a brand's voice and clears `people_say` lines that name another brand: plain code over saved files, no model, no network, no secret", ("in-use-audit", "audit"): "reads repository files and prints the wiring, Phase 2 pre-move and AI lanes audits: no model, no network, no secret", ("mpt-job", "mpt"): "runs MoneyPrinterTurbo inside the job to make draft videos from a saved brief; the script comes from the brief, so no model is called",
                 ("footage", "footage"): "lists the brand's Footage folder in Google Drive and saves the inventory: no model, nothing written to Drive",
                  ("ai-review-admin", "correct-reasons"): "shows, and only when the owner confirms rewrites, the reason text on decided review items: no model, no network", ("reviews", "reviews"): "reads the Judge.me export or the public widget on the brands' own product pages and stores reviews word for word: no model, nothing paraphrased",
                  ("creative-intel", "intel"): "formulas, winners, opportunity scores and the validator checks are plain code over the saved Idea Bank, and the library refresh reads two GitHub repositories: no model",

@@ -1092,3 +1092,27 @@ def test_discovery_seeds_have_two_tiers_a_shared_word_is_priority_and_a_pool_jud
     RT.run_voice(cli.build_parser().parse_args(["voice", "--brand", "swoveralls", "--mode", "discover", "--data-dir", str(tmp_path / "data2"), "--brands-dir", "brands"]), fresh, NOW, runner=discovery, environ={}, judge=NoPool())
     nope = capsys.readouterr().out
     assert "2 could not be judged this run (no pool model is available to judge them)" in nope and not (fresh.read_extra("swoveralls", "voice") or {}).get("trending")
+
+
+# --- Follow-up 48: the run itself keeps another brand's topic out of a brand's voice (the DudeRobe-in-DeFi root cause) ----------------------
+
+def test_a_voice_topic_that_names_another_brand_is_not_asked_for_this_brand_in_a_real_run(tmp_path, capsys):
+    both = cli.build_parser().parse_args(["voice", "--all", "--topic", "DudeRobe", "--dry-run", "--data-dir", str(tmp_path / "data"), "--brands-dir", "brands"])
+    assert RT.run_voice(both, Store(tmp_path / "data"), NOW, environ={}) == 0
+    out = capsys.readouterr().out
+    assert "swoveralls: 'DudeRobe' names another brand (duderobe): not asked for this brand" in out and "defi_snacks: 'DudeRobe' names another brand (duderobe): not asked for this brand" in out
+    assert "swoveralls: would ask research about 'DudeRobe'" not in out and "defi_snacks: would ask research about 'DudeRobe'" not in out
+    assert "duderobe: would ask research about 'DudeRobe'" in out                                           # the brand it names still asks it
+
+
+def test_another_brands_voice_already_stored_is_not_kept_when_the_voice_is_saved(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(RT, "_settings", lambda args: SETTINGS)
+    store = Store(tmp_path / "data")
+    store.write_extra("swoveralls", "voice", {"items": [{"topic": "DudeRobe", "title": "robe haul", "url": "https://x/1", "source": "reddit", "weight": 5}], "updated": "x"})
+    args = cli.build_parser().parse_args(["voice", "--brand", "swoveralls", "--topic", "bib overalls", "--data-dir", str(tmp_path / "data"), "--brands-dir", "brands"])
+    RT.run_voice(args, store, NOW, get=Get({"algolia": (200, HN), "reddit.com": (200, RD)}), runner=Runner("", 1, "boom"), environ={}, clock=lambda: 1_790_000_000)
+    out = capsys.readouterr().out
+    assert "1 audience-voice item(s) were asked for another brand and are not saved as this brand's voice" in out
+    kept = store.read_extra("swoveralls", "voice")
+    assert not [i for i in kept["items"] if i.get("topic") == "DudeRobe"] and kept["items"]
+    assert store.read_extra("swoveralls", "wrong_brand_removed")["voice_items"][0]["url"] == "https://x/1"
