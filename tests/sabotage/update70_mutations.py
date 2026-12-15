@@ -1740,3 +1740,23 @@ U99A = [
     ('u99-ob-manual', 'contentintel/oracle_backup.py', 'bool(text) and "schedule:" not in text and bool(str(why).strip())', 'bool(text)', 'a manual-only job with a schedule passes'),
     ('u99-sc-extra', 'contentintel/intel_cli.py', 'run_cfg = {**cfg, "max_judged": cfg["max_judged"] + extra}', 'run_cfg = {**cfg}', 'adding the scout halves what the fixed route could judge'),
 ]
+
+U100A = [
+    ('u100-jd-bool', 'contentintel/observatory/judge.py', '"relevant": _as_bool(item.get("relevant"))', '"relevant": item.get("relevant")', 'a verdict written as the text true is thrown away'),
+    ('u100-jd-pct', 'contentintel/observatory/judge.py', '    if 2 <= x <= 100:', '    if 200 <= x <= 100:', 'a percentage confidence is thrown away'),
+    ('u100-jd-retry', 'contentintel/observatory/judge.py', '        if not got and res["status"] in ("ok", "needs_review", "failed", "deferred"):', '        if False and res["status"] in ("ok", "needs_review", "failed", "deferred"):', 'an unusable judge answer is never asked again'),
+    ('u100-hk-rounds', 'contentintel/brief.py', '    for rnd in range(1, max(1, rounds) + 1):', '    for rnd in range(1, 2):', 'hook repair stops after one round'),
+    ('u100-hk-why', 'contentintel/brief.py', '(f"  | last time: {why_by_id[i]}" if why_by_id.get(i) else "")', '""', 'round 2 does not say why the last rewrite failed'),
+    ('u100-gap-ref', 'contentintel/brief.py', 'if k * 2 > len(concepts)]', 'if k * 2 > len(concepts) + 9]', 'one reference carrying most concepts is not named'),
+    ('u100-gap-quote', 'contentintel/brief.py', '        if empty and kind != "headline":', '        if False:', 'empty customer quotes are not named'),
+    ('u100-px-fit', 'contentintel/stock_clips.py', '    return len(want & tags) / len(want)', '    return 1.0 if want & tags else 0.0', 'one shared word is enough for a Pixabay clip'),
+    ('u100-ps-host', 'contentintel/public_search_route.py', '    if not any(host == h or host.endswith("." + h) for h in HOSTS.get(platform, ())):\n        return False\n', '', "a result from any website is kept as the account's page"),
+    ('u100-ps-account', 'contentintel/public_search_route.py', '        return bool(first) and first[0].lstrip("@").lower() == target.lower()', '        return bool(first)', "another account's page is kept"),
+    ('u100-yt-wf', '.github/workflows/collect.yml', 'if [ "$USE_YOUTUBE" != "false" ]; then ysources=', 'if [ "$USE_YOUTUBE" = "true" ]; then ysources=', 'a scheduled Collect run leaves YouTube out'),
+    ('u100-rt-sort', 'contentintel/page_fallback.py', 'order = sorted(ROUTES, key=lambda r: (-score[r], ROUTES.index(r)))', 'order = sorted(ROUTES, key=lambda r: (score[r], ROUTES.index(r)))', 'the worst route is asked first'),
+    ('u100-rt-record', 'contentintel/page_fallback.py', 'r["delivered" if delivered else "empty"] += 1', 'r["empty" if delivered else "delivered"] += 1', 'deliveries and empty answers are swapped'),
+    ('u100-co-break', 'contentintel/collectors.py', '                            break\n                        route_log.setdefault(task.source, []).append((_route, "returned nothing', '                            pass\n                        route_log.setdefault(task.source, []).append((_route, "returned nothing', 'the engine chain is asked even after the page reader delivered'),
+    ('u100-eng-gap', 'contentintel/engines.py', 'and gap >= min_gap:', 'and gap >= min_gap + 99999:', 'a much fuller engine is never named'),
+    ('u100-eng-obs', 'contentintel/engines.py', '"DROPPED from the chain, kept only as a bake-off candidate (" + OBSCURA_EVIDENCE + ")" if "obscura" not in names', '"IN the chain: check its numbers" if "obscura" not in names', 'Obscura is called in the chain when it is not'),
+    ('u100-cli-save', 'contentintel/cli.py', '            _pf.save_order(store.data_dir, _order_state)', '            pass', 'the learned fallback order is never saved'),
+]
