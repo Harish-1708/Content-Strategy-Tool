@@ -30,8 +30,23 @@ def job_lines(shared_dir, now):
         why = (f"first in the order measured {str(job.get('generated_at') or ranks.get('measured_at') or '')[:10]} (" + " > ".join(order[:3]) + ")") if order and order[0] == top[0] \
             else ("the measured order puts " + str(order[0]) + " first, but it did not answer most calls (a fallback took over)" if order else "no measured order for this job: the seeded order is used")
         fell = [f"{p} {v[0]}" for p, v in rows[1:]]
-        out.append(f"AI job {lane}: answered by {top[0]} ({top[1][0]} of {total} call(s)); why: {why}; others used: " + (", ".join(fell) if fell else "none"))
+        claude = per[lane].get("claude")
+        out.append(f"AI job {lane}: answered by {top[0]} ({top[1][0]} of {total} call(s)); why: {why}; others used: " + (", ".join(fell) if fell else "none")
+                   + (f"; Claude (the last resort, or the lane's own lead): {claude[0]} call(s)" if claude else "; Claude: not used"))
     return out
+
+
+def closing_line(shared_dir, now):
+    """FOLLOW-UP 42 item 17: one closing line, so Claude's share is read at a glance: how many jobs were called today and in which of them Claude answered. '' when no job was called."""
+    usage = (_read(Path(shared_dir) / "ai_usage.json").get("days") or {}).get(str(now)[:10]) or {}
+    per = {}
+    for provider, b in usage.items():
+        for lane, lb in (b.get("by_lane") or {}).items():
+            per.setdefault(lane, {})[provider] = int(lb.get("requests", 0))
+    if not per:
+        return ""
+    used = sorted(l for l in per if per[l].get("claude"))
+    return f"AI jobs: {len(per)} job(s) called today; Claude was used in {len(used)}" + (f" ({', '.join(used)})" if used else "") + "; every other job was answered by the free pool (lanes that lead with Claude by design are listed in the lanes audit)"
 
 
 def print_jobs(shared_dir=None, now=""):
@@ -41,3 +56,6 @@ def print_jobs(shared_dir=None, now=""):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for line in job_lines(shared_dir, now):
         print(line)
+    closing = closing_line(shared_dir, now)
+    if closing:
+        print(closing)
