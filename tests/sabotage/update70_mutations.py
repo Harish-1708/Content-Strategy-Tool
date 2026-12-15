@@ -1688,3 +1688,33 @@ U97A = [
     ('u97-iu-batch1', 'contentintel/inuse_audit.py', '"last30days (Batch 1)"', '"last30days"', 'last30days loses its Batch 1 label'),
     ('u97-iu-openverse', 'contentintel/inuse_audit.py', '"Openverse (Batch 1)", "contentintel/openverse.py"', '"Openverse (Batch 1)", "contentintel/openverse_missing.py"', 'Openverse is looked for in the wrong file'),
 ]
+
+
+U98A = [
+    ('u98-sc-recent', 'contentintel/scout.py', 'if a["key"] in used:', 'if False:', 'an angle used in a recent run is repeated'),
+    ('u98-sc-dead', 'contentintel/scout.py', 'elif c["scout_drop_after"] and s.get("runs", 0) >= c["scout_drop_after"] and s.get("kept", 0) == 0:', 'elif False:', 'a dead-end angle is explored again'),
+    ('u98-sc-winners', 'contentintel/scout.py', 'kept.sort(key=lambda a: -stats.get(a["key"], {}).get("kept", 0))', 'kept.sort(key=lambda a: 0)', 'angles that paid off are not searched first'),
+    ('u98-sc-cap', 'contentintel/scout.py', 'if queries_used >= c["scout_max_queries"]:', 'if False:', 'the query cap does not hold'),
+    ('u98-sc-time', 'contentintel/scout.py', 'if c["scout_deadline_seconds"] and clock() - start > c["scout_deadline_seconds"]:', 'if False:', 'the time cap does not hold'),
+    ('u98-sc-rounds', 'contentintel/scout.py', 'if rnd >= c["scout_max_rounds"]:', 'if False:', 'the round cap does not hold'),
+    ('u98-sc-dedupe', 'contentintel/scout.py', '                if k in seen:\n                    continue\n', '', 'duplicates reach the judge'),
+    ('u98-sc-prov', 'contentintel/scout.py', '"scout": {"angle": angle["angle"], "angle_key": angle["key"], "query": query, "parent": parent}}', '"scout": {"angle": angle["angle"], "angle_key": angle["key"], "query": query, "parent": ""}}', 'a followed thread loses its parent'),
+    ('u98-sc-fail', 'contentintel/scout.py', 'return [], [f"inspiration scout: the angle step failed', 'raise RuntimeError("x"); return [], [f"inspiration scout: the angle step failed', 'a failed angle step fails the run'),
+    ('u98-sc-wiring', 'contentintel/intel_cli.py', '                refs = SCOUT.merge(refs, scout_refs)\n', '', 'the scout finds candidates and the judge never sees them'),
+    ('u98-sc-state', 'contentintel/intel_cli.py', '        SCOUT.save_state(args.data_dir, now, scout_state, scout_angles, a_res, sc)\n', '', 'the self-tuning state is never saved'),
+    ('u98-sc-off', 'contentintel/intel_cli.py', 'if sc["scout_enabled"]:', 'if True:', 'the owner cannot switch the scout off'),
+    ('u98-sc-fallback', 'contentintel/scout.py', 'so a FALLBACK answered', 'so it answered', 'a fallback is not said'),
+    ('u98-sc-claude', 'contentintel/scout.py', 'if provider == "claude":', 'if False:', 'Claude answering is not called the last resort'),
+    ('u98-sc-merge', 'contentintel/scout.py', '    out, a, b = [], list(refs), list(scout_refs)\n', '    out, a, b = [], list(refs), list(scout_refs)\n    return a + b\n', 'the scout crowds out or is crowded out of the judging cap'),
+    ('u98-ob-failure', 'contentintel/oracle_backup.py', 'if cfg["takeover_on_failure"]:\n            return "take"', 'if False:\n            return "take"', 'a failed GitHub run is never taken over'),
+    ('u98-ob-done', 'contentintel/oracle_backup.py', '    if (lease.get("done") or {}).get(key):\n        d = lease["done"][key]', '    if False:\n        d = lease["done"][key]', 'a finished window is run a second time'),
+    ('u98-ob-lease', 'contentintel/oracle_backup.py', 'if held.get("key") == key and held.get("by") != RUNNER_VM and _t(', 'if False and _t(', 'a window leased by GitHub is taken anyway'),
+    ('u98-ob-queue', 'contentintel/oracle_backup.py', 'if live[0].get("status") != "in_progress" and age > cfg["queue_minutes"]:', 'if False:', 'a long queue is never taken over'),
+    ('u98-ob-grace', 'contentintel/oracle_backup.py', 'if late > cfg["grace_minutes"]:', 'if True:', 'a window is taken over the moment it opens'),
+    ('u98-ob-success', 'contentintel/oracle_backup.py', 'if any(r.get("conclusion") == "success" for r in mine):', 'if False:', 'the VM runs a job GitHub already finished'),
+    ('u98-ob-acquire', 'contentintel/oracle_backup.py', '    if held.get("key") == key and held.get("by") != runner and _t(held["expires_at"]) > _t(now):\n        return False, lease', '    if False:\n        return False, lease', 'two runners can both hold one window'),
+    ('u98-ob-recorddone', 'contentintel/oracle_backup.py', '    if ok:\n        lease.setdefault("done", {})', '    if True:\n        lease.setdefault("done", {})', 'a failed run is recorded as done'),
+    ('u98-ob-secret', 'contentintel/oracle_backup.py', 'rows.append(("no secret value in the deploy files (names only)", not leaks,', 'rows.append(("no secret value in the deploy files (names only)", True,', 'a secret value in a deploy file passes the check'),
+    ('u98-ob-wf', '.github/workflows/in-use-audit.yml', 'python -m contentintel.oracle_backup', 'echo oraclebackup', 'the audit workflow does not run the Oracle check'),
+    ('u98-ob-guess', 'contentintel/oracle_backup.py', 'the VM does not guess, it waits")\n            return 3', 'the VM does not guess, it waits")\n            return 0', 'a GitHub outage in the run list is read as a go'),
+]
