@@ -381,7 +381,7 @@ def test_the_voice_command_uses_the_apify_lane_by_default_unless_switched_off_an
     assert fake.calls == [] and "Apify lane" not in capsys.readouterr().out                                    # switched off: not used
     RT.run_voice(_args(tmp_path, "--topic", "sweatpant overalls"), store, "2026-11-15T00:00:00Z", get=get, runner=Runner("", 1, "boom"), environ={"APIFY_TOKEN": "t", "CONTENTINTEL_VOICE_APIFY_DAILY": "0"}, clock=lambda: 1_790_000_000)
     out = capsys.readouterr().out
-    assert "Apify lane ON for this run (switch off with --no-apify): at most 40 items in this whole run, 250 a month for voice (used so far this month: 0)" in out and "never beyond the Collect step's 2900 a month" in out and len(fake.calls) == 2 and [c[3] for c in fake.calls] == [0.50, 0.25]          # each Apify call carries its actor's cost ceiling
+    assert "Apify lane ON for this run (switch off with --no-apify): at most 40 items in this whole run, 250 a month for voice (used so far this month: 0)" in out and "never beyond the month's shared Apify cap of 2900 (Collect and Voice together)" in out and len(fake.calls) == 2 and [c[3] for c in fake.calls] == [0.50, 0.25]          # each Apify call carries its actor's cost ceiling
     assert "0.5 dollars for TikTok, 0.25 for Instagram" in out and "Apify usage after this run: voice 40/250 items this month, all Apify use 40/2900 (this run read 40)." in out
     assert store.load_usage()["months"]["2026-11"]["voice_apify_items"] == fake.calls[0][2] + fake.calls[1][2]            # the spending is saved
     RT.run_voice(_args(tmp_path, "--topic", "x"), store, "2026-11-15T00:00:00Z", get=get, runner=Runner("", 1, "boom"), environ={}, clock=lambda: 1)
@@ -538,7 +538,7 @@ def test_the_apify_cap_is_the_owners_configured_collect_cap_and_the_per_run_allo
     RT.run_voice(args, store, "2026-11-15T00:00:00Z", get=Get({"algolia": (200, json.dumps({"hits": []}))}), runner=Runner("", 1, "boom"), environ={"APIFY_TOKEN": "t", "CONTENTINTEL_VOICE_APIFY_DAILY": "0"}, clock=lambda: 1)
     assert sum(c[2] for c in fake.calls) <= 40 and fake.calls                                              # 40 for the WHOLE run across all brands, not 40 per brand
     out = capsys.readouterr().out
-    assert out.count("Apify lane ON for this run") == 1 and "never beyond the Collect step's 70 a month" in out                  # the owner's configured cap, not the built-in 100
+    assert out.count("Apify lane ON for this run") == 1 and "never beyond the month's shared Apify cap of 70 (Collect and Voice together)" in out                  # the owner's configured cap, not the built-in 100
 
 
 def test_the_research_tools_workflow_has_apify_on_by_default_and_passes_the_switch_off():
@@ -1034,7 +1034,7 @@ def test_the_voice_run_prints_the_budget_before_asking_and_scales_its_limits_wit
     RT.run_voice(_args(tmp_path, "--topic", "sweatpant overalls"), store, "2026-11-15T00:00:00Z", get=Get({"algolia": (200, json.dumps({"hits": []}))}), runner=Runner("", 1, "boom"), environ={"APIFY_TOKEN": "a", "CONTENTINTEL_VOICE_APIFY_DAILY": "0"}, clock=lambda: 1)
     out = capsys.readouterr().out
     assert out.index("Apify budget this cycle") < out.index("Apify lane ON") and "$9.00 left of $15.00 across 3 key(s)" in out
-    assert "at most 120 items in this whole run, 750 a month for voice" in out and "never beyond the Collect step's 2900 a month" in out
+    assert "at most 120 items in this whole run, 750 a month for voice" in out and "never beyond the month's shared Apify cap of 2900 (Collect and Voice together)" in out
     assert "Apify key 1 of 3 has $0.00 left, less than the $0.25 the smallest call needs; the next key is used" in out and len(fake.calls) == 2
     assert "Apify usage after this run: voice 120/750 items this month, all Apify use 120/2900 (this run read 120)." in out
 

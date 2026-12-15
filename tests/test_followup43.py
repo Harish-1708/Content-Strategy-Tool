@@ -1122,3 +1122,81 @@ def test_a_term_the_own_brand_contains_is_never_another_brand_and_the_own_name_i
     assert BG.names_other_brand("the Robe shop", "robes", terms=terms) is None                         # its own name never counts
     assert BG.names_other_brand("a Dude Robe sale", "robes", terms=terms) is None                  # shares the word Robe with the own brand: never a finding (the monitor's own rule)
     assert BG.names_other_brand("a Dude Robe sale", "robes", terms={"robes": ["Shop"], "duderobe": ["Dude Robe"]}) == ("duderobe", "Dude Robe")
+
+
+# --- Follow-up 49: the Acceptance Apify probe is held to the shared cap and counted; a free archive read is charged nothing ---------------------
+
+def _fake_pool(items_per_call=1):
+    class Fake:
+        items_read = 0
+
+        def __init__(self):
+            self.calls = []
+
+        def run(self, actor, payload, max_items=None, max_cost_usd=None, **kw):
+            self.calls.append(actor)
+            rows = [{"text": f"post {i}", "url": f"https://x.com/NASA/status/{i}"} for i in range(items_per_call)]
+            self.items_read += len(rows)
+            return rows
+    return Fake()
+
+
+def test_the_acceptance_apify_probe_is_refused_at_the_shared_cap_and_counted_when_it_reads(tmp_path, monkeypatch):
+    import test_stage1_wiring as W
+    from contentintel import cli, contract as K, apify as apify_mod
+    from contentintel.store import Store
+
+    class Args:
+        brand, brands_dir, research_config, browser_config, debug_dir = "swoveralls", "brands", "research.yaml", "browser.yaml", "debug"
+    fake = _fake_pool()
+    monkeypatch.setattr(apify_mod, "build_apify", lambda env: fake)
+    store = Store(tmp_path / "data")
+    store.save_usage({"months": {"2026-12": {"apify_items": 2900}}, "lifetime": {}})
+    ctx = cli._acceptance_context(Args, store, W.REG, "2026-12-15T10:00:00Z")
+    check = ctx.observatory_checks[("x_posts", "apify")]
+    try:
+        check()
+        raise AssertionError("the probe read with the cap used up")
+    except K.Failure as exc:
+        assert "no Apify items left under the month's shared cap (2900 of 2900); no read was made" in str(exc)
+    assert fake.calls == []
+    store.save_usage({"months": {"2026-12": {"apify_items": 10}}, "lifetime": {}})
+    n, line = check()
+    assert n == 1 and fake.calls == ["khadinakbar/x-tweet-scraper"]
+    assert store.load_usage()["months"]["2026-12"]["apify_items"] == 11                      # the read is counted in the shared counter
+
+
+def test_a_free_public_archive_read_is_charged_to_neither_the_reddit_share_nor_the_shared_counter(monkeypatch):
+    from contentintel import research as R, voice as VOICE, reddit_archive
+    rows = [{"title": "overalls thread", "url": "https://reddit.com/r/x/1", "body": "sweatpant overalls are great"} for _ in range(4)]
+    monkeypatch.setattr(reddit_archive, "search", lambda *a, **k: (rows, "the public archive returned 4 post(s)"))
+    led = R.Ledger({"months": {"2026-12": {}}, "lifetime": {}}, "2026-12")
+    lane = VOICE.ApifyVoice(object(), led, per_run=160, monthly=1000, shared_cap=2900, normalize=lambda s, raw: (raw, 0), day="2026-12-15", keys=4)
+    items, notes = [], []
+    got = lane._archive_instead("sweatpant overalls", notes, items)
+    assert got == 4 and lane.reddit_used == 4 and lane.spent_this_run == 4                   # still counted against this run's own Reddit share
+    assert led.month_used("apify_items") == 0 and led.month_used("apify_reddit_backup_items") == 0          # but no Apify money is spent: nothing is charged
+    # the no-login route: the archive's rows are free, an actor's rows are paid
+    class Boom:
+        def run(self, actor, payload, **kw):
+            raise RuntimeError("HTTP 400 Invalid input")
+    lane2 = VOICE.ApifyVoice(Boom(), R.Ledger({"months": {"2026-12": {}}, "lifetime": {}}, "2026-12"), per_run=160, monthly=1000, shared_cap=2900, normalize=lambda s, raw: (raw, 0), day="2026-12-15", keys=4)
+    lane2._no_login_reddit("sweatpant overalls", 4, RuntimeError("x"), [])
+    assert lane2.reddit_free_read is True
+
+
+def test_a_run_whose_reddit_rows_came_from_the_free_archive_charges_only_what_tiktok_and_instagram_read(monkeypatch):
+    from contentintel import research as R, voice as VOICE, reddit_archive
+    rows = [{"title": f"overalls thread {i}", "url": f"https://reddit.com/r/x/{i}", "body": "sweatpant overalls are great"} for i in range(3)]
+    monkeypatch.setattr(reddit_archive, "search", lambda *a, **k: (rows, "the public archive returned 3 post(s)"))
+
+    class Pool:
+        def run(self, actor, payload, max_items=None, max_cost_usd=None, **kw):
+            if "tiktok" in actor or "instagram" in actor:
+                return [{"id": f"{actor}{i}", "text": "sweatpant overalls", "webVideoUrl": f"https://t/{i}", "url": f"https://i/{i}"} for i in range(2)]
+            raise RuntimeError("HTTP 500: actor down")
+    led = R.Ledger({"months": {"2026-12": {}}, "lifetime": {}}, "2026-12")
+    lane = VOICE.ApifyVoice(Pool(), led, per_run=160, monthly=1000, shared_cap=2900, normalize=lambda s, raw: (raw, 0), day="2026-12-15", keys=4)
+    items, notes = lane.run("sweatpant overalls", reddit_backup=True)
+    assert led.month_used("apify_items") == 4 and led.month_used("voice_apify_items") == 4, notes          # TikTok 2 + Instagram 2 only
+    assert led.month_used("apify_reddit_backup_items") == 0 and lane.reddit_used == 3                    # the archive's 3 rows are free: counted in the run's share, never charged
