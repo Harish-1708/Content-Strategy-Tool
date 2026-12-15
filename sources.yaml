@@ -229,6 +229,7 @@ sources:
       - the actor is khadinakbar/x-tweet-scraper (about 0.002 dollars a tweet; the free Apify plan returns up to 50 a run); its input names are from the actor's page and are proven by Acceptance
     routes:
       apify: {tier: third_party_service, access_type: site_data, login: none}
+      public_search: {tier: third_party_service, access_type: search_snippet, login: api_key, note: "the public web search (Serper) for the account's own public pages: titles, links and snippets only; a second honest route when Apify has no money left; no login, no stealth"}
 
   linkedin_posts:
     kind: collector
@@ -241,6 +242,7 @@ sources:
       - the actor is harvestapi/linkedin-company-posts (about 0.002 dollars a post); its input names are from the actor's page and are proven by Acceptance
     routes:
       apify: {tier: third_party_service, access_type: site_data, login: none}
+      public_search: {tier: third_party_service, access_type: search_snippet, login: api_key, note: "the public web search (Serper) for the account's own public pages: titles, links and snippets only; a second honest route when Apify has no money left; no login, no stealth"}
 
   agent_reach_research:
     kind: collector
