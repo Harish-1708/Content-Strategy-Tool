@@ -742,3 +742,123 @@ def test_the_engine_proof_ends_with_verdicts_drawn_from_what_it_measured_includi
     out = []
     ok, _ = E.run_proof(["https://p.example/"], out=out.append, runner=lambda *a, **k: ("<html><body>" + "word " * 400 + "</body></html>", 0.1, ""), debug_dir="")
     assert any(o.startswith("engine verdict: obscura: DROPPED") for o in out)
+
+
+# --- Follow-up 46 item 6: a gap the writer left is filled from real material and said ---------------------------------------------------------
+
+def _rev(i, body, rating=5):
+    return {"id": f"R{i}", "body": body, "rating": rating, "date": f"2026-0{i}-01", "handle": "", "reviewer": "A"}
+
+
+def test_an_empty_quote_gets_a_different_real_review_word_for_word_and_an_empty_cut_gets_unused_footage():
+    from contentintel import brief as BR
+    reviews = [_rev(1, "Soft and warm, I wear them every single day."), _rev(2, "The pockets are deep and the fit is perfect for me."), _rev(3, "Bad", 1)]
+    footage = [{"id": "FT-a", "seconds": 20}, {"id": "FT-b", "seconds": 2.5}, {"id": "FT-c", "seconds": 0}, {"id": "FT-d", "seconds": 9}]
+    brief = {"concepts": [{"quote": {"review_id": "R1", "text": "Soft and warm, I wear them every single day."}, "clips": [{"clip": "FT-a", "start": 0, "end": 3}]}, {"quote": {}, "clips": []}, {"clips": []}]}
+    lines = BR.fill_gaps(brief, reviews, {}, footage, "cuts")
+    assert brief["concepts"][1]["quote"]["review_id"] == "R2" and brief["concepts"][1]["quote"]["text"] == "The pockets are deep and the fit is perfect for me."
+    assert "gap filled: concept 2 had no customer quote: given one word for word from stored review R2" in lines
+    assert [p["clip"] for p in brief["concepts"][1]["clips"]] == ["FT-b", "FT-d", "FT-a"] and brief["concepts"][1]["clips"][0] == {"clip": "FT-b", "start": 0.0, "end": 2.5}      # unused first, a zero-length clip never
+    assert "gap kept: concept 3 has no customer quote and no different verified review quote is left (never invented)" in lines and not brief["concepts"][2].get("quote")
+    assert any(ln.startswith("gap filled: cuts concept 3 listed no clips") for ln in lines)
+    # nothing to fill from: the gap stays and is said; owner controls off leave everything as written
+    b2 = {"concepts": [{"quote": {}, "clips": []}]}
+    assert BR.fill_gaps(b2, [], {}, [], "cuts") == [] and b2["concepts"][0]["quote"] == {}
+    b3 = {"concepts": [{"quote": {}, "clips": []}]}
+    assert BR.fill_gaps(b3, reviews, {}, footage, "cuts", fill_quotes=False, fill_clips=False) == [] and b3["concepts"][0]["quote"] == {} and b3["concepts"][0]["clips"] == []
+    assert BR.fill_gaps({"concepts": [{"quote": {}}]}, reviews, {}, footage, "headline") == []
+    # a quote already used in a saved brief is not reused
+    b4 = {"concepts": [{"quote": {}}]}
+    used = {BR._norm_quote("Soft and warm, I wear them every single day."): "BR-9"}
+    BR.fill_gaps(b4, reviews, used, [], "reel")
+    assert b4["concepts"][0]["quote"]["review_id"] == "R2"
+
+
+def test_acceptance_says_route_by_route_whether_this_run_checked_it():
+    from contentintel import acceptance as ACC
+    results = [{"source": "x_posts", "action": "a", "route": "apify", "status": "passed", "items": 3, "code": "", "detail": "", "elapsed_ms": 5},
+               {"source": "x_posts", "action": "a", "route": "public_search", "status": "skipped", "items": 0, "code": "", "detail": "no key: set SERPER_API_KEY", "elapsed_ms": 0},
+               {"source": "reddit", "action": "a", "route": "api", "status": "failed", "items": 0, "code": "BAD", "detail": "refused", "elapsed_ms": 1}]
+    lines = ACC.checked_lines(results)
+    assert lines[1] == "    x_posts/apify: checked in this run: yes (passed)" and lines[3] == "    reddit/api: checked in this run: yes (failed)"
+    assert lines[2].startswith("    x_posts/public_search: checked in this run: no (skipped: no key: set SERPER_API_KEY;") and "earlier run proved" in lines[2]
+    assert "    x_posts/public_search: checked in this run: no" in ACC.format_results(results, {})
+
+
+def test_the_credit_and_licence_of_every_stock_clip_cut_in_is_written_as_a_file_with_the_draft():
+    from contentintel import stock_clips as SC
+    assert SC.credits_text("b", []) == ""
+    txt = SC.credits_text("b", [{"id": 7, "credit": "alice on Pixabay (https://pixabay.com/v/7)", "page": "https://pixabay.com/v/7", "concept": 2, "licence": SC.LICENCE}, {"id": 9, "concept": 3}], "2026-12-15T00:00:00Z")
+    assert "2 clip(s) cut into the draft" in txt and "- clip 7: alice on Pixabay (https://pixabay.com/v/7); page https://pixabay.com/v/7; concept 2" in txt and "- clip 9: no credit line recorded; page n/a; concept 3" in txt and SC.LICENCE in txt
+
+
+def test_the_slideshow_writes_credits_for_the_stock_clips_it_cut_in_and_says_zero_when_none(tmp_path, monkeypatch, capsys):
+    from contentintel import batch3_cli as B3, storyboard_render as SR, stock_clips as SC
+    monkeypatch.chdir(tmp_path)
+
+    class Store:
+        def read_extra(self, slug, name):
+            if name == "storyboard":
+                return {"boards": [{"status": "ok", "concept_no": 1, "shots": []}, {"status": "ok", "concept_no": 2, "shots": []}]}
+            return {"clips": [{"id": 5, "url": "http://x/5.mp4", "concept": 1, "credit": "bob on Pixabay (p5)", "page": "p5", "licence": SC.LICENCE}, {"id": 6, "url": "http://x/6.mp4", "concept": 2, "credit": "cy on Pixabay (p6)", "page": "p6"}]}
+
+    class Run:
+        data = {}
+        def start(self, *a, **k): return 1
+        def finish(self, *a, **k): return None
+    monkeypatch.setattr(SR, "render_board", lambda b, outdir, fetch, runner=None, stock=None: {"video": "v.mp4", "seconds": 3, "stock_used": 1 if b["concept_no"] == 1 else 0, "shots": 1, "with_still": 0})
+    monkeypatch.setattr(SC, "download", lambda clips, outdir, fetch: ({c["id"]: {"path": f"{c['id']}.mp4"} for c in clips}, []))
+    B3._render_slideshow("b", Store(), Run(), runner=lambda *a, **k: None, fetch=lambda u: b"", args=None, now="2026-12-15T00:00:00Z")
+    credits = (tmp_path / "out" / "storyboard" / "b" / "credits.txt").read_text()
+    assert "1 clip(s) cut into the draft" in credits and "bob on Pixabay" in credits and "cy on Pixabay" not in credits
+    assert "credits and licence for 1 stock clip(s) written" in capsys.readouterr().out
+    monkeypatch.setattr(SR, "render_board", lambda b, outdir, fetch, runner=None, stock=None: {"video": "v.mp4", "seconds": 3, "stock_used": 0, "shots": 1, "with_still": 0})
+    (tmp_path / "out" / "storyboard" / "b" / "credits.txt").unlink()
+    B3._render_slideshow("b", Store(), Run(), runner=lambda *a, **k: None, fetch=lambda u: b"", args=None, now="2026-12-15T00:00:00Z")
+    assert "no stock clip was cut in, so there are no credits to write (explicit zero)" in capsys.readouterr().out
+
+
+def test_a_wrong_brand_flag_is_corrected_only_after_a_person_sets_apply_and_a_keep_is_never_raised_again(tmp_path, capsys):
+    import json as _j
+    from contentintel import brand_guard as BG
+    brands, data = tmp_path / "brands", tmp_path / "data"
+    for slug, name, dom in (("alpha", "Alpha Goods", "alphagoods.example"), ("bravo", "Bravo Bakes", "bravobakes.example")):
+        (brands / slug).mkdir(parents=True)
+        (brands / slug / "brand.yaml").write_text(f"name: {name}\ndomain: {dom}\n", encoding="utf-8")
+    (data / "alpha" / "ideabank").mkdir(parents=True)
+    wrong, rival = data / "alpha" / "ideabank" / "wrong.json", data / "alpha" / "ideabank" / "rival.json"
+    wrong.write_text('{"idea": "Bravo Bakes loves this"}', encoding="utf-8")
+    rival.write_text('{"idea": "a rival, Bravo Bakes, did this"}', encoding="utf-8")
+    assert BG.main([str(data), str(brands)]) == 1
+    doc = _j.loads((data / "alpha" / BG.PROPOSALS).read_text())
+    assert {r["file"]: r["decision"] for r in doc["proposals"]} == {"alpha/ideabank/wrong.json": "pending", "alpha/ideabank/rival.json": "pending"} and doc["proposals"][0]["replace_with"] == "Alpha Goods"
+    assert wrong.read_text() == '{"idea": "Bravo Bakes loves this"}'                                  # nothing is rewritten while pending
+    assert BG.apply_approved(str(data), str(brands)) == ["brand-fix: no proposal is set to apply (pending and keep are never touched)"]
+    for r in doc["proposals"]:
+        r["decision"] = "apply" if r["file"].endswith("wrong.json") else "keep"
+    (data / "alpha" / BG.PROPOSALS).write_text(_j.dumps(doc), encoding="utf-8")
+    out = BG.apply_approved(str(data), str(brands))
+    assert len(out) == 1 and "1 mention(s) of 'Bravo Bakes' replaced by 'Alpha Goods'" in out[0]
+    assert wrong.read_text() == '{"idea": "Alpha Goods loves this"}' and (data / "alpha" / "ideabank" / "wrong.json.before-brand-fix").read_text() == '{"idea": "Bravo Bakes loves this"}'
+    assert rival.read_text() == '{"idea": "a rival, Bravo Bakes, did this"}'                          # a keep is never rewritten
+    capsys.readouterr()
+    assert BG.main([str(data), str(brands)]) == 0                                                    # wrong.json is clean now and rival.json is kept: nothing is raised again
+    assert {r["file"]: r["decision"] for r in _j.loads((data / "alpha" / BG.PROPOSALS).read_text())["proposals"]} == {"alpha/ideabank/wrong.json": "applied", "alpha/ideabank/rival.json": "keep"}
+    assert BG.main(["--bogus"]) == 2
+
+
+def test_the_writer_is_shown_the_known_hook_formulas_before_it_writes_and_a_headline_kind_is_not():
+    from contentintel import brief as BR, formulas as FORMULAS
+    lib = FORMULAS.load_library(None)
+    block = BR.hook_shapes_block(lib, "reel")
+    assert block.startswith("Hook shapes: every spoken hook and alt_hook MUST follow ONE of these formulas, in at most 14 words.") and block.count("\n- ") >= 5 and "copy no number" in block
+    assert BR.hook_shapes_block(lib, "static") == "" and BR.hook_shapes_block(None, "reel") == ""
+    ex = next(e for p, _f, n, e in lib.examples() if p == "instagram")
+    assert ex in block
+
+
+def test_a_parked_source_says_what_covers_its_job_instead_of_no_second_route():
+    from contentintel import acceptance as ACC
+    res = [{"source": "deep_research", "action": "check", "route": "browser", "status": "skipped", "items": 0, "code": "", "detail": "parked", "elapsed_ms": 0}]
+    line = ACC.fallback_lines(res)[0]
+    assert line.startswith("  fallback for deep_research/browser (skipped): PARKED by decision, not a gap: the free provider pool covers the job") and "no second route is configured" not in line

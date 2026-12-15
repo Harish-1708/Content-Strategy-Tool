@@ -932,7 +932,9 @@ def test_a_cuts_brief_shows_the_writer_the_inventory_checks_every_clip_and_print
     rules = {v["rule"] for v in rec2["violations"]}
     assert {"cuts_past_the_end", "cuts_unknown_clip"} <= rules and rec2["status"] == "needs review"
     none = claude_with(good_brief(concepts=[full_concept(format="15 second cut")]), {"verdict": "pass", "problems": [], "checklist": {}})
-    assert any(v["rule"] == "cuts_no_clips" for v in make(store, swov, ruleset, {"claude-sonnet-5-5": none}, kind="cuts")["violations"])
+    rec3 = make(store, swov, ruleset, {"claude-sonnet-5-5": none}, kind="cuts")                         # FOLLOW-UP 46 item 6: a cuts concept with no clips is FILLED from the inventory and said, so the 'no clips' error no longer stands
+    assert not any(v["rule"] == "cuts_no_clips" for v in rec3["violations"]) and rec3["content"]["concepts"][0]["clips"] and all(p["start"] == 0.0 and 0 < p["end"] <= 4.0 for p in rec3["content"]["concepts"][0]["clips"])
+    assert any("gap filled: cuts concept 1 listed no clips" in n for n in rec3["notes"])
     assert BR.DEFAULT_SIZE["cuts"] == "9:16 1080x1920" and rec["content"]["done_when"][-1].startswith("Each cut uses only the clips")
 
 
@@ -967,3 +969,9 @@ def test_a_brief_that_records_no_framing_decision_is_not_ready_and_says_why(stor
     assert rec["status"] == "needs review" and any("records no framing decision" in n for n in rec["notes"])
     fine = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief(), ans)})
     assert fine["status"] == "ready" and not any("records no framing decision" in n for n in fine["notes"])
+
+
+def test_the_writer_prompt_carries_the_hook_shapes_for_a_spoken_brief(store, swov, ruleset, usable):
+    spoken = claude_with(good_brief())
+    make(store, swov, ruleset, {"claude-sonnet-5-5": spoken})
+    assert "Hook shapes: every spoken hook and alt_hook MUST follow ONE of these formulas" in spoken.json_calls[0][1]
