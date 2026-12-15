@@ -434,7 +434,7 @@ def _apify_lane(args, store, now, environ, slugs=()):
         if raw.isdigit() and int(raw) != getattr(lane, attr):
             print(f"Note: {env_name}={raw} is outside what the lane allows (1 to {300 if attr == 'per_run' else 2000}); {getattr(lane, attr)} is used.")
     print(f"Apify lane ON for this run (switch off with --no-apify): at most {lane.per_run} items in this whole run, {lane.monthly} a month for voice (used so far this month: {ledger.month_used('voice_apify_items'):g}), "
-          f"and never beyond the Collect step's {shared} a month (used: {ledger.month_used('apify_items'):g}); each call has a cost ceiling Apify enforces: {lane.ceiling('tiktok'):g} dollars for TikTok, {lane.ceiling('instagram'):g} for Instagram.")
+          f"and never beyond the month's shared Apify cap of {shared} (Collect and Voice together) (used: {ledger.month_used('apify_items'):g}); each call has a cost ceiling Apify enforces: {lane.ceiling('tiktok'):g} dollars for TikTok, {lane.ceiling('instagram'):g} for Instagram.")
     return lane, ledger
 
 

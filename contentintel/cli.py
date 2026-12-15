@@ -1455,6 +1455,17 @@ def _acceptance_context(args, store, registry, now):
         return len(found.products), f"{slug}: read {len(found.products)} products from the first page of the public feed"
 
     ctx.observatory_checks = _observatory_checks(args, now)
+    def _acc_apify_read(p, u):
+        """FOLLOW-UP 49 item 1: the Acceptance probe of an Apify route is held to the month's shared cap like every other ask (it read 1 item with the cap used up, and was never counted): refused at the cap, counted in the shared counter when it reads."""
+        from . import contract as _k
+        used = research_mod.Ledger(store.load_usage(), now[:7]).month_used("apify_items")
+        if settings.apify_monthly_items - used < 1:
+            raise _k.Failure(_k.RATE_LIMITED, f"skipped: no Apify items left under the month's shared cap ({used:g} of {settings.apify_monthly_items}); no read was made")
+        before = int(getattr(apify, "items_read", 0) or 0)
+        try:
+            return _sl.apify_rows(p, u, apify)
+        finally:
+            apify_mod.settle_items(apify, store, now, before, f"the {p} Acceptance probe")
     from . import session_live as _sl                                           # the three Apify read routes (Reddit, X, LinkedIn): one real read of a public page each, 25 cents at most, proven live like the Collect ones
     for src, platform, url in (("reddit", "reddit", "https://www.reddit.com/r/overalls/"), ("x_posts", "x", "https://x.com/NASA"), ("linkedin_posts", "linkedin", "https://www.linkedin.com/company/nasa/")):
         if apify is None:
@@ -1462,7 +1473,7 @@ def _acceptance_context(args, store, registry, now):
         elif src == "reddit" and _sl.reddit_held():
             ctx.missing[(src, "apify")] = "on hold by the owner's decision (Apify's Reddit needs a residential proxy, about 8 dollars a GB, which would use the 20 dollar month up too fast; research.yaml apify.reddit_hold)"
         else:
-            ctx.observatory_checks[(src, "apify")] = (lambda p=platform, u=url: (lambda rows: (len(rows), f"{p}: Apify read {len(rows)} item(s) of {u} ({rows[0]['actor']})" + (f"; {rows[0]['note']}" if rows[0].get("note") else "")) if rows else (0, "the actor ran but returned nothing"))(_sl.apify_rows(p, u, apify)))
+            ctx.observatory_checks[(src, "apify")] = (lambda p=platform, u=url: (lambda rows: (len(rows), f"{p}: Apify read {len(rows)} item(s) of {u} ({rows[0]['actor']})" + (f"; {rows[0]['note']}" if rows[0].get("note") else "")) if rows else (0, "the actor ran but returned nothing"))(_acc_apify_read(p, u)))
     try:                                                         # FOLLOW-UP 45 item 11: the second honest route for X and LinkedIn, the public web search (snippets only)
         from . import public_search_route as _ps
         _serper = _search_providers(args, "discovery").get("serper_dev")

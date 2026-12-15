@@ -542,6 +542,7 @@ class ApifyVoice:
         self.reddit_fallback_tried = False                                  # the no-login actor is asked at most once per run: it failed live twice in Voice #49
         self.archive_http = None                                              # tests pass a fake; None = the real HTTPS call
         self.reddit_token_expired = False                                    # the stored Reddit session was refused in this run: the no-login actor is used for the rest of it
+        self.reddit_free_read = False
         self.reddit_used = 0                                                 # posts the Reddit backups read in this run (capped at a share of the run's allowance)
         self.brand_words = ()                                               # extra whole words that make a Reddit post on-topic (the brand's own names)
         self.reddit_failures = 0                                             # Reddit calls that failed in a row in this run: at REDDIT_BREAKER the actor is left alone
@@ -580,6 +581,7 @@ class ApifyVoice:
     def _no_login_reddit(self, topic, n, exc, notes):
         """When the Reddit actor call failed, say why in plain words and try the routes that need no login: (1) the no-login actor once per run after ANY failure of the logged-in actor (a refused or expired token, 'Invalid input', a failed run, an outage; apify.reddit_fallback_actor); (2) the public Reddit archive (reddit_archive.py: no login, no proxy, no Apify money). None when nothing answered (the other brands and sources carry on).
         Follow-up 13 item 4: Voice #49's fallback failed with 'Invalid input' and Acceptance #30's with 'run-failed': both Trudax actors default to Apify's residential proxy (on hold), so the archive is asked next instead of the same actor again."""
+        self.reddit_free_read = False
         expired = token_refused(exc) and (bool(self.reddit_tokens) or "sessiontoken" in str(exc).lower())
         actor = reddit_fallback_actor() if (self.reddit_tokens or reddit_fallback_actor() != self.ACTORS["reddit"]) else ""                                       # F15 item 11: asked once per run after ANY failure of the logged-in actor (a refused token, "Invalid input", a run that failed, an outage), not only an expired token
         if expired:
@@ -602,6 +604,7 @@ class ApifyVoice:
             notes.append("reddit: asking the public Reddit archive")
         rows, said = reddit_archive.search(topic, n, http=self.archive_http)
         notes.append(f"reddit: {said}")
+        self.reddit_free_read = bool(rows)                                           # FOLLOW-UP 49 item 2: these rows came from the free public archive: nothing is charged for them
         return rows or None
 
     def _relevant_reddit(self, rows, topic, notes):
@@ -628,9 +631,7 @@ class ApifyVoice:
         rows, said = reddit_archive.search(topic, room, http=self.archive_http)
         notes.append(f"reddit: {said}")
         raw = self._relevant_reddit(rows, topic, notes)[:room]
-        if raw:
-            from . import apify_budget as AB
-            AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
+        if raw:                                                                            # FOLLOW-UP 49 item 2: the free archive costs no Apify money, so it is charged to NEITHER the Reddit share NOR the shared counter (it used to eat Collect's and Voice's cap)
             self.reddit_used += len(raw)
             self.spent_this_run += len(raw)                                                # F16 item 4: archive posts count against the run's allowance, as the old breaker branch did
             items += self._reddit_items(raw, topic)
@@ -718,7 +719,8 @@ class ApifyVoice:
                 if raw is not None:
                     raw = self._relevant_reddit(raw, topic, notes)
                     self.reddit_failures = 0
-                    AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
+                    if not self.reddit_free_read:                                  # a no-login ACTOR read is paid and counted; the free archive's rows are not
+                        AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))
                     self.reddit_used += len(raw)
                     self.spent_this_run += len(raw)
                     read_here += len(raw)
