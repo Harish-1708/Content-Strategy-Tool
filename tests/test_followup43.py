@@ -576,3 +576,169 @@ def test_the_scout_raises_the_judging_cap_by_its_candidates_so_adding_it_never_h
     mech_calls = [c for c in client.calls if c[0] == INS.MECH_SYSTEM]
     assert len(mech_calls) == 5 and sum("scout q" in c[1] for c in mech_calls) >= 2 and sum("hit q " in c[1] for c in mech_calls) >= 2
     assert SC.controls({"scout_extra_judged": 7})["scout_extra_judged"] == 7 and SC.controls({})["scout_extra_judged"] == 24
+
+
+# --- Follow-up 45: judge unusable JSON, hook repair rounds, gap lines ---------------------------------------------------------------------
+
+def test_the_observatory_judge_reads_true_as_text_and_a_percentage_but_still_drops_what_it_cannot_read():
+    from contentintel.observatory import judge as J
+    out = {"competitors": [{"key": "c1", "relevant": "true", "confidence": "80%", "suitability": "direct"}, {"key": "c2", "relevant": False, "confidence": 80},
+                           {"key": "c3", "relevant": "maybe", "confidence": 0.5}, {"key": "c4", "relevant": True, "confidence": "high"}, {"key": "c5", "relevant": True, "confidence": 1.5}, {"key": "zz", "relevant": True, "confidence": 0.5}]}
+    got = J.parse_verdicts(out, {"c1", "c2", "c3", "c4", "c5"})
+    assert set(got) == {"c1", "c2"} and got["c1"]["relevant"] is True and got["c1"]["confidence"] == 0.8 and got["c2"]["relevant"] is False and got["c2"]["confidence"] == 0.8
+    assert J.parse_verdicts({"competitors": [{"key": "c1", "relevant": True, "confidence": True}]}, {"c1"}) == {}
+
+
+def test_an_unusable_judge_answer_is_asked_once_more_and_the_line_says_whether_it_recovered():
+    from contentintel.observatory import judge as J
+
+    class Router:
+        def __init__(self, answers):
+            self.answers, self.seen = list(answers), []
+
+        def run(self, lane, **kw):
+            self.seen.append(kw["instructions"])
+            return self.answers.pop(0)
+    good = {"status": "ok", "output": {"competitors": [{"key": "c1", "relevant": True, "confidence": 0.9, "suitability": "direct", "evidence": [], "reason": "r"}]}, "route": {"provider": "p", "model": "m"}}
+    bad = {"status": "ok", "output": {"competitors": [{"key": "c1", "relevant": True, "confidence": "high"}]}}
+    cands = [{"key": "c1", "name": "A", "domain": "a.example"}]
+    r = Router([bad, good])
+    got, notes = J.judge_candidates(r, type("B", (), {"name": "B", "domain": "b.example", "category": "x", "claims": []})(), cands, {}, "2026-12-15T00:00:00Z")
+    assert "c1" in got and len(r.seen) == 2 and "could not be used" in r.seen[1] and any("re-asked once" in n and "recovered" in n for n in notes)
+    r2 = Router([bad, bad])
+    got2, notes2 = J.judge_candidates(r2, type("B", (), {"name": "B", "domain": "b.example", "category": "x", "claims": []})(), cands, {}, "2026-12-15T00:00:00Z")
+    assert got2 == {} and len(r2.seen) == 2 and any("still unusable" in n for n in notes2)
+    r3 = Router([good])
+    J.judge_candidates(r3, type("B", (), {"name": "B", "domain": "b.example", "category": "x", "claims": []})(), cands, {}, "2026-12-15T00:00:00Z")
+    assert len(r3.seen) == 1                                                                                       # a usable first answer is never asked twice
+
+
+def test_gap_lines_name_empty_quotes_missing_clips_and_one_reference_carrying_most_concepts():
+    from contentintel import brief as BR
+    brief = {"concepts": [{"quote": {}, "clips": [], "references": ["IB-1"]}, {"quote": {"text": "love it"}, "clips": [{"clip": "FT-1"}], "references": ["IB-1"]}, {"quote": {"text": "x"}, "clips": [{"clip": "FT-1"}], "references": ["IB-1", "IB-2"]}]}
+    lines = BR.gap_lines(brief, "cuts", True)
+    assert "gap: concept 1 carry no customer quote although stored reviews exist" in lines and "gap: cuts concept 1 list no clips" in lines and "gap: reference IB-1 is the base of 3 of 3 concepts (more than half)" in lines
+    assert BR.gap_lines(brief, "cuts", False)[0].startswith("gap: cuts concept 1")
+    ok = {"concepts": [{"quote": {"text": "a"}, "clips": [1], "references": ["A"]}, {"quote": {"text": "b"}, "clips": [1], "references": ["B"]}, {"quote": {"text": "c"}, "clips": [1], "references": ["C"]}]}
+    assert BR.gap_lines(ok, "cuts", True) == []
+
+
+def test_the_public_search_route_keeps_only_the_accounts_own_pages_and_says_plainly_when_it_found_none():
+    from contentintel import public_search_route as PS
+    assert PS.target_of("x", "https://x.com/NASA") == "NASA" and PS.target_of("x", "https://x.com/") == "" and PS.target_of("linkedin", "https://www.linkedin.com/company/nasa/") == "nasa"
+    assert PS.target_of("linkedin", "https://www.linkedin.com/in/someone") == "" and PS.target_of("tiktok", "https://tiktok.com/@a") == ""
+    assert PS.query_for("x", "NASA") == "site:x.com/NASA" and PS.query_for("linkedin", "nasa") == "site:linkedin.com/company/nasa"
+    seen = []
+
+    def search(q):
+        seen.append(q)
+        return [{"title": "NASA on X", "link": "https://x.com/NASA/status/1", "snippet": "a post"}, {"title": "other", "url": "https://x.com/someoneelse/status/2", "snippet": "no"},
+                {"title": "wrong site", "url": "https://example.com/NASA", "snippet": "no"}, {"title": "NASA", "url": "https://twitter.com/nasa", "snippet": "profile"}]
+    rows = PS.read("x", "https://x.com/NASA", search)
+    assert seen == ["site:x.com/NASA"] and [r["url"] for r in rows] == ["https://x.com/NASA/status/1", "https://twitter.com/nasa"] and all(r["access_type"] == "search_snippet" for r in rows)
+    n, detail = PS.check("x", "https://x.com/NASA", search)
+    assert n == 2 and "snippets" in detail and "never counts" in detail
+    n0, d0 = PS.check("linkedin", "https://www.linkedin.com/company/nasa/", lambda q: [{"title": "t", "url": "https://www.linkedin.com/company/other/", "snippet": ""}])
+    assert n0 == 0 and "showed no page of nasa itself" in d0
+    import pytest as _pt
+    with _pt.raises(ValueError):
+        PS.read("x", "https://x.com/", search)
+    assert PS.check("linkedin", "https://www.linkedin.com/company/nasa/", lambda q: [{"title": "t", "url": "https://www.linkedin.com/company/nasa/posts/", "snippet": "s"}])[0] == 1
+
+
+def test_acceptance_has_a_public_search_probe_for_x_and_linkedin_that_is_skipped_without_the_search_key():
+    from contentintel import acceptance as ACC, sources as S
+    reg = S.load_sources("sources.yaml")
+    for sid in ("x_posts", "linkedin_posts"):
+        assert "public_search" in reg.sources[sid].routes and reg.sources[sid].routes["public_search"].access_type == "search_snippet" and "apify" in reg.sources[sid].routes
+        assert ACC._OBSERVATORY_ACTIONS[(sid, "public_search")] == "read_public_search"
+    ctx = ACC.Context(registry=reg) if hasattr(ACC, "Context") else None
+    if ctx is not None:
+        probes = [p for p in ACC.build_probes(ctx) if p.route == "public_search"]
+        assert {p.source for p in probes} == {"x_posts", "linkedin_posts"} and all(p.skip == "no key: set SERPER_API_KEY" for p in probes)
+
+
+def test_collect_reads_youtube_on_every_plan_and_collect_run_unless_it_is_switched_off():
+    import subprocess
+    import yaml
+    wf_text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "collect.yml").read_text(encoding="utf-8")
+    wf = yaml.safe_load(wf_text)
+    inp = wf[True]["workflow_dispatch"]["inputs"] if True in wf else wf["on"]["workflow_dispatch"]["inputs"]
+    assert inp["use_youtube"]["default"] is True and "USE_YOUTUBE: ${{ inputs.use_youtube }}" in wf_text
+    assert 'plan)               args+=(--sources "$ysources" --dry-run) ;;' in wf_text and 'collect)            args+=(--sources "$ysources") ;;' in wf_text
+    lines = [ln.strip() for ln in wf_text.splitlines() if ln.strip().startswith(("sources=", 'if [ "$USE_META', 'if [ "$USE_TIKTOK', 'if [ "$USE_INSTAGRAM', 'if [ "$USE_DEEP', "ysources=", 'if [ "$USE_YOUTUBE'))]
+    script = "\n".join(lines) + '\necho "$ysources"'
+    def run(**env):
+        full = {"USE_META_ADS": "true", "USE_TIKTOK": "true", "USE_INSTAGRAM": "true", "USE_DEEP_RESEARCH": "false", "USE_YOUTUBE": "", **env}
+        return subprocess.run(["bash", "-c", script], env=full, capture_output=True, text=True).stdout.strip()
+    assert run() == "meta_ads,tiktok,instagram,youtube"                       # a scheduled run has no inputs: YouTube is on
+    assert run(USE_YOUTUBE="false") == "meta_ads,tiktok,instagram"
+    assert run(USE_META_ADS="false", USE_TIKTOK="false", USE_INSTAGRAM="false") == "youtube"
+
+
+# --- Follow-up 45 item 19: page ids and brand words are never written into the code ---------------------------------------------------------
+
+def _code_strings(path):
+    """Every string literal of a module that is not a docstring or a comment."""
+    import ast
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    docs = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) and node.body and isinstance(node.body[0], ast.Expr) and isinstance(getattr(node.body[0], "value", None), ast.Constant):
+            docs.add(id(node.body[0].value))
+    return [(n.lineno, n.value) for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs]
+
+
+def test_no_page_id_or_brand_word_is_written_into_the_executable_code():
+    import re
+    root = Path(__file__).resolve().parent.parent / "contentintel"
+    ids, words = [], []
+    brand_words = re.compile(r"swoveralls|dube ?robe|defi.?snacks", re.I)
+    allowed_words = {"ai/ranking.py",                                                                  # the pool-measuring probe prompt: a fixed test text, never read as a brand fact
+                     "canon.py",                                                                       # the ONE-TIME split of the owner's combined three-brand story-bank file into one file per brand (marks and titles of that file)
+                     "reviews.py",                                                                     # the ONE-TIME stored-counter correction of three named brands (shows the change; rewrites only with --confirm-rewrite)
+                     "cli.py",                                                                         # a help text's example folder name
+                     "photo_trial.py", "video_trial.py"}                                               # trial files: help texts only, and never shipped
+    for path in sorted(root.rglob("*.py")):
+        rel = path.relative_to(root).as_posix()
+        for line, text in _code_strings(path):
+            if re.fullmatch(r"\d{9,18}", text.strip()) and len(set(text.strip())) > 1 and text.strip() != "0123456789":          # a run of one digit (a placeholder key) and the digit alphabet are not ids
+                ids.append(f"{rel}:{line}")
+            if brand_words.search(text) and rel not in allowed_words:
+                words.append(f"{rel}:{line}")
+    assert ids == [], f"a page-id-like number is written into the code: {ids}"
+    assert words == [], f"a client's name is written into executable code (brand-agnostic rule): {words}"
+
+
+def test_a_pixabay_clip_must_carry_the_searched_phrases_words_not_just_one_of_them():
+    from contentintel import stock_clips as SC
+    assert SC.phrase_fit({"tags": "cotton, fabric, texture"}, "soft cotton overalls") > 0.33 and SC.phrase_fit({"tags": "cotton, fabric, texture"}, "soft cotton overalls") < 0.34 and SC.phrase_fit({"tags": "soft, cotton, overalls"}, "soft cotton overalls") == 1.0
+    assert SC.phrase_fit({"tags": "anything"}, "the and") == 0.0
+    hits = {"soft cotton overalls": [{"id": 1, "url": "u1", "page": "p1", "user": "a", "duration": 5, "tags": "cotton, fabric", "term": "t"}, {"id": 2, "url": "u2", "page": "p2", "user": "b", "duration": 5, "tags": "soft, cotton, overalls, woman", "term": "t"}]}
+
+    def fake_get(url):
+        import urllib.parse as up
+        q = up.parse_qs(up.urlparse(url).query)["q"][0]
+        return 200, {"hits": [{"id": h["id"], "pageURL": h["page"], "user": h["user"], "duration": h["duration"], "tags": h["tags"], "videos": {"tiny": {"url": h["url"]}}} for h in hits.get(q, [])]}
+    clips, lines = SC.gather("b", [{"product": "cotton overalls", "name": "soft"}], lambda c: ["soft cotton overalls"], "KEY", fake_get)
+    assert [c["id"] for c in clips] == [2] and any("33% of 'soft cotton overalls'" in ln and "left out as not about this concept" in ln for ln in lines)
+    clips2, _ = SC.gather("b", [{"product": "cotton overalls", "name": "soft"}], lambda c: ["soft cotton overalls"], "KEY", fake_get, min_fit=0.3)
+    assert [c["id"] for c in clips2] == [1, 2]
+
+
+def test_the_engine_proof_ends_with_verdicts_drawn_from_what_it_measured_including_obscuras_standing():
+    from contentintel import engines as E
+    chain = [("agent_browser", {}), ("lightpanda", {}), ("chrome", {})]
+    saved = {"https://a.example/": {"chosen": "agent_browser", "fullest": "chrome", "gap_words": 452, "compare": [{"engine": "agent_browser", "ok": True, "words_visible": 233}, {"engine": "lightpanda", "ok": False, "words_visible": 0}, {"engine": "chrome", "ok": True, "words_visible": 685}]},
+             "https://b.example/": {"chosen": "lightpanda", "fullest": "lightpanda", "gap_words": 0, "compare": [{"engine": "agent_browser", "ok": False, "words_visible": 0}, {"engine": "lightpanda", "ok": True, "words_visible": 400}, {"engine": "chrome", "ok": True, "words_visible": 390}]}}
+    lines = E.verdict_lines(saved, chain)
+    assert "engine verdict: https://a.example/: the chain's choice (agent_browser) saw 452 fewer visible words than chrome: the first usable engine is fast but not the fullest on this page" in lines
+    assert "engine verdict: https://b.example/: the chain's choice (lightpanda) saw as many words as any other engine (within 100)" in lines
+    assert "engine verdict: agent_browser: read 1 of 2 page(s), median 233 visible words" in lines and "engine verdict: chrome: read 2 of 2 page(s), median 685 visible words" in lines
+    assert any(ln.startswith("engine verdict: order the data supports: lightpanda then agent_browser then chrome") and "bakeoff.yaml chain is agent_browser then lightpanda then chrome" in ln for ln in lines)
+    assert lines[-1] == "engine verdict: obscura: DROPPED from the chain, kept only as a bake-off candidate (Bake-off #32: 1 of 9 pages read, 16.43 s median, 33 % of the words)"
+    assert E.verdict_lines({}, chain)[-2] == "engine verdict: no page was read, so no order is supported"
+    assert "IN the chain" in E.verdict_lines({}, chain + [("obscura", {})])[-1]
+    out = []
+    ok, _ = E.run_proof(["https://p.example/"], out=out.append, runner=lambda *a, **k: ("<html><body>" + "word " * 400 + "</body></html>", 0.1, ""), debug_dir="")
+    assert any(o.startswith("engine verdict: obscura: DROPPED") for o in out)

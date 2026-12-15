@@ -90,16 +90,18 @@ def test_hooks_matching_no_formula_are_rewritten_only_when_the_rewrite_is_a_form
     assert lib.classify(plain, "instagram") is None
     brief = {"kind": "reel", "concepts": [{"name": "a", "hook": plain, "script": "s"}, {"name": "b", "hook": plain, "script": "s"}, {"name": "c", "hook": example, "script": "s"}]}
     bad_number = example + " 99"
-    seen = {}
+    seen, users = {}, []
 
     def fake_counted(claude, budget, system, user, max_tokens):
         seen["system"], seen["user"] = system, user
+        users.append(user)
         return {"hooks": [{"id": "c1.hook", "hook": example}, {"id": "c2.hook", "hook": bad_number}]}
     monkeypatch.setattr(BR, "counted_json", fake_counted)
     notes, changed = BR.repair_hooks(brief, lib, ruleset, object(), object())
     assert changed == 1 and brief["concepts"][0]["hook"] == example and brief["concepts"][1]["hook"] == plain and brief["concepts"][2]["hook"] == example
-    assert "c1.hook" in seen["user"] and "c2.hook" in seen["user"] and "c3.hook" not in seen["user"]
-    assert "2 hook(s) matched no known formula; 1 rewritten" in notes[0] and "c2.hook: the rewrite added a number" in notes[0]
+    assert "c1.hook" in users[0] and "c2.hook" in users[0] and "c3.hook" not in users[0]
+    assert "c1.hook" not in users[1] and "last time: the rewrite added a number" in users[1] and len(users) == 3                  # round 2 asks only for the one still open and says why; round 3 asks it alone
+    assert "2 hook(s) matched no known formula; 1 rewritten in 3 call(s)" in notes[0] and "c2.hook: the rewrite added a number" in notes[0]
 
 
 def test_hook_repair_is_a_no_call_when_every_hook_matches_and_headlines_are_left_alone(monkeypatch, ruleset):
@@ -119,7 +121,7 @@ def test_a_failed_hook_repair_call_leaves_the_hooks_as_written(monkeypatch, rule
         raise RuntimeError("nobody answered")
     monkeypatch.setattr(BR, "counted_json", boom)
     notes, changed = BR.repair_hooks(brief, lib, ruleset, object(), object())
-    assert changed == 0 and brief["concepts"][0]["hook"] == "Soft overalls for soft days" and "hooks kept as written" in notes[0]
+    assert changed == 0 and brief["concepts"][0]["hook"] == "Soft overalls for soft days" and "kept as written: c1.hook: the rewrite could not be asked (RuntimeError: nobody answered)" in notes[0] and "in 1 call(s)" in notes[0]
 
 
 def test_the_ai_review_admin_workflow_and_cli_expose_the_pile_flag():

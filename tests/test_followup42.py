@@ -521,3 +521,68 @@ def test_the_budget_report_carries_every_keys_account_and_an_unreadable_one_does
     lines, left = A.budget_report(Pool([K({"username": "u1", "email": "e1@x.io", "error": ""}, ok), K({"username": "", "email": "", "error": "TimeoutError: slow"}, ok)]))
     bounds = [l for l in lines if "apify bounds key" in l]
     assert "(account u1, e1@x.io)" in bounds[0] and "(account: could not be read (TimeoutError: slow))" in bounds[1] and left == 8.0
+
+
+# --- Follow-up 45 items 2 and 7: the engine chain as a route of the older collectors, in a measured order per site, switching itself -------------------------------------------------------
+
+def _collect2(tmp_path, store_, brand, cfg_, settings_, factory, reader, engine, order, sources=("meta_ads",)):
+    TA.write_research(tmp_path, brand, {"track_own_brand": False, **TA.ONE})
+    return COLL.run_collect([brand], store_, browser_factory=factory, creds=TA.CREDS, settings=settings_, browser_cfg=cfg_, ledger_cls=RES.Ledger, sources=list(sources), now=TA.NOW, run_id="run1",
+                            root=str(tmp_path / "brands"), apify=None, backend="browser", page_reader=reader, engine_reader=engine, order_state=order)
+
+
+HTML = '<html><body><a href="/ads/library/?id=7">A creative ad worth saving</a> <a href="/privacy">Privacy and cookies policy</a> <a href="https://other.com/a/b">Elsewhere entirely</a> <a href="/p/2"><span>Second   real post</span> here</a></body></html>'
+
+
+def test_html_link_rows_keep_only_same_site_titled_links_once_and_invent_no_numbers():
+    rows = PF.html_link_rows("meta_ads", "https://www.facebook.com/ads/library/", HTML + HTML)
+    assert [r["url"] for r in rows] == ["https://www.facebook.com/ads/library/?id=7", "https://www.facebook.com/p/2"]
+    assert rows[1]["title"] == "Second real post here" and all(r["found_via"] == "engine_chain" and r["likes"] is None and "address and title only" in r["details"] for r in rows)
+
+
+def test_the_route_order_is_measured_per_site_and_switches_by_itself_when_the_first_route_keeps_coming_back_empty():
+    state = {}
+    assert PF.route_order(state, "meta_ads") == (["page_reader", "engine_chain"], "fallback order for meta_ads: page_reader then engine_chain (nothing measured yet: the default order)")
+    for _ in range(2):
+        PF.record_route(state, "meta_ads", "page_reader", False, "2026-12-15")
+    PF.record_route(state, "meta_ads", "engine_chain", True, "2026-12-15")
+    order, line = PF.route_order(state, "meta_ads")
+    assert order == ["engine_chain", "page_reader"] and "page_reader delivered 0x, empty 2x" in line and "engine_chain delivered 1x, empty 0x" in line
+    assert PF.route_order(state, "tiktok")[0] == ["page_reader", "engine_chain"]                       # another site keeps its own record
+
+
+def test_the_engine_chain_is_asked_when_the_page_reader_reads_nothing_and_the_choice_is_remembered(tmp_path, store, swov, cfg, settings):
+    order, asked = {}, []
+    f = TC.world(cfg, meta={})
+    result = _collect2(tmp_path, store, swov, cfg, settings, f, lambda u: "", lambda u: asked.append(u) or (HTML, "read by chrome after agent_browser failed (blocked)"), order)
+    line = [n for n in result.notes if n.startswith("collector routes: meta_ads")][0]
+    assert asked and "delivered by engine_chain (a fallback: the first route did not deliver)" in line and "page_reader: returned nothing" in line and "engine_chain: 2 item(s)" in line
+    assert any("fallback order for meta_ads: page_reader then engine_chain" in n for n in result.notes)
+    assert order["meta_ads"]["page_reader"]["empty"] == 1 and order["meta_ads"]["engine_chain"]["delivered"] == 1
+    detail = [r.detail for r in result.brands[swov.slug] if r.source == "meta_ads"][0]
+    assert "2 items from the engine chain (a fallback: address and title only, no numbers)" in detail
+
+
+def test_a_learned_order_asks_the_engine_chain_first_and_stops_there_when_it_delivers(tmp_path, store, swov, cfg, settings):
+    order = {"meta_ads": {"page_reader": {"delivered": 0, "empty": 3, "last": ""}, "engine_chain": {"delivered": 2, "empty": 0, "last": ""}}}
+    asked = []
+    result = _collect2(tmp_path, store, swov, cfg, settings, TC.world(cfg, meta={}), lambda u: asked.append("reader") or "", lambda u: (HTML, "read by agent_browser"), order)
+    assert asked == [] and any("fallback order for meta_ads: engine_chain then page_reader" in n for n in result.notes)
+    assert order["meta_ads"]["engine_chain"]["delivered"] == 3
+
+
+def test_a_login_wall_never_reaches_the_engine_chain_and_the_chain_answers_nothing_when_it_has_no_pages(tmp_path, store, swov, cfg, settings):
+    asked = []
+    f2 = TA.world(cfg)
+    TA.expired_instagram(cfg, f2)
+    _collect2(tmp_path, store, swov, cfg, settings, f2, lambda u: "", lambda u: asked.append(u) or (HTML, "x"), {}, sources=("instagram",))
+    assert asked == []
+    assert PF.read_task_engines(COLL.Task("tiktok", "s", {"hashtags": ["a"]}, "k"), lambda u: (HTML, "x")) == ([], ["no public page address in this task (nothing to read)"])
+    assert PF.read_task_engines(COLL.Task("tiktok", "s", {"urls": ["https://t.example/a"]}, "k"), None) == ([], ["not tried: no engine chain is set up in this run"])
+    rows, steps = PF.read_task_engines(COLL.Task("tiktok", "s", {"urls": ["https://t.example/a", "https://t.example/b"]}, "k"), lambda u: (_ for _ in ()).throw(RuntimeError("boom")) if u.endswith("a") else (HTML.replace("/p/2", "/p/9"), "read by chrome"))
+    assert steps[0].startswith("t.example: failed: RuntimeError") and "read by chrome" in steps[1] and rows
+
+
+def test_the_collect_command_hands_the_collectors_the_engine_chain_and_saves_the_learned_order():
+    src = open("contentintel/cli.py", encoding="utf-8").read()
+    assert "engine_reader=_engine_reader(), order_state=_order_state" in src and "_pf.save_order(store.data_dir, _order_state)" in src and "_pf.default_engine_reader()" in src
