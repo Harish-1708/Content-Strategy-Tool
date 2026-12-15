@@ -510,6 +510,24 @@ class Apify(Provider):
     def forget_usage(self):
         self._usage_cache = None
 
+    def identity(self):
+        """FOLLOW-UP 44 section 10: which Apify ACCOUNT this key belongs to: {'username', 'email', 'error'} from Apify's own `users/me` (the key itself is never returned or printed). A reading that cannot be had says why and the other keys carry on."""
+        cached = getattr(self, "_identity_cache", None)
+        if cached is not None:
+            return cached
+        who = {"username": "", "email": "", "error": ""}
+        try:
+            body = self._call("GET", f"{self.base}/users/me", headers={"Authorization": f"Bearer {self.api_key}"}, ok=(200,))
+            data = body.get("data", body) if isinstance(body, dict) else {}
+            who["username"] = str((data or {}).get("username") or "")[:80]
+            who["email"] = str((data or {}).get("email") or "")[:120]
+            if not (who["username"] or who["email"]):
+                who["error"] = "Apify answered, but its reply names no username or email"
+        except Exception as exc:                                                       # noqa: BLE001 - an unreadable identity never stops the run
+            who["error"] = f"{exc.__class__.__name__}: {self._clean(str(exc))[:100]}"
+        self._identity_cache = who
+        return who
+
 
 KEY_NAMES = ("APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4")
 
@@ -596,7 +614,24 @@ def build_apify(environ):
 KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 5.0, 20.0, 0.05      # Harish's stated budget: $5 per key per month, $20 across the four keys, nothing carried forward; a reading that differs is SAID, never acted on
 
 
-def bounds_lines(readings, today=""):
+def identity_text(who):
+    """The account part of a bounds line: 'account <username>, <email>' or the plain reason it could not be read (never the key)."""
+    if not who:
+        return "account: not asked"
+    if who.get("error"):
+        return f"account: could not be read ({who['error']})"
+    return "account " + ", ".join(x for x in (who.get("username"), who.get("email")) if x)
+
+
+def _who(identities, n):
+    """' (account ...)' for key n when identities were read for this report; nothing when the caller asked for none."""
+    return "" if identities is None else f" ({identity_text(identities[n - 1] if n - 1 < len(identities) else None)})"
+
+
+MIN_CALL_USD = 0.25                                                                      # the smallest call the pool will make (ApifyPool.run floor): a key with less than this left has no money for any call
+
+
+def bounds_lines(readings, today="", identities=None):
     """FOLLOW-UP 38 item 12: the allowance bounds checked against what Apify itself reports, every run. One line per key (its allowance against the expected $5, the days until its cycle ends, and whether it is the next to lapse: spend it first), and one for the total against $20.
     A key whose reported end date has already passed is called stale, not spent. Nothing here changes a cap or spends anything."""
     from datetime import date
@@ -605,10 +640,10 @@ def bounds_lines(readings, today=""):
     except ValueError:
         now = date.today()
     lines, live = [], [(n, r) for n, r in enumerate(readings, 1) if r is not None]
-    soonest = min((r["ends"] for _n, r in live if r.get("ends") and r["limit"] - r["used"] > 0), default="")
+    soonest = min((r["ends"] for _n, r in live if r.get("ends") and r["limit"] - r["used"] >= MIN_CALL_USD), default="")
     for n, r in enumerate(readings, 1):
         if r is None:
-            lines.append(f"  apify bounds key {n}: usage could not be read: no bound can be checked for this key (explicit)")
+            lines.append(f"  apify bounds key {n}{_who(identities, n)}: usage could not be read: no bound can be checked for this key (explicit)")
             continue
         within = abs(r["limit"] - KEY_ALLOWANCE_USD) <= ALLOWANCE_TOLERANCE_USD
         try:
@@ -616,8 +651,10 @@ def bounds_lines(readings, today=""):
         except ValueError:
             days = None
         when = "no cycle end date reported" if days is None else f"cycle ends {r['ends']} ({days} day(s))" if days >= 0 else f"cycle end {r['ends']} is already past: the reading is stale, nothing is spent on it until Apify reports a new cycle"
-        spent_first = " ; next to lapse with money left: spent first" if soonest and r.get("ends") == soonest and r["limit"] - r["used"] > 0 else ""
-        lines.append(f"  apify bounds key {n}: allowance ${r['limit']:.2f} against the expected ${KEY_ALLOWANCE_USD:.2f}: " + ("within bounds" if within else "DIFFERENT (said only: no cap was changed)") + f"; ${max(0.0, r['limit'] - r['used']):.2f} left; {when}{spent_first}")
+        left = r["limit"] - r["used"]
+        spent_first = (" ; next to lapse with money left: spent first" if soonest and r.get("ends") == soonest and left >= MIN_CALL_USD
+                       else f" ; ${max(0.0, left):.2f} is below the ${MIN_CALL_USD:.2f} smallest call: nothing is spent on this key" if left < MIN_CALL_USD else "")
+        lines.append(f"  apify bounds key {n}{_who(identities, n)}: allowance ${r['limit']:.2f} against the expected ${KEY_ALLOWANCE_USD:.2f}: " + ("within bounds" if within else "DIFFERENT (said only: no cap was changed)") + f"; ${max(0.0, r['limit'] - r['used']):.2f} left; {when}{spent_first}")
     total = sum(r["limit"] for _n, r in live)
     lines.append(f"  apify bounds total: ${total:.2f} across {len(live)} readable key(s) against the expected ${TOTAL_ALLOWANCE_USD:.2f} for four keys: " + ("within bounds" if len(live) == 4 and abs(total - TOTAL_ALLOWANCE_USD) <= 4 * ALLOWANCE_TOLERANCE_USD else "not comparable or different (said only)"))
     return lines
@@ -635,7 +672,7 @@ def budget_report(client):
     if not known:
         return ["Apify budget: Apify did not report the money left, so only the item counters guard the spending (the item allowances still apply):"] + lines, None
     left = sum(max(0.0, r["limit"] - r["used"]) for r in known)
-    lines = lines + bounds_lines(readings)
+    lines = lines + bounds_lines(readings, identities=[c.identity() if hasattr(c, "identity") else None for c in clients])
     ends = {r["ends"] for r in known if r["ends"]}
     different = "; the keys' cycles end on different days (see each key), so this total is not one window" if len(ends) > 1 else ""
     return [f"Apify budget this cycle (each key's allowance is per monthly cycle and nothing carries forward): ${left:.2f} left of ${sum(r['limit'] for r in known):.2f} across {len(known)} key(s){different}"] + lines, left

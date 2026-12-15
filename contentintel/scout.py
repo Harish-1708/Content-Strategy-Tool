@@ -25,7 +25,7 @@ FOLLOW_SYSTEM = ("You are a creative researcher following promising threads. Bel
                  "Use only what the results show; invent nothing. Answer JSON only: {\"follow\": [{\"id\": \"result id\", \"why\": \"one line\", \"queries\": [\"query\", ...]}]}")
 
 CONTROLS = {"scout_enabled": True, "scout_angles": 6, "scout_queries_per_angle": 2, "scout_max_queries": 24, "scout_max_rounds": 2, "scout_follow_per_round": 4,
-            "scout_per_query": 5, "scout_deadline_seconds": 240, "scout_refresh_days": 7, "scout_drop_after": 3, "scout_recent_runs": 5, "scout_max_tokens": 1800}
+            "scout_per_query": 5, "scout_deadline_seconds": 240, "scout_refresh_days": 7, "scout_drop_after": 3, "scout_recent_runs": 5, "scout_max_tokens": 1800, "scout_extra_judged": 24}
 
 
 def controls(cfg):

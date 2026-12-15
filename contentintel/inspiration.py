@@ -15,9 +15,9 @@ import yaml
 CONFIG = "inspiration.yaml"
 SHARED = Path("_shared") / "inspiration.json"
 KEEP = 80
-DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25}, "youtube_queries_per_run": 5, "youtube_per_query": 6, "web_queries_per_run": 2, "web_per_query": 5, "web_sites": ["", "tiktok.com", "instagram.com"],
+DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25, "min_judged": 8}, "youtube_queries_per_run": 5, "youtube_per_query": 6, "web_queries_per_run": 2, "web_per_query": 5, "web_sites": ["", "tiktok.com", "instagram.com"],
             "scout_enabled": True, "scout_angles": 6, "scout_queries_per_angle": 2, "scout_max_queries": 24, "scout_max_rounds": 2, "scout_follow_per_round": 4, "scout_per_query": 5, "scout_deadline_seconds": 240,
-            "scout_refresh_days": 7, "scout_drop_after": 3, "scout_recent_runs": 5, "scout_max_tokens": 1800}
+            "scout_refresh_days": 7, "scout_drop_after": 3, "scout_recent_runs": 5, "scout_max_tokens": 1800, "scout_extra_judged": 24}
 MARKETING_VERSION = 2                                                                # F27 2.3: a judgment made by an older prompt is made again (the first one gave 0.8 resonance to 77 of 80 references)
 BATCH = 8                                                                            # references judged side by side in ONE call, so the model has to rank them against each other
 
@@ -280,19 +280,34 @@ def _words(text):
     return [w for w in re.findall(r"[a-z0-9']+", str(text).lower()) if len(w) >= 4 and w not in _STOP]
 
 
+def _norm_words(words):
+    """Words as a person reads them: lower case, curly quotes straight, edge punctuation and a possessive 's dropped (FOLLOW-UP 44: 'Brand.' or 'Brand\'s' is the name written right, not a misspelling)."""
+    import re
+    out = []
+    for w in words:
+        w = str(w).lower().replace("\u2019", "'").replace("\u2018", "'")
+        w = re.sub(r"('s|s')$", "", w.strip(".-'&,;:!?\"()"))
+        w = w.strip(".-'&,;:!?\"()")
+        if w:
+            out.append(w)
+    return out
+
+
 def misspelt_brand(text, name):
-    """A near-miss of the brand's name inside `text` (one extra or changed letter), else ''. The name must be written exactly as the brand's own record has it (F29)."""
+    """A near-miss of the brand's name inside `text` (one extra or changed letter), else ''. The name must be written exactly as the brand's own record has it (F29); punctuation around it, a closing quote and a possessive 's do not count as a different spelling."""
     import difflib
     import re
-    want = str(name).lower().split()
+    want = _norm_words(str(name).split())
     if not want:
         return ""
-    toks = re.findall(r"[A-Za-z0-9'&.-]+", str(text))
+    toks = re.findall(r"[A-Za-z0-9'\u2019&.-]+", str(text))
     n = len(want)
+    target = " ".join(want)
     for i in range(0, max(0, len(toks) - n + 1)):
-        seen = " ".join(toks[i:i + n])
-        if seen.lower() != " ".join(want) and difflib.SequenceMatcher(None, seen.lower(), " ".join(want)).ratio() >= 0.85:
-            return seen
+        raw = toks[i:i + n]
+        seen = " ".join(_norm_words(raw))
+        if len(_norm_words(raw)) == n and seen != target and difflib.SequenceMatcher(None, seen, target).ratio() >= 0.85:
+            return " ".join(raw)
     return ""
 
 
@@ -448,6 +463,9 @@ def tune_line(previous, cfg, scores, watch_survived, watch_regret, kept_n, judge
         rate = regret / n_out
         if rate >= float(t.get("regret_rate_up", .25)) and old < hi:
             new, why = min(hi, round(old + step, 2)), f"raised: {regret} of {n_out} references kept near the line were later set aside ({rate:.0%}), so the line was too loose"
+        elif regret == 0 and judged_n and kept_n / judged_n < .15 and old > lo and judged_n < int(t.get("min_judged", 8)):
+            why = (f"kept as it is: this run judged only {judged_n} (kept {kept_n}), fewer than the {int(t.get('min_judged', 8))} needed before one run may lower the line (sample-size guard: "
+                   f"a handful of references says nothing about the line); {n_out} outcomes on file, none a regret")
         elif regret == 0 and judged_n and kept_n / judged_n < .15 and old > lo:
             new, why = max(lo, round(old - step, 2)), f"lowered: none of {n_out} references kept near the line was later set aside and only {kept_n} of {judged_n} judged were kept, so the line was stricter than the quality needs (never below {lo:.2f})"
         else:

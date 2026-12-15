@@ -296,7 +296,12 @@ def run_inspiration(args, store, now, client=None, archive=None):
         previous = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         previous = {}
-    record, lines = INS.run(cfg, client, refs, brands, now, previous=previous)
+    run_cfg = cfg
+    if scout_refs:
+        extra = min(len(scout_refs), sc["scout_extra_judged"])
+        run_cfg = {**cfg, "max_judged": cfg["max_judged"] + extra}
+        print(f"inspiration scout: judging cap {cfg['max_judged']} + {extra} for the scout's candidates = {run_cfg['max_judged']} (the two routes alternate in one list, so neither halves the other; owner control scout_extra_judged)")
+    record, lines = INS.run(run_cfg, client, refs, brands, now, previous=previous)
     for line in lines:
         print(line)
     gathered = {}

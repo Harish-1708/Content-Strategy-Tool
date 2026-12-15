@@ -18,7 +18,7 @@ CONFIG = "runner.yaml"
 LEASE = Path("data") / "_shared" / "runner_lease.json"
 DEPLOY = Path("deploy") / "oracle"
 DEPLOY_FILES = ("setup.sh", "takeover.sh", "rollback.sh", "contentintel-backup.service", "contentintel-backup.timer", "env.names")
-DEFAULTS = {"enabled": True, "repo": "", "queue_minutes": 45, "grace_minutes": 90, "takeover_on_failure": True, "lease_minutes": 60, "keepalive_minutes": 30, "jobs": {}}
+DEFAULTS = {"enabled": True, "repo": "", "queue_minutes": 45, "grace_minutes": 90, "takeover_on_failure": True, "lease_minutes": 60, "keepalive_minutes": 30, "jobs": {}, "manual_only": {}, "not_seeded": {}}
 RUNNER_VM = "oracle-vm"
 RUNNER_GH = "github-actions"
 
@@ -39,6 +39,7 @@ def load_config(path=CONFIG):
     for k in ("queue_minutes", "grace_minutes", "lease_minutes", "keepalive_minutes"):
         cfg[k] = max(1, int(cfg[k]))
     cfg["jobs"] = dict(cfg.get("jobs") or {})
+    cfg["manual_only"] = dict(cfg.get("manual_only") or {})
     return cfg
 
 
@@ -47,7 +48,19 @@ def _t(value):
 
 
 def window_of(job, now):
-    """(start, end) of the window of `job` that contains `now`: windows repeat every period_hours from the anchor."""
+    """(start, end) of the window of `job` that contains `now`. Windows repeat every period_hours from the anchor; a `monthly: true` job opens on the anchor's day, hour and minute of each calendar month."""
+    if job.get("monthly"):
+        a, n = _t(job["anchor"]), _t(now)
+
+        def opens(y, m):
+            return datetime(y, m, min(a.day, 28), a.hour, a.minute, tzinfo=timezone.utc)
+        y, m = n.year, n.month
+        start = opens(y, m)
+        if start > n:
+            y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+            start = opens(y, m)
+        ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+        return start, opens(ny, nm)
     period = timedelta(hours=max(1, int(job["period_hours"])))
     anchor = _t(job["anchor"])
     n = int((_t(now) - anchor) // period)
@@ -124,6 +137,45 @@ def fetch_runs(repo, workflow, get):
     return [{"status": r.get("status"), "conclusion": r.get("conclusion"), "created_at": r.get("created_at")} for r in (data.get("workflow_runs") or [])]
 
 
+def same_code(command, text):
+    """True when the workflow runs the same thing: it runs `-m contentintel`, and every word and --flag of the command appears in it as a whole word (some workflows build their arguments in a shell array, so the words are checked anywhere in the file; the values a
+    workflow takes from its inputs are not compared). A command with a word the workflow never uses is not the same code."""
+    toks = re.sub(r"^python (?:-u )?-m contentintel\s*", "", command.strip()).split()
+    if not toks or not re.search(r"-m contentintel\b", text):
+        return False
+    return all(re.search(r"(?<![A-Za-z0-9_-])" + re.escape(t) + r"(?![A-Za-z0-9_-])", text) for t in toks)
+
+
+def cron_matches(job, text):
+    """(ok, detail): the workflow's first cron opens its window: same minute and hour as the anchor (an every-N-hours cron needs the period to be N), same weekday for a weekly cron, same day for a monthly one."""
+    m = re.search(r"cron:\s*\"([^\"]+)\"", text or "")
+    if not m:
+        return False, "no cron in the workflow"
+    f = m.group(1).split()
+    if len(f) != 5:
+        return False, f"cron {m.group(1)!r} is not five fields"
+    a = _t(job["anchor"]) if job.get("anchor") else None
+    if a is None:
+        return False, "no anchor"
+    mi, hr, dom, _mon, dow = f
+    if not mi.isdigit() or int(mi) != a.minute:
+        return False, f"cron minute {mi} differs from the anchor's {a.minute}"
+    if hr.startswith("*/"):
+        if int(hr[2:]) != int(job.get("period_hours", 0)) or a.hour % int(hr[2:]):
+            return False, f"cron hour {hr} does not match period {job.get('period_hours')} and the anchor hour {a.hour}"
+    elif not hr.isdigit() or int(hr) != a.hour:
+        return False, f"cron hour {hr} differs from the anchor's {a.hour}"
+    if dom.isdigit():
+        if not job.get("monthly") or int(dom) != a.day:
+            return False, f"cron day {dom} differs from the anchor's {a.day} or the job is not monthly"
+    elif dow.isdigit():
+        if int(dow) != (a.weekday() + 1) % 7 or int(job.get("period_hours", 0)) != 168:
+            return False, f"cron weekday {dow} differs from the anchor's, or the period is not 168 h"
+    elif int(job.get("period_hours", 0)) not in (24, int(hr[2:]) if hr.startswith("*/") else 24):
+        return False, "a daily cron needs a 24 h period"
+    return True, f"cron {m.group(1)!r} opens the window {a.strftime('%H:%M')} UTC"
+
+
 def check(root=".", cfg=None):
     """[(name, ok, detail)] static readiness: the deploy files exist and hold no secret value, every job's workflow exists and runs the same command, the env file names secrets only, the controls are ON by default."""
     root = Path(root)
@@ -138,12 +190,27 @@ def check(root=".", cfg=None):
     names = (root / DEPLOY / "env.names")
     nm = [x.strip() for x in names.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")] if names.is_file() else []
     rows.append(("env.names lists secret NAMES only", bool(nm) and all(re.fullmatch(r"[A-Z][A-Z0-9_]*", x) for x in nm), f"{len(nm)} name(s)"))
+    secrets_needed = set()
     for name, job in cfg["jobs"].items():
         wf = root / ".github" / "workflows" / str(job.get("workflow", ""))
         text = wf.read_text(encoding="utf-8") if wf.is_file() else ""
-        tail = re.sub(r"^python (?:-u )?-m ", "", str(job.get("command", "")))
-        rows.append((f"job {name}: the workflow exists and runs the same command", bool(text) and tail in text and "workflow_dispatch" in text, f"{job.get('workflow')}: " + ("same command found" if tail in text and text else "command not found in the workflow")))
-        rows.append((f"job {name}: has a window (period and anchor)", int(job.get("period_hours", 0)) > 0 and bool(job.get("anchor")), f"every {job.get('period_hours')} h from {job.get('anchor')}"))
+        same = bool(text) and same_code(str(job.get("command", "")), text) and "workflow_dispatch" in text
+        rows.append((f"job {name}: the workflow exists and runs the same command", same, f"{job.get('workflow')}: " + ("same command found" if same else "command not found in the workflow")))
+        win = bool(job.get("anchor")) and (int(job.get("period_hours", 0)) > 0 or bool(job.get("monthly")))
+        rows.append((f"job {name}: has a window (period and anchor)", win, ("monthly from " if job.get("monthly") else f"every {job.get('period_hours')} h from ") + str(job.get("anchor"))))
+        ok_cron, why = cron_matches(job, text)
+        rows.append((f"job {name}: the window matches the workflow's schedule", ok_cron, why))
+        secrets_needed |= set(re.findall(r"secrets\.([A-Z][A-Z0-9_]*)", text))
+    nm_set = set(nm)
+    missing = sorted(secrets_needed - nm_set - {"GITHUB_TOKEN"})
+    rows.append(("env.names lists every secret NAME the seeded workflows pass", not missing, f"{len(secrets_needed)} name(s) across {len(cfg['jobs'])} job(s)" if not missing else "missing: " + ", ".join(missing[:8])))
+    for name, why in cfg["manual_only"].items():
+        wf = root / ".github" / "workflows" / (name if name.endswith(".yml") else name + ".yml")
+        text = wf.read_text(encoding="utf-8") if wf.is_file() else ""
+        rows.append((f"manual-only {name}: exists and has no schedule (a person starts it, so it cannot be missed)", bool(text) and "schedule:" not in text and bool(str(why).strip()), str(why)[:90] if text else "workflow file missing"))
+    scheduled = {p.name for p in (root / ".github" / "workflows").glob("*.yml") if "schedule:" in p.read_text(encoding="utf-8")}
+    seeded = {str(j.get("workflow")) for j in cfg["jobs"].values()} | set(cfg.get("not_seeded", {}) or {})
+    rows.append(("every scheduled workflow is seeded (nothing silently left out)", scheduled <= seeded, "all " + str(len(scheduled)) + " scheduled workflow(s) have a job" if scheduled <= seeded else "not seeded: " + ", ".join(sorted(scheduled - seeded))))
     sh = (root / DEPLOY / "takeover.sh")
     body = sh.read_text(encoding="utf-8") if sh.is_file() else ""
     rows.append(("takeover pushes through Git and leases before it runs (no double run)", "lease acquire" in body and "git push" in body and body.index("lease acquire") < body.index("git push"), "lease acquire before the run, git push after"))
@@ -154,7 +221,7 @@ def steps():
     return [
         "ORACLE BACKUP RUNNER: SETUP (once; the only account step is Harish's)",
         "  A. Harish: create an Oracle Cloud Always Free account and one Always Free VM (Ubuntu). Oracle's own sign-up asks for a card to verify identity; the Always Free resources are not charged. If Harish does not want to give Oracle a card, stop here: nothing else in this list can run, and GitHub Actions carries on alone.",
-        "  B. On the VM, as the default user: git clone the repository, then run deploy/oracle/setup.sh (installs Python and git, makes the environment file, installs the systemd timer). Nothing is bought; the free VM is the only machine.",
+        "  B. On the VM, as the default user: git clone the repository, then run: bash deploy/oracle/setup.sh (run it with bash: a file uploaded through the GitHub page does not keep its executable bit; installs Python and git, makes the environment file, installs the systemd timer). Nothing is bought; the free VM is the only machine.",
         "  C. Put the secrets in /etc/contentintel/env on the VM, by the NAMES listed in deploy/oracle/env.names (the same names as the GitHub secrets). Never paste a value anywhere else.",
         "  D. Add a deploy key or token for pushing to the repository on the VM (the same permission a workflow has: contents write). Name it in the environment file as listed.",
         "  E. Run python -m contentintel.oracle_backup on the VM: every row must say ok.",
@@ -162,6 +229,9 @@ def steps():
         "  1. Every keepalive_minutes the timer runs takeover.sh: git pull, read GitHub's public run list, decide per job.",
         "  2. A window GitHub already ran, or that the other runner holds or finished, is skipped. A window GitHub missed, queued too long or failed is taken: the VM acquires the lease, pushes it (a lost push means GitHub or the other runner has it), runs the SAME command, pushes the data, records the window done.",
         "  3. Source of truth: the repository and the Google Sheet / Drive. The VM keeps nothing of its own.",
+        "ORACLE BACKUP RUNNER: SWITCH ON / OFF (owner control)",
+        "  ON  (the default): runner.yaml enabled: true. The VM's timer decides per job as above. OFF: set enabled: false in runner.yaml (commit it); every decision then prints 'switched off' and nothing is run. The VM can stay installed; GitHub Actions is unaffected either way.",
+        "  Whether to create the VM and use it is Harish's later decision; the code, the seeded jobs and these steps are complete and ready to switch on.",
         "ORACLE BACKUP RUNNER: ROLLBACK",
         "  1. Set enabled: false in runner.yaml (or run deploy/oracle/rollback.sh on the VM, which stops the timer). GitHub Actions needs no change: it never stopped being the main runner.",
         "  2. Nothing to restore: each window is recorded done once, so switching back repeats nothing.",
