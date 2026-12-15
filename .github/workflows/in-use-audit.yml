@@ -20,4 +20,5 @@ jobs:
           python -m contentintel.inuse_audit 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           python -m contentintel.premove 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           python -m contentintel.brand_guard 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel.oracle_backup 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           exit "$code"
