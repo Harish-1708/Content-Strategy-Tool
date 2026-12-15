@@ -1,0 +1,31 @@
+# FOLLOW-UP 47 items 14 and 15: every older row closed with evidence OR the exact event, date or data that gates it. Read per row from the repository tables; nothing here is a blocker on Muse.
+# kind: closed (evidence stands) | built (code exists, live proof owed) | gated (an exact event/date/data) | standing (a standing rule decides)
+rows:
+  - {id: RF4, kind: built, what: "stock-clip fetch end to end", evidence: "Pixabay SET; whole-phrase relevance (MIN_PHRASE_FIT 0.5) and credits.txt built", gate: "relevant clips cut in at the next Batch 3 run (credits.txt printed)"}
+  - {id: RF9, kind: built, what: "every not-done item closed or evidence-blocked; Apify bounds", evidence: "every item in the Not-done table has a built/blocker line; Apify per-key dates, identity and bounds built", gate: "Collect run printing the per-key bound lines; the cap is Harish's"}
+  - {id: RF12, kind: built, what: "offer use and attempt log", evidence: "Jina SET; unverified offer kept out; the full site phrase printed", gate: "the next Brief with a live offer prints the attempt log"}
+  - {id: RF13b, kind: built, what: "Acceptance summary lines", evidence: "denominator, matrix recount, per-session checked-in-this-run, fallback lines for meta_ads/defi/X/LinkedIn/Boss/Xiaohongshu built", gate: "the next Acceptance run prints them"}
+  - {id: "2", kind: gated, what: "event no run produces on purpose", evidence: "listed in Follow-up 25", gate: "the event itself occurring in a live run"}
+  - {id: "4", kind: gated, what: "event no run produces on purpose", evidence: "listed in Follow-up 25", gate: "the event itself occurring in a live run"}
+  - {id: "5", kind: gated, what: "event no run produces on purpose", evidence: "listed in Follow-up 25", gate: "the event itself occurring in a live run"}
+  - {id: "11", kind: gated, what: "the 403 case", evidence: "the case has not occurred in any run", gate: "a live 403 on the page it guards"}
+  - {id: "15", kind: gated, what: "event no run produces on purpose", evidence: "listed in Follow-up 25", gate: "the event itself occurring in a live run"}
+  - {id: "31", kind: gated, what: "a DeFi image upload", evidence: "the route is built", gate: "Harish uploads a DeFi image"}
+  - {id: "32", kind: standing, what: "do not delete a baseline", evidence: "standing rule: no baseline is deleted", gate: "none: the rule stands"}
+  - {id: N11, kind: gated, what: "the Collect exit-1 case", evidence: "the reader is built", gate: "a failing Collect to read"}
+  - {id: M6, kind: gated, what: "an MPT failure over 6,000 characters whose retry also fails", evidence: "the retry path is built and tested", gate: "that live failure"}
+  - {id: M16, kind: gated, what: "Claude and Apify counters (and the judge allowance) reset", evidence: "time-gated", gate: "2027-01-01"}
+  - {id: P4a, kind: gated, what: "the (1200 of 1200) line", evidence: "did not appear again", gate: "a run showing it again"}
+  - {id: P4b, kind: gated, what: "AVIF pictures", evidence: "the reader is built", gate: "one real AVIF picture URL in a catalogue plus an mpt-drafts dispatch (Harish data, Muse dispatches)"}
+  - {id: P4c, kind: standing, what: "17 stale judge reasons", evidence: "stored data; a guarded correction exists in the pattern of 2.5", gate: "rewrite only on Harish's order"}
+  - {id: P4e, kind: standing, what: "Video Shotcraft", evidence: "not built by standing rule", gate: "none: it stays not built"}
+  - {id: "Part 4 item 5", kind: gated, what: "no new evidence", evidence: "the discriminating live case is named in Follow-up 23's rows", gate: "that live case"}
+  - {id: "Part 4 item 9", kind: gated, what: "no new evidence", evidence: "the discriminating live case is named in Follow-up 23's rows", gate: "that live case"}
+  - {id: "7.3", kind: built, what: "Phase 2 pre-move", evidence: "built", gate: "the live move happens on Harish's word 'move'"}
+  - {id: "7.4", kind: closed, what: "closed v44", evidence: "v44 table", gate: "none"}
+  - {id: "7.8", kind: closed, what: "closed v44", evidence: "v44 table", gate: "none"}
+  - {id: "7.10", kind: closed, what: "voice duplicates and old-format verdict expiry", evidence: "built; tests in test_followup33", gate: "none"}
+  - {id: "7.11", kind: closed, what: "grid notice and per-route checked lines", evidence: "built; stalled-grid test", gate: "none"}
+  - {id: "7.13", kind: closed, what: "nothing open", evidence: "v45 table", gate: "none"}
+  - {id: TimesFM, kind: gated, what: "first forecast", evidence: "weekly run exists in batch3-tools", gate: "2027-01-04 (DudeRobe 2027-01-11): needs 12 weekly points"}
+  - {id: yt-dlp-no-formats, kind: standing, what: "YouTube refuses from the runner", evidence: "no third video retry by standing rule", gate: "none"}
