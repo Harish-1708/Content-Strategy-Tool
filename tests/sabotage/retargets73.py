@@ -22,7 +22,7 @@ RETARGET = {
     'u57-cfg-provider-switch-missing': ('contentintel/observatory/config.py', '"xkiro", "zhipu", "bazaarlink"', '"xkiro", "bazaarlink"'),
     'u59-direct-provider-expected': ('contentintel/ai/smoke.py', 'if p.id == "claude" or p.direct or p.omniroute or not p.enabled:', 'if p.id == "claude" or p.omniroute or not p.enabled:'),
     'u62-add-claude': (G, 'if p.id == "claude" or p.direct or p.omniroute or not p.enabled:\n                continue', 'if not p.enabled:\n                continue'),
-    'u64-br-pass': ('contentintel/brief.py', 'settings, budget, extras, revise=revise)', 'settings, budget, "", revise=revise)'),
+    'u64-br-pass': ('contentintel/brief.py', 'settings, budget, extras, revise=revise, shapes=_shapes)', 'settings, budget, "", revise=revise, shapes=_shapes)'),
     'u64-voice-lanes-off': ('contentintel/voice.py', 'DEFAULT_SOURCES + (KEYED_LANES if env.get("SCRAPECREATORS_API_KEY") else ()) if s not in self.skipped)', 'DEFAULT_SOURCES if s not in self.skipped)'),
     'u65-rt-pace-flag': ('contentintel/research_tools.py', 'if args.url and (getattr(args, "pace", False) or want_speech) and not path:', 'if False:'),
     'u65-apify-ceilings': ('contentintel/voice.py', 'CEILINGS = {"tiktok": 0.50, "instagram": 0.25, "reddit": 0.25}', 'CEILINGS = {"tiktok": 0.25, "instagram": 0.25, "reddit": 0.25}'),

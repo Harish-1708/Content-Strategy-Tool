@@ -1760,3 +1760,18 @@ U100A = [
     ('u100-eng-obs', 'contentintel/engines.py', '"DROPPED from the chain, kept only as a bake-off candidate (" + OBSCURA_EVIDENCE + ")" if "obscura" not in names', '"IN the chain: check its numbers" if "obscura" not in names', 'Obscura is called in the chain when it is not'),
     ('u100-cli-save', 'contentintel/cli.py', '            _pf.save_order(store.data_dir, _order_state)', '            pass', 'the learned fallback order is never saved'),
 ]
+
+U101A = [
+    ('u101-fill-quote', 'contentintel/brief.py', '    if fill_quotes and kind != "headline":', '    if False and kind != "headline":', 'an empty customer quote is never filled'),
+    ('u101-fill-len', 'contentintel/brief.py', 'usable = [x for x in footage_clips if float(x.get("seconds") or 0) > 0]', 'usable = list(footage_clips)', 'a zero-length clip is cut in'),
+    ('u101-fill-order', 'contentintel/brief.py', 'order = sorted(usable, key=lambda x: (use.get(x["id"], 0), usable.index(x)))', 'order = usable', 'already-used footage is given again first'),
+    ('u101-cred-empty', 'contentintel/stock_clips.py', '    if not used:\n        return ""\n    head', '    head', 'credits are written when no clip was used'),
+    ('u101-cred-used', 'contentintel/batch3_cli.py', '            if r.get("stock_used", 0) > 0:\n                used_concepts.add', '            if True:\n                used_concepts.add', 'credits list clips of concepts that used none'),
+    ('u101-checked', 'contentintel/acceptance.py', 'asked = r["status"] in ("passed", "failed")', 'asked = True', 'a skipped route is called checked in this run'),
+    ('u101-bg-pending', 'contentintel/brand_guard.py', '            if r.get("decision") != "apply":\n                continue', '            if False:\n                continue', 'a pending wrong-brand flag is rewritten'),
+    ('u101-bg-keep', 'contentintel/brand_guard.py', '                if r.get("decision") == "keep":\n                    out.add', '                if r.get("decision") == "zzz":\n                    out.add', 'a kept competitor mention is flagged again'),
+    ('u101-bg-backup', 'contentintel/brand_guard.py', '            Path(str(f) + ".before-brand-fix").write_text(text, encoding="utf-8")\n', '            pass\n', 'a rewritten file keeps no copy of the original'),
+    ('u101-hk-head', 'contentintel/brief.py', '    if kind in VALIDATORS.HEADLINE_KINDS or library is None:\n        return ""\n    shapes', '    if library is None:\n        return ""\n    shapes', 'a headline kind is shown spoken-hook shapes'),
+    ('u101-parked', 'contentintel/acceptance.py', '            if source in PARKED:                                                                   # FOLLOW-UP 46', '            if False:                                                                   # FOLLOW-UP 46', 'a parked source is called a gap with no second route'),
+    ('u101-shapes-wire', 'contentintel/brief.py', 'extras) + ("\\n\\n" + shapes if shapes else "")', 'extras) + ""', 'the writer prompt never carries the hook shapes'),
+]
