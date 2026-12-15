@@ -2,24 +2,24 @@
  "brands": {
   "defi_snacks": {
    "confidence": "high",
-   "kept_items": 162,
-   "tagged_with_a_formula": 67,
-   "winners": 35,
-   "with_signal": 131
+   "kept_items": 222,
+   "tagged_with_a_formula": 89,
+   "winners": 56,
+   "with_signal": 173
   },
   "duderobe": {
    "confidence": "high",
-   "kept_items": 83,
-   "tagged_with_a_formula": 20,
-   "winners": 22,
-   "with_signal": 77
+   "kept_items": 140,
+   "tagged_with_a_formula": 45,
+   "winners": 36,
+   "with_signal": 114
   },
   "swoveralls": {
    "confidence": "high",
-   "kept_items": 131,
-   "tagged_with_a_formula": 35,
-   "winners": 42,
-   "with_signal": 120
+   "kept_items": 162,
+   "tagged_with_a_formula": 42,
+   "winners": 49,
+   "with_signal": 141
   }
  },
  "cross_brand": {
@@ -39,9 +39,9 @@
     ]
    },
    {
-    "formula": "ig:17",
+    "formula": "ig:13",
     "unused_in": [
-     "duderobe"
+     "defi_snacks"
     ],
     "wins_in": [
      "swoveralls"
@@ -95,7 +95,7 @@
       "IB-0184"
      ],
      "duderobe": [
-      "IB-0679"
+      "IB-0817"
      ],
      "swoveralls": [
       "IB-0724",
@@ -132,7 +132,7 @@
      "swoveralls": [
       "IB-0721",
       "IB-0428",
-      "IB-0389"
+      "IB-1073"
      ]
     },
     "wins_in": [
@@ -142,11 +142,11 @@
     ]
    },
    {
-    "adapt": "Every brand that has data already uses ig:16 The Verbatim Question (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+    "adapt": "Every brand that has data already uses ig:16 The Verbatim Question (it wins in defi_snacks/duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
     "adapt_by_brand": {
-     "defi_snacks": "Every brand that has data already uses ig:16 The Verbatim Question (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
-     "duderobe": "Every brand that has data already uses ig:16 The Verbatim Question (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
-     "swoveralls": "Every brand that has data already uses ig:16 The Verbatim Question (it wins in defi_snacks/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one"
+     "defi_snacks": "Every brand that has data already uses ig:16 The Verbatim Question (it wins in defi_snacks/duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+     "duderobe": "Every brand that has data already uses ig:16 The Verbatim Question (it wins in defi_snacks/duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+     "swoveralls": "Every brand that has data already uses ig:16 The Verbatim Question (it wins in defi_snacks/duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one"
     },
     "formula": "ig:16",
     "kind": "wins in several brands",
@@ -156,12 +156,18 @@
      "defi_snacks": [
       "IB-0734"
      ],
+     "duderobe": [
+      "IB-0708",
+      "IB-0495",
+      "IB-0861"
+     ],
      "swoveralls": [
       "IB-0537"
      ]
     },
     "wins_in": [
      "defi_snacks",
+     "duderobe",
      "swoveralls"
     ]
    },
@@ -178,7 +184,9 @@
     ],
     "winning_items": {
      "defi_snacks": [
-      "IB-0302"
+      "IB-0302",
+      "IB-0225",
+      "IB-0323"
      ],
      "swoveralls": [
       "IB-0412"
@@ -241,19 +249,19 @@
     ]
    },
    {
-    "adapt": "For DudeRobe: keep the structure of ig:17 Head To Head (it wins in swoveralls); write the hook about The SheRobe, The BroThrow, Mom & LittleDude, in DudeRobe's own voice and rules file, with only claims DudeRobe's claim registry has verified; study the winning items of swoveralls, never copy them",
+    "adapt": "For Defi Snacks: keep the structure of ig:13 Before And After, On Screen (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them",
     "adapt_by_brand": {
-     "duderobe": "For DudeRobe: keep the structure of ig:17 Head To Head (it wins in swoveralls); write the hook about The SheRobe, The BroThrow, Mom & LittleDude, in DudeRobe's own voice and rules file, with only claims DudeRobe's claim registry has verified; study the winning items of swoveralls, never copy them"
+     "defi_snacks": "For Defi Snacks: keep the structure of ig:13 Before And After, On Screen (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them"
     },
-    "formula": "ig:17",
+    "formula": "ig:13",
     "kind": "could transfer",
-    "name": "Head To Head",
+    "name": "Before And After, On Screen",
     "unused_in": [
-     "duderobe"
+     "defi_snacks"
     ],
     "winning_items": {
      "swoveralls": [
-      "IB-0654"
+      "IB-0803"
      ]
     },
     "wins_in": [
@@ -261,9 +269,9 @@
     ]
    },
    {
-    "adapt": "For Defi Snacks: keep the structure of ig:24 The Reveal (it wins in duderobe); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of duderobe, never copy them For Swoveralls: keep the structure of ig:24 The Reveal (it wins in duderobe); write the hook about Swoveralls - Garden Party - Coming Soon!, Swovie Shorts - Garden Party - Coming Soon!, Swovie Shorts - Color Riot, in Swoveralls's own voice and rules file, with only claims Swoveralls's claim registry has verified; study the winning items of duderobe, never copy them",
+    "adapt": "For Defi Snacks: keep the structure of ig:24 The Reveal (it wins in duderobe); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of duderobe, never copy them For Swoveralls: keep the structure of ig:24 The Reveal (it wins in duderobe); write the hook about Swoveralls - Garden Party - Coming Soon!, Swovie Shorts - Garden Party - Coming Soon!, Swovie Shorts - Color Riot, in Swoveralls's own voice and rules file, with only claims Swoveralls's claim registry has verified; study the winning items of duderobe, never copy them",
     "adapt_by_brand": {
-     "defi_snacks": "For Defi Snacks: keep the structure of ig:24 The Reveal (it wins in duderobe); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of duderobe, never copy them",
+     "defi_snacks": "For Defi Snacks: keep the structure of ig:24 The Reveal (it wins in duderobe); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of duderobe, never copy them",
      "swoveralls": "For Swoveralls: keep the structure of ig:24 The Reveal (it wins in duderobe); write the hook about Swoveralls - Garden Party - Coming Soon!, Swovie Shorts - Garden Party - Coming Soon!, Swovie Shorts - Color Riot, in Swoveralls's own voice and rules file, with only claims Swoveralls's claim registry has verified; study the winning items of duderobe, never copy them"
     },
     "formula": "ig:24",
@@ -275,7 +283,9 @@
     ],
     "winning_items": {
      "duderobe": [
-      "IB-0088"
+      "IB-0402",
+      "IB-0244",
+      "IB-0048"
      ]
     },
     "wins_in": [
@@ -283,9 +293,9 @@
     ]
    },
    {
-    "adapt": "For Defi Snacks: keep the structure of ig:4 The Replacement (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them For DudeRobe: keep the structure of ig:4 The Replacement (it wins in swoveralls); write the hook about The SheRobe, The BroThrow, Mom & LittleDude, in DudeRobe's own voice and rules file, with only claims DudeRobe's claim registry has verified; study the winning items of swoveralls, never copy them",
+    "adapt": "For Defi Snacks: keep the structure of ig:4 The Replacement (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them For DudeRobe: keep the structure of ig:4 The Replacement (it wins in swoveralls); write the hook about The SheRobe, The BroThrow, Mom & LittleDude, in DudeRobe's own voice and rules file, with only claims DudeRobe's claim registry has verified; study the winning items of swoveralls, never copy them",
     "adapt_by_brand": {
-     "defi_snacks": "For Defi Snacks: keep the structure of ig:4 The Replacement (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them",
+     "defi_snacks": "For Defi Snacks: keep the structure of ig:4 The Replacement (it wins in swoveralls); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of swoveralls, never copy them",
      "duderobe": "For DudeRobe: keep the structure of ig:4 The Replacement (it wins in swoveralls); write the hook about The SheRobe, The BroThrow, Mom & LittleDude, in DudeRobe's own voice and rules file, with only claims DudeRobe's claim registry has verified; study the winning items of swoveralls, never copy them"
     },
     "formula": "ig:4",
@@ -305,9 +315,9 @@
     ]
    },
    {
-    "adapt": "For Defi Snacks: keep the structure of ig:5 Time Collapse (it wins in duderobe); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of duderobe, never copy them For Swoveralls: keep the structure of ig:5 Time Collapse (it wins in duderobe); write the hook about Swoveralls - Garden Party - Coming Soon!, Swovie Shorts - Garden Party - Coming Soon!, Swovie Shorts - Color Riot, in Swoveralls's own voice and rules file, with only claims Swoveralls's claim registry has verified; study the winning items of duderobe, never copy them",
+    "adapt": "For Defi Snacks: keep the structure of ig:5 Time Collapse (it wins in duderobe); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of duderobe, never copy them For Swoveralls: keep the structure of ig:5 Time Collapse (it wins in duderobe); write the hook about Swoveralls - Garden Party - Coming Soon!, Swovie Shorts - Garden Party - Coming Soon!, Swovie Shorts - Color Riot, in Swoveralls's own voice and rules file, with only claims Swoveralls's claim registry has verified; study the winning items of duderobe, never copy them",
     "adapt_by_brand": {
-     "defi_snacks": "For Defi Snacks: keep the structure of ig:5 Time Collapse (it wins in duderobe); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of duderobe, never copy them",
+     "defi_snacks": "For Defi Snacks: keep the structure of ig:5 Time Collapse (it wins in duderobe); write the hook about DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, Melting Insurance, in Defi Snacks's own voice and rules file, with only claims Defi Snacks's claim registry has verified; study the winning items of duderobe, never copy them",
      "swoveralls": "For Swoveralls: keep the structure of ig:5 Time Collapse (it wins in duderobe); write the hook about Swoveralls - Garden Party - Coming Soon!, Swovie Shorts - Garden Party - Coming Soon!, Swovie Shorts - Color Riot, in Swoveralls's own voice and rules file, with only claims Swoveralls's claim registry has verified; study the winning items of duderobe, never copy them"
     },
     "formula": "ig:5",
@@ -336,7 +346,7 @@
    "ig:26"
   ]
  },
- "generated_at": "2026-12-07T20:29:43Z",
+ "generated_at": "2026-12-15T03:11:24Z",
  "weights": {
   "evidence": 0.1,
   "feasibility": 0.15,
