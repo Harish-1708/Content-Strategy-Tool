@@ -1,0 +1,58 @@
+name: Brand fix
+# FOLLOW-UP 48 (owner decision 2026-12-15: DeFi and Swoveralls must not mention DudeRobe; find the root cause and fix it, not just flag it).
+# ROOT CAUSE: Research tools was dispatched with the topic "DudeRobe" for all brands, and an explicit topic was asked for EVERY brand, so DeFi's audience voice got 166 DudeRobe items and Swoveralls' 17; the idea bank then copied the strongest voice line into `people_say`.
+# PREVENTION is in the code (a topic or competitor that names another brand is asked only for that brand; such items are never saved as a brand's voice; the idea bank ignores them).
+# THIS button cleans what is already stored: it moves those voice items and clears those `people_say` lines, keeping every original in data/<brand>/extras/wrong_brand_removed.json (nothing is deleted), then prints the monitor.
+# No model, no network, no secret. Safe to run again: a clean store changes nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogue-data
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Fix the wrong-brand data and print the monitor
+        run: |
+          set -o pipefail
+          { echo "### Brand fix"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          code=0
+          python -m contentintel.brand_guard 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Save the data
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "brand-fix"
+          git config user.email "brand-fix@users.noreply.github.com"
+          git add -f data
+          if git diff --cached --quiet; then
+            echo "No data changes to save."
+          else
+            git commit -m "Brand fix $(date -u +%Y-%m-%dT%H:%MZ)"
+            bash .github/scripts/push-with-retry.sh
+          fi
+
+      - name: Keep the unsaved data (only when the save failed)
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unsaved-data
+          path: unsaved-data/
+          if-no-files-found: ignore
+          retention-days: 14
