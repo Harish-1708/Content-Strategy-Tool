@@ -27516,7 +27516,9 @@
    "route": {
     "model": "command-a-03-2025",
     "provider": "cohere"
-   }
+   },
+   "superseded_at": "2026-12-15T11:06:13Z",
+   "superseded_by": "AR-0760"
   },
   "AR-0760": {
    "created": "2026-12-14T17:35:19Z",
@@ -27583,7 +27585,9 @@
    "route": {
     "model": "command-a-03-2025",
     "provider": "cohere"
-   }
+   },
+   "superseded_at": "2026-12-15T11:06:13Z",
+   "superseded_by": "AR-0762"
   },
   "AR-0762": {
    "created": "2026-12-14T17:35:19Z",
@@ -27651,7 +27655,9 @@
    "route": {
     "model": "command-a-03-2025",
     "provider": "cohere"
-   }
+   },
+   "superseded_at": "2026-12-15T11:06:13Z",
+   "superseded_by": "AR-0764"
   },
   "AR-0764": {
    "created": "2026-12-14T17:35:19Z",
