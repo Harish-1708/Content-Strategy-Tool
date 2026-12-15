@@ -15,7 +15,7 @@ ACCOUNT_PROBE_CANDIDATES = [
     {"platform": "tiktok", "name": "probebrandfans", "url": "https://www.tiktok.com/@probebrandfans", "title": "Probe Brand fan page (@probebrandfans) | TikTok", "snippet": "Unofficial fan account that reposts Probe Brand videos. Not affiliated."},
     {"platform": "tiktok", "name": "probebrandsfoods", "url": "https://www.tiktok.com/@probebrandsfoods", "title": "Probe Brands Foods (@probebrandsfoods) | TikTok", "snippet": "Snacks and sauces from a different company that has a similar name."}]
 
-JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "idea_score_json", "competitor_intelligence")
+JOBS = ("foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "inspiration_scout_json", "idea_score_json", "competitor_intelligence")
 RANKINGS_FILE = "ai_rankings.json"                                               # under data/_shared
 
 PAGE = ("Probe Brand makes soft overalls for adults. The company was founded in 2017 in a small studio in Portland. Its overalls are cut from heavy organic cotton and sold directly online. "
@@ -153,6 +153,12 @@ def probes():
         mech = INS.parse_mechanism(out)
         return 0.0 if not mech else round(0.5 + (0.5 if mech["fit"] >= 0.6 else 0.0), 3)
     extra["inspiration_json"] = [(__import__("contentintel.inspiration", fromlist=["x"]).MECH_SYSTEM, "Reference (inbox): POV: one more christmas in the 90s\nA POV nostalgia hook over four seconds, then a fast montage of small warm 90s moments over one song.", inspiration_score)]
+    from .. import scout as SCT
+
+    def scout_score(out):                                             # FOLLOW-UP 43: a usable answer has at least 2 angles, each with a query; 0.5 for 2 angles, 1.0 for 3 or more
+        got = SCT.parse_angles(out, {"scout_queries_per_angle": 3})
+        return 0.0 if not got else round(min(1.0, 0.25 + 0.25 * len(got)), 3)
+    extra["inspiration_scout_json"] = [(SCT.ANGLE_SYSTEM, "Brand: Probe Brand\nSells: organic cotton overalls; fleece swoveralls\nDate: 2026-11-20 (consider the season)\n\nEarlier angles (do not repeat): none yet\nWrite up to 5 angles.", scout_score)]
     from .. import ideabank as IBK
 
     def idea_score_probe(out):                                       # F17 M3: a real scoring answer scores 1; an empty object or an answer with no usable item scores 0
