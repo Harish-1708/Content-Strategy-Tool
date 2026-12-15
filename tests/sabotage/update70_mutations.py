@@ -1775,3 +1775,19 @@ U101A = [
     ('u101-parked', 'contentintel/acceptance.py', '            if source in PARKED:                                                                   # FOLLOW-UP 46', '            if False:                                                                   # FOLLOW-UP 46', 'a parked source is called a gap with no second route'),
     ('u101-shapes-wire', 'contentintel/brief.py', 'extras) + ("\\n\\n" + shapes if shapes else "")', 'extras) + ""', 'the writer prompt never carries the hook shapes'),
 ]
+
+U102A = [
+    ('u102-cp-rank', 'contentintel/creative_plan.py', 'sorted(r.get("rank") for r in repos) == list(range(1, len(repos) + 1)) and len(repos) == 9', 'True', 'a duplicate or missing rank in the Creative plan passes'),
+    ('u102-cp-proof', 'contentintel/creative_plan.py', 'str(r.get("proof_line", "")).startswith("creative proof:")', 'True', 'a Creative entry with no proof line passes'),
+    ('u102-cp-parked', 'contentintel/creative_plan.py', 'sorted(p.get("id") for p in plan.get("parked_stay_parked") or []) == sorted(EXPECTED_PARKED)', 'True', 'a parked repository dropped from the plan passes'),
+    ('u102-cp-gate', 'contentintel/creative_plan.py', 'if not plan.get("batch3_proven"):', 'if False:', 'the Batch 3 gate is not named on the Creative entries'),
+    ('u102-cp-open', 'contentintel/creative_plan.py', 'open_ = "OPEN" if plan.get("batch3_proven") and plan.get("harish_go") else "CLOSED"', 'open_ = "OPEN" if plan.get("batch3_proven") or plan.get("harish_go") else "CLOSED"', 'one switch alone opens the Creative gate'),
+    ('u102-ba-four', 'contentintel/browser_accounts.py', 'all(x.get("dummy_accounts") is True for x in b.values()) and len(b) == 4', 'True', 'a browser switched off the dummy accounts passes'),
+    ('u102-ba-list', 'contentintel/browser_accounts.py', 'sorted(b) == sorted(FOUR)', 'True', 'a browser missing from the dummy-account record passes'),
+    ('u102-ba-event', 'contentintel/browser_accounts.py', 'for k in ("route", "proof_line", "needed_event", "never"))', 'for k in ("route",))', 'a password-backup proof without its needed event passes'),
+    ('u102-ba-secret', 'contentintel/browser_accounts.py', 'not any(w in text.lower() for w in ("password:", "cookie=", "sessionid", "token:"))', 'True', 'a password value in the file passes'),
+    ('u102-rl-ids', 'contentintel/rows_ledger.py', 'all(i in ids for i in REQUIRED_IDS)', 'True', 'a named older row missing from the ledger passes'),
+    ('u102-rl-gate', 'contentintel/rows_ledger.py', 'str(r.get("gate")) != "none" for r in rows if r.get("kind") in ("built", "gated")', 'True for r in rows', 'a gated row with no exact gate passes'),
+    ('u102-rl-kind', 'contentintel/rows_ledger.py', 'all(r.get("kind") in KINDS for r in rows)', 'True', 'a row with an unknown kind passes'),
+    ('u102-wf-print', '.github/workflows/in-use-audit.yml', '          python -m contentintel.creative_plan 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?\n', '', 'the In-use audit stops printing the Creative plan'),
+]
