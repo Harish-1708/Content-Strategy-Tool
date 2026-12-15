@@ -1,0 +1,72 @@
+# FOLLOW-UP 47 item 19: the Creative Studio "later" plan and its order. A PLAN and a gate, not a build: nothing here runs, spends or installs.
+# Source of every decision: the merged plan approved 2026-11-14 (Stage-B-34-Repos-Integration-Table) and docs/third-party-licences.md.
+# Owner controls (set by Harish in this file, in GitHub's editor):
+#   batch3_proven: false     # becomes true only after the big test proves Batch 3 live (Pixabay, MPT Drive, OpenMontage); the plan is gated on it
+#   harish_go: false         # becomes true when Harish says go
+# Rules that hold for every entry: free-first (research and patterns before anything is built), no paid service and no GPU, owner ON by default once built,
+# one repo at a time in the order below, each with its external-vs-rebuild decision, where it would be used and the proof line the run must print.
+batch3_proven: false
+harish_go: false
+no_further_batches: "No Batch 4, 6 or 7 exists: the Creative repos below are the whole later list."
+order_rule: "Most useful first for a marketing agency under the free-first, no-paid, no-GPU rules: free and headless-testable on a GitHub runner first; then pattern-only; then anything with a licence or host question; last anything that needs a GPU or a paid hosted API."
+repos:
+  - {rank: 1, id: openfilm, repo: openfilm/openfilm, decision: external, how: "npx CLI: an agent writes film.html, the CLI renders it", licence: "Apache-2.0 or MIT: free to use",
+     where_used: "briefs to short film drafts beside the storyboard slideshow (Batch 3 render step)",
+     proof_line: "creative proof: openfilm: headless `openfilm render` on a GitHub runner produced <seconds> s of video, <bytes> bytes, from a brief's film.html",
+     why_this_rank: "free, no GPU, the one entry that can be proven on a runner with no money; it also reuses the render and Drive-keep path Batch 3 already proves",
+     gate_extra: "a headless `openfilm render` trial on a GitHub runner (the only open question)"}
+  - {rank: 2, id: flick, repo: creatorberry/flick, decision: "pattern only (decided in, as a pattern; out as a dependency)", how: "scene-spec.json: script to scenes to Remotion; the repository's own Remotion render (remotion_render.py) already exists",
+     licence: "Apache-2.0 or MIT: free to use",
+     where_used: "the storyboard's scene list: a brief's concepts written as a scene-spec before they are rendered",
+     proof_line: "creative proof: flick pattern: <n> concept(s) of the brief written as scene-spec.json and rendered by the existing Remotion step",
+     why_this_rank: "costs no new dependency: Muse's research says pattern only and the repository already renders with Remotion, so the evidence for 'in as a pattern, out as software' is that nothing needs installing",
+     gate_extra: "none beyond the shared gates"}
+  - {rank: 3, id: animate, repo: cth9191/animate, decision: external, how: "a skill plus Node tools: short animated videos written in code (hooks, product reels, explainers)", licence: "Apache-2.0 or MIT: free to use",
+     where_used: "hook animations and product reels for briefs",
+     proof_line: "creative proof: animate: headless render of one animation on a runner produced <seconds> s, <bytes> bytes",
+     why_this_rank: "free and headless-testable like openfilm but the project is immature, so it follows the two safer entries",
+     gate_extra: "a headless trial (the project is immature)"}
+  - {rank: 4, id: hypit, repo: hypit-ai/hypit, decision: "external (agent skill): its hook and research parts only", how: "viral-video cloning engine: brief to finished video, 50 hook variants, research of a viral competitor video",
+     licence: "modified Apache-2.0: free for the owner's own organisation; a hosted service for others needs a commercial licence",
+     where_used: "the hook variants and the competitor-video research feed the Brief and Inspiration; its video generation is NOT used (it needs a GPU or a paid generation API)",
+     proof_line: "creative proof: hypit: <n> hook variant(s) from a brief, <m> accepted by the formula check; generation not used (no GPU, no paid API)",
+     why_this_rank: "the text parts are free and fit the hook work already in the Brief; the generation part is out under the no-paid, no-GPU rule",
+     gate_extra: "keep to the agency's own use (the licence's commercial limit is for a hosted service sold to others)"}
+  - {rank: 5, id: lemo, repo: lemomo-ai/lemo-opuscar, decision: external, how: "a library and a skill: hero films from a style, a narrator and a length (99 code-made film styles)",
+     licence: "styles CC BY-NC 4.0 (non-commercial; credit); third-party assets keep their own",
+     where_used: "hero films only (30 to 60 minutes and many tokens per film, Claude-only)",
+     proof_line: "creative proof: lemo: one film written from a style, <minutes> min, <tokens> tokens; the style's licence line kept with it",
+     why_this_rank: "free to try but the styles are non-commercial and every client film is commercial work: an open licence question, and a Claude-only token cost",
+     gate_extra: "Harish's decision on the non-commercial styles licence (agency client work is commercial); Claude-only cost accepted"}
+  - {rank: 6, id: voicestudio_app, repo: debpalash/voicestudio, decision: "external (full app); the second use of the repo already used for transcription (counted once)", how: "narration, voiceover and dubbing in the full app",
+     licence: "AGPL-3.0: fine for the owner's own use; not as a service for others",
+     where_used: "narration and voiceover for drafts",
+     proof_line: "creative proof: voicestudio app: one narration of a brief's script, <seconds> s, produced on a host",
+     why_this_rank: "free but the full app does not fit GitHub Actions: it needs a host machine (the same host question as the Oracle VM, which is Harish's later decision)",
+     gate_extra: "a host machine for the app (Harish's decision; not available on Actions)"}
+  - {rank: 7, id: qwen_image, repo: QwenLM/Qwen-Image-2.1, decision: "external, hosted API only (local weights are research-only)", how: "hero images, thumbnails, product-faithful edits, text-heavy graphics",
+     licence: "Qwen Research License: research and evaluation only for the local weights; the hosted API is commercial",
+     where_used: "a hero image shipped with a brief",
+     proof_line: "creative proof: qwen-image: one hero image from the hosted API, <cost> dollars, licence line kept",
+     why_this_rank: "the hosted API is paid and local use is non-commercial: blocked by the no-paid rule until Harish allows a paid call",
+     gate_extra: "Harish allows a paid hosted-API call (the no-paid rule)"}
+  - {rank: 8, id: latentsync, repo: bytedance/LatentSync, decision: "external via a hosted API only (never self-hosted)", how: "lip-sync for localised or corrected lines",
+     licence: "Apache-2.0 or MIT: free to use (the model needs a GPU)",
+     where_used: "lip-sync of a corrected line in a creator video",
+     proof_line: "creative proof: latentsync: one clip lip-synced through a hosted API, <seconds> s, <cost> dollars",
+     why_this_rank: "GPU-heavy and stale (last commit June 2025): only through a paid hosted API, so it waits behind the allowed-spend decision",
+     gate_extra: "Harish allows a paid hosted-API call; never self-hosted"}
+  - {rank: 9, id: muapi, repo: anil-matcha/open-generative-ai, decision: "external as an API (MuAPI), not the app", how: "a media-model pool (400+ image and video models) used as the host for generation and lip-sync",
+     licence: "service terms (a paid middleman)",
+     where_used: "the host behind latentsync and any other hosted model",
+     proof_line: "creative proof: muapi: one call to a hosted model, <cost> dollars, brand-safety check passed before use",
+     why_this_rank: "a paid middleman with 'no filters' (a brand-safety risk: the claim checks and Harish's review are the filter): last, and only after a pricing trial Harish allows",
+     gate_extra: "a pricing trial allowed by Harish; claim checks and review stay the filter"}
+parked_stay_parked:
+  - {id: ruflo, why: "an interactive coding harness: the wrong layer for a headless Actions CLI (rejected)"}
+  - {id: facebook-ads-library-mcp, why: "rejected as software; Meta Ad Library reads go through the alternative routes (backup lane only)"}
+  - {id: LightX2V, why: "image generation only; no image step exists and there is no GPU (parked)"}
+  - {id: open-higgsfield, why: "no licence file, so no right to reuse (rejected)"}
+  - {id: ego-lite, why: "macOS or Windows desktop only, no Linux build (parked until a host exists)"}
+  - {id: FreeVideo, why: "needs a GPU host Harish does not have (parked)"}
+  - {id: open-seo, why: "rejected as an app; a $1 trial then a $50 top-up is Harish's decision and was not taken (parked)"}

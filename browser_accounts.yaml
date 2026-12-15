@@ -1,0 +1,14 @@
+# FOLLOW-UP 47 section 13: the owner's decision of 2026-12-15 on the dummy accounts. All four browsers may use them, as before: agent-browser, Lightpanda, Obscura and Chrome. Not agent-browser only. No decision is pending.
+# The dummy account is the agency's own dummy account (never a client's, never a real person's). Each browser reads under the SAME limits: the stored cookie session, the Sessions verdict, the shared gap and daily page cap, the shared page log, one page then stop at a wall.
+# No disguised second browser identity exists or is built (stopped by the automatic safety check since v27); this file does not change that.
+decision: {date: "2026-12-15", by: Harish, text: "All browsers we use (agent-browser, Lightpanda, Obscura and Chrome) may use the dummy accounts, as before. Not agent-browser only. No decision pending."}
+browsers:
+  - {id: agent-browser, dummy_accounts: true, logged_in_route: "python -m contentintel observatory agent-browser-trial --site <instagram|tiktok|facebook> --url <page>", proof_line: "agent-browser-trial: <site>: READ: ... (gate: ...)", needs: "a stored cookie session the Sessions check has not REJECTED; one real page URL of the dummy account's site"}
+  - {id: lightpanda, dummy_accounts: true, logged_in_route: "the Collect browser step with engine lightpanda (the engine chain's logged-in lane)", proof_line: "engine lightpanda: <site>: read with the stored session, <n> chars", needs: "the same stored cookie session; a Collect run that reaches the engine"}
+  - {id: obscura, dummy_accounts: true, logged_in_route: "the Collect browser step with engine obscura (the engine chain's logged-in lane)", proof_line: "engine obscura: <site>: read with the stored session, <n> chars", needs: "the same stored cookie session; a Collect run that reaches the engine"}
+  - {id: chrome, dummy_accounts: true, logged_in_route: "the Collect browser step with Chrome (the default browser lane)", proof_line: "browser chrome: <site>: read with the stored session, <n> chars", needs: "the same stored cookie session"}
+password_backup_proof:
+  route: "python -m contentintel observatory sessions --what password-backup --key <platform> (the Sessions password backup workflow, owner-triggered only)"
+  proof_line: "password backup: <platform>: ACCEPTED after a real login"
+  needed_event: "a real backup: a platform whose cookie session cannot be proved three checks in a row (UNCONFIRMED or CANNOT CHECK) or is REJECTED or EXPIRED, with the username and password saved as secrets; at most one attempt per platform in 7 days and two a month"
+  never: "no solving a code or a puzzle, no second try, no schedule; nothing in the proof prints a password or a cookie value"
