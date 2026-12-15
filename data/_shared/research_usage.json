@@ -44,7 +44,7 @@
   "seed_judge_calls": 72,
   "serpapi": 94,
   "serper_dev": 386,
-  "tavily": 118,
+  "tavily": 127,
   "voice_apify_items": 1012
  },
  "months": {
@@ -83,7 +83,7 @@
    "seed_judge_calls": 71,
    "serpapi": 48,
    "serper_dev": 250,
-   "tavily": 72,
+   "tavily": 81,
    "voice_apify_items": 504
   }
  }
