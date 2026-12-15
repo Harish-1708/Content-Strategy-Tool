@@ -232,6 +232,11 @@ def _web_mechanism_search(env):
     return search
 
 
+def _job_client_for(client, job):
+    """The routed client asking the lane ranked for ONE job; any other client is returned as it is."""
+    return client.for_job(job) if callable(getattr(client, "for_job", None)) else client
+
+
 def run_inspiration(args, store, now, client=None, archive=None):
     """F16 N4: the inspiration lane. References from outside the brands' own corner (the owner's inbox, public archive queries, posts the brand filter set aside) are judged on creative MECHANISM and adapted to EVERY brand
     folder; saved as data/_shared/inspiration.json (proposals only). Brand-agnostic: the brand list is the folders under brands/."""
@@ -261,6 +266,31 @@ def run_inspiration(args, store, now, client=None, archive=None):
     if client is None:
         print("inspiration: no model is available in this run (no free provider credential and no Claude key), so nothing was judged")
         return 1
+    from . import scout as SCOUT
+    sc = SCOUT.controls(cfg)
+    print(SCOUT.controls_line(sc))
+    scout_refs, scout_angles, scout_state = [], [], SCOUT.load_state(args.data_dir)
+    if sc["scout_enabled"]:                                                                                # FOLLOW-UP 43 section 8: the AI scout; a failure of any part leaves the fixed-query route to carry on alone
+        scout_client = _job_client_for(client, SCOUT.JOB)
+        print(SCOUT.staleness_line(scout_state, now, sc))
+        try:
+            evidence = [SCOUT.brand_evidence(b["slug"], args.data_dir, args.brands_dir, now, b) for b in brands]
+            scout_angles, sl = SCOUT.derive(scout_client, evidence, now, scout_state, sc)
+            for line in sl:
+                print(line)
+            print(SCOUT.chosen_line(str(Path(args.data_dir) / "_shared"), str(getattr(scout_client, "last_route", "") or "")))
+            if scout_angles:
+                print("inspiration scout angles this run: " + " | ".join(a["angle"] for a in scout_angles))
+                scout_refs, fl = SCOUT.follow_threads(scout_client, scout_angles, cfg, sc, {INS._key(r["title"] or r["text"]) for r in refs},
+                                                      archive or (lambda q, n: RA.search(q, n)), yt_search, web_search)
+                for line in fl:
+                    print(line)
+                refs = SCOUT.merge(refs, scout_refs)
+        except Exception as exc:                                                                           # noqa: BLE001 - the scout never fails the run
+            print(f"inspiration scout: failed ({exc.__class__.__name__}: {str(exc)[:100]}); the fixed-query route carries on alone this run")
+            scout_refs, scout_angles = [], []
+    else:
+        print("inspiration scout: switched off in inspiration.yaml (scout_enabled: false); the fixed-query route runs alone")
     path = Path(args.data_dir) / INS.SHARED
     try:
         previous = json.loads(path.read_text(encoding="utf-8"))
@@ -282,6 +312,11 @@ def run_inspiration(args, store, now, client=None, archive=None):
         for n in notes:
             if str(n).startswith("inspiration: web query") and "failed" in str(n):
                 said.setdefault("web", "a search failed this run: " + str(n)[:140])
+    if scout_angles:
+        a_lines, a_res = SCOUT.angle_lines(scout_refs, record)
+        for line in a_lines:
+            print(line)
+        SCOUT.save_state(args.data_dir, now, scout_state, scout_angles, a_res, sc)
     for line in INS.source_lines(record, gathered, said):                                                  # FOLLOW-UP 39 item 1: per source, from the saved record, a 0 always has its exact reason
         print(line)
     path.parent.mkdir(parents=True, exist_ok=True)

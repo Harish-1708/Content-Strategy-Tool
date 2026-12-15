@@ -15,7 +15,9 @@ import yaml
 CONFIG = "inspiration.yaml"
 SHARED = Path("_shared") / "inspiration.json"
 KEEP = 80
-DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25}, "youtube_queries_per_run": 5, "youtube_per_query": 6, "web_queries_per_run": 2, "web_per_query": 5, "web_sites": ["", "tiktok.com", "instagram.com"]}
+DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25}, "youtube_queries_per_run": 5, "youtube_per_query": 6, "web_queries_per_run": 2, "web_per_query": 5, "web_sites": ["", "tiktok.com", "instagram.com"],
+            "scout_enabled": True, "scout_angles": 6, "scout_queries_per_angle": 2, "scout_max_queries": 24, "scout_max_rounds": 2, "scout_follow_per_round": 4, "scout_per_query": 5, "scout_deadline_seconds": 240,
+            "scout_refresh_days": 7, "scout_drop_after": 3, "scout_recent_runs": 5, "scout_max_tokens": 1800}
 MARKETING_VERSION = 2                                                                # F27 2.3: a judgment made by an older prompt is made again (the first one gave 0.8 resonance to 77 of 80 references)
 BATCH = 8                                                                            # references judged side by side in ONE call, so the model has to rank them against each other
 
