@@ -3,19 +3,19 @@
  "brief_title": "Swoveralls Carousel Ad Concepts for Meta",
  "cost_usd": 0.0,
  "drive_links": {
-  "slideshow 1": "https://drive.google.com/file/d/13VD2MTHtj7ML6yTo0vt11hPwWjbEFMZu/view",
-  "slideshow 2": "https://drive.google.com/file/d/1ed00_iLwNZpARnZoyfsnJ826sukZc7ia/view",
-  "slideshow 3": "https://drive.google.com/file/d/1dsV1LTH27hF2GpVAW1nDD2pioCFUCKmw/view",
-  "slideshow 4": "https://drive.google.com/file/d/1EMKJmonIWL-G1dVz_Gikj0cuqc8-ltrs/view",
-  "slideshow 5": "https://drive.google.com/file/d/17yNjeobN9to0WKZBYfPTWbqd6oI-XEZP/view",
-  "slideshow 6": "https://drive.google.com/file/d/109N_X_PMA-z5PPiF3l1PipUdnNOySI_Q/view",
-  "slideshow 7": "https://drive.google.com/file/d/1DW30LdVa6czsSkIl2tcrorCYJnxiu9sC/view",
-  "slideshow 8": "https://drive.google.com/file/d/1ylCR2eguCpoEV-ckgh__684NxnJsyPzT/view"
+  "slideshow 1": "https://drive.google.com/file/d/1aCTN6RU1_CPGfwRyfYaHHO-vtMkKZpjt/view",
+  "slideshow 2": "https://drive.google.com/file/d/1kRTVu4gtb6L1DRrzhXlxfIeJNcvBMf_u/view",
+  "slideshow 3": "https://drive.google.com/file/d/1gjYuc6DamQ77S2akIPj8GwiVHUc55zYV/view",
+  "slideshow 4": "https://drive.google.com/file/d/1BQ5iY9iCOAzEiamIi7xeW7VC3VFogJe9/view",
+  "slideshow 5": "https://drive.google.com/file/d/1nJqErWPIwEMI84m9CTrZBT089RHewQhJ/view",
+  "slideshow 6": "https://drive.google.com/file/d/1sXvAtNjY_3UTfxaoRKVp4APzT3GyAFGw/view",
+  "slideshow 7": "https://drive.google.com/file/d/1vVrhj49QoDYJ2KuSK6ZkRdT_wCbRDRuu/view",
+  "slideshow 8": "https://drive.google.com/file/d/1y7vg-OOGhKYbgqx7WXk6EWat94KzRLAP/view"
  },
- "ended": "2026-12-14T15:24:23.351000Z",
- "run": "openmontage-swoveralls-2026-12-14",
- "seconds": 105.351,
- "started": "2026-12-14T15:22:38Z",
+ "ended": "2026-12-15T14:57:53.667000Z",
+ "run": "openmontage-swoveralls-2026-12-15",
+ "seconds": 91.667,
+ "started": "2026-12-15T14:56:22Z",
  "status": "complete",
  "steps": [
   {
@@ -61,7 +61,7 @@
    "note": "",
    "output": "8 clip(s) made, 0 failed",
    "provider": "",
-   "seconds": 84.754,
+   "seconds": 69.561,
    "status": "ok",
    "step": "render",
    "tool": "storyboard slideshow"
@@ -73,7 +73,7 @@
    "note": "",
    "output": "8 of 8 clip(s) have a readable length",
    "provider": "",
-   "seconds": 0.297,
+   "seconds": 0.357,
    "status": "ok",
    "step": "quality gate",
    "tool": "clip length"

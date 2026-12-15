@@ -1,17 +1,17 @@
 {
- "brief": "BR-0017",
+ "brief": "BR-0019",
  "brief_title": "DudeRobe Christmas Gift for Mum",
  "cost_usd": 0.0,
- "ended": "2026-12-14T15:22:38.001000Z",
- "run": "openmontage-duderobe-2026-12-14",
- "seconds": 0.001,
- "started": "2026-12-14T15:22:38Z",
+ "ended": "2026-12-15T14:56:22.003000Z",
+ "run": "openmontage-duderobe-2026-12-15",
+ "seconds": 0.003,
+ "started": "2026-12-15T14:56:22Z",
  "status": "stopped",
  "steps": [
   {
    "cost_usd": 0.0,
    "gate": null,
-   "input_hash": "e6ddaed5da807dfe",
+   "input_hash": "d6e04386fe1296eb",
    "note": "no brief, or its status is not 'ready', or it has an error violation: nothing is rendered from it",
    "output": "not ready",
    "provider": "",

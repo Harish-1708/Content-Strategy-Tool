@@ -1,9 +1,9 @@
 {
  "slug": "swoveralls",
- "checked_at": "2026-12-14T15:22:38Z",
+ "checked_at": "2026-12-15T14:56:22Z",
  "source": "pixabay",
  "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
- "count": 29,
+ "count": 10,
  "clips": [
   {
    "id": 244839,
@@ -16,42 +16,6 @@
    "concept": 1,
    "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
    "credit": "NickyPe on Pixabay (https://pixabay.com/videos/id-244839/)"
-  },
-  {
-   "id": 81089,
-   "url": "https://cdn.pixabay.com/video/2021/07/12/81089-574743647_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-81089/",
-   "user": "Ranca_Studio",
-   "duration": 31,
-   "tags": "abstract, background, animation, loop, wave, flowing, colorful, geometric, pattern, design, banner, frame, border, line,",
-   "term": "swoveralls navy",
-   "concept": 1,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "Ranca_Studio on Pixabay (https://pixabay.com/videos/id-81089/)"
-  },
-  {
-   "id": 380308,
-   "url": "https://cdn.pixabay.com/video/2026/10/02/380308_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-380308/",
-   "user": "MrWashingt0n",
-   "duration": 8,
-   "tags": "empty studio, footage, product background, minimalist backdrop, studio setting, product display, presentation stage, mod",
-   "term": "clean product shots",
-   "concept": 1,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "MrWashingt0n on Pixabay (https://pixabay.com/videos/id-380308/)"
-  },
-  {
-   "id": 143758,
-   "url": "https://cdn.pixabay.com/video/2022/12/21/143758-784138204_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-143758/",
-   "user": "julientromeur",
-   "duration": 5,
-   "tags": "basketball, basketball-player, ball, holding, cartoon, 3d-animation, animated-character, male-character, sport, athlete,",
-   "term": "dark athletic grey",
-   "concept": 2,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "julientromeur on Pixabay (https://pixabay.com/videos/id-143758/)"
   },
   {
    "id": 167971,
@@ -78,42 +42,6 @@
    "credit": "Zethian on Pixabay (https://pixabay.com/videos/id-26170/)"
   },
   {
-   "id": 678,
-   "url": "https://cdn.pixabay.com/video/2015/09/04/678-138357203_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-678/",
-   "user": "Vimeo-Free-Videos",
-   "duration": 30,
-   "tags": "face, disco, talk, man, body, 3d, particles, dots, abstract, artistic, graphic, design, motion, rhythm, head, portrait, ",
-   "term": "single-take talking-head style",
-   "concept": 2,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "Vimeo-Free-Videos on Pixabay (https://pixabay.com/videos/id-678/)"
-  },
-  {
-   "id": 8897,
-   "url": "https://cdn.pixabay.com/video/2017/04/30/8897-215589333_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-8897/",
-   "user": "PIRO4D",
-   "duration": 30,
-   "tags": "clock, moon, night, cloud, midnight, time, hot-air-balloon, balloon, flight, sky, dream, fantasy, surreal, animation, co",
-   "term": "swoveralls midnight black",
-   "concept": 3,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "PIRO4D on Pixabay (https://pixabay.com/videos/id-8897/)"
-  },
-  {
-   "id": 102064,
-   "url": "https://cdn.pixabay.com/video/2021/12/20/102064-659549704_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-102064/",
-   "user": "Gam-Ol",
-   "duration": 59,
-   "tags": "clock, midnight, New Year, countdown, twelve, Roman numeral, clock hand, gold, sparkle, glitter, firework, celebration, ",
-   "term": "swoveralls midnight black",
-   "concept": 3,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "Gam-Ol on Pixabay (https://pixabay.com/videos/id-102064/)"
-  },
-  {
    "id": 16011,
    "url": "https://cdn.pixabay.com/video/2018/05/05/16011-268207201_tiny.mp4",
    "page": "https://pixabay.com/videos/id-16011/",
@@ -138,28 +66,16 @@
    "credit": "8385 on Pixabay (https://pixabay.com/videos/id-1152/)"
   },
   {
-   "id": 8437,
-   "url": "https://cdn.pixabay.com/video/2017/03/19/8437-209165711_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-8437/",
-   "user": "Matthias_Groeneveld",
-   "duration": 18,
-   "tags": "turntable, vinyl record, record player, stylus, tonearm, playback, rotation, record groove, music, sound, analog, close-",
+   "id": 21531,
+   "url": "https://cdn.pixabay.com/video/2019/02/19/21531-318988171_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-21531/",
+   "user": "Christopher_OToole_Images",
+   "duration": 28,
+   "tags": "fire, flame, burning, heat, glow, light, orange, red, black, flicker, dancing-flame, movement, close-up, abstract, black",
    "term": "black",
    "concept": 3,
    "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "Matthias_Groeneveld on Pixabay (https://pixabay.com/videos/id-8437/)"
-  },
-  {
-   "id": 1006,
-   "url": "https://cdn.pixabay.com/video/2015/10/16/1006-142621176_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-1006/",
-   "user": "Coverr-Free-Footage",
-   "duration": 19,
-   "tags": "woman, clothing, fashion, shopping, boutique, clothing-rack, hanger, dress, blouse, shirt, garment, apparel, textile, wa",
-   "term": "stop-motion garments being",
-   "concept": 3,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "Coverr-Free-Footage on Pixabay (https://pixabay.com/videos/id-1006/)"
+   "credit": "Christopher_OToole_Images on Pixabay (https://pixabay.com/videos/id-21531/)"
   },
   {
    "id": 27530,
@@ -172,150 +88,6 @@
    "concept": 3,
    "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
    "credit": "FreeCreativeStuff on Pixabay (https://pixabay.com/videos/id-27530/)"
-  },
-  {
-   "id": 115791,
-   "url": "https://cdn.pixabay.com/video/2022/05/02/115791-705553542_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-115791/",
-   "user": "AlexKopeykin",
-   "duration": 10,
-   "tags": "garment factory, sewing machine, sewing, textile, fabric, garment, clothing, production, workshop, tailor, seamstress, w",
-   "term": "stop-motion garments being",
-   "concept": 3,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "AlexKopeykin on Pixabay (https://pixabay.com/videos/id-115791/)"
-  },
-  {
-   "id": 363829,
-   "url": "https://cdn.pixabay.com/video/2026/07/13/363829_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-363829/",
-   "user": "jellymarketing",
-   "duration": 6,
-   "tags": "family, multigenerational-family, father, grandfather, child, adult, senior, kitchen, dining-table, breakfast, coffee, c",
-   "term": "lifestyle dad kitchen",
-   "concept": 4,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "jellymarketing on Pixabay (https://pixabay.com/videos/id-363829/)"
-  },
-  {
-   "id": 267,
-   "url": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-267/",
-   "user": "Life-Of-Vids",
-   "duration": 25,
-   "tags": "pot, cooking, steam, steaming, hot, food, kettle, preparation, kitchen, sepia, cook, heat, warm",
-   "term": "lifestyle dad kitchen",
-   "concept": 4,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "Life-Of-Vids on Pixabay (https://pixabay.com/videos/id-267/)"
-  },
-  {
-   "id": 31672,
-   "url": "https://cdn.pixabay.com/video/2020/01/28/31672-387972311_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-31672/",
-   "user": "kelvinreislavras",
-   "duration": 8,
-   "tags": "woman, coffee, coffee cup, drinking, beverage, morning, routine, home, kitchen, glass carafe, black coffee, close-up, pr",
-   "term": "lifestyle dad kitchen",
-   "concept": 4,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "kelvinreislavras on Pixabay (https://pixabay.com/videos/id-31672/)"
-  },
-  {
-   "id": 74519,
-   "url": "https://cdn.pixabay.com/video/2021/05/19/74519-552618697_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-74519/",
-   "user": "PhamXuanThuy",
-   "duration": 6,
-   "tags": "dad, father, fathers-day, child, family, paper-cutout, craft, handmade, letter, alphabet, greeting-card, celebration, co",
-   "term": "ugc-style clip dad",
-   "concept": 5,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "PhamXuanThuy on Pixabay (https://pixabay.com/videos/id-74519/)"
-  },
-  {
-   "id": 64650,
-   "url": "https://cdn.pixabay.com/video/2021/02/09/64650-510782954_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-64650/",
-   "user": "PhamXuanThuy",
-   "duration": 7,
-   "tags": "man, father, dad, father's-day, t-shirt, blazer, jacket, message, reveal, gratitude, gift, clothing, torso, hand, gestur",
-   "term": "ugc-style clip dad",
-   "concept": 5,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "PhamXuanThuy on Pixabay (https://pixabay.com/videos/id-64650/)"
-  },
-  {
-   "id": 326677,
-   "url": "https://cdn.pixabay.com/video/2026/01/08/326677_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-326677/",
-   "user": "Gylfi",
-   "duration": 16,
-   "tags": "firework, celebration, New Year's Eve, night, city, aerial view, drone, urban area, building, neighborhood, skyline, lig",
-   "term": "swoveralls midnight black",
-   "concept": 6,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "Gylfi on Pixabay (https://pixabay.com/videos/id-326677/)"
-  },
-  {
-   "id": 18284,
-   "url": "https://cdn.pixabay.com/video/2018/09/18/18284-291012863_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-18284/",
-   "user": "athree23",
-   "duration": 31,
-   "tags": "cat, short-haired cat, domestic cat, feline, pet, gray fur, amber eye, lying down, resting, head turn, looking away, ale",
-   "term": "series short clips",
-   "concept": 6,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "athree23 on Pixabay (https://pixabay.com/videos/id-18284/)"
-  },
-  {
-   "id": 240659,
-   "url": "https://cdn.pixabay.com/video/2024/11/10/240659_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-240659/",
-   "user": "u_bz9cn6vat4",
-   "duration": 14,
-   "tags": "woman, wheat, wheat field, walking, smiling, white dress, brunette, short hair, nature, outdoors, freedom, relaxation, r",
-   "term": "series short clips",
-   "concept": 6,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "u_bz9cn6vat4 on Pixabay (https://pixabay.com/videos/id-240659/)"
-  },
-  {
-   "id": 201734,
-   "url": "https://cdn.pixabay.com/video/2024/02/23/201734-916310639_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-201734/",
-   "user": "olenchic",
-   "duration": 6,
-   "tags": "welcome, greeting, text, typography, lettering, word, graphic design, motion graphic, glitch effect, split text, title, ",
-   "term": "split screen left",
-   "concept": 7,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "olenchic on Pixabay (https://pixabay.com/videos/id-201734/)"
-  },
-  {
-   "id": 10853,
-   "url": "https://cdn.pixabay.com/video/2017/07/23/10853-226632937_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-10853/",
-   "user": "Vimeo-Free-Videos",
-   "duration": 12,
-   "tags": "mechanical counter, split-flap display, number, digit, countdown, numeric display, number sequence, rotating panel, flip",
-   "term": "split screen left",
-   "concept": 7,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "Vimeo-Free-Videos on Pixabay (https://pixabay.com/videos/id-10853/)"
-  },
-  {
-   "id": 88883,
-   "url": "https://cdn.pixabay.com/video/2021/09/17/88883-608445873_tiny.mp4",
-   "page": "https://pixabay.com/videos/id-88883/",
-   "user": "Videos_Investors",
-   "duration": 6,
-   "tags": "green screen, open door, door opening, door, chroma key, entrance, interior, red wall, wooden floor, room, animation, tr",
-   "term": "split screen left",
-   "concept": 7,
-   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
-   "credit": "Videos_Investors on Pixabay (https://pixabay.com/videos/id-88883/)"
   },
   {
    "id": 5715,
