@@ -1365,7 +1365,7 @@
      "title": "Blue Plaid / Large"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50541308969246,
      "options": [
@@ -2328,7 +2328,7 @@
    "variant_count": 4,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50310736380190,
      "options": [
@@ -2382,7 +2382,7 @@
      "title": "L-XL / Burgundy"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50283802788126,
      "options": [
@@ -2918,7 +2918,7 @@
      "title": "Mauve / Large/Extra Large"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974375710,
      "options": [

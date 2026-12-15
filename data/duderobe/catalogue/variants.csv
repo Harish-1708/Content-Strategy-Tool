@@ -45,7 +45,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 9984465994014,The 1-Second Flannel,50541308870942,Blue Plaid / Small,Color=Blue Plaid; Size=Small,FLANNEL1-BLJ-SMALL,98.00,,false
 9984465994014,The 1-Second Flannel,50541308903710,Blue Plaid / Medium,Color=Blue Plaid; Size=Medium,FLANNEL1-BLJ-MED,98.00,,false
 9984465994014,The 1-Second Flannel,50541308936478,Blue Plaid / Large,Color=Blue Plaid; Size=Large,FLANNEL1-BLJ-LARGE,98.00,,false
-9984465994014,The 1-Second Flannel,50541308969246,Blue Plaid / Extra-Large,Color=Blue Plaid; Size=Extra-Large,FLANNEL1-BLJ-XL,98.00,,true
+9984465994014,The 1-Second Flannel,50541308969246,Blue Plaid / Extra-Large,Color=Blue Plaid; Size=Extra-Large,FLANNEL1-BLJ-XL,98.00,,false
 9984465994014,The 1-Second Flannel,50541309002014,Blue Plaid / XX-Large,Color=Blue Plaid; Size=XX-Large,FLANNEL1-BLJ-XXL,98.00,,true
 9984465994014,The 1-Second Flannel,50541309034782,Blue Plaid / 3XL,Color=Blue Plaid; Size=3XL,FLANNEL1-BLJ-3XL,98.00,,false
 9984465994014,The 1-Second Flannel,50541309067550,Blue Plaid / 4XL,Color=Blue Plaid; Size=4XL,FLANNEL1-BLJ-4XL,98.00,,false
@@ -76,10 +76,10 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 1363889356843,The DudeRobe,59869788700958,Sage Green / L-XL,Color=Sage Green; Size=L-XL,ROBE1-SGE-L/XL,128.00,,true
 1363889356843,The DudeRobe,59869788733726,Sage Green / 2XL-3XL,Color=Sage Green; Size=2XL-3XL,ROBE1-SGE-2XL/3XL,128.00,,true
 15972926488862,The Family Bundle,60245613117726,Default Title,Title=Default Title,,269.00,324.00,true
-9904126296350,The Hef — A “Smoking Jacket” Robe,50310736380190,XS / Burgundy,Size=XS; Color=Burgundy,ROBE1-701-XS,134.00,,true
+9904126296350,The Hef — A “Smoking Jacket” Robe,50310736380190,XS / Burgundy,Size=XS; Color=Burgundy,ROBE1-701-XS,134.00,,false
 9904126296350,The Hef — A “Smoking Jacket” Robe,50283802722590,S-M / Burgundy,Size=S-M; Color=Burgundy,ROBE1-BUR-S/M,134.00,,true
 9904126296350,The Hef — A “Smoking Jacket” Robe,50283802755358,L-XL / Burgundy,Size=L-XL; Color=Burgundy,ROBE1-BUR-L/XL,134.00,,true
-9904126296350,The Hef — A “Smoking Jacket” Robe,50283802788126,2XL-3XL / Burgundy,Size=2XL-3XL; Color=Burgundy,ROBE1-BUR-2XL/3XL,134.00,,true
+9904126296350,The Hef — A “Smoking Jacket” Robe,50283802788126,2XL-3XL / Burgundy,Size=2XL-3XL; Color=Burgundy,ROBE1-BUR-2XL/3XL,134.00,,false
 711287898155,The Pants,31947248533585,Navy / S-M,Color=Navy; Size=S-M,PANT1-NAVY-S/M,72.00,,true
 711287898155,The Pants,31947253940305,Navy / L-XL,Color=Navy; Size=L-XL,PANT1-NAVY-L/XL,72.00,,true
 711287898155,The Pants,31947261935697,Navy / 2XL-3XL,Color=Navy; Size=2XL-3XL,PANT1-NAVY-2XL/3XL,72.00,,true
@@ -100,7 +100,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 10055698743582,The SheRobe,50751974277406,Mauve / Extra Small,Color=Mauve; Size=Extra Small,SHEROBE-MVE-XS,128.00,,true
 10055698743582,The SheRobe,50751974310174,Mauve / Small/Medium,Color=Mauve; Size=Small/Medium,SHEROBE-MVE-S/M,128.00,,false
 10055698743582,The SheRobe,50751974342942,Mauve / Large/Extra Large,Color=Mauve; Size=Large/Extra Large,SHEROBE-MVE-L/XL,128.00,,false
-10055698743582,The SheRobe,50751974375710,Mauve / XXL/3XL,Color=Mauve; Size=XXL/3XL,SHEROBE-MVE-2XL/3XL,128.00,,true
+10055698743582,The SheRobe,50751974375710,Mauve / XXL/3XL,Color=Mauve; Size=XXL/3XL,SHEROBE-MVE-2XL/3XL,128.00,,false
 711295500331,The Shorts,31947526275153,Navy / S/M,Color=Navy; Size=S/M,SHORT1-NAVY-S/M,61.00,,true
 711295500331,The Shorts,39363708616785,Black / S/M,Color=Black; Size=S/M,SHORT1-BLACK-S/M,61.00,,true
 711295500331,The Shorts,39363710058577,Black / L/XL,Color=Black; Size=L/XL,SHORT1-BLACK-L/XL,61.00,,true
