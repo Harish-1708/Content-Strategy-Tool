@@ -1,0 +1,8 @@
+[Unit]
+Description=contentintel backup runner check (takes a job over only when GitHub missed, queued or failed it)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+ExecStart=/usr/bin/env bash __REPO_DIR__/deploy/oracle/takeover.sh

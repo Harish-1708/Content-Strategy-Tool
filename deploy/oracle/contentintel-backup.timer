@@ -1,0 +1,10 @@
+[Unit]
+Description=contentintel backup runner check every 30 minutes (keepalive inside the free limits)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
