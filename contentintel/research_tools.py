@@ -163,7 +163,38 @@ def _skipped_names(args, slug):
 def apify_usage_line(lane, led):
     """The one line that ends a voice run's Apify account: what the month holds and, when every ask was refused, that no call was made at all."""
     return (f"Apify usage after this run: voice {led.month_used('voice_apify_items'):g}/{lane.monthly} items this month, all Apify use {led.month_used('apify_items'):g}/{lane.shared_cap} (this run read {lane.spent_this_run}"
-            + ("; no call was made: every ask was refused, see the notes above" if not lane.attempted else "") + ").")
+            + ("; no call was made: every ask was refused, see the notes above" if not lane.attempted else "") + ")."
+            + (f" OVER THE SHARED CAP by {led.month_used('apify_items') - lane.shared_cap:g} item(s): a read went past the cap (an actor may return more than it was asked for); nothing more is asked this month until the cap is raised or the month turns, and Collect's own share is not touched." if led.month_used("apify_items") > lane.shared_cap else ""))
+
+
+def _own_brand_jobs(jobs, slug, args, say):
+    """FOLLOW-UP 48 (root cause of DudeRobe in DeFi's and Swoveralls' audience voice): `--topic DudeRobe` given with several brands was asked for EVERY brand. A topic, or a competitor name, that names another brand of the agency is now asked only for that brand; the others skip it and say so."""
+    from . import brand_guard as BG
+    terms = BG.brand_terms(getattr(args, "brands_dir", "brands"))
+    out = []
+    for topic, peers in jobs:
+        hit = BG.names_other_brand(topic, slug, terms=terms) if topic else None
+        if hit:
+            say(f"{slug}: {topic!r} names another brand ({hit[0]}): not asked for this brand (a topic that names a brand is asked only for that brand)")
+            continue
+        bad = [(p, BG.names_other_brand(p, slug, terms=terms)) for p in peers]
+        if any(h for _p, h in bad):
+            say(f"{slug}: left out of the competitors because they are another brand of the agency: {', '.join(p for p, h in bad if h)}")
+            peers = tuple(p for p, h in bad if not h)
+        out.append((topic, peers))
+    return out
+
+
+def _quarantine_wrong_brand(kept, slug, args, store, say):
+    """The same rule at save time: nothing asked for another brand is saved as this brand's audience voice (the originals go to extras/wrong_brand_removed.json)."""
+    from . import brand_guard as BG
+    new, gone = BG.quarantine_voice(slug, kept, getattr(args, "brands_dir", "brands"))
+    if gone:
+        old = store.read_extra(slug, "wrong_brand_removed") or {}
+        old.setdefault("voice_items", []).extend(gone)
+        store.write_extra(slug, "wrong_brand_removed", old)
+        say(f"{slug}: {len(gone)} audience-voice item(s) were asked for another brand and are not saved as this brand's voice (kept in extras/wrong_brand_removed.json)")
+    return new, gone
 
 
 def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, environ=None, clock=None, judge=None, actor_pool=None, analyze=None):
@@ -209,6 +240,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 print(f"{slug}: competitors mode needs peers: none were given and the brand has no benchmark brands yet")
         else:
             jobs = [(t, ()) for t in (args.topic or VOICE.topics_for(brand, store, limit=args.max_topics, seeds=_seed_keywords(args, store, slug)))]
+        jobs = _own_brand_jobs(jobs, slug, args, print)                              # FOLLOW-UP 48: a topic or competitor that names ANOTHER brand is asked only for that brand
         if args.dry_run:
             for topic, peers in jobs:
                 print(f"{slug}: would ask {args.mode} about {topic or 'trending topics'!r}" + (f" against {', '.join(peers)}" if peers else ""))
@@ -327,6 +359,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 total_new += fresh_c
                 print(f"{slug}: {len(comments)} viewer comment(s) from videos already read were added to the voice ({fresh_c} new): the audience's own words, with their likes")
         if jobs or args.mode != "discover":
+            kept, _wrong = _quarantine_wrong_brand(kept, slug, args, store, print)
             if trending_lane:
                 kept["trending"] = trending_lane                                       # the merges above build a new voice file: the capped trending lane is put back
             store.write_extra(slug, "voice", kept)

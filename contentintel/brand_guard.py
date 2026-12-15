@@ -75,6 +75,93 @@ def scan(data_dir="data", brands_dir="brands"):
     return findings
 
 
+def names_other_brand(text, own_slug, brands_dir="brands", terms=None):
+    """FOLLOW-UP 48: (other_slug, term) when `text` names ANOTHER brand of the agency by its name or domain (whole words, a term the own brand's terms contain is never a match), else None. Brand-agnostic: read from brands/*/brand.yaml."""
+    terms = terms if terms is not None else brand_terms(brands_dir)
+    own = [t.lower() for t in terms.get(own_slug, [])]
+    for other, ts in terms.items():
+        if other == own_slug:
+            continue
+        for t in ts:
+            if any(o in t.lower() or t.lower() in o for o in own):                   # a shared word with the own brand's terms is never a match
+                continue
+            if _pattern(t).search(text or ""):
+                return other, t
+    return None
+
+
+def quarantine_voice(slug, voice, brands_dir="brands", terms=None):
+    """(kept voice, removed items): an audience-voice item whose TOPIC names another brand was asked for the wrong brand (an explicit topic given for all brands was asked for each; Research tools #1-#2 of December put 166 DudeRobe items in DeFi's voice and 17 in Swoveralls'). It is taken out of this brand's voice;
+    the caller keeps the removed items in a side file, nothing is deleted. A mention inside an item's own title or text (a real thread naming a competitor) is NOT removed: only the topic that was asked decides."""
+    if not isinstance(voice, dict):
+        return voice, []
+    keep, gone = [], []
+    for it in voice.get("items", []) or []:
+        hit = names_other_brand(str(it.get("topic") or ""), slug, brands_dir, terms)
+        (gone if hit else keep).append(it)
+    if not gone:
+        return voice, []
+    return {**voice, "items": keep}, gone
+
+
+SIDE_FILE = "wrong_brand_removed.json"
+
+
+def _side_add(data_dir, slug, kind, rows):
+    p = Path(data_dir) / slug / "extras" / SIDE_FILE
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        doc = {}
+    doc.setdefault(kind, []).extend(rows)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def fix(data_dir="data", brands_dir="brands"):
+    """FOLLOW-UP 48 (owner, 2026-12-15: fix it properly, not just flag): (1) every brand's audience voice (extras/voice.json): items whose topic names another brand are moved out, (2) every idea-bank item whose `people_say` names another brand has that one line cleared. Both originals are kept in data/<slug>/extras/wrong_brand_removed.json
+    (outside the folders the monitor scans), and voice.json keeps a .before-brand-fix copy: nothing is lost. Idempotent: a clean store changes nothing. Returns the report lines."""
+    terms = brand_terms(brands_dir)
+    out = []
+    for slug in terms:
+        vp = Path(data_dir) / slug / "extras" / "voice.json"
+        if vp.is_file():
+            try:
+                voice = json.loads(vp.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                voice = None
+            if isinstance(voice, dict):
+                kept_voice, gone = quarantine_voice(slug, voice, brands_dir, terms)
+                if gone:
+                    Path(str(vp) + ".before-brand-fix").write_text(vp.read_text(encoding="utf-8"), encoding="utf-8")
+                    _side_add(data_dir, slug, "voice_items", gone)
+                    vp.write_text(json.dumps(kept_voice, ensure_ascii=False, indent=1), encoding="utf-8")
+                    by = {}
+                    for it in gone:
+                        by[names_other_brand(str(it.get("topic") or ""), slug, brands_dir, terms)[0]] = by.get(names_other_brand(str(it.get("topic") or ""), slug, brands_dir, terms)[0], 0) + 1
+                    out.append(f"brand-fix: {slug}: {len(gone)} audience-voice item(s) asked for another brand moved out of extras/voice.json ({', '.join(f'{n} for {o}' for o, n in sorted(by.items()))}); kept in extras/{SIDE_FILE}")
+        ip = Path(data_dir) / slug / "ideabank" / "items.json"
+        if ip.is_file():
+            try:
+                bank = json.loads(ip.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                bank = None
+            items = (bank or {}).get("items") if isinstance(bank, dict) else None
+            if isinstance(items, dict):
+                cleared = []
+                for iid, it in items.items():
+                    say = str(it.get("people_say") or "")
+                    if say and names_other_brand(say, slug, brands_dir, terms):
+                        cleared.append({"id": iid, "people_say": say})
+                        it["people_say"] = ""
+                if cleared:
+                    Path(str(ip) + ".before-brand-fix").write_text(ip.read_text(encoding="utf-8"), encoding="utf-8")
+                    _side_add(data_dir, slug, "people_say", cleared)
+                    ip.write_text(json.dumps(bank, ensure_ascii=False, indent=1), encoding="utf-8")
+                    out.append(f"brand-fix: {slug}: {len(cleared)} idea-bank `people_say` line(s) naming another brand cleared; kept in extras/{SIDE_FILE}")
+    return out or ["brand-fix: nothing to fix: no brand's audience voice or idea bank carries another brand's topic or words"]
+
+
 def correct(findings, data_dir="data"):
     """Write each brand's findings to data/<slug>/wrong_brand_flags.json (replaced every run, so a fixed file drops out). Nothing is deleted. Returns the paths written."""
     by = {}
@@ -190,6 +277,11 @@ def main(argv=None):
     a = list(argv if argv is not None else sys.argv[1:])
     data_dir = a[0] if a else "data"
     brands_dir = a[1] if len(a) > 1 else "brands"
+    if "--no-fix" in a:                                                                              # owner switch: the automatic fix is ON by default
+        a = [x for x in a if x != "--no-fix"]
+        autofix = False
+    else:
+        autofix = True
     if "--apply-approved" in a:
         a = [x for x in a if x != "--apply-approved"]
         data_dir = a[0] if a else "data"
@@ -199,6 +291,10 @@ def main(argv=None):
     elif a and a[0].startswith("--"):
         print("usage: python -m contentintel.brand_guard [data_dir [brands_dir]] | --apply-approved [data_dir [brands_dir]]")
         return 2
+    if autofix:
+        data_dir = a[0] if a and not a[0].startswith("--") else data_dir
+        for line in fix(data_dir, brands_dir):
+            print(line)
     fnd = scan(data_dir, brands_dir)
     _kept = kept(data_dir)
     fnd = [f for f in fnd if (f[0], f[1], f[3]) not in _kept]                                      # a finding the person decided to keep is not raised again

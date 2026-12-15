@@ -570,6 +570,10 @@ class ApifyVoice:
             return 10 ** 9
         return max(0, cap - AB.day_used(self.ledger, "voice_apify_items", self.day))
 
+    def shared_room(self):
+        """Items left under the month's shared Apify counter (all Apify use, Collect and Voice together)."""
+        return max(0, int(self.shared_cap - self.ledger.month_used("apify_items")))
+
     def room(self):
         return max(0, min(self.day_room(), self.per_run - self.spent_this_run, self.monthly - self.ledger.month_used("voice_apify_items"), self.shared_cap - self.ledger.month_used("apify_items")))
 
@@ -651,7 +655,7 @@ class ApifyVoice:
                 read_here += self._archive_instead(topic, notes, items)                        # F16 item 4: the hold is about APIFY money; the free archive costs none, so it is still asked
                 continue
             if source == "reddit":
-                n = min(AB.room("reddit_backup", self.ledger, self.day or "0", self.keys), REDDIT_PER_ASK, self.per_run - self.spent_this_run, max(0, max(REDDIT_PER_ASK, self.per_run // REDDIT_RUN_SHARE) - self.reddit_used))
+                n = min(AB.room("reddit_backup", self.ledger, self.day or "0", self.keys), REDDIT_PER_ASK, self.per_run - self.spent_this_run, max(0, max(REDDIT_PER_ASK, self.per_run // REDDIT_RUN_SHARE) - self.reddit_used), self.shared_room())          # FOLLOW-UP 48 item 12: a Reddit ask is never larger than what is left of the month's shared counter (Research tools #91/#92 asked 10 with 7 and 1 left)
             if source == "tiktok":
                 n = n // 2 if budget >= 2 else 0
             if n < 1:

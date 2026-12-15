@@ -896,7 +896,14 @@ def _voice_of(store, brand):
         data = store.read_extra(brand.slug, "voice")
     except Exception:                                                          # noqa: BLE001 - extra evidence never stops the bank
         return None
-    return data if isinstance(data, dict) and data.get("items") else None
+    if not (isinstance(data, dict) and data.get("items")):
+        return None
+    try:                                                                         # FOLLOW-UP 48: an item asked for ANOTHER brand is never this brand's audience voice (it fed `people_say` and the scoring prompt)
+        from . import brand_guard as BG
+        data, _gone = BG.quarantine_voice(brand.slug, data)
+    except Exception:                                                            # noqa: BLE001 - the guard never stops the bank
+        pass
+    return data if data.get("items") else None
 
 
 def note_motion(bank, entries):
