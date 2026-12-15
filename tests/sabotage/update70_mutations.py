@@ -1630,7 +1630,7 @@ U93A = [
     ('u93-apify-bounds-key', 'contentintel/apify.py', 'KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 5.0, 20.0, 0.05', 'KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 50.0, 20.0, 0.05', 'a wrong per-key allowance is not flagged'),
     ('u93-apify-stale', 'contentintel/apify.py', 'if days >= 0 else f"cycle end', 'if True else f"cycle end', 'a past cycle end is not called stale'),
     ('u93-apify-order', 'contentintel/apify.py', 'return sorted(enumerate(self.clients), key=ends)', 'return list(enumerate(self.clients))', 'the key about to lapse is not spent first'),
-    ('u93-apify-wired', 'contentintel/apify.py', '    lines = lines + bounds_lines(readings)\n', '', 'the budget report prints no bounds lines'),
+    ('u93-apify-wired', 'contentintel/apify.py', '    lines = lines + bounds_lines(readings, identities=[c.identity() if hasattr(c, "identity") else None for c in clients])\n', '', 'the budget report prints no bounds lines'),
 ]
 
 
@@ -1717,4 +1717,26 @@ U98A = [
     ('u98-ob-secret', 'contentintel/oracle_backup.py', 'rows.append(("no secret value in the deploy files (names only)", not leaks,', 'rows.append(("no secret value in the deploy files (names only)", True,', 'a secret value in a deploy file passes the check'),
     ('u98-ob-wf', '.github/workflows/in-use-audit.yml', 'python -m contentintel.oracle_backup', 'echo oraclebackup', 'the audit workflow does not run the Oracle check'),
     ('u98-ob-guess', 'contentintel/oracle_backup.py', 'the VM does not guess, it waits")\n            return 3', 'the VM does not guess, it waits")\n            return 0', 'a GitHub outage in the run list is read as a go'),
+]
+
+
+U99A = [
+    ('u99-ap-ident', 'contentintel/apify.py', 'lines = lines + bounds_lines(readings, identities=[c.identity() if hasattr(c, "identity") else None for c in clients])', 'lines = lines + bounds_lines(readings)', 'the bounds lines do not name the account'),
+    ('u99-ap-err', 'contentintel/apify.py', 'return f"account: could not be read ({who[\'error\']})"', 'return "account: not asked"', 'an unreadable identity is not said plainly'),
+    ('u99-ap-cache', 'contentintel/apify.py', '        cached = getattr(self, "_identity_cache", None)\n        if cached is not None:\n            return cached\n', '', 'the identity is asked again on every line'),
+    ('u99-ap-endpoint', 'contentintel/apify.py', 'f"{self.base}/users/me", headers={"Authorization": f"Bearer {self.api_key}"}, ok=(200,))\n            data = body.get("data", body) if isinstance(body, dict) else {}\n            who', 'f"{self.base}/users/me/limits", headers={"Authorization": f"Bearer {self.api_key}"}, ok=(200,))\n            data = body.get("data", body) if isinstance(body, dict) else {}\n            who', 'the identity is read from the wrong endpoint'),
+    ('u99-ap-zero', 'contentintel/apify.py', 'if r.get("ends") and r["limit"] - r["used"] >= MIN_CALL_USD), default="")', 'if r.get("ends")), default="")', 'a $0 key is called spent first'),
+    ('u99-ap-soonest', 'contentintel/apify.py', 'if r.get("ends") and r["limit"] - r["used"] >= MIN_CALL_USD), default="")', 'if r.get("ends")), default="")', 'a key with no money is the next to lapse'),
+    ('u99-tune-guard', 'contentintel/inspiration.py', 'and old > lo and judged_n < int(t.get("min_judged", 8)):', 'and old > lo and False:', 'one run of one reference moves the keep line'),
+    ('u99-wf-yt', '.github/workflows/inspiration.yml', 'YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}', 'YOUTUBE_API_KEY_X: ${{ secrets.YOUTUBE_API_KEY }}', 'the Inspiration run says the YouTube key is not set'),
+    ('u99-brand-norm', 'contentintel/inspiration.py', 'seen = " ".join(_norm_words(raw))', 'seen = " ".join(raw)', 'a full stop after the brand name is called a misspelling'),
+    ('u99-brand-poss', 'contentintel/inspiration.py', 'w = re.sub(r"(\'s|s\')$", "", w.strip(".-\'&,;:!?\\"()"))', 'w = w.strip(".-\'&,;:!?\\"()")', 'a possessive is called a misspelling'),
+    ('u99-ob-monthly', 'contentintel/oracle_backup.py', '    if job.get("monthly"):\n        a, n = _t(job["anchor"]), _t(now)', '    if False:\n        a, n = _t(job["anchor"]), _t(now)', 'a monthly job gets no monthly window'),
+    ('u99-ob-cron', 'contentintel/oracle_backup.py', 'if not mi.isdigit() or int(mi) != a.minute:', 'if False:', 'a window that differs from the workflow schedule passes'),
+    ('u99-ob-weekday', 'contentintel/oracle_backup.py', 'if int(dow) != (a.weekday() + 1) % 7 or int(job.get("period_hours", 0)) != 168:', 'if False:', 'a weekly window on the wrong weekday passes'),
+    ('u99-ob-same', 'contentintel/oracle_backup.py', 'return all(re.search(r"(?<![A-Za-z0-9_-])" + re.escape(t) + r"(?![A-Za-z0-9_-])", text) for t in toks)', 'return True', 'a command the workflow never runs passes as the same code'),
+    ('u99-ob-secrets', 'contentintel/oracle_backup.py', 'rows.append(("env.names lists every secret NAME the seeded workflows pass", not missing,', 'rows.append(("env.names lists every secret NAME the seeded workflows pass", True,', 'a secret name missing from env.names passes'),
+    ('u99-ob-seeded', 'contentintel/oracle_backup.py', 'rows.append(("every scheduled workflow is seeded (nothing silently left out)", scheduled <= seeded,', 'rows.append(("every scheduled workflow is seeded (nothing silently left out)", True,', 'a scheduled workflow with no backup job passes'),
+    ('u99-ob-manual', 'contentintel/oracle_backup.py', 'bool(text) and "schedule:" not in text and bool(str(why).strip())', 'bool(text)', 'a manual-only job with a schedule passes'),
+    ('u99-sc-extra', 'contentintel/intel_cli.py', 'run_cfg = {**cfg, "max_judged": cfg["max_judged"] + extra}', 'run_cfg = {**cfg}', 'adding the scout halves what the fixed route could judge'),
 ]
