@@ -8,5 +8,10 @@
   "last": "2026-12-13",
   "reason": "The model `Qwen3-Embedding-8B` does not exist.",
   "streak": 1
+ },
+ "ovh/bge-m3": {
+  "last": "2026-12-16",
+  "reason": "The model `bge-m3` does not exist.",
+  "streak": 1
  }
 }
