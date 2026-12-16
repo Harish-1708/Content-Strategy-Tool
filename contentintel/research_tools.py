@@ -388,7 +388,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
 
 
 def _collect_apify_cap(args, slugs=()):
-    """The monthly Apify items the owner configured for the Collect step: collectors.apify.monthly_items in research.yaml (the file Collect itself reads, one allowance for every brand). The built-in default only when the file cannot be read."""
+    """The monthly Apify items the owner configured shared by the Collect step and Voice together (the month's one shared cap): collectors.apify.monthly_items in research.yaml (the file Collect itself reads, one allowance for every brand). The built-in default only when the file cannot be read."""
     from . import collectors as COL
     try:
         return COL.load_collector_settings(getattr(args, "research_config", None) or "research.yaml").apify_monthly_items

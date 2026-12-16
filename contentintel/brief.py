@@ -299,8 +299,13 @@ def clean_brief(raw, item_ids, handles, max_concepts):
         notes.append(f"kept the first {max_concepts} of {len(concepts)} concepts")
         held_back += [{"name": c["name"], "reason": f"over the limit of {max_concepts} concepts for one brief"} for c in concepts[max_concepts:]]
         concepts = concepts[:max_concepts]
-    brief = {"title": text(raw.get("title"), 160) or "Creative brief", "objective": text(raw.get("objective")),
-             "audience": text(raw.get("audience")), "key_message": text(raw.get("key_message")), "tone": text(raw.get("tone")),
+    def _first(*names):                                                              # FOLLOW-UP 50 D4: the same field under its other common spellings is read too, so a model that wrote "keyMessage" or "key message" does not leave it empty
+        for n in names:
+            if raw.get(n):
+                return raw.get(n)
+        return None
+    brief = {"title": text(raw.get("title"), 160) or "Creative brief", "objective": text(_first("objective", "goal", "campaign_objective")),
+             "audience": text(_first("audience", "target_audience", "target")), "key_message": text(_first("key_message", "keyMessage", "key message", "message", "main_message")), "tone": text(raw.get("tone")),
              "concepts": concepts, "dos": [text(d, 240) for d in raw.get("dos") or [] if text(d)][:10],
              "donts": [text(d, 240) for d in raw.get("donts") or [] if text(d)][:10],
              "deliverables": [text(d, 240) for d in raw.get("deliverables") or [] if text(d)][:10],
@@ -464,7 +469,7 @@ def framing_findings(brief):
     """F28 (auto-decide): what is missing from the brief's framing record (which framing was chosen and why; a label on each concept). Returned as plain findings; the saved record carries them as `framing_gaps` and the Word brief says 'not recorded' (they are not rule errors: the brief is usable, the owner just cannot see the reasoning)."""
     out = []
     fr = brief.get("framing")
-    if not isinstance(fr, dict) or not str(fr.get("decision") or "").strip() or not str(fr.get("why") or "").strip():
+    if not isinstance(fr, dict) or fr.get("derived") or not str(fr.get("decision") or "").strip() or not str(fr.get("why") or "").strip():     # FOLLOW-UP 50 D4: a record the TOOL wrote from the labels is shown in the saved brief, but is not the model's evidence, so the brief is still not ready on it
         out.append({"where": "framing", "rule": "framing_missing", "severity": "error",
                     "message": "the brief does not record which framing was chosen (who the hooks speak to and in what role) and the evidence for it: a brief without it is not ready"})
     for n, concept in enumerate(brief.get("concepts") or [], start=1):
@@ -768,6 +773,7 @@ def _violation_lines(violations):
     return "\n".join(f"- {v['where']}: {v['message']}" for v in violations)
 
 
+HOOK_REPAIR_SHARE = 0.25                                                                      # FOLLOW-UP 50 D4: hook repair may use at most a quarter of one brief's time budget
 MIN_REVISION_SECONDS = 300                                                                     # F27 2.4: a revision and its review take minutes on the free pool: below this there is no point starting one
 _CLOCK = {"deadline": None, "laps": [], "routes": [], "step": "writer"}                                                       # F27 2.4: one brief's wall-clock budget and the time each step took
 
@@ -910,7 +916,7 @@ def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, sha
     return changed, kept_why
 
 
-def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_REPAIR_ROUNDS):
+def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_REPAIR_ROUNDS, max_seconds=None):
     """FOLLOW-UP 35 §2.3 / FOLLOW-UP 45 item 6 (Brief #45: 6 hook_no_formula, repair blocked): the reviser lane is asked to rewrite the hooks that match no formula so they follow a formula it names.
     Round 1 asks for all of them; round 2 asks again only for those still unrecognised and says why each failed; round 3 asks one hook at a time. A rewrite is KEPT only when the library recognises it, the text rules find no error and it carries no number the old hook did not have.
     A round whose call cannot be made (budget, time, no provider) ends the repair and says so. Returns (notes, changed count)."""
@@ -920,6 +926,7 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
     shapes = [f"- {name}: {ex}" for platform, _fid, name, ex in library.examples() if platform == "instagram"][:14]
     total, all_changed, why = len(targets), [], {}
     used = 0
+    started_at, timed_out = time.monotonic(), False                      # FOLLOW-UP 50 D4: hook repair has its own share of the brief's time, so it can never use the whole budget before the reviewer and the revision have run
     for rnd in range(1, max(1, rounds) + 1):
         todo = [t for t in targets if t[0] not in {c.split(" ")[0] for c in all_changed}]
         if not todo:
@@ -927,6 +934,9 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
         groups = [todo] if rnd < 3 else [[t] for t in todo]
         stop = False
         for grp in groups:
+            if max_seconds is not None and time.monotonic() - started_at > max_seconds:
+                timed_out, stop = True, True
+                break
             used += 1
             changed, kept = _hook_round(brief, library, ruleset, claude, budget, grp, why, shapes)
             all_changed += changed
@@ -938,7 +948,8 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
             break
     left = {i: w for i, w in why.items() if i not in {c.split(" ")[0] for c in all_changed}}
     line = (f"hook repair: {total} hook(s) matched no known formula; {len(all_changed)} rewritten in {used} call(s)" + (" (" + "; ".join(all_changed) + ")" if all_changed else "")
-            + (f"; kept as written: {'; '.join(f'{i}: {w}' for i, w in left.items())}" if left else ""))
+            + (f"; kept as written: {'; '.join(f'{i}: {w}' for i, w in left.items())}" if left else "")
+            + (f"; STOPPED after {round(time.monotonic() - started_at)} s: hook repair may use only {round(max_seconds)} s of the brief's time so the reviewer and the revision still run" if timed_out else ""))
     return [line], len(all_changed)
 
 
@@ -1083,7 +1094,22 @@ def enforce_variety(brief, stored_reviews, used_before):
     return report
 
 
-def fill_gaps(brief, stored_reviews, used_before, footage_clips=(), kind="", fill_quotes=True, fill_clips=True):
+_FEMALE_WORDS = re.compile(r"\b(mum|mom|mother|mama|wife|girlfriend|sister|daughter|grandma|grandmother|nana|aunt|auntie|her|she|women|woman|ladies|lady|girls?)\b", re.I)
+_MALE_WORDS = re.compile(r"\b(dad|father|papa|husband|boyfriend|brother|son|grandpa|grandfather|uncle|him|he|his|men|man|guys?|boys?)\b", re.I)
+
+
+def quote_fits_recipient(text, ask):
+    """FOLLOW-UP 50 D4: Brief #48 (a gift for 'mum') kept a quote that said 'he put it on'. When the ask names a female recipient (or a male one) and the quote speaks only about the other sex, it does not fit. Works from the ask's own words and the quote's pronouns; an ask that names no one, or a quote with no pronoun, always fits."""
+    ask_f, ask_m = bool(_FEMALE_WORDS.search(ask or "")), bool(_MALE_WORDS.search(ask or ""))
+    if ask_f == ask_m:
+        return True
+    q_f, q_m = bool(re.search(r"\b(she|her|hers)\b", text or "", re.I)), bool(re.search(r"\b(he|him|his)\b", text or "", re.I))
+    if ask_f:
+        return not (q_m and not q_f)
+    return not (q_f and not q_m)
+
+
+def fill_gaps(brief, stored_reviews, used_before, footage_clips=(), kind="", fill_quotes=True, fill_clips=True, ask=""):
     """FOLLOW-UP 46 item 6: a gap the writer left is FILLED from real material, never invented, and every fill is reported. A concept with no customer quote gets a different stored review quote (the same five-star pick as the writer was offered, word for word,
     not used by another concept or in a saved brief); a CUTS concept with no clips gets the footage clips not yet used by any concept (the first seconds of each, up to 4 s; when all are used, the least used). With nothing to fill from, the gap stays and the line says so.
     Owner controls: brief_fill_quotes, brief_fill_clips (ON by default). Returns the report lines."""
@@ -1091,11 +1117,16 @@ def fill_gaps(brief, stored_reviews, used_before, footage_clips=(), kind="", fil
     out = []
     if fill_quotes and kind != "headline":
         pool = REVIEWS.pick_for_prompt(stored_reviews, (), limit=10000)
+        for n, c in enumerate(concepts, start=1):
+            qt = str((c.get("quote") or {}).get("text") or "")
+            if qt.strip() and not quote_fits_recipient(qt, ask):
+                out.append(f"quote swapped: concept {n}'s quote speaks about the other sex than the ask's recipient ('{qt[:60]}...'); it is replaced by a stored quote that fits")
+                c["quote"] = None
         taken = {_norm_quote((c.get("quote") or {}).get("text")) for c in concepts if (c.get("quote") or {}).get("text")}
         for n, c in enumerate(concepts, start=1):
             if str((c.get("quote") or {}).get("text") or "").strip():
                 continue
-            pick = next((r for r in pool if _norm_quote(REVIEWS.squash(r["body"])) not in taken and _norm_quote(REVIEWS.squash(r["body"])) not in used_before), None)
+            pick = next((r for r in pool if quote_fits_recipient(REVIEWS.squash(r["body"]), ask) and _norm_quote(REVIEWS.squash(r["body"])) not in taken and _norm_quote(REVIEWS.squash(r["body"])) not in used_before), None)
             if pick is None:
                 if pool:
                     out.append(f"gap kept: concept {n} has no customer quote and no different verified review quote is left (never invented)")
@@ -1104,6 +1135,10 @@ def fill_gaps(brief, stored_reviews, used_before, footage_clips=(), kind="", fil
             c["quote"] = {"review_id": pick["id"], "text": text}
             taken.add(_norm_quote(text))
             out.append(f"gap filled: concept {n} had no customer quote: given one word for word from stored review {pick['id']}")
+    if fill_clips and kind not in ("cuts", "headline") and any(not c.get("clips") for c in concepts):
+        out.append(f"clips: not filled because clips belong to a cuts brief (this brief is '{kind or 'video'}'); an empty clips list here is by design")
+    elif fill_clips and kind == "cuts" and not footage_clips:
+        out.append("gap kept: cuts brief has no clips and the brand's footage inventory is empty or unreadable, so nothing could be attached (never invented)")
     if fill_clips and kind == "cuts" and footage_clips:
         use = {}
         for c in concepts:
@@ -1485,6 +1520,20 @@ def fix_concept_counts(lines, count):
     return out
 
 
+def derive_core_fields(brief, ask, for_person):
+    """FOLLOW-UP 50 D4: the top-level framing record is written from the concepts' own framing labels (the most common label, with how many of the concepts carry it) when the model wrote the labels but not the record; returns the notes. The record is marked derived and the brief stays 'needs review' on it.
+    An empty objective, audience or key message is NOT filled by the tool: it stays a rule error so the automatic revision (which now has its time, see HOOK_REPAIR_SHARE) asks the model for it."""
+    notes = []
+    labels = [str((c or {}).get("framing") or "").strip().lower() for c in brief.get("concepts") or [] if isinstance(c, dict)]
+    labels = [x for x in labels if x]
+    fr = brief.get("framing")
+    if labels and (not isinstance(fr, dict) or not str(fr.get("decision") or "").strip() or not str(fr.get("why") or "").strip()):
+        top = max(set(labels), key=labels.count)
+        brief["framing"] = {"derived": True, "decision": top, "why": f"derived by the tool from the concepts' own framing labels: {labels.count(top)} of {len(brief.get('concepts') or [])} concepts are labelled '{top}'; the model did not write the record itself"}
+        notes.append(f"framing record was missing: written from the concepts' labels ('{top}', {labels.count(top)} of {len(brief.get('concepts') or [])})")
+    return notes
+
+
 def finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check=None):
     """What the model does not decide, filled in by code: the kind, who it is for, the ONE offer (only the one given to the brief, never a default and never written into the code) and where it goes, a size for every concept, a link for every reference and the
     'done when' checklist. Returns the findings about the offer (an offer the rules do not allow is an error: the claims gate would flag it too)."""
@@ -1618,11 +1667,12 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     revise = {"brief": revise_of["content"], "problems": revision_problems(revise_of)} if revise_of else None
     def finish(brief, violations):
         """Everything done to a written brief before it is assessed: the offer, the customer quotes, the footage cuts. Used for the first version and for every automatic revision."""
+        notes.extend(derive_core_fields(brief, ask, for_person))                                              # FOLLOW-UP 50 D4: before the checks, so an empty field the tool can fill honestly is not reported as empty
         offer_findings = finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check)
         by_review = {r["id"]: r for r in stored_reviews}
         notes.extend(enforce_variety(brief, stored_reviews, quotes_used_before(store.list_briefs(brand.slug), (revise_of or {}).get("id", ""))))                   # FOLLOW-UP 32: variety is ENFORCED, every replacement reported
         notes.extend(fill_gaps(brief, stored_reviews, quotes_used_before(store.list_briefs(brand.slug), (revise_of or {}).get("id", "")), footage_clips, kind,
-                               fill_quotes=bool(getattr(settings, "brief_fill_quotes", True)), fill_clips=bool(getattr(settings, "brief_fill_clips", True))))                  # FOLLOW-UP 46 item 6: an empty quote or an empty cut is filled from real material and said
+                               fill_quotes=bool(getattr(settings, "brief_fill_quotes", True)), fill_clips=bool(getattr(settings, "brief_fill_clips", True)), ask=ask))                  # FOLLOW-UP 46 item 6: an empty quote or an empty cut is filled from real material and said
         for c in brief["concepts"]:
             if c.get("quote") and c["quote"].get("review_id") in by_review:
                 c["quote"]["attribution"] = REVIEWS.attribution(by_review[c["quote"]["review_id"]])
@@ -1671,21 +1721,25 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         swapped = normalise_typography(brief_obj)
         if swapped:
             notes.append(f"{swapped} typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written")
+        hook_started = time.monotonic()
         try:
-            _hn, _hc = repair_hooks(brief_obj, library, ruleset, SR.for_job(claude_for(won["model"]), "brief_revise"), budget)           # FOLLOW-UP 35 §2.3
+            _hn, _hc = repair_hooks(brief_obj, library, ruleset, SR.for_job(claude_for(won["model"]), "brief_revise"), budget, max_seconds=(minutes * 60 * HOOK_REPAIR_SHARE if minutes else None))           # FOLLOW-UP 35 §2.3
             notes.extend(_hn)
             notes.extend(gap_lines(brief_obj, brief_obj.get("kind", ""), bool(stored_reviews)))
         except Exception as exc:                                                                                     # noqa: BLE001 - never stops a brief
             notes.append(f"hook repair: not run ({exc.__class__.__name__}: {str(exc)[:100]})")
+        lap("hook repair", hook_started)                                      # FOLLOW-UP 50 D4: the time of each part is recorded on its own, so the next slow brief says which part was slow
         bank = VALIDATORS.brief_bank(brief_obj, library)
         if bank:
             stats = VALIDATORS.summarise(bank)
             notes.append(f"validator bank: {stats['errors']} error(s) and {stats['warnings']} warning(s) ({', '.join(stats['rules'])})")
         _CLOCK["step"] = "reviewer"
+        review_started = time.monotonic()
         review_client = claude_for(settings.brief_models[0])
         rev = VALIDATORS.review(brief_obj, bank, SR.for_job(review_client, "brief_review"), rules_note=_rules_text(ruleset),
                                 backup=(claude_for(settings.brief_models[-1]) if len(settings.brief_models) > 1 and settings.brief_models[-1] != settings.brief_models[0] else None),
                                 ask=" ".join(str(ask or "").split()), facts=reviewer_facts(brief_obj, stored_reviews, found))
+        lap("reviewer", review_started)
         _CLOCK["routes"].append(("reviewer", str(getattr(getattr(review_client, "_routed", review_client), "last_route", "") or "")))
         rev, set_aside = drop_contradicted(rev, brief_obj, stored_reviews, found)
         if set_aside:

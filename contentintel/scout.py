@@ -80,16 +80,47 @@ def _stats(state):
     return state.get("angle_stats") if isinstance(state.get("angle_stats"), dict) else {}
 
 
+def _angle_rows(raw):
+    """FOLLOW-UP 50 D1/D7: the list of angle objects in the model's answer, whichever common shape it used: {"angles": [...]}, a bare list, or {"search_angles"/"ideas"/"results": [...]}. A model that answers in another shape used to read as 'no usable angle'."""
+    if isinstance(raw, list):
+        return raw
+    if isinstance(raw, dict):
+        for k in ("angles", "search_angles", "ideas", "results"):
+            if isinstance(raw.get(k), list):
+                return raw[k]
+    return []
+
+
+def _query_list(v):
+    """The queries as a list: a real list, or one text with the queries on separate lines or after semicolons."""
+    if isinstance(v, str):
+        v = [x for x in re.split(r"[\n;]+", v) if x.strip()]
+    return v if isinstance(v, list) else []
+
+
+def why_no_angle(raw):
+    """One plain cause for an answer that held no usable angle, printed instead of a silent 'no usable angle' (FOLLOW-UP 50 D7)."""
+    if raw in (None, "", {}, []):
+        return "the model's answer was empty"
+    rows = _angle_rows(raw)
+    if not rows:
+        keys = ", ".join(sorted(str(k) for k in raw)[:6]) if isinstance(raw, dict) else type(raw).__name__
+        return f"the answer had no list of angles (it held: {keys})"
+    no_angle = sum(1 for r in rows if not isinstance(r, dict) or not str(r.get("angle") or r.get("title") or r.get("name") or "").strip())
+    no_query = sum(1 for r in rows if isinstance(r, dict) and not any(len(" ".join(str(q).split())) >= 4 and "http" not in str(q).lower() for q in _query_list(r.get("queries") if r.get("queries") is not None else r.get("search_queries"))))
+    return f"the answer held {len(rows)} angle(s): {no_angle} without an angle text, {no_query} without a usable search query (a query needs 4+ characters and no link)"
+
+
 def parse_angles(raw, c):
     """[{key, angle, why, queries}] from the model's answer; an angle with no usable query is dropped; texts and counts are cut to the owner's controls. Whatever is wrong with the answer yields fewer angles, never an error."""
-    rows = (raw.get("angles") if isinstance(raw, dict) else None) or []
+    rows = _angle_rows(raw)
     out, seen = [], set()
-    for r in rows if isinstance(rows, list) else []:
+    for r in rows:
         if not isinstance(r, dict):
             continue
-        angle = " ".join(str(r.get("angle") or "").split())[:120]
+        angle = " ".join(str(r.get("angle") or r.get("title") or r.get("name") or "").split())[:120]
         qs, qseen = [], set()
-        for q in (r.get("queries") or []) if isinstance(r.get("queries"), list) else []:
+        for q in _query_list(r.get("queries") if r.get("queries") is not None else r.get("search_queries")):
             q = " ".join(str(q or "").split())[:90]
             if len(q) >= 4 and _key(q) not in qseen and "http" not in q.lower():
                 qseen.add(_key(q))
@@ -117,7 +148,7 @@ def derive(client, evidence_by_brand, now, state, c):
         return [], [f"inspiration scout: the angle step failed ({exc.__class__.__name__}: {str(exc)[:100]}); the fixed-query route carries on alone this run"]
     got = parse_angles(raw, c)
     if not got:
-        return [], ["inspiration scout: the model returned no usable angle; the fixed-query route carries on alone this run"]
+        return [], [f"inspiration scout: the model returned no usable angle ({why_no_angle(raw)}); the fixed-query route carries on alone this run"]
     used = {_key(a) for a in recent}
     kept, dropped = [], []
     for a in got:

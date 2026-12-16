@@ -95,6 +95,37 @@ def route_line(brand_slug, ref, tries):
     return (f"collector routes: youtube ({brand_slug} {ref}): " + (f"delivered by {won}" + ("" if tries[0][0] == won else " (a fallback: the first route did not deliver)") if won else "NO ROUTE DELIVERED") + f" ({steps})")
 
 
+def _norm_name(text):
+    return re.sub(r"[^a-z0-9]+", "", str(text or "").lower())
+
+
+def find_channel(api, brand):
+    """FOLLOW-UP 50 D1/D7: (ref, why). The tool FINDS a brand's channel itself when none is configured or linked: a channel search by the brand's own name and domain (from the brand's data, never hardcoded), and a candidate is accepted only when its title IS the brand name (ignoring spaces and punctuation) or its description names the brand's domain. Otherwise (None, the reason for each candidate).
+    `why` is always a plain sentence: the evidence for the accepted channel, or exactly why none was accepted."""
+    if api is None:
+        return None, "no YOUTUBE_API_KEY, so the channel search could not be made"
+    name, domain = str(getattr(brand, "name", "") or ""), str(getattr(brand, "domain", "") or "").lower().replace("www.", "")
+    queries = [q for q in dict.fromkeys([name, domain]) if q]
+    seen, notes = set(), []
+    for q in queries:
+        try:
+            found = api.search_channels(q)
+        except Exception as exc:                                                       # noqa: BLE001 - a failed search is said, never silent
+            notes.append(f"search '{q}' failed ({exc.__class__.__name__}: {str(exc)[:80]})")
+            continue
+        notes.append(f"search '{q}': {len(found)} channel(s)")
+        for c in found:
+            if c["id"] in seen:
+                continue
+            seen.add(c["id"])
+            if _norm_name(c["title"]) == _norm_name(name) and _norm_name(name):
+                return c["id"], f"found by searching '{q}': the channel title '{c['title']}' is the brand's name"
+            if domain and domain in c["description"].lower():
+                return c["id"], f"found by searching '{q}': the channel '{c['title']}' names {domain} in its description"
+            notes.append(f"rejected '{c['title']}' (title is not the brand's name and its description does not name {domain or 'the domain'})")
+    return None, "no channel accepted: " + "; ".join(notes)[:400]
+
+
 def run(brands, store, *, env, now, run_id, configs, get_home=None, api=None, page_reader=None, limit=DEFAULT_LIMIT, dry_run=False):
     """Collect YouTube for every brand; returns the lines to print. Brand channels = research.yaml + the brand's own home page. A brand with no channel says so (explicit zero), never silently."""
     key_state = lambda n: "SET" if str(env.get(n) or "").strip() else "NOT SET"                   # noqa: E731
@@ -110,8 +141,17 @@ def run(brands, store, *, env, now, run_id, configs, get_home=None, api=None, pa
                     origin.setdefault(r, "the brand's home page")
             except Exception as exc:                                                       # noqa: BLE001 - the home page is a help, never a stop
                 lines.append(f"{brand.slug}: youtube: the home page could not be read for a channel link ({exc.__class__.__name__}); only research.yaml channels are used")
+        saved = (store.read_extra(brand.slug, "youtube_channels") or {}) if hasattr(store, "read_extra") else {}
+        if saved.get("ref"):
+            origin.setdefault(saved["ref"], "the tool's own earlier channel search (" + str(saved.get("why", ""))[:100] + ")")
+        if not origin and not dry_run:
+            ref, why = find_channel(api, brand)
+            lines.append(f"{brand.slug}: youtube channel search: {why}")
+            if ref:
+                origin[ref] = "the tool's own channel search"
+                store.write_extra(brand.slug, "youtube_channels", {"ref": ref, "why": why, "found_at": now})
         if not origin:
-            lines.append(f"{brand.slug}: youtube: 0 channels (none in research.yaml social.youtube.channels, none linked from the home page): nothing to read (explicit zero)")
+            lines.append(f"{brand.slug}: youtube: 0 channels (none in research.yaml social.youtube.channels, none linked from the home page, and the tool's own channel search accepted none; see the search line above): nothing to read (explicit zero)")
             continue
         for ref, where in origin.items():
             if dry_run:

@@ -70,7 +70,7 @@ def main(argv=None):
     results = check(plan)
     for ok, what in results:
         print(f"creative plan check: {'PASS' if ok else 'FAIL'}: {what}")
-    print(f"creative plan: {sum(ok for ok, _ in results)} of {len(results)} checks pass")
+    print(f"creative plan: {sum(ok for ok, _ in results)} of {len(results)} checks pass (the plan itself has {len(plan.get('repos') or [])} entries; the 8 is the number of checks, not of entries)")
     return 0 if all(ok for ok, _ in results) else 1
 
 

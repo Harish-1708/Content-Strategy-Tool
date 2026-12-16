@@ -217,8 +217,21 @@ def _media_format(details):
     return found.group(1).upper() if found else ""
 
 
+def method_label(source, row=None, item=None):
+    """FOLLOW-UP 50 D1 (Harish): every Idea Bank item says plainly HOW it was found, with the method's own name: 'collector: tiktok via apify:clockworks/tiktok-scraper (search: #superfood)', 'AI scout angle: ...', 'web search', 'archive'. Never empty."""
+    row = row or {}
+    explicit = " ".join(str(row.get("method") or (item or {}).get("method") or "").split())
+    if explicit:
+        return explicit[:200]
+    if source == "web":
+        return "web search (Research tab result)"
+    via = " ".join(str(row.get("via") or "").split())
+    q = " ".join(str(row.get("queries") or "").split())[:60]
+    return f"collector: {source}" + (f" via {via}" if via else " (route not recorded)") + (f" (found by: {q})" if q else "")
+
+
 def _new_item(idea_id, source, source_item_id, row, now, request):
-    return {"id": idea_id, "source_item_id": source_item_id, "kind": KINDS.get(source, "web result"), "platform": source,
+    return {"id": idea_id, "method": method_label(source, row), "source_item_id": source_item_id, "kind": KINDS.get(source, "web result"), "platform": source,
             "handle": _clip(row.get("handle"), 80), "title": _clip(row.get("title"), 200), "text": _clip(row.get("text")),
             "url": row.get("url") or "", "posted_at": row.get("posted_at") or "", "metrics": _metrics(row),
             "media_url": row.get("media_url") or "", "page_id": row.get("page_id") or "", "region": (request or {}).get("region", ""),
@@ -1038,6 +1051,9 @@ def needs_scoring(item):
 SLOW_SCORING_SECONDS = 30
 
 
+SUSPECT_MIN_BATCH, SUSPECT_BELOW, SUSPECT_SHARE = 5, 30, 0.9                                      # FOLLOW-UP 50 D1: a batch of 5 or more with at least 90% of its scores under 30 gets one second opinion
+
+
 def score_items(bank, ids, claude, brand, store, settings, budget, now, request=None, clock=time.monotonic):
     """Score unscored items in batches, most interesting first, within the call limits. Returns (scored count, lines)."""
     todo = [i for i in ids if needs_scoring(bank["items"][i])]
@@ -1049,6 +1065,7 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
            + (f"\nFormats wanted: {', '.join(request['formats'])}" if request.get("formats") else "")) if request else ""
     scorer = claude.for_job("idea_score") if callable(getattr(claude, "for_job", None)) else claude        # F17 M3: its own ranked lane, which requires a real items list
     scored, lines, calls, spent, slowest = 0, [], 0, 0.0, (0.0, "")
+    second_done = False
     t_start = clock()
     for start in range(0, len(todo), settings.score_batch):
         if settings.max_scoring_seconds and clock() - t_start >= settings.max_scoring_seconds:
@@ -1086,6 +1103,26 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
             continue
         if claude_ok and routed and not str(getattr(claude, "last_route", "")).startswith("claude"):
             budget.give_back()                                                                 # the free pool answered: not a Claude call
+        first_route = str(getattr(claude, "last_route", "") or "")
+        if (not second_done and len(got) >= SUSPECT_MIN_BATCH and sum(1 for s in got.values() if s["relevance"] < SUSPECT_BELOW) / len(got) >= SUSPECT_SHARE and calls < settings.max_scoring_calls):
+            second_done = True                                                                 # FOLLOW-UP 50 D1 (Collect #100: 15 of 16 and 6 of 6 new items scored under 30 by one small model, where #97 kept all 11): a batch that is almost all very low gets ONE second opinion from the lane, and the higher score of the two is kept, so one harsh answer cannot silently empty the bank
+            calls += 1
+            try:
+                if routed:
+                    claude.last_route = ""
+                raw2 = scorer.json_task(SCORE_SYSTEM, user, max_tokens=2500)
+                got2 = clean_scores(raw2, set(batch), {})
+            except ProviderError as exc:
+                got2 = {}
+                lines.append(f"scoring second opinion: asked for a batch of {len(got)} that scored almost all under {SUSPECT_BELOW}, but it failed ({str(exc)[:80]}); the first answer stands")
+            if got2:
+                second_route = str(getattr(claude, "last_route", "") or "")
+                raised = 0
+                for idea_id, s2 in got2.items():
+                    if idea_id in got and s2["relevance"] > got[idea_id]["relevance"]:
+                        got[idea_id] = s2
+                        raised += 1
+                lines.append(f"scoring second opinion: {len(got)} item(s) scored almost all under {SUSPECT_BELOW} by {first_route or 'the pool'}; asked again ({second_route or 'the pool'}); the higher of the two scores was kept for {raised} item(s)")
         took = clock() - t_call
         spent += took
         if took > slowest[0]:
@@ -1095,7 +1132,8 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
             item.update({"relevance": s["relevance"], "score": s["relevance"], "summary": s["summary"], "how_to_use": s["how_to_use"],
                          "risk": s["risk"], "scored_at": now, "model": getattr(claude, "model", ""), "fit": s["fit"], "idea": s["idea"],
                          "generic": s["generic"], "category": s["category"], "mechanism": s["mechanism"], "concept": s["concept"],
-                         "format": s["format"], "scoring_version": SCORING_VERSION})
+                         "format": s["format"], "scoring_version": SCORING_VERSION,
+                         "scored_by": "AI: " + (str(getattr(claude, "last_route", "") or "") or str(getattr(claude, "model", "") or "route unknown"))})          # FOLLOW-UP 50 D1: who actually answered (the route), not the configured model
             if (request and s["format"] and s["format"] in (request.get("formats") or [])        # an item in a format the request asked for;
                     and not s["generic"] and s["category"] != "other"):                          # a generic or unrelated one never gets the boost
                 item["score"] = item["relevance"] = min(100, item["score"] + FORMAT_BOOST)
@@ -1553,7 +1591,7 @@ def rescue_items(bank, ids, drive=None):
 
 IDEABANK_COLUMNS = ["idea_id", "kind", "platform", "title", "handle", "url", "posted_at", "score", "fit", "idea", "format", "mechanism", "technique", "concept",
                     "summary", "how_to_use", "hook_line", "first_test", "audience", "channel", "risk", "topic", "region", "request_id", "likes", "comments", "shares", "views", "days_running",
-                    "signal", "preview", "visual_hook", "look", "outlier", "sound", "pace", "people_say", "motion_idea", "drive_folder", "assets", "asset_note", "added_at", "scored_at"]
+                    "signal", "preview", "visual_hook", "look", "outlier", "sound", "pace", "people_say", "motion_idea", "drive_folder", "assets", "asset_note", "added_at", "scored_at", "method", "scored_by"]
 
 
 def sheet_rows(bank):
@@ -1575,7 +1613,9 @@ def sheet_rows(bank):
                          "visual_hook": item.get("visual_hook", ""), "look": item.get("look", ""),
                          "outlier": m.get("outlier", ""), "sound": (item.get("video_meta") or {}).get("music", ""), "pace": PACE.describe(item.get("pace")), "people_say": item.get("people_say", ""), "motion_idea": item.get("motion_idea", ""),
                          "drive_folder": item["drive_folder_url"], "assets": len(item["assets"]),
-                         "asset_note": item["asset_note"], "added_at": item["added_at"], "scored_at": item["scored_at"]}
+                         "asset_note": item["asset_note"], "added_at": item["added_at"], "scored_at": item["scored_at"],
+                         "method": item.get("method") or method_label(item.get("platform", ""), None, item) + " (earlier run: route not recorded)",
+                         "scored_by": item.get("scored_by") or ("AI scoring (route not recorded)" if item.get("scored_at") else "")}
     return rows
 
 

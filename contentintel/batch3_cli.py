@@ -412,6 +412,10 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         code = code or rc
     for slug, (what, detail) in outcomes.items():
         print(f"openmontage: outcome: {slug}: {what}: {detail}")
+    if outcomes:                                                                                          # FOLLOW-UP 50 D5 (Batch 3 #32: green with two brands stopped): the per-brand tally is one loud line, and a stopped brand is never counted as a success
+        _done = [s for s, (w, _d) in outcomes.items() if w == "rendered"]
+        _stopped = [s for s, (w, _d) in outcomes.items() if w != "rendered"]
+        print(f"openmontage: RESULT: {len(_done)} of {len(outcomes)} brand(s) rendered ({', '.join(_done) or 'none'}); " + (f"{len(_stopped)} STOPPED and NOT a success: {', '.join(f'{s} ({outcomes[s][0]}: {outcomes[s][1][:80]})' for s in _stopped)}" if _stopped else "none stopped"))
     if outcomes and all(w == "skipped" for w, _d in outcomes.values()):
         print("openmontage: nothing was rendered: no brand has a ready brief. That is reported as a failure so a scheduled run is never green with no work done.")
         code = code or 1

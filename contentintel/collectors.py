@@ -2760,6 +2760,8 @@ def collected_rows(records):
             row["last_seen"] = max(row["last_seen"], rec["at"])
             row["first_seen"] = min(row["first_seen"], rec["at"])
             row["times_seen"] += 1
+            if rec.get("via"):
+                row["via"] = rec["via"]                                          # FOLLOW-UP 50 D1: the route that read it (API, browser, Apify actor, page reader) travels with the row, so the Idea Bank can label its method
             for k in _ROW_FIELDS[2:5] + _ROW_FIELDS[7:15] + ("media_url", "details"):
                 if item.get(k) not in (None, ""):
                     row[k] = item[k]

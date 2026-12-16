@@ -69,6 +69,7 @@ def phrase_fit(hit, phrase):
 def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3, min_fit=MIN_PHRASE_FIT):
     """Search the footage phrases of every concept. Returns (clips, lines): every clip once (by id), and the lines that say what was searched and found per concept (an explicit 0 when nothing)."""
     clips, lines, seen = [], [], set()
+    dropped_total = 0
     for n, concept in enumerate(concepts, start=1):
         raw = terms_for(concept)
         raw = ", ".join(str(x) for x in raw) if isinstance(raw, (list, tuple)) else str(raw)           # a list of phrases or one comma text; never walked character by character (Batch 3 #29 searched 's', 'w', 'o')
@@ -94,10 +95,12 @@ def gather(slug, concepts, terms_for, key, get, limit_terms=3, per_term=3, min_f
                     clips.append({**h, "concept": n, "licence": LICENCE, "credit": f"{h['user']} on Pixabay ({h['page']})".strip()})
                     found += 1
         lines.append(f"stock clips: {slug}: concept {n}: searched {', '.join(phrases) or 'nothing (no footage phrase)'}: {found} clip(s) found" + (f"; stopped: {why}" if why else ""))
+        dropped_total += len(off_topic)
         if off_topic:
             lines.append(f"stock clips: {slug}: concept {n}: {len(off_topic)} hit(s) left out as not about this concept (their tags share no word with its product, angle or footage phrases, or carry under the minimum share of the searched phrase's words): " + "; ".join(off_topic[:4]))
         for phrase in empty:                                                                  # a zero-hit phrase is named, right after the concept's line
             lines.append(f"stock clips: {slug}: concept {n}: Pixabay answered HTTP 200 for '{phrase}' with no usable clip (no hit, or a hit without a downloadable file)")
+    lines.append(f"stock clips: {slug}: {dropped_total} hit(s) were dropped by the topic and phrase-fit rules (a hit must carry at least {MIN_PHRASE_FIT:.0%} of the searched phrase's words and share a word with the concept's topic); the rest of any shortfall is repeats of a clip already counted, so a clip is never lost silently")
     lines.append(f"stock clips: {slug}: {len(clips)} clip(s) found in all (Pixabay, licence kept with each; nothing published)")
     return clips, lines
 

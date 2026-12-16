@@ -497,6 +497,7 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     aside_new = []
     audiences = audiences_text(brands)
     lines.append(f"inspiration: {len(refs)} reference(s) gathered; {len(refs) - len(fresh)} already kept" + (" or set aside" if gone else "") + f" in an earlier run (skipped); {len(fresh) - len(todo)} over this run's limit of {cfg['max_judged']} (not judged now, gathered again next run); {len(todo)} judged now")
+    acct = {"no_answer": 0, "fit_aside": 0, "market_aside": 0, "claims_aside": 0}                  # FOLLOW-UP 50 D7: every reference judged this run ends in exactly one of these, so the three counts printed below always add up
     for ref in todo:
         try:
             mech = parse_mechanism(client.json_task(MECH_SYSTEM, f"Reference ({ref['source']}): {ref['title']}\n{ref['text']}\n{ref['url']}", 500))
@@ -505,9 +506,11 @@ def run(cfg, client, refs, brands, now, *, previous=None):
             continue
         judged += 1
         if not mech:
+            acct["no_answer"] += 1
             lines.append(f"inspiration: {ref['id']}: no usable answer")
         elif mech["fit"] < cfg["min_fit"]:
             lines.append(f"inspiration: {ref['id']}: mechanism fit {mech['fit']:.2f}, below {cfg['min_fit']:.2f}: set aside ({mech['why'][:80]})")
+            acct["fit_aside"] += 1
             aside_new.append(_aside(ref, f"mechanism fit {mech['fit']:.2f} is below the {cfg['min_fit']:.2f} line", now))
         else:
             kept.append((ref, mech))
@@ -517,6 +520,7 @@ def run(cfg, client, refs, brands, now, *, previous=None):
         market = marks.get(ref["id"])
         reason = rejection(market, cfg)
         if reason:
+            acct["market_aside"] += 1
             aside_new.append(_aside(ref, reason, now, market))
             lines.append(f"inspiration: {ref['id']} set aside: {reason}")
             continue
@@ -528,6 +532,7 @@ def run(cfg, client, refs, brands, now, *, previous=None):
             else:
                 why.append(miss)
         if not per_brand and why:                                                           # F29: nothing survived the brand-name and claims check: the reference is set aside with the reasons, never kept as an empty proposal
+            acct["claims_aside"] += 1
             aside_new.append(_aside(ref, "no adaptation survived the brand-name and claims check: " + " | ".join(why)[:140], now))
             lines.append(f"inspiration: {ref['id']} set aside: no adaptation survived the brand-name and claims check ({'; '.join(why)[:200]})")
             continue
@@ -577,6 +582,8 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     new_line, tuning, tune_lines = tune_line(previous.get("tuning"), cfg, judged_scores, watch_survived, watch_regret, len(items), len(judged_scores), now)
     tuning["watch"] = [i["id"] for i in kept_all if i.get("marketing") and i["marketing"]["score"] < new_line + 0.1][:200]
     lines += tune_lines
+    lines.append(f"inspiration: accounting: {judged} judged on mechanism = {acct['no_answer']} with no usable answer (not saved; gathered again next run) + {acct['fit_aside']} set aside on mechanism fit + {acct['market_aside']} set aside by the marketing judge + {acct['claims_aside']} set aside by the brand-name and claims check + {len(items)} kept; "
+                 f"the self-tuning line counts only the references the marketing judge scored ({len(judged_scores)}), and the new set-aside entries saved are {len(aside_new)} (they also include stored references set aside again this run)" + ("" if judged == sum(acct.values()) + len(items) else f"; MISMATCH: {judged - sum(acct.values()) - len(items)} reference(s) are unaccounted for"))
     refused_adapt = sum(1 for a in aside_new if str(a.get("reason", "")).startswith("no adaptation survived"))
     refused_scored = sum(1 for a in aside_new if "score" in str(a.get("reason", "")) or "resonance" in str(a.get("reason", "")))
     refused_creative = sum(1 for a in aside_new if "not a creative mechanism" in str(a.get("reason", "")))
