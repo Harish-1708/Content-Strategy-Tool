@@ -80,4 +80,5 @@ manual_only:
   research-tools: "Voice and the other research tools run when a person starts them"
   request: "a person files a request"
 # A scheduled workflow that is deliberately not given a job goes here with its reason (empty: every scheduled workflow has a job).
-not_seeded: {}
+not_seeded:
+  queue-watch.yml: "it reads GitHub's own run history with the run's token (the VM has none) and changes nothing, so a missed day only delays a warning"
