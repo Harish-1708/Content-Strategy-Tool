@@ -458,6 +458,25 @@ def test_the_reject_line_sets_weak_and_non_creative_references_aside_with_the_re
     again, _ = INS.run(cfg, Client(), refs, [{"slug": "x", "name": "X", "sells": "robes"}], NOW, previous=rec)
     assert {a["id"] for a in again["set_aside"]} == {"r1", "r2"} and sorted(i["id"] for i in again["items"]) == ["r0", "r3"]        # not gathered and judged a second time
     assert "judged" not in rec and rec["judged_this_run"] == 4 and rec["marketing_judged"] == 2                  # the old 'judged' counter (it read 24 after a run that judged 80) is gone
+    acct = next(x for x in lines if x.startswith("inspiration: accounting:"))
+    assert "4 judged on mechanism = 0 with no usable answer" in acct and "+ 0 set aside on mechanism fit + 2 set aside by the marketing judge + 0 set aside by the brand-name and claims check + 2 kept" in acct and "MISMATCH" not in acct      # FOLLOW-UP 50 D7: every judged reference ends in exactly one bucket
+
+
+def test_a_reference_the_mechanism_judge_gave_no_answer_for_is_counted_in_the_accounting_line_not_lost():
+    """FOLLOW-UP 50 D7 (Inspiration #15: judged 9, tuning 5, landed 8: one unaccounted)."""
+    refs = [{"id": f"r{n}", "source": "archive", "title": t, "text": "x", "url": f"http://u/{n}", "signals": {"upvotes": 40}} for n, t in enumerate(["GOOD R0.9 O0.8", "NOANSWER"])]
+
+    class Client(Judge):
+        def json_task(self, system, user, max_tokens=None):
+            if system == INS.MECH_SYSTEM:
+                return {} if "NOANSWER" in user else {"format": "f", "hook": "h", "structure": "s", "emotion": "e", "music_feel": "m", "occasions": [], "fit": 0.9, "why": "w"}
+            if system == INS.ADAPT_SYSTEM:
+                return {"concept": "c", "hook": "hook"}
+            return super().json_task(system, user, max_tokens)
+    cfg = dict(INS.DEFAULTS, queries=[], inbox=[], max_judged=10)
+    rec, lines = INS.run(cfg, Client(), refs, [{"slug": "x", "name": "X", "sells": "robes"}], NOW, previous={})
+    acct = next(x for x in lines if x.startswith("inspiration: accounting:"))
+    assert "2 judged on mechanism = 1 with no usable answer (not saved; gathered again next run) + 0 set aside on mechanism fit" in acct and acct.count("MISMATCH") == 0 and "+ 1 kept" in acct
 
 
 def test_a_judgment_made_by_an_older_prompt_is_made_again_and_the_archive_rows_give_real_numbers():

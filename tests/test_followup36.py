@@ -140,6 +140,7 @@ def test_pixabay_clips_are_searched_per_concept_recorded_with_licence_and_zero_i
     clips, lines = SCL.gather("duderobe", [{"product": "Wear Robe"}, {"product": "Nothing here"}], lambda c: "robe" if "Robe" in c["product"] else "zzz", "SECRETKEY", get)
     assert [c["id"] for c in clips] == [7] and clips[0]["licence"].startswith("Pixabay Content Licence") and clips[0]["credit"].startswith("Ann on Pixabay")
     assert "concept 1: searched robe: 1 clip(s) found" in lines[0] and "concept 2: searched zzz: 0 clip(s) found" in lines[1] and lines[-1].endswith("nothing published)")
+    assert any(ln.startswith("stock clips: duderobe: ") and "hit(s) were dropped by the topic and phrase-fit rules" in ln and "a clip is never lost silently" in ln for ln in lines)          # FOLLOW-UP 50 D5: the shrink is explained in the run's own lines
     path = SCL.save(tmp_path / "x" / "stock_clips.json", "duderobe", clips, "2026-12-14")
     assert json.loads(path.read_text())["count"] == 1 and "SECRETKEY" not in path.read_text()
     none, why = SCL.search("robe", "", get)

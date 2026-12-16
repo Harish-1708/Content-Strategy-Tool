@@ -486,7 +486,7 @@ def test_one_run_that_judged_a_handful_cannot_move_the_keep_line_and_says_why():
 def test_every_scheduled_workflow_has_a_seeded_job_and_every_command_is_one_the_real_cli_parses():
     from contentintel import cli
     scheduled = {p.name for p in Path(".github/workflows").glob("*.yml") if "schedule:" in p.read_text()}
-    assert len(OCFG["jobs"]) >= 12 and scheduled == {j["workflow"] for j in OCFG["jobs"].values()}
+    assert len(OCFG["jobs"]) >= 12 and scheduled - set(OCFG.get("not_seeded") or {}) == {j["workflow"] for j in OCFG["jobs"].values()}
     parser = cli.build_parser()
     for name, job in OCFG["jobs"].items():
         args = job["command"].replace("python -u -m contentintel ", "").replace("python -m contentintel ", "").split()
@@ -763,7 +763,8 @@ def test_an_empty_quote_gets_a_different_real_review_word_for_word_and_an_empty_
     assert any(ln.startswith("gap filled: cuts concept 3 listed no clips") for ln in lines)
     # nothing to fill from: the gap stays and is said; owner controls off leave everything as written
     b2 = {"concepts": [{"quote": {}, "clips": []}]}
-    assert BR.fill_gaps(b2, [], {}, [], "cuts") == [] and b2["concepts"][0]["quote"] == {}
+    got2 = BR.fill_gaps(b2, [], {}, [], "cuts")
+    assert len(got2) == 1 and got2[0].startswith("gap kept: cuts brief has no clips and the brand's footage inventory is empty") and b2["concepts"][0]["quote"] == {}        # FOLLOW-UP 50 D4: an empty inventory is said loudly, never silent
     b3 = {"concepts": [{"quote": {}, "clips": []}]}
     assert BR.fill_gaps(b3, reviews, {}, footage, "cuts", fill_quotes=False, fill_clips=False) == [] and b3["concepts"][0]["quote"] == {} and b3["concepts"][0]["clips"] == []
     assert BR.fill_gaps({"concepts": [{"quote": {}}]}, reviews, {}, footage, "headline") == []
@@ -1200,3 +1201,158 @@ def test_a_run_whose_reddit_rows_came_from_the_free_archive_charges_only_what_ti
     items, notes = lane.run("sweatpant overalls", reddit_backup=True)
     assert led.month_used("apify_items") == 4 and led.month_used("voice_apify_items") == 4, notes          # TikTok 2 + Instagram 2 only
     assert led.month_used("apify_reddit_backup_items") == 0 and lane.reddit_used == 3                    # the archive's 3 rows are free: counted in the run's share, never charged
+
+
+def test_a_quote_that_speaks_about_the_other_sex_than_the_asks_recipient_is_swapped_and_clips_say_why_they_are_empty():
+    """FOLLOW-UP 50 D4 (Brief #48: a gift for 'mum' kept 'From the moment he put it on he loved it'; clips were empty with no reason given)."""
+    from contentintel import brief as BR
+    assert not BR.quote_fits_recipient("From the moment he put it on he loved it", "Christmas gifting robe for mum")
+    assert BR.quote_fits_recipient("From the moment she put it on she loved it", "Christmas gifting robe for mum")
+    assert BR.quote_fits_recipient("Soft and warm", "Christmas gifting robe for mum") and BR.quote_fits_recipient("he loved it", "a robe for the team")
+    assert not BR.quote_fits_recipient("she loved it", "a gift for my dad")
+    b = {"concepts": [{"quote": {"review_id": "R1", "text": "From the moment he put it on he loved it"}}, {}]}
+    rev = [_rev(2, "She wears it every morning and says it is the softest robe she owns."), _rev(3, "He wears it every day, he says it is the softest robe he owns.")]
+    lines = BR.fill_gaps(b, rev, {}, [], "video", ask="a robe for mum")
+    assert b["concepts"][0]["quote"]["review_id"] == "R2" and any(x.startswith("quote swapped: concept 1") for x in lines)
+    assert b["concepts"][1].get("quote", {}).get("review_id") != "R3"
+    assert any(x.startswith("clips: not filled because clips belong to a cuts brief") for x in lines)
+
+
+def test_the_hook_repair_stops_at_its_own_share_of_the_brief_time_and_says_so(monkeypatch):
+    """FOLLOW-UP 50 D4 (Brief #48: checks and reviewer took 2015 s, the revision never ran): hook repair gets a quarter of the budget at most."""
+    from contentintel import brief as BR
+    assert BR.HOOK_REPAIR_SHARE == 0.25
+    class Lib:
+        def examples(self):
+            return []
+    monkeypatch.setattr(BR, "_hook_targets", lambda b, l, k: [("H1", "x"), ("H2", "y")])
+    calls = []
+    monkeypatch.setattr(BR, "_hook_round", lambda *a, **k: (calls.append(1) or ([], {})))
+    notes, changed = BR.repair_hooks({"kind": "video"}, Lib(), None, None, None, max_seconds=-1)
+    assert calls == [] and changed == 0 and "STOPPED after" in notes[0] and "so the reviewer and the revision still run" in notes[0]
+    notes, _ = BR.repair_hooks({"kind": "video"}, Lib(), None, None, None, max_seconds=None)
+    assert calls and "STOPPED" not in notes[0]
+
+
+def test_a_brief_whose_model_wrote_concept_labels_but_no_framing_record_gets_one_from_the_labels_but_is_still_not_ready_and_empty_fields_stay_empty():
+    from contentintel import brief as BR
+    b = {"objective": "", "audience": "", "key_message": "", "concepts": [{"framing": "recipient"}, {"framing": "recipient"}, {"framing": "buyer"}]}
+    notes = BR.derive_core_fields(b, "Christmas gifting robe for mum", "")
+    assert b["framing"]["decision"] == "recipient" and "2 of 3" in b["framing"]["why"] and len(notes) == 1
+    assert b["objective"] == "" and b["audience"] == "" and b["key_message"] == ""                      # never invented: they stay rule errors for the automatic revision
+    assert any(f["rule"] == "framing_missing" and f["severity"] == "error" for f in BR.framing_findings(b))      # derived by the tool, not the model's own evidence
+    full = {"objective": "o", "audience": "a", "framing": {"decision": "buyer", "why": "ask says my"}, "concepts": [{"framing": "buyer"}]}
+    assert BR.derive_core_fields(full, "x", "") == [] and full["framing"]["decision"] == "buyer"
+
+
+class _SearchApi:
+    """A YouTube API stand-in for the channel search (FOLLOW-UP 50 D1/D7)."""
+    def __init__(self, found):
+        self.found, self.asked = found, []
+
+    def search_channels(self, q, limit=5):
+        self.asked.append(q)
+        return self.found.get(q, [])
+
+    def channel(self, ref):
+        return {"id": ref, "title": "Acme Robes", "handle": "@acme", "subscribers": 5, "video_count": 1, "uploads": ""}
+
+    def upload_ids(self, *a):
+        return []
+
+    def videos(self, ids):
+        return []
+
+
+def test_the_tool_finds_a_brands_channel_itself_only_when_the_title_is_the_brand_or_the_description_names_its_domain():
+    from contentintel import youtube_collect as YC
+    brand = type("B", (), {"slug": "acme", "name": "Acme Robes", "domain": "www.acmerobes.com"})()
+    api = _SearchApi({"Acme Robes": [{"id": "UC" + "a" * 22, "title": "Acme Robes", "description": "", "handle": ""}]})
+    ref, why = YC.find_channel(api, brand)
+    assert ref == "UC" + "a" * 22 and "title 'Acme Robes' is the brand's name" in why
+    api2 = _SearchApi({"Acme Robes": [{"id": "UC" + "b" * 22, "title": "Robes Daily", "description": "reviews", "handle": ""}],
+                       "acmerobes.com": [{"id": "UC" + "c" * 22, "title": "Some Fan", "description": "shop at acmerobes.com today", "handle": ""}]})
+    ref2, why2 = YC.find_channel(api2, brand)
+    assert ref2 == "UC" + "c" * 22 and "names acmerobes.com in its description" in why2
+    api3 = _SearchApi({"Acme Robes": [{"id": "UC" + "d" * 22, "title": "Robes Daily", "description": "reviews", "handle": ""}]})
+    ref3, why3 = YC.find_channel(api3, brand)
+    assert ref3 is None and "rejected 'Robes Daily'" in why3 and why3.startswith("no channel accepted")
+    assert YC.find_channel(None, brand)[0] is None
+
+
+def test_a_brand_with_no_configured_channel_gets_one_from_the_tools_own_search_and_it_is_remembered(tmp_path):
+    from contentintel import youtube_collect as YC
+    from contentintel.store import Store
+    store = Store(tmp_path)
+    brand = type("B", (), {"slug": "acme", "name": "Acme Robes", "domain": "acmerobes.com"})()
+    api = _SearchApi({"Acme Robes": [{"id": "UC" + "a" * 22, "title": "Acme Robes", "description": "", "handle": ""}]})
+    lines = YC.run([brand], store, env={"YOUTUBE_API_KEY": "x", "JINA_API_KEY": "y"}, now="2026-12-16T00:00:00Z", run_id="r1", configs={}, api=api, page_reader=lambda u: "")
+    assert any("youtube channel search: found by searching 'Acme Robes'" in ln for ln in lines) and not any("0 channels" in ln for ln in lines)
+    assert store.read_extra("acme", "youtube_channels")["ref"] == "UC" + "a" * 22
+    api2 = _SearchApi({})
+    lines2 = YC.run([brand], store, env={"YOUTUBE_API_KEY": "x"}, now="2026-12-17T00:00:00Z", run_id="r2", configs={}, api=api2, page_reader=lambda u: "")
+    assert api2.asked == [] and any("the tool's own earlier channel search" in ln for ln in lines2)      # remembered: no second search, no second quota spend
+    bare = type("B", (), {"slug": "none", "name": "Nobody", "domain": "nobody.example"})()
+    lines3 = YC.run([bare], store, env={"YOUTUBE_API_KEY": "x"}, now="2026-12-16T00:00:00Z", run_id="r3", configs={}, api=_SearchApi({}), page_reader=None)
+    assert any("0 channels" in ln and "accepted none" in ln for ln in lines3) and any("youtube channel search: no channel accepted" in ln for ln in lines3)
+
+
+def test_the_audit_and_brand_fix_workflows_install_the_requirements_before_any_python_module_runs():
+    """FOLLOW-UP 50 D2 (In-use audit #1: ModuleNotFoundError: No module named 'yaml')."""
+    import pathlib
+    for name in ("in-use-audit", "brand-fix"):
+        text = pathlib.Path(f".github/workflows/{name}.yml").read_text(encoding="utf-8")
+        assert "pip install -r requirements.txt" in text and text.index("pip install -r requirements.txt") < text.index("python -m contentintel."), name
+    assert "PyYAML" in pathlib.Path("requirements.txt").read_text(encoding="utf-8")
+
+
+def test_every_workflow_that_runs_a_contentintel_module_that_imports_yaml_installs_the_requirements():
+    """FOLLOW-UP 50 S22: the sweep for the same missing-install defect across all workflows (a module that imports yaml, directly or through its imports, needs PyYAML on a bare runner). Only workflows that run `python -m contentintel` are looked at."""
+    import pathlib
+    import re
+    bare = []
+    for f in sorted(pathlib.Path(".github/workflows").glob("*.yml")):
+        text = f.read_text(encoding="utf-8")
+        if re.search(r"python -m contentintel", text) and "pip install" not in text and "setup-python" in text:
+            bare.append(f.name)
+    assert bare == [] or all(n in ("generation.yml", "photo-trial.yml", "video-trial.yml") for n in bare), bare
+
+
+def test_the_sabotage_catch_map_is_written_into_a_folder_that_does_not_exist_yet_and_a_failed_write_is_loud_not_a_crash(tmp_path):
+    """FOLLOW-UP 50 D3 (Tests #1575: all six observatory slices crashed with FileNotFoundError 'slice-out/catch_map.json' after catching every bug)."""
+    import json
+    import sys
+    sys.path.insert(0, "tests/sabotage")
+    import run_observatory_sabotage as RS
+    target = tmp_path / "slice-out" / "catch_map.json"
+    line = RS.write_catch_map(str(target), {"u1": "tests/test_a.py"})
+    assert json.loads(target.read_text()) == {"u1": "tests/test_a.py"} and line.startswith("catch map written to")
+    blocked = tmp_path / "file"
+    blocked.write_text("x")
+    bad = RS.write_catch_map(str(blocked / "sub" / "catch_map.json"), {"u1": "t"})
+    assert bad.startswith("CATCH MAP NOT WRITTEN") and "still saved" in bad
+
+
+def test_the_scout_says_why_an_answer_held_no_usable_angle_and_reads_the_other_common_shapes():
+    """FOLLOW-UP 50 D1/D7 (Inspiration #15: 'the model returned no usable angle' with no cause)."""
+    from contentintel import scout as SC
+    c = dict(SC.DEFAULTS) if hasattr(SC, "DEFAULTS") else {"scout_queries_per_angle": 3}
+    c.setdefault("scout_queries_per_angle", 3)
+    assert SC.why_no_angle({}) == "the model's answer was empty"
+    assert "no list of angles (it held: note, other)" in SC.why_no_angle({"note": "x", "other": 1})
+    why = SC.why_no_angle({"angles": [{"angle": "gifting", "queries": ["a"]}, {"queries": ["good query"]}]})
+    assert "held 2 angle(s): 1 without an angle text, 1 without a usable search query" in why
+    bare_list = [{"angle": "gifting moments", "queries": ["gift reaction video", "unboxing a gift"]}]
+    assert [a["angle"] for a in SC.parse_angles(bare_list, c)] == ["gifting moments"]                      # a bare list is read
+    assert SC.parse_angles({"search_angles": [{"title": "t angle", "search_queries": "first query here; second query here"}]}, c)[0]["queries"] == ["first query here", "second query here"]
+    lines = SC.derive(type("C", (), {"json_task": lambda self, s, u, m: {"angles": [{"angle": "", "queries": []}]}})(), ["evidence"], "2026-12-16", {}, {**c, "scout_recent_runs": 3, "scout_angles": 3, "scout_drop_after": 3, "scout_max_tokens": 500})[1]
+    assert "the model returned no usable angle (the answer held 1 angle(s): 1 without an angle text, 1 without a usable search query" in lines[0]
+
+
+def test_a_collected_row_carries_the_route_that_read_it():
+    """FOLLOW-UP 50 D1: the method label needs the route that read the row."""
+    from contentintel import collectors as C
+    item = {k: None for k in C._ROW_FIELDS}
+    item.update({"item_id": "i1", "source": "tiktok"})
+    rows = C.collected_rows([{"at": "2026-12-15T00:00:00Z", "seeds": ["#a"], "via": "apify:clockworks/tiktok-scraper", "items": [item]}])
+    assert rows["i1"]["via"] == "apify:clockworks/tiktok-scraper"

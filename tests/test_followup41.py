@@ -90,7 +90,7 @@ def test_no_keys_means_both_routes_say_not_set_and_nothing_is_saved(store):
 
 def test_a_brand_with_no_channel_says_zero_and_a_home_page_link_is_found_without_hardcoding(store):
     text = "\n".join(_run(store, configs={}, get_home=lambda url: "<p>no social</p>"))
-    assert "0 channels (none in research.yaml social.youtube.channels, none linked from the home page)" in text and store.read_collected("swov") == []
+    assert "0 channels (none in research.yaml social.youtube.channels, none linked from the home page, and the tool's own channel search accepted none" in text and store.read_collected("swov") == []
     seen = []
     lines = _run(store, configs={}, get_home=lambda url: seen.append(url) or '<a href="https://www.youtube.com/@brandown">yt</a>')
     assert seen == ["https://swov.example"] and any("youtube @brandown" in line or "(swov @brandown)" in line for line in lines) and any("(from the brand's home page)" in line for line in lines)

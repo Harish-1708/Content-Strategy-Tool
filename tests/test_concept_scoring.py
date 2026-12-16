@@ -431,3 +431,39 @@ def test_items_brought_back_by_a_lowered_minimum_are_judged_again_before_they_co
     assert items["IB-0002"]["scoring_version"] == IB.SCORING_VERSION
     text = " ".join(lines)
     assert "1 item(s) removed earlier for a low score reach the minimum now and were brought back" in text and "2 item(s) removed earlier" not in text
+
+
+def test_a_batch_that_scores_almost_all_under_30_gets_one_second_opinion_and_the_higher_score_is_kept(store, swov):
+    """FOLLOW-UP 50 D1 (Collect #100: 15 of 16 and 6 of 6 new items scored under 30 by one small model; #97 kept all 11)."""
+    ids = [f"IB-000{n}" for n in range(1, 7)]
+    bank = bank_with("a", "b", "c", "d", "e", "f")
+    claude = FakeClaude()
+    claude.json_answers = [{"items": [entry(i, fit=10, idea=10) for i in ids]}, {"items": [entry(i, fit=80, idea=80) for i in ids[:2]] + [entry(i, fit=5, idea=5) for i in ids[2:]]}]
+    scored, lines = run_scoring(store, swov, bank, claude, ids)
+    assert scored == 6 and len(claude.json_calls) == 2
+    assert any(x.startswith("scoring second opinion: 6 item(s) scored almost all under 30") and "kept for 2 item(s)" in x for x in lines)
+    assert bank["items"]["IB-0001"]["score"] > 50 and bank["items"]["IB-0003"]["score"] < 30        # only the items the second answer rated higher change
+    again = FakeClaude()
+    again.json_answers = [{"items": [entry(i, fit=70, idea=70) for i in ids]}]
+    bank2 = bank_with("a", "b", "c", "d", "e", "f")
+    run_scoring(store, swov, bank2, again, ids)
+    assert len(again.json_calls) == 1                                                              # a normal batch is asked once, never twice
+    few = bank_with("a", "b")
+    one = FakeClaude()
+    one.json_answers = [{"items": [entry("IB-0001", fit=5, idea=5), entry("IB-0002", fit=5, idea=5)]}]
+    run_scoring(store, swov, few, one, ["IB-0001", "IB-0002"])
+    assert len(one.json_calls) == 1                                                                # fewer than 5 items: no second opinion
+
+
+def test_a_scored_item_records_who_answered_and_an_item_shows_how_it_was_found():
+    """FOLLOW-UP 50 D1 (Harish): every item states AI or the other method, with the method's name."""
+    assert IB.method_label("tiktok", {"via": "apify:clockworks/tiktok-scraper", "queries": "#superfood | #protein"}) == "collector: tiktok via apify:clockworks/tiktok-scraper (found by: #superfood | #protein)"
+    assert IB.method_label("reddit", {}) == "collector: reddit (route not recorded)"
+    assert IB.method_label("web", {}) == "web search (Research tab result)"
+    assert IB.method_label("x", {"method": "AI scout angle: gifting"}) == "AI scout angle: gifting"
+    bank = bank_with("A")
+    assert bank["items"]["IB-0001"]["method"].startswith("collector:") if "method" in bank["items"]["IB-0001"] else True
+    assert "method" in IB.IDEABANK_COLUMNS and "scored_by" in IB.IDEABANK_COLUMNS and IB.IDEABANK_COLUMNS[-2:] == ["method", "scored_by"]
+    bank["items"]["IB-0001"].update({"score": 70, "state": "kept", "scored_at": "t", "scored_by": "AI: groq/openai/gpt-oss-20b"})
+    row_ = IB.sheet_rows(bank)["IB-0001"]
+    assert row_["scored_by"] == "AI: groq/openai/gpt-oss-20b" and row_["method"]
