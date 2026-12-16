@@ -1339,7 +1339,12 @@ def test_the_scout_says_why_an_answer_held_no_usable_angle_and_reads_the_other_c
     c = dict(SC.DEFAULTS) if hasattr(SC, "DEFAULTS") else {"scout_queries_per_angle": 3}
     c.setdefault("scout_queries_per_angle", 3)
     assert SC.why_no_angle({}) == "the model's answer was empty"
-    assert "no list of angles (it held: note, other)" in SC.why_no_angle({"note": "x", "other": 1})
+    assert "no list of angles (it held: note as str [x], other as int [1])" in SC.why_no_angle({"note": "x", "other": 1})
+    assert "angles as dict with keys" in SC.why_no_angle({"angles": {"x": 1}})
+    one = {"angles": {"angle": "gifting", "queries": ["gift reaction video", "unboxing a gift"]}}                       # Inspiration #16: an 'angles' key that was not a list
+    many = {"angles": {"1": {"angle": "gifting", "queries": ["gift reaction video"]}, "2": {"angle": "comfort", "queries": ["cosy morning routine"]}}}
+    assert [a["angle"] for a in SC.parse_angles(one, c)] == ["gifting"] and [a["angle"] for a in SC.parse_angles(many, c)] == ["gifting", "comfort"]
+    assert [a["angle"] for a in SC.parse_angles('{"angles": [{"angle": "gifting", "queries": ["gift reaction video"]}]}', c)] == ["gifting"]
     why = SC.why_no_angle({"angles": [{"angle": "gifting", "queries": ["a"]}, {"queries": ["good query"]}]})
     assert "held 2 angle(s): 1 without an angle text, 1 without a usable search query" in why
     bare_list = [{"angle": "gifting moments", "queries": ["gift reaction video", "unboxing a gift"]}]
@@ -1356,3 +1361,28 @@ def test_a_collected_row_carries_the_route_that_read_it():
     item.update({"item_id": "i1", "source": "tiktok"})
     rows = C.collected_rows([{"at": "2026-12-15T00:00:00Z", "seeds": ["#a"], "via": "apify:clockworks/tiktok-scraper", "items": [item]}])
     assert rows["i1"]["via"] == "apify:clockworks/tiktok-scraper"
+
+
+def test_the_judging_allowance_is_shared_between_the_sources_in_turn():
+    """FOLLOW-UP 51 (Inspiration #16: 24 judged, all YouTube; web 10, TikTok 8, Instagram 5 never judged)."""
+    from contentintel import inspiration as INS
+    refs = [{"id": f"y{n}", "source": "youtube"} for n in range(6)] + [{"id": f"w{n}", "source": "web"} for n in range(3)] + [{"id": "t0", "source": "tiktok"}]
+    got = [r["id"] for r in INS.balanced(refs, 6)]
+    assert got == ["y0", "w0", "t0", "y1", "w1", "y2"]
+    assert [r["id"] for r in INS.balanced(refs[:6], 4)] == ["y0", "y1", "y2", "y3"] and len(INS.balanced(refs, 99)) == 10
+
+
+def test_each_brand_in_a_voice_run_gets_a_fair_share_so_the_last_brand_is_not_starved():
+    """FOLLOW-UP 51 (Voice #97: the first two brands read 157 of 160 items, Swoveralls, last, got none)."""
+    from contentintel import research as RESEARCH, voice as VOICE
+    assert VOICE.fair_share(160, 0, 3) == 53 and VOICE.fair_share(160, 53, 2) == 53 and VOICE.fair_share(160, 106, 1) == 54
+    assert VOICE.fair_share(160, 150, 1) == 10 and VOICE.fair_share(2, 2, 3) == 1                  # never below 1
+    led = RESEARCH.Ledger({}, "2026-12-16")
+    lane = VOICE.ApifyVoice(object(), led, per_run=160, monthly=1000, shared_cap=2900, normalize=lambda s, raw: (raw, 0), day="2026-12-16", keys=4)
+    assert lane.room() > 53
+    lane.brand_cap = lane.spent_this_run + VOICE.fair_share(160, 0, 3)
+    assert lane.room() == 53
+    lane.spent_this_run = 53
+    assert lane.room() == 0                                                                      # this brand's share is used: the next brand gets its own
+    lane.brand_cap = lane.spent_this_run + VOICE.fair_share(160, 53, 2)
+    assert lane.room() == 53

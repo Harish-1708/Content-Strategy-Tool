@@ -467,3 +467,50 @@ def test_a_scored_item_records_who_answered_and_an_item_shows_how_it_was_found()
     bank["items"]["IB-0001"].update({"score": 70, "state": "kept", "scored_at": "t", "scored_by": "AI: groq/openai/gpt-oss-20b"})
     row_ = IB.sheet_rows(bank)["IB-0001"]
     assert row_["scored_by"] == "AI: groq/openai/gpt-oss-20b" and row_["method"]
+
+
+def test_the_second_opinion_is_asked_of_a_different_provider_and_each_item_records_the_route_that_gave_the_score_it_kept(store, swov):
+    """FOLLOW-UP 51 (Collect #101: the same lane could answer twice; scored_by was overwritten by the last route)."""
+    class Routed:
+        allow_claude = True
+        model = "m"
+        def __init__(self):
+            self.last_route, self.exclude_providers, self.seen = "", (), []
+        def json_task(self, system, user, max_tokens=None):
+            self.seen.append(tuple(self.exclude_providers))
+            ids = [f"IB-000{n}" for n in range(1, 7)]
+            if not self.exclude_providers:
+                self.last_route = "groq/gpt-oss-20b"
+                return {"items": [entry(i, fit=10, idea=10) for i in ids]}
+            self.last_route = "requesty/gemma"
+            return {"items": [entry(i, fit=80, idea=80) for i in ids[:2]] + [entry(i, fit=5, idea=5) for i in ids[2:]]}
+    bank = bank_with("a", "b", "c", "d", "e", "f")
+    c = Routed()
+    ids = list(bank["items"])
+    scored, lines = IB.score_items(bank, ids, c, swov, store, S, IB.ClaudeBudget(store, NOW, 50), NOW)
+    assert c.seen == [(), ("groq",)] and c.exclude_providers == ()                                  # the first provider is left out of the second call, then the exclusion is cleared
+    assert any("asked a different provider (requesty/gemma)" in x and "kept for 2 item(s)" in x for x in lines)
+    assert bank["items"]["IB-0001"]["scored_by"] == "AI: requesty/gemma" and bank["items"]["IB-0003"]["scored_by"] == "AI: groq/gpt-oss-20b"
+
+
+def test_the_owner_can_raise_the_second_opinion_threshold_so_a_75_percent_low_batch_is_not_re_asked(store, swov):
+    import dataclasses
+    class Routed:
+        allow_claude, model = True, "m"
+        def __init__(self):
+            self.last_route, self.exclude_providers, self.n = "", (), 0
+        def json_task(self, system, user, max_tokens=None):
+            self.n += 1
+            self.last_route = "groq/x"
+            ids = [f"IB-000{k}" for k in range(1, 5)]
+            return {"items": [entry(i, fit=5, idea=5) for i in ids[:3]] + [entry(ids[3], fit=90, idea=90)]}
+    bank = bank_with("a", "b", "c", "d")
+    c = Routed()
+    strict = dataclasses.replace(S, score_suspect_min_batch=4, score_suspect_share=100)
+    IB.score_items(bank, list(bank["items"]), c, swov, store, strict, IB.ClaudeBudget(store, NOW, 50), NOW)
+    assert c.n == 1                                                                             # 3 of 4 = 75% is under the owner's 100%: no second opinion
+    bank2 = bank_with("a", "b", "c", "d")
+    c2 = Routed()
+    loose = dataclasses.replace(S, score_suspect_min_batch=4, score_suspect_share=75)
+    IB.score_items(bank2, list(bank2["items"]), c2, swov, store, loose, IB.ClaudeBudget(store, NOW, 50), NOW)
+    assert c2.n == 2

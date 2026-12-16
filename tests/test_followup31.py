@@ -106,7 +106,7 @@ def test_an_offer_with_the_subject_and_unit_the_site_states_is_verified():
 
 def test_openmontage_reports_each_brands_outcome_and_a_not_ready_brief_is_not_a_failure():
     src = (ROOT / "contentintel/batch3_cli.py").read_text()
-    assert "openmontage: outcome:" in src and "nothing was rendered: no brand has a ready brief" in src and "is not reachable, so it scores 0.0" in src
+    assert "openmontage: outcome:" in src and "is not reachable, so it scores 0.0" in src          # FOLLOW-UP 51: a not-ready or missing brief is now RED (see tests/test_followup51.py); an owner-excluded brand is the only quiet skip
 
 
 # ---- R6 voice ----------------------------------------------------------------------------------------------------------------------------------------------------------------
