@@ -11,7 +11,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310763577630,Green Camo / XS,Color=Green Camo; Size=XS,ROBE1-GGC-XS,134.00,,false
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722584862,Green Camo / S-M,Color=Green Camo; Size=S-M,ROBE1-GNC-S/M,134.00,,true
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722552094,Green Camo / L-XL,Color=Green Camo; Size=L-XL,ROBE1-GNC-L/XL,134.00,,true
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722617630,Green Camo / 2XL-3XL,Color=Green Camo; Size=2XL-3XL,ROBE1-GNC-2XL/3XL,134.00,,true
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722617630,Green Camo / 2XL-3XL,Color=Green Camo; Size=2XL-3XL,ROBE1-GNC-2XL/3XL,134.00,,false
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310763610398,Desert Camo / XS,Color=Desert Camo; Size=XS,ROBE1-CAO-XS,134.00,,false
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722683166,Desert Camo / S-M,Color=Desert Camo; Size=S-M,ROBE1-341-S/M,134.00,,true
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722650398,Desert Camo / L-XL,Color=Desert Camo; Size=L-XL,ROBE1-341-L/XL,134.00,,true
@@ -44,7 +44,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 9747382927646,Reversible DudeHoodie,49738913939742,Black / 3XL,Color=Black; Size=3XL,F25HOODIE-BLACK-XXXL,98.00,,false
 9984465994014,The 1-Second Flannel,50541308870942,Blue Plaid / Small,Color=Blue Plaid; Size=Small,FLANNEL1-BLJ-SMALL,98.00,,false
 9984465994014,The 1-Second Flannel,50541308903710,Blue Plaid / Medium,Color=Blue Plaid; Size=Medium,FLANNEL1-BLJ-MED,98.00,,false
-9984465994014,The 1-Second Flannel,50541308936478,Blue Plaid / Large,Color=Blue Plaid; Size=Large,FLANNEL1-BLJ-LARGE,98.00,,false
+9984465994014,The 1-Second Flannel,50541308936478,Blue Plaid / Large,Color=Blue Plaid; Size=Large,FLANNEL1-BLJ-LARGE,98.00,,true
 9984465994014,The 1-Second Flannel,50541308969246,Blue Plaid / Extra-Large,Color=Blue Plaid; Size=Extra-Large,FLANNEL1-BLJ-XL,98.00,,false
 9984465994014,The 1-Second Flannel,50541309002014,Blue Plaid / XX-Large,Color=Blue Plaid; Size=XX-Large,FLANNEL1-BLJ-XXL,98.00,,true
 9984465994014,The 1-Second Flannel,50541309034782,Blue Plaid / 3XL,Color=Blue Plaid; Size=3XL,FLANNEL1-BLJ-3XL,98.00,,false
@@ -100,7 +100,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 10055698743582,The SheRobe,50751974277406,Mauve / Extra Small,Color=Mauve; Size=Extra Small,SHEROBE-MVE-XS,128.00,,true
 10055698743582,The SheRobe,50751974310174,Mauve / Small/Medium,Color=Mauve; Size=Small/Medium,SHEROBE-MVE-S/M,128.00,,false
 10055698743582,The SheRobe,50751974342942,Mauve / Large/Extra Large,Color=Mauve; Size=Large/Extra Large,SHEROBE-MVE-L/XL,128.00,,false
-10055698743582,The SheRobe,50751974375710,Mauve / XXL/3XL,Color=Mauve; Size=XXL/3XL,SHEROBE-MVE-2XL/3XL,128.00,,false
+10055698743582,The SheRobe,50751974375710,Mauve / XXL/3XL,Color=Mauve; Size=XXL/3XL,SHEROBE-MVE-2XL/3XL,128.00,,true
 711295500331,The Shorts,31947526275153,Navy / S/M,Color=Navy; Size=S/M,SHORT1-NAVY-S/M,61.00,,true
 711295500331,The Shorts,39363708616785,Black / S/M,Color=Black; Size=S/M,SHORT1-BLACK-S/M,61.00,,true
 711295500331,The Shorts,39363710058577,Black / L/XL,Color=Black; Size=L/XL,SHORT1-BLACK-L/XL,61.00,,true
