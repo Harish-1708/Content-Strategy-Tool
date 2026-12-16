@@ -6415,7 +6415,7 @@
    "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
   }
  ],
- "judged_this_run": 24,
+ "judged_this_run": 0,
  "marketing_judged": 77,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -7757,12 +7757,20 @@
      "p25": 0.695,
      "p75": 0.725
     }
+   },
+   {
+    "at": "2026-12-16T13:47:32Z",
+    "judged": 0,
+    "kept": 0,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {}
    }
   ],
   "line": 0.48,
   "regret": 0,
   "start": 0.48,
-  "survived": 34,
+  "survived": 51,
   "watch": [
    "archive-aa5166d4",
    "archive-217f7b9d",
@@ -7783,5 +7791,5 @@
    "archive-728bda9d"
   ]
  },
- "updated_at": "2026-12-16T05:06:00Z"
+ "updated_at": "2026-12-16T13:47:32Z"
 }
