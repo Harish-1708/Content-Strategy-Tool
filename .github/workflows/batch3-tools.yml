@@ -16,6 +16,15 @@ on:
         description: "a brand slug, or all"
         required: false
         default: "all"
+      strict_briefs:
+        description: "openmontage: a brand with no brief, or a broken or not-ready brief, is RED and the run fails (ON by default; untick to keep them as warnings)"
+        type: boolean
+        required: false
+        default: true
+      skip_brands:
+        description: "openmontage: brand slugs, separated by commas, left out on purpose (no red for them)"
+        required: false
+        default: ""
       query:
         description: "stock-search: the script line or idea to find a picture for"
         required: false
@@ -80,13 +89,18 @@ jobs:
           ACTION: ${{ inputs.action || 'forecast' }}
           BRAND: ${{ inputs.brand || 'all' }}
           QUERY: ${{ inputs.query || '' }}
+          STRICT: ${{ format('{0}', inputs.strict_briefs) == 'false' && 'no' || 'yes' }}          # ON by default (a scheduled run has no inputs): only an unticked box switches it off
+          SKIP_BRANDS: ${{ inputs.skip_brands || '' }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}          # mpt-status reports whether it is configured and makes ONE real test search (name only, never the value)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}          # F27 7.13: the openmontage action copies its slideshow drafts to the brand's Drive folder (Drafts); the secrets already exist (the MPT job uses the same two)
           IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
         run: |
           set -o pipefail
-          python -m contentintel batch3 --action "$ACTION" --brand "${BRAND:-all}" --query "$QUERY"
+          flag="--strict-briefs"; [ "$STRICT" = "no" ] && flag="--no-strict-briefs"
+          python -m contentintel batch3 --action "$ACTION" --brand "${BRAND:-all}" --query "$QUERY" "$flag" --skip-brands "$SKIP_BRANDS" 2>&1 | tee /tmp/batch3.log
+          # FOLLOW-UP 51: the per-brand RESULT lines, the stock-clip lines and the credits line are also in the run's summary page
+          { echo "### Batch 3 result"; grep -E "openmontage: (brand RESULT|RESULT|outcome)|stock clips:|credits" /tmp/batch3.log | sed 's/^/- /' ; } >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Save the data
         if: always()          # no condition on the action: the step decides from what the run wrote (the earlier condition left it skipped, 0 s and no output, after a stock-index that had indexed pictures)

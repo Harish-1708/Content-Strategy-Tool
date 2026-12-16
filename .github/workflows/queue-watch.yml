@@ -31,7 +31,7 @@ jobs:
             started="$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.started_at != null and .steps != null and (.steps | length) > 0)] | length' 2>/dev/null || echo 0)"
             if [ "${started:-0}" = "0" ]; then
               lost=$((lost + 1))
-              kind="a person's dispatch"; [ "$event" = "schedule" ] && kind="a SCHEDULED run"
+              case "$event" in schedule) kind="a SCHEDULED run";; workflow_dispatch) kind="a person's manual dispatch";; push) kind="a run started by a code push (not a person's dispatch)";; *) kind="a run started by the '$event' event";; esac
               echo "LOST: $name #$num ($kind, created $created) was cancelled while waiting: no job ever started, nothing was done, nothing was saved." | tee -a "$GITHUB_STEP_SUMMARY"
               echo "::warning title=Run lost in the queue::$name #$num ($kind) was cancelled before any job started"
             fi
