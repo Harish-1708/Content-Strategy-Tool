@@ -4,6 +4,78 @@
    "adapted": {
     "defi_snacks": {
      "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Indulge in the nostalgia, savor the unknown",
+     "hook": "Forgotten flavors in the haze",
+     "moments": [
+      "A child's hand reaching for a Defi Snacks packet in a vintage store",
+      "A close-up of a Defi Snacks product with distorted, slow-motion unwrapping",
+      "A surreal landscape of Defi Snacks packaging scattered in a misty forest",
+      "A nostalgic clip of a family sharing Defi Snacks in a retro-themed room",
+      "A lone figure in the distance, walking towards a faint glow of a Defi Snacks vending machine"
+     ],
+     "music_feel": "Distorted and slow-paced electronic with a hint of retro synthesizers",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Unease",
+     "cta": "Find comfort in the unsettling",
+     "hook": "In the forgotten moments, comfort awaits",
+     "moments": [
+      "A child playing alone in a dimly lit room wearing Swoveralls",
+      "A vintage television showing static with a pair of Swoveralls hanging in the background",
+      "An abandoned playground with a lone swing creaking, Swoveralls scattered on the ground",
+      "A close-up of a person's face, eyes closed, with a faint smile, wearing Swoveralls"
+     ],
+     "music_feel": "Distorted and slow-paced electronic with a hint of nostalgia",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-f18a8187",
+   "marketing": {
+    "creative": true,
+    "originality": 0.9,
+    "resonance": 0.8,
+    "score": 0.815,
+    "trend": 0.7,
+    "trend_basis": "7343502 views, 283576 likes, 20724 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This eerie and nostalgic aesthetic could captivate our audiences of Defi Snacks, DudeRobe, and Swoveralls buyers, who might appreciate the unique blend of surreal and melancholic atmosphere, making it"
+   },
+   "mechanism": {
+    "emotion": "Melancholic and nostalgic with a hint of unease",
+    "fit": 0.8,
+    "format": "Aesthetic visuals with eerie sound design",
+    "hook": "Intriguing and unsettling atmosphere",
+    "music_feel": "Distorted and slow-paced electronic",
+    "occasions": [
+     "relaxation",
+     "focus",
+     "creativity"
+    ],
+    "structure": "Montage of surreal and nostalgic clips",
+    "why": "This mechanism works because it evokes a unique emotional response, making it reusable for brands looking to create a hauntingly beautiful and thought-provoking atmosphere."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 20724,
+    "likes": 283576,
+    "posted": "2023-03-06",
+    "views": 7343502
+   },
+   "source": "youtube",
+   "title": "👁️☁️Dreamcore/Weirdcore/Traumacore/Nostalgiacore all in one video",
+   "url": "https://www.youtube.com/watch?v=_p9YMANvnxw"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
      "concept": "['Snack Attack']",
      "cta": "Add some personality to your snack time with Defi Snacks",
      "hook": "['Ever looked at your snack stash and thought it was judging you?']",
@@ -168,6 +240,81 @@
    "source": "archive",
    "title": "📈 Trend Pulse Daily Report — December 11, 2025",
    "url": "https://www.reddit.com/r/TrendPulseInsider/comments/1pke0af/trend_pulse_daily_report_december_11_2025/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Munchies",
+     "cta": "Indulge in the taste of nostalgia with Defi Snacks",
+     "hook": "Snack time doesn't feel the same anymore",
+     "moments": [
+      "Childhood birthday parties with Defi Snacks",
+      "Family road trips with Defi Snacks as a staple",
+      "Lazy Sundays spent watching cartoons with Defi Snacks",
+      "Summer camps where Defi Snacks were a treat",
+      "Holiday gatherings with Defi Snacks as a centerpiece"
+     ],
+     "music_feel": "a slowed, soft, slightly muffled version of a familiar nostalgic tune",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Wrap yourself in the warmth of memories with DudeRobe",
+     "hook": "Cozy nights don't feel the same anymore",
+     "moments": [
+      "Snuggling up by the fireplace",
+      "Laughing with friends on a cold winter night",
+      "Wearing a favorite robe on a snowy morning",
+      "Sipping hot chocolate on a cozy afternoon",
+      "Having a movie marathon on a winter evening"
+     ],
+     "music_feel": "a slowed, soft, slightly muffled version of a familiar winter song",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-99448f25",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.755,
+    "trend": 0.9,
+    "trend_basis": "16918443 views, 472849 likes, 22200 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This short-form nostalgic edit format effectively triggers bittersweet nostalgia, making it a compelling and reusable creative mechanism for ads and social content targeting audiences who buy comfort-"
+   },
+   "mechanism": {
+    "emotion": "Bittersweet nostalgia: warmth for memories, tinged with melancholy and a subtle ",
+    "fit": 0.85,
+    "format": "Short-form nostalgic edit: a rapid montage of clips from movies and cartoons, overlaid with a slowed-down version of a s",
+    "hook": "A single emotionally charged statement ('Winter doesn't feel the Same anymore') that instantly triggers personal nostalgia and a sense of 'things were better be",
+    "music_feel": "A slowed, soft, slightly muffled version of a familiar Christmas song, turning i",
+    "occasions": [
+     "Winter season",
+     "Christmas and New Year's period",
+     "End-of-year reflections",
+     "Anniversaries of past events",
+     "Times of personal change or transitions"
+    ],
+    "structure": "Open with the text hook, then sequence clips that all share a visual theme (winter) but come from different sources, letting the music build a cumulative emotional weight, and end as the song trails o",
+    "why": "The core mechanism—a themed montage of borrowed media over a slowed emotional song with a relatable POV caption—can be re-skinned for any season, holiday, or life milestone (summer, back-to-school, a "
+   },
+   "not_adapted": [
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are comfortable; Swoveralls are suitable for various activities and occasions"
+   ],
+   "signals": {
+    "comments": 22200,
+    "likes": 472849,
+    "posted": "2026-10-12",
+    "views": 16918443
+   },
+   "source": "youtube",
+   "title": "Winter doesn't feel the Same anymore...💔 - 2020 Winters Nostalgic edit | Movies  & Cartoons #edit",
+   "url": "https://www.youtube.com/watch?v=Sc_DkgXDJqg"
   },
   {
    "adapted": {
@@ -420,6 +567,496 @@
    "source": "set-aside",
    "title": "This wafer package’s brand statement was copy/pasted straight from ChatGPT",
    "url": "https://www.reddit.com/r/mildlyinteresting/comments/1t5xtxh/this_wafer_packages_brand_statement_was/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "The Snack Between Us",
+     "cta": "Defi Snacks — for the moments that stay.",
+     "hook": "That chorus hits before the first image lands, and suddenly you’re already somewhere soft and familiar.",
+     "moments": [
+      "Sunlit kitchen: two hands reaching into the same Defi Snacks pouch, laughter before the shot cuts.",
+      "Car window open, a passenger passing a handful of snacks back while summer light streaks the seats.",
+      "A note passed in class next to a half-open Defi Snacks bag, kept secret and sweet.",
+      "Adult present: same hands, quiet desk, a single Defi Snacks pouch opened slowly in the afternoon silence.",
+      "Final chorus: two screens face each other, then a cut to the same shared snack — the distance dissolves."
+     ],
+     "music_feel": "Slow-burning dreamy indie ballad: soft plucked guitar, hushed intimate vocals, a",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "The One You Kept",
+     "cta": "DudeRobe.",
+     "hook": "The chorus hits before you remember why it hurts.",
+     "moments": [
+      "Past: summer light through blinds, two people laughing, one holding the DudeRobe like it matters.",
+      "Present: a man in an empty apartment; the DudeRobe is folded at the end of the bed.",
+      "Past: a train window, a hand writing DudeRobe on the fogged glass.",
+      "Present: he catches his reflection wearing the DudeRobe, and the song swells.",
+      "Final chorus: split screen — past him and present him pull the DudeRobe off the hook in the same motion, then everything"
+     ],
+     "music_feel": "slow-burning dreamy indie ballad: soft plucked guitar, hushed intimate vocals, a",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Comfort",
+     "cta": "Find your comfort, find yourself in Swoveralls",
+     "hook": "Faded memories, like your favorite pair",
+     "moments": [
+      "Lazy Sundays in Swoveralls, watching sunbeams dance through the window",
+      "Childhood laughter, playing tag in a backyard filled with wildflowers",
+      "Cozy nights, snuggled up by the fireplace, wearing Swoveralls",
+      "Summer road trips, with the wind blowing through your hair, and Swoveralls as your trusted companion",
+      "Quiet mornings, sipping coffee, and enjoying the stillness in Swoveralls"
+     ],
+     "music_feel": "Slow-burning, dreamy indie ballad with soft plucked guitar and hushed intimate v",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-149f3424",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.7,
+    "trend_basis": "46995836 views, 384683 likes, 8324 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This song-driven trailer/montage format effectively evokes bittersweet longing and nostalgia, making it a compelling creative mechanism for ads and social content targeting audiences who buy Defi Snac"
+   },
+   "mechanism": {
+    "emotion": "Bittersweet longing — wistful and tender, an aching sense of something beautiful",
+    "fit": 0.88,
+    "format": "A song-driven trailer/montage — a ~2-minute edit that strings together film scenes, title cards, and close-ups around an",
+    "hook": "The instant familiarity of the song's chorus hits before the visuals resolve, immediately placing viewers in a nostalgic, heart-tugging mood.",
+    "music_feel": "Slow-burning dreamy indie ballad: soft plucked guitar, hushed intimate vocals, a",
+    "occasions": [
+     "film and series trailers",
+     "anniversaries and nostalgia campaigns",
+     "graduation and coming-of-age moments",
+     "summer travel and reunion content",
+     "brand tributes or legacy montages"
+    ],
+    "structure": "Two timelines are intercut: sunlit past memories (short, tactile fragments like train rides, notes, summer light) and the quiet adult present, converging on the final chorus, then fading to a title ca",
+    "why": "Any brand can reuse the 'two timelines + one beloved slow-burning song' structure to turn a simple montage into a deeply personal, cinematic memory."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 8324,
+    "likes": 384683,
+    "posted": "2024-09-11",
+    "views": 46995836
+   },
+   "source": "youtube",
+   "title": "About You - The 1975",
+   "url": "https://www.youtube.com/watch?v=iqGAW57EudQ"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "['Defi Delights Countdown']",
+     "cta": "Get ready to indulge in the crunch!",
+     "hook": "The crunch is coming...",
+     "moments": [
+      "Sneak peek of a new Defi Snacks pack",
+      "Quick flash of a happy customer taking a bite",
+      "Fast cut of colorful Defi Snacks products on store shelves",
+      "Excited fans waiting in line for a Defi Snacks release",
+      "Defi Snacks logo with a countdown timer"
+     ],
+     "music_feel": "Upbeat and energetic",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Countdown",
+     "cta": "Get ready to experience the ultimate comfort with DudeRobe",
+     "hook": "The wait is almost over...",
+     "moments": [
+      "Getting ready with DudeRobe",
+      "Chilling in a DudeRobe",
+      "Gifting a DudeRobe",
+      "Lounging in comfort with DudeRobe",
+      "Sharing DudeRobe moments with friends"
+     ],
+     "music_feel": "Upbeat and energetic",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Countdown",
+     "cta": "Get ready to experience Swoveralls like never before!",
+     "hook": "The wait is finally over...",
+     "moments": [
+      "Swoveralls models striking a pose",
+      "Close-up of Swoveralls fabric",
+      "Friends having fun wearing Swoveralls",
+      "Swoveralls on a fashion runway",
+      "Behind-the-scenes of a Swoveralls photoshoot"
+     ],
+     "music_feel": "Upbeat and energetic",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-3ae04826",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.9,
+    "trend_basis": "7,010,137 views, 248,822 likes, 1,449 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This short, upbeat teaser video effectively builds anticipation and excitement, making it a reusable format for product launches and event announcements that could work well for our Defi Snacks, DudeR"
+   },
+   "mechanism": {
+    "emotion": "Euphoric and nostalgic",
+    "fit": 0.8,
+    "format": "A short, upbeat teaser video",
+    "hook": "Anticipation and excitement for a highly anticipated event",
+    "music_feel": "Catchy and festive",
+    "occasions": [
+     "Holiday season",
+     "New product launch",
+     "Event announcement"
+    ],
+    "structure": "A quick cut of iconic scenes with a countdown feel",
+    "why": "The mechanism of building anticipation with iconic imagery and catchy music can be reused by any brand to generate excitement for a launch or event."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 1449,
+    "likes": 248822,
+    "posted": "2024-11-02",
+    "views": 7010137
+   },
+   "source": "youtube",
+   "title": "The wait is finally over 🥹🎄❤️ @MariahCarey #christmas",
+   "url": "https://www.youtube.com/watch?v=yveQrMkEGto"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Munchies",
+     "cta": "Indulge in the taste of nostalgia with Defi Snacks",
+     "hook": "Remember the good old days?",
+     "moments": [
+      "Laughing with friends over a bag of Defi Snacks",
+      "Family road trips with Defi Snacks as the perfect companion",
+      "Late-night studying fueled by Defi Snacks",
+      "Defi Snacks at the beach on a sunny day",
+      "Defi Snacks as a comfort food during a rainy day"
+     ],
+     "music_feel": "Upbeat and retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Wrap yourself in the comfort of DudeRobe",
+     "hook": "Remember the good times?",
+     "moments": [
+      "Lounging around with friends on a Sunday morning",
+      "Laughing and joking while getting ready for a night out",
+      "Cuddling up by the fireplace on a cold winter night",
+      "Having a movie marathon in comfy robes"
+     ],
+     "music_feel": "Upbeat and retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Comfort",
+     "cta": "Get your Swoveralls today and relive the comfort",
+     "hook": "Remember the good times?",
+     "moments": [
+      "Lazy Sundays in Swoveralls",
+      "Family movie nights with Swoveralls on",
+      "Playing outside with friends while wearing Swoveralls",
+      "Cozy nights by the fireplace in Swoveralls"
+     ],
+     "music_feel": "Upbeat and retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-9a52e9f3",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.9,
+    "trend_basis": "public numbers given (views: 83,356,817, likes: 3,046,197, comments: 65,704)",
+    "v": 2,
+    "verdict": "strong",
+    "why": "The nostalgia-driven montage format, paired with retro visuals and music, effectively evokes a strong sense of nostalgia and sentimentality, making it a compelling and reusable creative mechanism for "
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and sentimentality",
+    "fit": 0.9,
+    "format": "Nostalgia-driven montage",
+    "hook": "Retro visuals and music",
+    "music_feel": "Upbeat and retro",
+    "occasions": [
+     "Back to school",
+     "Summer",
+     "Holiday seasons"
+    ],
+    "structure": "Quick cuts of relatable moments",
+    "why": "The mechanism works by tapping into universal nostalgic feelings, making it easily reusable across various brands and occasions."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 65704,
+    "likes": 3046197,
+    "posted": "2023-05-29",
+    "views": 83356817
+   },
+   "source": "youtube",
+   "title": "High school in the 90s 😳 #nostalgia",
+   "url": "https://www.youtube.com/watch?v=CUfwcIVq6H0"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Indulge in the taste of memories with Defi Snacks",
+     "hook": "Welcome back to the flavor",
+     "moments": [
+      "Laughing with friends over a delicious snack",
+      "Family picnics with favorite treats",
+      "Late-night study sessions fueled by tasty bites",
+      "Road trips with snacks in hand",
+      "Cozy movie nights with loved ones"
+     ],
+     "music_feel": "Upbeat yet sentimental",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "NostalgicSwoveralls",
+     "cta": "Get ready to make more unforgettable memories with Swoveralls",
+     "hook": "Welcome back to the coziest moments",
+     "moments": [
+      "Laughing with friends in Swoveralls on a sunny day",
+      "Having a family movie night in matching Swoveralls",
+      "Lounging around on a Sunday morning in favorite Swoveralls",
+      "Creating art projects while wearing Swoveralls",
+      "Having a picnic in the park with Swoveralls on"
+     ],
+     "music_feel": "Upbeat yet sentimental background music",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-ab92b127",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.9,
+    "trend_basis": "43652474 views, 1758684 likes, 43824 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "The nostalgia-driven montage format with a 'Welcome back' hook and sentimental music effectively evokes nostalgia and sentimentality, making it a creative and resonant mechanism for audiences, includi"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and sentimentality",
+    "fit": 0.9,
+    "format": "Nostalgia-driven montage",
+    "hook": "'Welcome back' phrase and nostalgic visuals",
+    "music_feel": "Upbeat yet sentimental background music",
+    "occasions": [
+     "New Year's",
+     "Anniversaries",
+     "Throwbacks"
+    ],
+    "structure": "Quick cuts of memorable moments from the past year",
+    "why": "The mechanism of using nostalgia to evoke emotions can be easily reused by any brand to create a sense of shared experience and nostalgia with their audience."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 43824,
+    "likes": 1758684,
+    "posted": "2022-12-29",
+    "views": 43652474
+   },
+   "source": "youtube",
+   "title": "Welcome back to 2022 🥺 #nostalgia",
+   "url": "https://www.youtube.com/watch?v=3KOubezv0Rw"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Dreamy Bites",
+     "cta": "Indulge in the taste of nostalgia with Defi Snacks",
+     "hook": "Snacks that felt like a Dream…😋",
+     "moments": [
+      "Childhood afternoons with Defi Snacks",
+      "Late night studying with a Defi Snacks companion",
+      "Family road trips with Defi Snacks as a staple",
+      "First bite of a new Defi Snacks flavor",
+      "Sharing Defi Snacks with friends at a party"
+     ],
+     "music_feel": "Mellow and acoustic",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Comfort",
+     "cta": "Get your Swoveralls and relive the comfort",
+     "hook": "Cozy Moments that Felt like a Dream…😌",
+     "moments": [
+      "Lazy Sundays in Swoveralls",
+      "Family movie nights with Swoveralls on",
+      "Playing with friends while wearing Swoveralls",
+      "Lounging around the house in Swoveralls"
+     ],
+     "music_feel": "Mellow and acoustic",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-ddd76400",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.7,
+    "trend_basis": "public numbers given (views: 2834073, likes: 98631, comments: 1243)",
+    "v": 2,
+    "verdict": "strong",
+    "why": "The nostalgia-driven montage format, combined with a relatable title and mellow music, effectively evokes a wistful emotion that resonates with audiences, making it a creative mechanism worth testing "
+   },
+   "mechanism": {
+    "emotion": "Wistful and nostalgic",
+    "fit": 0.9,
+    "format": "Nostalgia-driven montage",
+    "hook": "Relatable and intriguing title with emoji",
+    "music_feel": "Mellow and ethereal",
+    "occasions": [
+     "Throwbacks",
+     "Anniversaries",
+     "Friday nights"
+    ],
+    "structure": "Quick cuts of iconic movie scenes with subtle transitions",
+    "why": "The mechanism effectively evokes a sense of nostalgia, making it easily reusable for various brands and occasions that aim to create a sentimental connection with their audience."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 1243,
+    "likes": 98631,
+    "posted": "2024-10-03",
+    "views": 2834073
+   },
+   "source": "youtube",
+   "title": "Movies that felt like a Dream…😳 #nostalgia",
+   "url": "https://www.youtube.com/watch?v=jIyC9Thm1Nw"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Deli Delight",
+     "cta": "Join the Defi Snacks community and taste the delight",
+     "hook": "Imagine a world where every bite feels right",
+     "moments": [
+      "Sharing Defi Snacks with loved ones on a sunny day",
+      "Savoring the taste of a new favorite snack",
+      "Gathering around the table for a Defi Snacks potluck",
+      "Enjoying a quiet moment with a Defi Snacks treat",
+      "Creating memories with friends over Defi Snacks"
+     ],
+     "music_feel": "Joyful, upbeat, and heartwarming",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Harmony",
+     "cta": "Join the comfort movement with DudeRobe",
+     "hook": "Wrap the world in comfort",
+     "moments": [
+      "Cozy nights by the fireplace",
+      "Lazy Sundays in soft robes",
+      "Sharing warmth with loved ones",
+      "Finding peace in everyday moments",
+      "Embracing self-care routines"
+     ],
+     "music_feel": "Joyful, anthemic, and nostalgic",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Harmony",
+     "cta": "Join the Swoveralls movement for comfort and togetherness",
+     "hook": "Come together, wear love",
+     "moments": [
+      "Sunday morning brunch in Swoveralls",
+      "Family game night in cozy Swoveralls",
+      "Swoveralls for a fun day at the park",
+      "Swoveralls for a night in with friends",
+      "Swoveralls for a peaceful morning meditation"
+     ],
+     "music_feel": "Joyful and uplifting",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-875002c6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.7,
+    "trend_basis": "public numbers given (views, likes, comments)",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This a cappella and choir-backed song format has a proven track record of evoking strong emotions and creating a sense of community, making it a compelling mechanism for ads and social content targeti"
+   },
+   "mechanism": {
+    "emotion": "Uplifting, hopeful, and peaceful",
+    "fit": 0.9,
+    "format": "A cappella and choir-backed song with a simple, repetitive melody",
+    "hook": "Catchy, sing-along chorus with a powerful message",
+    "music_feel": "Joyful, anthemic, and nostalgic",
+    "occasions": [
+     "Christmas",
+     "New Year's",
+     "Holiday seasons",
+     "Peace movements"
+    ],
+    "structure": "Building from solo vocals to a large choir, creating a sense of community",
+    "why": "The mechanism of a simple, yet powerful song with a universal message can be reused by any brand promoting unity, hope, or joy during various occasions."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 18919,
+    "likes": 214314,
+    "posted": "2010-08-24",
+    "views": 27749209
+   },
+   "source": "youtube",
+   "title": "HAPPY XMAS (WAR IS OVER). (Ultimate Mix, 2020) John & Yoko Plastic Ono Band + Harlem Community Choir",
+   "url": "https://www.youtube.com/watch?v=yN4Uu0OlmTg"
   },
   {
    "adapted": {
@@ -726,6 +1363,1034 @@
   {
    "adapted": {
     "defi_snacks": {
+     "claims_needed": [],
+     "concept": "FueledByDefi",
+     "cta": "Fuel your moments with Defi Snacks",
+     "hook": "Unleash the crunch",
+     "moments": [
+      "Satisfying chip crunch",
+      "Colorful snack explosion",
+      "Quick snack grabs",
+      "Defi Snacks fueling a gaming session",
+      "Snack attack victory dance"
+     ],
+     "music_feel": "Energetic trap beat with a playful, upbeat melody",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-e5557b57",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "12085404 views, 368078 likes, 11643 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This fast-cut highlight montage format, synced to a trending track, is a proven attention-grabber that can evoke feelings of hype and confidence, making it a great fit for product launch hype or miles"
+   },
+   "mechanism": {
+    "emotion": "Hype, confidence, adrenaline, feeling unstoppable/swagger",
+    "fit": 0.95,
+    "format": "Fast-cut highlight montage of best moments (kills, wins, trick shots) synced to one trending track",
+    "hook": "Opens mid-action with a high-impact play or kill to instantly grab attention, before the beat even drops",
+    "music_feel": "Heavy trap beat, melodic bass, crisp hi-hats, looped with a cool 'money' vibe",
+    "occasions": [
+     "product launch hype",
+     "season recap or 'best of' compilation",
+     "milestone celebrations",
+     "sports or team highlight reel",
+     "flash sale or drop announcement"
+    ],
+    "structure": "Escalating intensity: solid early clips build momentum, trick-shot climax lands exactly on the beat drop, then a clean final victory seals it",
+    "why": "Any brand can turn its own 'wins'—big moments, small victories, or standout features—into a pulse-quickening montage that rides a single song's drop to feel like pure domination."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is comfortable; DudeRobe is stylish",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are comfortable; Swoveralls allow for a full range of motion; Swoveralls are stylish"
+   ],
+   "signals": {
+    "comments": 11643,
+    "likes": 368078,
+    "posted": "2020-10-16",
+    "views": 12085404
+   },
+   "source": "youtube",
+   "title": "Lemonade 🍋 (Fortnite Montage)",
+   "url": "https://www.youtube.com/watch?v=ihog1Z5PJ9s"
+  },
+  {
+   "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Evolution",
+     "cta": "Wrap yourself in the comfort of DudeRobe, where love and coziness stand the test of time",
+     "hook": "Legendary... Then vs Now",
+     "moments": [
+      "Wearing robes after a shower in a small college dorm",
+      "Lounging in a DudeRobe on a Sunday morning",
+      "Sharing a robe with a partner after a workout",
+      "Passing down a favorite robe to a younger sibling",
+      "Upgrading to a plush DudeRobe for a cozy night in"
+     ],
+     "music_feel": "Slow, sentimental piano",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-e920d23e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "13436613 views, 201069 likes, 6806 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This format's nostalgic value and emotional payoff could be leveraged to create engaging content for our audiences, such as comparing past and present moments of relaxation in a DudeRobe or Swoveralls"
+   },
+   "mechanism": {
+    "emotion": "Bittersweet fondness—nostalgia mixed with gentle melancholy and a comforting sen",
+    "fit": 0.92,
+    "format": "Then-vs-now video montage using recognizable viral clips/images, alternating past and present with a slow emotional buil",
+    "hook": "Opening with the phrase 'Legendary... Then vs Now' instantly triggers nostalgia and curiosity to see familiar iconic moments contrasted with current ones.",
+    "music_feel": "Slow, wistful piano or lo-fi strings that swell softly near the end; sentimental",
+    "occasions": [
+     "Throwback Thursday",
+     "brand anniversaries",
+     "year-end retrospectives",
+     "National Pet Day or animal appreciation ",
+     "generational product launches",
+     "internet culture nostalgia moments"
+    ],
+    "structure": "Start with beloved older examples, transition to newer equivalents or signs of aging, then land on a warm 'time passes but love remains' emotional payoff.",
+    "why": "Any brand with a timeline or long-running audience can reuse the then-vs-now comparison to turn change itself into a heartfelt emotional connection."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks has been around long enough to have older examples; Defi Snacks has introduced new flavors over time; Defi Snacks has changed its packaging over the years",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are durable enough to be passed down; Swoveralls have been around for multiple generations; Swoveralls provide comfort"
+   ],
+   "signals": {
+    "comments": 6806,
+    "likes": 201069,
+    "posted": "2026-10-30",
+    "views": 13436613
+   },
+   "source": "youtube",
+   "title": "Legendary Cat Memes (Then Vs Now) 🥺💔",
+   "url": "https://www.youtube.com/watch?v=xjFZBB9Iyws"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Munchies",
+     "cta": "Indulge in the nostalgia with Defi Snacks",
+     "hook": "Remember when snack time was the best time?",
+     "moments": [
+      "Sharing Defi Snacks with friends at the park",
+      "Family road trips with Defi Snacks as the perfect companion",
+      "Defi Snacks as a comfort food during movie nights",
+      "Defi Snacks as a quick pick-me-up during study sessions"
+     ],
+     "music_feel": "Upbeat and retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Swoveralls",
+     "cta": "Get your Swoveralls on and relive the memories",
+     "hook": "Remember the good old days?",
+     "moments": [
+      "Lazy Sundays in Swoveralls",
+      "Family game nights with Swoveralls on",
+      "Summer camps where Swoveralls were the uniform",
+      "Road trips with Swoveralls as the travel buddy",
+      "Cozy nights in with Swoveralls and a favorite book"
+     ],
+     "music_feel": "Upbeat and retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-e9e8d758",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "19297776 views, 912473 likes, 22266 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgia-driven montage format with relatable throwback references and upbeat retro music could be reused to create engaging ads and social content for Defi Snacks, DudeRobe, and Swoveralls, tapp"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and sentimental value",
+    "fit": 0.9,
+    "format": "Nostalgia-driven montage",
+    "hook": "Relatable throwback references",
+    "music_feel": "Upbeat and retro",
+    "occasions": [
+     "Throwbacks",
+     "Anniversaries",
+     "Retro-themed events"
+    ],
+    "structure": "Quick cuts of iconic moments and trends",
+    "why": "The mechanism works because it taps into a shared cultural experience, making it easily reusable for various brands looking to evoke nostalgia and sentimentality in their audience."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 22266,
+    "likes": 912473,
+    "posted": "2023-06-09",
+    "views": 19297776
+   },
+   "source": "youtube",
+   "title": "High School in the early 2000s 😳 #nostalgia",
+   "url": "https://www.youtube.com/watch?v=flcT9l9Va2Q"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Relive the joy with Defi Snacks",
+     "hook": "Remember the summers that tasted like freedom?",
+     "moments": [
+      "Laughing with friends at a backyard BBQ with Defi Snacks",
+      "Road trips with the windows down and Defi Snacks in hand",
+      "Family vacations where Defi Snacks were the perfect beach snack",
+      "Late night gatherings around a campfire with Defi Snacks to share"
+     ],
+     "music_feel": "Upbeat and retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Summer Vibes",
+     "cta": "Wrap yourself in the feeling with DudeRobe",
+     "hook": "Remember those endless summer nights?",
+     "moments": [
+      "Laughing with friends at a backyard BBQ",
+      "Road trips to the beach",
+      "Late night gaming sessions",
+      "Camping under the stars",
+      "Lounging by the pool"
+     ],
+     "music_feel": "Upbeat and retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Summers with Swoveralls",
+     "cta": "Relive the joy of summer with Swoveralls",
+     "hook": "Remember those endless summer days?",
+     "moments": [
+      "Laughing with friends at a backyard BBQ",
+      "Road trips to the beach",
+      "Stargazing on a warm summer night",
+      "Having a water balloon fight",
+      "Dancing at an outdoor music festival"
+     ],
+     "music_feel": "Upbeat and retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-57bb0a8a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "11730180 views, 122775 likes, 2465 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This nostalgia-driven music montage format taps into the carefree joy of summer, evoking a strong emotional response in audiences, making it a compelling mechanism for ads and social content targeting"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and carefree joy",
+    "fit": 0.9,
+    "format": "Nostalgia-driven music montage",
+    "hook": "Relatable summer scenario",
+    "music_feel": "Upbeat and retro",
+    "occasions": [
+     "Summer",
+     "Throwback",
+     "Road trip",
+     "Friendship"
+    ],
+    "structure": "Quick cuts of nostalgic moments set to iconic songs",
+    "why": "The mechanism effectively evokes a sense of nostalgia and summertime freedom, making it highly reusable for various brands and occasions."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 2465,
+    "likes": 122775,
+    "posted": "2021-05-21",
+    "views": 11730180
+   },
+   "source": "youtube",
+   "title": "Songs that bring you back to summer 2016!",
+   "url": "https://www.youtube.com/watch?v=XFtrgREKF64"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Indulge in the nostalgic taste of Defi Snacks",
+     "hook": "Remember the taste of childhood?",
+     "moments": [
+      "Laughing with friends over a bag of Defi Snacks",
+      "Family road trips with Defi Snacks as the perfect companion",
+      "Late-night studying fueled by Defi Snacks",
+      "Summer camps where Defi Snacks were the favorite treat",
+      "Special movie nights with Defi Snacks as the cozy snack"
+     ],
+     "music_feel": "Mellow, acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Get your DudeRobe and make more memories",
+     "hook": "Remember those cozy nights in...",
+     "moments": [
+      "Laughing with friends in a DudeRobe after a game",
+      "Snuggling up with a loved one in a DudeRobe on a cold winter morning",
+      "Having a movie marathon in a DudeRobe on a rainy day",
+      "Sharing a DudeRobe with siblings on a family vacation",
+      "Wearing a DudeRobe to a music festival with friends"
+     ],
+     "music_feel": "Mellow, acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Comfort",
+     "cta": "Get your cozy Swoveralls today and relive the comfort",
+     "hook": "Do you remember lazy Sundays in your favorite Swoveralls?",
+     "moments": [
+      "Playing backyard games in Swoveralls on a sunny afternoon",
+      "Having a family picnic while wearing Swoveralls",
+      "Lounging around the house in cozy Swoveralls on a rainy day",
+      "Running through sprinklers in Swoveralls on a hot summer day",
+      "Cuddling up by the fireplace in Swoveralls on a cold winter night"
+     ],
+     "music_feel": "Mellow, acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-7c200f48",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "16896448 views, 318544 likes, 37222 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgia montage format with a POV reminiscence hook and quick cuts of retro clips can evoke strong feelings of nostalgia, warmth, and sentimentality in audiences, making it a compelling mechanis"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia, warmth, sentimental",
+    "fit": 0.9,
+    "format": "Nostalgia montage",
+    "hook": "POV reminiscence",
+    "music_feel": "Mellow, acoustic",
+    "occasions": [
+     "Throwbacks",
+     "Anniversaries",
+     "Holidays"
+    ],
+    "structure": "Quick cuts of retro clips",
+    "why": "The mechanism works by evoking a universal feeling of nostalgia, making it easily reusable across various brands and occasions."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 37222,
+    "likes": 318544,
+    "posted": "2026-05-25",
+    "views": 16896448
+   },
+   "source": "youtube",
+   "title": "2010s YouTube Nostalgia 🥹",
+   "url": "https://www.youtube.com/watch?v=wYgJ0Z55tHs"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Indulge in the nostalgic taste of Defi Snacks",
+     "hook": "Do you remember the taste of childhood?",
+     "moments": [
+      "Laughing with friends over a bag of Defi Snacks at a sleepover",
+      "Trading Defi Snacks with classmates during lunch",
+      "Enjoying Defi Snacks at a family picnic",
+      "Savoring Defi Snacks on a road trip with loved ones",
+      "Sharing Defi Snacks with siblings on a cozy movie night"
+     ],
+     "music_feel": "Upbeat yet sentimental",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Wrap yourself in the comfort of DudeRobe",
+     "hook": "Remember the good times?",
+     "moments": [
+      "Lounging around with friends on a Sunday morning",
+      "Laughing and joking in a cozy living room",
+      "Sharing stories and making memories on a road trip",
+      "Having a blast at a music festival",
+      "Relaxing after a long day in comfort"
+     ],
+     "music_feel": "Upbeat yet sentimental",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Swoveralls",
+     "cta": "Get your Swoveralls today and relive the memories",
+     "hook": "Do you remember the good old days?",
+     "moments": [
+      "Lazy Sundays in Swoveralls",
+      "Family picnics with Swoveralls on",
+      "Playing with friends while wearing Swoveralls",
+      "Cozy nights in with Swoveralls"
+     ],
+     "music_feel": "Upbeat yet sentimental",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-f230f013",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "3.1M views, 126k likes, 9.4k comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This nostalgia-driven montage format taps into the sentimental value of bygone eras, making it a relatable and engaging mechanism for audiences who fondly remember iconic moments and trends from their"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and sentimental value",
+    "fit": 0.9,
+    "format": "Nostalgia-driven montage",
+    "hook": "Relatable visuals from a bygone era",
+    "music_feel": "Upbeat yet sentimental",
+    "occasions": [
+     "Throwbacks",
+     "Anniversaries",
+     "Retro-themed events"
+    ],
+    "structure": "Quick cuts of iconic moments and trends",
+    "why": "The mechanism works because it taps into universal nostalgia, making it easily adaptable to various brands and products that want to evoke a sense of nostalgia and shared experience."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 9416,
+    "likes": 126533,
+    "posted": "2024-07-19",
+    "views": 3187490
+   },
+   "source": "youtube",
+   "title": "Highschool in the early 2000’s🥹 #nostalgia #nostalgic #shorts #2000s",
+   "url": "https://www.youtube.com/watch?v=7E4f1kYXoRo"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Indulge in the taste of nostalgia with Defi Snacks",
+     "hook": "Which snack would you go back to for a taste?",
+     "moments": [
+      "Childhood lunchboxes",
+      "Family road trips",
+      "Summer camp treats",
+      "Holiday gatherings"
+     ],
+     "music_feel": "mellow and sentimental",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Get your coziest DudeRobe tonight",
+     "hook": "Which cozy night would you relive?",
+     "moments": [
+      "Snuggling up by the fireplace",
+      "Laughing with friends on a game night",
+      "Having a movie marathon in comfy robes",
+      "Enjoying a warm cup of coffee on a chilly morning",
+      "Reading a favorite book in a cozy corner"
+     ],
+     "music_feel": "mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Comforts",
+     "cta": "Get your Swoveralls and relive the comfort",
+     "hook": "Which cozy moment would you relive in your Swoveralls?",
+     "moments": [
+      "Lazy Sundays in Swoveralls",
+      "Family movie nights with Swoveralls on",
+      "Swoveralls and summer camp adventures",
+      "Swoveralls and rainy day reading"
+     ],
+     "music_feel": "mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-a246a41b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "1,877,445 views, 45,674 likes, 9,615 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This visually-driven video format with a nostalgic hook and sentimental music effectively evokes emotions and encourages engagement, making it a compelling mechanism for our audiences who appreciate c"
+   },
+   "mechanism": {
+    "emotion": "nostalgia and wistfulness",
+    "fit": 0.9,
+    "format": "a short, visually-driven video with text overlays",
+    "hook": "'Which year would you go back to for a day?' question",
+    "music_feel": "mellow and sentimental",
+    "occasions": [
+     "anniversaries",
+     "holidays",
+     "throwbacks",
+     "retro-themed events"
+    ],
+    "structure": "a series of nostalgic images and footage with a call-to-action",
+    "why": "The mechanism works because it taps into universal human emotions of nostalgia and longing, making it easily adaptable to various brands and contexts."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 9615,
+    "likes": 45674,
+    "posted": "2024-10-22",
+    "views": 1877445
+   },
+   "source": "youtube",
+   "title": "Which year would you go back to for a day?🥹 #nostalgia #nostalgic #shorts",
+   "url": "https://www.youtube.com/watch?v=clc-sXYOGM0"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Munchies",
+     "cta": "Relive the joy with Defi Snacks",
+     "hook": "Do you remember the best part of your day?",
+     "moments": [
+      "Riding home from school with a rumbling tummy",
+      "Running to the kitchen to grab a quick snack",
+      "Laughing with friends over a tasty treat",
+      "Savoring the flavor of a favorite childhood snack"
+     ],
+     "music_feel": "Upbeat retro soundtrack with a mix of synthesizers and guitars",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Memories",
+     "cta": "Revisit the joy of simple moments with Swoveralls",
+     "hook": "Remember when weekends felt like forever?",
+     "moments": [
+      "Lazy Sunday mornings in Swoveralls, watching cartoons",
+      "Riding bikes with friends, wearing Swoveralls and feeling carefree",
+      "Family game nights, all cozy in Swoveralls",
+      "Summer camps and adventures, with Swoveralls as the trusty companion",
+      "Sleepovers and storytime, snuggled up in favorite Swoveralls"
+     ],
+     "music_feel": "Upbeat retro soundtrack with a mix of acoustic guitar and synthesizers",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-fa50aa94",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "3177339 views, 74961 likes, 2149 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This nostalgic POV montage format effectively evokes relatable childhood memories, making it a creative and resonant mechanism for audiences who buy comfort-focused products like Defi Snacks, DudeRobe"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and warmth",
+    "fit": 0.9,
+    "format": "Nostalgic POV montage",
+    "hook": "Relatable childhood memories",
+    "music_feel": "Upbeat retro soundtrack",
+    "occasions": [
+     "Back-to-school",
+     "Summer break",
+     "Holiday seasons"
+    ],
+    "structure": "'A day in the life' vignettes",
+    "why": "The mechanism works because it taps into universal childhood experiences, making it easily adaptable to various brands and occasions."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 2149,
+    "likes": 74961,
+    "posted": "2025-04-08",
+    "views": 3177339
+   },
+   "source": "youtube",
+   "title": "POV: Home from School in the 80s | #nostalgia #80s #retro #oldschool",
+   "url": "https://www.youtube.com/watch?v=14C2UYITj58"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Munchies",
+     "cta": "Indulge in the nostalgic taste of Defi Snacks",
+     "hook": "Blast from the past",
+     "moments": [
+      "Childhood birthday parties with Defi Snacks treats",
+      "Family road trips with Defi Snacks as the perfect snack",
+      "Lazy summer afternoons spent enjoying Defi Snacks",
+      "Holiday gatherings where Defi Snacks brought everyone together",
+      "Special movie nights with Defi Snacks as the cozy companion"
+     ],
+     "music_feel": "Upbeat retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Flashback",
+     "cta": "Get your DudeRobe and relive the good times",
+     "hook": "'Blast from the past' with your favorite DudeRobe moments",
+     "moments": [
+      "Wearing DudeRobe after a surf session",
+      "Lounging in DudeRobe on a Sunday morning",
+      "Sharing a laugh with friends while wearing DudeRobe",
+      "Getting ready for a night out in DudeRobe",
+      "Relaxing in DudeRobe after a long day"
+     ],
+     "music_feel": "Upbeat retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Swoveralls",
+     "cta": "Get your Swoveralls on and relive the fun",
+     "hook": "Blast from the past",
+     "moments": [
+      "Lazy Sundays in Swoveralls",
+      "Family game nights with Swoveralls on",
+      "Summer camps where Swoveralls were the uniform",
+      "Cozy movie nights in Swoveralls",
+      "Swoveralls at outdoor festivals"
+     ],
+     "music_feel": "Upbeat retro",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-e5b693f0",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "1,349,903 views, 28,986 likes, 1,755 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgia montage format with an 'Upbeat retro' soundtrack effectively evokes a strong sense of nostalgia and sentimentality, making it a compelling mechanism for audiences who buy comfort-driven "
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and sentimentality",
+    "fit": 0.9,
+    "format": "Nostalgia montage",
+    "hook": "'Blast from the past' intro with iconic 80s music",
+    "music_feel": "'Upbeat retro'",
+    "occasions": [
+     "Anniversaries",
+     "Reunions",
+     "Throwbacks",
+     "Retro-themed events"
+    ],
+    "structure": "Quick cuts of nostalgic images and videos",
+    "why": "The mechanism works because it taps into universal human emotions of nostalgia and shared experience, making it easily reusable across various brands and contexts."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 1755,
+    "likes": 28986,
+    "posted": "2026-10-20",
+    "views": 1349903
+   },
+   "source": "youtube",
+   "title": "1986 High School nostalgia #1980s #80s #retro #nostalgia",
+   "url": "https://www.youtube.com/watch?v=ZXszMR_F49s"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Let Defi Snacks be a part of your next memorable moment",
+     "hook": "Do you remember the first time you savored a delicious snack that felt like home?",
+     "moments": [
+      "Laughing with friends over a bag of crunchy treats",
+      "Family road trips with a car full of tasty goodies",
+      "Cozy movie nights with a favorite snack by your side",
+      "Summer picnics with a basket full of sweet and salty delights",
+      "Holiday gatherings with loved ones and a table full of savory snacks"
+     ],
+     "music_feel": "Mellow and sentimental acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Memories",
+     "cta": "Wrap yourself in the comfort of Swoveralls",
+     "hook": "Remembering the coziest moments of my life",
+     "moments": [
+      "Lazy Sundays in Swoveralls",
+      "Family movie nights with Swoveralls on",
+      "First snowfall adventures wearing Swoveralls",
+      "Swoveralls and summer campfires",
+      "Swoveralls on a quiet morning with a favorite book"
+     ],
+     "music_feel": "Mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-ef4d4900",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "332021 views, 13871 likes, 614 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgic montage format with a personal reflection hook and sentimental music can evoke strong emotions and create a sense of shared experience among audiences, making it a compelling mechanism f"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia, sentimentality, and appreciation",
+    "fit": 0.9,
+    "format": "Nostalgic montage",
+    "hook": "Personal reflection on a significant life period",
+    "music_feel": "Mellow and sentimental",
+    "occasions": [
+     "graduations",
+     "milestone birthdays",
+     "anniversaries"
+    ],
+    "structure": "Chronological ordering of memories with background music",
+    "why": "The mechanism of a nostalgic montage can be reused by any brand to evoke emotions and create a sense of reflection and appreciation, making it highly reusable across various occasions and industries."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 614,
+    "likes": 13871,
+    "posted": "2020-04-18",
+    "views": 332021
+   },
+   "source": "youtube",
+   "title": "senior montage ( how i'll remember high school )",
+   "url": "https://www.youtube.com/watch?v=Tki4MLXH2eI"
+  },
+  {
+   "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Swoveralls",
+     "cta": "Get your Swoveralls and relive the fun",
+     "hook": "Remember the good times?",
+     "moments": [
+      "Lazy Sundays in Swoveralls",
+      "Family game nights with Swoveralls on",
+      "Summer camps and Swoveralls adventures",
+      "Cozy movie nights in favorite Swoveralls"
+     ],
+     "music_feel": "Upbeat, retro tunes",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-83aa105e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "1,743,251 views, 111,743 likes, 4,575 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This nostalgia-driven POV montage has a clear, reusable format that can evoke strong emotions and create a sense of shared experience among audiences, making it a compelling mechanism for ads and soci"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia, warmth, playfulness",
+    "fit": 0.9,
+    "format": "Nostalgia-driven POV montage",
+    "hook": "Relatable nostalgic references",
+    "music_feel": "Upbeat, retro",
+    "occasions": [
+     "Throwbacks",
+     "Anniversaries",
+     "Summer",
+     "Back-to-school"
+    ],
+    "structure": "Quick cuts of nostalgic moments set to music",
+    "why": "This mechanism works because nostalgia is universally relatable and can be applied to various brands and products, evoking a strong emotional response in viewers."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are tasty; Defi Snacks are a trusted snack brand; Defi Snacks are perfect for sharing with friends and family",
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 4575,
+    "likes": 111743,
+    "posted": "2023-06-12",
+    "views": 1743251
+   },
+   "source": "youtube",
+   "title": "POV: going out in the 2000s #nostalgiacore #childhoodmemories #early2000s #2000s",
+   "url": "https://www.youtube.com/watch?v=vwFv-uGUPS4"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Calm Munchies",
+     "cta": "Find your calm with Defi Snacks",
+     "hook": "What's your go-to snack when you need a moment of calm?",
+     "moments": [
+      "A warm cup of tea with a Defi Snacks treat",
+      "A serene outdoor picnic with Defi Snacks",
+      "A cozy night in with a favorite Defi Snacks snack",
+      "A peaceful morning with a Defi Snacks breakfast option",
+      "A relaxing break at work with a Defi Snacks pick-me-up"
+     ],
+     "music_feel": "Soothing acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Serenity",
+     "cta": "Find your cozy with DudeRobe",
+     "hook": "What's your coziest moment?",
+     "moments": [
+      "Wearing a DudeRobe by a fireplace",
+      "Sipping coffee in a DudeRobe on a lazy Sunday",
+      "Lounging in a DudeRobe after a warm bath",
+      "Reading a book wrapped in a DudeRobe"
+     ],
+     "music_feel": "Calming acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Serenity",
+     "cta": "Find your peaceful Swoveralls escape",
+     "hook": "What's your coziest Swoveralls moment?",
+     "moments": [
+      "Lounging in Swoveralls on a Sunday morning",
+      "Wearing Swoveralls by a crackling fireplace",
+      "Sipping coffee in Swoveralls on a rainy day"
+     ],
+     "music_feel": "Acoustic guitar and nature sounds",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-f7400fb6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "1,025,064 views, 22,462 likes, 1,595 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The combination of a personal and relatable question with calming visuals and music creates a peaceful atmosphere that resonates with audiences, making it a creative and effective mechanism for ads an"
+   },
+   "mechanism": {
+    "emotion": "Peace and relaxation",
+    "fit": 0.9,
+    "format": "Asking a personal question with visually calming content",
+    "hook": "Personal and relatable question",
+    "music_feel": "Calming and soothing",
+    "occasions": [
+     "Meditation",
+     "Focus",
+     "Relaxation"
+    ],
+    "structure": "Short and simple visuals with a question overlay",
+    "why": "The mechanism works because it combines a personal and relatable question with calming visuals, making it easily reusable for any brand promoting relaxation or focus-related products."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 1595,
+    "likes": 22462,
+    "posted": "2026-05-21",
+    "views": 1025064
+   },
+   "source": "youtube",
+   "title": "Which rain view brings you peace 🤍 #aesthetic #relax #cozy #vibes #nostalgia",
+   "url": "https://www.youtube.com/watch?v=VNKfr2Gxur0"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Dreamy Bites",
+     "cta": "Indulge in the calm of Defi Snacks",
+     "hook": "Softly falling wrappers",
+     "moments": [
+      "Close-up of crunchy snack textures",
+      "Slow-motion shots of colorful packaging",
+      "Serene scenes of snacking in nature",
+      "Gentle pouring of snacks into bowls"
+     ],
+     "music_feel": "Mellow piano and ambient strings",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-6c845999",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "385137 views, 5418 likes, 130 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This cinematic video mechanism could work well for our relaxation-focused brands like DudeRobe and Swoveralls, evoking a calming atmosphere that resonates with our target audience."
+   },
+   "mechanism": {
+    "emotion": "Calming and serene",
+    "fit": 0.8,
+    "format": "Cinematic video",
+    "hook": "Visually stunning footage of rain",
+    "music_feel": "Mellow and instrumental",
+    "occasions": [
+     "relaxation",
+     "nature",
+     "weather"
+    ],
+    "structure": "Montage of slow-motion shots",
+    "why": "The mechanism of using cinematic footage of a universal element like rain can be reused by any brand to evoke a calming atmosphere, regardless of the subject matter."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is made of soft fabric; DudeRobe provides comfort",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are comfortable; Swoveralls are suitable for outdoor activities; Swoveralls have soft fabric"
+   ],
+   "signals": {
+    "comments": 130,
+    "likes": 5418,
+    "posted": "2021-05-28",
+    "views": 385137
+   },
+   "source": "youtube",
+   "title": "RAIN CINEMATIC VIDEO | Sony A7III | 2021",
+   "url": "https://www.youtube.com/watch?v=GUv-nBm8-ds"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "The Snack in the Middle",
+     "cta": "Make your next memory a Defi Snacks moment.",
+     "hook": "Every memory has a middle—and ours always had a snack in it.",
+     "moments": [
+      "Late-night talks, two friends, one snack between them.",
+      "A lunch table where a stranger hands over a bite—and the whole day changes.",
+      "A road trip, the car goes quiet, and someone asks, 'Want to split this?'",
+      "After the big win, everyone digs in at once and no one holds back.",
+      "The last piece saved for someone else, because sharing is what made it count."
+     ],
+     "music_feel": "Epic and heartwarming—wide strings, a soft piano motif, then a warm and upliftin",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-2e9f9ca9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "16276456 views, 624003 likes, 34267 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgia montage format with emotional narration and epic music could be reused to create engaging ads for Defi Snacks, DudeRobe, and Swoveralls, especially during anniversaries or new releases, "
+   },
+   "mechanism": {
+    "emotion": "Nostalgia, Belonging",
+    "fit": 0.9,
+    "format": "Nostalgia Montage",
+    "hook": "Emotional Narration",
+    "music_feel": "Epic, Heartwarming",
+    "occasions": [
+     "Anniversaries",
+     "New Releases",
+     "Awards"
+    ],
+    "structure": "Quick cuts of memorable moments",
+    "why": "This mechanism works because it taps into the audience's emotional connection to the brand's content, making it reusable for various occasions and brands."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is comfortable; DudeRobe is suitable for lounging; DudeRobe is suitable for getting ready for a night out",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are cozy; Swoveralls are comfortable; Swoveralls are warm"
+   ],
+   "signals": {
+    "comments": 34267,
+    "likes": 624003,
+    "posted": "2021-05-03",
+    "views": 16276456
+   },
+   "source": "youtube",
+   "title": "Marvel Studios Celebrates The Movies",
+   "url": "https://www.youtube.com/watch?v=QdpxoFcdORI"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
      "claims_needed": [
       "DeFi Snacks' success stories",
       "Unconventional strategies used by successful users"
@@ -814,6 +2479,92 @@
    "source": "archive",
    "title": "how i find outlier videos in my niche (steal the skeleton, not the content)",
    "url": "https://www.reddit.com/r/aitubers/comments/1vmii6w/how_i_find_outlier_videos_in_my_niche_steal_the/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Indulge in the nostalgic taste of Defi Snacks",
+     "hook": "Remember the taste of childhood?",
+     "moments": [
+      "Summer afternoons with Defi Snacks at the beach",
+      "Laughing with friends over Defi Snacks at a backyard party",
+      "Family road trips with Defi Snacks as a favorite snack",
+      "Cozy nights in with Defi Snacks and a favorite movie"
+     ],
+     "music_feel": "Synth-heavy and dreamy",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Rewind",
+     "cta": "Get your DudeRobe and press play on comfort.",
+     "hook": "Rewind to the feeling of staying in.",
+     "moments": [
+      "VHS tracking lines resolve into a guy in a DudeRobe pouring coffee by a rainy window, light flickering like old film.",
+      "He hits play on a vintage TV, pulls the robe's collar close, screen glow reflecting in his eyes.",
+      "A quick cut: him shuffling across a shag carpet in the DudeRobe, mug in hand, laughing at something off-screen.",
+      "Slow-motion jump onto the couch, robe billowing behind him, landing in dust motes and a grin.",
+      "Final shot: same guy, same robe, watching the sunrise as the synth melody swells."
+     ],
+     "music_feel": "Synth-heavy, dreamy, with warm tape hiss and a slow nostalgic pulse.",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Rewind",
+     "cta": "Swoveralls: Keep the moment close.",
+     "hook": "Step back to a time when the world felt like a dream.",
+     "moments": [
+      "Golden hour drives with the windows down",
+      "Laughing around a flickering TV screen",
+      "Polaroids scattered on a wooden table",
+      "First steps on a dewy morning",
+      "A slow dance in the kitchen"
+     ],
+     "music_feel": "Synth-heavy, dreamy pads, gentle arpeggios, nostalgic warmth",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-2e6d590e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.68,
+    "trend": 0.6,
+    "trend_basis": "89899 views, 2355 likes, 239 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgia-driven montage with a retro aesthetic and synthwave music could evoke strong emotions in our target audience, making them more likely to engage with our brands, such as Defi Snacks, Dude"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and sentimentality",
+    "fit": 0.9,
+    "format": "Nostalgia-driven montage",
+    "hook": "Retro aesthetic and music",
+    "music_feel": "Synth-heavy and dreamy",
+    "occasions": [
+     "Throwback Thursdays",
+     "Retro-themed events",
+     "Summer nights",
+     "Relaxation and focus"
+    ],
+    "structure": "Continuous mix of nostalgic clips and synthwave music",
+    "why": "The mechanism of combining nostalgic visuals with retro music can be reused by any brand looking to evoke a sense of nostalgia and timelessness in their audience."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 239,
+    "likes": 2355,
+    "posted": "2026-01-03",
+    "views": 89899
+   },
+   "source": "youtube",
+   "title": "📼 Rainy Day REWIND | 80s Movie Montage | Sentimental Retrowave & Synthwave Mix",
+   "url": "https://www.youtube.com/watch?v=uUjwZVBBlEc"
   },
   {
    "adapted": {
@@ -2822,6 +4573,89 @@
   {
    "adapted": {
     "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Indulge in the nostalgic taste of Defi Snacks",
+     "hook": "Remember the smell of freshly opened Defi Snacks on a cozy afternoon",
+     "moments": [
+      "Laughing with friends over a bag of Defi Snacks at a backyard picnic",
+      "Savoring the taste of Defi Snacks while watching a favorite childhood movie",
+      "Sharing a pack of Defi Snacks with family on a road trip",
+      "Enjoying Defi Snacks as a comforting treat on a rainy day"
+     ],
+     "music_feel": "Mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Wrap yourself in the warmth of DudeRobe",
+     "hook": "Remember the feeling of wrapping up warm on a chilly morning",
+     "moments": [
+      "Laughing with friends in a cozy cabin",
+      "Sipping hot coffee on a misty mountain trail",
+      "Snuggling up by a crackling campfire",
+      "Sharing stories in a cozy lodge"
+     ],
+     "music_feel": "Mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Nostalgic Swoveralls",
+     "cta": "Get your cozy Swoveralls and relive the warmth",
+     "hook": "Remember the sound of raindrops on the fabric of your favorite Swoveralls on a lazy Sunday morning",
+     "moments": [
+      "Laughing with friends in a cozy Swoveralls-clad picnic",
+      "Snuggling up by the fireplace in Swoveralls on a cold winter night",
+      "Playing in the backyard on a warm summer afternoon wearing Swoveralls",
+      "Having a family movie night with everyone wearing their favorite Swoveralls"
+     ],
+     "music_feel": "Mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-16T05:06:00Z",
+   "id": "youtube-fe064a4e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.605,
+    "trend": 0.1,
+    "trend_basis": "1484 views, 22 likes as of 2026-08-10",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgic montage format, combined with sensory details and a sentimental soundtrack, effectively evokes warmth and nostalgia, making it a compelling mechanism for audiences who appreciate comfort"
+   },
+   "mechanism": {
+    "emotion": "Warmth and nostalgia",
+    "fit": 0.8,
+    "format": "Nostalgic montage",
+    "hook": "Sensory details of a specific decade and setting",
+    "music_feel": "Mellow and sentimental",
+    "occasions": [
+     "Rainy days",
+     "Weekends",
+     "Holiday seasons"
+    ],
+    "structure": "Series of vignettes set to music",
+    "why": "The mechanism of using nostalgic sensory details and music to evoke a sense of warmth and nostalgia can be reused by any brand to create a cozy and inviting atmosphere."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 0,
+    "likes": 22,
+    "posted": "2026-08-10",
+    "views": 1484
+   },
+   "source": "youtube",
+   "title": "#montagem #montage #mhacommunity #storytelling #gibili 1990s Rainy day",
+   "url": "https://www.youtube.com/watch?v=4LfS787Pd2k"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
      "claims_needed": [
       "Defi Snacks has a unique taste",
       "Defi Snacks is a craveable snack"
@@ -4581,8 +6415,8 @@
    "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
   }
  ],
- "judged_this_run": 9,
- "marketing_judged": 53,
+ "judged_this_run": 24,
+ "marketing_judged": 77,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "reject_line": {
@@ -5908,12 +7742,27 @@
      "p25": 0.465,
      "p75": 0.712
     }
+   },
+   {
+    "at": "2026-12-16T05:06:00Z",
+    "judged": 24,
+    "kept": 24,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {
+     "max": 0.815,
+     "median": 0.695,
+     "min": 0.605,
+     "n": 24,
+     "p25": 0.695,
+     "p75": 0.725
+    }
    }
   ],
   "line": 0.48,
   "regret": 0,
   "start": 0.48,
-  "survived": 17,
+  "survived": 34,
   "watch": [
    "archive-aa5166d4",
    "archive-217f7b9d",
@@ -5934,5 +7783,5 @@
    "archive-728bda9d"
   ]
  },
- "updated_at": "2026-12-15T12:09:18Z"
+ "updated_at": "2026-12-16T05:06:00Z"
 }
