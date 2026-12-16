@@ -2,14 +2,9 @@
  "cursor": {
   "instagram": 69,
   "meta_ads": 737,
-  "tiktok": 117
+  "tiktok": 119
  },
  "days": {
-  "2026-12-02": {
-   "instagram": 2,
-   "meta_ads": 46,
-   "tiktok": 2
-  },
   "2026-12-03": {
    "instagram": 1,
    "tiktok": 1
@@ -66,6 +61,9 @@
   },
   "2026-12-15": {
    "instagram": 1,
+   "tiktok": 2
+  },
+  "2026-12-16": {
    "tiktok": 2
   }
  },
@@ -216,13 +214,6 @@
   ],
   "tiktok": [
    {
-    "at": "2026-12-08T14:39:41Z",
-    "by": "collect",
-    "detail": "Collect read 2 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
     "at": "2026-12-09T05:52:49Z",
     "by": "acceptance",
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: just_call_me_nato Use this template❤️🔥👆 #CapCut #natozzigah…",
@@ -284,13 +275,20 @@
     "detail": "Collect read 2 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-16T04:35:39Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ]
  },
  "last": {
   "instagram": "2026-12-15T15:42:13Z",
   "meta_ads": "2026-12-13T06:59:13Z",
-  "tiktok": "2026-12-15T12:56:29Z"
+  "tiktok": "2026-12-16T04:35:39Z"
  },
  "outcomes": {
   "instagram": {
@@ -308,7 +306,7 @@
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-15T12:56:29Z",
+   "at": "2026-12-16T04:35:39Z",
    "by": "collect",
    "detail": "Collect read 2 page(s)",
    "pages": 0,
