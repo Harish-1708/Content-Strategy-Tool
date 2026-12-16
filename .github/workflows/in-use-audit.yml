@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # FOLLOW-UP 50 D2: the audit modules read YAML (creative plan, browser accounts, rows ledger, Oracle backup), so PyYAML (with the other plain requirements) must be installed first; run #1 stopped on ModuleNotFoundError: yaml.
+      - run: pip install -r requirements.txt
       - name: Print the in-use audit and the Phase 2 pre-move check
         run: |
           set -o pipefail

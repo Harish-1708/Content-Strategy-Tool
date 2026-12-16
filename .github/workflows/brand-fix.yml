@@ -25,6 +25,8 @@ jobs:
         with:
           python-version: "3.12"
 
+      - run: pip install -r requirements.txt
+
       - name: Fix the wrong-brand data and print the monitor
         run: |
           set -o pipefail

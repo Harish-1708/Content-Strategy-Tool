@@ -293,6 +293,14 @@ jobs:
           # are passed here, one line per secret, under the secret's own name. docs/observatory/README.md ("Request controls") shows the exact lines.
         run: |
           set +e
+          # FOLLOW-UP 50 D7 (Observatory #69 showed no judge verdicts and said nothing about why): the first line of the summary says whether THIS dispatch is a judge pass.
+          if [ "$ACTION" = "judge" ] && [ "$WHAT" = "run" ]; then
+            echo "judge pass: YES: this dispatch (action=judge, what=run) judges the waiting candidates now; the verdict, throughput and aged-out lines follow." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$ACTION" = "judge" ]; then
+            echo "judge pass: NO: action=judge with what=${WHAT:-youtube} only lists or decides by hand; it judges nothing. For a judge pass dispatch action=judge, what=run." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "judge pass: NOT part of action=$ACTION: this action refreshes discovery (weak candidates are added, scores recomputed) and asks for no verdicts, so no verdict lines are expected. For a judge pass dispatch action=judge, what=run." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
           args=("$ACTION")
           if [ -n "$BRAND" ]; then args+=(--brand "$BRAND"); else args+=(--all); fi
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi

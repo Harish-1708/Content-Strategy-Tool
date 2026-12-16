@@ -1,0 +1,40 @@
+name: Queue watch
+# FOLLOW-UP 50 (queue cancellations): a run that is cancelled while it waits behind another one never starts a job, so it can never print its own warning (Catalogue sync #139 was lost this way, and 7 manual dispatches on 2026-12-15).
+# This watcher runs every day and on a button: it lists every run of the last 48 hours that ended 'cancelled' with NO job started, by name and time, and says plainly which of them was a scheduled run. It reads run history only: no secret, no model, no data saved.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: List the runs that were cancelled while waiting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          since="$(date -u -d '48 hours ago' +%Y-%m-%dT%H:%M:%SZ)"
+          { echo "### Queue watch (last 48 hours, since $since)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          runs="$(gh api "repos/$REPO/actions/runs?status=cancelled&per_page=100&created=>=$since" --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at] | @tsv' 2>/dev/null || true)"
+          lost=0
+          while IFS=$'\t' read -r id name num event created; do
+            [ -z "${id:-}" ] && continue
+            started="$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.started_at != null and .steps != null and (.steps | length) > 0)] | length' 2>/dev/null || echo 0)"
+            if [ "${started:-0}" = "0" ]; then
+              lost=$((lost + 1))
+              kind="a person's dispatch"; [ "$event" = "schedule" ] && kind="a SCHEDULED run"
+              echo "LOST: $name #$num ($kind, created $created) was cancelled while waiting: no job ever started, nothing was done, nothing was saved." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "::warning title=Run lost in the queue::$name #$num ($kind) was cancelled before any job started"
+            fi
+          done <<< "$runs"
+          if [ "$lost" = "0" ]; then echo "No run was lost in the queue in the last 48 hours." | tee -a "$GITHUB_STEP_SUMMARY"; else echo "$lost run(s) were lost in the queue: dispatch them again ONE AT A TIME (a second dispatch of the same workflow replaces the one still waiting)." | tee -a "$GITHUB_STEP_SUMMARY"; fi
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
