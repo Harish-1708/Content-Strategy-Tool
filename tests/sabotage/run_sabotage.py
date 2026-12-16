@@ -2358,7 +2358,7 @@ MUTATIONS = [
      'old scores are never judged again'),
     ('u26-needs-default', 'contentintel/ideabank.py', 'item.get("scoring_version", 1) < SCORING_VERSION)', 'item.get("scoring_version", 2) < SCORING_VERSION)',
      'an item with no version is taken as current'),
-    ('u26-version-stored', 'contentintel/ideabank.py', '"scoring_version": SCORING_VERSION})', '"scoring_version": 1})',
+    ('u26-version-stored', 'contentintel/ideabank.py', '"scoring_version": SCORING_VERSION,', '"scoring_version": 1,',
      'an item is scored again every run'),
     ('u26-normalise-version', 'contentintel/ideabank.py', 'item.setdefault("scoring_version", 1 if item.get("score") is not None else 0)', 'item.setdefault("scoring_version", SCORING_VERSION if item.get("score") is not None else 0)',
      'old scores are taken as current'),

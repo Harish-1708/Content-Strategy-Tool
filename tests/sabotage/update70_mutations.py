@@ -1603,7 +1603,7 @@ U92A = [
     ('u92-yt-reader-nokey', 'contentintel/youtube_collect.py', 'tries.append(("page_reader", "failed: JINA_API_KEY is NOT SET"))', 'pass', 'a missing reader key is not said'),
     ('u92-yt-fallback-word', 'contentintel/youtube_collect.py', '" (a fallback: the first route did not deliver)"', '""', 'a fallback is not called a fallback'),
     ('u92-yt-links-only', 'contentintel/youtube_collect.py', '(links and titles only: views, likes and comments are not available on this route)', '', 'a links-only read is not labelled'),
-    ('u92-yt-zero', 'contentintel/youtube_collect.py', '0 channels (none in research.yaml social.youtube.channels, none linked from the home page): nothing to read (explicit zero)', 'nothing', 'a brand with no channel is silent'),
+    ('u92-yt-zero', 'contentintel/youtube_collect.py', 'and the tool\'s own channel search accepted none; see the search line above): nothing to read (explicit zero)', 'nothing', 'a brand with no channel is silent'),
     ('u92-yt-new', 'contentintel/youtube_collect.py', 'new = sum(1 for r in rows if r["item_id"] not in known)', 'new = len(rows)', 'every video is counted as new on every run'),
     ('u92-yt-home', 'contentintel/youtube_collect.py', 'origin.setdefault(r, "the brand\'s home page")', 'pass', 'a channel linked from the brand home page is not used'),
     ('u92-yt-dry', 'contentintel/youtube_collect.py', '            if dry_run:\n                lines.append', '            if False:\n                lines.append', 'a dry run reads the API'),
@@ -1816,4 +1816,19 @@ U104A = [
     ('u104-ar-free', 'contentintel/voice.py', "        if raw:                                                                            # FOLLOW-UP 49 item 2: the free archive costs no Apify money, so it is charged to NEITHER the Reddit share NOR the shared counter (it used to eat Collect's and Voice's cap)\n", '        if raw:\n            from . import apify_budget as AB\n            AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))\n', 'the free archive is charged to the shared counter'),
     ('u104-nl-free', 'contentintel/voice.py', 'if not self.reddit_free_read:', 'if True:', 'free archive rows from the no-login route are charged'),
     ('u104-nl-flag', 'contentintel/voice.py', 'self.reddit_free_read = bool(rows)', 'self.reddit_free_read = False', 'archive rows are never marked free'),
+]
+
+U105A = [
+    ('u105-wf-yaml', '.github/workflows/in-use-audit.yml', '- run: pip install -r requirements.txt', '- run: echo install skipped', 'the in-use audit runs without PyYAML installed'),
+    ('u105-sab-mkdirs', 'tests/sabotage/run_observatory_sabotage.py', 'os.makedirs(os.path.dirname(path) or ".", exist_ok=True)', 'pass', 'the catch map is written into a folder that does not exist'),
+    ('u105-hook-share', 'contentintel/brief.py', 'if max_seconds is not None and time.monotonic() - started_at > max_seconds:', 'if False:', 'hook repair may use the whole brief budget'),
+    ('u105-quote-fit', 'contentintel/brief.py', 'return not (q_m and not q_f)', 'return True', 'a male-only quote is kept in a brief for a female recipient'),
+    ('u105-frame-derived', 'contentintel/brief.py', 'or fr.get("derived") or not str(fr.get("decision")', 'or not str(fr.get("decision")', 'a tool-derived framing record makes the brief ready'),
+    ('u105-yt-verify', 'contentintel/youtube_collect.py', 'if _norm_name(c["title"]) == _norm_name(name) and _norm_name(name):', 'if True:', 'any searched channel is accepted as the brand channel'),
+    ('u105-yt-saved', 'contentintel/youtube_collect.py', 'if saved.get("ref"):', 'if False:', 'a found channel is searched for again every run'),
+    ('u105-insp-acct', 'contentintel/inspiration.py', 'acct["no_answer"] += 1', 'pass', 'a reference with no usable answer drops out of the accounting'),
+    ('u105-score-second', 'contentintel/ideabank.py', 'if (not second_done and len(got) >= SUSPECT_MIN_BATCH', 'if (False and len(got) >= SUSPECT_MIN_BATCH', 'a batch scored almost all under 30 gets no second opinion'),
+    ('u105-method-via', 'contentintel/collectors.py', 'row["via"] = rec["via"]', 'pass', 'the collection route is not carried to the Idea Bank method label'),
+    ('u105-scout-why', 'contentintel/scout.py', '({why_no_angle(raw)}); the fixed-query', '); the fixed-query', 'the scout says no cause for an empty answer'),
+    ('u105-stock-drop', 'contentintel/stock_clips.py', 'hit(s) were dropped by the topic and phrase-fit rules (a hit', 'hit(s) (a hit', 'the stock clip shrink is not explained'),
 ]
