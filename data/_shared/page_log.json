@@ -1,7 +1,7 @@
 {
  "cursor": {
-  "instagram": 69,
-  "meta_ads": 737,
+  "instagram": 71,
+  "meta_ads": 782,
   "tiktok": 119
  },
  "days": {
@@ -64,18 +64,13 @@
    "tiktok": 2
   },
   "2026-12-16": {
+   "instagram": 2,
+   "meta_ads": 45,
    "tiktok": 2
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-08T11:50:05Z",
-    "by": "acceptance",
-    "detail": "login unknown; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 35/100: ash.hin Saludos cordiales!",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-09T02:21:13Z",
     "by": "footage",
@@ -138,74 +133,81 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: flightsleep_ Comment “FLY” if you need this ✈️ #travel…",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-16T10:52:42Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ],
   "meta_ads": [
    {
-    "at": "2026-12-10T05:07:52Z",
+    "at": "2026-12-13T06:59:13Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-10T05:07:52Z",
+    "at": "2026-12-13T06:59:13Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-10T05:07:52Z",
+    "at": "2026-12-13T06:59:13Z",
     "by": "collect",
     "detail": "Collect read 6 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-10T05:07:52Z",
+    "at": "2026-12-13T06:59:13Z",
     "by": "collect",
     "detail": "Collect read 10 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-13T06:59:13Z",
+    "at": "2026-12-16T10:52:42Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-13T06:59:13Z",
+    "at": "2026-12-16T10:52:42Z",
     "by": "collect",
     "detail": "Collect read 8 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-13T06:59:13Z",
+    "at": "2026-12-16T10:52:42Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-13T06:59:13Z",
+    "at": "2026-12-16T10:52:42Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-13T06:59:13Z",
+    "at": "2026-12-16T10:52:42Z",
     "by": "collect",
     "detail": "Collect read 6 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-13T06:59:13Z",
+    "at": "2026-12-16T10:52:42Z",
     "by": "collect",
     "detail": "Collect read 10 page(s)",
     "pages": 0,
@@ -286,20 +288,20 @@
   ]
  },
  "last": {
-  "instagram": "2026-12-15T15:42:13Z",
-  "meta_ads": "2026-12-13T06:59:13Z",
+  "instagram": "2026-12-16T10:52:42Z",
+  "meta_ads": "2026-12-16T10:52:42Z",
   "tiktok": "2026-12-16T04:35:39Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-15T15:42:13Z",
-   "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: flightsleep_ Comment “FLY” if you need this ✈️ #travel…",
-   "pages": 1,
+   "at": "2026-12-16T10:52:42Z",
+   "by": "collect",
+   "detail": "Collect read 2 page(s)",
+   "pages": 0,
    "state": "ok"
   },
   "meta_ads": {
-   "at": "2026-12-13T06:59:13Z",
+   "at": "2026-12-16T10:52:42Z",
    "by": "collect",
    "detail": "Collect read 10 page(s)",
    "pages": 0,
