@@ -9667,6 +9667,31 @@
     "tokens_in": 1642,
     "tokens_out": 1677
    }
+  },
+  "2026-12-16": {
+   "kilo": {
+    "by_lane": {
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 558
+     }
+    },
+    "by_model": {
+     "kilo-auto/free": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 80,
+      "tokens_out": 478
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 3141,
+    "requests": 1,
+    "tokens_in": 80,
+    "tokens_out": 478
+   }
   }
  }
 }
