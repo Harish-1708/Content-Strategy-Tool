@@ -1,0 +1,392 @@
+{
+ "ask": "Christmas gifting robe for mum",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json): groq/openai/gpt-oss-120b",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "",
+  "concepts": [
+   {
+    "alt_hook": "Get mum the gift of comfort",
+    "angle": "Practical gift for mum",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get your SheRobe today",
+    "format": "30 second vertical video",
+    "framing": "recipient",
+    "hook": "Mum wants a comfortable robe",
+    "name": "Cozy Christmas Gift",
+    "never": [
+     "Never show a mum in a bathroom",
+     "Never use the word 'loungewear'"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Jennifer Taylor, 2026-12-02 (judge.me widget on the product page, 5 stars, RV-15e9f2eb)",
+     "review_id": "RV-15e9f2eb",
+     "text": "Beautiful light pink color, super cozy like wearing your favorite sweatshirt."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mum wants a comfortable robe. That's why I got her the SheRobe from DudeRobe. It's the perfect gift for any mum who loves to relax in style. With its soft and cozy material, she'll be wearing it all day long. Plus, it's got a hood to keep her warm and a permanently attached belt for a secure fit. I even got it personalized with her name, thanks to DudeRobe's personalization option. She loves it, and I know you will too. Get your mum the gift of comfort this Christmas with the SheRobe from DudeRobe.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the SheRobe is a desirable gift for mum",
+    "visual_direction": "Show a mum wearing the SheRobe, relaxing on the couch with a cup of hot chocolate, and then show the personalization option on the DudeRobe website"
+   },
+   {
+    "alt_hook": "Give a gift that's truly special",
+    "angle": "Thoughtful gift for mum",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Personalize your SheRobe today",
+    "format": "15 second vertical video",
+    "framing": "buyer",
+    "hook": "Make it personal this Christmas",
+    "name": "Personalized Gift",
+    "never": [
+     "Never show a price",
+     "Never use the word 'spa'"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Brenda Griffiths, 2026-11-17 (judge.me widget on the product page, 5 stars, RV-aee9b300)",
+     "review_id": "RV-aee9b300",
+     "text": "I wasn't completely sold on it when I first received it. Now I love it!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Make it personal this Christmas with a personalized SheRobe from DudeRobe. With its soft and cozy material, and a permanently attached belt, it's the perfect gift for any mum. Plus, you can get it personalized with her name, making it a truly unique gift. Get your mum the gift of comfort and thoughtfulness this Christmas with a personalized SheRobe from DudeRobe.",
+    "size": "4:5 1080x1350",
+    "tests": "Whether personalization makes the SheRobe a more desirable gift",
+    "visual_direction": "Show the personalization option on the DudeRobe website, and then show a mum wearing the personalized SheRobe"
+   },
+   {
+    "alt_hook": "Give a gift that's built to last",
+    "angle": "Durable gift for mum",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Get your high-quality SheRobe today",
+    "format": "60 second horizontal video",
+    "framing": "self",
+    "hook": "Get mum a robe that lasts",
+    "name": "Quality Gift",
+    "never": [
+     "Never show a competitor's product",
+     "Never use the word 'wellness'"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Colleen, 2026-11-08 (judge.me widget on the product page, 5 stars, RV-85c9eb88)",
+     "review_id": "RV-85c9eb88",
+     "text": "I love this robe. It is so comfortable and soft. My only suggestion is to have a button hole for the belt to go through on the outside edge of the side that wraps over, to be able to hold the outside of the robe in."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Get mum a robe that lasts with the SheRobe from DudeRobe. Made with high-quality materials, it's built to provide comfort and warmth for years to come. Plus, it's got a hood to keep her warm and a permanently attached belt for a secure fit. Don't settle for a cheap, flimsy robe. Get your mum the gift of quality and comfort this Christmas with the SheRobe from DudeRobe.",
+    "size": "16:9 1920x1080",
+    "tests": "Whether the quality of the SheRobe is a key factor in gift-giving decisions",
+    "visual_direction": "Show the quality of the SheRobe material, and then show a mum wearing it and enjoying its comfort"
+   },
+   {
+    "alt_hook": "Get mum the gift of relaxation",
+    "angle": "Relaxing gift for mum",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get your SheRobe today",
+    "format": "30 second vertical video",
+    "framing": "recipient",
+    "hook": "Mum deserves comfort this Christmas",
+    "name": "Comfortable Gift",
+    "never": [
+     "Never show a mum in a stressful situation",
+     "Never use the word 'rituals'"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Stephanie, 2026-11-02 (judge.me widget on the product page, 5 stars, RV-931b099b)",
+     "review_id": "RV-931b099b",
+     "text": "LoveLoveLove this robe!!! So worth the $$$!!!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mum deserves comfort this Christmas with the SheRobe from DudeRobe. It's the perfect gift for any mum who loves to relax in style. With its soft and cozy material, she'll be wearing it all day long. Plus, it's got a hood to keep her warm and a permanently attached belt for a secure fit. Get your mum the gift of comfort and relaxation this Christmas with the SheRobe from DudeRobe.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the SheRobe is a desirable gift for mum due to its comfort",
+    "visual_direction": "Show a mum wearing the SheRobe, relaxing on the couch with a cup of hot chocolate"
+   },
+   {
+    "alt_hook": "Give the gift of choice this Christmas",
+    "angle": "Flexible gift for mum",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Get your gift card today",
+    "format": "15 second vertical video",
+    "framing": "buyer",
+    "hook": "Let mum choose her own gift",
+    "name": "Gift Card",
+    "never": [
+     "Never show a price",
+     "Never use the word 'self-care'"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Tamara Francis, 2026-10-05 (judge.me widget (all review pages), 5 stars, RV-2002165f)",
+     "review_id": "RV-2002165f",
+     "text": "It fits perfectly, now I don't need to wear my husband's DudeRobe which is so comfortable. I have the pink SheRobe and highly recommended it."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Let mum choose her own gift with a DudeRobe gift card. She can select from a range of comfortable and stylish robes, including the SheRobe. Plus, she can even get it personalized with her name. Get your mum the gift of choice and comfort this Christmas with a DudeRobe gift card.",
+    "size": "4:5 1080x1350",
+    "tests": "Whether a gift card is a desirable option for mum",
+    "visual_direction": "Show the DudeRobe gift card options, and then show a mum wearing the SheRobe"
+   }
+  ],
+  "deliverables": [],
+  "done_when": [
+   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350, 16:9 1920x1080",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [],
+  "dos": [],
+  "framing": {
+   "decision": "recipient",
+   "derived": true,
+   "why": "derived by the tool from the concepts' own framing labels: 2 of 5 concepts are labelled 'recipient'; the model did not write the record itself"
+  },
+  "held_back": [],
+  "key_message": "",
+  "kind": "video",
+  "notes_for_creators": "",
+  "objective": "",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "DudeRobe Christmas Gift for Mum",
+  "tone": ""
+ },
+ "created": "2026-12-16T14:15:11Z",
+ "drive_link": "https://drive.google.com/file/d/16pmeQxW6jy-XjBiN_VJpS0fOcMva8_3k/view",
+ "framing": {
+  "decision": "recipient",
+  "derived": true,
+  "why": "derived by the tool from the concepts' own framing labels: 2 of 5 concepts are labelled 'recipient'; the model did not write the record itself"
+ },
+ "framing_gaps": [
+  {
+   "message": "the brief does not record which framing was chosen (who the hooks speak to and in what role) and the evidence for it: a brief without it is not ready",
+   "rule": "framing_missing",
+   "severity": "error",
+   "where": "framing"
+  }
+ ],
+ "id": "BR-0021",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "the pool (lane brief_json): groq/openai/gpt-oss-120b"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "framing record was missing: written from the concepts' labels ('recipient', 2 of 5)",
+  "variety: no customer quote is repeated inside this brief or against 16 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-15e9f2eb",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-aee9b300",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-85c9eb88",
+  "gap filled: concept 4 had no customer quote: given one word for word from stored review RV-931b099b",
+  "gap filled: concept 5 had no customer quote: given one word for word from stored review RV-2002165f",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json): groq/openai/gpt-oss-120b",
+  "one repair pass: 3 rule error(s) and 0 warning(s) left (rules and claims); validator bank: 0 error(s) and 10 warning(s) (hook_no_formula); reviewer: revise (1 problem(s), the same finding as the validator bank when they name the same text); status needs review because of a rule or claim error, the reviewer asked for a revision (the same sentence the summary line gives, after the validator bank and the reviewer ran)",
+  "SEO terms: fresh (6 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "hook repair: 6 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c1.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c1.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c2.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c2.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c3.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c3.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g)",
+  "gap: reference IB-0341 is the base of 5 of 5 concepts (more than half)",
+  "validator bank: 0 error(s) and 10 warning(s) (hook_no_formula)",
+  "independent review: revise; Concept 1, Hook and all other hooks: The hook does not match any of the 47 known hook formulas, so there is no evidence about how this shape performs",
+  "variety: concept 1's quote was already used in saved brief BR-0016: replaced by a different one, word for word from stored review RV-232e4426",
+  "variety: concept 2's quote was already used in saved brief BR-0019: replaced by a different one, word for word from stored review RV-f5ffeb5a",
+  "variety: concept 3's quote was already used in saved brief BR-0019: replaced by a different one, word for word from stored review RV-15e9f2eb",
+  "variety: concept 4's quote was already used in saved brief BR-0014: replaced by a different one, word for word from stored review RV-9f2a162c",
+  "quote swapped: concept 1's quote speaks about the other sex than the ask's recipient ('My son has had nice comfy robes before but getting the dudeR...'); it is replaced by a stored quote that fits",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-aee9b300",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "automatic revision 1 made the brief worse (17 error(s) against 3) and was not used",
+  "time spent: writer 531s, hook repair 120s, reviewer 9s, checks and reviewer 129s, hook repair 0s, reviewer 10s, automatic revision 1 1449s; budget 35 minute(s)",
+  "references used: 1 of 1 approved item(s): IB-0341 (https://www.instagram.com/p/Dfm49Eegs8L/)",
+  "ONLY ONE approved Idea Bank item exists for this brand, so every concept rests on the same reference: variety across references cannot be proven from one. Approve more items (set Decision to Approve on the Idea Bank tab) to get a different reference per concept.",
+  "images placed in the Word file: 1 (from 1 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {},
+  "problems": [
+   {
+    "issue": "The hook does not match any of the 47 known hook formulas, so there is no evidence about how this shape performs",
+    "where": "Concept 1, Hook and all other hooks"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ],
+  "reviser": [
+   "openrouter/~z-ai/glm-latest:free"
+  ],
+  "writer": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "groq/openai/gpt-oss-120b"
+  ]
+ },
+ "rules_digest": "4dfcc03b99ba",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "DudeRobe Christmas Gift for Mum",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Cozy Christmas Gift) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Cozy Christmas Gift) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Personalized Gift) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Personalized Gift) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (Quality Gift) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (Quality Gift) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 4 (Comfortable Gift) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 4 (Comfortable Gift) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 5 (Gift Card) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 5 (Gift Card) alt hook"
+  }
+ ],
+ "violations": [
+  {
+   "message": "the brief's objective is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "objective"
+  },
+  {
+   "message": "the brief's audience is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "audience"
+  },
+  {
+   "message": "the brief's key message is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "key_message"
+  }
+ ]
+}

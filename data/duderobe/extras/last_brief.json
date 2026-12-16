@@ -1,60 +1,26 @@
 {
  "brief": {
-  "audience": "The target audience is individuals looking for a unique and thoughtful gift for their mum, likely adult children or spouses. They value comfort, practicality, and style, and are interested in finding a gift that will make their mum feel special and relaxed.",
+  "audience": "",
   "concepts": [
    {
-    "alt_hook": "If you're struggling to find a gift for mum",
-    "angle": "thoughtful gift",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Get your mum the gift of comfort this Christmas with DudeRobe",
-    "format": "30 second vertical video",
-    "framing": "recipient",
-    "hook": "Nobody tells you what to get for mum at Christmas",
-    "name": "Practical Gift for Mum",
-    "never": [
-     "showing a bathroom interior as a primary setting",
-     "using pastel colors as brand colors"
-    ],
-    "product": "the-sherobe",
-    "quote": {
-     "attribution": "Tammy, 2026-12-08 (judge.me widget on the product page, 5 stars, RV-0c5fd791)",
-     "review_id": "RV-0c5fd791",
-     "text": "It's been almost a month since I placed my order and I still haven't received it. It was in NC about 20 miles from my house and then ended up in Puerto Rico. Still waiting…"
-    },
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "Mum deserves a gift that's both practical and comfortable. That's where DudeRobe comes in. Our robes are designed to provide the ultimate comfort experience, with a permanently attached belt, cuffed sleeves, and deep pockets. Plus, with our range of products, you're sure to find the perfect one to fit her unique sense of style. So why not get her a DudeRobe this Christmas",
-    "size": "9:16 1080x1920",
-    "tests": "whether the concept resonates with the target audience",
-    "visual_direction": "Show a mum relaxing in a DudeRobe, with a warm and cozy background"
-   },
-   {
-    "alt_hook": "If you want to get mum a gift she'll actually use",
-    "angle": "relaxing gift",
+    "alt_hook": "Get mum the gift of comfort",
+    "angle": "Practical gift for mum",
     "awareness": "Warm",
     "clips": [],
-    "cta": "Get your mum the gift of comfort this Christmas with DudeRobe",
-    "format": "15 second vertical video",
+    "cta": "Get your SheRobe today",
+    "format": "30 second vertical video",
     "framing": "recipient",
-    "hook": "Stop stressing about what to get mum",
-    "name": "Cozy Christmas Gift for Mum",
+    "hook": "Mum wants a comfortable robe",
+    "name": "Cozy Christmas Gift",
     "never": [
-     "using faux-bro humor",
-     "showing a group-of-bros pose"
+     "Never show a mum in a bathroom",
+     "Never use the word 'loungewear'"
     ],
     "product": "the-sherobe",
     "quote": {
-     "attribution": "Anonymous, 2026-12-08 (judge.me widget on the product page, 5 stars, RV-d9a371a3)",
-     "review_id": "RV-d9a371a3",
-     "text": "Happily surprised at the quality of this garment. Mail order can be questionable, not so with this high quality robe! Thank you!"
+     "attribution": "Jennifer Taylor, 2026-12-02 (judge.me widget on the product page, 5 stars, RV-15e9f2eb)",
+     "review_id": "RV-15e9f2eb",
+     "text": "Beautiful light pink color, super cozy like wearing your favorite sweatshirt."
     },
     "reference_links": [
      {
@@ -65,30 +31,30 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Get mum a gift she'll actually use this Christmas. Our DudeRobe is the perfect present for any mum. With its soft, warm, and practical design, she'll be able to relax in comfort. Plus, with our range of products, you're sure to find the perfect one to fit her unique sense of style. So why not get her a DudeRobe this Christmas",
-    "size": "4:5 1080x1350",
-    "tests": "whether the concept resonates with the target audience",
-    "visual_direction": "Show a mum relaxing in a DudeRobe, with a warm and cozy background"
+    "script": "Mum wants a comfortable robe. That's why I got her the SheRobe from DudeRobe. It's the perfect gift for any mum who loves to relax in style. With its soft and cozy material, she'll be wearing it all day long. Plus, it's got a hood to keep her warm and a permanently attached belt for a secure fit. I even got it personalized with her name, thanks to DudeRobe's personalization option. She loves it, and I know you will too. Get your mum the gift of comfort this Christmas with the SheRobe from DudeRobe.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the SheRobe is a desirable gift for mum",
+    "visual_direction": "Show a mum wearing the SheRobe, relaxing on the couch with a cup of hot chocolate, and then show the personalization option on the DudeRobe website"
    },
    {
-    "alt_hook": "If you're looking for a gift that will make your mum feel special",
-    "angle": "unique gift",
-    "awareness": "Unaware",
+    "alt_hook": "Give a gift that's truly special",
+    "angle": "Thoughtful gift for mum",
+    "awareness": "Cold",
     "clips": [],
-    "cta": "Get your mum the gift of comfort this Christmas with DudeRobe",
-    "format": "60 second horizontal video",
-    "framing": "recipient",
-    "hook": "If you want to get your mum a unique gift",
-    "name": "Unique Gift for Mum",
+    "cta": "Personalize your SheRobe today",
+    "format": "15 second vertical video",
+    "framing": "buyer",
+    "hook": "Make it personal this Christmas",
+    "name": "Personalized Gift",
     "never": [
-     "using a shirtless reveal pose on studio white",
-     "showing a floppy sleeve"
+     "Never show a price",
+     "Never use the word 'spa'"
     ],
-    "product": "indoorcamo",
+    "product": "the-sherobe",
     "quote": {
-     "attribution": "Randall S, 2026-12-08 (judge.me widget on the product page, 5 stars, RV-dcaa7d1a)",
-     "review_id": "RV-dcaa7d1a",
-     "text": "I just received my dude pants and my Hef robe and I can't believe how comfortable they are!!! I'm 300 lbs so I ordered the 2-3xx and robe is actually a little bit big😂 The quality of the material and feel of it is so amazing ! I am ordering more stuff and I will be buying more for my family as Christmas presents!"
+     "attribution": "Brenda Griffiths, 2026-11-17 (judge.me widget on the product page, 5 stars, RV-aee9b300)",
+     "review_id": "RV-aee9b300",
+     "text": "I wasn't completely sold on it when I first received it. Now I love it!"
     },
     "reference_links": [
      {
@@ -99,43 +65,134 @@
     "references": [
      "IB-0341"
     ],
-    "script": "I got my mum a DudeRobe and she loved it. It's the perfect gift for any mum. With its comfortable and practical design, she'll be able to relax in style. Plus, with our range of products, you're sure to find the perfect one to fit her unique sense of style. So why not get her a DudeRobe this Christmas",
+    "script": "Make it personal this Christmas with a personalized SheRobe from DudeRobe. With its soft and cozy material, and a permanently attached belt, it's the perfect gift for any mum. Plus, you can get it personalized with her name, making it a truly unique gift. Get your mum the gift of comfort and thoughtfulness this Christmas with a personalized SheRobe from DudeRobe.",
+    "size": "4:5 1080x1350",
+    "tests": "Whether personalization makes the SheRobe a more desirable gift",
+    "visual_direction": "Show the personalization option on the DudeRobe website, and then show a mum wearing the personalized SheRobe"
+   },
+   {
+    "alt_hook": "Give a gift that's built to last",
+    "angle": "Durable gift for mum",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Get your high-quality SheRobe today",
+    "format": "60 second horizontal video",
+    "framing": "self",
+    "hook": "Get mum a robe that lasts",
+    "name": "Quality Gift",
+    "never": [
+     "Never show a competitor's product",
+     "Never use the word 'wellness'"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Colleen, 2026-11-08 (judge.me widget on the product page, 5 stars, RV-85c9eb88)",
+     "review_id": "RV-85c9eb88",
+     "text": "I love this robe. It is so comfortable and soft. My only suggestion is to have a button hole for the belt to go through on the outside edge of the side that wraps over, to be able to hold the outside of the robe in."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Get mum a robe that lasts with the SheRobe from DudeRobe. Made with high-quality materials, it's built to provide comfort and warmth for years to come. Plus, it's got a hood to keep her warm and a permanently attached belt for a secure fit. Don't settle for a cheap, flimsy robe. Get your mum the gift of quality and comfort this Christmas with the SheRobe from DudeRobe.",
     "size": "16:9 1920x1080",
-    "tests": "whether the concept resonates with the target audience",
-    "visual_direction": "Show a mum wearing a DudeRobe and smiling, with a testimonial from the giver"
+    "tests": "Whether the quality of the SheRobe is a key factor in gift-giving decisions",
+    "visual_direction": "Show the quality of the SheRobe material, and then show a mum wearing it and enjoying its comfort"
+   },
+   {
+    "alt_hook": "Get mum the gift of relaxation",
+    "angle": "Relaxing gift for mum",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get your SheRobe today",
+    "format": "30 second vertical video",
+    "framing": "recipient",
+    "hook": "Mum deserves comfort this Christmas",
+    "name": "Comfortable Gift",
+    "never": [
+     "Never show a mum in a stressful situation",
+     "Never use the word 'rituals'"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Stephanie, 2026-11-02 (judge.me widget on the product page, 5 stars, RV-931b099b)",
+     "review_id": "RV-931b099b",
+     "text": "LoveLoveLove this robe!!! So worth the $$$!!!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mum deserves comfort this Christmas with the SheRobe from DudeRobe. It's the perfect gift for any mum who loves to relax in style. With its soft and cozy material, she'll be wearing it all day long. Plus, it's got a hood to keep her warm and a permanently attached belt for a secure fit. Get your mum the gift of comfort and relaxation this Christmas with the SheRobe from DudeRobe.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the SheRobe is a desirable gift for mum due to its comfort",
+    "visual_direction": "Show a mum wearing the SheRobe, relaxing on the couch with a cup of hot chocolate"
+   },
+   {
+    "alt_hook": "Give the gift of choice this Christmas",
+    "angle": "Flexible gift for mum",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Get your gift card today",
+    "format": "15 second vertical video",
+    "framing": "buyer",
+    "hook": "Let mum choose her own gift",
+    "name": "Gift Card",
+    "never": [
+     "Never show a price",
+     "Never use the word 'self-care'"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Tamara Francis, 2026-10-05 (judge.me widget (all review pages), 5 stars, RV-2002165f)",
+     "review_id": "RV-2002165f",
+     "text": "It fits perfectly, now I don't need to wear my husband's DudeRobe which is so comfortable. I have the pink SheRobe and highly recommended it."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Let mum choose her own gift with a DudeRobe gift card. She can select from a range of comfortable and stylish robes, including the SheRobe. Plus, she can even get it personalized with her name. Get your mum the gift of choice and comfort this Christmas with a DudeRobe gift card.",
+    "size": "4:5 1080x1350",
+    "tests": "Whether a gift card is a desirable option for mum",
+    "visual_direction": "Show the DudeRobe gift card options, and then show a mum wearing the SheRobe"
    }
   ],
-  "deliverables": [
-   "3 concepts, each with a main hook and an alt hook as a separate version to test"
-  ],
+  "deliverables": [],
   "done_when": [
-   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
    "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350, 16:9 1920x1080",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
-  "donts": [
-   "Don't use pastel colors as brand colors",
-   "Don't show a bathroom interior as a primary setting"
-  ],
-  "dos": [
-   "Use a warm and inviting tone in the script and visual direction"
-  ],
+  "donts": [],
+  "dos": [],
   "framing": {
-   "alternatives": [
-    "buyer"
-   ],
-   "confidence": 0.8,
    "decision": "recipient",
-   "who": "the person giving the gift",
-   "why": "the ask is about a Christmas gifting robe for mum"
+   "derived": true,
+   "why": "derived by the tool from the concepts' own framing labels: 2 of 5 concepts are labelled 'recipient'; the model did not write the record itself"
   },
   "held_back": [],
-  "key_message": "DudeRobe is the ultimate Christmas gift for mum, offering a comfortable, practical, and stylish robe that she will love and appreciate.",
+  "key_message": "",
   "kind": "video",
-  "notes_for_creators": "Please ensure that the concepts are tailored to the target audience and showcase the benefits and features of the DudeRobe. Use a warm and inviting tone in the script and visual direction.",
-  "objective": "Create a series of concepts that showcase DudeRobe as the perfect Christmas gift for mum, highlighting the comfort, practicality, and style of the robe. The objective is to resonate with the target audience and drive sales during the holiday season.",
+  "notes_for_creators": "",
+  "objective": "",
   "offer": "",
   "offer_placement": "",
   "seo": {
@@ -156,11 +213,30 @@
    "title": "every year dads say they want comfortable robes"
   },
   "title": "DudeRobe Christmas Gift for Mum",
-  "tone": "Warm, inviting, and thoughtful, with a focus on showcasing the benefits and features of the DudeRobe."
+  "tone": ""
  },
- "created": "2026-12-16T05:33:45Z",
- "id": "BR-0020",
+ "created": "2026-12-16T14:15:11Z",
+ "id": "BR-0021",
  "status": "needs review",
  "title": "DudeRobe Christmas Gift for Mum",
- "violations": []
+ "violations": [
+  {
+   "message": "the brief's objective is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "objective"
+  },
+  {
+   "message": "the brief's audience is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "audience"
+  },
+  {
+   "message": "the brief's key message is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "key_message"
+  }
+ ]
 }
