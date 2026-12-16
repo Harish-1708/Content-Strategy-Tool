@@ -150,7 +150,25 @@
  },
  "created": "2026-12-15T13:55:27Z",
  "drive_link": "https://drive.google.com/file/d/1WbuH5UEsHfx1q2wZJVKj6zGLnPo-csM8/view",
- "framing": null,
+ "framing": {
+  "alternatives": [],
+  "confidence": 0.9,
+  "decided_afterwards_by_model": true,
+  "decision": "buyer",
+  "derived_afterwards": false,
+  "evidence": [
+   "The script says 'A comfortable robe that's built to help with cold winter mornings. The SheRobe is designed with practicality and style in mind... It's the perfect gift for mum this Christmas.'",
+   "The script says 'The SheRobe is designed to provide the ultimate comfort experience... It's the perfect gift for mum this Christmas.'",
+   "The script says 'Give mum a gift that shows you care this Christmas... The SheRobe is a gift that mum will appreciate.'"
+  ],
+  "per_concept": [
+   "buyer",
+   "buyer",
+   "buyer"
+  ],
+  "who": "person buying for mum",
+  "why": "The ask is for a 'Christmas gifting robe for mum', indicating the target is the person making the purchase, not the recipient."
+ },
  "framing_gaps": [
   {
    "message": "the brief does not record which framing was chosen (who the hooks speak to and in what role) and the evidence for it: a brief without it is not ready",

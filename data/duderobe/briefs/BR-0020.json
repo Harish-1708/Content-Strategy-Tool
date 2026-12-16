@@ -1,0 +1,253 @@
+{
+ "ask": "Christmas gifting robe for mum",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json), revised by cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast, revised by cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "The target audience is individuals looking for a unique and thoughtful gift for their mum, likely adult children or spouses. They value comfort, practicality, and style, and are interested in finding a gift that will make their mum feel special and relaxed.",
+  "concepts": [
+   {
+    "alt_hook": "If you're struggling to find a gift for mum",
+    "angle": "thoughtful gift",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Get your mum the gift of comfort this Christmas with DudeRobe",
+    "format": "30 second vertical video",
+    "framing": "recipient",
+    "hook": "Nobody tells you what to get for mum at Christmas",
+    "name": "Practical Gift for Mum",
+    "never": [
+     "showing a bathroom interior as a primary setting",
+     "using pastel colors as brand colors"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Tammy, 2026-12-08 (judge.me widget on the product page, 5 stars, RV-0c5fd791)",
+     "review_id": "RV-0c5fd791",
+     "text": "It's been almost a month since I placed my order and I still haven't received it. It was in NC about 20 miles from my house and then ended up in Puerto Rico. Still waiting…"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mum deserves a gift that's both practical and comfortable. That's where DudeRobe comes in. Our robes are designed to provide the ultimate comfort experience, with a permanently attached belt, cuffed sleeves, and deep pockets. Plus, with our range of products, you're sure to find the perfect one to fit her unique sense of style. So why not get her a DudeRobe this Christmas",
+    "size": "9:16 1080x1920",
+    "tests": "whether the concept resonates with the target audience",
+    "visual_direction": "Show a mum relaxing in a DudeRobe, with a warm and cozy background"
+   },
+   {
+    "alt_hook": "If you want to get mum a gift she'll actually use",
+    "angle": "relaxing gift",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get your mum the gift of comfort this Christmas with DudeRobe",
+    "format": "15 second vertical video",
+    "framing": "recipient",
+    "hook": "Stop stressing about what to get mum",
+    "name": "Cozy Christmas Gift for Mum",
+    "never": [
+     "using faux-bro humor",
+     "showing a group-of-bros pose"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Anonymous, 2026-12-08 (judge.me widget on the product page, 5 stars, RV-d9a371a3)",
+     "review_id": "RV-d9a371a3",
+     "text": "Happily surprised at the quality of this garment. Mail order can be questionable, not so with this high quality robe! Thank you!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Get mum a gift she'll actually use this Christmas. Our DudeRobe is the perfect present for any mum. With its soft, warm, and practical design, she'll be able to relax in comfort. Plus, with our range of products, you're sure to find the perfect one to fit her unique sense of style. So why not get her a DudeRobe this Christmas",
+    "size": "4:5 1080x1350",
+    "tests": "whether the concept resonates with the target audience",
+    "visual_direction": "Show a mum relaxing in a DudeRobe, with a warm and cozy background"
+   },
+   {
+    "alt_hook": "If you're looking for a gift that will make your mum feel special",
+    "angle": "unique gift",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Get your mum the gift of comfort this Christmas with DudeRobe",
+    "format": "60 second horizontal video",
+    "framing": "recipient",
+    "hook": "If you want to get your mum a unique gift",
+    "name": "Unique Gift for Mum",
+    "never": [
+     "using a shirtless reveal pose on studio white",
+     "showing a floppy sleeve"
+    ],
+    "product": "indoorcamo",
+    "quote": {
+     "attribution": "Randall S, 2026-12-08 (judge.me widget on the product page, 5 stars, RV-dcaa7d1a)",
+     "review_id": "RV-dcaa7d1a",
+     "text": "I just received my dude pants and my Hef robe and I can't believe how comfortable they are!!! I'm 300 lbs so I ordered the 2-3xx and robe is actually a little bit big😂 The quality of the material and feel of it is so amazing ! I am ordering more stuff and I will be buying more for my family as Christmas presents!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "I got my mum a DudeRobe and she loved it. It's the perfect gift for any mum. With its comfortable and practical design, she'll be able to relax in style. Plus, with our range of products, you're sure to find the perfect one to fit her unique sense of style. So why not get her a DudeRobe this Christmas",
+    "size": "16:9 1920x1080",
+    "tests": "whether the concept resonates with the target audience",
+    "visual_direction": "Show a mum wearing a DudeRobe and smiling, with a testimonial from the giver"
+   }
+  ],
+  "deliverables": [
+   "3 concepts, each with a main hook and an alt hook as a separate version to test"
+  ],
+  "done_when": [
+   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350, 16:9 1920x1080",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [
+   "Don't use pastel colors as brand colors",
+   "Don't show a bathroom interior as a primary setting"
+  ],
+  "dos": [
+   "Use a warm and inviting tone in the script and visual direction"
+  ],
+  "framing": {
+   "alternatives": [
+    "buyer"
+   ],
+   "confidence": 0.8,
+   "decision": "recipient",
+   "who": "the person giving the gift",
+   "why": "the ask is about a Christmas gifting robe for mum"
+  },
+  "held_back": [],
+  "key_message": "DudeRobe is the ultimate Christmas gift for mum, offering a comfortable, practical, and stylish robe that she will love and appreciate.",
+  "kind": "video",
+  "notes_for_creators": "Please ensure that the concepts are tailored to the target audience and showcase the benefits and features of the DudeRobe. Use a warm and inviting tone in the script and visual direction.",
+  "objective": "Create a series of concepts that showcase DudeRobe as the perfect Christmas gift for mum, highlighting the comfort, practicality, and style of the robe. The objective is to resonate with the target audience and drive sales during the holiday season.",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "DudeRobe Christmas Gift for Mum",
+  "tone": "Warm, inviting, and thoughtful, with a focus on showcasing the benefits and features of the DudeRobe."
+ },
+ "created": "2026-12-16T05:33:45Z",
+ "drive_link": "https://drive.google.com/file/d/11zm-MC0Iisi_gGiF53S4_ePhdJdxuBW-/view",
+ "framing": {
+  "alternatives": [
+   "buyer"
+  ],
+  "confidence": 0.8,
+  "decision": "recipient",
+  "who": "the person giving the gift",
+  "why": "the ask is about a Christmas gifting robe for mum"
+ },
+ "framing_gaps": [],
+ "id": "BR-0020",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "the pool (lane brief_json), revised by cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast, revised by cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "framing record was missing: written from the concepts' labels ('recipient', 3 of 3)",
+  "variety: no customer quote is repeated inside this brief or against 13 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-0c5fd791",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-d9a371a3",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-dcaa7d1a",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json): cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "SEO terms: fresh (6 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "hook repair: 1 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c3.hook: the rewrite could not be asked (BriefError: the free pool had no usable answer and the monthly Claude limit (300 calls) is r)",
+  "gap: reference IB-0341 is the base of 3 of 3 concepts (more than half)",
+  "validator bank: 0 error(s) and 1 warning(s) (hook_no_formula)",
+  "independent review: revise; Concept 1 Hook and THE ASK: The hook does not confirm the ask, which is about a Christmas gifting robe for mum, but instead talks about a gift for mum's husband.; Concept 3 Hook: The hook does not match any of the 47 known hook formulas, so there is no evidence about how this shape performs.",
+  "variety: concept 1's quote was already used in saved brief BR-0019: replaced by a different one, word for word from stored review RV-0c5fd791",
+  "variety: concept 2's quote was already used in saved brief BR-0019: replaced by a different one, word for word from stored review RV-d9a371a3",
+  "variety: concept 3's quote was already used in saved brief BR-0014: replaced by a different one, word for word from stored review RV-dcaa7d1a",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "hook repair: every hook matches a known formula (0 needed repair)",
+  "gap: reference IB-0341 is the base of 3 of 3 concepts (more than half)",
+  "independent review: revise; Concept 1, 2 and 3 scripts and call to actions: Use of exclamation point is against the rules",
+  "automatic revision 1: 0 error(s) and a revise verdict left (was 3 and a revise verdict)",
+  "variety: no customer quote is repeated inside this brief or against 13 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-0c5fd791",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-d9a371a3",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-dcaa7d1a",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "hook repair: every hook matches a known formula (0 needed repair)",
+  "gap: reference IB-0341 is the base of 3 of 3 concepts (more than half)",
+  "independent review: revise; Concept 1, 2 and 3 scripts and call to actions: Use of exclamation point",
+  "automatic revision 2: 0 error(s) and a revise verdict left (was 0 and a revise verdict)",
+  "time spent: writer 42s, hook repair 1421s, reviewer 13s, checks and reviewer 1434s, hook repair 0s, reviewer 11s, automatic revision 1 96s, hook repair 0s, reviewer 16s, automatic revision 2 121s; budget 35 minute(s)"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {},
+  "problems": [
+   {
+    "issue": "Use of exclamation point",
+    "where": "Concept 1, 2 and 3 scripts and call to actions"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ],
+  "reviser": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ],
+  "writer": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ]
+ },
+ "rules_digest": "4dfcc03b99ba",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "DudeRobe Christmas Gift for Mum",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [],
+ "violations": []
+}
