@@ -255,6 +255,17 @@ class YouTubeAPI:
                 "video_count": int(stats["videoCount"]) if str(stats.get("videoCount", "")).isdigit() else None,
                 "uploads": ((item.get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads", "")}
 
+    def search_channels(self, query, limit=5):
+        """FOLLOW-UP 50 D1/D7: [{id, title, description, handle}] for a channel search (100 quota units): how the tool FINDS a brand's channel when none is configured or linked from its home page."""
+        body = self._call("search", "search", part="snippet", type="channel", q=query, maxResults=limit)
+        out = []
+        for it in body.get("items", []):
+            sn = it.get("snippet") or {}
+            cid = (it.get("id") or {}).get("channelId") or sn.get("channelId") or ""
+            if cid:
+                out.append({"id": cid, "title": clean_text(str(sn.get("title", ""))).strip()[:120], "description": clean_text(str(sn.get("description", ""))).strip()[:400], "handle": sn.get("customUrl", "")})
+        return out
+
     def upload_ids(self, playlist, limit):
         ids, token = [], None
         while len(ids) < limit:
