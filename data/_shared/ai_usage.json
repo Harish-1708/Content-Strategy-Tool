@@ -9756,22 +9756,22 @@
      },
      "story_extract_json": {
       "cost_usd": 0.0,
-      "requests": 5,
+      "requests": 8,
       "tokens": 18187
      }
     },
     "by_model": {
      "bazaarlink/auto:free": {
       "cost_usd": 0.0,
-      "requests": 19,
+      "requests": 22,
       "tokens_in": 7571,
       "tokens_out": 31742
      }
     },
     "cost_usd": 0.0,
-    "failures": 8,
+    "failures": 11,
     "latency_ms": 387720,
-    "requests": 19,
+    "requests": 22,
     "tokens_in": 7571,
     "tokens_out": 31742
    },
@@ -9804,8 +9804,8 @@
      },
      "story_extract_json": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens": 9255
+      "requests": 13,
+      "tokens": 30077
      },
      "story_review_json": {
       "cost_usd": 0.0,
@@ -9816,17 +9816,17 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 152,
-      "tokens_in": 127581,
-      "tokens_out": 14849
+      "requests": 162,
+      "tokens_in": 148345,
+      "tokens_out": 14907
      }
     },
     "cost_usd": 0.0,
     "failures": 29,
-    "latency_ms": 539634,
-    "requests": 152,
-    "tokens_in": 127581,
-    "tokens_out": 14849
+    "latency_ms": 557771,
+    "requests": 162,
+    "tokens_in": 148345,
+    "tokens_out": 14907
    },
    "cohere": {
     "by_lane": {
