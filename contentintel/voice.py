@@ -518,6 +518,11 @@ def _row_item(row, source, topic, mode="apify"):
     return _item(source, row.get("title") or text[:120], row.get("url", ""), text, eng, row.get("posted_at", ""), row.get("details", ""), topic, mode)
 
 
+def fair_share(per_run, spent, brands_left):
+    """FOLLOW-UP 51: how many items the brand being read may use out of what is left of the run: an equal share of the remainder among the brands still to come (at least 1), so the last brand is never left with nothing."""
+    return max(1, (per_run - spent) // max(1, brands_left))
+
+
 class ApifyVoice:
     """An extra lane: Apify's ready-made TikTok and Instagram scrapers, asked about a topic (research mode) or about each competitor (competitors mode; the brand itself is not asked there, and the run's allowance is split between the competitors only). It is ON by default in voice (--no-apify or the workflow's
     apify box switches it off) and needs APIFY_TOKEN. It reads only within its OWN monthly allowance (voice_apify_items, default 60), 40 items in a whole workflow run, and never beyond the monthly Apify allowance the Collect step
@@ -550,6 +555,7 @@ class ApifyVoice:
         self.attempted = 0                                                   # calls actually made to Apify (an ask that every source refused makes none)
         self.normalize = normalize
         self.spent_this_run = 0
+        self.brand_cap = None                                                # FOLLOW-UP 51 (Voice #97: DeFi and DudeRobe used 157 of 160 items, Swoveralls, last, got none): the brand being read may use only its fair share of what is left of the run; what it leaves unused rolls on to the next brand
 
     def _hide(self, text):
         """The text with any Reddit session token it echoes replaced, so a failure line can never carry one."""
@@ -576,7 +582,7 @@ class ApifyVoice:
         return max(0, int(self.shared_cap - self.ledger.month_used("apify_items")))
 
     def room(self):
-        return max(0, min(self.day_room(), self.per_run - self.spent_this_run, self.monthly - self.ledger.month_used("voice_apify_items"), self.shared_cap - self.ledger.month_used("apify_items")))
+        return max(0, min(self.day_room(), self.per_run - self.spent_this_run, (self.brand_cap - self.spent_this_run) if self.brand_cap is not None else self.per_run, self.monthly - self.ledger.month_used("voice_apify_items"), self.shared_cap - self.ledger.month_used("apify_items")))
 
     def _no_login_reddit(self, topic, n, exc, notes):
         """When the Reddit actor call failed, say why in plain words and try the routes that need no login: (1) the no-login actor once per run after ANY failure of the logged-in actor (a refused or expired token, 'Invalid input', a failed run, an outage; apify.reddit_fallback_actor); (2) the public Reddit archive (reddit_archive.py: no login, no proxy, no Apify money). None when nothing answered (the other brands and sources carry on).

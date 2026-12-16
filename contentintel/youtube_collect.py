@@ -122,8 +122,12 @@ def find_channel(api, brand):
                 return c["id"], f"found by searching '{q}': the channel title '{c['title']}' is the brand's name"
             if domain and domain in c["description"].lower():
                 return c["id"], f"found by searching '{q}': the channel '{c['title']}' names {domain} in its description"
+            handle = _norm_name(c.get("handle", "") or "")
+            nm = _norm_name(name)
+            if nm and len(nm) >= 4 and (nm in _norm_name(c["title"]) and len(_norm_name(c["title"])) <= len(nm) + 14 or (handle and nm in handle)):
+                return c["id"], f"found by searching '{q}': the channel '{c['title']}' carries the brand's name ('{name}') in its title or handle (a looser match than an exact title)"
             notes.append(f"rejected '{c['title']}' (title is not the brand's name and its description does not name {domain or 'the domain'})")
-    return None, "no channel accepted: " + "; ".join(notes)[:400]
+    return None, "no channel accepted: " + "; ".join(notes)[:400] + ". If the brand has an official channel, name it once in research.yaml under social.youtube.channels (a handle like @name or a channel id): that always wins over the tool's own search"
 
 
 def run(brands, store, *, env, now, run_id, configs, get_home=None, api=None, page_reader=None, limit=DEFAULT_LIMIT, dry_run=False):

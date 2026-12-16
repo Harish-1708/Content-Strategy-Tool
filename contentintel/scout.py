@@ -81,13 +81,30 @@ def _stats(state):
 
 
 def _angle_rows(raw):
-    """FOLLOW-UP 50 D1/D7: the list of angle objects in the model's answer, whichever common shape it used: {"angles": [...]}, a bare list, or {"search_angles"/"ideas"/"results": [...]}. A model that answers in another shape used to read as 'no usable angle'."""
+    """FOLLOW-UP 50/51 D1/D7: the list of angle objects in the model's answer, whichever common shape it used: {"angles": [...]}, a bare list, {"search_angles"/"ideas"/"results": [...]}, {"angles": {"1": {...}, "2": {...}}} (an object of angles), {"angles": {"angle": ..., "queries": [...]}} (one angle), or the list as JSON text. Inspiration #16 held an 'angles' key that was not a list and read as 'no usable angle'."""
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            return []
     if isinstance(raw, list):
         return raw
     if isinstance(raw, dict):
         for k in ("angles", "search_angles", "ideas", "results"):
-            if isinstance(raw.get(k), list):
-                return raw[k]
+            v = raw.get(k)
+            if isinstance(v, str):
+                try:
+                    v = json.loads(v)
+                except ValueError:
+                    v = None
+            if isinstance(v, list):
+                return v
+            if isinstance(v, dict):
+                if any(x in v for x in ("angle", "title", "name", "queries", "search_queries")):
+                    return [v]
+                inner = [x for x in v.values() if isinstance(x, dict)]
+                if inner:
+                    return inner
     return []
 
 
@@ -104,7 +121,7 @@ def why_no_angle(raw):
         return "the model's answer was empty"
     rows = _angle_rows(raw)
     if not rows:
-        keys = ", ".join(sorted(str(k) for k in raw)[:6]) if isinstance(raw, dict) else type(raw).__name__
+        keys = ", ".join(f"{k} as {type(raw[k]).__name__}" + (f" [{str(raw[k])[:60]}]" if not isinstance(raw[k], (list, dict)) else (f" with keys {sorted(map(str, raw[k]))[:4]}" if isinstance(raw[k], dict) else " (empty)")) for k in sorted(map(str, raw))[:6]) if isinstance(raw, dict) else type(raw).__name__
         return f"the answer had no list of angles (it held: {keys})"
     no_angle = sum(1 for r in rows if not isinstance(r, dict) or not str(r.get("angle") or r.get("title") or r.get("name") or "").strip())
     no_query = sum(1 for r in rows if isinstance(r, dict) and not any(len(" ".join(str(q).split())) >= 4 and "http" not in str(q).lower() for q in _query_list(r.get("queries") if r.get("queries") is not None else r.get("search_queries"))))

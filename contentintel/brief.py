@@ -127,7 +127,10 @@ def _rules_text(ruleset):
     text = ruleset.rules["text_rules"] or {}
     lines = []
     for item in text.get("banned_chars") or []:
-        lines.append(f"Never use {item.get('name', item['char'])} ({item['char']!r}).")
+        if str(item.get("severity") or "").lower() == "warn":              # FOLLOW-UP 51 (Brief #49: the reviewer asked for a revision three times over a WARN-only exclamation rule)
+            lines.append(f"{item.get('name', item['char'])} ({item['char']!r}) is only a WARNING in this brand's rules, allowed where it is the brand's own voice: mention it at most as a note and NEVER ask for a revision because of it.")
+        else:
+            lines.append(f"Never use {item.get('name', item['char'])} ({item['char']!r}).")
     for item in text.get("banned_phrases") or []:
         lines.append(f"Never use the word '{item['phrase']}'.")
     for item in text.get("ordered_terms") or []:
@@ -773,6 +776,7 @@ def _violation_lines(violations):
     return "\n".join(f"- {v['where']}: {v['message']}" for v in violations)
 
 
+HOOK_CALL_SECONDS = 120                                                                       # FOLLOW-UP 51: one hook-repair call may take at most this long (owner control: brief_hook_call_seconds; share of the budget: brief_hook_repair_share)
 HOOK_REPAIR_SHARE = 0.25                                                                      # FOLLOW-UP 50 D4: hook repair may use at most a quarter of one brief's time budget
 MIN_REVISION_SECONDS = 300                                                                     # F27 2.4: a revision and its review take minutes on the free pool: below this there is no point starting one
 _CLOCK = {"deadline": None, "laps": [], "routes": [], "step": "writer"}                                                       # F27 2.4: one brief's wall-clock budget and the time each step took
@@ -822,13 +826,15 @@ def _call_within_budget(claude, system, user, max_tokens, left):
     return box.get("value")
 
 
-def counted_json(claude, budget, system, user, max_tokens):
+def counted_json(claude, budget, system, user, max_tokens, per_call=None):
     """F23 2.1: ONE model call for the brief that counts against the month's Claude limit only when CLAUDE answered it. The ranked free-pool lane is always asked first; Claude is the last route. When the
     month's allowance is gone the pool may still answer (Claude is simply not asked); only a pool with no usable answer AND no allowance left is the 'limit reached' error. Brief #19 failed because the
     count was taken before the pool was tried, so at 300 the pool was never reached. A pool answer is given back (it is not a Claude call). A plain client with no lanes keeps the old rule."""
     left = time_left()
     if left is not None and left <= 0:
         raise BriefError("this brief's time budget is used up, so no further model call was made")
+    if per_call:                                                                                 # FOLLOW-UP 51 (Brief #49: ONE hook-repair call ran 1421 s through every failing provider in turn): a call may also be given its own limit, so a failing pool cannot use the whole brief budget
+        left = float(per_call) if left is None else min(left, float(per_call))
     routed = getattr(claude, "_routed", claude)                                              # the job client wraps the routed one; the allowance belongs to the routed client
     pool = hasattr(routed, "allow_claude")
     claude_ok = budget.take()
@@ -887,12 +893,12 @@ def hook_shapes_block(library, kind=""):
 HOOK_REPAIR_ROUNDS = 3                                                                                  # item 6: a hook that still matches no formula is asked again (with what was wrong), then one at a time; every round stays inside the brief's call budget and time
 
 
-def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, shapes):
+def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, shapes, call_seconds=None):
     """One repair call for `targets`. Returns (changed list, {id: why kept}); raises nothing: a call that could not be made keeps every hook and says why."""
     user = "Known hook formulas (name: worked example):\n" + "\n".join(shapes) + "\n\nHooks to rewrite (id: text; the concept's script starts: ...):\n" + "\n".join(
         f"{i}: {t}  | script: {str((brief['concepts'][n - 1].get('script') or ''))[:120]}" + (f"  | last time: {why_by_id[i]}" if why_by_id.get(i) else "") for i, n, _f, t in targets)
     try:
-        got = counted_json(claude, budget, HOOK_REPAIR_SYSTEM, user, 700)
+        got = counted_json(claude, budget, HOOK_REPAIR_SYSTEM, user, 700, **({"per_call": call_seconds} if call_seconds else {}))
     except Exception as exc:                                                                              # noqa: BLE001 - a failed repair leaves the hooks as written
         return [], {i: f"the rewrite could not be asked ({exc.__class__.__name__}: {str(exc)[:80]})" for i, _n, _f, _t in targets}
     answers = {str(h.get("id")): h for h in ((got or {}).get("hooks") or []) if isinstance(h, dict)} if isinstance(got, dict) else {}
@@ -916,7 +922,7 @@ def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, sha
     return changed, kept_why
 
 
-def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_REPAIR_ROUNDS, max_seconds=None):
+def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_REPAIR_ROUNDS, max_seconds=None, call_seconds=None):
     """FOLLOW-UP 35 §2.3 / FOLLOW-UP 45 item 6 (Brief #45: 6 hook_no_formula, repair blocked): the reviser lane is asked to rewrite the hooks that match no formula so they follow a formula it names.
     Round 1 asks for all of them; round 2 asks again only for those still unrecognised and says why each failed; round 3 asks one hook at a time. A rewrite is KEPT only when the library recognises it, the text rules find no error and it carries no number the old hook did not have.
     A round whose call cannot be made (budget, time, no provider) ends the repair and says so. Returns (notes, changed count)."""
@@ -938,7 +944,7 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
                 timed_out, stop = True, True
                 break
             used += 1
-            changed, kept = _hook_round(brief, library, ruleset, claude, budget, grp, why, shapes)
+            changed, kept = _hook_round(brief, library, ruleset, claude, budget, grp, why, shapes, call_seconds=(min(call_seconds, max_seconds) if (call_seconds and max_seconds is not None) else (call_seconds or max_seconds)))
             all_changed += changed
             why = {**why, **kept}
             if any("could not be asked" in v for v in kept.values()):
@@ -1098,6 +1104,14 @@ _FEMALE_WORDS = re.compile(r"\b(mum|mom|mother|mama|wife|girlfriend|sister|daugh
 _MALE_WORDS = re.compile(r"\b(dad|father|papa|husband|boyfriend|brother|son|grandpa|grandfather|uncle|him|he|his|men|man|guys?|boys?)\b", re.I)
 
 
+_COMPLAINT = re.compile(r"\b(late|delay(ed)?|slow|never arrived|arrived (late|damaged|broken)|wrong|damaged|broken|refund|return(ed)?|disappoint(ed|ing)|terrible|awful|worst|poor quality|fell apart|did ?n[o']?t fit|does ?n[o']?t fit|too (small|big|tight|loose)|waiting|waited|cancel(l?ed)?|complain|not happy|unhappy|rip(ped)?|shrunk|faded)\b", re.I)
+
+
+def quote_is_praise(text):
+    """FOLLOW-UP 51 (Brief #49: a delivery complaint carried a 5-star label and was used as a customer quote): a quote that carries a complaint (late, damaged, refund, disappointed, too small ...) is not used as praise, whatever its star rating."""
+    return not _COMPLAINT.search(str(text or ""))
+
+
 def quote_fits_recipient(text, ask):
     """FOLLOW-UP 50 D4: Brief #48 (a gift for 'mum') kept a quote that said 'he put it on'. When the ask names a female recipient (or a male one) and the quote speaks only about the other sex, it does not fit. Works from the ask's own words and the quote's pronouns; an ask that names no one, or a quote with no pronoun, always fits."""
     ask_f, ask_m = bool(_FEMALE_WORDS.search(ask or "")), bool(_MALE_WORDS.search(ask or ""))
@@ -1119,14 +1133,18 @@ def fill_gaps(brief, stored_reviews, used_before, footage_clips=(), kind="", fil
         pool = REVIEWS.pick_for_prompt(stored_reviews, (), limit=10000)
         for n, c in enumerate(concepts, start=1):
             qt = str((c.get("quote") or {}).get("text") or "")
-            if qt.strip() and not quote_fits_recipient(qt, ask):
+            if qt.strip() and not quote_is_praise(qt):
+                out.append(f"quote swapped: concept {n}'s quote carries a complaint, not praise ('{qt[:60]}...'); it is replaced by a stored praise quote")
+                c["quote"] = None
+            elif qt.strip() and not quote_fits_recipient(qt, ask):
                 out.append(f"quote swapped: concept {n}'s quote speaks about the other sex than the ask's recipient ('{qt[:60]}...'); it is replaced by a stored quote that fits")
                 c["quote"] = None
         taken = {_norm_quote((c.get("quote") or {}).get("text")) for c in concepts if (c.get("quote") or {}).get("text")}
         for n, c in enumerate(concepts, start=1):
             if str((c.get("quote") or {}).get("text") or "").strip():
                 continue
-            pick = next((r for r in pool if quote_fits_recipient(REVIEWS.squash(r["body"]), ask) and _norm_quote(REVIEWS.squash(r["body"])) not in taken and _norm_quote(REVIEWS.squash(r["body"])) not in used_before), None)
+            same_product = [r for r in pool if c.get("product") and r.get("handle") == c.get("product")]
+            pick = next((r for r in (same_product or pool) if quote_is_praise(REVIEWS.squash(r["body"])) and quote_fits_recipient(REVIEWS.squash(r["body"]), ask) and _norm_quote(REVIEWS.squash(r["body"])) not in taken and _norm_quote(REVIEWS.squash(r["body"])) not in used_before), None)
             if pick is None:
                 if pool:
                     out.append(f"gap kept: concept {n} has no customer quote and no different verified review quote is left (never invented)")
@@ -1400,6 +1418,29 @@ def build_docx(brief, brand, meta, items, images, violations, ruleset, notes):
 # ---------------------------------------------------------------------------------------------------------------------
 # one brief, start to finish
 # ---------------------------------------------------------------------------------------------------------------------
+
+def reference_lines(items, shown, images, drive, kind, brief):
+    """FOLLOW-UP 51: the notes that say which approved posts the brief rests on, how many pictures were attached or exactly why none, and what the clips are by kind. Loud when only ONE approved item exists, because variety cannot be proven from one."""
+    out = []
+    links = [f"{i['id']}" + (f" ({i.get('url') or i.get('source_url')})" if (i.get('url') or i.get('source_url')) else "") for i in shown]
+    out.append(f"references used: {len(shown)} of {len(items)} approved item(s): " + ("; ".join(links) if links else "none"))
+    if len(items) == 1:
+        out.append("ONLY ONE approved Idea Bank item exists for this brand, so every concept rests on the same reference: variety across references cannot be proven from one. Approve more items (set Decision to Approve on the Idea Bank tab) to get a different reference per concept.")
+    elif shown and len(shown) < min(3, len(items)):
+        out.append(f"the brief used only {len(shown)} of {len(items)} approved items: the concepts share references")
+    with_assets = [i for i in shown if any(a.get("kind") == "image" for a in (i.get("assets") or []))]
+    if images:
+        out.append(f"images placed in the Word file: {len(images)} (from {len(with_assets)} referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves")
+    elif drive is None:
+        out.append("pictures attached: none, because Drive is not connected in this run (the writer is given the items' text and look notes)")
+    elif not with_assets:
+        out.append("pictures attached: none, because none of the referenced items has a saved picture in its Drive folder (the Idea Bank item's assets list is empty)")
+    else:
+        out.append("pictures attached: none, because the saved pictures could not be downloaded (see the picture notes above)")
+    clips = sum(len(c.get("clips") or []) for c in (brief.get("concepts") or []) if isinstance(c, dict))
+    out.append(f"clips: {clips} attached" + ("" if kind == "cuts" else f"; clips belong to a cuts brief only (this is a '{kind or 'video'}' brief), so none are expected here; run a cuts brief to use the footage inventory"))
+    return out
+
 
 def saved_pictures(items, drive, per_item):
     """{idea id: picture bytes} downloaded from the item's Drive folder, and notes on any that could not be."""
@@ -1723,7 +1764,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
             notes.append(f"{swapped} typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written")
         hook_started = time.monotonic()
         try:
-            _hn, _hc = repair_hooks(brief_obj, library, ruleset, SR.for_job(claude_for(won["model"]), "brief_revise"), budget, max_seconds=(minutes * 60 * HOOK_REPAIR_SHARE if minutes else None))           # FOLLOW-UP 35 §2.3
+            _hn, _hc = repair_hooks(brief_obj, library, ruleset, SR.for_job(claude_for(won["model"]), "brief_revise"), budget, max_seconds=(minutes * 60 * (float(getattr(settings, "brief_hook_repair_percent", HOOK_REPAIR_SHARE * 100)) / 100) if minutes else None), call_seconds=float(float(getattr(settings, "brief_hook_call_seconds", HOOK_CALL_SECONDS))))           # FOLLOW-UP 35 §2.3
             notes.extend(_hn)
             notes.extend(gap_lines(brief_obj, brief_obj.get("kind", ""), bool(stored_reviews)))
         except Exception as exc:                                                                                     # noqa: BLE001 - never stops a brief
@@ -1794,6 +1835,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     shown = [i for i in items if i["id"] in {r for c in won["brief"]["concepts"] for r in c["references"]}]
     images, picture_notes = saved_pictures(shown, drive, settings.brief_images_per_item)
     notes += picture_notes
+    notes += reference_lines(items, shown, images, drive, kind, won["brief"])                       # FOLLOW-UP 51 (Harish: photos/posts check): exactly which posts and pictures this brief used, or why none
     record = {"id": store.next_brief_id(brand.slug), "brief": brief_name, "ask": " ".join(ask.split()), "created": now,
               "status": "needs review" if (errors_of(won["violations"]) or errors_of(bank_findings) or review["verdict"] == "revise") else "ready", "items": [i["id"] for i in items],
               "used_items": [i["id"] for i in shown], "violations": won["violations"], "models": [won.get("built_by", won["model"])]

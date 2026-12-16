@@ -669,6 +669,7 @@ class RoutedClaude:
         self.inner, self.purpose, self._factory, self._now = inner, purpose, stack_factory, now_fn
         self._stack, self.calls, self.notes = None, [], []
         self.allow_claude = True                      # F20 N12: False when the month's Claude allowance is used up: the free pool may still answer, Claude is not asked
+        self.exclude_providers = ()                   # FOLLOW-UP 51: providers the next call must NOT use (a second opinion is asked of a different provider than the first answer)
         self.last_route = ""                          # F14 item 13: who answered the last JSON call ("groq/llama-3.3", or "claude"), so a summary can name its judge
 
     def __getattr__(self, name):                    # model, check, answer, prepare_prompt and anything else Claude offers
@@ -697,7 +698,8 @@ class RoutedClaude:
         stack = self._router()
         if stack is None:
             return None
-        res = stack[0].run(lane, data_class="internal", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,))
+        extra = {"exclude_providers": tuple(self.exclude_providers)} if self.exclude_providers else {}                 # passed only when a second opinion needs it
+        res = stack[0].run(lane, data_class="internal", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,), **extra)
         if res["status"] in ("ok", "needs_review"):
             return res
         self.notes.append(f"AI Gateway had no answer for {self.purpose} ({res.get('reason', res['status'])}); Claude was used")

@@ -481,6 +481,20 @@ def tune_line(previous, cfg, scores, watch_survived, watch_regret, kept_n, judge
     return new, rec, [f"inspiration: keep line (self-tuning, bounds {lo:.2f} to {hi:.2f}, starting line {rec['start']:.2f}): old {old:.2f}, new {new:.2f}, why: {why}; {sp}"]
 
 
+def balanced(refs, limit):
+    """The first `limit` references taking one from each source in turn (sources in the order they first appear, each source's own order kept), so a source gathered first cannot use the whole judging allowance. With one source it is simply the first `limit`."""
+    groups = {}
+    for r in refs:
+        groups.setdefault(str(r.get("source") or ""), []).append(r)
+    out, rounds = [], 0
+    while len(out) < limit and any(groups.values()):
+        for g in list(groups.values()):
+            if g and len(out) < limit:
+                out.append(g.pop(0))
+        rounds += 1
+    return out
+
+
 def run(cfg, client, refs, brands, now, *, previous=None):
     """The saved record: each reference judged on mechanism (kept at `min_fit` or more), then on marketing (resonance, originality, trend with real numbers or not at all), and only then adapted for EVERY brand.
     A reference below the reject line is SET ASIDE with its reason recorded (never silently kept, never silently lost). Returns (record, lines)."""
@@ -493,7 +507,7 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     stay = [a for a in gone if not regatherable(a, cfg, now)]                                  # F28 R3: a set-aside reference is not gathered again for `regather_days` (30); one that was never judged (no answer) is gathered again at once
     earlier = {i.get("id") for i in previous.get("items", [])} | {i.get("url") for i in previous.get("items", []) if i.get("url")} | {a.get("id") for a in stay} | {a.get("url") for a in stay if a.get("url")}
     fresh = [r for r in refs if r["id"] not in earlier and not (r.get("url") and r["url"] in earlier)]
-    todo = fresh[:cfg["max_judged"]]
+    todo = balanced(fresh, cfg["max_judged"])                                                    # FOLLOW-UP 51 (Inspiration #16: the 24 judged were all YouTube while web 10, TikTok 8 and Instagram 5 were never judged): each source gets its turn
     aside_new = []
     audiences = audiences_text(brands)
     lines.append(f"inspiration: {len(refs)} reference(s) gathered; {len(refs) - len(fresh)} already kept" + (" or set aside" if gone else "") + f" in an earlier run (skipped); {len(fresh) - len(todo)} over this run's limit of {cfg['max_judged']} (not judged now, gathered again next run); {len(todo)} judged now")

@@ -51,6 +51,11 @@ class IdeaBankSettings:
     max_new_per_run: int = 60
     score_batch: int = 8
     max_scoring_calls: int = 30
+    score_suspect_min_batch: int = 5          # FOLLOW-UP 51 owner controls (ON by default): a scored batch of at least this many ...
+    score_suspect_below: int = 30             # ... with this share (percent) scoring under this relevance ...
+    score_suspect_share: int = 75             # ... gets ONE second opinion from a different provider
+    brief_hook_repair_percent: int = 25       # share of one brief's time budget the hook-repair step may use (percent)
+    brief_hook_call_seconds: int = 120        # the longest ONE hook-repair model call may run
     max_scoring_seconds: int = 1500         # F18 M7 / F19 N12: a brand's scoring stops after this long (25 min; it was 15): Collect #85 scored 57 to 65 items per brand in 900 s while 60 new items arrived per brand, so the pile (99/115/9) could never shrink; three brands still cannot add up to hours; what is left waits for the next run, most interesting first
     save_assets: bool = True
     save_videos: bool = True
@@ -90,7 +95,7 @@ class IdeaBankSettings:
 
 _IDEABANK_KEYS = {"enabled", "sources", "max_new_per_run", "score_batch", "max_scoring_calls", "max_scoring_seconds", "save_assets", "save_videos",
                   "brief_budget_minutes", "image_max_mb", "video_max_mb", "claude_monthly_calls", "min_relevance", "skip_own_brand", "fetch_videos", "video_fetches_per_run", "video_timeout_seconds", "max_per_technique", "refresh_links", "link_refreshes_per_run", "vision", "vision_calls_per_run", "vision_batch",
-                    "enrich_calls_per_run", "enrich_batch", "cover_lookups_per_run"}
+                    "enrich_calls_per_run", "enrich_batch", "cover_lookups_per_run", "score_suspect_min_batch", "score_suspect_below", "score_suspect_share", "brief_hook_repair_percent", "brief_hook_call_seconds"}
 _PLANNER_KEYS = {"max_keywords", "max_hashtags", "max_queries", "max_questions", "max_pages"}
 _BRIEF_KEYS = {"models", "max_concepts", "max_calls", "images_per_item", "repair_passes", "auto_revisions"}
 _SOURCES = ("meta_ads", "instagram", "tiktok", "facebook", "reddit", "observatory")
@@ -137,7 +142,7 @@ def load_settings(path="research.yaml"):
         kw["sources"] = tuple(dict.fromkeys(srcs))
     for key, minimum in (("max_new_per_run", 1), ("score_batch", 1), ("max_scoring_calls", 0), ("max_scoring_seconds", 0), ("video_fetches_per_run", 0), ("video_timeout_seconds", 10), ("max_per_technique", 0), ("link_refreshes_per_run", 0), ("vision_calls_per_run", 0), ("vision_batch", 1),
                            ("enrich_calls_per_run", 0), ("enrich_batch", 1), ("cover_lookups_per_run", 0), ("image_max_mb", 1), ("video_max_mb", 1),
-                         ("claude_monthly_calls", 0)):
+                         ("claude_monthly_calls", 0), ("score_suspect_min_batch", 1), ("score_suspect_below", 1), ("score_suspect_share", 1), ("brief_hook_repair_percent", 1), ("brief_hook_call_seconds", 10)):
         if key in bank:
             kw[key] = _whole(bank[key], f"ideabank.{key}", minimum)
     if "min_relevance" in bank:
@@ -1051,7 +1056,7 @@ def needs_scoring(item):
 SLOW_SCORING_SECONDS = 30
 
 
-SUSPECT_MIN_BATCH, SUSPECT_BELOW, SUSPECT_SHARE = 5, 30, 0.9                                      # FOLLOW-UP 50 D1: a batch of 5 or more with at least 90% of its scores under 30 gets one second opinion
+SUSPECT_MIN_BATCH, SUSPECT_BELOW, SUSPECT_SHARE = 5, 30, 0.75                                     # FOLLOW-UP 50/51 D1: a batch of 5 or more with at least 75% of its scores under 30 gets one second opinion from a DIFFERENT provider (owner controls: score_suspect_min_batch, score_suspect_below, score_suspect_share)
 
 
 def score_items(bank, ids, claude, brand, store, settings, budget, now, request=None, clock=time.monotonic):
@@ -1104,25 +1109,35 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
         if claude_ok and routed and not str(getattr(claude, "last_route", "")).startswith("claude"):
             budget.give_back()                                                                 # the free pool answered: not a Claude call
         first_route = str(getattr(claude, "last_route", "") or "")
-        if (not second_done and len(got) >= SUSPECT_MIN_BATCH and sum(1 for s in got.values() if s["relevance"] < SUSPECT_BELOW) / len(got) >= SUSPECT_SHARE and calls < settings.max_scoring_calls):
-            second_done = True                                                                 # FOLLOW-UP 50 D1 (Collect #100: 15 of 16 and 6 of 6 new items scored under 30 by one small model, where #97 kept all 11): a batch that is almost all very low gets ONE second opinion from the lane, and the higher score of the two is kept, so one harsh answer cannot silently empty the bank
+        for s_ in got.values():
+            s_["route"] = first_route                                                           # who actually answered each item
+        sus_min, sus_below, sus_share = int(getattr(settings, "score_suspect_min_batch", SUSPECT_MIN_BATCH)), float(getattr(settings, "score_suspect_below", SUSPECT_BELOW)), float(getattr(settings, "score_suspect_share", SUSPECT_SHARE * 100)) / 100
+        if (not second_done and len(got) >= sus_min and sum(1 for s_ in got.values() if s_["relevance"] < sus_below) / len(got) >= sus_share and calls < settings.max_scoring_calls):
+            second_done = True                                                                 # FOLLOW-UP 50/51 D1 (Collect #100: 15 of 16 new items scored under 30 by one small model, where #97 kept all 11): a batch that is almost all very low gets ONE second opinion from a DIFFERENT provider (the first provider is excluded from the lane for that call); the higher score per item is kept and each item records the route that gave the score it kept
             calls += 1
+            first_provider = first_route.split("/", 1)[0] if "/" in first_route else ""
             try:
                 if routed:
                     claude.last_route = ""
+                    claude.exclude_providers = (first_provider,) if first_provider else ()
                 raw2 = scorer.json_task(SCORE_SYSTEM, user, max_tokens=2500)
                 got2 = clean_scores(raw2, set(batch), {})
             except ProviderError as exc:
                 got2 = {}
-                lines.append(f"scoring second opinion: asked for a batch of {len(got)} that scored almost all under {SUSPECT_BELOW}, but it failed ({str(exc)[:80]}); the first answer stands")
+                lines.append(f"scoring second opinion: asked for a batch of {len(got)} that scored almost all under {sus_below:g} (by {first_route or 'the pool'}), but a different provider could not be reached ({str(exc)[:80]}); the first answer stands")
+            finally:
+                if routed:
+                    claude.exclude_providers = ()
             if got2:
                 second_route = str(getattr(claude, "last_route", "") or "")
                 raised = 0
                 for idea_id, s2 in got2.items():
                     if idea_id in got and s2["relevance"] > got[idea_id]["relevance"]:
+                        s2["route"] = second_route
                         got[idea_id] = s2
                         raised += 1
-                lines.append(f"scoring second opinion: {len(got)} item(s) scored almost all under {SUSPECT_BELOW} by {first_route or 'the pool'}; asked again ({second_route or 'the pool'}); the higher of the two scores was kept for {raised} item(s)")
+                same = bool(first_provider) and second_route.split("/", 1)[0] == first_provider
+                lines.append(f"scoring second opinion: {len(got)} item(s) scored almost all under {sus_below:g} by {first_route or 'the pool'}; asked a different provider ({second_route or 'the pool'}" + ("; the same provider answered again because no other was usable" if same else "") + f"); the higher of the two scores was kept for {raised} item(s)")
         took = clock() - t_call
         spent += took
         if took > slowest[0]:
@@ -1133,7 +1148,7 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
                          "risk": s["risk"], "scored_at": now, "model": getattr(claude, "model", ""), "fit": s["fit"], "idea": s["idea"],
                          "generic": s["generic"], "category": s["category"], "mechanism": s["mechanism"], "concept": s["concept"],
                          "format": s["format"], "scoring_version": SCORING_VERSION,
-                         "scored_by": "AI: " + (str(getattr(claude, "last_route", "") or "") or str(getattr(claude, "model", "") or "route unknown"))})          # FOLLOW-UP 50 D1: who actually answered (the route), not the configured model
+                         "scored_by": "AI: " + (str(s.get("route") or "") or str(getattr(claude, "last_route", "") or "") or str(getattr(claude, "model", "") or "route unknown"))})          # FOLLOW-UP 50 D1: who actually answered (the route), not the configured model
             if (request and s["format"] and s["format"] in (request.get("formats") or [])        # an item in a format the request asked for;
                     and not s["generic"] and s["category"] != "other"):                          # a generic or unrelated one never gets the boost
                 item["score"] = item["relevance"] = min(100, item["score"] + FORMAT_BOOST)
@@ -1684,6 +1699,34 @@ class _Phases:
                 + f"; total {self.last - self.start:.0f}s" + (f", of which {paused:.0f}s were the deliberate pauses between video downloads (the pace set in research.yaml)" if paused >= 1 else ""))
 
 
+def method_group(item):
+    """The proper name of the method that found an item, without the search terms: 'collector: tiktok via apify:clockworks/tiktok-scraper', 'web search (Research tab result)', 'AI scout angle: ...', or 'route not recorded' for an item from before the label existed."""
+    m = " ".join(str(item.get("method") or "").split()).split(" (found by:")[0]
+    return m or "route not recorded (item from before the method label)"
+
+
+def method_line(slug, bank, ids_before):
+    """FOLLOW-UP 51 (Harish, 2026-12-15): the run summary counts what came in BY METHOD, with the method's own name, for the other (collector / archive / search) methods and the AI-found ones (AI scout angles) separately, and says who scored them. Every item taken in is counted exactly once."""
+    items = bank["items"]
+    taken = [items[i] for i in items if i not in ids_before]
+    by, ai = {}, {}
+    for it in taken:
+        g = method_group(it)
+        row = by.setdefault(g, [0, 0])
+        row[0] += 1
+        row[1] += 1 if state_of(it) == "kept" else 0
+        if g.startswith("AI"):
+            ai[g] = ai.get(g, 0) + 1
+    scored = {}
+    for it in taken:
+        k = str(it.get("scored_by") or "not scored this run")
+        scored[k] = scored.get(k, 0) + 1
+    methods = "; ".join(f"{g}: {n} taken in, {k} kept" for g, (n, k) in sorted(by.items(), key=lambda x: -x[1][0])) or "nothing was taken in"
+    non_ai = sum(n for g, (n, _k) in by.items() if not g.startswith("AI"))
+    return (f"{slug}: by method: {len(taken)} taken in this run = {non_ai} by the collectors and other fixed methods + {sum(ai.values())} found by AI (the AI scout's references are added by the Inspiration step); {methods}; scored by: "
+            + ("; ".join(f"{k} {n}" for k, n in sorted(scored.items(), key=lambda x: -x[1])) or "nothing scored"))
+
+
 def _ledger_line(slug, bank, ids_before, kept_before, after):
     """One line that makes the kept count ADD UP: kept before + what is kept now that was not (taken in this run, or brought back / judged again) - what is no longer kept (and why) = kept now; and what became of every item taken in. 'Taken in' alone is not 'kept': a new item waits to be scored (it is not shown), may be removed as a copy or as not relevant enough, and a kept item can be removed later in the same run (a copy, a very same file, a lower score). The first Collect runs printed '16 taken in, 0 removed' while the sheets did not grow."""
     items = bank["items"]
@@ -1861,6 +1904,7 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
         lines.append(f"{brand.slug}: {removed_now} item(s) removed ({own} the brand's own, {skipped_brands} from brands you skip, {copies} cop(ies), "
                      f"{irrelevant} not relevant enough" + (f", {same_technique} the same technique as better ideas" if same_technique else "") + f") in this run; the bank now holds {after['kept']} kept item(s), {added_kept} of them new in this run")
     lines.append(_ledger_line(brand.slug, bank, ids_before, kept_before, after))
+    lines.append(method_line(brand.slug, bank, ids_before))
     lines.append(ph.line(paused[0]))
     store.write_ideabank(brand.slug, bank)
     return new, lines

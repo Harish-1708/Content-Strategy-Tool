@@ -9,6 +9,7 @@ The rules (the owner's, and enforced by the code, not by good intentions):
 The watchlist for the first refresh is the brand's own Gaps (its claims seed). Searching uses the tool's Serper search; the extraction and the review go through the tool's routed AI client.
 """
 import re
+import time
 from . import canon as C
 
 BASE_QUERIES = ("{name} award", "{name} featured in", "{name} press coverage", "{name} funding", "{name} revenue sales", "{name} reviews customers", "{name} founder interview")
@@ -181,7 +182,7 @@ def _short(text, limit):
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + " ..."
 
 
-def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max_pages=12, max_new=20, max_calls=None, today=None):
+def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max_pages=12, max_new=20, max_calls=None, today=None, max_seconds=420, clock=time.monotonic):
     """One refresh for one brand. Returns a report dict. `search(query)` -> [{url,title}], `get(url)` -> page html or None, `claude.json_task(system, user)` -> dict.
     Everything it writes is appended to the registry; nothing is ever removed or changed. `errors` counts every search, fetch, extraction, review or comparison that failed, so a refresh in which nothing
     worked can be told from one that found nothing."""
@@ -190,7 +191,14 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
     report = {"queries": 0, "pages": 0, "pages_ok": 0, "facts_seen": 0, "added": 0, "conflicts": 0, "duplicates": 0, "rejected": [], "calls": 0, "errors": 0, "notes": []}
     out_of_calls = False
     candidates, urls_this_run = [], set()
+    started = clock()
+    over = lambda: bool(max_seconds) and clock() - started >= max_seconds            # noqa: E731  FOLLOW-UP 51 (Brief #49: this step ran 10 minutes with NO line printed and was cut): a time budget checked before every search and page, and a progress line for each, so the log says where the time went
+    timed_out = False
     for query in watch_queries(name, seed_titles, max_queries):
+        if over():
+            timed_out = True
+            break
+        print(f"story refresh: search {report['queries'] + 1}: {query[:70]} ({clock() - started:.0f}s in)", flush=True)
         report["queries"] += 1
         try:
             results = search(query) or []
@@ -207,6 +215,10 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
             candidates.append((url, r.get("title") or ""))
     capped = False
     for url, title in candidates[:max_pages]:
+        if over():
+            timed_out = True
+            break
+        print(f"story refresh: page {report['pages'] + 1}: {url[:90]} ({clock() - started:.0f}s in)", flush=True)
         if capped:
             break                                                                                   # no more pages are fetched, extracted or reviewed: no more AI calls are spent
         if max_calls and report["calls"] + 2 > max_calls:                                           # a page needs at least an extraction and a review
@@ -285,6 +297,8 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
         finally:
             if record:
                 reg.record_sources([url], now)                                             # recorded as soon as the page was handled: an exception later cannot make the next refresh read it again
+    if timed_out:
+        report["notes"].append(f"the time budget of {max_seconds} s for one refresh was reached ({clock() - started:.0f} s used): the searches and pages not yet read are left for the next refresh (the step itself is cut at 10 minutes)")
     if out_of_calls:
         report["notes"].append(f"the limit of {max_calls} model calls for one refresh was reached: the pages not yet read are left for the next refresh")
     if capped:

@@ -26,6 +26,8 @@ def add_parsers(sub, common):
     common(p)
     p.add_argument("--action", choices=["forecast", "stock-index", "stock-search", "mpt-drafts", "mpt-hooks", "mpt-status", "avif-proof", "openmontage", "concat-discover", "concat-gate", "concat-auto"], required=True)
     p.add_argument("--brand", default="all")
+    p.add_argument("--strict-briefs", dest="strict_briefs", action=argparse_bool(), default=True, help="openmontage: ON by default: a brand with no brief, or a broken or not-ready brief, is RED and the run fails; --no-strict-briefs keeps them as warnings")
+    p.add_argument("--skip-brands", dest="skip_brands", default="", help="openmontage: brand slugs, separated by commas, that are left out on purpose (no red for them)")
     p.add_argument("--query", default="", help="stock-search: the script line or idea to find a picture for")
     p.add_argument("--hooks", default="", help="mpt-hooks: other opening lines, separated by |")
     p.add_argument("--brief-id", dest="brief_id", default="", help="mpt-drafts and mpt-hooks: the brief to use, for example BR-0005 (empty: the brand's latest brief)")
@@ -347,6 +349,7 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
     except MPT.MptOff as exc:
         reachable, why = False, str(exc)
     code = 0
+    _excluded = {x.strip() for x in str(getattr(args, "skip_brands", "") or "").split(",") if x.strip()}
     outcomes = {}                                                                                       # F28 R5: one outcome per brand: rendered / skipped (not an error) / FAILED (an error)
     for slug in _slugs(args):
         last = store.read_extra(slug, "last_brief")
@@ -383,8 +386,13 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         else:
             print(f"openmontage: {slug}: no stock clips searched: the brief is not ready ({_why_not_ready(last)})")
         if not ok_script:
-            outcomes[slug] = ("skipped", "the brief is not ready (nothing to render; this is not an error)")
-            print(f"openmontage: {slug}: stopped before rendering: the brief is not ready")
+            if slug in _excluded:
+                outcomes[slug] = ("skipped", "left out on purpose by the owner control (skip_brands): nothing to render and not counted as a failure")
+            elif not last:
+                outcomes[slug] = ("NO BRIEF", "no brief — run Brief first")                                # FOLLOW-UP 51 (Harish, 2026-12-16): RED, never plain green
+            else:
+                outcomes[slug] = ("BRIEF NOT READY", _why_not_ready(last))
+            print(f"openmontage: {slug}: stopped before rendering: " + outcomes[slug][1])
             run.close(now)
             continue
         if best is None:
@@ -410,14 +418,24 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         run.close(now)
         outcomes[slug] = ("rendered", f"{len(drafts)} draft(s)") if rc == 0 else ("FAILED", "the render step reported an error")
         code = code or rc
+    _strict = bool(getattr(args, "strict_briefs", True))
     for slug, (what, detail) in outcomes.items():
         print(f"openmontage: outcome: {slug}: {what}: {detail}")
-    if outcomes:                                                                                          # FOLLOW-UP 50 D5 (Batch 3 #32: green with two brands stopped): the per-brand tally is one loud line, and a stopped brand is never counted as a success
+    if outcomes:                                                                                          # FOLLOW-UP 50 D5 / 51: the per-brand RESULT is SUCCESS, PARTIAL or FAILED with its reason; a brand stopped for a missing, broken or not-ready brief is RED (error annotation, the run fails) unless the owner excluded it or switched strictness off (strict_briefs, ON by default)
         _done = [s for s, (w, _d) in outcomes.items() if w == "rendered"]
-        _stopped = [s for s, (w, _d) in outcomes.items() if w != "rendered"]
-        print(f"openmontage: RESULT: {len(_done)} of {len(outcomes)} brand(s) rendered ({', '.join(_done) or 'none'}); " + (f"{len(_stopped)} STOPPED and NOT a success: {', '.join(f'{s} ({outcomes[s][0]}: {outcomes[s][1][:80]})' for s in _stopped)}" if _stopped else "none stopped"))
+        _red = [s for s, (w, _d) in outcomes.items() if w in ("NO BRIEF", "BRIEF NOT READY")]
+        _stopped = [s for s, (w, _d) in outcomes.items() if w not in ("rendered", "skipped")]
+        for slug, (what, detail) in outcomes.items():
+            verdict = "SUCCESS" if what == "rendered" else ("EXCLUDED" if what == "skipped" else ("FAILED" if what == "FAILED" else "PARTIAL" if _done else "FAILED"))
+            print(f"openmontage: brand RESULT {verdict}: {slug}: {what}: {detail[:200]}")
+            if what in ("NO BRIEF", "BRIEF NOT READY"):
+                print(f"::{'error' if _strict else 'warning'}::Batch 3 {slug}: {what.lower()}: {detail[:200]}")
+        _overall = "SUCCESS" if _done and not _stopped else ("PARTIAL" if _done else "FAILED")
+        print(f"openmontage: RESULT {_overall}: {len(_done)} of {len(outcomes)} brand(s) rendered ({', '.join(_done) or 'none'}); " + (f"{len(_stopped)} STOPPED and NOT a success: {', '.join(f'{s} ({outcomes[s][0]}: {outcomes[s][1][:80]})' for s in _stopped)}" if _stopped else "none stopped") + ("" if _overall == "SUCCESS" else ("; the run is marked FAILED because a brand has a missing, broken or not-ready brief (strict_briefs is ON)" if _red and _strict else "")))
+        if _red and _strict:
+            code = code or 1
     if outcomes and all(w == "skipped" for w, _d in outcomes.values()):
-        print("openmontage: nothing was rendered: no brand has a ready brief. That is reported as a failure so a scheduled run is never green with no work done.")
+        print("openmontage: nothing was rendered: every brand was left out by the owner control (skip_brands).")
         code = code or 1
     return code
 

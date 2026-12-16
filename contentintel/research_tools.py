@@ -72,7 +72,7 @@ def add_parsers(sub, common):
     p.add_argument("--depth", choices=("quick", "deep"), default="quick")
     p.add_argument("--max-peers", type=int, default=6, help="competitors mode: how many benchmark brands to compare (the engine takes up to 6)")
     p.add_argument("--max-topics", type=int, default=5, help="research mode: how many of the brand's own topics to ask about when none is given")
-    p.add_argument("--apify", action=argparse.BooleanOptionalAction, default=True, help="ON by default (research and competitors modes, needs APIFY_TOKEN; --no-apify switches it off): also ask Apify's TikTok and Instagram scrapers about each topic or competitor, within the voice allowance (60 items a month, 40 a workflow run in all; each call has a cost ceiling Apify enforces, 0.50 dollars for TikTok and 0.25 for Instagram) and never beyond the Collect step's Apify allowance from research.yaml")
+    p.add_argument("--apify", action=argparse.BooleanOptionalAction, default=True, help="ON by default (research and competitors modes, needs APIFY_TOKEN; --no-apify switches it off): also ask Apify's TikTok and Instagram scrapers about each topic or competitor, within the voice allowance (60 items a month, 40 a workflow run in all; each call has a cost ceiling Apify enforces, 0.50 dollars for TikTok and 0.25 for Instagram) and never beyond the monthly Apify allowance in research.yaml (collectors.apify.monthly_items), which the Collect step and voice both draw from")
     p.add_argument("--seed", action="store_true", help="discover mode: also add the discovered topics to the brand's auto seeds as Meta Ad Library keywords (only when auto seeds already exist)")
     p.add_argument("--dry-run", action="store_true", help="say what would be asked; ask nothing")
 
@@ -219,7 +219,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
     builtin = VOICE.BuiltinVoice(get, (clock or time.time)())
     worst = 0
     apify_all = _apify_lane(args, store, now, environ, slugs) if args.apify and args.mode in ("research", "competitors") and not args.dry_run else (None, None)          # ONE lane for the whole run: the per-run allowance is shared by every brand under --all
-    for slug in slugs:
+    for n_slug, slug in enumerate(slugs):
         brand = load_brand(slug, args.brands_dir)
         if args.mode == "discover":
             jobs = [("", ())] if not args.topic else [(t, ()) for t in args.topic]
@@ -309,6 +309,9 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
             for it in items:
                 run_entities[it.get("entity") or ""] = run_entities.get(it.get("entity") or "", 0) + 1
             if apify_lane is not None:
+                if len(slugs) > 1:
+                    apify_lane.brand_cap = apify_lane.spent_this_run + VOICE.fair_share(apify_lane.per_run, apify_lane.spent_this_run, len(slugs) - n_slug)
+                    print(f"{slug}: Apify voice fair share: this brand may read up to {apify_lane.brand_cap - apify_lane.spent_this_run} of the run's remaining {apify_lane.per_run - apify_lane.spent_this_run} item(s) ({len(slugs) - n_slug} brand(s) left, so the last brand is not starved); what it leaves unused goes to the next brand")
                 asks = [(topic, "")] if args.mode == "research" else [(p, p) for p in peers]                # competitors: each competitor, never the brand itself (research mode covers the brand)
                 for idx, (ask, entity) in enumerate(asks):
                     share = None if args.mode == "research" else max(2, apify_lane.room() // (len(asks) - idx))          # what is left is split between the competitors still to ask: nothing is stranded when one reads less
