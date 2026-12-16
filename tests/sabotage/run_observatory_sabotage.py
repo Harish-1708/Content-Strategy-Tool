@@ -144,7 +144,7 @@ MUTATIONS = [
     ('hub-ai-route-ignored', 'contentintel/services.py', '    if not ok or route_for(settings, "ai_gateway", purpose) != "gateway_first":', '    if not ok:', 'every purpose goes through the gateway whatever the owner chose'),
     ('hub-ai-switch-ignored', 'contentintel/services.py', '    if not ok or route_for(settings, "ai_gateway", purpose) != "gateway_first":', '    if route_for(settings, "ai_gateway", purpose) != "gateway_first":', 'the gateway is used though its switch is off'),
     ('hub-ai-no-fallback', 'contentintel/services.py', '        self.last_route = f"claude/{getattr(self.inner, \'model\', \'\')}".rstrip("/")\n        return self.inner.json_task(system, user, max_tokens)', '        return {}', 'a module gets nothing when the gateway has no answer'),
-    ('hub-ai-wrong-data-class', 'contentintel/services.py', 'data_class="internal", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,))', 'data_class="restricted", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,))', 'module data is sent at the wrong data class'),
+    ('hub-ai-wrong-data-class', 'contentintel/services.py', 'data_class="internal", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,), **extra)', 'data_class="restricted", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,), **extra)', 'module data is sent at the wrong data class'),
     ('hub-ai-gateway-error-escapes', 'contentintel/services.py', '            except Exception as exc:                # noqa: BLE001  (the gateway is an extra; the module must go on without it)', '            except KeyError as exc:', 'a gateway that cannot start stops the module'),
     ('hub-ai-no-question-rule-lost', 'contentintel/services.py', '            return "" if res["text"].strip().upper().startswith(NO_QUESTION) else res["text"]', '            return res["text"]', 'a reply to Gemini is sent when nothing was asked'),
     ('hub-page-refusal-escalates', 'contentintel/services.py', '            if choice != "auto" or (exc.code in REFUSALS and _GUARDS.on("rest_after_refusal")):', '            if choice != "auto":', 'another reader is tried after a site refused'),
@@ -1038,6 +1038,7 @@ from update70_mutations import U102A as _U102A        # Update 99 v46, follow-up
 from update70_mutations import U103A as _U103A        # Update 100 v47, follow-up 48
 from update70_mutations import U104A as _U104A        # Update 101 v48, follow-up 49
 from update70_mutations import U105A as _U105A        # Update 102 v49, follow-up 50
+from update70_mutations import U106A as _U106A        # Update 103 v50, follow-up 51
 MUTATIONS.extend(_U99A)
 MUTATIONS.extend(_U100A)
 MUTATIONS.extend(_U101A)
@@ -1045,9 +1046,10 @@ MUTATIONS.extend(_U102A)
 MUTATIONS.extend(_U103A)
 MUTATIONS.extend(_U104A)
 MUTATIONS.extend(_U105A)
+MUTATIONS.extend(_U106A)
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A, *_U106A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}
