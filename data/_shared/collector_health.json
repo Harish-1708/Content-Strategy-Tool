@@ -9381,43 +9381,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 3,
+   "consecutive_successes": 8,
    "history": [
-    {
-     "at": "2026-12-13T06:21:41Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-13T06:24:41Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-13T06:24:41Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-13T06:23:11Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-13T06:26:11Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-13T06:26:11Z",
      "code": "UPSTREAM_BROKEN",
@@ -10782,6 +10747,41 @@
      "items": 1,
      "ms": 1046,
      "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 1137,
+     "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 1198,
+     "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 1288,
+     "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 1080,
+     "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 1127,
+     "ok": true
     }
    ],
    "last_error": {
@@ -10789,7 +10789,7 @@
     "code": "RATE_LIMITED",
     "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-17T14:26:31Z",
+   "last_success": "2026-12-17T14:49:33Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -11286,51 +11286,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 3,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 6,
    "history": [
-    {
-     "at": "2026-12-11T18:59:32Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-11T18:59:32Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 46606,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 50599,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "",
-     "items": 1,
-     "ms": 55202,
-     "ok": true
-    },
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-11T19:59:56Z",
      "code": "",
@@ -12688,6 +12646,48 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 15425,
+     "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 12070,
+     "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 22016,
+     "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 17999,
+     "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 10786,
+     "ok": true
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 15651,
+     "ok": true
     }
    ],
    "last_error": {
@@ -12695,11 +12695,11 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-17T13:43:36Z",
+   "last_success": "2026-12-17T14:49:33Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:kilo|model:kilo-auto/free": {
    "acceptance": null,
@@ -17656,8 +17656,8 @@
   },
   "ai:requesty|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
     {
      "at": "2026-12-03T09:53:04Z",
@@ -18946,6 +18946,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-17T14:49:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 15340,
+     "ok": true
     }
    ],
    "last_error": {
@@ -18953,7 +18960,7 @@
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-17T13:40:25Z",
+   "last_success": "2026-12-17T14:49:33Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:requesty",

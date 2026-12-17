@@ -30577,7 +30577,407 @@
     "model": "nvidia/nemotron-3.5-super-vl:free",
     "provider": "kilo"
    }
+  },
+  "AR-0851": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0851",
+   "item_ids": [
+    "setaside"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 1.0,
+      "evidence": [
+       "Green Glades Cowgirl Farm [Facesitting][Fart][Smothering]",
+       "Drew some non-human characters as humans",
+       "Someone added googly eyes to every single item on this Starbucks drive-thru menu"
+      ],
+      "key": "setaside",
+      "reason": "The provided snippets describe adult content and whimsical art, which are entirely unrelated to the snack food industry.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "requesty/google/gemma-4-31b-it",
+    "provider": "requesty"
+   }
+  },
+  "AR-0852": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0852",
+   "item_ids": [
+    "setaside"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.35,
+      "evidence": [
+       "website: not known",
+       "why the rubric listed it: 7 of its items were judged relevant for this brand (average relevance 83)",
+       "public snippets: Green Glades Cowgirl Farm [Facesitting][Fart][Smothering] ... Drew some non-human characters as humans ... Someone added googly eyes to every single item on this Starbucks drive-thru menu"
+      ],
+      "key": "setaside",
+      "reason": "The available facts do not show set-aside operates in the snacks or food category, so there is no basis to treat it as a competitor of Defi Snacks.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "kilo"
+   }
+  },
+  "AR-0853": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0853",
+   "item_ids": [
+    "archive"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.35,
+      "evidence": [
+       "website: not known",
+       "public snippets include a review of a Fantasy Sex Doll, a YA science-fantasy novel query, and a Trend Pulse Daily Report about video/shop/upsell sequences",
+       "why the rubric listed it: 12 of its items were judged relevant for this brand (average relevance 84)"
+      ],
+      "key": "archive",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "kilo"
+   }
+  },
+  "AR-0854": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0854",
+   "item_ids": [
+    "archive"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "why the rubric listed it: 12 of its items were judged relevant for this brand (average relevance 84)",
+       "public snippets show unrelated content (trend report, fantasy sex doll review, YA novel)"
+      ],
+      "key": "archive",
+      "reason": "The data shows some relevance scores but no indication that Archive offers products or services comparable to Defi Snacks, suggesting it is not a competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0855": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0855",
+   "item_ids": [
+    "setaside"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "website: not known",
+       "public snippets discuss a Starbucks drive-thru menu with googly eyes, wardrobe re-buy advice, and a wafer package brand statement from ChatGPT; none mention robes or apparel",
+       "rubric signals: 5 kept items with average relevance 84, but no apparel or robe product facts are identified"
+      ],
+      "key": "setaside",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "kilo"
+   }
+  },
+  "AR-0856": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0856",
+   "item_ids": [
+    "setaside"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.58,
+      "evidence": [
+       "rubric score: 57",
+       "5 of its items were judged relevant for this brand (average relevance 84)",
+       "\"I need to re-buy most of my wardrobe. Where to start?\""
+      ],
+      "key": "setaside",
+      "reason": "The data shows some relevance to clothing/wardrobe topics, but there is no clear indication that setaside sells apparel directly competing with DudeRobe.",
+      "relevant": true,
+      "suitability": "adjacent"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0857": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0857",
+   "item_ids": [
+    "archive"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "website: not known",
+       "14 of its items were judged relevant for this brand (average relevance 83)",
+       "public snippets concern a fantasy sex doll review and trend/marketing content, not robes or apparel"
+      ],
+      "key": "archive",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "kilo"
+   }
+  },
+  "AR-0858": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0858",
+   "item_ids": [
+    "archive"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "public snippets mention a fantasy sex doll review, unrelated to DudeRobe's likely apparel focus",
+       "rubric note says items were judged relevant for this brand, but does not indicate overlapping product categories"
+      ],
+      "key": "archive",
+      "reason": "The available data shows no clear product or market overlap with DudeRobe, so it is unlikely to be a competitor.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0859": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0859",
+   "item_ids": [
+    "archive"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.35,
+      "evidence": [
+       "website: not known",
+       "why the rubric listed it: 12 of its items were judged relevant for this brand (average relevance 84); its wording overlaps the brand's market words (hat)",
+       "public snippets cover unrelated topics such as a fantasy sex doll review and a trend pulse report, with no apparel or sweater-overalls product described"
+      ],
+      "key": "archive",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "kilo"
+   }
+  },
+  "AR-0860": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0860",
+   "item_ids": [
+    "archive"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "12 of its items were judged relevant for this brand (average relevance 84)",
+       "its wording overlaps the brand's market words (hat)"
+      ],
+      "key": "archive",
+      "reason": "The data shows only vague relevance to market words and no indication that the company sells products comparable to Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0861": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0861",
+   "item_ids": [
+    "setaside"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.2,
+      "evidence": [
+       "website: not known",
+       "public snippets concern Walgreens freezer window panels, a cowgirl farm, unusual job scenarios, and non-human character art, with no mention of apparel, overalls, or sweaters",
+       "rubric signals show 8 kept items with average relevance 80, but no company description, product category, or website is provided"
+      ],
+      "key": "setaside",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ],
+    "reason": "The provided facts contain no evidence that set-aside sells clothing or operates in Swoveralls' apparel category, and its website is unknown, so it cannot be classified as a competitor."
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "kilo"
+   }
+  },
+  "AR-0862": {
+   "created": "2026-12-17T14:49:33Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0862",
+   "item_ids": [
+    "setaside"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.3,
+      "evidence": [
+       "8 of its items were judged relevant for this brand (average relevance 80)",
+       "Public snippets mention Walgreens freezer windows, dynamic visuals, and unrelated adult content"
+      ],
+      "key": "setaside",
+      "reason": "The data provides no clear indication that set-aside operates in the same market or offers similar products to Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
   }
  },
- "next": 851
+ "next": 863
 }
