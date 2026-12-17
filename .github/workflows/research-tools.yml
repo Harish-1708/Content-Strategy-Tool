@@ -54,6 +54,11 @@ on:
         description: "voice (research and competitors modes): also ask Apify's TikTok and Instagram scrapers (ON by default; needs APIFY_TOKEN; at most 40 items in the whole run and 60 a month for voice, never beyond the monthly Apify allowance in research.yaml (collectors.apify.monthly_items), which the Collect step and voice both draw from; each call has a cost ceiling Apify enforces: 0.50 dollars for TikTok, 0.25 for Instagram). Untick to switch it off"
         type: boolean
         default: true
+      use_scrapecreators:
+        description: "Hand the ScrapeCreators key to the voice engine (OFF: owner decision 2026-12-16, cookies are the main route; its credits are spent)"
+        type: boolean
+        required: false
+        default: false
       dry_run:
         description: "voice: show what would be asked and ask nothing"
         type: boolean
@@ -183,7 +188,8 @@ jobs:
           APIFY_TOKEN_4: ${{ secrets.APIFY_TOKEN_4 }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
-          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}          # FOLLOW-UP 52 (owner decision 2026-12-16): not used; the run script below unsets it unless use_scrapecreators is ticked, so the spent-credits 402 noise never appears
+          USE_SCRAPECREATORS: ${{ inputs.use_scrapecreators }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}          # optional: a youtube.com cookie export (JSON list or cookies.txt); the retention tool uses it so YouTube does not bot-check the runner
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
@@ -196,6 +202,7 @@ jobs:
           OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
         run: |
           set +e
+          if [ "$USE_SCRAPECREATORS" != "true" ]; then unset SCRAPECREATORS_API_KEY; fi
           args=()
           case "$TOOL" in
             voice)

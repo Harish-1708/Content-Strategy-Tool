@@ -43,6 +43,10 @@ on:
         description: "Meta Ad Library ads (public pages, no login)"
         type: boolean
         default: true
+      use_ai_secondary:
+        description: "Secondary AI loop (the AI scout's angles, read after the collectors have been saved); ON by default. The collectors are the PRIMARY way and never wait for it"
+        type: boolean
+        default: true
       use_youtube:
         description: "YouTube channels (official API first, then the page reader); ON by default"
         type: boolean
@@ -217,6 +221,10 @@ jobs:
           done
           echo "::error::The browser could not be downloaded after 3 tries. Run the workflow again."
           exit 1
+
+      - name: Mark the start of this run
+        shell: bash
+        run: echo "COLLECT_STARTED=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"          # FOLLOW-UP 52: the per-method result counts only what THIS run added
 
       - name: Collect
         id: collect
@@ -489,6 +497,30 @@ jobs:
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
+
+      - name: Secondary loop (AI scout angles), after the primary result
+        id: secondary
+        if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false'
+        continue-on-error: true          # FOLLOW-UP 52: the secondary way can never stop or undo the primary way's result
+        shell: bash
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set +e
+          { echo "### Secondary loop (AI)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action inspire --brand all 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          code=${PIPESTATUS[0]}
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Collect result by method (primary and secondary)
+        if: always() && (inputs.mode == 'collect' || inputs.mode == '')
+        continue-on-error: true
+        shell: bash
+        run: |
+          { echo "### Collect result by method"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action collect-methods --brand all --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save the data
         if: always()

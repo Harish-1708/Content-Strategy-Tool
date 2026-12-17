@@ -33,7 +33,8 @@ jobs:
               lost=$((lost + 1))
               case "$event" in schedule) kind="a SCHEDULED run";; workflow_dispatch) kind="a person's manual dispatch";; push) kind="a run started by a code push (not a person's dispatch)";; *) kind="a run started by the '$event' event";; esac
               echo "LOST: $name #$num ($kind, created $created) was cancelled while waiting: no job ever started, nothing was done, nothing was saved." | tee -a "$GITHUB_STEP_SUMMARY"
-              echo "::warning title=Run lost in the queue::$name #$num ($kind) was cancelled before any job started"
+              # FOLLOW-UP 52: a lost run is ALWAYS listed above; the yellow annotation is raised only for one created in the last 26 hours (a daily check), so the same old runs do not warn again every day
+              if [ "$(date -u -d "$created" +%s 2>/dev/null || echo 0)" -ge "$(date -u -d '26 hours ago' +%s)" ]; then echo "::warning title=Run lost in the queue::$name #$num ($kind) was cancelled before any job started"; fi
             fi
           done <<< "$runs"
           if [ "$lost" = "0" ]; then echo "No run was lost in the queue in the last 48 hours." | tee -a "$GITHUB_STEP_SUMMARY"; else echo "$lost run(s) were lost in the queue: dispatch them again ONE AT A TIME (a second dispatch of the same workflow replaces the one still waiting)." | tee -a "$GITHUB_STEP_SUMMARY"; fi

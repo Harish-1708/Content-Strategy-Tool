@@ -134,6 +134,24 @@ jobs:
         uses: ./.github/actions/ai-pool
 
 
+      - name: Pre-flight, are any Idea Bank rows approved (seconds)
+        if: inputs.framing_only != 'true' && inputs.revise == ''
+        shell: bash
+        env:
+          BRAND: ${{ inputs.brand }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_SHARE_EMAIL: ${{ secrets.SHEET_SHARE_EMAIL }}
+          SHEET_FOLDER_ID: ${{ secrets.SHEET_FOLDER_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set +e
+          { echo "### Brief pre-flight"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel brief --brand "$BRAND" --brief "${{ inputs.brief }}" --preflight 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          code=${PIPESTATUS[0]}
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" != "0" ]; then echo "::error title=Nothing approved::No Idea Bank row is approved (Use) for $BRAND. Nothing else was run. The run summary lists the best-scored rows as PROPOSALS and the exact steps."; fi
+          exit "$code"
+
       - name: Refresh the story bank first
         if: inputs.refresh_story_bank && !inputs.framing_only
         continue-on-error: true
