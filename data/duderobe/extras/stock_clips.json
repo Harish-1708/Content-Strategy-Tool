@@ -1,0 +1,93 @@
+{
+ "slug": "duderobe",
+ "checked_at": "2026-12-17T14:44:05Z",
+ "source": "pixabay",
+ "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+ "count": 7,
+ "clips": [
+  {
+   "id": 39292,
+   "url": "https://cdn.pixabay.com/video/2020/05/17/39292-422630811_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-39292/",
+   "user": "CycleZyklusCiclo",
+   "duration": 13,
+   "tags": "man, silhouette, window, curtain, bathrobe, standing, looking-outside, back-view, indoors, home, room, solitude, contemp",
+   "term": "bathrobe",
+   "concept": 1,
+   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+   "credit": "CycleZyklusCiclo on Pixabay (https://pixabay.com/videos/id-39292/)"
+  },
+  {
+   "id": 233400,
+   "url": "https://cdn.pixabay.com/video/2024/09/26/233400_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-233400/",
+   "user": "Yasir1120",
+   "duration": 14,
+   "tags": "couple, intimacy, romance, relationship, touch, hand, leg, knee, barefoot, bathrobe, wine glass, wine, bed, relaxation, ",
+   "term": "bathrobe",
+   "concept": 1,
+   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+   "credit": "Yasir1120 on Pixabay (https://pixabay.com/videos/id-233400/)"
+  },
+  {
+   "id": 373852,
+   "url": "https://cdn.pixabay.com/video/2026/09/01/373852_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-373852/",
+   "user": "LiskaRed",
+   "duration": 8,
+   "tags": "ai generated, cat, ginger, bathrobe, kitchen, coffee, newspaper, morning, stool, animal, pet, drinking, beverage, steam,",
+   "term": "bathrobe",
+   "concept": 1,
+   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+   "credit": "LiskaRed on Pixabay (https://pixabay.com/videos/id-373852/)"
+  },
+  {
+   "id": 233390,
+   "url": "https://cdn.pixabay.com/video/2024/09/26/233390_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-233390/",
+   "user": "Yasir1120",
+   "duration": 13,
+   "tags": "woman, smartphone, bed, bedroom, candle, phone-use, texting, scrolling, night, relaxation, rest, sleepwear, blanket, war",
+   "term": "mum scrolling phone",
+   "concept": 1,
+   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+   "credit": "Yasir1120 on Pixabay (https://pixabay.com/videos/id-233390/)"
+  },
+  {
+   "id": 34826,
+   "url": "https://cdn.pixabay.com/video/2020/04/02/34826-403777550_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-34826/",
+   "user": "adege",
+   "duration": 59,
+   "tags": "daffodil, flower, bloom, yellow, timelapse, spring, nature, blossom, growth, time-lapse, petals, opening, botany, plant,",
+   "term": "dad opening",
+   "concept": 2,
+   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+   "credit": "adege on Pixabay (https://pixabay.com/videos/id-34826/)"
+  },
+  {
+   "id": 149477,
+   "url": "https://cdn.pixabay.com/video/2023/02/05/149477-796096126_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-149477/",
+   "user": "Eaktas06",
+   "duration": 18,
+   "tags": "woman, chocolate, bed, robe, joy",
+   "term": "robe by duderobe",
+   "concept": 3,
+   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+   "credit": "Eaktas06 on Pixabay (https://pixabay.com/videos/id-149477/)"
+  },
+  {
+   "id": 187588,
+   "url": "https://cdn.pixabay.com/video/2023/11/02/187588-880665640_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-187588/",
+   "user": "ClickingLoop",
+   "duration": 10,
+   "tags": "euro, banknote, cash, money, bundle, stack, falling, pile, currency, finance, wealth, saving, investment, income, econom",
+   "term": "bundle",
+   "concept": 4,
+   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+   "credit": "ClickingLoop on Pixabay (https://pixabay.com/videos/id-187588/)"
+  }
+ ]
+}
