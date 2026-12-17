@@ -6407,7 +6407,7 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FLORA-Image33-4bc502ab.png?v=1767635833",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FLORA-CasualSwoverallsPose-e484bb52.png?v=1767635833"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "",
    "materials": "cotton 65%; polyester 31%; spandex 4%",
    "missing_expected": [
@@ -6532,7 +6532,7 @@
      "title": "L / Dog Days Navy"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 43949671612527,
      "options": [
