@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T12:36:09Z",
+ "at": "2026-12-17T15:04:36Z",
  "backtest": {
   "gate": "NOT ENOUGH SERIES",
   "model_wins": 0,
@@ -13,7 +13,7 @@
    "anomalies": [],
    "forecast": {
     "method": "none",
-    "note": "not enough history: 4 point(s), at least 12 are needed",
+    "note": "not enough history: 5 point(s), at least 12 are needed",
     "values": []
    },
    "momentum": {
@@ -22,7 +22,7 @@
     "label": "unknown",
     "recent": 0.0
    },
-   "points": 4
+   "points": 5
   },
   "found by agent_reach_research": {
    "anomalies": [],
@@ -43,7 +43,7 @@
    "anomalies": [],
    "forecast": {
     "method": "none",
-    "note": "not enough history: 2 point(s), at least 12 are needed",
+    "note": "not enough history: 3 point(s), at least 12 are needed",
     "values": []
    },
    "momentum": {
@@ -52,30 +52,30 @@
     "label": "unknown",
     "recent": 0.0
    },
-   "points": 2
+   "points": 3
   },
   "found by instagram": {
    "anomalies": [],
    "forecast": {
     "lower": [
-     13.5444,
-     19.1323,
-     25.0577,
-     31.2658
+     10.7705,
+     13.7244,
+     16.9245,
+     20.3349
     ],
     "method": "short_history",
-    "note": "SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through 6 weekly points (TimesFM needs 12); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast",
+    "note": "SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through 7 weekly points (TimesFM needs 12); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast",
     "upper": [
-     174.4556,
-     191.1535,
-     207.5137,
-     223.5914
+     160.6581,
+     172.7042,
+     184.504,
+     196.0937
     ],
     "values": [
-     94.0,
-     105.1429,
-     116.2857,
-     127.4286
+     85.7143,
+     93.2143,
+     100.7143,
+     108.2143
     ]
    },
    "momentum": {
@@ -84,45 +84,45 @@
     "label": "unknown",
     "recent": 0.0
    },
-   "points": 6
+   "points": 7
   },
   "found by meta_ads": {
    "anomalies": [],
    "forecast": {
     "lower": [
-     -17.5889,
-     -18.5873,
-     -18.9589,
-     -18.7957
+     -64.3188,
+     -73.814,
+     -82.8098,
+     -91.3727
     ],
     "method": "short_history",
-    "note": "SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through 7 weekly points (TimesFM needs 12); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast",
+    "note": "SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through 8 weekly points (TimesFM needs 12); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast",
     "upper": [
-     363.8746,
-     386.0159,
-     407.5303,
-     428.51
+     313.6045,
+     324.5521,
+     335.0002,
+     345.0156
     ],
     "values": [
-     173.1429,
-     183.7143,
-     194.2857,
-     204.8571
+     124.6429,
+     125.369,
+     126.0952,
+     126.8214
     ]
    },
    "momentum": {
-    "before": 0.0,
-    "change": 0.0,
-    "label": "unknown",
-    "recent": 0.0
+    "before": 116.5,
+    "change": 0.084,
+    "label": "steady",
+    "recent": 126.25
    },
-   "points": 7
+   "points": 8
   },
   "found by observatory": {
    "anomalies": [],
    "forecast": {
     "method": "none",
-    "note": "not enough history: 2 point(s), at least 12 are needed",
+    "note": "not enough history: 3 point(s), at least 12 are needed",
     "values": []
    },
    "momentum": {
@@ -131,13 +131,13 @@
     "label": "unknown",
     "recent": 0.0
    },
-   "points": 2
+   "points": 3
   },
   "found by reddit": {
    "anomalies": [],
    "forecast": {
     "method": "none",
-    "note": "not enough history: 2 point(s), at least 12 are needed",
+    "note": "not enough history: 3 point(s), at least 12 are needed",
     "values": []
    },
    "momentum": {
@@ -146,31 +146,46 @@
     "label": "unknown",
     "recent": 0.0
    },
-   "points": 2
+   "points": 3
   },
   "found by tiktok": {
    "anomalies": [],
    "forecast": {
     "lower": [
-     4.0487,
-     7.942,
-     12.1178,
-     16.5346
+     -17.9147,
+     -18.5148,
+     -18.8848,
+     -19.0556
     ],
     "method": "short_history",
-    "note": "SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through 7 weekly points (TimesFM needs 12); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast",
+    "note": "SHORT-HISTORY ESTIMATE, NOT TimesFM: a straight line through 8 weekly points (TimesFM needs 12); the band is about 95% and wide on purpose; treat it as a rough direction, not a forecast",
     "upper": [
-     175.9513,
-     190.2723,
-     204.3108,
-     218.1083
+     156.129,
+     164.9433,
+     173.5277,
+     181.9127
     ],
     "values": [
-     90.0,
-     99.1071,
-     108.2143,
-     117.3214
+     69.1071,
+     73.2143,
+     77.3214,
+     81.4286
     ]
+   },
+   "momentum": {
+    "before": 37.5,
+    "change": 0.7,
+    "label": "accelerating",
+    "recent": 63.75
+   },
+   "points": 8
+  },
+  "found by youtube": {
+   "anomalies": [],
+   "forecast": {
+    "method": "none",
+    "note": "not enough history: 1 point(s), at least 12 are needed",
+    "values": []
    },
    "momentum": {
     "before": 0.0,
@@ -178,367 +193,367 @@
     "label": "unknown",
     "recent": 0.0
    },
-   "points": 7
+   "points": 1
   }
  },
  "timeliness": [
   {
+   "change": 0.7,
+   "id": "IB-0974",
+   "signal": "found by tiktok",
+   "timeliness": "timely"
+  },
+  {
    "change": 0.0,
-   "id": "IB-0814",
+   "id": "IB-0921",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0815",
+   "id": "IB-0922",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0816",
+   "id": "IB-0923",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0817",
+   "id": "IB-0924",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0818",
+   "id": "IB-0925",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0819",
+   "id": "IB-0926",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0820",
+   "id": "IB-0927",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0821",
+   "id": "IB-0928",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0822",
+   "id": "IB-0929",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0823",
+   "id": "IB-0930",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0824",
+   "id": "IB-0931",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0825",
+   "id": "IB-0932",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0826",
+   "id": "IB-0933",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0827",
+   "id": "IB-0934",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0828",
+   "id": "IB-0935",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0829",
+   "id": "IB-0936",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0830",
+   "id": "IB-0937",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0831",
+   "id": "IB-0938",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0832",
+   "id": "IB-0939",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0833",
+   "id": "IB-0940",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0834",
+   "id": "IB-0941",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0835",
+   "id": "IB-0942",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0836",
+   "id": "IB-0943",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0837",
+   "id": "IB-0944",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0838",
+   "id": "IB-0945",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0839",
+   "id": "IB-0946",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0840",
+   "id": "IB-0947",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0841",
+   "id": "IB-0948",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0842",
+   "id": "IB-0949",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0843",
+   "id": "IB-0950",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0844",
+   "id": "IB-0951",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0845",
+   "id": "IB-0952",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0846",
+   "id": "IB-0953",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0847",
+   "id": "IB-0954",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0848",
+   "id": "IB-0955",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0849",
+   "id": "IB-0956",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0850",
+   "id": "IB-0957",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0851",
+   "id": "IB-0958",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0852",
+   "id": "IB-0959",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0853",
+   "id": "IB-0960",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0854",
+   "id": "IB-0961",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0855",
+   "id": "IB-0962",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0856",
+   "id": "IB-0963",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0857",
+   "id": "IB-0964",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0858",
+   "id": "IB-0965",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0859",
+   "id": "IB-0966",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0860",
+   "id": "IB-0967",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0861",
+   "id": "IB-0968",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0862",
+   "id": "IB-0969",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0863",
+   "id": "IB-0970",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0864",
+   "id": "IB-0971",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0865",
+   "id": "IB-0972",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0866",
+   "id": "IB-0973",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0867",
+   "id": "IB-0975",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0868",
+   "id": "IB-0976",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0869",
+   "id": "IB-0977",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0870",
+   "id": "IB-0978",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0871",
+   "id": "IB-0979",
    "signal": "",
    "timeliness": "unknown"
   },
   {
    "change": 0.0,
-   "id": "IB-0872",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0873",
+   "id": "IB-0980",
    "signal": "",
    "timeliness": "unknown"
   }
