@@ -50,3 +50,6 @@ scout_drop_after: 3             # an angle that ran this many times with 0 kept 
 scout_recent_runs: 5            # an angle used in one of this many recent runs is not repeated
 scout_max_tokens: 1800
 scout_extra_judged: 24      # FOLLOW-UP 44 3.1: the judging cap (max_judged) is raised by the scout's candidates, at most this many, so adding the scout never halves what the fixed-query route could judge
+
+topup_min_fresh: 12          # FOLLOW-UP 52 (Inspiration #17: 48 gathered, all 48 already kept or set aside, 0 judged): when fewer than this many NEW references were gathered, the next windows of the same query lists are read too (owner control, ON by default) ...
+topup_passes: 3              # ... up to this many extra passes (each pass reads the next rotating window of YouTube and web queries)
