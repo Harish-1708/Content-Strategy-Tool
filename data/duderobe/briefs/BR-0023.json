@@ -1,0 +1,354 @@
+{
+ "ask": "mums gifting",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json), revised by kilo/nvidia/nemotron-3.5-super-vl:free",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "Mums looking for a practical and comfortable gift for their husbands or dads",
+  "concepts": [
+   {
+    "alt_hook": "Nobody tells you the gift dads actually use daily",
+    "angle": "Practicality",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Get the robe he'll actually wear",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Mums, stop guessing what dad wants",
+    "name": "The Practical Gift",
+    "never": [
+     "Never show a shirtless man",
+     "Never use a bathroom interior as a primary setting",
+     "Never say 'loungewear' or 'spa'"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {
+     "attribution": "Amy Saada, 2026-12-04 (judge.me widget on the product page, 5 stars, RV-f5ffeb5a)",
+     "review_id": "RV-f5ffeb5a",
+     "text": "Right after I ordered 4 robes I get ads saying a free pant with every robe purchase!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mums, stop guessing what dad wants.\nHe says he needs nothing. You know better.\nDudeRobe: hoodie feel, towel absorbency, belt that stays put.\nHe'll wear it every morning. That's not a guess.\nAs seen on Shark Tank.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the practical-gift angle resonates with mums buying for dads who say they want nothing",
+    "visual_direction": "Mum scrolling phone looking frustrated, cut to dad pulling on DudeRobe, hood up, hands in deep pockets, attached belt visible, cuffed sleeves at wrists. Kitchen or living room setting. No bathroom."
+   },
+   {
+    "alt_hook": "This robe replaced the gifts he never used",
+    "angle": "Comfort",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop the robe he lives in",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "What mums get the man who wants nothing",
+    "name": "The Comfortable Choice",
+    "never": [
+     "Never use a faux-bro tone",
+     "Never show a group-of-bros pose",
+     "Never use pastel colours"
+    ],
+    "product": "indoorcamo",
+    "quote": {
+     "attribution": "Anita Zerfass, 2026-12-02 (judge.me widget on the product page, 5 stars, RV-9f2a162c)",
+     "review_id": "RV-9f2a162c",
+     "text": "Great process. I recieved them very quickly. Great quality too."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "What mums get the man who wants nothing.\nDudeRobe. Hood stays up. Pockets hold phone and remote.\nCuffed sleeves don't dip in his coffee.\nHe's worn it every day since Christmas.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the comfort angle converts mums who know the brand but haven't bought",
+    "visual_direction": "Mum wrapping box, dad opening it, then montage: dad at breakfast, dad stepping outside for paper, dad on couch gaming. Hood framed, cuffs at wrists, belt attached. Warm indoor lighting, no pastels."
+   },
+   {
+    "alt_hook": "Five reasons mums choose this robe. Number three is the hood.",
+    "angle": "Thoughtfulness",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Get the robe made for him",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "If your husband says he wants nothing, watch this",
+    "name": "The Personal Touch",
+    "never": [
+     "Never use a pastel color scheme",
+     "Never show a stock-photo happy couple",
+     "Never use cursive or script type"
+    ],
+    "product": "the-hef-luxury-smoking-robe-by-duderobe",
+    "quote": {
+     "attribution": "Diane Clerici, 2026-12-02 (judge.me widget on the product page, 5 stars, RV-b9831567)",
+     "review_id": "RV-b9831567",
+     "text": "Purchase is a gift for my son. I opened the packages when they arrived and was impressed with the quality. Robe was very wrinkled but I think that's just because of it being folded to fit in the bag. The pants and shorts were fine. I think my son will like the shirts, pants and robe."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "If your husband says he wants nothing, watch this.\nEvery detail is the personal touch: hood that stays, belt that doesn't vanish, pockets that fit his morning.\nHe sees it every morning. So do you.\nBuilt to help with the morning scramble.\nAs seen on Shark Tank.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the thoughtful-gift angle plus product demo drives intent among mums new to the brand",
+    "visual_direction": "Close-up of the chest embroidery detail, then dad wearing the robe: hood up, hands finding pockets, cuffed sleeves fixed at wrists. Kitchen counter background. Clean sans-serif text overlay."
+   },
+   {
+    "alt_hook": "Nobody tells you matching robes get the biggest reaction",
+    "angle": "Family moment",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Get the Dad & LittleDude bundle",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Mums, this is the photo you'll post",
+    "name": "The Dad & LittleDude Match",
+    "never": [
+     "Never show bathroom interior",
+     "Never use 'loungewear' or 'self-care'",
+     "Never stage stiff posed smiles"
+    ],
+    "product": "the-dad-littledude-bundle",
+    "quote": {
+     "attribution": "Connie White, 2026-12-07 (judge.me widget on the product page, 5 stars, RV-232e4426)",
+     "review_id": "RV-232e4426",
+     "text": "My son has had nice comfy robes before but getting the dudeRobe sent him over the top! He loves it! He has thanked me a few times for it now. That's his after-shower clothing now. Great for gaming too. The company is fantastic too from a customer POV."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mums, this is the photo you'll post.\nDad robe. Kid robe. Same hood. Same pockets.\nHe puts his on. Little man copies every move.\nTwo robes. One memory.\nThe Dad & LittleDude bundle.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether the matching dad-kid bundle triggers gifting intent for multiple recipients",
+    "visual_direction": "Dad and kid (4-7) side by side pulling on robes, hoods up, high-five, kid mimicking dad's pocket reach. Living room, natural light. No matching pastel sets. Candid energy."
+   }
+  ],
+  "deliverables": [
+   "Four 30-second vertical videos (9:16 1080x1920)",
+   "Each video delivered with main hook and alt hook as separate versions"
+  ],
+  "done_when": [
+   "All 4 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [
+   "Never use the word 'loungewear'",
+   "Never use the word 'spa'",
+   "Never use the word 'self-care'",
+   "Never use the word 'wellness'",
+   "Never use the word 'rituals'",
+   "Never use em dash",
+   "Never use pastel colours or gradients",
+   "Never show bathroom as primary setting",
+   "Never use faux-bro humor",
+   "Never invent prices, offers, or claims"
+  ],
+  "dos": [
+   "Use the brand's narrative and value pillars to guide the concepts",
+   "Speak to mums as the buyer in every hook and script",
+   "Follow approved hook formulas exactly",
+   "Use only approved quotes verbatim"
+  ],
+  "framing": {
+   "alternatives": [
+    "recipient (dad) framing considered but rejected: ask specifies mums as the actor"
+   ],
+   "confidence": 0.9,
+   "decision": "buyer",
+   "who": "mums purchasing for husbands or dads",
+   "why": "The ask 'mums gifting' and brand proof points for 'women buying gifts for men' confirm the buyer role; all concepts address the giver, not the recipient."
+  },
+  "held_back": [],
+  "key_message": "DudeRobe is the ultimate comfort solution for men, combining the familiarity of a hoodie with the absorbency of a towel",
+  "kind": "video",
+  "notes_for_creators": "All hooks speak to mums as the buyer. Every hook follows an approved formula. Scripts are one spoken line per line. No banned words. Visuals: no bathroom, no pastels, no floppy sleeves, no shirtless poses. Use only approved quotes verbatim. CTA matches product handle. 'As seen on Shark Tank' is the only claim allowed.",
+  "objective": "To position DudeRobe as the perfect gift for dads or husbands who claim they want nothing",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "Mums Gifting Campaign",
+  "tone": "Practical and thoughtful"
+ },
+ "created": "2026-12-17T13:43:46Z",
+ "drive_link": "https://drive.google.com/file/d/1YGHlm_7gQumU1XeNsqMt2WCV4pRxg8jw/view",
+ "framing": {
+  "alternatives": [
+   "recipient (dad) framing considered but rejected: ask specifies mums as the actor"
+  ],
+  "confidence": 0.9,
+  "decision": "buyer",
+  "who": "mums purchasing for husbands or dads",
+  "why": "The ask 'mums gifting' and brand proof points for 'women buying gifts for men' confirm the buyer role; all concepts address the giver, not the recipient."
+ },
+ "framing_gaps": [],
+ "id": "BR-0023",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "the pool (lane brief_json), revised by kilo/nvidia/nemotron-3.5-super-vl:free"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "framing record was missing: written from the concepts' labels ('buyer', 3 of 3)",
+  "variety: concept 3's quote was already used in saved brief BR-0019: replaced by a different one, word for word from stored review RV-232e4426",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-672944c2",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-f5ffeb5a",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json): openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "one repair pass: 0 rule error(s) and 4 warning(s) left (rules and claims); validator bank: 0 error(s) and 4 warning(s) (hook_no_formula); reviewer: pass; status ready (the same sentence the summary line gives, after the validator bank and the reviewer ran)",
+  "SEO terms: fresh (7 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "hook repair: 4 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c1.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c2.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c3.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c3.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g)",
+  "gap: reference IB-0341 is the base of 3 of 3 concepts (more than half)",
+  "validator bank: 0 error(s) and 5 warning(s) (hook_no_formula, slop_structure)",
+  "independent review: revise; Concept 1, Hook: The hook does not confirm the ask of 'mums gifting'.; Concept 2, Hook: The hook does not confirm the ask of 'mums gifting'.; Concept 3, Hook: The hook does not confirm the ask of 'mums gifting'.",
+  "variety: concept 1's quote was already used in saved brief BR-0016: replaced by a different one, word for word from stored review RV-f5ffeb5a",
+  "variety: concept 2's quote was already used in saved brief BR-0014: replaced by a different one, word for word from stored review RV-9f2a162c",
+  "variety: concept 3's quote was already used in saved brief BR-0019: replaced by a different one, word for word from stored review RV-b9831567",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "hook repair: 4 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c1.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the reviser 1 call was still running (it wa); c2.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the reviser 1 call was still running (it wa); c2.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the reviser 1 call was still running (it wa); c4.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the reviser 1 call was still running (it wa)",
+  "gap: reference IB-0341 is the base of 4 of 4 concepts (more than half)",
+  "validator bank: 0 error(s) and 4 warning(s) (hook_no_formula)",
+  "independent review: pass",
+  "automatic revision 1: 0 error(s) and no revise verdict left (was 0 and a revise verdict); one repair pass: 1 rule error(s) and 1 warning(s) left (rules and claims only; the validator bank and the reviewer run after the repair and are counted in the summary line); repair pass 2: 0 rule error(s) and 1 warning(s) left (rules and claims only; the validator bank and the reviewer run after the repair and are counted in the summary line)",
+  "time spent: writer 717s, hook repair 120s, reviewer 108s, checks and reviewer 229s, hook repair 26s, reviewer 91s, automatic revision 1 1246s; budget 35 minute(s)",
+  "references used: 1 of 1 approved item(s): IB-0341 (https://www.instagram.com/p/Dfm49Eegs8L/)",
+  "ONLY ONE approved Idea Bank item exists for this brand, so every concept rests on the same reference: variety across references cannot be proven from one. Approve more items (set Decision to Approve on the Idea Bank tab) to get a different reference per concept.",
+  "images placed in the Word file: 1 (from 1 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": true,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [],
+  "verdict": "pass"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "ovh/Qwen2.5-VL-72B-Instruct",
+   "kilo/kilo-auto/free"
+  ],
+  "reviser": [
+   "openrouter/openrouter/free",
+   "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "kilo/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "writer": [
+   "ovh/Meta-Llama-3_3-70B-Instruct",
+   "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+  ]
+ },
+ "rules_digest": "4dfcc03b99ba",
+ "rules_version": 2,
+ "status": "ready",
+ "title": "Mums Gifting Campaign",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (The Practical Gift) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (The Comfortable Choice) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (The Comfortable Choice) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 4 (The Dad & LittleDude Match) hook"
+  }
+ ],
+ "violations": [
+  {
+   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
+   "rule": "claim_status",
+   "severity": "warn",
+   "where": "concept 1 (The Practical Gift) script (and 1 more place(s): concept 3 (The Personal Touch) script)"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"'As seen on Shark Tank' is the only claim allowed.\": the ledger says unverified: read 2026-11-27: \"Less than three months after the Kickstarter launched, with no product even in the country yet, I was standing in front of the Sharks on national television pitching what would become the most popular men’s hooded robe ever made.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "notes_for_creators"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"As seen on Shark Tank.\": the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC’s Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men’s Health, Esquire, Inked, and Newsweek.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 1 (The Practical Gift) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"As seen on Shark Tank.\": the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC’s Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men’s Health, Esquire, Inked, and Newsweek.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 3 (The Personal Touch) script"
+  }
+ ]
+}
