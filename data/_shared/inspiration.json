@@ -3385,6 +3385,145 @@
   },
   {
    "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Bites",
+     "cta": "Indulge in the taste of liberation with Defi Snacks",
+     "hook": "Life is short, snack on",
+     "moments": [
+      "Remember the first time you tried a new flavor and it changed everything",
+      "Late night study sessions with a bag of your favorite snack by your side",
+      "Family road trips with a car full of Defi Snacks",
+      "Your first Defi Snacks purchase, a taste of freedom",
+      "Discovering a hidden talent with a Defi Snacks bar as your good luck charm"
+     ],
+     "music_feel": "Upbeat and inspirational",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T11:16:37Z",
+   "id": "archive-b24326b6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "trend": 0.2,
+    "trend_basis": "7 upvotes, 3 comments as of 2026-08-08",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This nostalgic reverse-chronological storytelling mechanism with a personal quote hook and non-linear narrative structure could resonate with our audiences, especially on occasions like weddings or ne"
+   },
+   "mechanism": {
+    "emotion": "Hope and liberation",
+    "fit": 0.8,
+    "format": "Nostalgic reverse-chronological storytelling",
+    "hook": "Personal and relatable quote to set the tone",
+    "music_feel": "Upbeat and inspirational",
+    "occasions": [
+     "Weddings",
+     "New Beginnings",
+     "Anniversaries"
+    ],
+    "structure": "Non-linear narrative with references to previous parts",
+    "why": "The mechanism of using a personal quote to frame a nostalgic and hopeful story can be reused by any brand to create an emotional connection with their audience."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe's coziest robes; DudeRobe keeping you dry and comfortable; DudeRobe's softest materials",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are comfortable; Swoveralls are versatile; Swoveralls make you feel liberated"
+   ],
+   "signals": {
+    "comments": 3,
+    "community": "GaylorSwift",
+    "posted": "2026-08-08",
+    "upvotes": 7
+   },
+   "source": "archive",
+   "title": "The M$G Wedding Pt. 2: Betty’s POV...Her “driveway with a basketball hoop” (to the spotlight)",
+   "url": "https://www.reddit.com/r/GaylorSwift/comments/1vj3e7x/the_mg_wedding_pt_2_bettys_povher_driveway_with_a/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Munchies",
+     "cta": "Let's recreate those moments with Defi Snacks!",
+     "hook": "Remember when Defi Snacks made our summer road trips unforgettable?",
+     "moments": [
+      "Laughing with friends over a bag of Defi Snacks at the beach",
+      "Sharing Defi Snacks with family on a picnic",
+      "Enjoying Defi Snacks on a spontaneous hike"
+     ],
+     "music_feel": "Acoustic and upbeat",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Share your favorite DudeRobe moments with us",
+     "hook": "I still remember the first time I rocked a DudeRobe",
+     "moments": [
+      "laughing with friends at a music festival while wearing a DudeRobe",
+      "cozying up in a DudeRobe after a long day",
+      "getting ready for a night out with friends while wrapped in a DudeRobe"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Summer Nights",
+     "cta": "Get ready to make this summer one to remember with Swoveralls",
+     "hook": "I still remember the first time I wore my Swoveralls to a summer festival",
+     "moments": [
+      "dancing under the stars with friends",
+      "laughing and spinning to our favorite songs",
+      "sharing secrets and making memories that last a lifetime",
+      "feeling carefree and alive in my favorite Swoveralls"
+     ],
+     "music_feel": "upbeat and lively",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T11:16:37Z",
+   "id": "archive-8a14e9df",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "trend": 0.2,
+    "trend_basis": "4 upvotes",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgic concert recall format could work well for our audiences, as it taps into their emotional connections and shared experiences, making it a potentially effective mechanism for our Defi Snac"
+   },
+   "mechanism": {
+    "emotion": "Nostalgia, excitement, affection",
+    "fit": 0.8,
+    "format": "Nostalgic concert recall",
+    "hook": "Personal connection to a performer",
+    "music_feel": "None",
+    "occasions": [
+     "Concert season",
+     "Music festival",
+     "Summer"
+    ],
+    "structure": "Casual, conversational request",
+    "why": "The mechanism of sharing a personal, nostalgic experience and asking for user-generated content can be reused by any brand to create engaging, community-driven content."
+   },
+   "not_adapted": [],
+   "signals": {
+    "community": "takingbacksunday",
+    "posted": "2026-10-11",
+    "upvotes": 4
+   },
+   "source": "archive",
+   "title": "atlantic city you’re so last summer 09/25",
+   "url": "https://www.reddit.com/r/takingbacksunday/comments/1x3fv5k/atlantic_city_youre_so_last_summer_0925/"
+  },
+  {
+   "adapted": {
     "swoveralls": {
      "claims_needed": [],
      "concept": "Swoveralls Hero",
@@ -6152,185 +6291,9 @@
    "source": "youtube",
    "title": "When You Can't Fall Asleep On Christmas Eve #Shorts",
    "url": "https://www.youtube.com/watch?v=s5gy7YIeJ78"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Defi Snacks are available for purchase at major retailers",
-      "Defi Snacks are made with high-quality ingredients"
-     ],
-     "concept": "Nostalgic Munchies",
-     "cta": "Get your hands on Defi Snacks and taste the nostalgia",
-     "hook": "You weren't at the arcade, but you wish you were, with a bag of Defi Snacks in hand",
-     "moments": [
-      "Racing to beat your high score in Galaga",
-      "Sharing a bag of Defi Snacks with friends at the mall food court",
-      "Pulling an all-nighter to finish a new level on your favorite console game",
-      "Discovering a hidden gem of a snack that fueled your gaming sessions"
-     ],
-     "music_feel": "Retro-futuristic synth beats with a hint of 8-bit nostalgia",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe is the most comfortable robe you'll ever wear"
-     ],
-     "concept": "DudeRobe Nights",
-     "cta": "Get your DudeRobe and make every day feel like a chill Sunday",
-     "hook": "You weren't there, but you wish you were, lounging in comfort like it's always Sunday morning",
-     "moments": [
-      "Waking up in a plush robe after a late night gaming session",
-      "Laughing with friends in matching robes at a backyard BBQ",
-      "Having a movie marathon in the coziest robe you've ever worn"
-     ],
-     "music_feel": "Mellow, soulful electronic beats with a hint of warmth and relaxation",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls being worn at music festivals in the 90s",
-      "Swoveralls being comfortable for outdoor events"
-     ],
-     "concept": "Swoveralls Storytime",
-     "cta": "Get your Swoveralls now and create your own unforgettable festival memories",
-     "hook": "You weren't there, but you wish you were, rocking the comfiest overalls at the most epic music festivals of the 90s",
-     "moments": [
-      "First time wearing Swoveralls to a outdoor concert and feeling like part of the crew",
-      "Dancing under the stars with friends, all clad in Swoveralls",
-      "Swoveralls becoming the unofficial uniform of the festival crowd",
-      "Collecting Swoveralls patches and pins as badges of honor",
-      "Passing down a pair of Swoveralls to a younger sibling or friend, continuing the tradition"
-     ],
-     "music_feel": "Classic soulful house or deep house, with warm vinyl textures, soft analog warmt",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-07T09:32:28Z",
-   "id": "archive-5c6f332a",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.6,
-    "score": 0.565,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Moderate resonance via nostalgia that can attract older or retro-loving segments."
-   },
-   "mechanism": {
-    "emotion": "Nostalgia, warm longing, inner-city cool, belonging to a subculture, admiration ",
-    "fit": 0.92,
-    "format": "Short-form video or Reel: 'Storytime' style where the creator shares a personal anecdote about a past experience, interc",
-    "hook": "Tap into the nostalgia trend: 'You weren't there, but you wish you were.' Reference a specific iconic era, item, or memory that the younger audience romanticize",
-    "music_feel": "Classic soulful house or deep house, with warm vinyl textures, soft analog warmt",
-    "occasions": [
-     "Brand anniversaries",
-     "Heritage/product origin stories",
-     "End-of-year retrospectives",
-     "Summer throwback campaigns",
-     "Back-to-school nostalgia for brands with",
-     "Limited-edition retro reissues"
-    ],
-    "structure": "Begin with a relatable or nostalgic statement, then tell a mini-story about a specific formative memory (e.g., first time hearing a certain record, visiting a legendary club), then pivot to how that m",
-    "why": "The mechanism of nostalgic storytelling is universally applicable: any brand can leverage personal, heritage-based anecdotes to build emotional authenticity with younger audiences who crave a past the"
-   },
-   "not_adapted": [],
-   "source": "archive",
-   "title": "Classic Soul, Modern Scroll: How to Promote Your House Music in 2026 Without Losing Your Soul",
-   "url": "https://www.reddit.com/r/HouseMusicProducers/comments/1t6c1wl/classic_soul_modern_scroll_how_to_promote_your/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "taste and quality of Defi Snacks products",
-      "variety of flavors and textures offered by Defi Snacks"
-     ],
-     "concept": "Fulfilling Bites",
-     "cta": "Indulge in the perfect snack, every time",
-     "hook": "Elevate your snack game with data-driven delight",
-     "moments": [
-      "Discovering hidden gems in the snack aisle",
-      "Unwrapping the perfect combination of crunch and flavor",
-      "Savoring the moment with every delicious bite",
-      "Exploring new flavors and textures to satisfy your cravings"
-     ],
-     "music_feel": "Upbeat and playful",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe product benefits",
-      "Customer testimonials"
-     ],
-     "concept": "DudeRobe Essentials",
-     "cta": "Discover your new favorite way to relax",
-     "hook": "Elevate your daily routine with expert advice",
-     "moments": [
-      "Waking up to comfort",
-      "Lounging in style",
-      "Relaxing after a shower",
-      "Running errands with ease",
-      "Unwinding at home"
-     ],
-     "music_feel": "Mellow and uplifting",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls are comfortable",
-      "Swoveralls are stylish"
-     ],
-     "concept": "Swoveralls Style Guide",
-     "cta": "Get ready to experience the comfort and style of Swoveralls",
-     "hook": "Elevate your everyday look with our expert tips",
-     "moments": [
-      "Choosing the perfect Swoveralls for a night out",
-      "Styling Swoveralls for a casual day at the park",
-      "Mixing and matching Swoveralls with statement pieces",
-      "Creating a Swoveralls capsule wardrobe",
-      "Accessoring Swoveralls for a polished look"
-     ],
-     "music_feel": "Upbeat and inspirational",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-06T10:14:55Z",
-   "id": "archive-11",
-   "marketing": {
-    "creative": true,
-    "originality": 0.68,
-    "resonance": 0.5,
-    "score": 0.564,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Step-by-step how-to with visuals is highly reusable for tutorials and explainers across categories."
-   },
-   "mechanism": {
-    "emotion": "Helpfulness and expertise",
-    "fit": 0.8,
-    "format": "A step-by-step guide with visuals and concise explanations",
-    "hook": "Practical information and data-driven approach",
-    "music_feel": "None",
-    "occasions": [
-     "tutorial",
-     "gaming",
-     "educational content"
-    ],
-    "structure": "'How-to' format with numbered sections and clear headings",
-    "why": "The mechanism of providing detailed, data-backed guidance with visuals can be reused by any brand looking to create informative and helpful content."
-   },
-   "not_adapted": [],
-   "source": "archive",
-   "title": "Super Fishing Guide",
-   "url": "https://www.reddit.com/r/NevernessToEverness/comments/1vbv6gp/super_fishing_guide/"
   }
  ],
- "judged_this_run": 24,
+ "judged_this_run": 6,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -6341,6 +6304,66 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-f81c45c9",
+   "marketing": {
+    "creative": false,
+    "originality": 0.2,
+    "resonance": 0.5,
+    "score": 0.337,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T11:16:37Z",
+   "source": "archive",
+   "title": "Advice on friend group fallout",
+   "url": "https://www.reddit.com/r/FriendshipAdvice/comments/1vgmkf7/advice_on_friend_group_fallout/"
+  },
+  {
+   "id": "archive-5c6f332a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.6,
+    "score": 0.565,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T11:16:37Z",
+   "source": "archive",
+   "title": "Classic Soul, Modern Scroll: How to Promote Your House Music in 2026 Without Losing Your Soul",
+   "url": "https://www.reddit.com/r/HouseMusicProducers/comments/1t6c1wl/classic_soul_modern_scroll_how_to_promote_your/"
+  },
+  {
+   "id": "archive-11",
+   "marketing": {
+    "creative": true,
+    "originality": 0.68,
+    "resonance": 0.5,
+    "score": 0.564,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T11:16:37Z",
+   "source": "archive",
+   "title": "Super Fishing Guide",
+   "url": "https://www.reddit.com/r/NevernessToEverness/comments/1vbv6gp/super_fishing_guide/"
+  },
+  {
+   "id": "archive-d55cc938",
+   "marketing": {
+    "creative": true,
+    "originality": 0.8,
+    "resonance": 0.5,
+    "score": 0.545,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 83 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T11:16:37Z",
+   "source": "archive",
+   "title": "POV: When you’re out for a summer drive with a shy little clitty 🥰",
+   "url": "https://www.reddit.com/r/chubbysmallcock/comments/1vojnwv/pov_when_youre_out_for_a_summer_drive_with_a_shy/"
+  },
   {
    "id": "web-849d2cb3",
    "marketing": {
@@ -8176,20 +8199,33 @@
      "p25": 0.0,
      "p75": 0.529
     }
+   },
+   {
+    "at": "2026-12-17T11:16:37Z",
+    "judged": 5,
+    "kept": 3,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {
+     "max": 0.65,
+     "median": 0.545,
+     "min": 0.337,
+     "n": 5,
+     "p25": 0.545,
+     "p75": 0.65
+    }
    }
   ],
   "line": 0.48,
   "regret": 0,
   "start": 0.48,
-  "survived": 66,
+  "survived": 70,
   "watch": [
    "archive-aa5166d4",
    "archive-217f7b9d",
    "archive-3da4e0f6",
-   "youtube-88628959",
-   "archive-5c6f332a",
-   "archive-11"
+   "youtube-88628959"
   ]
  },
- "updated_at": "2026-12-17T03:39:25Z"
+ "updated_at": "2026-12-17T11:16:37Z"
 }
