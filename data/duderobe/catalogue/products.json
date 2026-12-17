@@ -2160,7 +2160,7 @@
      "title": "Sage Green / L-XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 59869788733726,
      "options": [
@@ -2756,7 +2756,7 @@
      "title": "Grey / Small/Medium"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974080798,
      "options": [
@@ -2918,7 +2918,7 @@
      "title": "Mauve / Large/Extra Large"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974375710,
      "options": [
