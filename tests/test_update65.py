@@ -66,7 +66,7 @@ def test_the_voice_run_says_which_keys_the_engine_got_and_why_the_backup_answere
     get = Get({"algolia": (200, HN), "reddit.com": (200, RD)})
     RT.run_voice(_args(tmp_path, "--topic", "sweatpant overalls"), store, NOW, get=get, runner=Runner(ALL_FAILED, 0, ENGINE_STDERR), environ={"SERPER_API_KEY": "s"}, clock=lambda: 1_790_000_000)
     out = capsys.readouterr().out
-    assert "Keys the engine is given (names only, never values): SERPER_API_KEY. SCRAPECREATORS_API_KEY is NOT set in this run; those three lanes are off." in out
+    assert "Keys the engine is given (names only, never values): SERPER_API_KEY. SCRAPECREATORS_API_KEY is NOT set in this run; those three lanes are off (owner decision 2026-12-16: ScrapeCreators is not used, cookies are the main route; tick use_scrapecreators to hand the key over again)." in out
     assert "the last30days engine could not answer (UPSTREAM_BROKEN: every source last30days tried failed" in out and "Sign in to confirm" in out and "answered instead" in out and "from builtin" in out
     RT.run_voice(_args(tmp_path, "--topic", "sweatpant overalls"), store, NOW, get=get, runner=Runner((FIX / "l30_research_mock_real.json").read_text()), environ={"SERPER_API_KEY": "s", "SCRAPECREATORS_API_KEY": "sc"}, clock=lambda: 1)
     out = capsys.readouterr().out
