@@ -5,10 +5,6 @@
   "tiktok": 119
  },
  "days": {
-  "2026-12-03": {
-   "instagram": 1,
-   "tiktok": 1
-  },
   "2026-12-04": {
    "instagram": 1,
    "tiktok": 1
@@ -67,17 +63,14 @@
    "instagram": 2,
    "meta_ads": 45,
    "tiktok": 2
+  },
+  "2026-12-17": {
+   "instagram": 1,
+   "tiktok": 1
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-09T02:21:13Z",
-    "by": "footage",
-    "detail": "the profile page held no post or reel links (private, empty, or not loaded) (the page said: \"See everyday moments from your close friends. harish_.1801 Continue Use another profile Create new account Meta About Blog Jobs Help API Privacy Consumer Health ...\")",
-    "pages": 1,
-    "state": "error"
-   },
    {
     "at": "2026-12-10T07:20:24Z",
     "by": "acceptance",
@@ -139,6 +132,13 @@
     "by": "collect",
     "detail": "Collect read 2 page(s)",
     "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-17T08:46:34Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: simplyshreya_ Comment for links✨",
+    "pages": 1,
     "state": "ok"
    }
   ],
@@ -216,13 +216,6 @@
   ],
   "tiktok": [
    {
-    "at": "2026-12-09T05:52:49Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: just_call_me_nato Use this template❤️🔥👆 #CapCut #natozzigah…",
-    "pages": 1,
-    "state": "ok"
-   },
-   {
     "at": "2026-12-10T05:07:52Z",
     "by": "collect",
     "detail": "Collect read 2 page(s)",
@@ -284,20 +277,27 @@
     "detail": "Collect read 2 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-17T08:46:34Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 67/100: nanamin_suann A 🍔 and 🥤",
+    "pages": 1,
+    "state": "ok"
    }
   ]
  },
  "last": {
-  "instagram": "2026-12-16T10:52:42Z",
+  "instagram": "2026-12-17T08:46:34Z",
   "meta_ads": "2026-12-16T10:52:42Z",
-  "tiktok": "2026-12-16T04:35:39Z"
+  "tiktok": "2026-12-17T08:46:34Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-16T10:52:42Z",
-   "by": "collect",
-   "detail": "Collect read 2 page(s)",
-   "pages": 0,
+   "at": "2026-12-17T08:46:34Z",
+   "by": "acceptance",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: simplyshreya_ Comment for links✨",
+   "pages": 1,
    "state": "ok"
   },
   "meta_ads": {
@@ -308,10 +308,10 @@
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-16T04:35:39Z",
-   "by": "collect",
-   "detail": "Collect read 2 page(s)",
-   "pages": 0,
+   "at": "2026-12-17T08:46:34Z",
+   "by": "acceptance",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 67/100: nanamin_suann A 🍔 and 🥤",
+   "pages": 1,
    "state": "ok"
   }
  }
