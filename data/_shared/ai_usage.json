@@ -10156,6 +10156,11 @@
    },
    "bazaarlink": {
     "by_lane": {
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 21,
+      "tokens": 43120
+     },
      "inspiration_scout_json": {
       "cost_usd": 0.0,
       "requests": 1,
@@ -10165,17 +10170,17 @@
     "by_model": {
      "bazaarlink/auto:free": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens_in": 1670,
-      "tokens_out": 5173
+      "requests": 22,
+      "tokens_in": 8003,
+      "tokens_out": 41960
      }
     },
     "cost_usd": 0.0,
-    "failures": 0,
-    "latency_ms": 68092,
-    "requests": 1,
-    "tokens_in": 1670,
-    "tokens_out": 5173
+    "failures": 3,
+    "latency_ms": 545620,
+    "requests": 22,
+    "tokens_in": 8003,
+    "tokens_out": 41960
    },
    "cloudflare": {
     "by_lane": {
@@ -10186,8 +10191,13 @@
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 57,
-      "tokens": 27200
+      "requests": 107,
+      "tokens": 32277
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 3288
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
@@ -10198,17 +10208,17 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 64,
-      "tokens_in": 27291,
-      "tokens_out": 6530
+      "requests": 116,
+      "tokens_in": 34132,
+      "tokens_out": 8054
      }
     },
     "cost_usd": 0.0,
-    "failures": 3,
-    "latency_ms": 216929,
-    "requests": 64,
-    "tokens_in": 27291,
-    "tokens_out": 6530
+    "failures": 40,
+    "latency_ms": 264044,
+    "requests": 116,
+    "tokens_in": 34132,
+    "tokens_out": 8054
    },
    "groq": {
     "by_lane": {
@@ -10219,24 +10229,24 @@
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens": 2309
+      "requests": 31,
+      "tokens": 34853
      }
     },
     "by_model": {
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 5,
-      "tokens_in": 4304,
-      "tokens_out": 4511
+      "requests": 34,
+      "tokens_in": 14095,
+      "tokens_out": 27264
      }
     },
     "cost_usd": 0.0,
-    "failures": 1,
-    "latency_ms": 5695,
-    "requests": 5,
-    "tokens_in": 4304,
-    "tokens_out": 4511
+    "failures": 7,
+    "latency_ms": 34234,
+    "requests": 34,
+    "tokens_in": 14095,
+    "tokens_out": 27264
    },
    "kilo": {
     "by_lane": {
@@ -10281,29 +10291,29 @@
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens": 1436
+      "requests": 4,
+      "tokens": 2399
      }
     },
     "by_model": {
      "pollinations/mistral": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens_in": 2653,
+      "requests": 3,
+      "tokens_in": 3133,
       "tokens_out": 0
      },
      "pollinations/openai-fast": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens_in": 2658,
+      "requests": 3,
+      "tokens_in": 3141,
       "tokens_out": 0
      }
     },
     "cost_usd": 0.0,
-    "failures": 4,
-    "latency_ms": 1963,
-    "requests": 4,
-    "tokens_in": 5311,
+    "failures": 6,
+    "latency_ms": 3285,
+    "requests": 6,
+    "tokens_in": 6274,
     "tokens_out": 0
    }
   }

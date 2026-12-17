@@ -2986,6 +2986,65 @@
   },
   {
    "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Superfan",
+     "cta": "Find your people at Swoveralls.",
+     "hook": "You know that one friend who just discovered Swoveralls and suddenly it’s their whole personality?",
+     "moments": [
+      "They casually drop “Swoveralls” into a conversation about the weather.",
+      "They rename the group chat “Swoveralls Appreciation Society.”",
+      "They do a tiny little victory dance every time they say the name.",
+      "They spot another Swoveralls fan across the room and give them a slow, serious nod.",
+      "They send a voice memo that’s just them saying “Swoveralls” and laughing for 15 seconds."
+     ],
+     "music_feel": "Upbeat, bouncy, with clappy percussion and a playful whistling melody.",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:39:25Z",
+   "id": "youtube-14fef9dd",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.8,
+    "score": 0.68,
+    "trend": 1.0,
+    "trend_basis": "views 330941384, likes 7235688, comments 60954, posted 2023-11-01",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The exaggerated Utah-mom holiday skit is a reusable comedic format with massive viral proof, though it relies on a well-worn 'holiday type' trope."
+   },
+   "mechanism": {
+    "emotion": "'Laugh-out-loud' humor and lightheartedness",
+    "fit": 0.8,
+    "format": "A relatable, humorous skit",
+    "hook": "Exaggerated portrayal of a specific group",
+    "music_feel": "Upbeat and playful",
+    "occasions": [
+     "Holidays",
+     "Mother's Day",
+     "Back-to-school"
+    ],
+    "structure": "Series of comedic vignettes",
+    "why": "The mechanism works by using satire to poke fun at a specific group, making it easily adaptable to other demographics or professions for comedic effect."
+   },
+   "not_adapted": [
+    "defi_snacks: the adaptation wrote the brand as 'Defi Snack' instead of 'Defi Snacks'",
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 60954,
+    "likes": 7235688,
+    "posted": "2023-11-01",
+    "views": 330941384
+   },
+   "source": "youtube",
+   "title": "Utah moms on Nov 1st",
+   "url": "https://www.youtube.com/watch?v=dwlmNi4tBIo"
+  },
+  {
+   "adapted": {
     "defi_snacks": {
      "claims_needed": [],
      "concept": "Nostalgic Bites",
@@ -3168,6 +3227,79 @@
   {
    "adapted": {
     "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Snack Time Memories",
+     "cta": "Share your snack memories with #DefiSnacks",
+     "hook": "Don't watch before Christmas",
+     "moments": [
+      "Then: a child sharing a snack with grandma at a kitchen table",
+      "Now: the same grandma, older, sharing a snack with her grown child",
+      "Then: a family gathering with laughter and a snack box",
+      "Now: a new generation sharing the same snack, passing down the tradition"
+     ],
+     "music_feel": "Heartwarming and sentimental",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Nostalgia Gift",
+     "cta": "Discover more at Swoveralls",
+     "hook": "Don't watch before Christmas.",
+     "moments": [
+      "Then: A child laughing in the snow, surrounded by friends.",
+      "Now: The same child, grown, looking at a photo of that day.",
+      "Then: A sibling gives a small keepsake to the child.",
+      "Now: The grown sibling presents the keepsake, featuring the Swoveralls brand."
+     ],
+     "music_feel": "Heartwarming and sentimental background score",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:39:25Z",
+   "id": "youtube-03525395",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.8,
+    "score": 0.665,
+    "trend": 0.9,
+    "trend_basis": "view count",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "Nostalgia-driven emotional video leverages sentimental holiday themes, highly resonant and trending due to strong emotional appeal."
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and sentimental value",
+    "fit": 0.9,
+    "format": "Nostalgia-driven emotional video",
+    "hook": "'Don't watch before Christmas' warning and emotional appeal",
+    "music_feel": "'Heartwarming and sentimental' background score",
+    "occasions": [
+     "Christmas",
+     "Birthdays",
+     "Anniversaries",
+     "Mother's Day",
+     "Father's Day"
+    ],
+    "structure": "'Then vs Now' contrasting moments with a keepsake reveal",
+    "why": "The mechanism of using nostalgia and sentimental value to create an emotional connection can be reused by any brand to create a heartwarming and relatable advertisement."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 4192,
+    "likes": 606015,
+    "posted": "2026-10-07",
+    "views": 91590036
+   },
+   "source": "youtube",
+   "title": "Sentimental Christmas Gift for Parents: Keep Your Child's Little Voice",
+   "url": "https://www.youtube.com/watch?v=LNmrSSkLhrM"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
      "claims_needed": [
       "Defi Snacks are crunchy and flavorful",
       "Defi Snacks offer a range of flavors"
@@ -3250,6 +3382,66 @@
    "source": "archive",
    "title": "🌿🦉 POV: You found Rowlet’s Summer Life hideout ☀️✨",
    "url": "https://www.reddit.com/r/Meccha/comments/1vnsioj/pov_you_found_rowlets_summer_life_hideout/"
+  },
+  {
+   "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Hero",
+     "cta": "Discover your Swoveralls moment today",
+     "hook": "You’re the Swoveralls hero",
+     "moments": [
+      "You open a Swoveralls package in a cozy living room",
+      "You unwrap a Swoveralls gift and it lights up the room",
+      "You share the Swoveralls surprise with a loved one",
+      "You feel the warmth of Swoveralls magic",
+      "You smile, knowing Swoveralls made the moment special"
+     ],
+     "music_feel": "Upbeat, festive jingle-like instrumental",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:39:25Z",
+   "id": "youtube-ff8e2fef",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.8,
+    "score": 0.65,
+    "trend": 0.8,
+    "trend_basis": "view count",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "POV Santa invites viewers into a festive role, creating immersive holiday content that resonates strongly and has proven high engagement."
+   },
+   "mechanism": {
+    "emotion": "Joy, wonder, nostalgia",
+    "fit": 0.9,
+    "format": "POV short-form video (15-30s) with first-person perspective",
+    "hook": "‘You’re Santa’ invites viewer to step into the role",
+    "music_feel": "Upbeat, festive jingle-like instrumental",
+    "occasions": [
+     "Christmas",
+     "Holiday parties",
+     "Gift-giving",
+     "Family gatherings"
+    ],
+    "structure": "Intro: quick setting, then montage of gift deliveries, ending with a warm moment",
+    "why": "It instantly immerses viewers in a familiar holiday role, creating a strong emotional connection that can be adapted to any brand’s festive messaging."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Crunchy texture",
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is a wearable garment; DudeRobe can be hung on a hook; DudeRobe has a collar; DudeRobe allows freedom of movement"
+   ],
+   "signals": {
+    "comments": 0,
+    "likes": 956081,
+    "posted": "2023-12-24",
+    "views": 48478826
+   },
+   "source": "youtube",
+   "title": "POV: You’re Santa...",
+   "url": "https://www.youtube.com/watch?v=mMi2MZ_ZwiM"
   },
   {
    "adapted": {
@@ -4886,6 +5078,65 @@
   },
   {
    "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "Stolen Comfort",
+     "cta": "Find your own redemption—shop DudeRobe today.",
+     "hook": "I Stole a DudeRobe and It Changed My Life",
+     "moments": [
+      "I walked into the shop and saw the DudeRobe I’d been dreaming about.",
+      "I slipped it into my bag, feeling the weight of my secret.",
+      "That night, the robe wrapped around me, and guilt flooded my thoughts.",
+      "I returned it the next day, apologizing to the owner.",
+      "Now I wear it proudly, knowing redemption feels warm."
+     ],
+     "music_feel": "Mellow, introspective, with a touch of melancholy",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:39:25Z",
+   "id": "youtube-2637f4dd",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.7,
+    "score": 0.61,
+    "trend": 0.9,
+    "trend_basis": "view count",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "Personal confessional storytelling with a provocative title can create emotional engagement and shareability, especially during holiday seasons, making it highly resonant and trending."
+   },
+   "mechanism": {
+    "emotion": "Guilt, remorse, and ultimately, forgiveness and redemption",
+    "fit": 0.8,
+    "format": "A personal, confessional-style storytelling video",
+    "hook": "A provocative and attention-grabbing title that implies a surprising or controversial action",
+    "music_feel": "Mellow and introspective, with a touch of melancholy",
+    "occasions": [
+     "Christmas",
+     "Holiday season",
+     "New Year's resolutions"
+    ],
+    "structure": "A narrative that builds from a shocking admission to a redemptive conclusion",
+    "why": "The mechanism of a personal, relatable story with a clear emotional arc can be reused by any brand to create an engaging and memorable video, regardless of the specific subject or product."
+   },
+   "not_adapted": [
+    "defi_snacks: the adaptation wrote the brand as 'Defi Snack' instead of 'Defi Snacks'",
+    "swoveralls: the adaptation wrote the brand as 'Overalls' instead of 'Swoveralls'"
+   ],
+   "signals": {
+    "comments": 3165,
+    "likes": 2386932,
+    "posted": "2023-12-02",
+    "views": 86811312
+   },
+   "source": "youtube",
+   "title": "I Stole and Returned Christmas",
+   "url": "https://www.youtube.com/watch?v=AI4IQDfoUVo"
+  },
+  {
+   "adapted": {
     "defi_snacks": {
      "claims_needed": [
       "All submissions are original user-generated content shared with permission.",
@@ -5818,6 +6069,93 @@
   {
    "adapted": {
     "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Resolution? Gone.",
+     "cta": "Make Defi Snacks your holiday tradition.",
+     "hook": "When you swear you’ll only snack after dinner on New Year’s Day…",
+     "moments": [
+      "You open a Defi Snacks pack “just one,” and somehow it’s 11 a.m. already.",
+      "You nod at yourself in the mirror, mouth full, and make a “this is fine” face.",
+      "You hide the empty pack under the couch cushion, and the dog judges you.",
+      "You try to do a resolution stretch, but your hand drifts toward another Defi Snacks pack.",
+      "You wake up the next morning, still in your party shirt, already planning your next snack run."
+     ],
+     "music_feel": "Bouncy holiday bells with a playful ukulele groove and a nostalgic wink.",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Holiday Photo Rescue",
+     "cta": "Tag the dude who would show up to the holiday photo in his DudeRobe.",
+     "hook": "When the holiday photo is in five minutes and you're already in your DudeRobe.",
+     "moments": [
+      "Someone yells 'everyone in for the holiday photo!' and you walk out wearing your DudeRobe like it's completely normal.",
+      "You try to look serious for the camera, but the DudeRobe is doing all the talking.",
+      "You attempt to hide behind the tallest relative, until your brother pulls you front and center.",
+      "The flash goes off mid-move, and the DudeRobe becomes the main subject of the picture.",
+      "Everyone laughs at the outtakes, and that chaotic DudeRobe moment becomes the family's favorite holiday memory."
+     ],
+     "music_feel": "Upbeat and playful blooper-reel music with jolly bells and a cheeky string sting",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "The Swoveralls Countdown",
+     "cta": "Tag us when you pull a Swoveralls this New Year's Eve!",
+     "hook": "You know that 11:45pm struggle on New Year's Eve when you're losing the battle to stay awake?",
+     "moments": [
+      "Close-up of a clock at 11:45pm while someone's eyelids droop against their will.",
+      "A family member leans over and whispers 'Swoveralls!' — the sleepy person jolts awake.",
+      "Another relative is fully snoring on the couch, and a kid shouts 'Swoveralls!' right in their ear.",
+      "The last groggy person stares at a snack bowl, seeing a shimmering vision of the word 'Swoveralls'.",
+      "The countdown to midnight hits 5, 4, 3, 2, 1 — and everyone screams 'Swoveralls!' as party poppers go off.",
+      "One second later, they all collapse onto the floor, instantly asleep but deeply satisfied."
+     ],
+     "music_feel": "Upbeat playful holiday pop with kazoos, sleigh bells, and a steady clapping beat",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:39:25Z",
+   "id": "youtube-88628959",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.7,
+    "score": 0.565,
+    "trend": 0.8,
+    "trend_basis": "views 111213440, likes 5475925, comments 40439, posted 2021-12-25",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The Christmas Eve insomnia skit is highly relatable and proven viral, but universal-holiday-problem sketches are a common comedy structure."
+   },
+   "mechanism": {
+    "emotion": "amusement and nostalgia",
+    "fit": 0.8,
+    "format": "a relatable skit",
+    "hook": "a universal problem on a specific holiday",
+    "music_feel": "upbeat and playful",
+    "occasions": [
+     "Christmas",
+     "holidays",
+     "special events"
+    ],
+    "structure": "a comedic sequence of events",
+    "why": "The mechanism works by taking a common experience and exaggerating it for comedic effect, making it easily reusable for various brands and occasions."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 40439,
+    "likes": 5475925,
+    "posted": "2021-12-25",
+    "views": 111213440
+   },
+   "source": "youtube",
+   "title": "When You Can't Fall Asleep On Christmas Eve #Shorts",
+   "url": "https://www.youtube.com/watch?v=s5gy7YIeJ78"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
      "claims_needed": [
       "Defi Snacks are available for purchase at major retailers",
       "Defi Snacks are made with high-quality ingredients"
@@ -5990,444 +6328,9 @@
    "source": "archive",
    "title": "Super Fishing Guide",
    "url": "https://www.reddit.com/r/NevernessToEverness/comments/1vbv6gp/super_fishing_guide/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "The Defi Snacks Tell-All: A Chronological Betrayal",
-     "cta": "Demand the truth. Keep watching.",
-     "hook": "Inside the Defi Snacks betrayal: the tell-all they don't want you to see.",
-     "moments": [
-      "The beginning: the day Defi Snacks first asked for our trust.",
-      "The middle: the moments where their promises started to crack.",
-      "The turn: the evidence that they had been holding back all along.",
-      "The end: the confrontation that ended in silence instead of answers."
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "The Robe Tells All",
-     "cta": "Press play for the full confession — DudeRobe has receipts.",
-     "hook": "DudeRobe finally breaks its silence — “I was never the first choice.”",
-     "moments": [
-      "The day DudeRobe arrived, it believed the wait was over.",
-      "The mornings it sat on the hook while the old habit got picked instead.",
-      "The evening it heard itself called a “backup” for the first time.",
-      "The night the light went off and no one reached for it.",
-      "The last silence — a door closed, a brand left hanging."
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "The Swoveralls Betrayal",
-     "cta": "Tell your version before the brand's memory becomes the only one.",
-     "hook": "They erased my name from the brand they swore was mine.",
-     "moments": [
-      "I pitched Swoveralls on a handshake, and they promised my name would be on every piece.",
-      "Then they started calling it 'our' brand, and the origin story quietly forgot the room where it all began.",
-      "At launch, I stood in the back while my credit was reduced to 'inspiring consultant.'",
-      "Now every Swoveralls story is told without a single mention of the person who made it happen."
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-14T18:40:47Z",
-   "id": "archive-9e7ebc13",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.8,
-    "score": 0.56,
-    "trend": 0.4,
-    "trend_basis": "upvotes 48, comments 16",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The tell-all interview format with a dramatic title could work well for our Defi Snacks, DudeRobe, and Swoveralls audiences, as it taps into their desire for inside information and conflict resolution"
-   },
-   "mechanism": {
-    "emotion": "Anger, frustration, and betrayal",
-    "fit": 0.8,
-    "format": "A tell-all interview with a chronological account",
-    "hook": "A dramatic and attention-grabbing title with a promise of inside information",
-    "music_feel": "None",
-    "occasions": [
-     "conflict resolution",
-     "behind-the-scenes stories",
-     "industry exposés"
-    ],
-    "structure": "A linear narrative with a clear beginning, middle, and end",
-    "why": "The mechanism of a dramatic, tell-all interview can be reused by any brand looking to create a sense of intrigue and exclusivity, regardless of the subject matter."
-   },
-   "not_adapted": [],
-   "signals": {
-    "comments": 16,
-    "community": "EnglishPumpkinParty",
-    "posted": "2026-08-04",
-    "upvotes": 48
-   },
-   "source": "archive",
-   "title": "FuLL BREAKDOWN OF THE BOWMAN SITuATION!",
-   "url": "https://www.reddit.com/r/EnglishPumpkinParty/comments/1vfgczg/full_breakdown_of_the_bowman_situation/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Defi Snacks offers customizable snack options",
-      "Defi Snacks provides healthy snack alternatives"
-     ],
-     "concept": "['Snacktime Heroes']",
-     "cta": "Create your own snacktime hero story with Defi Snacks",
-     "hook": "Imagine your child being the master chef of their own snacktime adventure",
-     "moments": [
-      "A parent struggling to find a healthy snack option",
-      "Creating a customized snack mix in the Defi Snacks app",
-      "Revealing the finished snack pack with a fun, colorful design",
-      "Recording the child's delighted reaction to their personalized snack",
-      "Enjoying snacktime together, with a warm and cozy atmosphere"
-     ],
-     "music_feel": "Upbeat, playful, and imaginative instrumental with a mix of acoustic guitar and ",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe provides comfort",
-      "DudeRobe is suitable for various activities"
-     ],
-     "concept": "DudeRobe Moments",
-     "cta": "Get your DudeRobe and make every moment cozier",
-     "hook": "Imagine if your favorite moments were wrapped in comfort?",
-     "moments": [
-      "Snuggling up by the fireplace",
-      "Watching a game with friends",
-      "Relaxing after a workout",
-      "Lounging on a Sunday morning"
-     ],
-     "music_feel": "Soft, laid-back, acoustic instrumental with gentle guitar tones",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls offers customization options",
-      "Swoveralls is suitable for children up to a certain age range"
-     ],
-     "concept": "Swoveralls Storytime",
-     "cta": "Create your little one's dream Swoveralls today",
-     "hook": "Imagine your little one's face lighting up in their favorite Swoveralls",
-     "moments": [
-      "Cozy bedtime routine with Swoveralls",
-      "Designing a custom Swoveralls outfit in-app",
-      "Revealing the finished, one-of-a-kind Swoveralls",
-      "Child's delighted reaction to wearing their new Swoveralls",
-      "Special bonding moment between parent and child in Swoveralls"
-     ],
-     "music_feel": "Soft, acoustic guitar or gentle ukulele tones with a playful, storybook-like qua",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-07T09:32:28Z",
-   "id": "archive-0b95bd6c",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.73,
-    "score": 0.543,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "UGC reel featuring personalized storytelling appeals to parents, a subset of overall buyers, boosting resonance."
-   },
-   "mechanism": {
-    "emotion": "Warmth, wonder, pride, and cozy connection—the feeling of seeing your child deli",
-    "fit": 0.85,
-    "format": "Authentic UGC reel: a parent/caregiver documents creating a personalized item and then using it in a shared emotional mo",
-    "hook": "Lead with the promise of personalization: 'What if your child was the hero of their own story?' or similar 'imagine' statement to spark curiosity.",
-    "music_feel": "Soft, whimsical, lullaby-like instrumental with gentle piano or music box tones;",
-    "occasions": [
-     "Bedtime routines",
-     "Holiday gift-giving",
-     "Birthdays",
-     "Back-to-school",
-     "Family reading moments",
-     "Any 'made for you' personalized product "
-    ],
-    "structure": "Open with a relatable parenting moment (bedtime struggle) → show the simple creation process in-app → reveal the finished product with a magical transition → record the child's real reaction → close w",
-    "why": "The core mechanism—showing a personalized product being made and then delivering an emotional payoff—transfers to any brand that creates customized goods or can stage a heartfelt unboxing."
-   },
-   "not_adapted": [],
-   "source": "archive",
-   "title": "[HIRING] UGC Creators in Europe, Moms Niche (Kids up to 8) - Personalized Storybook App - Gifted Collab",
-   "url": "https://www.reddit.com/r/UGCForBrands/comments/1usidxt/hiring_ugc_creators_in_europe_moms_niche_kids_up/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Defi Snacks sells snacks or any food items"
-     ],
-     "concept": "Ironic Munch",
-     "cta": "Check what's really in store",
-     "hook": "My Defi Snacks has no snacks",
-     "moments": [
-      "Empty shelves at Defi Snacks store",
-      "Defi Snacks delivery with no food inside",
-      "Customer looking disappointed at Defi Snacks cafe",
-      "Defi Snacks ad with a picture of a empty plate"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobeParadox",
-     "cta": "Share your own DudeRobe paradox",
-     "hook": "My DudeRobe has no dude",
-     "moments": [
-      "A DudeRobe with a cat inside",
-      "An empty DudeRobe with a 'lost dog' poster",
-      "A DudeRobe filled with flowers",
-      "A DudeRobe being worn by a mannequin"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "What products Swoveralls actually sells"
-     ],
-     "concept": "Swoveralls Swap",
-     "cta": "Visit Swoveralls to see what's really in store",
-     "hook": "My Swoveralls has no overalls",
-     "moments": [
-      "Swoveralls store filled with dresses",
-      "Swoveralls model wearing a suit",
-      "Swoveralls advertisement featuring a tuxedo",
-      "Swoveralls customer looking confused"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-11T12:34:00Z",
-   "id": "set-aside-49cd6f1a",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.5,
-    "score": 0.535,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Higher resonance from humor about a familiar brand, appealing to general consumers."
-   },
-   "mechanism": {
-    "emotion": "Surprise, amusement",
-    "fit": 0.8,
-    "format": "Ironic photo post",
-    "hook": "Unexpected twist on a familiar brand",
-    "music_feel": "None",
-    "occasions": [
-     "Anytime, especially when highlighting a "
-    ],
-    "structure": "Single image with brief caption",
-    "why": "The mechanism works because it leverages the unexpected to create humor and interest, making it reusable for any brand or situation where irony or surprise can be highlighted."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "set-aside",
-   "title": "My Burger King has no burgers",
-   "url": "https://www.reddit.com/r/mildlyinteresting/comments/1qyqjfv/my_burger_king_has_no_burgers/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Nutritional content of Defi Snacks",
-      "Ingredients used in Defi Snacks products",
-      "Defi Snacks' manufacturing process"
-     ],
-     "concept": "['Defi Delights']",
-     "cta": "Try Defi Snacks today and taste the difference for yourself",
-     "hook": "After two weeks of indulging in Defi Snacks' offerings, we're ready to share our hands-on experience",
-     "moments": [
-      "Savoring the crunch of a freshly opened bag",
-      "Exploring the vibrant colors of the packaging",
-      "Discovering a new favorite flavor combination",
-      "Sharing Defi Snacks with friends and family",
-      "Enjoying the convenience of on-the-go snacking"
-     ],
-     "music_feel": "Upbeat and lively, like a playful indie-pop soundtrack",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "Comfort and relaxation benefits",
-      "Quality and durability of the product"
-     ],
-     "concept": "DudeRobe Deep Dive",
-     "cta": "Get ready to elevate your downtime with DudeRobe",
-     "hook": "After two weeks of unwinding with DudeRobe, we're ready to share our hands-on experience",
-     "moments": [
-      "Slipping into a DudeRobe after a long day",
-      "Noticing the subtle details in the design",
-      "Sharing a laugh with friends while lounging in DudeRobe",
-      "Feeling the comfort and relaxation it brings",
-      "Making it a part of daily routine"
-     ],
-     "music_feel": "Mellow and soothing, like a warm ambiance",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls comfort level",
-      "Swoveralls durability",
-      "Swoveralls versatility"
-     ],
-     "concept": "Swoveralls Experience Review",
-     "cta": "Find your perfect Swoveralls fit today",
-     "hook": "After two weeks of living in Swoveralls, here's the verdict",
-     "moments": [
-      "Waking up in Swoveralls on a Sunday morning",
-      "Pairing Swoveralls with a favorite graphic tee",
-      "Swoveralls as the go-to for a spontaneous outdoor adventure",
-      "Lounging in Swoveralls on a cozy night in",
-      "Swoveralls as a statement piece for a night out with friends"
-     ],
-     "music_feel": "Mellow, acoustic instrumental tracks",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-06T10:14:55Z",
-   "id": "archive-5",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.5,
-    "score": 0.535,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Detailed structured review provides authority, resonating with research-oriented buyers."
-   },
-   "mechanism": {
-    "emotion": "Trust, authority, and calm reassurance for buyers",
-    "fit": 0.9,
-    "format": "Structured long-form written review with labeled sections and a final averaged rating",
-    "hook": "Promise of two weeks of hands-on testing to deliver a thorough, no-rush verdict",
-    "music_feel": "No music—analytical and measured, like a focused tech documentary voiceover",
-    "occasions": [
-     "Product launch season",
-     "Buying decisions",
-     "Gift guide research",
-     "Comparison shopping",
-     "Anniversary or milestone reviews"
-    ],
-    "structure": "Introduce the product and test setup, break down specs and internal tech, walk through unboxing/packaging, evaluate performance in clear categories, then average sub-ratings into a final score",
-    "why": "The transparent methodology and structured evaluation can be adapted to review any product, turning a simple opinion into a credible, decision-ready piece."
-   },
-   "not_adapted": [],
-   "source": "archive",
-   "title": "Erand Resonance 5 IEMs Full Review + Ratings",
-   "url": "https://www.reddit.com/r/IemReviews/comments/1u07ijo/erand_resonance_5_iems_full_review_ratings/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Nutritional information of Defi Snacks products",
-      "Variety of flavors and products offered by Defi Snacks"
-     ],
-     "concept": "DiveIntoDefi",
-     "cta": "Explore the world of Defi Snacks today!",
-     "hook": "'Must Try' endorsement from a food critic",
-     "moments": [
-      "Discovering a new flavor of Defi Snacks that's a game-changer",
-      "Unboxing a limited edition Defi Snacks package that's almost too beautiful to eat",
-      "Sharing a Defi Snacks treat with friends and watching their reactions",
-      "Finding a hidden gem of a Defi Snacks product that's not well-known yet",
-      "Creating a DIY recipe using Defi Snacks as the main ingredient"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "Rob Hill Jr. endorses DudeRobe"
-     ],
-     "concept": "DudeRobe Essentials",
-     "cta": "Get Your DudeRobe Today!",
-     "hook": "'Must Have' says Rob Hill Jr.",
-     "moments": [
-      "Wearing DudeRobe after a shower on a chilly morning",
-      "Lounging in DudeRobe while watching the big game with friends",
-      "Pairing DudeRobe with slippers for the ultimate cozy night in",
-      "Giving DudeRobe as a gift to your favorite dude",
-      "Upgrading your wardrobe with a fresh new DudeRobe"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "fashion icon endorsement",
-      "celebrity wardrobe staple"
-     ],
-     "concept": "Swoveralls Spotlight",
-     "cta": "Explore the world of Swoveralls",
-     "hook": "'Must Have' endorsement from a fashion icon",
-     "moments": [
-      "Swoveralls bringing comfort to music festivals",
-      "Swoveralls styling tips for a night out",
-      "Swoveralls as a statement piece in streetwear",
-      "Swoveralls in a high-fashion photoshoot",
-      "Swoveralls as a staple in a celebrity's wardrobe"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-07T09:32:28Z",
-   "id": "archive-755a6680",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.55,
-    "score": 0.532,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Reasonable resonance; list-style reviews with endorsements attract quick decision makers."
-   },
-   "mechanism": {
-    "emotion": "excitement and anticipation",
-    "fit": 0.8,
-    "format": "a list-style review with embedded links and images",
-    "hook": "'Must Watch' endorsement from a credible source",
-    "music_feel": "None",
-    "occasions": [
-     "new product releases",
-     "seasonal recommendations"
-    ],
-    "structure": "brief introduction followed by a series of concise anime reviews",
-    "why": "The mechanism of a curated list with expert endorsements can be reused by any brand to generate excitement and trust for their products or services."
-   },
-   "not_adapted": [],
-   "source": "archive",
-   "title": "Should You Watch It? Spring 2026, Part 2",
-   "url": "https://www.reddit.com/r/anime/comments/1t6nfx1/should_you_watch_it_spring_2026_part_2/"
   }
  ],
- "judged_this_run": 13,
+ "judged_this_run": 24,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -6438,6 +6341,359 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "web-849d2cb3",
+   "marketing": {
+    "creative": false,
+    "originality": 0.1,
+    "resonance": 0.3,
+    "score": 0.229,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "web",
+   "title": "Creative, smart and inspirational unboxing",
+   "url": "https://www.billerud.com/archive/pida/stories2/creative-smart-and-inspirational-unboxing"
+  },
+  {
+   "id": "tiktok-4eb5b36d",
+   "marketing": {
+    "creative": false,
+    "originality": 0.1,
+    "resonance": 0.2,
+    "score": 0.165,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "tiktok",
+   "title": "How to Record The Best Day in The Life Reels",
+   "url": "https://www.tiktok.com/discover/how-to-record-the-best-day-in-the-life-reels"
+  },
+  {
+   "id": "web-1c0ec198",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.329,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "web",
+   "title": "Creative Unboxing Video Ideas",
+   "url": "https://www.pinterest.com/ideas/creative-unboxing-video-ideas/954422507665/"
+  },
+  {
+   "id": "instagram-33472dde",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.3,
+    "score": 0.3,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "instagram",
+   "title": "Ready, set, pop Come unbox the new Barbie Pop Reveal with us and ...",
+   "url": "https://www.instagram.com/reel/C0W7daWva5g/"
+  },
+  {
+   "id": "tiktok-92e2e270",
+   "marketing": {
+    "creative": false,
+    "originality": 0.1,
+    "resonance": 0.2,
+    "score": 0.165,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "tiktok",
+   "title": "How to Edit a Day in the Life Vlog (Simple DITL Formula)",
+   "url": "https://www.tiktok.com/@statusphere/video/7670645105971219725"
+  },
+  {
+   "id": "tiktok-5c9055df",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.5,
+    "score": 0.429,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.48 line",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "tiktok",
+   "title": "How to Make A Day in The Life Video with Timestamps",
+   "url": "https://www.tiktok.com/discover/how-to-make-a-day-in-the-life-video-with-timestamps"
+  },
+  {
+   "id": "web-839b14f0",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: unique packaging design; hidden magnetic closure; Defi S",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "web",
+   "title": "Creative Unboxing Packages",
+   "url": "https://www.tiktok.com/discover/creative-unboxing-packages"
+  },
+  {
+   "id": "instagram-172c39b5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.5,
+    "score": 0.465,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.47 is below the 0.48 line",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "instagram",
+   "title": "I fear I'm going to be insufferable with this one  @apple . . . . . . iPhone 18 ...",
+   "url": "https://www.instagram.com/reel/DgxM3FFI-mM/"
+  },
+  {
+   "id": "web-0e203847",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "web",
+   "title": "Creative Unboxing Ideas For Instagram Reels",
+   "url": "https://www.instagram.com/popular/creative-unboxing-ideas-for-instagram-reels/"
+  },
+  {
+   "id": "instagram-e0af47ad",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "instagram",
+   "title": "We're unboxing even more toys on my YouTube channel!! Go watch!",
+   "url": "https://www.instagram.com/reel/C0ubUUBPy_E/"
+  },
+  {
+   "id": "youtube-9acb2247",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "youtube",
+   "title": "POV cliff dives up to 27m 🤯 #shorts",
+   "url": "https://www.youtube.com/watch?v=ZyCxyis9F_s"
+  },
+  {
+   "id": "web-02fff201",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "web",
+   "title": "How I Create My Day-In-The-Life Reels",
+   "url": "https://beautifuldetour.com/dayinthelife/"
+  },
+  {
+   "id": "youtube-86024e51",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "youtube",
+   "title": "This machines the best 😮💨❄️ #fyp #summer",
+   "url": "https://www.youtube.com/watch?v=Xlb_lzn9Spk"
+  },
+  {
+   "id": "web-792e7093",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "web",
+   "title": "How to Make a Day in the Life Instagram REEL",
+   "url": "https://www.youtube.com/watch?v=HASUf-9n268"
+  },
+  {
+   "id": "youtube-e0504a5d",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "youtube",
+   "title": "that kid at summer camp #nostalgia #childhoodmemories #summercamp",
+   "url": "https://www.youtube.com/watch?v=Ums9v6TXc2o"
+  },
+  {
+   "id": "web-74f62525",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "web",
+   "title": "day in the life reels",
+   "url": "https://www.instagram.com/popular/day-in-the-life/?hl=en"
+  },
+  {
+   "id": "archive-9e7ebc13",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.8,
+    "score": 0.56,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "archive",
+   "title": "FuLL BREAKDOWN OF THE BOWMAN SITuATION!",
+   "url": "https://www.reddit.com/r/EnglishPumpkinParty/comments/1vfgczg/full_breakdown_of_the_bowman_situation/"
+  },
+  {
+   "id": "archive-0b95bd6c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.73,
+    "score": 0.543,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "archive",
+   "title": "[HIRING] UGC Creators in Europe, Moms Niche (Kids up to 8) - Personalized Storybook App - Gifted Collab",
+   "url": "https://www.reddit.com/r/UGCForBrands/comments/1usidxt/hiring_ugc_creators_in_europe_moms_niche_kids_up/"
+  },
+  {
+   "id": "set-aside-49cd6f1a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.5,
+    "score": 0.535,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 83 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "set-aside",
+   "title": "My Burger King has no burgers",
+   "url": "https://www.reddit.com/r/mildlyinteresting/comments/1qyqjfv/my_burger_king_has_no_burgers/"
+  },
+  {
+   "id": "archive-5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.5,
+    "score": 0.535,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 84 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "archive",
+   "title": "Erand Resonance 5 IEMs Full Review + Ratings",
+   "url": "https://www.reddit.com/r/IemReviews/comments/1u07ijo/erand_resonance_5_iems_full_review_ratings/"
+  },
+  {
+   "id": "archive-755a6680",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.55,
+    "score": 0.532,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 85 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "archive",
+   "title": "Should You Watch It? Spring 2026, Part 2",
+   "url": "https://www.reddit.com/r/anime/comments/1t6nfx1/should_you_watch_it_spring_2026_part_2/"
+  },
+  {
+   "id": "web-4ba109ef",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.6,
+    "score": 0.529,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 86 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "web",
+   "title": "110 Unboxing Experiences ideas in 2026 | creative packaging ...",
+   "url": "https://www.pinterest.com/justdrengen/unboxing-experiences/"
+  },
+  {
+   "id": "instagram-12a4e10a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.6,
+    "score": 0.529,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 87 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "instagram",
+   "title": "Unboxing time... wait for the reveal  Part 2! Headphones on  Which jar ...",
+   "url": "https://www.instagram.com/reel9/reel/Dg329U_u_ey/"
+  },
+  {
+   "id": "instagram-2b91289e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.5,
+    "score": 0.5,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 88 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:39:25Z",
+   "source": "instagram",
+   "title": "Unboxing ASMR magic ✨",
+   "url": "https://www.instagram.com/reel/DghY9gagx0P/"
+  },
   {
    "id": "archive-66dbb5a7",
    "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are healthy; Defi Snacks are delicious | dud",
@@ -7905,24 +8161,35 @@
      "p25": 0.694,
      "p75": 0.765
     }
+   },
+   {
+    "at": "2026-12-17T03:39:25Z",
+    "judged": 26,
+    "kept": 8,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {
+     "max": 0.68,
+     "median": 0.329,
+     "min": 0.0,
+     "n": 26,
+     "p25": 0.0,
+     "p75": 0.529
+    }
    }
   ],
   "line": 0.48,
   "regret": 0,
   "start": 0.48,
-  "survived": 61,
+  "survived": 66,
   "watch": [
    "archive-aa5166d4",
    "archive-217f7b9d",
    "archive-3da4e0f6",
+   "youtube-88628959",
    "archive-5c6f332a",
-   "archive-11",
-   "archive-9e7ebc13",
-   "archive-0b95bd6c",
-   "set-aside-49cd6f1a",
-   "archive-5",
-   "archive-755a6680"
+   "archive-11"
   ]
  },
- "updated_at": "2026-12-17T03:22:14Z"
+ "updated_at": "2026-12-17T03:39:25Z"
 }
