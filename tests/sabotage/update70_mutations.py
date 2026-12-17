@@ -152,7 +152,7 @@ U70 = [
     ('u70-rd-words', 'contentintel/story_refresh.py', '|secret[=: ]+|password[=: ]+', '', 'a secret or a password after its name reaches the log'),
     ('u70-rd-fd', 'contentintel/foundation.py', '{redact(str(exc))[:300]}', '{str(exc)[:300]}', 'the chain prints a key from an error'),
     ('u70-cl-fallback', 'contentintel/batch2_cli.py', 'report=report, fallback="contradicts", max_calls=args.max_calls or None)', 'report=report, fallback="unrelated", max_calls=args.max_calls or None)', 'a pair the re-check could not reach is taken back'),
-    ('u70-cl-refresh-calls', 'contentintel/batch2_cli.py', 'max_calls=args.max_calls or 48)', 'max_calls=args.max_calls or None)', 'the refresh has no default call limit'),
+    ('u70-cl-refresh-calls', 'contentintel/batch2_cli.py', 'max_calls=args.max_calls or 48, max_seconds=args.max_seconds)', 'max_calls=args.max_calls or None, max_seconds=args.max_seconds)', 'the refresh has no default call limit'),
     ('u70-jl-map', 'contentintel/services.py', '"foundation": "foundation_json",', '"foundation": "general_json",', 'the chain asks the general lane, not its own ranked one'),
     ('u70-jl-fallback', 'contentintel/services.py', 'lane not in getattr(stack[0], "lanes", {lane: 1}):', 'lane not in {lane: 1}:', "an install without the job's lane fails instead of using the general one"),
     ('u70-jl-extract', 'contentintel/story_refresh.py', 'for_job(claude, "story_extract").json_task(EXTRACT_SYSTEM,', 'claude.json_task(EXTRACT_SYSTEM,', 'the extraction does not ask its own lane'),
@@ -565,7 +565,7 @@ U73V = [
     ('u73v-merge-delete', '.github/scripts/merge-json-conflict.py', '            elif not (in_b and base[key] == mine[key]):', '            elif True:', 'a key the other run deleted comes back'),
     ('u73v-builtby', 'contentintel/brief.py', '        route = list(getattr(client, "calls", []))[seen_calls:]', '        route = []', 'the record never says who wrote the brief'),
     ('u73v-revision', 'contentintel/brief.py', '"revision": ((revise_of or {}).get("revision") or 0) + 1 if revise_of else 0,', '"revision": 0,', 'a revision does not say which round it is'),
-    ('u73v-revise-prompt', 'contentintel/brief.py', '        raw = counted_json(claude, budget, BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt, 6000)', '        raw = counted_json(claude, budget, BRIEF_SYSTEM, prompt, 6000)', 'a revision is asked as if it were a new brief'),
+    ('u73v-revise-prompt', 'contentintel/brief.py', '        raw = counted_json(claude, budget, BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt, 6000, **_cap)', '        raw = counted_json(claude, budget, BRIEF_SYSTEM, prompt, 6000, **_cap)', 'a revision is asked as if it were a new brief'),
     ('u73v-script-lines', 'contentintel/brief.py', '            return ("\\n".join(parts) if lines else " ".join(parts))[:limit]', '            return " ".join(parts)[:limit]', 'a script list is flattened into one line'),
     ('u73v-blocked-claim', 'contentintel/brief.py', ' + (" (BLOCKED claim: remove it, never restate it)" if v.get("rule") == "claims-gate" or "BLOCKED" in v["message"] else "")', '', 'a revision is not told to remove a blocked claim'),
     ('u73v-rules-scope', 'contentintel/rules.py', '        if item.get("scopes") and scope not in item["scopes"]:', '        if False:', 'a phrase banned only in the hook is banned everywhere'),
@@ -1868,3 +1868,22 @@ U107A = [
     ('u107-partial', 'contentintel/intel_cli.py', 'if judged_now == 0:', 'if False:', 'Inspiration ends plain green with nothing judged'),
     ('u107-qw-new', '.github/workflows/queue-watch.yml', '-ge "$(date -u -d \'26 hours ago\' +%s)"', '-ge 0', 'old lost runs warn again every day'),
 ]
+
+U108A = [
+    ('u108-save-timeout', '.github/workflows/collect.yml', 'timeout-minutes: 25              # FOLLOW-UP 53', 'timeout-minutes: 600              # FOLLOW-UP 53', 'a hung AI loop is no longer cut'),
+    ('u108-save-push', '.github/workflows/collect.yml', 'bash .github/scripts/push-with-retry.sh && echo "PRIMARY SAVE:', 'echo "PRIMARY SAVE:', 'the primary result is committed but never pushed before the AI loop'),
+    ('u108-ai-label', 'contentintel/ai_secondary.py', 'return f"AI scout angle: ', 'return f"scout angle: ', 'AI items are not labelled as the secondary way'),
+    ('u108-two-scores', 'contentintel/ai_secondary.py', '"relevance_score": relevance, "resonance_score": resonance,', '"relevance_score": relevance, "resonance_score": relevance,', 'the two scores collapse into one'),
+    ('u108-resonance-line', 'contentintel/ai_secondary.py', 'if item["resonance_score"] < min_resonance:', 'if False:', 'weak AI items are brought into the Idea Bank'),
+    ('u108-never-removes', 'contentintel/quality.py', 'it["cluster_of"] = home["id"]', 'it["cluster_of"] = home["id"]; it["state"] = "removed"', 'the quality layer removes near-copies'),
+    ('u108-mmr', 'contentintel/quality.py', 'val = lam * strong[id(c)] - (1 - lam) * sim', 'val = lam * strong[id(c)]', 'the surfaced set ignores diversity'),
+    ('u108-old', 'contentintel/quality.py', 'age > cfg["old_days"] else ""', 'age > 99999 else ""', 'decade-old posts are not labelled old'),
+    ('u108-theme', 'contentintel/quality.py', 'if n >= 5 and count / n >= cfg["theme_share_warn"]:', 'if False:', 'one dominating theme prints no warning'),
+    ('u108-explore', 'contentintel/quality.py', 'want_explore, want_wild = int(round(n * cfg["explore_share"])), int(round(n * cfg["wildcard_share"]))', 'want_explore, want_wild = 0, 0', 'no share is reserved for exploration'),
+    ('u108-cap-line', 'contentintel/two_way.py', 'if used >= cap:', 'if used > cap:', 'a used-up Apify month is not said loudly'),
+    ('u108-saved-claim', 'contentintel/two_way.py', 'saved (committed) in its own step before', 'saved before', 'the summary claims a save that was not a separate commit'),
+    ('u108-writer-share', 'contentintel/brief.py', 'if revise or not _minutes else', 'if True else', 'the first brief draft can use the whole time budget'),
+    ('u108-breadth', 'contentintel/quality.py', 'if len(refs) >= 4 and themes and themes[0][1] / len(refs) >= 0.6:', 'if False:', 'an all-one-theme Inspiration run prints no warning'),
+    ('u108-primary-pinned', 'contentintel/collectors.py', 'def _gather(browser, source, site_cfg, scrolls, pause, max_items):\n    """Read a results page', 'def _gather(browser, source, site_cfg, scrolls, pause, max_items):\n    """Read the results page', 'the primary collector code changes (pinned to ad177f9)'),
+]
+
