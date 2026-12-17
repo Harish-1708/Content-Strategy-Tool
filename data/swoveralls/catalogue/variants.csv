@@ -40,7 +40,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991490671,XL / Bordeaux,Size=XL; Color=Bordeaux,SWPANTSCORD-781-XL,129.00,,false
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991523439,2XL / Bordeaux,Size=2XL; Color=Bordeaux,SWPANTSCORD-781-2XL,129.00,,false
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991556207,3XL / Bordeaux,Size=3XL; Color=Bordeaux,SWPANTSCORD-781-3XL,129.00,,true
-15347005489263,Corduroy Swoveralls - Bordeaux,53755991588975,4XL / Bordeaux,Size=4XL; Color=Bordeaux,SWPANTSCORD-781-4XL,129.00,,true
+15347005489263,Corduroy Swoveralls - Bordeaux,53755991588975,4XL / Bordeaux,Size=4XL; Color=Bordeaux,SWPANTSCORD-781-4XL,129.00,,false
 15347005325423,Corduroy Swoveralls - Forest Green,53755990311023,S / Forest Green,Size=S; Color=Forest Green,SWPANTSCORD-002-S,129.00,,false
 15347005325423,Corduroy Swoveralls - Forest Green,53755990343791,M / Forest Green,Size=M; Color=Forest Green,SWPANTSCORD-002-M,129.00,,true
 15347005325423,Corduroy Swoveralls - Forest Green,53755990376559,L / Forest Green,Size=L; Color=Forest Green,SWPANTSCORD-002-L,129.00,,true
@@ -161,7 +161,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 3223525392484,Swoveralls - Dark Athletic Grey,26289326030948,2XL / Dark Athletic Grey,Size=2XL; Color=Dark Athletic Grey,20-2XL-DGRY,89.00,,true
 3223525392484,Swoveralls - Dark Athletic Grey,26289326063716,3XL / Dark Athletic Grey,Size=3XL; Color=Dark Athletic Grey,20-3XL-DGRY,89.00,,true
 3223525392484,Swoveralls - Dark Athletic Grey,40859029045359,4XL / Dark Athletic Grey,Size=4XL; Color=Dark Athletic Grey,20-4XL-DGRY,89.00,,true
-15607981703279,Swoveralls - Dino Forest Green,67789203636335,XS / Dino Forest Green,Size=XS; Color=Dino Forest Green,SWPANTS2-GNJ-XS,110.00,,true
+15607981703279,Swoveralls - Dino Forest Green,67789203636335,XS / Dino Forest Green,Size=XS; Color=Dino Forest Green,SWPANTS2-GNJ-XS,110.00,,false
 15607981703279,Swoveralls - Dino Forest Green,67789203669103,S / Dino Forest Green,Size=S; Color=Dino Forest Green,SWPANTS2-GNJ-S,110.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203701871,M / Dino Forest Green,Size=M; Color=Dino Forest Green,SWPANTS2-GNJ-M,110.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203734639,L / Dino Forest Green,Size=L; Color=Dino Forest Green,SWPANTS2-GNJ-L,110.00,,true
@@ -251,7 +251,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15345988632687,Swoveralls - NASA,53753238945903,3XL / NASA,Size=3XL; Color=NASA,SWPANTS-WHN-3XL,110.00,,true
 15345988632687,Swoveralls - NASA,53753238978671,4XL / NASA,Size=4XL; Color=NASA,SWPANTS-WHN-4XL,110.00,,true
 3223501733988,Swoveralls - Navy,32104704999535,XXS / Navy,Size=XXS; Color=Navy,20-XXS-NVY,89.00,,true
-3223501733988,Swoveralls - Navy,26289291722852,XS / Navy,Size=XS; Color=Navy,20-XS-NVY,89.00,,true
+3223501733988,Swoveralls - Navy,26289291722852,XS / Navy,Size=XS; Color=Navy,20-XS-NVY,89.00,,false
 3223501733988,Swoveralls - Navy,26289294770276,S / Navy,Size=S; Color=Navy,20-S-NVY,89.00,,true
 3223501733988,Swoveralls - Navy,26289273045092,M / Navy,Size=M; Color=Navy,20-MED-NVY,89.00,,true
 3223501733988,Swoveralls - Navy,26289273143396,L / Navy,Size=L; Color=Navy,20-LRG-NVY,89.00,,true

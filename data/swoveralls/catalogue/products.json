@@ -1470,7 +1470,7 @@
      "title": "3XL / Bordeaux"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755991588975,
      "options": [
@@ -5917,7 +5917,7 @@
    "variant_count": 8,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 67789203636335,
      "options": [
@@ -8824,7 +8824,7 @@
      "title": "XXS / Navy"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 26289291722852,
      "options": [
