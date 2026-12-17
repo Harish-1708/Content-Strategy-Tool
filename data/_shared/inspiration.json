@@ -2,6 +2,124 @@
  "items": [
   {
    "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Shift",
+     "cta": "Explore the unexpected with Swoveralls",
+     "hook": "What's behind the seam?",
+     "moments": [
+      "A close-up of a Swoveralls tag morphs into a maze",
+      "A model wearing Swoveralls walks through a doorway that changes color and pattern",
+      "A Swoveralls pocket turns into a puzzle that rearranges itself",
+      "A person tries to grab a Swoveralls item but it disappears and reappears elsewhere"
+     ],
+     "music_feel": "Ambient electronic with unpredictable beats",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-90abfeb9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.9,
+    "resonance": 0.8,
+    "score": 0.835,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This dynamic screen display mechanism could stop Defi Snacks, DudeRobe, and Swoveralls customers in their tracks, evoking curiosity and intrigue with its constantly changing visuals and continuous mot"
+   },
+   "mechanism": {
+    "emotion": "Curiosity, intrigue, mild frustration",
+    "fit": 0.6,
+    "format": "Dynamic screen display",
+    "hook": "Unexpected, constantly changing visuals",
+    "music_feel": "Ambient electronic or none",
+    "occasions": [
+     "Retail displays",
+     "Product launches",
+     "In-store experiences"
+    ],
+    "structure": "Continuous motion, no static representation",
+    "why": "Dynamic visuals create curiosity and engagement, making the audience want to learn more."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Variety of flavors; Unique textures; Surprising shapes",
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe has multiple color options; DudeRobe has a unique material; DudeRobe can be worn in various settings"
+   ],
+   "signals": {},
+   "source": "set-aside",
+   "title": "Walgreens replaced their freezer window panels with screens that constantly flash/move and don't even accurately represent what's inside the fridge",
+   "url": "https://www.reddit.com/r/CrappyDesign/comments/oli1g0/walgreens_replaced_their_freezer_window_panels/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Deli Dash",
+     "cta": "Apply now to become a Defi Snacks hero",
+     "hook": "'Snack Savior Wanted'",
+     "moments": [
+      "You trip on a giant chip bag",
+      "A customer asks for a snack recommendation and you accidentally suggest a non-existent flavor",
+      "You get stuck in a vending machine",
+      "A snack food machine starts dispensing snacks uncontrollably"
+     ],
+     "music_feel": "Upbeat and quirky",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Saga",
+     "cta": "Join the Swoveralls crew and expect the unexpected",
+     "hook": "'Wanted: Swoveralls Savior'",
+     "moments": [
+      "You trip on a Swoveralls onesie and face-plant into a pile of soft, cozy fabrics",
+      "A Swoveralls-clad friend photobombs your serious work meeting with a goofy dance",
+      "You discover a hidden talent for juggling Swoveralls packages while riding a unicycle"
+     ],
+     "music_feel": "Quirky and upbeat",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-ceb57d82",
+   "marketing": {
+    "creative": true,
+    "originality": 0.9,
+    "resonance": 0.8,
+    "score": 0.835,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This interactive story format with an unconventional job setting and humorous tone could resonate well with our target audience of Defi Snacks, DudeRobe, and Swoveralls buyers who likely enjoy quirky "
+   },
+   "mechanism": {
+    "emotion": "'humor and surprise'",
+    "fit": 0.8,
+    "format": "It's an interactive story with a unique job setting",
+    "hook": "'unconventional job description'",
+    "music_feel": "None",
+    "occasions": [
+     "fantasy",
+     "comedy",
+     "gaming"
+    ],
+    "structure": "'user as a character in a fictional scenario'",
+    "why": "The mechanism of presenting an unusual job or scenario can be reused by any brand to create engaging and humorous content."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is soft and fluffy; DudeRobe can absorb smells"
+   ],
+   "signals": {},
+   "source": "set-aside",
+   "title": "Green Glades Cowgirl Farm [Facesitting][Fart][Smothering]",
+   "url": "https://www.reddit.com/r/EFROchatbots/comments/1ssqsg1/green_glades_cowgirl_farm/"
+  },
+  {
+   "adapted": {
     "defi_snacks": {
      "claims_needed": [],
      "concept": "Nostalgic Bites",
@@ -71,6 +189,71 @@
    "source": "youtube",
    "title": "👁️☁️Dreamcore/Weirdcore/Traumacore/Nostalgiacore all in one video",
    "url": "https://www.youtube.com/watch?v=_p9YMANvnxw"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Nostalgic Munchies",
+     "cta": "Unleash your imagination and indulge in the playful world of Defi Snacks",
+     "hook": "What if your favorite Defi Snacks had a secret life?",
+     "moments": [
+      "A potato chip as a rockstar, shredding on a guitar",
+      "A bag of popcorn as a time-traveler, exploring ancient civilizations",
+      "A mysterious snack packet as a superhero, saving the city from boredom"
+     ],
+     "music_feel": "Upbeat and quirky",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Reimagined",
+     "cta": "Imagine the endless possibilities with Swoveralls",
+     "hook": "What if Swoveralls' comfort met unexpected worlds?",
+     "moments": [
+      "Swoveralls on a giant, lounging in a cloud",
+      "A futuristic city where Swoveralls are the uniform",
+      "A fantasy realm where Swoveralls-clad heroes save the day",
+      "Swoveralls as the attire for a group of friends on a magical adventure"
+     ],
+     "music_feel": "Whimsical and adventurous",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-cbc3a35b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.765,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This fandom art mechanism taps into nostalgia and playfulness, offering a unique twist on familiar characters that can spark fan engagement and creative inspiration, making it a compelling format for "
+   },
+   "mechanism": {
+    "emotion": "Nostalgia and playfulness",
+    "fit": 0.8,
+    "format": "Fandom art with character reimaginings",
+    "hook": "Unique twist on familiar characters",
+    "music_feel": "None",
+    "occasions": [
+     "Fan engagement",
+     "Creative inspiration",
+     "Nostalgic content"
+    ],
+    "structure": "Description of creative process and character design choices",
+    "why": "This mechanism works because it taps into fans' affection for the original characters and invites them to reimagine and reinterpret, making it reusable for any brand with a strong fanbase."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe provides comfort"
+   ],
+   "signals": {},
+   "source": "set-aside",
+   "title": "Drew some non-human characters as humans (and vice-versa)",
+   "url": "https://www.reddit.com/r/adultswim/comments/1uq9l4v/drew_some_nonhuman_characters_as_humans_and/"
   },
   {
    "adapted": {
@@ -480,6 +663,194 @@
    "source": "archive",
    "title": "Review of a Fantasy Sex Doll ( Grace The Red Alien from Dolls Castle )",
    "url": "https://www.reddit.com/r/SexDolls/comments/1u7fmkz/review_of_a_fantasy_sex_doll_grace_the_red_alien/"
+  },
+  {
+   "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobeRevamp",
+     "cta": "Help me find the perfect DudeRobe to match my new vibe",
+     "hook": "Just got back from the most epic wellness retreat and I'm feeling like a new person, but my old robe is holding me back",
+     "moments": [
+      "waking up in a cozy DudeRobe after a refreshing morning meditation",
+      "realizing my old robe doesn't match my newfound zen",
+      "imagining a fresh start with a plush new DudeRobe",
+      "envisioning a relaxing evening in a DudeRobe, surrounded by good books and warm tea"
+     ],
+     "music_feel": "Mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "SwoverallsRevamp",
+     "cta": "Join me in exploring Swoveralls for a wardrobe refresh",
+     "hook": "After a life-changing health journey, I'm left wondering how to rebuild my wardrobe with Swoveralls",
+     "moments": [
+      "Purging clothes that no longer fit",
+      "Discovering Swoveralls' versatility",
+      "Trying on a pair for the first time",
+      "Feeling confident in my new look",
+      "Receiving compliments from friends and family"
+     ],
+     "music_feel": "Upbeat and inspirational",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-fda844be",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.729,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This mechanism combines a relatable personal story with a clear problem statement and a transformative life event, making it a compelling and engaging format for audiences looking for fashion advice a"
+   },
+   "mechanism": {
+    "emotion": "Vulnerability, excitement, and uncertainty",
+    "fit": 0.8,
+    "format": "A personal, relatable story with a clear problem statement",
+    "hook": "A transformative life event (health recovery) leading to a wardrobe overhaul",
+    "music_feel": "None",
+    "occasions": [
+     "life transitions",
+     "self-improvement",
+     "fashion advice"
+    ],
+    "structure": "Introduction to the problem, brief background, current state, and a call for advice",
+    "why": "The mechanism of sharing a personal struggle and seeking advice can be reused by any brand to create engaging and relatable content, especially in the context of self-improvement and transformation"
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are healthy; Defi Snacks offer a range of flavors; Defi Snacks are a good alternative to junk food"
+   ],
+   "signals": {},
+   "source": "set-aside",
+   "title": "I need to re-buy most of my wardrobe. Where to start?",
+   "url": "https://www.reddit.com/r/femalefashionadvice/comments/1uu3qvg/i_need_to_rebuy_most_of_my_wardrobe_where_to_start/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Deli Delight",
+     "cta": "Discover the delightful world of Defi Snacks",
+     "hook": "I once received a 'thoughtful' gift from a friend - a year's supply of Defi Snacks",
+     "moments": [
+      "I was excited to dive in, but soon realized I had no idea what to do with so many snacks",
+      "As I explored the flavors, I started to appreciate the variety",
+      "But then I began to wonder, would I ever finish them all?",
+      "I decided to share with friends and family, and it turned into a fun snack-tasting party",
+      "Now I'm curious, what other delicious surprises does Defi Snacks have in store?"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-cc3a176b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.729,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This mechanism combines a relatable situation with a surprising and humorous twist, making it a potentially engaging and memorable ad or social content format for audiences who enjoy lighthearted and "
+   },
+   "mechanism": {
+    "emotion": "Curiosity, amusement, and a hint of disappointment",
+    "fit": 0.8,
+    "format": "A personal anecdote with a relatable situation",
+    "hook": "A surprising and humorous gift reveal",
+    "music_feel": "None",
+    "occasions": [
+     "Relationship discussions",
+     "Gift-giving seasons",
+     "Humorous storytelling"
+    ],
+    "structure": "A narrative with context, a turning point, and a question",
+    "why": "The mechanism of sharing a personal, relatable story with a unexpected twist can be reused by any brand to create engaging and humorous content that sparks conversation and empathy."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is comfortable",
+    "swoveralls: the adaptation wrote the brand as 'overalls' instead of 'Swoveralls'"
+   ],
+   "signals": {},
+   "source": "set-aside",
+   "title": "Would you interpret this as a “low effort” Christmas gift? 🎄🎁",
+   "url": "https://www.reddit.com/r/AskWomenOver30/comments/1py6j3p/would_you_interpret_this_as_a_low_effort/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Warmth in Every Bite",
+     "cta": "Find your comfort in every bite with Defi Snacks",
+     "hook": "In the quiet moments, I find my comfort",
+     "moments": [
+      "reaching for a Defi Snacks packet on a rainy day",
+      "sharing Defi Snacks with loved ones on a cozy night",
+      "enjoying Defi Snacks during a solo hike",
+      "savoring the taste of Defi Snacks after a long day",
+      "creating memories with Defi Snacks at a family gathering"
+     ],
+     "music_feel": "mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Warmth of Swoveralls",
+     "cta": "Wrap yourself in the warmth of Swoveralls",
+     "hook": "In the quiet moments, I find my comfort",
+     "moments": [
+      "laughing with friends on a cozy night in",
+      "finding the perfect fit",
+      "sharing a warm smile with a loved one",
+      "enjoying a peaceful morning",
+      "creating unforgettable memories"
+     ],
+     "music_feel": "mellow acoustic",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-8fb5760c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.729,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This character-driven narrative format with emotional introspection and slow reveal could create a strong emotional connection with our target audience, making them more likely to engage with our bran"
+   },
+   "mechanism": {
+    "emotion": "warmth",
+    "fit": 0.8,
+    "format": "['narrative', 'character-driven']",
+    "hook": "emotional introspection",
+    "music_feel": "mellow",
+    "occasions": [
+     "relationship moments",
+     "reflective scenes"
+    ],
+    "structure": "slow reveal",
+    "why": "The mechanism of using a character's introspective moment to reveal their emotional state and the gentle, non-judgmental atmosphere of the scene can be reused in various contexts to create a sense of "
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is soft; DudeRobe is comfortable"
+   ],
+   "signals": {},
+   "source": "set-aside",
+   "title": "High Hopes (pt.7)",
+   "url": "https://www.reddit.com/r/abdlstories/comments/1tl6qti/high_hopes_pt7/"
   },
   {
    "adapted": {
@@ -2479,6 +2850,139 @@
    "source": "archive",
    "title": "how i find outlier videos in my niche (steal the skeleton, not the content)",
    "url": "https://www.reddit.com/r/aitubers/comments/1vmii6w/how_i_find_outlier_videos_in_my_niche_steal_the/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Funny Munchies",
+     "cta": "Try Defi Snacks and make your day a little brighter",
+     "hook": "I was having a crazy day, and all I wanted was a snack to turn it around",
+     "moments": [
+      "I stumbled upon Defi Snacks in my pantry",
+      "I tried one and it was love at first bite",
+      "My family and friends were all curious about the delicious smell",
+      "We ended up having an impromptu snack party"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Moments",
+     "cta": "Wrap yourself in awesome, every day",
+     "hook": "I was having the worst morning ever, until I put it on",
+     "moments": [
+      "spilling coffee all over my shirt",
+      "tripping on my cat",
+      "getting a surprise visit from my in-laws",
+      "putting on my DudeRobe and suddenly feeling like a boss",
+      "laughing at my own ridiculousness"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-46932651",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This conversational tone and relatable everyday situation with an unexpected twist could work well in ads for Defi Snacks, DudeRobe, and Swoveralls, especially during winter and holiday seasons, to cr"
+   },
+   "mechanism": {
+    "emotion": "Warmth and humor",
+    "fit": 0.8,
+    "format": "A personal anecdote told in a conversational tone",
+    "hook": "A relatable everyday situation with an unexpected twist",
+    "music_feel": "None",
+    "occasions": [
+     "winter",
+     "holiday season",
+     "community-focused events"
+    ],
+    "structure": "A narrative with a clear setup, buildup, and payoff",
+    "why": "The mechanism of sharing a heartwarming, humorous story about an everyday encounter can be reused by any brand to create a sense of community and connection with their audience."
+   },
+   "not_adapted": [
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are the most comfortable thing to wear"
+   ],
+   "signals": {},
+   "source": "set-aside",
+   "title": "Meeting a neighbor",
+   "url": "https://www.reddit.com/r/jobudstories/comments/1py58d7/meeting_a_neighbor/"
+  },
+  {
+   "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Moments",
+     "cta": "Wrap yourself in comfort with DudeRobe",
+     "hook": "I never thought I'd find my happy place in a robe",
+     "moments": [
+      "lazy Sunday mornings",
+      "cozy nights by the fireplace",
+      "post-workout relaxation",
+      "family movie nights"
+     ],
+     "music_feel": "mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Moment",
+     "cta": "Find your Swoveralls moment",
+     "hook": "I still remember the first time I wore Swoveralls and felt like I was home",
+     "moments": [
+      "laughing with friends in Swoveralls on a spontaneous road trip",
+      "having a family game night in cozy Swoveralls",
+      "wearing Swoveralls on a first date and feeling confident",
+      "passing down Swoveralls to the next generation"
+     ],
+     "music_feel": "mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-152e23ee",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This confessional format with a relatable setup and unexpected twist could create an intimate connection with audiences, making them more receptive to our brands like Defi Snacks, DudeRobe, and Swover"
+   },
+   "mechanism": {
+    "emotion": "intimacy, vulnerability, and excitement",
+    "fit": 0.8,
+    "format": "['personal anecdote', 'confessional']",
+    "hook": "relatable setup and unexpected twist",
+    "music_feel": "mellow and sentimental",
+    "occasions": [
+     "summer",
+     "new beginnings",
+     "self-discovery"
+    ],
+    "structure": "vulnerable introduction, backstory, and revelation",
+    "why": "The mechanism of sharing a personal and vulnerable story with a unexpected twist can be reused by any brand to create a sense of intimacy and connection with their audience."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: unique flavors; high-quality ingredients"
+   ],
+   "signals": {},
+   "source": "set-aside",
+   "title": "Dreams do come true",
+   "url": "https://www.reddit.com/r/abdlstories/comments/1v99436/dreams_do_come_true/"
   },
   {
    "adapted": {
@@ -4835,6 +5339,141 @@
   },
   {
    "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "['Swoveralls Emergency']",
+     "cta": "Please, if you have any suggestions, share them with me and let's get my kid to safety",
+     "hook": "I'm writing this with shaking hands, my kid is stuck in the backyard and I need your help!",
+     "moments": [
+      "My little one was playing outside in their Swoveralls, but now they're trapped behind a fallen tree",
+      "The storm is getting worse and I'm getting desperate",
+      "I've tried to lift the tree, but it's too heavy",
+      "I'm counting on you, please help me find a way to get my kid to safety",
+      "Every minute counts, please share any ideas you have"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-7d3f23ea",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.8,
+    "score": 0.588,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This mechanism could work for our audiences as it creates a sense of urgency and desperation, which can be leveraged to promote products like Defi Snacks, DudeRobe, or Swoveralls as essential items du"
+   },
+   "mechanism": {
+    "emotion": "Urgency, desperation, and hope",
+    "fit": 0.8,
+    "format": "A personal, urgent, and desperate plea for help on a social media platform",
+    "hook": "A life-or-death situation that grabs the reader's attention",
+    "music_feel": "None",
+    "occasions": [
+     "emergency",
+     "crisis",
+     "natural disaster"
+    ],
+    "structure": "A narrative of a critical event with a clear problem and a call to action",
+    "why": "The mechanism of a personal and urgent plea for help can be reused by any brand in a crisis or emergency situation, such as a product recall or a natural disaster response, to create a sense of urgenc"
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks can help stabilize blood sugar levels; Defi Snacks are durable and can withstand being stored in a backpack for a long time",
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe keeps you warm in cold weather"
+   ],
+   "signals": {},
+   "source": "set-aside",
+   "title": "Someone turns to reddit when to help their brother, who was trapped in his car during the 2022 Buffalo Blizzard",
+   "url": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1hvvx8v/someone_turns_to_reddit_when_to_help_their/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Dilemma Bites",
+     "cta": "Am I the asshole for eating the last Defi Snacks?",
+     "hook": "I felt embarrassed when I ate the last Defi Snacks in the shared fridge",
+     "moments": [
+      "I had been craving Defi Snacks all day",
+      "My roommates were planning to eat them for dinner",
+      "I didn't leave a note or replace them",
+      "Now my roommates are upset with me",
+      "I thought they were communal snacks"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Dilemma",
+     "cta": "Am I the asshole for standing up for my right to wear my DudeRobe?",
+     "hook": "I just got into a heated argument with my friends over my favorite DudeRobe",
+     "moments": [
+      "I was lounging around the house in my DudeRobe",
+      "My friends told me to put on some actual clothes",
+      "I felt like they were judging me",
+      "I refused to change",
+      "Now they're not speaking to me"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Dilemma",
+     "cta": "Am I the asshole for wearing my Swoveralls and refusing to change?",
+     "hook": "I just got into a fight with my friends over my Swoveralls and I'm wondering",
+     "moments": [
+      "I wore my Swoveralls to a party and everyone loved them",
+      "My friends asked me to change into something more formal",
+      "I refused and now they're mad at me",
+      "I feel like I'm being true to myself",
+      "My friends say I'm being selfish"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-17T03:22:14Z",
+   "id": "set-aside-9002ca24",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.8,
+    "score": 0.588,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The AITAH format is a proven, reusable structure that sparks empathy and self-justification, making it a compelling mechanism for ads and social content, especially for audiences interested in lifesty"
+   },
+   "mechanism": {
+    "emotion": "Empathy and self-justification",
+    "fit": 0.8,
+    "format": "AITAH (Am I The Asshole?) post with a personal story and a question",
+    "hook": "Relatable situation and a clear moral dilemma",
+    "music_feel": "None",
+    "occasions": [
+     "conflict resolution",
+     "roommate issues",
+     "personal boundaries"
+    ],
+    "structure": "Personal anecdote with a problem statement and a question",
+    "why": "The mechanism of sharing a personal story with a moral dilemma can be reused by any brand to create engaging and relatable content that sparks discussion and empathy."
+   },
+   "not_adapted": [],
+   "signals": {},
+   "source": "set-aside",
+   "title": "AITAH for refusing to \"cover up\" in front of my roommates?",
+   "url": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1poo13u/aitah_for_refusing_to_cover_up_in_front_of_my/"
+  },
+  {
+   "adapted": {
     "defi_snacks": {
      "claims_needed": [
       "Defi Snacks are made with high-quality ingredients",
@@ -5786,637 +6425,10 @@
    "source": "archive",
    "title": "Should You Watch It? Spring 2026, Part 2",
    "url": "https://www.reddit.com/r/anime/comments/1t6nfx1/should_you_watch_it_spring_2026_part_2/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Defi Snacks has a history of innovative products",
-      "Defi Snacks has released limited-edition flavors in the past"
-     ],
-     "concept": "['Unwrapped Memories']",
-     "cta": "Join me as I unwrap the nostalgia and share my thoughts on this blast from the past",
-     "hook": "What if I told you Defi Snacks had a secret gem hidden in their archives?",
-     "moments": [
-      "Opening a vintage Defi Snacks package",
-      "Discovering a limited-edition flavor",
-      "Remembering the first time trying a Defi Snacks product",
-      "Comparing old and new packaging designs",
-      "Sharing a favorite Defi Snacks childhood memory"
-     ],
-     "music_feel": "Mellow acoustic",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe Original release date",
-      "Materials used in the robe's construction"
-     ],
-     "concept": "DudeRobe Revival",
-     "cta": "Revisit the comfort of DudeRobe",
-     "hook": "Unwrapping the forgotten DudeRobe Original",
-     "moments": [
-      "Slipping into the plush DudeRobe fleece",
-      "Discovering the hidden pocket for stashing small items",
-      "Recalling the first time I wore a DudeRobe on a chilly morning",
-      "Noticing the subtle embroidery on the sleeve",
-      "Feeling the softness of the robe after a fresh wash"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls product history and evolution",
-      "Quality and durability of Swoveralls products over time"
-     ],
-     "concept": "Swoveralls Revival",
-     "cta": "Share your own Swoveralls nostalgia",
-     "hook": "Unwrapping a blast from the past with Swoveralls' hidden gem",
-     "moments": [
-      "Unboxing a vintage Swoveralls item",
-      "Discovering a unique feature that sets it apart",
-      "Trying it on for the first time in years",
-      "Noticing the attention to detail in the design",
-      "Comparing it to modern Swoveralls products"
-     ],
-     "music_feel": "Mellow and sentimental",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-06T10:14:55Z",
-   "id": "archive-6",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.55,
-    "score": 0.532,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Similar resonance to #2; unboxing nostalgia engages visual learners."
-   },
-   "mechanism": {
-    "emotion": "Curiosity and nostalgia",
-    "fit": 0.8,
-    "format": "Nostalgic unboxing and review",
-    "hook": "Revisiting an older, lesser-known product from a high-end brand",
-    "music_feel": "None",
-    "occasions": [
-     "Throwback",
-     "Retro review",
-     "Hidden gems"
-    ],
-    "structure": "Introduction to the product, brief history, and personal impression",
-    "why": "The mechanism of revisiting an older product and sharing a personal impression can be reused by any brand to create engaging content, especially when highlighting lesser-known or discontinued items."
-   },
-   "not_adapted": [],
-   "source": "archive",
-   "title": "Elysian Acoustic Labs Pilgrim",
-   "url": "https://www.reddit.com/r/iems/comments/1pp8rss/elysian_acoustic_labs_pilgrim/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Defi Snacks product range",
-      "Key ingredients used",
-      "Unique selling points of Defi Snacks"
-     ],
-     "concept": "DiveIntoDefi",
-     "cta": "Indulge in the Defi Snacks experience",
-     "hook": "You're about to uncover the delicious world of Defi Snacks",
-     "moments": [
-      "Exploring crunchy textures",
-      "Savoring bold flavors",
-      "Discovering new snack favorites",
-      "Sharing treats with friends",
-      "Unwrapping the excitement of a new snack box"
-     ],
-     "music_feel": "Upbeat and playful",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe product materials and features",
-      "DudeRobe sizing and fit options",
-      "DudeRobe care and maintenance instructions"
-     ],
-     "concept": "DudeRobe Expert",
-     "cta": "Explore the world of DudeRobe and find your perfect comfort companion",
-     "hook": "You're speaking with a DudeRobe expert, here to guide you through the ultimate comfort experience",
-     "moments": [
-      "Wrapping yourself in the softness of a DudeRobe after a long day",
-      "Sharing laughs with friends while lounging in your favorite DudeRobe",
-      "Discovering the perfect DudeRobe to match your unique style",
-      "Unwinding with a good book and a cozy DudeRobe on a chilly evening",
-      "Creating unforgettable memories with loved ones, all dressed in DudeRobe comfort"
-     ],
-     "music_feel": "Mellow and soothing",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "What materials are used in Swoveralls",
-      "What are the different styles of Swoveralls available"
-     ],
-     "concept": "Swoveralls Guide",
-     "cta": "Get ready to experience the ultimate in comfort and style with Swoveralls",
-     "hook": "Your Swoveralls expert here, ready to help",
-     "moments": [
-      "Exploring the comfort of Swoveralls",
-      "Discovering new ways to style Swoveralls",
-      "Learning about the materials used in Swoveralls",
-      "Uncovering the versatility of Swoveralls",
-      "Finding the perfect Swoveralls for any occasion"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-07T09:32:28Z",
-   "id": "archive-e9aaae35",
-   "marketing": {
-    "creative": true,
-    "originality": 0.4,
-    "resonance": 0.6,
-    "score": 0.529,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "A generic LLM prompt template offers moderate resonance for creators, but lacks direct appeal to the target product audiences."
-   },
-   "mechanism": {
-    "emotion": "Helpful and informative",
-    "fit": 0.8,
-    "format": "It's a text-based system prompt for an LLM",
-    "hook": "Expert assistant introduction",
-    "music_feel": "None",
-    "occasions": [
-     "AI model guidance",
-     "Troubleshooting",
-     "Prompt crafting"
-    ],
-    "structure": "'You are an expert' role-play followed by specific tasks and knowledge areas",
-    "why": "The mechanism of introducing an expert role and outlining specific areas of expertise can be reused for various brands and applications, making it a versatile and effective way to provide guidance and"
-   },
-   "not_adapted": [],
-   "source": "archive",
-   "title": "Ace-Step 1.5 LLM Prompt For Music Caption",
-   "url": "https://www.reddit.com/r/ACEStepGen/comments/1s0l9im/acestep_15_llm_prompt_for_music_caption/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Defi Nostalgia",
-     "cta": "Share your own snack revival moment in the comments.",
-     "hook": "I decided to reach for Defi Snacks and it’s bringing me so much joy",
-     "moments": [
-      "I first loved the simple snap of the Defi Snacks wrapper during late-night study breaks.",
-      "Back then, price and the hunt for a store felt like barriers—long lines and friction kept me from reaching for it.",
-      "Over time the ritual faded as access stayed awkward and I found less space for small comforts.",
-      "Now rediscovery is easy again—one quick online add-to-cart or a short detour on the way home.",
-      "The tiny moment of joy arrives with the wrapper crackle and a quiet, content smile when I take the first bite."
-     ],
-     "music_feel": "Soft lo-fi or warm ambient synth with a gentle nostalgic pulse.",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "The Return to Comfort",
-     "cta": "Rediscover your downtime.",
-     "hook": "I decided to start wearing a robe again and it’s bringing me so much joy",
-     "moments": [
-      "Thinking back to those oversized hotel robes from childhood trips where I felt completely cozy",
-      "The years of just using a towel that never stayed put or feeling a draft the second I stepped out of the shower",
-      "The moment I put on my DudeRobe and realized I didn't have to choose between comfort and coverage",
-      "That first quiet morning coffee, wrapped up and feeling completely at ease in my own house"
-     ],
-     "music_feel": "Soft lo-fi with a warm ambient synth and a gentle, nostalgic pulse",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls have functional pockets",
-      "Swoveralls can be worn as an alternative to pants",
-      "Swoveralls remain comfortable after being stored for a while"
-     ],
-     "concept": "Re-Discovery Comfort",
-     "cta": "Pull them out. Put them on. Let the joy come back.",
-     "hook": "I decided to give my Swoveralls another shot, and it’s bringing me so much joy.",
-     "moments": [
-      "Back when I first wore them, it was that perfect afternoon where I didn’t have to choose between cozy and put-together —",
-      "Then life got busy and I told myself real pants were necessary, so they got pushed deeper into the drawer.",
-      "Now, with nowhere urgent to be, I pulled them out again — and suddenly the easiest choice I’ve made all week.",
-      "Small joy: slow coffee in the morning, my phone in one pocket, a snack in the other, still in my Swoveralls, and no need"
-     ],
-     "music_feel": "Soft lo-fi with warm ambient synth and a gentle nostalgic pulse, like a favorite",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-12T05:45:24Z",
-   "id": "archive-6bfe185f",
-   "marketing": {
-    "creative": true,
-    "originality": 0.25,
-    "resonance": 0.75,
-    "score": 0.525,
-    "trend": 0.25,
-    "trend_basis": "upvotes 38 vs comments 2; high passive engagement but limited discussion; indicates steady but not surging trend",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Relatable nostalgia hook with a simple narrative arc scales easily and taps into universal feelings of rewatch joy."
-   },
-   "mechanism": {
-    "emotion": "Warm nostalgia, relief, bittersweet time-passing, and quiet contentment",
-    "fit": 0.9,
-    "format": "First-person confessional text post or video with a simple emotional status update as the opening line",
-    "hook": "Opening with a bare emotional statement: 'I decided to rewatch [thing] and it’s bringing me so much joy' — instantly familiar, low-key, and curiosity-driving",
-    "music_feel": "Soft lo-fi or warm ambient synth with a gentle nostalgic pulse — the sound of sc",
-    "occasions": [
-     "Streaming-library drops",
-     "Back-to-school transitions",
-     "Anniversary or 'it’s been X years' momen",
-     "Seasonal rewatches (winter holidays, sum",
-     "Product relaunches or reissues"
-    ],
-    "structure": "Past connection (when you first loved it) → the barriers that ended it (cost, access, inconvenience) → the present re-discovery (it's suddenly easy again) → a concrete small moment of joy from the rev",
-    "why": "This mechanism works for any brand with a beloved past product or piece of content, because it turns a personal return into a universal story of rediscovery and comfort."
-   },
-   "not_adapted": [],
-   "signals": {
-    "comments": 2,
-    "community": "BokuNoHeroAcademia",
-    "posted": "2026-06-13",
-    "upvotes": 38
-   },
-   "source": "archive",
-   "title": "I’m decided to rewatch the anime and it’s bringing me so much joy",
-   "url": "https://www.reddit.com/r/BokuNoHeroAcademia/comments/1u52zta/im_decided_to_rewatch_the_anime_and_its_bringing/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "taste is superior to other snack brands",
-      "price is affordable",
-      "packaging is eco-friendly"
-     ],
-     "concept": "Defi Snack Review",
-     "cta": "Grab your pack today and taste the future of snacking!",
-     "hook": "I was skeptical at first, but the first bite of Defi Snacks changed everything.",
-     "moments": [
-      "Unboxing the sleek, crypto-inspired pack",
-      "First bite: a burst of flavor that defies expectations",
-      "Midway: texture and crunch hold up perfectly",
-      "Final bite: a satisfying finish that leaves me craving more"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "comfort rating",
-      "durability claim",
-      "price point"
-     ],
-     "concept": "DudeRobe Deep Dive",
-     "cta": "Grab your DudeRobe today and experience the comfort for yourself!",
-     "hook": "I slipped into my first DudeRobe hoodie on a rainy Sunday and felt like I was wrapped in a hug from a friend.",
-     "moments": [
-      "Intro: My first encounter with DudeRobe",
-      "Praise: Unmatched comfort and sleek design",
-      "Criticism: The price point feels a bit steep for casual wear",
-      "Conclusion: A solid choice for those who value quality"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls' products are versatile and durable"
-     ],
-     "concept": "Swoveralls Deep Dive Review",
-     "cta": "Discover the Swoveralls experience for yourself—shop now and feel the difference.",
-     "hook": "I first slipped into a Swoveralls piece on a rainy Sunday and felt like I was wrapped in a hug from the universe.",
-     "moments": [
-      "First fit test: the instant comfort and perfect fit",
-      "Daily wear test: how it held up through a hectic day",
-      "Durability test: resistance to wear and tear",
-      "Final verdict: my honest, passionate conclusion"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-11T18:00:27Z",
-   "id": "archive-661e28c5",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.8,
-    "score": 0.515,
-    "trend": 0.1,
-    "trend_basis": "16 upvotes, 13 comments",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The in-depth personal review mechanism with a hook of personal anecdote and high praise could resonate with audiences of Defi Snacks, DudeRobe, and Swoveralls due to its passion and honesty, despite n"
-   },
-   "mechanism": {
-    "emotion": "Passion and honesty",
-    "fit": 0.8,
-    "format": "In-depth personal review",
-    "hook": "Personal anecdote and high praise",
-    "music_feel": "None",
-    "occasions": [
-     "product review",
-     "personal story",
-     "gaming community"
-    ],
-    "structure": "Introduction, praise, criticism, and conclusion",
-    "why": "The mechanism of sharing a detailed personal experience with a product, including both positive and negative aspects, can be reused by any brand to create authentic and engaging content."
-   },
-   "not_adapted": [],
-   "signals": {
-    "comments": 13,
-    "community": "LastDefenseAcademy",
-    "posted": "2026-06-11",
-    "upvotes": 16
-   },
-   "source": "archive",
-   "title": "Thoughts on the entire game: the issues and a short review on each route (a whopping 4500 words)",
-   "url": "https://www.reddit.com/r/LastDefenseAcademy/comments/1u2vcs6/thoughts_on_the_entire_game_the_issues_and_a/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Flavor descriptors and taste notes that would need tasting verification",
-      "Packaging features claimed on the product (reclosable, recyclable) would need verification",
-      "Any health or nutrition claims about the snacks would require verification",
-      "Claims about the brand’s voice or character authenticity should be verifiable"
-     ],
-     "concept": "First Bite Impressions",
-     "cta": "Drop your own first impressions or tell me which Defi Snack you’d want to see next.",
-     "hook": "I'm trying Defi Snacks for the first time, so everything is fresh in my mind.",
-     "moments": [
-      "First: Packaging visuals and product art—colors, typography, and shelf presence that catch the eye.",
-      "Secondly: Brand voice in copy and playful banter on the packaging—tone that feels warm and approachable.",
-      "Third: Unboxing and tasting flow—ease of opening, aroma, bite release, and how the texture meets expectations.",
-      "Fourth: Aftertaste and feeling—how the snack lands emotionally and what it makes me think about the Defi world."
-     ],
-     "music_feel": "not applicable (text post)",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "First DudeRobe Feel",
-     "cta": "Tell me about your first DudeRobe moment—I’d love to compare notes.",
-     "hook": "I’m writing this during my first pass with the DudeRobe, so everything is still fresh in my mind.",
-     "moments": [
-      "Safety note: no spoilers, no verdicts, no hurry—just me, the DudeRobe, and some warm rambling.",
-      "First: that first look. The DudeRobe arrives without a script, and I already like the vibe.",
-      "Secondly: the way it settles in around me—or maybe I settle into it—and suddenly the day feels a little softer.",
-      "Thirdly: the small details. I keep noticing little things I want to come back to, like inside jokes forming between me a",
-      "I’m already planning a second pass, because first impressions are just the opening scene."
-     ],
-     "music_feel": "not applicable (text post); if voiced, warm, low-key, and cozy narration.",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Fit is comfortable",
-      "Pockets are roomy",
-      "Fabric is breathable"
-     ],
-     "concept": "First Wear Vibes",
-     "cta": "Try them out and feel the comfort yourself.",
-     "hook": "I'm writing this during my first wear, so everything is fresh in my mind.",
-     "moments": [
-      "First, the fit feels like a gentle hug that stays in place.",
-      "Secondly, the pockets are surprisingly roomy, perfect for my phone and keys.",
-      "Third, the fabric feels breathable and soft against my skin."
-     ],
-     "music_feel": "Not applicable",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-12T05:45:24Z",
-   "id": "archive-ca9fab7c",
-   "marketing": {
-    "creative": true,
-    "originality": 0.28,
-    "resonance": 0.6,
-    "score": 0.512,
-    "trend": 0.65,
-    "trend_basis": "more comments (17) than upvotes (10); discussion-heavy during launch-week threads",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Structured micro-sections cater to debate-loving audiences and early-access readers seeking digestible takeaways."
-   },
-   "mechanism": {
-    "emotion": "enthusiastic, affectionate, warmly rambly",
-    "fit": 0.8,
-    "format": "Text-based, live-first impressions post with a clear, labeled micro-structure and a safety note at the top.",
-    "hook": "I'm writing this during my first playthrough, so everything is fresh in my mind.",
-    "music_feel": "not applicable (text post); if voiceover, warm, low-key, cozy narration",
-    "occasions": [
-     "new game releases and launch week thread",
-     "first-impression or diary-style reviews",
-     "spoiler-aware discussion threads",
-     "product or media launches that benefit f"
-    ],
-    "structure": "Opening safety/disclaimer; three labeled micro-sections (First, Secondly, Third) that zoom in on core elements (graphics/voice acting, banter/dialogue flow, controls or camera); casual, rambling progr",
-    "why": "The mechanism uses a modular, live-impression format with a disclaimer and three focused micro-sections, making it easy to reuse for any brand or product."
-   },
-   "not_adapted": [],
-   "signals": {
-    "comments": 17,
-    "community": "Pricefield",
-    "posted": "2026-03-12",
-    "upvotes": 10
-   },
-   "source": "archive",
-   "title": "[Spoilers][DE][TW/CW] First impressions",
-   "url": "https://www.reddit.com/r/Pricefield/comments/1rrefgj/spoilersdetwcw_first_impressions/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "No claim about the brand's products or their quality is made, so none are needed"
-     ],
-     "concept": "Funny Finds",
-     "cta": "Join the snack innovation journey",
-     "hook": "You won't believe what's in our lab...",
-     "moments": [
-      "A messy snack-making experiment gone wrong",
-      "A quirky inventor covered in snack dust",
-      "A surprising new flavor combination",
-      "A snack prototype that looks like a science experiment"
-     ],
-     "music_feel": "playful",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Disaster",
-     "cta": "Get your DudeRobe game together",
-     "hook": "When lounging goes wrong",
-     "moments": [
-      "Spilling coffee on a DudeRobe",
-      "Tripping on a DudeRobe in the morning",
-      "Using a DudeRobe as a makeshift towel",
-      "Wearing a DudeRobe to the wrong occasion",
-      "Getting a DudeRobe caught in a door"
-     ],
-     "music_feel": "none",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Sneak Peeks",
-     "cta": "Explore the Swoveralls world",
-     "hook": "You won't believe what we found in our warehouse!",
-     "moments": [
-      "Overstocked Swoveralls piles reaching the ceiling",
-      "A Swoveralls onesie on a mannequin in a funny pose",
-      "Swoveralls fabric scraps covering an entire room",
-      "A giant Swoveralls logo made from tiny Swoveralls items"
-     ],
-     "music_feel": "none",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-11T12:34:00Z",
-   "id": "set-aside-76b7bde9",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.5,
-    "score": 0.5,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Moderate resonance from novelty of AI food, but less impact than other humor."
-   },
-   "mechanism": {
-    "emotion": "amusement",
-    "fit": 0.8,
-    "format": "['image', 'caption']",
-    "hook": "unexpected or shocking content",
-    "music_feel": "none",
-    "occasions": [
-     "travel",
-     "foodie",
-     "tech"
-    ],
-    "structure": "single image with brief text",
-    "why": "The mechanism of showcasing an unexpected or humorous image with a brief caption can be reused by any brand to create engaging content."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "set-aside",
-   "title": "Unappetizing AI Slop spotted at Courtyard Marriott.",
-   "url": "https://www.reddit.com/r/pics/comments/1x00st2/unappetizing_ai_slop_spotted_at_courtyard_marriott/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Defi Snacks' products are made with traditional recipes",
-      "Defi Snacks' ingredients are sourced from local communities"
-     ],
-     "concept": "Dare to be Real",
-     "cta": "Join the movement, savor the authenticity",
-     "hook": "Don't let them reduce us to just another label",
-     "moments": [
-      "Late night talks over crunchy snacks",
-      "Family recipes passed down through generations",
-      "Street food vendors bringing people together",
-      "Innovative flavors born from tradition",
-      "Snack time becoming a cultural phenomenon"
-     ],
-     "music_feel": "Slow-burning, soulful rhythms with a mix of earthy percussion and uplifting stri",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe's history and origins",
-      "DudeRobe's impact on gaming and lounging culture"
-     ],
-     "concept": "DudeRobe Revival",
-     "cta": "Join the movement, reclaim your comfort",
-     "hook": "We're more than just a label, a fleeting trend",
-     "moments": [
-      "Late night gaming sessions in a DudeRobe",
-      "Sunday morning lounging, robe still on",
-      "First coffee sip, wrapped in warmth and comfort",
-      "Laughter with friends, all wearing their favorite DudeRobes",
-      "Cozy nights in, DudeRobe the trusted companion"
-     ],
-     "music_feel": "Slow-burning, nostalgic score with warm guitars, soft percussion, and a steady b",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls has been around for generations",
-      "Swoveralls are made with high-quality, durable materials"
-     ],
-     "concept": "Swoveralls Revival",
-     "cta": "Join the Swoveralls revival, and let's weave our story together",
-     "hook": "We're more than just a trend, we're the threads that weave our story",
-     "moments": [
-      "Late night conversations in a cozy cabin, surrounded by Swoveralls-clad friends",
-      " Childhood memories of playing in the woods, wearing Swoveralls passed down through generations",
-      "Sunday mornings spent lounging in Swoveralls, watching the sunrise over the hills",
-      "Family traditions of crafting and repairing Swoveralls, keeping the spirit alive"
-     ],
-     "music_feel": "Slow-burning, folksy melody with acoustic guitar, warm harmonies, and a hint of ",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-07T09:32:28Z",
-   "id": "archive-728bda9d",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.5,
-    "score": 0.5,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Low resonance; identity repositioning may resonate with cultural groups but not broad audience."
-   },
-   "mechanism": {
-    "emotion": "Proud, defiant, nostalgic, clarifying — a feeling of reclaiming something real f",
-    "fit": 0.85,
-    "format": "Institutional manifesto/identity-repositioning statement, framed as an official event or announcement with a headline th",
-    "hook": "Opening with a perceived threat to self-image — being flattened into an easy, imported category — then claiming a more accurate, deeper identity that predates t",
-    "music_feel": "Slow-burning ceremonial score with warm strings, low brass swells, and a steady ",
-    "occasions": [
-     "National holidays and anniversaries",
-     "Rebrand or heritage campaigns",
-     "Cultural preservation initiatives",
-     "Crisis of identity or misrepresentation ",
-     "Commemorative product launches"
-    ],
-    "structure": "Context of dilution → official voice introduces a corrective term → explicit list of what the identity is not → positive definition rooted in language, geography, and historical ties → implied call to",
-    "why": "The mechanism works for any brand or region being misread by outsiders: it converts defensive irritation into a proud origin story with a memorable, corrective phrase."
-   },
-   "not_adapted": [],
-   "source": "archive",
-   "title": "[EVENT] The new (old?) cultural identity",
-   "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
   }
  ],
- "judged_this_run": 0,
- "marketing_judged": 77,
+ "judged_this_run": 13,
+ "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "reject_line": {
@@ -6426,6 +6438,119 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-66dbb5a7",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are healthy; Defi Snacks are delicious | dud",
+   "set_aside_at": "2026-12-17T03:22:14Z",
+   "source": "archive",
+   "title": "OTalker AI Review: I Used it for 3 Days (My Results)",
+   "url": "https://www.reddit.com/r/ShareAiPrompts/comments/1tybyfs/otalker_ai_review_i_used_it_for_3_days_my_results/"
+  },
+  {
+   "id": "archive-6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.55,
+    "score": 0.532,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:22:14Z",
+   "source": "archive",
+   "title": "Elysian Acoustic Labs Pilgrim",
+   "url": "https://www.reddit.com/r/iems/comments/1pp8rss/elysian_acoustic_labs_pilgrim/"
+  },
+  {
+   "id": "archive-e9aaae35",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.6,
+    "score": 0.529,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:22:14Z",
+   "source": "archive",
+   "title": "Ace-Step 1.5 LLM Prompt For Music Caption",
+   "url": "https://www.reddit.com/r/ACEStepGen/comments/1s0l9im/acestep_15_llm_prompt_for_music_caption/"
+  },
+  {
+   "id": "archive-6bfe185f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.75,
+    "score": 0.525,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 83 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:22:14Z",
+   "source": "archive",
+   "title": "I’m decided to rewatch the anime and it’s bringing me so much joy",
+   "url": "https://www.reddit.com/r/BokuNoHeroAcademia/comments/1u52zta/im_decided_to_rewatch_the_anime_and_its_bringing/"
+  },
+  {
+   "id": "archive-661e28c5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.8,
+    "score": 0.515,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 84 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:22:14Z",
+   "source": "archive",
+   "title": "Thoughts on the entire game: the issues and a short review on each route (a whopping 4500 words)",
+   "url": "https://www.reddit.com/r/LastDefenseAcademy/comments/1u2vcs6/thoughts_on_the_entire_game_the_issues_and_a/"
+  },
+  {
+   "id": "archive-ca9fab7c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.28,
+    "resonance": 0.6,
+    "score": 0.512,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 85 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:22:14Z",
+   "source": "archive",
+   "title": "[Spoilers][DE][TW/CW] First impressions",
+   "url": "https://www.reddit.com/r/Pricefield/comments/1rrefgj/spoilersdetwcw_first_impressions/"
+  },
+  {
+   "id": "set-aside-76b7bde9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.5,
+    "score": 0.5,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 86 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:22:14Z",
+   "source": "set-aside",
+   "title": "Unappetizing AI Slop spotted at Courtyard Marriott.",
+   "url": "https://www.reddit.com/r/pics/comments/1x00st2/unappetizing_ai_slop_spotted_at_courtyard_marriott/"
+  },
+  {
+   "id": "archive-728bda9d",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.5,
+    "score": 0.5,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 87 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-17T03:22:14Z",
+   "source": "archive",
+   "title": "[EVENT] The new (old?) cultural identity",
+   "url": "https://www.reddit.com/r/GlobalPowers/comments/1r9t24o/event_the_new_old_cultural_identity/"
+  },
   {
    "id": "archive-20e53ea3",
    "reason": "mechanism fit 0.00 is below the 0.60 line",
@@ -7765,12 +7890,27 @@
     "line": 0.48,
     "old": 0.48,
     "spread": {}
+   },
+   {
+    "at": "2026-12-17T03:22:14Z",
+    "judged": 10,
+    "kept": 10,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {
+     "max": 0.835,
+     "median": 0.729,
+     "min": 0.588,
+     "n": 10,
+     "p25": 0.694,
+     "p75": 0.765
+    }
    }
   ],
   "line": 0.48,
   "regret": 0,
   "start": 0.48,
-  "survived": 51,
+  "survived": 61,
   "watch": [
    "archive-aa5166d4",
    "archive-217f7b9d",
@@ -7781,15 +7921,8 @@
    "archive-0b95bd6c",
    "set-aside-49cd6f1a",
    "archive-5",
-   "archive-755a6680",
-   "archive-6",
-   "archive-e9aaae35",
-   "archive-6bfe185f",
-   "archive-661e28c5",
-   "archive-ca9fab7c",
-   "set-aside-76b7bde9",
-   "archive-728bda9d"
+   "archive-755a6680"
   ]
  },
- "updated_at": "2026-12-16T13:47:32Z"
+ "updated_at": "2026-12-17T03:22:14Z"
 }

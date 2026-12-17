@@ -1,0 +1,61 @@
+{
+ "angle_stats": {
+  "build your own box unboxing that puts the buyer in charge": {
+   "angle": "Build-your-own box unboxing that puts the buyer in charge",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-17",
+   "runs": 1
+  },
+  "extreme macro asmr of a chocolate bite snapping in half": {
+   "angle": "Extreme macro ASMR of a chocolate bite snapping in half",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-17",
+   "runs": 1
+  },
+  "new year resolution snack haul for people who won t give up chocolate": {
+   "angle": "New Year resolution snack haul for people who won't give up chocolate",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-17",
+   "runs": 1
+  },
+  "personalized holiday gift box where the receiver picks every flavor": {
+   "angle": "Personalized holiday gift box where the receiver picks every flavor",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-17",
+   "runs": 1
+  },
+  "post workout reward snack that feels like a cheat but stays on plan": {
+   "angle": "Post-workout reward snack that feels like a cheat but stays on plan",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-17",
+   "runs": 1
+  },
+  "ranking every flavor in one bite so viewers debate the winner": {
+   "angle": "Ranking every flavor in one bite so viewers debate the winner",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-17",
+   "runs": 1
+  }
+ },
+ "derived_at": "2026-12-17",
+ "refresh_days": 7,
+ "runs": [
+  {
+   "angles": [
+    "Extreme macro ASMR of a chocolate bite snapping in half",
+    "Build-your-own box unboxing that puts the buyer in charge",
+    "Post-workout reward snack that feels like a cheat but stays on plan",
+    "New Year resolution snack haul for people who won't give up chocolate",
+    "Personalized holiday gift box where the receiver picks every flavor",
+    "Ranking every flavor in one bite so viewers debate the winner"
+   ],
+   "at": "2026-12-17"
+  }
+ ]
+}

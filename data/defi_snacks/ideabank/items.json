@@ -73780,7 +73780,7 @@
    "video_tries": 0,
    "visual_hook": "",
    "visual_quality": "",
-   "visual_tries": 1
+   "visual_tries": 2
   },
   "IB-0918": {
    "added_at": "2026-12-10T05:50:41Z",
@@ -78963,7 +78963,7 @@
    "video_tries": 0,
    "visual_hook": "",
    "visual_quality": "",
-   "visual_tries": 1
+   "visual_tries": 2
   },
   "IB-0965": {
    "added_at": "2026-12-13T07:44:44Z",
@@ -91870,7 +91870,7 @@
    "video_tries": 0,
    "visual_hook": "",
    "visual_quality": "",
-   "visual_tries": 0
+   "visual_tries": 1
   },
   "IB-1108": {
    "added_at": "2026-12-16T11:31:59Z",
@@ -93845,7 +93845,7 @@
    "media_format": "",
    "media_role": "",
    "media_url": "",
-   "meta_tries": 1,
+   "meta_tries": 2,
    "method": "collector: instagram via apify (found by: 6 hashtags)",
    "metrics": {
     "comments": 2
@@ -93994,7 +93994,7 @@
    "media_format": "",
    "media_role": "",
    "media_url": "https://scontent-arn2-1.cdninstagram.com/v/t51.82787-15/927547869_18604863871067825_7085424979083598251_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDE1NDgyNTUwMDM1OTgxNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTEyMi5zZHIucmVndWxhcl9waG90by5DMy5fcSJ9&_nc_ohc=UVk79ho3KroQ7kNvwETa9Ow&_nc_oc=Adp-yuEydQ958SoUO7j9FEhoc8CI2I_EwBR3VwHg00xSkdj2IqBV7yZ7OjG6HyVn0tU&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&se=7&_nc_ht=scontent-arn2-1.cdninstagram.com&_nc_gid=rg2s5I3ykDI8FLoub_aEEw&_nc_ss=703ba&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXg_tmekI5lK2aAGLMsR40LRBaTA-G50SfMqJlDPUTxLA&oe=6B287272",
-   "meta_tries": 1,
+   "meta_tries": 2,
    "method": "collector: instagram via apify (found by: 6 hashtags)",
    "metrics": {
     "comments": 248,
@@ -94031,7 +94031,7 @@
    "video_tries": 1,
    "visual_hook": "",
    "visual_quality": "",
-   "visual_tries": 1
+   "visual_tries": 2
   },
   "IB-1129": {
    "added_at": "2026-12-16T12:52:21Z",
@@ -94184,7 +94184,84 @@
    "visual_hook": "",
    "visual_quality": "",
    "visual_tries": 0
+  },
+  "IB-1131": {
+   "added_at": "2026-12-17T03:12:35Z",
+   "approved": false,
+   "asset_note": "",
+   "asset_tries": 0,
+   "assets": [],
+   "audience": "Health-conscious snackers",
+   "category": "same",
+   "channel": "paid social",
+   "concept": "Chocolate that's both delicious and healthy, can you get addicted?",
+   "drive_folder_id": "",
+   "drive_folder_url": "",
+   "duplicate_of": "",
+   "fingerprint": "e765ea6ac739a85c",
+   "first_test": "Create a static post with product photo and the question, target health-conscious snackers, measure likes and comments.",
+   "fit": 70,
+   "format": "static",
+   "generic": true,
+   "handle": "The Conscious Bar",
+   "hook_line": "Can you get addicted to chocolate that's actually good for you?",
+   "how_to_use": "Ask the audience if they can get addicted to our healthy chocolate bites, show a product photo and the question in a single image.",
+   "id": "IB-1131",
+   "idea": 30,
+   "kind": "social post",
+   "link_refreshes": 0,
+   "look": "",
+   "mechanism": "problem-first hook",
+   "media_format": "",
+   "media_role": "",
+   "media_url": "",
+   "method": "collector: facebook via browser (found by: competitor)",
+   "metrics": {
+    "views": 5873
+   },
+   "model": "claude-sonnet-5-5",
+   "occasion": "",
+   "page_id": "",
+   "people_say": "A little bit of happiness in the form of chocolate in every bite! 🍫✨ Meet your new favorite snack from @defisnacks ! Del (apify instagram, 33145 engagement)",
+   "platform": "facebook",
+   "posted_at": "",
+   "region": "",
+   "relevance": 45,
+   "removal_note": "",
+   "removed_reason": "not relevant enough (scored 45, the minimum is 50)",
+   "request_id": "",
+   "rescued": false,
+   "risk": "none",
+   "score": 45,
+   "scored_at": "2026-12-17T03:12:35Z",
+   "scored_by": "AI: groq/openai/gpt-oss-20b",
+   "scoring_version": 2,
+   "source_item_id": "facebook:1514530150776162",
+   "state": "removed",
+   "summary": "A hook that frames chocolate as tasty and nutritious, playing on the idea of addiction.",
+   "technique": "",
+   "text": "When your chocolate is not only incredibly delicious but also good for you, can you get blamed for becoming addicted?",
+   "title": "",
+   "topic": "Healthy chocolate addiction",
+   "url": "https://www.facebook.com/reel/1173801708444917/",
+   "video_meta": {
+    "duration_s": 13.722,
+    "posted": "2026-12-14",
+    "site": "Facebook",
+    "title": "3 comments | When your chocolate is not only incredibly delicious but also good for you, can you get blamed for becoming addicted? | The Conscious Bar",
+    "uploader": "The Conscious Bar",
+    "uploader_id": "100066575751476",
+    "url": "https://m.facebook.com/watch/?v=1173801708444917&_rdr",
+    "views": 5873
+   },
+   "video_meta_at": "2026-12-17T03:12:39Z",
+   "video_note": "",
+   "video_status": "",
+   "video_tries": 0,
+   "visual_hook": "",
+   "visual_quality": "",
+   "visual_tries": 0
   }
  },
- "next": 1131
+ "next": 1132
 }

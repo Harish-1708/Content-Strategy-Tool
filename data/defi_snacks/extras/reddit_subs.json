@@ -1,0 +1,32 @@
+{
+ "HealthyFood": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-17"
+ },
+ "healthysnacks": {
+  "dropped": 1,
+  "kept": 0,
+  "last": "2026-12-17"
+ },
+ "keto": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-17"
+ },
+ "paleo": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-17"
+ },
+ "snackexchange": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-17"
+ },
+ "snacks": {
+  "dropped": 20,
+  "kept": 0,
+  "last": "2026-12-17"
+ }
+}
