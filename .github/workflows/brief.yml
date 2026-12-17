@@ -55,6 +55,11 @@ on:
         description: "Refresh the brand's story bank from public sources first (it only ever ADDS unverified facts and conflicts; a failure never stops the brief)"
         type: boolean
         default: true
+      story_seconds:
+        description: 'Story-bank refresh time budget in seconds (default 420; 0 = only the step 10-minute cut)'
+        required: false
+        default: '420'
+        type: string
 
 permissions:
   contents: write
@@ -162,9 +167,10 @@ jobs:
           BRAND: ${{ inputs.brand }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          STORY_SECONDS: ${{ inputs.story_seconds }}
         run: |
           { echo "### Story-bank refresh"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel canon --action refresh --brand "$BRAND" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel canon --action refresh --brand "$BRAND" --max-seconds "${STORY_SECONDS:-420}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

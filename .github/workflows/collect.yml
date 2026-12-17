@@ -498,28 +498,103 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
+      - name: Save the PRIMARY result (before the secondary loop starts)
+        id: saveprimary
+        if: always()
+        continue-on-error: true          # FOLLOW-UP 53 gap 1: the primary result is committed on its own BEFORE the AI loop starts, so a hang, a job timeout or a cancel of the secondary loop can never lose it
+        shell: bash
+        run: |
+          git config user.name "catalogue-collect"
+          git config user.email "catalogue-collect@users.noreply.github.com"
+          git add -f data
+          git reset -q HEAD -- data/_shared/stealth-profiles 2>/dev/null; true
+          if git diff --cached --quiet; then
+            echo "PRIMARY SAVE: no data changes to save."
+          else
+            git commit -m "Collect (primary result) $(date -u +%Y-%m-%dT%H:%MZ)"
+            bash .github/scripts/push-with-retry.sh && echo "PRIMARY SAVE: the primary result is committed and pushed; the secondary loop starts now."
+          fi
+
       - name: Secondary loop (AI scout angles), after the primary result
         id: secondary
         if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false'
         continue-on-error: true          # FOLLOW-UP 52: the secondary way can never stop or undo the primary way's result
+        timeout-minutes: 25              # FOLLOW-UP 53: a hung AI call is cut here; the primary result is already saved by the step above
         shell: bash
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRAND: ${{ inputs.brand }}
         run: |
           set +e
+          args=(--brand all)
+          if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Secondary loop (AI)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action inspire --brand all 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action inspire "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
+
+      - name: Secondary, bring the AI scout items into the Idea Bank (labelled)
+        id: secintake
+        if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false'
+        continue-on-error: true
+        timeout-minutes: 10
+        shell: bash
+        env:
+          BRAND: ${{ inputs.brand }}
+        run: |
+          set +e
+          args=(--brand all)
+          if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
+          { echo "### Secondary: AI scout items into the Idea Bank"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action secondary-intake "${args[@]}" 2>&1 | tee /tmp/secintake.log | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "added=$(grep -o 'SECONDARY_ADDED=[0-9]*' /tmp/secintake.log | tail -1 | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Secondary, quality and diversity layer (labels and ranks, never removes)
+        id: quality
+        if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false'
+        continue-on-error: true
+        timeout-minutes: 10
+        shell: bash
+        env:
+          BRAND: ${{ inputs.brand }}
+        run: |
+          set +e
+          args=(--brand all)
+          if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
+          { echo "### Quality and diversity layer"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action quality "${args[@]}" --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update Google Sheets again (only when the secondary way added items)
+        if: always() && steps.secintake.outputs.added != '' && steps.secintake.outputs.added != '0'
+        continue-on-error: true
+        shell: bash
+        env:
+          BRAND: ${{ inputs.brand }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_SHARE_EMAIL: ${{ secrets.SHEET_SHARE_EMAIL }}
+          SHEET_FOLDER_ID: ${{ secrets.SHEET_FOLDER_ID }}
+        run: |
+          set +e
+          args=(--all)
+          if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
+          { echo "### Google Sheets (second pass: secondary items)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sheets "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Collect result by method (primary and secondary)
         if: always() && (inputs.mode == 'collect' || inputs.mode == '')
         continue-on-error: true
         shell: bash
+        env:
+          BRAND: ${{ inputs.brand }}
         run: |
+          brand=all
+          if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then brand="$BRAND"; fi
           { echo "### Collect result by method"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action collect-methods --brand all --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action collect-methods --brand "$brand" --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save the data
