@@ -10214,6 +10214,11 @@
       "requests": 3,
       "tokens": 0
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 43,
+      "tokens": 22481
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
       "requests": 3,
@@ -10253,20 +10258,25 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 127,
-      "tokens_in": 34132,
-      "tokens_out": 8054
+      "requests": 170,
+      "tokens_in": 52302,
+      "tokens_out": 12365
      }
     },
     "cost_usd": 0.0,
     "failures": 51,
-    "latency_ms": 264044,
-    "requests": 127,
-    "tokens_in": 34132,
-    "tokens_out": 8054
+    "latency_ms": 355324,
+    "requests": 170,
+    "tokens_in": 52302,
+    "tokens_out": 12365
    },
    "groq": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 48,
+      "tokens": 25846
+     },
      "idea_score_json": {
       "cost_usd": 0.0,
       "requests": 3,
@@ -10289,19 +10299,25 @@
      }
     },
     "by_model": {
+     "openai/gpt-oss-120b": {
+      "cost_usd": 0.0,
+      "requests": 32,
+      "tokens_in": 7349,
+      "tokens_out": 5905
+     },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 36,
-      "tokens_in": 17471,
-      "tokens_out": 33307
+      "requests": 52,
+      "tokens_in": 22958,
+      "tokens_out": 40412
      }
     },
     "cost_usd": 0.0,
-    "failures": 7,
-    "latency_ms": 41127,
-    "requests": 36,
-    "tokens_in": 17471,
-    "tokens_out": 33307
+    "failures": 27,
+    "latency_ms": 66350,
+    "requests": 84,
+    "tokens_in": 30307,
+    "tokens_out": 46317
    },
    "kilo": {
     "by_lane": {
@@ -10309,6 +10325,11 @@
       "cost_usd": 0.0,
       "requests": 3,
       "tokens": 8624
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 19,
+      "tokens": 25299
      },
      "idea_score_json": {
       "cost_usd": 0.0,
@@ -10334,23 +10355,23 @@
     "by_model": {
      "kilo-auto/free": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens_in": 1701,
-      "tokens_out": 2473
+      "requests": 7,
+      "tokens_in": 2923,
+      "tokens_out": 5154
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 10,
-      "tokens_in": 9805,
-      "tokens_out": 15307
+      "requests": 26,
+      "tokens_in": 16440,
+      "tokens_out": 30068
      }
     },
     "cost_usd": 0.0,
-    "failures": 8,
-    "latency_ms": 181702,
-    "requests": 14,
-    "tokens_in": 11506,
-    "tokens_out": 17780
+    "failures": 12,
+    "latency_ms": 425621,
+    "requests": 33,
+    "tokens_in": 19363,
+    "tokens_out": 35222
    },
    "openrouter": {
     "by_lane": {
