@@ -9,6 +9,12 @@
    "at": "2026-12-05",
    "yes": false
   },
+  "anna archive": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "as a man, how can i be less scary?": {
    "at": "2026-12-12",
    "connection": "",
@@ -17,6 +23,18 @@
   },
   "attention costs 100k": {
    "at": "2026-12-07",
+   "yes": false
+  },
+  "canada bill c-22": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "claude": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "cloudflare 1.1.1.1 belgium": {
@@ -649,12 +667,24 @@
    "fit": 0.0,
    "yes": false
   },
+  "congress a.i": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "dario amodei llms trace act": {
    "at": "2026-12-11",
    "yes": false
   },
   "dario oss models": {
    "at": "2026-11-25",
+   "yes": false
+  },
+  "deepseek-v4.1-flash-1214": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "dreams do come true": {
@@ -1295,14 +1325,6 @@
    "at": "2026-11-25",
    "yes": false
   },
-  "lean verification of the riemann hypothesis": {
-   "at": "2026-11-25",
-   "yes": false
-  },
-  "levent alpöge generalized riemann hypothesis": {
-   "at": "2026-11-25",
-   "yes": false
-  },
   "madepants: 3 new product page(s) in the sitemap": {
    "at": "2026-12-14",
    "connection": "unrelated brand sitemap",
@@ -1329,16 +1351,20 @@
    "at": "2026-12-05",
    "yes": false
   },
-  "nvidia reinstates jensen huang as ceo": {
-   "at": "2026-11-25",
-   "yes": false
-  },
   "openai dot": {
    "at": "2026-12-05",
    "yes": false
   },
-  "pill": {
-   "at": "2026-11-25",
+  "own your phone": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "researcher releases ios apple": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "rto and why it is happening": {
@@ -1346,6 +1372,12 @@
    "connection": "comfortable office attire",
    "fit": 0.7,
    "yes": true
+  },
+  "skydive": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
   },
   "ten hn": {
    "at": "2026-12-11",
@@ -1397,10 +1429,6 @@
    "at": "2026-12-14",
    "connection": "unrelated brand page removal",
    "fit": 0.0,
-   "yes": false
-  },
-  "toyota nissan honda": {
-   "at": "2026-11-25",
    "yes": false
   },
   "warren buffett has died": {

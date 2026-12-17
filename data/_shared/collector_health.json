@@ -9381,15 +9381,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 2,
+   "consecutive_successes": 3,
    "history": [
-    {
-     "at": "2026-12-13T06:23:11Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-13T06:21:41Z",
      "code": "UPSTREAM_BROKEN",
@@ -10782,6 +10775,13 @@
      "items": 1,
      "ms": 1951,
      "ok": true
+    },
+    {
+     "at": "2026-12-17T14:26:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 1046,
+     "ok": true
     }
    ],
    "last_error": {
@@ -10789,7 +10789,7 @@
     "code": "RATE_LIMITED",
     "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-17T11:12:35Z",
+   "last_success": "2026-12-17T14:26:31Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -11286,16 +11286,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-11T18:59:32Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-11T18:59:32Z",
      "code": "UPSTREAM_BROKEN",
@@ -12688,18 +12681,25 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-17T14:26:31Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-17T13:50:59Z",
+    "at": "2026-12-17T14:26:31Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
+    "message": "unusable answer: the answer is not valid JSON"
    },
    "last_success": "2026-12-17T13:43:36Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:kilo|model:kilo-auto/free": {
    "acceptance": null,
@@ -16239,23 +16239,9 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 214,
+   "consecutive_failures": 216,
    "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-13T08:18:07Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-11-28T02:51:57Z",
-     "code": "",
-     "items": 1,
-     "ms": 20540,
-     "ok": true
-    },
     {
      "at": "2026-11-28T02:52:22Z",
      "code": "",
@@ -17641,10 +17627,24 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-17T14:26:31Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-17T14:26:31Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-17T13:50:59Z",
+    "at": "2026-12-17T14:26:31Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },

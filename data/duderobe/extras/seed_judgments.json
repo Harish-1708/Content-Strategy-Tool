@@ -13,8 +13,20 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "anna archive": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "anthropic openai": {
    "at": "2026-12-03",
+   "yes": false
+  },
+  "any science communicators, student creators, or documentary filmmakers in cambridge up for collaborating?": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "attention costs 100k": {
@@ -82,6 +94,18 @@
   "bilibili hot: 零门槛看懂《复联5》！两万字讲透《复联4》后33部影视剧！进影院前必看！": {
    "at": "2026-12-14",
    "connection": "unrelated movie analysis",
+   "fit": 0.0,
+   "yes": false
+  },
+  "canada bill c-22": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "claude": {
+   "at": "2026-12-17",
+   "connection": "",
    "fit": 0.0,
    "yes": false
   },
@@ -713,6 +737,12 @@
    "fit": 0.0,
    "yes": false
   },
+  "congress a.i": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "dario amodei llms trace act": {
    "at": "2026-12-11",
    "yes": false
@@ -721,8 +751,20 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "deepseek-v4.1-flash-1214": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "description of all the saunas i have been to": {
    "at": "2026-12-12",
+   "yes": false
+  },
+  "ended up in hospital - wish i'd done ... better.": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "evangelion ui": {
@@ -743,6 +785,12 @@
   },
   "holy": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "how i realized black men are superior.": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "i feel like a lost cause": {
@@ -807,6 +855,24 @@
   },
   "openai dot": {
    "at": "2026-12-05",
+   "yes": false
+  },
+  "own your phone": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "researcher releases ios apple": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "skydive": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "ten hn": {
@@ -920,6 +986,12 @@
   "v2ex hot: 请教一下海归入职地方国企的问题": {
    "at": "2026-12-14",
    "connection": "unrelated to fashion, comfort, or personal style interests",
+   "fit": 0.0,
+   "yes": false
+  },
+  "waiting for therapy": {
+   "at": "2026-12-17",
+   "connection": "",
    "fit": 0.0,
    "yes": false
   },

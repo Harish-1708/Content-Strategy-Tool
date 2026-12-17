@@ -10458,7 +10458,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-11T17:52:05Z",
-   "last_seen": "2026-12-12T12:30:32Z",
+   "last_seen": "2026-12-17T14:26:16Z",
    "mode": "discover",
    "published": "2025-12-30",
    "source": "reddit",
@@ -13263,7 +13263,7 @@
    },
    "entity": "",
    "first_seen": "2026-12-11T17:52:05Z",
-   "last_seen": "2026-12-12T12:30:32Z",
+   "last_seen": "2026-12-17T14:26:16Z",
    "mode": "discover",
    "published": "2026-02-23",
    "source": "reddit",
@@ -17458,9 +17458,9 @@
  "merge_stats": {
   "collapsed": 0,
   "cut": 0,
-  "fresh": 6,
-  "run": "2026-12-17T06:09:37Z",
-  "start": 962
+  "fresh": 0,
+  "run": "2026-12-17T14:26:16Z",
+  "start": 968
  },
  "seed_topics": [
   "sibling movie night >>>>",
@@ -17471,7 +17471,7 @@
  ],
  "trending": [
   {
-   "at": "2026-12-12T12:30:32Z",
+   "at": "2026-12-17T14:26:16Z",
    "cluster": "r/PumpCoins",
    "source": "reddit",
    "tier": "judged",
@@ -17480,7 +17480,7 @@
    "weight": 1
   },
   {
-   "at": "2026-12-12T12:30:32Z",
+   "at": "2026-12-17T14:26:16Z",
    "cluster": "r/financialbooklet",
    "source": "reddit",
    "tier": "judged",
@@ -17561,5 +17561,5 @@
    "weight": 1243
   }
  ],
- "updated": "2026-12-17T06:09:37Z"
+ "updated": "2026-12-17T14:26:16Z"
 }

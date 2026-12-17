@@ -15,6 +15,12 @@
    "at": "2026-12-02",
    "yes": false
   },
+  "anna archive": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "anthropic openai": {
    "at": "2026-12-03",
    "yes": false
@@ -60,6 +66,18 @@
   "bilibili hot: 零门槛看懂《复联5》！两万字讲透《复联4》后33部影视剧！进影院前必看！": {
    "at": "2026-12-14",
    "connection": "No",
+   "fit": 0.0,
+   "yes": false
+  },
+  "canada bill c-22": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "claude": {
+   "at": "2026-12-17",
+   "connection": "",
    "fit": 0.0,
    "yes": false
   },
@@ -909,6 +927,12 @@
    "fit": 0.0,
    "yes": false
   },
+  "congress a.i": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "dario amodei llms trace act": {
    "at": "2026-12-12",
    "connection": "",
@@ -917,6 +941,12 @@
   },
   "dario oss models": {
    "at": "2026-12-02",
+   "yes": false
+  },
+  "deepseek-v4.1-flash-1214": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "dfw events - 6/23/2026 to 6/28/2026": {
@@ -993,6 +1023,24 @@
   },
   "openai dot": {
    "at": "2026-12-05",
+   "yes": false
+  },
+  "own your phone": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "researcher releases ios apple": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
+  "skydive": {
+   "at": "2026-12-17",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "ten hn": {
