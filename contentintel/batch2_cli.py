@@ -32,6 +32,7 @@ def add_parsers(sub, common):
     p.add_argument("--max-claims", type=int, default=0, help="verify-claims: check at most this many claims in one run (0 = every claim that is waiting, up to 60)")
     p.add_argument("--max-minutes", type=int, default=0, help="verify-claims: stop starting new claims after this many minutes (0 = no limit); the claims left are picked up by the next run, and every claim's result is printed as soon as it is known")
     p.add_argument("--verify-calls", type=int, default=0, help="the AI and page-reading calls the claim check may use in one run (0 = sized to the claims waiting: about five a claim)")
+    p.add_argument("--max-seconds", type=int, default=420, help="refresh: the time budget of one story-bank refresh in seconds (owner control, default 420; 0 = no budget except the step's own 10-minute cut)")
     p.add_argument("--max-calls", type=int, default=0, help="at most this many model calls in one run (a retry counts; one batch of up to 20 pairs is one call). 0 = no limit for foundation and reclassify-conflicts, 48 for refresh")
     p.add_argument("--skills-config", default=SK.CONFIG_FILE, help="foundation: the skills policy file")
     p.add_argument("--skills-dir", default="", help="foundation: the checkout of the skills repository")
@@ -225,7 +226,7 @@ def run_canon(args, store, now, *, clients=None):
             except Exception:                                                                  # noqa: BLE001 - a brand file problem must not stop the refresh
                 name = slug
             seeds = [s["text"] for s in CANON.load_seed(Path(args.brands_dir) / slug / "claims_seed.yaml")]
-            rep = SR.run(reg, name, seeds, search=search, get=get, claude=claude, now=now, max_queries=args.max_queries, max_pages=args.max_pages, max_new=args.max_new, max_calls=args.max_calls or 48)
+            rep = SR.run(reg, name, seeds, search=search, get=get, claude=claude, now=now, max_queries=args.max_queries, max_pages=args.max_pages, max_new=args.max_new, max_calls=args.max_calls or 48, max_seconds=args.max_seconds)
             print(f"canon: {slug}: refresh: {rep['queries']} searches, {rep['pages']} pages read, {rep['facts_seen']} facts seen: {rep['added']} added as UNVERIFIED, {rep['conflicts']} kept as CONFLICTS "
                   f"for you to decide, {rep['duplicates']} already known, {len(rep['rejected'])} dropped (no source, quotation not in the page, or not confirmed); {rep['calls']} AI call(s). "
                   "Nothing was deleted or changed, and nothing is verified or canon.")

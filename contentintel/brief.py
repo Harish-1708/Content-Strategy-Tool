@@ -995,7 +995,9 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
         if revise:
             prompt += ("\n\nThe brief to revise:\n" + json.dumps(revise["brief"], ensure_ascii=False)[:9000] + "\n\nProblems found by the checks and the independent reviewer (fix each):\n"
                        + "\n".join(f"- {p}" for p in revise["problems"][:40]))
-        raw = counted_json(claude, budget, BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt, 6000)
+        _minutes = getattr(settings, "brief_budget_minutes", 0) or 0
+        _cap = {} if revise or not _minutes else {"per_call": _minutes * 60 * min(100, max(10, int(getattr(settings, "brief_writer_percent", 60)))) / 100}          # FOLLOW-UP 53: the first draft is held to its share of the brief's budget; passed only when set (the fakes in the tests take no such argument)
+        raw = counted_json(claude, budget, BRIEF_SYSTEM + (REVISE_ADDENDUM if revise else ""), prompt, 6000, **_cap)
     except ProviderError as exc:
         raise BriefError(f"Claude could not write the brief: {exc}") from exc
     try:

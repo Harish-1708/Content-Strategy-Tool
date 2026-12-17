@@ -56,6 +56,7 @@ class IdeaBankSettings:
     score_suspect_share: int = 75             # ... gets ONE second opinion from a different provider
     brief_hook_repair_percent: int = 25       # share of one brief's time budget the hook-repair step may use (percent)
     brief_hook_call_seconds: int = 120        # the longest ONE hook-repair model call may run
+    brief_writer_percent: int = 60            # FOLLOW-UP 53 (Brief #53: the writer used 1590 s and the revision was given up at 350 s): the FIRST draft may use at most this share of one brief's time budget (percent), so the review and revision always keep time
     max_scoring_seconds: int = 1500         # F18 M7 / F19 N12: a brand's scoring stops after this long (25 min; it was 15): Collect #85 scored 57 to 65 items per brand in 900 s while 60 new items arrived per brand, so the pile (99/115/9) could never shrink; three brands still cannot add up to hours; what is left waits for the next run, most interesting first
     save_assets: bool = True
     save_videos: bool = True
@@ -95,7 +96,7 @@ class IdeaBankSettings:
 
 _IDEABANK_KEYS = {"enabled", "sources", "max_new_per_run", "score_batch", "max_scoring_calls", "max_scoring_seconds", "save_assets", "save_videos",
                   "brief_budget_minutes", "image_max_mb", "video_max_mb", "claude_monthly_calls", "min_relevance", "skip_own_brand", "fetch_videos", "video_fetches_per_run", "video_timeout_seconds", "max_per_technique", "refresh_links", "link_refreshes_per_run", "vision", "vision_calls_per_run", "vision_batch",
-                    "enrich_calls_per_run", "enrich_batch", "cover_lookups_per_run", "score_suspect_min_batch", "score_suspect_below", "score_suspect_share", "brief_hook_repair_percent", "brief_hook_call_seconds"}
+                    "enrich_calls_per_run", "enrich_batch", "cover_lookups_per_run", "score_suspect_min_batch", "score_suspect_below", "score_suspect_share", "brief_hook_repair_percent", "brief_hook_call_seconds", "brief_writer_percent"}
 _PLANNER_KEYS = {"max_keywords", "max_hashtags", "max_queries", "max_questions", "max_pages"}
 _BRIEF_KEYS = {"models", "max_concepts", "max_calls", "images_per_item", "repair_passes", "auto_revisions"}
 _SOURCES = ("meta_ads", "instagram", "tiktok", "facebook", "reddit", "observatory")
@@ -142,7 +143,7 @@ def load_settings(path="research.yaml"):
         kw["sources"] = tuple(dict.fromkeys(srcs))
     for key, minimum in (("max_new_per_run", 1), ("score_batch", 1), ("max_scoring_calls", 0), ("max_scoring_seconds", 0), ("video_fetches_per_run", 0), ("video_timeout_seconds", 10), ("max_per_technique", 0), ("link_refreshes_per_run", 0), ("vision_calls_per_run", 0), ("vision_batch", 1),
                            ("enrich_calls_per_run", 0), ("enrich_batch", 1), ("cover_lookups_per_run", 0), ("image_max_mb", 1), ("video_max_mb", 1),
-                         ("claude_monthly_calls", 0), ("score_suspect_min_batch", 1), ("score_suspect_below", 1), ("score_suspect_share", 1), ("brief_hook_repair_percent", 1), ("brief_hook_call_seconds", 10)):
+                         ("claude_monthly_calls", 0), ("score_suspect_min_batch", 1), ("score_suspect_below", 1), ("score_suspect_share", 1), ("brief_hook_repair_percent", 1), ("brief_hook_call_seconds", 10), ("brief_writer_percent", 10)):
         if key in bank:
             kw[key] = _whole(bank[key], f"ideabank.{key}", minimum)
     if "min_relevance" in bank:

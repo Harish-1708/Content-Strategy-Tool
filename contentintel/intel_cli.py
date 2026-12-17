@@ -18,7 +18,7 @@ from .brands import list_brand_slugs
 def add_parsers(sub, common):
     p = sub.add_parser("intel", help="Stage 4 creative intelligence (formulas, winners, opportunities, cross-brand) and the Stage 5 golden set and brand gate; no model is called")
     common(p)
-    p.add_argument("--action", choices=["formulas", "winners", "opportunities", "report", "golden", "gate", "refresh-library", "storyboard", "inspire", "collect-methods"], required=True)
+    p.add_argument("--action", choices=["formulas", "winners", "opportunities", "report", "golden", "gate", "refresh-library", "storyboard", "inspire", "collect-methods", "secondary-intake", "quality"], required=True)
     p.add_argument("--brand", default="all")
     p.add_argument("--since", default="", help="collect-methods: the start time (UTC, ISO) of the Collect run whose result is shown")
     p.add_argument("--research-config", default="research.yaml", help="inspire: the research settings the judge client is built from")
@@ -343,6 +343,13 @@ def run_inspiration(args, store, now, client=None, archive=None):
         SCOUT.save_state(args.data_dir, now, scout_state, scout_angles, a_res, sc)
     for line in INS.source_lines(record, gathered, said):                                                  # FOLLOW-UP 39 item 1: per source, from the saved record, a 0 always has its exact reason
         print(line)
+    from . import quality as _Q
+    _new = [i for i in record.get("items", []) if str(i.get("found_at") or "") >= now[:10]]                  # FOLLOW-UP 53 (Inspiration #18: 5 new top items, ALL Christmas YouTube): the breadth of what was kept in THIS run is printed, with a warning when one theme or one source dominates
+    _line, _warn = _Q.breadth(_new)
+    if _line:
+        print(_line)
+    if _warn:
+        print(f"::warning title=Inspiration breadth::{_warn}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
     judged_now = int(record.get("judged_this_run", 0) or 0)
@@ -363,12 +370,75 @@ def run_collect_methods(args, store, now):
     since = str(getattr(args, "since", "") or "") or (now[:10] + "T00:00:00Z")
     slugs = _slugs(args)
     lines, _totals = TW.rollup(store.data_dir, slugs, since)
-    for line in lines + [TW.inspiration_line(store.data_dir, since)]:
+    for line in lines + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7])]:
         print(line)
     return 0
 
 
+def _brand_name(args, slug):
+    try:
+        from .brands import load_brand
+        return load_brand(slug, args.brands_dir).name
+    except Exception:                                                                    # noqa: BLE001 - a name is only used to leave the brand's own words out of the theme check
+        return slug
+
+
+def run_secondary_intake(args, store, now):
+    """FOLLOW-UP 53 gap 2: the AI scout's adapted references become LABELLED Idea Bank items ('AI scout angle: ...'), so the secondary way has a real count."""
+    from . import ai_secondary as AS, ideabank as IB, quality as Q
+    cfg = Q.load_config(getattr(args, "quality_config", Q.CONFIG))
+    if not cfg["enabled"]:
+        print("secondary intake: switched off in quality.yaml")
+        return 0
+    refs, total = AS.load_inspiration(store.data_dir), 0
+    try:
+        min_rel = IB.load_settings(getattr(args, "research_config", "research.yaml")).min_relevance
+    except Exception:                                                                    # noqa: BLE001 - the keep line falls back to the shipped default
+        min_rel = 50
+    for slug in _slugs(args):
+        bank = IB.normalise_bank(store.read_ideabank(slug))
+        new, c = AS.intake(bank, refs, slug, now, min_resonance=cfg["ai_min_resonance"], min_relevance=min_rel, max_new=cfg["ai_max_new_per_run"], wildcard_min_resonance=cfg["wildcard_min_resonance"])
+        if new:
+            store.write_ideabank(slug, bank)
+        total += len(new)
+        print(f"secondary intake: {slug}: {c['added']} AI scout item(s) added to the Idea Bank as 'AI scout angle: ...' ({c['wildcard']} labelled wildcard); skipped: {c['already']} already there, {c['below_resonance']} under the resonance line {cfg['ai_min_resonance']}, {c['not_adapted']} not adapted for this brand; {len(refs)} Inspiration reference(s) read")
+    print(f"SECONDARY_ADDED={total}")
+    return 0
+
+
+def run_quality(args, store, now):
+    """FOLLOW-UP 53: label and rank each brand's Idea Bank (lane, age, near-copy cluster, surfaced rank, exploration) and print the diversity facts. Never removes anything."""
+    from . import ideabank as IB, quality as Q
+    cfg = Q.load_config(getattr(args, "quality_config", Q.CONFIG))
+    if not cfg["enabled"]:
+        print("quality layer: switched off in quality.yaml")
+        return 0
+    since = str(getattr(args, "since", "") or "") or (now[:10] + "T00:00:00Z")
+    for slug in _slugs(args):
+        bank = IB.normalise_bank(store.read_ideabank(slug))
+        before = {k: (v.get("state"), v.get("approved")) for k, v in bank["items"].items()}
+        taken = sum(1 for v in bank["items"].values() if str(v.get("added_at") or "") >= since and not str(v.get("method") or "").lower().startswith("ai"))
+        try:
+            lines, warns = Q.run(bank, slug, _brand_name(args, slug), since, now, cfg)
+        except Exception as exc:                                                         # noqa: BLE001 - the layer failing never touches the primary result
+            print(f"quality layer: {slug}: FAILED and skipped ({type(exc).__name__}: {str(exc)[:120]}); the primary result stands untouched")
+            continue
+        changed = sum(1 for k, v in bank["items"].items() if before.get(k) != (v.get("state"), v.get("approved")))
+        store.write_ideabank(slug, bank)
+        for line in lines:
+            print(line)
+        print(f"quality layer: {slug}: primary taken in this run: {taken}; items whose state or decision the layer changed: {changed} (it only labels and ranks)")
+        for w in warns:
+            print(f"::warning title=Quality concentration::{w}")
+            print(f"CONCENTRATION WARNING: {w}")
+    return 0
+
+
 def run_intel(args, store, now, fetch=None, head=None):
+    if args.action == "secondary-intake":
+        return run_secondary_intake(args, store, now)
+    if args.action == "quality":
+        return run_quality(args, store, now)
     if args.action == "collect-methods":
         return run_collect_methods(args, store, now)
     if args.action == "inspire":

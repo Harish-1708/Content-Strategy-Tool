@@ -65,7 +65,7 @@ def rollup(data_dir, slugs, since):
             lines.append(f"{slug}: PRIMARY TOOK IN {len(by_way[PRIMARY])} BUT KEPT 0: every one scored under {KEEP_FROM}; the score spread above shows whether the scorer was low across the board (a scorer problem: see the 'scoring second opinion' line) or the items were really off-topic.")
     p, s = totals[PRIMARY], totals[SECONDARY]
     head = (f"Collect by method: {PRIMARY}: {p[0]} taken in, {p[1]} kept; {SECONDARY}: {s[0]} taken in, {s[1]} kept; "
-            f"the primary way's result was saved before the secondary loop started" )
+            f"the primary way's result was saved (committed) in its own step before the secondary loop started" )
     return [head] + lines, totals
 
 
@@ -78,3 +78,13 @@ def inspiration_line(data_dir, since):
     fresh = str(rec.get("updated_at") or "") >= since
     return (f"{SECONDARY}: the AI scout and Inspiration step {'saved a record in this run' if fresh else 'did NOT save a new record in this run (its record is from ' + str(rec.get('updated_at') or 'unknown') + ')'}: "
             f"{len(rec.get('items') or [])} proposal(s) in the list, {rec.get('judged_this_run', 0)} judged this run, {len(rec.get('set_aside') or [])} set aside")
+
+
+def apify_cap_line(usage, month, cap=None):
+    """FOLLOW-UP 53 (Voice #99, Acceptance #54): when the month's shared Apify allowance is used up, SAY it loudly in the Collect summary, so a thin result or a skipped route reads as 'cap reached', never as a quiet failure. Credits reset monthly; keys stay."""
+    from . import apify_budget as AB
+    cap = cap or AB.shared_items(AB.WORKING_KEYS)
+    used = (usage.get("months", {}).get(month, {}) or {}).get("apify_items", 0)
+    if used >= cap:
+        return f"APIFY CAP REACHED: {used:g} of {cap} items used in {month} (shared by Collect and Voice); Apify routes are paused until the month resets, so Apify-only sources (Reddit, X, LinkedIn reads) are expected to be thin or skipped; the browser, API and archive routes carry on"
+    return f"Apify allowance {month}: {used:g} of {cap} items used ({cap - used:g} left)"
