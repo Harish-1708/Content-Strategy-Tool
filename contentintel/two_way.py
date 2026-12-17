@@ -1,0 +1,80 @@
+"""FOLLOW-UP 52 (Harish, 2026-12-16): Collect works two ways and says so.
+
+PRIMARY  = the proven collectors and fixed methods (browser, Apify actors, YouTube API, archive, web search): they run first, are saved first,
+           and nothing the secondary does can reduce or replace what they found.
+SECONDARY = the AI loop (the AI scout's angles, read by the same sources). It runs AFTER the primary result is on the disk, never stops the run,
+           and every item it produces is labelled with its own method name.
+This module only READS the saved data and prints the per-method result of ONE Collect run (what each way took in and kept, with the score
+spread), and says in words why a way delivered little instead of leaving a quiet 0."""
+import json
+from pathlib import Path
+
+PRIMARY, SECONDARY = "PRIMARY (collectors and fixed methods)", "SECONDARY (AI loop)"
+KEEP_FROM = 30                                                                  # the Idea Bank's own line: a score below this is not kept
+BUCKETS = ((0, 10), (10, 20), (20, 30), (30, 40), (40, 60), (60, 101))
+
+
+def way_of(method):
+    """Which way an item came by, from its method label. AI-found items say 'AI' first (for example 'AI scout angle: ...')."""
+    return SECONDARY if str(method or "").strip().lower().startswith("ai") else PRIMARY
+
+
+def _items(data_dir, slug):
+    try:
+        bank = json.loads((Path(data_dir) / slug / "ideabank" / "items.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return list((bank.get("items") or {}).values())
+
+
+def _score(item):
+    try:
+        return float(item.get("relevance") if item.get("relevance") is not None else item.get("score"))
+    except (TypeError, ValueError):
+        return None
+
+
+def histogram(scores):
+    cells = [f"{lo}-{hi - 1 if hi < 101 else 100}: {sum(1 for s in scores if lo <= s < hi)}" for lo, hi in BUCKETS]
+    return ", ".join(cells)
+
+
+def rollup(data_dir, slugs, since):
+    """(lines, totals). `since` is the run's start time (ISO, UTC): an item counts as THIS run's when its added_at is not earlier."""
+    lines, totals = [], {PRIMARY: [0, 0], SECONDARY: [0, 0]}
+    for slug in slugs:
+        mine = [i for i in _items(data_dir, slug) if str(i.get("added_at") or "") >= since]
+        by_way = {PRIMARY: [], SECONDARY: []}
+        for it in mine:
+            by_way[way_of(it.get("method"))].append(it)
+        parts = []
+        for way, rows in by_way.items():
+            kept = [r for r in rows if r.get("state") != "removed" and (_score(r) or 0) >= KEEP_FROM]
+            totals[way][0] += len(rows)
+            totals[way][1] += len(kept)
+            names = {}
+            for r in rows:
+                key = " ".join(str(r.get("method") or "route not recorded").split()).split(" (found by:")[0][:70]
+                names[key] = names.get(key, 0) + 1
+            parts.append(f"{way}: {len(rows)} taken in, {len(kept)} kept" + (" [" + "; ".join(f"{k} {n}" for k, n in sorted(names.items(), key=lambda x: -x[1])[:4]) + "]" if rows else ""))
+        scores = [s for s in (_score(i) for i in mine) if s is not None]
+        lines.append(f"{slug}: " + " | ".join(parts) + (f" | score spread of the {len(scores)} scored: {histogram(scores)}" if scores else " | nothing scored this run"))
+        if not by_way[PRIMARY]:
+            lines.append(f"{slug}: PRIMARY THIN: no new item reached the Idea Bank from the collectors. Either every row they read was already in the catalogue (the Idea Bank skips known rows), or a source returned nothing (see the route lines above: no handles, no channel found, a login wall, or off-topic rows set aside).")
+        elif not [r for r in by_way[PRIMARY] if (_score(r) or 0) >= KEEP_FROM]:
+            lines.append(f"{slug}: PRIMARY TOOK IN {len(by_way[PRIMARY])} BUT KEPT 0: every one scored under {KEEP_FROM}; the score spread above shows whether the scorer was low across the board (a scorer problem: see the 'scoring second opinion' line) or the items were really off-topic.")
+    p, s = totals[PRIMARY], totals[SECONDARY]
+    head = (f"Collect by method: {PRIMARY}: {p[0]} taken in, {p[1]} kept; {SECONDARY}: {s[0]} taken in, {s[1]} kept; "
+            f"the primary way's result was saved before the secondary loop started" )
+    return [head] + lines, totals
+
+
+def inspiration_line(data_dir, since):
+    """What the secondary loop (the Inspiration step) produced in this run, read from its saved record."""
+    try:
+        rec = json.loads((Path(data_dir) / "_shared" / "inspiration.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return f"{SECONDARY}: no Inspiration record was saved by this run (the loop did not run or could not save)"
+    fresh = str(rec.get("updated_at") or "") >= since
+    return (f"{SECONDARY}: the AI scout and Inspiration step {'saved a record in this run' if fresh else 'did NOT save a new record in this run (its record is from ' + str(rec.get('updated_at') or 'unknown') + ')'}: "
+            f"{len(rec.get('items') or [])} proposal(s) in the list, {rec.get('judged_this_run', 0)} judged this run, {len(rec.get('set_aside') or [])} set aside")

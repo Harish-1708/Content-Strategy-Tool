@@ -188,13 +188,21 @@ def _read_no_login(apify, query, subreddit, n, state=None, slug="", first_counte
     return [], "", notes
 
 
-def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), archive_http=None, per_query=PER_QUERY, actor_state=None):
+def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), archive_http=None, per_query=PER_QUERY, actor_state=None, client=None):
     """(saved_new, notes) for one brand. Nothing to search for: a plain line saying what to add. `actor_state` is shared by all brands of one run, so one broken actor call stops the actor for the whole run."""
     pairs = queries_for(cfg, getattr(brand, "name", "") or brand.slug)
+    from . import reddit_discovery as RD                                          # FOLLOW-UP 52: subreddit-first, topic words, tool-found subreddits, AI judge
+    memory = RD.load_memory(store, brand.slug)
+    reddit_cfg = cfg.get("reddit") or {}
+    topics = [x for x in (list(reddit_cfg.get("searches") or []) + list((cfg.get("ads") or {}).get("keywords") or []))][:4] or [getattr(brand, "name", "") or brand.slug]
+    disc_pairs, disc_line = RD.plan(cfg, memory, reddit_cfg.get("subreddits") or [], client, getattr(brand, "name", "") or brand.slug, topics)
+    if disc_pairs:
+        seen_pairs = set()
+        pairs = [p for p in disc_pairs + pairs if not (p in seen_pairs or seen_pairs.add(p))][:MAX_QUERIES + len(disc_pairs)]          # the discovered (topic, subreddit) pairs go FIRST
     if not pairs:
         return 0, [f"{brand.slug}: no Reddit searches: add social.reddit.searches (and social.reddit.subreddits) to its research.yaml"]
     known = {i.get("item_id") for rec in store.read_collected(brand.slug) for i in rec.get("items", [])}
-    notes, new, total, via_used, saved_records, read = [], 0, 0, set(), 0, 0
+    notes, new, total, via_used, saved_records, read = [disc_line], 0, 0, set(), 0, 0
     seen_titles = {_title_key(i) for rec in store.read_collected(brand.slug) if rec.get("source") == SOURCE for i in rec.get("items", [])}
     state = actor_state if actor_state is not None else {}
     for query, sub in pairs:
@@ -238,7 +246,12 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
         brand_words = tuple(VOICE.topic_words(getattr(brand, "name", "") or ""))
         before = len(rows)
         read += before                                                                  # F17 N11: posts that were READ, before the relevance filter
+        _before_filter = len(rows)
         rows, off_topic = _split_relevant(rows, query, brand_words)                       # F15 item 3: the same relevance test as Voice, on EVERY route (actor or archive) and in this lane
+        if client is not None and rows:
+            rows, judge_line = RD.judge(client, getattr(brand, "name", "") or brand.slug, topics, rows)          # FOLLOW-UP 52: the AI judge removes posts that only share a word with the topic
+            notes.append(f"{brand.slug}: {judge_line}")
+        RD.note_result(memory, sub, len(rows), _before_filter - len(rows), now)
         rows, repeats = _drop_repeats(rows, seen_titles)
         if off_topic or repeats:
             notes.append(f"{brand.slug}: {before} post(s) for {query!r}: {len(off_topic)} off-topic dropped" + (f" (e.g. {'; '.join(r['title'][:50] for r in off_topic[:2])})" if off_topic else "") + (f", {repeats} repeated post(s) dropped" if repeats else ""))
@@ -254,6 +267,7 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
                                                 "from_site_data": len(rows), "from_links": 0, "items": rows})
     if apify is not None:                                                               # F21 M17: the per-brand allowance is shown every run, so a run where the cap fires first still says how many calls each brand made
         notes.append(f"{brand.slug}: Reddit actor calls this run: {state.get('calls_' + brand.slug, 0)} of {MAX_ACTOR_CALLS} (the allowance is per brand, not shared)")
+    RD.save_memory(store, brand.slug, memory)
     notes.append(f"{brand.slug}: {read} post(s) were read before the relevance filter")
     notes.append(f"{brand.slug}: {total} Reddit post(s) kept from {len(pairs)} search(es) and saved as {saved_records} record(s); {new} of them new to the store")           # F15 item 16: one wording for "kept", "saved" and "new", all counted from what was written
     return new, notes
@@ -292,7 +306,12 @@ def run_reddit(args, store, now, environ=None, apify=None, archive_http=None):
     for slug in list_brand_slugs(args.brands_dir) if every else [args.brand]:
         brand = load_brand(slug, args.brands_dir)
         cfg = research_mod.load_brand_research(brand, root=args.brands_dir)["collect"]
-        new, notes = collect_brand(brand, cfg, store, now, run_id, apify=apify, tokens=tokens, archive_http=archive_http, per_query=args.per_query, actor_state=actor_state)
+        try:
+            from . import cli as CLI
+            _client = CLI._voice_analyze_client(args, store)                           # the pool-only lane that names subreddits and judges posts (never Claude)
+        except Exception:                                                              # noqa: BLE001 - without a pool model the word filter alone stands
+            _client = None
+        new, notes = collect_brand(brand, cfg, store, now, run_id, apify=apify, tokens=tokens, archive_http=archive_http, per_query=args.per_query, actor_state=actor_state, client=_client)
         removed, clean_note = clean_saved(store, brand, now)
         if clean_note:
             notes.append(clean_note)

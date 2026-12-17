@@ -1112,6 +1112,36 @@ def quote_is_praise(text):
     return not _COMPLAINT.search(str(text or ""))
 
 
+_AUD_WORDS = (("kids", re.compile(r"\b(kids?|child(?:ren)?|toddlers?|babies|baby|boys?|girls?|youth|infant)\b", re.I)),
+              ("men", re.compile(r"\b(men'?s|mens|male|for him|boyfriend|husband)\b", re.I)),
+              ("women", re.compile(r"\b(women'?s|womens|ladies|female|for her|girlfriend|maternity)\b", re.I)))
+
+
+def product_audience(record):
+    """FOLLOW-UP 52: the audience a catalogue product states in its OWN words (title, type, tags): 'kids', 'men', 'women', or '' when it states none. Code reads only explicit words; nothing is guessed and nobody has to tag anything by hand."""
+    text = " ".join(str((record or {}).get(k) or "") for k in ("title", "product_type", "type")) + " " + " ".join(str(t) for t in ((record or {}).get("tags") or []))
+    for label, rx in _AUD_WORDS:
+        if rx.search(text):
+            return label
+    return ""
+
+
+def product_fit_notes(brief, products, ask):
+    """A WARNING (never an error) when a concept's product says it is for another person than the ask names (a men's product for a mum, a kids' one for an adult recipient). A person decides."""
+    ask_f, ask_m = bool(_FEMALE_WORDS.search(ask or "")), bool(_MALE_WORDS.search(ask or ""))
+    out = []
+    for n, c in enumerate([c for c in (brief.get("concepts") or []) if isinstance(c, dict)], start=1):
+        rec = products.get(str(c.get("product") or ""))
+        aud = product_audience(rec) if rec else ""
+        if aud == "men" and ask_f and not ask_m:
+            out.append(f"product fit warning: concept {n}'s product '{rec.get('title', '')[:50]}' is described as men's in the catalogue but the ask names a female recipient; a person should check")
+        elif aud == "women" and ask_m and not ask_f:
+            out.append(f"product fit warning: concept {n}'s product '{rec.get('title', '')[:50]}' is described as women's in the catalogue but the ask names a male recipient; a person should check")
+        elif aud == "kids" and (ask_f or ask_m) and not re.search(r"\b(kids?|child(?:ren)?|toddlers?|babies|baby|boys?|girls?|son|daughter)\b", ask or "", re.I):
+            out.append(f"product fit warning: concept {n}'s product '{rec.get('title', '')[:50]}' is described as for kids in the catalogue but the ask names an adult recipient; a person should check")
+    return out
+
+
 def quote_fits_recipient(text, ask):
     """FOLLOW-UP 50 D4: Brief #48 (a gift for 'mum') kept a quote that said 'he put it on'. When the ask names a female recipient (or a male one) and the quote speaks only about the other sex, it does not fit. Works from the ask's own words and the quote's pronouns; an ask that names no one, or a quote with no pronoun, always fits."""
     ask_f, ask_m = bool(_FEMALE_WORDS.search(ask or "")), bool(_MALE_WORDS.search(ask or ""))
@@ -1561,6 +1591,31 @@ def fix_concept_counts(lines, count):
     return out
 
 
+FIELDS_SYSTEM = ("You complete the missing top-level fields of a creative brief. You are given the ask and the concepts that were already written. "
+                 "Reply with JSON only: {\"objective\": \"...\", \"audience\": \"...\", \"key_message\": \"...\"}. Each is ONE short sentence taken from the ask and the concepts; invent no fact, offer, number or claim that is not in them.")
+
+
+def ask_missing_fields(brief, ask, brand_name, claude, budget, per_call=90):
+    """FOLLOW-UP 52 (Brief #50: objective, audience and key_message came back empty, and a whole-brief revision then made it WORSE, 17 errors against 3): ONLY the missing fields are asked for, in ONE short call, instead of rewriting the whole brief. What comes back is written ONLY into a field that is still empty and is said in the notes; if the call fails the fields stay empty and stay rule errors (nothing is invented by the tool)."""
+    missing = [f for f in ("objective", "audience", "key_message") if not " ".join(str(brief.get(f) or "").split())]
+    if not missing:
+        return []
+    concepts = "\n".join(f"- {str(c.get('name') or '')[:60]}: hook {str(c.get('hook') or '')[:140]}; angle {str(c.get('angle') or c.get('script') or '')[:160]}" for c in (brief.get("concepts") or [])[:6] if isinstance(c, dict))
+    user = f"Brand: {brand_name}\nThe ask: {' '.join(str(ask or '').split())}\nMissing: {', '.join(missing)}\nConcepts already written:\n{concepts or '(none)'}"
+    try:
+        raw = counted_json(claude, budget, FIELDS_SYSTEM, user, 500, per_call=per_call)
+    except (BriefError, ProviderError) as exc:
+        return [f"missing field(s) {', '.join(missing)}: one short field-level call was tried and failed ({str(exc)[:100]}); they stay empty and stay rule errors"]
+    filled = []
+    for f in missing:
+        v = " ".join(str((raw or {}).get(f) or "").split())[:300] if isinstance(raw, dict) else ""
+        if v:
+            brief[f] = v
+            filled.append(f)
+    left = [f for f in missing if f not in filled]
+    return [f"missing field(s) {', '.join(missing)}: asked for ONLY those in one short call (not a whole-brief revision); filled: {', '.join(filled) or 'none'}" + (f"; still empty: {', '.join(left)}" if left else "")]
+
+
 def derive_core_fields(brief, ask, for_person):
     """FOLLOW-UP 50 D4: the top-level framing record is written from the concepts' own framing labels (the most common label, with how many of the concepts carry it) when the model wrote the labels but not the record; returns the notes. The record is marked derived and the brief stays 'needs review' on it.
     An empty objective, audience or key message is NOT filled by the tool: it stays a rule error so the automatic revision (which now has its time, see HOOK_REPAIR_SHARE) asks the model for it."""
@@ -1708,12 +1763,14 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     revise = {"brief": revise_of["content"], "problems": revision_problems(revise_of)} if revise_of else None
     def finish(brief, violations):
         """Everything done to a written brief before it is assessed: the offer, the customer quotes, the footage cuts. Used for the first version and for every automatic revision."""
+        notes.extend(ask_missing_fields(brief, ask, brand.name, SR.for_job(claude_for(settings.brief_models[0]), "brief_revise"), budget))          # FOLLOW-UP 52: only the empty fields, one short call, BEFORE any whole-brief revision
         notes.extend(derive_core_fields(brief, ask, for_person))                                              # FOLLOW-UP 50 D4: before the checks, so an empty field the tool can fill honestly is not reported as empty
         offer_findings = finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check)
         by_review = {r["id"]: r for r in stored_reviews}
         notes.extend(enforce_variety(brief, stored_reviews, quotes_used_before(store.list_briefs(brand.slug), (revise_of or {}).get("id", ""))))                   # FOLLOW-UP 32: variety is ENFORCED, every replacement reported
         notes.extend(fill_gaps(brief, stored_reviews, quotes_used_before(store.list_briefs(brand.slug), (revise_of or {}).get("id", "")), footage_clips, kind,
                                fill_quotes=bool(getattr(settings, "brief_fill_quotes", True)), fill_clips=bool(getattr(settings, "brief_fill_clips", True)), ask=ask))                  # FOLLOW-UP 46 item 6: an empty quote or an empty cut is filled from real material and said
+        notes.extend(product_fit_notes(brief, products, ask))                                                  # FOLLOW-UP 52: product audience read from the catalogue's own words, a warning only
         for c in brief["concepts"]:
             if c.get("quote") and c["quote"].get("review_id") in by_review:
                 c["quote"]["attribution"] = REVIEWS.attribution(by_review[c["quote"]["review_id"]])

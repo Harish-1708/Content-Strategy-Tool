@@ -164,8 +164,21 @@ def derive(client, evidence_by_brand, now, state, c):
     except Exception as exc:                                                                     # noqa: BLE001 - the scout never fails the run
         return [], [f"inspiration scout: the angle step failed ({exc.__class__.__name__}: {str(exc)[:100]}); the fixed-query route carries on alone this run"]
     got = parse_angles(raw, c)
+    if not got and hasattr(client, "exclude_providers"):                                         # FOLLOW-UP 52 (Inspiration #15/#16/#17: one provider answered with nothing usable, a 6-token reply in #17): the next best provider is asked ONCE
+        first_route = str(getattr(client, "last_route", "") or "")
+        first_provider = first_route.split("/", 1)[0] if "/" in first_route else ""
+        lines.append(f"inspiration scout: the first answer ({first_route or 'route unknown'}) had no usable angle ({why_no_angle(raw)}); asking a different provider once")
+        try:
+            client.exclude_providers = (first_provider,) if first_provider else ()
+            raw = client.json_task(ANGLE_SYSTEM, user, c["scout_max_tokens"])
+            got = parse_angles(raw, c)
+            lines.append(f"inspiration scout: second answer by {str(getattr(client, 'last_route', '') or 'route unknown')}: " + (f"{len(got)} usable angle(s)" if got else f"still no usable angle ({why_no_angle(raw)})"))
+        except Exception as exc:                                                                 # noqa: BLE001
+            lines.append(f"inspiration scout: the second provider failed too ({exc.__class__.__name__}: {str(exc)[:100]})")
+        finally:
+            client.exclude_providers = ()
     if not got:
-        return [], [f"inspiration scout: the model returned no usable angle ({why_no_angle(raw)}); the fixed-query route carries on alone this run"]
+        return [], lines + [f"inspiration scout: the model returned no usable angle ({why_no_angle(raw)}); the fixed-query route carries on alone this run"]
     used = {_key(a) for a in recent}
     kept, dropped = [], []
     for a in got:

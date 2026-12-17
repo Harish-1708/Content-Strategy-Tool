@@ -254,7 +254,7 @@ def parse_collect_config(data, where):
     facebook = social.get("facebook") or {}
     _keys(facebook, ("pages",), f"{where} social.facebook")
     reddit = social.get("reddit") or {}
-    _keys(reddit, ("searches", "subreddits"), f"{where} social.reddit")
+    _keys(reddit, ("searches", "subreddits", "discover_subs"), f"{where} social.reddit")
     auto_seeds = data.get("auto_seeds", True)
     if not isinstance(auto_seeds, bool):
         raise CollectError(f"{where} auto_seeds must be true or false")
@@ -282,7 +282,8 @@ def parse_collect_config(data, where):
         "facebook": {"pages": _strings(facebook.get("pages"), f"{where} social.facebook.pages")},
         "youtube": {"channels": _strings(youtube.get("channels"), f"{where} social.youtube.channels")},
         "reddit": {"searches": _strings(reddit.get("searches"), f"{where} social.reddit.searches"),
-                   "subreddits": _strings(reddit.get("subreddits"), f"{where} social.reddit.subreddits")},
+                   "subreddits": _strings(reddit.get("subreddits"), f"{where} social.reddit.subreddits"),
+                   "discover_subs": max(0, int(reddit.get("discover_subs", 4)))},          # FOLLOW-UP 52: how many subreddits the tool finds for itself per run (ON by default; 0 switches discovery off)
         "deep_research": {"questions": _strings(deep.get("questions"), f"{where} deep_research.questions"),
                           "context": " ".join(context.split())[:2000]}}
 

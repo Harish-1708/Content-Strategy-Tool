@@ -149,6 +149,8 @@ def build_parser():
     p.add_argument("--offer", default="", help="the ONE offer for this brief, as the brand's own site states it today (the tool reads the site fresh and prints the offer only when the site shows every number in it; otherwise it is dropped and reported as an error); blank means no offer is stated")
     p.add_argument("--revise", default="", help="revise a saved brief (for example BR-0001) that needs review: the checks' and the reviewer's problems are fixed, each round saved as a new brief that says which one it revises")
     p.add_argument("--rounds", type=int, default=2, help="with --revise: at most this many rounds, stopping as soon as a brief is ready")
+    p.add_argument("--preflight", action="store_true", help="FOLLOW-UP 52: only check, in seconds, that at least one Idea Bank row is approved (Use); if none is, say exactly what to do and list the best-scored rows as labelled PROPOSALS (never approved by the tool)")
+    p.add_argument("--propose", type=int, default=8, help="with --preflight: how many proposals to list when nothing is approved")
     p.add_argument("--relabel", action="store_true", help="give every saved brief that has no framing record one, worked out by code from its own words (no model call, the text is not changed)")
     p.add_argument("--research-config", default="research.yaml")
     p.add_argument("--sheets-config", default="sheets.yaml")
@@ -752,6 +754,29 @@ def _run_request(args, store, brand, request, settings, csettings, claude, budge
     return 0 if done["status"] in ("done", "partial") else 1
 
 
+def _brief_preflight(args, store, brand, key, config):
+    """FOLLOW-UP 52 (Brief #51 DeFi: 241 decisions all blank, nothing marked Use; the run spent 5 minutes on the story bank and then failed in 3 seconds): the approval check comes FIRST and takes seconds. With nothing approved it says exactly what to do and lists the best-scored rows as PROPOSALS: a proposal is never an approval, only a person's Use in the Decision column is."""
+    decisions = sheets_mod.fetch_decisions(
+        brand, store, key_json=key, config=config, share_emails=sheets_mod.parse_emails(os.environ.get("SHEET_SHARE_EMAIL", "")),
+        folder_id=sheets_mod.parse_folder_id(os.environ.get("SHEET_FOLDER_ID", "")), connect_fn=_SHEETS_CONNECT or sheets_mod.connect)
+    bank = store.read_ideabank(brand.slug)
+    approved = brief_mod.approved_items(bank, decisions, bool(getattr(args, "include_maybe", False)), getattr(args, "request", "") or "")
+    marked = sum(1 for d in decisions.values() if brief_mod.normalise_decision((d or {}).get("decision")))
+    print(f"{brand.slug}: brief pre-flight: {len(approved)} approved (Use) Idea Bank item(s); {marked} of {len(bank['items'])} row(s) carry any decision")
+    if approved:
+        print(f"{brand.slug}: brief pre-flight: OK, the brief can be written from {len(approved)} item(s): " + ", ".join(i["id"] for i in approved[:8]) + (" ..." if len(approved) > 8 else ""))
+        return 0
+    open_rows = [i for k, i in bank["items"].items() if ib_mod.state_of(i) == "kept" and not brief_mod.normalise_decision((decisions.get(k) or {}).get("decision"))]
+    open_rows.sort(key=lambda i: -float(i.get("score") or 0))
+    print(f"{brand.slug}: brief pre-flight: STOPPED before anything was spent: no Idea Bank item is approved. Open the Idea Bank tab, set the Decision column to Use on the rows you want the brief built from, run the Update Google Sheets workflow (or wait for it), then run Brief again.")
+    print(f"{brand.slug}: PROPOSALS (labelled; none of them is approved, the tool never approves for you): the {min(len(open_rows), max(1, args.propose))} best-scored undecided kept row(s) to start from:")
+    for i in open_rows[:max(1, args.propose)]:
+        print(f"  PROPOSED {i['id']}  score {i.get('score')}  {i.get('platform', '')}  {str(i.get('title') or i.get('text') or '')[:70]}  {i.get('url', '')}")
+    if not open_rows:
+        print(f"{brand.slug}: there is no kept, undecided row either: run Collect (and Inspiration) first so there is something to approve.")
+    return 1
+
+
 def _brief(args, store):
     brand = load_brand(args.brand, args.brands_dir)
     for bid, decision, per in brief_mod.relabel_stored(store, brand.slug):                   # F28: every brief run first gives the older briefs their framing record (derived by code from their own words, text unchanged)
@@ -789,6 +814,8 @@ def _brief(args, store):
         return 1
     now = sync_mod.utc_now()
     config = sheets_mod.load_sheet_config(args.sheets_config, set(list_brand_slugs(args.brands_dir)))
+    if getattr(args, "preflight", False):
+        return _brief_preflight(args, store, brand, key, config)
     try:
         decisions = sheets_mod.fetch_decisions(
             brand, store, key_json=key, config=config, share_emails=sheets_mod.parse_emails(os.environ.get("SHEET_SHARE_EMAIL", "")),

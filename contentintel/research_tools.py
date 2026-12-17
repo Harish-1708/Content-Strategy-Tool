@@ -214,7 +214,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
     handed = [n for n in CONN.CONNECTIONS["last30days"]["secrets"] if n in CONN.external_env(settings, "last30days", environ)]
     print("Keys the engine is given (names only, never values): " + (", ".join(handed) if handed else "none")
           + f". SCRAPECREATORS_API_KEY is {'set in this run' if environ.get('SCRAPECREATORS_API_KEY') else 'NOT set in this run'}"
-          + (" and is handed to the engine: when the engine answers (research and competitors modes), TikTok, Instagram and Meta Ads are asked too. Each keyed query spends ScrapeCreators credits (100 free, once): try one topic first." if "SCRAPECREATORS_API_KEY" in handed else "; those three lanes are off."))
+          + (" and is handed to the engine: when the engine answers (research and competitors modes), TikTok, Instagram and Meta Ads are asked too. Each keyed query spends ScrapeCreators credits (100 free, once): try one topic first." if "SCRAPECREATORS_API_KEY" in handed else "; those three lanes are off (owner decision 2026-12-16: ScrapeCreators is not used, cookies are the main route; tick use_scrapecreators to hand the key over again)."))
     external = VOICE.ExternalLast30Days(settings, environ=environ, runner=runner)
     builtin = VOICE.BuiltinVoice(get, (clock or time.time)())
     worst = 0

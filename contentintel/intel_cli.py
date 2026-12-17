@@ -18,8 +18,9 @@ from .brands import list_brand_slugs
 def add_parsers(sub, common):
     p = sub.add_parser("intel", help="Stage 4 creative intelligence (formulas, winners, opportunities, cross-brand) and the Stage 5 golden set and brand gate; no model is called")
     common(p)
-    p.add_argument("--action", choices=["formulas", "winners", "opportunities", "report", "golden", "gate", "refresh-library", "storyboard", "inspire"], required=True)
+    p.add_argument("--action", choices=["formulas", "winners", "opportunities", "report", "golden", "gate", "refresh-library", "storyboard", "inspire", "collect-methods"], required=True)
     p.add_argument("--brand", default="all")
+    p.add_argument("--since", default="", help="collect-methods: the start time (UTC, ISO) of the Collect run whose result is shown")
     p.add_argument("--research-config", default="research.yaml", help="inspire: the research settings the judge client is built from")
     p.add_argument("--top", type=int, default=10, help="how many winners / opportunities to print")
     p.add_argument("--brief-id", default="", help="storyboard: the brief record to use (BR-0001...); the latest when empty")
@@ -254,6 +255,24 @@ def run_inspiration(args, store, now, client=None, archive=None):
     day = int(now[8:10]) + 31 * int(now[5:7]) if len(str(now)) >= 10 else 0
     web_search = _web_mechanism_search(os.environ)                                                       # FOLLOW-UP 38 item 1: the open web, TikTok and Instagram through the public search (Serper), same item shape
     refs, notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day, web_search=web_search)
+    # FOLLOW-UP 52 (Inspiration #17: the fixed queries returned 48 references, ALL already kept or set aside, so nothing was judged): when too few are NEW, the next rotating windows of the same query lists are read as well (owner control: topup_min_fresh / topup_passes in inspiration.yaml, ON by default)
+    try:
+        _prev = json.loads((Path(args.data_dir) / INS.SHARED).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        _prev = {}
+    _known = {i.get("id") for i in _prev.get("items", [])} | {i.get("url") for i in _prev.get("items", []) if i.get("url")} | {a.get("id") for a in _prev.get("set_aside", []) if isinstance(a, dict)} | {a.get("url") for a in _prev.get("set_aside", []) if isinstance(a, dict) and a.get("url")}
+    _fresh = lambda rows: [r for r in rows if r["id"] not in _known and not (r.get("url") and r["url"] in _known)]          # noqa: E731
+    _n_fresh = len(_fresh(refs))
+    print(f"inspiration top-up: {_n_fresh} of {len(refs)} gathered reference(s) are new (wanted at least {cfg['topup_min_fresh']})")
+    for _pass in range(1, int(cfg["topup_passes"]) + 1):
+        if _n_fresh >= int(cfg["topup_min_fresh"]):
+            break
+        _more, _more_notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day + _pass, web_search=web_search)
+        _have = {r["id"] for r in refs}
+        _added = [r for r in _more if r["id"] not in _have]
+        refs = refs + _added
+        _n_fresh = len(_fresh(refs))
+        print(f"inspiration top-up pass {_pass}: the next query windows gave {len(_added)} more reference(s); {_n_fresh} new in all")
     print(f"inspiration: {len(refs)} reference(s) to judge from {len({r['source'] for r in refs})} source kind(s); {len(brands)} brand(s) to adapt for")
     for n in notes[:6]:
         print(f"inspiration: {n}")
@@ -326,10 +345,32 @@ def run_inspiration(args, store, now, client=None, archive=None):
         print(line)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+    judged_now = int(record.get("judged_this_run", 0) or 0)
+    if judged_now == 0:                                                                                      # FOLLOW-UP 52 (Inspiration #17: SUCCESS, judged 0, kept 0): never a plain green with nothing judged
+        fresh_n = len([r for r in refs if r["id"] not in _known and not (r.get("url") and r["url"] in _known)])
+        why = (f"only {fresh_n} of the {len(refs)} gathered reference(s) were new (the rest were already kept or set aside), even after {int(cfg['topup_passes'])} top-up pass(es)" if fresh_n < 1
+               else "new references were gathered but none reached judging (see the lines above)")
+        print(f"inspiration: RESULT PARTIAL: 0 judged, 0 kept in this run: {why}; the scout gave {len(scout_angles)} usable angle(s)")
+        print(f"::warning title=Inspiration judged nothing::0 references judged: {why}")
+    else:
+        print(f"inspiration: RESULT OK: {judged_now} judged this run")
+    return 0
+
+
+def run_collect_methods(args, store, now):
+    """FOLLOW-UP 52: the per-method result of ONE Collect run (primary collectors vs the secondary AI loop). --since is the run's start time."""
+    from . import two_way as TW
+    since = str(getattr(args, "since", "") or "") or (now[:10] + "T00:00:00Z")
+    slugs = _slugs(args)
+    lines, _totals = TW.rollup(store.data_dir, slugs, since)
+    for line in lines + [TW.inspiration_line(store.data_dir, since)]:
+        print(line)
     return 0
 
 
 def run_intel(args, store, now, fetch=None, head=None):
+    if args.action == "collect-methods":
+        return run_collect_methods(args, store, now)
     if args.action == "inspire":
         return run_inspiration(args, store, now)
     if args.action == "storyboard":
