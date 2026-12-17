@@ -1,15 +1,15 @@
 {
- "at": "2026-12-14T18:10:36Z",
+ "at": "2026-12-17T04:20:10Z",
  "label": "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed",
  "lines": [
-  "Per-ad matching is too thin to learn from (0 of 916 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Per-ad matching is too thin to learn from (0 of 976 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
   "Own Page (duderobe, 16 posts): median 2.5 reactions / 1 comments / 0 shares; the strongest compared Page (barefootdreams, 9 posts) has a median of 11 reactions, so the own Page sits below it.",
   "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 6.5 against 16 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts."
  ],
  "others": [
   {
-   "ads": 77,
+   "ads": 82,
    "median_comments": 1,
    "median_engagement": 16,
    "median_reactions": 11,
@@ -19,7 +19,7 @@
    "posts": 9
   },
   {
-   "ads": 69,
+   "ads": 74,
    "median_comments": 9,
    "median_engagement": 34,
    "median_reactions": 8,
@@ -29,7 +29,7 @@
    "posts": 9
   },
   {
-   "ads": 64,
+   "ads": 69,
    "median_comments": 0.0,
    "median_engagement": 8.0,
    "median_reactions": 6.0,
@@ -40,7 +40,7 @@
   }
  ],
  "own": {
-  "ads": 31,
+  "ads": 38,
   "median_comments": 1.0,
   "median_engagement": 6.5,
   "median_reactions": 2.5,
@@ -50,7 +50,7 @@
   "posts": 16
  },
  "per_ad": {
-  "ads": 916,
+  "ads": 976,
   "matched": 0,
   "share": 0.0,
   "thin": true
