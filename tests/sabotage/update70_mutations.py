@@ -1625,7 +1625,7 @@ U93A = [
     ('u93-web-sites', 'contentintel/inspiration.py', '_SOURCE_OF_SITE = {"": "web", "tiktok.com": "tiktok", "instagram.com": "instagram"}', '_SOURCE_OF_SITE = {"": "web", "tiktok.com": "web", "instagram.com": "web"}', 'TikTok and Instagram references are filed as open-web'),
     ('u93-web-fail', 'contentintel/inspiration.py', '            except Exception as exc:                                                       # noqa: BLE001 - a failed search is said and the others go on\n                rows, said = [], f"failed', '            except Exception as exc:                                                       # noqa: BLE001 - a failed search is said and the others go on\n                raise\n                rows, said = [], f"failed', 'one failed open-web search stops the whole gather'),
     ('u93-web-nosearch', 'contentintel/inspiration.py', 'not used this run (no SERPER_API_KEY or search given)', 'not used', 'a missing search key is not explained'),
-    ('u93-web-wired', 'contentintel/intel_cli.py', 'web_search=web_search', 'web_search=None', 'the Inspiration command never runs the web sources'),
+    ('u93-web-wired', 'contentintel/intel_cli.py', 'day_number=day, web_search=web_search', 'day_number=day, web_search=None', 'the Inspiration command never runs the web sources'),
     ('u93-web-prefix', 'contentintel/intel_cli.py', '"inspiration: web",', '"inspiration: webX",', 'the web source notes are not always printed'),
     ('u93-apify-bounds-key', 'contentintel/apify.py', 'KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 5.0, 20.0, 0.05', 'KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 50.0, 20.0, 0.05', 'a wrong per-key allowance is not flagged'),
     ('u93-apify-stale', 'contentintel/apify.py', 'if days >= 0 else f"cycle end', 'if True else f"cycle end', 'a past cycle end is not called stale'),
@@ -1851,4 +1851,20 @@ U106A = [
     ('u106-owner-share', 'contentintel/ideabank.py', 'float(getattr(settings, "score_suspect_share", SUSPECT_SHARE * 100)) / 100', 'SUSPECT_SHARE', 'the owner\'s second-opinion threshold is ignored'),
     ('u106-owner-hook', 'contentintel/brief.py', 'float(getattr(settings, "brief_hook_call_seconds", HOOK_CALL_SECONDS))', 'HOOK_CALL_SECONDS', 'the owner\'s hook-repair call limit is ignored'),
     ('u106-qw-event', '.github/workflows/queue-watch.yml', 'push) kind="a run started by a code push (not a person\'s dispatch)";;', 'push) kind="a person\'s manual dispatch";;', 'a run started by a push is labelled a person\'s dispatch'),
+]
+
+U107A = [
+    ('u107-secondary-safe', '.github/workflows/collect.yml', 'continue-on-error: true          # FOLLOW-UP 52: the secondary way', 'continue-on-error: false          # FOLLOW-UP 52: the secondary way', 'the AI loop can fail the whole Collect run'),
+    ('u107-way-of', 'contentintel/two_way.py', 'return SECONDARY if str(method or "").strip().lower().startswith("ai") else PRIMARY', 'return PRIMARY', 'AI items are counted as the primary way'),
+    ('u107-thin', 'contentintel/two_way.py', 'if not by_way[PRIMARY]:', 'if False:', 'a brand with nothing from the primary way gets no reason line'),
+    ('u107-scout-retry', 'contentintel/scout.py', 'if not got and hasattr(client, "exclude_providers"):', 'if False:', 'an empty scout answer is not asked of another provider'),
+    ('u107-topup', 'contentintel/intel_cli.py', 'if _n_fresh >= int(cfg["topup_min_fresh"]):', 'if True:', 'duplicate-only gathering is never topped up'),
+    ('u107-preflight-order', 'contentintel/cli.py', 'open_rows.sort(key=lambda i: -float(i.get("score") or 0))', 'open_rows.sort(key=lambda i: float(i.get("score") or 0))', 'the proposals list the worst rows first'),
+    ('u107-fields', 'contentintel/brief.py', 'if not missing:\n        return []', 'if True:\n        return []', 'empty brief fields are never asked for'),
+    ('u107-reddit-first', 'contentintel/reddit_posts.py', 'p for p in disc_pairs + pairs', 'p for p in pairs + disc_pairs', 'the discovered subreddits are asked last'),
+    ('u107-judge-outage', 'contentintel/reddit_discovery.py', '            keep.extend(batch)\n            continue', '            continue', 'posts are lost when the judge model is down'),
+    ('u107-audience', 'contentintel/brief.py', 'if aud == "men" and ask_f and not ask_m:', 'if False:', 'a men\'s product for a female recipient is not warned about'),
+    ('u107-sc-off', '.github/workflows/research-tools.yml', 'if [ "$USE_SCRAPECREATORS" != "true" ]; then unset SCRAPECREATORS_API_KEY; fi', 'true', 'ScrapeCreators is handed over without the owner ticking it'),
+    ('u107-partial', 'contentintel/intel_cli.py', 'if judged_now == 0:', 'if False:', 'Inspiration ends plain green with nothing judged'),
+    ('u107-qw-new', '.github/workflows/queue-watch.yml', '-ge "$(date -u -d \'26 hours ago\' +%s)"', '-ge 0', 'old lost runs warn again every day'),
 ]

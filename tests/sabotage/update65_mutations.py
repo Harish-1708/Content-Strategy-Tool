@@ -2,7 +2,7 @@
 U65 = [
     ('u65-voice-last-error', 'contentintel/voice.py', '            self.last_error = f"{exc.code}: {exc.message}"', '            self.last_error = ""', 'the reason the engine failed is thrown away'),
     ('u65-voice-engine-said', 'contentintel/voice.py', '                            + (f". The engine said: {scrub(engine_notes, 400)}" if engine_notes else ""))', '                            + "")', "the engine's own words are left out of the failure"),
-    ('u65-voice-keys-line', 'contentintel/research_tools.py', 'if "SCRAPECREATORS_API_KEY" in handed else "; those three lanes are off.")', 'if "SCRAPECREATORS_API_KEY" not in handed else "; those three lanes are off.")', 'the run says the keyed lanes are on when they are off'),
+    ('u65-voice-keys-line', 'contentintel/research_tools.py', 'if "SCRAPECREATORS_API_KEY" in handed else "; those three lanes are off (owner', 'if "SCRAPECREATORS_API_KEY" not in handed else "; those three lanes are off (owner', 'the run says the keyed lanes are on when they are off'),
     ('u65-voice-generic', 'contentintel/voice.py', 'GENERIC_LABELS = {"core", "merch", "kids",', 'GENERIC_LABELS = {"zzz",', "the shop's own labels become search topics"),
     ('u65-voice-seed-order', 'contentintel/voice.py', 'list(dict.fromkeys([*(str(s).strip() for s in seeds if str(s).strip()), *corrected, *labels]))[:room]', 'list(dict.fromkeys([*labels, *corrected, *(str(s).strip() for s in seeds if str(s).strip())]))[:room]', "labels come before the brand's own search phrases"),
     ('u65-rt-skipped', 'contentintel/research_tools.py', 'if bench.norm_name(n) not in skipped and bench.norm_name(n) != bench.norm_name(brand.name))', 'if True and bench.norm_name(n) != bench.norm_name(brand.name))', 'skipped brands are asked about'),

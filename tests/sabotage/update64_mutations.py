@@ -97,7 +97,7 @@ U64 = [
     ('u64-ad-health', 'contentintel/adlibrary_secondary.py', 'ads, _ = CONN.run_connection(settings, "fb_ads_library_mcp",', 'ads, _ = (parse(md), 0) if True else CONN.run_connection(settings, "fb_ads_library_mcp",', "the repository's health is not recorded"),
     ('u64-vm-x-host', 'contentintel/videometa.py', '"fb.watch", "x.com", "twitter.com"', '"fb.watch", "twitter.com"', 'X videos get no facts'),
     ('u64-wf-gateway-dir', '.github/workflows/research-tools.yml', '; if [ -d gateway-src ]; then args+=(--gateway-dir gateway-src); fi ;;', ' ;;', 'the workflow never reads the gateway source'),
-    ('u64-wf-scrape-key', '.github/workflows/research-tools.yml', '          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}\n', '', 'the keyed lanes can never be used from the workflow'),
+    ('u64-wf-scrape-key', '.github/workflows/research-tools.yml', "SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}", "SCRAPECREATORS_API_KEY: ''", 'the keyed lanes can never be used from the workflow'),
     ('u64-conn-scrape-secret', 'contentintel/connections.py', '"secrets": ("GITHUB_TOKEN", "SERPER_API_KEY", "SCRAPECREATORS_API_KEY"),', '"secrets": ("GITHUB_TOKEN", "SERPER_API_KEY"),', 'the key is never handed to the engine'),
     ('u64-br-motion5', 'contentintel/brief.py', 'for entry in (motion or [])[:5]:', 'for entry in (motion or [])[:1]:', 'briefs get one motion format'),
     ('u64-br-assets6', 'contentintel/brief.py', 'got = [a for a in (assets or [])[:6] if a.get("url")]', 'got = [a for a in (assets or [])[:1] if a.get("url")]', 'briefs get one licence-safe reference'),
