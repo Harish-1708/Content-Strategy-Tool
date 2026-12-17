@@ -1,128 +1,27 @@
 {
  "brief": {
-  "audience": "",
+  "audience": "Gift buyers (partners, adult children, friends) shopping for mum for Christmas, who value practical comfort and want a gift she'll actually use daily.",
   "concepts": [
    {
-    "alt_hook": "Get mum the gift of comfort",
-    "angle": "Practical gift for mum",
-    "awareness": "Warm",
-    "clips": [],
-    "cta": "Get your SheRobe today",
-    "format": "30 second vertical video",
-    "framing": "recipient",
-    "hook": "Mum wants a comfortable robe",
-    "name": "Cozy Christmas Gift",
-    "never": [
-     "Never show a mum in a bathroom",
-     "Never use the word 'loungewear'"
-    ],
-    "product": "the-sherobe",
-    "quote": {
-     "attribution": "Jennifer Taylor, 2026-12-02 (judge.me widget on the product page, 5 stars, RV-15e9f2eb)",
-     "review_id": "RV-15e9f2eb",
-     "text": "Beautiful light pink color, super cozy like wearing your favorite sweatshirt."
-    },
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "Mum wants a comfortable robe. That's why I got her the SheRobe from DudeRobe. It's the perfect gift for any mum who loves to relax in style. With its soft and cozy material, she'll be wearing it all day long. Plus, it's got a hood to keep her warm and a permanently attached belt for a secure fit. I even got it personalized with her name, thanks to DudeRobe's personalization option. She loves it, and I know you will too. Get your mum the gift of comfort this Christmas with the SheRobe from DudeRobe.",
-    "size": "9:16 1080x1920",
-    "tests": "Whether the SheRobe is a desirable gift for mum",
-    "visual_direction": "Show a mum wearing the SheRobe, relaxing on the couch with a cup of hot chocolate, and then show the personalization option on the DudeRobe website"
-   },
-   {
-    "alt_hook": "Give a gift that's truly special",
-    "angle": "Thoughtful gift for mum",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Personalize your SheRobe today",
-    "format": "15 second vertical video",
-    "framing": "buyer",
-    "hook": "Make it personal this Christmas",
-    "name": "Personalized Gift",
-    "never": [
-     "Never show a price",
-     "Never use the word 'spa'"
-    ],
-    "product": "the-sherobe",
-    "quote": {
-     "attribution": "Brenda Griffiths, 2026-11-17 (judge.me widget on the product page, 5 stars, RV-aee9b300)",
-     "review_id": "RV-aee9b300",
-     "text": "I wasn't completely sold on it when I first received it. Now I love it!"
-    },
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "Make it personal this Christmas with a personalized SheRobe from DudeRobe. With its soft and cozy material, and a permanently attached belt, it's the perfect gift for any mum. Plus, you can get it personalized with her name, making it a truly unique gift. Get your mum the gift of comfort and thoughtfulness this Christmas with a personalized SheRobe from DudeRobe.",
-    "size": "4:5 1080x1350",
-    "tests": "Whether personalization makes the SheRobe a more desirable gift",
-    "visual_direction": "Show the personalization option on the DudeRobe website, and then show a mum wearing the personalized SheRobe"
-   },
-   {
-    "alt_hook": "Give a gift that's built to last",
-    "angle": "Durable gift for mum",
+    "alt_hook": "Stop guessing what mum wants. This is it.",
+    "angle": "Unaware desire for practical comfort",
     "awareness": "Unaware",
     "clips": [],
-    "cta": "Get your high-quality SheRobe today",
-    "format": "60 second horizontal video",
-    "framing": "self",
-    "hook": "Get mum a robe that lasts",
-    "name": "Quality Gift",
-    "never": [
-     "Never show a competitor's product",
-     "Never use the word 'wellness'"
-    ],
-    "product": "the-sherobe",
-    "quote": {
-     "attribution": "Colleen, 2026-11-08 (judge.me widget on the product page, 5 stars, RV-85c9eb88)",
-     "review_id": "RV-85c9eb88",
-     "text": "I love this robe. It is so comfortable and soft. My only suggestion is to have a button hole for the belt to go through on the outside edge of the side that wraps over, to be able to hold the outside of the robe in."
-    },
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "Get mum a robe that lasts with the SheRobe from DudeRobe. Made with high-quality materials, it's built to provide comfort and warmth for years to come. Plus, it's got a hood to keep her warm and a permanently attached belt for a secure fit. Don't settle for a cheap, flimsy robe. Get your mum the gift of quality and comfort this Christmas with the SheRobe from DudeRobe.",
-    "size": "16:9 1920x1080",
-    "tests": "Whether the quality of the SheRobe is a key factor in gift-giving decisions",
-    "visual_direction": "Show the quality of the SheRobe material, and then show a mum wearing it and enjoying its comfort"
-   },
-   {
-    "alt_hook": "Get mum the gift of relaxation",
-    "angle": "Relaxing gift for mum",
-    "awareness": "Warm",
-    "clips": [],
-    "cta": "Get your SheRobe today",
+    "cta": "Shop the SheRobe at duderobe.com",
     "format": "30 second vertical video",
-    "framing": "recipient",
-    "hook": "Mum deserves comfort this Christmas",
-    "name": "Comfortable Gift",
+    "framing": "buyer",
+    "hook": "Nobody tells you mum actually wants a robe she can live in.",
+    "name": "Unspoken Desire",
     "never": [
-     "Never show a mum in a stressful situation",
-     "Never use the word 'rituals'"
+     "never show mum in kitchen only",
+     "never mention price",
+     "never show gift box"
     ],
     "product": "the-sherobe",
     "quote": {
-     "attribution": "Stephanie, 2026-11-02 (judge.me widget on the product page, 5 stars, RV-931b099b)",
-     "review_id": "RV-931b099b",
-     "text": "LoveLoveLove this robe!!! So worth the $$$!!!"
+     "attribution": "Simone, 2026-10-05 (judge.me widget on the product page, 5 stars, RV-6bce3cd6)",
+     "review_id": "RV-6bce3cd6",
+     "text": "This is the second one I bought the first one which was a small /medium runs small. I'm a size 4, so there's no reason why I should have to buy a large/extra large. But now that I have it, I really like it and it's gonna be nice and cozy for the winter."
     },
     "reference_links": [
      {
@@ -133,30 +32,31 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Mum deserves comfort this Christmas with the SheRobe from DudeRobe. It's the perfect gift for any mum who loves to relax in style. With its soft and cozy material, she'll be wearing it all day long. Plus, it's got a hood to keep her warm and a permanently attached belt for a secure fit. Get your mum the gift of comfort and relaxation this Christmas with the SheRobe from DudeRobe.",
+    "script": "Nobody tells you mum actually wants a robe she can live in.\nShe says she needs nothing.\nCut to: her wearing the SheRobe at 7am, coffee in hand, hood up.\nDeep pockets hold her phone, keys, the dog's leash.\nAttached belt stays put when she bends to grab the paper.\nCuffed sleeves don't dip in the pancake batter.\nShe wears it to the mailbox, the school run, the evening wind-down.\nAs seen on Shark Tank.\nStill the only thing she reaches for.\nGet the SheRobe. The gift she'll actually use.",
     "size": "9:16 1080x1920",
-    "tests": "Whether the SheRobe is a desirable gift for mum due to its comfort",
-    "visual_direction": "Show a mum wearing the SheRobe, relaxing on the couch with a cup of hot chocolate"
+    "tests": "Tests if highlighting unspoken desire drives consideration",
+    "visual_direction": "Handheld, natural morning light. Follow her from kitchen to porch to living room. Close-ups of pockets, belt, cuffs. No bathroom. Color grade warm, slightly desaturated. Text overlays for key features."
    },
    {
-    "alt_hook": "Give the gift of choice this Christmas",
-    "angle": "Flexible gift for mum",
+    "alt_hook": "Mum, three robes in the closet. One you live in.",
+    "angle": "Practical replacement for unused gifts",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Get your gift card today",
-    "format": "15 second vertical video",
+    "cta": "Shop the SheRobe at duderobe.com",
+    "format": "30 second vertical video",
     "framing": "buyer",
-    "hook": "Let mum choose her own gift",
-    "name": "Gift Card",
+    "hook": "Mum, this robe replaces the three you never wear.",
+    "name": "Replacement Reality",
     "never": [
-     "Never show a price",
-     "Never use the word 'self-care'"
+     "never show other robes on her",
+     "never say 'better than'",
+     "never show price tags"
     ],
     "product": "the-sherobe",
     "quote": {
-     "attribution": "Tamara Francis, 2026-10-05 (judge.me widget (all review pages), 5 stars, RV-2002165f)",
-     "review_id": "RV-2002165f",
-     "text": "It fits perfectly, now I don't need to wear my husband's DudeRobe which is so comfortable. I have the pink SheRobe and highly recommended it."
+     "attribution": "EDITH HUGHES RINEHART, 2026-09-14 (judge.me widget (all review pages), 5 stars, RV-c449c607)",
+     "review_id": "RV-c449c607",
+     "text": "Easy ordering, quick delivery and the items were great!!"
     },
     "reference_links": [
      {
@@ -167,32 +67,127 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Let mum choose her own gift with a DudeRobe gift card. She can select from a range of comfortable and stylish robes, including the SheRobe. Plus, she can even get it personalized with her name. Get your mum the gift of choice and comfort this Christmas with a DudeRobe gift card.",
-    "size": "4:5 1080x1350",
-    "tests": "Whether a gift card is a desirable option for mum",
-    "visual_direction": "Show the DudeRobe gift card options, and then show a mum wearing the SheRobe"
+    "script": "Mum, this robe replaces the three you never wear.\nLast year: a silk robe, still tagged.\nYear before: a fleece thing, too hot.\nYear before that: a towel wrap, fell off.\nThe SheRobe: hood stays up, belt never lost, pockets actually hold stuff.\nYou've worn it every day since December 26th.\nAs seen on Shark Tank.\nOne robe. All the reasons.\nGet the SheRobe at duderobe.com",
+    "size": "9:16 1080x1920",
+    "tests": "Tests replacement framing vs new purchase",
+    "visual_direction": "Split screen or quick cuts: old robes folded away vs SheRobe in action. Show her moving: reading, walking dog, answering door. No pastels. Natural sound."
+   },
+   {
+    "alt_hook": "Mum, \"I want nothing,\" you say. Fine. Here's the robe you'll wear daily.",
+    "angle": "Addressing the 'I want nothing' objection",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Shop the SheRobe at duderobe.com",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Mum, if you say you want nothing, watch this.",
+    "name": "The Nothing Objection",
+    "never": [
+     "never show mum opening gift",
+     "never use 'surprise'",
+     "never imply she asked for it"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Megan Pitts, 2026-06-22 (judge.me widget (all review pages), 5 stars, RV-4f79b278)",
+     "review_id": "RV-4f79b278",
+     "text": "I ordered the She Robe and the Bro Throw. My husband loves his throw, he slept on the couch under it all day. I love the She Robe, it is exactly what I wanted! My only tiny complaint is that the outer tie is a little high, but otherwise I just love it."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mum, if you say you want nothing, watch this.\nYou mean nothing you have to return.\nNothing that needs dry cleaning.\nNothing that falls off the hanger.\nThe SheRobe: machine wash, tumble dry, ready again.\nHood up for early dog walks.\nPockets for treats, phone, keys.\nAttached belt means no morning hunt.\nAs seen on Shark Tank.\nGive yourself the nothing you'll wear everything.\nShop the SheRobe at duderobe.com",
+    "size": "9:16 1080x1920",
+    "tests": "Tests objection-handling hook for gift buyers",
+    "visual_direction": "Start with her saying 'I don't need anything' to camera, then cut to her in robe doing life. Text bullets for features. Warm tones, no sterile lighting."
+   },
+   {
+    "alt_hook": "Mum, before: robe collecting dust. After: your daily uniform.",
+    "angle": "Social proof through personal experience",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get the SheRobe at duderobe.com",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Mum, last Christmas you got this. You haven't taken it off.",
+    "name": "Twelve Month Proof",
+    "never": [
+     "never show specific date",
+     "never imply 24/7 wear",
+     "never show her sleeping in it"
+    ],
+    "product": "the-sherobe",
+    "quote": {
+     "attribution": "Vincent Ligas, 2026-06-16 (judge.me widget (all review pages), 5 stars, RV-aa348321)",
+     "review_id": "RV-aa348321",
+     "text": "My wife loves the attached ties the most. She also loves that the robe is heavy enough to keep you warm without overheating and is very comfortable."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mum, last Christmas you got this. You haven't taken it off.\nOkay, you take it off to shower.\nThen it's right back on.\nMorning coffee, hood up.\nEvening wine, pockets full of remotes.\nWeekend grocery run, belt secure.\nKids' soccer game, warm and covered.\nAs seen on Shark Tank.\nOne gift. Twelve months of wear.\nGet the SheRobe at duderobe.com",
+    "size": "9:16 1080x1920",
+    "tests": "Tests long-term usage claim as gift proof",
+    "visual_direction": "Montage across seasons: winter morning, spring porch, summer evening, fall errands. Same robe, different moments. Natural transitions. No time-lapse, just cuts."
    }
   ],
-  "deliverables": [],
+  "deliverables": [
+   "3-4 vertical videos (9:16) 30s each",
+   "15s cutdowns for each",
+   "Static hero images for each concept",
+   "Caption templates with approved SEO terms"
+  ],
   "done_when": [
-   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
-   "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350, 16:9 1920x1080",
+   "All 4 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
-  "donts": [],
-  "dos": [],
+  "donts": [
+   "No bathroom as primary setting",
+   "No floppy sleeves visible",
+   "No spa, self-care, wellness, rituals language",
+   "No pastel color grading",
+   "No stock photo poses",
+   "No invented claims or prices",
+   "No em dashes",
+   "No exclamation points in scripts (brand voice only as note)"
+  ],
+  "dos": [
+   "Show the robe in everyday home settings (living room, porch, kitchen)",
+   "Feature the hood, cuffed sleeves, deep pockets, attached belt",
+   "Use natural lighting, avoid sterile or pastel aesthetics",
+   "Include the 'As seen on Shark Tank' badge naturally",
+   "Use verbatim customer quotes from approved list only"
+  ],
   "framing": {
-   "decision": "recipient",
-   "derived": true,
-   "why": "derived by the tool from the concepts' own framing labels: 2 of 5 concepts are labelled 'recipient'; the model did not write the record itself"
+   "alternatives": [
+    "recipient (mum herself)",
+    "self (mum buying for herself)"
+   ],
+   "confidence": 0.85,
+   "decision": "buyer",
+   "who": "the person buying a Christmas gift for mum",
+   "why": "the ask explicitly says 'gifting robe for mum' and the brand's SheRobe and Mom & LittleDude bundle are positioned as gifts for women, so the hooks speak to the gift buyer"
   },
   "held_back": [],
-  "key_message": "",
+  "key_message": "The SheRobe is the robe mum will actually wear every day, combining hoodie comfort with towel absorbency, making it the practical Christmas gift she didn't know she needed.",
   "kind": "video",
-  "notes_for_creators": "",
-  "objective": "",
+  "notes_for_creators": "Focus on the buyer's perspective: the relief of solving the 'hard to buy for' mum. Keep pacing natural, avoid fast cuts. Show the robe being worn in multiple moments across a day. Use the attached belt and cuffed sleeves as visual proof of practicality. The SheRobe comes in colors that fit the brand's non-pastel palette. Personalization ($9) can be mentioned as an add-on but not as a lead. Gift card is a fallback but not the hero.",
+  "objective": "Create a refreshed video series that positions the SheRobe (or Mom & LittleDude bundle) as the go-to Christmas gift for mum, driving consideration and purchase among gift buyers.",
   "offer": "",
   "offer_placement": "",
   "seo": {
@@ -212,31 +207,49 @@
    ],
    "title": "every year dads say they want comfortable robes"
   },
-  "title": "DudeRobe Christmas Gift for Mum",
-  "tone": ""
+  "title": "Christmas Gifting Robe for Mum Video Refresh",
+  "tone": "Warm, confident, slightly humorous, grounded in real-life moments, no fluff."
  },
- "created": "2026-12-16T14:15:11Z",
- "id": "BR-0021",
+ "created": "2026-12-17T05:25:33Z",
+ "id": "BR-0022",
  "status": "needs review",
- "title": "DudeRobe Christmas Gift for Mum",
+ "title": "Christmas Gifting Robe for Mum Video Refresh",
  "violations": [
   {
-   "message": "the brief's objective is empty: write it (one or two sentences) so creators and the reviewer know it",
-   "rule": "brief_field_empty",
-   "severity": "error",
-   "where": "objective"
+   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
+   "rule": "claim_status",
+   "severity": "warn",
+   "where": "concept 1 (Unspoken Desire) script (and 3 more place(s): concept 2 (Replacement Reality) script; concept 3 (The Nothing Objection) script; concept 4 (Twelve Month Proof) script)"
   },
   {
-   "message": "the brief's audience is empty: write it (one or two sentences) so creators and the reviewer know it",
-   "rule": "brief_field_empty",
-   "severity": "error",
-   "where": "audience"
+   "message": "NEEDS_REVIEW: \"Personalization ($9) can be mentioned as an add-on but not as a lead.\": the ledger says unverified: read 2026-12-02: \"returns cost a flat $9.95, deducted from your refund\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "notes_for_creators"
   },
   {
-   "message": "the brief's key message is empty: write it (one or two sentences) so creators and the reviewer know it",
-   "rule": "brief_field_empty",
-   "severity": "error",
-   "where": "key_message"
+   "message": "NEEDS_REVIEW: \"As seen on Shark Tank.\": the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC’s Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men’s Health, Esquire, Inked, and Newsweek.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 1 (Unspoken Desire) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"As seen on Shark Tank.\": the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC’s Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men’s Health, Esquire, Inked, and Newsweek.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 2 (Replacement Reality) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"As seen on Shark Tank.\": the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC’s Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men’s Health, Esquire, Inked, and Newsweek.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 3 (The Nothing Objection) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"As seen on Shark Tank.\": the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC’s Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men’s Health, Esquire, Inked, and Newsweek.\"",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 4 (Twelve Month Proof) script"
   }
  ]
 }
