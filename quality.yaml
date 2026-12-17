@@ -1,0 +1,17 @@
+# FOLLOW-UP 53: the quality and diversity layer of Collect. It runs AFTER the primary result is saved, in the secondary way, and it only
+# LABELS and RANKS what is already in the Idea Bank: it never removes an item, never changes a person's decision, and never reduces what the
+# collectors took in. Every control is ON; the values below are the defaults and can be changed here.
+enabled: true
+diversity_lambda: 0.7        # 1.0 = pure score order (the diversity layer off in effect); lower = more weight on being different from what is already picked
+surface_n: 30                # how many items per brand the layer ranks as the surfaced set
+max_per_creator: 3           # most items of one creator/handle in the surfaced set
+max_lane_share: 0.6          # a lane (competitor ad, creator post, community, video, web, AI scout) above this share of the surfaced set prints a warning
+explore_share: 0.2           # share of the surfaced set reserved for exploration items (new creators/sources, AI scout angles) that cleared the keep line
+wildcard_share: 0.15         # share reserved for high-resonance AI scout items even when their relevance is mid (labelled wildcard)
+wildcard_min_resonance: 60
+old_days: 365                # a post older than this is labelled old and needs high resonance to surface above fresh items
+old_penalty: 0.15
+duplicate_similarity: 0.8    # near-copies (word overlap) above this are linked to the best copy
+theme_share_warn: 0.4        # one word in more than this share of the surfaced items prints a concentration warning
+ai_min_resonance: 50         # the AI scout items brought into the Idea Bank: the Inspiration judge's own score, 0-100
+ai_max_new_per_run: 20       # per brand
