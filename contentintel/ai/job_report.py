@@ -54,8 +54,25 @@ def print_jobs(shared_dir=None, now=""):
         return
     from datetime import datetime, timezone
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    for line in job_lines(shared_dir, now):
-        print(line)
+    block = job_lines(shared_dir, now)
     closing = closing_line(shared_dir, now)
+    # FOLLOW-UP 54 (Catalogue #147 printed the block twice, Observatory #74 three times): one run, one block. The same block already printed by an earlier step of this run is not printed again (the count is read
+    # from the saved usage file each time, so nothing was ever counted twice; only the printing repeated).
+    import hashlib
+    import os
+    import tempfile
+    digest = hashlib.sha256("\n".join(block + [closing]).encode()).hexdigest()[:16]
+    marker = Path(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir()) / f"ai_jobs_printed_{os.environ.get('GITHUB_RUN_ID', 'local')}_{os.environ.get('GITHUB_JOB', 'job')}.txt"
+    try:
+        if not os.environ.get("GITHUB_RUN_ID"):                                                  # outside a workflow run there is no 'earlier step': always print
+            raise OSError("not in a workflow run")
+        if marker.exists() and marker.read_text(encoding="utf-8").strip() == digest:
+            print("AI jobs: unchanged since the block printed earlier in this run (not repeated)")
+            return
+        marker.write_text(digest, encoding="utf-8")
+    except OSError:
+        pass
+    for line in block:
+        print(line)
     if closing:
         print(closing)
