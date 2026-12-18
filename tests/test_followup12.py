@@ -345,7 +345,9 @@ def test_each_suspected_removal_is_checked_against_the_stores_own_product_page()
     assert SYNC.probe_pending("s.com", [{"product_id": "9", "handle": "x"}], lambda u: (410, ""))["9"][0] == "gone from the store"
     result = SimpleNamespace(brand="b", state="ok", count=3, gate=SimpleNamespace(status="pass", reasons=[]), events=[], wrote=[], pending_removals=pending, readiness={}, needs_facts=[], unknown_manual_handles=[], fact_conflicts=[])
     text = SYNC.format_report(result, probes)
-    assert "Gone Robe (id 1, since 2026-12-01T00:00:00Z): the store's own page says gone from the store (404)" in text
+    text_ = SYNC.format_report(result, probes, "2026-12-11T00:00:00Z")                        # FOLLOW-UP 54: each line also says how long it has waited
+    assert "Gone Robe (id 1, since 2026-12-01T00:00:00Z, waiting 10 day(s)): the store's own page says gone from the store (404)" in text_ and "NOTHING is deleted" in text_
+    assert "Gone Robe (id 1, since 2026-12-01T00:00:00Z" in text and "): the store's own page says gone from the store (404)" in text
     assert "The store's own pages say: 1 gone from the store, 1 still served by the store (only missing from the feed), 2 unknown. Only a person confirms a removal" in text
     assert "the store's own page says" not in SYNC.format_report(result)
 

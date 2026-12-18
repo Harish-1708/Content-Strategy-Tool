@@ -29,8 +29,9 @@ def test_every_check_of_the_first_script_targets_text_that_exists_exactly_once()
     import run_sabotage as RS
     from retargets69 import apply as apply69
     from retargets74 import apply as apply74
+    from retargets106 import apply as apply106
     mutations, _parked = apply69(list(RS.MUTATIONS))
-    mutations = apply74(mutations)
+    mutations = apply106(apply74(mutations))
     assert len(mutations) > 1800
     assert _problems(mutations) == []
 

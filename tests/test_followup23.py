@@ -51,7 +51,7 @@ def test_capped_apify_holds_the_shared_cap():
             return [{}] * max_items
 
     inner = Inner()
-    pool = CappedApify(inner, used=1195, cap=1200)
+    pool = CappedApify(inner, used=1195, cap=1200, feature="voice")
     assert pool.room() == 5
     assert len(pool.run("a", {}, max_items=50)) == 5 and inner.seen == [5]     # asked 50, only the 5 left are read
     with pytest.raises(ProviderConfigError):

@@ -1144,7 +1144,7 @@ def _fake_pool(items_per_call=1):
 
 def test_the_acceptance_apify_probe_is_refused_at_the_shared_cap_and_counted_when_it_reads(tmp_path, monkeypatch):
     import test_stage1_wiring as W
-    from contentintel import cli, contract as K, apify as apify_mod
+    from contentintel import cli, apify as apify_mod
     from contentintel.store import Store
 
     class Args:
@@ -1158,8 +1158,9 @@ def test_the_acceptance_apify_probe_is_refused_at_the_shared_cap_and_counted_whe
     try:
         check()
         raise AssertionError("the probe read with the cap used up")
-    except K.Failure as exc:
-        assert "no Apify items left under the month's shared cap (2900 of 2900); no read was made" in str(exc)
+    except Exception as exc:                                                                  # FOLLOW-UP 54: a cap block is a Skipped (NOT TESTED), never a failed route
+        from contentintel.acceptance import Skipped
+        assert isinstance(exc, Skipped) and "NOT TESTED, cap-blocked (not a route failure)" in str(exc) and "all Apify use 2900 of 2900" in str(exc)
     assert fake.calls == []
     store.save_usage({"months": {"2026-12": {"apify_items": 10}}, "lifetime": {}})
     n, line = check()

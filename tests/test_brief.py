@@ -965,8 +965,14 @@ def test_a_brief_that_records_no_framing_decision_is_not_ready_and_says_why(stor
     ans = {"verdict": "pass", "problems": [], "checklist": {"hook_confirms_the_ask": True}}
     bare = good_brief()
     del bare["framing"]
+    for c in bare["concepts"]:
+        c.pop("framing", None)                                                                    # FOLLOW-UP 54: with the concepts' own labels the record is written from them (below); with neither, the brief still needs review
     rec = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(bare, ans)})
     assert rec["status"] == "needs review" and any("records no framing decision" in n for n in rec["notes"])
+    labelled = good_brief()
+    del labelled["framing"]
+    kept = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(labelled, ans)})
+    assert kept["content"]["framing"]["why"].startswith("written from the concept labels") and any("framing record was missing: written from the concepts' own framing labels" in n for n in kept["notes"])
     fine = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief(), ans)})
     assert fine["status"] == "ready" and not any("records no framing decision" in n for n in fine["notes"])
 

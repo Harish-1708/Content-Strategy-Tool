@@ -437,7 +437,11 @@ def test_running_it_again_adds_nothing_and_changes_nothing(store_in_tmp, swov):
     full_run(store, swov, (client, client.session), claude)
     before, calls = store.read_ideabank("swoveralls"), len(client.session.calls)
     new, lines = full_run(store, swov, (client, client.session))
-    assert new == [] and store.read_ideabank("swoveralls") == before and len(client.session.calls) == calls
+    after = store.read_ideabank("swoveralls")
+    SIGNAL = ("also_seen_via", "seen_count", "last_seen_at", "max_metrics")                  # FOLLOW-UP 54: a repeat read refreshes the original's signal (that is the merge); nothing else may change
+    strip = lambda b: {**b, "items": {k: {f: v for f, v in it.items() if f not in SIGNAL} for k, it in b["items"].items()}}
+    assert new == [] and strip(after) == strip(before) and len(client.session.calls) == calls
+    assert set(after["items"]) == set(before["items"]) and any("also_seen_via" in it for it in after["items"].values())
 
 
 # ---- the sheet ----------------------------------------------------------------------------------------------------------------------------------

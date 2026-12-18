@@ -99,7 +99,7 @@ def statuses(result, slug="swoveralls"):
 
 
 def used(store, month="2026-10"):
-    return store.load_usage()["months"].get(month, {})
+    return {k: v for k, v in store.load_usage()["months"].get(month, {}).items() if not k.startswith("apify_feat_")}          # FOLLOW-UP 54: the per-feature split of the Apify counter is extra bookkeeping, tested in test_followup54
 
 
 # --- settings ----------------------------------------------------------------------------------------

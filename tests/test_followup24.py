@@ -92,7 +92,7 @@ def test_the_reddit_actor_calls_per_brand_line_prints_even_when_the_cap_fires_fi
     class Inner:
         def run(self, *a, **k):
             raise AssertionError("never reached")
-    pool = CappedApify(Inner(), used=1208, cap=1200)
+    pool = CappedApify(Inner(), used=1208, cap=1200, feature="voice")
     brand = SimpleNamespace(slug="duderobe", name="DudeRobe")
     cfg = {"social": {"reddit": {"searches": ["robe"], "subreddits": []}}}
     store = Store(tmp_path / "data")
