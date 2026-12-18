@@ -3025,7 +3025,7 @@ MUTATIONS = [
      'the model is not told the materials'),
     ('u36-prompt-repair', 'contentintel/brief.py', 'f"{claim_lines(brand, ruleset, products)}\\n\\nThe ask:', 'f"The ask:',
      'the repair is not told what may be said'),
-    ('u36-prompt-main', 'contentintel/brief.py', 'f"{claim_lines(brand, ruleset, products)}\\n\\nRules for this brief:', 'f"Rules for this brief:',
+    ('u36-prompt-main', 'contentintel/brief.py', 'f"{claim_lines(brand, ruleset, products, disputed_texts(extras))}\\n\\nRules for this brief:', 'f"Rules for this brief:',
      'the first draft is not told what may be said'),
     ('u36-duderobe-offer', 'briefs/duderobe-swipe-to-robe/rules.yaml', '  allowed_offers: []', '  allowed_offers:\n    - "20% off"',
      "DudeRobe's own offer is flagged"),

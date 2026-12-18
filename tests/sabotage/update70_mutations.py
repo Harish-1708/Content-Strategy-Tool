@@ -1738,7 +1738,7 @@ U99A = [
     ('u99-ob-secrets', 'contentintel/oracle_backup.py', 'rows.append(("env.names lists every secret NAME the seeded workflows pass", not missing,', 'rows.append(("env.names lists every secret NAME the seeded workflows pass", True,', 'a secret name missing from env.names passes'),
     ('u99-ob-seeded', 'contentintel/oracle_backup.py', 'rows.append(("every scheduled workflow is seeded (nothing silently left out)", scheduled <= seeded,', 'rows.append(("every scheduled workflow is seeded (nothing silently left out)", True,', 'a scheduled workflow with no backup job passes'),
     ('u99-ob-manual', 'contentintel/oracle_backup.py', 'bool(text) and "schedule:" not in text and bool(str(why).strip())', 'bool(text)', 'a manual-only job with a schedule passes'),
-    ('u99-sc-extra', 'contentintel/intel_cli.py', 'run_cfg = {**cfg, "max_judged": cfg["max_judged"] + extra}', 'run_cfg = {**cfg}', 'adding the scout halves what the fixed route could judge'),
+    ('u99-sc-extra', 'contentintel/intel_cli.py', 'run_cfg = {**run_cfg, "max_judged": cfg["max_judged"] + extra}', 'run_cfg = {**run_cfg}', 'adding the scout halves what the fixed route could judge'),
 ]
 
 U100A = [
@@ -1940,4 +1940,22 @@ U110A = [                                                                       
     ('u110-insp-deadline', 'contentintel/inspiration.py', '_end = time.monotonic()', '_end = time.monotonic() + 10 ** 9; _unused = (time.monotonic()', 'inspiration never stops at its time limit'),
     ('u110-sec-fresh', 'contentintel/ai_secondary.py', 'def _is_fresh(ref, now, hours=36):', 'def _is_fresh(ref, now, hours=36):\n    return True', 'every reference counts as fresh'),
     ('u110-conftest', 'tests/conftest.py', 'for name in ("GITHUB_STEP_SUMMARY", "SABOTAGE_SLICE_JSON"', 'for name in ("GITHUB_STEP_SUMMARY_OFF", "SABOTAGE_SLICE_JSON"', 'tests can write into the real run summary'),
+]
+
+U111A = [                                                                                 # Update 108 v55, follow-up 56: CI isolation, whole-run clock, flushed output, disputed claims, call cap, lending, reddit lane, route ladder, diversity
+    ('u111-conftest-runid', 'tests/conftest.py', '"GITHUB_RUN_ID", "GITHUB_JOB", "RUNNER_TEMP"):', '"GITHUB_RUN_ID_OFF", "GITHUB_JOB_OFF", "RUNNER_TEMP_OFF"):', 'tests see the GitHub run id again'),
+    ('u111-insp-clock', 'contentintel/intel_cli.py', '_over = lambda minutes: (time.monotonic() - _t0) > float(minutes) * 60', '_over = lambda minutes: (time.monotonic() - _t0) > float(minutes) * 6000000', 'gathering and the scout ignore the time limit'),
+    ('u111-flush', 'contentintel/cli.py', 'reconfigure(line_buffering=True)', 'reconfigure(line_buffering=False)', 'a cancelled run loses its printed summary'),
+    ('u111-disputed', 'contentintel/brief.py', 'approved = [t for t in approved if t not in dropped]', 'approved = list(approved)', 'a disputed licensed claim is offered to the writer'),
+    ('u111-callcap', 'contentintel/brief.py', 'MAX_CALL_SECONDS = 420', 'MAX_CALL_SECONDS = 4200000', 'one reviser call can eat the whole budget'),
+    ('u111-lend', 'contentintel/apify_gateway.py', 'for f in FEATURES if f != feature) * float(cfg.get("lend_fraction", 0.5)))', 'for f in FEATURES if f != feature) * 0.0)', 'a feature past its reserve is cut instead of borrowing'),
+    ('u111-reddit-lane', 'research.yaml', 'reddit_lane: backup', 'reddit_lane: always', 'Reddit runs through Apify beside the free search on every ask'),
+    ('u111-ladder-trigger', 'contentintel/route_ladder.py', '    if trigger not in TRIGGERS:\n        return False,', '    if False:\n        return False,', 'Apify is allowed without a classified trouble'),
+    ('u111-ladder-429', 'contentintel/route_ladder.py', 'return "RATE_LIMITED_AFTER_BACKOFF" if retries_done >= max_retries else None', 'return "RATE_LIMITED_AFTER_BACKOFF"', 'a 429 goes to Apify before any backoff'),
+    ('u111-ladder-plan', 'contentintel/route_ladder.py', '        if apify_trigger not in TRIGGERS:\n            routes', '        if False:\n            routes', 'the plan lists Apify without trouble'),
+    ('u111-ladder-breaker', 'contentintel/route_ladder.py', 'if self.hits[key] >= self.limit:', 'if self.hits[key] > self.limit + 100:', 'a walled session is hammered all run'),
+    ('u111-ladder-reconcile', 'contentintel/route_ladder.py', 'if fetched != kept + rejected + dup:', 'if False:', 'route counts need not reconcile'),
+    ('u111-mmr-penalty', 'contentintel/diversity.py', 'v = float(it.get("score", 0)) - lam * pen + gap', 'v = float(it.get("score", 0)) + gap', 'near-copies are not penalised'),
+    ('u111-mmr-cap', 'contentintel/diversity.py', 'counts.get((f, it.get(f)), 0) >= caps[f]', 'counts.get((f, it.get(f)), 0) >= caps[f] + 100', 'one creator can take the whole set'),
+    ('u111-mmr-own', 'contentintel/diversity.py', '{str(x).lower() for x in (i.get("tags") or [])} - own', '{str(x).lower() for x in (i.get("tags") or [])}', "the brand's own word is reported as a theme"),
 ]
