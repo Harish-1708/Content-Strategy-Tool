@@ -43,7 +43,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 9747382927646,Reversible DudeHoodie,49738913906974,Black / 2XL,Color=Black; Size=2XL,F25HOODIE-BLACK-XXL,98.00,,true
 9747382927646,Reversible DudeHoodie,49738913939742,Black / 3XL,Color=Black; Size=3XL,F25HOODIE-BLACK-XXXL,98.00,,false
 9984465994014,The 1-Second Flannel,50541308870942,Blue Plaid / Small,Color=Blue Plaid; Size=Small,FLANNEL1-BLJ-SMALL,98.00,,false
-9984465994014,The 1-Second Flannel,50541308903710,Blue Plaid / Medium,Color=Blue Plaid; Size=Medium,FLANNEL1-BLJ-MED,98.00,,false
+9984465994014,The 1-Second Flannel,50541308903710,Blue Plaid / Medium,Color=Blue Plaid; Size=Medium,FLANNEL1-BLJ-MED,98.00,,true
 9984465994014,The 1-Second Flannel,50541308936478,Blue Plaid / Large,Color=Blue Plaid; Size=Large,FLANNEL1-BLJ-LARGE,98.00,,true
 9984465994014,The 1-Second Flannel,50541308969246,Blue Plaid / Extra-Large,Color=Blue Plaid; Size=Extra-Large,FLANNEL1-BLJ-XL,98.00,,false
 9984465994014,The 1-Second Flannel,50541309002014,Blue Plaid / XX-Large,Color=Blue Plaid; Size=XX-Large,FLANNEL1-BLJ-XXL,98.00,,true
@@ -76,7 +76,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 1363889356843,The DudeRobe,59869788700958,Sage Green / L-XL,Color=Sage Green; Size=L-XL,ROBE1-SGE-L/XL,128.00,,true
 1363889356843,The DudeRobe,59869788733726,Sage Green / 2XL-3XL,Color=Sage Green; Size=2XL-3XL,ROBE1-SGE-2XL/3XL,128.00,,false
 15972926488862,The Family Bundle,60245613117726,Default Title,Title=Default Title,,269.00,324.00,true
-9904126296350,The Hef — A “Smoking Jacket” Robe,50310736380190,XS / Burgundy,Size=XS; Color=Burgundy,ROBE1-701-XS,134.00,,true
+9904126296350,The Hef — A “Smoking Jacket” Robe,50310736380190,XS / Burgundy,Size=XS; Color=Burgundy,ROBE1-701-XS,134.00,,false
 9904126296350,The Hef — A “Smoking Jacket” Robe,50283802722590,S-M / Burgundy,Size=S-M; Color=Burgundy,ROBE1-BUR-S/M,134.00,,true
 9904126296350,The Hef — A “Smoking Jacket” Robe,50283802755358,L-XL / Burgundy,Size=L-XL; Color=Burgundy,ROBE1-BUR-L/XL,134.00,,true
 9904126296350,The Hef — A “Smoking Jacket” Robe,50283802788126,2XL-3XL / Burgundy,Size=2XL-3XL; Color=Burgundy,ROBE1-BUR-2XL/3XL,134.00,,false
@@ -90,7 +90,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 711287898155,The Pants,39369896656977,Black / L-XL,Color=Black; Size=L-XL,PANT1-BLACK-L/XL,72.00,,true
 711287898155,The Pants,39369897508945,Black / 2XL-3XL,Color=Black; Size=2XL-3XL,PANT1-BLACK-2XL/3XL,72.00,,false
 10055698743582,The SheRobe,50751974015262,Grey / Extra Small,Color=Grey; Size=Extra Small,SHEROBE-073-XS,128.00,,true
-10055698743582,The SheRobe,50751974048030,Grey / Small/Medium,Color=Grey; Size=Small/Medium,SHEROBE-073-S/M,128.00,,true
+10055698743582,The SheRobe,50751974048030,Grey / Small/Medium,Color=Grey; Size=Small/Medium,SHEROBE-073-S/M,128.00,,false
 10055698743582,The SheRobe,50751974080798,Grey / Large/Extra Large,Color=Grey; Size=Large/Extra Large,SHEROBE-073-L/XL,128.00,,false
 10055698743582,The SheRobe,50751974113566,Grey / XXL/3XL,Color=Grey; Size=XXL/3XL,SHEROBE-073-2XL/3XL,128.00,,true
 10055698743582,The SheRobe,50751974146334,Rose / Extra Small,Color=Rose; Size=Extra Small,SHEROBE-816-XS,128.00,,true
