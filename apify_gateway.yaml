@@ -3,20 +3,22 @@
 # If `total` is changed and `explicit_reserves` is false, every reserve is re-split in the same proportions.
 gateway:
   enabled: true
-  total: 2900                  # items a month across all features (the shared cap; the code default is the money plan in apify_budget.py)
+  total: 3625                  # FOLLOW-UP 55 (owner decision 2026-12-18: five keys x $5 = $25 a month, do not pause): 725 items a key x 5 keys. Was 2900 for four keys. Every reserve below is re-split in the same proportions (explicit_reserves false): collect 1500, voice 875, acceptance 500, inspiration 250, other 250, surplus 250
+  items_per_key: 725           # total = items_per_key x the number of keys listed below (a test keeps the two in step)
   explicit_reserves: false     # true: use the numbers below as written, whatever the total
   reserve:
-    collect: 1200
-    voice: 700
-    acceptance: 400            # a minimum slice so the Apify routes are always testable
-    inspiration: 200
-    other: 200                 # Observatory, Reviews, Research tools and any later feature
-  surplus: 200                 # shared by all features: a feature that has used its own reserve may borrow from here, never from another feature's unused reserve
+    collect: 1500
+    voice: 875
+    acceptance: 500            # a minimum slice so the Apify routes are always testable
+    inspiration: 250
+    other: 250                 # Observatory, Reviews, Research tools and any later feature
+  surplus: 250                 # shared by all features: a feature that has used its own reserve may borrow from here, never from another feature's unused reserve
   borrow_cap_per_run: 0.25     # one run may borrow at most this share of the whole surplus
   release_unused_days_before_month_end: 3   # in the last N days of the month the unused reserves of all features fall into the surplus (printed)
 # Each working key: the name, the secret that carries it, the account it belongs to (fill in: user name or email), and the date it lapses. The key that lapses soonest is spent first.
 keys:
-  - {name: key1, secret: APIFY_TOKEN, account: "", lapses: "2026-12-20"}
-  - {name: key2, secret: APIFY_TOKEN_2, account: "", lapses: ""}
-  - {name: key3, secret: APIFY_TOKEN_3, account: "", lapses: "2026-12-18"}
-  - {name: key4, secret: APIFY_TOKEN_4, account: "", lapses: "2027-01-01"}
+  - {name: key1, secret: APIFY_TOKEN, account: "translucent_porcelain", lapses: "2026-12-20"}
+  - {name: key2, secret: APIFY_TOKEN_2, account: "studded_thermometer", lapses: "2027-01-15"}
+  - {name: key3, secret: APIFY_TOKEN_3, account: "outspoken_hammock", lapses: "2026-12-18"}          # renews by itself (owner), so its date is the day its balance resets
+  - {name: key4, secret: APIFY_TOKEN_4, account: "kaviya141701", lapses: "2027-01-01"}
+  - {name: key5, secret: APIFY_TOKEN_5, account: "", lapses: ""}          # the fifth key (owner decision 2026-12-18): add it in GitHub as the secret APIFY_TOKEN_5; until it is added this run says so and the cap stays what the keys can pay
