@@ -5785,6 +5785,65 @@
   },
   {
    "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Frayed Seams",
+     "cta": "Confront your doubts, wear your Swoveralls with confidence",
+     "hook": "What if my Swoveralls aren't enough?",
+     "moments": [
+      "Late night worries about an upcoming event",
+      "A missed stitch on a favorite Swoveralls piece",
+      "Overhearing others talking about the latest trends",
+      "A struggle to get dressed in the morning",
+      "A lingering fear of being left behind"
+     ],
+     "music_feel": "ominous and unsettling",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-18T16:46:37Z",
+   "id": "archive-b99dc158",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.635,
+    "trend": 0.1,
+    "trend_basis": "4 upvotes, 2 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This mechanism effectively taps into the audience's vulnerability and self-doubt, creating a sense of anxiety that resonates with customers who buy unique products like Defi Snacks, DudeRobe, and Swov"
+   },
+   "mechanism": {
+    "emotion": "anxiety",
+    "fit": 0.8,
+    "format": "['short story', 'narrative']",
+    "hook": "vulnerability and self-doubt",
+    "music_feel": "ominous",
+    "occasions": [
+     "back-to-school",
+     "competition",
+     "performance"
+    ],
+    "structure": "buildup of anxiety and uncertainty",
+    "why": "The mechanism of creating tension and self-doubt through a personal and relatable scenario can be reused by any brand to create an emotional connection with their audience."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: healthy ingredients; great taste; satisfying snacks",
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is cozy; DudeRobe is made of soft material; DudeRobe is suitable for lounging"
+   ],
+   "signals": {
+    "comments": 2,
+    "community": "TalesFromTheCreeps",
+    "posted": "2026-05-03",
+    "upvotes": 4
+   },
+   "source": "archive",
+   "title": "\"Mister Americana\" Part 55",
+   "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1t2a0fs/mister_americana_part_55/"
+  },
+  {
+   "adapted": {
     "defi_snacks": {
      "claims_needed": [],
      "concept": "Nostalgic Munchies",
@@ -6003,68 +6062,9 @@
    "source": "web",
    "title": "11 Vintage Christmas Decorations That Deserve to Make a Comeback",
    "url": "https://www.veranda.com/decorating-ideas/g74275957/vintage-christmas-decor-making-a-comeback-2026-explained/"
-  },
-  {
-   "adapted": {
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "The Quiet Turn",
-     "cta": "See the Swoveralls we almost gave up on.",
-     "hook": "I almost deleted Swoveralls a hundred times.",
-     "moments": [
-      "In the beginning, I couldn’t stop refreshing the page.",
-      "Then the numbers stopped moving. The silence got loud.",
-      "I sat with the box that used to feel like a win, and it felt wrong.",
-      "I asked the one question I’d been avoiding: What is Swoveralls really for?",
-      "I changed one thing, then another, until it finally felt true."
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-14T18:40:47Z",
-   "id": "archive-bf2ce6f9",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "trend": 0.2,
-    "trend_basis": "9 upvotes, 1 comment in tiktokcreatorclub",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This reflective blog post format with a relatable confession of struggle could resonate with our audiences who value authenticity and self-improvement, such as those who buy Defi Snacks, DudeRobe, or "
-   },
-   "mechanism": {
-    "emotion": "Vulnerability, frustration, and determination",
-    "fit": 0.8,
-    "format": "A personal, reflective blog post",
-    "hook": "A relatable, attention-grabbing confession of struggle",
-    "music_feel": "None",
-    "occasions": [
-     "entrepreneurship",
-     "content creation",
-     "self-improvement"
-    ],
-    "structure": "A narrative of failure, followed by a turning point",
-    "why": "The mechanism of sharing a personal struggle and transformation can be reused by any brand to create an authentic and engaging story that resonates with their audience."
-   },
-   "not_adapted": [
-    "defi_snacks: the adaptation wrote the brand as ''Defi Snacks' instead of 'Defi Snacks'",
-    "duderobe: the adaptation wrote the brand as 'DudeRobe.' instead of 'DudeRobe'"
-   ],
-   "signals": {
-    "comments": 1,
-    "community": "tiktokcreatorclub",
-    "posted": "2025-12-19",
-    "upvotes": 9
-   },
-   "source": "archive",
-   "title": "My videos died at 290 views until I changed these 5 things",
-   "url": "https://www.reddit.com/r/tiktokcreatorclub/comments/1pqfol2/my_videos_died_at_290_views_until_i_changed_these/"
   }
  ],
- "judged_this_run": 3,
+ "judged_this_run": 2,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -6075,6 +6075,36 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-32e277b8",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.6,
+    "score": 0.465,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.47 is below the 0.48 line",
+   "set_aside_at": "2026-12-18T16:46:37Z",
+   "source": "archive",
+   "title": "[YTPROJECT] Fragmovie Memento - Nostalgia in Motion",
+   "url": "https://www.reddit.com/r/ArenaFPS/comments/1prottb/ytproject_fragmovie_memento_nostalgia_in_motion/"
+  },
+  {
+   "id": "archive-bf2ce6f9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 81, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-18T16:46:37Z",
+   "source": "archive",
+   "title": "My videos died at 290 views until I changed these 5 things",
+   "url": "https://www.reddit.com/r/tiktokcreatorclub/comments/1pqfol2/my_videos_died_at_290_views_until_i_changed_these/"
+  },
   {
    "id": "archive-6e9575cd",
    "marketing": {
@@ -8420,6 +8450,21 @@
      "p25": 0.0,
      "p75": 0.015
     }
+   },
+   {
+    "at": "2026-12-18T16:46:37Z",
+    "judged": 2,
+    "kept": 1,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {
+     "max": 0.635,
+     "median": 0.465,
+     "min": 0.465,
+     "n": 2,
+     "p25": 0.465,
+     "p75": 0.635
+    }
    }
   ],
   "line": 0.48,
@@ -8428,5 +8473,5 @@
   "survived": 70,
   "watch": []
  },
- "updated_at": "2026-12-18T03:19:42Z"
+ "updated_at": "2026-12-18T16:46:37Z"
 }
