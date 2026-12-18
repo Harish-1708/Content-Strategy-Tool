@@ -364,8 +364,15 @@ jobs:
           python -m contentintel health 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Was this run cancelled?
+        id: cancelcheck
+        if: cancelled()
+        run: echo "cancelled=true" >> "$GITHUB_OUTPUT"
+
       - name: Save the data
         if: ${{ always() && (!contains(fromJSON('["plan","report","status","history"]'), inputs.action || 'monitor')) }}
+        env:
+          CANCELLED: ${{ steps.cancelcheck.outputs.cancelled }}
         shell: bash
         run: |
           git config user.name "github-actions[bot]"

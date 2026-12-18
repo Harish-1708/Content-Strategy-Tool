@@ -96,11 +96,18 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}          # F27 7.13: the openmontage action copies its slideshow drafts to the brand's Drive folder (Drafts); the secrets already exist (the MPT job uses the same two)
           IDEA_BANK_FOLDER_ID: ${{ secrets.IDEA_BANK_FOLDER_ID }}
         run: |
-          set -o pipefail
           flag="--strict-briefs"; [ "$STRICT" = "no" ] && flag="--no-strict-briefs"
+          # FOLLOW-UP 54 (Batch 3 #37: a red run left a summary with only 'ffmpeg ready'): the run's own exit code is kept, the RESULT is written to the summary FIRST, and only then the step fails.
+          set +e
           python -m contentintel batch3 --action "$ACTION" --brand "${BRAND:-all}" --query "$QUERY" "$flag" --skip-brands "$SKIP_BRANDS" 2>&1 | tee /tmp/batch3.log
-          # FOLLOW-UP 51: the per-brand RESULT lines, the stock-clip lines and the credits line are also in the run's summary page
-          { echo "### Batch 3 result"; grep -E "openmontage: (brand RESULT|RESULT|outcome)|stock clips:|credits" /tmp/batch3.log | sed 's/^/- /' ; } >> "$GITHUB_STEP_SUMMARY" || true
+          status=${PIPESTATUS[0]}
+          set -e
+          {
+            echo "### Batch 3 result (exit code $status)"
+            if [ -n "$PIXABAY_API_KEY" ]; then echo "- Pixabay key: passed into this run from the secret PIXABAY_API_KEY"; else echo "- Pixabay key: the secret PIXABAY_API_KEY is EMPTY in this run (add it under Settings > Secrets and variables > Actions); no stock clips can be found without it"; fi
+            grep -E "^openmontage: [a-z_0-9]+: (stopped|renderer ranking|RESULT|brand RESULT|outcome)|^openmontage: .*(stopped before rendering|slideshow|stock clips|CLIP|credits)|^stock clips:|^::error::" /tmp/batch3.log | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY" || true
+          exit $status
 
       - name: Save the data
         if: always()          # no condition on the action: the step decides from what the run wrote (the earlier condition left it skipped, 0 s and no output, after a stock-index that had indexed pictures)

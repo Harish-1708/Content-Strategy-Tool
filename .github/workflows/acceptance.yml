@@ -253,8 +253,15 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
+      - name: Was this run cancelled?
+        id: cancelcheck
+        if: cancelled()
+        run: echo "cancelled=true" >> "$GITHUB_OUTPUT"
+
       - name: Save the results
         if: always() && inputs.plan != true
+        env:
+          CANCELLED: ${{ steps.cancelcheck.outputs.cancelled }}
         shell: bash
         run: |
           git config user.name "catalogue-acceptance"
