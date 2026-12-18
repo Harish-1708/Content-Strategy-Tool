@@ -1,0 +1,308 @@
+{
+ "ask": "mums gifting",
+ "brief": "duderobe-swipe-to-robe",
+ "built_by": "the pool (lane brief_json): cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "",
+  "concepts": [
+   {
+    "alt_hook": "Mum, get dad something he'll actually use",
+    "angle": "practicality",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Get your dad a DudeRobe today, Mum",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Mums know dads say they want nothing, but they need this",
+    "name": "Practical Gift for Dads from Mum",
+    "never": [
+     "showing a dad in a bathroom",
+     "using pastel colors"
+    ],
+    "product": "luxury-mens-hooded-bathrobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mums know dads say they want nothing, but they need something practical and comfortable. That's where DudeRobe comes in. Our robes are designed to be worn daily, with a permanently attached belt, cuffed sleeves, and deep pockets. They're perfect for lounging around the house or running errands. And with our range of styles and licensed editions, you're sure to find the perfect one for your dad. As seen on Shark Tank, DudeRobe is the ultimate gift for dads who want comfort and practicality.",
+    "size": "9:16 1080x1920",
+    "tests": "whether the emphasis on practicality resonates with mums",
+    "visual_direction": "Show a dad wearing a DudeRobe, doing daily activities like making breakfast or playing with the kids"
+   },
+   {
+    "alt_hook": "Mum, dad deserves to relax in style",
+    "angle": "comfort",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get your dad a DudeRobe today, Mum",
+    "format": "15 second vertical video",
+    "framing": "buyer",
+    "hook": "Mum, give dad the gift of comfort",
+    "name": "Comfortable Gift for Dads from Mum",
+    "never": [
+     "showing a dad in a suit",
+     "using a faux-bro tone"
+    ],
+    "product": "indoorcamo",
+    "quote": {
+     "attribution": "Cochleardad_codatwins, 2026-11-13 (judge.me widget (all review pages), 5 stars, RV-40f4a931)",
+     "review_id": "RV-40f4a931",
+     "text": "Such a great robe to wear. I never stopped wearing it when I'm home. So comfortable and feels nice. Check out my video oj social media platforms. cochleardad_codatwins. https://youtube.com/shorts/08k7kBzc8Wc?feature=shared"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Is your dad always saying he's too hot or too cold? Get him a DudeRobe and he'll be comfortable all day long. Our robes are made with soft, warm materials and have a hood to keep him cozy. Plus, they're stylish and come in a range of colors. As seen on Shark Tank, DudeRobe is the perfect gift for dads who want to relax in comfort.",
+    "size": "4:5 1080x1350",
+    "tests": "whether the emphasis on comfort resonates with mums",
+    "visual_direction": "Show a dad wearing a DudeRobe, lounging on the couch or reading a book"
+   },
+   {
+    "alt_hook": "Mum, get a robe that's one-of-a-kind, just like dad",
+    "angle": "thoughtfulness",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Get your dad a customized DudeRobe today, Mum",
+    "format": "60 second vertical video",
+    "framing": "buyer",
+    "hook": "Mum, make it personal with a customized DudeRobe",
+    "name": "Thoughtful Gift for Dads from Mum",
+    "never": [
+     "showing a dad in a group setting",
+     "using a script font"
+    ],
+    "product": "the-hef-luxury-smoking-robe-by-duderobe",
+    "quote": {
+     "attribution": "Alphonso, 2026-11-13 (judge.me widget (all review pages), 5 stars, RV-dcd1c78c)",
+     "review_id": "RV-dcd1c78c",
+     "text": "i just got this in the mail. It feels awesome."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Want to make your gift even more special? Get a customized DudeRobe with your dad's name or initials. Our robes are high-quality and comfortable, and the personalization makes it a unique gift. As seen on Shark Tank, DudeRobe is the perfect way to show your dad you care.",
+    "size": "9:16 1080x1920",
+    "tests": "whether the personalization option increases the perceived value of the gift",
+    "visual_direction": "Show a dad wearing a customized DudeRobe, with a close-up of the personalization"
+   }
+  ],
+  "deliverables": [],
+  "done_when": [
+   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [],
+  "dos": [],
+  "framing": {
+   "alternatives": [],
+   "confidence": null,
+   "decision": "buyer",
+   "who": "",
+   "why": "written from the concept labels (3 of 3 concept(s) carry one); the writer did not record its own decision"
+  },
+  "held_back": [],
+  "held_claims": [],
+  "key_message": "",
+  "kind": "video",
+  "notes_for_creators": "",
+  "objective": "",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-10T04:37:42Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "robe",
+    "comfortable robe",
+    "husband gift",
+    "christmas gift",
+    "quality robe",
+    "pants fit",
+    "shorts",
+    "gift card",
+    "indoorcamo"
+   ],
+   "title": "every year dads say they want comfortable robes"
+  },
+  "title": "Favourite Gift Ideas for Mum to Gift to Dads",
+  "tone": ""
+ },
+ "created": "2026-12-18T12:15:57Z",
+ "drive_link": "https://drive.google.com/file/d/1AsXVubHLIU3Ak9ig5w36HPyKgsvRr04b/view",
+ "framing": {
+  "alternatives": [],
+  "confidence": null,
+  "decision": "buyer",
+  "who": "",
+  "why": "written from the concept labels (3 of 3 concept(s) carry one); the writer did not record its own decision"
+ },
+ "framing_gaps": [],
+ "id": "BR-0025",
+ "items": [
+  "IB-0341"
+ ],
+ "models": [
+  "the pool (lane brief_json): cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "missing field(s) objective, audience, key_message: one short field-level call was tried and failed (this brief's time budget ended while the writer call was still running (it was given up after 90 sec); they stay empty and stay rule errors",
+  "variety: no customer quote is repeated inside this brief or against 31 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap kept: concept 1 has no customer quote and no different verified review quote is left (never invented)",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-40f4a931",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-dcd1c78c",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json): cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "framing record was missing: written from the concepts' own framing labels",
+  "framing record was missing: written from the concepts' own framing labels",
+  "one repair pass: 6 rule error(s) and 1 warning(s) left (rules and claims); validator bank: 0 error(s) and 6 warning(s) (hook_no_formula); reviewer: revise (1 problem(s), the same finding as the validator bank when they name the same text); status needs review because of a rule or claim error, the reviewer asked for a revision (the same sentence the summary line gives, after the validator bank and the reviewer ran)",
+  "SEO terms: fresh (8 day(s) old, cadence 14); 9 term(s) from pollinations/pollinations/openai-fast",
+  "hook repair: 6 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c1.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c1.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c2.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c2.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c3.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c3.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g)",
+  "gap: concept 1 carry no customer quote although stored reviews exist",
+  "gap: reference IB-0341 is the base of 3 of 3 concepts (more than half)",
+  "validator bank: 0 error(s) and 6 warning(s) (hook_no_formula)",
+  "independent review: revise; Concept 1, 2 and 3 scripts and visual directions: The scripts and visual directions do not confirm that the gift is from mum to dad, only that it is a gift for dad",
+  "automatic revision 1 failed (this brief's time budget ended while the reviser 1 call was still running (it was given up after 1294 second(s); work saved so far is kept)); the version before it is kept",
+  "time spent: writer 59s, hook repair 120s, reviewer 11s, checks and reviewer 131s; budget 35 minute(s)",
+  "references used: 1 of 1 approved item(s): IB-0341 (https://www.instagram.com/p/Dfm49Eegs8L/)",
+  "ONLY ONE approved Idea Bank item exists for this brand, so every concept rests on the same reference: variety across references cannot be proven from one. Approve more items (set Decision to Approve on the Idea Bank tab) to get a different reference per concept.",
+  "images placed in the Word file: 1 (from 1 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {},
+  "problems": [
+   {
+    "issue": "The scripts and visual directions do not confirm that the gift is from mum to dad, only that it is a gift for dad",
+    "where": "Concept 1, 2 and 3 scripts and visual directions"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ],
+  "writer": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ]
+ },
+ "rules_digest": "4dfcc03b99ba",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "Favourite Gift Ideas for Mum to Gift to Dads",
+ "used_items": [
+  "IB-0341"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Practical Gift for Dads from Mum) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Practical Gift for Dads from Mum) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Comfortable Gift for Dads from Mum) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Comfortable Gift for Dads from Mum) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (Thoughtful Gift for Dads from Mum) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (Thoughtful Gift for Dads from Mum) alt hook"
+  }
+ ],
+ "violations": [
+  {
+   "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
+   "rule": "claim_status",
+   "severity": "warn",
+   "where": "concept 1 (Practical Gift for Dads from Mum) script (and 2 more place(s): concept 2 (Comfortable Gift for Dads from Mum) script; concept 3 (Thoughtful Gift for Dads from Mum) script)"
+  },
+  {
+   "message": "the brief's objective is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "objective"
+  },
+  {
+   "message": "the brief's audience is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "audience"
+  },
+  {
+   "message": "the brief's key message is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "key_message"
+  },
+  {
+   "message": "BLOCKED: \"As seen on Shark Tank, DudeRobe is the ultimate gift for dads who want comfort and practicality.\": the ledger says conflicted: sources disagree: 1 support it and 1 contradict it (duderobe.com): the owner decides",
+   "rule": "claims-gate",
+   "severity": "error",
+   "where": "concept 1 (Practical Gift for Dads from Mum) script"
+  },
+  {
+   "message": "BLOCKED: \"As seen on Shark Tank, DudeRobe is the perfect gift for dads who want to relax in comfort.\": the ledger says conflicted: sources disagree: 1 support it and 1 contradict it (duderobe.com): the owner decides",
+   "rule": "claims-gate",
+   "severity": "error",
+   "where": "concept 2 (Comfortable Gift for Dads from Mum) script"
+  },
+  {
+   "message": "BLOCKED: \"As seen on Shark Tank, DudeRobe is the perfect way to show your dad you care.\": the ledger says conflicted: sources disagree: 1 support it and 1 contradict it (duderobe.com): the owner decides",
+   "rule": "claims-gate",
+   "severity": "error",
+   "where": "concept 3 (Thoughtful Gift for Dads from Mum) script"
+  }
+ ]
+}

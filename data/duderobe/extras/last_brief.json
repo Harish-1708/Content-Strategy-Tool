@@ -1,27 +1,56 @@
 {
  "brief": {
-  "audience": "Mothers (30-60) shopping for male partners, fathers, or adult sons who resist traditional gifts and say they need nothing; they value practical, lasting quality over novelty.",
+  "audience": "",
   "concepts": [
    {
-    "alt_hook": "He said he wanted nothing. So I got him the thing he wears every day.",
-    "angle": "The buyer who knows 'nothing' is a lie and buys the proof",
+    "alt_hook": "Mum, get dad something he'll actually use",
+    "angle": "practicality",
     "awareness": "Cold",
     "clips": [],
-    "cta": "",
+    "cta": "Get your dad a DudeRobe today, Mum",
     "format": "30 second vertical video",
     "framing": "buyer",
-    "hook": "Stop guessing what he wants when he says nothing.",
-    "name": "The Nothing Ask",
+    "hook": "Mums know dads say they want nothing, but they need this",
+    "name": "Practical Gift for Dads from Mum",
     "never": [
-     "Never show him shirtless or in only the robe",
-     "Never use the word loungewear or any banned wellness term",
-     "Never stage a gift-unwrapping reaction shot"
+     "showing a dad in a bathroom",
+     "using pastel colors"
     ],
     "product": "luxury-mens-hooded-bathrobe",
+    "quote": {},
+    "reference_links": [
+     {
+      "id": "IB-0341",
+      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
+     }
+    ],
+    "references": [
+     "IB-0341"
+    ],
+    "script": "Mums know dads say they want nothing, but they need something practical and comfortable. That's where DudeRobe comes in. Our robes are designed to be worn daily, with a permanently attached belt, cuffed sleeves, and deep pockets. They're perfect for lounging around the house or running errands. And with our range of styles and licensed editions, you're sure to find the perfect one for your dad. As seen on Shark Tank, DudeRobe is the ultimate gift for dads who want comfort and practicality.",
+    "size": "9:16 1080x1920",
+    "tests": "whether the emphasis on practicality resonates with mums",
+    "visual_direction": "Show a dad wearing a DudeRobe, doing daily activities like making breakfast or playing with the kids"
+   },
+   {
+    "alt_hook": "Mum, dad deserves to relax in style",
+    "angle": "comfort",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get your dad a DudeRobe today, Mum",
+    "format": "15 second vertical video",
+    "framing": "buyer",
+    "hook": "Mum, give dad the gift of comfort",
+    "name": "Comfortable Gift for Dads from Mum",
+    "never": [
+     "showing a dad in a suit",
+     "using a faux-bro tone"
+    ],
+    "product": "indoorcamo",
     "quote": {
-     "attribution": "Lisa Wasserman, 2024-12-04 (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-672944c2)",
-     "review_id": "RV-672944c2",
-     "text": "Best gift ever My husband said he'd never want a robe. I decided to get him the dude robe anyway as I love to have a robe to put on every morning, and I thought he should have one. He absolutely loves it! He says it's like wearing a hoodie, light weight and comfortable. You've turned him into a morning robe guy!"
+     "attribution": "Cochleardad_codatwins, 2026-11-13 (judge.me widget (all review pages), 5 stars, RV-40f4a931)",
+     "review_id": "RV-40f4a931",
+     "text": "Such a great robe to wear. I never stopped wearing it when I'm home. So comfortable and feels nice. Check out my video oj social media platforms. cochleardad_codatwins. https://youtube.com/shorts/08k7kBzc8Wc?feature=shared"
     },
     "reference_links": [
      {
@@ -32,93 +61,30 @@
     "references": [
      "IB-0341"
     ],
-    "script": "He says he wants nothing. Birthday, Christmas, Father's Day ,  nothing. So I stopped asking. Got him the hooded robe with the belt that stays put. Cuffed sleeves. Deep pockets. Hood that actually stays up. Three weeks later he's wearing it to get the mail. Wearing it to answer the door. Wearing it over his work clothes before the drive. He didn't want a robe. He just didn't know this one existed.",
-    "size": "9:16 1080x1920",
-    "tests": "Whether a direct negative command hook converts buyers who recognise the 'he wants nothing' pattern",
-    "visual_direction": "Cut between: mum scrolling phone looking unimpressed; dad/husband in robe at kitchen counter pouring coffee; same robe at front door signing for package; same robe draped over car seat. No bathroom. No studio white. Natural light, lived-in kitchen, mudroom, garage. Text overlay: 'He said nothing.' then 'He wears it daily.'"
+    "script": "Is your dad always saying he's too hot or too cold? Get him a DudeRobe and he'll be comfortable all day long. Our robes are made with soft, warm materials and have a hood to keep him cozy. Plus, they're stylish and come in a range of colors. As seen on Shark Tank, DudeRobe is the perfect gift for dads who want to relax in comfort.",
+    "size": "4:5 1080x1350",
+    "tests": "whether the emphasis on comfort resonates with mums",
+    "visual_direction": "Show a dad wearing a DudeRobe, lounging on the couch or reading a book"
    },
    {
-    "alt_hook": "The receipt: one robe, thirty days, zero days unworn.",
-    "angle": "The buyer who tracks the proof and buys again",
-    "awareness": "Warm",
+    "alt_hook": "Mum, get a robe that's one-of-a-kind, just like dad",
+    "angle": "thoughtfulness",
+    "awareness": "Unaware",
     "clips": [],
-    "cta": "Get the one he'll actually wear",
-    "format": "30 second vertical video",
+    "cta": "Get your dad a customized DudeRobe today, Mum",
+    "format": "60 second vertical video",
     "framing": "buyer",
-    "hook": "I bought my husband the robe he said he didn't need. Here is what happened.",
-    "name": "The Daily Proof",
+    "hook": "Mum, make it personal with a customized DudeRobe",
+    "name": "Thoughtful Gift for Dads from Mum",
     "never": [
-     "Never show a calendar with fake dates or staged checkmarks",
-     "Never claim a specific number of days without evidence",
-     "Never use pastel colour grading"
+     "showing a dad in a group setting",
+     "using a script font"
     ],
-    "product": "luxury-mens-hooded-bathrobe",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "He said he didn't need a robe. I bought it anyway. Day one: he put it on and didn't take it off. Day three: he wore it to the bin in January. Day seven: he asked if the pants come in his size. Day fourteen: his dad asked where I got it. Day thirty: I'm ordering a second. Permanent belt means no re-tying. Cuffed sleeves mean no wet wrists. Inside pocket holds his phone and the remote.",
-    "size": "9:16 1080x1920",
-    "tests": "Whether a time-collapse receipt structure builds credibility with sceptical buyers",
-    "visual_direction": "Calendar grid overlay: 1, 3, 7, 14, 30. Each day a quick cut ,  kitchen, porch, couch, garage, car. Same robe, different days. No montage music. Ambient sound: kettle, door chime, engine start. Final frame: two robes hung side by side on hooks."
-   },
-   {
-    "alt_hook": "Hard to buy for? He told you the answer when he said nothing.",
-    "angle": "The buyer who translates 'nothing' into the right spec",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Solve the impossible list",
-    "format": "25 second vertical video",
-    "framing": "buyer",
-    "hook": "Nobody tells you the best gift for a man who wants nothing is the one he wears every day.",
-    "name": "The Hard-to-Buy-For",
-    "never": [
-     "Never paraphrase or edit the customer quote",
-     "Never show the quote without the review ID context in metadata",
-     "Never use cursive or script type for the quote"
-    ],
-    "product": "luxury-mens-hooded-bathrobe",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "My husband is impossible. No hobbies he'll admit. No size he'll confirm. Just 'don't get me anything.' So I got him the hooded robe with the attached belt. The one with cuffed sleeves and the inside pocket. He wore it Christmas morning. He wore it New Year's Day. He wore it to walk the dog in February. Perfect present for my hard to buy for husband.",
-    "size": "9:16 1080x1920",
-    "tests": "Whether quoting a real reviewer's exact words about 'hard to buy for' increases trust",
-    "visual_direction": "Mum's POV: phone screen showing empty wish list. Cut to: robe on hook, then on him ,  making toast, checking phone in pocket, stepping outside. Real quote from RV-ba61b0f0 appears as text overlay: 'Perfect present for my hard to buy for husband!' No actors. Her actual kitchen, his actual dog."
-   },
-   {
-    "alt_hook": "Before: unwrapping. After: every morning since.",
-    "angle": "The buyer who watches the gift become a habit",
-    "awareness": "Warm",
-    "clips": [],
-    "cta": "See why he keeps it on",
-    "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "This was Christmas morning. This is Tuesday. He hasn't taken it off.",
-    "name": "The Matching Moment",
-    "never": [
-     "Never show matching family robes unless using the-dad-littledude-bundle",
-     "Never imply the child robe is included without the bundle product",
-     "Never use studio lighting or seamless backdrop"
-    ],
-    "product": "the-dad-littledude-bundle",
+    "product": "the-hef-luxury-smoking-robe-by-duderobe",
     "quote": {
-     "attribution": "Donna Mazzone, 2026-11-16 (judge.me widget on the product page, 5 stars, RV-a621197c)",
-     "review_id": "RV-a621197c",
-     "text": "I bought these for my son's birthday since he already had the robe. He said he loved the pants so much he'd like another pair!"
+     "attribution": "Alphonso, 2026-11-13 (judge.me widget (all review pages), 5 stars, RV-dcd1c78c)",
+     "review_id": "RV-dcd1c78c",
+     "text": "i just got this in the mail. It feels awesome."
     },
     "reference_links": [
      {
@@ -129,126 +95,35 @@
     "references": [
      "IB-0341"
     ],
-    "script": "Christmas morning: he opens it, laughs, puts it on. Tuesday: he's still in it making pancakes. Next Tuesday: he wears it to the school run. The belt never falls off. The sleeves stay at his wrists. The hood actually covers his head. Two pockets. One inside for his phone. He didn't want a robe. Now he has two.",
+    "script": "Want to make your gift even more special? Get a customized DudeRobe with your dad's name or initials. Our robes are high-quality and comfortable, and the personalization makes it a unique gift. As seen on Shark Tank, DudeRobe is the perfect way to show your dad you care.",
     "size": "9:16 1080x1920",
-    "tests": "Whether a before/after daily-wear timeline outperforms feature-led demos for gift buyers",
-    "visual_direction": "Split screen or rapid cut: left frame Christmas tree background, right frame same kitchen different Tuesday. Same robe. Same mug. Different day. No text until final frame: 'Still wearing it.' Natural sound only ,  wrapping paper, then sizzle pan, then car door."
-   },
-   {
-    "alt_hook": "The feature he didn't know he needed: a pocket that holds his life.",
-    "angle": "The buyer who learns the utility detail that wins",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "The gift that holds his daily carry",
-    "format": "25 second vertical video",
-    "framing": "buyer",
-    "hook": "I spent years buying gifts he returned. The inside pocket changed everything.",
-    "name": "The Inside Pocket",
-    "never": [
-     "Never show the pocket holding unrealistic items (tools, wallet, tablet)",
-     "Never claim 'stops losing things' as a brand promise",
-     "Never use the quote without the exact wording and review ID"
-    ],
-    "product": "luxury-mens-hooded-bathrobe",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0341",
-      "url": "https://www.instagram.com/p/Dfm49Eegs8L/"
-     }
-    ],
-    "references": [
-     "IB-0341"
-    ],
-    "script": "Gift cards: unused. Gadgets: in a drawer. That expensive whisky: still sealed. Then the robe with the inside pocket. Phone. Keys. Glasses. Remote. All in one place, right where he left them. He wears it. He uses it. He stopped losing things. My husband loves this robe! It is warm enough to go outside and has a hood. He raved over the inside pocket!",
-    "size": "9:16 1080x1920",
-    "tests": "Whether highlighting a single utility feature (inside pocket) with a verbatim quote drives higher intent than general comfort claims",
-    "visual_direction": "Quick cuts of failed gifts: gift card in envelope, boxed gadget, bottle on shelf. Then: robe close-up ,  hand slides phone into interior chest pocket. Pulls it out. Puts keys in. Walks outside in robe. Real quote from RV-bbdaefb8 as text overlay. No music. Door chime, footsteps, zipper sound."
+    "tests": "whether the personalization option increases the perceived value of the gift",
+    "visual_direction": "Show a dad wearing a customized DudeRobe, with a close-up of the personalization"
    }
   ],
-  "deliverables": [
-   "5 vertical video concepts (9:16 1080x1920) with scripts, hooks, alt_hooks, visual direction",
-   "Each concept tagged with framing='buyer', awareness level, test hypothesis, and concept-specific never list",
-   "Customer quote usage logged with review IDs for compliance"
-  ],
+  "deliverables": [],
   "done_when": [
-   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
-   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
-  "donts": [
-   "Never use em dash",
-   "Never use banned words: loungewear, spa, self-care, wellness, rituals",
-   "Never show bathroom interior as primary setting",
-   "Never show floppy sleeves or untied belts",
-   "Never use faux-bro humor or 'hey bro' language",
-   "Never use pastel colour grading or gradients",
-   "Never use cursive, script, or serif italic type",
-   "Never center-align long-form copy",
-   "Never invent prices, offers, discounts, or guarantees",
-   "Never state unverified review counts (no 3,700+) or conflicting claims"
-  ],
-  "dos": [
-   "Use only approved hook shapes (Negative Command, The Receipt, Nobody Tells You, Before And After, Insider Leak)",
-   "Quote customer reviews verbatim with review IDs",
-   "Show the robe in real daily moments: kitchen, porch, garage, car, school run",
-   "Lead with the buyer's perspective ,  she knows him better than he admits",
-   "Include 'As seen on Shark Tank' naturally in script",
-   "Use 3,200+ five-star reviews as social proof if referenced",
-   "Keep lighting natural, settings lived-in, sound ambient"
-  ],
+  "donts": [],
+  "dos": [],
   "framing": {
    "alternatives": [],
    "confidence": null,
    "decision": "buyer",
    "who": "",
-   "why": "written from the concept labels (5 of 5 concept(s) carry one); the writer did not record its own decision"
+   "why": "written from the concept labels (3 of 3 concept(s) carry one); the writer did not record its own decision"
   },
   "held_back": [],
-  "held_claims": [
-   {
-    "claim": "cl-fc5b05eeb0",
-    "sentence": "As seen on Shark Tank.",
-    "where": "concept The Nothing Ask script",
-    "why": "the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC's Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men's Health, Esquire, Inked, and Newsw"
-   },
-   {
-    "claim": "cl-f3f6700190",
-    "sentence": "See the robe he won't take off",
-    "where": "concept The Nothing Ask cta",
-    "why": "the ledger says unverified: University of Michigan robe launch date: undated; product page exists."
-   },
-   {
-    "claim": "cl-fc5b05eeb0",
-    "sentence": "As seen on Shark Tank.",
-    "where": "concept The Daily Proof script",
-    "why": "the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC's Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men's Health, Esquire, Inked, and Newsw"
-   },
-   {
-    "claim": "cl-fc5b05eeb0",
-    "sentence": "As seen on Shark Tank.",
-    "where": "concept The Hard-to-Buy-For script",
-    "why": "the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC's Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men's Health, Esquire, Inked, and Newsw"
-   },
-   {
-    "claim": "cl-fc5b05eeb0",
-    "sentence": "As seen on Shark Tank.",
-    "where": "concept The Matching Moment script",
-    "why": "the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC's Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men's Health, Esquire, Inked, and Newsw"
-   },
-   {
-    "claim": "cl-fc5b05eeb0",
-    "sentence": "As seen on Shark Tank.",
-    "where": "concept The Inside Pocket script",
-    "why": "the ledger says unverified: read 2026-11-27: \"Since Season 9 of ABC's Shark Tank, DudeRobe has been featured on Good Morning America, CNBC, Fox News, and in GQ, Men's Health, Esquire, Inked, and Newsw"
-   }
-  ],
-  "key_message": "The best gift for a man who says he wants nothing is the one he reaches for every morning ,  DudeRobe, the hooded robe with a permanent belt, cuffed sleeves, and deep pockets, built for daily life.",
+  "held_claims": [],
+  "key_message": "",
   "kind": "video",
-  "notes_for_creators": "All concepts speak to the BUYER (mum/partner) ,  she is the decision maker. The recipient (dad/husband/son) appears only as the person who 'said nothing' and then wears it daily. No concept speaks to the recipient directly. Every hook must confirm the ask: mums gifting men who claim they want nothing. Use only the luxury-mens-hooded-bathrobe or the-dad-littledude-bundle products. The inside pocket, permanent belt, cuffed sleeves, and hood are the only features to show. No bathroom. No shirtless. No soft lighting. Real kitchens, mudrooms, porches, cars. Ambient sound only. Exclamation points appear only in verbatim customer quotes ,  do not add any.",
-  "objective": "Drive consideration and purchase among mothers buying for husbands, dads, or sons who claim they want nothing, by positioning DudeRobe as the practical daily-wear gift that proves them wrong.",
+  "notes_for_creators": "",
+  "objective": "",
   "offer": "",
   "offer_placement": "",
   "seo": {
@@ -268,127 +143,55 @@
    ],
    "title": "every year dads say they want comfortable robes"
   },
-  "title": "Mums Gifting: The Gift He Says He Doesn't Want But Wears Daily",
-  "tone": "Grounded, observant, lightly wry ,  the voice of someone who knows the recipient better than he knows himself. No hype, no faux-bro slang, no soft-focus lifestyle. Real moments, real utility."
+  "title": "Favourite Gift Ideas for Mum to Gift to Dads",
+  "tone": ""
  },
- "created": "2026-12-18T04:07:00Z",
- "id": "BR-0024",
+ "created": "2026-12-18T12:15:57Z",
+ "id": "BR-0025",
  "status": "needs review",
- "title": "Mums Gifting: The Gift He Says He Doesn't Want But Wears Daily",
+ "title": "Favourite Gift Ideas for Mum to Gift to Dads",
  "violations": [
-  {
-   "message": "Contains em dash (1x)",
-   "rule": "banned_char",
-   "severity": "error",
-   "where": "key_message"
-  },
-  {
-   "message": "Contains em dash (1x)",
-   "rule": "banned_char",
-   "severity": "error",
-   "where": "tone"
-  },
-  {
-   "message": "Contains em dash (2x)",
-   "rule": "banned_char",
-   "severity": "error",
-   "where": "notes_for_creators"
-  },
-  {
-   "message": "Contains em dash (1x)",
-   "rule": "banned_char",
-   "severity": "error",
-   "where": "concept 1 (The Nothing Ask) script"
-  },
-  {
-   "message": "Contains em dash (1x)",
-   "rule": "banned_char",
-   "severity": "error",
-   "where": "concept 2 (The Daily Proof) visual direction"
-  },
-  {
-   "message": "Contains em dash (1x)",
-   "rule": "banned_char",
-   "severity": "error",
-   "where": "concept 3 (The Hard-to-Buy-For) visual direction"
-  },
-  {
-   "message": "Contains exclamation point (brand-voice contexts only) (1x)",
-   "rule": "banned_char",
-   "severity": "warn",
-   "where": "concept 3 (The Hard-to-Buy-For) visual direction"
-  },
-  {
-   "message": "Contains em dash (1x)",
-   "rule": "banned_char",
-   "severity": "error",
-   "where": "concept 4 (The Matching Moment) visual direction"
-  },
-  {
-   "message": "Contains exclamation point (brand-voice contexts only) (2x)",
-   "rule": "banned_char",
-   "severity": "warn",
-   "where": "concept 5 (The Inside Pocket) script"
-  },
-  {
-   "message": "Contains em dash (1x)",
-   "rule": "banned_char",
-   "severity": "error",
-   "where": "concept 5 (The Inside Pocket) visual direction"
-  },
-  {
-   "message": "Contains em dash (1x)",
-   "rule": "banned_char",
-   "severity": "error",
-   "where": "dos"
-  },
-  {
-   "message": "Contains banned word 'loungewear'",
-   "rule": "banned_phrase",
-   "severity": "error",
-   "where": "donts"
-  },
-  {
-   "message": "Contains banned word 'spa'",
-   "rule": "banned_phrase",
-   "severity": "error",
-   "where": "donts"
-  },
-  {
-   "message": "Contains banned word 'self-care'",
-   "rule": "banned_phrase",
-   "severity": "error",
-   "where": "donts"
-  },
-  {
-   "message": "Contains banned word 'wellness'",
-   "rule": "banned_phrase",
-   "severity": "error",
-   "where": "donts"
-  },
-  {
-   "message": "Contains banned word 'rituals'",
-   "rule": "banned_phrase",
-   "severity": "error",
-   "where": "donts"
-  },
   {
    "message": "the claim 'As seen on Shark Tank' (shark-tank) is licensed but its usage guidelines have not been received; check them before using it",
    "rule": "claim_status",
    "severity": "warn",
-   "where": "concept 1 (The Nothing Ask) script (and 4 more place(s): concept 2 (The Daily Proof) script; concept 3 (The Hard-to-Buy-For) script; concept 4 (The Matching Moment) script...)"
+   "where": "concept 1 (Practical Gift for Dads from Mum) script (and 2 more place(s): concept 2 (Comfortable Gift for Dads from Mum) script; concept 3 (Thoughtful Gift for Dads from Mum) script)"
   },
   {
-   "message": "'Two pockets' is not supported: the catalogue does not state the number of pockets",
-   "rule": "count_claim_unsupported",
+   "message": "the brief's objective is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
    "severity": "error",
-   "where": "concept 4 (The Matching Moment) script"
+   "where": "objective"
   },
   {
-   "message": "NEEDS_REVIEW: \"The buyer who learns the utility detail that wins\": the ledger says unverified: read 2026-11-28: \"and 85% buyers would recommend it to friends or family\"",
+   "message": "the brief's audience is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "audience"
+  },
+  {
+   "message": "the brief's key message is empty: write it (one or two sentences) so creators and the reviewer know it",
+   "rule": "brief_field_empty",
+   "severity": "error",
+   "where": "key_message"
+  },
+  {
+   "message": "BLOCKED: \"As seen on Shark Tank, DudeRobe is the ultimate gift for dads who want comfort and practicality.\": the ledger says conflicted: sources disagree: 1 support it and 1 contradict it (duderobe.com): the owner decides",
    "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 5 (The Inside Pocket) angle"
+   "severity": "error",
+   "where": "concept 1 (Practical Gift for Dads from Mum) script"
+  },
+  {
+   "message": "BLOCKED: \"As seen on Shark Tank, DudeRobe is the perfect gift for dads who want to relax in comfort.\": the ledger says conflicted: sources disagree: 1 support it and 1 contradict it (duderobe.com): the owner decides",
+   "rule": "claims-gate",
+   "severity": "error",
+   "where": "concept 2 (Comfortable Gift for Dads from Mum) script"
+  },
+  {
+   "message": "BLOCKED: \"As seen on Shark Tank, DudeRobe is the perfect way to show your dad you care.\": the ledger says conflicted: sources disagree: 1 support it and 1 contradict it (duderobe.com): the owner decides",
+   "rule": "claims-gate",
+   "severity": "error",
+   "where": "concept 3 (Thoughtful Gift for Dads from Mum) script"
   }
  ]
 }
