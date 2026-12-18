@@ -6,6 +6,11 @@
 #   3. if every try fails, keep the data: write the commit as a patch in unsaved-data/ (the workflow uploads it as an artifact when the run failed) and fail loudly. Data is never dropped silently.
 # Environment: SAVE_TRIES (default 5), SAVE_WAIT (seconds, default 6: waits 6, 12, 18 ...).
 set -u
+# FOLLOW-UP 54 (Observatory #75 was cancelled and a save commit still landed, rewriting large health files): a workflow that sets CANCELLED=true (from a cancelled() check step) saves nothing.
+if [ "${CANCELLED:-}" = "true" ]; then
+  echo "NOT SAVED: this run was cancelled, so its data is not pushed (a cancelled run must not save). The commit stays local and is discarded with the runner."
+  exit 0
+fi
 tries="${SAVE_TRIES:-5}"
 wait_s="${SAVE_WAIT:-6}"
 branch="$(git rev-parse --abbrev-ref HEAD)"
