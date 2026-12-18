@@ -3,6 +3,7 @@ size and confidence; report also saves data/<brand>/extras/creative_intel.json a
 gate runs the same bank, the same sample brief and the same golden set for every brand with no brand-specific code (the Defi gate)."""
 import argparse
 import json
+import time
 import os
 from pathlib import Path
 
@@ -244,6 +245,8 @@ def run_inspiration(args, store, now, client=None, archive=None):
     from . import inspiration as INS
     from . import reddit_archive as RA
     cfg = INS.load_config(getattr(args, "inspiration_config", INS.CONFIG))
+    _t0 = time.monotonic()                                                                              # FOLLOW-UP 56 (Inspiration #21, 22-minute limit built in v54, run still cancelled with an EMPTY summary): the clock now starts HERE, so gathering, the top-up passes and the scout all count against the one time limit, not only the judging loop
+    _over = lambda minutes: (time.monotonic() - _t0) > float(minutes) * 60                              # noqa: E731
     if not cfg["enabled"]:
         print("inspiration: switched off in inspiration.yaml")
         return 0
@@ -267,6 +270,9 @@ def run_inspiration(args, store, now, client=None, archive=None):
     for _pass in range(1, int(cfg["topup_passes"]) + 1):
         if _n_fresh >= int(cfg["topup_min_fresh"]):
             break
+        if _over(cfg.get("find_minutes", 8)):
+            print(f"inspiration: TIME LIMIT: the finding stage has used its {cfg.get('find_minutes', 8)} minute(s); the next top-up passes are skipped so the judging still has its time")
+            break
         _more, _more_notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day + _pass, web_search=web_search)
         _have = {r["id"] for r in refs}
         _added = [r for r in _more if r["id"] not in _have]
@@ -289,6 +295,9 @@ def run_inspiration(args, store, now, client=None, archive=None):
     sc = SCOUT.controls(cfg)
     print(SCOUT.controls_line(sc))
     scout_refs, scout_angles, scout_state = [], [], SCOUT.load_state(args.data_dir)
+    if sc["scout_enabled"] and _over(cfg.get("find_minutes", 8)):
+        print(f"inspiration scout: skipped, the finding stage already used its {cfg.get('find_minutes', 8)} minute(s); the fixed-query route carries on alone and the scout runs again next time")
+        sc = {**sc, "scout_enabled": False}
     if sc["scout_enabled"]:                                                                                # FOLLOW-UP 43 section 8: the AI scout; a failure of any part leaves the fixed-query route to carry on alone
         scout_client = _job_client_for(client, SCOUT.JOB)
         print(SCOUT.staleness_line(scout_state, now, sc))
@@ -315,10 +324,10 @@ def run_inspiration(args, store, now, client=None, archive=None):
         previous = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         previous = {}
-    run_cfg = cfg
+    run_cfg = {**cfg, "max_minutes": max(1.0, float(cfg.get("max_minutes", 22) or 22) - (time.monotonic() - _t0) / 60)}          # what is left of the whole limit goes to judging
     if scout_refs:
         extra = min(len(scout_refs), sc["scout_extra_judged"])
-        run_cfg = {**cfg, "max_judged": cfg["max_judged"] + extra}
+        run_cfg = {**run_cfg, "max_judged": cfg["max_judged"] + extra}
         print(f"inspiration scout: judging cap {cfg['max_judged']} + {extra} for the scout's candidates = {run_cfg['max_judged']} (the two routes alternate in one list, so neither halves the other; owner control scout_extra_judged)")
     record, lines = INS.run(run_cfg, client, refs, brands, now, previous=previous)
     for line in lines:

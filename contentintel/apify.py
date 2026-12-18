@@ -159,13 +159,13 @@ def reddit_lane(path="research.yaml"):
     """How the voice engine uses Apify's Reddit actor: 'always' (every ask, so its quality can be seen), 'backup' (only after the public Reddit search failed) or 'off'. research.yaml apify.reddit_lane, default 'always'."""
     try:
         import yaml
-        raw = _apify_section(yaml.safe_load(open(path, encoding="utf-8"))).get("reddit_lane", "always")
+        raw = _apify_section(yaml.safe_load(open(path, encoding="utf-8"))).get("reddit_lane", "backup")
         if raw is False:                                                                 # YAML reads an unquoted off as false
             return "off"
         value = str(raw).strip().lower()
-        return value if value in ("always", "backup", "off") else "always"
+        return value if value in ("always", "backup", "off") else "backup"
     except Exception:                                                                    # noqa: BLE001 - no readable file: the documented default
-        return "always"
+        return "backup"
 
 
 REDDIT_NO_LOGIN_ACTOR = "hyperbach/apify-reddit-api"                    # F26 2.1: trudax/reddit-scraper-lite v6 (2026-11-12) refuses a search without a login cookie, so it is no longer a no-login actor; this one documents that it runs logged out, search included

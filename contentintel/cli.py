@@ -7,6 +7,7 @@ import copy
 import dataclasses
 import json
 import secrets
+import sys
 from pathlib import Path
 import os
 
@@ -1624,6 +1625,11 @@ _RUN = {}
 
 
 def main(argv=None):
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(line_buffering=True)                                                   # FOLLOW-UP 56 (Inspiration #21 was cancelled and its summary was EMPTY): piped output is block-buffered, so a cancelled run lost everything it had printed. Every line is written the moment it is printed
+        except (AttributeError, ValueError):
+            pass
     from . import apify_budget as _apify_budget
     _RUN.clear()
     del _apify_budget.LEDGER[:]                                                              # F28: this run's Apify spend starts at zero and is printed when the run ends
@@ -1799,5 +1805,4 @@ def _main(argv=None):
 
 
 if __name__ == "__main__":                                  # `python -m contentintel.cli ...` used to import the file and exit 0 doing nothing: a silent success is worse than a failure
-    import sys
     sys.exit(main())

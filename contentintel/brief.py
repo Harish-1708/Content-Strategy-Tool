@@ -196,17 +196,30 @@ def facts_line(handle, record):
     return f"- {handle}: " + ("; ".join(bits) if bits else "no materials, counts or nutrition are stated")
 
 
-def claim_lines(brand, ruleset, products):
+def disputed_texts(extras):
+    """FOLLOW-UP 56 (Brief #58: the prompt said 'Approved claims you may use word for word: As seen on Shark Tank' AND, in the evidence block, 'DO NOT STATE ... As seen on Shark Tank (conflicted)'; the writer used it in all 3 concepts and 3 rule errors followed): the claims the ledger blocks or disputes, read from the DO NOT STATE block of the evidence."""
+    text = str(extras or "")
+    if "DO NOT STATE" not in text:
+        return []
+    block = text.split("DO NOT STATE", 1)[1].split("MAY STATE AS FACT", 1)[0]
+    return [re.sub(r"\s*\((blocked|conflicted)\)\s*$", "", ln.strip().lstrip("- ").strip(), flags=re.I).lower() for ln in block.splitlines()[1:] if ln.strip().startswith("-") and "(none)" not in ln]
+
+
+def claim_lines(brand, ruleset, products, disputed=()):
     """The 'what you may state' block of the prompt: product facts, allowed offers and approved claims."""
     rules = ruleset.rules.get("claim_rules") or {}
     offers = rules.get("allowed_offers") or []
     approved = [c["text"] for c in brand.claims if isinstance(c, dict) and c.get("text") and str(c.get("status", "")).lower() in ("licensed", "approved", "active")]
+    dropped = [t for t in approved if any(d and (d in t.lower() or t.lower() in d or d[:40] == t.lower()[:40]) for d in disputed)]
+    approved = [t for t in approved if t not in dropped]                                            # a claim that is licensed but disputed in the ledger is not 'approved for this brief'
     lines = ["Facts you may state (state NO other fact, price, number, offer, ingredient, dietary or health claim, endorsement or result):"]
     lines += [facts_line(h, r) for h, r in sorted(products.items())] or ["- (none)"]
     lines.append("Allowed offers: " + ("; ".join(offers) if offers else "none: state no offer, discount, code, free shipping or guarantee"))
     lines.append("Approved claims you may use word for word: " + ("; ".join(approved) if approved else "none"))
     if rules.get("allowed_claims"):
         lines.append("Other allowed wording: " + "; ".join(rules["allowed_claims"]))
+    if dropped:
+        lines.append("Do NOT use these claims, although a licence exists: the claims ledger disputes them (the owner decides): " + "; ".join(dropped))
     if not approved and not rules.get("allowed_claims"):                                              # FOLLOW-UP 55 (Brief #56: 7 repair passes on invented claims such as 'perfect for busy mums', 'comfortable and stylish')
         lines.append("NO product claim is approved for this brief. Do not describe the product with any quality, benefit, comfort, style, fit, suitability or occasion; say only what the product is called, what the catalogue facts above state and the price. "
                      "Carry the idea with the viewer's problem, the moment and the reference's mechanism, and where a proof would belong write the gap 'proof needed: <what>' instead of inventing it.")
@@ -220,7 +233,7 @@ def build_prompt(brand, ask, items, products, ruleset, max_concepts, extras=""):
     product_lines = "\n".join(f'- {h}: {r.get("title", h)}{price(r)}' for h, r in sorted(products.items())) or "- (none)"
     return (f"Brand: {brand.name} ({brand.domain}).\nRequest: {ask}\nWrite between 3 and {max_concepts} concepts, about one for each reference idea.\n\n"
             f"Approved reference ideas:\n" + "\n".join(_item_text(i) for i in items) + f"\n\nProducts you may use:\n{product_lines}\n\n"
-            f"{claim_lines(brand, ruleset, products)}\n\nRules for this brief:\n{_rules_text(ruleset)}" + (f"\n\nEvidence for the concepts (not facts about our products):\n{extras}" if extras else ""))
+            f"{claim_lines(brand, ruleset, products, disputed_texts(extras))}\n\nRules for this brief:\n{_rules_text(ruleset)}" + (f"\n\nEvidence for the concepts (not facts about our products):\n{extras}" if extras else ""))
 
 
 def _num(value):
@@ -819,6 +832,9 @@ def _roles():
     return out
 
 
+MAX_CALL_SECONDS = 420
+
+
 def lap(name, started):
     """Record how long a step took, so the next slow brief says where its time went."""
     _CLOCK["laps"].append((name, round(time.monotonic() - started)))
@@ -855,6 +871,8 @@ def counted_json(claude, budget, system, user, max_tokens, per_call=None):
         raise BriefError("this brief's time budget is used up, so no further model call was made")
     if left is not None and _CLOCK.get("hold") and not _CLOCK.get("repair") and str(_CLOCK.get("step", "")).startswith(("writer", "reviser")):
         left = max(30.0, left - float(_CLOCK["hold"]))                                           # FOLLOW-UP 54 (Brief #55: the revision took 1246 s and the hook repair after it found no time left): the writer and the reviser never take the time held back for hook repair
+    if not per_call and not _CLOCK.get("repair") and str(_CLOCK.get("step", "")).startswith(("writer", "reviser")):
+        per_call = MAX_CALL_SECONDS                                                              # FOLLOW-UP 56 (Brief #58: the reviser call ran 1294 s of the 35-minute budget and the hook repair then had no time: 0 of 6 hooks): one writer or reviser call is given up after this many seconds, the next provider of the lane is asked and the rest of the budget stays usable
     if per_call:                                                                                 # FOLLOW-UP 51 (Brief #49: ONE hook-repair call ran 1421 s through every failing provider in turn): a call may also be given its own limit, so a failing pool cannot use the whole brief budget
         left = float(per_call) if left is None else min(left, float(per_call))
     routed = getattr(claude, "_routed", claude)                                              # the job client wraps the routed one; the allowance belongs to the routed client
