@@ -18,5 +18,10 @@
   "last": "2026-12-18",
   "reason": "The model `bge-multilingual-gemma2` does not exist.",
   "streak": 1
+ },
+ "ovh/clef-flash": {
+  "last": "2026-12-18",
+  "reason": "The model `clef-flash` does not exist.",
+  "streak": 1
  }
 }
