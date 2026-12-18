@@ -24,3 +24,10 @@ engines:
     label: agent-browser, public pages only (its logged-in sessions trial is separate and comes later, under the session caps)
     command: "sh -c 'agent-browser open {url} >/dev/null && agent-browser get html html'"      # README: `agent-browser open <url>` then `agent-browser get html <selector>`; installed by the workflow (npm install -g agent-browser; agent-browser install --with-deps)
     timeout: 90
+
+# FOLLOW-UP 54: the completeness check. The chain still takes the first usable engine (speed), then one cheap second read by the next fast engine; when that read has clearly more visible words the fuller read is taken
+# and the rule that fired is logged. Never Chrome as the probe. ON by default; the owner may tune or switch it off.
+completeness:
+  enabled: true
+  ratio: 1.5        # the probe must see this many times the words of the first read ...
+  min_gap: 100      # ... and at least this many words more

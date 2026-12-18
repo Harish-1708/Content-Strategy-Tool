@@ -15,3 +15,30 @@ duplicate_similarity: 0.8    # near-copies (word overlap) above this are linked 
 theme_share_warn: 0.4        # one word in more than this share of the surfaced items prints a concentration warning
 ai_min_resonance: 50         # the AI scout items brought into the Idea Bank: the Inspiration judge's own score, 0-100
 ai_max_new_per_run: 20       # per brand
+
+# FOLLOW-UP 54: the duplicate gate. One gate shared by the collected, web and AI scout intake, per brand bank, before scoring. Only new content is stored; a duplicate's
+# new signal (seen again, fresher numbers, longer run) is merged into the original and counted; an ambiguous variation is STORED, labelled and clustered, never dropped;
+# a person's decision (Use/Maybe/rescued) is never touched. Every layer and every threshold is an owner control, all ON.
+duplicate_gate:
+  enabled: true
+  layer_canonical: true        # layer 0: platform media id and canonical address (tracking parameters dropped, identity parameters kept)
+  layer_exact: true            # layer 1: the same normalised text (case, emoji, hashtags, links and spacing ignored)
+  layer_near: true             # layer 2: word-shingle overlap
+  layer_media: true            # layer 3: same picture (perceptual hash), used when an item carries one
+  layer_semantic: true         # layer 4: same mechanism and angle (AI scout items)
+  near_threshold: 0.92         # overlap at or above this, same creator (or no creator named): a near-duplicate, not stored (calibrated on 312 labelled pairs from the real banks: tests/fixtures/dupgate_pairs.json; best F0.5, no repost lost)
+  cross_creator_threshold: 0.95  # a different creator needs this much overlap to count as a copy; below it the variation is stored, labelled, clustered
+  ambiguous_threshold: 0.65    # from here to the near threshold: stored, labelled near_copy_of with the similarity
+  short_text_tokens: 6         # under this many words text overlap alone never blocks (generic lines collide); a second agreeing signal is needed
+  shingle_words: 3
+  media_hamming: 5             # picture hashes this close are the same creative
+  media_hamming_ambiguous: 10
+  semantic_duplicate: 0.9      # mechanism text overlap at or above this: the same angle again
+  semantic_ambiguous: 0.6      # from here: stored, labelled; asked to the judge when one is available
+  reference_reuse_cap: 3       # one Inspiration reference may enter at most this many brands in a run (each brand adapts it once); reuse is always reported
+  carry_over: true             # new items over max_new_per_run wait in a named queue and are taken first on the next run
+  rotation: true               # the lists the Collect reads (hashtags, searches, pages, handles) start at a different entry each run, so the slice of the run is new; nothing is removed from any list
+  merge_signal: true           # a duplicate refreshes seen_count, last_seen_at, fresher numbers, also_seen_via on the original
+
+brief:
+  hold_unverified_claims: true   # a sentence matching an unverified claim is held out of creator-facing text (scripts, hooks, notes) until the owner verifies it; listed in the brief as held_claims

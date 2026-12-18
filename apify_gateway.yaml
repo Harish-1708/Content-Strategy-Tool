@@ -1,0 +1,22 @@
+# FOLLOW-UP 54: the Apify gateway. Every Apify read names its FEATURE; each feature has its own monthly reserve of items, plus a small shared surplus it may borrow from.
+# Nothing here is hardcoded in code: change a number here (or `controls --what set --key apify.reserve.collect`), and the split follows.
+# If `total` is changed and `explicit_reserves` is false, every reserve is re-split in the same proportions.
+gateway:
+  enabled: true
+  total: 2900                  # items a month across all features (the shared cap; the code default is the money plan in apify_budget.py)
+  explicit_reserves: false     # true: use the numbers below as written, whatever the total
+  reserve:
+    collect: 1200
+    voice: 700
+    acceptance: 400            # a minimum slice so the Apify routes are always testable
+    inspiration: 200
+    other: 200                 # Observatory, Reviews, Research tools and any later feature
+  surplus: 200                 # shared by all features: a feature that has used its own reserve may borrow from here, never from another feature's unused reserve
+  borrow_cap_per_run: 0.25     # one run may borrow at most this share of the whole surplus
+  release_unused_days_before_month_end: 3   # in the last N days of the month the unused reserves of all features fall into the surplus (printed)
+# Each working key: the name, the secret that carries it, the account it belongs to (fill in: user name or email), and the date it lapses. The key that lapses soonest is spent first.
+keys:
+  - {name: key1, secret: APIFY_TOKEN, account: "", lapses: "2026-12-20"}
+  - {name: key2, secret: APIFY_TOKEN_2, account: "", lapses: ""}
+  - {name: key3, secret: APIFY_TOKEN_3, account: "", lapses: "2026-12-18"}
+  - {name: key4, secret: APIFY_TOKEN_4, account: "", lapses: "2027-01-01"}
