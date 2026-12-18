@@ -2657,7 +2657,7 @@
   "ai:bazaarlink|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 5,
    "history": [
     {
      "at": "2026-11-26T04:47:17Z",
@@ -3400,6 +3400,34 @@
      "items": 1,
      "ms": 13129,
      "ok": true
+    },
+    {
+     "at": "2026-12-18T03:24:57Z",
+     "code": "",
+     "items": 1,
+     "ms": 27319,
+     "ok": true
+    },
+    {
+     "at": "2026-12-18T03:25:24Z",
+     "code": "",
+     "items": 1,
+     "ms": 25747,
+     "ok": true
+    },
+    {
+     "at": "2026-12-18T03:25:50Z",
+     "code": "",
+     "items": 1,
+     "ms": 16631,
+     "ok": true
+    },
+    {
+     "at": "2026-12-18T03:26:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 66069,
+     "ok": true
     }
    ],
    "last_error": {
@@ -3407,7 +3435,7 @@
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-17T05:25:19Z",
+   "last_success": "2026-12-18T03:26:07Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:bazaarlink",
@@ -9423,15 +9451,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 8,
+   "consecutive_successes": 9,
    "history": [
-    {
-     "at": "2026-12-13T06:26:11Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-13T06:27:41Z",
      "code": "UPSTREAM_BROKEN",
@@ -10824,6 +10845,13 @@
      "items": 1,
      "ms": 1127,
      "ok": true
+    },
+    {
+     "at": "2026-12-18T03:24:23Z",
+     "code": "",
+     "items": 1,
+     "ms": 2346,
+     "ok": true
     }
    ],
    "last_error": {
@@ -10831,7 +10859,7 @@
     "code": "RATE_LIMITED",
     "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-17T14:49:33Z",
+   "last_success": "2026-12-18T03:24:23Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",

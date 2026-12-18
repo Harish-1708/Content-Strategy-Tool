@@ -1,10 +1,31 @@
 {
  "angle_stats": {
+  "animated explainer of the defi acronym delicious energizing fitness indulgence set to upbe": {
+   "angle": "Animated explainer of the DEFI acronym (Delicious Energizing Fitness Indulgence) set to upbeat music",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-18",
+   "runs": 1
+  },
+  "blindfold snack taste test challenge where participants guess defi flavors": {
+   "angle": "Blindfold snack taste‑test challenge where participants guess DEFI flavors",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-18",
+   "runs": 1
+  },
   "build your own box unboxing that puts the buyer in charge": {
    "angle": "Build-your-own box unboxing that puts the buyer in charge",
    "gathered": 0,
    "kept": 0,
    "last_run": "2026-12-17",
+   "runs": 1
+  },
+  "day in the life vlog of a fitness enthusiast fueling workouts with defi snacks": {
+   "angle": "Day‑in‑the‑life vlog of a fitness enthusiast fueling workouts with DEFI snacks",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-18",
    "runs": 1
   },
   "extreme macro asmr of a chocolate bite snapping in half": {
@@ -41,9 +62,30 @@
    "kept": 0,
    "last_run": "2026-12-17",
    "runs": 1
+  },
+  "snack and coffee pairing series highlighting defi bites with different brews": {
+   "angle": "Snack‑and‑coffee pairing series highlighting DEFI bites with different brews",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-18",
+   "runs": 1
+  },
+  "snack into smoothie hack crushing defi bites into a protein shake for extra crunch": {
+   "angle": "Snack‑into‑smoothie hack: crushing DEFI bites into a protein shake for extra crunch",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-18",
+   "runs": 1
+  },
+  "virtual hangout unboxing friends open a defi snack box together over video call": {
+   "angle": "Virtual hangout unboxing: friends open a DEFI snack box together over video call",
+   "gathered": 0,
+   "kept": 0,
+   "last_run": "2026-12-18",
+   "runs": 1
   }
  },
- "derived_at": "2026-12-17",
+ "derived_at": "2026-12-18",
  "refresh_days": 7,
  "runs": [
   {
@@ -56,6 +98,17 @@
     "Ranking every flavor in one bite so viewers debate the winner"
    ],
    "at": "2026-12-17"
+  },
+  {
+   "angles": [
+    "Blindfold snack taste‑test challenge where participants guess DEFI flavors",
+    "Day‑in‑the‑life vlog of a fitness enthusiast fueling workouts with DEFI snacks",
+    "Snack‑and‑coffee pairing series highlighting DEFI bites with different brews",
+    "Virtual hangout unboxing: friends open a DEFI snack box together over video call",
+    "Animated explainer of the DEFI acronym (Delicious Energizing Fitness Indulgence) set to upbeat music",
+    "Snack‑into‑smoothie hack: crushing DEFI bites into a protein shake for extra crunch"
+   ],
+   "at": "2026-12-18"
   }
  ]
 }

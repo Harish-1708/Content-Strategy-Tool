@@ -6064,7 +6064,7 @@
    "url": "https://www.reddit.com/r/tiktokcreatorclub/comments/1pqfol2/my_videos_died_at_290_views_until_i_changed_these/"
   }
  ],
- "judged_this_run": 24,
+ "judged_this_run": 3,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -6075,6 +6075,51 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-6e9575cd",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.015,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-18T03:19:42Z",
+   "source": "archive",
+   "title": "Cherry Mini Review",
+   "url": "https://www.reddit.com/r/OnaholeToys/comments/1tatvmw/cherry_mini_review/"
+  },
+  {
+   "id": "set-aside-7c9618d8",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-18T03:19:42Z",
+   "source": "set-aside",
+   "title": "[B/S] Sister Accidentally Saw One of My Nudes, and Now Things Are Different — UPDATE 25",
+   "url": "https://www.reddit.com/r/incestsexstories/comments/1sbjp8e/bs_sister_accidentally_saw_one_of_my_nudes_and/"
+  },
+  {
+   "id": "set-aside-7ddf8122",
+   "marketing": {
+    "creative": false,
+    "originality": 0.0,
+    "resonance": 0.0,
+    "score": 0.0,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2026-12-18T03:19:42Z",
+   "source": "set-aside",
+   "title": "Don't Tell Mom The Babysitter's Bred - Parts 17, 18 and 19 [M44/F22] [Age Gap] [DILF] [Curvy College Babysitter] [Public Teasing/Masturbation] [Big Cock] [Dirty",
+   "url": "https://www.reddit.com/r/Erotica/comments/1qbpli5/dont_tell_mom_the_babysitters_bred_parts_17_18/"
+  },
   {
    "id": "archive-102d6cf3",
    "marketing": {
@@ -8360,6 +8405,21 @@
      "p25": 0.694,
      "p75": 0.725
     }
+   },
+   {
+    "at": "2026-12-18T03:19:42Z",
+    "judged": 3,
+    "kept": 0,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {
+     "max": 0.015,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 3,
+     "p25": 0.0,
+     "p75": 0.015
+    }
    }
   ],
   "line": 0.48,
@@ -8368,5 +8428,5 @@
   "survived": 70,
   "watch": []
  },
- "updated_at": "2026-12-17T11:48:46Z"
+ "updated_at": "2026-12-18T03:19:42Z"
 }

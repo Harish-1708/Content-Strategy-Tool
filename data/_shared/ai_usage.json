@@ -10599,6 +10599,52 @@
    }
   },
   "2026-12-18": {
+   "bazaarlink": {
+    "by_lane": {
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 18259
+     }
+    },
+    "by_model": {
+     "bazaarlink/auto:free": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens_in": 2396,
+      "tokens_out": 15863
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 135766,
+    "requests": 4,
+    "tokens_in": 2396,
+    "tokens_out": 15863
+   },
+   "groq": {
+    "by_lane": {
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 3014
+     }
+    },
+    "by_model": {
+     "openai/gpt-oss-120b": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 1702,
+      "tokens_out": 1312
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 2346,
+    "requests": 1,
+    "tokens_in": 1702,
+    "tokens_out": 1312
+   },
    "kilo": {
     "by_lane": {
      "idea_score_json": {
