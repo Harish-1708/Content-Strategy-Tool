@@ -10699,6 +10699,11 @@
       "cost_usd": 0.0,
       "requests": 1,
       "tokens": 3014
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 684
      }
     },
     "by_model": {
@@ -10707,14 +10712,20 @@
       "requests": 1,
       "tokens_in": 1702,
       "tokens_out": 1312
+     },
+     "openai/gpt-oss-20b": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 368,
+      "tokens_out": 316
      }
     },
     "cost_usd": 0.0,
     "failures": 0,
-    "latency_ms": 2346,
-    "requests": 1,
-    "tokens_in": 1702,
-    "tokens_out": 1312
+    "latency_ms": 2857,
+    "requests": 2,
+    "tokens_in": 2070,
+    "tokens_out": 1628
    },
    "kilo": {
     "by_lane": {

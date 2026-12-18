@@ -97,6 +97,12 @@
    "fit": 0.0,
    "yes": false
   },
+  "bill c-22": {
+   "at": "2026-12-18",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "canada bill c-22": {
    "at": "2026-12-17",
    "connection": "",
@@ -775,6 +781,12 @@
    "at": "2026-12-11",
    "yes": false
   },
+  "goodbye electron native rune": {
+   "at": "2026-12-18",
+   "connection": "",
+   "fit": 0.0,
+   "yes": false
+  },
   "gpt-6.3 astra": {
    "at": "2026-12-12",
    "yes": false
@@ -827,6 +839,12 @@
   },
   "making open-source models reliable research assistants": {
    "at": "2026-12-07",
+   "yes": false
+  },
+  "mistral 5 nano and flash": {
+   "at": "2026-12-18",
+   "connection": "",
+   "fit": 0.0,
    "yes": false
   },
   "nano banana 3": {
