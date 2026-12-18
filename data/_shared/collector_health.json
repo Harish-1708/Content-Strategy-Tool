@@ -9583,16 +9583,9 @@
   },
   "ai:groq|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-13T07:40:10Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-13T07:41:57Z",
      "code": "BAD_INPUT",
@@ -10985,6 +10978,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-18T13:08:37Z",
+     "code": "",
+     "items": 1,
+     "ms": 594,
+     "ok": true
     }
    ],
    "last_error": {
@@ -10992,7 +10992,7 @@
     "code": "RATE_LIMITED",
     "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-18T12:14:53Z",
+   "last_success": "2026-12-18T13:08:37Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",

@@ -10760,8 +10760,8 @@
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens": 1308
+      "requests": 2,
+      "tokens": 1679
      }
     },
     "by_model": {
@@ -10773,17 +10773,17 @@
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens_in": 3250,
-      "tokens_out": 5396
+      "requests": 5,
+      "tokens_in": 3417,
+      "tokens_out": 5600
      }
     },
     "cost_usd": 0.0,
     "failures": 1,
-    "latency_ms": 12701,
-    "requests": 9,
-    "tokens_in": 6866,
-    "tokens_out": 8121
+    "latency_ms": 13295,
+    "requests": 10,
+    "tokens_in": 7033,
+    "tokens_out": 8325
    },
    "kilo": {
     "by_lane": {
