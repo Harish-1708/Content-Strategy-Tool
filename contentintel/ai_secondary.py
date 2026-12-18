@@ -73,9 +73,20 @@ def build_item(ref, slug, idea_id, now, min_relevance):
     return item
 
 
+def _is_fresh(ref, now, hours=36):
+    """True when the reference was found within `hours` of this run (the scout or the gathering found it NOW), False for one that was already in the stored list."""
+    from datetime import datetime
+    try:
+        a = datetime.fromisoformat(str(ref.get("found_at") or "").replace("Z", "+00:00"))
+        b = datetime.fromisoformat(str(now).replace("Z", "+00:00"))
+        return abs((b - a).total_seconds()) <= hours * 3600
+    except ValueError:
+        return False
+
+
 def intake(bank, refs, slug, now, *, min_resonance=50, min_relevance=50, max_new=20, wildcard_min_resonance=60, gate_cfg=None, reuse=None, judge=None):
     """Add the adapted references to `bank`. Returns (new ids, counts). Items already there (by reference id or look-alike fingerprint) are skipped, never re-added or changed."""
-    counts = {"added": 0, "wildcard": 0, "already": 0, "below_resonance": 0, "not_adapted": 0, "same_mechanism": 0, "ambiguous": 0, "reuse_capped": 0, "judged_same": 0, "judged_different": 0}
+    counts = {"added": 0, "wildcard": 0, "already": 0, "below_resonance": 0, "not_adapted": 0, "same_mechanism": 0, "ambiguous": 0, "reuse_capped": 0, "judged_same": 0, "judged_different": 0, "fresh": 0, "stored": 0}
     from . import dupgate as DG
     gate_cfg = gate_cfg or DG.load_config(str(Path(__file__).resolve().parent.parent / "quality.yaml"))
     gate = DG.Gate(bank, gate_cfg)                                                       # FOLLOW-UP 54: the same layered gate, mechanism layer for AI scout items
@@ -131,5 +142,6 @@ def intake(bank, refs, slug, now, *, min_resonance=50, min_relevance=50, max_new
         seen.add(item["fingerprint"])
         new.append(item["id"])
         counts["added"] += 1
+        counts["fresh" if _is_fresh(ref, now) else "stored"] += 1                       # FOLLOW-UP 55: rows from references found in this run's window are counted apart from rows made out of the stored list
         counts["wildcard"] += 1 if item["wildcard"] else 0
     return new, counts

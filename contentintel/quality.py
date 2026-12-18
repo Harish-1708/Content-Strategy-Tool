@@ -213,7 +213,7 @@ def run(bank, slug, brand_name, since, today, cfg):
                  f"creator concentration: top creator '{top_creator[0]}' is {top_creator[1]} of {n}; intra-list diversity {div_now:.2f} (pure score order would give {div_pure:.2f}); "
                  f"duplicate clusters {clusters} ({linked} near-copies linked, none removed); old items labelled {old}; wildcards surfaced {wild}; "
                  f"exploration kept {ex_rate} vs exploit kept {xp_rate} (items added this run)")
-    own = set(re.findall(r"[a-z]{4,}", brand_name.lower()))
+    own = {v for w in re.findall(r"[a-z]{4,}", brand_name.lower()) for v in (w, w.rstrip("s"), w + "s")}          # FOLLOW-UP 55 (Collect #110 warned that 'snack' was in 12 of 30 items for Defi Snacks): the brand's own name words count in the singular and the plural, so its own product word is never a "theme"
     themes = top_themes(chosen, toks_r, own)
     for word, count in themes:
         if n >= 5 and count / n >= cfg["theme_share_warn"]:

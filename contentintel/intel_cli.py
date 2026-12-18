@@ -403,7 +403,7 @@ def run_secondary_intake(args, store, now):
         if new:
             store.write_ideabank(slug, bank)
         total += len(new)
-        print(f"secondary intake: {slug}: {c['added']} AI scout item(s) added to the Idea Bank as 'AI scout angle: ...' ({c['wildcard']} labelled wildcard); skipped: {c['already']} already there, {c['below_resonance']} under the resonance line {cfg['ai_min_resonance']}, {c['not_adapted']} not adapted for this brand; {len(refs)} Inspiration reference(s) read")
+        print(f"secondary intake: {slug}: {c['added']} AI scout item(s) added to the Idea Bank as 'AI scout angle: ...' ({c['wildcard']} labelled wildcard; {c.get('fresh', 0)} made from references found in this run, {c.get('stored', 0)} from the stored list); skipped: {c['already']} already there, {c['below_resonance']} under the resonance line {cfg['ai_min_resonance']}, {c['not_adapted']} not adapted for this brand; {len(refs)} Inspiration reference(s) read")
     if reuse:
         multi = sum(1 for n in reuse.values() if n > 1)
         print(f"duplicate gate: AI scout reuse: {sum(reuse.values())} row(s) came from {len(reuse)} unique reference(s); {multi} reference(s) fed more than one brand (each brand adapts a reference once; the cap per run is in quality.yaml duplicate_gate.reference_reuse_cap)")

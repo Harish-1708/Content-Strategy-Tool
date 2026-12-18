@@ -207,6 +207,9 @@ def claim_lines(brand, ruleset, products):
     lines.append("Approved claims you may use word for word: " + ("; ".join(approved) if approved else "none"))
     if rules.get("allowed_claims"):
         lines.append("Other allowed wording: " + "; ".join(rules["allowed_claims"]))
+    if not approved and not rules.get("allowed_claims"):                                              # FOLLOW-UP 55 (Brief #56: 7 repair passes on invented claims such as 'perfect for busy mums', 'comfortable and stylish')
+        lines.append("NO product claim is approved for this brief. Do not describe the product with any quality, benefit, comfort, style, fit, suitability or occasion; say only what the product is called, what the catalogue facts above state and the price. "
+                     "Carry the idea with the viewer's problem, the moment and the reference's mechanism, and where a proof would belong write the gap 'proof needed: <what>' instead of inventing it.")
     return "\n".join(lines)
 
 
@@ -705,6 +708,14 @@ def _without_quoted_bans(violations, line):
     return [v for v in violations if v.rule != "banned_phrase"]
 
 
+def refresh_after_swap(found, brief, ruleset, products, claims=()):
+    """FOLLOW-UP 55 (Brief #56): the exact checks ran on the writer's text, THEN the long dashes and curly quotes were swapped for plain ones, and the old findings were kept, so the brief was held as 'needs review' (and Batch 3 refused it) over dashes that were no longer in it.
+    Every banned-character finding is dropped and re-made from the text as it now stands; every other finding stays exactly as it was."""
+    now = [{"where": v["where"], "rule": v["rule"], "severity": v["severity"], "message": v["message"]} for v in check_brief(brief, ruleset, products, claims) if v["rule"] == "banned_char"]
+    kept = [v for v in found if not (isinstance(v, dict) and v.get("rule") == "banned_char")]
+    return kept + now
+
+
 def check_brief(brief, ruleset, products, claims=()):
     """Every rule broken by the brief, as [{where, rule, severity, message}]. Exact rules only: this is code, not opinion."""
     found = []
@@ -738,7 +749,7 @@ def check_brief(brief, ruleset, products, claims=()):
     for field in ("dos", "donts", "deliverables"):
         for line in brief[field]:
             found_here = rules_mod.check_text(ruleset, line, scope="copy")
-            add(field, _without_quoted_bans(found_here, line) if field == "donts" else found_here)
+            add(field, [v for v in found_here if v.rule != "banned_phrase"] if field == "donts" else found_here)          # FOLLOW-UP 55 (Brief #56 listed loungewear, spa, self-care, wellness, rituals as errors): every line of the Don'ts list FORBIDS by its place in the brief, whatever its wording, so a banned word named there is the ban itself, not a use of it
     # what a creator will say or show must be true: every claim backed by the catalogue, the register or this brief's allowed list
     claim_rules = ruleset.rules.get("claim_rules") or {}
     everything = claimcheck.evidence_for(products.values())
@@ -1025,6 +1036,9 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
         brief, fixes = clean_brief(raw, ids, handles, settings.brief_max_concepts)
         fixes = ["the first answer had no usable concepts; one re-ask fixed it"] + fixes
     notes += fixes
+    _swapped = normalise_typography(brief)                                              # FOLLOW-UP 55: the dash swap is code, so it runs BEFORE the first check: Brief #56 sent 11 dash errors to a model repair call that ran 1119 s and used the time the revision needed
+    if _swapped:
+        notes.append(f"{_swapped} typographic mark(s) swapped for plain ones before the first check (no model call spent on them)")
     violations = check_brief(brief, ruleset, products, brand.claims) + ask_findings(brief, ask)
     passes = 0
     while errors_of(violations) and passes < settings.brief_repair_passes:
@@ -1038,6 +1052,7 @@ def write_brief(claude, brand, ask, items, products, ruleset, settings, budget, 
             raw = counted_json(claude, budget, REPAIR_SYSTEM, f"{claim_lines(brand, ruleset, products)}\n\nThe ask: {' '.join(str(ask).split())}\n\nRules:\n{_rules_text(ruleset)}\n\nProblems to fix:\n{_violation_lines(errors_of(violations))}"
                                                f"\n\nBrief:\n{json.dumps(brief, ensure_ascii=False)}", 6000)
             fixed, more = clean_brief(raw, ids, handles, settings.brief_max_concepts)
+            normalise_typography(fixed)
             again = check_brief(fixed, ruleset, products, brand.claims) + ask_findings(fixed, ask)
         except (ProviderError, BriefError) as exc:
             notes.append(f"the repair pass failed ({exc}); the first version is kept" if passes == 1 else f"repair pass {passes} failed ({exc}); the version before it is kept")
@@ -1866,6 +1881,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
             found = list(found) + gate_violations(brief_obj, canon_reg)                                       # every claim in the brief goes through the gate
         swapped = normalise_typography(brief_obj)
         if swapped:
+            found = refresh_after_swap(found, brief_obj, ruleset, products, brand.claims)                                  # FOLLOW-UP 55: the findings were counted BEFORE the swap (Brief #56 reported 15 errors, 11 of them dashes already replaced); the character findings are re-checked on the swapped text
             notes.append(f"{swapped} typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written")
         hook_started = time.monotonic()
         try:

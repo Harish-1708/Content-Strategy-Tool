@@ -10,8 +10,8 @@ import yaml
 
 FEATURES = ("collect", "voice", "acceptance", "inspiration", "other")
 ALIASES = {"observatory": "other", "reviews": "other", "research": "other", "sessions_read": "other", "footage": "collect", "facebook": "collect", "reddit": "collect", "reddit_backup": "collect"}
-DEFAULTS = {"enabled": True, "total": 2900, "explicit_reserves": False, "reserve": {"collect": 1200, "voice": 700, "acceptance": 400, "inspiration": 200, "other": 200},
-            "surplus": 200, "borrow_cap_per_run": 0.25, "release_unused_days_before_month_end": 3}
+DEFAULTS = {"enabled": True, "total": 3625, "explicit_reserves": False, "reserve": {"collect": 1200, "voice": 700, "acceptance": 400, "inspiration": 200, "other": 200},
+            "surplus": 200, "items_per_key": 725, "borrow_cap_per_run": 0.25, "release_unused_days_before_month_end": 3}
 CONFIG = str(Path(__file__).resolve().parent.parent / "apify_gateway.yaml")
 _ACTIVE = [None]
 _RUN_BORROW = {}
@@ -52,7 +52,7 @@ def load_config(path=CONFIG):
     for key in ("enabled", "explicit_reserves"):
         if isinstance(given.get(key), bool):
             cfg[key] = given[key]
-    for key in ("total", "surplus", "release_unused_days_before_month_end"):
+    for key in ("total", "surplus", "release_unused_days_before_month_end", "items_per_key"):
         if isinstance(given.get(key), int) and not isinstance(given.get(key), bool) and given[key] >= 0:
             cfg[key] = given[key]
     if isinstance(given.get("borrow_cap_per_run"), (int, float)) and 0 <= given["borrow_cap_per_run"] <= 1:
@@ -80,6 +80,19 @@ def feature_used(usage, month, feature):
     return (usage.get("months", {}).get(month, {}) or {}).get(f"apify_feat_{feature}_items", 0)
 
 
+def effective_use(usage, month, reserves, surplus_total):
+    """FOLLOW-UP 55 (Collect #110 printed 'own reserve of 1200 (1200 left)' and 'may read 0'): items the shared counter holds that no feature owns (the whole of the month before this gateway existed, and any read that named no feature)
+    are spread over the reserves and the surplus in the same proportions as the reserves themselves, so the reserves left AND the surplus left always add up to what the cap really has left. A reserve is never shown as spendable when the cap cannot pay it.
+    Returns ({feature: items used incl. its share of the unowned ones}, the surplus's own share of them, the unowned count)."""
+    named = {f: feature_used(usage, month, f) for f in FEATURES}
+    unowned = max(0.0, total_used(usage, month) - sum(named.values()))
+    base = sum(reserves.values()) + surplus_total
+    if not unowned or not base:
+        return {f: named[f] for f in FEATURES}, 0, 0
+    eff = {f: named[f] + int(round(unowned * reserves[f] / base)) for f in FEATURES}
+    return eff, int(round(unowned * surplus_total / base)), int(round(unowned))
+
+
 def total_used(usage, month):
     return (usage.get("months", {}).get(month, {}) or {}).get("apify_items", 0)
 
@@ -104,10 +117,10 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
     reserves, surplus_total = plan(cfg, total)
     cap_total = int(total if total is not None else cfg["total"])
     hard_left = max(0, cap_total - total_used(usage, month))
-    used = {f: feature_used(usage, month, f) for f in FEATURES}
+    used, legacy_surplus, unowned = effective_use(usage, month, reserves, surplus_total)
     own_left = max(0, reserves[feature] - used[feature])
     borrowed_all = sum(max(0, used[f] - reserves[f]) for f in FEATURES)
-    surplus_left = max(0, surplus_total - borrowed_all)
+    surplus_left = max(0, surplus_total - legacy_surplus - borrowed_all)
     released = 0
     if days_left(today, month) <= int(cfg["release_unused_days_before_month_end"]):
         released = sum(max(0, reserves[f] - used[f]) for f in FEATURES if f != feature)       # in the last days the other features' unused reserves are free for anyone
@@ -124,7 +137,9 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
     if not cfg["enabled"]:
         allowed, from_reserve, from_surplus, blocked = min(ask, hard_left), min(ask, hard_left), 0, hard_left <= 0 and ask > 0
     line = (f"Apify gateway: {feature}: asked {ask}, may read {allowed} (taking {from_reserve} from its own reserve of {reserves[feature]} ({own_left} left) and {from_surplus} from the surplus ({surplus_left} left"
-            + (f", {released} released from unused reserves in the last {cfg['release_unused_days_before_month_end']} days of the month" if released else "") + f"); all Apify use {total_used(usage, month):g} of {cap_total})")
+            + (f", {released} released from unused reserves in the last {cfg['release_unused_days_before_month_end']} days of the month" if released else "") + f"); all Apify use {total_used(usage, month):g} of {cap_total}"
+            + (f"; {unowned} item(s) counted before the gateway or with no feature named are spread over the reserves" if unowned else "")
+            + f"; reserves left {sum(max(0, reserves[f] - used[f]) for f in FEATURES)} + surplus left {surplus_left - released} = {sum(max(0, reserves[f] - used[f]) for f in FEATURES) + surplus_left - released} against the cap's {hard_left} left)")
     if blocked or allowed < ask:
         why = (f"the month's whole cap is used up ({total_used(usage, month):g} of {cap_total})" if hard_left <= 0 else
                f"{feature} has used {used[feature]:g} of its {reserves[feature]} reserve and the surplus cannot cover the rest")
@@ -155,11 +170,11 @@ def report_lines(usage, month, today, cfg=None, total=None):
     """Month-to-date by feature against its reserve, the surplus left, and what is released."""
     cfg = cfg or load_config()
     reserves, surplus_total = plan(cfg, total)
-    used = {f: feature_used(usage, month, f) for f in FEATURES}
+    used, legacy_surplus, _unowned = effective_use(usage, month, reserves, surplus_total)
     unassigned = (usage.get("months", {}).get(month, {}) or {}).get("apify_feat_unassigned_items", 0)
     borrowed = sum(max(0, used[f] - reserves[f]) for f in FEATURES)
-    lines = ["Apify month to date by feature (items used / own reserve): " + ", ".join(f"{f} {used[f]:g}/{reserves[f]}" for f in FEATURES)
-             + f"; surplus {max(0, surplus_total - borrowed)} of {surplus_total} left" + (f"; counted before this gateway existed or with no feature named: {unassigned:g}" if unassigned else "")
+    lines = ["Apify month to date by feature (items used / own reserve, unowned items spread by share): " + ", ".join(f"{f} {used[f]:g}/{reserves[f]}" for f in FEATURES)
+             + f"; surplus {max(0, surplus_total - legacy_surplus - borrowed)} of {surplus_total} left" + (f"; counted before this gateway existed or with no feature named: {unassigned:g}" if unassigned else "")
              + f"; all Apify use {total_used(usage, month):g} of {int(total if total is not None else cfg['total'])}"]
     if days_left(today, month) <= int(cfg["release_unused_days_before_month_end"]):
         lines.append(f"Apify month end: {days_left(today, month)} day(s) left, so unused reserves are released into the surplus now ({sum(max(0, reserves[f] - used[f]) for f in FEATURES)} item(s))")

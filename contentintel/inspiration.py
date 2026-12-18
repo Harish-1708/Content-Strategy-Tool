@@ -4,6 +4,7 @@ it judges a reference on its creative MECHANISM (format, hook, structure, emotio
 Brand-agnostic by design: nothing here names a brand, an industry or an occasion. The brand is an INPUT of the adaptation (its name and what its catalogue sells), every brand folder is adapted in turn, and a new brand
 needs no change. Sources, all configured in inspiration.yaml: the owner's inbox of shared references, the public Reddit archive for generic mechanism queries (free, no login), and the posts the brand filter set aside
 (data/<brand>/extras/reddit_dropped.json: exactly the out-of-corner material). The adaptation extends the creative-intel adapt step (formulas.adapt_for): the same per-brand note, built from a mechanism instead of a formula."""
+import time
 import hashlib
 from collections import Counter
 import json
@@ -16,7 +17,7 @@ CONFIG = "inspiration.yaml"
 SHARED = Path("_shared") / "inspiration.json"
 KEEP = 80
 DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25, "min_judged": 8}, "youtube_queries_per_run": 5, "youtube_per_query": 6, "web_queries_per_run": 2, "web_per_query": 5, "web_sites": ["", "tiktok.com", "instagram.com"],
-            "scout_enabled": True, "scout_angles": 6, "scout_queries_per_angle": 2, "scout_max_queries": 24, "scout_max_rounds": 2, "scout_follow_per_round": 4, "scout_per_query": 5, "scout_deadline_seconds": 240,
+            "max_minutes": 22, "scout_enabled": True, "scout_angles": 6, "scout_queries_per_angle": 2, "scout_max_queries": 24, "scout_max_rounds": 2, "scout_follow_per_round": 4, "scout_per_query": 5, "scout_deadline_seconds": 240,
             "scout_refresh_days": 7, "scout_drop_after": 3, "scout_recent_runs": 5, "scout_max_tokens": 1800, "scout_extra_judged": 24,
             "topup_min_fresh": 12, "topup_passes": 3}
 MARKETING_VERSION = 2                                                                # F27 2.3: a judgment made by an older prompt is made again (the first one gave 0.8 resonance to 77 of 80 references)
@@ -513,7 +514,12 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     audiences = audiences_text(brands)
     lines.append(f"inspiration: {len(refs)} reference(s) gathered; {len(refs) - len(fresh)} already kept" + (" or set aside" if gone else "") + f" in an earlier run (skipped); {len(fresh) - len(todo)} over this run's limit of {cfg['max_judged']} (not judged now, gathered again next run); {len(todo)} judged now")
     acct = {"no_answer": 0, "fit_aside": 0, "market_aside": 0, "claims_aside": 0}                  # FOLLOW-UP 50 D7: every reference judged this run ends in exactly one of these, so the three counts printed below always add up
+    _end = time.monotonic() + max(1.0, float(cfg.get("max_minutes", 22) or 22)) * 60                  # FOLLOW-UP 55 (Inspiration #20 ran past its 30-minute job cap and was cancelled with nothing saved): the run stops STARTING new work after max_minutes, keeps what it has and says what is left
+    cut_at = None
     for ref in todo:
+        if time.monotonic() > _end:
+            cut_at = ref["id"]
+            break
         try:
             mech = parse_mechanism(client.json_task(MECH_SYSTEM, f"Reference ({ref['source']}): {ref['title']}\n{ref['text']}\n{ref['url']}", 500))
         except Exception as exc:                                                              # noqa: BLE001
@@ -554,10 +560,18 @@ def run(cfg, client, refs, brands, now, *, previous=None):
         items.append({"id": ref["id"], "source": ref["source"], "title": ref["title"], "url": ref["url"], "found_at": now, "mechanism": mech, "adapted": per_brand, "not_adapted": why, "signals": ref.get("signals") or {}, **({"marketing": market} if market else {})})
         lines.append(f"inspiration: {ref['id']} ({ref['source']}): {mech['format'][:50]} / {mech['hook'][:60]}: fit {mech['fit']:.2f}, adapted for {len(per_brand)} of {len(brands)} brand(s)")
     old = [i for i in previous.get("items", []) if i.get("id") not in {x["id"] for x in items}]
+    if cut_at:
+        lines.insert(0, f"inspiration: TIME LIMIT: stopped starting new work after {cfg.get('max_minutes', 22)} minute(s) (at {cut_at}); everything judged so far is kept and saved, the rest waits for the next run and nothing is lost")
     need = [i for i in old if i.get("mechanism") and (i.get("marketing") or {}).get("v") != MARKETING_VERSION]            # the stored ones get the (new) marketing judgment too, up to marketing_per_run a run
     need = need[:int(cfg.get("marketing_per_run", 96))]
     if need:
-        again = judge_many(client, [(i["id"], i["mechanism"], {"title": i.get("title", ""), "signals": i.get("signals") or {}}) for i in need], audiences)
+        again = {}
+        for _k in range(0, len(need), BATCH):
+            if time.monotonic() > _end:
+                cut_at = cut_at or "stored marketing judgment"
+                need = need[:_k]
+                break
+            again.update(judge_many(client, [(i["id"], i["mechanism"], {"title": i.get("title", ""), "signals": i.get("signals") or {}}) for i in need[_k:_k + BATCH]], audiences))
         for it in need:
             got = again.get(it["id"])
             if got:

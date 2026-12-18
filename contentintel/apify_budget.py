@@ -25,14 +25,20 @@ With fewer working keys everything scales down with the keys (5 dollars each). T
 import math
 
 MONTH_USD_PER_KEY = 5.0
-WORKING_KEYS = 4                       # the keys that work today (key 3 was checked and replaced on 2026-11-23): the built-in Collect default and research.yaml follow it
+WORKING_KEYS = 5                       # the keys that work today (key 3 was checked and replaced on 2026-11-23): the built-in Collect default and research.yaml follow it
 SHARES = {"collect": 0.30, "voice": 0.25, "sessions_read": 0.10, "reddit_backup": 0.07, "analyze_comments": 0.05, "x_read": 0.025, "linkedin_read": 0.025, "reserve": 0.18}
 COST_PER_ITEM = {"collect": 0.005, "voice": 0.005, "sessions_read": 0.005, "reddit_backup": 0.0034, "analyze_comments": 0.001, "x_read": 0.002, "linkedin_read": 0.002}
 COLLECT_RAISE = 700                                                                  # F22 (owner approved 2026-12-09): Collect may use 700 items (3.50 dollars at 0.005) more than its share, taken from the 3.60 dollar reserve, so December's blocked runs can finish
 VOICE_IN_COUNTER = True                                                              # FOLLOW-UP 48 item 12: the shared counter (apify_items) counts Voice's reads too, and Voice also has its own 1000-item share, so Voice's reads were eating Collect's 1900 (Voice 504 of the counter's 1989 on 2026-12-14). The shared cap is therefore Collect's 1900 PLUS Voice's own share: Voice can never use more than its 1000, so it can never take Collect below 1900; the money is the same plan (Collect 9.50 + Voice 5.00 of 20.00)
-def shared_items(keys=4):
+def raise_for(keys):
+    """FOLLOW-UP 55: Collect's approved raise (700 items for four keys) grows with the keys in the same proportion: 175 a key, so five keys ($25) give 875 and the shared cap 3625 (2900 x 25 / 20)."""
+    return COLLECT_RAISE * int(keys) // 4
+
+
+def shared_items(keys=None):
     """The month's shared Apify counter cap: Collect's share plus its approved raise, plus Voice's own share (Voice's reads are counted in the same counter)."""
-    return items("collect", keys) + COLLECT_RAISE + items("voice", keys)
+    keys = WORKING_KEYS if keys is None else keys
+    return items("collect", keys) + raise_for(keys) + items("voice", keys)
 
 
 DAY_FACTOR = 4                                                                       # a feature may use at most this many days' worth of its month in one day

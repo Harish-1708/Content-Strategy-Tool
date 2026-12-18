@@ -1073,7 +1073,7 @@ def _real_factory(browser_cfg, creds, debug_dir):
     return factory
 
 
-EXTRA_SECRETS = (LOGIN_SESSION_SECRET, "ANTHROPIC_API_KEY", "APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4", "SERPER_API_KEY")
+EXTRA_SECRETS = (LOGIN_SESSION_SECRET, "ANTHROPIC_API_KEY", "APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4", "APIFY_TOKEN_5", "SERPER_API_KEY")
 
 
 def _secrets_status(browser_cfg, env):

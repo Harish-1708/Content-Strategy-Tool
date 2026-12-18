@@ -529,7 +529,7 @@ class Apify(Provider):
         return who
 
 
-KEY_NAMES = ("APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4")
+KEY_NAMES = ("APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4", "APIFY_TOKEN_5")           # FOLLOW-UP 55: the fifth key (owner decision 2026-12-18: 5 keys x $5 = $25 a month)
 
 
 class ApifyPool:
@@ -606,7 +606,7 @@ class ApifyPool:
 
 
 def build_apify(environ):
-    """None with no key; the plain client with one; an ApifyPool with more (APIFY_TOKEN, APIFY_TOKEN_2, APIFY_TOKEN_3, APIFY_TOKEN_4: the same key twice counts once)."""
+    """None with no key; the plain client with one; an ApifyPool with more (APIFY_TOKEN, APIFY_TOKEN_2 ... APIFY_TOKEN_5: the same key twice counts once)."""
     tokens = list(dict.fromkeys(t for t in ((environ.get(n) or "").strip() for n in KEY_NAMES) if t))
     if not tokens:
         return None
@@ -658,7 +658,8 @@ def bounds_lines(readings, today="", identities=None):
                        else f" ; ${max(0.0, left):.2f} is below the ${MIN_CALL_USD:.2f} smallest call: nothing is spent on this key" if left < MIN_CALL_USD else "")
         lines.append(f"  apify bounds key {n}{_who(identities, n)}: allowance ${r['limit']:.2f} against the expected ${KEY_ALLOWANCE_USD:.2f}: " + ("within bounds" if within else "DIFFERENT (said only: no cap was changed)") + f"; ${max(0.0, r['limit'] - r['used']):.2f} left; {when}{spent_first}")
     total = sum(r["limit"] for _n, r in live)
-    lines.append(f"  apify bounds total: ${total:.2f} across {len(live)} readable key(s) against the expected ${TOTAL_ALLOWANCE_USD:.2f} for four keys: " + ("within bounds" if len(live) == 4 and abs(total - TOTAL_ALLOWANCE_USD) <= 4 * ALLOWANCE_TOLERANCE_USD else "not comparable or different (said only)"))
+    expected = KEY_ALLOWANCE_USD * max(1, len(readings))                                  # FOLLOW-UP 55: the expected total follows the number of keys given to this run ($5 each: 5 keys = $25)
+    lines.append(f"  apify bounds total: ${total:.2f} across {len(live)} readable key(s) against the expected ${expected:.2f} for {len(readings)} key(s): " + ("within bounds" if len(live) == len(readings) and abs(total - expected) <= len(readings) * ALLOWANCE_TOLERANCE_USD else "not comparable or different (said only)"))
     return lines
 
 
