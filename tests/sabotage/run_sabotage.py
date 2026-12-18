@@ -4510,6 +4510,8 @@ def main():
     MUTATIONS[:], parked = _apply_retargets(MUTATIONS)
     from retargets74 import apply as _apply74                                       # Update 74 (follow-up 19 M9): the 32 checks whose target text had moved, retargeted; one retired
     MUTATIONS[:] = _apply74(MUTATIONS)
+    from retargets106 import apply as _apply106                                     # Update 106 (follow-up 54): five intake checks moved with the duplicate gate
+    MUTATIONS[:] = _apply106(MUTATIONS)
     if parked:
         print(f"PARKED: {len(parked)} check(s) are not run because their target moved and has not been retargeted yet (tests/sabotage/retargets69.py): " + ", ".join(parked[:6]) + (" ..." if len(parked) > 6 else ""))
     with tempfile.TemporaryDirectory() as tmp:

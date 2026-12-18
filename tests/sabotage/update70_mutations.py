@@ -1159,8 +1159,8 @@ U74A = [                       # Update 73 v18 (follow-up 19): the new v18 code
     ('u74-move-pass', 'contentintel/drive.py', '"removeParents": ",".join(old)', '"removeParents": ""', 'a move copies instead of moving'),
 ]
 U75A = [                       # Update 73 v19 (follow-up 20): the new v19 code
-    ('u75-cap-room', 'contentintel/apify.py', 'return max(0, int(self.cap - self._used - self._spent))', 'return int(self.cap)', 'the shared cap never shrinks'),
-    ('u75-cap-clip', 'contentintel/apify.py', 'max_items=min(int(asked), room), **kw)', 'max_items=int(asked), **kw)', 'a read may exceed the room left'),
+    ('u75-cap-room', 'contentintel/apify.py', '        hard = max(0, int(self.cap - self._used - self._spent))\n        d = self._decision(hard)', '        hard = int(self.cap)\n        d = self._decision(hard)', 'the shared cap never shrinks'),
+    ('u75-cap-clip', 'contentintel/apify.py', 'max_items=min(ask, allowed), **kw)', 'max_items=ask, **kw)', 'a read may exceed the room left'),
     ('u75-giveback', 'contentintel/ideabank.py', 'self.used = max(0, self.used - n)\n        usage = self.store.read_claude_usage()', 'self.used = self.used\n        usage = self.store.read_claude_usage()', 'free-pool answers still count as Claude calls'),
     ('u75-allow', 'contentintel/services.py', '        if not self.allow_claude:\n            from .providers import ProviderError', '        if False:\n            from .providers import ProviderError', 'Claude is asked after the monthly limit'),
     ('u75-minscore', 'observatory.yaml', 'min_score: 35', 'min_score: 55', 'the discovery floor goes back up'),
@@ -1683,7 +1683,7 @@ U97A = [
     ('u97-bg-own', 'contentintel/brand_guard.py', 'if any(t.lower() in o or o in t.lower() for o in own):', 'if False:', 'a shared word is flagged'),
     ('u97-bg-exit', 'contentintel/brand_guard.py', 'return 1 if fnd else 0', 'return 0', 'the monitor exits green with a finding'),
     ('u97-bg-wf', '.github/workflows/in-use-audit.yml', 'python -m contentintel.brand_guard', 'echo brandguard', 'the audit workflow does not run the monitor'),
-    ('u97-jr-closing', 'contentintel/ai/job_report.py', '    closing = closing_line(shared_dir, now)\n    if closing:', '    closing = ""\n    if closing:', 'the closing line about Claude is never printed'),
+    ('u97-jr-closing', 'contentintel/ai/job_report.py', '    closing = closing_line(shared_dir, now)\n    # FOLLOW-UP 54', '    closing = ""\n    # FOLLOW-UP 54', 'the closing line about Claude is never printed'),
     ('u97-jr-notused', 'contentintel/ai/job_report.py', '"; Claude: not used"', '""', 'a job line does not say Claude was unused'),
     ('u97-iu-batch1', 'contentintel/inuse_audit.py', '"last30days (Batch 1)"', '"last30days"', 'last30days loses its Batch 1 label'),
     ('u97-iu-openverse', 'contentintel/inuse_audit.py', '"Openverse (Batch 1)", "contentintel/openverse.py"', '"Openverse (Batch 1)", "contentintel/openverse_missing.py"', 'Openverse is looked for in the wrong file'),
@@ -1811,7 +1811,7 @@ U103A = [
 
 
 U104A = [
-    ('u104-ac-cap', 'contentintel/cli.py', 'if settings.apify_monthly_items - used < 1:', 'if settings.apify_monthly_items - used < -99999:', 'the Acceptance Apify probe reads with the shared cap used up'),
+    ('u104-ac-cap', 'contentintel/cli.py', 'if settings.apify_monthly_items - used < 1 or _d.blocked:', 'if settings.apify_monthly_items - used < -99999 and not _d.blocked:', 'the Acceptance Apify probe reads with the shared cap used up'),
     ('u104-ac-settle', 'contentintel/cli.py', 'apify_mod.settle_items(apify, store, now, before, f"the {p} Acceptance probe")', 'pass', 'the Acceptance Apify probe is never counted'),
     ('u104-ar-free', 'contentintel/voice.py', "        if raw:                                                                            # FOLLOW-UP 49 item 2: the free archive costs no Apify money, so it is charged to NEITHER the Reddit share NOR the shared counter (it used to eat Collect's and Voice's cap)\n", '        if raw:\n            from . import apify_budget as AB\n            AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))\n', 'the free archive is charged to the shared counter'),
     ('u104-nl-free', 'contentintel/voice.py', 'if not self.reddit_free_read:', 'if True:', 'free archive rows from the no-login route are charged'),
@@ -1885,5 +1885,44 @@ U108A = [
     ('u108-writer-share', 'contentintel/brief.py', 'if revise or not _minutes else', 'if True else', 'the first brief draft can use the whole time budget'),
     ('u108-breadth', 'contentintel/quality.py', 'if len(refs) >= 4 and themes and themes[0][1] / len(refs) >= 0.6:', 'if False:', 'an all-one-theme Inspiration run prints no warning'),
     ('u108-primary-pinned', 'contentintel/collectors.py', 'def _gather(browser, source, site_cfg, scrolls, pause, max_items):\n    """Read a results page', 'def _gather(browser, source, site_cfg, scrolls, pause, max_items):\n    """Read the results page', 'the primary collector code changes (pinned to ad177f9)'),
+]
+
+
+U109A = [                                                                                 # Update 106 v53, follow-up 54: the duplicate gate, the Apify gateway and the fixes
+    ('u109-gate-known-id', 'contentintel/dupgate.py', 'if pid and pid in self.pid:', 'if False:', 'a known platform media id is not recognised'),
+    ('u109-gate-canonical', 'contentintel/dupgate.py', 'if url and "/" in url and url in self.url:', 'if False:', 'the same canonical address is not recognised'),
+    ('u109-gate-exact', 'contentintel/dupgate.py', 'if digest in self.text:', 'if False:', 'identical text is stored again'),
+    ('u109-gate-near-bar', 'contentintel/dupgate.py', 'elif best_sim >= (cfg["near_threshold"] if same else cfg["cross_creator_threshold"]):', 'elif best_sim >= 0.5:', 'new variations are dropped as near-duplicates'),
+    ('u109-gate-cross-creator', 'contentintel/dupgate.py', 'if same else cfg["cross_creator_threshold"]', 'if same else cfg["near_threshold"]', 'a different creator needs no more overlap to count as a copy'),
+    ('u109-gate-short', 'contentintel/dupgate.py', 'if tokens < cfg["short_text_tokens"] and not (same and handle and url and url == canonical_url(orig.get("url"))):', 'if False:', 'short generic text blocks on overlap alone'),
+    ('u109-gate-query-identity', 'contentintel/dupgate.py', 'and k.lower() not in TRACKING)', 'and False)', 'two different videos (?v=) are merged'),
+    ('u109-gate-media', 'contentintel/dupgate.py', 'if cfg["layer_media"] and item.get("phash"):', 'if False:', 'the picture layer never runs'),
+    ('u109-gate-removed', 'contentintel/dupgate.py', 'for item in bank["items"].values():\n            self.register(item)', 'for item in bank["items"].values():\n            if item.get("state") != "removed":\n                self.register(item)', 'a removed item leaves the seen set and its copy returns as new'),
+    ('u109-gate-merge', 'contentintel/ideabank.py', '                DG.merge_signal(original, draft, now, "collected again")', '                pass', 'a duplicate adds nothing to its original'),
+    ('u109-gate-known-merge', 'contentintel/ideabank.py', 'DG.merge_signal(orig, {"metrics": _metrics(row)}, now, "collected again")', 'pass', 'a known id is skipped without its fresher signal'),
+    ('u109-gate-known-count', 'contentintel/ideabank.py', '        if iid in known:\n            gate_counts["known_id"] += 1', '        if iid in known:\n            pass', 'known ids are skipped silently again'),
+    ('u109-gate-queue-loss', 'contentintel/ideabank.py', 'bank["carry_over"] = queue', 'bank["carry_over"] = []', 'items over the cap are lost, not queued'),
+    ('u109-gate-carry-first', 'contentintel/ideabank.py', 'for old in reversed(carried):', 'for old in []:', 'the carried-over queue is never taken'),
+    ('u109-ai-reuse-cap', 'contentintel/ai_secondary.py', 'if gate_cfg["enabled"] and ref_id and reuse.get(ref_id, 0) >= gate_cfg["reference_reuse_cap"]:', 'if False:', 'one reference feeds every brand without a cap'),
+    ('u109-ai-mechanism', 'contentintel/ai_secondary.py', 'verdict = gate.classify_mechanism(item, judge)', 'verdict = DG.Verdict("new")', 'the same mechanism is stored twice in one brand'),
+    ('u109-gw-own-reserve', 'contentintel/apify_gateway.py', 'from_reserve = min(ask, own_left)', 'from_reserve = min(ask, own_left + 10 ** 6)', 'a feature spends past its reserve'),
+    ('u109-gw-borrow-cap', 'contentintel/apify_gateway.py', 'borrow_room = max(0, int(surplus_total * float(cfg["borrow_cap_per_run"])) - _RUN_BORROW.get(feature, 0)) if surplus_total else 0', 'borrow_room = 10 ** 9', 'one run borrows the whole surplus'),
+    ('u109-gw-release', 'contentintel/apify_gateway.py', 'if days_left(today, month) <= int(cfg["release_unused_days_before_month_end"]):\n        released =', 'if True:\n        released =', 'unused reserves are released all month'),
+    ('u109-gw-unknown', 'contentintel/apify_gateway.py', '    if name not in FEATURES:', '    if False:', 'an unnamed feature is accepted'),
+    ('u109-gw-acc-notested', 'contentintel/acceptance.py', '"cap-blocked" in str(r.get("detail"))', '"zzz-never" in str(r.get("detail"))', 'a cap-blocked route is hidden inside the skips'),
+    ('u109-gw-ledger', 'contentintel/research.py', '_gw.charge_active(self.usage, self.month, credits)', 'pass', 'the items are not charged to the feature that read them'),
+    ('u109-brief-hold', 'contentintel/brief.py', 'if sentence and sentence in holder.get(field, ""):', 'if False:', 'an unverified claim stays in the creator text'),
+    ('u109-brief-reserve', 'contentintel/brief.py', 'left = max(30.0, left - float(_CLOCK["hold"]))', 'left = left', 'the revision can take the time held for hook repair'),
+    ('u109-brief-frame', 'contentintel/brief.py', 'if "framing" not in brief and brief["concepts"]:', 'if False:', 'a missing framing record is not written from the labels'),
+    ('u109-voice-term', 'contentintel/voice.py', 'return bool(re.search(r"[^\\W_]{2,}", str(term or "")))', 'return True', 'a punctuation-only search term is accepted'),
+    ('u109-eng-fuller', 'contentintel/engines.py', 'if ok and words > chosen_words * float(cfg["ratio"]) and words - chosen_words >= int(cfg["min_gap"]):', 'if False:', 'the first usable engine wins even when it saw a third of the page'),
+    ('u109-eng-forced', 'contentintel/engines.py', 'if not force_fail and completeness_cfg()["enabled"]:', 'if completeness_cfg()["enabled"]:', 'the fall-back proof is second-guessed'),
+    ('u109-eng-empty', 'contentintel/bakeoff.py', '        if code == 0:', '        if False:', 'an exit-0 empty read is not classified'),
+    ('u109-jr-once', 'contentintel/ai/job_report.py', 'if marker.exists() and marker.read_text(encoding="utf-8").strip() == digest:', 'if False:', 'the AI jobs block repeats'),
+    ('u109-judge-prompt', 'contentintel/observatory/judge.py', 'CONFIDENCE MEANS HOW SURE YOU ARE OF YOUR OWN VERDICT', 'CONFIDENCE MEANS SOMETHING', 'the judge is not told what confidence means'),
+    ('u109-wf-batch', '.github/workflows/batch3-tools.yml', 'status=${PIPESTATUS[0]}', 'status=0', 'a red Batch 3 run turns green'),
+    ('u109-wf-cancel', '.github/scripts/push-with-retry.sh', 'if [ "${CANCELLED:-}" = "true" ]; then', 'if false; then', 'a cancelled run still saves'),
+    ('u109-sync-age', 'contentintel/sync.py', 'f", waiting {age} day(s)"', 'f""', 'a suspected removal shows no age'),
+    ('u109-rot-advance', 'contentintel/rotation.py', 'return rotated, f"intake rotation: {slug}: this run\'s slice is new ({where}); the start moves by {step} each run", {"offset": offset + step,', 'return rotated, f"intake rotation: {slug}: this run\'s slice is new ({where}); the start moves by {step} each run", {"offset": offset,', 'the rotation never moves on, so the same slice is read every run'),
 ]
 
