@@ -88,8 +88,8 @@ def test_reddit_through_apify_is_on_with_a_lane_setting_and_a_quality_line(monke
     from contentintel import apify as AP
     from contentintel import voice as V
     text = Path("research.yaml").read_text(encoding="utf-8")
-    assert "reddit_hold: false" in text and "reddit_lane: always" in text and AP.reddit_held("research.yaml") is False and AP.reddit_lane("research.yaml") == "always"
-    for value, expect in (("backup", "backup"), ("off", "off"), ("sometimes", "always"), ("ALWAYS", "always")):
+    assert "reddit_hold: false" in text and "reddit_lane: backup" in text and AP.reddit_held("research.yaml") is False and AP.reddit_lane("research.yaml") == "backup"          # FOLLOW-UP 56: cookie/free first, Apify only on trouble
+    for value, expect in (("backup", "backup"), ("off", "off"), ("sometimes", "backup"), ("ALWAYS", "always")):
         f = tmp_path / f"{value}.yaml"
         f.write_text(f"collectors:\n  apify:\n    reddit_lane: {value}\n", encoding="utf-8")
         assert AP.reddit_lane(str(f)) == expect
@@ -101,9 +101,9 @@ def test_reddit_through_apify_is_on_with_a_lane_setting_and_a_quality_line(monke
     silent.write_text("collectors:\n  apify:\n    mode: fallback\n", encoding="utf-8")
     assert AP.reddit_held(str(silent)) is False and AP.reddit_held(str(tmp_path / "missing.yaml")) is True                                       # on by default when the file says nothing (every feature is ON unless the owner holds it); an unreadable file stays on hold
     assert AP.reddit_held(str(top)) is False and AP.reddit_held(str(held)) is True                                                           # the setting is read where it sits: before this fix the file was never consulted
-    assert AP.reddit_lane(str(tmp_path / "missing.yaml")) == "always"
+    assert AP.reddit_lane(str(tmp_path / "missing.yaml")) == "backup"
     ok, failed = {"reddit": "ok"}, {"reddit": "unreachable"}
-    assert V.reddit_wanted(ok, "always") and V.reddit_wanted(failed, "always") and not V.reddit_wanted(ok, "backup") and V.reddit_wanted(failed, "backup") and not V.reddit_wanted(failed, "off") and V.reddit_wanted(ok)
+    assert V.reddit_wanted(ok, "always") and V.reddit_wanted(failed, "always") and not V.reddit_wanted(ok, "backup") and V.reddit_wanted(failed, "backup") and not V.reddit_wanted(failed, "off") and not V.reddit_wanted(ok) and V.reddit_wanted(failed)          # FOLLOW-UP 56: the default lane is backup
     raw = [{"title": "a", "upVotes": 10, "numberOfComments": 3, "body": "x", "communityName": "r/overalls"}, {"title": "b", "score": 0, "communityName": "r/overalls"}, {"title": "c", "body": "y", "parsedCommunityName": "r/farming"}, "junk"]
     assert V.reddit_quality(raw) == "3 post(s): 1 with a score, 1 with a comment count, 2 with text, 3 with a community (r/overalls, r/farming)" or V.reddit_quality(raw).startswith("3 post(s)")
     assert V.reddit_quality([]) == "0 post(s): 0 with a score, 0 with a comment count, 0 with text, 0 with a community"

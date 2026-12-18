@@ -1003,8 +1003,8 @@ def test_a_voice_reddit_ask_is_never_larger_than_what_is_left_of_the_shared_coun
     asked.clear()
     lane2 = VOICE.ApifyVoice(Fake(), led2, per_run=160, monthly=1000, shared_cap=1900, normalize=lambda s, raw: (raw, 0), day="2026-12-14", keys=4)
     lane2.run("sweatpants", share=0, reddit_backup=True)
-    assert asked == [("trudax/reddit-scraper-lite", 1)], asked                         # FOLLOW-UP 55: Voice may read only its own reserve's share of what is left (the other features' reserves are protected), so Reddit is asked for 1, never its usual 10
-    assert lane2.shared_room() == 0                                                       # the 7 it read were charged: nothing is left, nothing passed
+    assert asked == [("trudax/reddit-scraper-lite", 2)], asked                         # FOLLOW-UP 55: Voice may read only its own reserve's share of what is left (the other features' reserves are protected), so Reddit is asked for 1, never its usual 10
+    assert lane2.shared_room() == 1 and led2.month_used("apify_items") == 1895          # FOLLOW-UP 56: it read 2 of the 7 left (its own reserve is used, so it takes only a share of what the other reserves lend); 1 more is readable, nothing passed the cap
 
 
 def test_the_voice_usage_line_says_loudly_when_the_shared_cap_was_passed_and_is_silent_otherwise():

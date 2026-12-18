@@ -445,7 +445,7 @@ def test_a_full_command_line_run_can_go_through_apify(cli2, capsys, tmp_path):
     assert go("--brand", "swoveralls", "--backend", "apify", "--sources", "tiktok,instagram") == 0
     out = capsys.readouterr().out
     assert out.count("1 items via Apify") == 2 and state["factory"].opened == [] and "KEYMARK" not in out
-    assert "Apify items 2/1562" in out                                                # FOLLOW-UP 54: the line shows what Collect may spend (its reserve + surplus share), not the whole shared 3625
+    assert "Apify items 2/2499" in out                                                # FOLLOW-UP 54: the line shows what Collect may spend (its reserve + surplus share), not the whole shared 3625
     assert {json.loads(l)["via"] for l in (tmp_path / "data" / "swoveralls" / "research" / "collected.jsonl").read_text().splitlines()} == {"apify"}
 
 

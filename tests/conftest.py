@@ -191,5 +191,5 @@ def _session_debug_goes_to_a_temporary_folder(tmp_path, monkeypatch):
 @pytest.fixture(autouse=True)
 def _tests_never_write_into_the_real_run_summary(monkeypatch):
     """FOLLOW-UP 55 (Tests #1611): a test that exercised the slice-summary code wrote 'SLICE 2/12: NEVER STARTED ITS CHECKS' into the REAL step summary of the Tests run on GitHub (GITHUB_STEP_SUMMARY is set there), so the run looked as if a sabotage slice had failed. No test writes to the real summary or the real slice files; a test that needs them sets them itself."""
-    for name in ("GITHUB_STEP_SUMMARY", "SABOTAGE_SLICE_JSON", "SABOTAGE_CATCH_JSON"):
-        monkeypatch.delenv(name, raising=False)
+    for name in ("GITHUB_STEP_SUMMARY", "SABOTAGE_SLICE_JSON", "SABOTAGE_CATCH_JSON", "GITHUB_RUN_ID", "GITHUB_JOB", "RUNNER_TEMP"):
+        monkeypatch.delenv(name, raising=False)          # FOLLOW-UP 56 (Tests #1620/#1621, 4 tests failed on GitHub and passed everywhere else): GITHUB_RUN_ID is set on GitHub, so the AI-jobs report kept a 'printed earlier in this run' marker in RUNNER_TEMP that the FIRST test to print the block created and every later test (and the JSON-printing stage-1 tests) then read: 'AI jobs: unchanged since the block printed earlier in this run' replaced the block and the JSON had extra text after it. No test may see a run id, a job name or the runner's temp folder unless it sets them itself

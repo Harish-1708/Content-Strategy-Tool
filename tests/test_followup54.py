@@ -246,7 +246,7 @@ def _usage(**used):
 def test_a_feature_at_its_reserve_cannot_touch_another_features_reserve():
     GW.reset_run()
     cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
-    cfg = {**cfg, "surplus": 0}
+    cfg = {**cfg, "surplus": 0, "lend_fraction": 0.0}                                          # FOLLOW-UP 56: with lending switched off (lend_fraction 0) the old protection still holds
     d = GW.preflight("collect", 500, _usage(collect=1200), "2026-12", "2026-12-10", cfg, 2900 - 200)
     assert d.allowed == 0 and d.blocked and "NO READ MADE" in d.line and "collect has used 1200 of its" in d.line
     assert GW.preflight("voice", 100, _usage(collect=1200), "2026-12", "2026-12-10", cfg, 2700).allowed == 100
@@ -254,7 +254,7 @@ def test_a_feature_at_its_reserve_cannot_touch_another_features_reserve():
 
 def test_surplus_borrowing_is_capped_per_run_and_only_after_the_own_reserve():
     GW.reset_run()
-    cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
+    cfg = {**GW.load_config(str(ROOT / "apify_gateway.yaml")), "lend_fraction": 0.0}
     d = GW.preflight("collect", 400, _usage(collect=1450), "2026-12", "2026-12-10", cfg)
     assert d.from_reserve == 50 and d.from_surplus == 62 and d.allowed == 112                # 25% of the 250 surplus a run (FOLLOW-UP 55: five keys, reserve 1500)
     GW.note_borrow("collect", 62)
@@ -483,3 +483,22 @@ def test_the_intake_rotation_starts_each_run_at_a_new_entry_and_removes_nothing(
     assert second["tiktok"]["hashtags"] == ["d", "e", "a", "b", "c"] and sorted(second["tiktok"]["hashtags"]) == sorted(cfg["tiktok"]["hashtags"])
     assert second["tiktok"]["profiles"] == ["p"] and cfg["tiktok"]["hashtags"][0] == "a" and "starts at entry 4 of 5" in line2
     assert rotation.enabled(str(ROOT / "quality.yaml")) is True
+
+
+def test_a_feature_past_its_reserve_and_the_surplus_borrows_from_the_other_reserves_and_is_never_paused():
+    GW.reset_run()
+    cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
+    assert cfg["lend_fraction"] == 0.5
+    cfg = {**cfg, "surplus": 0}
+    d = GW.preflight("collect", 500, _usage(collect=1200), "2026-12", "2026-12-10", cfg, 3375)
+    assert d.allowed == 500 and not d.blocked and d.from_reserve == 300 and "lent by the other features' unused reserves" in d.line and "READ CUT" not in d.line     # Collect #111 said READ CUT here
+    lend_cap = GW.preflight("collect", 5000, _usage(collect=1500), "2026-12", "2026-12-10", cfg, 3375)
+    assert lend_cap.allowed == int((875 + 500 + 250 + 250) * 0.5)                               # the others keep at least half of what they have left
+    assert GW.preflight("voice", 100, _usage(collect=1500), "2026-12", "2026-12-10", cfg, 3375).from_reserve == 100
+
+
+def test_the_only_hard_stop_is_the_whole_cap():
+    GW.reset_run()
+    cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
+    d = GW.preflight("collect", 100, _usage(collect=1500, voice=875, acceptance=500, inspiration=250, other=250), "2026-12", "2026-12-10", {**cfg, "surplus": 0}, 3375)
+    assert d.allowed == 0 and d.blocked and "whole cap is used up" in d.line
