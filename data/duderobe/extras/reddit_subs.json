@@ -2,12 +2,12 @@
  "BuyItForLife": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-17"
+  "last": "2026-12-18"
  },
  "GiftIdeas": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-17"
+  "last": "2026-12-18"
  },
  "clothing": {
   "dropped": 0,
@@ -22,12 +22,22 @@
  "gifts": {
   "dropped": 10,
   "kept": 0,
-  "last": "2026-12-17"
+  "last": "2026-12-18"
  },
  "malefashionadvice": {
   "dropped": 0,
   "kept": 2,
-  "last": "2026-12-17"
+  "last": "2026-12-18"
+ },
+ "malelifestyle": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-18"
+ },
+ "robes": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-18"
  },
  "shutupandtakemymoney": {
   "dropped": 0,
