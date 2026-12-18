@@ -641,7 +641,10 @@ def _judge_entities(args, store, ledger, settings, brand, entities, scores, book
             usage.save()
             review.save()
         aged_n = aged_count(book, cfg["min_score"], now, int(cfg.get("aged_days", 30)))
-        aged = [f"AI judge: aged out (scoring {cfg['min_score']}+, no verdict, not seen for {int(cfg.get('aged_days', 30))}+ days; counted from the saved records): {aged_n}; the judge never drops a candidate for age, they stay waiting. "
+        _above = [e for e in entities.values() if scores[e["key"]][0] >= cfg["min_score"]]
+        queue_line = (f"AI judge queue: {len(entities)} entit(ies) seen; {len(_above)} score {cfg['min_score']} or more; {len(_above) - len(eligible)} of those already have a verdict or were rejected; {len(eligible)} waited for one and {len(pool)} were asked "
+                      f"(the ones under {cfg['min_score']} are never sent to the judge, whatever their revisit date)")                           # FOLLOW-UP 55 (Observatory #76: 3 verdicts for 3000 candidates and no word why): the queue is explained on every run
+        aged = [queue_line, f"AI judge: aged out (scoring {cfg['min_score']}+, no verdict, not seen for {int(cfg.get('aged_days', 30))}+ days; counted from the saved records): {aged_n}; the judge never drops a candidate for age, they stay waiting. "
                 f"Waiting over this run's cap ({len(pool)} of {len(eligible)} asked; cap {cfg.get(cap_key, cfg['judge_max'])}, time share {budget_seconds // 60} min at {rate:g} verdicts a minute): {over_cap}, first in line next run",
                 f"AI judge: shared pool impact: {len(pool) * 2} provider call(s) asked for ({len(pool)} first opinions + a second opinion each), spread by the router across the job's ranked list; nothing else's allowance is used"]
         return verdicts, [n.replace("APPLICATION: ", "AI layer: ") for n in notes] + jnotes + ([f"AI judge: {judge_mod.counts_line(verdicts)}"] if verdicts else []) + aged
