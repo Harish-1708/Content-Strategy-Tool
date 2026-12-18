@@ -61,6 +61,7 @@ jobs:
         uses: ./.github/actions/ai-pool
 
       - name: Find, judge and adapt
+        timeout-minutes: 27
         shell: bash
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

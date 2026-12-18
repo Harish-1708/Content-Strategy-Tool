@@ -96,11 +96,21 @@ jobs:
 
       - name: Tests
         run: |
+          # FOLLOW-UP 55 (Tests #1611/#1612: the step failed and the summary said nothing about WHICH test): the exit code is kept, the RESULT and every failed test go to the summary FIRST, then the step exits with pytest's own code
           set -o pipefail
-          python -m pytest -q -rs -p no:cacheprovider 2>&1 | tee pytest.log          # -rs: every skipped test is listed with its reason in the log
-          # FOLLOW-UP 33 §1.1: the exact count line goes into the run summary, so it can be read without opening the log
-          echo "::notice title=Tests::$(grep -E '[0-9]+ passed' pytest.log | tail -1)"          # an annotation too: it can be read through the API without opening the log
-          { echo "### Tests: $(grep -E '^[0-9]+ (passed|failed)|[0-9]+ passed' pytest.log | tail -1)"; echo; echo "Skipped tests, with the reason each was skipped:"; grep -E '^SKIPPED' pytest.log | sed 's/^SKIPPED //' | sort | uniq -c | sort -rn | head -12; } >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python -m pytest -q -rs -rf -p no:cacheprovider 2>&1 | tee pytest.log          # -rs: every skipped test is listed with its reason; -rf: every failed test is listed by name
+          code=${PIPESTATUS[0]}
+          set -e
+          result="$(grep -E '[0-9]+ (passed|failed)' pytest.log | tail -1)"
+          echo "::notice title=Tests::${result:-no result line (pytest did not finish)}"          # an annotation too: it can be read through the API without opening the log
+          {
+            echo "### Tests: ${result:-NO RESULT LINE: pytest did not finish} (exit code $code)"
+            echo
+            if [ "$code" != "0" ]; then echo "FAILED TESTS (name, then the first line of why):"; grep -E '^(FAILED|ERROR) ' pytest.log | head -40; echo; fi
+            echo "Skipped tests, with the reason each was skipped:"; grep -E '^SKIPPED' pytest.log | sed 's/^SKIPPED //' | sort | uniq -c | sort -rn | head -12
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
 
   # The sabotage checks break the code on purpose to prove the tests notice. They are split so that no job comes near GitHub's six-hour limit.
   # (One job running both scripts one after the other could not finish: the first script alone has 1,884 entries (1,879 run), so the second script, which holds

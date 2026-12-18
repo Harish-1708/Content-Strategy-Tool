@@ -154,6 +154,7 @@ jobs:
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
           APIFY_TOKEN_4: ${{ secrets.APIFY_TOKEN_4 }}
+          APIFY_TOKEN_5: ${{ secrets.APIFY_TOKEN_5 }}
           REDDIT_SESSION_B64: ${{ secrets.REDDIT_SESSION_B64 }}                 # F24 2.3: the stored Reddit session's own token is what the Reddit actor's sessionToken asks for (Acceptance #37 sent none and got HTTP 400); never printed
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -165,6 +166,7 @@ jobs:
           AGENT_REACH_URL: ${{ secrets.AGENT_REACH_URL }}
           AGENT_REACH_TOKEN: ${{ secrets.AGENT_REACH_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}          # FOLLOW-UP 55 (Acceptance #59 said NOT SET while Batch 3 #39 used the same secret and downloaded 5 clips): the same secret is passed here, so the stock-footage route is tested too
           OBSERVATORY_CONTACT: ${{ secrets.OBSERVATORY_CONTACT }}           # the contact address the competitor, Agent-Reach and Reddit checks put in their requests; without it they skip
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}                 # optional: empty while you have not added Reddit's API credentials, and the Reddit API check then skips as before
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}

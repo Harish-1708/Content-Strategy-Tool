@@ -262,6 +262,7 @@ jobs:
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
           APIFY_TOKEN_4: ${{ secrets.APIFY_TOKEN_4 }}
+          APIFY_TOKEN_5: ${{ secrets.APIFY_TOKEN_5 }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
         run: |
           set +e
@@ -309,6 +310,7 @@ jobs:
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
           APIFY_TOKEN_4: ${{ secrets.APIFY_TOKEN_4 }}
+          APIFY_TOKEN_5: ${{ secrets.APIFY_TOKEN_5 }}
         run: |
           set +e
           args=(--brand all)
@@ -331,6 +333,7 @@ jobs:
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
           APIFY_TOKEN_4: ${{ secrets.APIFY_TOKEN_4 }}
+          APIFY_TOKEN_5: ${{ secrets.APIFY_TOKEN_5 }}
         run: |
           set +e
           args=(--brand all)
@@ -523,6 +526,8 @@ jobs:
         shell: bash
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}          # FOLLOW-UP 55 (Collect #110: 'YouTube source: not used', 'web source: not used'): the scout's fresh sources were never given their keys in this step, so it found 0 new
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           BRAND: ${{ inputs.brand }}
         run: |
           set +e

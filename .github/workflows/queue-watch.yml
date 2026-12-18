@@ -7,7 +7,7 @@ on:
     - cron: "41 5 * * *"
 
 permissions:
-  actions: read
+  actions: write          # FOLLOW-UP 55: only to start a lost SCHEDULED run again (a person's dispatch carries inputs GitHub does not keep, so those are listed, never guessed)
   contents: read
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
         run: |
           set -uo pipefail
           since="$(date -u -d '48 hours ago' +%Y-%m-%dT%H:%M:%SZ)"
-          { echo "### Queue watch (last 48 hours, since $since)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/qw"; : > "$RUNNER_TEMP/qw/lost.txt"; : > "$RUNNER_TEMP/qw/requeue.txt"; echo "$since" > "$RUNNER_TEMP/qw/since.txt"
           runs="$(gh api "repos/$REPO/actions/runs?status=cancelled&per_page=100&created=>=$since" --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at] | @tsv' 2>/dev/null || true)"
           lost=0
           while IFS=$'\t' read -r id name num event created; do
@@ -31,11 +31,39 @@ jobs:
             started="$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.started_at != null and .steps != null and (.steps | length) > 0)] | length' 2>/dev/null || echo 0)"
             if [ "${started:-0}" = "0" ]; then
               lost=$((lost + 1))
+              [ "$event" = "schedule" ] && echo "$name" >> "$RUNNER_TEMP/qw/requeue.txt"
               case "$event" in schedule) kind="a SCHEDULED run";; workflow_dispatch) kind="a person's manual dispatch";; push) kind="a run started by a code push (not a person's dispatch)";; *) kind="a run started by the '$event' event";; esac
-              echo "LOST: $name #$num ($kind, created $created) was cancelled while waiting: no job ever started, nothing was done, nothing was saved." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "LOST: $name #$num ($kind, created $created) was cancelled while waiting: no job ever started, nothing was done, nothing was saved." | tee -a "$RUNNER_TEMP/qw/lost.txt"
               # FOLLOW-UP 52: a lost run is ALWAYS listed above; the yellow annotation is raised only for one created in the last 26 hours (a daily check), so the same old runs do not warn again every day
               if [ "$(date -u -d "$created" +%s 2>/dev/null || echo 0)" -ge "$(date -u -d '26 hours ago' +%s)" ]; then echo "::warning title=Run lost in the queue::$name #$num ($kind) was cancelled before any job started"; fi
             fi
           done <<< "$runs"
-          if [ "$lost" = "0" ]; then echo "No run was lost in the queue in the last 48 hours." | tee -a "$GITHUB_STEP_SUMMARY"; else echo "$lost run(s) were lost in the queue: dispatch them again ONE AT A TIME (a second dispatch of the same workflow replaces the one still waiting)." | tee -a "$GITHUB_STEP_SUMMARY"; fi
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          if [ "$lost" = "0" ]; then echo "No run was lost in the queue in the last 48 hours." | tee -a "$RUNNER_TEMP/qw/lost.txt"; else echo "$lost run(s) were lost in the queue: dispatch them again ONE AT A TIME (a second dispatch of the same workflow replaces the one still waiting)." | tee -a "$RUNNER_TEMP/qw/lost.txt"; fi
+          echo "$lost" > "$RUNNER_TEMP/qw/count.txt"
+      - name: Start a lost SCHEDULED run again (one at a time) and print the result first
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          lost="$(cat "$RUNNER_TEMP/qw/count.txt" 2>/dev/null || echo 0)"
+          since="$(cat "$RUNNER_TEMP/qw/since.txt" 2>/dev/null || echo unknown)"
+          again=""
+          # FOLLOW-UP 55 (Queue #6 lost 11 runs): a lost SCHEDULED run has no inputs, so it can be started again safely: once per workflow, at most 2 a day, only when no run of that workflow is waiting or running now.
+          n=0
+          while read -r wf; do
+            [ -z "$wf" ] && continue
+            [ "$n" -ge 2 ] && break
+            busy="$(gh api "repos/$REPO/actions/runs?per_page=30" --jq "[.workflow_runs[] | select(.name == \"$wf\" and (.status == \"queued\" or .status == \"in_progress\" or .status == \"waiting\"))] | length" 2>/dev/null || echo 1)"
+            if [ "${busy:-1}" = "0" ] && gh workflow run "$wf" >/dev/null 2>&1; then again="$again $wf;"; n=$((n + 1)); fi
+          done < <(sort -u "$RUNNER_TEMP/qw/requeue.txt" 2>/dev/null)
+          {
+            echo "### Queue watch (last 48 hours, since $since)"
+            if [ "$lost" = "0" ]; then echo "RESULT: no run was lost in the queue."; else echo "RESULT: $lost run(s) were lost in the queue (cancelled while waiting, nothing done, nothing saved)."; fi
+            if [ -n "$again" ]; then echo "STARTED AGAIN by this watcher (scheduled runs only, one per workflow):$again"; else echo "Started again by this watcher: none (a scheduled run is started again only when no run of that workflow is waiting or running)."; fi
+            echo "Why runs are lost: workflows that write data share ONE queue (group catalogue-data) that holds one running and ONE waiting run; every further dispatch cancels the waiting one. Dispatch ONE workflow at a time; a person's dispatch cannot be restarted by this watcher because GitHub does not keep its inputs."
+            echo '```'
+            cat "$RUNNER_TEMP/qw/lost.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
