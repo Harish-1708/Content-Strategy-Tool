@@ -398,6 +398,11 @@ def _brand_vocab(latest):
     return words, cats
 
 
+def usable_term(term):
+    """FOLLOW-UP 54 (Voice #101 searched for '...' as a term): a search term needs at least two letters or digits in a row; punctuation-only or one-character terms are rejected."""
+    return bool(re.search(r"[^\W_]{2,}", str(term or "")))
+
+
 def corrected_terms(label, family_names, judge=None):
     """What to search for INSTEAD of a generic category label: the model proposes shopper-search terms from the brand's own product names (best measured provider, Claude last); with no usable answer the product family names themselves are used. Returns (terms, how)."""
     names = [n for n in dict.fromkeys(str(n).strip() for n in family_names) if n][:6]
@@ -405,12 +410,12 @@ def corrected_terms(label, family_names, judge=None):
         try:
             got = judge().json_task("You turn a shop's generic category label into 2 or 3 specific phrases a real shopper would type into a search box, using ONLY the shop's own product names given. Never return the label itself. Answer JSON only: {\"terms\": [\"...\"]}",
                                     f"Label: {label}\nProduct names: {'; '.join(names)}", 200)
-            terms = [str(t).strip() for t in (got or {}).get("terms", []) if str(t).strip() and str(t).strip().lower() != str(label).lower()][:3]
+            terms = [str(t).strip() for t in (got or {}).get("terms", []) if usable_term(t) and str(t).strip().lower() != str(label).lower()][:3]
             if terms:
                 return terms, "the model, from the brand's own product names"
         except Exception:                                                                    # noqa: BLE001 - the fallback below stands
             pass
-    return names[:3], "the brand's own product family names (no usable model answer)"
+    return [n for n in names if usable_term(n)][:3], "the brand's own product family names (no usable model answer)"
 
 
 def monitor(voice, latest, judge=None):
@@ -439,7 +444,8 @@ def monitor(voice, latest, judge=None):
         lines.append("voice quality monitor: expected items found through specific topics; got 0 items under a generic category label: nothing to drop")
     for label, (terms, how) in sorted(corrected.items()):
         lines.append(f"voice quality monitor: corrected search term(s) for '{label}': {', '.join(terms)} (from {how}); used from the next search, re-checked then")
-    fresh = list(dict.fromkeys(t for terms, _h in corrected.values() for t in terms))[:6]
+    lines = list(dict.fromkeys(lines))                                                                # FOLLOW-UP 54: the same correction line is printed once (Voice #101 printed 'kids' twice)
+    fresh = list(dict.fromkeys(t for terms, _h in corrected.values() for t in terms if usable_term(t)))[:6]
     previous = [str(t) for t in ((voice or {}).get("corrected_terms") or [])]
     voice["corrected_terms"] = fresh or previous[:6]                                                  # FOLLOW-UP 31 RF6: terms already corrected stay in use when this run found nothing new to correct (they were wiped before)
     lines.append("voice quality monitor: corrected search terms in use: " + (", ".join(voice["corrected_terms"]) + (" (new this run)" if fresh else " (kept from an earlier run)") if voice["corrected_terms"] else "none (the brand's own category names are already specific)"))
@@ -579,7 +585,11 @@ class ApifyVoice:
 
     def shared_room(self):
         """Items left under the month's shared Apify counter (all Apify use, Collect and Voice together)."""
-        return max(0, int(self.shared_cap - self.ledger.month_used("apify_items")))
+        from . import apify_gateway as _gw                                                # FOLLOW-UP 54: Voice's own reserve, then the surplus; Collect cannot take it
+        _gw.set_feature("voice")
+        hard = max(0, int(self.shared_cap - self.ledger.month_used("apify_items")))
+        d = _gw.preflight("voice", hard, self.ledger.usage, self.ledger.month, self.day or f"{self.ledger.month}-01", None, self.shared_cap)
+        return min(hard, d.allowed)
 
     def room(self):
         return max(0, min(self.day_room(), self.per_run - self.spent_this_run, (self.brand_cap - self.spent_this_run) if self.brand_cap is not None else self.per_run, self.monthly - self.ledger.month_used("voice_apify_items"), self.shared_cap - self.ledger.month_used("apify_items")))

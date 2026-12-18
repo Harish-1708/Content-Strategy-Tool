@@ -92,16 +92,55 @@ def read_page(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, force_fail=(), ru
             ok, why = usable(html, min_words)
             if ok:
                 tried.append({"engine": name, "ok": True, "seconds": secs, "why": "", **dbg})
-                return {"html": html, "engine": name, "seconds": secs, "tried": tried, "fell_back": len(tried) > 1}
+                result = {"html": html, "engine": name, "seconds": secs, "tried": tried, "fell_back": len(tried) > 1}
+                if not force_fail and completeness_cfg()["enabled"]:
+                    _complete(result, chain, url, min_words, kw, clock, name, dbg["words_visible"])
+                return result
         tried.append({"engine": name, "ok": False, "seconds": secs, "why": why, **dbg})
     return {"html": "", "engine": "", "seconds": 0.0, "tried": tried, "fell_back": True}
+
+
+def completeness_cfg(path=None):
+    """FOLLOW-UP 54 (Stage tools #43: the first usable engine saw 233 words of duderobe.com, lightpanda 685): the owner controls of the completeness check, in bakeoff.yaml under `completeness:` (ON by default)."""
+    cfg = {"enabled": True, "ratio": 1.5, "min_gap": 100}
+    try:
+        import yaml
+        data = (yaml.safe_load(open(path or bakeoff.CONFIG_FILE, encoding="utf-8")) or {}).get("completeness") or {}
+        for key in cfg:
+            if key in data and isinstance(data[key], (bool, int, float)):
+                cfg[key] = data[key]
+    except Exception:                                                                        # noqa: BLE001 - the defaults stand
+        pass
+    return cfg
+
+
+def _complete(result, chain, url, min_words, kw, clock, chosen_name, chosen_words):
+    """One cheap second read by the next fast engine in the chain (never Chrome as a probe): when it sees clearly more visible words, the FULLER read is taken and the rule that fired is logged on the result."""
+    cfg = completeness_cfg()
+    probes = [(n, e) for n, e in chain if n != chosen_name and n != "chrome"]
+    after = [p for p in probes if [n for n, _ in chain].index(p[0]) > [n for n, _ in chain].index(chosen_name)] or probes
+    if not after:
+        result["rule"] = "completeness: no second fast engine to probe with"
+        return
+    pname, pengine = after[0]
+    html, secs, _why = bakeoff.run_engine(pengine, url, clock=clock, **kw)
+    if html is None:
+        result["rule"] = f"completeness: probe by {pname} gave no page; the first usable read stands ({chosen_words} words)"
+        return
+    ok, _ = usable(html, min_words)
+    words = len(bakeoff.words(visible_text(html)))
+    result["probe"] = {"engine": pname, "words_visible": words, "seconds": secs}
+    if ok and words > chosen_words * float(cfg["ratio"]) and words - chosen_words >= int(cfg["min_gap"]):
+        result.update({"html": html, "engine": pname, "seconds": secs, "fell_back": True, "rule": f"completeness: {pname} saw {words} visible words against {chosen_name}'s {chosen_words}: the fuller read is taken (first-OK rule overridden)"})
+    else:
+        result["rule"] = f"completeness: probe by {pname} saw {words} visible words against {chosen_name}'s {chosen_words}: the first usable read stands"
 
 
 def describe(result):
     first = result["tried"][0]["engine"] if result["tried"] else "?"
     fails = "; ".join(f"{t['engine']} failed ({t['why']})" for t in result["tried"] if not t["ok"])
     if result["engine"]:
-        return f"read by {result['engine']} in {result['seconds']} s" + (f" after {fails}" if fails else f" (first choice {first})")
+        return f"read by {result['engine']} in {result['seconds']} s" + (f" after {fails}" if fails else f" (first choice {first})") + (f"; {result['rule']}" if result.get("rule") else "")
     return f"no engine could read the page: {fails}"
 
 
@@ -112,7 +151,13 @@ def chrome_dump(url):
         browser = p.chromium.launch(args=["--no-sandbox"])
         try:
             page = browser.new_page()
-            page.goto(url, wait_until="load", timeout=45000)
+            try:
+                page.goto(url, wait_until="load", timeout=45000)
+            except Exception as exc:                                                         # noqa: BLE001 - FOLLOW-UP 54 (compare mode timed out at 45 s while the chain read the same site in 4 s): a page that never reaches 'load' is still read once its DOM is there
+                if "Timeout" not in f"{type(exc).__name__} {exc}":
+                    raise
+                page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                page.wait_for_timeout(2500)
             sys.stdout.write(page.content())
         finally:
             browser.close()

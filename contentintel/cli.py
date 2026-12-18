@@ -315,7 +315,7 @@ def _sync_one(args, slug, store):
     if result.pending_removals:                                                                    # ask the store itself which of the suspected removals are real (Sync #118 listed 18 and 14 that read like variants)
         from .research_tools import default_get
         probes = sync_mod.probe_pending(brand.domain, result.pending_removals, lambda u: default_get(u, headers={"Accept": "application/json"}, timeout=20))
-    print(sync_mod.format_report(result, probes))
+    print(sync_mod.format_report(result, probes, sync_mod.utc_now()))
     if result.state == "warn":
         print(f"::warning::{slug}: sync finished with warnings")
     return EXIT[result.state]
@@ -701,6 +701,22 @@ def _request(args, store):
     except (planner_mod.PlanError, drive_mod.DriveError) as exc:
         print(f"Error: {exc}")
         return 1
+
+
+def _collect_reserve(settings, store):
+    """FOLLOW-UP 54: the Collect step reads its Apify allowance from `apify_monthly_items - used`. The gateway lowers that ceiling to what Collect may spend now (its own reserve, then the surplus), so the
+    existing Collect code stays exactly as it was and still cannot take another feature's reserve. Prints the gateway's line. Switched off with apify_gateway.yaml gateway.enabled: false."""
+    from . import apify_gateway as GW
+    cfg = GW.load_config()
+    if not cfg["enabled"]:
+        return settings
+    now = sync_mod.utc_now()
+    usage = store.load_usage()
+    used = research_mod.Ledger(usage, now[:7]).month_used("apify_items")
+    GW.set_feature("collect")
+    d = GW.preflight("collect", max(0, settings.apify_monthly_items - int(used)), usage, now[:7], now[:10], cfg, settings.apify_monthly_items)
+    print(d.line)
+    return dataclasses.replace(settings, apify_monthly_items=int(used) + int(d.allowed))
 
 
 def _run_request(args, store, brand, request, settings, csettings, claude, budget, now):
@@ -1199,13 +1215,28 @@ def _collect(args, store):
     from . import page_fallback as _pf
     _order_state = _pf.load_order(store.data_dir)                                      # FOLLOW-UP 45 items 2 and 7: the measured fallback order per site (page reader / engine chain), read here, updated by the run, saved after it
     _engine_reader = (lambda: None if os.environ.get("CONTENTINTEL_NO_ENGINE_CHAIN") else _pf.default_engine_reader())
+    _rot_cfgs, _rot_states = {}, {}
+    if not args.dry_run:
+        from . import rotation as _rot
+        if _rot.enabled():
+            for _b in brands:
+                try:
+                    _cfg, _line, _st = _rot.plan(store, _b.slug, research_mod.load_brand_research(_b, args.brands_dir)["collect"])
+                except Exception as _exc:                                              # noqa: BLE001 - a rotation that cannot be planned leaves the config as it is
+                    print(f"intake rotation: {_b.slug}: not applied ({_exc.__class__.__name__}: {str(_exc)[:100]})")
+                    continue
+                print(_line)
+                _rot_cfgs[_b.slug], _rot_states[_b.slug] = _cfg, _st
+    settings = _collect_reserve(settings, store)                                          # FOLLOW-UP 54: Collect spends its own reserve (and the surplus), never Voice's or Acceptance's
     result = collectors_mod.run_collect(
         brands, store, browser_factory=factory, creds=creds, settings=settings, browser_cfg=browser_cfg,
         ledger_cls=research_mod.Ledger, sources=wanted, now=now, run_id=secrets.token_hex(4),
         dry_run=args.dry_run, root=args.brands_dir, apify=apify, claude=claude, backend=backend,
         region=args.region.strip() or None, health=health_ledger, registry=registry, fresh=bool(args.fresh), page_finder=_page_finder(claude, args), ignore_gap=bool(args.ignore_cooldown),
         secondary=_secondary_reader(args), page_reader=__import__("contentintel.youtube_collect", fromlist=["x"]).default_page_reader(os.environ),
-        engine_reader=_engine_reader(), order_state=_order_state)
+        engine_reader=_engine_reader(), order_state=_order_state, configs=(_rot_cfgs or None))
+    for _slug, _st in _rot_states.items():
+        _rot.advance(store, _slug, _st, now)                                         # FOLLOW-UP 54: the slice moves on only after a run that read
     _save_health(health_ledger, store, args)
     ledger = None if args.dry_run else research_mod.Ledger(store.load_usage(), now[:7])
     if not args.dry_run and _order_state:
@@ -1484,10 +1515,14 @@ def _acceptance_context(args, store, registry, now):
     ctx.observatory_checks = _observatory_checks(args, now)
     def _acc_apify_read(p, u):
         """FOLLOW-UP 49 item 1: the Acceptance probe of an Apify route is held to the month's shared cap like every other ask (it read 1 item with the cap used up, and was never counted): refused at the cap, counted in the shared counter when it reads."""
-        from . import contract as _k
-        used = research_mod.Ledger(store.load_usage(), now[:7]).month_used("apify_items")
-        if settings.apify_monthly_items - used < 1:
-            raise _k.Failure(_k.RATE_LIMITED, f"skipped: no Apify items left under the month's shared cap ({used:g} of {settings.apify_monthly_items}); no read was made")
+        # (contract import not needed: the cap block is a Skipped, not a Failure)
+        from . import apify_gateway as _gw
+        _gw.set_feature("acceptance")
+        _usage = store.load_usage()
+        used = research_mod.Ledger(_usage, now[:7]).month_used("apify_items")
+        _d = _gw.preflight("acceptance", 1, _usage, now[:7], now[:10], None, settings.apify_monthly_items)
+        if settings.apify_monthly_items - used < 1 or _d.blocked:                       # FOLLOW-UP 54: a cap block is NOT TESTED, never a failed route (it was counted as a failure in Acceptance #55)
+            raise acceptance_mod.Skipped(f"skipped: NOT TESTED, cap-blocked (not a route failure): {_d.line}")
         before = int(getattr(apify, "items_read", 0) or 0)
         try:
             return _sl.apify_rows(p, u, apify)
@@ -1706,7 +1741,7 @@ def _main(argv=None):
             deps = None
             _footage_raw = apify_mod.build_apify(os.environ) if args.action in ("fetch", "fetch_and_scan") else None
             from .research_tools import _collect_apify_cap
-            _footage_apify = apify_mod.capped(_footage_raw, store, sync_mod.utc_now(), _collect_apify_cap(args))          # F20 M16: the footage listing counts against the month's shared cap too
+            _footage_apify = apify_mod.capped(_footage_raw, store, sync_mod.utc_now(), _collect_apify_cap(args), "collect")          # F20 M16: the footage listing counts against the month's shared cap too
             if args.action in ("fetch", "fetch_and_scan"):
                 finder, no_search_why = _account_finder(args, store)
                 import shutil

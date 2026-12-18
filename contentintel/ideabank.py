@@ -333,6 +333,17 @@ def own_page_ids(store, slug):
     return [p.get("page_id") for p in state.get("pages", []) if p.get("kind") == "own" and p.get("page_id")]
 
 
+from . import dupgate as DG  # noqa: E402
+
+
+def _gate_cfg():
+    return DG.load_config(str(Path(__file__).resolve().parent.parent / "quality.yaml"))
+
+
+def _gate_new(skipped):
+    return skipped.setdefault("gate", DG.new_counts())
+
+
 def intake_collected(bank, records, settings, now, request=None, since="", brand=None, own_pages=(), skipped=None):
     """Add the collected ads and posts that are not yet in the bank. Returns the new ids, newest sourced first.
     Items of the brand's own are left out, and so are copies: of an item already in the bank (whatever its state, so a removed copy
@@ -350,13 +361,25 @@ def intake_collected(bank, records, settings, now, request=None, since="", brand
         if item and item["state"] != "removed" and not item["assets"] and row.get("media_url") and row["media_url"] != item["media_url"]:
             item.update({"media_url": row["media_url"], "asset_tries": 0, "asset_note": ""})
             skipped["refreshed"] += 1
+    gate_counts = _gate_new(skipped)
+    gate_cfg = _gate_cfg()
+    gate = DG.Gate(bank, gate_cfg)
     drafts = []
+    carried = list(bank.get("carry_over") or []) if gate_cfg["enabled"] and gate_cfg["carry_over"] else []
     for iid, row in rows.items():
-        if row["source"] not in settings.sources or iid in known:
+        if row["source"] not in settings.sources:
+            continue
+        gate_counts["read"] += 1
+        if iid in known:
+            gate_counts["known_id"] += 1                                                 # FOLLOW-UP 54: a known id was skipped silently before; now it is counted and its fresher signal is merged
+            orig = by_source.get(iid)
+            if orig is not None and gate_cfg["merge_signal"]:
+                DG.merge_signal(orig, {"metrics": _metrics(row)}, now, "collected again")
             continue
         draft = _new_item("", row["source"], iid, row, now, request)
         if brand is not None and settings.skip_own_brand and own_reason(brand, own_pages, draft):
             skipped["own"] += 1
+            gate_counts["own"] += 1
             continue
         draft["fingerprint"] = fingerprint(draft)
         drafts.append((iid, row, draft))
@@ -371,13 +394,37 @@ def intake_collected(bank, records, settings, now, request=None, since="", brand
             continue
         fresh.append(min(group, key=lambda e: (-(e[2]["metrics"].get("days_running") or 0), e[2]["posted_at"] or "9999")))
     fresh.sort(key=lambda e: (e[1].get("last_seen") or "", _interest(e[1])), reverse=True)
-    new = []
-    for iid, row, draft in fresh[:settings.max_new_per_run]:
+    # FOLLOW-UP 54: the carried-over items of the last run come first (they were over the cap then), then the layered gate judges every candidate against this brand's bank
+    for old in reversed(carried):
+        fresh.insert(0, (old.get("source_item_id", ""), {"last_seen": ""}, old))
+        gate_counts["carried"] += 1
+    bank["carry_over"] = []
+    new, queue = [], []
+    for iid, row, draft in fresh:
+        verdict = gate.classify(draft)
+        if verdict.kind in ("exact", "near"):
+            DG.count(gate_counts, verdict)
+            skipped["duplicate"] += 1
+            original = gate.items.get(verdict.original)
+            if original is not None and gate_cfg["merge_signal"]:
+                DG.merge_signal(original, draft, now, "collected again")
+            continue
+        if len(new) >= settings.max_new_per_run:
+            queue.append(draft)
+            gate_counts["queued"] += 1
+            continue
+        if verdict.kind == "ambiguous":
+            DG.label(draft, verdict)
+        DG.count(gate_counts, verdict)
         idea_id = f"IB-{bank['next']:04d}"
         bank["next"] += 1
         draft["id"] = idea_id
         bank["items"][idea_id] = draft
+        gate.register(draft)
         new.append(idea_id)
+    if gate_cfg["enabled"] and gate_cfg["carry_over"] and queue:
+        bank["carry_over"] = queue                                                      # a named queue, taken first next run, never dropped
+    skipped["carry_over_size"] = len(queue)
     return new
 
 
@@ -391,23 +438,49 @@ def intake_web(bank, sources, settings, now, request=None, brand=None, own_pages
     known = {item["source_item_id"] for item in bank["items"].values()}
     seen = {item["fingerprint"] for item in bank["items"].values() if item.get("fingerprint")}
     new = []
+    gate_counts = _gate_new(skipped)
+    gate_cfg = _gate_cfg()
+    gate = DG.Gate(bank, gate_cfg)
+    by_source = {item["source_item_id"]: item for item in bank["items"].values()}
     for sid, row in sources.items():
         key = f"web:{sid}"
-        if key in known or not row.get("url") or len(new) >= settings.max_new_per_run:
+        if not row.get("url"):
+            continue
+        gate_counts["read"] += 1
+        if key in known:
+            gate_counts["known_id"] += 1
+            if by_source.get(key) is not None and gate_cfg["merge_signal"]:
+                DG.merge_signal(by_source[key], {}, now, "found again by search")
+            continue
+        if len(new) >= settings.max_new_per_run:
+            gate_counts["queued"] += 1
             continue
         item = _new_item("", "web", key, {"title": row.get("title"), "text": row.get("snippet"), "url": row.get("url"),
                                            "posted_at": row.get("published"), "handle": row.get("domain")}, now, request)
         if brand is not None and settings.skip_own_brand and own_reason(brand, own_pages, item):
             skipped["own"] += 1
+            gate_counts["own"] += 1
             continue
         item["fingerprint"] = fingerprint(item)
         if item["fingerprint"] in seen:
             skipped["duplicate"] += 1
+            gate_counts["exact_text"] += 1
             continue
+        verdict = gate.classify(item)
+        if verdict.kind in ("exact", "near"):
+            DG.count(gate_counts, verdict)
+            skipped["duplicate"] += 1
+            if gate.items.get(verdict.original) is not None and gate_cfg["merge_signal"]:
+                DG.merge_signal(gate.items[verdict.original], item, now, "found again by search")
+            continue
+        if verdict.kind == "ambiguous":
+            DG.label(item, verdict)
+        DG.count(gate_counts, verdict)
         idea_id = f"IB-{bank['next']:04d}"
         bank["next"] += 1
         item["id"] = idea_id
         bank["items"][idea_id] = item
+        gate.register(item)
         seen.add(item["fingerprint"])
         new.append(idea_id)
     return new
@@ -1790,6 +1863,8 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
         lines.append(f"{brand.slug}: {skipped['refreshed']} picture or video link(s) were refreshed from this collection, for items with no file yet")
     if dry_run:
         return new, lines
+    if skipped.get("gate", {}).get("read"):
+        lines.append(DG.accounting_line(brand.slug, "primary (collected and web)", skipped["gate"], f"carry-over queue {skipped.get('carry_over_size', 0)} waiting"))
     ph.mark("intake", f"{len(new)} new")
     before = _counts(bank)
     kept_before = {i for i, it in bank["items"].items() if state_of(it) == "kept"}

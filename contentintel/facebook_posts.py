@@ -316,7 +316,7 @@ def run_facebook(args, store, now, environ=None, launcher=None, apify=None):
     from .apify import capped
     from .research_tools import _collect_apify_cap
     raw_pool = apify
-    apify = capped(raw_pool, store, now, _collect_apify_cap(args))                                  # F20 M16: this read counts against the month's shared cap too
+    apify = capped(raw_pool, store, now, _collect_apify_cap(args), "collect")                                  # F20 M16: this read counts against the month's shared cap too
     if why:
         print(f"facebook: {why}")
     worst, run_id = 0, secrets.token_hex(4)

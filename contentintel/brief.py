@@ -14,6 +14,9 @@ import io
 import json
 import re
 import time
+from pathlib import Path
+
+import yaml
 
 from . import claimcheck
 from . import connections as CONN
@@ -322,6 +325,12 @@ def clean_brief(raw, item_ids, handles, max_concepts):
         alts = fr.get("alternatives") if isinstance(fr.get("alternatives"), list) else [fr.get("alternatives")]
         brief["framing"] = {"decision": text(fr.get("decision"), 60).lower(), "who": text(fr.get("who"), 120), "why": text(fr.get("why"), 400), "confidence": conf,
                             "alternatives": [text(a_, 160) for a_ in alts if text(a_) and text(a_).lower() != "none"][:3]}
+    if "framing" not in brief and brief["concepts"]:                                    # FOLLOW-UP 54 (Brief #55 had no framing record): written from the concepts' own labels, and said so
+        labels = [c.get("framing") for c in brief["concepts"] if c.get("framing")]
+        if labels:
+            top = max(sorted(set(labels)), key=labels.count)
+            brief["framing"] = {"decision": top, "who": "", "why": f"written from the concept labels ({len(labels)} of {len(brief['concepts'])} concept(s) carry one); the writer did not record its own decision", "confidence": None, "alternatives": sorted(set(labels) - {top})[:3]}
+            notes.append("framing record was missing: written from the concepts' own framing labels")
     bare = [c for c in brief["concepts"] if not c["never"]]
     if bare and brief["donts"]:                                                        # a Never list the writer left empty (BR-0005: 0 of 8 carousel concepts had one) takes the brief's own Don'ts, so no concept goes out with no Never
         for c in bare:
@@ -779,7 +788,7 @@ def _violation_lines(violations):
 HOOK_CALL_SECONDS = 120                                                                       # FOLLOW-UP 51: one hook-repair call may take at most this long (owner control: brief_hook_call_seconds; share of the budget: brief_hook_repair_share)
 HOOK_REPAIR_SHARE = 0.25                                                                      # FOLLOW-UP 50 D4: hook repair may use at most a quarter of one brief's time budget
 MIN_REVISION_SECONDS = 300                                                                     # F27 2.4: a revision and its review take minutes on the free pool: below this there is no point starting one
-_CLOCK = {"deadline": None, "laps": [], "routes": [], "step": "writer"}                                                       # F27 2.4: one brief's wall-clock budget and the time each step took
+_CLOCK = {"deadline": None, "laps": [], "routes": [], "step": "writer", "hold": 0, "repair": False}                                                       # F27 2.4: one brief's wall-clock budget and the time each step took
 
 
 def time_left():
@@ -833,6 +842,8 @@ def counted_json(claude, budget, system, user, max_tokens, per_call=None):
     left = time_left()
     if left is not None and left <= 0:
         raise BriefError("this brief's time budget is used up, so no further model call was made")
+    if left is not None and _CLOCK.get("hold") and not _CLOCK.get("repair") and str(_CLOCK.get("step", "")).startswith(("writer", "reviser")):
+        left = max(30.0, left - float(_CLOCK["hold"]))                                           # FOLLOW-UP 54 (Brief #55: the revision took 1246 s and the hook repair after it found no time left): the writer and the reviser never take the time held back for hook repair
     if per_call:                                                                                 # FOLLOW-UP 51 (Brief #49: ONE hook-repair call ran 1421 s through every failing provider in turn): a call may also be given its own limit, so a failing pool cannot use the whole brief budget
         left = float(per_call) if left is None else min(left, float(per_call))
     routed = getattr(claude, "_routed", claude)                                              # the job client wraps the routed one; the allowance belongs to the routed client
@@ -932,6 +943,7 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
     shapes = [f"- {name}: {ex}" for platform, _fid, name, ex in library.examples() if platform == "instagram"][:14]
     total, all_changed, why = len(targets), [], {}
     used = 0
+    _CLOCK["repair"] = True                                                                         # FOLLOW-UP 54: inside hook repair the held-back time is released to it (cleared again by the next writer/reviser step)
     started_at, timed_out = time.monotonic(), False                      # FOLLOW-UP 50 D4: hook repair has its own share of the brief's time, so it can never use the whole budget before the reviewer and the revision have run
     for rnd in range(1, max(1, rounds) + 1):
         todo = [t for t in targets if t[0] not in {c.split(" ")[0] for c in all_changed}]
@@ -1526,6 +1538,36 @@ def canon_layer(store, slug):
     return reg, block, []
 
 
+def _hold_enabled():
+    try:
+        return bool(((yaml.safe_load(Path(__file__).resolve().parent.parent.joinpath("quality.yaml").read_text(encoding="utf-8")) or {}).get("brief") or {}).get("hold_unverified_claims", True))
+    except (OSError, yaml.YAMLError, AttributeError):
+        return True
+
+
+def hold_unverified_claims(brief, reg, enabled=True):
+    """FOLLOW-UP 54 (Brief #55: 'As seen on Shark Tank' stood in two scripts and the notes while the ledger said unverified): a sentence the gate matches to a claim that is NOT verified is taken out of the
+    text creators receive (scripts, hooks, call to action, notes) and listed in brief['held_claims'] with the reason, until the owner verifies the claim or a source quotation is on its page. Nothing is deleted from
+    the ledger or the bank; the held sentence is kept in the record. Returns the notes to print."""
+    if not enabled or reg is None:
+        return []
+    notes, held = [], brief.setdefault("held_claims", [])
+    targets = [("notes_for_creators", brief)] + [(f, c) for c in brief.get("concepts", []) for f in ("script", "hook", "alt_hook", "cta")]
+    for field, holder in targets:
+        text = str(holder.get(field) or "")
+        if not text.strip():
+            continue
+        for f in reg.gate(text)["findings"]:
+            if f["result"] != "NEEDS_REVIEW" or not f.get("claim") or "unverified" not in str(f.get("why", "")).lower():
+                continue
+            sentence = f["sentence"]
+            if sentence and sentence in holder.get(field, ""):
+                holder[field] = " ".join(holder[field].replace(sentence, " ").split())
+                held.append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": sentence[:200], "claim": f["claim"], "why": f["why"][:200]})
+                notes.append(f"claim held out of creator text: \"{sentence[:80]}\" ({f['why'][:100]}); it comes back when the owner verifies the claim")
+    return notes
+
+
 def gate_violations(brief, reg):
     """The claims gate over every text of the brief: a BLOCKED sentence is an error (the brief needs review), a checkable statement nothing verifies is a warning. Returns [{where, rule, severity, message}]."""
     fields = [(f, brief.get(f, "")) for f in ("title", "objective", "audience", "key_message", "tone", "notes_for_creators")]
@@ -1704,6 +1746,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     minutes = getattr(settings, "brief_budget_minutes", 0) or 0
     _CLOCK["deadline"] = (time.monotonic() + minutes * 60) if minutes > 0 else None                # F27 2.4: the whole brief has a wall-clock budget; the job's own limit is never what ends it
     _CLOCK["laps"], _CLOCK["routes"], _CLOCK["step"] = [], [], "writer"
+    _CLOCK["repair"] = False
+    _CLOCK["hold"] = minutes * 60 * min(90, max(0, int(getattr(settings, "brief_hook_repair_percent", 25)))) / 100 if minutes > 0 else 0          # FOLLOW-UP 54: this share of the budget is held back for hook repair
     state = catalogue_state(brand.slug, store, now)
     if not state["usable"]:
         raise BriefError("the catalogue cannot be used right now: " + " ".join(state["reasons"]))
@@ -1788,6 +1832,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         seen_calls, seen_notes = len(getattr(client, "calls", [])), len(getattr(client, "notes", []))
         lap_started = time.monotonic()
         _CLOCK["step"], seen_routes = "writer", len(_CLOCK["routes"])
+        _CLOCK["repair"] = False
         try:
             brief, violations, model_notes, used = write_brief(client, brand, ask, items, products, ruleset, settings, budget, extras, revise=revise, shapes=_shapes)
             lap("writer", lap_started)
@@ -1817,6 +1862,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         """The checks that run on the brief that won, and again on every automatic revision of it: the SEO stamp, the claims gate, the typography swap, the validator bank and the independent reviewer. Returns (violations, bank findings, review)."""
         SEO.stamp_brief(brief_obj, seo_info)
         if canon_reg is not None:
+            notes.extend(hold_unverified_claims(brief_obj, canon_reg, _hold_enabled()))
             found = list(found) + gate_violations(brief_obj, canon_reg)                                       # every claim in the brief goes through the gate
         swapped = normalise_typography(brief_obj)
         if swapped:
@@ -1864,6 +1910,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
             break
         lap_started = time.monotonic()
         _CLOCK["step"], seen_routes2 = f"reviser {round_no}", len(_CLOCK["routes"])
+        _CLOCK["repair"] = False
         problem_record = {"violations": won["violations"], "validator_findings": bank_findings, "review": review}
         try:
             brief2, violations2, model_notes2, used2 = write_brief(claude_for(won["model"]), brand, ask, items, products, ruleset, settings, budget, extras, revise={"brief": won["brief"], "problems": revision_problems(problem_record)}, shapes=_shapes)

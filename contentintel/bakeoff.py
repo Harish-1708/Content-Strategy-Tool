@@ -54,7 +54,12 @@ def run_engine(engine, url, *, runner=subprocess.run, clock=time.monotonic):
         return None, round(clock() - t0, 2), f"{type(exc).__name__}: {str(exc)[:120]}"
     out = getattr(done, "stdout", "") or ""
     if getattr(done, "returncode", 1) != 0 or len(out) < 200:
-        return None, round(clock() - t0, 2), f"exit {getattr(done, 'returncode', '?')}, {len(out)} characters: " + last_problem_line(getattr(done, "stderr", "") or "")
+        code = getattr(done, "returncode", "?")
+        kind = ""
+        if code == 0:                                                                       # FOLLOW-UP 54 (DeFi: 'exit 0, 15 characters:' with no reason): an exit-0 read with almost nothing is classified, and what the characters were is shown
+            shown = " ".join(out.split())[:60]
+            kind = (" [EMPTY READ: the engine exited cleanly but returned " + ("nothing" if not shown else f"only {shown!r}") + " (an empty page body, a blocked page or an engine that did not wait for the page)]")
+        return None, round(clock() - t0, 2), f"exit {code}, {len(out)} characters: " + last_problem_line(getattr(done, "stderr", "") or "") + kind
     return out, round(clock() - t0, 2), ""
 
 

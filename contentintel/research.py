@@ -322,6 +322,8 @@ class Ledger:
         self.usage["lifetime"][name] = round(self.usage["lifetime"].get(name, 0) + credits, 4)
         if name == "apify_items":
             self._charge_daily(credits)
+            from . import apify_gateway as _gw                                        # FOLLOW-UP 54: the items also go to the feature that asked
+            _gw.charge_active(self.usage, self.month, credits)
 
     DAILY_KEPT = 70                                                                   # days of Apify item history kept (more than two billing cycles)
 

@@ -272,7 +272,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 if not got and getattr(args, "apify", True) is not False:                          # F20 N10: the archive found nothing: the Reddit actor with the stored session is the next route
                     from . import apify as AP2
                     raw_pool = AP2.build_apify(environ if environ is not None else os.environ) if actor_pool is None else actor_pool
-                    pool = AP2.capped(raw_pool, store, now, _collect_apify_cap(args))
+                    pool = AP2.capped(raw_pool, store, now, _collect_apify_cap(args), "voice")
                     got2, note2 = VOICE.actor_discover(discover_seeds, pool, VOICE.reddit_session_tokens(environ if environ is not None else os.environ))
                     items = list(items) + got2
                     spent = AP2.settle_items(raw_pool, store, now, 0, "the Reddit actor in discover")
@@ -385,6 +385,9 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
     if apify_all[0] is not None and apify_all[0].asks_made:                              # once per run, after every brand, and only when something was asked
         lane, led = apify_all
         print(apify_usage_line(lane, led))
+        from . import two_way as _tw
+        for _l in _tw.apify_gateway_lines(led.usage, led.month, str(getattr(lane, 'day', '') or led.month + '-01'), lane.shared_cap):
+            print(_l)
         for event in getattr(lane.apify, "events", []):
             print(f"Apify keys: {event}")
     return worst

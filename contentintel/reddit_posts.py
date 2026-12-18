@@ -297,7 +297,7 @@ def run_reddit(args, store, now, environ=None, apify=None, archive_http=None):
     from .apify import capped
     from .research_tools import _collect_apify_cap
     raw_pool = apify
-    apify = capped(raw_pool, store, now, _collect_apify_cap(args))                                  # F20 M16: this read counts against the month's shared cap too
+    apify = capped(raw_pool, store, now, _collect_apify_cap(args), "collect")                                  # F20 M16: this read counts against the month's shared cap too
     tokens = reddit_session_tokens(environ)
     print("reddit: " + (f"{len(tokens)} stored session token(s) are tried first" if tokens else "no stored Reddit session (REDDIT_SESSION_B64) holds a usable cookie; the actor is asked without a sessionToken and may refuse; the public archive follows"))
     actor_state = {}

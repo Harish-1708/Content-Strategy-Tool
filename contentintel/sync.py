@@ -46,6 +46,7 @@ class SyncResult:
     pending_removals: list = field(default_factory=list)
     readiness: dict = field(default_factory=dict)
     needs_facts: list = field(default_factory=list)
+    needs_facts_missing: dict = field(default_factory=dict)       # FOLLOW-UP 54: title -> the required facts that product lacks
     unknown_manual_handles: list = field(default_factory=list)
     fact_conflicts: list = field(default_factory=list)
     wrote: list = field(default_factory=list)       # what changed on disk this run
@@ -139,6 +140,7 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
     conflicts = [{"product": r["title"], **c} for r in records.values()
                  for c in r["fact_conflicts"]]
     common = dict(brand=brand.slug, count=len(records), readiness=readiness, needs_facts=needs,
+                  needs_facts_missing={r["title"]: list(r["readiness"].get("missing_required") or []) for r in records.values() if r["readiness"]["state"] == "needs_facts"},
                   unknown_manual_handles=unknown, fact_conflicts=conflicts)
     snapshot = _make_snapshot(brand, now, meta, gate.status, gate.reasons, records)
 
@@ -318,7 +320,16 @@ def probe_pending(domain, pending, get):
     return out
 
 
-def format_report(result, probes=None):
+def _days_since(stamp, now):
+    try:
+        a = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+        b = datetime.fromisoformat(str(now).replace("Z", "+00:00")) if now else datetime.now(timezone.utc)
+        return max(0, (b - a).days)
+    except (ValueError, TypeError):
+        return None
+
+
+def format_report(result, probes=None, now=""):
     g = result.gate
     lines = [f"Brand: {result.brand}", f"Catalogue sync: {result.state.upper()}",
              f"Products: {result.count} | Gate: {g.status}"]
@@ -344,15 +355,19 @@ def format_report(result, probes=None):
         lines.append("Suspected removals awaiting confirmation:")
         for p in result.pending_removals:
             said = (probes or {}).get(p["product_id"])
-            lines.append(f"  - {p['title']} (id {p['product_id']}, since {p['suspected_since']})" + (f": the store's own page says {said[0]}" + (f" ({said[1]})" if said[1] else "") if said else ""))
+            age = _days_since(p["suspected_since"], now)
+            lines.append(f"  - {p['title']} (id {p['product_id']}, since {p['suspected_since']}" + (f", waiting {age} day(s)" if age is not None else "") + ")" + (f": the store's own page says {said[0]}" + (f" ({said[1]})" if said[1] else "") if said else ""))
         if probes:
             tally = collections.Counter(w for w, _s in probes.values())
             lines.append("  The store's own pages say: " + ", ".join(f"{n} {w}" for w, n in sorted(tally.items())) + ". Only a person confirms a removal (Catalogue admin > confirm-removed).")
+        oldest = max((_days_since(p["suspected_since"], now) or 0 for p in result.pending_removals), default=0)
+        lines.append(f"  Oldest suspected removal has waited {oldest} day(s). If nobody confirms, NOTHING is deleted: the product stays in the catalogue history, marked as suspected, and this list repeats every sync until a person confirms or restores it.")
     if result.readiness:
         lines.append("Product readiness: " + ", ".join(
             f"{n} {s.replace('_', ' ')}" for s, n in sorted(result.readiness.items())))
     for title in result.needs_facts:
-        lines.append(f"  needs facts: {title}")
+        missing = (getattr(result, "needs_facts_missing", {}) or {}).get(title) or []
+        lines.append(f"  needs facts: {title}" + (f" (missing: {', '.join(missing)})" if missing else ""))
     for handle in result.unknown_manual_handles:
         lines.append(f"  WARNING: manual facts name an unknown product handle: {handle}")
     for c in result.fact_conflicts:

@@ -544,6 +544,7 @@ class ApifyPool:
     def __init__(self, tokens):
         self.clients = [Apify(t) for t in tokens]
         self.dropped = {}
+        self.served = {}
         self.events = []
         self.items_read = 0                                                               # F19 M13: every item any call returned, so a step that does not keep its own count (Facebook Pages, Reddit posts, footage) can still be charged to the month
 
@@ -583,6 +584,7 @@ class ApifyPool:
                 if hasattr(client, "forget_usage"):
                     client.forget_usage()                                                 # the call spent money: the next reading is a fresh one
                 self.items_read += len(got or [])
+                self.served[i] = self.served.get(i, 0) + len(got or [])                  # FOLLOW-UP 54: which key served how many items, for the per-key line
                 return got
             except (AuthError, QuotaError) as exc:
                 self.dropped[i] = exc.__class__.__name__
@@ -767,42 +769,73 @@ def best_key_left(client):
 
 
 class CappedApify:
-    """F20 M16: the month's shared Apify item cap (collectors.apify.monthly_items) held in front of a pool that has no cap of its own. Collect and Voice stopped at the cap; the Facebook, Reddit and footage reads did not look at it, which is how Collect #86's Reddit read took the counter from 1187 to 1208 of 1200. Now: a call asks for no more than the items still left under the cap, and when none are left it is NOT made (it raises ProviderConfigError, which each caller already treats as 'this route is unavailable', and the next route - the public archive for Reddit - answers). Money already spent is never undone: the counter only stops further reads."""
+    """F20 M16: the month's shared Apify item cap held in front of a pool that has no cap of its own. FOLLOW-UP 54: every read now names its FEATURE (apify_gateway): the feature
+    spends its own monthly reserve first and borrows only from the shared surplus, so Collect cannot take Voice's or Acceptance's items. The hard total is still checked first."""
 
-    def __init__(self, inner, used, cap):
+    def __init__(self, inner, used, cap, feature=None, usage=None, month="", today=""):
+        from . import apify_gateway as GW
         self._inner, self._used, self.cap, self._spent = inner, float(used), int(cap), 0
+        self.feature = GW.canonical(feature)                                              # an unknown or missing feature is refused here, before any read can be asked
+        self._usage, self._month, self._today, self.lines = usage, month, today, []
+        GW.set_feature(self.feature)
 
     def __getattr__(self, name):
         return getattr(self._inner, name)
 
+    def _decision(self, ask):
+        from . import apify_gateway as GW
+        if self._usage is None:
+            return None
+        usage = {"months": {self._month: dict(self._usage.get("months", {}).get(self._month, {}))}}
+        usage["months"][self._month]["apify_items"] = self._used + self._spent
+        usage["months"][self._month][f"apify_feat_{self.feature}_items"] = GW.feature_used(self._usage, self._month, self.feature) + self._spent
+        return GW.preflight(self.feature, ask, usage, self._month, self._today or f"{self._month}-01", None, self.cap)
+
     def room(self):
-        return max(0, int(self.cap - self._used - self._spent))
+        hard = max(0, int(self.cap - self._used - self._spent))
+        d = self._decision(hard)
+        return hard if d is None else min(hard, d.allowed)
 
     def run(self, actor, payload, max_items=None, **kw):
-        room = self.room()
-        if room <= 0:
+        from . import apify_gateway as GW
+        hard = max(0, int(self.cap - self._used - self._spent))
+        if hard <= 0:
             raise ProviderConfigError(f"the month's shared Apify item cap is used up ({self._used + self._spent:g} of {self.cap}): no Apify read was made; the next route answers instead")
-        asked = max_items if max_items else room
-        got = self._inner.run(actor, payload, max_items=min(int(asked), room), **kw)
-        self._spent += len(got or [])
+        ask = int(max_items) if max_items else hard
+        d = self._decision(ask)
+        allowed = hard if d is None else min(hard, d.allowed)
+        if d is not None:
+            self.lines.append(d.line)
+        if allowed <= 0:
+            raise ProviderConfigError(f"{d.line}")
+        GW.set_feature(self.feature)
+        got = self._inner.run(actor, payload, max_items=min(ask, allowed), **kw)
+        n = len(got or [])
+        self._spent += n
+        if d is not None and n > d.from_reserve:
+            GW.note_borrow(self.feature, n - d.from_reserve)
         return got
 
 
-def capped(apify, store, now, cap):
-    """The pool wrapped in the shared monthly cap, or None when there is no pool."""
+def capped(apify, store, now, cap, feature):
+    """The pool wrapped in the shared monthly cap and the feature's own reserve, or None when there is no pool. `feature` is mandatory (apify_gateway.FEATURES)."""
     if apify is None:
         return None
     from .research import Ledger
-    return CappedApify(apify, Ledger(store.load_usage(), now[:7]).month_used("apify_items"), cap)
+    usage = store.load_usage()
+    return CappedApify(apify, Ledger(usage, now[:7]).month_used("apify_items"), cap, feature, usage, now[:7], now[:10])
 
 
-def settle_items(apify, store, now, already=0, label="this step"):
+def settle_items(apify, store, now, already=0, label="this step", feature=None):
     """F19 M13: charge the items an Apify pool read since `already` to the month's shared Apify counter (apify_items). The Collect step counted its own Meta Ads and TikTok reads, but the Facebook Pages, the Reddit posts and the
     footage reads spent real money and never moved the counter (Collect #85 spent $0.68 and the counter stayed at 1187/1200). Returns the line to print, or '' when nothing was read. A client without a count (a test double) charges nothing."""
     n = int(getattr(apify, "items_read", 0) or 0) - int(already)
     if n <= 0:
         return ""
     from .research import Ledger
+    from . import apify_gateway as GW
+    if feature:
+        GW.set_feature(feature)
     ledger = Ledger(store.load_usage(), now[:7])
     ledger.charge("apify_items", n)
     store.save_usage(ledger.usage)

@@ -370,7 +370,7 @@ def run_collect_methods(args, store, now):
     since = str(getattr(args, "since", "") or "") or (now[:10] + "T00:00:00Z")
     slugs = _slugs(args)
     lines, _totals = TW.rollup(store.data_dir, slugs, since)
-    for line in lines + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7])]:
+    for line in lines + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
         print(line)
     return 0
 
@@ -395,13 +395,18 @@ def run_secondary_intake(args, store, now):
         min_rel = IB.load_settings(getattr(args, "research_config", "research.yaml")).min_relevance
     except Exception:                                                                    # noqa: BLE001 - the keep line falls back to the shipped default
         min_rel = 50
+    reuse = {}                                                                           # reference id -> brands it has fed in this run (the gate caps and reports it)
     for slug in _slugs(args):
         bank = IB.normalise_bank(store.read_ideabank(slug))
-        new, c = AS.intake(bank, refs, slug, now, min_resonance=cfg["ai_min_resonance"], min_relevance=min_rel, max_new=cfg["ai_max_new_per_run"], wildcard_min_resonance=cfg["wildcard_min_resonance"])
+        new, c = AS.intake(bank, refs, slug, now, min_resonance=cfg["ai_min_resonance"], min_relevance=min_rel, max_new=cfg["ai_max_new_per_run"], wildcard_min_resonance=cfg["wildcard_min_resonance"], reuse=reuse)
+        print(f"duplicate gate: {slug}: AI scout: read {len(refs)} reference(s) -> already in this bank {c['already']} -> same mechanism and angle {c['same_mechanism']} -> reference reuse capped {c['reuse_capped']} -> ambiguous stored-labelled {c['ambiguous']} -> genuinely new stored {c['added']}")
         if new:
             store.write_ideabank(slug, bank)
         total += len(new)
         print(f"secondary intake: {slug}: {c['added']} AI scout item(s) added to the Idea Bank as 'AI scout angle: ...' ({c['wildcard']} labelled wildcard); skipped: {c['already']} already there, {c['below_resonance']} under the resonance line {cfg['ai_min_resonance']}, {c['not_adapted']} not adapted for this brand; {len(refs)} Inspiration reference(s) read")
+    if reuse:
+        multi = sum(1 for n in reuse.values() if n > 1)
+        print(f"duplicate gate: AI scout reuse: {sum(reuse.values())} row(s) came from {len(reuse)} unique reference(s); {multi} reference(s) fed more than one brand (each brand adapts a reference once; the cap per run is in quality.yaml duplicate_gate.reference_reuse_cap)")
     print(f"SECONDARY_ADDED={total}")
     return 0
 

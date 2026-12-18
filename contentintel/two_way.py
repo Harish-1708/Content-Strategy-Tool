@@ -88,3 +88,11 @@ def apify_cap_line(usage, month, cap=None):
     if used >= cap:
         return f"APIFY CAP REACHED: {used:g} of {cap} items used in {month} (shared by Collect and Voice); Apify routes are paused until the month resets, so Apify-only sources (Reddit, X, LinkedIn reads) are expected to be thin or skipped; the browser, API and archive routes carry on"
     return f"Apify allowance {month}: {used:g} of {cap} items used ({cap - used:g} left)"
+
+
+def apify_gateway_lines(usage, month, today, cap=None, serving=None, readings=None):
+    """FOLLOW-UP 54: the gateway's account printed with the cap line: month to date by feature against its reserve, the surplus left, and one line per key (account, lapse date, items served)."""
+    from . import apify_gateway as GW, apify_budget as AB
+    cfg = GW.load_config()
+    total = cap or AB.shared_items(AB.WORKING_KEYS)
+    return GW.report_lines(usage, month, today, cfg, total) + GW.key_lines(cfg, today, serving, readings)

@@ -201,6 +201,9 @@ def format_results(results, environ=None):
     passed = sum(r["status"] == "passed" for r in results)
     failed = sum(r["status"] == "failed" for r in results)
     lines.append(f"  {passed} passed, {failed} failed, {len(results) - passed - failed} skipped")
+    capped_out = [r for r in results if r["status"] == "skipped" and "cap-blocked" in str(r.get("detail"))]
+    if capped_out:                                                                        # FOLLOW-UP 54: a cap skip is never a fail and never hidden inside a green
+        lines.append(f"  Apify routes NOT TESTED this month: cap ({len(capped_out)}: " + ", ".join(f"{r['source']}/{r['route']}" for r in capped_out) + "); these are not failures, the route is simply unproven until the cap allows a read")
     lines += denominator_lines(results)
     lines += checked_lines(results)
     lines += fallback_lines(results)

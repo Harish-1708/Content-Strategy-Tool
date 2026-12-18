@@ -73,9 +73,13 @@ def build_item(ref, slug, idea_id, now, min_relevance):
     return item
 
 
-def intake(bank, refs, slug, now, *, min_resonance=50, min_relevance=50, max_new=20, wildcard_min_resonance=60):
+def intake(bank, refs, slug, now, *, min_resonance=50, min_relevance=50, max_new=20, wildcard_min_resonance=60, gate_cfg=None, reuse=None, judge=None):
     """Add the adapted references to `bank`. Returns (new ids, counts). Items already there (by reference id or look-alike fingerprint) are skipped, never re-added or changed."""
-    counts = {"added": 0, "wildcard": 0, "already": 0, "below_resonance": 0, "not_adapted": 0}
+    counts = {"added": 0, "wildcard": 0, "already": 0, "below_resonance": 0, "not_adapted": 0, "same_mechanism": 0, "ambiguous": 0, "reuse_capped": 0, "judged_same": 0, "judged_different": 0}
+    from . import dupgate as DG
+    gate_cfg = gate_cfg or DG.load_config(str(Path(__file__).resolve().parent.parent / "quality.yaml"))
+    gate = DG.Gate(bank, gate_cfg)                                                       # FOLLOW-UP 54: the same layered gate, mechanism layer for AI scout items
+    reuse = reuse if reuse is not None else {}
     known = {i.get("source_item_id") for i in bank["items"].values()}
     seen = {i.get("fingerprint") for i in bank["items"].values() if i.get("fingerprint")}
     new = []
@@ -102,6 +106,26 @@ def intake(bank, refs, slug, now, *, min_resonance=50, min_relevance=50, max_new
         if item["fingerprint"] in seen:
             counts["already"] += 1
             continue
+        ref_id = str(ref.get("id") or "")
+        if gate_cfg["enabled"] and ref_id and reuse.get(ref_id, 0) >= gate_cfg["reference_reuse_cap"]:
+            counts["reuse_capped"] += 1                                                  # one reference may feed at most this many brands in a run; counted, never silent
+            continue
+        verdict = gate.classify_mechanism(item, judge)
+        if verdict.kind in ("exact", "near"):
+            counts["same_mechanism"] += 1
+            original = gate.items.get(verdict.original)
+            if original is not None and gate_cfg["merge_signal"]:
+                DG.merge_signal(original, item, now, f"AI scout reference {ref_id}")
+            continue
+        if verdict.kind == "ambiguous":
+            DG.label(item, verdict)
+            counts["ambiguous"] += 1
+        elif verdict.layer.startswith("mechanism (judge"):
+            counts["judged_different"] += 1
+            DG.label(item, verdict)
+        if ref_id:
+            reuse[ref_id] = reuse.get(ref_id, 0) + 1
+        gate.register(item)
         bank["next"] += 1
         bank["items"][item["id"]] = item
         seen.add(item["fingerprint"])

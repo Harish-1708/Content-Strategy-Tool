@@ -1,0 +1,190 @@
+"""FOLLOW-UP 54: the Apify gateway. One shared 2900 counter let Collect starve Voice and Acceptance (#101 Swoveralls refused, #55 red). Now every read names its feature; a feature
+may always spend its own monthly reserve, may borrow only from a shared surplus (never from another feature's unused reserve) with a per-run borrow cap, and the unused reserves
+fall into the surplus in the last days of the month. A read that does not fit is refused BEFORE any spend with one loud line naming the feature, the ask, what is left and who answered instead.
+The total cap is still the hard stop."""
+import calendar
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+FEATURES = ("collect", "voice", "acceptance", "inspiration", "other")
+ALIASES = {"observatory": "other", "reviews": "other", "research": "other", "sessions_read": "other", "footage": "collect", "facebook": "collect", "reddit": "collect", "reddit_backup": "collect"}
+DEFAULTS = {"enabled": True, "total": 2900, "explicit_reserves": False, "reserve": {"collect": 1200, "voice": 700, "acceptance": 400, "inspiration": 200, "other": 200},
+            "surplus": 200, "borrow_cap_per_run": 0.25, "release_unused_days_before_month_end": 3}
+CONFIG = str(Path(__file__).resolve().parent.parent / "apify_gateway.yaml")
+_ACTIVE = [None]
+_RUN_BORROW = {}
+
+
+class UnknownFeature(ValueError):
+    """An Apify read that names no known feature is refused loudly, never spent under a guess."""
+
+
+def canonical(feature):
+    name = str(feature or "").strip().lower()
+    name = ALIASES.get(name, name)
+    if name not in FEATURES:
+        raise UnknownFeature(f"Apify read refused: feature {feature!r} is not one of {', '.join(FEATURES)}; every Apify read must name its feature (apify_gateway.yaml)")
+    return name
+
+
+def set_feature(feature):
+    _ACTIVE[0] = canonical(feature)
+    return _ACTIVE[0]
+
+
+def active():
+    return _ACTIVE[0]
+
+
+def reset_run():
+    _RUN_BORROW.clear()
+
+
+def load_config(path=CONFIG):
+    cfg = {**DEFAULTS, "reserve": dict(DEFAULTS["reserve"])}
+    try:
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        data = {}
+    given = data.get("gateway") or {}
+    for key in ("enabled", "explicit_reserves"):
+        if isinstance(given.get(key), bool):
+            cfg[key] = given[key]
+    for key in ("total", "surplus", "release_unused_days_before_month_end"):
+        if isinstance(given.get(key), int) and not isinstance(given.get(key), bool) and given[key] >= 0:
+            cfg[key] = given[key]
+    if isinstance(given.get("borrow_cap_per_run"), (int, float)) and 0 <= given["borrow_cap_per_run"] <= 1:
+        cfg["borrow_cap_per_run"] = float(given["borrow_cap_per_run"])
+    for name, value in (given.get("reserve") or {}).items():
+        if name in FEATURES and isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            cfg["reserve"][name] = value
+    cfg["keys"] = [k for k in (data.get("keys") or []) if isinstance(k, dict) and k.get("name")]
+    return cfg
+
+
+def plan(cfg, total=None):
+    """{feature: reserve items} and the surplus. A changed total re-splits every reserve in the same proportions unless the owner wrote explicit reserves."""
+    reserves, surplus = dict(cfg["reserve"]), int(cfg["surplus"])
+    asked = int(total if total is not None else cfg["total"])
+    base = sum(reserves.values()) + surplus
+    if not cfg["explicit_reserves"] and base and asked != base:
+        factor = asked / base
+        reserves = {k: int(v * factor) for k, v in reserves.items()}
+        surplus = int(surplus * factor)
+    return reserves, surplus
+
+
+def feature_used(usage, month, feature):
+    return (usage.get("months", {}).get(month, {}) or {}).get(f"apify_feat_{feature}_items", 0)
+
+
+def total_used(usage, month):
+    return (usage.get("months", {}).get(month, {}) or {}).get("apify_items", 0)
+
+
+def days_left(today, month):
+    y, m = int(month[:4]), int(month[5:7])
+    last = calendar.monthrange(y, m)[1]
+    d = today if isinstance(today, date) else date.fromisoformat(str(today)[:10])
+    return max(0, last - d.day)
+
+
+class Decision:
+    def __init__(self, feature, ask, allowed, reserve_left, surplus_left, from_reserve, from_surplus, released, line, blocked):
+        self.feature, self.ask, self.allowed, self.reserve_left, self.surplus_left = feature, ask, allowed, reserve_left, surplus_left
+        self.from_reserve, self.from_surplus, self.released, self.line, self.blocked = from_reserve, from_surplus, released, line, blocked
+
+
+def preflight(feature, ask, usage, month, today, cfg=None, total=None):
+    """How many of `ask` items this feature may read now, from its own reserve first and then from the surplus, and one plain line saying so."""
+    cfg = cfg or load_config()
+    feature = canonical(feature)
+    reserves, surplus_total = plan(cfg, total)
+    cap_total = int(total if total is not None else cfg["total"])
+    hard_left = max(0, cap_total - total_used(usage, month))
+    used = {f: feature_used(usage, month, f) for f in FEATURES}
+    own_left = max(0, reserves[feature] - used[feature])
+    borrowed_all = sum(max(0, used[f] - reserves[f]) for f in FEATURES)
+    surplus_left = max(0, surplus_total - borrowed_all)
+    released = 0
+    if days_left(today, month) <= int(cfg["release_unused_days_before_month_end"]):
+        released = sum(max(0, reserves[f] - used[f]) for f in FEATURES if f != feature)       # in the last days the other features' unused reserves are free for anyone
+        surplus_left += released
+    borrow_room = max(0, int(surplus_total * float(cfg["borrow_cap_per_run"])) - _RUN_BORROW.get(feature, 0)) if surplus_total else 0
+    if released:
+        borrow_room += released
+    from_reserve = min(ask, own_left)
+    from_surplus = min(ask - from_reserve, surplus_left, borrow_room)
+    allowed = min(from_reserve + from_surplus, hard_left)
+    from_reserve = min(from_reserve, allowed)
+    from_surplus = allowed - from_reserve
+    blocked = allowed <= 0 and ask > 0
+    if not cfg["enabled"]:
+        allowed, from_reserve, from_surplus, blocked = min(ask, hard_left), min(ask, hard_left), 0, hard_left <= 0 and ask > 0
+    line = (f"Apify gateway: {feature}: asked {ask}, may read {allowed} (taking {from_reserve} from its own reserve of {reserves[feature]} ({own_left} left) and {from_surplus} from the surplus ({surplus_left} left"
+            + (f", {released} released from unused reserves in the last {cfg['release_unused_days_before_month_end']} days of the month" if released else "") + f"); all Apify use {total_used(usage, month):g} of {cap_total})")
+    if blocked or allowed < ask:
+        why = (f"the month's whole cap is used up ({total_used(usage, month):g} of {cap_total})" if hard_left <= 0 else
+               f"{feature} has used {used[feature]:g} of its {reserves[feature]} reserve and the surplus cannot cover the rest")
+        line += f". {'NO READ MADE' if blocked else 'READ CUT'}: {why}; the next route answers instead (archive, cookies, browser or free route)"
+    return Decision(feature, ask, allowed, own_left, surplus_left, from_reserve, from_surplus, released, line, blocked)
+
+
+def note_borrow(feature, n):
+    _RUN_BORROW[feature] = _RUN_BORROW.get(feature, 0) + int(n)
+
+
+def charge_feature(usage, month, feature, n):
+    """Count n items against the feature (the shared counter is charged by the caller as before)."""
+    months = usage.setdefault("months", {}).setdefault(month, {})
+    name = f"apify_feat_{feature}_items"
+    months[name] = round(months.get(name, 0) + n, 4)
+
+
+def charge_active(usage, month, n):
+    """Called from Ledger.charge('apify_items'): the active feature gets the items; a read with no feature set is counted as 'unassigned' and said, never lost."""
+    feature = _ACTIVE[0] or "unassigned"
+    months = usage.setdefault("months", {}).setdefault(month, {})
+    name = f"apify_feat_{feature}_items"
+    months[name] = round(months.get(name, 0) + n, 4)
+
+
+def report_lines(usage, month, today, cfg=None, total=None):
+    """Month-to-date by feature against its reserve, the surplus left, and what is released."""
+    cfg = cfg or load_config()
+    reserves, surplus_total = plan(cfg, total)
+    used = {f: feature_used(usage, month, f) for f in FEATURES}
+    unassigned = (usage.get("months", {}).get(month, {}) or {}).get("apify_feat_unassigned_items", 0)
+    borrowed = sum(max(0, used[f] - reserves[f]) for f in FEATURES)
+    lines = ["Apify month to date by feature (items used / own reserve): " + ", ".join(f"{f} {used[f]:g}/{reserves[f]}" for f in FEATURES)
+             + f"; surplus {max(0, surplus_total - borrowed)} of {surplus_total} left" + (f"; counted before this gateway existed or with no feature named: {unassigned:g}" if unassigned else "")
+             + f"; all Apify use {total_used(usage, month):g} of {int(total if total is not None else cfg['total'])}"]
+    if days_left(today, month) <= int(cfg["release_unused_days_before_month_end"]):
+        lines.append(f"Apify month end: {days_left(today, month)} day(s) left, so unused reserves are released into the surplus now ({sum(max(0, reserves[f] - used[f]) for f in FEATURES)} item(s))")
+    return lines
+
+
+def key_lines(cfg, today, serving=None, readings=None):
+    """Per key: name, account, lapse date (from apify_gateway.yaml, never hardcoded), items it served this run, and money left where it was read. Soonest lapse is spent first."""
+    keys = list(cfg.get("keys") or [])
+    day = str(today)[:10]
+
+    def lapse(k):
+        return str(k.get("lapses") or "9999-12-31")
+    ordered = sorted(keys, key=lapse)
+    out = []
+    for i, k in enumerate(ordered):
+        text = str(k.get("lapses") or "")
+        state = "no lapse date set" if not text else ("LAPSED" if text < day else f"lapses {text}")
+        served = (serving or {}).get(k["name"], 0)
+        money = (readings or {}).get(k["name"])
+        out.append(f"  Apify key {k['name']} ({k.get('secret', '')}; account {k.get('account') or 'not set in apify_gateway.yaml'}): {state}; served {served} item(s) this run"
+                   + (f"; ${money:.2f} left" if money is not None else "") + ("; spent first (lapses soonest)" if i == 0 and text else ""))
+    return out
+
+
+def acceptance_slice_line(usage, month, today, cfg=None):
+    d = preflight("acceptance", 1, usage, month, today, cfg)
+    return "" if not d.blocked else "Apify routes NOT TESTED this month: cap (Acceptance reserve and surplus are used up); this is not a failure of any route"
