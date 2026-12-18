@@ -12,10 +12,10 @@
   "slideshow 7": "https://drive.google.com/file/d/1WPsGrJ7H3lCrVQy-hiAz1Jut0Iu1G4gD/view",
   "slideshow 8": "https://drive.google.com/file/d/1mO8HPfXtKAFrqI7hK2-ce5HUKGXMtyFE/view"
  },
- "ended": "2026-12-18T04:43:43.768000Z",
+ "ended": "2026-12-18T12:56:19.754000Z",
  "run": "openmontage-swoveralls-2026-12-18",
- "seconds": 77.768,
- "started": "2026-12-18T04:42:26Z",
+ "seconds": 69.754,
+ "started": "2026-12-18T12:55:10Z",
  "status": "complete",
  "steps": [
   {
@@ -61,7 +61,7 @@
    "note": "",
    "output": "8 clip(s) made, 0 failed",
    "provider": "",
-   "seconds": 58.694,
+   "seconds": 62.073,
    "status": "ok",
    "step": "render",
    "tool": "storyboard slideshow"
@@ -73,7 +73,7 @@
    "note": "",
    "output": "8 of 8 clip(s) have a readable length",
    "provider": "",
-   "seconds": 0.263,
+   "seconds": 0.38,
    "status": "ok",
    "step": "quality gate",
    "tool": "clip length"
