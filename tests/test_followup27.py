@@ -73,8 +73,8 @@ def _write(store, swov, ruleset, claude, ask, settings=None):
     return BR.write_brief(claude, swov, ask, items_of(store), products_for(store, ruleset), ruleset, settings or IB.IdeaBankSettings(), IB.ClaudeBudget(store, NOW, 100))
 
 
-TWO_BAD = good_brief(concepts=[concept(hook="Sweatpants — wow"), concept(name="Second", hook="Dad — wow")])
-ONE_BAD = good_brief(concepts=[concept(hook="Sweatpants that zip up"), concept(name="Second", hook="Dad — wow")])
+TWO_BAD = good_brief(concepts=[concept(hook="Sweatpants wow!"), concept(name="Second", hook="Dad wow!")])
+ONE_BAD = good_brief(concepts=[concept(hook="Sweatpants that zip up"), concept(name="Second", hook="Dad wow!")])
 
 
 def test_the_repair_runs_until_no_error_is_left_not_once(store, swov, ruleset):
@@ -88,7 +88,7 @@ def test_the_repair_stops_when_a_pass_changes_nothing_or_makes_it_worse(store, s
     claude = claude_with(TWO_BAD, TWO_BAD, good_brief())
     _, violations, notes, calls = _write(store, swov, ruleset, claude, "Father's Day")
     assert len(violations) == 2 and calls == 2 and len(claude.json_answers) == 1                  # no third call: the same two errors came back
-    worse = good_brief(concepts=[concept(hook="a — b"), concept(name="S", hook="c — d"), concept(name="T", hook="e — f")])
+    worse = good_brief(concepts=[concept(hook="a b!"), concept(name="S", hook="c d!"), concept(name="T", hook="e f!")])
     claude = claude_with(ONE_BAD, worse, good_brief())
     _, violations, notes, calls = _write(store, swov, ruleset, claude, "Father's Day")
     assert len(violations) == 1 and calls == 2 and "the repair made the brief worse and was not used" in notes and len(claude.json_answers) == 1

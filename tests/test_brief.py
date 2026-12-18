@@ -258,7 +258,7 @@ def claude_with(*answers):
     return c
 
 
-BAD = good_brief(concepts=[concept(hook="Sweatpants — wow!")])
+BAD = good_brief(concepts=[concept(hook="Sweatpants wow!", script="Show the zip!")])          # two errors a typographic swap cannot fix (FOLLOW-UP 55: a dash is swapped before the first check)
 
 
 def test_a_brief_that_passes_is_one_call_and_no_repair(store, swov, ruleset):
@@ -272,13 +272,13 @@ def test_rule_breaking_is_sent_back_once_and_the_fixed_brief_is_used(store, swov
     (brief, violations, notes, calls), budget = write(store, swov, ruleset, claude)
     assert violations == [] and calls == 2 and notes == ["one repair pass: 0 rule error(s) and 0 warning(s) left (rules and claims only; the validator bank and the reviewer run after the repair and are counted in the summary line)"] and brief["concepts"][0]["hook"] == "Sweatpants that secretly zip up into a full outfit"
     system, user, _ = claude.json_calls[1]
-    assert "Problems to fix:\n- concept 1 (Comfort switch) hook: Contains em dash (1x)" in user and "exclamation point" in user and "Rules:" in user and "Brief:" in user and "keeping everything else word for word" in system
+    assert "Problems to fix:\n- concept 1 (Comfort switch) hook: Contains exclamation point (1x)" in user and "Rules:" in user and "Brief:" in user and "keeping everything else word for word" in system and "Rules:" in user and "Brief:" in user and "keeping everything else word for word" in system
 
 
 def test_a_repair_that_makes_things_worse_is_not_used(store, swov, ruleset):
-    worse = good_brief(concepts=[concept(hook="Sweatpants — wow!", script="a!"), concept(hook="b!")])
+    worse = good_brief(concepts=[concept(hook="Sweatpants wow!", script="a!"), concept(hook="b!")])
     (brief, violations, notes, calls), _ = write(store, swov, ruleset, claude_with(BAD, worse))
-    assert brief["concepts"][0]["hook"] == "Sweatpants — wow!" and len(brief["concepts"]) == 1 and "the repair made the brief worse and was not used" in notes and len(violations) == 2
+    assert brief["concepts"][0]["hook"] == "Sweatpants wow!" and len(brief["concepts"]) == 1 and "the repair made the brief worse and was not used" in notes and len(violations) == 2
 
 
 def test_a_failed_repair_keeps_the_first_version_and_says_so(store, swov, ruleset):
@@ -512,7 +512,7 @@ def test_a_brief_that_still_breaks_a_rule_is_marked_needs_review_and_says_what(s
     record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(BAD, BAD)})
     assert record["status"] == "needs review" and len(record["violations"]) == 2
     _, text, _ = read_docx((tmp_path / "data" / "swoveralls" / "briefs" / "BR-0001.docx").read_bytes())
-    assert "[error] concept 1 (Comfort switch) hook: Contains em dash" in text
+    assert "[error] concept 1 (Comfort switch) hook: Contains exclamation point" in text
 
 
 def test_the_file_goes_to_the_brands_briefs_folder_in_drive_and_the_link_is_kept(store, swov, ruleset, usable):

@@ -64,7 +64,7 @@ def test_the_password_fallback_setting_says_it_is_gated_by_the_stealth_identity_
 
 
 def test_an_apify_skip_for_a_missing_key_names_every_key_looked_at_so_it_cannot_be_mistaken_for_a_probe_that_was_never_wired():
-    assert cli.NO_APIFY_KEY == "no key: set APIFY_TOKEN (none of APIFY_TOKEN, APIFY_TOKEN_2, APIFY_TOKEN_3, APIFY_TOKEN_4 is set in this step: the skip is about the environment of the step, not about a probe)"
+    assert cli.NO_APIFY_KEY == "no key: set APIFY_TOKEN (none of APIFY_TOKEN, APIFY_TOKEN_2, APIFY_TOKEN_3, APIFY_TOKEN_4, APIFY_TOKEN_5 is set in this step: the skip is about the environment of the step, not about a probe)"
     text = Path("contentintel/cli.py").read_text(encoding="utf-8")
     assert text.count("= NO_APIFY_KEY") == 2 and 'if apify is None:' in text
     wf = Path(".github/workflows/acceptance.yml").read_text(encoding="utf-8")

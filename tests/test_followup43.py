@@ -1003,7 +1003,7 @@ def test_a_voice_reddit_ask_is_never_larger_than_what_is_left_of_the_shared_coun
     asked.clear()
     lane2 = VOICE.ApifyVoice(Fake(), led2, per_run=160, monthly=1000, shared_cap=1900, normalize=lambda s, raw: (raw, 0), day="2026-12-14", keys=4)
     lane2.run("sweatpants", share=0, reddit_backup=True)
-    assert asked == [("trudax/reddit-scraper-lite", 7)], asked                         # Reddit is asked for 7 (what is left), never its usual 10
+    assert asked == [("trudax/reddit-scraper-lite", 1)], asked                         # FOLLOW-UP 55: Voice may read only its own reserve's share of what is left (the other features' reserves are protected), so Reddit is asked for 1, never its usual 10
     assert lane2.shared_room() == 0                                                       # the 7 it read were charged: nothing is left, nothing passed
 
 
@@ -1019,8 +1019,8 @@ def test_the_voice_usage_line_says_loudly_when_the_shared_cap_was_passed_and_is_
 
 def test_the_shared_cap_is_collects_1900_plus_voices_own_1000_so_voice_can_never_block_collect():
     from contentintel import apify_budget as AB, collectors as C
-    assert AB.shared_items() == 2900 == C.DEFAULT_COLLECTORS["apify"]["monthly_items"]
-    assert AB.shared_items() - AB.items("voice") == AB.items("collect") + AB.COLLECT_RAISE == 1900             # whatever Voice uses (at most its 1000), Collect keeps 1900
+    assert AB.shared_items() == 3625 == C.DEFAULT_COLLECTORS["apify"]["monthly_items"] and AB.shared_items(4) == 2900
+    assert AB.shared_items(4) - AB.items("voice", 4) == AB.items("collect", 4) + AB.COLLECT_RAISE == 1900             # whatever Voice uses (at most its 1000), Collect keeps 1900
     assert (AB.items("collect") + AB.COLLECT_RAISE + AB.items("voice")) * 0.005 <= AB.MONTH_USD_PER_KEY * AB.WORKING_KEYS      # the money is inside the 20.00 plan at the highest item price
 
 
@@ -1152,7 +1152,7 @@ def test_the_acceptance_apify_probe_is_refused_at_the_shared_cap_and_counted_whe
     fake = _fake_pool()
     monkeypatch.setattr(apify_mod, "build_apify", lambda env: fake)
     store = Store(tmp_path / "data")
-    store.save_usage({"months": {"2026-12": {"apify_items": 2900}}, "lifetime": {}})
+    store.save_usage({"months": {"2026-12": {"apify_items": 3625}}, "lifetime": {}})
     ctx = cli._acceptance_context(Args, store, W.REG, "2026-12-15T10:00:00Z")
     check = ctx.observatory_checks[("x_posts", "apify")]
     try:
@@ -1160,7 +1160,7 @@ def test_the_acceptance_apify_probe_is_refused_at_the_shared_cap_and_counted_whe
         raise AssertionError("the probe read with the cap used up")
     except Exception as exc:                                                                  # FOLLOW-UP 54: a cap block is a Skipped (NOT TESTED), never a failed route
         from contentintel.acceptance import Skipped
-        assert isinstance(exc, Skipped) and "NOT TESTED, cap-blocked (not a route failure)" in str(exc) and "all Apify use 2900 of 2900" in str(exc)
+        assert isinstance(exc, Skipped) and "NOT TESTED, cap-blocked (not a route failure)" in str(exc) and "all Apify use 3625 of 3625" in str(exc)
     assert fake.calls == []
     store.save_usage({"months": {"2026-12": {"apify_items": 10}}, "lifetime": {}})
     n, line = check()

@@ -279,7 +279,7 @@ def test_the_apify_cap_is_raised_to_2900_collect_1900_plus_voice_1000_from_the_r
     from contentintel import apify_budget as AB
     from contentintel import collectors as C
     cfg = yaml.safe_load((ROOT / "research.yaml").read_text(encoding="utf-8"))["collectors"]["apify"]
-    assert cfg["monthly_items"] == C.DEFAULT_COLLECTORS["apify"]["monthly_items"] == AB.shared_items() == AB.items("collect") + AB.COLLECT_RAISE + AB.items("voice") == 2900
+    assert cfg["monthly_items"] == C.DEFAULT_COLLECTORS["apify"]["monthly_items"] == AB.shared_items() == AB.items("collect", AB.WORKING_KEYS) + AB.raise_for(AB.WORKING_KEYS) + AB.items("voice", AB.WORKING_KEYS) == 3625
     assert cfg["items_per_run"] == 30 and cfg["max_cost_per_run_usd"] == 1.0 and AB.plan(4)["collect"]["per_day"] == 160
     assert AB.COLLECT_RAISE * AB.COST_PER_ITEM["collect"] <= AB.plan(4)["reserve"]["usd"] and AB.plan(4)["voice"]["items"] == 1000
 

@@ -255,10 +255,10 @@ def test_a_feature_at_its_reserve_cannot_touch_another_features_reserve():
 def test_surplus_borrowing_is_capped_per_run_and_only_after_the_own_reserve():
     GW.reset_run()
     cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
-    d = GW.preflight("collect", 400, _usage(collect=1150), "2026-12", "2026-12-10", cfg)
-    assert d.from_reserve == 50 and d.from_surplus == 50 and d.allowed == 100                # 25% of the 200 surplus a run
-    GW.note_borrow("collect", 50)
-    assert GW.preflight("collect", 400, _usage(collect=1200), "2026-12", "2026-12-10", cfg).allowed == 0
+    d = GW.preflight("collect", 400, _usage(collect=1450), "2026-12", "2026-12-10", cfg)
+    assert d.from_reserve == 50 and d.from_surplus == 62 and d.allowed == 112                # 25% of the 250 surplus a run (FOLLOW-UP 55: five keys, reserve 1500)
+    GW.note_borrow("collect", 62)
+    assert GW.preflight("collect", 400, _usage(collect=1500), "2026-12", "2026-12-10", cfg).allowed == 0
 
 
 def test_unused_reserves_are_released_only_in_the_last_days_of_the_month():
@@ -282,9 +282,9 @@ def test_an_unknown_feature_is_refused_loudly():
 def test_changing_the_total_resplits_every_reserve_in_the_same_proportions_unless_explicit():
     cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
     reserves, surplus = GW.plan(cfg, 1450)
-    assert reserves["collect"] == 600 and reserves["voice"] == 350 and surplus == 100
+    assert reserves["collect"] == 600 and reserves["voice"] == 350 and surplus == 100                          # half of the five-key split (1500 / 875 / 250)
     reserves2, _ = GW.plan({**cfg, "explicit_reserves": True}, 1450)
-    assert reserves2["collect"] == 1200
+    assert reserves2["collect"] == 1500
 
 
 def test_the_keys_are_listed_soonest_lapse_first_from_the_config_never_hardcoded():
@@ -467,7 +467,7 @@ def test_the_new_files_are_in_the_matrix_and_the_controls_are_on():
     matrix = (ROOT / "docs/platform/integration-matrix.md").read_text(encoding="utf-8")
     assert "contentintel/apify_gateway.py" in matrix
     cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
-    assert cfg["enabled"] is True and sum(cfg["reserve"].values()) + cfg["surplus"] == cfg["total"] == 2900
+    assert cfg["enabled"] is True and sum(cfg["reserve"].values()) + cfg["surplus"] == cfg["total"] == 3625 == cfg["items_per_key"] * len(cfg["keys"])
     assert (ROOT / "quality.yaml").read_text(encoding="utf-8").count("hold_unverified_claims: true") == 1
 
 

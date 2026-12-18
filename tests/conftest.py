@@ -186,3 +186,10 @@ def _session_debug_goes_to_a_temporary_folder(tmp_path, monkeypatch):
     """FOLLOW-UP 32: the session checks write their debug evidence to debug/session-debug; a test must never leave files in the repository."""
     from contentintel import session_live
     monkeypatch.setattr(session_live, "DEBUG_DIR", tmp_path / "session-debug")
+
+
+@pytest.fixture(autouse=True)
+def _tests_never_write_into_the_real_run_summary(monkeypatch):
+    """FOLLOW-UP 55 (Tests #1611): a test that exercised the slice-summary code wrote 'SLICE 2/12: NEVER STARTED ITS CHECKS' into the REAL step summary of the Tests run on GitHub (GITHUB_STEP_SUMMARY is set there), so the run looked as if a sabotage slice had failed. No test writes to the real summary or the real slice files; a test that needs them sets them itself."""
+    for name in ("GITHUB_STEP_SUMMARY", "SABOTAGE_SLICE_JSON", "SABOTAGE_CATCH_JSON"):
+        monkeypatch.delenv(name, raising=False)
