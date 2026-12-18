@@ -10,7 +10,7 @@ U68 = [
     ('u68-r-public-human', 'contentintel/browser.py', 'return Human(human_block, viewport=viewport) if cookies and resolve_human(human_block)["enabled"] else None', 'return Human(human_block, viewport=viewport) if resolve_human(human_block)["enabled"] else None', 'a public session browses slowly too'),
     ('u68-r-human-off', 'contentintel/browser.py', 'return Human(human_block, viewport=viewport) if cookies and resolve_human(human_block)["enabled"] else None', 'return Human(human_block, viewport=viewport) if cookies else None', "the owner's off switch is ignored"),
     ('u68-r-rank', 'contentintel/main_page.py', 'looks_regional(brand, c), PM.sort_key', 'False, PM.sort_key', 'regional pages are not ranked last'),
-    ('u68-r-extra-secret', 'contentintel/cli.py', '"APIFY_TOKEN_4", "SERPER_API_KEY")', '"APIFY_TOKEN_4")', "the log does not list Serper's key"),
+    ('u68-r-extra-secret', 'contentintel/cli.py', '"APIFY_TOKEN_5", "SERPER_API_KEY")', '"APIFY_TOKEN_5")', "the log does not list Serper's key"),
     ('u68-r-basic', 'contentintel/main_page.py', 'f"https://mbasic.facebook.com/{slug}", plugin]', 'plugin]', 'the basic address is never tried'),
     ('u68-r-renormalise', 'contentintel/main_page.py', '            found += list(search(query.format(name=name)) or [])                   # the raw results', '            found += candidates_from(search(query.format(name=name)))                   # the raw results', 'candidates are normalised twice and lose their slug'),
     ('u68-r-pageid-search', 'contentintel/research_tools.py', '    if not found or getattr(args, "cross_check", False):', '    if False:', 'pageid never searches for the numeric id'),

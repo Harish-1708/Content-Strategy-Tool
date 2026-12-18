@@ -352,7 +352,7 @@ U70 = [
     ('u73-dr-hover', 'contentintel/collectors.py', 'if not clicked and callable(hover) and hover(selectors):', 'if False:', 'the More tools submenu is never hovered'),
     ('u73-br-force', 'contentintel/browser.py', 'loc.first.click(force=True, timeout=3000)                      # the hit-target check off', 'raise RuntimeError("x")', 'a blocked menu item is never force-clicked'),
     ('u73-pr-hf', 'ai_providers.yaml', '  huggingface:\n    label: Hugging Face Router\n    enabled: false', '  huggingface:\n    label: Hugging Face Router\n    enabled: true', 'Hugging Face is switched on'),
-    ('u73-ab-keys4', 'contentintel/apify_budget.py', 'WORKING_KEYS = 4', 'WORKING_KEYS = 3', 'Collect is sized for three keys'),
+    ('u73-ab-keys4', 'contentintel/apify_budget.py', 'WORKING_KEYS = 5', 'WORKING_KEYS = 3', 'Collect is sized for three keys'),
     ('u73-pc-card', 'contentintel/ai/pricing.py', '"huggingface": "card required: no free tier since 2026-10-07', '"huggingface": "no card: no free tier since 2026-10-07', 'Hugging Face is recorded as no-card'),
     ('u73-pr-nvidia-rpm', 'ai_providers.yaml', '    limits:\n      requests_per_minute: 40\n    models:\n    - id: meta/llama-3.1-70b-instruct', '    limits:\n      requests_per_minute: 400\n    models:\n    - id: meta/llama-3.1-70b-instruct', "NVIDIA's rate limit is overstated"),
     ('u73f-fd-live', 'contentintel/ai/clients.py', 'if not live or wanted in live:', 'if True:', 'a pinned id that does not exist is used as it is'),
@@ -1536,7 +1536,7 @@ U88A = [
     ('u88-stock-wired', 'contentintel/batch3_cli.py', 'SCL.download(recorded, outdir / "stock", fetch or _fetch) if recorded else ({}, [])', '({}, [])', 'the slideshow ignores the recorded clips'),
     ('u88-decisions-retry', 'contentintel/sheets.py', 'ib.read_decisions(ws, call=_call)', 'ib.read_decisions(ws)', 'the Decisions read gives up at the first 429'),
     ('u88-decisions-cache', 'contentintel/sheets.py', '        cached = _load_decisions_cache(store, brand.slug)\n        if cached is None:', '        cached = None\n        if cached is None:', 'a failed read loses the last good Decisions'),
-    ('u88-tests-summary', '.github/workflows/tests.yml', '"### Tests: $(grep', '"### Tests (count): $(grep', 'the exact test count line is not in the summary'),
+    ('u88-tests-summary', '.github/workflows/tests.yml', 'echo "### Tests: ${result:-NO RESULT LINE', 'echo "### Tests (count): ${result:-NO RESULT LINE', 'the exact test count line is not in the summary'),
     ('u88-queue', '.github/workflows/brief.yml', 'group: catalogue-data', 'group: brief-${{ github.run_id }}', 'Brief runs write data while another run does'),
 ]
 
@@ -1805,7 +1805,7 @@ U103A = [
     ('u103-ib-voice', 'contentintel/ideabank.py', '        data, _gone = BG.quarantine_voice(brand.slug, data)', '        _gone = []', "the idea bank reads another brand's voice"),
     ('u103-ap-clamp', 'contentintel/voice.py', 'self.per_run // REDDIT_RUN_SHARE) - self.reddit_used), self.shared_room())', 'self.per_run // REDDIT_RUN_SHARE) - self.reddit_used))', 'a Reddit ask ignores what is left of the shared counter'),
     ('u103-ap-over', 'contentintel/research_tools.py', '> lane.shared_cap else ""))', '> lane.shared_cap + 99999 else ""))', 'going over the shared cap is not said'),
-    ('u103-ap-shared', 'contentintel/apify_budget.py', 'return items("collect", keys) + COLLECT_RAISE + items("voice", keys)', 'return items("collect", keys) + COLLECT_RAISE', "Voice's reads eat Collect's allowance again"),
+    ('u103-ap-shared', 'contentintel/apify_budget.py', 'return items("collect", keys) + raise_for(keys) + items("voice", keys)', 'return items("collect", keys) + raise_for(keys)', "Voice's reads eat Collect's allowance again"),
     ('u103-bf-wf', '.github/workflows/brand-fix.yml', 'python -m contentintel.brand_guard 2>&1 | tee', 'python -m contentintel.brand_guard --no-fix 2>&1 | tee', 'the Brand fix button only flags'),
 ]
 
@@ -1926,3 +1926,18 @@ U109A = [                                                                       
     ('u109-rot-advance', 'contentintel/rotation.py', 'return rotated, f"intake rotation: {slug}: this run\'s slice is new ({where}); the start moves by {step} each run", {"offset": offset + step,', 'return rotated, f"intake rotation: {slug}: this run\'s slice is new ({where}); the start moves by {step} each run", {"offset": offset,', 'the rotation never moves on, so the same slice is read every run'),
 ]
 
+
+U110A = [                                                                                 # Update 107 v54, follow-up 55: brief swap/refresh, own-brand themes, Apify five keys, tests/queue/provider-health reporting, inspiration time limit
+    ('u110-brief-refresh', 'contentintel/brief.py', 'found = refresh_after_swap(found, brief', 'found = found; _x = (refresh_after_swap, brief', 'stale typography findings survive the dash swap'),
+    ('u110-donts-exempt', 'contentintel/brief.py', '[v for v in found_here if v.rule != "banned_phrase"] if field == "donts" else found_here', 'found_here', 'banned words are flagged inside the donts list'),
+    ('u110-quality-own', 'contentintel/quality.py', 'for v in (w, w.rstrip("s"), w + "s")}', 'for v in (w,)}', 'a brand product word in the plural counts as a theme'),
+    ('u110-ph-split', 'contentintel/ai/provider_health.py', 'answers = [m for m in missing if (probes.get((pid, m)) or {}).get("ok")]', 'answers = []', 'pinned models that answer are called prune candidates'),
+    ('u110-queue-result', '.github/workflows/queue-watch.yml', 'actions: write', 'actions: read', 'lost scheduled runs are not restarted'),
+    ('u110-tests-exit', '.github/workflows/tests.yml', 'exit "$code"', 'exit 0', 'a red Tests step turns green'),
+    ('u110-gw-keys', 'contentintel/apify_budget.py', 'WORKING_KEYS = 5', 'WORKING_KEYS = 4', 'the shared cap ignores the fifth key'),
+    ('u110-key5', 'contentintel/apify.py', '"APIFY_TOKEN_5"', '"APIFY_TOKEN_X"', 'the fifth Apify key is never read'),
+    ('u110-collect-yt', '.github/workflows/collect.yml', 'YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}          # FOLLOW-UP 55 (Collect', 'YOUTUBE_API_KEY_OFF: ${{ secrets.YOUTUBE_API_KEY }}          # FOLLOW-UP 55 (Collect', 'the secondary loop has no YouTube key'),
+    ('u110-insp-deadline', 'contentintel/inspiration.py', '_end = time.monotonic()', '_end = time.monotonic() + 10 ** 9; _unused = (time.monotonic()', 'inspiration never stops at its time limit'),
+    ('u110-sec-fresh', 'contentintel/ai_secondary.py', 'def _is_fresh(ref, now, hours=36):', 'def _is_fresh(ref, now, hours=36):\n    return True', 'every reference counts as fresh'),
+    ('u110-conftest', 'tests/conftest.py', 'for name in ("GITHUB_STEP_SUMMARY", "SABOTAGE_SLICE_JSON"', 'for name in ("GITHUB_STEP_SUMMARY_OFF", "SABOTAGE_SLICE_JSON"', 'tests can write into the real run summary'),
+]
