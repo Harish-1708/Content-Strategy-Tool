@@ -30977,7 +30977,212 @@
     "model": "openai/gpt-oss-120b",
     "provider": "groq"
    }
+  },
+  "AR-0863": {
+   "created": "2026-12-18T04:53:18Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0863",
+   "item_ids": [
+    "web"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.9,
+      "evidence": [
+       "website: not known",
+       "public snippets: Summer Nostalgia Content Ideas ... evokes universal feelings of warmth and happiness",
+       "public snippets: Vintage Christmas Decorations ... nostalgia and showcasing vintage items"
+      ],
+      "key": "web",
+      "reason": "The company focuses on nostalgia content and has no indication of involvement in DeFi or snack products, so it is not a competitor of Defi Snacks.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0864": {
+   "created": "2026-12-18T04:53:18Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0864",
+   "item_ids": [
+    "web"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.7,
+      "evidence": [
+       "website: not known",
+       "name: web",
+       "public snippets describe generic content ideas about summer nostalgia, vintage Christmas decorations, and reuse of nostalgic visuals by any brand",
+       "rubric note: 3 items judged relevant with average relevance 87, but relevance to a brand does not establish a competing snack business"
+      ],
+      "key": "web",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "kilo"
+   }
+  },
+  "AR-0865": {
+   "created": "2026-12-18T04:53:18Z",
+   "data_class": "internal",
+   "decided_at": "2026-12-18T04:53:18Z",
+   "decided_by": "auto-judge: groq/openai/gpt-oss-120b 0.92 + requesty/requesty/google/gemma-4-31b-it 0.90",
+   "decision": "rejected",
+   "id": "AR-0865",
+   "item_ids": [
+    "web"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "two providers agreed at 0.8 or more; a person's decision replaces this one",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.92,
+      "evidence": [
+       "public snippets: Nostalgic Christmas Decorating Ideas and Memories ...",
+       "public snippets: Summer Nostalgia Content Ideas ...",
+       "public snippets: 65 Summer nostalgia ideas ..."
+      ],
+      "key": "web",
+      "reason": "The provided data only mentions nostalgic content ideas and no clothing or robe products, indicating it is not a competitor of DudeRobe.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "decided rejected automatically: groq/openai/gpt-oss-120b 0.92 + requesty/requesty/google/gemma-4-31b-it 0.90 (two providers agreed at 0.8 or more; a person's decision replaces this one)",
+   "reason_when_queued": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0866": {
+   "created": "2026-12-18T04:53:18Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0866",
+   "item_ids": [
+    "web"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.9,
+      "evidence": [
+       "Nostalgic Christmas Decorating Ideas and Memories",
+       "Summer Nostalgia Content Ideas",
+       "The mechanism of evoking nostalgia through visuals can be applied to various brands and products"
+      ],
+      "key": "web",
+      "reason": "The company provides content and marketing ideas regarding nostalgia rather than selling apparel or robes.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "requesty/google/gemma-4-31b-it",
+    "provider": "requesty"
+   }
+  },
+  "AR-0867": {
+   "created": "2026-12-18T04:53:18Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0867",
+   "item_ids": [
+    "web"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.55,
+      "evidence": [
+       "4 of its items were judged relevant for this brand (average relevance 85)",
+       "Public snippets discuss summer nostalgia content ideas, not product offerings"
+      ],
+      "key": "web",
+      "reason": "The data shows content relevance but provides no indication that the company sells products competing with Swoveralls.",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ]
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
+   }
+  },
+  "AR-0868": {
+   "created": "2026-12-18T04:53:18Z",
+   "data_class": "internal",
+   "decided_at": "",
+   "decided_by": "",
+   "decision": "",
+   "id": "AR-0868",
+   "item_ids": [
+    "web"
+   ],
+   "lane": "competitor_intelligence",
+   "note": "",
+   "output": {
+    "competitors": [
+     {
+      "confidence": 0.8,
+      "evidence": [
+       "website: not known",
+       "public snippets describe 'Summer Nostalgia Content Ideas', '65 Summer nostalgia ideas', and 'The Best Nostalgic Christmas Decorations for Your Home'",
+       "snippets concern content-marketing ideas and home decorations, not apparel or overalls",
+       "brand Swoveralls (swoveralls.com) is an apparel/sweater-overalls brand"
+      ],
+      "key": "web",
+      "relevant": false,
+      "suitability": "not_competitor"
+     }
+    ],
+    "reason": "web appears to be a content/decorations resource about nostalgia and holidays, with no evidence it sells clothing or competes with Swoveralls' apparel products."
+   },
+   "reason": "this lane requires human review",
+   "route": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "kilo"
+   }
   }
  },
- "next": 863
+ "next": 869
 }

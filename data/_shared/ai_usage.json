@@ -10695,6 +10695,11 @@
    },
    "groq": {
     "by_lane": {
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 2689
+     },
      "inspiration_scout_json": {
       "cost_usd": 0.0,
       "requests": 1,
@@ -10709,9 +10714,9 @@
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens_in": 1702,
-      "tokens_out": 1312
+      "requests": 4,
+      "tokens_in": 3267,
+      "tokens_out": 2436
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
@@ -10722,10 +10727,10 @@
     },
     "cost_usd": 0.0,
     "failures": 0,
-    "latency_ms": 2857,
-    "requests": 2,
-    "tokens_in": 2070,
-    "tokens_out": 1628
+    "latency_ms": 5760,
+    "requests": 5,
+    "tokens_in": 3635,
+    "tokens_out": 2752
    },
    "kilo": {
     "by_lane": {
@@ -10733,6 +10738,11 @@
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 25060
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 4433
      },
      "conflict_check_json": {
       "cost_usd": 0.0,
@@ -10769,17 +10779,17 @@
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 9,
-      "tokens_in": 7584,
-      "tokens_out": 11807
+      "requests": 12,
+      "tokens_in": 9070,
+      "tokens_out": 14754
      }
     },
     "cost_usd": 0.0,
-    "failures": 6,
-    "latency_ms": 238577,
-    "requests": 15,
-    "tokens_in": 17270,
-    "tokens_out": 28957
+    "failures": 7,
+    "latency_ms": 274822,
+    "requests": 18,
+    "tokens_in": 18756,
+    "tokens_out": 31904
    },
    "openrouter": {
     "by_lane": {
@@ -10921,6 +10931,11 @@
       "requests": 2,
       "tokens": 0
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 990
+     },
      "idea_score_json": {
       "cost_usd": 0.0,
       "requests": 3,
@@ -10930,17 +10945,17 @@
     "by_model": {
      "requesty/google/gemma-4-31b-it": {
       "cost_usd": 0.0,
-      "requests": 5,
-      "tokens_in": 4268,
-      "tokens_out": 5196
+      "requests": 6,
+      "tokens_in": 4723,
+      "tokens_out": 5731
      }
     },
     "cost_usd": 0.0,
     "failures": 2,
-    "latency_ms": 148004,
-    "requests": 5,
-    "tokens_in": 4268,
-    "tokens_out": 5196
+    "latency_ms": 164219,
+    "requests": 6,
+    "tokens_in": 4723,
+    "tokens_out": 5731
    },
    "zhipu": {
     "by_lane": {
