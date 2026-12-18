@@ -238,7 +238,260 @@
  "15022560804975": {
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "swoveralls-nightshade-plum",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "53160030011503": false,
+    "53160030044271": false,
+    "53160030077039": false,
+    "53160030109807": false,
+    "53160030142575": false,
+    "53160030175343": false,
+    "53160030208111": false
+   },
+   "body_text": "Limited Edition \"Nightshade Plum\" Colorway A deep, dusky plum that goes with everything you already refuse to take off. Dark enough to be sneaky-versatile, warm enough to feel like a hug. Pairs well with mood lighting, leftover takeout, and zero plans. Made in our signature butter soft fabric blend. Limited edition. When they're gone, they're gone. Super soft fabric blend of 95% Organic Cotton, 5% Spandex Inside-bib, secret front pocket with zipper closure Deep front bib and side pockets Jogger Pant Cuff Adjustable Straps Zipper fly Unisex Sizing",
+   "brand": "swoveralls",
+   "category": "core",
+   "content_hash": "70265d2da83ad452b56ed5eab860f841ffc299d2987ff7b83bf1f2a5f633e231",
+   "created_at": "2026-05-26T17:33:10-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 552
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Super soft fabric blend of 95% Organic Cotton, 5% Spandex",
+      "Inside-bib, secret front pocket with zipper closure",
+      "Deep front bib and side pockets",
+      "Jogger Pant Cuff",
+      "Adjustable Straps",
+      "Zipper fly",
+      "Unisex Sizing"
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 6
+     }
+    },
+    "materials": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "consistent": true,
+      "items": [
+       {
+        "label": "Organic Cotton",
+        "material": "cotton",
+        "percent": 95
+       },
+       {
+        "label": "Spandex",
+        "material": "spandex",
+        "percent": 5
+       }
+      ],
+      "total": 100
+     }
+    }
+   },
+   "family": "Swoveralls",
+   "flags": [
+    "limited_edition"
+   ],
+   "handle": "swoveralls-nightshade-plum",
+   "images": [
+    {
+     "height": 2304,
+     "id": 45153520877679,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g10_a2135d12-b4ef-44c2-8859-b95be5ce5e37.jpg",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g10_a2135d12-b4ef-44c2-8859-b95be5ce5e37.jpg?v=1793795587",
+     "variant_ids": [],
+     "width": 1728
+    },
+    {
+     "height": 2400,
+     "id": 42798722416751,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/SwoverallsStyling1_b34cd414-eb75-4d70-b2a1-846fb86e449f.jpg",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/SwoverallsStyling1_b34cd414-eb75-4d70-b2a1-846fb86e449f.jpg?v=1781899722",
+     "variant_ids": [],
+     "width": 1792
+    },
+    {
+     "height": 1200,
+     "id": 42798722351215,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FabricClose-up_994105f1-a11d-4625-be2b-1631dc8a46cf.png",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FabricClose-up_994105f1-a11d-4625-be2b-1631dc8a46cf.png?v=1781899722",
+     "variant_ids": [],
+     "width": 896
+    },
+    {
+     "height": 1200,
+     "id": 42798721990767,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/SwoverallsPocketDesign.jpg",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/SwoverallsPocketDesign.jpg?v=1781899714",
+     "variant_ids": [],
+     "width": 896
+    },
+    {
+     "height": 1152,
+     "id": 42798722383983,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FlatLayReplication.png",
+     "position": 5,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FlatLayReplication.png?v=1781899722",
+     "variant_ids": [],
+     "width": 864
+    },
+    {
+     "height": 1152,
+     "id": 42798722449519,
+     "key": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/SwovieSweatpantsUpdate.png",
+     "position": 6,
+     "src": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/SwovieSweatpantsUpdate.png?v=1781899722",
+     "variant_ids": [],
+     "width": 864
+    }
+   ],
+   "in_stock": false,
+   "option_names": [
+    "Size",
+    "Color"
+   ],
+   "product_id": "15022560804975",
+   "product_type": "Swoveralls",
+   "published_at": "2026-06-22T14:01:18-04:00",
+   "readiness": {
+    "missing_expected": [
+     "pocket_claims"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [
+    "Active",
+    "ag-le-prints",
+    "All",
+    "badge_Limited Edition",
+    "color-family:",
+    "color-family:PURPLE",
+    "full price",
+    "igg26_fashion_forward",
+    "InventoryCheck",
+    "LimitedSW",
+    "refunnel",
+    "Shop",
+    "swatch_group_swoveralls",
+    "swoveralls"
+   ],
+   "title": "Swoveralls - Nightshade Plum",
+   "updated_at": "2026-12-18T09:13:12-05:00",
+   "url": "https://swoveralls.com/products/swoveralls-nightshade-plum",
+   "variants": [
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 53160030011503,
+     "options": {
+      "Color": "Nightshade Plum",
+      "Size": "S"
+     },
+     "price": 110.0,
+     "sku": "SWPANTS-066-S",
+     "title": "S / Nightshade Plum"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 53160030044271,
+     "options": {
+      "Color": "Nightshade Plum",
+      "Size": "M"
+     },
+     "price": 110.0,
+     "sku": "SWPANTS-066-M",
+     "title": "M / Nightshade Plum"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 53160030077039,
+     "options": {
+      "Color": "Nightshade Plum",
+      "Size": "L"
+     },
+     "price": 110.0,
+     "sku": "SWPANTS-066-L",
+     "title": "L / Nightshade Plum"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 53160030109807,
+     "options": {
+      "Color": "Nightshade Plum",
+      "Size": "XL"
+     },
+     "price": 110.0,
+     "sku": "SWPANTS-066-XL",
+     "title": "XL / Nightshade Plum"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 53160030142575,
+     "options": {
+      "Color": "Nightshade Plum",
+      "Size": "2XL"
+     },
+     "price": 110.0,
+     "sku": "SWPANTS-066-2XL",
+     "title": "2XL / Nightshade Plum"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 53160030175343,
+     "options": {
+      "Color": "Nightshade Plum",
+      "Size": "3XL"
+     },
+     "price": 110.0,
+     "sku": "SWPANTS-066-3XL",
+     "title": "3XL / Nightshade Plum"
+    },
+    {
+     "available": false,
+     "compare_at_price": null,
+     "id": 53160030208111,
+     "options": {
+      "Color": "Nightshade Plum",
+      "Size": "4XL"
+     },
+     "price": 110.0,
+     "sku": "SWPANTS-066-4XL",
+     "title": "4XL / Nightshade Plum"
+    }
+   ],
+   "vendor": "Swoveralls"
+  },
+  "presence": "suspected_removed",
+  "suspected_since": "2026-12-18T21:58:50Z",
   "title": "Swoveralls - Nightshade Plum"
  },
  "15023021490287": {

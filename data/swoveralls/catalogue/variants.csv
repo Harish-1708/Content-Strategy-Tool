@@ -131,7 +131,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15345957273711,Swoveralls - Buffalo Plaid,53753142116463,4XL / Buffalo Plaid,Size=4XL; Color=Buffalo Plaid,SWPANTS2-Z05-4XL,110.00,,true
 15023021490287,Swoveralls - Campfire Rust,53165462716527,S / Campfire,Size=S; Color=Campfire,SWPANTS-199-S,110.00,,false
 15023021490287,Swoveralls - Campfire Rust,53165462749295,M / Campfire,Size=M; Color=Campfire,SWPANTS-199-M,110.00,,true
-15023021490287,Swoveralls - Campfire Rust,53165462782063,L / Campfire,Size=L; Color=Campfire,SWPANTS-199-L,110.00,,true
+15023021490287,Swoveralls - Campfire Rust,53165462782063,L / Campfire,Size=L; Color=Campfire,SWPANTS-199-L,110.00,,false
 15023021490287,Swoveralls - Campfire Rust,53165462814831,XL / Campfire,Size=XL; Color=Campfire,SWPANTS-199-XL,110.00,,false
 15023021490287,Swoveralls - Campfire Rust,53165462847599,2XL / Campfire,Size=2XL; Color=Campfire,SWPANTS-199-2XL,110.00,,false
 15023021490287,Swoveralls - Campfire Rust,53165462880367,3XL / Campfire,Size=3XL; Color=Campfire,SWPANTS-199-3XL,110.00,,true
@@ -259,13 +259,6 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 3223501733988,Swoveralls - Navy,26289273241700,2XL / Navy,Size=2XL; Color=Navy,20-2XL-NVY,89.00,,true
 3223501733988,Swoveralls - Navy,26289273307236,3XL / Navy,Size=3XL; Color=Navy,20-3XL-NVY,89.00,,true
 3223501733988,Swoveralls - Navy,40858868875375,4XL / Navy,Size=4XL; Color=Navy,20-4XL-NVY,89.00,,true
-15022560804975,Swoveralls - Nightshade Plum,53160030011503,S / Nightshade Plum,Size=S; Color=Nightshade Plum,SWPANTS-066-S,110.00,,false
-15022560804975,Swoveralls - Nightshade Plum,53160030044271,M / Nightshade Plum,Size=M; Color=Nightshade Plum,SWPANTS-066-M,110.00,,false
-15022560804975,Swoveralls - Nightshade Plum,53160030077039,L / Nightshade Plum,Size=L; Color=Nightshade Plum,SWPANTS-066-L,110.00,,false
-15022560804975,Swoveralls - Nightshade Plum,53160030109807,XL / Nightshade Plum,Size=XL; Color=Nightshade Plum,SWPANTS-066-XL,110.00,,false
-15022560804975,Swoveralls - Nightshade Plum,53160030142575,2XL / Nightshade Plum,Size=2XL; Color=Nightshade Plum,SWPANTS-066-2XL,110.00,,false
-15022560804975,Swoveralls - Nightshade Plum,53160030175343,3XL / Nightshade Plum,Size=3XL; Color=Nightshade Plum,SWPANTS-066-3XL,110.00,,false
-15022560804975,Swoveralls - Nightshade Plum,53160030208111,4XL / Nightshade Plum,Size=4XL; Color=Nightshade Plum,SWPANTS-066-4XL,110.00,,false
 15346083430511,Swoveralls - Otter Romp,53753483853935,S / Otter Romp,Size=S; Color=Otter Romp,SWPANTS-DHG-S,110.00,,false
 15346083430511,Swoveralls - Otter Romp,53753483886703,M / Otter Romp,Size=M; Color=Otter Romp,SWPANTS-DHG-M,110.00,,false
 15346083430511,Swoveralls - Otter Romp,53753483919471,L / Otter Romp,Size=L; Color=Otter Romp,SWPANTS-DHG-L,110.00,,false
