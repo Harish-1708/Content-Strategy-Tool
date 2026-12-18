@@ -5,17 +5,17 @@
   "last": "2026-12-18"
  },
  "femalefashionadvice": {
-  "dropped": 2,
+  "dropped": 9,
   "kept": 0,
   "last": "2026-12-18"
  },
  "malefashionadvice": {
-  "dropped": 0,
+  "dropped": 10,
   "kept": 0,
   "last": "2026-12-18"
  },
  "streetwear": {
-  "dropped": 7,
+  "dropped": 14,
   "kept": 0,
   "last": "2026-12-18"
  },

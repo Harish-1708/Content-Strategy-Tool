@@ -17,7 +17,7 @@
  "frugalmalefashion": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-17"
+  "last": "2026-12-18"
  },
  "gifts": {
   "dropped": 10,
@@ -25,8 +25,8 @@
   "last": "2026-12-18"
  },
  "malefashionadvice": {
-  "dropped": 0,
-  "kept": 2,
+  "dropped": 10,
+  "kept": 4,
   "last": "2026-12-18"
  },
  "malelifestyle": {
@@ -34,7 +34,17 @@
   "kept": 0,
   "last": "2026-12-18"
  },
+ "mensfashion": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-18"
+ },
  "robes": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-18"
+ },
+ "shuttupandtakemymoney": {
   "dropped": 0,
   "kept": 0,
   "last": "2026-12-18"
