@@ -13,5 +13,10 @@
   "last": "2026-12-16",
   "reason": "The model `bge-m3` does not exist.",
   "streak": 1
+ },
+ "ovh/bge-multilingual-gemma2": {
+  "last": "2026-12-18",
+  "reason": "The model `bge-multilingual-gemma2` does not exist.",
+  "streak": 1
  }
 }
