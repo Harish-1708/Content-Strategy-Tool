@@ -29,6 +29,13 @@ PERMANENT = ("dead", "credits")                              # a model that is g
 SKIP_ASSUMED_TOKENS_IN = 1500                                 # a typical prompt of a job, for the cost guard
 
 
+def split_unlisted(pid, missing, probes):
+    """FOLLOW-UP 55 (Provider health #26 listed 15 pinned models 'no longer in the list', 12 of which ANSWERED their probe in the same run): a model that answers is alive, whatever the list says.
+    Returns (the unlisted models that answer, the unlisted models that were probed and did NOT answer: the prune candidates). A model that was not probed is neither."""
+    answers = [m for m in missing if (probes.get((pid, m)) or {}).get("ok")]
+    return answers, [m for m in missing if m not in answers and (pid, m) in probes]
+
+
 def load_config(path=CONFIG):
     try:
         raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
@@ -362,7 +369,8 @@ def run_health(router, lanes, registry, *, probes, discovered, now, cfg, health_
         pinned = [m.id for m in (prov.models if prov else ()) if m.approved]
         gw = {m: next((r.get("gateway_model") or r["model"] for r in router.pool if r["provider"] == pid and r["model"] == m), m) for m in pinned}
         missing = [m for m in pinned if m not in ids and gw[m] not in ids]
-        health["live_lists"][pid] = {"kind": info["kind"], "count": len(ids), "pinned_not_listed": missing, "added_free": len((discovered or {}).get(pid, []))}
+        answers, candidates = split_unlisted(pid, missing, probes)
+        health["live_lists"][pid] = {"kind": info["kind"], "count": len(ids), "pinned_not_listed": missing, "still_answers": answers, "prune_candidates": candidates, "added_free": len((discovered or {}).get(pid, []))}
         for m in missing:
             health["providers"].setdefault(pid, {"models": {}})["models"].setdefault(m, {})["not_in_live_list"] = True
     rankings = None
@@ -380,7 +388,10 @@ def run_health(router, lanes, registry, *, probes, discovered, now, cfg, health_
     lines += [f"  list written: {n}: " + " > ".join(f"{a}/{b}" for a, b in new_lists[n][:4]) for n in sorted(new_lists)]
     listed = {pid: v for pid, v in health["live_lists"].items() if v.get("count") is not None}
     if live_lists:
-        lines.append(f"  live model lists read from {len(listed)} of {len(live_lists)} provider(s); {sum(len(v['pinned_not_listed']) for v in listed.values())} pinned model(s) are no longer in their provider's list" + (": " + ", ".join(f"{p}: {', '.join(v['pinned_not_listed'][:3])}" for p, v in listed.items() if v["pinned_not_listed"]) if any(v["pinned_not_listed"] for v in listed.values()) else ""))
+        _nl = sum(len(v["pinned_not_listed"]) for v in listed.values())
+        _ans = sum(len(v.get("still_answers") or []) for v in listed.values())
+        _cand = [f"{p}: {', '.join(v['prune_candidates'][:4])}" for p, v in listed.items() if v.get("prune_candidates")]
+        lines.append(f"  live model lists read from {len(listed)} of {len(live_lists)} provider(s); {_nl} pinned model(s) are not in their provider's list: {_ans} of them still ANSWER the probe (kept: the probe is the proof, the list is not) and {_nl - _ans} did not answer or were not probed" + ("; PRUNE CANDIDATES (not listed and not answering; a person removes them from ai_providers.yaml, nothing is removed here): " + "; ".join(_cand) if _cand else "; no prune candidates"))
     lines.append("  judge: " + (f"Claude asked about {', '.join(judge['lanes'])}; accepted {len(judge['accepted'])}; {judge['reasoning'][:160]}" if judge["called"] else judge["reasoning"] or "the rules decided every job (no Claude call)"))
     if not cfg["auto_update"]:
         lines.append("  auto_update is OFF (ai_health.yaml): this run only reports; nothing was written")
