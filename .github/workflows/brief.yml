@@ -120,7 +120,12 @@ jobs:
           IN_BRIEF: ${{ inputs.brief }}
           IN_BRAND: ${{ inputs.brand }}
         run: |
-          if [ "$IN_FRAMING_ONLY" != "true" ] && [ ! -f "briefs/$IN_BRIEF/rules.yaml" ]; then
+          own=""
+          for d in briefs/*/; do n="${d#briefs/}"; n="${n%/}"; if grep -qE "^brand:[[:space:]]*[\"']?${IN_BRAND}[\"']?[[:space:]]*$" "$d/rules.yaml" 2>/dev/null; then own="$own $n"; fi; done
+          own="${own# }"
+          if [ "$IN_FRAMING_ONLY" != "true" ] && [ ! -f "briefs/$IN_BRIEF/rules.yaml" ] && [ -n "$own" ] && [ "$own" = "${own%% *}" ]; then
+            echo "::warning title=Default rules used::briefs/$IN_BRIEF/rules.yaml does not exist; the one rules folder of $IN_BRAND is used instead: briefs/$own/rules.yaml (the run says so in its summary)"
+          elif [ "$IN_FRAMING_ONLY" != "true" ] && [ ! -f "briefs/$IN_BRIEF/rules.yaml" ]; then
             avail=$(ls -d briefs/*/ 2>/dev/null | sed 's#briefs/##;s#/##' | tr '\n' ' ')
             echo "::error title=Rules folder missing::briefs/$IN_BRIEF/rules.yaml does not exist, so the run stops NOW, before any provider is used (Brief #39 lost 8 minutes to this). Folders that exist: $avail. Re-dispatch with the 'brief' input set to the one for brand $IN_BRAND."
             exit 1

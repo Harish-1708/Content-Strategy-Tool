@@ -43,6 +43,11 @@ on:
         description: "Meta Ad Library ads (public pages, no login)"
         type: boolean
         default: true
+      method:
+        description: "Which collect method(s) to run: primary = the proven collectors only; ai = the AI scout loop only; both (default) = primary first (saved before the AI method starts), then AI. A scheduled run uses the default configured in collect_methods.yaml"
+        type: choice
+        options: [both, primary, ai]
+        default: both
       use_ai_secondary:
         description: "Secondary AI loop (the AI scout's angles, read after the collectors have been saved); ON by default. The collectors are the PRIMARY way and never wait for it"
         type: boolean
@@ -138,6 +143,7 @@ jobs:
     runs-on: ubuntu-latest
     # F18 M7: no timeout-minutes here on purpose (the owner removed our 2-hour cap; GitHub's own 360-minute limit applies). Scoring is bounded by max_scoring_seconds per brand instead.
     env:
+      COLLECT_METHOD: ${{ inputs.method }}          # FOLLOW-UP 58: primary / ai / both; empty (a scheduled run) means the default in collect_methods.yaml
       FREEAPI_ENCRYPTION_KEY: ${{ secrets.FREEAPI_ENCRYPTION_KEY }}
       FREEAPI_ADMIN_PASSWORD: ${{ secrets.FREEAPI_ADMIN_PASSWORD }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -293,14 +299,14 @@ jobs:
           if [ "$IGNORE_COOLDOWN" = "true" ]; then args+=(--ignore-cooldown); fi
           if [ "$FRESH" = "true" ] && [ "$MODE" = "collect" ]; then args+=(--fresh); fi
           { echo "### Collect"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel collect "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
+          python -m contentintel.collect_primary "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
       - name: Collect Facebook Page posts
         id: facebook
-        if: (inputs.mode == 'collect' || inputs.mode == '') && inputs.use_facebook != false
+        if: (inputs.mode == 'collect' || inputs.mode == '') && inputs.use_facebook != false && inputs.method != 'ai'
         continue-on-error: true
         shell: bash
         env:
@@ -323,7 +329,7 @@ jobs:
 
       - name: Collect Reddit posts
         id: reddit
-        if: (inputs.mode == 'collect' || inputs.mode == '') && inputs.use_reddit != false
+        if: (inputs.mode == 'collect' || inputs.mode == '') && inputs.use_reddit != false && inputs.method != 'ai'
         continue-on-error: true
         shell: bash
         env:
@@ -520,7 +526,7 @@ jobs:
 
       - name: Secondary loop (AI scout angles), after the primary result
         id: secondary
-        if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false'
+        if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false' && inputs.method != 'primary'
         continue-on-error: true          # FOLLOW-UP 52: the secondary way can never stop or undo the primary way's result
         timeout-minutes: 25              # FOLLOW-UP 53: a hung AI call is cut here; the primary result is already saved by the step above
         shell: bash
@@ -534,31 +540,35 @@ jobs:
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Secondary loop (AI)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action inspire "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
+          python -m contentintel.collect_ai --stage scout "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
       - name: Secondary, bring the AI scout items into the Idea Bank (labelled)
         id: secintake
-        if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false'
+        if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false' && inputs.method != 'primary'
         continue-on-error: true
         timeout-minutes: 10
         shell: bash
         env:
           BRAND: ${{ inputs.brand }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 58: the embedding layer of the duplicate gate (meaning similarity); inactive without it
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}          # backup provider (dormant until the Phase 2 account's secrets exist)
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
         run: |
           set +e
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Secondary: AI scout items into the Idea Bank"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action secondary-intake "${args[@]}" 2>&1 | tee /tmp/secintake.log | bash .github/scripts/result-first-tee.sh
+          python -m contentintel.collect_ai --stage intake "${args[@]}" 2>&1 | tee /tmp/secintake.log | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           echo "added=$(grep -o 'SECONDARY_ADDED=[0-9]*' /tmp/secintake.log | tail -1 | cut -d= -f2)" >> "$GITHUB_OUTPUT"
 
       - name: Secondary, quality and diversity layer (labels and ranks, never removes)
         id: quality
-        if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false'
+        if: always() && (inputs.mode == 'collect' || inputs.mode == '') && format('{0}', inputs.use_ai_secondary) != 'false' && inputs.method != 'primary'
         continue-on-error: true
         timeout-minutes: 10
         shell: bash
@@ -569,7 +579,7 @@ jobs:
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Quality and diversity layer"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action quality "${args[@]}" --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | bash .github/scripts/result-first-tee.sh
+          python -m contentintel.collect_ai --stage quality "${args[@]}" --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Update Google Sheets again (only when the secondary way added items)
@@ -595,6 +605,8 @@ jobs:
         shell: bash
         env:
           BRAND: ${{ inputs.brand }}
+          PRIMARY_OUTCOME: ${{ steps.collect.outcome }}          # FOLLOW-UP 58: one verdict per method, never blended
+          SECONDARY_OUTCOME: ${{ steps.secondary.outcome }}
         run: |
           brand=all
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then brand="$BRAND"; fi
