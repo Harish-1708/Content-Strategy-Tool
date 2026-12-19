@@ -11236,16 +11236,16 @@
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
-      "requests": 17,
-      "tokens": 18565
+      "requests": 18,
+      "tokens": 18897
      }
     },
     "by_model": {
      "kilo-auto/free": {
       "cost_usd": 0.0,
-      "requests": 12,
-      "tokens_in": 4655,
-      "tokens_out": 8226
+      "requests": 13,
+      "tokens_in": 4739,
+      "tokens_out": 8474
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
@@ -11256,10 +11256,10 @@
     },
     "cost_usd": 0.0,
     "failures": 24,
-    "latency_ms": 889459,
-    "requests": 54,
-    "tokens_in": 21355,
-    "tokens_out": 69859
+    "latency_ms": 895551,
+    "requests": 55,
+    "tokens_in": 21439,
+    "tokens_out": 70107
    },
    "openrouter": {
     "by_lane": {

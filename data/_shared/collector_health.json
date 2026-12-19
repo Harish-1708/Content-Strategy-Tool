@@ -11713,16 +11713,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 5,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-13T08:37:14Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-13T08:31:13Z",
      "code": "UPSTREAM_BROKEN",
@@ -13115,6 +13108,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-19T07:12:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 6092,
+     "ok": true
     }
    ],
    "last_error": {
@@ -13122,7 +13122,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/kilo-auto/free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). Failover stopped bec"
    },
-   "last_success": "2026-12-19T05:40:49Z",
+   "last_success": "2026-12-19T07:12:05Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
