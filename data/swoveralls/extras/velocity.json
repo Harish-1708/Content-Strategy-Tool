@@ -7,7 +7,7 @@
   "note": "steady: 374 event(s) in the last 2 weeks against 397 in the 2 before, over 6 week(s) of history",
   "score": 0.476,
   "sites": 7,
-  "velocity": 5.543,
+  "velocity": -4.114,
   "weeks": 6
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
@@ -18,7 +18,7 @@
    "momentum": 0.681,
    "note": "steady: 123 event(s) in the last 2 weeks against 181 in the 2 before, over 6 week(s) of history",
    "score": 0.351,
-   "velocity": 4.914,
+   "velocity": 3.086,
    "weeks": 6
   },
   "Free the Sheep": {
@@ -27,7 +27,7 @@
    "momentum": 0.865,
    "note": "steady: 63 event(s) in the last 2 weeks against 73 in the 2 before, over 6 week(s) of history",
    "score": 0.442,
-   "velocity": -4.771,
+   "velocity": -8.886,
    "weeks": 6
   },
   "Kayarize": {
@@ -36,17 +36,17 @@
    "momentum": 1.095,
    "note": "steady: 45 event(s) in the last 2 weeks against 41 in the 2 before, over 6 week(s) of history",
    "score": 0.536,
-   "velocity": 1.486,
+   "velocity": 0.286,
    "weeks": 6
   },
   "Kortney and Karlee": {
    "direction": "steady",
    "enough": true,
    "momentum": 1.0,
-   "note": "steady: 1 event(s) in the last 2 weeks against 1 in the 2 before, over 5 week(s) of history",
+   "note": "steady: 1 event(s) in the last 2 weeks against 1 in the 2 before, over 6 week(s) of history",
    "score": 0.5,
-   "velocity": -0.3,
-   "weeks": 5
+   "velocity": -0.171,
+   "weeks": 6
   },
   "Madepants": {
    "direction": "steady",
@@ -54,7 +54,7 @@
    "momentum": 1.042,
    "note": "steady: 49 event(s) in the last 2 weeks against 47 in the 2 before, over 6 week(s) of history",
    "score": 0.516,
-   "velocity": -1.829,
+   "velocity": -3.143,
    "weeks": 6
   },
   "SKIMS": {
@@ -72,9 +72,9 @@
    "momentum": 1.036,
    "note": "steady: 56 event(s) in the last 2 weeks against 54 in the 2 before, over 6 week(s) of history",
    "score": 0.514,
-   "velocity": 0.571,
+   "velocity": -0.514,
    "weeks": 6
   }
  },
- "updated": "2026-12-19T05:36:38Z"
+ "updated": "2026-12-19T13:56:54Z"
 }

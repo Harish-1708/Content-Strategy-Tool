@@ -1,16 +1,16 @@
 {
- "ads": 1215,
- "at": "2026-12-19T05:35:00Z",
+ "ads": 1275,
+ "at": "2026-12-19T13:54:36Z",
  "by_basis": {
-  "words": 6
+  "words": 7
  },
  "lines": [
-  "Public engagement matched to 6 of 1215 ad(s) (0% coverage); a proxy only.",
-  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 5 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 8 posts, median 30.5 reactions / 0 comments / 0 shares, 10 ad(s)",
+  "Public engagement matched to 7 of 1275 ad(s) (1% coverage); a proxy only.",
+  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 5 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 8 posts, median 30.5 reactions / 0 comments / 0 shares, 17 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
- "matched": 6,
+ "matched": 7,
  "own_keys": [
   "defisnacks"
  ],
@@ -26,7 +26,7 @@
    "posts": 5
   },
   {
-   "ads": 10,
+   "ads": 17,
    "median_comments": 0.0,
    "median_engagement": 33.0,
    "median_reactions": 30.5,
@@ -37,14 +37,14 @@
   },
   {
    "ads": 0,
-   "median_comments": 0,
-   "median_engagement": 19,
+   "median_comments": 2,
+   "median_engagement": 65,
    "median_reactions": 12,
    "median_shares": 1,
    "own": true,
    "page": "defisnacks",
-   "posts": 51
+   "posts": 53
   }
  ],
- "share": 0.0
+ "share": 0.01
 }

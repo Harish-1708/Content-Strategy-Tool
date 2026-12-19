@@ -1,0 +1,42 @@
+[
+ {
+  "at": "2026-12-19T13:46:36Z",
+  "feature": "collect",
+  "actor": "clockworks/tiktok-scraper",
+  "reason": "ROUTE_FAILED",
+  "allowed": true,
+  "asked": 30,
+  "read": 30,
+  "usd": 0.15
+ },
+ {
+  "at": "2026-12-19T13:46:36Z",
+  "feature": "collect",
+  "actor": "apify/instagram-hashtag-scraper",
+  "reason": "ROUTE_FAILED",
+  "allowed": true,
+  "asked": 30,
+  "read": 30,
+  "usd": 0.15
+ },
+ {
+  "at": "2026-12-19T13:46:36Z",
+  "feature": "collect",
+  "actor": "clockworks/tiktok-scraper",
+  "reason": "ROUTE_FAILED",
+  "allowed": true,
+  "asked": 27,
+  "read": 24,
+  "usd": 0.12
+ },
+ {
+  "at": "2026-12-19T13:46:36Z",
+  "feature": "collect",
+  "actor": "apify/instagram-hashtag-scraper",
+  "reason": "ROUTE_FAILED",
+  "allowed": true,
+  "asked": 3,
+  "read": 3,
+  "usd": 0.015
+ }
+]

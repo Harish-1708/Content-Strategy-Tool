@@ -7,7 +7,7 @@
   "note": "speeding up: 401 event(s) in the last 2 weeks against 54 in the 2 before, over 6 week(s) of history",
   "score": 0.96,
   "sites": 14,
-  "velocity": 49.343,
+  "velocity": 48.257,
   "weeks": 6
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
@@ -108,7 +108,7 @@
    "momentum": 1.036,
    "note": "steady: 56 event(s) in the last 2 weeks against 54 in the 2 before, over 6 week(s) of history",
    "score": 0.514,
-   "velocity": 0.571,
+   "velocity": -0.514,
    "weeks": 6
   },
   "X Suit": {
@@ -139,5 +139,5 @@
    "weeks": 1
   }
  },
- "updated": "2026-12-19T05:36:38Z"
+ "updated": "2026-12-19T13:56:54Z"
 }

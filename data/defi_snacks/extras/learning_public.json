@@ -1,10 +1,10 @@
 {
- "at": "2026-12-19T05:35:00Z",
+ "at": "2026-12-19T13:54:36Z",
  "label": "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed",
  "lines": [
-  "Per-ad matching is too thin to learn from (6 of 1215 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
-  "Own Page (defisnacks, 51 posts): median 12 reactions / 0 comments / 1 shares; the strongest compared Page (chobani, 5 posts) has a median of 99 reactions, so the own Page sits below it.",
-  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 19 against 403 for the strongest compared Page.",
+  "Per-ad matching is too thin to learn from (7 of 1275 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Own Page (defisnacks, 53 posts): median 12 reactions / 2 comments / 1 shares; the strongest compared Page (chobani, 5 posts) has a median of 99 reactions, so the own Page sits below it.",
+  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 65 against 403 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts."
  ],
  "others": [
@@ -19,7 +19,7 @@
    "posts": 5
   },
   {
-   "ads": 10,
+   "ads": 17,
    "median_comments": 0.0,
    "median_engagement": 33.0,
    "median_reactions": 30.5,
@@ -31,18 +31,18 @@
  ],
  "own": {
   "ads": 0,
-  "median_comments": 0,
-  "median_engagement": 19,
+  "median_comments": 2,
+  "median_engagement": 65,
   "median_reactions": 12,
   "median_shares": 1,
   "own": true,
   "page": "defisnacks",
-  "posts": 51
+  "posts": 53
  },
  "per_ad": {
-  "ads": 1215,
-  "matched": 6,
-  "share": 0.0049,
+  "ads": 1275,
+  "matched": 7,
+  "share": 0.0055,
   "thin": true
  },
  "retention": {}
