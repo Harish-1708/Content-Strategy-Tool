@@ -26,11 +26,11 @@
  },
  "healthysnacks": {
   "dropped": 1,
-  "kept": 3,
+  "kept": 4,
   "last": "2026-12-19"
  },
  "keto": {
-  "dropped": 0,
+  "dropped": 5,
   "kept": 0,
   "last": "2026-12-19"
  },
@@ -45,8 +45,8 @@
   "last": "2026-12-19"
  },
  "snacks": {
-  "dropped": 60,
-  "kept": 4,
+  "dropped": 70,
+  "kept": 14,
   "last": "2026-12-19"
  }
 }

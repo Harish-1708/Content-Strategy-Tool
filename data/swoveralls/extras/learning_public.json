@@ -1,9 +1,9 @@
 {
- "at": "2026-12-19T03:10:53Z",
+ "at": "2026-12-19T05:35:00Z",
  "label": "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed",
  "lines": [
   "Per-ad matching is too thin to learn from (0 of 1500 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
-  "Own Page (swoveralls, 55 posts): median 79 reactions / 3 comments / 1 shares; the strongest compared Page (lululemon, 6 posts) has a median of 1498 reactions, so the own Page sits below it.",
+  "Own Page (swoveralls, 57 posts): median 108 reactions / 4 comments / 2 shares; the strongest compared Page (lululemon, 6 posts) has a median of 1498 reactions, so the own Page sits below it.",
   "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 109 against 4579 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts.",
   "Retention read (one public video, 'Most replayed' graph, relative replay interest): opening 10%, middle 27%, end 29% of the peak; the weakest stretch is the opening; the hook is where to work."
@@ -52,13 +52,13 @@
  ],
  "own": {
   "ads": 285,
-  "median_comments": 3,
+  "median_comments": 4,
   "median_engagement": 109,
-  "median_reactions": 79,
-  "median_shares": 1,
+  "median_reactions": 108,
+  "median_shares": 2,
   "own": true,
   "page": "swoveralls",
-  "posts": 55
+  "posts": 57
  },
  "per_ad": {
   "ads": 1500,

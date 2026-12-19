@@ -1,4 +1,9 @@
 {
+ "AskMen": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-19"
+ },
  "BuyItForLife": {
   "dropped": 0,
   "kept": 0,
@@ -25,14 +30,19 @@
   "last": "2026-12-19"
  },
  "malefashionadvice": {
-  "dropped": 20,
-  "kept": 6,
+  "dropped": 30,
+  "kept": 8,
   "last": "2026-12-19"
  },
  "malelifestyle": {
   "dropped": 0,
   "kept": 0,
   "last": "2026-12-18"
+ },
+ "men": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-19"
  },
  "mensfashion": {
   "dropped": 0,
