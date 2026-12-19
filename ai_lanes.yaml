@@ -585,6 +585,26 @@ lanes:
     claude_fallback: false
     output: {format: json, schema: {type: object, required: [items], properties: {items: {type: array, minItems: 1, items: {type: object, required: [id, summary]}}}}}
     max_tokens: 8000
+  duplicate_judge_json:
+    description: "Duplicate gate: two ideas share one mechanism; are they the SAME angle (a copy) or a different execution of it (a variation worth keeping)? A tiny JSON yes/no answer, pool only; two agreeing answers decide, a disagreement goes to a person. RANKING NOT YET MEASURED: seeded from voice_analyze_json; the next pool retest measures it (duplicate_judge_json is a probe job)."
+    max_data_class: internal
+    chain:
+      - {provider: openrouter, model: openrouter/free}
+      - {provider: zhipu, model: glm-4.7-flash}
+      - {provider: kilo, model: kilo-auto/free}
+      - {provider: ovh, model: Mistral-Small-3.2-24B-Instruct-2506}
+      - {provider: anyapi, model: "nvidia/nemotron-3.5-lightning:free"}
+      - {provider: requesty, model: "requesty/google/gemma-4-31b-it"}
+      - {provider: pollinations, model: pollinations/openai-fast}
+      - {provider: bazaarlink, model: bazaarlink/auto:free}
+      - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+      - {provider: aihorde, model: aihorde/any}
+      - {provider: groq, model: openai/gpt-oss-120b}
+      - {provider: cohere, model: command-a-reasoning-08-2025}
+      - {provider: google, model: gemini-3.5-flash}
+    claude_fallback: false      # the module falls back to its own Claude client, under its own spending cap, when this lane (and the shared pool after it) has no answer
+    output: {format: json, schema: {type: object}}
+    max_tokens: 700      # two or three search phrases are about 40 tokens: the cap is the ENFORCED size of the answer
 
 pool:
   - {provider: groq, model: openai/gpt-oss-120b}

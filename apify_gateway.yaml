@@ -13,8 +13,8 @@ gateway:
     inspiration: 250
     other: 250                 # Observatory, Reviews, Research tools and any later feature
   surplus: 250                 # shared by all features: a feature that has used its own reserve may borrow from here, never from another feature's unused reserve
-  lend_fraction: 0.5           # FOLLOW-UP 56: when the own reserve and the surplus are used, a feature may borrow up to this share of what the OTHER features still have unused (never a pause; the hard stop is only the whole cap)
-  borrow_cap_per_run: 0.25     # one run may borrow at most this share of the whole surplus
+  lend_fraction: 1.0           # FOLLOW-UP 56: when the own reserve and the surplus are used, a feature may borrow this share (1.0 = all) of what the OTHER features still have unused. Owner rule 2026-12-18: borrow, never pause, the only hard stop is the whole $25 cap; set below 1 only if you want other features protected
+  borrow_cap_per_run: 1.0      # one run may borrow at most this share of the whole surplus
   release_unused_days_before_month_end: 3   # in the last N days of the month the unused reserves of all features fall into the surplus (printed)
 # Each working key: the name, the secret that carries it, the account it belongs to (fill in: user name or email), and the date it lapses. The key that lapses soonest is spent first.
 keys:
