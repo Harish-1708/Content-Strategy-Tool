@@ -159,7 +159,7 @@ def test_the_collect_workflow_saves_the_primary_result_before_the_secondary_loop
         "- name: Update Google Sheets again", "- name: Collect result by method", "- name: Save the data"))
     assert save1 < sec < intake < qual < sheets2 < methods < save2
     assert "git commit" in text[save1:sec] and "push-with-retry" in text[save1:sec] and "PRIMARY SAVE" in text[save1:sec]
-    assert "timeout-minutes: 25" in text[sec:intake] and "intel --action secondary-intake" in text[intake:qual] and "intel --action quality" in text[qual:sheets2]
+    assert "timeout-minutes: 25" in text[sec:intake] and "collect_ai --stage intake" in text[intake:qual] and "collect_ai --stage quality" in text[qual:sheets2]
     assert "steps.secintake.outputs.added" in text[sheets2:methods]
 
 

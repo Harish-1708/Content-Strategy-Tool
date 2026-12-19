@@ -179,4 +179,4 @@ def test_the_owner_controls_for_scoring_and_hook_repair_load_from_research_yaml_
     from contentintel import ideabank as IB
     cfg = IB.load_settings(ROOT / "research.yaml") if hasattr(IB, "load_settings") else None
     assert cfg is not None
-    assert (cfg.score_suspect_min_batch, cfg.score_suspect_below, cfg.score_suspect_share, cfg.brief_hook_repair_percent, cfg.brief_hook_call_seconds) == (5, 30, 75, 25, 120)
+    assert (cfg.score_suspect_min_batch, cfg.score_suspect_below, cfg.score_suspect_share, cfg.brief_hook_repair_percent, cfg.brief_hook_call_seconds) == (5, 30, 75, 25, 240)

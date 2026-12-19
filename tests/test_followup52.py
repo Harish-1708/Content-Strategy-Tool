@@ -43,7 +43,7 @@ def test_the_collect_workflow_runs_the_secondary_loop_after_the_primary_and_neve
     assert text.index("- name: Update Google Sheets") < sec < save
     block = text[sec:save]
     assert "continue-on-error: true" in text[sec:text.index("- name:", sec + 10)]          # the secondary step ITSELF can never fail the run (FOLLOW-UP 53 added steps after it)
-    assert "continue-on-error: true" in block and "use_ai_secondary" in block and "intel --action inspire" in block and "collect-methods" in block
+    assert "continue-on-error: true" in block and "use_ai_secondary" in block and "collect_ai --stage scout" in block and "collect-methods" in block
     assert "use_ai_secondary:" in text and "default: true" in text.split("use_ai_secondary:")[1][:300]
 
 

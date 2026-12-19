@@ -127,7 +127,7 @@ def test_round_one_asks_every_angle_and_every_ref_keeps_its_provenance():
     assert len(asked) == 6 and len(refs) == 12
     assert {r["source"] for r in refs} == {"web", "tiktok"}
     one = next(r for r in refs if "alpha query" in r["title"])
-    assert one["scout"] == {"angle": "angle a", "angle_key": "a", "query": "alpha query", "parent": ""}
+    assert one["scout"] == {"angle": "angle a", "angle_key": "a", "lane": "", "query": "alpha query", "parent": ""}
     assert any("stopped: the round cap (1) was reached; 3 queries issued over 1 round(s); 12 candidate(s) handed to the judge" in l for l in lines)
 
 

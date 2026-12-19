@@ -195,7 +195,8 @@ def _pool():
     return pool
 
 
-def test_every_apify_read_is_judged_by_the_ladder_and_a_curiosity_read_is_refused_before_any_call():
+def test_every_apify_read_is_judged_by_the_ladder_and_a_curiosity_read_is_refused_before_any_call(monkeypatch):
+    monkeypatch.setenv("CONTENTINTEL_ROUTE_REASON", "on")                                  # the ladder's own test: the conftest default (off) is for tests of other things
     from contentintel import route_ladder as L, apify_gateway as GW
     import pytest as _pt
     from contentintel.providers import ProviderConfigError
@@ -210,17 +211,12 @@ def test_every_apify_read_is_judged_by_the_ladder_and_a_curiosity_read_is_refuse
     with _pt.raises(ProviderConfigError, match="not a classified trouble"):
         pool.run("actor/c", {}, max_items=5, max_cost_usd=0.5)
     assert pool.clients[0].calls == 2                                                     # the refused read never reached Apify
-    L.set_trigger(None)
-    pool.run("actor/d", {}, max_items=5, max_cost_usd=0.5)
     text = "\n".join(L.table_lines())
-    assert "collect | actor/a | LOGIN_WALL | 1 | 5 | 2" in text and "actor/c | QUALITY_CURIOSITY (REFUSED)" in text and "1 Apify read(s) came from a lane that declares no reason yet" in text
-    L.require_trigger(True)
-    try:
-        with _pt.raises(ProviderConfigError):
-            pool.run("actor/e", {}, max_items=5, max_cost_usd=0.5)
-    finally:
-        L.require_trigger(False)
-        L.reset_run()
+    assert "collect | actor/a | LOGIN_WALL | 1 | 5 | 2" in text and "actor/c | QUALITY_CURIOSITY (REFUSED)" in text
+    with _pt.raises(ProviderConfigError, match="UNCLASSIFIED"):                           # FOLLOW-UP 58: a lane that declares nothing is REFUSED by default (require_route_reason ON)
+        pool.run("actor/d", {}, max_items=5, max_cost_usd=0.5)
+    assert "1 Apify read(s) came from a lane that declares no reason yet" in "\n".join(L.table_lines())
+    L.reset_run()
 
 
 def test_voice_gives_each_source_its_own_reason_and_reddit_follows_the_free_searchs_failure():
@@ -231,7 +227,7 @@ def test_voice_gives_each_source_its_own_reason_and_reddit_follows_the_free_sear
     assert L.voice_reddit_trigger({"reddit": "unreachable"}, "backup") == "EMPTY_UNREADABLE"
     assert L.voice_reddit_trigger({"reddit": "ok"}, "always") == "OWNER_COMPARE"
     src = (ROOT / "contentintel" / "voice.py").read_text(encoding="utf-8")
-    assert 'RL.set_trigger(self.reddit_trigger if source == "reddit" else "NO_FREE_ROUTE")' in src
+    assert 'RL.set_trigger(self.reddit_trigger if source == "reddit" else "NO_FREE_ROUTE", persist=True)' in src
     cli = (ROOT / "contentintel" / "cli.py").read_text(encoding="utf-8")
     assert '"fallback": "ROUTE_FAILED", "apify": "OWNER_BACKEND", "extra": "OWNER_COMPARE"' in cli and 'set_trigger("ACCEPTANCE_PROBE")' in cli and "_RL.table_lines()" in cli
 
@@ -264,7 +260,7 @@ def test_two_different_providers_that_agree_decide_and_a_disagreement_goes_to_a_
 def test_the_judge_has_a_call_cap_and_its_own_ranked_lane_and_probe():
     from contentintel import dup_judge as DJ
     from contentintel.ai import ranking
-    judge = DJ.make_judge(_Pool([("a", {"same": False}), ("b", {"same": False})] * 20), max_calls=2, report={})
+    judge = DJ.make_judge(_Pool([("a", {"same": False}), ("b", {"same": False})] * 20), max_pairs=1, report={})
     assert judge({}, {}) is False and judge({}, {}) is None
     assert DJ.probe_score({"same": True}) == 1.0 and DJ.probe_score({"same": False}) == 0.0 and "duplicate_judge_json" in ranking.JOBS
     assert "duplicate_judge_json:" in (ROOT / "ai_lanes.yaml").read_text(encoding="utf-8")

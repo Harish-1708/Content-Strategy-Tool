@@ -8,6 +8,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 os.environ.setdefault("CONTENTINTEL_LEGACY_GUARDS", "1")       # the existing tests were written for the guards-on behaviour; tests of the shipped (OFF) default run in a clean process
+os.environ.setdefault("CONTENTINTEL_ROUTE_REASON", "off")      # FOLLOW-UP 58: tests of other things do not declare a route reason; the tests of the ladder itself turn it back on
+os.environ.setdefault("CONTENTINTEL_EMBEDDINGS", "off")      # FOLLOW-UP 58: no test calls an embedding service; the embedding tests inject their own
 sys.path.insert(0, str(ROOT))
 
 from contentintel.brands import load_all  # noqa: E402
@@ -36,6 +38,13 @@ def _no_real_ytdlp(*args, **kwargs):
 
 def _no_real_google(key):
     raise ConnectionError("no real Google in tests")
+
+
+@pytest.fixture(autouse=True)
+def tests_never_write_the_real_ledgers(monkeypatch, tmp_path):
+    """FOLLOW-UP 58: the yield ledger and the embedding cache of a test live in the test's own folder, never in data/ of the repository."""
+    monkeypatch.setenv("CONTENTINTEL_YIELD_FILE", str(tmp_path / "yield_ledger.json"))
+    yield
 
 
 @pytest.fixture(autouse=True)

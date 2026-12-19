@@ -463,7 +463,7 @@ def test_a_scored_item_records_who_answered_and_an_item_shows_how_it_was_found()
     assert IB.method_label("x", {"method": "AI scout angle: gifting"}) == "AI scout angle: gifting"
     bank = bank_with("A")
     assert bank["items"]["IB-0001"]["method"].startswith("collector:") if "method" in bank["items"]["IB-0001"] else True
-    assert "method" in IB.IDEABANK_COLUMNS and "scored_by" in IB.IDEABANK_COLUMNS and IB.IDEABANK_COLUMNS[-2:] == ["method", "scored_by"]
+    assert "method" in IB.IDEABANK_COLUMNS and "scored_by" in IB.IDEABANK_COLUMNS and IB.IDEABANK_COLUMNS.index("scored_by") == IB.IDEABANK_COLUMNS.index("method") + 1 and IB.IDEABANK_COLUMNS[-5:] == ["relevance_score", "resonance_score", "source_method", "lane", "adaptation_note"]
     bank["items"]["IB-0001"].update({"score": 70, "state": "kept", "scored_at": "t", "scored_by": "AI: groq/openai/gpt-oss-20b"})
     row_ = IB.sheet_rows(bank)["IB-0001"]
     assert row_["scored_by"] == "AI: groq/openai/gpt-oss-20b" and row_["method"]

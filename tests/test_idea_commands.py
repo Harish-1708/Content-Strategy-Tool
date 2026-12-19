@@ -492,7 +492,9 @@ def test_a_rule_problem_that_remains_is_printed(ready, capsys):
 def test_a_brief_for_another_brand_or_a_missing_rules_file_is_refused(ready, capsys):
     state, run, *_ = ready
     assert run(*brief_args("--ask", "x", brief="duderobe-swipe-to-robe")) == 1 and "belongs to duderobe, not swoveralls" in capsys.readouterr().out
-    assert run(*brief_args("--ask", "x", brief="no-such-brief")) == 1 and "there is no rules file" in capsys.readouterr().out
+    run(*brief_args("--ask", "x", brief="no-such-brief"))
+    out = capsys.readouterr().out
+    assert "DEFAULT RULES: 'no-such-brief' has no rules.yaml" in out and "there is no rules file" not in out        # FOLLOW-UP 58: with exactly one rules folder for the brand a missing name uses it, labelled; with none or several it still stops (tests/test_followup58.py)
 
 
 def test_a_brief_needs_the_claude_and_google_secrets(env, capsys, monkeypatch):
