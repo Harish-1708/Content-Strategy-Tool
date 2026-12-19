@@ -704,6 +704,27 @@ def _request(args, store):
         return 1
 
 
+def _prime_known(args, store, brands):
+    """FOLLOW-UP 58 (dedupe before spend, wired live): hand the route ladder every address the brands' Idea Banks already hold, so an Apify read that names a specific page the bank has is skipped before any
+    spend. A bank that cannot be read leaves the set empty (nothing is skipped: the old behaviour). Prints one line."""
+    from . import route_ladder as RL
+    from . import dupgate as DG
+    addrs = []
+    for b in brands:
+        try:
+            bank = store.read_ideabank(b.slug) or {}
+        except Exception:                                                                  # noqa: BLE001 - an unreadable bank skips nothing
+            continue
+        for it in (bank.get("items") or {}).values():
+            for k in ("url", "source_url", "canonical_url", "link"):
+                u = it.get(k) if isinstance(it, dict) else None
+                if u:
+                    addrs.append(DG.canonical_url(u))
+    n = RL.set_known(addrs)
+    print(f"route ladder: {n} address(es) already in the Idea Bank are known before any Apify spend (reads for those pages are skipped; switch prefetch_skip in apify_gateway.yaml)")
+    return n
+
+
 def _collect_reserve(settings, store):
     """FOLLOW-UP 54: the Collect step reads its Apify allowance from `apify_monthly_items - used`. The gateway lowers that ceiling to what Collect may spend now (its own reserve, then the surplus), so the
     existing Collect code stays exactly as it was and still cannot take another feature's reserve. Prints the gateway's line. Switched off with apify_gateway.yaml gateway.enabled: false."""
@@ -811,6 +832,10 @@ def _brief(args, store):
     if not args.brief:
         print("Error: say which rules folder to use (--brief)")
         return 1
+    _resolved, _note = rules_mod.resolve_rules(args.briefs_dir, args.brief, brand.slug)
+    if _note:
+        print(f"{brand.slug}: {_note}")
+        args.brief = _resolved
     path = Path(args.briefs_dir) / args.brief / "rules.yaml"
     if not path.is_file():
         found = rules_mod.rules_folders_for(Path(args.briefs_dir), brand.slug)                  # FOLLOW-UP 33 §1.4 (Brief #39 stopped after 8 minutes: the rules folder named was 'duderobe', the real one is 'duderobe-swipe-to-robe')
@@ -1230,14 +1255,18 @@ def _collect(args, store):
                 _rot_cfgs[_b.slug], _rot_states[_b.slug] = _cfg, _st
     settings = _collect_reserve(settings, store)                                          # FOLLOW-UP 54: Collect spends its own reserve (and the surplus), never Voice's or Acceptance's
     from . import route_ladder as _RL                                                      # FOLLOW-UP 57: why the primary may ask Apify at all: fallback = after its own browser route failed; apify/extra = the owner's research.yaml choice
-    _RL.set_trigger({"fallback": "ROUTE_FAILED", "apify": "OWNER_BACKEND", "extra": "OWNER_COMPARE"}.get(backend))
-    result = collectors_mod.run_collect(
-        brands, store, browser_factory=factory, creds=creds, settings=settings, browser_cfg=browser_cfg,
-        ledger_cls=research_mod.Ledger, sources=wanted, now=now, run_id=secrets.token_hex(4),
-        dry_run=args.dry_run, root=args.brands_dir, apify=apify, claude=claude, backend=backend,
-        region=args.region.strip() or None, health=health_ledger, registry=registry, fresh=bool(args.fresh), page_finder=_page_finder(claude, args), ignore_gap=bool(args.ignore_cooldown),
-        secondary=_secondary_reader(args), page_reader=__import__("contentintel.youtube_collect", fromlist=["x"]).default_page_reader(os.environ),
-        engine_reader=_engine_reader(), order_state=_order_state, configs=(_rot_cfgs or None))
+    _RL.set_trigger({"fallback": "ROUTE_FAILED", "apify": "OWNER_BACKEND", "extra": "OWNER_COMPARE"}.get(backend), persist=True)
+    _prime_known(args, store, brands)                                                      # FOLLOW-UP 58: the bank's addresses, so a read for a page it already holds is skipped before any spend
+    try:
+        result = collectors_mod.run_collect(
+            brands, store, browser_factory=factory, creds=creds, settings=settings, browser_cfg=browser_cfg,
+            ledger_cls=research_mod.Ledger, sources=wanted, now=now, run_id=secrets.token_hex(4),
+            dry_run=args.dry_run, root=args.brands_dir, apify=apify, claude=claude, backend=backend,
+            region=args.region.strip() or None, health=health_ledger, registry=registry, fresh=bool(args.fresh), page_finder=_page_finder(claude, args), ignore_gap=bool(args.ignore_cooldown),
+            secondary=_secondary_reader(args), page_reader=__import__("contentintel.youtube_collect", fromlist=["x"]).default_page_reader(os.environ),
+            engine_reader=_engine_reader(), order_state=_order_state, configs=(_rot_cfgs or None))
+    finally:
+        _RL.end_lane()                                                                     # FOLLOW-UP 58: the primary's reason ends with the primary: the next lane can never inherit it
     for _slug, _st in _rot_states.items():
         _rot.advance(store, _slug, _st, now)                                         # FOLLOW-UP 54: the slice moves on only after a run that read
     _save_health(health_ledger, store, args)
@@ -1644,6 +1673,14 @@ def main(argv=None):
     finally:
         _apify_budget.print_spend()
         try:
+            from . import dupgate as _DG
+            for _line in _DG.finish_embeddings():                                            # FOLLOW-UP 58: the embedding provider, cache use and token balance of this run
+                print(_line)
+        except Exception:                                                                    # noqa: BLE001 - a report line never fails a run
+            pass
+        try:
+            if _RL.CALLS:
+                _RL.persist("data", sync_mod.utc_now())                                       # FOLLOW-UP 58: kept for the 'Collect result by method' step and the cost-per-kept line
             for _line in _RL.table_lines() if _RL.CALLS else ():                              # FOLLOW-UP 57: the route table of the run: every Apify read, its reason and its result (a run with no Apify read prints nothing here)
                 print(_line)
         except Exception:                                                                    # noqa: BLE001 - a report line never fails a run

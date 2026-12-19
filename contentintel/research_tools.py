@@ -318,7 +318,10 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                     apify_lane.brand_words = tuple(VOICE.topic_words(brand.name))                  # a Reddit post that names the brand is on-topic whatever the search words were
                     from . import route_ladder as _RL
                     apify_lane.reddit_trigger = _RL.voice_reddit_trigger(status, VOICE.reddit_lane()) or "EMPTY_UNREADABLE"
-                    extra, notes = apify_lane.run(ask, share=share, entity=entity, reddit_backup=VOICE.reddit_wanted(status))          # Reddit's Apify actor: research.yaml apify.reddit_lane (always by default; backup = only when the public search failed)
+                    try:
+                        extra, notes = apify_lane.run(ask, share=share, entity=entity, reddit_backup=VOICE.reddit_wanted(status))          # Reddit's Apify actor: research.yaml apify.reddit_lane (always by default; backup = only when the public search failed)
+                    finally:
+                        _RL.end_lane()                                                             # FOLLOW-UP 58: Voice's per-source reasons end with the ask: nothing leaks into the next lane
                     store.save_usage(ledger.usage)                                         # saved after every ask: spent is spent, whatever happens next
                     for note in notes:
                         print(f"{slug}: {note}")

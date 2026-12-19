@@ -105,17 +105,33 @@ def reconcile(asked, fetched, skipped_dup, blocked, failed, kept, rejected, dup)
 #   nothing declared (a lane not yet classified)         -> allowed, counted as UNCLASSIFIED and listed so it can be classified from live evidence (owner switch require_trigger refuses them too)
 OWNER_MODES = ("OWNER_BACKEND", "OWNER_COMPARE", "ACCEPTANCE_PROBE", "NO_FREE_ROUTE")
 CALLS = []
-_CTX = {"trigger": None}
-_REQUIRE = {"on": False}
+_CTX = {"trigger": None, "persist": False}
+_REQUIRE = {"on": True}                      # FOLLOW-UP 58 (strict order): ON by default: an Apify read whose lane declares no reason is REFUSED, never silently allowed
+BREAKER = None                                # one per run (reset_run): a walled actor is not hammered
+KNOWN = set()                                 # canonical addresses the Idea Bank already holds: a read for one of them is skipped before any spend
+SKIPPED = []                                  # (actor, address): targets skipped before spend, for the route table
 
 
 def reset_run():
+    global BREAKER
     del CALLS[:]
+    del SKIPPED[:]
+    KNOWN.clear()
+    BREAKER = Breaker()
     _CTX["trigger"] = None
+    _CTX["persist"] = False
 
 
-def set_trigger(code):
+def set_trigger(code, persist=False):
+    """FOLLOW-UP 58 (sticky-trigger fix): a reason belongs to ONE read unless the lane makes many reads in a loop (persist=True) and then ends the lane with end_lane(). After the read the reason is cleared,
+    so the next lane can never inherit it: a lane that declares nothing is counted UNCLASSIFIED (and refused while require_trigger is on)."""
     _CTX["trigger"] = code
+    _CTX["persist"] = bool(persist)
+
+
+def end_lane():
+    _CTX["trigger"] = None
+    _CTX["persist"] = False
 
 
 def current_trigger():
@@ -138,13 +154,91 @@ def judge_call(feature, actor, asked):
         line = f"route ladder: Apify {'used' if ok else 'NOT used'} by {feature} ({actor}): the lane declared no reason (UNCLASSIFIED)"
     else:
         ok, line = False, f"route ladder: Apify NOT used by {feature} ({actor}): '{trigger}' is not a classified trouble; the cookie, free and browser routes answer"
-    CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0})
+    CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0, "failed": 0, "skipped": 0, "outcome": ""})
+    if not _CTX["persist"]:
+        _CTX["trigger"] = None                                                         # one reason, one read
     return ok, line
 
 
 def note_result(got):
     if CALLS:
         CALLS[-1]["got"] = int(got)
+
+
+# ---- FOLLOW-UP 58: the ladder is WALKED live (the pieces below are called from apify.py on every read; nothing here is test-only) ---------------------------------------------------------
+URL_KEYS = ("directUrls", "postURLs", "postUrls", "videoUrls", "urls", "startUrls")          # payload keys that name specific pages to read (a target already in the bank is skipped before any spend)
+
+
+def _addr(u):
+    """The bank's own canonical address (dupgate.canonical_url), so a page is 'known' exactly when the Idea Bank's duplicate gate would call it the same address."""
+    if isinstance(u, dict):
+        u = u.get("url") or ""
+    from .dupgate import canonical_url
+    return canonical_url(u)
+
+
+def set_known(addresses):
+    """The Idea Bank's canonical addresses for this run (Collect loads them once): read targets already known are skipped before any Apify spend."""
+    KNOWN.clear()
+    KNOWN.update(a for a in (_addr(x) for x in (addresses or ())) if a)
+    return len(KNOWN)
+
+
+def prefetch(actor, payload, asked, enabled=True):
+    """(payload, asked, skipped, line). Called BEFORE an Apify read, after judge_call: drops every target the bank already holds (no fetch, no spend); when every target is known the read is refused
+    with the apify_allowed() line. Reads that name no specific page (a search, a hashtag) pass unchanged: there is nothing to know before the fetch."""
+    if not enabled or not KNOWN or not isinstance(payload, dict):
+        return payload, asked, 0, ""
+    out, skipped, total = dict(payload), [], 0
+    for key in URL_KEYS:
+        lst = payload.get(key)
+        if isinstance(lst, list) and lst:
+            keep = []
+            for u in lst:
+                total += 1
+                if _addr(u) in KNOWN:
+                    skipped.append(_addr(u))
+                else:
+                    keep.append(u)
+            out[key] = keep
+    if not skipped:
+        return payload, asked, 0, ""
+    kept = total - len(skipped)
+    for a in skipped:
+        SKIPPED.append((actor, a))
+    if CALLS:
+        CALLS[-1]["skipped"] = len(skipped)
+    _ok, line = apify_allowed("ROUTE_FAILED", ["x"] * kept)
+    if kept <= 0:
+        return None, 0, len(skipped), line
+    per = max(1, int(asked) // max(1, total))
+    return out, max(1, min(int(asked), per * kept)), len(skipped), f"route ladder: {len(skipped)} of {total} target(s) already in the Idea Bank: skipped before any spend"
+
+
+def gate(actor):
+    """(allowed, line): the circuit breaker. An actor that hit walls/challenges twice this run is not asked again (never hammered)."""
+    if BREAKER is not None and not BREAKER.allowed(actor, "apify"):
+        return False, f"route ladder: Apify NOT used for {actor}: the circuit breaker is open (two walls or challenges already this run)"
+    return True, ""
+
+
+def after(exc=None, got=None):
+    """Called after every Apify read: classify the outcome (a wall/challenge/empty read), tell the breaker, and record it for the route table and the count reconciliation."""
+    if not CALLS:
+        return None
+    c = CALLS[-1]
+    status = None
+    text = str(exc) if exc is not None else ""
+    for code in (401, 403, 429):
+        if f"{code}" in text:
+            status = code
+    trouble = classify(status=status, text=text, rows=None if exc is not None else list(got or []), retries_done=99)
+    if exc is not None:
+        c["failed"] = 1
+    c["outcome"] = trouble or ("ok" if got else "")
+    if BREAKER is not None and trouble:
+        BREAKER.record(c["actor"], "apify", trouble)
+    return trouble
 
 
 def table_lines():
@@ -161,10 +255,51 @@ def table_lines():
     lines = ["route table (Apify reads this run: feature | actor | reason | calls | asked | read):"]
     for (feature, actor, trigger, allowed), (n, asked, got) in sorted(rows.items()):
         lines.append(f"  {feature} | {actor} | {trigger}{'' if allowed else ' (REFUSED)'} | {n} | {asked} | {got}")
+    asked = sum(c["asked"] for c in CALLS)
+    fetched = sum(c["got"] for c in CALLS if c["allowed"] and not c["failed"])
+    skipped = sum(c.get("skipped", 0) for c in CALLS)
+    blocked = sum(c["asked"] for c in CALLS if not c["allowed"])
+    failed = sum(c["asked"] for c in CALLS if c["allowed"] and c["failed"])
+    short = max(0, asked - blocked - failed - fetched)                                      # items asked but not returned by an allowed read (an actor may return fewer than the ceiling)
+    lines.append(f"route reconcile: asked {asked} = read {fetched} + returned-fewer {short} + refused {blocked} + failed {failed}; {skipped} target(s) skipped before spend (already in the bank); " + ("walls: " + ", ".join(sorted({f"{c['actor']}:{c['outcome']}" for c in CALLS if c.get("outcome") not in ("", "ok")})) if any(c.get("outcome") not in ("", "ok") for c in CALLS) else "no wall or challenge seen"))
     un = sum(1 for c in CALLS if c["trigger"] == "UNCLASSIFIED")
     if un:
         lines.append(f"route table: {un} Apify read(s) came from a lane that declares no reason yet (UNCLASSIFIED): classify each from the route table of a live run")
     return lines
+
+
+def persist(data_dir="data", at=""):
+    """FOLLOW-UP 58: the run's Apify reads (feature, actor, reason, asked, read, estimated dollars) are appended to data/_shared/apify_runs.json, so the NEXT workflow step (Collect result by method) and the yield
+    ledger can print cost per kept idea per method. Called from cli.main's finally; a run with no Apify read writes nothing."""
+    import json
+    from pathlib import Path
+    if not CALLS:
+        return 0
+    from . import apify_budget as AB
+    path = Path(data_dir) / "_shared" / "apify_runs.json"
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        old = []
+    for c in CALLS:
+        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "usd": round(c["got"] * AB.ACTOR_COST.get(str(c["actor"]), 0.005), 4)})
+    del old[:-2000]
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(old, indent=1), encoding="utf-8")
+    except OSError:
+        return 0
+    return len(CALLS)
+
+
+def calls_since(data_dir, since):
+    import json
+    from pathlib import Path
+    try:
+        rows = json.loads((Path(data_dir) / "_shared" / "apify_runs.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [r for r in rows if str(r.get("at") or "") >= since]
 
 
 def voice_reddit_trigger(status, lane):

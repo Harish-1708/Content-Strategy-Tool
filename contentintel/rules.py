@@ -167,6 +167,19 @@ def check_product(ruleset, record):
     return out
 
 
+def resolve_rules(briefs_dir, brief, slug):
+    """FOLLOW-UP 58 (Brief #61 stopped on a rules folder that did not exist): (folder name, note). The named folder when it has a rules.yaml AND belongs to this brand; otherwise, when exactly ONE rules folder belongs to the brand,
+    that one, with a note that says it is the DEFAULT used instead of the named one; otherwise (name, '') and the caller stops with the list, as before."""
+    named = Path(briefs_dir) / str(brief) / "rules.yaml"
+    mine = rules_folders_for(briefs_dir, slug)
+    if named.is_file():
+        return brief, ""                                                                   # a folder that exists is the owner's explicit choice: another brand's folder is still refused by the caller
+    if len(mine) == 1:
+        why = f"'{brief}' has no rules.yaml"
+        return mine[0], f"DEFAULT RULES: {why}, so the one rules folder of {slug} is used: briefs/{mine[0]}/rules.yaml (re-dispatch with the 'brief' input set to a folder to choose another)"
+    return brief, ""
+
+
 def rules_folders_for(briefs_dir, slug):
     """The names of the folders under briefs/ whose rules.yaml belongs to this brand (its `brand:` line), sorted. Read from the files, nothing hardcoded."""
     import re as _re

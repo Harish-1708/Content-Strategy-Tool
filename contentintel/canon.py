@@ -219,12 +219,22 @@ class Registry:
                 canon[e["id"]]["status"] = "superseded"
             elif kind in ("foundation_needs_input", "foundation_rejected"):
                 foundation[kind] = foundation.get(kind, 0) + 1
+            elif kind == "canon_auto" and e.get("id") in canon:
+                entry = canon[e["id"]]
+                if e.get("actor") != TOOL or entry["status"] != "proposed" or entry.get("needs") or entry.get("owner_blocked"):      # defence in depth: the fold itself refuses an auto approval of anything uncertain
+                    self.rejected.append(f"event {e.get('n')}: an automatic approval of something that is not a clean proposal was ignored")
+                    continue
+                entry["status"], entry["decided_at"], entry["approved_by"], entry["note"] = "approved", e["at"], "auto", e.get("note", "")
+                for rival in canon.values():
+                    if rival is not entry and rival["section"] == entry["section"] and rival["status"] == "approved":
+                        rival["status"] = "superseded"
             elif kind == "canon_decided" and e.get("id") in canon:
-                if e.get("actor") != OWNER or canon[e["id"]]["status"] != "proposed" or e.get("decision") not in ("approved", "rejected"):
+                if e.get("actor") != OWNER or (canon[e["id"]]["status"] != "proposed" and canon[e["id"]].get("approved_by") != "auto") or e.get("decision") not in ("approved", "rejected"):
                     self.rejected.append(f"event {e.get('n')}: a canon decision that is not the owner's, or not on a proposal, was ignored")
                     continue
                 entry = canon[e["id"]]
                 entry["status"], entry["decided_at"], entry["note"] = e["decision"], e["at"], e.get("note", "")
+                entry["approved_by"] = "owner"                                         # a human decision is final: the automatic approval never touches this entry again
                 if e["decision"] == "approved":
                     for other in canon.values():                                  # a newly approved text replaces the section's earlier approved one
                         if other is not entry and other["section"] == entry["section"] and other["status"] == "approved":
@@ -289,9 +299,42 @@ class Registry:
             raise CanonError("only the owner approves or rejects canon: the tool can only propose it")
         if decision not in ("approved", "rejected"):
             raise CanonError("a decision is approved or rejected")
-        if self.state()["canon"].get(entry_id, {}).get("status") != "proposed":
+        cur = self.state()["canon"].get(entry_id, {})
+        if cur.get("status") != "proposed" and cur.get("approved_by") != "auto":
             raise CanonError(f"{entry_id} is not a proposal waiting for a decision")
         return self.append("canon_decided", OWNER, at, id=entry_id, decision=decision, note=note)
+
+    def auto_approve(self, at, enabled=True):
+        """FOLLOW-UP 58 (owner decision 2026-12-19): a clean proposal is approved AUTOMATICALLY (ON by default; the owner switches it off). Clean = the gate found nothing blocked, the skill needed no input, every claim it relied on is verified, and
+        the owner has not already rejected this text. Anything uncertain is left for the owner. An owner's decision (approve or reject, also a flip of an automatic approval) is final and stands. Returns {approved:[ids], left:[(id, why)]}."""
+        out = {"approved": [], "left": [], "enabled": bool(enabled)}
+        state = self.state()
+        claims = state["claims"]
+        for entry in list(state["canon"].values()):
+            if entry["status"] != "proposed":
+                continue
+            if not enabled:
+                out["left"].append((entry["id"], "automatic approval is switched off by the owner"))
+                continue
+            why = ""
+            if entry.get("needs"):
+                why = "the skill asked for input it was not given"
+            elif "NEEDS_REVIEW" in str(entry.get("gate_note", "")) or "relied on things it was not given" in str(entry.get("gate_note", "")):
+                why = "the gate left statements nothing verifies, or it relied on things it was not given"
+            else:
+                bad = [c for c in (entry.get("claims_used") or []) if c in claims and claims[c]["status"] != "verified"]
+                if bad:
+                    why = f"it relies on {len(bad)} claim(s) that are not verified"
+            if not why:
+                norm = " ".join(entry["text"].split())
+                if any(o["section"] == entry["section"] and o["status"] == "rejected" and o.get("approved_by") == "owner" and " ".join(o["text"].split()) == norm for o in state["canon"].values()):
+                    why = "the owner rejected this same text before"
+            if why:
+                out["left"].append((entry["id"], why))
+                continue
+            self.append("canon_auto", TOOL, at, id=entry["id"], note="approved automatically: clean gate, no input needed, every relied-on claim verified; the owner can flip it in the Canon tab")
+            out["approved"].append(entry["id"])
+        return out
 
     def canonical(self):
         """{section: text} of what the owner has approved: the only thing a downstream skill may treat as canon."""

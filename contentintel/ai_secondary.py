@@ -65,7 +65,7 @@ def build_item(ref, slug, idea_id, now, min_relevance):
         "summary": _text(mech.get("why"))[:400],
         "how_to_use": (note + " | moments: " + _text(adapted.get("moments")))[:600], "risk": ("needs a claim check: " + _text(adapted.get("claims_needed"))) if adapted.get("claims_needed") else "",
         "hook_type": _text(mech.get("hook"))[:120], "emotion": _text(mech.get("emotion"))[:80], "occasion": _text(mech.get("occasions"))[:120],
-        "lane": "AI scout (cross-industry or adjacent reference)", "explore": True, "wildcard": wildcard,
+        "lane": "AI scout (cross-industry or adjacent reference)", "explore": True, "wildcard": wildcard, "lane_class": str((ref.get("scout") or {}).get("lane") or ""),
         "adaptation_note": f"how {slug} could reuse the mechanism (AI proposal, nothing here is canon or posted): {note}"[:400],
         "wildcard_note": (f"WILDCARD: relevance {relevance} is under the keep line {min_relevance} but resonance is {resonance}; kept as a labelled wildcard" if wildcard else ""),
     })

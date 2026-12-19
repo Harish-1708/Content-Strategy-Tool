@@ -535,9 +535,21 @@ def run(cfg, client, refs, brands, now, *, previous=None):
             aside_new.append(_aside(ref, f"mechanism fit {mech['fit']:.2f} is below the {cfg['min_fit']:.2f} line", now))
         else:
             kept.append((ref, mech))
-    marks = judge_many(client, [(ref["id"], mech, ref) for ref, mech in kept], audiences)               # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
+    marks = {}
+    _batch = [(ref["id"], mech, ref) for ref, mech in kept]
+    for _k in range(0, len(_batch), BATCH):                                                     # FOLLOW-UP 58 (Inspiration #23 ran 27 minutes and the step was killed with an empty summary): the marketing judgment is checked against the whole-run clock BEFORE each batch too
+        if time.monotonic() > _end:
+            cut_at = cut_at or "marketing judgment"
+            lines.append(f"inspiration: TIME LIMIT reached before the marketing judgment of {len(_batch) - _k} reference(s): they are not saved this run and are gathered again next run")
+            kept = [(r, m) for r, m in kept if r["id"] in {b[0] for b in _batch[:_k]}]
+            break
+        marks.update(judge_many(client, _batch[_k:_k + BATCH], audiences))               # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
     items = []
     for ref, mech in kept:
+        if time.monotonic() > _end:                                                              # FOLLOW-UP 58: the adaptation (one call per brand per reference) is the slow part: it stops starting new work at the limit, everything adapted so far is kept and saved
+            cut_at = cut_at or ref["id"]
+            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref['id']}: the rest are not saved this run and are gathered again next run")
+            break
         market = marks.get(ref["id"])
         reason = rejection(market, cfg)
         if reason:

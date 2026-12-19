@@ -370,6 +370,8 @@ def apify_instagram_lister(apify, limit=LIST_LIMIT, max_accounts=3, ceiling_usd=
             return [], f"Apify's profile read is limited to {max_accounts} profile(s) a run"
         used["n"] += 1
         try:
+            from . import route_ladder as _RLx
+            _RLx.set_trigger("NO_FREE_ROUTE")                                              # FOLLOW-UP 58: the footage profile listing has no free reader here (the cookie reader is the open build)
             raw = apify.run("apify/instagram-scraper", {"directUrls": [account["url"]], "resultsType": "posts", "resultsLimit": limit}, max_items=limit, max_cost_usd=ceiling_usd)
         except Exception as exc:                                                              # noqa: BLE001
             return [], f"{exc.__class__.__name__}: {_whole(exc, 240)}"

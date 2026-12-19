@@ -235,6 +235,8 @@ def read_pages_with_apify(apify, pages, per_page=PER_PAGE, max_cost=1.0):
     """(rows, notes): the Pages read by the Apify actor. Pages are matched back by the post's own page name or address; a post of an unknown Page keeps the first Page's role."""
     notes = []
     try:
+        from . import route_ladder as _RLx
+        _RLx.set_trigger("NO_FREE_ROUTE")                                                     # FOLLOW-UP 58: Facebook Pages have no free reader in this tool: the owner-labelled reason (a cookie reader is the open build, see the answer file)
         items = apify.run(ACTOR, apify_input(pages, per_page), max_items=per_page * len(pages), max_cost_usd=max_cost)
     except Exception as exc:                                                                 # noqa: BLE001 - the reason is printed, never raised past a Page read
         return [], [f"Apify could not read the Pages: {str(exc)[:200]}"]

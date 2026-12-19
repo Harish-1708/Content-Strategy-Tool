@@ -2492,6 +2492,8 @@ def check_collectors(browser_factory, creds, settings, browser_cfg, store, ledge
                 row["detail"] = "skipped: no Apify items left under your monthly cap"
                 continue
             try:
+                from . import route_ladder as _RLx
+                _RLx.set_trigger("ACCEPTANCE_PROBE")                                        # FOLLOW-UP 58: the Acceptance/check read of an Apify source is an owner-requested probe (was 3 UNCLASSIFIED reads in Acceptance #61)
                 raw = apify.run(settings.actors[source], apify_input(CHECK_SEEDS[source](), items), max_items=items,
                                 max_cost_usd=min(settings.apify_check_max_cost_usd, settings.apify_max_cost_per_run_usd))
             except ProviderConfigError as exc:

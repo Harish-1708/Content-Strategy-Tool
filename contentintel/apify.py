@@ -32,6 +32,7 @@ The clockworks TikTok actor's own date filter does not work on hashtags (live si
 date are kept: their age cannot be proved, so dropping them would lose data on a guess.
 """
 import json
+import os
 import re
 import time
 from datetime import date, datetime, timezone
@@ -532,6 +533,42 @@ class Apify(Provider):
 KEY_NAMES = ("APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4", "APIFY_TOKEN_5")           # FOLLOW-UP 55: the fifth key (owner decision 2026-12-18: 5 keys x $5 = $25 a month)
 
 
+def _retry_after(exc):
+    import re as _re
+    m = _re.search(r"retry[- ]after[^0-9]{0,6}(\d+)", str(exc), _re.I)
+    return int(m.group(1)) if m else None
+
+
+def _ladder_run(call, actor, payload, max_items, max_cost_usd):
+    """FOLLOW-UP 58: the route ladder WALKED on every Apify read (called by ApifyPool.run and by CappedApify.run for a single key): judge the reason (refuse an undeclared or non-trouble one), the circuit
+    breaker, the pre-fetch skip of targets the bank already holds, the yield throttle, then the read, then classify the outcome (wall / challenge / empty) for the breaker and the route table."""
+    from . import apify_gateway as _GW, route_ladder as RL
+    cfg = _GW.load_config()
+    RL.require_trigger(bool(cfg.get("require_route_reason", True)) and os.environ.get("CONTENTINTEL_ROUTE_REASON", "").lower() != "off")          # the env switch is for tests of OTHER things; production never sets it
+    ok, line = RL.judge_call(_GW.active() or "unassigned", actor, max_items)
+    if not ok:
+        raise ProviderConfigError(line)
+    okb, lineb = RL.gate(actor)
+    if not okb:
+        RL.CALLS[-1]["allowed"] = False
+        raise ProviderConfigError(lineb)
+    payload2, asked, skipped, line2 = RL.prefetch(actor, payload, max_items, enabled=bool(cfg.get("prefetch_skip", True)))
+    if payload2 is None:
+        RL.CALLS[-1]["allowed"] = False
+        raise ProviderConfigError(line2)
+    if cfg.get("yield_throttle", True):
+        from . import yield_ledger as _YL
+        asked, _yline = _YL.throttle(_GW.active() or "unassigned", actor, asked, floor=float(cfg.get("yield_floor", 0.5)), min_runs=int(cfg.get("yield_min_runs", 3)))
+    try:
+        got = call(actor, payload2, max_items=asked, max_cost_usd=max_cost_usd)
+    except Exception as exc:                                                                 # noqa: BLE001 - classified and re-raised unchanged
+        RL.after(exc=exc)
+        raise
+    RL.note_result(len(got or []))
+    RL.after(got=got)
+    return got
+
+
 class ApifyPool:
     """Several Apify keys, tried in order, for FAILOVER only: when a key is rejected (401/403) or has no credit left (402/429), the next key answers and the first is not asked again in this run. It is not a way to
     multiply the free allowance: the item allowances in research.yaml and the voice lane are counted for Apify as a whole, whichever key served a call. A refusal that another key cannot cure (our own cost ceiling,
@@ -567,16 +604,10 @@ class ApifyPool:
             self.events.append(text)
 
     def run(self, actor, payload, *, max_items, max_cost_usd, timeout=280, **kwargs):
-        from . import apify_gateway as _GW, route_ladder as RL                                  # FOLLOW-UP 57: the route ladder judges EVERY Apify read here, the one place they all pass (the old primary, the AI secondary, Voice, Acceptance, Footage)
-        ok, ladder_line = RL.judge_call(_GW.active() or "unassigned", actor, max_items)
-        if not ok:
-            raise ProviderConfigError(ladder_line)
-        got = self._run_pool(actor, payload, max_items=max_items, max_cost_usd=max_cost_usd, timeout=timeout, **kwargs)
-        RL.note_result(len(got or []))
-        return got
+        return _ladder_run(lambda a, p, **k: self._run_pool(a, p, timeout=timeout, **kwargs, **k), actor, payload, max_items, max_cost_usd)
 
     def _run_pool(self, actor, payload, *, max_items, max_cost_usd, timeout=280, **kwargs):
-        last, short = None, False
+        last, short, retried = None, False, False
         for i, client in self._order():
             if i in self.dropped:
                 continue
@@ -602,6 +633,18 @@ class ApifyPool:
             except ProviderConfigError:
                 raise
             except ProviderError as exc:
+                if not later and not retried:
+                    retried = True
+                    from . import route_ladder as _RL
+                    import time as _t
+                    _t.sleep(_RL.backoff_seconds(1, retry_after=_retry_after(exc), cap=20.0))     # FOLLOW-UP 58: the LAST key rate-limited: wait (Retry-After honoured, else jittered backoff, capped) and ask once more before giving up
+                    try:
+                        got = client.run(actor, payload, max_items=max_items, max_cost_usd=max_cost_usd, **kwargs, **({} if timeout == 280 else {"timeout": timeout}))
+                        self.items_read += len(got or [])
+                        self.served[i] = self.served.get(i, 0) + len(got or [])
+                        return got
+                    except ProviderError:
+                        pass
                 if "429" not in str(exc):                                                 # a plain 429 (after the provider's own retries) is a rate or credit limit: the next key may answer
                     raise
                 self.dropped[i] = "RateLimited"
@@ -819,7 +862,12 @@ class CappedApify:
         if allowed <= 0:
             raise ProviderConfigError(f"{d.line}")
         GW.set_feature(self.feature)
-        got = self._inner.run(actor, payload, max_items=min(ask, allowed), **kw)
+        if hasattr(self._inner, "_run_pool"):
+            got = self._inner.run(actor, payload, max_items=min(ask, allowed), **kw)            # the pool walks the route ladder itself
+        else:
+            kw2 = dict(kw)
+            cost = kw2.pop("max_cost_usd", 1.0)                                                # a single key: the same ladder walk here, so one key is judged exactly like five
+            got = _ladder_run(lambda a, p, **k: self._inner.run(a, p, **k, **kw2), actor, payload, min(ask, allowed), cost)
         n = len(got or [])
         self._spent += n
         if d is not None and n > d.from_reserve:

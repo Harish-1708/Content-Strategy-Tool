@@ -11,6 +11,7 @@ A duplicate is not stored; its signal is merged into the original. An ambiguous 
 Nothing is ever removed or overwritten here: a person's decision on the original is untouched, and a removed item stays in the seen set."""
 import hashlib
 import re
+import os
 import unicodedata
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
@@ -20,12 +21,26 @@ import yaml
 DEFAULTS = {"enabled": True, "layer_canonical": True, "layer_exact": True, "layer_near": True, "layer_media": True, "layer_semantic": True,
             "near_threshold": 0.92, "cross_creator_threshold": 0.95, "ambiguous_threshold": 0.65, "short_text_tokens": 6, "shingle_words": 3,
             "media_hamming": 5, "media_hamming_ambiguous": 10, "semantic_duplicate": 0.9, "semantic_ambiguous": 0.6, "reference_reuse_cap": 3,
-            "carry_over": True, "merge_signal": True}
+            "carry_over": True, "merge_signal": True,
+            "layer_embedding": True, "embedding_duplicate": 0.93, "embedding_ambiguous": 0.85}          # FOLLOW-UP 58: layer 5, meaning similarity (Jina embeddings, cached, backups): ON by default; it only acts when a provider key is set
 TRACKING = ("utm_", "fbclid", "gclid", "igshid", "srsltid", "mc_", "ref", "si", "feature", "sessionid", "session", "sid", "cid", "_ga")
 _PATTERNS = (("tiktok", re.compile(r"tiktok\.com/@[\w.]+/video/(\d+)")), ("instagram", re.compile(r"instagram\.com/(?:p|reel|reels|tv)/([\w-]+)")),
              ("youtube", re.compile(r"(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|embed/)|youtu\.be/)([\w-]{6,})")), ("reddit", re.compile(r"reddit\.com/r/\w+/comments/(\w+)")),
              ("meta_ads", re.compile(r"facebook\.com/ads/library/\?(?:[^#]*&)?id=(\d+)")))
 _URL, _TAG, _MENTION = re.compile(r"https?://\S+|www\.\S+"), re.compile(r"[#@]\w+"), None
+
+
+EMBEDDERS = []
+
+
+def finish_embeddings():
+    """FOLLOW-UP 58: called at the end of every run: saves each embedder's cache (only new or changed texts were embedded) and returns the lines to print (provider, embedded vs cached, tokens against the free allowance)."""
+    lines = []
+    for e in EMBEDDERS:
+        e.save()
+        lines += e.report()
+    del EMBEDDERS[:]
+    return lines
 
 
 def load_config(path="quality.yaml"):
@@ -131,6 +146,47 @@ class Gate:
         self.pid, self.url, self.text, self.sets, self.inv, self.items, self.mech = {}, {}, {}, {}, {}, {}, {}
         for item in bank["items"].values():
             self.register(item)
+        self.emb, self.emb_vecs, self.emb_hits = None, None, 0
+        if self.cfg.get("layer_embedding", True) and self.cfg.get("enabled", True) and os.environ.get("CONTENTINTEL_EMBEDDINGS", "").lower() != "off":
+            from . import embeddings as _EMB
+            self.emb = _EMB.default()                                                      # None when no provider has its key: the layer is then inactive and the report says so
+            if self.emb is not None and self.emb not in EMBEDDERS:
+                EMBEDDERS.append(self.emb)
+
+    def _embedding_pool(self):
+        """{item id: vector} for the bank, all from ONE provider (embedded once, then cached by content hash + model + dimensions)."""
+        if self.emb_vecs is None:
+            from . import embeddings as _EMB
+            texts = {iid: _EMB.text_of(it) for iid, it in self.items.items()}
+            vec, prov = self.emb.vectors([t for t in texts.values() if t])
+            self.emb_vecs = {iid: vec[t] for iid, t in texts.items() if t in vec}
+            self.emb_provider = prov
+        return self.emb_vecs
+
+    def embedding_best(self, item):
+        """(id, cosine) of the most similar bank item by meaning, or (None, 0.0) when the layer is inactive or no vector could be made. The candidate is embedded by the SAME provider as the bank."""
+        if self.emb is None:
+            return None, 0.0
+        pool = self._embedding_pool()
+        if not pool:
+            return None, 0.0
+        from . import embeddings as _EMB
+        text = _EMB.text_of(item)
+        vec, prov = self.emb.vectors([text]) if text else ({}, None)
+        v = vec.get(text[:2000].strip())
+        if not v or prov != getattr(self, "emb_provider", None):
+            return None, 0.0
+        best, sim = None, 0.0
+        for iid, w in pool.items():
+            if iid == item.get("id"):
+                continue
+            c = _EMB.cosine(v, w)
+            if c > sim:
+                best, sim = iid, c
+        return best, sim
+
+    def embedding_lines(self):
+        return self.emb.report() if self.emb is not None else ["embeddings: no provider key is set in this step (JINA_API_KEY); the word-overlap layers decide alone"]
 
     def _keys(self, item):
         pid = platform_id(item.get("url"))
@@ -201,6 +257,13 @@ class Gate:
                         return Verdict("ambiguous" if handle != str(other.get("handle") or "").lower() or norm != normalise(body_of(other)) else "near", "same picture", iid, round(1 - d / 64, 3), f"picture hash distance {d}")
                     if d <= cfg["media_hamming_ambiguous"]:
                         return Verdict("ambiguous", "similar picture", iid, round(1 - d / 64, 3), f"picture hash distance {d}")
+        if self.emb is not None and cfg.get("layer_embedding", True) and norm and tokens >= cfg["short_text_tokens"]:          # layer 5: the same MEANING in other words
+            best, sim = self.embedding_best(item)
+            if best is not None and sim >= cfg["embedding_duplicate"]:
+                self.emb_hits += 1
+                return Verdict("near", "same meaning (embedding)", best, round(sim, 3))
+            if best is not None and sim >= cfg["embedding_ambiguous"]:
+                return Verdict("ambiguous", "similar meaning (embedding)", best, round(sim, 3))
         return Verdict("new")
 
     def classify_mechanism(self, item, judge=None):
@@ -216,6 +279,13 @@ class Gate:
             sim = jaccard(words, other)
             if sim > best_sim:
                 best, best_sim = iid, sim
+        if (best is None or best_sim < cfg["semantic_ambiguous"]) and self.emb is not None and cfg.get("layer_embedding", True):
+            ebest, esim = self.embedding_best(item)                                           # the words differ, the meaning may not: the embedding finds the same angle in other words
+            if ebest is not None and esim >= cfg["embedding_duplicate"]:
+                self.emb_hits += 1
+                return Verdict("exact", "mechanism (same meaning, embedding)", ebest, round(esim, 3))
+            if ebest is not None and esim >= cfg["embedding_ambiguous"]:
+                best, best_sim = ebest, max(esim, cfg["semantic_ambiguous"])
         if best is None or best_sim < cfg["semantic_ambiguous"]:
             return Verdict("new")
         if best_sim >= cfg["semantic_duplicate"]:

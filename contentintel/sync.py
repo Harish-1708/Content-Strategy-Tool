@@ -9,6 +9,7 @@ last_checked.json (a few bytes). That keeps a daily schedule from bloating the r
 """
 import collections
 import uuid
+from . import catalogue_archive as archive_mod
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
@@ -50,6 +51,7 @@ class SyncResult:
     unknown_manual_handles: list = field(default_factory=list)
     fact_conflicts: list = field(default_factory=list)
     wrote: list = field(default_factory=list)       # what changed on disk this run
+    archive: dict = field(default_factory=dict)     # FOLLOW-UP 58: archived / restored / refreshed product ids this sync
 
     @property
     def generation_allowed(self):
@@ -186,6 +188,9 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
         store.save_baseline(brand.slug, {"count": len(records), "confirmed_by": "automatic (the fetch was complete and the store's own data agrees)", "confirmed_at": now,
                                          "snapshot": path or (latest or {}).get("snapshot", ""), "previous_count": baseline["count"] if baseline else None})
         wrote.append("baseline")
+    arch = archive_mod.update(store, brand.slug, prev, records, now)                       # FOLLOW-UP 58: a product that left the feed is archived (never deleted); one that came back is restored
+    if arch["archived"] or arch["restored"]:
+        wrote.append(f"archive: {len(arch['archived'])} archived, {len(arch['restored'])} restored")
     if store.save_registry(brand.slug, registry):
         wrote.append("registry")
     if store.append_changes(brand.slug, now, events):
@@ -195,7 +200,7 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
     return SyncResult(
         state="warn" if gate.status == "warn" else "ok", gate=gate, events=events,
         snapshot_path=path, pending_removals=diff_mod.pending_removals(registry),
-        wrote=wrote, **common)
+        wrote=wrote, archive=arch, **common)
 
 
 def confirm_baseline(slug, store, confirmed_count, confirmed_by, now=None):
@@ -351,6 +356,8 @@ def format_report(result, probes=None, now=""):
             lines.append(f"  - {ev['title']}: {describe_event(ev)}")
         if len(result.events) > 25:
             lines.append(f"  ... and {len(result.events) - 25} more")
+    if getattr(result, "archive", None) is not None and result.state in ("ok", "warn"):
+        lines.append(archive_mod.line(result.brand, result.archive) or "catalogue archive: nothing archived or restored this sync")
     if result.pending_removals:
         lines.append("Suspected removals awaiting confirmation:")
         for p in result.pending_removals:

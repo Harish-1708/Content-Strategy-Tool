@@ -152,6 +152,8 @@ def _read_with_actor(apify, token, query, subreddit, n):
         payload["searchCommunityName"] = subreddit
     if token:
         payload["sessionToken"] = token
+    from . import route_ladder as _RLx
+    _RLx.set_trigger("CHALLENGE")                                                      # FOLLOW-UP 58: public Reddit search is walled from the runner's datacenter network (403), so the logged-in-token read goes through the actor
     return apify.run(ACTOR, payload, max_items=n, max_cost_usd=ACTOR_CEILING_USD)
 
 
@@ -171,6 +173,8 @@ def _read_no_login(apify, query, subreddit, n, state=None, slug="", first_counte
         if state is not None and not counted:
             state["calls_" + slug] = state.get("calls_" + slug, 0) + 1
         try:
+            from . import route_ladder as _RLx
+            _RLx.set_trigger("CHALLENGE")                                                  # FOLLOW-UP 58: same wall as above: the no-login actors are the next route after the token read
             raw = apify.run(actor, no_login_payload(query, subreddit, n), max_items=n, max_cost_usd=ACTOR_CEILING_USD)
         except Exception as exc:                                                        # noqa: BLE001 - one actor's refusal is a note, then the next
             if exc.__class__.__name__ == "ProviderConfigError":                         # the month's shared cap said no: nothing was run or paid, so nothing is counted and the other actor is not tried

@@ -56,6 +56,11 @@ def rollup(data_dir, slugs, since):
             for r in rows:
                 key = " ".join(str(r.get("method") or "route not recorded").split()).split(" (found by:")[0][:70]
                 names[key] = names.get(key, 0) + 1
+            if way == PRIMARY:
+                from . import yield_ledger as _YL
+                for _k, _n in names.items():                                                  # FOLLOW-UP 58: what each route kept, remembered per brand for the rotation-by-yield order
+                    _kn = sum(1 for r in kept if " ".join(str(r.get("method") or "route not recorded").split()).split(" (found by:")[0][:70] == _k)
+                    _YL.record(f"route/{slug}/{_k}", asked=_n, kept=_kn, when=since)
             parts.append(f"{way}: {len(rows)} taken in, {len(kept)} kept" + (" [" + "; ".join(f"{k} {n}" for k, n in sorted(names.items(), key=lambda x: -x[1])[:4]) + "]" if rows else ""))
         scores = [s for s in (_score(i) for i in mine) if s is not None]
         lines.append(f"{slug}: " + " | ".join(parts) + (f" | score spread of the {len(scores)} scored: {histogram(scores)}" if scores else " | nothing scored this run"))
@@ -67,6 +72,48 @@ def rollup(data_dir, slugs, since):
     head = (f"Collect by method: {PRIMARY}: {p[0]} taken in, {p[1]} kept; {SECONDARY}: {s[0]} taken in, {s[1]} kept; "
             f"the primary way's result was saved (committed) in its own step before the secondary loop started" )
     return [head] + lines, totals
+
+
+def verdict(way, taken, kept, outcome):
+    """FOLLOW-UP 58: one honest verdict per method, never blended: Failed (its step failed and it took nothing in), Partly (it ran but took in nothing, kept nothing, or its step did not finish), Passed."""
+    out = str(outcome or "").lower()
+    if out in ("failure", "cancelled", "skipped") and not taken:
+        return f"{way.upper()}: Failed (step {out or 'unknown'}, nothing taken in)" if out != "skipped" else f"{way.upper()}: Not run (switched off for this run)"
+    if not taken or not kept or out in ("failure", "cancelled"):
+        return f"{way.upper()}: Partly ({taken} taken in, {kept} kept" + (f"; step {out}" if out in ("failure", "cancelled") else "") + ")"
+    return f"{way.upper()}: Passed ({taken} taken in, {kept} kept)"
+
+
+def method_accounting(data_dir, totals, since, env=None):
+    """FOLLOW-UP 58 (Collect split order): per method, side by side and never blended: verdict, taken in, kept, paid Apify items and estimated dollars from this run's route table, cost per kept idea, and the cost ceiling
+    check (owner setting cost_per_kept_ceiling_usd in apify_gateway.yaml: a method over it is said so, the other is not drained). Also writes each method's result into the yield ledger (rotation by yield)."""
+    import os
+    from . import apify_gateway as GW, route_ladder as RL, yield_ledger as YL
+    env = os.environ if env is None else env
+    cfg = GW.load_config()
+    ceiling = float(cfg.get("cost_per_kept_ceiling_usd", 1.0))
+    calls = [c for c in RL.calls_since(data_dir, since) if c.get("allowed")]
+    paid = {PRIMARY: [c for c in calls if c["feature"] in ("collect",)], SECONDARY: [c for c in calls if c["feature"] in ("inspiration",)]}
+    out = []
+    for way, outcome in ((PRIMARY, env.get("PRIMARY_OUTCOME", "")), (SECONDARY, env.get("SECONDARY_OUTCOME", ""))):
+        taken, kept = totals[way]
+        items = sum(int(c.get("read") or 0) for c in paid[way])
+        usd = sum(float(c.get("usd") or 0) for c in paid[way])
+        per = (usd / kept) if kept else None
+        YL.record(f"method/{way}", asked=max(taken, kept), kept=kept, spent_items=items, when=since)
+        over = (f"; OVER the owner's ceiling of ${ceiling:.2f} per kept idea (apify_gateway.yaml cost_per_kept_ceiling_usd): this method is asked for fewer paid items next run, the other method keeps its own reserve" if per is not None and per > ceiling else "")
+        total_read = sum(int(c.get("read") or 0) for c in paid[way])
+        for actor in sorted({c["actor"] for c in paid[way]}):                              # each paid source gets its share of the method's kept ideas (by items read), so the throttle and the rotation can tell a source that keeps from one that does not
+            got = sum(int(c.get("read") or 0) for c in paid[way] if c["actor"] == actor)
+            if total_read:
+                YL.record(f"{paid[way][0]['feature']}/{actor}", asked=got, kept=int(round(kept * got / total_read)), spent_items=got, when=since)
+        out.append(verdict(way, taken, kept, outcome))
+        out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f}" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
+    reasons = {}
+    for c in calls:
+        reasons[c.get("reason")] = reasons.get(c.get("reason"), 0) + int(c.get("read") or 0)
+    out.append("  Apify reads by reason this run: " + (", ".join(f"{k} {v}" for k, v in sorted(reasons.items(), key=lambda x: -x[1])) if reasons else "none (the cookie, free and browser routes answered)"))
+    return out
 
 
 def inspiration_line(data_dir, since):

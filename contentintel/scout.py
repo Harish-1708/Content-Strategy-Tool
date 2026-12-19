@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -20,7 +21,7 @@ KEEP_RUNS = 30
 ANGLE_SYSTEM = ("You are a creative researcher for ONE brand's social content. From the brand's own evidence below, think about which emotions, occasions, problems, desires and creative MECHANISMS (a format, a hook, a song feel, a structure) could resonate with that brand's audience, "
                 "including mechanisms that work in completely unrelated industries. Then write search ANGLES: each is a short idea plus 1 to 3 plain search queries a person would type on a video or social site to find real posts that use that mechanism. "
                 "Search for the mechanism and the feeling, not for the brand's own words. Use only what the evidence supports; invent no facts, numbers or quotes. Do NOT repeat the earlier angles listed. "
-                "Answer JSON only: {\"angles\": [{\"angle\": \"short idea\", \"why\": \"one line tied to the evidence\", \"queries\": [\"query\", ...]}]}")
+                "Answer JSON only: {\"angles\": [{\"angle\": \"short idea\", \"lane\": \"proven|transfer|explore (when the brief asks for lanes)\", \"why\": \"one line tied to the evidence\", \"queries\": [\"query\", ...]}]}")
 FOLLOW_SYSTEM = ("You are a creative researcher following promising threads. Below are results found for earlier search angles. Pick the few that look most promising as MECHANISMS and write 1 to 2 new plain search queries for each: related formats, hooks, songs or creators, or the same mechanism in another industry. "
                  "Use only what the results show; invent nothing. Answer JSON only: {\"follow\": [{\"id\": \"result id\", \"why\": \"one line\", \"queries\": [\"query\", ...]}]}")
 
@@ -67,6 +68,15 @@ def brand_evidence(slug, data_dir, brands_dir, now, inspiration_input):
     intel = _read(Path(data_dir) / slug / "extras" / "creative_intel.json")
     if intel:
         parts.append("Creative intel (what has worked): " + json.dumps(intel, ensure_ascii=False)[:600])
+    try:
+        from . import gap_matrix as GM
+        brief, _line = GM.evidence(slug, data_dir, int(os.environ.get("SCOUT_ANGLES_HINT", "6") or 6))
+        if brief:
+            parts.append(brief)
+        if _line:
+            print(_line)
+    except Exception as exc:                                                                      # noqa: BLE001 - the idea brief is a help: without it the scout works from the evidence as before
+        print(f"gap matrix: not built this run ({exc.__class__.__name__}: {str(exc)[:80]})")
     parts.append(f"Date: {str(now)[:10]} (consider the season and what people are doing around this date)")
     return "\n".join(parts)
 
@@ -145,11 +155,11 @@ def parse_angles(raw, c):
         if not angle or not qs or _key(angle) in seen:
             continue
         seen.add(_key(angle))
-        out.append({"key": _key(angle), "angle": angle, "why": " ".join(str(r.get("why") or "").split())[:160], "queries": qs[:c["scout_queries_per_angle"]]})
+        out.append({"key": _key(angle), "angle": angle, "lane": " ".join(str(r.get("lane") or "").split())[:12].lower(), "why": " ".join(str(r.get("why") or "").split())[:160], "queries": qs[:c["scout_queries_per_angle"]]})
     return out
 
 
-def derive(client, evidence_by_brand, now, state, c):
+def derive(client, evidence_by_brand, now, state, c, stored=None):
     """(angles, lines). One model call for all brands' evidence together (broad ideas serve every brand), told what the recent runs already used and which angles paid off. Variety is enforced in code too: an angle whose key was used in
     the last `scout_recent_runs` runs is dropped, and an angle that ran `scout_drop_after` times with 0 kept ideas is dropped. Angles that kept ideas before are ordered first. A failure returns ([], lines saying the fixed route carries on)."""
     lines = []
@@ -191,6 +201,15 @@ def derive(client, evidence_by_brand, now, state, c):
             kept.append(a)
     kept.sort(key=lambda a: -stats.get(a["key"], {}).get("kept", 0))                             # what paid off before is searched first, so a cap cuts the others, never the winners
     kept = kept[:c["scout_angles"]]
+    from . import gap_matrix as GM                                                              # FOLLOW-UP 58: schema check, novelty vs the stored banks, and the proven/transfer/explore lanes: all on the live scout path
+    print("inspiration scout: " + GM.schema_line(_angle_rows(raw), got))                                # printed, not returned: the returned lines keep their old contract (only drops are listed there)
+    lcfg = GM.lane_config()
+    if lcfg["enabled"]:
+        if stored is not None:
+            kept, nline = GM.novelty(kept, stored, float(lcfg["min_novelty"]))
+            print("inspiration scout: " + nline)
+        kept, lline = GM.assign_lanes(kept, lcfg)
+        print("inspiration scout: " + lline)
     if dropped:
         lines.append("inspiration scout: dropped angle(s): " + "; ".join(dropped))
     if not kept:
@@ -204,7 +223,7 @@ def _ref(source, title, text, url, angle, query, parent="", signals=None):
         return None
     return {"id": f"{source}-{hashlib.sha1(k.encode()).hexdigest()[:8]}", "source": source, "title": str(title or "")[:160], "text": str(text or "")[:900], "url": url or "",
             "signals": {a: b for a, b in (signals or {}).items() if b not in (None, "")},
-            "scout": {"angle": angle["angle"], "angle_key": angle["key"], "query": query, "parent": parent}}
+            "scout": {"angle": angle["angle"], "angle_key": angle["key"], "lane": angle.get("lane", ""), "query": query, "parent": parent}}
 
 
 def search_once(query, sites, archive_search, youtube_search, web_search, per_query, angle, parent=""):

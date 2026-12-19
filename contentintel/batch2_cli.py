@@ -8,6 +8,29 @@ from . import skills as SK
 from .brands import list_brand_slugs
 
 
+
+def _auto_canon(reg, slug, now):
+    """FOLLOW-UP 58: automatic approval of CLEAN canon proposals (ON by default; owner switch: quality.yaml `canon: auto_approve: false`, or env CANON_AUTO_APPROVE=off). The line printed here is the canon state in the RESULT."""
+    import os
+    enabled = os.environ.get("CANON_AUTO_APPROVE", "").lower() != "off"
+    try:
+        import yaml
+        from pathlib import Path
+        cfg = (yaml.safe_load((Path(__file__).resolve().parent.parent / "quality.yaml").read_text(encoding="utf-8")) or {}).get("canon") or {}
+        enabled = enabled and cfg.get("auto_approve", True) is not False
+    except Exception:                                                                       # noqa: BLE001 - ON by default
+        pass
+    res = reg.auto_approve(now, enabled)
+    st = reg.state()["canon"].values()
+    by_owner = sum(1 for e in st if e["status"] == "approved" and e.get("approved_by") == "owner")
+    auto = sum(1 for e in st if e["status"] == "approved" and e.get("approved_by") == "auto")
+    waiting = [e for e in st if e["status"] == "proposed"]
+    print(f"canon: {slug}: automatic approval {'ON' if enabled else 'OFF (switched off by the owner)'}: approved now {len(res['approved'])}"
+          + (f" ({', '.join(res['approved'])})" if res["approved"] else "") + f"; left for the owner {len(res['left'])}"
+          + (": " + "; ".join(f"{i}: {w}" for i, w in res["left"][:4]) if res["left"] else "")
+          + f". CANON STATE: {auto} approved automatically, {by_owner} approved by the owner, {len(waiting)} waiting for the owner. The owner can flip any automatic approval in the Canon tab and that decision stands.")
+
+
 def add_parsers(sub, common):
     p = sub.add_parser("skills", help="the Aaron marketing skills, connected externally: status, verify, update-report, catalogue")
     common(p)
@@ -266,6 +289,7 @@ def run_canon(args, store, now, *, clients=None):
             proposed = sum(1 for r in rep if r["result"] == "proposed")
             print(f"canon: {slug}: foundation: {proposed} section(s) PROPOSED for your decision in the Canon tab; nothing is canonical until you approve it")
             route_report(slug, claude, "foundation")
+            _auto_canon(reg, slug, now)
             for line in CANON_VERIFY.log_lines(vreport):
                 print(line)
             if vreport["checked"]:
@@ -322,6 +346,7 @@ def run_canon(args, store, now, *, clients=None):
             if vreport["checked"]:
                 print(f"canon: {slug}: claims checked from public sources by the pool model: {len(vreport['verified'])} of {vreport['checked']} became VERIFIED")
             route_report(slug, claude, args.stage)
+            _auto_canon(reg, slug, now)
             broke = [r for r in rep if r["result"] in ("failed", "refused") and (r["result"] != "refused" or "NEEDS_INPUT" not in r["detail"])]
             if broke and not proposed and not rejected:
                 worst = max(worst, 1)

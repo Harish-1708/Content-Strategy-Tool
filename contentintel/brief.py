@@ -809,7 +809,7 @@ def _violation_lines(violations):
     return "\n".join(f"- {v['where']}: {v['message']}" for v in violations)
 
 
-HOOK_CALL_SECONDS = 120                                                                       # FOLLOW-UP 51: one hook-repair call may take at most this long (owner control: brief_hook_call_seconds; share of the budget: brief_hook_repair_share)
+HOOK_CALL_SECONDS = 240                                                                       # FOLLOW-UP 51: one hook-repair call may take at most this long (owner control: brief_hook_call_seconds; share of the budget: brief_hook_repair_share)
 HOOK_REPAIR_SHARE = 0.25                                                                      # FOLLOW-UP 50 D4: hook repair may use at most a quarter of one brief's time budget
 MIN_REVISION_SECONDS = 300                                                                     # F27 2.4: a revision and its review take minutes on the free pool: below this there is no point starting one
 _CLOCK = {"deadline": None, "laps": [], "routes": [], "step": "writer", "hold": 0, "repair": False}                                                       # F27 2.4: one brief's wall-clock budget and the time each step took
@@ -972,6 +972,7 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
     shapes = [f"- {name}: {ex}" for platform, _fid, name, ex in library.examples() if platform == "instagram"][:14]
     total, all_changed, why = len(targets), [], {}
     used = 0
+    _CLOCK["step"] = "hook repair"                                                                  # FOLLOW-UP 58: the record and the time-budget message name the right step (Brief #63 said 'writer call' for a hook-repair call)
     _CLOCK["repair"] = True                                                                         # FOLLOW-UP 54: inside hook repair the held-back time is released to it (cleared again by the next writer/reviser step)
     started_at, timed_out = time.monotonic(), False                      # FOLLOW-UP 50 D4: hook repair has its own share of the brief's time, so it can never use the whole budget before the reviewer and the revision have run
     for rnd in range(1, max(1, rounds) + 1):

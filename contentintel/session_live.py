@@ -887,6 +887,8 @@ def apify_rows(platform, url, client, usage=None, now="", keys=4, environ=None):
         if token:
             payload["sessionToken"] = token
         try:
+            from . import route_ladder as _RLx
+            _RLx.set_trigger("ACCEPTANCE_PROBE")                                             # FOLLOW-UP 58: the session-live check of an Apify route is an owner-requested Acceptance probe
             items = client.run(actor, payload, max_items=count, max_cost_usd=APIFY_PAGE_CEILING)
             last = None
             break
@@ -903,6 +905,8 @@ def apify_rows(platform, url, client, usage=None, now="", keys=4, environ=None):
             payload = payload_of(url, count)
             payload["sessionToken"] = fresh
             try:
+                from . import route_ladder as _RLx
+                _RLx.set_trigger("ACCEPTANCE_PROBE")
                 items = client.run(actor, payload, max_items=count, max_cost_usd=APIFY_PAGE_CEILING)
                 last, refreshed_note = None, " (read with a token refreshed from the stored session)"
             except Exception as exc:                                                         # noqa: BLE001

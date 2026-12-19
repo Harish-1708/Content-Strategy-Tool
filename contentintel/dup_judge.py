@@ -31,11 +31,11 @@ def probe_score(out):
     return 1.0 if _same(out) is True else 0.0
 
 
-def make_judge(client, max_calls=30, report=None):
+def make_judge(client, max_pairs=15, report=None):
     """judge(item, other) -> True (same angle) / False (different execution) / None (not decided). `client` is the routed client for the duplicate_judge job; a client without a pool returns None always."""
     state = {"calls": 0}
     rep = report if report is not None else {}
-    rep.update({"asked": 0, "agreed": 0, "disagreed": 0, "unanswered": 0, "capped": 0})
+    rep.update({"cap_pairs": int(max_pairs), "asked": 0, "agreed": 0, "disagreed": 0, "unanswered": 0, "capped": 0})
 
     def ask(item, other, exclude=()):
         if hasattr(client, "exclude_providers"):
@@ -51,7 +51,7 @@ def make_judge(client, max_calls=30, report=None):
         return _same(out), route.split("/")[0]
 
     def judge(item, other):
-        if state["calls"] + 2 > max_calls:
+        if rep["asked"] >= max_pairs:                                                       # the cap is in PAIRS: one pair costs two calls to two different providers (15 pairs = 30 calls)
             rep["capped"] += 1
             return None
         state["calls"] += 2
@@ -76,7 +76,7 @@ def report_line(rep):
     if not rep or not rep.get("asked") and not rep.get("capped"):
         return "duplicate judge: no ambiguous pair needed a judge this run"
     return (f"duplicate judge: {rep['asked']} ambiguous pair(s) asked of two different providers: {rep['agreed']} decided by two agreeing answers, {rep['disagreed']} disagreed (left for a person), "
-            f"{rep['unanswered']} not answered (left for a person)" + (f"; {rep['capped']} not asked (the {30}-call cap)" if rep["capped"] else ""))
+            f"{rep['unanswered']} not answered (left for a person)" + (f"; {rep['capped']} not asked (the cap of {rep.get('cap_pairs', 15)} pairs = {2 * rep.get('cap_pairs', 15)} calls)" if rep["capped"] else ""))
 
 
 def dump(rep):

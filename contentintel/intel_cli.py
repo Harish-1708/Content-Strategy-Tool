@@ -303,7 +303,9 @@ def run_inspiration(args, store, now, client=None, archive=None):
         print(SCOUT.staleness_line(scout_state, now, sc))
         try:
             evidence = [SCOUT.brand_evidence(b["slug"], args.data_dir, args.brands_dir, now, b) for b in brands]
-            scout_angles, sl = SCOUT.derive(scout_client, evidence, now, scout_state, sc)
+            from . import gap_matrix as _GM
+            _stored = [" ".join(str(i.get(k) or "") for k in ("mechanism", "concept", "hook_line", "angle", "title")) for _its in _GM.load_banks(args.data_dir).values() for i in _its]
+            scout_angles, sl = SCOUT.derive(scout_client, evidence, now, scout_state, sc, stored=_stored)
             for line in sl:
                 print(line)
             print(SCOUT.chosen_line(str(Path(args.data_dir) / "_shared"), str(getattr(scout_client, "last_route", "") or "")))
@@ -368,6 +370,8 @@ def run_inspiration(args, store, now, client=None, archive=None):
                else "new references were gathered but none reached judging (see the lines above)")
         print(f"inspiration: RESULT PARTIAL: 0 judged, 0 kept in this run: {why}; the scout gave {len(scout_angles)} usable angle(s)")
         print(f"::warning title=Inspiration judged nothing::0 references judged: {why}")
+    elif any("TIME LIMIT" in str(l) for l in lines):
+        print(f"inspiration: RESULT PARTIAL: {judged_now} judged this run and saved; the whole-run time limit stopped new work (see the TIME LIMIT lines): the rest waits for the next run, nothing judged was lost")
     else:
         print(f"inspiration: RESULT OK: {judged_now} judged this run")
     return 0
@@ -379,7 +383,7 @@ def run_collect_methods(args, store, now):
     since = str(getattr(args, "since", "") or "") or (now[:10] + "T00:00:00Z")
     slugs = _slugs(args)
     lines, _totals = TW.rollup(store.data_dir, slugs, since)
-    for line in lines + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
+    for line in lines + TW.method_accounting(store.data_dir, _totals, since) + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
         print(line)
     return 0
 

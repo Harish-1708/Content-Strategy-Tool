@@ -670,7 +670,7 @@ class ApifyVoice:
         for source in ("tiktok", "instagram") + (("reddit",) if reddit_backup else ()):          # Reddit only as the BACKUP: when the public Reddit search failed in this ask
             n = min(self.room(), budget - read_here)
             from . import route_ladder as RL                                                  # FOLLOW-UP 57: say WHY Apify is asked, per source: Reddit = the free search failed (or the owner's compare mode); TikTok and Instagram have no free reader in this engine
-            RL.set_trigger(self.reddit_trigger if source == "reddit" else "NO_FREE_ROUTE")
+            RL.set_trigger(self.reddit_trigger if source == "reddit" else "NO_FREE_ROUTE", persist=True)
             if source == "reddit" and reddit_held():
                 notes.append(f"apify reddit for {topic!r}: not asked (Reddit through Apify is on hold by the owner's decision: its residential proxy costs about 8 dollars a GB)")
                 read_here += self._archive_instead(topic, notes, items)                        # F16 item 4: the hold is about APIFY money; the free archive costs none, so it is still asked

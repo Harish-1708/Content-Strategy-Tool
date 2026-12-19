@@ -55,7 +55,7 @@ class IdeaBankSettings:
     score_suspect_below: int = 30             # ... with this share (percent) scoring under this relevance ...
     score_suspect_share: int = 75             # ... gets ONE second opinion from a different provider
     brief_hook_repair_percent: int = 25       # share of one brief's time budget the hook-repair step may use (percent)
-    brief_hook_call_seconds: int = 120        # the longest ONE hook-repair model call may run
+    brief_hook_call_seconds: int = 240        # the longest ONE hook-repair model call may run
     brief_writer_percent: int = 60            # FOLLOW-UP 53 (Brief #53: the writer used 1590 s and the revision was given up at 350 s): the FIRST draft may use at most this share of one brief's time budget (percent), so the review and revision always keep time
     max_scoring_seconds: int = 1500         # F18 M7 / F19 N12: a brand's scoring stops after this long (25 min; it was 15): Collect #85 scored 57 to 65 items per brand in 900 s while 60 new items arrived per brand, so the pile (99/115/9) could never shrink; three brands still cannot add up to hours; what is left waits for the next run, most interesting first
     save_assets: bool = True
@@ -1681,7 +1681,19 @@ def rescue_items(bank, ids, drive=None):
 
 IDEABANK_COLUMNS = ["idea_id", "kind", "platform", "title", "handle", "url", "posted_at", "score", "fit", "idea", "format", "mechanism", "technique", "concept",
                     "summary", "how_to_use", "hook_line", "first_test", "audience", "channel", "risk", "topic", "region", "request_id", "likes", "comments", "shares", "views", "days_running",
-                    "signal", "preview", "visual_hook", "look", "outlier", "sound", "pace", "people_say", "motion_idea", "drive_folder", "assets", "asset_note", "added_at", "scored_at", "method", "scored_by"]
+                    "signal", "preview", "visual_hook", "look", "outlier", "sound", "pace", "people_say", "motion_idea", "drive_folder", "assets", "asset_note", "added_at", "scored_at", "method", "scored_by",
+                    "relevance_score", "resonance_score", "source_method", "lane", "adaptation_note"]       # FOLLOW-UP 58: appended at the END so every existing column and the owner's Decision column stay where they are
+
+
+def _num_or_blank(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else ""
+
+
+def source_method(item):
+    """Which collection method produced the item: 'AI' (the secondary scout/intake) or 'Primary' (the existing collectors). Labelled on every row so the Sheet can be filtered and rolled up by method."""
+    if item.get("ai_secondary") or item.get("lane") or item.get("explore") or item.get("wildcard") or str(item.get("origin", "")).lower().startswith("ai") or item.get("resonance_score") is not None:
+        return "AI"
+    return "Primary"
 
 
 def sheet_rows(bank):
@@ -1705,7 +1717,9 @@ def sheet_rows(bank):
                          "drive_folder": item["drive_folder_url"], "assets": len(item["assets"]),
                          "asset_note": item["asset_note"], "added_at": item["added_at"], "scored_at": item["scored_at"],
                          "method": item.get("method") or method_label(item.get("platform", ""), None, item) + " (earlier run: route not recorded)",
-                         "scored_by": item.get("scored_by") or ("AI scoring (route not recorded)" if item.get("scored_at") else "")}
+                         "scored_by": item.get("scored_by") or ("AI scoring (route not recorded)" if item.get("scored_at") else ""),
+                         "relevance_score": _num_or_blank(item.get("relevance_score", item.get("fit"))), "resonance_score": _num_or_blank(item.get("resonance_score")),
+                         "source_method": source_method(item), "lane": item.get("lane_class") or item.get("lane", "") or "", "adaptation_note": item.get("adaptation_note", "") or ""}
     return rows
 
 
