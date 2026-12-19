@@ -33,7 +33,7 @@ def split_unlisted(pid, missing, probes):
     """FOLLOW-UP 55 (Provider health #26 listed 15 pinned models 'no longer in the list', 12 of which ANSWERED their probe in the same run): a model that answers is alive, whatever the list says.
     Returns (the unlisted models that answer, the unlisted models that were probed and did NOT answer: the prune candidates). A model that was not probed is neither."""
     answers = [m for m in missing if (probes.get((pid, m)) or {}).get("ok")]
-    return answers, [m for m in missing if m not in answers and (pid, m) in probes]
+    return answers, [m for m in missing if m not in answers and (pid, m) in probes and (probes[(pid, m)] or {}).get("class") != "rate_limited"]      # FOLLOW-UP 57: a paused (rate-limited) model is resting, never a prune candidate
 
 
 def load_config(path=CONFIG):
@@ -61,13 +61,34 @@ def classify(reason):
         return "dead"
     if "402" in low or "balance" in low or "credit" in low or "payment" in low or "subscription" in low:
         return "credits"
-    if "429" in low or "rate limit" in low or "rate-limit" in low or "too many" in low or "rate_limited" in low:
-        return "rate_limited"
+    if "429" in low or "rate limit" in low or "rate-limit" in low or "too many" in low or "rate_limited" in low or "paused by provider" in low or "free limit" in low or "comes back in" in low:
+        return "rate_limited"                                                      # FOLLOW-UP 57: a model the provider has PAUSED for its free limits is resting, not dead
     if "timed out" in low or "timeout" in low:
         return "timeout"
     if "401" in low or "403" in low or "key" in low and "reject" in low:
         return "auth"
     return "error"
+
+
+def state_of(rec):
+    """FOLLOW-UP 57: one honest state per probed route. alive = answered; paused = the provider rate-limited it for now (it comes back: never dropped, never a prune candidate);
+    dead = gone (404/removed) or its free credit is out (stays out until a later probe passes); unusable = it did not answer for another reason (timeout, auth, error, skipped): neither
+    alive nor proven dead, kept and retried. Paused is never counted as an error beside dead."""
+    if rec.get("ok"):
+        return "alive"
+    cls = rec.get("class") or ""
+    if cls == "rate_limited":
+        return "paused"
+    if cls in PERMANENT:
+        return "dead"
+    return "unusable"
+
+
+def state_counts(probes):
+    out = {"alive": 0, "paused": 0, "dead": 0, "unusable": 0}
+    for rec in probes.values():
+        out[state_of(rec)] += 1
+    return out
 
 
 def _age_days(stamp, now):
@@ -383,7 +404,9 @@ def run_health(router, lanes, registry, *, probes, discovered, now, cfg, health_
                                    "excluded": [{"provider": k[0], "model": k[1], "runs": 1, "failures": [dead[k]["error"][:100]]} for k in allowed_drop if k in current[n]],
                                    "not_measured": [], "routes_tried": len(by[n]), "generated_by": "health", "generated_at": now}
         rankings["health_at"] = now
-    lines = [f"Provider health {str(now)[:10]}: {sum(1 for v in probes.values() if v['ok'])} of {len(probes)} route(s) answered the probe; {len(dead)} dead or out of credits; {sum(len(v) for v in discovered_passed.values())} live free model(s) passed."]
+    _st = state_counts(probes)
+    lines = [f"Provider health {str(now)[:10]}: {sum(1 for v in probes.values() if v['ok'])} of {len(probes)} route(s) answered the probe; {len(dead)} dead or out of credits; {sum(len(v) for v in discovered_passed.values())} live free model(s) passed.",
+             f"  route states: {_st['alive']} alive, {_st['paused']} paused by the provider's free limits (resting: they come back, are never dropped and never a prune candidate), {_st['dead']} dead or out of credit, {_st['unusable']} unusable for another reason (timeout, auth, error: kept and retried)"]
     lines += [f"  swap: {s}" for s in swaps] + [f"  flagged: {f}" for f in flagged]
     lines += [f"  list written: {n}: " + " > ".join(f"{a}/{b}" for a, b in new_lists[n][:4]) for n in sorted(new_lists)]
     listed = {pid: v for pid, v in health["live_lists"].items() if v.get("count") is not None}
