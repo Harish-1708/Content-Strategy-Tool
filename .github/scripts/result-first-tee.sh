@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# FOLLOW-UP 57: RESULT FIRST. A drop-in for `tee -a "$GITHUB_STEP_SUMMARY"`: the run's own lines still stream to the job log as they happen, and when the step's output ends the
+# summary gets a short "RESULT (read this first)" block (the lines that say how it went: outcomes, counts, failures, limits, the route table) ABOVE the full log. It never fails a step:
+# its own exit code is always 0 (the step's verdict is the command's, read with PIPESTATUS).
+log="$(mktemp 2>/dev/null || echo /tmp/rf-$$.log)"
+tee "$log"
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  {
+    echo "RESULT (read this first):"
+    { grep -aE '(^|[^A-Za-z])(ERROR|FAILED|FAIL|NOTHING|ADDED|KEPT|REJECTED|TIME LIMIT|STOPPED|CAP|RESULT|SUMMARY|route table|duplicate judge|UNCLASSIFIED)([^A-Za-z]|$)|=[0-9]+' "$log" 2>/dev/null | head -12; } || true
+    if [ ! -s "$log" ]; then echo "(this step printed nothing)"; fi
+    echo "----- full log -----"
+    cat "$log"
+  } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+fi
+rm -f "$log" 2>/dev/null || true
+exit 0
