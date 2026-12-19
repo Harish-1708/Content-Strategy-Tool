@@ -6189,23 +6189,9 @@
   },
   "ai:cohere|gateway": {
    "acceptance": null,
-   "consecutive_failures": 18,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 2,
    "history": [
-    {
-     "at": "2026-12-02T20:02:13Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-02T20:02:13Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-03T09:53:03Z",
      "code": "RATE_LIMITED",
@@ -7591,6 +7577,20 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-19T15:12:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 4326,
+     "ok": true
+    },
+    {
+     "at": "2026-12-19T15:13:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 2834,
+     "ok": true
     }
    ],
    "last_error": {
@@ -7598,11 +7598,11 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: cohere/command-a-03-2025 key1: timeout. Last error: The operation was aborted (cohere, chat, 15s). Failover stop"
    },
-   "last_success": "2026-12-19T05:20:30Z",
+   "last_success": "2026-12-19T15:13:27Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cohere",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:cohere|model:command-a-03-2025": {
    "acceptance": null,
@@ -10039,36 +10039,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 8,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-13T08:28:13Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-13T08:29:43Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-13T08:29:43Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-13T08:26:54Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-13T08:31:13Z",
      "code": "UPSTREAM_BROKEN",
@@ -11440,14 +11412,42 @@
      "items": 1,
      "ms": 850,
      "ok": true
+    },
+    {
+     "at": "2026-12-19T15:11:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 783,
+     "ok": true
+    },
+    {
+     "at": "2026-12-19T15:12:55Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-19T15:13:27Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-19T15:19:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 4862,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-19T14:23:34Z",
+    "at": "2026-12-19T15:13:27Z",
     "code": "RATE_LIMITED",
-    "message": "2 keys are paused by provider free limits, and the first comes back in about 1 minute. Add keys from more providers in Keys."
+    "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-19T14:59:03Z",
+   "last_success": "2026-12-19T15:19:13Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -11952,85 +11952,8 @@
   "ai:kilo|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 9,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 16224,
-     "ok": true
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 14370,
-     "ok": true
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 16212,
-     "ok": true
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 10717,
-     "ok": true
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 14967,
-     "ok": true
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 10561,
-     "ok": true
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 10226,
-     "ok": true
-    },
-    {
-     "at": "2026-12-17T07:17:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 15142,
-     "ok": true
-    },
     {
      "at": "2026-12-17T07:17:27Z",
      "code": "",
@@ -13353,18 +13276,95 @@
      "items": 1,
      "ms": 52504,
      "ok": true
+    },
+    {
+     "at": "2026-12-19T15:11:48Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-19T15:11:48Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-19T15:12:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 4442,
+     "ok": true
+    },
+    {
+     "at": "2026-12-19T15:12:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 5070,
+     "ok": true
+    },
+    {
+     "at": "2026-12-19T15:12:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-19T15:12:55Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-19T15:13:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 2462,
+     "ok": true
+    },
+    {
+     "at": "2026-12-19T15:13:27Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-19T15:13:27Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-19T15:19:13Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-19T15:21:57Z",
+     "code": "",
+     "items": 1,
+     "ms": 29062,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-19T14:59:03Z",
+    "at": "2026-12-19T15:19:13Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "unusable answer: the answer is not valid JSON"
+    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
    },
-   "last_success": "2026-12-19T15:01:32Z",
+   "last_success": "2026-12-19T15:21:57Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
-   "state": "healthy"
+   "state": "degraded"
   },
   "ai:kilo|model:kilo-auto/free": {
    "acceptance": null,

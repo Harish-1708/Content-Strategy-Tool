@@ -20,17 +20,22 @@
   "last": "2026-12-17"
  },
  "healthyeating": {
-  "dropped": 9,
-  "kept": 0,
-  "last": "2026-12-17"
+  "dropped": 11,
+  "kept": 7,
+  "last": "2026-12-19"
  },
  "healthysnacks": {
   "dropped": 1,
-  "kept": 5,
+  "kept": 6,
   "last": "2026-12-19"
  },
  "keto": {
   "dropped": 5,
+  "kept": 0,
+  "last": "2026-12-19"
+ },
+ "mealprep": {
+  "dropped": 1,
   "kept": 0,
   "last": "2026-12-19"
  },
@@ -46,7 +51,7 @@
  },
  "snacks": {
   "dropped": 70,
-  "kept": 16,
+  "kept": 18,
   "last": "2026-12-19"
  }
 }
