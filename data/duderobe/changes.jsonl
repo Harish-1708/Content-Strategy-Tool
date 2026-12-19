@@ -147,3 +147,4 @@
 {"at": "2026-12-18T21:58:48Z", "details": {"product": null, "variants_restocked": ["Mauve / XXL/3XL"], "variants_sold_out": []}, "handle": "the-sherobe", "product_id": "10055698743582", "title": "The SheRobe", "type": "availability"}
 {"at": "2026-12-18T21:58:48Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Sage Green / L-XL"]}, "handle": "luxury-mens-hooded-bathrobe", "product_id": "1363889356843", "title": "The DudeRobe", "type": "availability"}
 {"at": "2026-12-19T08:07:31Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Mauve / XXL/3XL"]}, "handle": "the-sherobe", "product_id": "10055698743582", "title": "The SheRobe", "type": "availability"}
+{"at": "2026-12-19T21:17:32Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Blue Plaid / Medium"]}, "handle": "one-second-flannel", "product_id": "9984465994014", "title": "The 1-Second Flannel", "type": "availability"}
