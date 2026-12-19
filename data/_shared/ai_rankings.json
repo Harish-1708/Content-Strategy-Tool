@@ -1,5 +1,4 @@
 {
- "health_at": "2026-12-19T10:56:31Z",
  "jobs": {
   "account_verify_json": {
    "excluded": [
@@ -2327,259 +2326,485 @@
    "excluded": [
     {
      "failures": [
-      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day:"
+      "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check prov",
+      "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
      ],
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "provider": "openrouter",
-     "runs": 1
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemma-4-31b-it",
+     "passes": 0,
+     "provider": "google",
+     "runs": 2,
+     "status": "measured"
     },
     {
      "failures": [
-      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day:"
+      "the provider's answer had no message",
+      "the provider answered 429: its free limit was reached"
      ],
-     "model": "google/gemma-4-31b-it:free",
-     "provider": "openrouter",
-     "runs": 1
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "Qwen3.5-9B",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 2,
+     "status": "measured"
     },
     {
      "failures": [
-      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day:"
+      "the answer is not valid JSON",
+      "the answer is not valid JSON"
      ],
-     "model": "liquid/lfm-3-1.7b:free",
-     "provider": "openrouter",
-     "runs": 1
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "pollinations/mistral",
+     "passes": 0,
+     "provider": "pollinations",
+     "runs": 2,
+     "status": "measured"
     },
     {
      "failures": [
-      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day:"
+      "the answer is not valid JSON",
+      "the answer is not valid JSON"
      ],
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "provider": "openrouter",
-     "runs": 1
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "pollinations/openai-fast",
+     "passes": 0,
+     "provider": "pollinations",
+     "runs": 2,
+     "status": "measured"
     },
     {
      "failures": [
-      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day:"
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-03-2025'; ",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-03-2025'; "
      ],
-     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-     "provider": "openrouter",
-     "runs": 1
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-a-03-2025",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
     },
     {
      "failures": [
-      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day:"
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-r-plus-08-20",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-r-plus-08-20"
      ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-r-plus-08-2024",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-reasoning-",
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'command-a-reasoning-"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-a-reasoning-08-2025",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c",
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "openrouter/free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance.",
+      "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
      "model": "nvidia/nemotron-3.5-lightning:free",
+     "passes": 0,
+     "provider": "anyapi",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or che",
+      "2 keys are paused by provider free limits and come back in about 1 minute. Add keys from more providers in Keys."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemini-3.5-flash",
+     "passes": 0,
+     "provider": "google",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c",
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 0,
      "provider": "openrouter",
-     "runs": 1
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c",
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "z-ai/glm-4.5-air:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys. This request pinned model 'command-",
+      "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-r-08-2024",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "2 keys are paused by provider free limits and come back in about 1 minute. Add keys from more providers in Keys. This request pinned model 'glm-4.6v-flash'; use",
+      "1 key is paused by provider free limits and comes back in under a minute. Add keys from more providers in Keys."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "glm-4.6v-flash",
+     "passes": 0,
+     "provider": "zhipu",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or che",
+      "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 0,
+     "provider": "google",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c",
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c",
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c",
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c",
+      "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "google/gemma-4-31b-it:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance.",
+      "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "passes": 0,
+     "provider": "anyapi",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance.",
+      "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance."
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 0,
+     "provider": "anyapi",
+     "runs": 2,
+     "status": "measured"
     }
    ],
-   "generated_at": "2026-12-19T10:56:31Z",
-   "generated_by": "health",
-   "not_measured": [],
+   "not_measured": [
+    {
+     "model": "Meta-Llama-3_3-70B-Instruct",
+     "provider": "ovh",
+     "status": "not measured",
+     "why": "model 'Meta-Llama-3_3-70B-Instruct' is not in the approved-model allowlist"
+    },
+    {
+     "model": "Qwen2.5-VL-72B-Instruct",
+     "provider": "ovh",
+     "status": "not measured",
+     "why": "model 'Qwen2.5-VL-72B-Instruct' is not in the approved-model allowlist"
+    },
+    {
+     "model": "Olala-v1.0-mini-7A1B",
+     "provider": "ovh",
+     "status": "not measured",
+     "why": "model 'Olala-v1.0-mini-7A1B' is not in the approved-model allowlist"
+    },
+    {
+     "model": "Olala-v1.0-summarise",
+     "provider": "ovh",
+     "status": "not measured",
+     "why": "model 'Olala-v1.0-summarise' is not in the approved-model allowlist"
+    }
+   ],
    "ranking": [
     {
-     "mean_score": 0.918,
-     "median_ms": 510,
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 361,
+     "model": "openai/gpt-oss-20b",
+     "passes": 2,
+     "provider": "groq",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 427,
+     "model": "openai/gpt-oss-120b",
+     "passes": 2,
+     "provider": "groq",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 891,
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "passes": 2,
+     "provider": "cloudflare",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 2535,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 2,
+     "provider": "requesty",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 3234,
+     "model": "kilo-auto/free",
+     "passes": 2,
+     "provider": "kilo",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 3692,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 2,
+     "provider": "kilo",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 15065,
+     "model": "bazaarlink/auto:free",
+     "passes": 2,
+     "provider": "bazaarlink",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 929,
      "model": "Mistral-Small-3.2-24B-Instruct-2506",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 2,
+     "status": "measured"
     },
     {
-     "mean_score": 0.908,
-     "median_ms": 2801,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.87,
-     "median_ms": 10517,
-     "model": "aihorde/any",
-     "passes": 1,
-     "provider": "aihorde",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.869,
-     "median_ms": 645,
-     "model": "kilo-auto/free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.738,
-     "median_ms": 3849,
-     "model": "glm-4.7-flash",
-     "passes": 1,
-     "provider": "zhipu",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.725,
-     "median_ms": 329,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.716,
-     "median_ms": 16840,
-     "model": "glm-4.5-flash",
-     "passes": 1,
-     "provider": "zhipu",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.705,
-     "median_ms": 159,
-     "model": "openai/gpt-oss-20b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.702,
-     "median_ms": 28504,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.701,
-     "median_ms": 465,
-     "model": "Meta-Llama-3_3-70B-Instruct",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.701,
-     "median_ms": 782,
-     "model": "Qwen2.5-VL-72B-Instruct",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.701,
-     "median_ms": 828,
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 929,
      "model": "Qwen3.8-27B",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 2,
+     "status": "measured"
     },
     {
-     "mean_score": 0.7,
-     "median_ms": 1015,
-     "model": "Olala-v1.0-mini-7A1B",
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 1282,
+     "model": "gpt-oss-20b",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 2,
+     "status": "measured"
     },
     {
-     "mean_score": 0.7,
-     "median_ms": 1026,
-     "model": "Olala-v1.0-summarise",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.7,
-     "median_ms": 1130,
-     "model": "Qwen3.6-27B",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.7,
-     "median_ms": 1185,
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 1870,
      "model": "gemma-4-26b-a4b",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 2,
+     "status": "measured"
     },
     {
-     "mean_score": 0.7,
-     "median_ms": 1288,
-     "model": "Qwen3.5-9B",
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 2693,
+     "model": "Qwen3.6-27B",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 2,
+     "status": "measured"
     },
     {
-     "mean_score": 0.7,
-     "median_ms": 1424,
+     "failures": [
+      "the provider answered 429: its free limit was reached"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 4413,
      "model": "Qwen3.5-397B-A17B",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 2,
+     "status": "measured"
     },
     {
-     "mean_score": 0.68,
-     "median_ms": 973,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "failures": [
+      "the answer is not valid JSON"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 7632,
+     "model": "aihorde/any",
      "passes": 1,
-     "provider": "kilo",
-     "runs": 1
+     "provider": "aihorde",
+     "runs": 2,
+     "status": "measured"
     },
     {
-     "mean_score": 0.636,
-     "median_ms": 185,
-     "model": "pollinations/mistral",
+     "failures": [
+      "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.7-flash'; use "
+     ],
+     "mean_score": 0.5,
+     "median_ms": 18160,
+     "model": "glm-4.7-flash",
      "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
+     "provider": "zhipu",
+     "runs": 2,
+     "status": "measured"
     },
     {
-     "mean_score": 0.635,
-     "median_ms": 782,
-     "model": "pollinations/openai-fast",
+     "failures": [
+      "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check prov"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 34538,
+     "model": "glm-4.5-flash",
      "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.633,
-     "median_ms": 302,
-     "model": "command-a-03-2025",
-     "passes": 1,
-     "provider": "cohere",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.632,
-     "median_ms": 821,
-     "model": "command-r-plus-08-2024",
-     "passes": 1,
-     "provider": "cohere",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.631,
-     "median_ms": 1072,
-     "model": "command-a-reasoning-08-2025",
-     "passes": 1,
-     "provider": "cohere",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.63,
-     "median_ms": 1864,
-     "model": "requesty/google/gemma-4-31b-it",
-     "passes": 1,
-     "provider": "requesty",
-     "runs": 1
+     "provider": "zhipu",
+     "runs": 2,
+     "status": "measured"
     }
    ],
-   "routes_tried": 25
+   "routes_tried": 37
   },
   "foundation_json": {
    "excluded": [
@@ -6194,6 +6419,6 @@
    "routes_tried": 25
   }
  },
- "measured_at": "2026-12-08T11:02:26Z",
+ "measured_at": "2026-12-19T17:49:43Z",
  "pass_at": 0.8
 }
