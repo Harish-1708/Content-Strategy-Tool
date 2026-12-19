@@ -1229,6 +1229,8 @@ def _collect(args, store):
                 print(_line)
                 _rot_cfgs[_b.slug], _rot_states[_b.slug] = _cfg, _st
     settings = _collect_reserve(settings, store)                                          # FOLLOW-UP 54: Collect spends its own reserve (and the surplus), never Voice's or Acceptance's
+    from . import route_ladder as _RL                                                      # FOLLOW-UP 57: why the primary may ask Apify at all: fallback = after its own browser route failed; apify/extra = the owner's research.yaml choice
+    _RL.set_trigger({"fallback": "ROUTE_FAILED", "apify": "OWNER_BACKEND", "extra": "OWNER_COMPARE"}.get(backend))
     result = collectors_mod.run_collect(
         brands, store, browser_factory=factory, creds=creds, settings=settings, browser_cfg=browser_cfg,
         ledger_cls=research_mod.Ledger, sources=wanted, now=now, run_id=secrets.token_hex(4),
@@ -1519,6 +1521,8 @@ def _acceptance_context(args, store, registry, now):
         # (contract import not needed: the cap block is a Skipped, not a Failure)
         from . import apify_gateway as _gw
         _gw.set_feature("acceptance")
+        from . import route_ladder as _RL2
+        _RL2.set_trigger("ACCEPTANCE_PROBE")                                           # FOLLOW-UP 57: an Acceptance probe of an Apify route is an owner-requested test, labelled as such in the route table
         _usage = store.load_usage()
         used = research_mod.Ledger(_usage, now[:7]).month_used("apify_items")
         _d = _gw.preflight("acceptance", 1, _usage, now[:7], now[:10], None, settings.apify_monthly_items)
@@ -1633,10 +1637,17 @@ def main(argv=None):
     from . import apify_budget as _apify_budget
     _RUN.clear()
     del _apify_budget.LEDGER[:]                                                              # F28: this run's Apify spend starts at zero and is printed when the run ends
+    from . import route_ladder as _RL
+    _RL.reset_run()
     try:
         return _main(argv)
     finally:
         _apify_budget.print_spend()
+        try:
+            for _line in _RL.table_lines() if _RL.CALLS else ():                              # FOLLOW-UP 57: the route table of the run: every Apify read, its reason and its result (a run with no Apify read prints nothing here)
+                print(_line)
+        except Exception:                                                                    # noqa: BLE001 - a report line never fails a run
+            pass
         try:                                                                                 # F29 5.3: per AI job today, who answered, why, what fell back
             from .ai import job_report as _job_report
             _job_report.print_jobs(str(Path(_RUN["data_dir"]) / "_shared") if _RUN.get("data_dir") else None)

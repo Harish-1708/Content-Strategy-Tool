@@ -657,6 +657,8 @@ class ApifyVoice:
         return [_item("reddit", r.get("title"), r.get("url") or r.get("link") or "", r.get("body") or r.get("text") or "", {"score": r.get("upVotes") or r.get("score") or 0, "num_comments": r.get("numberOfComments") or r.get("numComments") or 0}, "", "", topic, "research", "")
                 for r in raw if isinstance(r, dict) and (r.get("title") or r.get("body"))]
 
+    reddit_trigger = "EMPTY_UNREADABLE"
+
     def run(self, topic, share=None, entity="", reddit_backup=False):
         """(items, notes). `share` limits the items this one ask may read (competitors mode splits the run's allowance between the competitors; the brand itself is not asked). Raises nothing: a refusal or a missing allowance is a note."""
         items, notes = [], []
@@ -667,6 +669,8 @@ class ApifyVoice:
         from . import apify_budget as AB
         for source in ("tiktok", "instagram") + (("reddit",) if reddit_backup else ()):          # Reddit only as the BACKUP: when the public Reddit search failed in this ask
             n = min(self.room(), budget - read_here)
+            from . import route_ladder as RL                                                  # FOLLOW-UP 57: say WHY Apify is asked, per source: Reddit = the free search failed (or the owner's compare mode); TikTok and Instagram have no free reader in this engine
+            RL.set_trigger(self.reddit_trigger if source == "reddit" else "NO_FREE_ROUTE")
             if source == "reddit" and reddit_held():
                 notes.append(f"apify reddit for {topic!r}: not asked (Reddit through Apify is on hold by the owner's decision: its residential proxy costs about 8 dollars a GB)")
                 read_here += self._archive_instead(topic, notes, items)                        # F16 item 4: the hold is about APIFY money; the free archive costs none, so it is still asked

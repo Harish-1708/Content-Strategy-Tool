@@ -405,9 +405,19 @@ def run_secondary_intake(args, store, now):
     except Exception:                                                                    # noqa: BLE001 - the keep line falls back to the shipped default
         min_rel = 50
     reuse = {}                                                                           # reference id -> brands it has fed in this run (the gate caps and reports it)
+    from . import dup_judge as DJ
+    _judge_report = {}
+    _judge = None
+    try:
+        from . import cli as _CLI
+        _jc = _CLI._routed(_CLI._NoClaude(), "autoseeds", args, store)                    # FOLLOW-UP 57: the ambiguous-duplicate judge is wired: free pool only (never Claude), its own ranked lane duplicate_judge_json
+        _jc = _jc.for_job("duplicate_judge") if callable(getattr(_jc, "for_job", None)) else None
+        _judge = DJ.make_judge(_jc, report=_judge_report) if _jc is not None else None
+    except Exception as _exc:                                                              # noqa: BLE001 - without a judge the gate stores ambiguous pairs labelled, as before
+        print(f"duplicate judge: not available ({_exc.__class__.__name__}); ambiguous pairs are stored and labelled for a person")
     for slug in _slugs(args):
         bank = IB.normalise_bank(store.read_ideabank(slug))
-        new, c = AS.intake(bank, refs, slug, now, min_resonance=cfg["ai_min_resonance"], min_relevance=min_rel, max_new=cfg["ai_max_new_per_run"], wildcard_min_resonance=cfg["wildcard_min_resonance"], reuse=reuse)
+        new, c = AS.intake(bank, refs, slug, now, min_resonance=cfg["ai_min_resonance"], min_relevance=min_rel, max_new=cfg["ai_max_new_per_run"], wildcard_min_resonance=cfg["wildcard_min_resonance"], reuse=reuse, judge=_judge)
         print(f"duplicate gate: {slug}: AI scout: read {len(refs)} reference(s) -> already in this bank {c['already']} -> same mechanism and angle {c['same_mechanism']} -> reference reuse capped {c['reuse_capped']} -> ambiguous stored-labelled {c['ambiguous']} -> genuinely new stored {c['added']}")
         if new:
             store.write_ideabank(slug, bank)
@@ -416,6 +426,7 @@ def run_secondary_intake(args, store, now):
     if reuse:
         multi = sum(1 for n in reuse.values() if n > 1)
         print(f"duplicate gate: AI scout reuse: {sum(reuse.values())} row(s) came from {len(reuse)} unique reference(s); {multi} reference(s) fed more than one brand (each brand adapts a reference once; the cap per run is in quality.yaml duplicate_gate.reference_reuse_cap)")
+    print(DJ.report_line(_judge_report) if _judge is not None else "duplicate judge: no pool route is configured for it in this run; ambiguous pairs are stored and labelled for a person")
     print(f"SECONDARY_ADDED={total}")
     return 0
 

@@ -90,6 +90,7 @@ class IdeaBankSettings:
     brief_repair_passes: int = 3                       # F24 2.1: repair passes for rule and claim errors (stops at no error left, a pass that makes it worse, or the call limit)
     brief_auto_revisions: int = 2                      # F24 2.1: automatic revisions when the checks or the reviewer still reject the brief (0 = leave it to a person)
     brief_images_per_item: int = 1
+    brief_single_reference_max_concepts: int = 2         # FOLLOW-UP 57 (BR-0025: ONE approved item was the base of 3 of 3 concepts): when only one approved item exists the brief keeps at most this many concepts (owner-tunable; 0 = no cap), because variety cannot be proven from one reference
     brief_budget_minutes: int = 35                     # F27 2.4: the wall-clock budget of ONE brief (every model call in it); Brief #23 took 57 minutes of free-pool calls and was cancelled by the 1-hour job limit the moment it finished. 0 = no budget
     extra: dict = field(default_factory=dict)
 

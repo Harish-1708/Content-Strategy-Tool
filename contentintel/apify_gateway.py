@@ -11,7 +11,7 @@ import yaml
 FEATURES = ("collect", "voice", "acceptance", "inspiration", "other")
 ALIASES = {"observatory": "other", "reviews": "other", "research": "other", "sessions_read": "other", "footage": "collect", "facebook": "collect", "reddit": "collect", "reddit_backup": "collect"}
 DEFAULTS = {"enabled": True, "total": 3625, "explicit_reserves": False, "reserve": {"collect": 1200, "voice": 700, "acceptance": 400, "inspiration": 200, "other": 200},
-            "surplus": 200, "items_per_key": 725, "borrow_cap_per_run": 0.25, "lend_fraction": 0.5, "release_unused_days_before_month_end": 3}
+            "surplus": 200, "items_per_key": 725, "borrow_cap_per_run": 1.0, "lend_fraction": 1.0, "release_unused_days_before_month_end": 3}
 CONFIG = str(Path(__file__).resolve().parent.parent / "apify_gateway.yaml")
 _ACTIVE = [None]
 _RUN_BORROW = {}
@@ -134,7 +134,7 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
     from_surplus = min(ask - from_reserve, surplus_left, borrow_room)
     from_others = 0
     if ask - from_reserve - from_surplus > 0 and hard_left > from_reserve + from_surplus:         # FOLLOW-UP 56 (Collect #111: 'READ CUT: collect has used 1200 of its 1500 reserve and the surplus cannot cover the rest' while 675 items sat unused in other reserves; owner rule 2026-12-18: borrow from the other reserves, never pause, hard stop only when the whole cap is gone)
-        lendable = int(sum(max(0, reserves[f] - used[f]) for f in FEATURES if f != feature) * float(cfg.get("lend_fraction", 0.5)))
+        lendable = int(sum(max(0, reserves[f] - used[f]) for f in FEATURES if f != feature) * float(cfg.get("lend_fraction", 1.0)))
         from_others = max(0, min(ask - from_reserve - from_surplus, lendable, hard_left - from_reserve - from_surplus))
     allowed = min(from_reserve + from_surplus + from_others, hard_left)
     from_reserve = min(from_reserve, allowed)
@@ -143,7 +143,7 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
     if not cfg["enabled"]:
         allowed, from_reserve, from_surplus, blocked = min(ask, hard_left), min(ask, hard_left), 0, hard_left <= 0 and ask > 0
     line = (f"Apify gateway: {feature}: asked {ask}, may read {allowed} (taking {from_reserve} from its own reserve of {reserves[feature]} ({own_left} left) and {from_surplus} from the surplus ({surplus_left} left"
-            + (f" (of which {from_others} lent by the other features' unused reserves: each keeps at least {int(100 - 100 * float(cfg.get('lend_fraction', 0.5)))}% of what it has left)" if from_others else "")
+            + (f" (of which {from_others} lent by the other features' unused reserves: a feature that needs more is never paused while the cap has items left)" if from_others else "")
             + (f", {released} released from unused reserves in the last {cfg['release_unused_days_before_month_end']} days of the month" if released else "") + f"); all Apify use {total_used(usage, month):g} of {cap_total}"
             + (f"; {unowned} item(s) counted before the gateway or with no feature named are spread over the reserves" if unowned else "")
             + f"; reserves left {sum(max(0, reserves[f] - used[f]) for f in FEATURES)} + surplus left {surplus_left - released} = {sum(max(0, reserves[f] - used[f]) for f in FEATURES) + surplus_left - released} against the cap's {hard_left} left)")

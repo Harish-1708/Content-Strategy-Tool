@@ -7,7 +7,7 @@ LADDER = ("bank", "official", "cookie", "alternate_cookie", "browser", "apify", 
 HEALTHY, DEGRADED, WALL, EXPIRED, RESTING, UNKNOWN = "HEALTHY", "DEGRADED", "WALL", "EXPIRED", "RESTING", "UNKNOWN"
 
 # the ONLY reasons Apify may be called for; anything else (routine parallel, quality curiosity, AI convenience) is refused
-TRIGGERS = ("COOKIE_EXPIRED", "LOGIN_WALL", "CHALLENGE", "RATE_LIMITED_AFTER_BACKOFF", "EMPTY_UNREADABLE", "ACCOUNT_RESTING", "NO_SESSION", "FIELD_MISSING", "TIME_BUDGET")
+TRIGGERS = ("COOKIE_EXPIRED", "LOGIN_WALL", "CHALLENGE", "RATE_LIMITED_AFTER_BACKOFF", "EMPTY_UNREADABLE", "ACCOUNT_RESTING", "NO_SESSION", "FIELD_MISSING", "TIME_BUDGET", "ROUTE_FAILED")          # ROUTE_FAILED: the lane's own browser/cookie route failed and the lane did not say how (a weaker label than the nine named ones; a lane should replace it with the exact one)
 
 
 def classify(status=None, text="", rows=None, retries_done=0, max_retries=3, session=None):
@@ -95,3 +95,81 @@ def reconcile(asked, fetched, skipped_dup, blocked, failed, kept, rejected, dup)
     if fetched != kept + rejected + dup:
         problems.append(f"fetched {fetched} != kept {kept} + rejected {rejected} + dup {dup}")
     return problems
+
+
+# ---- FOLLOW-UP 57: the ladder is called from the ONE place every Apify read passes (apify.CappedApify.run) -----------------------------------------------
+# A lane declares WHY it is asking Apify (set_trigger) just before the call. Three kinds of answer are recorded and printed in the route table of the run's summary:
+#   a classified trouble (TRIGGERS)                      -> allowed
+#   an owner-chosen mode (OWNER_MODES: a person asked for it)  -> allowed, labelled
+#   a declared reason that is neither                    -> REFUSED (the read is not made, the next route answers)
+#   nothing declared (a lane not yet classified)         -> allowed, counted as UNCLASSIFIED and listed so it can be classified from live evidence (owner switch require_trigger refuses them too)
+OWNER_MODES = ("OWNER_BACKEND", "OWNER_COMPARE", "ACCEPTANCE_PROBE", "NO_FREE_ROUTE")
+CALLS = []
+_CTX = {"trigger": None}
+_REQUIRE = {"on": False}
+
+
+def reset_run():
+    del CALLS[:]
+    _CTX["trigger"] = None
+
+
+def set_trigger(code):
+    _CTX["trigger"] = code
+
+
+def current_trigger():
+    return _CTX["trigger"]
+
+
+def require_trigger(on=True):
+    _REQUIRE["on"] = bool(on)
+
+
+def judge_call(feature, actor, asked):
+    """(allowed, line). Called before an Apify read; records the decision either way."""
+    trigger = _CTX["trigger"]
+    if trigger in TRIGGERS:
+        ok, line = True, f"route ladder: Apify used by {feature} ({actor}) for {trigger}"
+    elif trigger in OWNER_MODES:
+        ok, line = True, f"route ladder: Apify used by {feature} ({actor}) as an owner choice or a platform with no free route ({trigger})"
+    elif trigger is None:
+        ok = not _REQUIRE["on"]
+        line = f"route ladder: Apify {'used' if ok else 'NOT used'} by {feature} ({actor}): the lane declared no reason (UNCLASSIFIED)"
+    else:
+        ok, line = False, f"route ladder: Apify NOT used by {feature} ({actor}): '{trigger}' is not a classified trouble; the cookie, free and browser routes answer"
+    CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0})
+    return ok, line
+
+
+def note_result(got):
+    if CALLS:
+        CALLS[-1]["got"] = int(got)
+
+
+def table_lines():
+    """The route table for the summary: one row per (feature, actor, reason) with calls, items asked and read, then the count of reads with no declared reason."""
+    if not CALLS:
+        return ["route table: no Apify read was made this run (the cookie, free and browser routes answered)"]
+    rows = {}
+    for c in CALLS:
+        k = (c["feature"], c["actor"], c["trigger"], c["allowed"])
+        r = rows.setdefault(k, [0, 0, 0])
+        r[0] += 1
+        r[1] += c["asked"]
+        r[2] += c["got"]
+    lines = ["route table (Apify reads this run: feature | actor | reason | calls | asked | read):"]
+    for (feature, actor, trigger, allowed), (n, asked, got) in sorted(rows.items()):
+        lines.append(f"  {feature} | {actor} | {trigger}{'' if allowed else ' (REFUSED)'} | {n} | {asked} | {got}")
+    un = sum(1 for c in CALLS if c["trigger"] == "UNCLASSIFIED")
+    if un:
+        lines.append(f"route table: {un} Apify read(s) came from a lane that declares no reason yet (UNCLASSIFIED): classify each from the route table of a live run")
+    return lines
+
+
+def voice_reddit_trigger(status, lane):
+    """Why Voice asks Apify for Reddit: the free search's own failure, or the owner's compare mode."""
+    if lane == "always":
+        return "OWNER_COMPARE"
+    state = str((status or {}).get("reddit") or "")
+    return {"rate-limited": "RATE_LIMITED_AFTER_BACKOFF", "auth-failed": "LOGIN_WALL", "bot-check": "CHALLENGE", "payment-required": "NO_SESSION"}.get(state, "EMPTY_UNREADABLE" if state else None)

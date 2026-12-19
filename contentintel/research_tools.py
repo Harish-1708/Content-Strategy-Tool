@@ -316,6 +316,8 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 for idx, (ask, entity) in enumerate(asks):
                     share = None if args.mode == "research" else max(2, apify_lane.room() // (len(asks) - idx))          # what is left is split between the competitors still to ask: nothing is stranded when one reads less
                     apify_lane.brand_words = tuple(VOICE.topic_words(brand.name))                  # a Reddit post that names the brand is on-topic whatever the search words were
+                    from . import route_ladder as _RL
+                    apify_lane.reddit_trigger = _RL.voice_reddit_trigger(status, VOICE.reddit_lane()) or "EMPTY_UNREADABLE"
                     extra, notes = apify_lane.run(ask, share=share, entity=entity, reddit_backup=VOICE.reddit_wanted(status))          # Reddit's Apify actor: research.yaml apify.reddit_lane (always by default; backup = only when the public search failed)
                     store.save_usage(ledger.usage)                                         # saved after every ask: spent is spent, whatever happens next
                     for note in notes:

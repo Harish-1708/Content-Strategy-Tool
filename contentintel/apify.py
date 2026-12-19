@@ -156,7 +156,7 @@ def _apify_section(data):
 
 
 def reddit_lane(path="research.yaml"):
-    """How the voice engine uses Apify's Reddit actor: 'always' (every ask, so its quality can be seen), 'backup' (only after the public Reddit search failed) or 'off'. research.yaml apify.reddit_lane, default 'always'."""
+    """How the voice engine uses Apify's Reddit actor: 'always' (every ask, so its quality can be seen), 'backup' (only after the public Reddit search failed; the DEFAULT since 2026-12-18) or 'off'. research.yaml apify.reddit_lane, default 'always'."""
     try:
         import yaml
         raw = _apify_section(yaml.safe_load(open(path, encoding="utf-8"))).get("reddit_lane", "backup")
@@ -567,6 +567,15 @@ class ApifyPool:
             self.events.append(text)
 
     def run(self, actor, payload, *, max_items, max_cost_usd, timeout=280, **kwargs):
+        from . import apify_gateway as _GW, route_ladder as RL                                  # FOLLOW-UP 57: the route ladder judges EVERY Apify read here, the one place they all pass (the old primary, the AI secondary, Voice, Acceptance, Footage)
+        ok, ladder_line = RL.judge_call(_GW.active() or "unassigned", actor, max_items)
+        if not ok:
+            raise ProviderConfigError(ladder_line)
+        got = self._run_pool(actor, payload, max_items=max_items, max_cost_usd=max_cost_usd, timeout=timeout, **kwargs)
+        RL.note_result(len(got or []))
+        return got
+
+    def _run_pool(self, actor, payload, *, max_items, max_cost_usd, timeout=280, **kwargs):
         last, short = None, False
         for i, client in self._order():
             if i in self.dropped:

@@ -1693,6 +1693,33 @@ def ask_missing_fields(brief, ask, brand_name, claude, budget, per_call=90):
     return [f"missing field(s) {', '.join(missing)}: asked for ONLY those in one short call (not a whole-brief revision); filled: {', '.join(filled) or 'none'}" + (f"; still empty: {', '.join(left)}" if left else "")]
 
 
+def cap_single_reference(brief, items, cap):
+    """FOLLOW-UP 57 (BR-0025: one approved item was the base of 3 of 3 concepts): with ONE approved item the brief keeps at most `cap` concepts (0 = no cap; the owner sets it as brief_single_reference_max_concepts). The first concepts are kept, the rest are dropped and
+    the note says how many and why; nothing is invented. Returns the notes."""
+    concepts = brief.get("concepts") or []
+    if not cap or len(items or []) != 1 or len(concepts) <= cap:
+        return []
+    dropped = len(concepts) - cap
+    brief["concepts"] = list(concepts[:cap])
+    return [f"single-reference cap: only ONE approved Idea Bank item exists, so the brief keeps {cap} concept(s) and drops {dropped} that would rest on the same reference (variety cannot be proven from one item); approve more items to get more concepts (setting brief_single_reference_max_concepts, 0 = no cap)"]
+
+
+def label_empty_fields(brief, ask):
+    """FOLLOW-UP 57: an objective, audience or key message that is STILL empty after the one short field call is never left blank: the tool writes a plain line from the ask's own words and LABELS it as tool-written, so the brief carries no empty field and a person can see
+    which lines the model did not write. Nothing is invented: the line is the ask itself (or the audience the ask names). Returns the notes."""
+    a = " ".join(str(ask or "").split())
+    who = ask_audience(ask) or ""
+    fills = {"objective": f"[written by the tool from the ask] Deliver what the ask requests: {a[:200]}" if a else "",
+             "audience": f"[written by the tool from the ask] {who}" if who else (f"[written by the tool from the ask] The people the ask is aimed at: {a[:160]}" if a else ""),
+             "key_message": f"[written by the tool from the ask] The one idea the ask names: {a[:200]}" if a else ""}
+    done = []
+    for f, v in fills.items():
+        if not " ".join(str(brief.get(f) or "").split()) and v:
+            brief[f] = v
+            done.append(f)
+    return [f"field(s) {', '.join(done)} were still empty after the short field call: filled from the ask's own words and labelled 'written by the tool' (no model line, nothing invented)"] if done else []
+
+
 def derive_core_fields(brief, ask, for_person):
     """FOLLOW-UP 50 D4: the top-level framing record is written from the concepts' own framing labels (the most common label, with how many of the concepts carry it) when the model wrote the labels but not the record; returns the notes. The record is marked derived and the brief stays 'needs review' on it.
     An empty objective, audience or key message is NOT filled by the tool: it stays a rule error so the automatic revision (which now has its time, see HOOK_REPAIR_SHARE) asks the model for it."""
@@ -1843,6 +1870,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     def finish(brief, violations):
         """Everything done to a written brief before it is assessed: the offer, the customer quotes, the footage cuts. Used for the first version and for every automatic revision."""
         notes.extend(ask_missing_fields(brief, ask, brand.name, SR.for_job(claude_for(settings.brief_models[0]), "brief_revise"), budget))          # FOLLOW-UP 52: only the empty fields, one short call, BEFORE any whole-brief revision
+        notes.extend(label_empty_fields(brief, ask))                                                          # FOLLOW-UP 57: still empty after the short call: filled from the ask and labelled, never blank
+        notes.extend(cap_single_reference(brief, items, getattr(settings, "brief_single_reference_max_concepts", 0)))                      # FOLLOW-UP 57: one approved item never carries 3 of 3 concepts
         notes.extend(derive_core_fields(brief, ask, for_person))                                              # FOLLOW-UP 50 D4: before the checks, so an empty field the tool can fill honestly is not reported as empty
         offer_findings = finish_brief(brief, kind, for_person, offer, items, ruleset, offer_check)
         by_review = {r["id"]: r for r in stored_reviews}
