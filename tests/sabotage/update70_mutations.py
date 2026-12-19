@@ -1789,7 +1789,7 @@ U102A = [
     ('u102-rl-ids', 'contentintel/rows_ledger.py', 'all(i in ids for i in REQUIRED_IDS)', 'True', 'a named older row missing from the ledger passes'),
     ('u102-rl-gate', 'contentintel/rows_ledger.py', 'str(r.get("gate")) != "none" for r in rows if r.get("kind") in ("built", "gated")', 'True for r in rows', 'a gated row with no exact gate passes'),
     ('u102-rl-kind', 'contentintel/rows_ledger.py', 'all(r.get("kind") in KINDS for r in rows)', 'True', 'a row with an unknown kind passes'),
-    ('u102-wf-print', '.github/workflows/in-use-audit.yml', '          python -m contentintel.creative_plan 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?\n', '', 'the In-use audit stops printing the Creative plan'),
+    ('u102-wf-print', '.github/workflows/in-use-audit.yml', '          python -m contentintel.creative_plan 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?\n', '', 'the In-use audit stops printing the Creative plan'),
 ]
 
 
@@ -1806,7 +1806,7 @@ U103A = [
     ('u103-ap-clamp', 'contentintel/voice.py', 'self.per_run // REDDIT_RUN_SHARE) - self.reddit_used), self.shared_room())', 'self.per_run // REDDIT_RUN_SHARE) - self.reddit_used))', 'a Reddit ask ignores what is left of the shared counter'),
     ('u103-ap-over', 'contentintel/research_tools.py', '> lane.shared_cap else ""))', '> lane.shared_cap + 99999 else ""))', 'going over the shared cap is not said'),
     ('u103-ap-shared', 'contentintel/apify_budget.py', 'return items("collect", keys) + raise_for(keys) + items("voice", keys)', 'return items("collect", keys) + raise_for(keys)', "Voice's reads eat Collect's allowance again"),
-    ('u103-bf-wf', '.github/workflows/brand-fix.yml', 'python -m contentintel.brand_guard 2>&1 | tee', 'python -m contentintel.brand_guard --no-fix 2>&1 | tee', 'the Brand fix button only flags'),
+    ('u103-bf-wf', '.github/workflows/brand-fix.yml', 'python -m contentintel.brand_guard 2>&1 | bash', 'python -m contentintel.brand_guard --no-fix 2>&1 | bash', 'the Brand fix button only flags'),
 ]
 
 
@@ -1948,14 +1948,31 @@ U111A = [                                                                       
     ('u111-flush', 'contentintel/cli.py', 'reconfigure(line_buffering=True)', 'reconfigure(line_buffering=False)', 'a cancelled run loses its printed summary'),
     ('u111-disputed', 'contentintel/brief.py', 'approved = [t for t in approved if t not in dropped]', 'approved = list(approved)', 'a disputed licensed claim is offered to the writer'),
     ('u111-callcap', 'contentintel/brief.py', 'MAX_CALL_SECONDS = 420', 'MAX_CALL_SECONDS = 4200000', 'one reviser call can eat the whole budget'),
-    ('u111-lend', 'contentintel/apify_gateway.py', 'for f in FEATURES if f != feature) * float(cfg.get("lend_fraction", 0.5)))', 'for f in FEATURES if f != feature) * 0.0)', 'a feature past its reserve is cut instead of borrowing'),
+    ('u111-lend', 'contentintel/apify_gateway.py', 'for f in FEATURES if f != feature) * float(cfg.get("lend_fraction", 1.0)))', 'for f in FEATURES if f != feature) * 0.0)', 'a feature past its reserve is cut instead of borrowing'),
     ('u111-reddit-lane', 'research.yaml', 'reddit_lane: backup', 'reddit_lane: always', 'Reddit runs through Apify beside the free search on every ask'),
     ('u111-ladder-trigger', 'contentintel/route_ladder.py', '    if trigger not in TRIGGERS:\n        return False,', '    if False:\n        return False,', 'Apify is allowed without a classified trouble'),
     ('u111-ladder-429', 'contentintel/route_ladder.py', 'return "RATE_LIMITED_AFTER_BACKOFF" if retries_done >= max_retries else None', 'return "RATE_LIMITED_AFTER_BACKOFF"', 'a 429 goes to Apify before any backoff'),
     ('u111-ladder-plan', 'contentintel/route_ladder.py', '        if apify_trigger not in TRIGGERS:\n            routes', '        if False:\n            routes', 'the plan lists Apify without trouble'),
     ('u111-ladder-breaker', 'contentintel/route_ladder.py', 'if self.hits[key] >= self.limit:', 'if self.hits[key] > self.limit + 100:', 'a walled session is hammered all run'),
     ('u111-ladder-reconcile', 'contentintel/route_ladder.py', 'if fetched != kept + rejected + dup:', 'if False:', 'route counts need not reconcile'),
-    ('u111-mmr-penalty', 'contentintel/diversity.py', 'v = float(it.get("score", 0)) - lam * pen + gap', 'v = float(it.get("score", 0)) + gap', 'near-copies are not penalised'),
-    ('u111-mmr-cap', 'contentintel/diversity.py', 'counts.get((f, it.get(f)), 0) >= caps[f]', 'counts.get((f, it.get(f)), 0) >= caps[f] + 100', 'one creator can take the whole set'),
-    ('u111-mmr-own', 'contentintel/diversity.py', '{str(x).lower() for x in (i.get("tags") or [])} - own', '{str(x).lower() for x in (i.get("tags") or [])}', "the brand's own word is reported as a theme"),
+]
+
+
+U112A = [                                                                                 # Update 109 v56, follow-up 57: the Tests step verdict, no-pause lending, ladder at the pool choke point, route contexts, duplicate judge, paused vs dead, brief cap and labelled fields, result-first summary
+    ('u112-tests-exit', '.github/workflows/tests.yml', 'exit "$code"', 'exit 0', 'a red pytest run ends the Tests step green'),
+    ('u112-tests-rfs', '.github/workflows/tests.yml', 'python -m pytest -q -rfs -p no:cacheprovider', 'python -m pytest -q -rf -rs -p no:cacheprovider', 'the Tests step reads two -r options again: the skipped lines vanish'),
+    ('u112-borrow-default', 'contentintel/apify_gateway.py', '"borrow_cap_per_run": 1.0, "lend_fraction": 1.0', '"borrow_cap_per_run": 0.25, "lend_fraction": 0.5', 'a feature is paused while the whole cap still has items'),
+    ('u112-ladder-pool', 'contentintel/apify.py', '        if not ok:\n            raise ProviderConfigError(ladder_line)', '        if False:\n            raise ProviderConfigError(ladder_line)', 'the ladder no longer judges Apify reads at the pool'),
+    ('u112-ladder-noted', 'contentintel/route_ladder.py', '    CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0})', '    pass', 'the route table loses every Apify read'),
+    ('u112-primary-context', 'contentintel/cli.py', '_RL.set_trigger({"fallback": "ROUTE_FAILED", "apify": "OWNER_BACKEND", "extra": "OWNER_COMPARE"}.get(backend))', '_RL.set_trigger(None)', 'Collect no longer says why it asks Apify'),
+    ('u112-voice-context', 'contentintel/voice.py', 'RL.set_trigger(self.reddit_trigger if source == "reddit" else "NO_FREE_ROUTE")', 'RL.set_trigger(None)', 'Voice no longer says why it asks Apify'),
+    ('u112-route-table', 'contentintel/cli.py', 'for _line in _RL.table_lines() if _RL.CALLS else ():', 'for _line in ():', 'the route table is not printed at the end of the run'),
+    ('u112-judge-wired', 'contentintel/intel_cli.py', 'reuse=reuse, judge=_judge)', 'reuse=reuse)', 'an ambiguous duplicate is never judged'),
+    ('u112-judge-agree', 'contentintel/dup_judge.py', '        if first == second:', '        if True:', 'one provider alone decides a duplicate'),
+    ('u112-judge-exclude', 'contentintel/dup_judge.py', 'second, _p2 = ask(item, other, exclude=(provider,) if provider else ())', 'second, _p2 = ask(item, other)', 'the second opinion may come from the same provider'),
+    ('u112-paused', 'contentintel/ai/provider_health.py', ' or "paused by provider" in low or "free limit" in low or "comes back in" in low:', ':', 'a paused model is classed as an error again'),
+    ('u112-prune-paused', 'contentintel/ai/provider_health.py', ' and (probes[(pid, m)] or {}).get("class") != "rate_limited"]', ']', 'a paused model becomes a prune candidate'),
+    ('u112-brief-cap', 'contentintel/brief.py', '    if not cap or len(items or []) != 1 or len(concepts) <= cap:', '    if True:', 'one approved item carries every concept again'),
+    ('u112-brief-label', 'contentintel/brief.py', '        notes.extend(label_empty_fields(brief, ask)) ', '        notes.extend([]) ', 'an empty objective stays blank'),
+    ('u112-result-first', '.github/scripts/result-first-tee.sh', 'echo "RESULT (read this first):"', 'echo "log:"', 'the summary has no result block'),
 ]

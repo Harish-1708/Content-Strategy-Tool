@@ -33,7 +33,7 @@ U61 = [
     ('u61-fresh-not-passed', 'contentintel/cli.py', 'registry=registry, fresh=bool(args.fresh), page_finder=_page_finder(claude, args))', 'registry=registry, fresh=False, page_finder=_page_finder(claude, args))', 'the command never passes fresh to the run'),
     ('u61-fresh-flag-inverted', 'contentintel/cli.py', 'p.add_argument("--fresh", action="store_true",', 'p.add_argument("--fresh", action="store_false",', 'fresh is on unless asked'),
     ('u61-fresh-workflow', '.github/workflows/collect.yml', 'if [ "$FRESH" = "true" ] && [ "$MODE" = "collect" ]; then', 'if [ "$FRESH" = "true" ]; then', 'fresh is passed in every mode'),
-    ('u61-skips-hidden', '.github/workflows/tests.yml', 'python -m pytest -q -rs ', 'python -m pytest -q ', 'skipped tests are not named in the log'),
+    ('u61-skips-hidden', '.github/workflows/tests.yml', 'python -m pytest -q -rfs ', 'python -m pytest -q ', 'skipped tests are not named in the log'),
     ('u61-no-wheel', 'requirements-dev.txt', 'wheel>=0.42', '# wheel', 'the wheel test lacks wheel'),
     ('u61-catalog-job-gate', '.github/workflows/ai-gateway.yml', '    if: inputs.live == true || inputs.catalog == true\n', '    if: inputs.live == true\n', 'the catalog cannot run on its own'),
     ('u61-catalog-step-gate', '.github/workflows/ai-gateway.yml', '        id: catalog\n        if: inputs.catalog == true', '        id: catalog\n        if: always()', 'the catalog step runs on every run'),
