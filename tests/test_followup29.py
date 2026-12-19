@@ -131,7 +131,7 @@ def test_an_empty_objective_audience_or_key_message_is_a_rule_error_on_the_finis
 def test_an_unfilled_brief_level_field_makes_the_record_need_review(store, swov, ruleset, usable):
     ok = claude_with(good_brief(objective=""), {"verdict": "pass", "problems": [], "checklist": {}})
     rec = make(store, swov, ruleset, {"claude-sonnet-5-5": ok})
-    assert any(v["rule"] == "brief_field_empty" and v["where"] == "objective" for v in rec["violations"]) and rec["status"] == "needs review"
+    assert rec["content"]["objective"].startswith("[written by the tool from the ask]") and not any(v["rule"] == "brief_field_empty" for v in rec["violations"])          # FOLLOW-UP 57: an objective the model left empty is filled from the ask and labelled, never blank
 
 
 def test_the_record_says_who_wrote_the_brief_and_keeps_the_claude_setting_apart(store, swov, ruleset, usable):

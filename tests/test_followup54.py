@@ -254,7 +254,7 @@ def test_a_feature_at_its_reserve_cannot_touch_another_features_reserve():
 
 def test_surplus_borrowing_is_capped_per_run_and_only_after_the_own_reserve():
     GW.reset_run()
-    cfg = {**GW.load_config(str(ROOT / "apify_gateway.yaml")), "lend_fraction": 0.0}
+    cfg = {**GW.load_config(str(ROOT / "apify_gateway.yaml")), "lend_fraction": 0.0, "borrow_cap_per_run": 0.25}          # FOLLOW-UP 57: both owner limits are OFF by default (1.0); the mechanism is still tested with them set
     d = GW.preflight("collect", 400, _usage(collect=1450), "2026-12", "2026-12-10", cfg)
     assert d.from_reserve == 50 and d.from_surplus == 62 and d.allowed == 112                # 25% of the 250 surplus a run (FOLLOW-UP 55: five keys, reserve 1500)
     GW.note_borrow("collect", 62)
@@ -263,7 +263,7 @@ def test_surplus_borrowing_is_capped_per_run_and_only_after_the_own_reserve():
 
 def test_unused_reserves_are_released_only_in_the_last_days_of_the_month():
     GW.reset_run()
-    cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
+    cfg = {**GW.load_config(str(ROOT / "apify_gateway.yaml")), "lend_fraction": 0.0}                   # with lending on (the default) release changes nothing: Collect may already read all that is left
     early = GW.preflight("collect", 5000, _usage(collect=1200), "2026-12", "2026-12-20", cfg)
     late = GW.preflight("collect", 5000, _usage(collect=1200), "2026-12", "2026-12-29", cfg)
     assert early.released == 0 and late.released > 1000 and late.allowed > early.allowed and "released from unused reserves" in late.line
@@ -488,12 +488,12 @@ def test_the_intake_rotation_starts_each_run_at_a_new_entry_and_removes_nothing(
 def test_a_feature_past_its_reserve_and_the_surplus_borrows_from_the_other_reserves_and_is_never_paused():
     GW.reset_run()
     cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
-    assert cfg["lend_fraction"] == 0.5
+    assert cfg["lend_fraction"] == 1.0
     cfg = {**cfg, "surplus": 0}
     d = GW.preflight("collect", 500, _usage(collect=1200), "2026-12", "2026-12-10", cfg, 3375)
     assert d.allowed == 500 and not d.blocked and d.from_reserve == 300 and "lent by the other features' unused reserves" in d.line and "READ CUT" not in d.line     # Collect #111 said READ CUT here
     lend_cap = GW.preflight("collect", 5000, _usage(collect=1500), "2026-12", "2026-12-10", cfg, 3375)
-    assert lend_cap.allowed == int((875 + 500 + 250 + 250) * 0.5)                               # the others keep at least half of what they have left
+    assert lend_cap.allowed == 875 + 500 + 250 + 250                                          # everything the others have unused: only the whole cap stops a feature
     assert GW.preflight("voice", 100, _usage(collect=1500), "2026-12", "2026-12-10", cfg, 3375).from_reserve == 100
 
 

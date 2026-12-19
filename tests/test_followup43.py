@@ -460,7 +460,7 @@ def test_fetch_runs_reads_the_public_github_list_and_the_steps_name_the_one_acco
 
 
 def test_the_audit_workflow_runs_the_oracle_check():
-    assert "python -m contentintel.oracle_backup 2>&1 | tee -a \"$GITHUB_STEP_SUMMARY\" || code=$?" in Path(".github/workflows/in-use-audit.yml").read_text()
+    assert "python -m contentintel.oracle_backup 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?" in Path(".github/workflows/in-use-audit.yml").read_text()
 
 
 # === Follow-up 44: wiring, sample-size guard ======================================================================================================
@@ -912,7 +912,7 @@ def test_the_creative_plan_check_fails_when_an_entry_or_a_field_or_the_parked_li
 
 def test_the_in_use_audit_workflow_prints_the_creative_plan():
     wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
-    assert 'python -m contentintel.creative_plan 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?' in wf
+    assert 'python -m contentintel.creative_plan 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?' in wf
 
 
 # --- Follow-up 47 section 13: dummy accounts for all four browsers; the password-backup proof route -----------------------------------------
@@ -944,7 +944,7 @@ def test_browser_accounts_record_all_four_browsers_on_and_name_the_password_back
 
 def test_the_in_use_audit_workflow_prints_the_browser_accounts():
     wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
-    assert 'python -m contentintel.browser_accounts 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?' in wf
+    assert 'python -m contentintel.browser_accounts 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?' in wf
 
 
 # --- Follow-up 47 items 14 and 15: the per-row ledger -----------------------------------------------------------------------------------
@@ -978,7 +978,7 @@ def test_rows_ledger_closes_every_named_row_with_evidence_or_an_exact_gate(capsy
 
 def test_the_in_use_audit_workflow_prints_the_rows_ledger():
     wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
-    assert 'python -m contentintel.rows_ledger 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?' in wf
+    assert 'python -m contentintel.rows_ledger 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?' in wf
 
 
 # --- Follow-up 48 item 12: why the shared Apify counter ran past its cap, and the guards ---------------------------------------------------
@@ -1003,8 +1003,8 @@ def test_a_voice_reddit_ask_is_never_larger_than_what_is_left_of_the_shared_coun
     asked.clear()
     lane2 = VOICE.ApifyVoice(Fake(), led2, per_run=160, monthly=1000, shared_cap=1900, normalize=lambda s, raw: (raw, 0), day="2026-12-14", keys=4)
     lane2.run("sweatpants", share=0, reddit_backup=True)
-    assert asked == [("trudax/reddit-scraper-lite", 2)], asked                         # FOLLOW-UP 55: Voice may read only its own reserve's share of what is left (the other features' reserves are protected), so Reddit is asked for 1, never its usual 10
-    assert lane2.shared_room() == 1 and led2.month_used("apify_items") == 1895          # FOLLOW-UP 56: it read 2 of the 7 left (its own reserve is used, so it takes only a share of what the other reserves lend); 1 more is readable, nothing passed the cap
+    assert asked == [("trudax/reddit-scraper-lite", 4)], asked                         # FOLLOW-UP 55: Voice may read only its own reserve's share of what is left (the other features' reserves are protected), so Reddit is asked for 1, never its usual 10
+    assert lane2.shared_room() == 3 and led2.month_used("apify_items") == 1897          # FOLLOW-UP 56: it read 2 of the 7 left (its own reserve is used, so it takes only a share of what the other reserves lend); 1 more is readable, nothing passed the cap
 
 
 def test_the_voice_usage_line_says_loudly_when_the_shared_cap_was_passed_and_is_silent_otherwise():
@@ -1106,7 +1106,7 @@ def test_voice_is_not_saved_for_the_wrong_brand_and_the_idea_bank_ignores_it(tmp
 
 def test_the_brand_fix_workflow_runs_the_fix_with_write_access_and_saves_the_data():
     wf = Path(".github/workflows/brand-fix.yml").read_text(encoding="utf-8")
-    assert "python -m contentintel.brand_guard 2>&1 | tee -a \"$GITHUB_STEP_SUMMARY\" || code=$?" in wf and "--no-fix" not in wf
+    assert "python -m contentintel.brand_guard 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?" in wf and "--no-fix" not in wf
     assert "permissions:\n  contents: write" in wf and "git add -f data" in wf and "workflow_dispatch:" in wf and "schedule" not in wf
     assert "brand-fix" in Path("runner.yaml").read_text(encoding="utf-8")
 
