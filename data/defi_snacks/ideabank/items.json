@@ -1,5 +1,4 @@
 {
- "carry_over": [],
  "items": {
   "IB-0001": {
    "added_at": "2026-10-28T14:38:21Z",
@@ -113300,6 +113299,7 @@
   },
   "IB-1257": {
    "added_at": "2026-12-19T15:18:45Z",
+   "age_note": "",
    "also_seen_via": [
     "collected again"
    ],
@@ -113314,6 +113314,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "bf9b445d5cc488d4",
    "first_test": "1‑slide Instagram carousel to health‑focused followers; measure likes and comments",
    "fit": 65,
@@ -113325,6 +113326,7 @@
    "id": "IB-1257",
    "idea": 55,
    "kind": "social post",
+   "lane": "community voice",
    "last_seen_at": "2026-12-19T15:32:10Z",
    "link_refreshes": 0,
    "look": "",
@@ -113445,6 +113447,7 @@
   },
   "IB-1259": {
    "added_at": "2026-12-19T15:18:45Z",
+   "age_note": "",
    "also_seen_via": [
     "collected again"
    ],
@@ -113459,6 +113462,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "be1d5790f3fe030a",
    "first_test": "Carousel ad to allergy‑focused groups; measure CTR and saves",
    "fit": 60,
@@ -113470,6 +113474,7 @@
    "id": "IB-1259",
    "idea": 50,
    "kind": "social post",
+   "lane": "community voice",
    "last_seen_at": "2026-12-19T15:32:10Z",
    "link_refreshes": 0,
    "look": "",
@@ -113518,6 +113523,7 @@
   },
   "IB-1260": {
    "added_at": "2026-12-19T15:18:45Z",
+   "age_note": "",
    "also_seen_via": [
     "collected again"
    ],
@@ -113532,6 +113538,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "93f1be09cdea7250",
    "first_test": "Instagram post prompting comments; track number of submissions",
    "fit": 70,
@@ -113543,6 +113550,7 @@
    "id": "IB-1260",
    "idea": 60,
    "kind": "social post",
+   "lane": "community voice",
    "last_seen_at": "2026-12-19T15:32:10Z",
    "link_refreshes": 0,
    "look": "",
@@ -113735,6 +113743,7 @@
   },
   "IB-1263": {
    "added_at": "2026-12-19T15:18:45Z",
+   "age_note": "",
    "also_seen_via": [
     "collected again"
    ],
@@ -113749,6 +113758,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "d213f95a10e4200c",
    "first_test": "Instagram carousel to health‑focused users; track saves and shares",
    "fit": 65,
@@ -113760,6 +113770,7 @@
    "id": "IB-1263",
    "idea": 55,
    "kind": "social post",
+   "lane": "community voice",
    "last_seen_at": "2026-12-19T15:32:10Z",
    "link_refreshes": 0,
    "look": "",
@@ -113808,6 +113819,7 @@
   },
   "IB-1264": {
    "added_at": "2026-12-19T15:18:45Z",
+   "age_note": "",
    "also_seen_via": [
     "collected again"
    ],
@@ -113836,6 +113848,7 @@
    "drive_folder_id": "1KB5Q2tKuIztXzA32Hc_h9ziG4wWnwSzs",
    "drive_folder_url": "https://drive.google.com/drive/folders/1KB5Q2tKuIztXzA32Hc_h9ziG4wWnwSzs",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "cf5b3d372594de26",
    "first_test": "Instagram carousel to fitness audience; measure saves and swipe‑throughs",
    "fit": 70,
@@ -113847,6 +113860,7 @@
    "id": "IB-1264",
    "idea": 60,
    "kind": "social post",
+   "lane": "creator post",
    "last_seen_at": "2026-12-19T15:32:10Z",
    "link_refreshes": 0,
    "look": "",

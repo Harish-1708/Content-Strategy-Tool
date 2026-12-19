@@ -5897,6 +5897,554 @@
  },
  "set_aside": [
   {
+   "id": "youtube-fa87acda",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.2,
+    "score": 0.317,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "POV: you showed up at a potluck party! #shorts",
+   "url": "https://www.youtube.com/watch?v=8OT4td0aQcs"
+  },
+  {
+   "id": "web-7093e21a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.15,
+    "resonance": 0.15,
+    "score": 0.15,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.15 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "web",
+   "title": "Need an easy Christmas class party snack? Turn string cheese into little reindeer and snowmen! 🦌⛄️ 🦌 Twist a pipe cleaner into antlers and add googly eyes and a",
+   "url": "https://www.facebook.com/itsmorewithmichelle/videos/need-an-easy-christmas-class-party-snack-turn-string-cheese-into-little-reindeer/2291805951365420/"
+  },
+  {
+   "id": "tiktok-be7935db",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.2,
+    "score": 0.2,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "tiktok",
+   "title": "POV: You've found a new contender for the Christmas party ...",
+   "url": "https://www.tiktok.com/@airfryeruk/video/7719844145996598550"
+  },
+  {
+   "id": "instagram-a14023bd",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.15,
+    "score": 0.168,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.15 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "instagram",
+   "title": "you're in charge of the holiday party apps ✨🥂 Comment ...",
+   "url": "https://www.instagram.com/reel/DgXmCZ5xa7Q/"
+  },
+  {
+   "id": "youtube-1a49decc",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.05,
+    "score": 0.162,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.05 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "POV: a very 90s Christmas 🎄",
+   "url": "https://www.youtube.com/watch?v=u_Q4TTsDiOc"
+  },
+  {
+   "id": "web-d7594a4d",
+   "marketing": {
+    "creative": true,
+    "originality": 0.1,
+    "resonance": 0.15,
+    "score": 0.132,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.15 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "web",
+   "title": "Easy Holiday Appetizer Everyone Will Ask You to Bring (Crowd-Pleaser!)",
+   "url": "https://www.lemon8-app.com/experience/what-to-bring-to-a-gathering?region=us"
+  },
+  {
+   "id": "tiktok-a461c604",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.25,
+    "score": 0.232,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.25 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "tiktok",
+   "title": "Healthy Holiday Party Eating POV: Day 6/15 Healthy Lunch",
+   "url": "https://www.tiktok.com/@elsagirl.youcrazy/video/7715926565284056334"
+  },
+  {
+   "id": "instagram-79c7e07d",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.3,
+    "score": 0.265,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "instagram",
+   "title": "POV: you were asked to bring snacks to the holiday party. ...",
+   "url": "https://www.instagram.com/reel/Dg0zFvizp9Y/"
+  },
+  {
+   "id": "youtube-b433232a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.35,
+    "score": 0.29,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.35 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "Disneyland Halloween 2026 - Walkthrough, Snacks, Merch & Haunted Mansion Holiday [4K POV]",
+   "url": "https://www.youtube.com/watch?v=JgDvH2JkzUM"
+  },
+  {
+   "id": "tiktok-64ecb34d",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.55,
+    "score": 0.444,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.44 is below the 0.48 line",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "tiktok",
+   "title": "POV: your Christmas appetizer looks like you fussed over it ...",
+   "url": "https://www.tiktok.com/@servingdumplings/video/7719930093174410518"
+  },
+  {
+   "id": "instagram-3699bf06",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.6,
+    "score": 0.476,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.48 is below the 0.48 line",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "instagram",
+   "title": "POV: It's officially December and your snack game just got ...",
+   "url": "https://www.instagram.com/reel/Dgr9EcNlVoQ/"
+  },
+  {
+   "id": "youtube-67babf88",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.348,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "pov: you get invited to the Krystal Oh Nails holiday party",
+   "url": "https://www.youtube.com/watch?v=OReIrC-RxNw"
+  },
+  {
+   "id": "web-71bd9522",
+   "marketing": {
+    "creative": true,
+    "originality": 0.15,
+    "resonance": 0.55,
+    "score": 0.409,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.41 is below the 0.48 line",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "web",
+   "title": "Fruit & Veggie Halloween Treats: Banana Mummies and Celery Pumpkin Stems | Thrifty Specialty Produce & Meats",
+   "url": "https://www.facebook.com/thriftyspecialtyproduce/videos/halloween-snack-idea/6739678332789194/"
+  },
+  {
+   "id": "tiktok-c18509b0",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.5,
+    "score": 0.394,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.39 is below the 0.48 line",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "tiktok",
+   "title": "Every good holiday party needs a little something to snack ...",
+   "url": "https://www.google.com/goto?url=CAESdwHEIkXXkxohvfyrk0F77aBbR1IMY80meTUerkRJwZOvZSP6n4T7fyIOa58u4eqSRVfGAu6n8s4gfL7n18Bh-WBrQQNE3-2SqV0lgJIMCeOxPd4hYs_QkZk_hSeeC3seX4UYXD-VhUi6WJvrMVOcaSEeZPfEIFHr&gsessionid=Nzd5SFvuwM08l6Y7RwGwA6IZ9dmALSNCw0ptgkAzBkZnKlwWbtmq4g"
+  },
+  {
+   "id": "instagram-3b7f9a64",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.5,
+    "score": 0.429,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.48 line",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "instagram",
+   "title": "You're bringing the apps, but you're not ...",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXXymhJXk6XJxq-0IIsQd7vSw_rsT8plmodSAPHgxjY8vS7nnNooMO0VHaiSq_B4W-z3zw3RsgpiT3_9aDUXxg4buG3OSpX4x4ed3i8pLeT8swHiMcbRspcGnLR-C3MJ1DdIS29Yg&gsessionid=5ctauGjr-Ylp-6d2h0jIA1qYZhwgDN1WvRI8v9iBi2qouvjHuh2GmA"
+  },
+  {
+   "id": "youtube-ad571276",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are packaged in bags; Defi Snacks are sharea",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "Opposites attract at the weird lunch table 1998! #90s #90snostalgia #90saesthetic #charactercomedy",
+   "url": "https://www.youtube.com/watch?v=NYRQ2P3HDDs"
+  },
+  {
+   "id": "web-1cf9e4f0",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.5,
+    "score": 0.429,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.48 line",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "web",
+   "title": "#HalloweenFoodIdeas #MummyDogs #EasyHalloweenRecipes #HalloweenTreats #KidFriendlyFood #HalloweenPartyFood #SpookySeason | Ashia Bates",
+   "url": "https://www.facebook.com/ashia.bates/videos/halloweenfoodideas-mummydogs-easyhalloweenrecipes-halloweentreats-kidfriendlyfoo/2457560464652167/"
+  },
+  {
+   "id": "tiktok-daa88e30",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.5,
+    "score": 0.429,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.48 line",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "tiktok",
+   "title": "Christmas Party Food Ideas: Creative Holiday Appetizers & ...",
+   "url": "https://www.google.com/goto?url=CAESgQEBxCJF1zcbAxsG3AobGT4u7qBDeOUUN7rV6UKLYoo7AsWsTw_LQE5xFSjOQrsGE-D-58MQbTuWdMrM70m9_ah9_Sdy3o3nYHXmYSwDe0U7b4Jz9bD1B9EbmOVN4kXFuiaxeKOrB0MUev6PXhspauuNBJyWT6YfCIjiyByzIyLYMBw&gsessionid=Nzd5SFvuwM08l6Y7RwGwA6IZ9dmALSNCw0ptgkAzBkZnKlwWbtmq4g"
+  },
+  {
+   "id": "instagram-9b913674",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.329,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "instagram",
+   "title": "POV: you don't want a boring Christmas appetizer 🎄🧀🚂 ...",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXXMIJdxSJQb9g8JpWjSIxS7ZsAd5t5ZpYNi4lW7axwt0_1iH7xkKuJ4kvu__KRP_WLPmvmflPfAL3jBDnOIy6LvL0so_9hySdoNqcl9OdTULklqaHi5RFCICa9NFMzjzd56e0L-Q&gsessionid=5ctauGjr-Ylp-6d2h0jIA1qYZhwgDN1WvRI8v9iBi2qouvjHuh2GmA"
+  },
+  {
+   "id": "web-b7b0636d",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.329,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "web",
+   "title": "Paw Patrol Snack Paks: Paws Here for a Halloween Treat Idea",
+   "url": "https://www.facebook.com/CrunchPakAppleSlices/videos/paws-here-for-a-halloween-treat-paw-patrol-snack-paks-are-a-fresh-surprise-betwe/2079230556064953/"
+  },
+  {
+   "id": "tiktok-21990670",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.5,
+    "score": 0.429,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.48 line",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "tiktok",
+   "title": "Low-Calorie Chocolate Christmas Tree Cakes",
+   "url": "https://www.tiktok.com/@makayla_thomas_fit/video/7718215107867643167"
+  },
+  {
+   "id": "instagram-e12273c4",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.329,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "instagram",
+   "title": "POV: You just made the best clean dessert for the Holiday ...",
+   "url": "https://www.instagram.com/reel/DgvSqn4yaoA/"
+  },
+  {
+   "id": "youtube-7809d14d",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.37,
+    "score": 0.325,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.37 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "POV: Christmas food everywhere. Self-control nowhere.",
+   "url": "https://www.youtube.com/watch?v=V2NyyIV8N-4"
+  },
+  {
+   "id": "web-fc042dae",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.37,
+    "score": 0.328,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.37 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "web",
+   "title": "Frozen Banana Mummy Pops: 3-Ingredient No-Bake Halloween Treat | Chef Genevieve LaMonaca",
+   "url": "https://www.facebook.com/chefgenevieve/videos/mummy-said-to-eat-your-fruit-folow-chef-genevieve-lamonaca-for-50-halloween-reci/1092840006876740/"
+  },
+  {
+   "id": "tiktok-e35fd3c1",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.37,
+    "score": 0.31,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.37 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "tiktok",
+   "title": "Healthy Holiday Treats: Easy Pretty & Tasty Snacks",
+   "url": "https://www.tiktok.com/@thrivewithcandice/video/7717964725040139559"
+  },
+  {
+   "id": "instagram-e2b6a658",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.37,
+    "score": 0.345,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.37 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "instagram",
+   "title": "you want ALL the Christmas treats without feeling like ...",
+   "url": "https://www.google.com/goto?url=CAESZgHEIkXXmsWxqFrQRyS60SYPRX2IwJoAotnZqbBglPgQT5kQZZwUP1mKdk8UKYBeHpAqG0GZTYeB0X7cTspbMD4uGd37BQ8aNax5dE8oEYBojFUQWz2EvZDfqaUK5VwLBWPM75v9WA&gsessionid=CprnbsGfKvPN8xaANzfCagNOATdO1WxMqzkquO7GpeuB5J6VA-xEFQ"
+  },
+  {
+   "id": "youtube-ce814477",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.37,
+    "score": 0.31,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.37 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "POV: You're able to enjoy holiday treats & still maintain your body goals. 💅🏻✨",
+   "url": "https://www.youtube.com/watch?v=Df-fMEji-a8"
+  },
+  {
+   "id": "web-c432f5d3",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.37,
+    "score": 0.328,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.37 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "web",
+   "title": "These Snacks are Scary Good!  Getting into the spirit with these playful mummy hot dogs and fruity ghosts for a healthy Halloween treat.  | Mom Tasty",
+   "url": "https://www.facebook.com/MomTasty1/videos/these-snacks-are-scary-good-getting-into-the-spirit-with-these-playful-mummy-hot/1500023745480464/"
+  },
+  {
+   "id": "tiktok-b2e3e512",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.37,
+    "score": 0.31,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.37 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "tiktok",
+   "title": "Santa sweet treat mix Ingredients • 1... | healthy snacks",
+   "url": "https://www.tiktok.com/@nicolehoskens/video/7715883801024515358"
+  },
+  {
+   "id": "instagram-b531fe64",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.37,
+    "score": 0.345,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.37 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "instagram",
+   "title": "POV: Netflix finally called, and we're ready to share how ...",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXXhbFsiYfDt21hfK67BGJs98xJEzkJiyobVzkUse5smjwWDSDxH3KiGaECY_l1Rg8Rch7sv2_N_AdMsREE-7gEDFOdmBnSfH2W0yQp-3A60E1sqNDiX-5R14EjPOFKJAs2QMl-kQ&gsessionid=CprnbsGfKvPN8xaANzfCagNOATdO1WxMqzkquO7GpeuB5J6VA-xEFQ"
+  },
+  {
+   "id": "youtube-be0dfa4b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.6,
+    "score": 0.435,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.48 line",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "POV: You’re done gifting mithai boxes and want to gift something a little healthier this Diwali. 🪔✨",
+   "url": "https://www.youtube.com/watch?v=x1b5CippuO0"
+  },
+  {
+   "id": "web-5864e0c2",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.329,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "web",
+   "title": "🐱 rice balls filled with canned tuna + mayo. I used the seaweed cutter than came with the cat rice bowl mold I have. Happy Halloween! We are heading out to tric",
+   "url": "https://www.facebook.com/whiteblankspace/videos/rice-balls-filled-with-canned-tuna-mayo-i-used-the-seaweed-cutter-than-came-with/342742928296423/"
+  },
+  {
+   "id": "tiktok-c1273f69",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.329,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "tiktok",
+   "title": "Healthy Holiday Sweet Treat Recipe",
+   "url": "https://www.google.com/goto?url=CAESewHEIkXX9KNwrxaDE0UxpJru82r-hRP-Mqx_y3fhbDWMraiTe73P1jPH-CKQ_0P0yQ-wS9MZTBYm880yqKgo6Yv2sg3EYnFLYlolABQM_xNZNoTAjnb2eYF4UxkEoZTjbZTr4Vng5WELLZT98kPOiVQL8w9nRzwO0wRkZw&gsessionid=ufHtV2TndbOmrb-A70HGLDhWwkT4wUGqC31-agPYmcxk45ujuGQ61g"
+  },
+  {
+   "id": "instagram-b45fd35c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.329,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "instagram",
+   "title": "You want to give your kids a Pinterest-worthy Christmas... ...",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXX5tliAl46nKdZUpe4rS5Bd3zfjAv-BD7rEIDAu8tlzvmoORvz_0RupoLsKhhHWBYuk4p0BNwkELIsLOvMrNopE-AEMY6pEu-Rfa_niQVq22n5wMO6NiQtpSJWqr5TfvRI8UzqAg&gsessionid=CprnbsGfKvPN8xaANzfCagNOATdO1WxMqzkquO7GpeuB5J6VA-xEFQ"
+  },
+  {
+   "id": "youtube-562724f0",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.6,
+    "score": 0.615,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "Love this during the holidays @cookiterica #cranberries #sugaredcranberries #recipe",
+   "url": "https://www.youtube.com/watch?v=gJKTtYamaFY"
+  },
+  {
+   "id": "youtube-dce0a00a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.7,
+    "score": 0.55,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "youtube",
+   "title": "POV: Magpapaskong single pero healthy ✨",
+   "url": "https://www.youtube.com/watch?v=f8i-FLUbuFQ"
+  },
+  {
+   "id": "web-d643f89f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.6,
+    "score": 0.494,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 83 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T15:38:35Z",
+   "source": "web",
+   "title": "Mini Coffin Charcuterie Boxes: Spooky Halloween Snack Idea | Melissas_healthykitchen",
+   "url": "https://www.facebook.com/Melissashealthykitchen/videos/pov-you-found-the-cutest-halloween-party-food-idea-these-mini-coffin-charcuterie/1101933122569213/"
+  },
+  {
    "id": "web-3ff04102",
    "reason": "mechanism fit 0.50 is below the 0.60 line",
    "set_aside_at": "2026-12-19T14:40:18Z",
@@ -8995,13 +9543,28 @@
     "line": 0.48,
     "old": 0.48,
     "spread": {}
+   },
+   {
+    "at": "2026-12-19T15:38:35Z",
+    "judged": 39,
+    "kept": 3,
+    "line": 0.46,
+    "old": 0.48,
+    "spread": {
+     "max": 0.615,
+     "median": 0.329,
+     "min": 0.132,
+     "n": 39,
+     "p25": 0.31,
+     "p75": 0.429
+    }
    }
   ],
-  "line": 0.48,
+  "line": 0.46,
   "regret": 0,
   "start": 0.48,
-  "survived": 70,
+  "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-19T14:40:18Z"
+ "updated_at": "2026-12-19T15:38:35Z"
 }
