@@ -1,0 +1,21 @@
+{
+"u113-archive-caller": "tests/test_followup58.py",
+"u113-archive-keep": "tests/test_followup58.py",
+"u113-auto-caller": "tests/test_followup58.py",
+"u113-auto-needs": "tests/test_followup58.py",
+"u113-auto-owner-reject": "tests/test_followup58.py",
+"u113-default-rules": "tests/test_idea_commands.py",
+"u113-embed-layer": "tests/test_followup58.py",
+"u113-gap-caller": "tests/test_followup58.py",
+"u113-inspiration-clock": "tests/test_followup58.py",
+"u113-judge-pairs": "tests/test_followup58.py",
+"u113-lane-caller": "tests/test_followup58.py",
+"u113-method-input": "tests/test_followup58.py",
+"u113-novelty-caller": "tests/test_followup58.py",
+"u113-prefetch-caller": "tests/test_followup58.py",
+"u113-prefetch-skip": "tests/test_followup58.py",
+"u113-pushed-sha": "tests/test_followup58.py",
+"u113-require-default": "tests/test_followup58.py",
+"u113-sheet-columns": "tests/test_followup58.py",
+"u113-throttle-caller": "tests/test_followup58.py"
+}
