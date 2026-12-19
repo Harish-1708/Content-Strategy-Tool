@@ -5885,7 +5885,7 @@
    "url": "https://www.reddit.com/r/jobudstories/comments/1py58d7/meeting_a_neighbor/"
   }
  ],
- "judged_this_run": 0,
+ "judged_this_run": 2,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -5896,6 +5896,29 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "archive-f734db03",
+   "reason": "mechanism fit 0.25 is below the 0.60 line",
+   "set_aside_at": "2026-12-19T19:01:52Z",
+   "source": "archive",
+   "title": "my only rule is that if its hard, you suck it for me..",
+   "url": "https://www.reddit.com/r/TgirlsFlexing/comments/1rofe9g/my_only_rule_is_that_if_its_hard_you_suck_it_for/"
+  },
+  {
+   "id": "archive-fed7800b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.15,
+    "resonance": 0.2,
+    "score": 0.155,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-19T19:01:52Z",
+   "source": "archive",
+   "title": "book name? best friend comes back all pretty and reunites with artsy girl they have a fight, parents end up dating. ya romance. chick lit!! i need help",
+   "url": "https://www.reddit.com/r/namethatbook/comments/1wbl5an/book_name_best_friend_comes_back_all_pretty_and/"
+  },
   {
    "id": "youtube-fa87acda",
    "marketing": {
@@ -9566,6 +9589,21 @@
     "line": 0.46,
     "old": 0.46,
     "spread": {}
+   },
+   {
+    "at": "2026-12-19T19:01:52Z",
+    "judged": 1,
+    "kept": 0,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {
+     "max": 0.155,
+     "median": 0.155,
+     "min": 0.155,
+     "n": 1,
+     "p25": 0.155,
+     "p75": 0.155
+    }
    }
   ],
   "line": 0.46,
@@ -9574,5 +9612,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-19T16:07:07Z"
+ "updated_at": "2026-12-19T19:01:52Z"
 }

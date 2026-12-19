@@ -1,5 +1,4 @@
 {
- "carry_over": [],
  "items": {
   "IB-0001": {
    "added_at": "2026-10-27T13:04:55Z",
@@ -123664,6 +123663,7 @@
   },
   "IB-1491": {
    "added_at": "2026-12-19T18:31:23Z",
+   "age_note": "",
    "also_seen_via": [
     "collected again"
    ],
@@ -123678,6 +123678,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "f7f9ccd001a9d3c6",
    "first_test": "10s video of 'reset' activities in overalls; target wellness interests; measure CTR.",
    "fit": 70,
@@ -123689,6 +123690,7 @@
    "id": "IB-1491",
    "idea": 45,
    "kind": "social post",
+   "lane": "creator post",
    "last_seen_at": "2026-12-19T18:53:30Z",
    "link_refreshes": 0,
    "look": "",

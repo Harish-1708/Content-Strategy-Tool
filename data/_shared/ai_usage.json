@@ -11456,8 +11456,8 @@
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 131,
-      "tokens": 228484
+      "requests": 134,
+      "tokens": 235783
      },
      "inspiration_scout_json": {
       "cost_usd": 0.0,
@@ -11494,17 +11494,17 @@
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 195,
-      "tokens_in": 68474,
-      "tokens_out": 227272
+      "requests": 198,
+      "tokens_in": 70179,
+      "tokens_out": 232866
      }
     },
     "cost_usd": 0.0,
     "failures": 70,
-    "latency_ms": 2963263,
-    "requests": 234,
-    "tokens_in": 82605,
-    "tokens_out": 259789
+    "latency_ms": 3027155,
+    "requests": 237,
+    "tokens_in": 84310,
+    "tokens_out": 265383
    },
    "openrouter": {
     "by_lane": {
