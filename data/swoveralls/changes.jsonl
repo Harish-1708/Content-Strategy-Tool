@@ -384,3 +384,4 @@
 {"at": "2026-12-18T21:58:50Z", "details": {}, "handle": "swoveralls-nightshade-plum", "product_id": "15022560804975", "title": "Swoveralls - Nightshade Plum", "type": "suspected_removed"}
 {"at": "2026-12-19T08:07:33Z", "details": {"product": "sold_out", "variants_restocked": [], "variants_sold_out": ["3XL / Bordeaux"]}, "handle": "corduroy-swoveralls-bordeaux", "product_id": "15347005489263", "title": "Corduroy Swoveralls - Bordeaux", "type": "availability"}
 {"at": "2026-12-19T08:07:33Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["S / NASA"]}, "handle": "swoveralls-nasa", "product_id": "15345988632687", "title": "Swoveralls - NASA", "type": "availability"}
+{"at": "2026-12-19T17:09:35Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["M / Dino Forest Green"]}, "handle": "swoveralls-dino-forest-green", "product_id": "15607981703279", "title": "Swoveralls - Dino Forest Green", "type": "availability"}
