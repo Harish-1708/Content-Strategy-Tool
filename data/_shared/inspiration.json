@@ -5885,14 +5885,14 @@
    "url": "https://www.reddit.com/r/jobudstories/comments/1py58d7/meeting_a_neighbor/"
   }
  ],
- "judged_this_run": 48,
+ "judged_this_run": 0,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "reject_line": {
   "min_fit": 0.6,
   "min_resonance": 0.5,
-  "reject_below": 0.48,
+  "reject_below": 0.46,
   "require_creative": true
  },
  "set_aside": [
@@ -9558,13 +9558,21 @@
      "p25": 0.31,
      "p75": 0.429
     }
+   },
+   {
+    "at": "2026-12-19T16:07:07Z",
+    "judged": 0,
+    "kept": 0,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {}
    }
   ],
   "line": 0.46,
   "regret": 0,
-  "start": 0.48,
+  "start": 0.46,
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-19T15:38:35Z"
+ "updated_at": "2026-12-19T16:07:07Z"
 }
