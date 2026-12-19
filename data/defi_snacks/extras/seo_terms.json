@@ -1,0 +1,20 @@
+{
+ "made_at": "2026-12-19T07:26:08Z",
+ "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
+ "note": "written by the SEO port; to change them put your own terms in seo_terms_edit.json (terms: [...], title: \"...\"), which always wins",
+ "source": "seo port (auto-approved)",
+ "terms": [
+  "crispy superfood patty",
+  "protein superfood shake",
+  "dark chocolate snack",
+  "milk chocolate bite",
+  "peanut butter patty",
+  "healthy chocolate snack",
+  "superfood variety pack",
+  "pink himalayan salt shake",
+  "matcha chocolate shake",
+  "sweet protein snack"
+ ],
+ "title": "crispy superfood snacks, protein shakes, and sweet bites",
+ "why": "The keywords combine product formats and customer words to match how shoppers describe crispy superfood snacks and protein shakes."
+}

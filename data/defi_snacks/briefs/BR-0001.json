@@ -1,0 +1,248 @@
+{
+ "ask": "Create brief from IB-1017 Use",
+ "brief": "defi-snacks-baseline",
+ "built_by": "the pool (lane brief_json), revised by openrouter/qwen/qwen3-coder:free",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "Fitness enthusiasts and health‑conscious snackers who browse Instagram for snack ideas",
+  "concepts": [
+   {
+    "alt_hook": "Stop ignoring superfood benefits. Choose sprouted buckwheat snacks.",
+    "angle": "show snack's superfood link to heart",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Visit defi‑snacks.com to see the collection",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Nobody tells you that your snack can support heart health",
+    "name": "Heart‑Healthy Bite Animation",
+    "never": [
+     "never use health claim language",
+     "never display price information",
+     "never show animated heart as medical diagram",
+     "never imply cholesterol reduction"
+    ],
+    "product": "defi-chocolate-crispy-superfood-bite",
+    "quote": {
+     "attribution": "A customer, 2026-10-30 (storefront.trustshop.io (found by watching the product page's own requests), 5 stars, RV-5cdbf339)",
+     "review_id": "RV-5cdbf339",
+     "text": "These bites are the perfect way to fight those sweet tooth cravings!! The perfect one bite, well maybe two bite, snack!!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-1017",
+      "url": "https://www.instagram.com/p/DdhsEz4Io6P/"
+     }
+    ],
+    "references": [
+     "IB-1017"
+    ],
+    "script": "Opening shot: a DEFI Chocolate Crispy Superfood Bite spins into view.\nAnimated particles of sprouted buckwheat swirl around the bite.\nCut to a stylized heart shape pulsing gently.\nText overlay: \"Superfood ingredients\".\nProof needed: cholesterol benefit.\nClose‑up of the bite breaking, revealing chocolate.\nEnd frame: brand logo and website URL.",
+    "size": "9:16 1080x1920",
+    "tests": "Hook resonance vs alt hook",
+    "visual_direction": "Cinematic 3‑D animation with smooth camera pans, soft lighting, and a muted color palette that highlights the chocolate and buckwheat textures"
+   },
+   {
+    "alt_hook": "Mixing shakes used to take minutes. Now it takes seconds.",
+    "angle": "position shake as upgraded superfood option",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Explore the shake at defi‑snacks.com",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "This superfood shake replaced my ordinary protein powder.",
+    "name": "Superfood Shake Replacement",
+    "never": [
+     "never use stock footage of athletes",
+     "never include unverified health data",
+     "never show shake as meal replacement",
+     "never imply weight loss"
+    ],
+    "product": "dark-chocolate-pink-himalayan-salt-protein-superfood-shake",
+    "quote": {
+     "attribution": "A customer, 2026-10-22 (storefront.trustshop.io (found by watching the product page's own requests), 5 stars, RV-6f21b1c9)",
+     "review_id": "RV-6f21b1c9",
+     "text": "My son and I loved each flavor. He is excited to have additional protein snack to help reach his daily goals. Dark chocolate was my favorite. Great snack addition."
+    },
+    "reference_links": [
+     {
+      "id": "IB-1017",
+      "url": "https://www.instagram.com/p/DdhsEz4Io6P/"
+     }
+    ],
+    "references": [
+     "IB-1017"
+    ],
+    "script": "Opening frame: a plain protein shake powder bag fades out.\nA dark‑chocolate pink Himalayan salt protein superfood shake container slides in.\nAnimated sparkles represent sprouted buckwheat and protein blend.\nHeart icon glows as the shake is poured.\nText overlay: \"Superfood ingredients\".\nProof needed: heart health impact.\nFinal shot: shake being sipped, brand logo appears.",
+    "size": "9:16 1080x1920",
+    "tests": "Compare engagement of replacement hook vs time collapse hook",
+    "visual_direction": "Fast‑paced motion graphics with vibrant pink and dark chocolate tones, using fluid transitions to emphasize the swap"
+   }
+  ],
+  "deliverables": [
+   "3 Instagram vertical videos 9:16 1080x1920, each 30 seconds, with motion graphics and sound from first frame"
+  ],
+  "done_when": [
+   "All 2 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [
+   "Make health or performance claims",
+   "Mention price or discounts",
+   "Use banned words or em dash",
+   "Invent ingredients or facts",
+   "Include copyrighted music without clearance"
+  ],
+  "dos": [
+   "Use brand colors and logo",
+   "Show only product name and ingredients as listed",
+   "Keep animation cinematic and smooth",
+   "Include proof placeholder where needed",
+   "End with clear CTA to website"
+  ],
+  "framing": {
+   "alternatives": [
+    "recipient"
+   ],
+   "confidence": 0.8,
+   "decision": "buyer",
+   "who": "the person deciding to purchase DEFI Snacks for themselves or their household",
+   "why": "The ask requests paid ad concepts from IB-1017 for Instagram; the brand's beachhead segment is fitness enthusiasts who buy for themselves; the reference shows cinematic animation for health benefits, typical of direct-response ads targeting purchasers."
+  },
+  "held_back": [],
+  "held_claims": [],
+  "key_message": "DEFI Snacks feature real chocolate superfood snacks that can be part of a heart‑healthy routine",
+  "kind": "video",
+  "notes_for_creators": "Follow the cinematic style of reference IB-1017, keep pace similar to the measured shot length, use sound from the first frame, and insert 'proof needed: ...' where a health benefit would be shown. Ensure all script lines are separate lines and avoid any health claim language.",
+  "objective": "Raise awareness of DEFI Snacks' superfood ingredients and their role in a heart‑healthy lifestyle through cinematic Instagram videos",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-19T07:26:08Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "crispy superfood patty",
+    "protein superfood shake",
+    "dark chocolate snack",
+    "milk chocolate bite",
+    "peanut butter patty",
+    "healthy chocolate snack",
+    "superfood variety pack",
+    "pink himalayan salt shake",
+    "matcha chocolate shake",
+    "sweet protein snack"
+   ],
+   "title": "crispy superfood snacks, protein shakes, and sweet bites"
+  },
+  "title": "Defi Snacks - Superfood Heart Health Instagram Campaign",
+  "tone": "Energetic, cinematic, informative"
+ },
+ "created": "2026-12-19T07:26:08Z",
+ "drive_link": "https://drive.google.com/file/d/11js3BQvDw7U0LredmQmqR8CE8GTzxNj_/view",
+ "framing": {
+  "alternatives": [
+   "recipient"
+  ],
+  "confidence": 0.8,
+  "decision": "buyer",
+  "who": "the person deciding to purchase DEFI Snacks for themselves or their household",
+  "why": "The ask requests paid ad concepts from IB-1017 for Instagram; the brand's beachhead segment is fitness enthusiasts who buy for themselves; the reference shows cinematic animation for health benefits, typical of direct-response ads targeting purchasers."
+ },
+ "framing_gaps": [],
+ "id": "BR-0001",
+ "items": [
+  "IB-1017"
+ ],
+ "models": [
+  "the pool (lane brief_json), revised by openrouter/qwen/qwen3-coder:free"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "single-reference cap: only ONE approved Idea Bank item exists, so the brief keeps 2 concept(s) and drops 1 that would rest on the same reference (variety cannot be proven from one item); approve more items to get more concepts (setting brief_single_reference_max_concepts, 0 = no cap)",
+  "variety: no customer quote is repeated inside this brief or against 0 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-5cdbf339",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-6f21b1c9",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json): groq/openai/gpt-oss-120b",
+  "framing record was missing: written from the concepts' own framing labels",
+  "4 typographic mark(s) swapped for plain ones before the first check (no model call spent on them)",
+  "SEO terms: refreshed (10 term(s), title written) by kilo/nvidia/nemotron-3.5-super-vl:free",
+  "hook repair: 3 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c1.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c2.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g); c2.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the writer call was still running (it was g)",
+  "validator bank: 0 error(s) and 3 warning(s) (hook_no_formula)",
+  "independent review: revise; concept 1: The hook does not match any of the 47 known hook formulas.; concept 2: The hook does not match any of the 47 known hook formulas.",
+  "variety: no customer quote is repeated inside this brief or against 0 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-5cdbf339",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-6f21b1c9",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "hook repair: 1 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c2.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the reviser 1 call was still running (it wa)",
+  "validator bank: 0 error(s) and 1 warning(s) (hook_no_formula)",
+  "independent review: revise; concept 2 hook: The hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs.",
+  "automatic revision 1: 0 error(s) and a revise verdict left (was 0 and a revise verdict)",
+  "automatic revision 2 failed (this brief's time budget ended while the reviser 2 call was still running (it was given up after 420 second(s); work saved so far is kept)); the version before it is kept",
+  "time spent: writer 180s, hook repair 120s, reviewer 46s, checks and reviewer 166s, hook repair 120s, reviewer 45s, automatic revision 1 557s; budget 35 minute(s)",
+  "references used: 1 of 1 approved item(s): IB-1017 (https://www.instagram.com/p/DdhsEz4Io6P/)",
+  "ONLY ONE approved Idea Bank item exists for this brand, so every concept rests on the same reference: variety across references cannot be proven from one. Approve more items (set Decision to Approve on the Idea Bank tab) to get a different reference per concept.",
+  "images placed in the Word file: 1 (from 1 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": true,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [
+   {
+    "issue": "The hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs.",
+    "where": "concept 2 hook"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "cohere/command-r-plus-08-2024"
+  ],
+  "reviser": [
+   "openrouter/qwen/qwen3-coder:free"
+  ],
+  "writer": [
+   "groq/openai/gpt-oss-120b"
+  ]
+ },
+ "rules_digest": "a8ef6f6f733d",
+ "rules_version": 1,
+ "status": "needs review",
+ "title": "Defi Snacks - Superfood Heart Health Instagram Campaign",
+ "used_items": [
+  "IB-1017"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Superfood Shake Replacement) hook"
+  }
+ ],
+ "violations": [
+  {
+   "message": "NEEDS_REVIEW: \"never imply weight loss\": a statement that can be checked, and no verified claim or approved canon covers it",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 2 (Superfood Shake Replacement) never"
+  }
+ ]
+}

@@ -11102,6 +11102,11 @@
       "requests": 242,
       "tokens": 97400
      },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 0
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 5,
@@ -11111,15 +11116,15 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 264,
+      "requests": 265,
       "tokens_in": 89397,
       "tokens_out": 25169
      }
     },
     "cost_usd": 0.0,
-    "failures": 37,
+    "failures": 38,
     "latency_ms": 850887,
-    "requests": 264,
+    "requests": 265,
     "tokens_in": 89397,
     "tokens_out": 25169
    },
@@ -11224,6 +11229,11 @@
       "requests": 17,
       "tokens": 38389
      },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 2259
+     },
      "story_extract_json": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -11249,17 +11259,17 @@
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 42,
-      "tokens_in": 16700,
-      "tokens_out": 61633
+      "requests": 43,
+      "tokens_in": 17026,
+      "tokens_out": 63566
      }
     },
     "cost_usd": 0.0,
     "failures": 24,
-    "latency_ms": 895551,
-    "requests": 55,
-    "tokens_in": 21439,
-    "tokens_out": 70107
+    "latency_ms": 916875,
+    "requests": 56,
+    "tokens_in": 21765,
+    "tokens_out": 72040
    },
    "openrouter": {
     "by_lane": {
