@@ -5885,7 +5885,7 @@
    "url": "https://www.reddit.com/r/jobudstories/comments/1py58d7/meeting_a_neighbor/"
   }
  ],
- "judged_this_run": 0,
+ "judged_this_run": 48,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -5896,6 +5896,14 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "web-3ff04102",
+   "reason": "mechanism fit 0.50 is below the 0.60 line",
+   "set_aside_at": "2026-12-19T14:40:18Z",
+   "source": "web",
+   "title": "Entrepreneurship and Small Business Management",
+   "url": "https://innotech.edu.kz/docs/library/books/global-financial-analysis-and-managerial-decision-making/essentials-of-entrepreneurship-and-small-business-management-9th-edition.pdf"
+  },
   {
    "id": "youtube-3685f5c4",
    "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are crunchy; Defi Snacks are cheesy; Defi Sn",
@@ -8979,6 +8987,14 @@
     "line": 0.48,
     "old": 0.48,
     "spread": {}
+   },
+   {
+    "at": "2026-12-19T14:40:18Z",
+    "judged": 0,
+    "kept": 0,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {}
    }
   ],
   "line": 0.48,
@@ -8987,5 +9003,5 @@
   "survived": 70,
   "watch": []
  },
- "updated_at": "2026-12-19T06:29:01Z"
+ "updated_at": "2026-12-19T14:40:18Z"
 }
