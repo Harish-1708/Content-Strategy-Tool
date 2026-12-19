@@ -194,6 +194,202 @@
    "adapted": {
     "defi_snacks": {
      "claims_needed": [],
+     "concept": "Fascinating Bites",
+     "cta": "Indulge in the delight of Defi Snacks",
+     "hook": "Where every bite tells a story",
+     "moments": [
+      "A miniature Defi Snacks truck delivering ingredients",
+      "Tiny hands crafting unique snack shapes",
+      "A stop-motion Defi Snacks assembly line",
+      "A close-up of a single Defi Snacks piece being carefully packaged",
+      "A miniature city made entirely of Defi Snacks packaging"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Miniature World",
+     "cta": "Explore the tiny world of Swoveralls",
+     "hook": "Where fashion meets tiny wonders",
+     "moments": [
+      "A miniature model wearing Swoveralls walks into a tiny room",
+      "The model starts to assemble a miniature Swoveralls outfit using tiny fabric pieces",
+      "The outfit comes to life with intricate details and accessories",
+      "The model strikes a pose, showcasing the finished miniature Swoveralls",
+      "The camera zooms out to reveal a miniature Swoveralls store with tiny mannequins and accessories"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "youtube-8d60636f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.785,
+    "trend": 0.9,
+    "trend_basis": "19898849 views, 160553 likes, 4280 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This stop-motion video's unique blend of miniature cooking, intricate details, and unexpected twists could captivate audiences, such as those who enjoy quirky products like Defi Snacks, DudeRobe, and "
+   },
+   "mechanism": {
+    "emotion": "Delight and curiosity",
+    "fit": 0.8,
+    "format": "Fascinating stop-motion video of miniature cooking",
+    "hook": "Intricate details and unexpected twist on familiar food production",
+    "music_feel": "Upbeat and playful",
+    "occasions": [
+     "back-to-school",
+     "summer",
+     "holidays"
+    ],
+    "structure": "Step-by-step process of creating a miniature Oreo factory using Lego",
+    "why": "The mechanism works because it combines creativity, nostalgia, and fascination, making it reusable for various brands looking to create engaging and entertaining content."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe provides comfort; DudeRobe is creative"
+   ],
+   "signals": {
+    "comments": 4280,
+    "likes": 160553,
+    "views": 19898849
+   },
+   "source": "youtube",
+   "title": "Lego Oreo Factory - Stop Motion Cooking",
+   "url": "https://www.youtube.com/watch?v=C__Vzcq2lDc"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "['Defi Delights']",
+     "cta": "Imagine the delightful surprises with Defi Snacks",
+     "hook": "What if your favorite Defi Snacks treats came to life?",
+     "moments": [
+      "a Defi Snacks chip turning into a dancing snack friend",
+      "a bag of Defi Snacks transforming into a vibrant snack city",
+      "a Defi Snacks snack pack morphing into a playful snack puzzle"
+     ],
+     "music_feel": "upbeat and whimsical",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "youtube-7adc3a6a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.785,
+    "trend": 0.9,
+    "trend_basis": "1,719,818 views, 20,705 likes, 272 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This transformation video with a twist on familiar characters has a clear, reusable format that could delight audiences and work well for kid-friendly brands like Defi Snacks, DudeRobe, and Swoveralls"
+   },
+   "mechanism": {
+    "emotion": "delight",
+    "fit": 0.8,
+    "format": "['transformation video', 'crafting']",
+    "hook": "unexpected twist on familiar characters",
+    "music_feel": "upbeat and playful",
+    "occasions": [
+     "kid-friendly events",
+     "holidays",
+     "summer fun"
+    ],
+    "structure": "before-and-after reveal",
+    "why": "The mechanism of transforming beloved characters into a new, unexpected form can be reused by any brand to create engaging and delightful content."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe can transform into different forms or designs; DudeRobe is associated with a fun and playful lifestyle",
+    "swoveralls: the adaptation wrote the brand as 'overalls' instead of 'Swoveralls'"
+   ],
+   "signals": {
+    "comments": 272,
+    "likes": 20705,
+    "views": 1719818
+   },
+   "source": "youtube",
+   "title": "I turned Popular LEGO Characters into CANDY…",
+   "url": "https://www.youtube.com/watch?v=ENNHmkMKhxY"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Funny Bites",
+     "cta": "Indulge in the fun",
+     "hook": "Crunchy delights",
+     "moments": [
+      "A Defi Snacks bag being opened with a satisfying tear",
+      "A single snack piece being bitten into with a crunch",
+      "A handful of snacks being munched on with happy chewing sounds",
+      "A snack being dipped into a colorful dip with a splat",
+      "A Defi Snacks wrapper being crumpled up with a crunch"
+     ],
+     "music_feel": "Playful sound effects",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Moments",
+     "cta": "Get your Swoveralls today",
+     "hook": "Snaps and zips",
+     "moments": [
+      "Unfolding Swoveralls with a crisp sound",
+      "Zipping up with a satisfying click",
+      "Pockets snapping shut",
+      "Fabric rustling as Swoveralls move",
+      "Buckles clinking into place"
+     ],
+     "music_feel": "Emphasis on sound effects",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "tiktok-93202095",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.765,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This mechanism's unique blend of stop-motion animation, miniature scenes, and satisfying sound effects could delight audiences and make them associate our brands, like Defi Snacks, DudeRobe, and Swove"
+   },
+   "mechanism": {
+    "emotion": "amusement, satisfaction",
+    "fit": 0.8,
+    "format": "['stop-motion animation', 'miniature scenes', 'compilation']",
+    "hook": "satisfying sounds and visuals",
+    "music_feel": "none, emphasis on sound effects",
+    "occasions": [
+     "foodie events",
+     "cooking classes",
+     "kitchen appliance ads"
+    ],
+    "structure": "short, repetitive clips",
+    "why": "The mechanism works because it combines visually appealing stop-motion animation with satisfying sounds, making it reusable for various brands related to food, cooking, or kitchen products."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is comfortable; DudeRobe is suitable for various occasions"
+   ],
+   "signals": {},
+   "source": "tiktok",
+   "title": "stopmotioncooking",
+   "url": "https://www.tiktok.com/tag/stopmotioncooking"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
      "concept": "Nostalgic Munchies",
      "cta": "Unleash your imagination and indulge in the playful world of Defi Snacks",
      "hook": "What if your favorite Defi Snacks had a secret life?",
@@ -423,6 +619,220 @@
    "source": "archive",
    "title": "📈 Trend Pulse Daily Report — December 11, 2025",
    "url": "https://www.reddit.com/r/TrendPulseInsider/comments/1pke0af/trend_pulse_daily_report_december_11_2025/"
+  },
+  {
+   "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Countdown",
+     "cta": "Discover the fun of Swoveralls",
+     "hook": "Get ready to count with Swoveralls",
+     "moments": [
+      "Swoveralls unfolding like a puzzle",
+      "Swoveralls buttons popping into place",
+      "Swoveralls fabric swirling in a colorful dance",
+      "Swoveralls zippers zipping up in a fun sequence",
+      "Swoveralls overall straps snapping on"
+     ],
+     "music_feel": "upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "youtube-6da8603e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.755,
+    "trend": 0.9,
+    "trend_basis": "104994974 views, 146805 likes",
+    "v": 2,
+    "verdict": "strong",
+    "why": "The combination of colorful stop motion animation, upbeat music, and a counting sequence offers a unique and engaging format that can capture the attention of our target audiences, including parents a"
+   },
+   "mechanism": {
+    "emotion": "delight",
+    "fit": 0.8,
+    "format": "['stop motion', 'animation']",
+    "hook": "colorful and creative visuals",
+    "music_feel": "upbeat and playful",
+    "occasions": [
+     "education",
+     "children's content",
+     "advertising"
+    ],
+    "structure": "counting sequence with varying scenes",
+    "why": "The mechanism of using stop motion animation with a counting sequence can be reused by any brand to create engaging and educational content for children or to add a playful touch to their advertising."
+   },
+   "not_adapted": [
+    "defi_snacks: the adaptation wrote the brand as 'Defi Snack' instead of 'Defi Snacks'",
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 0,
+    "likes": 146805,
+    "views": 104994974
+   },
+   "source": "youtube",
+   "title": "Candy Numbers Animated using Stop Motion (1-25)",
+   "url": "https://www.youtube.com/watch?v=eupbUkVSYB8"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Funny Snack Hacks",
+     "cta": "Get your fun snack on with Defi Snacks!",
+     "hook": "When snack time gets real",
+     "moments": [
+      "spilling Defi Snacks and trying to catch them",
+      "using Defi Snacks to create a mini snack maze",
+      "stacking Defi Snacks in a funny tower",
+      "accidentally knocking over the tower",
+      "laughing and enjoying Defi Snacks anyway"
+     ],
+     "music_feel": "Upbeat and quirky",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Delight",
+     "cta": "Wrap yourself in comfort with DudeRobe!",
+     "hook": "Getting ready just got a whole lot cooler!",
+     "moments": [
+      "Waking up in a DudeRobe",
+      "Spilling coffee on a DudeRobe",
+      "Dancing in a DudeRobe",
+      "Lounging in a DudeRobe",
+      "Sharing a DudeRobe with friends"
+     ],
+     "music_feel": "Upbeat and quirky",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Fun",
+     "cta": "Get your Swoveralls and level up your relaxation game",
+     "hook": "When you finally master the art of doing nothing",
+     "moments": [
+      "Wearing Swoveralls to lounge around",
+      "Using Swoveralls pockets to store snacks",
+      "Doing a funny dance in Swoveralls",
+      "Having a movie marathon in Swoveralls",
+      "Playing video games in Swoveralls"
+     ],
+     "music_feel": "Upbeat and quirky",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "youtube-2fa9aa31",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.755,
+    "trend": 0.9,
+    "trend_basis": "public numbers given (views: 45441443, likes: 675847)",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This funny stop motion animation format, with its humorous and relatable situation, short snappy tutorial structure, and upbeat music, has the potential to resonate with our target audience of Defi Sn"
+   },
+   "mechanism": {
+    "emotion": "Playfulness and amusement",
+    "fit": 0.8,
+    "format": "Funny stop motion animation",
+    "hook": "Humorous and relatable situation",
+    "music_feel": "Upbeat and energetic",
+    "occasions": [
+     "Holidays",
+     "Birthdays",
+     "Special events"
+    ],
+    "structure": "Short, snappy, and easy-to-follow tutorial",
+    "why": "The mechanism of using stop motion animation to convey a simple task in a humorous way can be reused by any brand to create engaging and entertaining content."
+   },
+   "not_adapted": [],
+   "signals": {
+    "likes": 675847,
+    "views": 45441443
+   },
+   "source": "youtube",
+   "title": "Gift Wrap Tutorial 🎁🎄 | LEGO Stop Motion Animation #Shorts",
+   "url": "https://www.youtube.com/watch?v=Xk1HEsVYjLA"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Futuristic Defi Snacks Factory",
+     "cta": "Join the fantastical journey of Defi Snacks and discover the wonder within",
+     "hook": "Imagine a world where snacks come to life in a mesmerizing dance of twists and turns",
+     "moments": [
+      "A spiral conveyor belt of colorful Defi Snacks packages swirling around a central axis",
+      "A robotic arm precisely placing a Defi Snacks item into a waiting box",
+      "A series of levers and pulleys triggering a shower of Defi Snacks wrappers in a rainbow of colors",
+      "A miniature train carrying tiny Defi Snacks boxes along a winding track",
+      "A giant Defi Snacks box opening to reveal a kaleidoscope of snacks inside"
+     ],
+     "music_feel": "Upbeat and energetic with a hint of whimsy",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Wonder Factory",
+     "cta": "Explore the endless possibilities of Swoveralls",
+     "hook": "Step into the whimsical world of Swoveralls, where imagination knows no bounds",
+     "moments": [
+      "Giant Swoveralls garments unfolding like origami",
+      "Colorful threads weaving together in a mesmerizing dance",
+      "Swoveralls patterns coming to life as puzzles pieces click into place",
+      "A maze of Swoveralls fabrics unfolding like a kaleidoscope",
+      "Swoveralls designs being crafted with precision and care"
+     ],
+     "music_feel": "Upbeat and energetic, with a hint of playfulness",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "youtube-42fcc353",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.755,
+    "trend": 0.9,
+    "trend_basis": "22980272 views, 130380 likes, 4652 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "The Futuristic factory tour format with a Rube Goldberg-esque machine hook could captivate audiences with its wonder, curiosity, and playfulness, making it a compelling ad format for Defi Snacks, Dude"
+   },
+   "mechanism": {
+    "emotion": "Wonder, curiosity, and playfulness",
+    "fit": 0.8,
+    "format": "Futuristic factory tour",
+    "hook": "Intricate Rube Goldberg-esque machine",
+    "music_feel": "Upbeat and energetic",
+    "occasions": [
+     "Back-to-school",
+     "Holidays",
+     "Summer"
+    ],
+    "structure": "Starts with an overview, then dives into details of the machine's operations",
+    "why": "The mechanism of showcasing a complex, interactive, and colorful machine can be reused by any brand to demonstrate innovation and creativity, regardless of the product or service being promoted."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
+   ],
+   "signals": {
+    "comments": 4652,
+    "likes": 130380,
+    "views": 22980272
+   },
+   "source": "youtube",
+   "title": "Infinite LEGO Candy Factory...",
+   "url": "https://www.youtube.com/watch?v=iFzvVRyICyk"
   },
   {
    "adapted": {
@@ -734,6 +1144,194 @@
    "source": "archive",
    "title": "Review of a Fantasy Sex Doll ( Grace The Red Alien from Dolls Castle )",
    "url": "https://www.reddit.com/r/SexDolls/comments/1u7fmkz/review_of_a_fantasy_sex_doll_grace_the_red_alien/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "['SurpriseSnack']",
+     "cta": "Discover the delightful surprise of Defi Snacks",
+     "hook": "What's popping at Defi Snacks?",
+     "moments": [
+      "A close-up shot of a snack bag being opened",
+      "A camera pull-back to reveal a festive holiday setting",
+      "A Defi Snacks character popping out of the bag",
+      "The character starting to dance and having fun",
+      "Confetti and balloons filling the air"
+     ],
+     "music_feel": "Upbeat and festive",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Surprise",
+     "cta": "Get your Swoveralls and discover the surprise!",
+     "hook": "What's hiding in your Swoveralls?",
+     "moments": [
+      "A close-up shot of a pocket",
+      "A hand reaching in",
+      "A fun accessory being pulled out",
+      "A person wearing Swoveralls with a big smile",
+      "A group of friends playing together in Swoveralls"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "web-9ef393b7",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.729,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This short-form video format with a surprise reveal and playful twist could delight audiences and make them more likely to engage with our brands, such as Defi Snacks, DudeRobe, and Swoveralls, during"
+   },
+   "mechanism": {
+    "emotion": "Delight and surprise",
+    "fit": 0.8,
+    "format": "A short-form video with a surprise reveal",
+    "hook": "A playful and unexpected twist on a familiar character",
+    "music_feel": "Upbeat and festive",
+    "occasions": [
+     "Christmas",
+     "Holiday season"
+    ],
+    "structure": "A close-up shot followed by a camera pull-back to reveal a surprise",
+    "why": "The mechanism of a surprise reveal with a playful twist can be reused by any brand to create engaging and delightful content, regardless of the specific subject or character."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe provides comfort"
+   ],
+   "signals": {},
+   "source": "web",
+   "title": "Elf on the Shelf Brings Popcorn Snack: What's Poppin' Christmas ...",
+   "url": "https://www.facebook.com/maribel.l.delcampo/videos/my-elf-came-back-and-already-knows-whats-poppin-at-my-house-elf-elfontheshelf-ch/2412814336200013/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "DeliCraft",
+     "cta": "Indulge in the delight of Defi Snacks",
+     "hook": "A pinch of magic, a dash of fun",
+     "moments": [
+      "Fresh ingredients unfolding like a puzzle",
+      "Vibrant colors blending in a swirl",
+      "Crunchy textures coming together in harmony",
+      "Flavors bursting like a symphony",
+      "The final bite, a delight to behold"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Delight",
+     "cta": "Experience the joy of Swoveralls",
+     "hook": "Intricately crafting the perfect fit",
+     "moments": [
+      "Threads weaving together",
+      "Fabric unfolding like a puzzle",
+      "Colors blending in harmony",
+      "Seams coming together in a dance"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "tiktok-6b6fc80e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.729,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This stop motion, short-form video format showcasing intricate food preparation could delight our Defi Snacks customers and potentially appeal to DudeRobe and Swoveralls buyers who value unique experi"
+   },
+   "mechanism": {
+    "emotion": "delight",
+    "fit": 0.8,
+    "format": "['stop motion', 'short-form video']",
+    "hook": "intricate food preparation",
+    "music_feel": "upbeat",
+    "occasions": [
+     "foodie events",
+     "cooking classes",
+     "meal prep inspiration"
+    ],
+    "structure": "time-lapse of building a dish",
+    "why": "The mechanism of using stop motion to showcase intricate food preparation is highly reusable across various brands and occasions, as it evokes a sense of wonder and delight in the viewer."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is made of comfortable material; DudeRobe is suitable for lounging; DudeRobe has a soft and cozy texture"
+   ],
+   "signals": {},
+   "source": "tiktok",
+   "title": "stopmotionfood",
+   "url": "https://www.google.com/goto?url=CAESbwHEIkXXbMkpI3TlvM5Igf9v7JNE2pxHYTSNbonQToqpLaExWyx3v6NIo_RJrQ6nKCiX7o5OZQNY7piPYvhQUkB5Gvp24A0tuAX9jGBx_4d3BHqB7t9x4bY4TKWMgc6vT93_JReIG2o7luyAtFNZbg&gsessionid=6yemIxZQOFyC5n9TOe6qW5X_x4RVGmqFzyirQpXHqSTtr3rwoe8N8Q"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "DiveIntoDefi",
+     "cta": "Explore the world of Defi Snacks",
+     "hook": "Ever wondered how Defi Snacks brings flavor to life?",
+     "moments": [
+      "A close-up of a Defi Snacks product being carefully crafted",
+      "A stop-motion animation of ingredients coming together",
+      "A precision shot of a Defi Snacks package being designed",
+      "A sneak peek into the Defi Snacks kitchen",
+      "A time-lapse of a Defi Snacks product being enjoyed by someone"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "web-c0691714",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.729,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "The combination of stop-motion animation and educational content, particularly with a technical tip hook, could effectively capture the curiosity of our creative and tech-savvy audiences, such as thos"
+   },
+   "mechanism": {
+    "emotion": "curiosity",
+    "fit": 0.8,
+    "format": "['stop-motion animation', 'educational content']",
+    "hook": "technical tip",
+    "music_feel": "neutral/informative",
+    "occasions": [
+     "back-to-school",
+     "photography workshops",
+     "creative tutorials"
+    ],
+    "structure": "short, informative video",
+    "why": "The mechanism of using stop-motion animation to convey technical information can be reused by any brand looking to educate their audience in an engaging way."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is comfortable; DudeRobe is versatile; DudeRobe is suitable for various occasions",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are customizable; Swoveralls come in different colors and patterns; Swoveralls can be personalized with embroidery or patches"
+   ],
+   "signals": {},
+   "source": "web",
+   "title": "\"Stop-motion animation demands a quality #macrolens and precision camera control to tell a story properly but most of all it needs an almost unhealthy dose of O",
+   "url": "https://www.facebook.com/edelkrone/videos/stop-motion-animation-demands-a-quality-macrolens-and-precision-camera-control-t/516459196792696/"
   },
   {
    "adapted": {
@@ -1294,6 +1892,66 @@
    "source": "set-aside",
    "title": "This wafer package’s brand statement was copy/pasted straight from ChatGPT",
    "url": "https://www.reddit.com/r/mildlyinteresting/comments/1t5xtxh/this_wafer_packages_brand_statement_was/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "['Defi Delights']",
+     "cta": "Indulge in the delight of Defi Snacks",
+     "hook": "The snack table is set, the fun is about to begin",
+     "moments": [
+      "Unwrapping a Defi Snacks treat",
+      "Laughing with friends over a plate of Defi Snacks",
+      "Exploring the variety of Defi Snacks flavors",
+      "Savoring the taste of a favorite Defi Snacks snack",
+      "Sharing Defi Snacks with loved ones"
+     ],
+     "music_feel": "Upbeat and whimsical",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "youtube-a9dd3647",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.7,
+    "trend_basis": "970587 views, 2324 likes, 110 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This audio montage format with nostalgic and upbeat music, quick cuts, and increasing tempo effectively builds energy and excitement, making it a great fit for creating engaging ads and social content"
+   },
+   "mechanism": {
+    "emotion": "Joy, excitement, and nostalgia",
+    "fit": 0.8,
+    "format": "Audio montage with visuals",
+    "hook": "Nostalgic and upbeat music with scenes of preparation and anticipation",
+    "music_feel": "Upbeat and whimsical",
+    "occasions": [
+     "Holidays",
+     "Christmas",
+     "New Year's Eve",
+     "Birthdays"
+    ],
+    "structure": "Building energy and excitement through quick cuts and increasing tempo",
+    "why": "The mechanism of using an upbeat montage to evoke feelings of joy and anticipation can be reused by any brand to create an exciting and engaging advertisement or promotional video."
+   },
+   "not_adapted": [
+    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are cozy; Swoveralls are comfortable"
+   ],
+   "signals": {
+    "comments": 110,
+    "likes": 2324,
+    "posted": "2010-11-01",
+    "views": 970587
+   },
+   "source": "youtube",
+   "title": "The Nightmare Before Christmas Soundtrack #15 Christmas Eve Montage",
+   "url": "https://www.youtube.com/watch?v=Y9hTyG46ITo"
   },
   {
    "adapted": {
@@ -2316,6 +2974,286 @@
    "source": "archive",
    "title": "Scream 7 MY VERSION",
    "url": "https://www.reddit.com/r/Scream/comments/1rs7zvs/scream_7_my_version/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Fusion Bites",
+     "cta": "Explore the flavorful world of Defi Snacks",
+     "hook": "Indulge in the crunch",
+     "moments": [
+      "A Defi Snacks pack being opened with a satisfying tear",
+      "Vibrant colors of Defi Snacks products blending together",
+      "Quick shots of Defi Snacks being savored in different settings",
+      "Defi Snacks pieces coming together in a stop motion collage",
+      "A single bite of Defi Snacks with a close-up of the texture"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Satisfaction",
+     "cta": "Experience the satisfaction of Swoveralls",
+     "hook": "Get ready for oddly satisfying sounds",
+     "moments": [
+      "Swoveralls fabric unfolding like a blooming flower",
+      "Colorful Swoveralls pieces coming together like a puzzle",
+      "Swoveralls zippers zipping up in rhythmic harmony",
+      "Swoveralls buttons being buttoned in a stop-motion dance",
+      "Swoveralls hangers clicking into place like a symphony"
+     ],
+     "music_feel": "upbeat background",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "tiktok-1dcc04e8",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.5,
+    "trend_basis": "posted Dec 7",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The combination of stop motion, oddly satisfying sounds, and creative food art could resonate with our target audience of foodies and fans of unique products like Defi Snacks, DudeRobe, and Swoveralls"
+   },
+   "mechanism": {
+    "emotion": "satisfaction",
+    "fit": 0.8,
+    "format": "['stop motion', 'animation compilation']",
+    "hook": "oddly satisfying sounds",
+    "music_feel": "upbeat background",
+    "occasions": [
+     "cooking",
+     "baking",
+     "foodie events"
+    ],
+    "structure": "quick cuts of creative food art",
+    "why": "The mechanism works because the combination of satisfying sounds, creative visuals, and upbeat music creates a mesmerizing and engaging experience that can be applied to various brands and products re"
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is made of soft, fluffy textures; DudeRobe is comfortable to wear"
+   ],
+   "signals": {
+    "posted": "Dec 7, 202"
+   },
+   "source": "tiktok",
+   "title": "Stop Motion Baking",
+   "url": "https://www.google.com/goto?url=CAEScAHEIkXXpAgb5z9iAthRbv7dXhmcy3v2wfp3fIfzvzWWktbYl9Bt2p_dD3qa2vhEukV-ubREpHR0yH12UFTLY0fKJhoDsZTAv5EFS_m6pAFFyrs02vepJNQczAaI5bvrFvn7SD-AK2wSiAyJWMH4yJ8&gsessionid=6yemIxZQOFyC5n9TOe6qW5X_x4RVGmqFzyirQpXHqSTtr3rwoe8N8Q"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "['Defi Delights']",
+     "cta": "Discover the magical world of Defi Snacks",
+     "hook": "When Defi Snacks meet wonder",
+     "moments": [
+      "A Defi Snacks packet turns into a playground",
+      "A snack piece morphs into a musical instrument",
+      "A Defi Snacks box transforms into a vibrant city",
+      "A single snack bit becomes a blooming flower"
+     ],
+     "music_feel": "Upbeat and whimsical",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobeDelight",
+     "cta": "Wrap yourself in delight with DudeRobe",
+     "hook": "When DudeRobe meets whimsy",
+     "moments": [
+      "A DudeRobe wearer lounging on a couch transforms into a giant, fluffy robe-wearing cloud",
+      "A DudeRobe robe turns into a giant slip 'n slide",
+      "A person wearing DudeRobe morphs into a walking, talking robe with a big smile"
+     ],
+     "music_feel": "upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "SwoverallsSurprise",
+     "cta": "Discover the playful side of Swoveralls",
+     "hook": "When Swoveralls meet whimsy",
+     "moments": [
+      "Swoveralls turning into colorful balloons",
+      "Swoveralls transforming into a giant slide",
+      "Swoveralls morphing into a ball pit",
+      "Swoveralls changing into a confetti explosion",
+      "Swoveralls revealing a hidden playground"
+     ],
+     "music_feel": "upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "tiktok-e6c69ed7",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.5,
+    "trend_basis": "2 months ago posting",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This stop-motion short-form video format with an unexpected transformation hook could delight audiences and make them associate our brands, like Defi Snacks, DudeRobe, and Swoveralls, with a sense of "
+   },
+   "mechanism": {
+    "emotion": "delight",
+    "fit": 0.8,
+    "format": "['stop-motion', 'short-form video']",
+    "hook": "unexpected transformation of familiar characters",
+    "music_feel": "upbeat",
+    "occasions": [
+     "holiday seasons",
+     "product launches",
+     "brand anniversaries"
+    ],
+    "structure": "before-and-after reveal",
+    "why": "The mechanism works by leveraging the surprise and charm of transforming beloved characters into a new, whimsical form, making it reusable for various brands and occasions."
+   },
+   "not_adapted": [],
+   "signals": {
+    "posted": "2 months a"
+   },
+   "source": "tiktok",
+   "title": "Popular LEGO Characters Turned into Candy",
+   "url": "https://www.tiktok.com/@bricks.n.cars/video/7696049985946651918"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Snack Flow",
+     "cta": "Follow Defi Snacks for more satisfying moments",
+     "hook": "Defi Snacks, moving in perfect harmony.",
+     "moments": [
+      "Snack pieces falling into a smooth color gradient",
+      "Individual snacks stacking into a tower that balances on one edge",
+      "Snack shapes sliding together like puzzle pieces",
+      "A steady pour of snacks landing in precise rows",
+      "Snack pieces bouncing gently to a soft beat"
+     ],
+     "music_feel": "Calming and upbeat, with light percussion and soft chimes synced to every moveme",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "instagram-0b889295",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.5,
+    "trend_basis": "1 week old post",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This stop motion animation compilation with satisfying sounds and visuals could work well for our Defi Snacks, DudeRobe, and Swoveralls audiences as a relaxing and entertaining content format."
+   },
+   "mechanism": {
+    "emotion": "relaxation and fascination",
+    "fit": 0.9,
+    "format": "['stop motion animation', 'compilation']",
+    "hook": "satisfying sounds and visuals",
+    "music_feel": "calming and upbeat",
+    "occasions": [
+     "stress relief",
+     "foodie content",
+     "entertainment"
+    ],
+    "structure": "short clips of creative food art",
+    "why": "The combination of satisfying sounds, creative visuals, and calming music makes this mechanism highly reusable for various brands looking to create engaging and relaxing content."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is a foldable garment; DudeRobe has fabric with visible texture; DudeRobe includes a belt; DudeRobe includes pockets",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls products have physical forms that can be folded; Swoveralls products have distinct textures; Swoveralls products have edges that curl; Swoveralls is available in multiple colors"
+   ],
+   "signals": {
+    "posted": "1 week ago"
+   },
+   "source": "instagram",
+   "title": "Orange Full of Candy 🍬🍊 Satisfying stop motion animation ...",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXXmhRJUptUoTK3b68iC7FNIxEBsDuIy7QRsFRERV2LGmeQlx1r-QvR8KmxZ3fMdPEpA4M8I0OieOAHER7rgmvsRihYBeDds7LqfsKOonOryIETQWCNvvnqvPTinBpxsnSKMcU7pg&gsessionid=SaMjcut5AZNeRQtKIjPvvcx5bb7xf9ivNdzWdXzBMQIYSGYW_IsXMg"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Growing Up with Defi Snacks",
+     "cta": "Relive the flavor of growing up. Defi Snacks.",
+     "hook": "I was barely tall enough to reach the counter when I first tasted Defi Snacks.",
+     "moments": [
+      "Tiny fingers opening a Defi Snacks treat at the kitchen table",
+      "Trading Defi Snacks with a best friend during recess",
+      "Eating a Defi Snacks treat while finishing homework after school",
+      "Slipping a Defi Snacks treat into a pocket before heading out",
+      "Packing a Defi Snacks treat for the drive away from home"
+     ],
+     "music_feel": "Sentimental indie-folk with gentle acoustic guitar, soft percussion, and warm, s",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "Growing Up with DudeRobe",
+     "cta": "Keep growing with DudeRobe.",
+     "hook": "From scraped knees to first keys, every milestone had DudeRobe nearby.",
+     "moments": [
+      "First bike ride without training wheels, DudeRobe waiting on the fence",
+      "Summer camp care package, DudeRobe folded at the top",
+      "Graduation morning, DudeRobe hanging by the bedroom door",
+      "First dorm room, DudeRobe already unpacked",
+      "First apartment, DudeRobe ready for whatever comes next"
+     ],
+     "music_feel": "Sentimental indie-folk with warm acoustic guitar, light percussion, and a nostal",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "youtube-e1db5703",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "3001522 views, 20543 likes, 162 comments",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgic montage format with a sentimental indie-folk soundtrack and a chronological structure of childhood milestones effectively evokes warmth and nostalgia, making it a compelling creative mec"
+   },
+   "mechanism": {
+    "emotion": "Warmth and nostalgia",
+    "fit": 0.9,
+    "format": "Nostalgic montage",
+    "hook": "POV of growing up",
+    "music_feel": "'Indie-folk' sentimental",
+    "occasions": [
+     "Birthdays",
+     "Holidays",
+     "Anniversaries",
+     "Back-to-school"
+    ],
+    "structure": "Chronological order of childhood milestones",
+    "why": "The mechanism works because it taps into universal emotions of nostalgia and growth, making it highly reusable across various brands and occasions."
+   },
+   "not_adapted": [
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls is designed for children; Swoveralls is durable enough for active play; Swoveralls is available in infant through adult sizes; Swoveralls is comfortable for all-day wear"
+   ],
+   "signals": {
+    "comments": 162,
+    "likes": 20543,
+    "posted": "2026-11-18",
+    "views": 3001522
+   },
+   "source": "youtube",
+   "title": "Like Nastya with Dad and Mom(2014-2026) #nostalgia",
+   "url": "https://www.youtube.com/watch?v=ldpBO5wTUts"
   },
   {
    "adapted": {
@@ -3676,6 +4614,460 @@
    "adapted": {
     "defi_snacks": {
      "claims_needed": [],
+     "concept": "Funtastic Bites",
+     "cta": "Start your snacking adventure now!",
+     "hook": "Get ready to unleash your inner snack master!",
+     "moments": [
+      "Discovering a new favorite flavor",
+      "Learning to pair snacks with fun activities",
+      "Creating the perfect snack mix",
+      "Exploring the world of Defi Snacks",
+      "Making snack time a fun adventure"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Adventure",
+     "cta": "Join the DudeRobe crew and start your adventure today!",
+     "hook": "Get ready to unleash your inner dude with the most epic DudeRobe experience!",
+     "moments": [
+      "Wrapping yourself in the softness of DudeRobe",
+      "Exploring the vibrant colors and bold designs",
+      "Discovering the secret to effortless style with DudeRobe",
+      "Unleashing your creativity with DudeRobe as your trusty sidekick",
+      "Feeling like a total boss with DudeRobe by your side"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Fun",
+     "cta": "Start creating with Swoveralls today!",
+     "hook": "Get ready to unleash your creativity with Swoveralls!",
+     "moments": [
+      "Design your own Swoveralls outfit",
+      "Learn how to style Swoveralls for a night out",
+      "Discover new ways to mix and match Swoveralls pieces",
+      "Share your Swoveralls creations with friends",
+      "Experiment with different Swoveralls accessories"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "web-5023a21a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The hands-on tutorial format with a creative activity introduction and step-by-step guide could encourage curiosity and engagement among the target audience, particularly during occasions like back-to"
+   },
+   "mechanism": {
+    "emotion": "encouragement and curiosity",
+    "fit": 0.8,
+    "format": "hands-on tutorial",
+    "hook": "creative activity introduction",
+    "music_feel": "None",
+    "occasions": [
+     "back-to-school",
+     "summer camp",
+     "arts and crafts"
+    ],
+    "structure": "step-by-step guide",
+    "why": "The mechanism of introducing a creative activity through a step-by-step guide can be reused by any brand promoting educational or artistic products."
+   },
+   "not_adapted": [],
+   "signals": {},
+   "source": "web",
+   "title": "Your School-Ager (6-10)",
+   "url": "https://brighterfuturesindiana.org/parents/play-learning/your-school-age-child/your-school-ager-6-10"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "DiveIntoDefi",
+     "cta": "Join the Defi Snacks adventure and discover the fun",
+     "hook": "Unravel the mystery of Defi Snacks",
+     "moments": [
+      "Exploring a snack factory",
+      "Solving a puzzle to unlock a new flavor",
+      "Playing a game to learn about ingredients",
+      "Creating a virtual snack recipe",
+      "Interacting with fun characters in a snack-themed world"
+     ],
+     "music_feel": "Upbeat and adventurous",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Explorer",
+     "cta": "Join the Swoveralls adventure and start exploring today",
+     "hook": "Get ready to uncover the secrets of Swoveralls",
+     "moments": [
+      "discovering hidden pockets in Swoveralls",
+      "solving puzzles to unlock new Swoveralls designs",
+      "playing a game to learn about Swoveralls materials",
+      "creating a quiz to test knowledge of Swoveralls features",
+      "animating a video to show off Swoveralls styles"
+     ],
+     "music_feel": "upbeat and adventurous",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "web-f6858084",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This mechanism combines engaging characters, storylines, and interactive elements, which could spark curiosity and fun in audiences, making it a promising format for ads and social content, especially"
+   },
+   "mechanism": {
+    "emotion": "curiosity and fun",
+    "fit": 0.8,
+    "format": "['animated videos', 'quizzes', 'games']",
+    "hook": "engaging characters and storylines",
+    "music_feel": "upbeat and educational",
+    "occasions": [
+     "back-to-school",
+     "summer learning",
+     "educational events"
+    ],
+    "structure": " bite-sized lessons with interactive elements",
+    "why": "The mechanism of using engaging animated characters and interactive elements to educate can be reused by any brand looking to create an entertaining and informative experience for their audience."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe products are cozy; DudeRobe products are comfortable; DudeRobe products can elevate self-care routines"
+   ],
+   "signals": {},
+   "source": "web",
+   "title": "Arts and Technology Unit: Art",
+   "url": "https://jr.brainpop.com/unit/art/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Deli Moments",
+     "cta": "Explore the world of Defi Snacks and start creating your own delicious moments",
+     "hook": "'Snack-sized' life recipes for the win",
+     "moments": [
+      "Savoring a quick energy boost before a big meeting",
+      "Finding the perfect pairing of flavors to fuel your passions",
+      "Discovering a new favorite snack to brighten up your day",
+      "Sharing a delicious treat with friends and making memories",
+      "Indulging in a sweet escape from a busy schedule"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Life Wraps",
+     "cta": "Get wrapped in the DudeRobe way of life",
+     "hook": "Wrap yourself in success, one moment at a time",
+     "moments": [
+      "Starting your day in comfort",
+      "Finding your style",
+      "Making a statement",
+      "Unwinding after a long day",
+      "Staying cozy on-the-go"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Life Bites",
+     "cta": "Get ready to serve up your best life with Swoveralls",
+     "hook": "Life is like a recipe, and with Swoveralls, you've got the right ingredients",
+     "moments": [
+      "Waking up feeling put together in your favorite Swoveralls outfit",
+      "Taking on a new project with confidence",
+      "Finding comfort in the little things",
+      "Making memories with loved ones",
+      "Embracing your personal style"
+     ],
+     "music_feel": "None",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "web-3f5ab0fb",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This mechanism could resonate with our audiences as it uses a relatable format like recipes to convey life preparation tips, making it easy to consume and act upon, which could inspire and empower the"
+   },
+   "mechanism": {
+    "emotion": "inspiration and empowerment",
+    "fit": 0.8,
+    "format": "a collection of recipes",
+    "hook": "'recipes' as a metaphor for life preparation",
+    "music_feel": "None",
+    "occasions": [
+     "back-to-school",
+     "new year",
+     "life milestones"
+    ],
+    "structure": "a list of bite-sized, actionable tips",
+    "why": "The 'recipes' format is universally relatable and can be applied to various topics beyond child preparation, making it a highly reusable mechanism."
+   },
+   "not_adapted": [],
+   "signals": {},
+   "source": "web",
+   "title": "Child Preparation Recipes for Success",
+   "url": "https://swantoolkit.org/wp-content/uploads/Recipes-for-Success.pdf"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "['Delight Bites']",
+     "cta": "Indulge in the delight of Defi Snacks",
+     "hook": "What if snacks could transform before your eyes?",
+     "moments": [
+      "A dull, grey room transforms into a colorful snack paradise with Defi Snacks",
+      "A person's frown turns upside down as they take a bite of a Defi Snacks treat",
+      "A snack box opens to reveal a surprise Defi Snacks creation",
+      "A person's eyes widen with delight as they experience a new Defi Snacks flavor",
+      "A snack breaks apart to reveal a hidden Defi Snacks surprise inside"
+     ],
+     "music_feel": "Upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeDelight",
+     "cta": "Get your DudeRobe today!",
+     "hook": "Wrap yourself in comfort",
+     "moments": [
+      "man struggling to get out of bed",
+      "man wearing DudeRobe, walking to kitchen",
+      "man enjoying breakfast in DudeRobe",
+      "man lounging on couch in DudeRobe",
+      "man taking a nap in DudeRobe"
+     ],
+     "music_feel": "upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "SwoverallsDelight",
+     "cta": "Experience the comfort and versatility of Swoveralls",
+     "hook": "Get ready to elevate your daily routine!",
+     "moments": [
+      "morning mess to organized calm",
+      "lazy Sunday to adventurous outing",
+      "cozy night in to game night fun",
+      "backyard campout to stargazing party"
+     ],
+     "music_feel": "upbeat and playful",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "web-5880b275",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This stop-motion sequence with a creative food idea and before-and-after transformation has a clear, reusable format that could delight audiences, especially in fun occasions like kids' parties or sum"
+   },
+   "mechanism": {
+    "emotion": "delight",
+    "fit": 0.8,
+    "format": "['stop-motion sequence', 'short-form video']",
+    "hook": "creative food idea",
+    "music_feel": "upbeat and playful",
+    "occasions": [
+     "kids' parties",
+     "holidays",
+     "summer gatherings"
+    ],
+    "structure": "before-and-after transformation",
+    "why": "The mechanism of showcasing a creative and easy-to-make snack idea through a visually appealing stop-motion sequence can be reused by any brand to promote their products in a fun and engaging way."
+   },
+   "not_adapted": [],
+   "signals": {},
+   "source": "web",
+   "title": "Love this snack idea! | Olivia",
+   "url": "https://www.facebook.com/WatchTheOliviaShow/videos/love-this-snack-idea-grapes-snacks-healthysnack-catepillars-funfood-fooddisplay/637036692698747/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "HolidaySnackFrenzy",
+     "cta": "Get your Defi Snacks now and make this holiday unforgettable!",
+     "hook": "'Steal these snack ideas before dinner starts'",
+     "moments": [
+      "Filming a Defi Snacks tasting competition",
+      "Capturing the joy of decorating Defi Snacks-themed cookies",
+      "Recording a heartwarming Defi Snacks gift exchange"
+     ],
+     "music_feel": "Upbeat and festive",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Holiday Moments",
+     "cta": "Get your DudeRobe for the holidays",
+     "hook": "'Steal these cozy ideas before the game starts'",
+     "moments": [
+      "Wearing DudeRobe by the fireplace",
+      "Lounging in DudeRobe while watching a holiday movie",
+      "Giving DudeRobe as a gift to a friend"
+     ],
+     "music_feel": "Upbeat and festive",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Holiday Magic",
+     "cta": "...get your Swoveralls for the holidays",
+     "hook": "'Steal these cozy moments before the night ends'",
+     "moments": [
+      "Snuggling up by the fireplace in Swoveralls",
+      "Making holiday cookies while wearing Swoveralls",
+      "Having a family game night in matching Swoveralls"
+     ],
+     "music_feel": "...upbeat and festive",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "web-83fe9075",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This holiday-themed short video format with a clear hook and structure could be reused to create engaging content for our audiences, such as Defi Snacks, DudeRobe, and Swoveralls, by incorporating our"
+   },
+   "mechanism": {
+    "emotion": "Excitement and nostalgia for holiday moments",
+    "fit": 0.8,
+    "format": "Holiday-themed short video",
+    "hook": "'Steal these ideas before dinner starts' creates urgency",
+    "music_feel": "Upbeat and festive",
+    "occasions": [
+     "Christmas",
+     "Holidays",
+     "Family gatherings"
+    ],
+    "structure": "'3 things to film' provides a clear and concise list",
+    "why": "The mechanism of providing a simple, actionable list of ideas to capture memories during a specific occasion can be reused by any brand to create engaging holiday content."
+   },
+   "not_adapted": [],
+   "signals": {},
+   "source": "web",
+   "title": "3 things to film with your family this Christmas (steal these before dinner starts) 🎄 Save this so you don't forget when everyone's together. Comment “TRENDING”",
+   "url": "https://www.instagram.com/reel/DhGVvkdsYZj/"
+  },
+  {
+   "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Memories",
+     "cta": "Wrap yourself in the warmth of DudeRobe",
+     "hook": "Remember the coziest moments with the crew?",
+     "moments": [
+      "Laughing with friends by the campfire",
+      "Lounging around after a long surf session",
+      "Sharing stories on a chilly winter night",
+      "Having a backyard BBQ on a sunny day",
+      "Relaxing after a big game with teammates"
+     ],
+     "music_feel": "Mellow acoustic guitar",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Memories",
+     "cta": "Wrap yourself in the warmth of Swoveralls",
+     "hook": "Do you remember the first time you felt cozy?",
+     "moments": [
+      "laughing with friends on a chilly evening",
+      "snuggling up by the fireplace",
+      "having a family game night",
+      "enjoying a warm cup of coffee on a cold morning",
+      "reading a favorite book on a rainy day"
+     ],
+     "music_feel": "mellow acoustic tunes",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-19T03:35:58Z",
+   "id": "web-81fee517",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "The nostalgic montage format with a clear emotional narrative and sentimental music can evoke a strong sense of shared experience and warmth among audiences, making it a compelling creative mechanism "
+   },
+   "mechanism": {
+    "emotion": "Warmth, sentimentality, and a sense of shared experience",
+    "fit": 0.9,
+    "format": "Nostalgic montage with a mix of visuals and storytelling",
+    "hook": "Nostalgic trigger, often using retro elements or sentimental music",
+    "music_feel": "Mellow, acoustic, or classic holiday tunes",
+    "occasions": [
+     "Holidays",
+     "Anniversaries",
+     "Summer",
+     "Back-to-school"
+    ],
+    "structure": "Emotional narrative with a clear beginning, middle, and end",
+    "why": "The mechanism of nostalgia can be applied to various brands and occasions, evoking a universal emotional response that transcends specific products or services."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are available during holidays; Defi Snacks are suitable for picnics; Defi Snacks have a variety of flavors; Defi Snacks can be a comfort food"
+   ],
+   "signals": {},
+   "source": "web",
+   "title": "Nostalgia in Holiday Marketing: Is It Enough or Just a Trend?",
+   "url": "https://www.facebook.com/WalkWest/videos/is-nostalgia-the-secret-ingredient-to-holiday-marketing-from-pradas-hand-drawn-c/1148178844612488/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
      "concept": "Nostalgic Munchies",
      "cta": "Gather your favorite Defi Snacks and relive the good times",
      "hook": "Get cozy with the snacks that bring back memories",
@@ -4491,1580 +5883,9 @@
    "source": "set-aside",
    "title": "Meeting a neighbor",
    "url": "https://www.reddit.com/r/jobudstories/comments/1py58d7/meeting_a_neighbor/"
-  },
-  {
-   "adapted": {
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Moments",
-     "cta": "Wrap yourself in comfort with DudeRobe",
-     "hook": "I never thought I'd find my happy place in a robe",
-     "moments": [
-      "lazy Sunday mornings",
-      "cozy nights by the fireplace",
-      "post-workout relaxation",
-      "family movie nights"
-     ],
-     "music_feel": "mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Moment",
-     "cta": "Find your Swoveralls moment",
-     "hook": "I still remember the first time I wore Swoveralls and felt like I was home",
-     "moments": [
-      "laughing with friends in Swoveralls on a spontaneous road trip",
-      "having a family game night in cozy Swoveralls",
-      "wearing Swoveralls on a first date and feeling confident",
-      "passing down Swoveralls to the next generation"
-     ],
-     "music_feel": "mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T03:22:14Z",
-   "id": "set-aside-152e23ee",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This confessional format with a relatable setup and unexpected twist could create an intimate connection with audiences, making them more receptive to our brands like Defi Snacks, DudeRobe, and Swover"
-   },
-   "mechanism": {
-    "emotion": "intimacy, vulnerability, and excitement",
-    "fit": 0.8,
-    "format": "['personal anecdote', 'confessional']",
-    "hook": "relatable setup and unexpected twist",
-    "music_feel": "mellow and sentimental",
-    "occasions": [
-     "summer",
-     "new beginnings",
-     "self-discovery"
-    ],
-    "structure": "vulnerable introduction, backstory, and revelation",
-    "why": "The mechanism of sharing a personal and vulnerable story with a unexpected twist can be reused by any brand to create a sense of intimacy and connection with their audience."
-   },
-   "not_adapted": [
-    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: unique flavors; high-quality ingredients"
-   ],
-   "signals": {},
-   "source": "set-aside",
-   "title": "Dreams do come true",
-   "url": "https://www.reddit.com/r/abdlstories/comments/1v99436/dreams_do_come_true/"
-  },
-  {
-   "adapted": {
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Superfan",
-     "cta": "Find your people at Swoveralls.",
-     "hook": "You know that one friend who just discovered Swoveralls and suddenly it’s their whole personality?",
-     "moments": [
-      "They casually drop “Swoveralls” into a conversation about the weather.",
-      "They rename the group chat “Swoveralls Appreciation Society.”",
-      "They do a tiny little victory dance every time they say the name.",
-      "They spot another Swoveralls fan across the room and give them a slow, serious nod.",
-      "They send a voice memo that’s just them saying “Swoveralls” and laughing for 15 seconds."
-     ],
-     "music_feel": "Upbeat, bouncy, with clappy percussion and a playful whistling melody.",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T03:39:25Z",
-   "id": "youtube-14fef9dd",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.8,
-    "score": 0.68,
-    "trend": 1.0,
-    "trend_basis": "views 330941384, likes 7235688, comments 60954, posted 2023-11-01",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The exaggerated Utah-mom holiday skit is a reusable comedic format with massive viral proof, though it relies on a well-worn 'holiday type' trope."
-   },
-   "mechanism": {
-    "emotion": "'Laugh-out-loud' humor and lightheartedness",
-    "fit": 0.8,
-    "format": "A relatable, humorous skit",
-    "hook": "Exaggerated portrayal of a specific group",
-    "music_feel": "Upbeat and playful",
-    "occasions": [
-     "Holidays",
-     "Mother's Day",
-     "Back-to-school"
-    ],
-    "structure": "Series of comedic vignettes",
-    "why": "The mechanism works by using satire to poke fun at a specific group, making it easily adaptable to other demographics or professions for comedic effect."
-   },
-   "not_adapted": [
-    "defi_snacks: the adaptation wrote the brand as 'Defi Snack' instead of 'Defi Snacks'",
-    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
-   ],
-   "signals": {
-    "comments": 60954,
-    "likes": 7235688,
-    "posted": "2023-11-01",
-    "views": 330941384
-   },
-   "source": "youtube",
-   "title": "Utah moms on Nov 1st",
-   "url": "https://www.youtube.com/watch?v=dwlmNi4tBIo"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Indulge in the nostalgic taste of Defi Snacks",
-     "hook": "Remember the taste of childhood?",
-     "moments": [
-      "Summer afternoons with Defi Snacks at the beach",
-      "Laughing with friends over Defi Snacks at a backyard party",
-      "Family road trips with Defi Snacks as a favorite snack",
-      "Cozy nights in with Defi Snacks and a favorite movie"
-     ],
-     "music_feel": "Synth-heavy and dreamy",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Rewind",
-     "cta": "Get your DudeRobe and press play on comfort.",
-     "hook": "Rewind to the feeling of staying in.",
-     "moments": [
-      "VHS tracking lines resolve into a guy in a DudeRobe pouring coffee by a rainy window, light flickering like old film.",
-      "He hits play on a vintage TV, pulls the robe's collar close, screen glow reflecting in his eyes.",
-      "A quick cut: him shuffling across a shag carpet in the DudeRobe, mug in hand, laughing at something off-screen.",
-      "Slow-motion jump onto the couch, robe billowing behind him, landing in dust motes and a grin.",
-      "Final shot: same guy, same robe, watching the sunrise as the synth melody swells."
-     ],
-     "music_feel": "Synth-heavy, dreamy, with warm tape hiss and a slow nostalgic pulse.",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Rewind",
-     "cta": "Swoveralls: Keep the moment close.",
-     "hook": "Step back to a time when the world felt like a dream.",
-     "moments": [
-      "Golden hour drives with the windows down",
-      "Laughing around a flickering TV screen",
-      "Polaroids scattered on a wooden table",
-      "First steps on a dewy morning",
-      "A slow dance in the kitchen"
-     ],
-     "music_feel": "Synth-heavy, dreamy pads, gentle arpeggios, nostalgic warmth",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-16T05:06:00Z",
-   "id": "youtube-2e6d590e",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.68,
-    "trend": 0.6,
-    "trend_basis": "89899 views, 2355 likes, 239 comments",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgia-driven montage with a retro aesthetic and synthwave music could evoke strong emotions in our target audience, making them more likely to engage with our brands, such as Defi Snacks, Dude"
-   },
-   "mechanism": {
-    "emotion": "Nostalgia and sentimentality",
-    "fit": 0.9,
-    "format": "Nostalgia-driven montage",
-    "hook": "Retro aesthetic and music",
-    "music_feel": "Synth-heavy and dreamy",
-    "occasions": [
-     "Throwback Thursdays",
-     "Retro-themed events",
-     "Summer nights",
-     "Relaxation and focus"
-    ],
-    "structure": "Continuous mix of nostalgic clips and synthwave music",
-    "why": "The mechanism of combining nostalgic visuals with retro music can be reused by any brand looking to evoke a sense of nostalgia and timelessness in their audience."
-   },
-   "not_adapted": [],
-   "signals": {
-    "comments": 239,
-    "likes": 2355,
-    "posted": "2026-01-03",
-    "views": 89899
-   },
-   "source": "youtube",
-   "title": "📼 Rainy Day REWIND | 80s Movie Montage | Sentimental Retrowave & Synthwave Mix",
-   "url": "https://www.youtube.com/watch?v=uUjwZVBBlEc"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Nutritional benefits of Defi Snacks",
-      "Unique ingredients used in Defi Snacks products"
-     ],
-     "concept": "DiveIntoDefi",
-     "cta": "Indulge in the Defi Snacks experience",
-     "hook": "No hype — just what crunches and what delights",
-     "moments": [
-      "Exploring the crunchiest textures",
-      "Uncovering hidden flavor combinations",
-      "Discovering new snack pairings",
-      "Satisfying your cravings with every bite",
-      "Elevating snack time to a whole new level"
-     ],
-     "music_feel": "Upbeat and playful",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe's material is soft and comfortable",
-      "DudeRobe's designs are unique and stylish"
-     ],
-     "concept": "DudeRobe Essentials",
-     "cta": "Explore the world of DudeRobe and discover your new favorite accessory",
-     "hook": "No hype — just what works and what it costs",
-     "moments": [
-      "Waking up to the softness of a DudeRobe after a shower",
-      "Lounging around the house in comfort and style",
-      "Getting ready for a night out with friends while wrapped in a DudeRobe",
-      "Receiving compliments on the unique design of a DudeRobe",
-      "Enjoying a relaxing Sunday morning in a cozy DudeRobe"
-     ],
-     "music_feel": "Upbeat and casual",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "What materials are Swoveralls made of?",
-      "What sizes do Swoveralls come in?"
-     ],
-     "concept": "Swoveralls Essentials",
-     "cta": "Experience the comfort of Swoveralls",
-     "hook": "No hype — just what works and what it fits",
-     "moments": [
-      "Waking up to comfort with Swoveralls",
-      "Elevating loungewear to a whole new level",
-      "Swoveralls for every occasion",
-      "Swoveralls: where fashion meets relaxation",
-      "Swoveralls: the perfect blend of style and comfort"
-     ],
-     "music_feel": "Upbeat and casual",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-11T18:00:27Z",
-   "id": "archive-188a1163",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.68,
-    "trend": 0.6,
-    "trend_basis": "40 upvotes, 25 comments in a community",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The detailed, informative blog post format with a hook promising objective information could work well for our audiences interested in Defi Snacks, DudeRobe, and Swoveralls, as it builds credibility a"
-   },
-   "mechanism": {
-    "emotion": "Excitement and curiosity about new technology",
-    "fit": 0.8,
-    "format": "A detailed, informative blog post with a list of features and benefits",
-    "hook": "'No hype — just what works and what it costs' to grab the reader's attention with a promise of objective information",
-    "music_feel": "None",
-    "occasions": [
-     "new product launch",
-     "technology update",
-     "feature announcement"
-    ],
-    "structure": "A combination of introduction, feature list, and quotes from authorities to build credibility",
-    "why": "The mechanism of providing detailed, hype-free information about a new product or feature can be reused by any brand to generate interest and build trust with their audience"
-   },
-   "not_adapted": [],
-   "signals": {
-    "comments": 25,
-    "community": "promptingmagic",
-    "posted": "2026-04-22",
-    "upvotes": 40
-   },
-   "source": "archive",
-   "title": "The complete field guide to ChatGPT Images 2.0 - every feature, every price, 100 prompts to try, all in one post",
-   "url": "https://www.reddit.com/r/promptingmagic/comments/1ss8j4e/the_complete_field_guide_to_chatgpt_images_20/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Snack Time Memories",
-     "cta": "Share your snack memories with #DefiSnacks",
-     "hook": "Don't watch before Christmas",
-     "moments": [
-      "Then: a child sharing a snack with grandma at a kitchen table",
-      "Now: the same grandma, older, sharing a snack with her grown child",
-      "Then: a family gathering with laughter and a snack box",
-      "Now: a new generation sharing the same snack, passing down the tradition"
-     ],
-     "music_feel": "Heartwarming and sentimental",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Nostalgia Gift",
-     "cta": "Discover more at Swoveralls",
-     "hook": "Don't watch before Christmas.",
-     "moments": [
-      "Then: A child laughing in the snow, surrounded by friends.",
-      "Now: The same child, grown, looking at a photo of that day.",
-      "Then: A sibling gives a small keepsake to the child.",
-      "Now: The grown sibling presents the keepsake, featuring the Swoveralls brand."
-     ],
-     "music_feel": "Heartwarming and sentimental background score",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T03:39:25Z",
-   "id": "youtube-03525395",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.8,
-    "score": 0.665,
-    "trend": 0.9,
-    "trend_basis": "view count",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Nostalgia-driven emotional video leverages sentimental holiday themes, highly resonant and trending due to strong emotional appeal."
-   },
-   "mechanism": {
-    "emotion": "Nostalgia and sentimental value",
-    "fit": 0.9,
-    "format": "Nostalgia-driven emotional video",
-    "hook": "'Don't watch before Christmas' warning and emotional appeal",
-    "music_feel": "'Heartwarming and sentimental' background score",
-    "occasions": [
-     "Christmas",
-     "Birthdays",
-     "Anniversaries",
-     "Mother's Day",
-     "Father's Day"
-    ],
-    "structure": "'Then vs Now' contrasting moments with a keepsake reveal",
-    "why": "The mechanism of using nostalgia and sentimental value to create an emotional connection can be reused by any brand to create a heartwarming and relatable advertisement."
-   },
-   "not_adapted": [
-    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
-   ],
-   "signals": {
-    "comments": 4192,
-    "likes": 606015,
-    "posted": "2026-10-07",
-    "views": 91590036
-   },
-   "source": "youtube",
-   "title": "Sentimental Christmas Gift for Parents: Keep Your Child's Little Voice",
-   "url": "https://www.youtube.com/watch?v=LNmrSSkLhrM"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Defi Snacks are crunchy and flavorful",
-      "Defi Snacks offer a range of flavors"
-     ],
-     "concept": "['Snack Sanctuary']",
-     "cta": "Indulge in the Delicious Escape",
-     "hook": "Unlocking the Secret Stash",
-     "moments": [
-      "Stumbling upon a hidden pantry",
-      "Unwrapping a crunchy, flavorful Defi Snack",
-      "Savoring the taste in a cozy, natural setting",
-      "Discovering a new favorite flavor combination",
-      "Sharing a Defi Snack with friends in the sanctuary"
-     ],
-     "music_feel": "Light, adventurous",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe products provide ultimate relaxation",
-      "DudeRobe is made from plush materials"
-     ],
-     "concept": "DudeRobe Oasis",
-     "cta": "Wrap yourself in comfort and tranquility with DudeRobe",
-     "hook": "'Stumbling upon the ultimate relaxation haven'",
-     "moments": [
-      "Slipping into a plush DudeRobe after a warm shower",
-      "Unwinding in a cozy reading nook with a favorite book",
-      "Savoring a refreshing drink on a serene outdoor patio",
-      "Indulging in a rejuvenating face mask or spa treatment",
-      "Lounging by a crackling fireplace on a chilly evening"
-     ],
-     "music_feel": "Soothing, acoustic",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Sanctuary",
-     "cta": "Find your own cozy sanctuary with Swoveralls",
-     "hook": "'Stumbling upon the coziest corner'",
-     "moments": [
-      "Slipping into a pair of Swoveralls in a sun-drenched attic",
-      "Discovering a vintage Swoveralls patch on a worn armchair",
-      "Unfolding a well-worn Swoveralls catalog on a wooden floor",
-      "Finding a handwritten note about Swoveralls in a hidden journal",
-      "Snuggling into a Swoveralls blanket in a cozy reading nook"
-     ],
-     "music_feel": "Light, acoustic instrumentation with a touch of nostalgia",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-07T21:15:56Z",
-   "id": "archive-e9d0647b",
-   "marketing": {
-    "creative": true,
-    "originality": 0.78,
-    "resonance": 0.6,
-    "score": 0.664,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Discovery-focused immersive POV is strong and adaptable, with broad appeal, though it may require careful alignment with brand values."
-   },
-   "mechanism": {
-    "emotion": "Wonder, curiosity, and serenity",
-    "fit": 0.8,
-    "format": "Narrative-driven, immersive POV video",
-    "hook": "'Discovery' of a hidden, idyllic location",
-    "music_feel": "'Whimsical, airy' background score",
-    "occasions": [
-     "Summer",
-     "Vacation",
-     "Relaxation"
-    ],
-    "structure": "'Exploration' of the hideout, showcasing its charm",
-    "why": "The mechanism's focus on exploration and discovery can be applied to various brands and products, especially those related to travel, leisure, or wellness, by substituting the subject with their own '"
-   },
-   "not_adapted": [],
-   "source": "archive",
-   "title": "🌿🦉 POV: You found Rowlet’s Summer Life hideout ☀️✨",
-   "url": "https://www.reddit.com/r/Meccha/comments/1vnsioj/pov_you_found_rowlets_summer_life_hideout/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Indulge in the taste of liberation with Defi Snacks",
-     "hook": "Life is short, snack on",
-     "moments": [
-      "Remember the first time you tried a new flavor and it changed everything",
-      "Late night study sessions with a bag of your favorite snack by your side",
-      "Family road trips with a car full of Defi Snacks",
-      "Your first Defi Snacks purchase, a taste of freedom",
-      "Discovering a hidden talent with a Defi Snacks bar as your good luck charm"
-     ],
-     "music_feel": "Upbeat and inspirational",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:16:37Z",
-   "id": "archive-b24326b6",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "trend": 0.2,
-    "trend_basis": "7 upvotes, 3 comments as of 2026-08-08",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This nostalgic reverse-chronological storytelling mechanism with a personal quote hook and non-linear narrative structure could resonate with our audiences, especially on occasions like weddings or ne"
-   },
-   "mechanism": {
-    "emotion": "Hope and liberation",
-    "fit": 0.8,
-    "format": "Nostalgic reverse-chronological storytelling",
-    "hook": "Personal and relatable quote to set the tone",
-    "music_feel": "Upbeat and inspirational",
-    "occasions": [
-     "Weddings",
-     "New Beginnings",
-     "Anniversaries"
-    ],
-    "structure": "Non-linear narrative with references to previous parts",
-    "why": "The mechanism of using a personal quote to frame a nostalgic and hopeful story can be reused by any brand to create an emotional connection with their audience."
-   },
-   "not_adapted": [
-    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe's coziest robes; DudeRobe keeping you dry and comfortable; DudeRobe's softest materials",
-    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are comfortable; Swoveralls are versatile; Swoveralls make you feel liberated"
-   ],
-   "signals": {
-    "comments": 3,
-    "community": "GaylorSwift",
-    "posted": "2026-08-08",
-    "upvotes": 7
-   },
-   "source": "archive",
-   "title": "The M$G Wedding Pt. 2: Betty’s POV...Her “driveway with a basketball hoop” (to the spotlight)",
-   "url": "https://www.reddit.com/r/GaylorSwift/comments/1vj3e7x/the_mg_wedding_pt_2_bettys_povher_driveway_with_a/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Munchies",
-     "cta": "Let's recreate those moments with Defi Snacks!",
-     "hook": "Remember when Defi Snacks made our summer road trips unforgettable?",
-     "moments": [
-      "Laughing with friends over a bag of Defi Snacks at the beach",
-      "Sharing Defi Snacks with family on a picnic",
-      "Enjoying Defi Snacks on a spontaneous hike"
-     ],
-     "music_feel": "Acoustic and upbeat",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Share your favorite DudeRobe moments with us",
-     "hook": "I still remember the first time I rocked a DudeRobe",
-     "moments": [
-      "laughing with friends at a music festival while wearing a DudeRobe",
-      "cozying up in a DudeRobe after a long day",
-      "getting ready for a night out with friends while wrapped in a DudeRobe"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Summer Nights",
-     "cta": "Get ready to make this summer one to remember with Swoveralls",
-     "hook": "I still remember the first time I wore my Swoveralls to a summer festival",
-     "moments": [
-      "dancing under the stars with friends",
-      "laughing and spinning to our favorite songs",
-      "sharing secrets and making memories that last a lifetime",
-      "feeling carefree and alive in my favorite Swoveralls"
-     ],
-     "music_feel": "upbeat and lively",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:16:37Z",
-   "id": "archive-8a14e9df",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "trend": 0.2,
-    "trend_basis": "4 upvotes",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgic concert recall format could work well for our audiences, as it taps into their emotional connections and shared experiences, making it a potentially effective mechanism for our Defi Snac"
-   },
-   "mechanism": {
-    "emotion": "Nostalgia, excitement, affection",
-    "fit": 0.8,
-    "format": "Nostalgic concert recall",
-    "hook": "Personal connection to a performer",
-    "music_feel": "None",
-    "occasions": [
-     "Concert season",
-     "Music festival",
-     "Summer"
-    ],
-    "structure": "Casual, conversational request",
-    "why": "The mechanism of sharing a personal, nostalgic experience and asking for user-generated content can be reused by any brand to create engaging, community-driven content."
-   },
-   "not_adapted": [],
-   "signals": {
-    "community": "takingbacksunday",
-    "posted": "2026-10-11",
-    "upvotes": 4
-   },
-   "source": "archive",
-   "title": "atlantic city you’re so last summer 09/25",
-   "url": "https://www.reddit.com/r/takingbacksunday/comments/1x3fv5k/atlantic_city_youre_so_last_summer_0925/"
-  },
-  {
-   "adapted": {
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Hero",
-     "cta": "Discover your Swoveralls moment today",
-     "hook": "You’re the Swoveralls hero",
-     "moments": [
-      "You open a Swoveralls package in a cozy living room",
-      "You unwrap a Swoveralls gift and it lights up the room",
-      "You share the Swoveralls surprise with a loved one",
-      "You feel the warmth of Swoveralls magic",
-      "You smile, knowing Swoveralls made the moment special"
-     ],
-     "music_feel": "Upbeat, festive jingle-like instrumental",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T03:39:25Z",
-   "id": "youtube-ff8e2fef",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.8,
-    "score": 0.65,
-    "trend": 0.8,
-    "trend_basis": "view count",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "POV Santa invites viewers into a festive role, creating immersive holiday content that resonates strongly and has proven high engagement."
-   },
-   "mechanism": {
-    "emotion": "Joy, wonder, nostalgia",
-    "fit": 0.9,
-    "format": "POV short-form video (15-30s) with first-person perspective",
-    "hook": "‘You’re Santa’ invites viewer to step into the role",
-    "music_feel": "Upbeat, festive jingle-like instrumental",
-    "occasions": [
-     "Christmas",
-     "Holiday parties",
-     "Gift-giving",
-     "Family gatherings"
-    ],
-    "structure": "Intro: quick setting, then montage of gift deliveries, ending with a warm moment",
-    "why": "It instantly immerses viewers in a familiar holiday role, creating a strong emotional connection that can be adapted to any brand’s festive messaging."
-   },
-   "not_adapted": [
-    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Crunchy texture",
-    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is a wearable garment; DudeRobe can be hung on a hook; DudeRobe has a collar; DudeRobe allows freedom of movement"
-   ],
-   "signals": {
-    "comments": 0,
-    "likes": 956081,
-    "posted": "2023-12-24",
-    "views": 48478826
-   },
-   "source": "youtube",
-   "title": "POV: You’re Santa...",
-   "url": "https://www.youtube.com/watch?v=mMi2MZ_ZwiM"
-  },
-  {
-   "adapted": {
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Help me find my perfect DudeRobe moment again, share your favorite comfort stories with me",
-     "hook": "I've been searching for what feels like an eternity since January 1st, 2020, for the perfect comfort that I once knew",
-     "moments": [
-      "Wearing the softest robe after a long day",
-      "Laughing with friends while lounging in our favorite DudeRobe",
-      "Snuggling up by the fireplace with a warm cup of coffee and my trusty DudeRobe",
-      "Having the best movie nights with my DudeRobe keeping me cozy",
-      "Realizing I lost my favorite DudeRobe on a trip and never found it again"
-     ],
-     "music_feel": "Soft, acoustic guitar with a slow emotional build and a subtle crackling firepla",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Nostalgic Swoveralls Search",
-     "cta": "Help me find this unforgettable Swoveralls memory, share your own stories and let's reminisce togeth",
-     "hook": "I've been searching for what feels like an eternity since January 1st, 2020, for the perfect Swoveralls moment that I just can't seem to find",
-     "moments": [
-      "Wearing Swoveralls on a family road trip",
-      "Laughing with friends while playing games in Swoveralls",
-      "Having a cozy movie night in Swoveralls",
-      "Creating art while wearing Swoveralls",
-      "Sharing Swoveralls with a loved one"
-     ],
-     "music_feel": "Soft, acoustic guitar with a slow emotional build and a subtle, uplifting rhythm",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-15T12:09:18Z",
-   "id": "archive-b0868b90",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "trend": 0.2,
-    "trend_basis": "1 upvote, 1 comment on Wattpad post",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This format's nostalgic and vulnerable tone, combined with its specific and engaging structure, could be leveraged to create compelling ads and social content that resonate with audiences who crave no"
-   },
-   "mechanism": {
-    "emotion": "Nostalgic, vulnerable, and gently hopeful—readers feel the ache of losing someth",
-    "fit": 0.9,
-    "format": "A first-person “help me find this” post that lists very specific plot details as bullet points, ending with an open requ",
-    "hook": "Opening with a specific emotional quest—finding a lost story—and a date, which instantly pulls in anyone who’s ever searched for something nostalgic.",
-    "music_feel": "Soft, wistful piano with a slow emotional build and a subtle digital pulse—like ",
-    "occasions": [
-     "Nostalgia-driven campaign moments",
-     "Book or fandom community events",
-     "Before a big announcement or relaunch",
-     "Seasonal reflection periods (end of year"
-    ],
-    "structure": "A rapid list of concrete, vivid plot beats that escalate from setup to conflict, then a cliffhanger-style plea for help with a link or screenshot.",
-    "why": "The mechanism—turning a personal lost-and-found quest into a shareable checklist of specific emotional beats—works for any brand that wants to spark collective memory and participation."
-   },
-   "not_adapted": [
-    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks has a customer service; Defi Snacks releases limited edition flavors; Defi Snacks has a variety of sweet and salty flavor combinations"
-   ],
-   "signals": {
-    "comments": 1,
-    "community": "Wattpad",
-    "posted": "2026-08-23",
-    "upvotes": 1
-   },
-   "source": "archive",
-   "title": "Trying to find an old Wattpad story — billionaire’s son + childhood friends/second chance romance",
-   "url": "https://www.reddit.com/r/Wattpad/comments/1vvu9q4/trying_to_find_an_old_wattpad_story_billionaires/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "taste and quality of Defi Snacks products",
-      "variety of flavors and products offered by Defi Snacks"
-     ],
-     "concept": "['Snack Attack']",
-     "cta": "Get ready to indulge",
-     "hook": "['Meet the Munchie Master']",
-     "moments": [
-      "Midnight munchies satisfied",
-      "Flavors bursting in every bite",
-      "Snack time with friends",
-      "Surprising discoveries in every pack",
-      "Delicious treats on-the-go"
-     ],
-     "music_feel": "Upbeat and quirky",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe is the most comfortable robe on the market"
-     ],
-     "concept": "DudeRobe Dash",
-     "cta": "Get ready to join the coziest crew around!",
-     "hook": "Meet the Dude in his most epic robe yet!",
-     "moments": [
-      "Slipping on a DudeRobe after a wild night",
-      "Lounging on the couch in a DudeRobe, surrounded by snacks",
-      "Racing to answer the door in a DudeRobe, with a hilarious hairdo",
-      "Having a DudeRobe dance party with friends",
-      "Wearing a DudeRobe to a backyard BBQ, with a giant burger in hand"
-     ],
-     "music_feel": "Upbeat indie-pop with a hint of quirkiness",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls are comfortable",
-      "Swoveralls are suitable for active play"
-     ],
-     "concept": "Swoveralls Splash",
-     "cta": "Get ready to join the Swoveralls fun!",
-     "hook": "Meet the Swoveralls Squad, where comfort meets chaos!",
-     "moments": [
-      "Swoveralls-wearing friends having a giant water balloon fight",
-      "A person lounging in Swoveralls, surrounded by colorful pool floats",
-      "A group of friends playing a game of tag while wearing Swoveralls",
-      "A Swoveralls-clad individual doing a crazy dance move on a trampoline"
-     ],
-     "music_feel": "Upbeat and energetic, with a mix of indie-pop and electronic elements",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-11T18:00:27Z",
-   "id": "archive-3f7db7ec",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.65,
-    "trend": 0.4,
-    "trend_basis": "1 upvote in a community of 247",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This colorful and whimsical announce trailer format, with its beloved character introduction and quick cuts of gameplay, could be repurposed to introduce new Defi Snacks flavors, DudeRobe designs, or "
-   },
-   "mechanism": {
-    "emotion": "Excitement and playfulness",
-    "fit": 0.8,
-    "format": "A colorful and whimsical announce trailer",
-    "hook": "A beloved character introduction with a hint of chaos",
-    "music_feel": "Upbeat and energetic",
-    "occasions": [
-     "New game announcement",
-     "Holiday season",
-     "Back-to-school"
-    ],
-    "structure": "Quick cuts of gameplay and fun moments, followed by a release date announcement",
-    "why": "The mechanism of introducing a fun and chaotic game with a beloved character can be reused by any brand looking to announce a new product or service in an exciting and playful way."
-   },
-   "not_adapted": [],
-   "signals": {
-    "community": "247videogame",
-    "posted": "2026-05-29",
-    "upvotes": 1
-   },
-   "source": "archive",
-   "title": "🌐 24/7 Video Game | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/247videogame/comments/1tr236w/247_video_game_the_cat_in_the_hat_rainy_day/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Nutritional information of Defi Snacks products",
-      "Ingredients used in Defi Snacks products"
-     ],
-     "concept": "DiveIn",
-     "cta": "Subscribe now and be the first to know when Defi Snacks drops on [release date]!",
-     "hook": "Get ready to crunch time!",
-     "moments": [
-      "Sneak peek of a mysterious snack pack",
-      "Quick cuts of happy customers enjoying Defi Snacks",
-      "A glimpse of a new flavor being unveiled",
-      "Fast-paced montage of snacks being devoured",
-      "A surprise reveal of a limited-edition snack"
-     ],
-     "music_feel": "Upbeat electronic dance music",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "Most comfortable robe for lounging",
-      "Best robe for gaming sessions"
-     ],
-     "concept": "DudeRobe Unleashed",
-     "cta": "Join the comfort revolution - subscribe now and get ready for launch on March 15th!",
-     "hook": "Get ready to level up your lounging game!",
-     "moments": [
-      "A dude slipping into a ridiculously comfy robe",
-      "A group of friends having an epic gaming session in their DudeRobes",
-      "A person effortlessly cooking breakfast in their robe",
-      "A relaxing bath time scene with a DudeRobe waiting to envelop you in comfort"
-     ],
-     "music_feel": "Upbeat indie-pop with a hint of electronic dance music",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls are durable enough for outdoor play",
-      "Swoveralls are comfortable for all-day wear"
-     ],
-     "concept": "Swoveralls Splash",
-     "cta": "Join the fun on June 15th, subscribe now and get ready to play!",
-     "hook": "Get ready to play all day, every day!",
-     "moments": [
-      "Kids running through sprinklers in Swoveralls",
-      "A messy paint party with Swoveralls as the uniform",
-      "A giant water slide with Swoveralls-clad kids screaming with delight",
-      "A backyard campout with Swoveralls-wearing friends making s'mores"
-     ],
-     "music_feel": "Upbeat and energetic with a playful mix of acoustic guitar and percussion",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-11T18:00:27Z",
-   "id": "archive-cbcb85d7",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "trend": 0.2,
-    "trend_basis": "1 upvote on GameProfessional community",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This mixed media announcement trailer format with colorful and playful visuals, upbeat music, and a clear call to action could be reused to create excitement and anticipation for new product releases "
-   },
-   "mechanism": {
-    "emotion": "Excitement and anticipation",
-    "fit": 0.8,
-    "format": "Mixed media announcement trailer",
-    "hook": "Colorful and playful visuals with a hint of mischief",
-    "music_feel": "Upbeat and energetic",
-    "occasions": [
-     "New game release",
-     "Holiday season",
-     "Back to school"
-    ],
-    "structure": "Short teaser with a clear call to action (release date and subscription links)",
-    "why": "The mechanism of using a beloved character to create a fun and playful announcement trailer can be reused by any brand to generate excitement for a new product or service."
-   },
-   "not_adapted": [],
-   "signals": {
-    "community": "GameProfessional",
-    "posted": "2026-05-29",
-    "upvotes": 1
-   },
-   "source": "archive",
-   "title": "🏆 Game Professional | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/GameProfessional/comments/1tr236j/game_professional_the_cat_in_the_hat_rainy_day/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Defi Snacks are delicious",
-      "Defi Snacks are fun to eat"
-     ],
-     "concept": "Deli Dash",
-     "cta": "Join the snacky fun with Defi Snacks!",
-     "hook": "Meet Defi, the snack-loving troublemaker!",
-     "moments": [
-      "Defi knocking over a snack stand",
-      "Defi chasing after rolling snack balls",
-      "Defi dodging flying snack packets",
-      "Defi doing a happy dance in a snack-filled room",
-      "Defi creating a giant snack mess"
-     ],
-     "music_feel": "Upbeat and energetic with a playful tune",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe is comfortable enough to wear during active play",
-      "DudeRobe is durable enough to withstand rough handling"
-     ],
-     "concept": "DudeRobe Dash",
-     "cta": "Get ready to join the fun with DudeRobe!",
-     "hook": "Meet the Dude in his most epic adventure yet!",
-     "moments": [
-      "Dude slipping on a banana peel while wearing a DudeRobe",
-      "DudeRobe-clad friends having a giant water balloon fight",
-      "Dude attempting to cook breakfast in a DudeRobe while chaos erupts around him",
-      "Dude riding a unicycle down a hallway in a DudeRobe",
-      "Dude and friends having a massive pillow fight"
-     ],
-     "music_feel": "Upbeat and energetic with a hint of playfulness",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls are comfortable",
-      "Swoveralls are durable",
-      "Swoveralls are fashionable"
-     ],
-     "concept": "Swoveralls Splash",
-     "cta": "Join the Swoveralls squad and unleash your inner mischief-maker",
-     "hook": "Meet Swover, the life of the party, in a world of colorful chaos",
-     "moments": [
-      "Swover slipping on a banana peel in a Swoveralls store",
-      "Swoveralls-clad friends having a giant water balloon fight",
-      "A Swoveralls model doing a crazy dance on a giant pile of soft, fluffy fabric",
-      "Swover riding a unicycle through a Swoveralls fashion show",
-      "Swover getting covered in paint splatters while creating a Swoveralls-inspired art piece"
-     ],
-     "music_feel": "Upbeat and energetic with a hint of playfulness",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-11T18:00:27Z",
-   "id": "archive-46d35893",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "trend": 0.2,
-    "trend_basis": "1 upvote on May 29, 2026",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This mischief-filled animated trailer format could work well for our brands, as the playful mayhem and upbeat music could create excitement and anticipation for new products like Defi Snacks, DudeRobe"
-   },
-   "mechanism": {
-    "emotion": "Excitement and anticipation",
-    "fit": 0.8,
-    "format": "Mischief-filled animated trailer",
-    "hook": "Introduction of a beloved character in a new chaotic scenario",
-    "music_feel": "Upbeat and energetic",
-    "occasions": [
-     "New game announcement",
-     "Holiday season",
-     "Back-to-school"
-    ],
-    "structure": "Quick cuts of playful mayhem with upbeat music",
-    "why": "The mechanism of introducing a beloved character in a new, playful scenario can be reused by any brand to generate excitement and anticipation for a new product or service."
-   },
-   "not_adapted": [],
-   "signals": {
-    "community": "Tekkens",
-    "posted": "2026-05-29",
-    "upvotes": 1
-   },
-   "source": "archive",
-   "title": "🥋 Tekkens | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/Tekkens/comments/1tr237f/tekkens_the_cat_in_the_hat_rainy_day_mayhem/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Munchie Mayhem",
-     "cta": "Join the snack attack",
-     "hook": "Meet the Snack Squad",
-     "moments": [
-      "Snack packets bursting open",
-      "Colorful chips flying everywhere",
-      "A giant snack bag rolling down a hill",
-      "A group of friends laughing and chasing after snacks"
-     ],
-     "music_feel": "Upbeat and energetic with a hint of playfulness",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "DudeRobe is the most comfortable robe",
-      "DudeRobe is durable enough for wild adventures"
-     ],
-     "concept": "DudeRobe Mayhem",
-     "cta": "Join the robe revolution",
-     "hook": "Meet the most epic robe-wearer you'll ever meet",
-     "moments": [
-      "Robe-clad dude slipping on a banana peel",
-      "DudeRobe wearer doing a backflip off a couch",
-      "Robe getting tangled in a vacuum cleaner",
-      "DudeRobe enthusiast having a giant water balloon fight",
-      "Robe-wearing friend doing a crazy dance on a table"
-     ],
-     "music_feel": "Upbeat and quirky",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "Swoveralls are durable enough for wild activities",
-      "Swoveralls are comfortable for everyday wear"
-     ],
-     "concept": "Swoveralls Chaos",
-     "cta": "Join the Swoveralls Squad and unleash your inner chaos",
-     "hook": "Meet the Swoveralls Squad, where comfort meets chaos",
-     "moments": [
-      "Swoveralls-wearing friends having a giant water balloon fight",
-      "A person trying to cook in Swoveralls while being splattered with flour and eggs",
-      "A group of friends playing a wild game of tag in Swoveralls",
-      "Someone wearing Swoveralls while riding a scooter through a colorful obstacle course",
-      "A Swoveralls-clad person having a massive pillow fight"
-     ],
-     "music_feel": "Upbeat and energetic with a mix of quirky sound effects",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-11T18:00:27Z",
-   "id": "archive-653ab01a",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "trend": 0.2,
-    "trend_basis": "1 upvote",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This Mischief reveal trailer format, with its playful character introduction and quick cuts of chaotic fun, could be repurposed to introduce new Defi Snacks flavors, DudeRobe designs, or Swoveralls pr"
-   },
-   "mechanism": {
-    "emotion": "Excitement and playfulness",
-    "fit": 0.8,
-    "format": "Mischief reveal trailer",
-    "hook": "Playful character introduction",
-    "music_feel": "Upbeat and energetic",
-    "occasions": [
-     "New game announcement",
-     "Holiday season",
-     "Back to school"
-    ],
-    "structure": "Quick cuts of chaotic fun",
-    "why": "The mechanism of introducing a playful character in a fun and chaotic environment can be reused by any brand to create an exciting announcement trailer."
-   },
-   "not_adapted": [],
-   "signals": {
-    "community": "GearsOfWars",
-    "posted": "2026-05-29",
-    "upvotes": 1
-   },
-   "source": "archive",
-   "title": "⚙️ Gears Of Wars | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/GearsOfWars/comments/1tr237m/gears_of_wars_the_cat_in_the_hat_rainy_day_mayhem/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "Defi Snacks products are safe for consumption",
-      "Defi Snacks factories are secure and well-maintained"
-     ],
-     "concept": "Fear of the Unknown Crunch",
-     "cta": "Uncover the truth behind Defi Snacks, if you dare",
-     "hook": "I still remember the night I stumbled upon the abandoned Defi Snacks factory",
-     "moments": [
-      "The creaking of the old machinery seemed to echo through the deserted halls",
-      "I found a mysterious package with an unmarked Defi Snacks product",
-      "As I opened it, the crunching sound sent shivers down my spine",
-      "Suddenly, the lights flickered and I was surrounded by an eerie silence",
-      "I tried to flee, but the doors were locked, and all I could hear was the sound of crunching getting louder"
-     ],
-     "music_feel": "Ominous and foreboding, with a haunting melody that builds up to a terrifying cl",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "What is a DudeRobe?",
-      "What are its origins?"
-     ],
-     "concept": "DudeRobe Enigma",
-     "cta": "Uncover the truth behind the DudeRobe",
-     "hook": "I still remember the night I stumbled upon a DudeRobe in the dead of night",
-     "moments": [
-      "I was walking home from a friend's house, the streets were empty",
-      "Suddenly, I saw a figure in the distance, wearing a DudeRobe",
-      "As I got closer, the figure vanished into thin air",
-      "I was left standing there, wondering if it was all just a dream",
-      "But then I saw it, a DudeRobe lying on the ground, with an eerie glow"
-     ],
-     "music_feel": "Ominous and foreboding, with a hint of mystery",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "What is the strange thread made of?",
-      "What happens when you wear a Swoverall with the mysterious thread?"
-     ],
-     "concept": "Fear of the Unknown Stitch",
-     "cta": "Explore the unknown with Swoveralls, if you dare",
-     "hook": "I still remember the night I found a Swoverall with a strange, unexplained thread",
-     "moments": [
-      "I was alone in the store, the lights flickering above",
-      "The thread seemed to move on its own, as if alive",
-      "I felt an eerie presence, as if something was watching me",
-      "Suddenly, the lights went out, and I was plunged into darkness",
-      "When they came back on, the thread was gone, but the Swoverall was changed"
-     ],
-     "music_feel": "Ominous and foreboding, with a sense of impending doom",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-11T18:00:27Z",
-   "id": "archive-95fa4074",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "trend": 0.2,
-    "trend_basis": "1 upvote, posted 2026-08-28",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This spooky storytelling format could captivate our audiences, especially around Halloween, by leveraging fear and curiosity to create an engaging narrative that builds up to a climax."
-   },
-   "mechanism": {
-    "emotion": "'Fear' and 'curiosity'",
-    "fit": 0.8,
-    "format": "A personal anecdote shared in a conversational tone",
-    "hook": "A mysterious and unexplained event",
-    "music_feel": "'Ominous' and 'foreboding'",
-    "occasions": [
-     "Halloween",
-     "campfire stories",
-     "spooky season"
-    ],
-    "structure": "A narrative that builds up to a climax, with a personal connection to the storyteller",
-    "why": "The mechanism of sharing a personal, unexplained experience can be reused by any brand to create engaging and suspenseful content, especially during spooky seasons or occasions."
-   },
-   "not_adapted": [],
-   "signals": {
-    "community": "SpookySerye",
-    "posted": "2026-08-28",
-    "upvotes": 1
-   },
-   "source": "archive",
-   "title": "Sinumpang Simbahan",
-   "url": "https://www.reddit.com/r/SpookySerye/comments/1w0vbp2/sinumpang_simbahan/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [
-      "The crunch level is comparable to a 2000s hip‑hop beat drop"
-     ],
-     "concept": "Snack‑by‑Snack Micro‑Review",
-     "cta": "Drop a comment with your favorite Defi flavor and hit subscribe for the next taste‑track review!",
-     "hook": "Defi Snacks’ crunch is so addictive it’s practically a beat‑drop in your mouth!",
-     "moments": [
-      "First bite: the snap that echoes the opening hook of a 2000s hip‑hop track.",
-      "Flavor burst: a savory chorus that layers salt, spice, and a hint of nostalgia.",
-      "Texture contrast: the buttery bridge that smooths the crunch into a silky finish.",
-      "Packaging pop: the bright, glossy design that feels like a vinyl sleeve.",
-      "Second snack: a sweet counterpart that flips the rhythm with caramel and sea‑salt."
-     ],
-     "music_feel": "glossy 2000s‑era hip‑hop/R&B production with crisp vocal delivery and melodic br",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [
-      "The product is made from premium cotton",
-      "The product is eco‑friendly"
-     ],
-     "concept": "DudeRobe Track‑by‑Track Review",
-     "cta": "Grab your DudeRobe now and feel the beat of comfort.",
-     "hook": "DudeRobe’s fabric feels like a glossy 2000s R&B beat—smooth, crisp, and nostalgic.",
-     "moments": [
-      "Unboxing: the packaging hits a crisp hook that sets the tone.",
-      "First wear: the fit slides in like a melodic bridge, instantly comfortable.",
-      "Delivery: the speed feels like a punchy drop, arriving faster than expected."
-     ],
-     "music_feel": "glossy 2000s‑era hip‑hop/R&B production with crisp vocal delivery and melodic br",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [
-      "The Swooveralls 'Swoosh' motif is the most unforgettable hook in 2000s-inspired hip-hop."
-     ],
-     "concept": "Swooveralls Sound Review",
-     "cta": "Drop a comment if you feel the Swoosh vibe!",
-     "hook": "The Swooveralls 'Swoosh' motif is the most unforgettable hook in 2000s-inspired hip-hop.",
-     "moments": [
-      "Track 1 – The Swoosh Intro: crisp vocal hook, boom‑bap beat, nostalgic feel.",
-      "Track 2 – The Swooveralls Beat: smooth bassline, melodic bridge, playful flow.",
-      "Track 3 – The Swooveralls Bridge: glitchy synth, crisp vocal ad‑libs, nostalgic hook – overall 8/10."
-     ],
-     "music_feel": "glossy 2000s‑era hip‑hop/R&B production with crisp vocal delivery and melodic br",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-12T05:45:24Z",
-   "id": "archive-28a01bde",
-   "marketing": {
-    "creative": true,
-    "originality": 0.33,
-    "resonance": 0.8,
-    "score": 0.644,
-    "trend": 0.7,
-    "trend_basis": "comments 19 vs upvotes 6; strong debate signals; niche topic with high engagement",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "Bold stance format fuels discussion among music fans and can drive share-through controversy and advocacy."
-   },
-   "mechanism": {
-    "emotion": "passionate, nostalgic, playful, opinionated",
-    "fit": 0.92,
-    "format": "Track-by-track micro-review with bold stance and motif-driven hooks; two or more tracks analyzed in a single post/video,",
-    "hook": "Lead with a strong claim about a distinctive sonic element (e.g., a quirky motif or the beat) to spark debate (Transformers motif; 'china town type beat').",
-    "music_feel": "glossy 2000s-era hip-hop/R&B production; crisp vocal delivery; melodic bridges; ",
-    "occasions": [
-     "fan debates and discussions",
-     "album retrospectives and anniversaries",
-     "nostalgia-driven social posts",
-     "playlist curation and throwback challeng"
-    ],
-    "structure": "Open with stance; quick, track-specific notes on what stands out (verses/flow, beat, bridge); brief comparison or contrast; conclude with a verdict/rating.",
-    "why": "It's a reusable, bite-sized format that provokes opinions through concrete sonic notes and a provocative motif, adaptable to any artist or album."
-   },
-   "not_adapted": [],
-   "signals": {
-    "comments": 19,
-    "community": "ChrisBrown",
-    "posted": "2026-03-02",
-    "upvotes": 6
-   },
-   "source": "archive",
-   "title": "Lets Talk About Graffiti: I wanna start discussions about his albums since nobody I know wants to discuss Chris Brown's music.",
-   "url": "https://www.reddit.com/r/ChrisBrown/comments/1risd2f/lets_talk_about_graffiti_i_wanna_start/"
-  },
-  {
-   "adapted": {
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Frayed Seams",
-     "cta": "Confront your doubts, wear your Swoveralls with confidence",
-     "hook": "What if my Swoveralls aren't enough?",
-     "moments": [
-      "Late night worries about an upcoming event",
-      "A missed stitch on a favorite Swoveralls piece",
-      "Overhearing others talking about the latest trends",
-      "A struggle to get dressed in the morning",
-      "A lingering fear of being left behind"
-     ],
-     "music_feel": "ominous and unsettling",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-18T16:46:37Z",
-   "id": "archive-b99dc158",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.635,
-    "trend": 0.1,
-    "trend_basis": "4 upvotes, 2 comments",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This mechanism effectively taps into the audience's vulnerability and self-doubt, creating a sense of anxiety that resonates with customers who buy unique products like Defi Snacks, DudeRobe, and Swov"
-   },
-   "mechanism": {
-    "emotion": "anxiety",
-    "fit": 0.8,
-    "format": "['short story', 'narrative']",
-    "hook": "vulnerability and self-doubt",
-    "music_feel": "ominous",
-    "occasions": [
-     "back-to-school",
-     "competition",
-     "performance"
-    ],
-    "structure": "buildup of anxiety and uncertainty",
-    "why": "The mechanism of creating tension and self-doubt through a personal and relatable scenario can be reused by any brand to create an emotional connection with their audience."
-   },
-   "not_adapted": [
-    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: healthy ingredients; great taste; satisfying snacks",
-    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is cozy; DudeRobe is made of soft material; DudeRobe is suitable for lounging"
-   ],
-   "signals": {
-    "comments": 2,
-    "community": "TalesFromTheCreeps",
-    "posted": "2026-05-03",
-    "upvotes": 4
-   },
-   "source": "archive",
-   "title": "\"Mister Americana\" Part 55",
-   "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1t2a0fs/mister_americana_part_55/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Munchies",
-     "cta": "Gather your loved ones and make some unforgettable memories with Defi Snacks",
-     "hook": "Remember the good old days when a simple snack could bring us all together?",
-     "moments": [
-      "Sharing a bag of Defi Snacks at a family picnic",
-      "Laughing with friends over a plate of Defi Snacks at a backyard BBQ",
-      "Enjoying a quiet night in with a favorite Defi Snacks treat",
-      "Creating new memories with loved ones over a delicious Defi Snacks snack"
-     ],
-     "music_feel": "Warm and uplifting",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Get your DudeRobe and start creating your own unforgettable moments",
-     "hook": "I still remember the first time I slipped into my favorite DudeRobe after a long day",
-     "moments": [
-      "laughing with friends while lounging in DudeRobe",
-      "having a movie marathon wrapped up in a cozy DudeRobe",
-      "enjoying a warm cup of coffee on a chilly morning in my DudeRobe"
-     ],
-     "music_feel": "mellow and heartwarming",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Nostalgic Swoveralls Moments",
-     "cta": "Share your favorite Swoveralls moments with us",
-     "hook": "I still remember the first time I wore my Swoveralls",
-     "moments": [
-      "laughing with friends at a music festival while wearing Swoveralls",
-      "having a family picnic in the park with everyone wearing their favorite Swoveralls",
-      "creating art projects with friends while wearing comfortable Swoveralls",
-      "attending a concert and dancing the night away in Swoveralls"
-     ],
-     "music_feel": "upbeat and nostalgic",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-14T18:40:47Z",
-   "id": "archive-23605738",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.635,
-    "trend": 0.1,
-    "trend_basis": "13 upvotes, 2 comments on 2026-06-19",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This nostalgia-driven personal story with an embedded video could resonate with our audiences who value community and shared experiences, such as those who buy Defi Snacks, DudeRobe, or Swoveralls, by"
-   },
-   "mechanism": {
-    "emotion": "Nostalgia, fondness, and a sense of community",
-    "fit": 0.8,
-    "format": "Nostalgia-driven personal story with embedded video",
-    "hook": "Personal connection to a game and its community",
-    "music_feel": "Not specified, but likely emotive and uplifting",
-    "occasions": [
-     "Anniversary of a game",
-     "Throwback Thursday",
-     "Community engagement"
-    ],
-    "structure": "Introduction to a nostalgic video, followed by a personal anecdote",
-    "why": "The mechanism of sharing a personal, nostalgic story with a relatable hook can be reused by any brand to create an emotional connection with their audience."
-   },
-   "not_adapted": [],
-   "signals": {
-    "comments": 2,
-    "community": "TeraOnline",
-    "posted": "2026-06-19",
-    "upvotes": 13
-   },
-   "source": "archive",
-   "title": "Sharing my favorite Tera AMV/GMV, a very special and emotional one for me, while I'm diving back into the game! (\"The Girls of Tera Online #2\", made by RocDisjo",
-   "url": "https://www.reddit.com/r/TeraOnline/comments/1u9ygn4/sharing_my_favorite_tera_amvgmv_a_very_special/"
-  },
-  {
-   "adapted": {
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Classics",
-     "cta": "Wrap yourself in the warmth of DudeRobe",
-     "hook": "Get ready to wrap yourself in the classic comfort of DudeRobe",
-     "moments": [
-      "Cozying up by the fireplace in a plush DudeRobe after a long day",
-      "Reliving memories of lazy Sundays spent lounging in a favorite DudeRobe",
-      "Gifting a DudeRobe to a friend and seeing the look of relaxation on their face",
-      "Snuggling up in a DudeRobe on a cold winter morning",
-      "Passing down a well-worn DudeRobe to the next generation"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Favorites",
-     "cta": "Get your favorite Swoveralls for a cozy, nostalgic feel",
-     "hook": "'Classic' comfort with a 'vintage' twist, only from Swoveralls",
-     "moments": [
-      "Cozy nights in with loved ones",
-      "Lazy Sundays in favorite Swoveralls pieces",
-      "Childhood memories of playing outside all day",
-      "Family traditions and special occasions",
-      "Relaxing at home on a cold winter morning"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "web-e5101e83",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "trend": 0.2,
-    "trend_basis": "22,000 engagements on similar content posted Oct 21, 20",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgic listicle format with a curated product roundup and expert endorsement could evoke warmth and nostalgia in audiences, making it a great fit for the holiday season and worth testing for De"
-   },
-   "mechanism": {
-    "emotion": "Warmth and nostalgia",
-    "fit": 0.8,
-    "format": "Nostalgic listicle",
-    "hook": "'Classic' and 'vintage' appeal",
-    "music_feel": "None",
-    "occasions": [
-     "Christmas",
-     "Holidays"
-    ],
-    "structure": "Curated product roundup with expert endorsement",
-    "why": "The mechanism of leveraging nostalgia and expert curation can be applied to various brands and occasions beyond Christmas decorations."
-   },
-   "not_adapted": [
-    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: timeless taste; classic flavors"
-   ],
-   "signals": {
-    "posted": "Oct 21, 20"
-   },
-   "source": "web",
-   "title": "The Best Nostalgic Christmas Decorations for Your Home",
-   "url": "https://www.hgtv.com/lifestyle/holidays/nostalgic-holiday-decor-ideas"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Indulge in the nostalgia and try Defi Snacks again",
-     "hook": "'Defi Snacks treats that Deserve to Make a Comeback' with a vintage snack box showcase",
-     "moments": [
-      "Revisiting the first Defi Snacks flavor",
-      "Sharing Defi Snacks with family during holidays",
-      "Discovering a new favorite Defi Snacks product",
-      "Collecting Defi Snacks limited edition packaging",
-      "Enjoying Defi Snacks at outdoor events"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "NostalgicSwoveralls",
-     "cta": "Bring Back the Swoveralls Memories",
-     "hook": "These Swoveralls Moments Deserve to Make a Comeback",
-     "moments": [
-      "Lazy Sundays in Swoveralls",
-      "Family Photoshoots with Swoveralls",
-      "Swoveralls at Outdoor Festivals",
-      "Swoveralls for Cozy Nights In",
-      "Swoveralls for Family Game Nights"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "web-335ea2b8",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "trend": 0.2,
-    "trend_basis": "22k engagements on similar content",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgia-driven listicle format, combined with the 'Deserve to Make a Comeback' hook and vintage item showcase, effectively evokes a sense of warmth and nostalgia in audiences, making it a compel"
-   },
-   "mechanism": {
-    "emotion": "Nostalgia and warmth",
-    "fit": 0.8,
-    "format": "Nostalgia-driven listicle",
-    "hook": "'Deserve to Make a Comeback' phrase and vintage item showcase",
-    "music_feel": "None",
-    "occasions": [
-     "Holidays",
-     "Christmas",
-     "Winter"
-    ],
-    "structure": "Quote from an expert followed by a list of nostalgic items",
-    "why": "The mechanism of nostalgia and showcasing vintage items can be reused by any brand to evoke a sense of warmth and familiarity during holidays or special occasions."
-   },
-   "not_adapted": [
-    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
-   ],
-   "signals": {
-    "posted": "Oct 28, 20"
-   },
-   "source": "web",
-   "title": "11 Vintage Christmas Decorations That Deserve to Make a Comeback",
-   "url": "https://www.veranda.com/decorating-ideas/g74275957/vintage-christmas-decor-making-a-comeback-2026-explained/"
   }
  ],
- "judged_this_run": 2,
+ "judged_this_run": 48,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -6075,6 +5896,676 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "youtube-3685f5c4",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are crunchy; Defi Snacks are cheesy; Defi Sn",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "youtube",
+   "title": "슬라임과 함께하는 편의점먹방  스톱모션! 😋Korean Convenience store food MUKBANG with SLIME!😋",
+   "url": "https://www.youtube.com/watch?v=vNkV-I6HFag"
+  },
+  {
+   "id": "youtube-edf8ec38",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks has a crunchy texture; Defi Snacks comes in ",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "youtube",
+   "title": "Magnet Stop Motion - Best of ASMR sounds Compilation With Magnetic Balls",
+   "url": "https://www.youtube.com/watch?v=2bj4paw2FlI"
+  },
+  {
+   "id": "instagram-610bb1be",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: tasty; delicious | duderobe: claim(s) not verifiable fro",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "How it started vs. the final result. 📸 New stop motion work ...",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXX13OtYSGDOYmkrO9t8Mg5CICVTnTOmFRhQNI0FqA3I_I_QCMgsf4Fb7MIszk2jYSdKjgJu16FMFbFaGBJK1HIBaL05qk8tQ58YmzZO3vXeL1NDoP3d2SYWEiMAq4p2lj0SgCBsg&gsessionid=yXzhNnX22fQWuCDuH3meG7myXjAR6RR1cTZ5644d3AlQv2O_QRRjEQ"
+  },
+  {
+   "id": "instagram-0e009e8a",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks is delicious; Defi Snacks is fun to eat; Def",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "Stop-Motion Animation 🎬 #tiramisu #stopmotion #dessert ...",
+   "url": "https://www.instagram.com/reel/DU_imMOjDzB/"
+  },
+  {
+   "id": "web-6e394486",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks taste good; Defi Snacks are satisfying | dud",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "web",
+   "title": "the grinch – The Nostalgia Spot",
+   "url": "https://thenostalgiaspot.com/tag/the-grinch/"
+  },
+  {
+   "id": "set-aside-152e23ee",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "set-aside",
+   "title": "Dreams do come true",
+   "url": "https://www.reddit.com/r/abdlstories/comments/1v99436/dreams_do_come_true/"
+  },
+  {
+   "id": "instagram-8f6b9e40",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.68,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "Stop motion para collab",
+   "url": "https://www.instagram.com/reel/DbRcRTEPLoy/"
+  },
+  {
+   "id": "tiktok-a4e49c61",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.68,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 83 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "tiktok",
+   "title": "Orange Marmalade Stop-Motion Animation and ASMR ...",
+   "url": "https://www.tiktok.com/@numnum.motion/video/7698857277410921741"
+  },
+  {
+   "id": "web-46213010",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.68,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 84 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "web",
+   "title": "Animation Ideas: Cartoon, Anime, 3D and Pixel Art | Flick",
+   "url": "https://flick.art/blog/animation-ideas"
+  },
+  {
+   "id": "instagram-e080733e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.68,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 85 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "stop motion animation for @kayali with their miniature ...",
+   "url": "https://www.instagram.com/reel/Dbn0EMNqrlf/"
+  },
+  {
+   "id": "youtube-e0ebd36e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.68,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 86 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "youtube",
+   "title": "Stitch Welcomes His BFF Angel! 💗 | LEGO Disney Sidekick Stories: Lilo & Stitch | LEGO",
+   "url": "https://www.youtube.com/watch?v=knsO-NxN-rA"
+  },
+  {
+   "id": "youtube-14fef9dd",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.8,
+    "score": 0.68,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 87 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "youtube",
+   "title": "Utah moms on Nov 1st",
+   "url": "https://www.youtube.com/watch?v=dwlmNi4tBIo"
+  },
+  {
+   "id": "youtube-2e6d590e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.68,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 88 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "youtube",
+   "title": "📼 Rainy Day REWIND | 80s Movie Montage | Sentimental Retrowave & Synthwave Mix",
+   "url": "https://www.youtube.com/watch?v=uUjwZVBBlEc"
+  },
+  {
+   "id": "archive-188a1163",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.68,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 89 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "The complete field guide to ChatGPT Images 2.0 - every feature, every price, 100 prompts to try, all in one post",
+   "url": "https://www.reddit.com/r/promptingmagic/comments/1ss8j4e/the_complete_field_guide_to_chatgpt_images_20/"
+  },
+  {
+   "id": "youtube-03525395",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.8,
+    "score": 0.665,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 90 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "youtube",
+   "title": "Sentimental Christmas Gift for Parents: Keep Your Child's Little Voice",
+   "url": "https://www.youtube.com/watch?v=LNmrSSkLhrM"
+  },
+  {
+   "id": "archive-e9d0647b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.78,
+    "resonance": 0.6,
+    "score": 0.664,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 91 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "🌿🦉 POV: You found Rowlet’s Summer Life hideout ☀️✨",
+   "url": "https://www.reddit.com/r/Meccha/comments/1vnsioj/pov_you_found_rowlets_summer_life_hideout/"
+  },
+  {
+   "id": "tiktok-bd052185",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 92 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "tiktok",
+   "title": "Creative Stop Motion Cooking with Subway Sandwiches",
+   "url": "https://www.tiktok.com/@legocookingofficial/video/7486660778079128874"
+  },
+  {
+   "id": "tiktok-fc3b0a84",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 93 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "tiktok",
+   "title": "Stop Motion Food",
+   "url": "https://www.tiktok.com/discover/stop-motion-food"
+  },
+  {
+   "id": "youtube-08615be2",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 94 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "youtube",
+   "title": "Candy Pusher Sweet Land Challenge !!  FERRERO ROCHER CHOCOLATE BIG TOWER !! WINS !! 高級チョコスイートランド",
+   "url": "https://www.youtube.com/watch?v=hn8khbakm0E"
+  },
+  {
+   "id": "instagram-a818597c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 95 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "STOP MOTION VEGAN BURGER 🔥🍔🔥 My friends! ...",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXX0TmTI6zNbDnLbBBAjuUpVXyFU8tFByyrpSildi4rGmB_cIGhSsZnE2D2hTCcf_-aEK9E3YAsEVfmtW17zqACCOJyvjNrv4enFG8NLLJHe4jTUMa83S8A9rihJVfRngRd45HORw&gsessionid=yXzhNnX22fQWuCDuH3meG7myXjAR6RR1cTZ5644d3AlQv2O_QRRjEQ"
+  },
+  {
+   "id": "youtube-0af0a900",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 96 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "youtube",
+   "title": "Eggplant parmesan tower/Eggplant side dish #shorts #stopmotion",
+   "url": "https://www.youtube.com/watch?v=FEP9N0bSehU"
+  },
+  {
+   "id": "tiktok-2a6a965b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 97 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "tiktok",
+   "title": "Where the Candy? Funny Halloween Claymation Stop ...",
+   "url": "https://www.tiktok.com/@theoffseason.show/video/7702118380446305549"
+  },
+  {
+   "id": "instagram-4399cc20",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 98 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "10 ideas for stop motion videos with candy. 🍬 If you're a ...",
+   "url": "https://www.instagram.com/reel/DJpBe-nRrPU/"
+  },
+  {
+   "id": "tiktok-adff0cc2",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 99 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "tiktok",
+   "title": "Credit to @slash <title>Credit to @horrorfilms03 Stop ...",
+   "url": "https://www.google.com/goto?url=CAESdQHEIkXXTrfLbhWMW8IOu7-Y9C6lfUjJD-VhnxSO1s-M3Z9QrIZ4ZC7ofHucwPs0Mwwwhqz4tlFsc_2QU7Dkttifuh8fEQiCoDMNDoztcsvbwwBQ_q-qXFbSTQa3_fbt9arW-awcPgaXSXuTiovvtPyNzfCKBA&gsessionid=Z2C1P7zuBbaHju80gT9xpNJetPt6SzVWWChgAoLE19TaE6nngnVr6Q"
+  },
+  {
+   "id": "archive-b24326b6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 100 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "The M$G Wedding Pt. 2: Betty’s POV...Her “driveway with a basketball hoop” (to the spotlight)",
+   "url": "https://www.reddit.com/r/GaylorSwift/comments/1vj3e7x/the_mg_wedding_pt_2_bettys_povher_driveway_with_a/"
+  },
+  {
+   "id": "archive-8a14e9df",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 101 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "atlantic city you’re so last summer 09/25",
+   "url": "https://www.reddit.com/r/takingbacksunday/comments/1x3fv5k/atlantic_city_youre_so_last_summer_0925/"
+  },
+  {
+   "id": "youtube-ff8e2fef",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 102 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "youtube",
+   "title": "POV: You’re Santa...",
+   "url": "https://www.youtube.com/watch?v=mMi2MZ_ZwiM"
+  },
+  {
+   "id": "archive-b0868b90",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 103 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "Trying to find an old Wattpad story — billionaire’s son + childhood friends/second chance romance",
+   "url": "https://www.reddit.com/r/Wattpad/comments/1vvu9q4/trying_to_find_an_old_wattpad_story_billionaires/"
+  },
+  {
+   "id": "archive-3f7db7ec",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 104 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "🌐 24/7 Video Game | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
+   "url": "https://www.reddit.com/r/247videogame/comments/1tr236w/247_video_game_the_cat_in_the_hat_rainy_day/"
+  },
+  {
+   "id": "archive-cbcb85d7",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 105 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "🏆 Game Professional | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
+   "url": "https://www.reddit.com/r/GameProfessional/comments/1tr236j/game_professional_the_cat_in_the_hat_rainy_day/"
+  },
+  {
+   "id": "archive-46d35893",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 106 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "🥋 Tekkens | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
+   "url": "https://www.reddit.com/r/Tekkens/comments/1tr237f/tekkens_the_cat_in_the_hat_rainy_day_mayhem/"
+  },
+  {
+   "id": "archive-653ab01a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 107 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "⚙️ Gears Of Wars | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
+   "url": "https://www.reddit.com/r/GearsOfWars/comments/1tr237m/gears_of_wars_the_cat_in_the_hat_rainy_day_mayhem/"
+  },
+  {
+   "id": "archive-95fa4074",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 108 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "Sinumpang Simbahan",
+   "url": "https://www.reddit.com/r/SpookySerye/comments/1w0vbp2/sinumpang_simbahan/"
+  },
+  {
+   "id": "archive-28a01bde",
+   "marketing": {
+    "creative": true,
+    "originality": 0.33,
+    "resonance": 0.8,
+    "score": 0.644,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 109 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "Lets Talk About Graffiti: I wanna start discussions about his albums since nobody I know wants to discuss Chris Brown's music.",
+   "url": "https://www.reddit.com/r/ChrisBrown/comments/1risd2f/lets_talk_about_graffiti_i_wanna_start/"
+  },
+  {
+   "id": "archive-b99dc158",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.635,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 110 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "\"Mister Americana\" Part 55",
+   "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1t2a0fs/mister_americana_part_55/"
+  },
+  {
+   "id": "archive-23605738",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.635,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 111 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "archive",
+   "title": "Sharing my favorite Tera AMV/GMV, a very special and emotional one for me, while I'm diving back into the game! (\"The Girls of Tera Online #2\", made by RocDisjo",
+   "url": "https://www.reddit.com/r/TeraOnline/comments/1u9ygn4/sharing_my_favorite_tera_amvgmv_a_very_special/"
+  },
+  {
+   "id": "web-54728fdb",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 112 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "web",
+   "title": "Creative After-School Ideas to Expand Your Child's World Without Stress",
+   "url": "https://nikkayuko.com/creative-after-school-ideas-to-expand-your-childs-world-without-stress/"
+  },
+  {
+   "id": "instagram-6e67b664",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 113 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "Amazing stop motion!😉 Favorite 1-5? Credit @hypnomotion",
+   "url": "https://www.instagram.com/p/CzY43tdvtzj/"
+  },
+  {
+   "id": "tiktok-35f551e4",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 114 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "tiktok",
+   "title": "Old Disney Christmas: nostalgic holiday montage",
+   "url": "https://www.tiktok.com/@mdxcore/video/7712872086154317087"
+  },
+  {
+   "id": "tiktok-8dd043ba",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 115 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "tiktok",
+   "title": "2000s Christmas Nostalgia: A Look Back at the Holidays",
+   "url": "https://www.google.com/goto?url=CAEShAEBxCJF10cPUsRX2IFHPxjH15D7dVjUqZlS_RFalQ7a87-xhcYs-rVKcBg_Ka5_u4qkGXrOwc1DT5DjxBdQ9F5vBLU2INdzr6mX3n4vXdhez9UP627UMseCMHHlcU5Dt-a5jbELgYp384BvCUzRDDxdr6F26ohOtmcTbv6dME0q1CBB1Bo&gsessionid=9m2NktH7xicd65-G6M-tnEI93t2O3yxegURC4EAsNkv6ZCFpV3TZ8A"
+  },
+  {
+   "id": "instagram-26ff0436",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 116 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "will be capturing christmas on my camcorder this year ...",
+   "url": "https://www.instagram.com/reel/DgVXB0wNzdW/"
+  },
+  {
+   "id": "tiktok-7d44159b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 117 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "tiktok",
+   "title": "Christmas Nostalgia Edit Ideas",
+   "url": "https://www.google.com/goto?url=CAESfAHEIkXXnU7B2GNPjSZK36r_fA4D_TPw_vOp6z9Fd_haxEvVBGiGQ4AnMprbzGzrzRGZEhRoi_-0kp5dLh88hW7_ns-1tv9bCDjPwvvVg74aNza5GRgylCjxMhUOJ78ZRQ5fCtsw_nzRl34ytzRTwqR1k17Maxy0gLZ64VI&gsessionid=9m2NktH7xicd65-G6M-tnEI93t2O3yxegURC4EAsNkv6ZCFpV3TZ8A"
+  },
+  {
+   "id": "web-e5101e83",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 118 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "web",
+   "title": "The Best Nostalgic Christmas Decorations for Your Home",
+   "url": "https://www.hgtv.com/lifestyle/holidays/nostalgic-holiday-decor-ideas"
+  },
+  {
+   "id": "web-335ea2b8",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 119 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "web",
+   "title": "11 Vintage Christmas Decorations That Deserve to Make a Comeback",
+   "url": "https://www.veranda.com/decorating-ideas/g74275957/vintage-christmas-decor-making-a-comeback-2026-explained/"
+  },
+  {
+   "id": "instagram-1149106c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.59,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 120 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "Stop Motion Video for Food Brands ...",
+   "url": "https://www.instagram.com/reel/DMqbGwtyG8T/"
+  },
+  {
+   "id": "instagram-297cbc86",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.59,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 121 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "POV: December 1985… again one last time 🎄",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXX-zufsP0HwWqjBAXRXb2UUNa6G5wLktR3jOsNc9x9RyYsK-EG6epUwWGUn5LZHwQQkqJiviXXU_GuPAYNs_9kXtV8ksPicxWtFaX6ek9Hvjc5EG_YGWIUD55c5LDg7bbTNxqnYg&gsessionid=1Yju78SNqh7ixBSL_XQn4tclB66pGtrh4BQYBjEH8DByUkBAFSstFA"
+  },
+  {
+   "id": "instagram-ad2a7053",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.59,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 122 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-19T03:35:58Z",
+   "source": "instagram",
+   "title": "Wouldn't this be nice? #christmas ...",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXX8yPAxdh4yQZsaJv2I0H0v4d5wHVvW_QxMpMsYGl6Z-w8BzOw__ZuDEP2g4MIfNiW5qUF1GsWnu6z1TL9WcFULNhwCMDaev17uiY-hM_85DRsXqm0_1LA86ZYiIg9qY5eaSqcrw&gsessionid=1Yju78SNqh7ixBSL_XQn4tclB66pGtrh4BQYBjEH8DByUkBAFSstFA"
+  },
   {
    "id": "archive-32e277b8",
    "marketing": {
@@ -8465,6 +8956,21 @@
      "p25": 0.465,
      "p75": 0.635
     }
+   },
+   {
+    "at": "2026-12-19T03:35:58Z",
+    "judged": 64,
+    "kept": 42,
+    "line": 0.48,
+    "old": 0.48,
+    "spread": {
+     "max": 0.785,
+     "median": 0.65,
+     "min": 0.59,
+     "n": 64,
+     "p25": 0.62,
+     "p75": 0.694
+    }
    }
   ],
   "line": 0.48,
@@ -8473,5 +8979,5 @@
   "survived": 70,
   "watch": []
  },
- "updated_at": "2026-12-18T16:46:37Z"
+ "updated_at": "2026-12-19T03:35:58Z"
 }

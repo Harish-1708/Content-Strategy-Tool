@@ -7,6 +7,13 @@
    "last_run": "2026-12-18",
    "runs": 1
   },
+  "behind the scenes hyperlapse of snack production": {
+   "angle": "Behind‑the‑scenes hyperlapse of snack production",
+   "gathered": 32,
+   "kept": 0,
+   "last_run": "2026-12-19",
+   "runs": 1
+  },
   "blindfold snack taste test challenge where participants guess defi flavors": {
    "angle": "Blindfold snack taste‑test challenge where participants guess DEFI flavors",
    "gathered": 0,
@@ -33,6 +40,20 @@
    "gathered": 0,
    "kept": 0,
    "last_run": "2026-12-17",
+   "runs": 1
+  },
+  "fitness habit tracker with snack milestones": {
+   "angle": "Fitness habit tracker with snack milestones",
+   "gathered": 29,
+   "kept": 0,
+   "last_run": "2026-12-19",
+   "runs": 1
+  },
+  "interactive poll to choose the next limited edition flavor": {
+   "angle": "Interactive poll to choose the next limited‑edition flavor",
+   "gathered": 28,
+   "kept": 0,
+   "last_run": "2026-12-19",
    "runs": 1
   },
   "new year resolution snack haul for people who won t give up chocolate": {
@@ -77,6 +98,27 @@
    "last_run": "2026-12-18",
    "runs": 1
   },
+  "snack paired with latte art coffee": {
+   "angle": "Snack paired with latte art coffee",
+   "gathered": 39,
+   "kept": 0,
+   "last_run": "2026-12-19",
+   "runs": 1
+  },
+  "snack powered mini workout routine": {
+   "angle": "Snack‑powered mini‑workout routine",
+   "gathered": 39,
+   "kept": 0,
+   "last_run": "2026-12-19",
+   "runs": 1
+  },
+  "snack tower stop motion challenge": {
+   "angle": "Snack tower stop‑motion challenge",
+   "gathered": 158,
+   "kept": 16,
+   "last_run": "2026-12-19",
+   "runs": 1
+  },
   "virtual hangout unboxing friends open a defi snack box together over video call": {
    "angle": "Virtual hangout unboxing: friends open a DEFI snack box together over video call",
    "gathered": 0,
@@ -85,7 +127,7 @@
    "runs": 1
   }
  },
- "derived_at": "2026-12-18",
+ "derived_at": "2026-12-19",
  "refresh_days": 7,
  "runs": [
   {
@@ -109,6 +151,17 @@
     "Snack‑into‑smoothie hack: crushing DEFI bites into a protein shake for extra crunch"
    ],
    "at": "2026-12-18"
+  },
+  {
+   "angles": [
+    "Snack tower stop‑motion challenge",
+    "Fitness habit tracker with snack milestones",
+    "Snack paired with latte art coffee",
+    "Interactive poll to choose the next limited‑edition flavor",
+    "Snack‑powered mini‑workout routine",
+    "Behind‑the‑scenes hyperlapse of snack production"
+   ],
+   "at": "2026-12-19"
   }
  ]
 }

@@ -11069,6 +11069,11 @@
       "requests": 7,
       "tokens": 15769
      },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 242,
+      "tokens": 97400
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -11078,17 +11083,17 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 9,
-      "tokens_in": 17119,
-      "tokens_out": 47
+      "requests": 251,
+      "tokens_in": 89397,
+      "tokens_out": 25169
      }
     },
     "cost_usd": 0.0,
-    "failures": 7,
-    "latency_ms": 7901,
-    "requests": 9,
-    "tokens_in": 17119,
-    "tokens_out": 47
+    "failures": 24,
+    "latency_ms": 850887,
+    "requests": 251,
+    "tokens_in": 89397,
+    "tokens_out": 25169
    },
    "cohere": {
     "by_lane": {
@@ -11124,22 +11129,27 @@
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 9632
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 4603
      }
     },
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 6010,
-      "tokens_out": 5506
+      "requests": 5,
+      "tokens_in": 8458,
+      "tokens_out": 7661
      }
     },
     "cost_usd": 0.0,
     "failures": 0,
-    "latency_ms": 8845,
-    "requests": 3,
-    "tokens_in": 6010,
-    "tokens_out": 5506
+    "latency_ms": 13371,
+    "requests": 5,
+    "tokens_in": 8458,
+    "tokens_out": 7661
    },
    "kilo": {
     "by_lane": {
@@ -11147,6 +11157,11 @@
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 0
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 17,
+      "tokens": 38389
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
@@ -11163,17 +11178,17 @@
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 5,
-      "tokens_in": 1617,
-      "tokens_out": 1912
+      "requests": 22,
+      "tokens_in": 5651,
+      "tokens_out": 36267
      }
     },
     "cost_usd": 0.0,
     "failures": 7,
-    "latency_ms": 51870,
-    "requests": 8,
-    "tokens_in": 3234,
-    "tokens_out": 4012
+    "latency_ms": 507527,
+    "requests": 25,
+    "tokens_in": 7268,
+    "tokens_out": 38367
    },
    "requesty": {
     "by_lane": {
