@@ -1,5 +1,4 @@
 {
- "carry_over": [],
  "items": {
   "IB-0001": {
    "added_at": "2026-10-28T14:38:21Z",
@@ -105253,6 +105252,7 @@
   },
   "IB-1188": {
    "added_at": "2026-12-19T05:36:38Z",
+   "age_note": "old (2025): needs high resonance to surface",
    "approved": false,
    "asset_note": "",
    "asset_tries": 0,
@@ -105264,6 +105264,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": true,
    "fingerprint": "fbc73791505f8975",
    "first_test": "Post carousel to 3k Instagram followers; track saves and comments",
    "fit": 62,
@@ -105275,6 +105276,7 @@
    "id": "IB-1188",
    "idea": 55,
    "kind": "social post",
+   "lane": "community voice",
    "link_refreshes": 0,
    "look": "",
    "mechanism": "recipe hack",
@@ -105587,6 +105589,7 @@
   },
   "IB-1193": {
    "added_at": "2026-12-19T05:36:38Z",
+   "age_note": "",
    "approved": false,
    "asset_note": "",
    "asset_tries": 0,
@@ -105598,6 +105601,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": true,
    "fingerprint": "41f9f73200ff4aa2",
    "first_test": "Run Instagram Story poll to 2k followers; measure vote participation and comments",
    "fit": 85,
@@ -105609,6 +105613,7 @@
    "id": "IB-1193",
    "idea": 68,
    "kind": "social post",
+   "lane": "community voice",
    "link_refreshes": 0,
    "look": "",
    "mechanism": "side‑by‑side challenge",
