@@ -1,15 +1,10 @@
 {
  "cursor": {
-  "instagram": 71,
-  "meta_ads": 782,
-  "tiktok": 119
+  "instagram": 73,
+  "meta_ads": 797,
+  "tiktok": 121
  },
  "days": {
-  "2026-12-05": {
-   "instagram": 2,
-   "meta_ads": 97,
-   "tiktok": 2
-  },
   "2026-12-06": {
    "instagram": 3,
    "meta_ads": 48,
@@ -67,17 +62,15 @@
   "2026-12-18": {
    "instagram": 1,
    "tiktok": 1
+  },
+  "2026-12-19": {
+   "instagram": 2,
+   "meta_ads": 15,
+   "tiktok": 2
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-10T22:51:31Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: danvalapar Amamos Snoopy ☝️ #snoopy #peanuts #girls",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-11T11:49:40Z",
     "by": "acceptance",
@@ -140,23 +133,16 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: elba_rose_joshy_ 👀 sun kissed ☀️ #explore #insta…",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-19T02:39:53Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ],
   "meta_ads": [
-   {
-    "at": "2026-12-13T06:59:13Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-13T06:59:13Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
    {
     "at": "2026-12-13T06:59:13Z",
     "by": "collect",
@@ -212,16 +198,23 @@
     "detail": "Collect read 10 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-19T02:39:53Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-19T02:39:53Z",
+    "by": "collect",
+    "detail": "Collect read 8 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ],
   "tiktok": [
-   {
-    "at": "2026-12-10T22:51:31Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: comedy.store4 #cop #bodycam #pattymayo",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-11T11:49:40Z",
     "by": "acceptance",
@@ -284,34 +277,41 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: ygrkb He’s a good father #movie #edit #fyp #palmer…",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-19T02:39:53Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ]
  },
  "last": {
-  "instagram": "2026-12-18T03:36:59Z",
-  "meta_ads": "2026-12-16T10:52:42Z",
-  "tiktok": "2026-12-18T03:36:59Z"
+  "instagram": "2026-12-19T02:39:53Z",
+  "meta_ads": "2026-12-19T02:39:53Z",
+  "tiktok": "2026-12-19T02:39:53Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-18T03:36:59Z",
-   "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: elba_rose_joshy_ 👀 sun kissed ☀️ #explore #insta…",
-   "pages": 1,
+   "at": "2026-12-19T02:39:53Z",
+   "by": "collect",
+   "detail": "Collect read 2 page(s)",
+   "pages": 0,
    "state": "ok"
   },
   "meta_ads": {
-   "at": "2026-12-16T10:52:42Z",
+   "at": "2026-12-19T02:39:53Z",
    "by": "collect",
-   "detail": "Collect read 10 page(s)",
+   "detail": "Collect read 8 page(s)",
    "pages": 0,
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-18T03:36:59Z",
-   "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: ygrkb He’s a good father #movie #edit #fyp #palmer…",
-   "pages": 1,
+   "at": "2026-12-19T02:39:53Z",
+   "by": "collect",
+   "detail": "Collect read 2 page(s)",
+   "pages": 0,
    "state": "ok"
   }
  }

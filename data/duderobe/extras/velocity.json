@@ -4,11 +4,11 @@
   "enough": true,
   "events": 513,
   "momentum": 7.309,
-  "note": "speeding up: 401 event(s) in the last 2 weeks against 54 in the 2 before, over 5 week(s) of history",
+  "note": "speeding up: 401 event(s) in the last 2 weeks against 54 in the 2 before, over 6 week(s) of history",
   "score": 0.96,
   "sites": 14,
-  "velocity": 62.3,
-  "weeks": 5
+  "velocity": 49.343,
+  "weeks": 6
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
  "sites": {
@@ -106,10 +106,10 @@
    "direction": "steady",
    "enough": true,
    "momentum": 1.036,
-   "note": "steady: 56 event(s) in the last 2 weeks against 54 in the 2 before, over 5 week(s) of history",
+   "note": "steady: 56 event(s) in the last 2 weeks against 54 in the 2 before, over 6 week(s) of history",
    "score": 0.514,
-   "velocity": -5.8,
-   "weeks": 5
+   "velocity": 0.571,
+   "weeks": 6
   },
   "X Suit": {
    "direction": "unknown",
@@ -139,5 +139,5 @@
    "weeks": 1
   }
  },
- "updated": "2026-12-18T10:24:14Z"
+ "updated": "2026-12-19T03:12:44Z"
 }

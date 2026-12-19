@@ -1,11 +1,11 @@
 {
  "ads": 971,
- "at": "2026-12-18T10:21:56Z",
+ "at": "2026-12-19T03:10:53Z",
  "by_basis": {},
  "lines": [
   "Public engagement matched to 0 of 971 ad(s) (0% coverage); a proxy only.",
   "Why: 275 of the 971 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 4 Page(s) have both ads and 3+ collected posts; barefootdreams: 12 posts, median 11 reactions / 1 comments / 1 shares, 81 ad(s); cozyearth: 9 posts, median 8 reactions / 9 comments / 2 shares, 73 ad(s); chubbies: 15 posts, median 6 reactions / 0 comments / 0 shares, 68 ad(s); duderobe: 16 posts, median 2.5 reactions / 1 comments / 0 shares, 37 ad(s)",
+  "Page-level signal (not a per-ad match): 4 Page(s) have both ads and 3+ collected posts; barefootdreams: 15 posts, median 11 reactions / 1 comments / 1 shares, 81 ad(s); cozyearth: 9 posts, median 8 reactions / 9 comments / 2 shares, 73 ad(s); chubbies: 18 posts, median 6 reactions / 0 comments / 0 shares, 68 ad(s); duderobe: 16 posts, median 2.5 reactions / 1 comments / 0 shares, 37 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
@@ -16,13 +16,13 @@
  "page_level": [
   {
    "ads": 81,
-   "median_comments": 1.0,
-   "median_engagement": 16.0,
-   "median_reactions": 11.0,
-   "median_shares": 1.0,
+   "median_comments": 1,
+   "median_engagement": 16,
+   "median_reactions": 11,
+   "median_shares": 1,
    "own": false,
    "page": "barefootdreams",
-   "posts": 12
+   "posts": 15
   },
   {
    "ads": 73,
@@ -36,13 +36,13 @@
   },
   {
    "ads": 68,
-   "median_comments": 0,
-   "median_engagement": 7,
-   "median_reactions": 6,
-   "median_shares": 0,
+   "median_comments": 0.0,
+   "median_engagement": 7.0,
+   "median_reactions": 6.0,
+   "median_shares": 0.0,
    "own": false,
    "page": "chubbies",
-   "posts": 15
+   "posts": 18
   },
   {
    "ads": 37,

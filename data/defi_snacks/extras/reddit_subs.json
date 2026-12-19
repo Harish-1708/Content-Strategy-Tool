@@ -2,7 +2,7 @@
  "HealthyFood": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "Superfoods": {
   "dropped": 0,
@@ -27,26 +27,26 @@
  "healthysnacks": {
   "dropped": 1,
   "kept": 3,
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "keto": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "paleo": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "snackexchange": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "snacks": {
-  "dropped": 40,
+  "dropped": 60,
   "kept": 4,
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  }
 }
