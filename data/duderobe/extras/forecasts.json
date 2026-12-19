@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T15:04:36Z",
+ "at": "2026-12-19T06:52:59Z",
  "backtest": {
   "gate": "NOT ENOUGH SERIES",
   "model_wins": 0,
@@ -205,162 +205,6 @@
   },
   {
    "change": 0.0,
-   "id": "IB-0921",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0922",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0923",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0924",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0925",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0926",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0927",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0928",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0929",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0930",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0931",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0932",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0933",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0934",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0935",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0936",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0937",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0938",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0939",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0940",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0941",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0942",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0943",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0944",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0945",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
-   "id": "IB-0946",
-   "signal": "",
-   "timeliness": "unknown"
-  },
-  {
-   "change": 0.0,
    "id": "IB-0947",
    "signal": "",
    "timeliness": "unknown"
@@ -554,6 +398,162 @@
   {
    "change": 0.0,
    "id": "IB-0980",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0981",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0982",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0983",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0984",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0985",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0986",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0987",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0988",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0989",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0990",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0991",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0992",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0993",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0994",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0995",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0996",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0997",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0998",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-0999",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1000",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1001",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1002",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1003",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1004",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1005",
+   "signal": "",
+   "timeliness": "unknown"
+  },
+  {
+   "change": 0.0,
+   "id": "IB-1006",
    "signal": "",
    "timeliness": "unknown"
   }
