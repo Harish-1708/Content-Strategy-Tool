@@ -1328,7 +1328,7 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/13_53449bbd-5771-4631-8070-209e0ef7995b.png?v=1763865041",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Size_Guide_Chart.png?v=1778533325"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "",
    "materials": "cotton 60%; poly 36%; spandex 4%",
    "missing_expected": [
@@ -1452,7 +1452,7 @@
      "title": "2XL / Bordeaux"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755991556207,
      "options": [
@@ -8555,7 +8555,7 @@
    "variant_count": 7,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753238782063,
      "options": [
