@@ -1,0 +1,187 @@
+{
+ "ask": "Create brief from IB-1017 Use",
+ "brief": "defi-snacks-baseline",
+ "built_by": "the pool (lane brief_json), revised by cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "[written by the tool from the ask] The people the ask is aimed at: Create brief from IB-1017 Use",
+  "concepts": [
+   {
+    "alt_hook": "The Replacement for your current snack",
+    "angle": "heart health",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Learn more about our snacks",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "If this is your snack, then watch",
+    "name": "Heart Health Benefits",
+    "never": [
+     "mentioning specific ingredients",
+     "using a fast pace"
+    ],
+    "product": "2-flavor-crispy-superfood-patty-variety-pack",
+    "quote": {
+     "attribution": "A customer, 2026-10-06 (storefront.trustshop.io (found by watching the product page's own requests), 5 stars, RV-6c2e6eb5)",
+     "review_id": "RV-6c2e6eb5",
+     "text": "I. Love it. A. Little more. Peanut butter for taste. I did not taste the peanut butter it's good I. Love 😘 it"
+    },
+    "reference_links": [
+     {
+      "id": "IB-1017",
+      "url": "https://www.instagram.com/p/DdhsEz4Io6P/"
+     }
+    ],
+    "references": [
+     "IB-1017"
+    ],
+    "script": "Our snacks are a delicious way to support your heart health\nBy choosing a snack that is good for you\nProof needed: how our snacks support heart health\nOur snacks are a great option for those looking for a healthy snack",
+    "size": "9:16 1080x1920",
+    "tests": "The impact of animation on engagement",
+    "visual_direction": "Cinematic animation showing how snacks can support heart health"
+   }
+  ],
+  "deliverables": [],
+  "done_when": [
+   "All 1 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [],
+  "dos": [],
+  "framing": {
+   "alternatives": [
+    "self"
+   ],
+   "confidence": 0.8,
+   "decision": "buyer",
+   "who": "the person deciding to buy",
+   "why": "the ask is to create a brief for the buyer"
+  },
+  "held_back": [],
+  "held_claims": [],
+  "key_message": "[written by the tool from the ask] The one idea the ask names: Create brief from IB-1017 Use",
+  "kind": "video",
+  "notes_for_creators": "The ask is to create a brief from IB-1017 Use. The concepts should confirm the ask and not make any unverifiable health claims. The language should be specific and not vague.",
+  "objective": "[written by the tool from the ask] Deliver what the ask requests: Create brief from IB-1017 Use",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-19T07:26:08Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "crispy superfood patty",
+    "protein superfood shake",
+    "dark chocolate snack",
+    "milk chocolate bite",
+    "peanut butter patty",
+    "healthy chocolate snack",
+    "superfood variety pack",
+    "pink himalayan salt shake",
+    "matcha chocolate shake",
+    "sweet protein snack"
+   ],
+   "title": "crispy superfood snacks, protein shakes, and sweet bites"
+  },
+  "title": "Cinematic Animation for Heart Health",
+  "tone": ""
+ },
+ "created": "2026-12-19T16:36:13Z",
+ "drive_link": "https://drive.google.com/file/d/1ndBRJv4EBxVaAzzJf5NbPWoxJQUoe-jR/view",
+ "framing": {
+  "alternatives": [
+   "self"
+  ],
+  "confidence": 0.8,
+  "decision": "buyer",
+  "who": "the person deciding to buy",
+  "why": "the ask is to create a brief for the buyer"
+ },
+ "framing_gaps": [],
+ "id": "BR-0002",
+ "items": [
+  "IB-1017"
+ ],
+ "models": [
+  "the pool (lane brief_json), revised by cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "missing field(s) objective, audience, key_message: one short field-level call was tried and failed (this brief's time budget ended while the writer call was still running (it was given up after 90 sec); they stay empty and stay rule errors",
+  "field(s) objective, audience, key_message were still empty after the short field call: filled from the ask's own words and labelled 'written by the tool' (no model line, nothing invented)",
+  "variety: no customer quote is repeated inside this brief or against 2 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-6c2e6eb5",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-7c6325bc",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json): groq/openai/gpt-oss-120b",
+  "framing record was missing: written from the concepts' own framing labels",
+  "framing record was missing: written from the concepts' own framing labels",
+  "one repair pass: 0 rule error(s) and 0 warning(s) left (rules and claims); validator bank: 0 error(s) and 2 warning(s) (hook_no_formula); reviewer: unclear; status ready (the same sentence the summary line gives, after the validator bank and the reviewer ran)",
+  "SEO terms: fresh (0 day(s) old, cadence 14); 10 term(s) from kilo/nvidia/nemotron-3.5-super-vl:free",
+  "hook repair: 2 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c1.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c2.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it )",
+  "validator bank: 0 error(s) and 2 warning(s) (hook_no_formula)",
+  "independent review: revise; Concept 1 Hook: Hook does not confirm the ask, which is to create a brief; Concept 1 Script: Health claim about reducing cholesterol is unverifiable; Concept 1 Script and Concept 2 Script: Uses vague language such as \"high-quality ingredients\" and \"great way to support overall wellness\"",
+  "missing field(s) objective, audience, key_message: one short field-level call was tried and failed (this brief's time budget ended while the reviser 1 call was still running (it was given up after 90 ); they stay empty and stay rule errors",
+  "field(s) objective, audience, key_message were still empty after the short field call: filled from the ask's own words and labelled 'written by the tool' (no model line, nothing invented)",
+  "variety: no customer quote is repeated inside this brief or against 2 quote(s) in the brand's saved briefs (0 replaced)",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "hook repair: 2 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c1.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c1.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it )",
+  "validator bank: 0 error(s) and 2 warning(s) (hook_no_formula)",
+  "independent review: unclear",
+  "automatic revision 1: 0 error(s) and no revise verdict left (was 0 and a revise verdict)",
+  "time spent: writer 581s, hook repair 240s, reviewer 47s, checks and reviewer 287s, hook repair 240s, reviewer 55s, automatic revision 1 794s; budget 35 minute(s)",
+  "references used: 1 of 1 approved item(s): IB-1017 (https://www.instagram.com/p/DdhsEz4Io6P/)",
+  "ONLY ONE approved Idea Bank item exists for this brand, so every concept rests on the same reference: variety across references cannot be proven from one. Approve more items (set Decision to Approve on the Idea Bank tab) to get a different reference per concept.",
+  "images placed in the Word file: 1 (from 1 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {},
+  "problems": [],
+  "verdict": "unclear"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "groq/openai/gpt-oss-120b",
+   "kilo/kilo-auto/free"
+  ],
+  "reviser": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ],
+  "writer": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "groq/openai/gpt-oss-120b"
+  ]
+ },
+ "rules_digest": "a8ef6f6f733d",
+ "rules_version": 1,
+ "status": "ready",
+ "title": "Cinematic Animation for Heart Health",
+ "used_items": [
+  "IB-1017"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Heart Health Benefits) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Heart Health Benefits) alt hook"
+  }
+ ],
+ "violations": []
+}

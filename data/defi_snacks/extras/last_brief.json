@@ -1,28 +1,26 @@
 {
  "brief": {
-  "audience": "Fitness enthusiasts and health‑conscious snackers who browse Instagram for snack ideas",
+  "audience": "[written by the tool from the ask] The people the ask is aimed at: Create brief from IB-1017 Use",
   "concepts": [
    {
-    "alt_hook": "Stop ignoring superfood benefits. Choose sprouted buckwheat snacks.",
-    "angle": "show snack's superfood link to heart",
+    "alt_hook": "The Replacement for your current snack",
+    "angle": "heart health",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Visit defi‑snacks.com to see the collection",
+    "cta": "Learn more about our snacks",
     "format": "30 second vertical video",
     "framing": "buyer",
-    "hook": "Nobody tells you that your snack can support heart health",
-    "name": "Heart‑Healthy Bite Animation",
+    "hook": "If this is your snack, then watch",
+    "name": "Heart Health Benefits",
     "never": [
-     "never use health claim language",
-     "never display price information",
-     "never show animated heart as medical diagram",
-     "never imply cholesterol reduction"
+     "mentioning specific ingredients",
+     "using a fast pace"
     ],
-    "product": "defi-chocolate-crispy-superfood-bite",
+    "product": "2-flavor-crispy-superfood-patty-variety-pack",
     "quote": {
-     "attribution": "A customer, 2026-10-30 (storefront.trustshop.io (found by watching the product page's own requests), 5 stars, RV-5cdbf339)",
-     "review_id": "RV-5cdbf339",
-     "text": "These bites are the perfect way to fight those sweet tooth cravings!! The perfect one bite, well maybe two bite, snack!!"
+     "attribution": "A customer, 2026-10-06 (storefront.trustshop.io (found by watching the product page's own requests), 5 stars, RV-6c2e6eb5)",
+     "review_id": "RV-6c2e6eb5",
+     "text": "I. Love it. A. Little more. Peanut butter for taste. I did not taste the peanut butter it's good I. Love 😘 it"
     },
     "reference_links": [
      {
@@ -33,87 +31,37 @@
     "references": [
      "IB-1017"
     ],
-    "script": "Opening shot: a DEFI Chocolate Crispy Superfood Bite spins into view.\nAnimated particles of sprouted buckwheat swirl around the bite.\nCut to a stylized heart shape pulsing gently.\nText overlay: \"Superfood ingredients\".\nProof needed: cholesterol benefit.\nClose‑up of the bite breaking, revealing chocolate.\nEnd frame: brand logo and website URL.",
+    "script": "Our snacks are a delicious way to support your heart health\nBy choosing a snack that is good for you\nProof needed: how our snacks support heart health\nOur snacks are a great option for those looking for a healthy snack",
     "size": "9:16 1080x1920",
-    "tests": "Hook resonance vs alt hook",
-    "visual_direction": "Cinematic 3‑D animation with smooth camera pans, soft lighting, and a muted color palette that highlights the chocolate and buckwheat textures"
-   },
-   {
-    "alt_hook": "Mixing shakes used to take minutes. Now it takes seconds.",
-    "angle": "position shake as upgraded superfood option",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Explore the shake at defi‑snacks.com",
-    "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "This superfood shake replaced my ordinary protein powder.",
-    "name": "Superfood Shake Replacement",
-    "never": [
-     "never use stock footage of athletes",
-     "never include unverified health data",
-     "never show shake as meal replacement",
-     "never imply weight loss"
-    ],
-    "product": "dark-chocolate-pink-himalayan-salt-protein-superfood-shake",
-    "quote": {
-     "attribution": "A customer, 2026-10-22 (storefront.trustshop.io (found by watching the product page's own requests), 5 stars, RV-6f21b1c9)",
-     "review_id": "RV-6f21b1c9",
-     "text": "My son and I loved each flavor. He is excited to have additional protein snack to help reach his daily goals. Dark chocolate was my favorite. Great snack addition."
-    },
-    "reference_links": [
-     {
-      "id": "IB-1017",
-      "url": "https://www.instagram.com/p/DdhsEz4Io6P/"
-     }
-    ],
-    "references": [
-     "IB-1017"
-    ],
-    "script": "Opening frame: a plain protein shake powder bag fades out.\nA dark‑chocolate pink Himalayan salt protein superfood shake container slides in.\nAnimated sparkles represent sprouted buckwheat and protein blend.\nHeart icon glows as the shake is poured.\nText overlay: \"Superfood ingredients\".\nProof needed: heart health impact.\nFinal shot: shake being sipped, brand logo appears.",
-    "size": "9:16 1080x1920",
-    "tests": "Compare engagement of replacement hook vs time collapse hook",
-    "visual_direction": "Fast‑paced motion graphics with vibrant pink and dark chocolate tones, using fluid transitions to emphasize the swap"
+    "tests": "The impact of animation on engagement",
+    "visual_direction": "Cinematic animation showing how snacks can support heart health"
    }
   ],
-  "deliverables": [
-   "3 Instagram vertical videos 9:16 1080x1920, each 30 seconds, with motion graphics and sound from first frame"
-  ],
+  "deliverables": [],
   "done_when": [
-   "All 2 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "All 1 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
    "Every concept is delivered at its own size: 9:16 1080x1920",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
-  "donts": [
-   "Make health or performance claims",
-   "Mention price or discounts",
-   "Use banned words or em dash",
-   "Invent ingredients or facts",
-   "Include copyrighted music without clearance"
-  ],
-  "dos": [
-   "Use brand colors and logo",
-   "Show only product name and ingredients as listed",
-   "Keep animation cinematic and smooth",
-   "Include proof placeholder where needed",
-   "End with clear CTA to website"
-  ],
+  "donts": [],
+  "dos": [],
   "framing": {
    "alternatives": [
-    "recipient"
+    "self"
    ],
    "confidence": 0.8,
    "decision": "buyer",
-   "who": "the person deciding to purchase DEFI Snacks for themselves or their household",
-   "why": "The ask requests paid ad concepts from IB-1017 for Instagram; the brand's beachhead segment is fitness enthusiasts who buy for themselves; the reference shows cinematic animation for health benefits, typical of direct-response ads targeting purchasers."
+   "who": "the person deciding to buy",
+   "why": "the ask is to create a brief for the buyer"
   },
   "held_back": [],
   "held_claims": [],
-  "key_message": "DEFI Snacks feature real chocolate superfood snacks that can be part of a heart‑healthy routine",
+  "key_message": "[written by the tool from the ask] The one idea the ask names: Create brief from IB-1017 Use",
   "kind": "video",
-  "notes_for_creators": "Follow the cinematic style of reference IB-1017, keep pace similar to the measured shot length, use sound from the first frame, and insert 'proof needed: ...' where a health benefit would be shown. Ensure all script lines are separate lines and avoid any health claim language.",
-  "objective": "Raise awareness of DEFI Snacks' superfood ingredients and their role in a heart‑healthy lifestyle through cinematic Instagram videos",
+  "notes_for_creators": "The ask is to create a brief from IB-1017 Use. The concepts should confirm the ask and not make any unverifiable health claims. The language should be specific and not vague.",
+  "objective": "[written by the tool from the ask] Deliver what the ask requests: Create brief from IB-1017 Use",
   "offer": "",
   "offer_placement": "",
   "seo": {
@@ -134,19 +82,12 @@
    ],
    "title": "crispy superfood snacks, protein shakes, and sweet bites"
   },
-  "title": "Defi Snacks - Superfood Heart Health Instagram Campaign",
-  "tone": "Energetic, cinematic, informative"
+  "title": "Cinematic Animation for Heart Health",
+  "tone": ""
  },
- "created": "2026-12-19T07:26:08Z",
- "id": "BR-0001",
- "status": "needs review",
- "title": "Defi Snacks - Superfood Heart Health Instagram Campaign",
- "violations": [
-  {
-   "message": "NEEDS_REVIEW: \"never imply weight loss\": a statement that can be checked, and no verified claim or approved canon covers it",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 2 (Superfood Shake Replacement) never"
-  }
- ]
+ "created": "2026-12-19T16:36:13Z",
+ "id": "BR-0002",
+ "status": "ready",
+ "title": "Cinematic Animation for Heart Health",
+ "violations": []
 }
