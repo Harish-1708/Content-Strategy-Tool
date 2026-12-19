@@ -172,11 +172,11 @@ jobs:
         run: |
           set -o pipefail
           case "$ACTION" in
-            probe-transcribe) python -m contentintel stage --action probe-transcribe 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
-            transcribe) python -m contentintel stage --action transcribe --brand "$BRAND" --url "$URL" --source "$SOURCE" --language "$LANGUAGE" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
-            agent-browser-trial) python -m contentintel agent-browser-trial --site "$TRIAL_SITE" --url "$URL" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
-            engine-proof) python -m contentintel.engines proof $(echo "$BAKEOFF_URLS" | tr ',' ' ') 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
-            bakeoff) python -m contentintel stage --action bakeoff --bakeoff-urls "$BAKEOFF_URLS" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" ;;
+            probe-transcribe) python -m contentintel stage --action probe-transcribe 2>&1 | bash .github/scripts/result-first-tee.sh ;;
+            transcribe) python -m contentintel stage --action transcribe --brand "$BRAND" --url "$URL" --source "$SOURCE" --language "$LANGUAGE" 2>&1 | bash .github/scripts/result-first-tee.sh ;;
+            agent-browser-trial) python -m contentintel agent-browser-trial --site "$TRIAL_SITE" --url "$URL" 2>&1 | bash .github/scripts/result-first-tee.sh ;;
+            engine-proof) python -m contentintel.engines proof $(echo "$BAKEOFF_URLS" | tr ',' ' ') 2>&1 | bash .github/scripts/result-first-tee.sh ;;
+            bakeoff) python -m contentintel stage --action bakeoff --bakeoff-urls "$BAKEOFF_URLS" 2>&1 | bash .github/scripts/result-first-tee.sh ;;
           esac
 
       - name: Keep the engine-proof debug (per engine - words, check-word context, start of the visible text)

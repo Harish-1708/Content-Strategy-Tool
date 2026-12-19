@@ -51,7 +51,7 @@ jobs:
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           { echo "### Google Sheets"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sheets "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sheets "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

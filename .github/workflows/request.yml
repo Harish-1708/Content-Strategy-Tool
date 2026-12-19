@@ -214,7 +214,7 @@ jobs:
             if [ -n "$CHANGES" ]; then args+=(--changes "$CHANGES"); fi
           fi
           { echo "### Request ($ACTION)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel request "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel request "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -240,7 +240,7 @@ jobs:
         run: |
           set +e
           { echo "### Google Sheets"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sheets --brand "$BRAND" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sheets --brand "$BRAND" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -257,7 +257,7 @@ jobs:
         run: |
           set +e
           { echo "### Google Doc (Deep Research reports)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel docs --brand "$BRAND" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel docs --brand "$BRAND" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

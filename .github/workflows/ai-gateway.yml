@@ -91,7 +91,7 @@ jobs:
         shell: bash
         run: |
           { echo "### Real pinned gateway with a fake model (mock-provider result)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai smoke --gateway-dir gateway-src 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ai smoke --gateway-dir gateway-src 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -100,15 +100,15 @@ jobs:
         shell: bash
         run: |
           { echo "### What would run, for internal data (no call is made)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai plan --data-class internal 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ai plan --data-class internal 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Scripted stand-in check (MOCK result)
         shell: bash
         run: |
           { echo "### Scripted stand-in (mock): proves our code only"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai eval 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ai check 2>&1 | bash .github/scripts/result-first-tee.sh
+          python -m contentintel ai eval 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
   live:
@@ -184,7 +184,7 @@ jobs:
         shell: bash
         run: |
           { echo "### Providers switched on"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai providers 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ai providers 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Live check (LIVE result)
@@ -216,7 +216,7 @@ jobs:
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ "$STRICT" = "true" ]; then args+=(--strict); fi
           { echo "### Live check (real calls)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai check "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ai check "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -238,7 +238,7 @@ jobs:
         run: |
           set +e
           { echo "### Provider model lists (read-only)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai catalog 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ai catalog 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -269,7 +269,7 @@ jobs:
           args=(--live)
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           { echo "### Live evaluation (real calls)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai eval "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ai eval "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -279,7 +279,7 @@ jobs:
         shell: bash
         run: |
           { echo "### AI usage and spending"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai usage 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ai usage 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save the results

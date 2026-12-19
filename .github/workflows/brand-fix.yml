@@ -32,7 +32,7 @@ jobs:
           set -o pipefail
           { echo "### Brand fix"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
-          python -m contentintel.brand_guard 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel.brand_guard 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 

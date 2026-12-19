@@ -101,7 +101,7 @@ jobs:
           [ "$KEEP_IN_DRIVE" = "false" ] && flag="$flag --no-keep-in-drive"
           { echo "### Storyboard"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
-          python -m contentintel intel --action storyboard --brand "$BRAND" --brief-id "$BRIEF_ID" --concept "${CONCEPT:-0}" $flag 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel intel --action storyboard --brand "$BRAND" --brief-id "$BRIEF_ID" --concept "${CONCEPT:-0}" $flag 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 

@@ -120,7 +120,7 @@ jobs:
           if [ "$PLATFORM" != "all" ]; then args+=(--key "$PLATFORM"); fi
           if [ -n "$READ_URL" ]; then args+=(--url "$READ_URL"); fi
           { echo "### Stored login sessions"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -159,7 +159,7 @@ jobs:
         run: |
           set +e
           out="$(python -m contentintel observatory sessions --all --what password-eligible 2>&1)"
-          echo "$out" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$out" | bash .github/scripts/result-first-tee.sh
           for p in $(echo "$out" | sed -n 's/^sessions: \([a-z]*\): password backup ELIGIBLE.*/\1/p'); do
             if [ "$AUTO_BACKUP" = "true" ]; then
               echo "starting the password backup for $p"

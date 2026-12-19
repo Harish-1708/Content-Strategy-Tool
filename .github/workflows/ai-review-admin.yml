@@ -43,7 +43,7 @@ jobs:
           code=0
           args=(ai review --correct-reasons)
           if [ "$CONFIRM_REWRITE" = "true" ]; then args+=(--confirm-rewrite); fi
-          python -m contentintel "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
@@ -52,7 +52,7 @@ jobs:
           set -o pipefail
           { echo "### AI review queue: the pile"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
-          python -m contentintel ai review --pile 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel ai review --pile 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 

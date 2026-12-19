@@ -86,7 +86,7 @@ jobs:
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ "$APPLY" = "true" ]; then args+=(--apply); fi
           { echo "### Pool retest"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -u -m contentintel ai rank "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -u -m contentintel ai rank "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

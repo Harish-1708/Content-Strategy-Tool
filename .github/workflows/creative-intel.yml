@@ -50,7 +50,7 @@ jobs:
           set -o pipefail
           { echo "### Formula library refresh"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
-          python -m contentintel intel --action refresh-library 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel intel --action refresh-library 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
@@ -63,7 +63,7 @@ jobs:
           set -o pipefail
           { echo "### Creative intelligence"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
-          python -m contentintel intel --action "${ACTION:-report}" --brand "${BRAND:-all}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel intel --action "${ACTION:-report}" --brand "${BRAND:-all}" 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
@@ -74,7 +74,7 @@ jobs:
           set -o pipefail
           { echo "### AI usage and the reconcile gate"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
-          python -m contentintel ai usage 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel ai usage 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 

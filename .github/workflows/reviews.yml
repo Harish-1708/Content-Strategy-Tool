@@ -93,7 +93,7 @@ jobs:
           if [ -n "$FILE" ]; then args+=(--file "$FILE"); fi
           if [ "$FORCE" = "true" ]; then args+=(--force); fi
           if [ "$CONFIRM_REWRITE" = "true" ]; then args+=(--confirm-rewrite); fi
-          python -m contentintel "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 

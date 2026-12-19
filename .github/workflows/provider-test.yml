@@ -56,7 +56,7 @@ jobs:
         run: |
           set +e
           { echo "### Provider connection test"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ai connect --live 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ai connect --live 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

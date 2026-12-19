@@ -94,7 +94,7 @@ jobs:
           set -o pipefail
           { echo "### Footage"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
-          python -m contentintel footage --action "${ACTION:-fetch_and_scan}" --brand "${BRAND:-all}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          python -m contentintel footage --action "${ACTION:-fetch_and_scan}" --brand "${BRAND:-all}" 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 

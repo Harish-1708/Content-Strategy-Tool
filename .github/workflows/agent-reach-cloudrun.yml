@@ -92,7 +92,7 @@ jobs:
             --execution-environment gen2 --cpu 2 --memory 4Gi --timeout 300 --concurrency 1 --max-instances 1 --min-instances 0 \
             --set-secrets "$mounts" --quiet
           url="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')"
-          { echo "### Agent-Reach on Cloud Run is deployed"; echo; echo "Service address (put it in the repository secret AGENT_REACH_URL): \`$url\`"; echo; echo "Image: \`$image\`"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo "### Agent-Reach on Cloud Run is deployed"; echo; echo "Service address (put it in the repository secret AGENT_REACH_URL): \`$url\`"; echo; echo "Image: \`$image\`"; } | bash .github/scripts/result-first-tee.sh
 
       - name: Status
         if: inputs.action == 'status'
@@ -104,14 +104,14 @@ jobs:
           set -uo pipefail
           gcloud config set project "$GCP_PROJECT_ID" >/dev/null
           if ! gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)' > /tmp/url 2>/tmp/err; then
-            echo "The service is not deployed yet (run this workflow with action: deploy). $(tr '\n' ' ' < /tmp/err | cut -c1-200)" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "The service is not deployed yet (run this workflow with action: deploy). $(tr '\n' ' ' < /tmp/err | cut -c1-200)" | bash .github/scripts/result-first-tee.sh
             exit 0
           fi
           url="$(cat /tmp/url)"
-          { echo "### Agent-Reach on Cloud Run"; echo; echo "Address: \`$url\`"; } | tee -a "$GITHUB_STEP_SUMMARY"
-          gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.latestReadyRevisionName,status.conditions[0].status)' | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo "### Agent-Reach on Cloud Run"; echo; echo "Address: \`$url\`"; } | bash .github/scripts/result-first-tee.sh
+          gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.latestReadyRevisionName,status.conditions[0].status)' | bash .github/scripts/result-first-tee.sh
           token="$(gcloud auth print-identity-token 2>/dev/null || true)"
           if [ -n "$token" ]; then auth=(-H "Authorization: Bearer $token"); else auth=(); fi
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          curl -sS --max-time 60 "${auth[@]}" "$url/healthz" | tee -a "$GITHUB_STEP_SUMMARY" || echo "the service did not answer" | tee -a "$GITHUB_STEP_SUMMARY"
+          curl -sS --max-time 60 "${auth[@]}" "$url/healthz" | bash .github/scripts/result-first-tee.sh || echo "the service did not answer" | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"

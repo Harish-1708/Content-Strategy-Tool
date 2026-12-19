@@ -48,7 +48,7 @@ jobs:
           args=(--all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Catalogue sync"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sync "${args[@]}" --sitemap 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sync "${args[@]}" --sitemap 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -67,7 +67,7 @@ jobs:
           args=(--all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Google Sheets"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sheets "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sheets "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
