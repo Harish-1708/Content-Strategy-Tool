@@ -24,6 +24,13 @@
    "new": 35,
    "spent": 87,
    "when": "2026-12-19T13:34:08Z"
+  },
+  {
+   "asked": 9,
+   "kept": 5,
+   "new": 5,
+   "spent": 0,
+   "when": "2026-12-19T15:07:41Z"
   }
  ],
  "method/SECONDARY (AI loop)": [
@@ -33,6 +40,13 @@
    "new": 0,
    "spent": 0,
    "when": "2026-12-19T13:34:08Z"
+  },
+  {
+   "asked": 0,
+   "kept": 0,
+   "new": 0,
+   "spent": 0,
+   "when": "2026-12-19T15:07:41Z"
   }
  ],
  "route/defi_snacks/collector: instagram via apify": [
@@ -42,6 +56,13 @@
    "new": 10,
    "spent": 22,
    "when": "2026-12-19T13:34:08Z"
+  },
+  {
+   "asked": 1,
+   "kept": 1,
+   "new": 1,
+   "spent": 1,
+   "when": "2026-12-19T15:07:41Z"
   }
  ],
  "route/defi_snacks/collector: meta_ads via browser": [
@@ -51,6 +72,15 @@
    "new": 3,
    "spent": 15,
    "when": "2026-12-19T13:34:08Z"
+  }
+ ],
+ "route/defi_snacks/collector: reddit via archive": [
+  {
+   "asked": 7,
+   "kept": 4,
+   "new": 4,
+   "spent": 7,
+   "when": "2026-12-19T15:07:41Z"
   }
  ],
  "route/defi_snacks/collector: tiktok via apify": [
@@ -87,6 +117,15 @@
    "new": 3,
    "spent": 11,
    "when": "2026-12-19T13:34:08Z"
+  }
+ ],
+ "route/swoveralls/collector: facebook via browser": [
+  {
+   "asked": 1,
+   "kept": 0,
+   "new": 0,
+   "spent": 1,
+   "when": "2026-12-19T15:07:41Z"
   }
  ]
 }
