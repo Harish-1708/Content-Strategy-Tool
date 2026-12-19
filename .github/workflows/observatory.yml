@@ -216,7 +216,7 @@ jobs:
         continue-on-error: true
         shell: bash
         run: |
-          python -m contentintel observatory connections --all --what install --key agent_reach 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel observatory connections --all --what install --key agent_reach 2>&1 | bash .github/scripts/result-first-tee.sh
 
       - name: Install the isolated Scrapling environment
         if: ${{ inputs.scrapling || inputs.browsers || inputs.action == 'monitor' || github.event_name == 'schedule' || (inputs.action == 'corpus' && (inputs.what == 'crawl' || inputs.what == 'deepread')) || (inputs.action == 'connections' && (inputs.what == 'check' || inputs.what == 'install')) }}
@@ -295,11 +295,11 @@ jobs:
           set +e
           # FOLLOW-UP 50 D7 (Observatory #69 showed no judge verdicts and said nothing about why): the first line of the summary says whether THIS dispatch is a judge pass.
           if [ "$ACTION" = "judge" ] && [ "$WHAT" = "run" ]; then
-            echo "judge pass: YES: this dispatch (action=judge, what=run) judges the waiting candidates now; the verdict, throughput and aged-out lines follow." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "judge pass: YES: this dispatch (action=judge, what=run) judges the waiting candidates now; the verdict, throughput and aged-out lines follow." | bash .github/scripts/result-first-tee.sh
           elif [ "$ACTION" = "judge" ]; then
-            echo "judge pass: NO: action=judge with what=${WHAT:-youtube} only lists or decides by hand; it judges nothing. For a judge pass dispatch action=judge, what=run." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "judge pass: NO: action=judge with what=${WHAT:-youtube} only lists or decides by hand; it judges nothing. For a judge pass dispatch action=judge, what=run." | bash .github/scripts/result-first-tee.sh
           else
-            echo "judge pass: NOT part of action=$ACTION: this action refreshes discovery (weak candidates are added, scores recomputed) and asks for no verdicts, so no verdict lines are expected. For a judge pass dispatch action=judge, what=run." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "judge pass: NOT part of action=$ACTION: this action refreshes discovery (weak candidates are added, scores recomputed) and asks for no verdicts, so no verdict lines are expected. For a judge pass dispatch action=judge, what=run." | bash .github/scripts/result-first-tee.sh
           fi
           args=("$ACTION")
           if [ -n "$BRAND" ]; then args+=(--brand "$BRAND"); else args+=(--all); fi
@@ -351,7 +351,7 @@ jobs:
           fi
           if [ "$SCRAPLING" = "true" ]; then export OBSERVATORY_ENGINE_PAGES=scrapling; fi
           { echo "### Observatory: $ACTION"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel observatory "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel observatory "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -361,7 +361,7 @@ jobs:
         shell: bash
         run: |
           { echo "### Collector health"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel health 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel health 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Was this run cancelled?
@@ -407,7 +407,7 @@ jobs:
           args=()
           if [ -n "${{ inputs.brand }}" ]; then args+=(--brand "${{ inputs.brand }}"); else args+=(--all); fi
           { echo "### Google Sheets"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sheets "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sheets "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

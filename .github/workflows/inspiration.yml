@@ -68,7 +68,7 @@ jobs:
         run: |
           set +e
           { echo "### Inspiration"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action inspire --brand all 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action inspire --brand all 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

@@ -149,10 +149,10 @@ jobs:
           esac
           { echo "### Connections"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           for key in "${keys[@]}"; do
-            python -m contentintel observatory connections --all --what install --key "$key" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "$key could not be installed: the platform's own version is used instead" | tee -a "$GITHUB_STEP_SUMMARY"
+            python -m contentintel observatory connections --all --what install --key "$key" 2>&1 | bash .github/scripts/result-first-tee.sh || echo "$key could not be installed: the platform's own version is used instead" | tee -a "$GITHUB_STEP_SUMMARY"
           done
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          ffmpeg -version | head -1 | tee -a "$GITHUB_STEP_SUMMARY" || true
+          ffmpeg -version | head -1 | bash .github/scripts/result-first-tee.sh || true
 
       - name: Read the gateway's own provider list (pool tool)
         if: inputs.tool == 'pool'
@@ -163,9 +163,9 @@ jobs:
           # F16 item 14(b): this is where the line comes from (a workflow step, not the pool module). It said NOTHING about why the clone failed; the reason (git's own last lines and its exit code) is now part of the line.
           out=$(git clone --depth 1 --branch "$tag" https://github.com/tashfeenahmed/freellmapi gateway-src 2>&1); rc=$?
           if [ "$rc" -eq 0 ]; then
-            echo "Gateway source $tag read: its own provider list is used." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "Gateway source $tag read: its own provider list is used." | bash .github/scripts/result-first-tee.sh
           else
-            echo "Gateway source could not be read: the built-in list of its providers is used instead. (tag $tag; git exit $rc: $(echo "$out" | tail -2 | tr '\n' ' ' | cut -c1-220))" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "Gateway source could not be read: the built-in list of its providers is used instead. (tag $tag; git exit $rc: $(echo "$out" | tail -2 | tr '\n' ' ' | cut -c1-220))" | bash .github/scripts/result-first-tee.sh
           fi
 
       - name: Run the tool
@@ -228,7 +228,7 @@ jobs:
             install) echo "Connections installed in the step above."; exit 0 ;;
           esac
           { echo "### ${TOOL}"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

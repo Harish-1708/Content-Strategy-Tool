@@ -178,7 +178,7 @@ jobs:
           if [ -n "$BRAND" ]; then args+=(--brand "$BRAND"); fi
           if [ "$PLAN" = "true" ]; then args+=(--plan); fi
           { echo "### Acceptance"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel acceptance "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel acceptance "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -212,10 +212,10 @@ jobs:
               "$RUNNER_TEMP/twscrape-env/bin/pip" install -q -r requirements-twscrape.txt
               export TWSCRAPE_PYTHON="$RUNNER_TEMP/twscrape-env/bin/python"
             fi
-            python -m contentintel observatory sessions --all --what check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+            python -m contentintel observatory sessions --all --what check 2>&1 | bash .github/scripts/result-first-tee.sh
             code=${PIPESTATUS[0]}
           else
-            python -m contentintel observatory sessions --all --what list 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+            python -m contentintel observatory sessions --all --what list 2>&1 | bash .github/scripts/result-first-tee.sh
             code=0
           fi
           echo '```' >> "$GITHUB_STEP_SUMMARY"
@@ -235,7 +235,7 @@ jobs:
         shell: bash
         run: |
           { echo "### Collector health"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel health 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel health 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Update Google Sheets
@@ -250,7 +250,7 @@ jobs:
         run: |
           set +e
           { echo "### Google Sheets"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sheets --all 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sheets --all 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

@@ -293,7 +293,7 @@ jobs:
           if [ "$IGNORE_COOLDOWN" = "true" ]; then args+=(--ignore-cooldown); fi
           if [ "$FRESH" = "true" ] && [ "$MODE" = "collect" ]; then args+=(--fresh); fi
           { echo "### Collect"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel collect "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel collect "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -316,7 +316,7 @@ jobs:
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Facebook Page posts"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel facebook "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel facebook "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -339,7 +339,7 @@ jobs:
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Reddit posts"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel reddit "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel reddit "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -353,7 +353,7 @@ jobs:
           set +e
           { echo "### Public engagement matched to ads"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           brand="${{ inputs.brand }}"
-          python -m contentintel learn --action engagement --brand "${brand:-all}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel learn --action engagement --brand "${brand:-all}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -379,7 +379,7 @@ jobs:
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Observatory findings"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel observatory-ideas "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel observatory-ideas "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -396,7 +396,7 @@ jobs:
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Trend velocity"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel velocity "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel velocity "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -425,7 +425,7 @@ jobs:
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           if [ "$MODE" = "tidy" ]; then args+=(--audit); fi
           { echo "### Idea Bank"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ideabank "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ideabank "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -441,7 +441,7 @@ jobs:
         run: |
           set +e
           { echo "### Idea Bank Drive check"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel ideabank --check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel ideabank --check 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -461,7 +461,7 @@ jobs:
           args=(--all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Google Sheets"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sheets "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sheets "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -480,7 +480,7 @@ jobs:
           args=(--all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Google Doc (Deep Research reports)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel docs "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel docs "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -496,7 +496,7 @@ jobs:
         run: |
           set +e
           { echo "### Google Doc check"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel docs --all --check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel docs --all --check 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -534,7 +534,7 @@ jobs:
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Secondary loop (AI)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action inspire "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action inspire "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -552,7 +552,7 @@ jobs:
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Secondary: AI scout items into the Idea Bank"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action secondary-intake "${args[@]}" 2>&1 | tee /tmp/secintake.log | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action secondary-intake "${args[@]}" 2>&1 | tee /tmp/secintake.log | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           echo "added=$(grep -o 'SECONDARY_ADDED=[0-9]*' /tmp/secintake.log | tail -1 | cut -d= -f2)" >> "$GITHUB_OUTPUT"
 
@@ -569,7 +569,7 @@ jobs:
           args=(--brand all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Quality and diversity layer"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action quality "${args[@]}" --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action quality "${args[@]}" --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Update Google Sheets again (only when the secondary way added items)
@@ -586,7 +586,7 @@ jobs:
           args=(--all)
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then args=(--brand "$BRAND"); fi
           { echo "### Google Sheets (second pass: secondary items)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sheets "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sheets "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Collect result by method (primary and secondary)
@@ -599,7 +599,7 @@ jobs:
           brand=all
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then brand="$BRAND"; fi
           { echo "### Collect result by method"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel intel --action collect-methods --brand "$brand" --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel intel --action collect-methods --brand "$brand" --since "${COLLECT_STARTED:-$(date -u +%Y-%m-%dT00:00:00Z)}" 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save the data

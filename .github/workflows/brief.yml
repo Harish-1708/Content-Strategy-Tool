@@ -151,7 +151,7 @@ jobs:
         run: |
           set +e
           { echo "### Brief pre-flight"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel brief --brand "$BRAND" --brief "${{ inputs.brief }}" --preflight 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel brief --brand "$BRAND" --brief "${{ inputs.brief }}" --preflight 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           if [ "$code" != "0" ]; then echo "::error title=Nothing approved::No Idea Bank row is approved (Use) for $BRAND. Nothing else was run. The run summary lists the best-scored rows as PROPOSALS and the exact steps."; fi
@@ -170,7 +170,7 @@ jobs:
           STORY_SECONDS: ${{ inputs.story_seconds }}
         run: |
           { echo "### Story-bank refresh"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel canon --action refresh --brand "$BRAND" --max-seconds "${STORY_SECONDS:-420}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel canon --action refresh --brand "$BRAND" --max-seconds "${STORY_SECONDS:-420}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -223,7 +223,7 @@ jobs:
           if [ "$INCLUDE_MAYBE" = "true" ]; then args+=(--include-maybe); fi
           if [ "$FRAMING_ONLY" = "true" ]; then args+=(--relabel); fi
           { echo "### Brief"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel brief "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel brief "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -242,7 +242,7 @@ jobs:
         run: |
           set +e
           { echo "### Google Sheets"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sheets --brand "$BRAND" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m contentintel sheets --brand "$BRAND" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

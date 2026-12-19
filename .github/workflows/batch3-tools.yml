@@ -82,7 +82,7 @@ jobs:
           fi
           command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || { echo "::error title=ffmpeg::ffmpeg or ffprobe is missing: failing this run"; exit 1; }
           ffmpeg -version | head -1
-          echo "ffmpeg ready in $((SECONDS - started)) s" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "ffmpeg ready in $((SECONDS - started)) s" | bash .github/scripts/result-first-tee.sh
 
       - name: Run it
         env:
