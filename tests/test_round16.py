@@ -559,7 +559,7 @@ def test_the_transcribe_download_uses_yt_dlp_for_a_video_page_checks_a_direct_fi
     out = capsys.readouterr().out
     assert code1 == 1 and "download route: yt-dlp" in out and "the address was not read: the download is not audio or video" in out
     tee = step("stage-tools", "Run it")["run"] if any("Run it" in s.get("name", "") for j in yaml.safe_load(Path(".github/workflows/stage-tools.yml").read_text(encoding="utf-8"))["jobs"].values() for s in j["steps"]) else Path(".github/workflows/stage-tools.yml").read_text(encoding="utf-8")
-    assert tee.count('tee -a "$GITHUB_STEP_SUMMARY"') >= 3                                                                        # the transcribe failure reaches the run summary
+    assert tee.count('result-first-tee.sh') >= 3                                                                        # the transcribe failure reaches the run summary
 
 
 def test_the_bakeoff_address_list_may_be_separated_by_commas_spaces_or_new_lines(tmp_path, capsys):

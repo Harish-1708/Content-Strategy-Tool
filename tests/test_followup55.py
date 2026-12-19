@@ -40,7 +40,7 @@ def test_a_month_that_the_old_counter_used_up_leaves_each_feature_its_own_share_
     usage = _usage(2900)                                                                        # December: 2900 used before the gateway existed, the fifth key lifts the cap to 3625
     first = {f: GW.preflight(f, 5000, usage, "2026-12", "2026-12-10", cfg).allowed for f in GW.FEATURES}
     assert all(v > 0 for v in first.values()), first                                            # nobody is shut out by what another feature used
-    assert first["collect"] > first["voice"] > first["inspiration"]
+    assert first["collect"] >= first["voice"] >= first["inspiration"] and max(first.values()) == 725      # FOLLOW-UP 57 (Harish: borrow, never pause): a feature may borrow every item the cap has left, so each is allowed the whole 725 now; the shares still order them when the cap is nearly spent
     months = usage["months"]["2026-12"]
     for _round in range(3):                                                                     # every feature takes what it may, one after the other, until nothing is allowed
         for f in GW.FEATURES:
@@ -193,7 +193,7 @@ def test_a_reference_is_fresh_only_when_it_was_found_in_this_runs_window():
 def test_the_tests_step_keeps_pytests_exit_code_and_lists_failed_tests_in_the_summary_first():
     text = (WF / "tests.yml").read_text(encoding="utf-8")
     step = text[text.index("      - name: Tests\n"):text.index("  # The sabotage checks break the code")]
-    assert "-rs -rf" in step and 'code=${PIPESTATUS[0]}' in step and 'exit "$code"' in step and "FAILED TESTS" in step
+    assert "-rfs" in step and 'code=${PIPESTATUS[0]}' in step and 'exit "$code"' in step and "FAILED TESTS" in step
     assert step.index('echo "### Tests:') < step.index("FAILED TESTS") < step.index("Skipped tests, with the reason")
 
 

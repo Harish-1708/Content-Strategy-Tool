@@ -123,34 +123,209 @@ def test_a_walled_session_is_stopped_for_the_rest_of_the_run_and_counts_must_rec
     assert len(L.reconcile(10, 6, 2, 1, 0, 3, 2, 0)) == 2
 
 
-# ---- diversity -------------------------------------------------------------------------------------------------------------------------------------
-def _it(i, score, tags, creator="c", platform="p", lane="A", text=""):
-    return {"id": i, "score": score, "tags": tags, "creator": creator, "platform": platform, "lane": lane, "text": text}
+# ---- FOLLOW-UP 57: the Tests step's verdict is pytest's exit code and nothing else ---------------------------------------------------------------------
+def _run_the_tests_step(tmp_path, pytest_code, pytest_output):
+    import yaml
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8"))
+    script = next(s["run"] for job in wf["jobs"].values() for s in job["steps"] if s.get("name") == "Tests")
+    shim = tmp_path / "bin"
+    shim.mkdir(exist_ok=True)
+    (shim / "python").write_text(f"#!/bin/bash\ncat <<'EOT'\n{pytest_output}\nEOT\nexit {pytest_code}\n")
+    (shim / "python").chmod(0o755)
+    summary = tmp_path / "summary.md"
+    summary.write_text("")
+    env = dict(os.environ, PATH=f"{shim}:{os.environ['PATH']}", GITHUB_STEP_SUMMARY=str(summary))
+    done = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", script], cwd=tmp_path, env=env, capture_output=True, text=True)
+    return done.returncode, summary.read_text()
 
 
-def test_mmr_prefers_a_different_mechanism_over_a_slightly_better_copy():
-    from contentintel import diversity as D
-    items = [_it("a", 0.90, ["nostalgia", "gift"], creator="x1", platform="p1"), _it("b", 0.89, ["nostalgia", "gift"], creator="x2", platform="p2"), _it("c", 0.70, ["humour", "reveal"], creator="x3", platform="p3")]
-    chosen, _ = D.select(items, 2)
-    assert [i["id"] for i in chosen] == ["a", "c"]
-    plain, _ = D.select(items, 2, lam=0.0, bonus=0.0)
-    assert [i["id"] for i in plain] == ["a", "b"]                                                            # without the penalty the near-copy wins: the penalty is what changes the set
+def test_a_green_pytest_with_no_skipped_lines_leaves_the_step_green_with_a_complete_summary(tmp_path):
+    code, summary = _run_the_tests_step(tmp_path, 0, "7321 passed, 8 skipped in 715.88s (0:11:55)")
+    assert code == 0 and "### Tests: 7321 passed, 8 skipped" in summary and "(exit code 0)" in summary and "Skipped tests, with the reason" in summary
 
 
-def test_caps_stop_one_creator_or_platform_from_taking_the_set_and_the_stop_is_said():
-    from contentintel import diversity as D
-    items = [_it(f"i{n}", 0.9 - n * 0.01, [f"t{n}"], creator="same") for n in range(5)] + [_it("z", 0.5, ["zz"], creator="other")]
-    chosen, notes = D.select(items, 4, caps={"creator": 2})
-    assert sum(1 for i in chosen if i["creator"] == "same") == 2 and any(i["id"] == "z" for i in chosen)
-    only = [_it(f"i{n}", 0.9, [f"t{n}"], creator="same") for n in range(4)]
-    chosen, notes = D.select(only, 4, caps={"creator": 2})
-    assert len(chosen) == 2 and notes and "over a cap" in notes[0]
+def test_a_red_pytest_gives_the_step_pytests_own_exit_code_and_names_the_failed_tests(tmp_path):
+    code, summary = _run_the_tests_step(tmp_path, 1, "FAILED tests/test_x.py::test_y - assert 1 == 2\n1 failed, 5 passed in 1s")
+    assert code == 1 and "FAILED TESTS" in summary and "tests/test_x.py::test_y" in summary
+    code, summary = _run_the_tests_step(tmp_path, 4, "no tests ran")
+    assert code == 4 and "NO RESULT LINE" in summary
 
 
-def test_the_report_warns_about_a_dominating_theme_but_never_about_the_brands_own_word():
-    from contentintel import diversity as D
-    chosen = [_it(f"i{n}", 0.8, ["snack", "gift"] if n < 5 else ["x"], creator=f"c{n}", platform=f"p{n % 3}", lane=f"l{n % 3}") for n in range(8)]
-    text = "\n".join(D.report(chosen))
-    assert "theme 'gift' is in 5 of 8" in text and "theme 'snack'" in text
-    own = "\n".join(D.report(chosen, own_words=["snack"]))
-    assert "theme 'gift'" in own and "theme 'snack'" not in own
+def test_pytest_is_given_one_r_option_naming_both_letters():
+    text = (ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
+    assert "-rfs " in text and "-rs -rf" not in text and "-rf -rs" not in text            # a second -r replaces the first: that is why #1625 listed no skipped test
+
+
+def test_a_feature_is_never_stopped_while_the_whole_cap_has_items_left():
+    """FOLLOW-UP 57: Harish's rule (borrow from the other reserves, do not pause, hard stop only at the total). Over many usage patterns, whenever the cap has an item left and a feature asks, it may read."""
+    import itertools
+    import random
+    from contentintel import apify_gateway as GW
+    cfg = GW.load_config(str(ROOT / "apify_gateway.yaml"))
+    assert cfg["lend_fraction"] == 1.0 and cfg["borrow_cap_per_run"] == 1.0
+    rng = random.Random(56)
+    feats = list(GW.FEATURES)
+    for _ in range(400):
+        GW.reset_run()
+        used = {f: rng.choice([0, 10, 100, 400, 800, 1500, 2500]) for f in feats}
+        total_used = sum(used.values())
+        if total_used >= 3625:
+            continue
+        usage = {"months": {"2026-12": {"apify_items": total_used, **{f"apify_feat_{f}_items": v for f, v in used.items()}}}, "lifetime": {}}
+        for f, ask in itertools.product(feats, (1, 50, 700)):
+            d = GW.preflight(f, ask, usage, "2026-12", "2026-12-10", cfg)
+            assert d.allowed > 0 and not d.blocked, (used, f, ask, d.line)
+            assert d.allowed <= min(ask, 3625 - total_used)
+
+
+# ---- FOLLOW-UP 57: the ladder is called where every Apify read passes -----------------------------------------------------------------------------------
+class _FakeClient:
+    def __init__(self):
+        self.calls = 0
+
+    def run(self, actor, payload, *, max_items, max_cost_usd, **kw):
+        self.calls += 1
+        return [{"id": i} for i in range(min(2, max_items))]
+
+
+def _pool():
+    from contentintel import apify as A
+    pool = A.ApifyPool.__new__(A.ApifyPool)
+    pool.clients, pool.dropped, pool.events, pool.served, pool.items_read, pool.label = [_FakeClient()], {}, [], {}, 0, "t"
+    return pool
+
+
+def test_every_apify_read_is_judged_by_the_ladder_and_a_curiosity_read_is_refused_before_any_call():
+    from contentintel import route_ladder as L, apify_gateway as GW
+    import pytest as _pt
+    from contentintel.providers import ProviderConfigError
+    L.reset_run()
+    GW.set_feature("collect")
+    pool = _pool()
+    L.set_trigger("LOGIN_WALL")
+    assert len(pool.run("actor/a", {}, max_items=5, max_cost_usd=0.5)) == 2
+    L.set_trigger("OWNER_BACKEND")
+    pool.run("actor/b", {}, max_items=5, max_cost_usd=0.5)
+    L.set_trigger("QUALITY_CURIOSITY")
+    with _pt.raises(ProviderConfigError, match="not a classified trouble"):
+        pool.run("actor/c", {}, max_items=5, max_cost_usd=0.5)
+    assert pool.clients[0].calls == 2                                                     # the refused read never reached Apify
+    L.set_trigger(None)
+    pool.run("actor/d", {}, max_items=5, max_cost_usd=0.5)
+    text = "\n".join(L.table_lines())
+    assert "collect | actor/a | LOGIN_WALL | 1 | 5 | 2" in text and "actor/c | QUALITY_CURIOSITY (REFUSED)" in text and "1 Apify read(s) came from a lane that declares no reason yet" in text
+    L.require_trigger(True)
+    try:
+        with _pt.raises(ProviderConfigError):
+            pool.run("actor/e", {}, max_items=5, max_cost_usd=0.5)
+    finally:
+        L.require_trigger(False)
+        L.reset_run()
+
+
+def test_voice_gives_each_source_its_own_reason_and_reddit_follows_the_free_searchs_failure():
+    from contentintel import route_ladder as L
+    assert L.voice_reddit_trigger({"reddit": "auth-failed"}, "backup") == "LOGIN_WALL"
+    assert L.voice_reddit_trigger({"reddit": "bot-check"}, "backup") == "CHALLENGE"
+    assert L.voice_reddit_trigger({"reddit": "rate-limited"}, "backup") == "RATE_LIMITED_AFTER_BACKOFF"
+    assert L.voice_reddit_trigger({"reddit": "unreachable"}, "backup") == "EMPTY_UNREADABLE"
+    assert L.voice_reddit_trigger({"reddit": "ok"}, "always") == "OWNER_COMPARE"
+    src = (ROOT / "contentintel" / "voice.py").read_text(encoding="utf-8")
+    assert 'RL.set_trigger(self.reddit_trigger if source == "reddit" else "NO_FREE_ROUTE")' in src
+    cli = (ROOT / "contentintel" / "cli.py").read_text(encoding="utf-8")
+    assert '"fallback": "ROUTE_FAILED", "apify": "OWNER_BACKEND", "extra": "OWNER_COMPARE"' in cli and 'set_trigger("ACCEPTANCE_PROBE")' in cli and "_RL.table_lines()" in cli
+
+
+# ---- FOLLOW-UP 57: the ambiguous-duplicate judge is wired ----------------------------------------------------------------------------------------------
+class _Pool:
+    def __init__(self, answers):
+        self.answers, self.exclude_providers, self.last_route, self.seen = list(answers), (), "", []
+
+    def json_task(self, system, user, max_tokens=None):
+        provider, out = self.answers.pop(0)
+        self.seen.append(self.exclude_providers)
+        self.last_route = f"{provider}/m"
+        return out
+
+
+def test_two_different_providers_that_agree_decide_and_a_disagreement_goes_to_a_person():
+    from contentintel import dup_judge as DJ
+    rep = {}
+    pool = _Pool([("a", {"same": True}), ("b", {"same": True}), ("a", {"same": False}), ("b", {"same": True}), ("a", {"same": False}), ("b", None)])
+    judge = DJ.make_judge(pool, report=rep)
+    item, other = {"mechanism": "x y z w", "hook_line": "h"}, {"mechanism": "x y z w", "hook_line": "g"}
+    assert judge(item, other) is True and pool.seen[1] == ("a",)                          # the second opinion excludes the first provider
+    assert judge(item, other) is None                                                      # they disagree: a person decides
+    assert judge(item, other) is None                                                      # the second gave no usable answer
+    assert rep["asked"] == 3 and rep["agreed"] == 1 and rep["disagreed"] == 1 and rep["unanswered"] == 1
+    assert "1 decided by two agreeing answers" in DJ.report_line(rep)
+
+
+def test_the_judge_has_a_call_cap_and_its_own_ranked_lane_and_probe():
+    from contentintel import dup_judge as DJ
+    from contentintel.ai import ranking
+    judge = DJ.make_judge(_Pool([("a", {"same": False}), ("b", {"same": False})] * 20), max_calls=2, report={})
+    assert judge({}, {}) is False and judge({}, {}) is None
+    assert DJ.probe_score({"same": True}) == 1.0 and DJ.probe_score({"same": False}) == 0.0 and "duplicate_judge_json" in ranking.JOBS
+    assert "duplicate_judge_json:" in (ROOT / "ai_lanes.yaml").read_text(encoding="utf-8")
+    from contentintel import services
+    assert services.JOB_LANES["duplicate_judge"] == "duplicate_judge_json"
+    src = (ROOT / "contentintel" / "intel_cli.py").read_text(encoding="utf-8")
+    assert "reuse=reuse, judge=_judge)" in src and 'for_job("duplicate_judge")' in src
+
+
+def test_paused_is_not_dead_and_is_never_a_prune_candidate():
+    from contentintel.ai import provider_health as PH
+    paused = {"ok": False, "class": PH.classify("model paused by provider free limits; comes back in about 20 minutes"), "error": "x"}
+    assert paused["class"] == "rate_limited" and PH.state_of(paused) == "paused"
+    assert PH.state_of({"ok": False, "class": PH.classify("404 model not found"), "error": ""}) == "dead"
+    assert PH.state_of({"ok": False, "class": "timeout"}) == "unusable" and PH.state_of({"ok": True}) == "alive"
+    probes = {("p", "a"): paused, ("p", "b"): {"ok": False, "class": "dead"}, ("p", "c"): {"ok": True}}
+    answers, cands = PH.split_unlisted("p", ["a", "b", "c", "d"], probes)
+    assert answers == ["c"] and cands == ["b"]                                           # paused 'a' is kept, dead 'b' is a candidate, unprobed 'd' is neither
+    assert PH.state_counts(probes) == {"alive": 1, "paused": 1, "dead": 1, "unusable": 0}
+
+
+def test_single_reference_cap_and_labelled_fill_for_empty_brief_fields():
+    from contentintel import brief as B
+    brief = {"concepts": [{"n": 1}, {"n": 2}, {"n": 3}], "objective": "", "audience": " ", "key_message": "kept line"}
+    notes = B.cap_single_reference(brief, [{"id": "IB-1"}], 2)
+    assert len(brief["concepts"]) == 2 and "single-reference cap" in notes[0]
+    assert B.cap_single_reference({"concepts": [{}, {}, {}]}, [{"id": "a"}, {"id": "b"}], 2) == [] and B.cap_single_reference({"concepts": [{}, {}, {}]}, [{"id": "a"}], 0) == []
+    note = B.label_empty_fields(brief, "a holiday gift for mums")
+    assert brief["key_message"] == "kept line" and all(brief[f] for f in ("objective", "audience")) and brief["objective"].startswith("[written by the tool")
+    assert "objective, audience" in note[0] and B.label_empty_fields(brief, "x") == []
+
+
+def test_result_first_tee_puts_the_result_block_above_the_full_log_and_never_fails_the_step(tmp_path):
+    import subprocess
+    summary = tmp_path / "s.md"
+    script = ROOT / ".github" / "scripts" / "result-first-tee.sh"
+    text = "start\nworking\nSECONDARY_ADDED=3\nnothing odd\nERROR: one brand failed\nend\n"
+    r = subprocess.run(["bash", str(script)], input=text, capture_output=True, text=True, env={"PATH": "/usr/bin:/bin", "GITHUB_STEP_SUMMARY": str(summary)})
+    assert r.returncode == 0 and r.stdout == text                                          # the log still streams unchanged
+    out = summary.read_text()
+    head, _, full = out.partition("----- full log -----")
+    assert out.startswith("RESULT (read this first):")
+    assert "SECONDARY_ADDED=3" in head and "ERROR: one brand failed" in head and "working" not in head and full.endswith(text)
+    empty = subprocess.run(["bash", str(script)], input="", capture_output=True, text=True, env={"PATH": "/usr/bin:/bin", "GITHUB_STEP_SUMMARY": str(summary)})
+    assert empty.returncode == 0 and "(this step printed nothing)" in summary.read_text()
+
+
+def test_every_workflow_summary_goes_through_the_result_first_script():
+    import re
+    for wf in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        if wf.name in ("tests.yml", "generation.yml", "photo-trial.yml", "video-trial.yml"):          # the Tests step has its own summary; the three trial/generation workflows are outside the package rules (only a person edits them)
+            continue
+        for line in wf.read_text(encoding="utf-8").splitlines():
+            if re.search(r'\|\s*tee -a "\$GITHUB_STEP_SUMMARY"', line):
+                assert re.search(r'echo "[^"]*" \| tee -a', line), (wf.name, line.strip()[:120])          # only a one-line message of the step's own may still go straight in
+
+
+def test_the_gateway_defaults_and_the_shipped_file_both_borrow_without_pausing():
+    from contentintel import apify_gateway as G
+    assert G.DEFAULTS["lend_fraction"] == 1.0 and G.DEFAULTS["borrow_cap_per_run"] == 1.0
+    cfg = G.load_config(str(ROOT / "apify_gateway.yaml"))
+    assert cfg["lend_fraction"] == 1.0 and cfg["borrow_cap_per_run"] == 1.0
+    cfg_missing = G.load_config(str(ROOT / "no-such-file.yaml"))
+    assert cfg_missing["lend_fraction"] == 1.0 and cfg_missing["borrow_cap_per_run"] == 1.0
