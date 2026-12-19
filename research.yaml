@@ -133,7 +133,7 @@ ideabank:
   score_suspect_below: 30                  # ... where at least score_suspect_share percent scored under this relevance ...
   score_suspect_share: 75                  # ... gets ONE second opinion from a DIFFERENT provider (the higher score per item is kept, and scored_by names the route that gave it)
   brief_hook_repair_percent: 25            # the hook-repair step may use this percent of one brief's time budget
-  brief_hook_call_seconds: 120             # and ONE hook-repair model call may run at most this long
+  brief_hook_call_seconds: 240             # and ONE hook-repair model call may run at most this long
   brief_writer_percent: 60                 # FOLLOW-UP 53: the FIRST draft may use at most this share of one brief's time budget, so the review and the revision always keep time
   max_scoring_calls: 30                    # F16 N12: scoring calls per run, 8 items each = up to 240 scored a run against 60 taken in (what is left is scored next run; the backlog now shrinks); a run takes in up to 60 ads/posts and 60 web results
   save_assets: true                        # save pictures and videos in the Shared Drive

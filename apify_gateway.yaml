@@ -15,6 +15,11 @@ gateway:
   surplus: 250                 # shared by all features: a feature that has used its own reserve may borrow from here, never from another feature's unused reserve
   lend_fraction: 1.0           # FOLLOW-UP 56: when the own reserve and the surplus are used, a feature may borrow this share (1.0 = all) of what the OTHER features still have unused. Owner rule 2026-12-18: borrow, never pause, the only hard stop is the whole $25 cap; set below 1 only if you want other features protected
   borrow_cap_per_run: 1.0      # one run may borrow at most this share of the whole surplus
+  prefetch_skip: true        # FOLLOW-UP 58: an Apify read for a specific page the Idea Bank already holds is skipped before any spend
+  require_route_reason: true   # FOLLOW-UP 58: an Apify read whose lane declares no classified reason is refused (no silent UNCLASSIFIED spend)
+  yield_throttle: true       # FOLLOW-UP 58: a source that kept almost nothing in its last runs is asked for fewer items (never below yield_floor of the ask)
+  yield_floor: 0.5
+  yield_min_runs: 3          # runs of history before the throttle acts
   release_unused_days_before_month_end: 3   # in the last N days of the month the unused reserves of all features fall into the surplus (printed)
 # Each working key: the name, the secret that carries it, the account it belongs to (fill in: user name or email), and the date it lapses. The key that lapses soonest is spent first.
 keys:

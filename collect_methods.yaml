@@ -1,0 +1,5 @@
+# FOLLOW-UP 58 (Harish order 2026-12-19 12:26): which Collect method(s) run when nobody picks one (a scheduled run) and what each may spend. BOTH ON by default; turn one off here without a code change.
+# A run started by hand can still choose primary / ai / both with the workflow input `method`.
+methods:
+  primary: true      # the proven collectors (collectors.py, pinned to ad177f9)
+  ai: true           # the AI scout loop (scout, bring into the Idea Bank, quality layer)

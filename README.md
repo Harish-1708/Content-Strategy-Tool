@@ -251,6 +251,7 @@ names marked set or not set, so you can see what the run can see (the values are
 | `BAZAARLINK_API_KEY` | BazaarLink's free models (60 weighted units a day; no reselling or sharing keys), through OmniRoute | only if you switch BazaarLink on |
 | `CEREBRAS_API_KEY` | Cerebras through the gateway | optional | cloud.cerebras.ai |
 | `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` | Cloudflare Workers AI through the gateway | optional; both or neither | the Cloudflare dashboard > Workers AI |
+| `VOYAGE_API_KEY` | Voyage AI embeddings, the slow automatic backup of the duplicate gate's meaning layer (Jina is first) | optional | the Voyage AI dashboard |
 | `YOUTUBE_API_KEY` | public YouTube video details through YouTube's official Data API (free quota, no card) | optional | Google Cloud console > APIs and services > Credentials (docs/acceptance-fixes.md) |
 | `OBSERVATORY_CONTACT` | the contact address the competitor observatory puts in its requests so a site owner can reach you | **required** for the observatory | your business email address, or the address of your contact page (the tool names itself honestly and will not read without it) |
 | `EXA_API_KEY` | Exa search (free credits that stop at zero; add no card) | optional | dashboard.exa.ai > API keys. Exa's free hosted search needs no key and is switched on by the workflows |
