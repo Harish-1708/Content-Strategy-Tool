@@ -23,6 +23,7 @@ gateway:
   yield_throttle: true       # FOLLOW-UP 58: a source that kept almost nothing in its last runs is asked for fewer items (never below yield_floor of the ask)
   yield_floor: 0.5
   yield_min_runs: 3          # runs of history before the throttle acts
+  yield_lift_every: 3        # FOLLOW-UP 65: a source throttled this many asks in a row is asked its FULL ask once to test whether it recovered (0 = never lift); and the throttle is suspended when every tracked source of a feature is under 30%
   release_unused_days_before_month_end: 3   # in the last N days of the month the unused reserves of all features fall into the surplus (printed)
 # Each working key: the name, the secret that carries it, the account it belongs to (fill in: user name or email), and the date it lapses. The key that lapses soonest is spent first.
 keys:
