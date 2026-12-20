@@ -38,6 +38,7 @@ web_sites: ["", "tiktok.com", "instagram.com"]
 regather_days: 30               # F28 R3: a reference set aside for what it is (not a creative mechanism, low resonance, low score, cut for size) is not gathered again for this many days, then it is judged fresh; one that was never judged (no model answer) is gathered again at the next run
 # FOLLOW-UP 43 section 8: the AI scout. It thinks from each brand's own evidence, writes fresh search angles and queries every run (nothing cached is reused), searches the same public sources, follows promising threads within the bounds below, and hands its candidates to the same judging as the fixed queries above (both routes run). Every control is ON by default; the values used are printed each run. Set scout_enabled: false to switch it off.
 max_minutes: 22
+scout_reserve_minutes: 3                           # FOLLOW-UP 59: the last minutes of the finding stage are kept for the AI scout (top-up passes stop before them)
 find_minutes: 8                                    # FOLLOW-UP 56: the finding stage (gathering, top-ups, scout) may use this many of the 22 minutes                 # FOLLOW-UP 55: the run stops starting new judging/adapting after this many minutes, saves what it has and says what is left (the job's own cap is 30, the step's 27)
 scout_enabled: true
 scout_angles: 6                 # angles kept per run
