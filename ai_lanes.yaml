@@ -73,6 +73,8 @@ lanes:
     review: required
     max_tokens: 8000
 
+  # PENDING OWNER DECISION (Follow-up 70 item 17): the three lanes strategic_reasoning, brief_generation and validation_qa are Claude-led on purpose (claude_leads: true, use_pool: false) since the owner-approved design;
+  # tests/test_ai_pool.py (CLAUDE_LANES) asserts it. To route them pool-first instead the owner changes, per lane, use_pool to true and claude_leads to false (Claude stays the final fallback and overseer). Nothing was changed without that decision.
   strategic_reasoning:
     description: Weigh options and recommend a direction. Claude leads; a person reviews.
     max_data_class: restricted
@@ -99,6 +101,8 @@ lanes:
     review_sample_every: 5
     max_tokens: 8000
 
+  # PENDING OWNER DECISION (Follow-up 70 item 17): the three lanes strategic_reasoning, brief_generation and validation_qa are Claude-led on purpose (claude_leads: true, use_pool: false) since the owner-approved design;
+  # tests/test_ai_pool.py (CLAUDE_LANES) asserts it. To route them pool-first instead the owner changes, per lane, use_pool to true and claude_leads to false (Claude stays the final fallback and overseer). Nothing was changed without that decision.
   brief_generation:
     description: Write a creative brief. Claude leads; every brief waits for a person and passes the claim check.
     max_data_class: restricted
@@ -124,6 +128,8 @@ lanes:
     review_sample_every: 5
     max_tokens: 8000
 
+  # PENDING OWNER DECISION (Follow-up 70 item 17): the three lanes strategic_reasoning, brief_generation and validation_qa are Claude-led on purpose (claude_leads: true, use_pool: false) since the owner-approved design;
+  # tests/test_ai_pool.py (CLAUDE_LANES) asserts it. To route them pool-first instead the owner changes, per lane, use_pool to true and claude_leads to false (Claude stays the final fallback and overseer). Nothing was changed without that decision.
   validation_qa:
     description: Check another output against the evidence and the rules; list real problems only.
     max_data_class: restricted

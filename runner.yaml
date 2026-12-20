@@ -75,10 +75,10 @@ jobs:
 manual_only:
   brief: "a person asks for a brief; there is no schedule"
   stage-tools: "a person starts a stage by hand"
-  in-use-audit: "a one-click audit a person starts"
-  brand-fix: "a one-click clean-up of wrong-brand data that a person starts"
   research-tools: "Voice and the other research tools run when a person starts them"
   request: "a person files a request"
 # A scheduled workflow that is deliberately not given a job goes here with its reason (empty: every scheduled workflow has a job).
 not_seeded:
+  in-use-audit.yml: "the weekly audit only reads repository files (nothing is called, spent or saved), so a missed week only delays a report"
+  brand-fix.yml: "the daily wrong-brand monitor runs on GitHub's own schedule; it moves wrong-brand rows aside and writes proposals (nothing is deleted), so a missed day only delays a warning"
   queue-watch.yml: "it reads GitHub's own run history with the run's token (the VM has none) and changes nothing, so a missed day only delays a warning"

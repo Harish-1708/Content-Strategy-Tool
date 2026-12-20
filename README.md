@@ -768,7 +768,7 @@ Unit tests prove the code handles an answer correctly. They cannot prove that Ti
 
 ## The AI layer (Claude coordinating, a gateway for specialist models)
 
-Claude is the coordinator. A pinned, local copy of the open-source FreeLLMAPI gateway (v0.16.17, commit in `ai/gateway.lock.json`) can reach many free providers, but **nothing is switched on until a person approves it**. Comparison and setup: `docs/ai/` (`freellmapi-version-comparison.md`, `provider-comparison.md`, `provider_inventory.json`, `setup-instructions.md`).
+Claude is the final fallback and the reviewer (the old Claude-only lane coordinator was removed: nothing in the platform called it). A pinned, local copy of the open-source FreeLLMAPI gateway (v0.16.17, commit in `ai/gateway.lock.json`) can reach many free providers, but **nothing is switched on until a person approves it**. Comparison and setup: `docs/ai/` (`freellmapi-version-comparison.md`, `provider-comparison.md`, `provider_inventory.json`, `setup-instructions.md`).
 
 **Files you edit.** `ai_providers.yaml` lists all 84 platforms of the pinned gateway, OpenRouter (called directly, not through the gateway), GitHub Models (retired by GitHub on 30 July 2026: kept as a record, never called) and Claude, 87 in all: whether each is on, the highest data class its terms allow, which classes you approved, and the **approved-model allowlist** (a model is used only if it is listed there; the gateway's remote catalogue is switched off, and even if it were on it could not make a model usable). `ai_lanes.yaml` defines ten kinds of work and, for each, a fixed chain of providers and models, how the output is checked and whether a person must review it. `ai_eval_tasks.yaml` holds the sample tasks used to compare models.
 
