@@ -111,3 +111,40 @@ def test_an_unknown_brand_is_refused_before_any_work(tmp_path, capsys):
     rc = IC.run_inspiration(argparse.Namespace(brand="prabhat", brands_dir=str(brands), data_dir=str(tmp_path / "d"), inspiration_config="inspiration.yaml", research_config="research.yaml"), None, "2026-12-20T00:00:00Z")
     out = capsys.readouterr().out
     assert rc == 1 and "::error title=Unknown brand::" in out and not (tmp_path / "d").exists()
+
+
+def _run_queue_step(tmp_path, running, jobs_per_run, queued, minutes_old):
+    """Runs the REAL 'Name what every waiting run is waiting for' step of queue-watch.yml with a fake gh that answers from the given data."""
+    import datetime as dt
+    import os
+    import subprocess
+    wf = yaml.safe_load((ROOT / ".github/workflows/queue-watch.yml").read_text())
+    step = next(s for s in wf["jobs"]["watch"]["steps"] if s.get("name", "").startswith("Name what every waiting run"))
+    old = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=minutes_old)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    fake = tmp_path / "bin"
+    fake.mkdir()
+    (fake / "gh").write_text("#!/usr/bin/env python3\nimport sys\na=' '.join(sys.argv[1:])\n"
+                             f"running={running!r}\nqueued={queued!r}\njobs={jobs_per_run!r}\nold={old!r}\n"
+                             "if 'status=in_progress' in a and '.id' in a and '@tsv' not in a:\n    print('\\n'.join(str(i+1) for i in range(len(running))))\n"
+                             "elif 'status=in_progress' in a:\n    print('\\n'.join(f'{n}\\t{i+1}\\tworkflow_dispatch' for i,n in enumerate(running)))\n"
+                             "elif '/jobs' in a:\n    print(jobs)\n"
+                             "elif 'status=queued' in a:\n    print('\\n'.join(f'{900+i}\\t{n}\\t{50+i}\\tworkflow_dispatch\\t{old}' for i,n in enumerate(queued)))\n")
+    (fake / "gh").chmod(0o755)
+    tmp = tmp_path / "rt"
+    tmp.mkdir()
+    summary = tmp_path / "summary.md"
+    env = {**os.environ, "PATH": f"{fake}:{os.environ['PATH']}", "RUNNER_TEMP": str(tmp), "GITHUB_STEP_SUMMARY": str(summary), "REPO": "o/r", "GH_TOKEN": "x"}
+    r = subprocess.run(["bash", "-c", step["run"]], cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
+    return r.stdout + r.stderr, summary.read_text() if summary.exists() else ""
+
+
+def test_the_stalled_queue_step_names_runner_capacity_a_lock_holder_or_github(tmp_path):
+    out, summ = _run_queue_step(tmp_path / "a", ["Tests"], 20, ["Collect"], 90)
+    assert "RUNNER CAPACITY" in out and "20 job(s) are in progress" in out and "STALLED: Collect" in out and "Stalled queue verdict" in summ
+    out, _ = _run_queue_step(tmp_path / "b", ["Observatory"], 2, ["Collect"], 90)
+    assert "HOLDER FOUND" in out and "Observatory #1" in out and "catalogue-data queue" in out
+    out, _ = _run_queue_step(tmp_path / "c", [], 0, ["Collect"], 90)
+    assert "NO HOLDER: no run in this repository is in progress" in out and "RUNNER CAPACITY" not in out
+    out, _ = _run_queue_step(tmp_path / "d", ["Observatory"], 2, ["Collect"], 5)
+    assert "normal wait" in out and "STALLED" not in out

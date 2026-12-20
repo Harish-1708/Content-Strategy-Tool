@@ -416,7 +416,7 @@ def test_an_answer_that_cannot_be_read_says_what_it_looked_like():
 
 def test_a_newer_push_cancels_the_older_runs_tests_and_the_updated_sabotage_is_split_into_twelve_slices():
     wf = yaml.safe_load(Path(".github/workflows/tests.yml").read_text(encoding="utf-8"))
-    assert wf["concurrency"]["group"] == "tests-${{ github.event_name }}-${{ github.ref }}" and wf["concurrency"]["cancel-in-progress"] == "${{ github.event_name == 'push' || github.event_name == 'pull_request' }}"
+    assert wf["concurrency"]["group"].startswith("tests-${{ github.event_name }}-${{ github.ref }}-") and wf["concurrency"]["cancel-in-progress"] == "${{ github.event_name == 'push' || github.event_name == 'pull_request' }}"
     chunks = wf["jobs"]["sabotage-updated"]["strategy"]["matrix"]["chunk"]
     assert chunks == "${{ fromJSON(needs.sabotage-plan.outputs.chunks) }}" and wf["jobs"]["sabotage-updated"]["timeout-minutes"] == 330                           # the 12 slices (or a chosen batch of them) come from the plan job: see test_followup10
 
