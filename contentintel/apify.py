@@ -564,7 +564,9 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
         raise ProviderConfigError(_q_line)
     if cfg.get("yield_throttle", True):
         from . import yield_ledger as _YL
-        asked, _yline = _YL.throttle(_GW.active() or "unassigned", actor, asked, floor=float(cfg.get("yield_floor", 0.5)), min_runs=int(cfg.get("yield_min_runs", 3)))
+        asked, _yline = _YL.throttle(_GW.active() or "unassigned", actor, asked, floor=float(cfg.get("yield_floor", 0.5)), min_runs=int(cfg.get("yield_min_runs", 3)), lift_every=int(cfg.get("yield_lift_every", 3)))
+        if _yline:
+            print(_yline)                                                                    # FOLLOW-UP 65 item 3b: a throttle, a lift or a suspension is SAID (it used to act silently)
     try:
         got = call(actor, payload2, max_items=asked, max_cost_usd=max_cost_usd)
     except Exception as exc:                                                                 # noqa: BLE001 - classified and re-raised unchanged
@@ -739,7 +741,7 @@ def cap_vs_dollars_lines(known, left):
     return [f"  reconcile cap vs money: item cap {cap} = {len(known)} key(s) x {cap // max(1, len(known))}; at the highest item price ($0.005) that is ${cap * 0.005:.2f} of the ${limit:.2f} the keys hold, ${left:.2f} still unspent{first}"]
 
 
-def budget_report(client):
+def budget_report(client, today=""):
     """(lines to print, dollars left in all keys or None). The remaining Apify money in this monthly cycle, per key and in total, as Apify itself reports it; every month is its own budget and nothing is carried forward."""
     readings = client.usages() if hasattr(client, "usages") else [client.usage() if hasattr(client, "usage") else None]
     known = [r for r in readings if r is not None]
@@ -750,11 +752,17 @@ def budget_report(client):
         lines.append(f"  key {n}: " + (f"${r['used']:.2f} of ${r['limit']:.2f} used" + (f", cycle ends {r['ends']}" if r["ends"] else "") if r is not None else "usage could not be read" + (f" ({why})" if why else "")))
     if not known:
         return ["Apify budget: Apify did not report the money left, so only the item counters guard the spending (the item allowances still apply):"] + lines, None
-    left = sum(max(0.0, r["limit"] - r["used"]) for r in known)
+    from . import apify_budget as _AB
+    day = str(today)[:10]
+    live_known = [r for r in known if not (day and r.get("ends") and r["ends"] < day)]            # FOLLOW-UP 65 item 3d: with a date, a key whose cycle has ended is not money (its reading is stale); without one nothing is excluded (as before)
+    left = sum(max(0.0, r["limit"] - r["used"]) for r in live_known)
+    _AB.set_live_pool(*_AB.live_pool_from(known, day))                                              # the pacing numbers follow what the keys hold
     lines = lines + bounds_lines(readings, identities=[c.identity() if hasattr(c, "identity") else None for c in clients])
     ends = {r["ends"] for r in known if r["ends"]}
     different = "; the keys' cycles end on different days (see each key), so this total is not one window" if len(ends) > 1 else ""
-    return [f"Apify budget this cycle (each key's allowance is per monthly cycle and nothing carries forward): ${left:.2f} left of ${sum(r['limit'] for r in known):.2f} across {len(known)} key(s){different}"] + lines + cap_vs_dollars_lines(known, left), left
+    stale = f"; {len(known) - len(live_known)} key(s) with an ended cycle are NOT counted (stale reading)" if len(live_known) != len(known) else ""
+    recon = _AB.pool_reconcile_lines(_AB.pool_rows({f"key {n}": r if r is not None else "could not be read" for n, r in enumerate(readings, 1)}, day)) if day else []
+    return [f"Apify budget this cycle (each key's allowance is per monthly cycle and nothing carries forward): ${left:.2f} left of ${sum(r['limit'] for r in live_known):.2f} across {len(live_known)} key(s){different}{stale}"] + lines + cap_vs_dollars_lines(live_known, left) + recon, left
 
 
 def cycle_start(ends):
