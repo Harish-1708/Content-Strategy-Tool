@@ -1811,7 +1811,7 @@ U103A = [
 
 
 U104A = [
-    ('u104-ac-cap', 'contentintel/cli.py', 'if settings.apify_monthly_items - used < 1 or _d.blocked:', 'if settings.apify_monthly_items - used < -99999 and not _d.blocked:', 'the Acceptance Apify probe reads with the shared cap used up'),
+    ('u104-ac-cap', 'contentintel/cli.py', 'if _gw.effective_cap(settings.apify_monthly_items, _usage, now[:7], now[:10])[0] - used < 1 or _d.blocked:', 'if _gw.effective_cap(settings.apify_monthly_items, _usage, now[:7], now[:10])[0] - used < -99999 and not _d.blocked:', 'the Acceptance Apify probe reads with the shared cap used up'),
     ('u104-ac-settle', 'contentintel/cli.py', 'apify_mod.settle_items(apify, store, now, before, f"the {p} Acceptance probe")', 'pass', 'the Acceptance Apify probe is never counted'),
     ('u104-ar-free', 'contentintel/voice.py', "        if raw:                                                                            # FOLLOW-UP 49 item 2: the free archive costs no Apify money, so it is charged to NEITHER the Reddit share NOR the shared counter (it used to eat Collect's and Voice's cap)\n", '        if raw:\n            from . import apify_budget as AB\n            AB.charge("reddit_backup", self.ledger, self.day or "0", len(raw))\n', 'the free archive is charged to the shared counter'),
     ('u104-nl-free', 'contentintel/voice.py', 'if not self.reddit_free_read:', 'if True:', 'free archive rows from the no-login route are charged'),
@@ -2086,7 +2086,7 @@ U118A = [
     ('u118-ab-tolerance', 'contentintel/ab_prefetch.py', 'if off["primary_kept"] > 0 and on["primary_kept"] < TOLERANCE * off["primary_kept"]:', 'if False:', 'a primary regression is never reported'),
     ('u118-ab-dedupe', 'contentintel/ab_prefetch.py', 'hist = [h for h in load(data_dir) if h.get("since") != rec["since"]]', 'hist = load(data_dir)', 'the same run is recorded twice'),
     ('u118-ab-qskip', 'contentintel/apify.py', '        RL.CALLS[-1]["qskip"] = True ', '        pass ', 'skipped searches are not counted'),
-    ('u118-ab-wired', 'contentintel/intel_cli.py', ' + AB.finish(store.data_dir, _totals, since, now[:10]) + [', ' + [', 'the A/B comparison is never printed'),
+    ('u118-ab-wired', 'contentintel/intel_cli.py', ' + AB.finish(store.data_dir, _totals, since, now[:10]) + _cmp + [', ' + _cmp + [', 'the A/B comparison is never printed'),
     ('u118-persist-arm', 'contentintel/route_ladder.py', '"arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), ', '', 'a recorded read does not carry its arm'),
     ('u118-cap-proof-room', 'contentintel/apify_gateway.py', 'if room > 0 else "!! THE LIVE CAP', 'if True else "!! THE LIVE CAP', 'a used-up live cap is reported as reads continue'),
     ('u118-cap-proof-wired', 'contentintel/two_way.py', 'GW.cap_proof_lines(cfg, usage, month, today) + ', '', 'the cap proof is not in the Collect summary'),
@@ -2098,4 +2098,25 @@ U118A = [
     ('u118-catchmap-proof', '.github/workflows/sabotage-catch-map.yml', "NOT PROVEN, it is the catalogue-data group again", "PROVEN", 'the catch-map proof cannot fail'),
     ('u118-script-proof', '.github/scripts/agent-browser-read.sh', 'log "PROOF opened=yes', ': "PROOF opened=yes', 'the agent-browser script prints no proof line'),
     ('u118-collect-arm-env', '.github/workflows/collect.yml', "CONTENTINTEL_PREFETCH: ${{ inputs.prefetch || 'on' }}", 'CONTENTINTEL_PREFETCH: on', 'the Collect input never reaches the run'),
+]
+
+U119A = [
+    ('u119-eff-cap-live', 'contentintel/apify_gateway.py', 'return (int(live), "live") if live is not None else (int(configured), "configured")', 'return (int(configured), "configured")', 'the ask follows the configured number, not the live keys'),
+    ('u119-collect-ask', 'contentintel/cli.py', 'GW.preflight("collect", max(0, cap - int(used))', 'GW.preflight("collect", max(0, settings.apify_monthly_items - int(used))', 'Collect is held to the configured total while a live key has credit'),
+    ('u119-voice-cap', 'contentintel/voice.py', 'hard = max(0, int(self._cap() - self.ledger.month_used("apify_items")))', 'hard = max(0, int(self.shared_cap - self.ledger.month_used("apify_items")))', 'Voice is held to the configured shared cap'),
+    ('u119-fallback-loud', 'contentintel/apify_gateway.py', '!! FALLBACK CAP, counts as PARTLY and never as Passed: ', '', 'the fallback cap is said quietly'),
+    ('u119-cap-line-fallback', 'contentintel/two_way.py', 'FALLBACK, PARTLY: no key could be read, so', 'no key could be read, so', 'the summary cap line hides that it is only the configured number'),
+    ('u119-cal-empty', 'contentintel/observatory/judge.py', '        return [f"judge calibration: n/a (no verdict this run', '        return []; [f"judge calibration: n/a (no verdict this run', 'the calibration line is missing on a run with no verdict'),
+    ('u119-cal-none-agreed', 'contentintel/observatory/judge.py', 'if not both:\n        out.append(f"judge calibration: 0 verdict(s)', 'if False:\n        out.append(f"judge calibration: 0 verdict(s)', 'the calibration line is missing when no two providers agreed'),
+    ('u119-compare-verdict', 'contentintel/run_compare.py', 'if kn >= DOWN_BELOW * kb:', 'if True:', 'a drop in kept items is never called DOWN'),
+    ('u119-compare-scope', 'contentintel/run_compare.py', 'prev = next((h for h in reversed(hist) if h.get("workflow") == workflow and h.get("scope") == scope), None)', 'prev = next((h for h in reversed(hist) if h.get("workflow") == workflow), None)', 'a run is compared with another brand'),
+    ('u119-compare-dedupe', 'contentintel/run_compare.py', 'hist = [h for h in load(data_dir) if not (h.get("workflow") == workflow and h.get("scope") == scope and h.get("key") == str(key))]', 'hist = load(data_dir)', 'the same run is recorded twice and compared with itself'),
+    ('u119-compare-collect', 'contentintel/intel_cli.py', ' + _cmp + [', ' + [', 'the Collect result prints no compare line'),
+    ('u119-compare-inspire', 'contentintel/intel_cli.py', 'for _l in RC.compare(args.data_dir, "inspiration"', 'for _l in [] and RC.compare(args.data_dir, "inspiration"', 'Inspiration prints no compare line'),
+    ('u119-compare-brief', 'contentintel/cli.py', 'for _l in _brief_compare_lines(store, brand, record):', 'for _l in []:', 'the Brief prints no compare line'),
+    ('u119-per-method', 'contentintel/ab_prefetch.py', 'sec = [r for r in mine if str(r.get("feature") or "") == "inspiration"]', 'sec = []', 'the AI loop skips are counted as primary'),
+    ('u119-replaced-note', '.github/workflows/sabotage-catch-map.yml', 'echo "REPLACED: Sabotage catch map #$rn', 'echo "#$rn', 'a displaced waiting merge is not named'),
+    ('u119-hourly', '.github/workflows/queue-watch.yml', '- cron: "17 * * * *"', '- cron: "17 5 * * 1"', 'the stalled-queue verdict is not checked hourly'),
+    ('u119-hourly-gate', '.github/workflows/queue-watch.yml', "if: ${{ github.event_name != 'schedule' || github.event.schedule == '41 5 * * *' }}          # FOLLOW-UP 64: the hourly", "if: always()          # FOLLOW-UP 64: the hourly", 'the lost-run list runs (and restarts) every hour'),
+    ('u119-brand-none', 'contentintel/intel_cli.py', 'brand = str(getattr(args, "brand", "all") or "all")', 'brand = str(getattr(args, "brand", "all") or "none")', 'a blank brand input is refused as unknown'),
 ]

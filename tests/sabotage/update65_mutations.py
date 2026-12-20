@@ -26,7 +26,7 @@ U65 = [
     ('u65-ro-reason', 'contentintel/ai/router.py', 'f"no provider that can do this job ({\', \'.join(lane.needs)}) was available:', 'f"no route produced a usable answer ({\', \'.join(lane.needs)}):', 'the run does not say that no capable provider existed'),
     ('u65-voice-root-resolve', 'contentintel/voice.py', ').resolve()          # absolute: the engine', ')          # absolute: the engine', "the engine's script path is relative again (the live bug)"),
     ('u65-ig-signed-out', 'browser.yaml', '    signed_out_any: [\'text=Log into Instagram\', \'input[name="email"]\']\n', '', "Instagram's login page is not recognised"),
-    ('u65-apify-shared-cap', 'contentintel/voice.py', ', self.shared_cap - self.ledger.month_used("apify_items")))', '))', "the lane goes past the Collect step's Apify allowance"),
+    ('u65-apify-shared-cap', 'contentintel/voice.py', ', self._cap() - self.ledger.month_used("apify_items")))', '))', "the lane goes past the Collect step's Apify allowance"),
     ('u65-apify-charge-shared', 'contentintel/voice.py', '            self.ledger.charge("apify_items", len(raw))\n', '', 'Apify spending is not added to the shared counter'),
     ('u65-apify-charge-voice', 'contentintel/voice.py', '            self.ledger.charge("voice_apify_items", len(raw))\n', '', "the lane's own allowance never fills"),
     ('u65-apify-token', 'contentintel/research_tools.py', '    if client is None:\n        print("Apify lane skipped', '    if False:\n        print("Apify lane skipped', 'the lane runs without a token'),
