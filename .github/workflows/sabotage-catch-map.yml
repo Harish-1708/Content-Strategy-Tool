@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   merge:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_branch == 'main' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion != 'cancelled') }}          # FOLLOW-UP 65 item 6: a cancelled push run (the older push of a package pushed in parts) never starts a merge
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -68,24 +68,54 @@ jobs:
       - name: Merge the slice maps into one catch map
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
         shell: bash
         run: |
+          # FOLLOW-UP 65 item 6 (catch-map #22 to #25 were Success and merged 0 slice files: they ran on every push part, before any full sabotage run had produced slice maps): the merge reads the Tests run it was started for, and when that run has NO slice maps it
+          # looks back for the newest FINISHED Tests run on main that has them (for example the full sabotage run), says which run it used, and never presents a merge with no slice files as proof.
           set +e
           mkdir -p obs-slices
           if [ -z "$RUN_ID" ]; then RUN_ID="$(gh run list --workflow Tests --branch main --status completed --limit 1 --json databaseId --jq '.[0].databaseId')"; fi
-          echo "catch map: reading the slice maps of Tests run id $RUN_ID"
+          slices_of() { gh api "repos/$REPO/actions/runs/$1/artifacts?per_page=100" --jq '[.artifacts[] | select((.name | startswith("sabotage-obs-slice-")) and (.expired | not))] | length' 2>/dev/null; }
+          n="$(slices_of "$RUN_ID")"
+          note="the Tests run this merge was started for"
+          if [ "${n:-0}" = "0" ]; then
+            echo "catch map: Tests run id $RUN_ID has NO slice maps (it was not a full sabotage run, or it was cancelled); looking back for the newest finished Tests run on main that has them"
+            for id in $(gh run list --workflow Tests --branch main --status completed --limit 40 --json databaseId --jq '.[].databaseId' 2>/dev/null); do
+              c="$(slices_of "$id")"
+              if [ "${c:-0}" != "0" ]; then RUN_ID="$id"; n="$c"; note="the newest finished Tests run on main that has slice maps (the run this merge was started for had none)"; break; fi
+            done
+          fi
+          num="$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '.run_number' 2>/dev/null)"
+          if [ "${n:-0}" = "0" ]; then
+            { echo "CATCH MAP SOURCE: none: no finished Tests run on main with slice maps was found in the last 40 runs"
+              echo "CATCH MAP RESULT: NO-OP, PARTLY: nothing was merged; this is NOT proof that the catch map is complete (run the full sabotage Tests, then this workflow)"
+              echo "::warning title=Catch map not merged::no slice maps found: nothing merged"; } | bash .github/scripts/result-first-tee.sh
+            exit 0
+          fi
+          echo "catch map: reading the slice maps of Tests #$num (run id $RUN_ID): $n slice artifact(s)"
           gh run download "$RUN_ID" -p 'sabotage-obs-slice-*' -D obs-slices 2>&1 | tail -3
-          python - <<'PY' 2>&1 | bash .github/scripts/result-first-tee.sh
-          import glob, json
+          RUN_ID="$RUN_ID" RUN_NUM="$num" NOTE="$note" python - <<'PY' 2>&1 | bash .github/scripts/result-first-tee.sh
+          import datetime, glob, json, os
           merged = json.load(open("tests/sabotage/catch_map.json")) if glob.glob("tests/sabotage/catch_map.json") else {}
           before = len(merged)
           files = sorted(glob.glob("obs-slices/*/catch_map.json"))
+          try:
+              last = json.load(open("tests/sabotage/catch_map_source.json"))
+          except (OSError, ValueError):
+              last = {}
+          print(f"CATCH MAP SOURCE: Tests #{os.environ['RUN_NUM']} (run id {os.environ['RUN_ID']}), {os.environ['NOTE']}")
           for f in files:
               merged.update(json.load(open(f)))
           if files:
               json.dump(merged, open("tests/sabotage/catch_map.json", "w"), indent=1, sort_keys=True)
-          print(f"catch map: {len(merged)} bug(s) mapped to the test file that catches each ({before} before), merged from {len(files)} slice file(s)" + ("" if files else "; NO slice map was found in that Tests run (it was not a full sabotage run), nothing changed"))
+              json.dump({"run_id": os.environ["RUN_ID"], "run_number": os.environ["RUN_NUM"], "slice_files": len(files), "bugs": len(merged), "merged_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}, open("tests/sabotage/catch_map_source.json", "w"), indent=1, sort_keys=True)
+          same = str(last.get("run_id")) == os.environ["RUN_ID"]
+          if not files:
+              print("CATCH MAP RESULT: NO-OP, PARTLY: the run has slice artifacts but no catch_map.json inside them; nothing changed and this is NOT proof")
+          else:
+              print(f"CATCH MAP RESULT: MERGED {len(files)} slice file(s) from Tests #{os.environ['RUN_NUM']}: {len(merged)} bug(s) mapped to the test file that catches each ({before} before)" + (" (this Tests run was already merged earlier: the same maps were applied again, nothing new)" if same else ""))
           PY
 
       - name: Save the data
@@ -95,6 +125,7 @@ jobs:
           git config user.name "sabotage-catch-map"
           git config user.email "sabotage-catch-map@users.noreply.github.com"
           git add tests/sabotage/catch_map.json
+          [ -f tests/sabotage/catch_map_source.json ] && git add tests/sabotage/catch_map_source.json
           if git diff --cached --quiet; then
             echo "No catch map changes to save."
           else
