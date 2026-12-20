@@ -295,6 +295,8 @@ def build_parser():
 
 def _sync_one(args, slug, store):
     brand = load_brand(slug, args.brands_dir)
+    from . import brand_guard as _BG                                                          # FOLLOW-UP 71 item 4: the read-only wrong-brand guard inside Sync (nothing is changed)
+    print(_BG.live_check_line("Sync " + slug, store.data_dir, args.brands_dir))
     raw = None
     if args.from_file:
         with open(args.from_file, encoding="utf-8") as fh:
@@ -836,6 +838,8 @@ def _brief_preflight(args, store, brand, key, config):
 
 def _brief(args, store):
     brand = load_brand(args.brand, args.brands_dir)
+    from . import brand_guard as _BG                                                          # FOLLOW-UP 71 item 4: the read-only wrong-brand guard inside Brief (nothing is changed)
+    print(_BG.live_check_line("Brief", store.data_dir, args.brands_dir))
     for bid, decision, per in brief_mod.relabel_stored(store, brand.slug):                   # F28: every brief run first gives the older briefs their framing record (derived by code from their own words, text unchanged)
         print(f"{brand.slug}: {bid}: framing recorded afterwards from its own words: {decision} ({', '.join(per)})")
     if (os.environ.get("ANTHROPIC_API_KEY") or "").strip():                                  # F29: the older briefs are then DECIDED by the model from their own evidence (the free pool first, Claude last), in this same run: no full brief is needed for it to take effect

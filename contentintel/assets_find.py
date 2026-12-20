@@ -64,11 +64,6 @@ def split_derived(query, brand, store, research):
     return clean(own), clean(competitors)
 
 
-def derived_queries(query, brand, store, research):
-    """The own terms then the competitors' names (kept for older callers); at most MAX_EXPANSIONS in all."""
-    own, competitors = split_derived(query, brand, store, research)
-    return (own + competitors)[:MAX_EXPANSIONS]
-
 
 def brand_terms(brand, store, research):
     """The words that make a picture the brand's to use: its name and its OWN terms, never a competitor's name."""

@@ -257,6 +257,8 @@ def read_pages_with_apify(apify, pages, per_page=PER_PAGE, max_cost=1.0):
 
 def collect_brand(brand, cfg, state, store, now, run_id, *, state_dict=None, apify=None, backend="auto", launcher=None, per_page=PER_PAGE):
     """Read the brand's Pages and save the posts. Returns (saved_new, notes). Nothing configured or resolved: a plain line saying what to add."""
+    from . import apify_gateway as _GWb
+    _GWb.set_brand(getattr(brand, "slug", "") or "")                                       # FOLLOW-UP 71 item 6: the breaker is scoped by site + this brand's session
     pages = pages_for(cfg, state)
     if not pages:
         return 0, [f"{brand.slug}: no Facebook Pages to read: add pages under social.facebook.pages in its research.yaml (or run Collect with the Ad Library, which resolves the competitor Pages)"]

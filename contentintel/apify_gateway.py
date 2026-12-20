@@ -40,6 +40,19 @@ def active():
     return _ACTIVE[0]
 
 
+_BRAND = [""]
+
+
+def set_brand(slug):
+    """FOLLOW-UP 71 item 6: the brand whose session the next reads belong to (the breaker is scoped by site + this brand's session, so one brand's expired session never stops another brand's reads)."""
+    _BRAND[0] = str(slug or "")
+    return _BRAND[0]
+
+
+def active_brand():
+    return _BRAND[0]
+
+
 def reset_run():
     _RUN_BORROW.clear()
 
@@ -149,6 +162,7 @@ def live_total(cfg, usage, month, today, environ=None, client_factory=None):
             _LIVE.update({"left_usd": sum(max(0.0, r["limit"] - r["used"]) for r in live), "keys": len(got), "ended": len(got) - len(live), "used0": int(total_used(usage, month))})          # the items used BEFORE the read: the money read is what was left at that moment
             from . import apify_budget as _AB                                              # FOLLOW-UP 65 item 2: the pacing numbers (key count, dollars) follow what was just read, never a fixed 4 or 5 keys x 5 dollars
             _AB.set_live_pool(*_AB.live_pool_from(got, day))
+            _LIVE["rows"] = [(r.get("limit"), r.get("used"), r.get("ends") or "", bool(r.get("ends") and r["ends"] < day)) for r in got]
     if _LIVE["left_usd"] is None:
         return None
     return int(_LIVE["used0"]) + int(_LIVE["left_usd"] * float(cfg.get("items_per_usd", 145)))
@@ -162,6 +176,21 @@ def effective_cap(configured, usage, month, today, cfg=None):
     return (int(live), "live") if live is not None else (int(configured), "configured")
 
 
+def pool_reconcile_line():
+    """FOLLOW-UP 71 item 9: the pool dollars printed anywhere are the SUM of the per-key readings that were counted (a key whose cycle has ended is listed, not counted); a total that differs from that sum is printed as a MISMATCH, never as a number that cannot be added up from the key lines. No dollar figure is written in code."""
+    from . import apify_budget as _AB
+    rows = _LIVE.get("rows") or []
+    if not rows:
+        return "apify pool reconcile: PARTLY: no key could be read in this run, so no per-key dollars exist to add up (the pool figures are FALLBACK)"
+    counted = [r for r in rows if not r[3]]
+    ended = [r for r in rows if r[3]]
+    total = round(sum(float(r[0] or 0) for r in counted), 2)
+    pool = _AB._LIVE_POOL.get("usd")
+    ok = pool is not None and abs(float(pool) - total) < 0.005
+    return (f"apify pool reconcile: {len(counted)} key(s) counted (limits " + " + ".join(f"${float(r[0] or 0):g}" for r in counted) + f" = ${total:g}); {len(ended)} key(s) ended and NOT counted (" + (", ".join(f"${float(r[0] or 0):g} ended {r[2]}" for r in ended) or "none")
+            + f"); pool total printed ${float(pool or 0):g}: " + ("RECONCILES" if ok else "!! MISMATCH: counted keys do not add up to the printed total"))
+
+
 def cap_proof_lines(cfg, usage, month, today, live=None):
     """FOLLOW-UP 63 (Apify live cap proof): the cap and the never-pause rule, shown in the RESULT summary (the per-read lines are in the Collect log). Reads the live keys once per process (a free account read).
     `live` may be given (tests); otherwise live_total() is asked."""
@@ -170,16 +199,12 @@ def cap_proof_lines(cfg, usage, month, today, live=None):
         live = live_total(cfg, usage, month, today) if cfg.get("enabled", True) else None
     used = int(total_used(usage, month))
     if live is None:
-        return _with_labels(cfg, None, [f"apify cap proof: PARTLY, NOT PROVEN live: no key could be read (or live_total is switched off), so the cap is the configured {configured} item(s); used {used}. Check that APIFY_TOKEN .. APIFY_TOKEN_5 are set"])
+        return ([f"apify cap proof: PARTLY, NOT PROVEN live: no key could be read (or live_total is switched off), so the cap is the configured {configured} item(s); used {used}. Check that APIFY_TOKEN .. APIFY_TOKEN_5 are set"])
     room = live - used
     diff = live - configured
-    return _with_labels(cfg, live, [f"apify cap proof: the cap is LIVE: {live} item(s) = {_LIVE['used0']} used before the read + ${_LIVE['left_usd']:.2f} left on {_LIVE['keys'] - _LIVE['ended']} key(s) whose cycle has not ended ({_LIVE['ended']} ended) x {cfg.get('items_per_usd', 145)} items per dollar; "
+    return ([f"apify cap proof: the cap is LIVE: {live} item(s) = {_LIVE['used0']} used before the read + ${_LIVE['left_usd']:.2f} left on {_LIVE['keys'] - _LIVE['ended']} key(s) whose cycle has not ended ({_LIVE['ended']} ended) x {cfg.get('items_per_usd', 145)} items per dollar; "
             f"the configured {configured} is only the fallback and differs by {diff:+d}",
             f"apify never-pause proof: {used} of {live} item(s) used, {max(0, room)} of room left: " + ("reads continue, no feature is refused while the live keys hold credit" if room > 0 else "!! THE LIVE CAP IS USED UP: this is the only case in which a read is refused (credit on the live keys is exhausted)")])
-
-
-def _with_labels(cfg, live, lines):
-    return list(lines)
 
 
 def fallback_label_line(cfg, live):

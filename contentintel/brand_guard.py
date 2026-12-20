@@ -46,6 +46,7 @@ def _pattern(term):
     return re.compile(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])", re.I)
 
 
+COUNTS = {"quarantined": 0, "applied": 0}                                                         # FOLLOW-UP 71 item 4: STRUCTURED counts set where each change happens (nothing is parsed back out of printed text)
 SCANNED = {"files": 0}                                                                                  # FOLLOW-UP 70 item 4: how many files the last scan read (the summary line says it)
 
 
@@ -141,6 +142,7 @@ def fix(data_dir="data", brands_dir="brands"):
                     Path(str(vp) + ".before-brand-fix").write_text(vp.read_text(encoding="utf-8"), encoding="utf-8")
                     _side_add(data_dir, slug, "voice_items", gone)
                     vp.write_text(json.dumps(kept_voice, ensure_ascii=False, indent=1), encoding="utf-8")
+                    COUNTS["quarantined"] += len(gone)
                     by = {}
                     for it in gone:
                         by[names_other_brand(str(it.get("topic") or ""), slug, brands_dir, terms)[0]] = by.get(names_other_brand(str(it.get("topic") or ""), slug, brands_dir, terms)[0], 0) + 1
@@ -163,6 +165,7 @@ def fix(data_dir="data", brands_dir="brands"):
                     Path(str(ip) + ".before-brand-fix").write_text(ip.read_text(encoding="utf-8"), encoding="utf-8")
                     _side_add(data_dir, slug, "people_say", cleared)
                     ip.write_text(json.dumps(bank, ensure_ascii=False, indent=1), encoding="utf-8")
+                    COUNTS["quarantined"] += len(cleared)
                     out.append(f"brand-fix: {slug}: {len(cleared)} idea-bank `people_say` line(s) naming another brand cleared; kept in extras/{SIDE_FILE}")
     return out or ["brand-fix: nothing to fix: no brand's audience voice or idea bank carries another brand's topic or words"]
 
@@ -245,11 +248,13 @@ def apply_approved(data_dir="data", brands_dir="brands"):
             if not n:
                 out.append(f"brand-fix: {slug}: {r['file']}: {r['term']!r} is no longer in the file; marked applied")
                 r["decision"] = "applied"
+                COUNTS["applied"] += 1
                 changed = True
                 continue
             Path(str(f) + ".before-brand-fix").write_text(text, encoding="utf-8")
             f.write_text(new, encoding="utf-8")
             r["decision"] = "applied"
+            COUNTS["applied"] += 1
             changed = True
             out.append(f"brand-fix: {slug}: {r['file']}: {n} mention(s) of {r['term']!r} replaced by {r['replace_with']!r}; the original is kept as {f.name}.before-brand-fix")
         if changed:
@@ -294,44 +299,54 @@ def _pending(data_dir):
     return n
 
 
-def main(argv=None):
-    a = list(argv if argv is not None else sys.argv[1:])
-    data_dir = a[0] if a else "data"
-    brands_dir = a[1] if len(a) > 1 else "brands"
-    if "--no-fix" in a:                                                                              # owner switch: the automatic fix is ON by default
-        a = [x for x in a if x != "--no-fix"]
-        autofix = False
-    else:
-        autofix = True
-    if "--apply-approved" in a:
-        a = [x for x in a if x != "--apply-approved"]
-        data_dir = a[0] if a else "data"
-        brands_dir = a[1] if len(a) > 1 else "brands"
-        _applied_lines = apply_approved(data_dir, brands_dir)
-        for line in _applied_lines:
-            print(line)
-    elif a and a[0].startswith("--"):
-        print("usage: python -m contentintel.brand_guard [data_dir [brands_dir]] | --apply-approved [data_dir [brands_dir]]")
-        return 2
-    _quarantined = 0
-    if autofix:
-        data_dir = a[0] if a and not a[0].startswith("--") else data_dir
-        _fix_lines = fix(data_dir, brands_dir)
-        for line in _fix_lines:
-            print(line)
-        _quarantined = sum(int(m.group(1)) for m in (re.match(r"brand-fix: \S+: (\d+) ", l) for l in _fix_lines) if m)
+def run(data_dir="data", brands_dir="brands", fix_it=True, apply=False, write=True):
+    """FOLLOW-UP 71 item 4: the whole monitor as ONE call that returns STRUCTURED counts (a dict), never text to parse: {'brands', 'files', 'found', 'quarantined', 'applied', 'pending', 'lines', 'findings'}.
+    write=False is the READ-ONLY mode (no fix, no apply, no proposals or corrections written): what the live workflows (Collect, Brief, Sheets, Sync) and the audit use."""
+    COUNTS["quarantined"] = COUNTS["applied"] = 0
+    lines_out = []
+    if apply and write:
+        lines_out += apply_approved(data_dir, brands_dir)
+    if fix_it and write:
+        lines_out += fix(data_dir, brands_dir)
     fnd = scan(data_dir, brands_dir)
     _kept = kept(data_dir)
     fnd = [f for f in fnd if (f[0], f[1], f[3]) not in _kept]                                      # a finding the person decided to keep is not raised again
-    correct(fnd, data_dir)
-    propose(fnd, data_dir, brands_dir)
-    for line in lines(fnd, brands_dir):
+    if write:
+        correct(fnd, data_dir)
+        propose(fnd, data_dir, brands_dir)
+    lines_out += lines(fnd, brands_dir)
+    return {"brands": len(brand_terms(brands_dir)), "files": SCANNED["files"], "found": len(fnd), "quarantined": COUNTS["quarantined"], "applied": COUNTS["applied"], "pending": _pending(data_dir),
+            "lines": lines_out, "findings": fnd}
+
+
+def live_check_line(where, data_dir="data", brands_dir="brands"):
+    """FOLLOW-UP 71 item 4: the READ-ONLY guard inside a live run (Collect, Brief, Sheets, Sync): one line that says what it scanned and found; it changes nothing and never stops the run (a guard that cannot run says so)."""
+    try:
+        r = run(data_dir, brands_dir, fix_it=False, apply=False, write=False)
+    except Exception as exc:                                                                       # noqa: BLE001 - a guard that cannot run says so; it never blocks the run
+        return f"wrong-brand monitor ({where}, read-only): NOT RUN: {exc.__class__.__name__}: {str(exc)[:120]}"
+    return (f"wrong-brand monitor ({where}, read-only) SUMMARY: {r['brands']} brand(s) scanned over {r['files']} file(s); {r['found']} foreign or wrong-brand row(s) found"
+            + (" (the daily monitor writes proposals; nothing was changed here)" if r["found"] else " (none)") + f"; {r['pending']} proposal(s) waiting for your decision")
+
+
+def main(argv=None):
+    a = list(argv if argv is not None else sys.argv[1:])
+    autofix = "--no-fix" not in a
+    apply = "--apply-approved" in a
+    readonly = "--read-only" in a
+    a = [x for x in a if x not in ("--no-fix", "--apply-approved", "--read-only")]
+    if a and a[0].startswith("--"):
+        print("usage: python -m contentintel.brand_guard [data_dir [brands_dir]] | --apply-approved [data_dir [brands_dir]] (also --no-fix, --read-only)")
+        return 2
+    data_dir = a[0] if a else "data"
+    brands_dir = a[1] if len(a) > 1 else "brands"
+    r = run(data_dir, brands_dir, fix_it=autofix and not readonly, apply=apply and not readonly, write=not readonly)
+    for line in r["lines"]:
         print(line)
-    _ap = locals().get("_applied_lines") or []
-    print(summary_line(len(brand_terms(brands_dir)), SCANNED["files"], len(fnd), _quarantined, sum(1 for l in _ap if " replaced by " in l or "marked applied" in l), _pending(data_dir)))
-    if fnd:
-        print(f"brand-fix: {len(fnd)} proposal(s) written to data/<brand>/{PROPOSALS} as pending: set decision to apply or keep in GitHub's editor, then run the monitor with --apply-approved (nothing is rewritten until then)")
-    return 1 if fnd else 0
+    print(summary_line(r["brands"], r["files"], r["found"], r["quarantined"], r["applied"], r["pending"]))
+    if r["found"] and not readonly:
+        print(f"brand-fix: {r['found']} proposal(s) written to data/<brand>/{PROPOSALS} as pending: set decision to apply or keep in GitHub's editor, then run the monitor with --apply-approved (nothing is rewritten until then)")
+    return 1 if r["found"] else 0
 
 
 if __name__ == "__main__":

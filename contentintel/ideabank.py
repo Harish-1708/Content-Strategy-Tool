@@ -248,7 +248,17 @@ def _new_item(idea_id, source, source_item_id, row, now, request):
             "state": "new", "removed_reason": "", "duplicate_of": "", "removal_note": "", "fingerprint": "",
             "fit": None, "idea": None, "mechanism": "", "concept": "", "generic": False, "category": "", "scoring_version": 0,
             "format": "", "media_format": _media_format(row.get("details")), "video_tries": 0, "video_note": "", "video_status": "", "technique": "", "hook_line": "", "first_test": "", "audience": "", "channel": "",
-            "visual_hook": "", "look": "", "visual_quality": "", "visual_tries": 0, "media_role": "", "rescued": False, "approved": False, "link_refreshes": 0}
+            "visual_hook": "", "look": "", "visual_quality": "", "visual_tries": 0, "media_role": "", "rescued": False, "approved": False, "link_refreshes": 0,
+            "source_actor": _source_actor(row, source_item_id)}
+
+
+def _source_actor(row, source_item_id):
+    """FOLLOW-UP 71 item 8: the Apify actor that returned this row ("" when it came by another route): carried through intake and scoring, so the yield of each actor is measured on its own items."""
+    try:
+        from . import route_ladder as _RL
+        return _RL.actor_for({**(row if isinstance(row, dict) else {}), "source_item_id": source_item_id})
+    except Exception:                                                                             # noqa: BLE001 - provenance never stops an intake
+        return ""
 
 
 def _interest(row):
@@ -361,7 +371,7 @@ def _gate_new(skipped):
     return skipped.setdefault("gate", DG.new_counts())
 
 
-def intake_collected(bank, records, settings, now, request=None, since="", brand=None, own_pages=(), skipped=None):
+def intake_collected(bank, records, settings, now, request=None, since="", brand=None, own_pages=(), skipped=None, judge=None):
     """Add the collected ads and posts that are not yet in the bank. Returns the new ids, newest sourced first.
     Items of the brand's own are left out, and so are copies: of an item already in the bank (whatever its state, so a removed copy
     never comes back) and of each other (the original is kept). `skipped` is filled with how many of each were left out."""
@@ -419,6 +429,17 @@ def intake_collected(bank, records, settings, now, request=None, since="", brand
     new, queue = [], []
     for iid, row, draft in fresh:
         verdict = gate.classify(draft)
+        if verdict.kind == "ambiguous" and judge is not None and verdict.original in gate.items:      # FOLLOW-UP 71 item 7: an ambiguous primary match (short text, near overlap) goes to the duplicate judge; "same" is a duplicate, "different" is a genuine variation stored as new, no answer leaves it stored and labelled for a person
+            gate_counts["judged"] = gate_counts.get("judged", 0) + 1
+            try:
+                _same = judge(draft, gate.items[verdict.original])
+            except Exception:                                                              # noqa: BLE001 - an unanswered judge leaves the pair stored and labelled
+                _same = None
+            if _same is True:
+                verdict = DG.Verdict("near", "near-duplicate", verdict.original, verdict.similarity, "the duplicate judge said: same creative")
+            elif _same is False:
+                verdict = DG.Verdict("new", "", verdict.original, verdict.similarity, "the duplicate judge said: a different execution, a genuine variation")
+                gate_counts["variation"] = gate_counts.get("variation", 0) + 1
         if verdict.kind in ("exact", "near"):
             DG.count(gate_counts, verdict)
             skipped["duplicate"] += 1
@@ -679,7 +700,7 @@ def save_assets(bank, ids, brand_name, drive, get, settings, brand_folder=None, 
     if expired:
         lines.append(f"{expired} item(s): the picture or video link has expired (Meta's links last only hours or days), so no file was saved; "
                      "it is saved if the ad is collected again")
-    if stats["hashed"] and media_cfg is not None:                                              # the live caller passes the quality settings; the line is the live proof of the layer
+    if media_cfg is not None:                                                                   # FOLLOW-UP 71 item 7: the live caller passes the quality settings, and then the layer's counts are ALWAYS printed, zero included (it printed only when something was hashed and the settings were passed: silence could not be told from "not wired")
         lines.append(f"picture hash (duplicate layer 3, live): {stats['hashed']} picture(s) hashed as they were saved -> {stats['twins']} looked like a picture already in the bank -> "
                      f"{stats['judged']} sent to the duplicate judge -> {stats["removed"]} dropped as the same creative -> {stats['waiting']} kept and labelled for a person")
     return saved, lines
@@ -1967,7 +1988,7 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
     pages = own_page_ids(store, brand.slug)
     skipped = {}
     ids_before = set(bank["items"])                                                       # for the ledger line at the end: which items this run took in
-    new = intake_collected(bank, store.read_collected(brand.slug), settings, now, request, since, brand, pages, skipped)
+    new = intake_collected(bank, store.read_collected(brand.slug), settings, now, request, since, brand, pages, skipped, judge=picture_judge)
     if web_sources:
         new += intake_web(bank, web_sources, settings, now, request, brand, pages, skipped)
     left_out = [f"{skipped['own']} of the brand's own" if skipped["own"] else "", f"{skipped['duplicate']} cop(ies)" if skipped["duplicate"] else ""]

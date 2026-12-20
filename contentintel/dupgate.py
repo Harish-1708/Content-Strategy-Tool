@@ -191,8 +191,6 @@ class Gate:
                 best, sim = iid, c
         return best, sim
 
-    def embedding_lines(self):
-        return self.emb.report() if self.emb is not None else ["embeddings: no provider key is set in this step (JINA_API_KEY); the word-overlap layers decide alone"]
 
     def _keys(self, item):
         pid = platform_id(item.get("url"))

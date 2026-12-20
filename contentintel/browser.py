@@ -516,8 +516,6 @@ class PlaywrightBrowser:
     def embedded_json(self):
         return parse_embedded_json(self.html())
 
-    def response_urls(self):
-        return list(self._urls)
 
     def links(self, contains):
         try:

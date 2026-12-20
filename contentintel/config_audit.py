@@ -49,18 +49,44 @@ RAW_READS = {                                                                   
     ("quality.yaml", "brief.hold_unverified_claims"): "contentintel/brief.py",
     ("quality.yaml", "duplicate_gate.rotation"): "contentintel/rotation.py",
     ("quality.yaml", "canon.auto_approve"): "contentintel/batch2_cli.py",
-    ("services_extra.yaml", "purposes"): "contentintel/services.py",
-    ("services_extra.yaml", "services"): "contentintel/services.py",
-    ("research.yaml", "collectors.apify.reddit_hold"): "contentintel/apify.py",
+        ("research.yaml", "collectors.apify.reddit_hold"): "contentintel/apify.py",
     ("research.yaml", "collectors.apify.reddit_lane"): "contentintel/apify.py",
 }
 
 EXPECTED_UNREAD: dict[str, list[str]] = {}                                              # filled by the sweep's own result when it is reviewed; empty = every key proved
 
 
+def _isolated(modules, call):
+    """FOLLOW-UP 71 item 14: run the PRODUCTION loader of a module that REGISTERS what it reads (a global side effect) without leaving anything behind: every module-level dict, list and set of the module is copied first and put back afterwards (also when the loader raises). Returns what the loader returned."""
+    import copy
+    saved = [(m, {k: copy.deepcopy(v) for k, v in vars(m).items() if isinstance(v, (dict, list, set, tuple)) and not k.startswith("__")}) for m in modules]
+    try:
+        return call()
+    finally:
+        for module, snap in saved:
+            for k, v in snap.items():
+                cur = getattr(module, k)
+                if isinstance(v, tuple):
+                    setattr(module, k, v)                                                           # a tuple is rebound by the loader (PURPOSES = PURPOSES + (name,)): put the old one back
+                elif isinstance(cur, dict):
+                    cur.clear(); cur.update(v)
+                elif isinstance(cur, list):
+                    cur[:] = v
+                else:
+                    cur.clear(); cur.update(v)
+
+
 def _services_extra_view(path):
-    """services_extra.yaml is read by services.load_declared, which REGISTERS what it reads (a global side effect), so the sweep cannot call it with changed values; its two keys are proved by name in RAW_READS instead."""
-    return None
+    """What services_extra.yaml decides, read by the PRODUCTION loader (services.load_declared) itself, inside _isolated so the global registry is put back exactly as it was: the names it registered, what it noted, and the registry's own entries for them."""
+    from . import services
+
+    def run():
+        before = {c["key"] for c in services.CONTROLS}
+        notes_before = len(services.NOTES)
+        done = services.load_declared(str(path))
+        return {"registered": done, "notes": list(services.NOTES[notes_before:]), "new_controls": sorted({c["key"] for c in services.CONTROLS} - before),
+                "controls": len(services.CONTROLS), "purposes": list(services.OC.PURPOSES)}
+    return _isolated([services, services.OC], run)
 
 
 def _sheets_view(path):
@@ -75,6 +101,9 @@ def _collect_methods_view(path):
     """What collect_methods.yaml decides: the method chosen with no workflow input, and with each input."""
     from . import collect_primary
     return collect_primary.chosen_method(env={}, path=path)
+
+
+_OWN_VIEWS = {"_sheets_view": _sheets_view, "_services_extra_view": _services_extra_view, "_collect_methods_view": _collect_methods_view}          # this module's own views, named directly (not by a string)
 
 
 def _leaves(d, path=()):
@@ -135,7 +164,7 @@ def sweep(root=ROOT, only=None):
         path = root / fname
         if not path.is_file():
             continue
-        loaders = [getattr(importlib.import_module(m), f) for m, f in loaders_spec]
+        loaders = [(_OWN_VIEWS[f] if (m == __name__ and f in _OWN_VIEWS) else getattr(importlib.import_module(m), f)) for m, f in loaders_spec]
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         base = [_load(ld, str(path)) for ld in loaders]
         again = [_load(ld, str(path)) for ld in loaders]
@@ -180,6 +209,18 @@ def raw_read_problems(root=ROOT):
     return bad
 
 
+NOT_AUDITED = {}                                                                         # root-level yaml the sweep does not load key by key: name -> the reason and where it is covered (none today: all 23 are swept)
+
+
+def coverage_problems(root=ROOT):
+    """FOLLOW-UP 71 item 14: a yaml file the sweep does not know is NOT a pass. A *.yaml in the repository root that has no loader entry (and no written reason in NOT_AUDITED) is a NEW file nobody proved read; a LOADERS file that is missing is a deleted or renamed one. Both fail the audit."""
+    root = Path(root)
+    present = {p.name for p in root.glob("*.yaml")}
+    out = [f"{n} is a yaml file with NO loader entry in config_audit.LOADERS: its keys were never proved read (add it, or list it in NOT_AUDITED with the reason)" for n in sorted(present - set(LOADERS) - set(NOT_AUDITED))]
+    out += [f"{n} is listed in config_audit.LOADERS but the file is missing: it was deleted or renamed and the sweep skipped it" for n in sorted(set(LOADERS) - present)]
+    return out
+
+
 def summary_lines(result=None, root=ROOT):
     result = result if result is not None else sweep(root)
     lines = []
@@ -212,7 +253,7 @@ def verdict_line(result, problems):
 
 def main():
     result = sweep()
-    problems = raw_read_problems()                                                      # FOLLOW-UP 70 item 14: a RAW_READS claim that the named module does not back up fails the audit too
+    problems = raw_read_problems() + coverage_problems()                                # FOLLOW-UP 70/71 item 14: a RAW_READS claim that the named module does not back up, and a yaml file the sweep does not cover, fail the audit too
     print(verdict_line(result, problems))
     for line in summary_lines(result):
         print(line)

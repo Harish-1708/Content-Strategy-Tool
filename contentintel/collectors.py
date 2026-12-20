@@ -2094,6 +2094,8 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
 
     with ExitStack() as stack:
         for brand in brands:
+            from . import apify_gateway as _GWb
+            _GWb.set_brand(brand.slug)                                                      # FOLLOW-UP 71 item 6: the route ladder's breaker is scoped by site + this brand's session
             reports = result.brands.setdefault(brand.slug, [])
             cfg = (configs or {}).get(brand.slug) or load_brand_research(brand, root)["collect"]
             if region:                                          # --region: this run only, over the brand's own country

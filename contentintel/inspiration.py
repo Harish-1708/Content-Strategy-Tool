@@ -514,6 +514,8 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     stay = [a for a in gone if not regatherable(a, cfg, now)]                                  # F28 R3: a set-aside reference is not gathered again for `regather_days` (30); one that was never judged (no answer) is gathered again at once
     earlier = {i.get("id") for i in previous.get("items", [])} | {i.get("url") for i in previous.get("items", []) if i.get("url")} | {a.get("id") for a in stay} | {a.get("url") for a in stay if a.get("url")}
     fresh = [r for r in refs if r["id"] not in earlier and not (r.get("url") and r["url"] in earlier)]
+    pend = [q for q in (previous.get("pending") or []) if isinstance(q, dict) and isinstance(q.get("ref"), dict) and isinstance(q.get("mech"), dict) and q["ref"].get("id") and q["ref"]["id"] not in earlier]          # FOLLOW-UP 71 item 10: references an earlier run judged kept on mechanism but did not finish: resumed here WITHOUT a second mechanism call
+    fresh = [r for r in fresh if r["id"] not in {q["ref"]["id"] for q in pend}]
     todo = balanced(fresh, cfg["max_judged"])                                                    # FOLLOW-UP 51 (Inspiration #16: the 24 judged were all YouTube while web 10, TikTok 8 and Instagram 5 were never judged): each source gets its turn
     aside_new = []
     audiences = audiences_text(brands)
@@ -572,7 +574,11 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             for ref, (m, e) in zip(group, got):
                 yield ref, m, e
 
+    kept.extend((q["ref"], q["mech"]) for q in pend)
+    if pend:
+        lines.append(f"inspiration: {len(pend)} reference(s) judged kept on mechanism by an earlier run are resumed (not judged on mechanism again)")
     items = []
+    marks = {}                                                                                    # the marketing marks, filled below; the checkpoint reads it as it is NOW
 
     def _ckpt(why):
         """FOLLOW-UP 61 item 4: everything judged so far is saved NOW (the caller merges it into the shared record), so a cancelled run or the job limit loses nothing and the next run resumes (judged references are skipped as already kept or set aside)."""
@@ -580,7 +586,13 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             return
         try:
             lines.append(f"inspiration: checkpoint ({why}): {len(items)} kept so far and {len(aside_new)} set aside saved; {judged} judged on mechanism, {acct['time_cut']} cut by the time limit")
-            checkpoint(items, aside_new)
+            _done = {i["id"] for i in items} | {a.get("id") for a in aside_new if isinstance(a, dict)}
+            _progress = {"gathered": len(refs), "judged_on_mechanism": judged, "mechanism_kept": len(kept), "marketing_kept": sum(1 for r, _m in kept if r["id"] in marks and not rejection(marks.get(r["id"]), cfg)), "adapted": len(items),
+                         "pending": [{"ref": r, "mech": m} for r, m in kept if r["id"] not in _done][:200]}
+            try:
+                checkpoint(items, aside_new, progress=_progress)
+            except TypeError:                                                                    # a checkpoint that takes no progress (an older caller or a test double) is called as it always was
+                checkpoint(items, aside_new)
         except Exception as exc:                                                                 # noqa: BLE001 - a failed checkpoint never stops the judging
             lines.append(f"inspiration: checkpoint ({why}) failed ({exc.__class__.__name__}); the full save at the end still runs")
     _sinceck = [0]
@@ -602,7 +614,7 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             aside_new.append(_aside(ref, f"mechanism fit {mech['fit']:.2f} is below the {cfg['min_fit']:.2f} line", now))
         else:
             kept.append((ref, mech))
-    marks = {}
+    marks.clear()
     _batch = [(ref["id"], mech, ref) for ref, mech in kept]
     for _k in range(0, len(_batch), BATCH * workers):                                            # FOLLOW-UP 58 (Inspiration #23 ran 27 minutes and the step was killed with an empty summary): the marketing judgment is checked against the whole-run clock BEFORE each batch too
         if time.monotonic() > _end:
@@ -744,6 +756,8 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     record = {"note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent", "updated_at": now, "judged_this_run": judged,
               "marketing_judged": sum(1 for i in kept_all if i.get("marketing")), "marketing_version": MARKETING_VERSION, "reject_line": {k: cfg.get(k) for k in ("reject_below", "min_resonance", "require_creative", "min_fit")}, "tuning": tuning,
               "items": kept_all, "set_aside": _unique_aside(aside_new, stay + [a for a in gone if a not in stay and a.get("id") not in {r["id"] for r in todo}])[:SET_ASIDE_KEEP]}
+    _fin = {i["id"] for i in items} | {a.get("id") for a in aside_new if isinstance(a, dict)}
+    record["pending"] = [{"ref": r, "mech": m} for r, m in kept if r["id"] not in _fin][:200]       # FOLLOW-UP 71 item 10: kept on mechanism but cut by the clock before adaptation: carried to the next run, which does NOT judge them on mechanism again
     c = summary_counts(record)                                                           # F28 R3: every figure below is counted FROM THE RECORD that is saved, never from a running tally
     lines.append(f"inspiration: {c['judged_this_run']} reference(s) judged on mechanism this run, {len(items)} new one(s) kept, {c['in_list']} in the list ({c['judged']} judged on marketing + {c['awaiting_judgment']} awaiting judgment; the list holds up to {KEEP} judged and 20 awaiting), "
                  f"{c['set_aside']} set aside in all: " + ("; ".join(f"{n} x {r}" for r, n in sorted(c["set_aside_by_reason"].items(), key=lambda kv: -kv[1])) or "none") + f"; {len(brands)} brand(s) adapted for each")

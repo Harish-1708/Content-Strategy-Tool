@@ -436,7 +436,10 @@ class Apify(Provider):
     def run(self, actor, payload, **kwargs):
         """FOLLOW-UP 70 item 6: a raw single-key read goes through the SAME route ladder as the pool and the capped client (reason judged, breaker, pre-fetch skip, yield throttle, outcome classified): it can no longer bypass it. Inside the ladder's own
         call (the pool or the capped client already judged this read) it runs as before, so nothing is judged twice."""
-        if getattr(_LADDER, "active", False) or "max_items" not in kwargs or "max_cost_usd" not in kwargs:
+        missing = [k for k in ("max_items", "max_cost_usd") if kwargs.get(k) is None]
+        if missing:                                                                          # FOLLOW-UP 71 item 6: a read that does not declare its limits is REFUSED here, before anything is judged or started (it used to skip the ladder and then fail later inside the call)
+            raise ProviderConfigError(f"{self.label}: the read of {actor} was refused: it did not declare {' and '.join(missing)}. Every Apify read must state its item limit and its cost ceiling; nothing was run and nothing was spent")
+        if getattr(_LADDER, "active", False):
             got = self._run(actor, payload, **kwargs)
         else:
             rest = {k: v for k, v in kwargs.items() if k not in ("max_items", "max_cost_usd")}
@@ -588,6 +591,7 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     finally:
         _LADDER.active = was
     RL.note_result(len(got or []))
+    RL.note_items(actor, got)                                                               # FOLLOW-UP 71 item 8: which actor returned which item
     RL.after(got=got)
     RL.query_note(actor, payload, got, _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     return got
