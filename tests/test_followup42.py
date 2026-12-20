@@ -66,9 +66,9 @@ def test_the_apify_bounds_are_checked_against_what_apify_reports_and_only_said()
     readings = [{"used": 4.5, "limit": 5.0, "ends": "2026-12-15"}, {"used": 0.5, "limit": 5.0, "ends": "2026-12-20"}, {"used": 4.2, "limit": 4.0, "ends": "2026-12-01"}, None]
     lines = A.bounds_lines(readings, "2026-12-14")
     text = "\n".join(lines)
-    assert "key 1: allowance $5.00 against the expected $5.00: within bounds; $0.50 left; cycle ends 2026-12-15 (1 day(s)) ; next to lapse with money left: spent first" in text
+    assert "key 1: allowance $5.00 against the typical $5.00 of the keys read: within bounds; $0.50 left; cycle ends 2026-12-15 (1 day(s)) ; next to lapse with money left: spent first" in text
     assert "key 2: allowance $5.00" in text and "within bounds; $4.50 left; cycle ends 2026-12-20 (6 day(s))" in text and "spent first" not in lines[1]
-    assert "key 3: allowance $4.00 against the expected $5.00: DIFFERENT (said only: no cap was changed)" in text and "already past: the reading is stale, nothing is spent on it" in text
+    assert "key 3: allowance $4.00 against the typical $5.00 of the keys read: DIFFERENT (said only: no cap was changed)" in text and "already past: the reading is stale, nothing is spent on it" in text
     assert "key 4: usage could not be read: no bound can be checked for this key (explicit)" in text
     assert "apify bounds total: $14.00 across 3 readable key(s) against the expected $20.00 for 4 key(s): not comparable or different (said only)" in text
     ok = A.bounds_lines([{"used": 1.0, "limit": 5.0, "ends": "2026-12-15"}] * 4, "2026-12-14")

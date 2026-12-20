@@ -430,7 +430,7 @@ def test_a_quoted_shell_command_stays_whole_and_the_bakeoff_reports_what_renderi
     assert SC.run_stage(args, store, NOW, runner=runner) == 0 and "bake-off saved: data/_shared/bakeoff.json" in capsys.readouterr().out
     saved = store.read_shared("bakeoff")
     assert saved["at"] == NOW and saved["urls"] == ["https://a.example.com/"] and saved["report"]["current"]["verdict"] == "BASELINE"
-    assert yaml.safe_load(Path("bakeoff.yaml").read_text(encoding="utf-8"))["engines"]["agent_browser"]["command"].startswith("sh -c '")
+    assert yaml.safe_load(Path("bakeoff.yaml").read_text(encoding="utf-8"))["engines"]["agent_browser"]["command"] == "bash .github/scripts/agent-browser-read.sh {url}"
 
 
 def test_a_stock_search_keeps_what_it_found_and_the_save_step_runs_whatever_the_action(tmp_path, capsys):

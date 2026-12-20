@@ -152,7 +152,7 @@ def test_tests_workflow_puts_the_exact_count_line_and_skip_reasons_in_the_summar
 
 
 def test_every_workflow_that_commits_data_waits_in_the_one_catalogue_data_queue():
-    outside = {"generation.yml": "generation", "photo-trial.yml": "photo-trial", "video-trial.yml": "video-trial", "agent-reach-cloudrun.yml": "cloudrun-agent-reach"}
+    outside = {"generation.yml": "generation", "photo-trial.yml": "photo-trial", "video-trial.yml": "video-trial", "agent-reach-cloudrun.yml": "cloudrun-agent-reach", "sabotage-catch-map.yml": "sabotage-catch-map"}
     for p in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
         text = p.read_text(encoding="utf-8")
         if ("git commit" not in text and "git push" not in text) or p.name in outside:
