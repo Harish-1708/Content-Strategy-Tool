@@ -553,6 +553,3 @@ def provider_status_block(registry, outcome, mode, only, notes):
     lines.append("    " + ", ".join(f"{counts.get(k, 0)} {k}" for k in ("LIVE", "MOCK", "FAILED", "SKIPPED", "DISABLED", "RETIRED") if counts.get(k) or k in ("LIVE", "FAILED", "RETIRED")))
     return "\n".join(lines)
 
-
-def new_run_id():
-    return secrets.token_hex(4)
