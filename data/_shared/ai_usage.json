@@ -11873,6 +11873,42 @@
     "tokens_in": 291,
     "tokens_out": 689
    }
+  },
+  "2026-12-20": {
+   "kilo": {
+    "by_lane": {
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 6746
+     },
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 595
+     }
+    },
+    "by_model": {
+     "kilo-auto/free": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 109,
+      "tokens_out": 486
+     },
+     "nvidia/nemotron-3.5-super-vl:free": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 1670,
+      "tokens_out": 5076
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 64172,
+    "requests": 2,
+    "tokens_in": 1779,
+    "tokens_out": 5562
+   }
   }
  }
 }

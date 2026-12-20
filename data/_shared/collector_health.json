@@ -12022,22 +12022,8 @@
   "ai:kilo|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 3,
+   "consecutive_successes": 5,
    "history": [
-    {
-     "at": "2026-12-19T05:02:10Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-19T05:04:37Z",
-     "code": "",
-     "items": 1,
-     "ms": 17890,
-     "ok": true
-    },
     {
      "at": "2026-12-19T05:04:55Z",
      "code": "UPSTREAM_BROKEN",
@@ -13423,6 +13409,20 @@
      "items": 1,
      "ms": 23573,
      "ok": true
+    },
+    {
+     "at": "2026-12-20T05:41:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 4901,
+     "ok": true
+    },
+    {
+     "at": "2026-12-20T05:44:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 59271,
+     "ok": true
     }
    ],
    "last_error": {
@@ -13430,7 +13430,7 @@
     "code": "RATE_LIMITED",
     "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-19T19:18:32Z",
+   "last_success": "2026-12-20T05:44:48Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
