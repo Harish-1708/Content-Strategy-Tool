@@ -82,7 +82,7 @@ def test_the_three_files_that_were_only_named_are_now_swept_key_by_key():
     r = C.sweep(only={"browser.yaml", "sheets.yaml", "services_extra.yaml"})
     assert set(r) == {"browser.yaml", "sheets.yaml", "services_extra.yaml"}
     assert r["browser.yaml"]["keys"] > 100 and r["browser.yaml"]["unread"] == [] and r["sheets.yaml"]["keys"] == 3 and r["sheets.yaml"]["unread"] == [] and len(r["browser.yaml"]["proved"]) == r["browser.yaml"]["keys"] and len(r["sheets.yaml"]["proved"]) == 3
-    assert r["services_extra.yaml"]["raw"] and r["services_extra.yaml"]["unread"] == [] and C.raw_read_problems() == []
+    assert sorted(r["services_extra.yaml"]["proved"]) == ["purposes", "services"] and not r["services_extra.yaml"]["raw"] and r["services_extra.yaml"]["unread"] == [] and C.raw_read_problems() == [] and C.coverage_problems() == []          # FOLLOW-UP 71 item 14: both keys are now proved by the PRODUCTION loader, not by name
 
 
 def test_a_sheets_yaml_id_nobody_reads_would_be_found():

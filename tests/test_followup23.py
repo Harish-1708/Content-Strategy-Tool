@@ -105,4 +105,9 @@ def test_single_client_apify_counts_items_read():
     a = Apify.__new__(Apify)
     a.items_read = 0
     a._run = lambda actor, payload, **kw: [1, 2, 3]
-    assert len(a.run("x", {})) == 3 and a.items_read == 3
+    from contentintel import apify as AP
+    AP._LADDER.active = True                                  # the pool / capped client already judged this read (FOLLOW-UP 71 item 6: a read with no declared limits is refused, so the limits are given)
+    try:
+        assert len(a.run("x", {}, max_items=5, max_cost_usd=1.0)) == 3 and a.items_read == 3
+    finally:
+        AP._LADDER.active = False

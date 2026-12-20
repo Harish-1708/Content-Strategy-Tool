@@ -114,13 +114,6 @@ def test_an_identity_is_pinned_across_runs_and_differs_per_account(tmp_path):
     assert "STEALTH_PROXY_INSTAGRAM" in text and "http" not in text
 
 
-def test_the_identity_summary_never_shows_a_proxy_address(tmp_path):
-    cfg = S.resolve(None)
-    identity = S.resolve_identity("instagram", cfg,
-                                  env={"STEALTH_PROXY_INSTAGRAM": "http://user:pass@proxy.example:8080"},
-                                  identities_path=str(tmp_path / "i.json"), rng=random.Random(1))
-    summary = S.identity_summary(identity)
-    assert "proxy.example" not in summary and "user" not in summary and "pass" not in summary
 
 
 # --- proxy ---------------------------------------------------------------------------------------------

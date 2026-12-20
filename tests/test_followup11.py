@@ -363,7 +363,7 @@ def test_the_retargeted_checks_are_applied_and_the_retired_ones_are_gone():
     import retargets73 as T
     import run_observatory_sabotage as RS
     ids = {m[0] for m in RS.MUTATIONS}
-    assert not ids & set(T.RETIRED) and set(T.RETARGET) <= ids and len(T.RETARGET) == 54 and len(T.RETIRED) == 7 and all(T.RETIRED.values())
+    assert not ids & set(T.RETIRED) and set(T.RETARGET) <= ids and len(T.RETARGET) == 53 and len(T.RETIRED) == 7 and all(T.RETIRED.values())
     by = {m[0]: m for m in RS.MUTATIONS}
     assert by["u73z-time"][1:4] == T.RETARGET["u73z-time"] and by["u72-ca-lower-contra"][2] == T.RETARGET["u72-ca-lower-contra"][1]
     assert not ids & set(T.RETIRED) and "u73z-page-limit" not in {m[0] for m in RS.UPDATED_IDS_LIST} if hasattr(RS, "UPDATED_IDS_LIST") else True

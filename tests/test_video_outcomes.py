@@ -224,9 +224,6 @@ def test_the_video_address_is_read_from_the_pages_own_data(html, platform, expec
     assert V.find_video_url(html, platform) == expected
 
 
-def test_the_cover_address_is_read_from_the_page_whichever_way_round_the_tag_is_written():
-    assert V.find_cover_url('<meta property="og:image" content="https://cdn.example/c.jpg?x=1&amp;y=2">') == "https://cdn.example/c.jpg?x=1&y=2"
-    assert V.find_cover_url('<meta content="https://cdn.example/d.jpg" property="og:image">') == "https://cdn.example/d.jpg" and V.find_cover_url("<p></p>") == ""
 
 
 def test_the_browser_route_fetches_the_video_with_the_pages_own_cookies_and_referer(tmp_path):

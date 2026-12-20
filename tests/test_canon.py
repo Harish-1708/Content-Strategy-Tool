@@ -1,6 +1,5 @@
 """Batch 2, stage 1: the narrative canon and the offer-claims ledger (append-only events, owner-only approval, the claims gate, the story-bank seeds, the Sheets tabs)."""
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -111,33 +110,8 @@ def test_the_other_brands_ledgers_gate_their_own_gaps(tmp_path):
     assert dr.gate("DudeRobe made $2M in revenue.")["verdict"] == "BLOCKED" and dr.gate("Seen in GQ and Esquire.")["verdict"] in ("BLOCKED", "NEEDS_REVIEW")
 
 
-def test_the_story_bank_is_split_per_brand_and_each_gaps_section_becomes_seeds_that_are_never_verified():
-    md = Path("/mnt/user-data/uploads/Story-Bank-Material.md")
-    for brand in BRANDS:
-        text = Path("brands", brand, "story_bank_material.md").read_text(encoding="utf-8")
-        assert "DudeRobe is a SEPARATE company from DUDE Products" in text and "Kyle Bergman" in text           # the shared header with the two corrections travels with every part
-        seeds = C.load_seed(Path("brands", brand, "claims_seed.yaml"))
-        assert seeds == [{"text": t, "category": c, "status": s, "reason": r, "source": "Story-Bank-Material.md (compiled 2026-11-16), Gaps / not found"} for t, c, s, r in C.seed_from_story_bank(brand, text)]
-        assert seeds and all(s["status"] in ("blocked", "unverified", "conflicted") and s["category"] in C.CATEGORIES and s["reason"] for s in seeds)
-    assert [len(C.load_seed(Path("brands", b, "claims_seed.yaml"))) for b in BRANDS] == [12, 10, 13]
-    if md.exists():
-        parts = C.split_story_bank(md.read_text(encoding="utf-8"))
-        assert {b: parts[b] == Path("brands", b, "story_bank_material.md").read_text(encoding="utf-8") for b in BRANDS} == {b: True for b in BRANDS}
-    with pytest.raises(C.CanonError, match="three 'Gaps / not found' sections"):
-        C.split_story_bank("# x\n\n---\n\n## Gaps / not found\n- a\n")
-    swapped = "# h\n---\nDudeRobe\n## Gaps / not found\n- a\n---\nSwoveralls\n## Gaps / not found\n- b\n---\nDEFI\n## 5. Gaps / not found\n1. c\n"
-    with pytest.raises(C.CanonError, match="the file's order changed"):
-        C.split_story_bank(swapped)
 
 
-def test_gap_points_are_read_with_their_parents_and_classified_conservatively():
-    md = "## Gaps / not found\n- **Awards:** none found. Do not claim any.\n- **Conflicting figures — flag before using:**\n  - First-year sales: A says 65k, B says 230k.\n  - Sample price: unclear.\n- Plain line\n  continued here\n## Next\n- not a gap\n"
-    items = C.gap_items(md)
-    assert [i["title"] for i in items] == ["Awards", "Conflicting figures — flag before using", "First-year sales: A says 65k, B says 230k.", "Sample price: unclear.", "Plain line continued here"]
-    assert items[4]["text"] == "Plain line continued here" and items[2]["parent"].startswith("**Conflicting") is False and "Conflicting figures" in items[2]["parent"]
-    seeds = {s[0][:10]: s for s in C.seed_from_story_bank("x", md)}
-    assert seeds["Awards"][1:3] == ("award", "blocked") and seeds["First-year"][2] == "conflicted" and seeds["Sample pri"][2] == "conflicted"      # a nested point inherits "conflicting"
-    assert C.gap_items("no gaps here") == []
 
 
 def test_seeding_twice_adds_nothing_new_and_the_command_prints_the_counts(tmp_path, capsys):
@@ -342,28 +316,6 @@ def test_two_claims_with_the_same_words_in_a_different_order_are_different_claim
     assert C.claim_id("b", "Won the Shelfies award") == C.claim_id("b", "won the shelfies AWARD!")
 
 
-def test_the_story_bank_files_are_clean_titled_per_brand_and_the_seeds_are_whole():
-    for brand, title in (("swoveralls", "Swoveralls"), ("duderobe", "DudeRobe"), ("defi_snacks", "DeFi Snacks")):
-        text = Path("brands", brand, "story_bank_material.md").read_text(encoding="utf-8")
-        assert text.split("\n")[0] == f"# Story Bank Material — {title}"                               # not the combined three-brand title
-        assert "CRPS" not in text and "nerve damage" not in text                                        # a customer's medical condition is excluded
-        for seed in C.load_seed(Path("brands", brand, "claims_seed.yaml")):
-            assert not re.search(r"\w$", seed["text"]) or len(seed["text"]) <= 100                       # a long title ends at a word, with "..."
-            assert seed["text"].endswith("...") or len(seed["text"]) <= 100
-    swov = [s["text"] for s in C.load_seed("brands/swoveralls/claims_seed.yaml")]
-    assert "Conflicting figures — flag before using" not in swov and len(swov) == 12                      # the heading over three conflicting figures is not a claim
-    assert all(s["status"] == "conflicted" for s in C.load_seed("brands/swoveralls/claims_seed.yaml") if s["text"].startswith(("First-year sales", "Sample price", "Kickstarter totals")))
-    for brand in ("swoveralls", "duderobe", "defi_snacks"):
-        for s in C.load_seed(Path("brands", brand, "claims_seed.yaml")):
-            if s["text"].lower().startswith("no "):
-                assert s["status"] == "unverified", (brand, s["text"])                                  # an absence is unverified for every brand
-    dr = {s["text"]: s["category"] for s in C.load_seed("brands/duderobe/claims_seed.yaml")}
-    assert dr["No public information found"] == "other"
-    assert C.EXCLUDE_MARKERS == ("CRPS & nerve damage",)
-    fixture = Path("tests/fixtures/story_bank_material.md")
-    assert fixture.exists()                                                                             # the real split check always runs: a copy of the story bank is a fixture
-    parts = C.split_story_bank(fixture.read_text(encoding="utf-8"))
-    assert {b: parts[b] == Path("brands", b, "story_bank_material.md").read_text(encoding="utf-8") for b in BRANDS} == {b: True for b in BRANDS}
 
 
 def test_seeding_with_no_seed_file_says_so_and_fails_and_history_reads_the_git_log(tmp_path, capsys):

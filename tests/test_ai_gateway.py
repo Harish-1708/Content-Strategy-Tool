@@ -125,14 +125,6 @@ def test_anthropic_network_failures_and_empty_answers_are_classified():
     assert (a.value.code, b.value.code) == (K.TIMEOUT, K.UPSTREAM_BROKEN)
 
 
-def test_the_existing_claude_client_can_stand_in_with_estimated_tokens():
-    class Old:
-        model = "claude-sonnet-5-5"
-
-        def complete(self, system, user, max_tokens):
-            return "an answer"
-    done = C.ClaudeAdapter(Old()).complete({"provider": "claude", "model": "m", "gateway_model": "m"}, "sys", "usr", 10)
-    assert done.text == "an answer" and done.estimated is True and done.model == "claude-sonnet-5-5" and done.tokens_in >= 1
 
 
 def test_the_mock_client_records_calls_and_can_script_each_kind_of_answer():

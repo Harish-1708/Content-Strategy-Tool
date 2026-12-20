@@ -71,7 +71,7 @@ def test_the_sabotage_totals_count_eight_observatory_slices_and_a_workflow_merge
     run = " ".join(str(s.get("run", "")) for s in steps)
     assert wf["permissions"]["contents"] == "write" and wf["concurrency"]["group"] == "sabotage-catch-map" and wf["concurrency"]["cancel-in-progress"] is False          # FOLLOW-UP 62: its own group, a Catalogue sync cannot displace it
     assert "gh run download" in run and "merged.update(json.load(open(f)))" in run and "obs-slices/*/catch_map.json" in run
-    save = next(s for s in steps if s.get("name") == "Save the data")
+    save = next(s for s in steps if s.get("name") == "Save the data and give the verdict")
     assert "always()" in save["if"] and "push-with-retry.sh" in save["run"] and "tests/sabotage/catch_map.json" in save["run"]
 
 

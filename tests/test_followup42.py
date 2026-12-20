@@ -446,7 +446,7 @@ def test_a_brand_name_that_contains_another_brands_name_is_not_a_finding_and_a_p
 
 def test_the_audit_workflow_runs_the_wrong_brand_monitor_and_keeps_the_exit_code():
     wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "in-use-audit.yml").read_text()
-    assert "python -m contentintel.brand_guard 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?" in wf
+    assert "python -m contentintel.brand_guard --read-only 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?" in wf
 
 
 # --- Follow-up 44 section 10 and item 12: which Apify account each key is, and a $0 key is never "spent first" -------------------------------------

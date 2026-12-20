@@ -279,7 +279,7 @@ def test_the_wiring_audit_flags_a_module_only_tests_call_and_names_the_live_call
     monkeypatch.setattr(WA, "PKG", pkg)
     rows, bad = WA.audit(tmp_path / "data")
     by = {r[0]: r for r in rows}
-    assert by["live"][1] == "WIRED" and by["live"][2] == "contentintel/caller.py:1"        # FOLLOW-UP 70: the import is followed by a USE (an import that is never called no longer counts)
+    assert by["live"][1] == "WIRED" and by["live"][2] == "contentintel/caller.py:2"        # FOLLOW-UP 70: the import is followed by a USE (an import that is never called no longer counts)
     assert by["dead"][1] == "TEST-ONLY" and "dead" in bad
 
 

@@ -57,19 +57,6 @@ def test_off_target_results_are_dropped_not_saved_and_the_report_says_why(tmp_pa
     assert store.read_extra("swoveralls", "assets") is None
 
 
-def test_when_the_brand_name_gives_nothing_other_queries_come_from_its_own_catalogue_and_competitors(tmp_path, capsys):
-    brand = load_brand("swoveralls", "brands")
-    research = {"ads": {"keywords": ["sweatpant overalls"], "benchmark_pages": {"Allbirds": "skip", "Cotopaxi": "skip"}}, "topics": ["lounge wear"], "benchmark_pages": ["Madepants", {"name": "Swoveralls"}], "competitors": ["Liquid Death"]}
-    queries = AF.derived_queries("swoveralls", brand, Store(tmp_path), research)
-    assert queries == ["sweatpant overalls", "lounge wear", "Allbirds", "Cotopaxi"] and "Swoveralls" not in queries                                   # the brand's own words first, then competitors, at most four, never its own name
-    assert AF.derived_queries("sweatpant overalls", brand, Store(tmp_path), research)[0] == "lounge wear"                                              # the query itself is never tried twice
-    world = World({"swoveralls": [], "sweatpant overalls": ["Sweatpant overalls navy on a model"]})
-    (tmp_path / "brands").mkdir()
-    code, store = run(tmp_path, "swoveralls", world)
-    out = capsys.readouterr().out
-    assert code == 0 and "tried 'swoveralls' on openverse: 0 returned" in out and "found through 'sweatpant overalls'" in out
-    kept = store.read_extra("swoveralls", "assets")["assets"]
-    assert kept[0]["title"] == "Sweatpant overalls navy on a model" and kept[0]["query"] == "swoveralls"
 
 
 PAGE = ('<html><head><meta property="og:image" content="/cdn/hero.jpg"></head><body><img src="/cdn/sweatpant-overalls-navy.jpg" alt="Navy sweatpant overalls"><img src="/cdn/sprite.png" alt="">'

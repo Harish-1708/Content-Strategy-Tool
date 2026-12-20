@@ -378,7 +378,7 @@ def test_every_command_the_workflow_runs_exists():
 
 
 def test_the_live_job_saves_results_and_turns_red_only_for_our_problems():
-    steps = WF["jobs"]["live"]["steps"]
+    steps = [s for s in WF["jobs"]["live"]["steps"] if "Result guard" not in str(s.get("name"))]          # FOLLOW-UP 71 item 15: the result guard (if: always()) is appended after the red step
     assert "git add -f data" in next(s for s in steps if s.get("name") == "Save the results")["run"]
     assert steps[-1]["run"] == "exit 1" and "steps.live.outcome == 'failure'" in steps[-1]["if"]
     assert next(s for s in steps if s.get("id") == "live")["continue-on-error"] is True

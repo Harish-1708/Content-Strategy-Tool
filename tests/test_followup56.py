@@ -203,7 +203,7 @@ def test_every_apify_read_is_judged_by_the_ladder_and_a_curiosity_read_is_refuse
         pool.run("actor/c", {}, max_items=5, max_cost_usd=0.5)
     assert pool.clients[0].calls == 2                                                     # the refused read never reached Apify
     text = "\n".join(L.table_lines())
-    assert "collect | actor/a | LOGIN_WALL | 1 | 5 | 2" in text and "actor/c | QUALITY_CURIOSITY (REFUSED)" in text
+    assert any(f"collect | actor/a | LOGIN_WALL | tried: {t} | final: apify | 1 | 5 | 2" in text for t in ("none declared", "cache")) and "actor/c | QUALITY_CURIOSITY (REFUSED)" in text
     with _pt.raises(ProviderConfigError, match="UNCLASSIFIED"):                           # FOLLOW-UP 58: a lane that declares nothing is REFUSED by default (require_route_reason ON)
         pool.run("actor/d", {}, max_items=5, max_cost_usd=0.5)
     assert "1 Apify read(s) came from a lane that declares no reason yet" in "\n".join(L.table_lines())
