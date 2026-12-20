@@ -73,7 +73,8 @@ def test_a_persisted_read_carries_the_arm_the_skips_and_a_search_skip_flag(ladde
     rows = RL.calls_since(str(tmp_path), "2026-12-20T00:00:00Z")
     assert [r["arm"] for r in rows] == ["off", "off"] and rows[0]["skipped"] == 2 and rows[1]["qskip"] is True
     s = AB.summarize(rows, "2026-12-20T00:00:00Z")
-    assert s == {"calls": 2, "asked": 5, "read": 4, "skipped_targets": 2, "skipped_searches": 1, "arm": "off"}
+    assert {k: v for k, v in s.items() if k != "by_method"} == {"calls": 2, "asked": 5, "read": 4, "skipped_targets": 2, "skipped_searches": 1, "arm": "off"}
+    assert s["by_method"] == {"primary": {"targets": 2, "searches": 1}, "secondary": {"targets": 0, "searches": 0}}
 
 
 def _rec(arm, kept, taken=20, asked=100, day="2026-12-20"):
@@ -100,12 +101,13 @@ def test_finish_records_the_run_once_compares_with_the_other_arm_and_prints_the_
     rows_off = [{"at": "2026-12-21T10:00:00Z", "allowed": True, "asked": 90, "read": 80, "skipped": 0, "qskip": False, "arm": "off"}]
     monkeypatch.delenv("CONTENTINTEL_PREFETCH", raising=False)
     first = AB.finish(d, {PRIMARY: [12, 9]}, "2026-12-20T09:00:00Z", "2026-12-20", rows=rows_on)
-    assert "arm ON" in first[0] and "primary kept 9 of 12" in first[0] and "no pair yet" in first[1]
+    assert "arm ON" in first[0] and "primary kept 9 of 12" in first[0] and "no pair yet" in first[2]
+    assert "per method: PRIMARY (collectors and fixed methods) 2 target(s) + 0 search(es); SECONDARY (AI loop) 0 target(s)" in first[1]
     AB.finish(d, {PRIMARY: [12, 9]}, "2026-12-20T09:00:00Z", "2026-12-20", rows=rows_on)          # the same run twice: still one record
     assert len(AB.load(d)) == 1
     monkeypatch.setenv("CONTENTINTEL_PREFETCH", "off")
     second = AB.finish(d, {PRIMARY: [14, 10]}, "2026-12-21T09:00:00Z", "2026-12-21", rows=rows_off)
-    assert "arm OFF" in second[0] and "BASELINE" in second[0] and "NO PRIMARY REGRESSION" in second[1] and len(AB.load(d)) == 2
+    assert "arm OFF" in second[0] and "BASELINE" in second[0] and "NO PRIMARY REGRESSION" in second[2] and len(AB.load(d)) == 2
     third = AB.finish(d, {PRIMARY: [14, 3]}, "2026-12-22T09:00:00Z", "2026-12-22", rows=[{**rows_on[0], "at": "2026-12-22T10:00:00Z"}])
     monkeypatch.delenv("CONTENTINTEL_PREFETCH")
     assert "arm" in third[0]
