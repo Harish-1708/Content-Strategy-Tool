@@ -9,6 +9,9 @@ if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     echo "RESULT (read this first):"
     { grep -aE '(^|[^A-Za-z])(ERROR|FAILED|FAIL|NOTHING|ADDED|KEPT|REJECTED|TIME LIMIT|STOPPED|CAP|RESULT|SUMMARY|route table|duplicate judge|UNCLASSIFIED)([^A-Za-z]|$)|=[0-9]+' "$log" 2>/dev/null | head -12; } || true
     if [ ! -s "$log" ]; then echo "(this step printed nothing)"; fi
+    # FOLLOW-UP 59: the EVIDENCE lines of the wired features, collected in one place so they are never lost in a long log (each is printed by the code that does the work)
+    ev="$(grep -aiE 'known before any Apify|skipped before spend|yield ledger|yield throttle|^embeddings:|^canon:|CANON STATE|catalogue archive|PUSHED SHA|DEFAULT RULES|gap matrix|inspiration scout: (lanes|angle novelty|scout schema)|route reconcile|cost per kept|method chosen|header proof|columns proof' "$log" 2>/dev/null | head -30)" || true
+    if [ -n "$ev" ]; then echo "EVIDENCE (the wired features of this run):"; echo "$ev"; fi
     echo "----- full log -----"
     cat "$log"
   } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

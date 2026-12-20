@@ -41,7 +41,7 @@ while [ "$n" -le "$tries" ]; do
       # FOLLOW-UP 58: the commit SHA after a rebase is the one on the remote branch, so the summary quotes the REMOTE head (a SHA a person can open in the repository), never a local SHA from before the rebase
       pushed="$(git ls-remote origin "refs/heads/$branch" 2>/dev/null | cut -c1-7)"
       echo "PUSHED SHA (remote head of $branch): ${pushed:-unknown}"
-      [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "Saved to the repository: commit ${pushed:-unknown} on $branch" >> "$GITHUB_STEP_SUMMARY"
+      [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "Saved to the repository: PUSHED SHA ${pushed:-unknown} on $branch" >> "$GITHUB_STEP_SUMMARY"
       exit 0
     fi
     echo "push refused on try $n of $tries (another run saved in between?)"
