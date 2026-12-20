@@ -123,3 +123,11 @@ jobs:
       - name: Show the run as red when the trial itself broke
         if: steps.run.outcome == 'failure'
         run: exit 1
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job video-trial ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi

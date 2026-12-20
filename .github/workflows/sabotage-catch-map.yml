@@ -93,10 +93,20 @@ jobs:
               echo "CATCH MAP RESULT: NO-OP, PARTLY: nothing was merged; this is NOT proof that the catch map is complete (run the full sabotage Tests, then this workflow)"
               echo "CATCH MAP VERDICT: PARTLY (slice files found: 0; entries before/after: unchanged; save commit: NO, nothing merged to save)"
               echo "::warning title=Catch map not merged::no slice maps found: nothing merged (verdict PARTLY)"; } | bash .github/scripts/result-first-tee.sh
-            exit 0
+            echo "noop" > catchmap-state.txt
+            exit 0                    # the verdict is turned into the run's exit status by the last step (FOLLOW-UP 71 item 19): a no-op ends the run PARTLY (failed), never green
           fi
           echo "catch map: reading the slice maps of Tests #$num (run id $RUN_ID): $n slice artifact(s)"
-          gh run download "$RUN_ID" -p 'sabotage-obs-slice-*' -D obs-slices 2>&1 | tail -3
+          gh run download "$RUN_ID" -p 'sabotage-obs-slice-*' -D obs-slices > catchmap-download.log 2>&1
+          drc=$?
+          tail -3 catchmap-download.log
+          if [ "$drc" != "0" ]; then
+            { echo "CATCH MAP RESULT: FAILED: the slice maps of Tests #$num could not be downloaded (exit $drc); nothing was merged"
+              echo "CATCH MAP VERDICT: FAILED (slice files found: 0 of $n; entries before/after: unchanged; save commit: NO, the download failed)"
+              echo "::error title=Catch map download failed::exit $drc"; } | bash .github/scripts/result-first-tee.sh
+            echo "download_failed" > catchmap-state.txt
+            exit 0
+          fi
           RUN_ID="$RUN_ID" RUN_NUM="$num" NOTE="$note" python - <<'PY' 2>&1 | bash .github/scripts/result-first-tee.sh
           import datetime, glob, json, os
           merged = json.load(open("tests/sabotage/catch_map.json")) if glob.glob("tests/sabotage/catch_map.json") else {}
@@ -107,6 +117,14 @@ jobs:
           except (OSError, ValueError):
               last = {}
           print(f"CATCH MAP SOURCE: Tests #{os.environ['RUN_NUM']} (run id {os.environ['RUN_ID']}), {os.environ['NOTE']}")
+          import re, yaml                                                                          # FOLLOW-UP 71 item 19: the COMPLETE slice set is the number of chunks the full sabotage job runs; a partial set is named, not passed
+          try:
+              _wf = yaml.safe_load(open(".github/workflows/tests.yml"))
+              expected = next(len(j["strategy"]["matrix"]["chunk"]) for j in _wf["jobs"].values() if "run_observatory_sabotage" in json.dumps(j))
+          except Exception:
+              expected = 8
+          have = sorted({int(m.group(1)) for d in glob.glob("obs-slices/*") for m in [re.search(r"sabotage-obs-slice-(\d+)$", d)] if m})
+          missing = [i for i in range(expected) if i not in have]
           for f in files:
               merged.update(json.load(open(f)))
           old_map = json.load(open("tests/sabotage/catch_map.json")) if glob.glob("tests/sabotage/catch_map.json") else {}
@@ -122,28 +140,49 @@ jobs:
               print("CATCH MAP RESULT: NO-OP, PARTLY: the run has slice artifacts but no catch_map.json inside them; nothing changed and this is NOT proof")
               print(f"CATCH MAP VERDICT: PARTLY (slice files found: 0; entries before/after: {before}/{before}; save commit: NO, nothing merged to save)")
               print("::warning title=Catch map not merged::the slice artifacts hold no catch_map.json (verdict PARTLY)")
+          elif missing:
+              print(f"CATCH MAP VERDICT: PARTLY (slice files found: {len(files)} of {expected}; missing slice(s): {', '.join(str(i + 1) + '/' + str(expected) for i in missing)}; entries before/after: {before}/{len(merged)}; save commit: pending, what was found is merged and saved, the missing slices are NOT proof)")
+              print(f"::warning title=Catch map partial::{len(files)} of {expected} slice maps found; missing {missing}")
           elif unchanged:
-              print(f"CATCH MAP VERDICT: PASSED (slice files found: {len(files)}; entries before/after: {before}/{len(merged)}; save commit: NO, the merge is identical to the saved one so there is nothing to save)")
+              print(f"CATCH MAP MERGE: the merge is identical to the saved one (slice files found: {len(files)} of {expected}; entries {before}/{len(merged)}): no save commit is needed")
           else:
-              print(f"CATCH MAP VERDICT: PASSED (slice files found: {len(files)}; entries before/after: {before}/{len(merged)}; save commit: YES if the files differ from main, made by the next step; REPLACED entries are detected by comparing the maps, so an entry that moved to another test file counts as changed)")
+              print(f"CATCH MAP MERGE: merged {len(files)} of {expected} slice file(s); entries before/after: {before}/{len(merged)}; the verdict PASSED is printed by the save step only after the save commit is verified")
+          open("catchmap-state.txt", "w").write("noop" if not files else "partial" if missing else "identical" if unchanged else "merged")
           if files:
               print(f"CATCH MAP RESULT: MERGED {len(files)} slice file(s) from Tests #{os.environ['RUN_NUM']}: {len(merged)} bug(s) mapped to the test file that catches each ({before} before)" + (" (this Tests run was already merged earlier: the same maps were applied again, nothing new)" if same else ""))
           PY
 
-      - name: Save the data
+      - name: Save the data and give the verdict
         if: always()
         shell: bash
         run: |
+          # FOLLOW-UP 71 item 19: PASSED is printed only AFTER the save commit is verified on the remote; a no-op, a partial slice set or a failed download ends the run PARTLY or FAILED (exit status and summary agree)
+          state="$(cat catchmap-state.txt 2>/dev/null || echo none)"
           git config user.name "sabotage-catch-map"
           git config user.email "sabotage-catch-map@users.noreply.github.com"
           git add tests/sabotage/catch_map.json
           [ -f tests/sabotage/catch_map_source.json ] && git add tests/sabotage/catch_map_source.json
+          saved="no"
           if git diff --cached --quiet; then
             echo "No catch map changes to save."
           else
             git commit -m "Sabotage catch map $(date -u +%Y-%m-%dT%H:%MZ)"
-            bash .github/scripts/push-with-retry.sh
+            if bash .github/scripts/push-with-retry.sh && [ "$(git rev-parse HEAD)" = "$(git ls-remote origin HEAD | cut -c1-40)" ]; then saved="$(git rev-parse --short HEAD)"; else saved="FAILED"; fi
           fi
+          rc=0
+          {
+            case "$state:$saved" in
+              merged:FAILED|partial:FAILED) echo "CATCH MAP VERDICT: FAILED (the merge was made but the save commit could not be verified on the remote; the merged map is in the unsaved-data artifact)"; rc=1 ;;
+              merged:no) echo "CATCH MAP VERDICT: FAILED (merged, but no change reached the index: nothing to save was not expected here)"; rc=1 ;;
+              merged:*) echo "CATCH MAP VERDICT: PASSED (merged and saved: save commit $saved verified on the remote)" ;;
+              identical:*) echo "CATCH MAP VERDICT: PASSED (identical merge, files untouched, no save commit needed)" ;;
+              partial:*) echo "CATCH MAP VERDICT: PARTLY (an incomplete slice set was merged; save commit: $saved; run the full sabotage Tests again for the missing slices)"; rc=1 ;;
+              noop:*) echo "CATCH MAP VERDICT: PARTLY (no-op, nothing merged; this run ends red on purpose so it is never read as a pass)"; rc=1 ;;
+              download_failed:*) echo "CATCH MAP VERDICT: FAILED (the slice maps could not be downloaded)"; rc=1 ;;
+              *) echo "CATCH MAP VERDICT: FAILED (the merge step did not finish: state '$state')"; rc=1 ;;
+            esac
+          } | bash .github/scripts/result-first-tee.sh
+          exit $rc
 
       - name: Keep the unsaved data (only when the save failed)
         if: failure()
@@ -153,3 +192,11 @@ jobs:
           path: unsaved-data/
           if-no-files-found: ignore
           retention-days: 14
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job merge ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi

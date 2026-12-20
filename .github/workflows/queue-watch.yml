@@ -24,14 +24,16 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -uo pipefail
+          . .github/scripts/qapi.sh
           since="$(date -u -d '48 hours ago' +%Y-%m-%dT%H:%M:%SZ)"
-          mkdir -p "$RUNNER_TEMP/qw"; : > "$RUNNER_TEMP/qw/lost.txt"; : > "$RUNNER_TEMP/qw/requeue.txt"; echo "$since" > "$RUNNER_TEMP/qw/since.txt"
-          runs="$(gh api "repos/$REPO/actions/runs?status=cancelled&per_page=100&created=>=$since" --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at] | @tsv' 2>/dev/null || true)"
+          mkdir -p "$RUNNER_TEMP/qw"; : > "$RUNNER_TEMP/qw/apifail.txt"; : > "$RUNNER_TEMP/qw/lost.txt"; : > "$RUNNER_TEMP/qw/requeue.txt"; echo "$since" > "$RUNNER_TEMP/qw/since.txt"
+          runs="$(qapi "repos/$REPO/actions/runs?status=cancelled&per_page=100&created=>=$since" --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at] | @tsv')"
           lost=0
           . .github/scripts/group-of.sh
           while IFS=$'\t' read -r id name num event created; do
             [ -z "${id:-}" ] && continue
-            started="$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.started_at != null and .steps != null and (.steps | length) > 0)] | length' 2>/dev/null || echo 0)"
+            started="$(qapi "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.started_at != null and .steps != null and (.steps | length) > 0)] | length')"
+            if [ -z "$started" ]; then echo "UNKNOWN: $name #$num: its jobs could not be read (see the PARTLY line below), so it is NOT counted as lost or as started" | tee -a "$RUNNER_TEMP/qw/lost.txt"; continue; fi
             if [ "${started:-0}" = "0" ]; then
               lost=$((lost + 1))
               [ "$event" = "schedule" ] && echo "$name" >> "$RUNNER_TEMP/qw/requeue.txt"
@@ -41,7 +43,7 @@ jobs:
               echo "LOST: $name #$num ($kind, created $created, group $lg) was cancelled while waiting: no job ever started, nothing was done, nothing was saved. $cause" | tee -a "$RUNNER_TEMP/qw/lost.txt"
               if [ "$event" = "schedule" ]; then echo "  VERDICT for $name #$num: restartable: it carried no inputs, so this watcher starts it again (once per workflow, when none is waiting)." | tee -a "$RUNNER_TEMP/qw/lost.txt"; else echo "  VERDICT for $name #$num: NOT restartable by this watcher: GitHub does not keep a dispatch's inputs, so dispatch it again by hand; nothing was lost except the run itself." | tee -a "$RUNNER_TEMP/qw/lost.txt"; fi
               # FOLLOW-UP 52: a lost run is ALWAYS listed above; the yellow annotation is raised only for one created in the last 26 hours (a daily check), so the same old runs do not warn again every day
-              if [ "$(date -u -d "$created" +%s 2>/dev/null || echo 0)" -ge "$(date -u -d '26 hours ago' +%s)" ]; then echo "::warning title=Run lost in the queue::$name #$num ($kind) was cancelled before any job started"; fi
+              if [ "$(date -u -d "$created" +%s)" -ge "$(date -u -d '26 hours ago' +%s)" ]; then echo "::warning title=Run lost in the queue::$name #$num ($kind) was cancelled before any job started"; fi
             fi
           done <<< "$runs"
           if [ "$lost" = "0" ]; then echo "No run was lost in the queue in the last 48 hours." | tee -a "$RUNNER_TEMP/qw/lost.txt"; else echo "$lost run(s) were lost in the queue: dispatch them again ONE AT A TIME (a second dispatch of the same workflow replaces the one still waiting)." | tee -a "$RUNNER_TEMP/qw/lost.txt"; fi
@@ -56,30 +58,31 @@ jobs:
           # that waits while NOTHING in the repository is in progress is waiting on GitHub itself (runner capacity or an incident), not on this repository. This step names which, per waiting run.
           set -uo pipefail
           mkdir -p "$RUNNER_TEMP/qw"
-          : > "$RUNNER_TEMP/qw/stall.txt"
-          . .github/scripts/group-of.sh          # group_of FILE EVENT: the workflow's real concurrency group
+          : > "$RUNNER_TEMP/qw/stall.txt"; touch "$RUNNER_TEMP/qw/apifail.txt"
+          . .github/scripts/group-of.sh          # group_of FILE EVENT BRANCH: the workflow's real concurrency group for that run
+          . .github/scripts/qapi.sh
           now="$(date -u +%s)"
-          running="$(gh api "repos/$REPO/actions/runs?status=in_progress&per_page=50" --jq '.workflow_runs[] | [.name, .run_number, .event] | @tsv' 2>/dev/null || true)"
+          running="$(qapi "repos/$REPO/actions/runs?status=in_progress&per_page=50" --jq '.workflow_runs[] | [.name, .run_number, .event, .head_branch] | @tsv')"
           nrun=0; [ -n "$running" ] && nrun="$(printf '%s\n' "$running" | grep -c .)"
           # FOLLOW-UP 63 item 4 (root cause): a run can wait with NO lock holder because the ACCOUNT is out of runners (about 20 jobs at once). A full sabotage run starts one job per slice, so the jobs in progress are counted here, not only the runs.
           limit="${RUNNER_LIMIT:-20}"; njobs=0
-          for rid in $(gh api "repos/$REPO/actions/runs?status=in_progress&per_page=50" --jq '.workflow_runs[].id' 2>/dev/null); do
-            j="$(gh api "repos/$REPO/actions/runs/$rid/jobs?per_page=100" --jq '[.jobs[] | select(.status == "in_progress")] | length' 2>/dev/null || echo 0)"
+          for rid in $(qapi "repos/$REPO/actions/runs?status=in_progress&per_page=50" --jq '.workflow_runs[].id' 2>/dev/null); do
+            j="$(qapi "repos/$REPO/actions/runs/$rid/jobs?per_page=100" --jq '[.jobs[] | select(.status == "in_progress")] | length')"
             njobs=$((njobs + ${j:-0}))
           done
           echo "  runner load: $njobs job(s) in progress across $nrun run(s); the account runs about $limit jobs at once." | tee -a "$RUNNER_TEMP/qw/stall.txt"
-          waiting="$(gh api "repos/$REPO/actions/runs?status=queued&per_page=50" --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at] | @tsv' 2>/dev/null || true)"
+          waiting="$(qapi "repos/$REPO/actions/runs?status=queued&per_page=50" --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at, .head_branch] | @tsv')"
           stalled=0
-          while IFS=$'\t' read -r id name num event created; do
+          while IFS=$'\t' read -r id name num event created br; do
             [ -z "${id:-}" ] && continue
             age=$(( (now - $(date -u -d "$created" +%s 2>/dev/null || echo "$now")) / 60 ))
             file="$(grep -lx "name: $name" .github/workflows/*.yml 2>/dev/null | head -1)"
-            group="$(group_of "$file" "$event")"            # FOLLOW-UP 70 item 13: the workflow's REAL concurrency group, whatever it is called (not only catalogue-data and tests-)
+            group="$(group_of "$file" "$event" "${br:-main}")"            # FOLLOW-UP 70 item 13: the workflow's REAL concurrency group, whatever it is called (not only catalogue-data and tests-)
             if [ "$age" -lt 20 ]; then echo "  waiting: $name #$num ($event) queued $age min: normal wait, under 20 minutes." | tee -a "$RUNNER_TEMP/qw/stall.txt"; continue; fi
             stalled=$((stalled + 1))
-            holder="$(printf '%s\n' "$running" | while IFS=$'\t' read -r rn rnum rev; do f2="$(grep -lx "name: $rn" .github/workflows/*.yml 2>/dev/null | head -1)"; [ "$group" != "none" ] && [ "$(group_of "$f2" "$rev")" = "$group" ] && echo "$rn #$rnum ($rev)"; done | head -1)"
+            holder="$(printf '%s\n' "$running" | while IFS=$'\t' read -r rn rnum rev rbr; do f2="$(grep -lx "name: $rn" .github/workflows/*.yml 2>/dev/null | head -1)"; [ "$group" != "none" ] && [ "$(group_of "$f2" "$rev" "${rbr:-main}")" = "$group" ] && echo "$rn #$rnum ($rev)"; done | head -1)"
             if [ "$njobs" -ge "$limit" ]; then v="RUNNER CAPACITY: $njobs job(s) are in progress and the account runs about $limit at once, so this run waits for a free runner, not for a lock. The usual cause is a full sabotage run (one job per slice): wait for it, or start it with a smaller slices_at_once next time."
-            elif [ -n "$holder" ]; then v="HOLDER FOUND: it waits behind $holder, which holds the $group queue (one running + one waiting; a further dispatch cancels the waiting one). Wait for it, or cancel it if it is stuck."
+            elif [ -n "$holder" ]; then v="HOLDER FOUND: it waits behind $holder, which holds the $group queue$( [ "$(group_exact "$group")" = "no" ] && echo " (the sabotage/plain part of the Tests group is not visible through the API: this is the holder of the same resolved group prefix, not proven to be the exact group)") (one running + one waiting; a further dispatch cancels the waiting one). Wait for it, or cancel it if it is stuck."
             elif [ "$nrun" = "0" ]; then v="NO HOLDER: no run in this repository is in progress, so this run is waiting on GitHub itself (runner capacity or an incident), not on a lock here. Check githubstatus.com; cancel this run and dispatch it once more if it is still queued after 15 more minutes."
             else v="NO LOCK HOLDER among the $nrun run(s) in progress (group $group): it waits for a free runner (the repository's parallel job limit may be used by the Tests slices). It starts when one finishes."
             fi
@@ -97,7 +100,7 @@ jobs:
             done | sort | uniq
             echo '```'
             echo "### Stalled queue verdict"
-            if [ -z "$waiting" ]; then echo "RESULT: no run is waiting in the queue now."; else echo "RESULT: $stalled waiting run(s) over 20 minutes; $nrun run(s) in progress."; fi
+            if [ "$(api_failures)" != "0" ]; then echo "RESULT: PARTLY, NOT the expected result: the queue could not be read in full ($(api_failures) GitHub API call(s) failed): this is NOT 'no run waiting'."; api_partly_line; echo "::warning title=Queue could not be read::$(api_failures) API call(s) failed"; elif [ -z "$waiting" ]; then echo "RESULT: no run is waiting in the queue now."; else echo "RESULT: $stalled waiting run(s) over 20 minutes; $nrun run(s) in progress."; fi
             echo '```'; cat "$RUNNER_TEMP/qw/stall.txt"; echo '```'
           } | bash .github/scripts/result-first-tee.sh > /dev/null          # the summary block only: the same lines were already printed to the log above
       - name: Start a lost SCHEDULED run again (one at a time) and print the result first
@@ -107,6 +110,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -uo pipefail
+          . .github/scripts/qapi.sh
           lost="$(cat "$RUNNER_TEMP/qw/count.txt" 2>/dev/null || echo 0)"
           since="$(cat "$RUNNER_TEMP/qw/since.txt" 2>/dev/null || echo unknown)"
           again=""
@@ -115,15 +119,23 @@ jobs:
           while read -r wf; do
             [ -z "$wf" ] && continue
             [ "$n" -ge 2 ] && break
-            busy="$(gh api "repos/$REPO/actions/runs?per_page=30" --jq "[.workflow_runs[] | select(.name == \"$wf\" and (.status == \"queued\" or .status == \"in_progress\" or .status == \"waiting\"))] | length" 2>/dev/null || echo 1)"
+            busy="$(qapi "repos/$REPO/actions/runs?per_page=30" --jq "[.workflow_runs[] | select(.name == \"$wf\" and (.status == \"queued\" or .status == \"in_progress\" or .status == \"waiting\"))] | length" 2>/dev/null || echo 1)"
             if [ "${busy:-1}" = "0" ] && gh workflow run "$wf" >/dev/null 2>&1; then again="$again $wf;"; n=$((n + 1)); fi
           done < <(sort -u "$RUNNER_TEMP/qw/requeue.txt" 2>/dev/null)
           {
             echo "### Queue watch (last 48 hours, since $since)"
-            if [ "$lost" = "0" ]; then echo "RESULT: no run was lost in the queue."; else echo "RESULT: $lost run(s) were lost in the queue (cancelled while waiting, nothing done, nothing saved)."; fi
+            if [ "$(api_failures)" != "0" ]; then echo "RESULT: PARTLY, NOT the expected result: the list of lost runs could not be read in full ($(api_failures) GitHub API call(s) failed): this is NOT 'no run was lost'."; api_partly_line; elif [ "$lost" = "0" ]; then echo "RESULT: no run was lost in the queue."; else echo "RESULT: $lost run(s) were lost in the queue (cancelled while waiting, nothing done, nothing saved)."; fi
             if [ -n "$again" ]; then echo "STARTED AGAIN by this watcher (scheduled runs only, one per workflow):$again"; else echo "Started again by this watcher: none (a scheduled run is started again only when no run of that workflow is waiting or running)."; fi
             echo "Why runs are lost: workflows that write data share ONE queue (group catalogue-data) that holds one running and ONE waiting run; every further dispatch cancels the waiting one. Dispatch ONE workflow at a time; a person's dispatch cannot be restarted by this watcher because GitHub does not keep its inputs."
             echo '```'
             cat "$RUNNER_TEMP/qw/lost.txt"
             echo '```'
           } | bash .github/scripts/result-first-tee.sh > /dev/null          # the summary block only: the same lines were already printed to the log above
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job watch ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi

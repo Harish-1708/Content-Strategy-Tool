@@ -142,6 +142,14 @@ jobs:
   # every check written since Update 57, never ran.)
   #   sabotage       the UPDATED checks only (Update 57 on): the second script, in 3 slices
   #   sabotage_full  EVERY check: the first script in 12 slices and the second script in 6 slices
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job test ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   sabotage-plan:
     if: ${{ inputs.sabotage && !inputs.sabotage_full }}
@@ -169,6 +177,14 @@ jobs:
               f.write("chunks=" + json.dumps(chunks) + "\n")
           print("slices to run:", ", ".join(chunks))
           PY
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job sabotage-plan ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   sabotage-updated:
     needs: sabotage-plan
@@ -209,6 +225,14 @@ jobs:
           SABOTAGE_CHUNK: ${{ matrix.chunk }}
           SABOTAGE_WORKERS: "4"
         run: python tests/sabotage/run_observatory_sabotage.py
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job sabotage-updated ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   sabotage-full-observatory:
     if: ${{ inputs.sabotage_full }}
@@ -259,6 +283,14 @@ jobs:
             slice-out/catch_map.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job sabotage-full-observatory ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   sabotage-full-main:
     if: ${{ inputs.sabotage_full }}
@@ -314,6 +346,14 @@ jobs:
           path: slice-out/slice.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job sabotage-full-main ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
   sabotage-full-total:
     if: ${{ always() && inputs.sabotage_full }}
     needs: [sabotage-full-main, sabotage-full-observatory]
@@ -353,3 +393,11 @@ jobs:
           if never or len(rows) < 12 or caught != tried or len(obs) < 8 or ocaught != otried:
               raise SystemExit(1)
           PY
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job sabotage-full-total ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
