@@ -4,7 +4,8 @@ name: Queue watch
 on:
   workflow_dispatch:
   schedule:
-    - cron: "41 5 * * *"
+    - cron: "41 5 * * *"          # the daily check of lost (cancelled) runs, as before
+    - cron: "17 * * * *"          # FOLLOW-UP 64 item 4: HOURLY, only the stalled-queue verdict (Tests #1656 / Collect #120 waited from 08:35 to 11:06 IST and the daily run at 11:11 IST came after it ended)
 
 permissions:
   actions: write          # FOLLOW-UP 55: only to start a lost SCHEDULED run again (a person's dispatch carries inputs GitHub does not keep, so those are listed, never guessed)
@@ -17,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: List the runs that were cancelled while waiting
+        if: ${{ github.event_name != 'schedule' || github.event.schedule == '41 5 * * *' }}          # FOLLOW-UP 64: the hourly run does only the stalled-queue verdict (the lost-run list and the restart stay daily: no run is started again every hour)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -89,7 +91,7 @@ jobs:
             echo '```'; cat "$RUNNER_TEMP/qw/stall.txt"; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Start a lost SCHEDULED run again (one at a time) and print the result first
-        if: always()
+        if: ${{ always() && (github.event_name != 'schedule' || github.event.schedule == '41 5 * * *') }}
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

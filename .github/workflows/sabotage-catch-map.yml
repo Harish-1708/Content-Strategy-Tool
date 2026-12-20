@@ -51,6 +51,17 @@ jobs:
           {
             echo "QUEUE GROUP: $grp (its own group: $( [ "$grp" = "catalogue-data" ] && echo 'NOT PROVEN, it is the catalogue-data group again' || echo 'PROVEN, it is not catalogue-data, so a Catalogue sync cannot cancel or delay this merge'))"
             echo "QUEUE WAIT: this run waited $waited between being created and starting; $inprog run(s) of any workflow are in progress now"
+            # FOLLOW-UP 64 item 6: GitHub keeps ONE waiting run per group and cancels the older waiting one SILENTLY when a newer run of the group arrives; this run says so when it took such a place
+            since3="$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)"
+            replaced="$(gh api "repos/$REPO/actions/runs?status=cancelled&per_page=30&created=>=$since3" --jq ".workflow_runs[] | select(.name == \"Sabotage catch map\" and .id != $GITHUB_RUN_ID and .created_at < \"$created\") | [.run_number, .event, .created_at] | @tsv" 2>/dev/null)"
+            if [ -n "$replaced" ]; then
+              while IFS=$'\t' read -r rn rev rat; do
+                [ -z "$rn" ] && continue
+                echo "REPLACED: Sabotage catch map #$rn ($rev, created $rat) was cancelled while it waited, because GitHub keeps one waiting run per group and this run took its place. Nothing was merged by #$rn. This run merges the Tests run it names or, with none named, the latest finished Tests run on main; if #$rn was waiting for a DIFFERENT Tests run, dispatch Sabotage catch map once with that Tests run's number."
+              done <<< "$replaced"
+            else
+              echo "REPLACED: no earlier catch-map run was cancelled while waiting in the last 3 hours (nothing was displaced by this run)"
+            fi
           } | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
