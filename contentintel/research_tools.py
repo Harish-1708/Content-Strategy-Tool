@@ -73,6 +73,7 @@ def add_parsers(sub, common):
     p.add_argument("--max-peers", type=int, default=6, help="competitors mode: how many benchmark brands to compare (the engine takes up to 6)")
     p.add_argument("--max-topics", type=int, default=5, help="research mode: how many of the brand's own topics to ask about when none is given")
     p.add_argument("--apify", action=argparse.BooleanOptionalAction, default=True, help="ON by default (research and competitors modes, needs APIFY_TOKEN; --no-apify switches it off): also ask Apify's TikTok and Instagram scrapers about each topic or competitor, within the voice allowance (60 items a month, 40 a workflow run in all; each call has a cost ceiling Apify enforces, 0.50 dollars for TikTok and 0.25 for Instagram) and never beyond the monthly Apify allowance in research.yaml (collectors.apify.monthly_items), which the Collect step and voice both draw from")
+    p.add_argument("--cookie-reader", action=argparse.BooleanOptionalAction, default=True, help="ON by default (research and competitors modes): also read TikTok and Instagram pages through the stored login sessions (only after a live session check passed; --no-cookie-reader switches it off)")
     p.add_argument("--seed", action="store_true", help="discover mode: also add the discovered topics to the brand's auto seeds as Meta Ad Library keywords (only when auto seeds already exist)")
     p.add_argument("--dry-run", action="store_true", help="say what would be asked; ask nothing")
 
@@ -218,6 +219,10 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
     external = VOICE.ExternalLast30Days(settings, environ=environ, runner=runner)
     builtin = VOICE.BuiltinVoice(get, (clock or time.time)())
     worst = 0
+    cookie_reader = None
+    if getattr(args, "cookie_reader", True) and args.mode in ("research", "competitors") and not args.dry_run:                   # FOLLOW-UP 68: the stored-session reader for TikTok and Instagram (ON; every gate prints its reason)
+        from . import session_live as _SL, session_reader as _SR
+        cookie_reader = _SR.CookieReader(settings, environ, runner, now, _SL.SessionLedger(), contact=(environ.get("OBSERVATORY_CONTACT") or ((settings.get("politeness") or {}).get("contact") or "")).strip(), python=environ.get("SCRAPLING_PYTHON", ""))
     apify_all = _apify_lane(args, store, now, environ, slugs) if args.apify and args.mode in ("research", "competitors") and not args.dry_run else (None, None)          # ONE lane for the whole run: the per-run allowance is shared by every brand under --all
     for n_slug, slug in enumerate(slugs):
         brand = load_brand(slug, args.brands_dir)
@@ -329,6 +334,16 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                         kept, fresh_a = VOICE.merge(kept, extra, now)
                         total_new += fresh_a
                         for it in extra:
+                            run_entities[it.get("entity") or ""] = run_entities.get(it.get("entity") or "", 0) + 1
+            if cookie_reader is not None:                                                                  # FOLLOW-UP 68: TikTok and Instagram read through the stored login sessions, after the free and Apify lanes
+                for ask, entity in ([(topic, "")] if args.mode == "research" else [(p, p) for p in peers]):
+                    extra_c, notes_c = cookie_reader.run(ask, entity)
+                    for note in notes_c:
+                        print(f"{slug}: {note}")
+                    if extra_c:
+                        kept, fresh_c = VOICE.merge(kept, extra_c, now)
+                        total_new += fresh_c
+                        for it in extra_c:
                             run_entities[it.get("entity") or ""] = run_entities.get(it.get("entity") or "", 0) + 1
             if which not in ("builtin", "none") and external.engine_notes and VOICE.failed_sources(status):
                 print(f"{slug}: some sources failed; the engine said: {external.engine_notes}")
