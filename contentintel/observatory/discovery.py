@@ -15,7 +15,6 @@ import re
 from collections import defaultdict
 
 from .. import benchmarks as BM
-from .. import health
 from . import config as OC
 from . import judge
 
@@ -340,7 +339,3 @@ def pick_domain(name, results, own=()):
             return d, r.get("title", "")
     return None
 
-
-def age_label(ts, now):
-    age = health.age_days(ts, now) if ts else None
-    return "never" if age is None else f"{age:.0f} days ago"

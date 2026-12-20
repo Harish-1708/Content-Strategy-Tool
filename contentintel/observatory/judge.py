@@ -253,24 +253,6 @@ def _auto_decide(router, brand, cand, entities, verdict, now):
     return f"{cand['key']}: decided {word} by the judge ({verdict['provider']} and {route2.get('provider', '?')} agreed)"
 
 
-def apply_verdicts(book, verdicts):
-    """Store each verdict on its candidate (replacing an earlier pending or none one; an approved verdict is kept until a newer one is itself approved). Returns how many were stored."""
-    n = 0
-    by_key = {c["key"]: c for c in book["candidates"]}
-    for key, v in verdicts.items():
-        c = by_key.get(key)
-        if not c:
-            continue
-        old = c.get("ai") or {}
-        if old.get("review") == "approved" and v.get("review") != "none":
-            c["ai_proposed"] = v                               # kept beside the approved one until a person looks at it
-            continue
-        c["ai"] = v
-        c.pop("ai_proposed", None)
-        n += 1
-    return n
-
-
 def sync_reviews(book, review_queue):
     """Bring each candidate's verdict in line with the person's decisions in the review queue. A rejected verdict is cleared and remembered as rejected, so it is never applied
     and not asked for again until the facts change. Returns {approved, rejected}."""
