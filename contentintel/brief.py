@@ -936,7 +936,7 @@ HOOK_REPAIR_ROUNDS = 3                                                          
 def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, shapes, call_seconds=None):
     """One repair call for `targets`. Returns (changed list, {id: why kept}); raises nothing: a call that could not be made keeps every hook and says why."""
     user = "Known hook formulas (name: worked example):\n" + "\n".join(shapes) + "\n\nHooks to rewrite (id: text; the concept's script starts: ...):\n" + "\n".join(
-        f"{i}: {t}  | script: {str((brief['concepts'][n - 1].get('script') or ''))[:120]}" + (f"  | last time: {why_by_id[i]}" if why_by_id.get(i) else "") for i, n, _f, t in targets)
+        f"{i}: {t}  | length: {len(t.split())} words, the rewrite must be at most {min(14, max(8, len(t.split()) + 3))} words | script: {str((brief['concepts'][n - 1].get('script') or ''))[:120]}" + (f"  | last time: {why_by_id[i]}" if why_by_id.get(i) else "") for i, n, _f, t in targets)
     try:
         got = counted_json(claude, budget, HOOK_REPAIR_SYSTEM, user, 700, **({"per_call": call_seconds} if call_seconds else {}))
     except Exception as exc:                                                                              # noqa: BLE001 - a failed repair leaves the hooks as written
@@ -966,7 +966,7 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
     """FOLLOW-UP 35 §2.3 / FOLLOW-UP 45 item 6 (Brief #45: 6 hook_no_formula, repair blocked): the reviser lane is asked to rewrite the hooks that match no formula so they follow a formula it names.
     Round 1 asks for all of them; round 2 asks again only for those still unrecognised and says why each failed; round 3 asks one hook at a time. A rewrite is KEPT only when the library recognises it, the text rules find no error and it carries no number the old hook did not have.
     A round whose call cannot be made (budget, time, no provider) ends the repair and says so. Returns (notes, changed count)."""
-    targets = _hook_targets(brief, library, brief.get("kind", ""))[:limit]
+    targets = sorted(_hook_targets(brief, library, brief.get("kind", "")), key=lambda t: (len(str(t[-1]).split()), str(t[0])))[:limit]          # FOLLOW-UP 61 item 2 (Brief #65: 0 of 2 repaired): SHORTEST first, so the cheapest repairs land before the time share runs out
     if not targets:
         return ["hook repair: every hook matches a known formula (0 needed repair)"], 0
     shapes = [f"- {name}: {ex}" for platform, _fid, name, ex in library.examples() if platform == "instagram"][:14]
@@ -979,7 +979,7 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
         todo = [t for t in targets if t[0] not in {c.split(" ")[0] for c in all_changed}]
         if not todo:
             break
-        groups = [todo] if rnd < 3 else [[t] for t in todo]
+        groups = [todo] if rnd < 3 else [[t] for t in todo]                     # FOLLOW-UP 61 item 2: with only one or two hooks each is asked on its own, shortest first, and each answer is kept the moment it arrives (the brief is changed in place per hook)
         stop = False
         for grp in groups:
             if max_seconds is not None and time.monotonic() - started_at > max_seconds:
@@ -989,6 +989,7 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
             changed, kept = _hook_round(brief, library, ruleset, claude, budget, grp, why, shapes, call_seconds=(min(call_seconds, max_seconds) if (call_seconds and max_seconds is not None) else (call_seconds or max_seconds)))
             all_changed += changed
             why = {**why, **kept}
+            print(f"hook repair: checkpoint: round {rnd}, {', '.join(t[0] for t in grp)} ({', '.join(str(len(str(t[-1]).split())) for t in grp)} words): {len(changed)} kept now, {len(all_changed)} of {total} repaired so far, {round(time.monotonic() - started_at)} s used" + (f"; {'; '.join(f'{k}: {v}' for k, v in kept.items())}" if kept else ""), flush=True)
             if any("could not be asked" in v for v in kept.values()):
                 stop = True
                 break

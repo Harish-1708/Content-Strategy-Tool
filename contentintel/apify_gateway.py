@@ -208,6 +208,56 @@ def key_lines(cfg, today, serving=None, readings=None):
     return out
 
 
+def live_readings(cfg, environ=None, client_factory=None):
+    """FOLLOW-UP 61 item 8: {key name: {'used','limit','ends'} or None} read LIVE from Apify's own account endpoint for every key listed in apify_gateway.yaml whose secret is set in this run
+    (a read of the account limits costs nothing). Nothing is assumed about how many keys exist or what each holds."""
+    import os
+    env = environ if environ is not None else os.environ
+    out = {}
+    for k in cfg.get("keys") or []:
+        token = (env.get(k.get("secret", "")) or "").strip()
+        if not token:
+            out[k["name"]] = "no secret"
+            continue
+        try:
+            if client_factory is None:
+                from . import apify as _ap
+                client = _ap.Apify(token)
+            else:
+                client = client_factory(token)
+            out[k["name"]] = client.usage()
+        except Exception as exc:                                                         # noqa: BLE001 - a status line never fails a run
+            out[k["name"]] = f"could not be read ({exc.__class__.__name__})"
+    return out
+
+
+def live_lines(cfg, today, readings):
+    """The live view of the pool, printed in every Collect: per key the balance and cycle end Apify reports, a mismatch with the date written in apify_gateway.yaml, and the pool derived from what the keys
+    actually hold (not from a fixed '5 keys x $25')."""
+    day = str(today)[:10]
+    lines, live_left, live_limit, read_n = [], 0.0, 0.0, 0
+    for k in sorted(cfg.get("keys") or [], key=lambda k: str(k.get("lapses") or "9999-12-31")):
+        r = (readings or {}).get(k["name"])
+        if isinstance(r, dict):
+            read_n += 1
+            left = max(0.0, r["limit"] - r["used"])
+            ended = bool(r.get("ends")) and r["ends"] < day
+            live_left += 0.0 if ended else left
+            live_limit += r["limit"]
+            note = ""
+            if r.get("ends") and str(k.get("lapses") or "") and r["ends"] != str(k["lapses"]):
+                note = f"; the file says {k['lapses']} but Apify says the cycle ends {r['ends']} (Apify is right: correct apify_gateway.yaml)"
+            lines.append(f"  Apify key {k['name']} LIVE: ${r['used']:.2f} of ${r['limit']:.2f} used, ${left:.2f} left, cycle ends {r.get('ends') or 'unknown'}" + (" (ENDED: counted as 0 left)" if ended else "") + note)
+        else:
+            lines.append(f"  Apify key {k['name']} LIVE: " + (str(r) if r else "not read") + ("" if r == "no secret" else "") )
+    per = (cfg.get("items_per_key") or 0) / 5.0 if cfg.get("items_per_key") else 0
+    if read_n:
+        lines.append(f"apify pool LIVE: {read_n} key(s) read, ${live_left:.2f} left of ${live_limit:.2f} in their current cycles" + (f" = about {int(live_left * per)} item(s) at {per:.0f} per dollar" if per else "") + f"; the configured total is {cfg.get('total')} (a total above what the live keys hold is NOT reachable: lower `total` in apify_gateway.yaml)")
+    else:
+        lines.append("apify pool LIVE: no key could be read in this run (secrets not set here or Apify did not answer); the configured numbers stand and are labelled as configured, not live")
+    return lines
+
+
 def acceptance_slice_line(usage, month, today, cfg=None):
     d = preflight("acceptance", 1, usage, month, today, cfg)
     return "" if not d.blocked else "Apify routes NOT TESTED this month: cap (Acceptance reserve and surplus are used up); this is not a failure of any route"

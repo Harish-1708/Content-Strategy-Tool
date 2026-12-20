@@ -154,4 +154,4 @@ def apify_gateway_lines(usage, month, today, cap=None, serving=None, readings=No
     from . import apify_gateway as GW, apify_budget as AB
     cfg = GW.load_config()
     total = cap or AB.shared_items(AB.WORKING_KEYS)
-    return GW.report_lines(usage, month, today, cfg, total) + GW.key_lines(cfg, today, serving, readings)
+    return GW.report_lines(usage, month, today, cfg, total) + GW.key_lines(cfg, today, serving, readings) + GW.live_lines(cfg, today, GW.live_readings(cfg))          # FOLLOW-UP 61 item 8: live per-key balance and cycle end, every Collect

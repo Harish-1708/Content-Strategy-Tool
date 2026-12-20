@@ -39,8 +39,15 @@ SAMPLE_BRIEF = {"title": "A short video for the overalls", "key_message": "Soft 
                               "cta": "See the overalls at the link."}]}
 
 
+def scope_line(args, slugs, stage):
+    """FOLLOW-UP 61 item 9 (secondary scoping): a single brand input means the stage touches that ONE brand only; the line states input and scope, and a mismatch is printed loud (never silently widened)."""
+    one = str(getattr(args, "brand", "all")) != "all"
+    ok = (len(slugs) == 1) if one else True
+    return f"secondary scope: {stage}: brand input '{getattr(args, 'brand', 'all')}' -> brands touched: {', '.join(slugs) or 'none'}" + ("" if ok else f"  !! SCOPE LEAK: a single brand was asked but {len(slugs)} would run") + (" (single brand: items adapted for other brands are not read)" if one else " (all brands)")
+
+
 def _slugs(args):
-    return list_brand_slugs(args.brands_dir) if args.brand == "all" else [args.brand]
+    return list_brand_slugs(args.brands_dir) if getattr(args, "brand", "all") == "all" else [args.brand]
 
 
 def _golden_extra(brands_dir, slug):
@@ -250,8 +257,9 @@ def run_inspiration(args, store, now, client=None, archive=None):
     if not cfg["enabled"]:
         print("inspiration: switched off in inspiration.yaml")
         return 0
-    slugs = list_brand_slugs(args.brands_dir)
+    slugs = _slugs(args)                                                                                     # FOLLOW-UP 61 item 9 (secondary scoping): a single brand input scopes the stage to THAT brand (it used to read every brand's folder and adapt for all of them, whatever the input)
     brands = [INS.brand_input(slug, args.data_dir, args.brands_dir) for slug in slugs]
+    print(scope_line(args, slugs, "AI scout / inspiration"))                                              # FOLLOW-UP 61 (secondary scoping): the brand input and the brands this stage will touch, said before any work
     from . import youtube_collect as YT
     yt_api = YT.default_api(os.environ, args.data_dir, now)
     yt_search = None if yt_api is None else _youtube_mechanism_search(yt_api, now)                      # FOLLOW-UP 37 item 1: YouTube is a source of mechanism references (official API, same item shape); no key means the line says so
@@ -331,7 +339,18 @@ def run_inspiration(args, store, now, client=None, archive=None):
         extra = min(len(scout_refs), sc["scout_extra_judged"])
         run_cfg = {**run_cfg, "max_judged": cfg["max_judged"] + extra}
         print(f"inspiration scout: judging cap {cfg['max_judged']} + {extra} for the scout's candidates = {run_cfg['max_judged']} (the two routes alternate in one list, so neither halves the other; owner control scout_extra_judged)")
-    record, lines = INS.run(run_cfg, client, refs, brands, now, previous=previous)
+    def _checkpoint(items_so_far, aside_so_far):                                                              # FOLLOW-UP 61 item 4: the partial result is merged into the shared record and written at once (atomic replace)
+        part = dict(previous)
+        ids = {i["id"] for i in items_so_far}
+        part["items"] = list(items_so_far) + [i for i in previous.get("items", []) if i.get("id") not in ids]
+        part["set_aside"] = INS._unique_aside(list(aside_so_far), [a for a in previous.get("set_aside", []) if isinstance(a, dict)])[:INS.SET_ASIDE_KEEP]
+        part["updated_at"] = now
+        part["checkpoint"] = {"at": now, "kept_this_run": len(items_so_far), "set_aside_this_run": len(aside_so_far)}
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(part, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(path)
+    record, lines = INS.run(run_cfg, client, refs, brands, now, previous=previous, checkpoint=_checkpoint)
     for line in lines:
         print(line)
     gathered = {}
@@ -404,6 +423,7 @@ def run_secondary_intake(args, store, now):
         print("secondary intake: switched off in quality.yaml")
         return 0
     refs, total = AS.load_inspiration(store.data_dir), 0
+    print(scope_line(args, _slugs(args), "AI scout intake"))
     try:
         min_rel = IB.load_settings(getattr(args, "research_config", "research.yaml")).min_relevance
     except Exception:                                                                    # noqa: BLE001 - the keep line falls back to the shipped default

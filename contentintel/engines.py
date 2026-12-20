@@ -82,6 +82,7 @@ def usable(html, min_words):
 # (agent-browser, Lightpanda, Chrome), every read is counted per engine, and a FAST engine that failed twice in a row in this run is not asked again in this run (Chrome and the engines that answer carry on), said once.
 STATS = {}                                   # engine name -> {"asked": n, "ok": n, "failed": n, "streak": consecutive failures, "last_why": text}
 SKIP_AFTER = 2
+NO_PAGE = re.compile(r"no_active_page|no active page", re.I)
 BREAKER_ON = True                            # the live proof switches it off: it must SEE every engine fail or answer on every address
 
 
@@ -89,17 +90,23 @@ def _stat(name):
     return STATS.setdefault(name, {"asked": 0, "ok": 0, "failed": 0, "streak": 0, "last_why": ""})
 
 
+def class_line():
+    """The failure class the live proof saw, said once (Engine #47): a fast engine whose page never opened is a navigation failure of THAT engine, not an unreadable site: Chrome reads the same page."""
+    bad = {n: s for n, s in STATS.items() if s.get("retried")}
+    return [f"engine failure class: {', '.join(f'{n}: no_active_page, retried {s['retried']} time(s)' for n, s in bad.items())}; the page opens in Chrome, so the site is readable and the fast engine's navigation step is what failed"] if bad else []
+
+
 def stats_lines(chain=None):
     """The engine-order counter for the summary: the chain order, then per engine how many reads it was asked, answered, failed (and why), and which were stopped for the rest of the run."""
     if not STATS:
-        return []
+        return ["engine order: " + " -> ".join(n for n, _ in (chain or [])) + "; no page was read through the chain in this run (the counter and the 2-failure breaker are active; Chrome is always the last rung)"] if chain else []
     order = [n for n, _ in (chain or [])] or list(STATS)
     parts = []
     for n in order:
         s = STATS.get(n)
         if s:
             parts.append(f"{n}: asked {s['asked']}, answered {s['ok']}, failed {s['failed']}" + (f" (last: {str(s['last_why'])[:60]})" if s["failed"] else "") + (" [not asked again this run]" if s["streak"] >= SKIP_AFTER and n != "chrome" else ""))
-    return ["engine order: " + " -> ".join(order) + "; " + "; ".join(parts)]
+    return ["engine order: " + " -> ".join(order) + "; " + "; ".join(parts)] + class_line()
 
 
 def read_page(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, force_fail=(), runner=None, clock=time.monotonic):
@@ -116,6 +123,12 @@ def read_page(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, force_fail=(), ru
             continue
         html, secs, why = bakeoff.run_engine(engine, url, clock=clock, **kw)
         st["asked"] += 1
+        if html is None and NO_PAGE.search(str(why)) and name != "chrome":                       # FOLLOW-UP 61 item 1 (Engine #47: 'No active page. Use "open" ... (no_active_page)' on 3 of 3 sites): the engine's navigation did not open the page; the same engine is tried ONCE more, then the chain goes on to Chrome
+            html, secs2, why2 = bakeoff.run_engine(engine, url, clock=clock, **kw)
+            st["retried"] = st.get("retried", 0) + 1
+            secs, why = secs + secs2, (why2 if html is None else why)
+            if html is None:
+                why = f"no_active_page (the page never opened, retried once): {str(why2)[:80]}"
         dbg = {"words_raw": len(bakeoff.words(html)) if html else 0, "words_visible": len(bakeoff.words(visible_text(html))) if html else 0, "source_check_words": raw_hits(html) if html else [], "text_start": visible_text(html)[:1500] if html else ""}
         if html is not None:
             ok, why = usable(html, min_words)

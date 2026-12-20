@@ -1609,6 +1609,24 @@ def _acceptance_context(args, store, registry, now):
     return ctx
 
 
+OFFICIAL_ROUTE_PROBE_CHANNEL = "UC_x5XG1OV2P6uZZ5FSM9Ttw"                                           # Google for Developers: a public channel used only to prove the official-API route reads
+
+
+def _official_route_line():
+    """The official-API route of contentintel/routes.py walked once with its fall-back bookkeeping (read_with_fallback): the line says which route answered or exactly why none did. Never raises."""
+    from . import routes as routes_mod
+    import requests
+
+    def get(url):
+        r = requests.get(url, timeout=30)
+        return r.status_code, r.text
+    try:
+        out = routes_mod.read_with_fallback("youtube", routes_mod.routes_for("youtube", get=get, channel_id=OFFICIAL_ROUTE_PROBE_CHANNEL))
+        return "official-API route (routes.py): " + out["summary"]
+    except Exception as exc:                                                                         # noqa: BLE001 - a status line never fails the acceptance run
+        return f"official-API route (routes.py): not read ({exc.__class__.__name__})"
+
+
 def _acceptance_cmd(args, store):
     registry, ledger = _health(args, store)
     if ledger is None:
@@ -1630,6 +1648,7 @@ def _acceptance_cmd(args, store):
     results = acceptance_mod.run_acceptance(probes, health=ledger, store=store, now=now, version=version, run_id=secrets.token_hex(4))
     ledger.save(store)
     print(acceptance_mod.format_results(results))
+    print(_official_route_line())                                                                    # FOLLOW-UP 61 item 6: contentintel/routes.py now has a live caller (it was only called by tests)
     failed = [r for r in results if r["status"] == "failed"]
     for r in failed:
         print(f"::error::{r['source']} / {r['route']} failed acceptance ({r['code']}): {r['detail']}")
@@ -1696,8 +1715,8 @@ def main(argv=None):
                     print(_l)
             _RL.persist_query_memory("data")
             from . import engines as _EN
-            if _EN.STATS:
-                for _l in _EN.stats_lines(_EN.load_chain()[0]):                              # FOLLOW-UP 60 item 9: the engine-order counter (printed only when a page was read through the chain)
+            if _EN.STATS or (argv or sys.argv[1:] or [''])[0] in ("collect", "brief", "intel", "offer", "sync"):
+                for _l in _EN.stats_lines(_EN.load_chain()[0]):                              # FOLLOW-UP 60 item 9 / 61 item 1: the engine-order counter, printed by every command that can read a page (also when none was read)
                     print(_l)
             if _RL.CALLS:
                 _RL.persist("data", sync_mod.utc_now())                                       # FOLLOW-UP 58: kept for the 'Collect result by method' step and the cost-per-kept line

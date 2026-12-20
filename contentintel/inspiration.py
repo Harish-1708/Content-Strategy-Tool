@@ -497,7 +497,7 @@ def balanced(refs, limit):
     return out
 
 
-def run(cfg, client, refs, brands, now, *, previous=None):
+def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     """The saved record: each reference judged on mechanism (kept at `min_fit` or more), then on marketing (resonance, originality, trend with real numbers or not at all), and only then adapted for EVERY brand.
     A reference below the reject line is SET ASIDE with its reason recorded (never silently kept, never silently lost). Returns (record, lines)."""
     lines, kept, judged = [], [], 0
@@ -575,11 +575,23 @@ def run(cfg, client, refs, brands, now, *, previous=None):
         for _g in _got:
             marks.update(_g)                                                                    # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
     items = []
+
+    def _ckpt(why):
+        """FOLLOW-UP 61 item 4: everything judged so far is saved NOW (the caller merges it into the shared record), so a cancelled run or the job limit loses nothing and the next run resumes (judged references are skipped as already kept or set aside)."""
+        if checkpoint is None:
+            return
+        try:
+            lines.append(f"inspiration: checkpoint ({why}): {len(items)} kept so far and {len(aside_new)} set aside saved; {judged} judged on mechanism, {acct['time_cut']} cut by the time limit")
+            checkpoint(items, aside_new)
+        except Exception as exc:                                                                 # noqa: BLE001 - a failed checkpoint never stops the judging
+            lines.append(f"inspiration: checkpoint ({why}) failed ({exc.__class__.__name__}); the full save at the end still runs")
+    _ckpt("after judging on mechanism and marketing, before adapting")
     for _pos, (ref, mech) in enumerate(kept):
         if time.monotonic() > _end:                                                              # FOLLOW-UP 58: the adaptation (one call per brand per reference) is the slow part: it stops starting new work at the limit, everything adapted so far is kept and saved
             cut_at = cut_at or ref["id"]
             lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref['id']}: the rest are not saved this run and are gathered again next run")
             acct["time_cut"] += len(kept) - _pos                                                  # FOLLOW-UP 60 item 2: counted in the accounting line below
+            _ckpt("time limit")
             break
         market = marks.get(ref["id"])
         reason = rejection(market, cfg)
@@ -601,6 +613,8 @@ def run(cfg, client, refs, brands, now, *, previous=None):
             lines.append(f"inspiration: {ref['id']} set aside: no adaptation survived the brand-name and claims check ({'; '.join(why)[:200]})")
             continue
         items.append({"id": ref["id"], "source": ref["source"], "title": ref["title"], "url": ref["url"], "found_at": now, "mechanism": mech, "adapted": per_brand, "not_adapted": why, "signals": ref.get("signals") or {}, **({"marketing": market} if market else {})})
+        if len(items) % 3 == 0:
+            _ckpt(f"after {len(items)} adapted")
         lines.append(f"inspiration: {ref['id']} ({ref['source']}): {mech['format'][:50]} / {mech['hook'][:60]}: fit {mech['fit']:.2f}, adapted for {len(per_brand)} of {len(brands)} brand(s)")
     old = [i for i in previous.get("items", []) if i.get("id") not in {x["id"] for x in items}]
     if cut_at:

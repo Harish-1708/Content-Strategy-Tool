@@ -331,10 +331,20 @@ def _qskip_lines():
     return [f"route ladder: {len(QSKIPPED)} search(es) skipped before spend by the query memory (same query, nothing new last time): " + ", ".join(f"{a} x{n}" for a, n in sorted(lanes.items()))]
 
 
+def _order_line():
+    """FOLLOW-UP 61 item 5: the order rule, proven in every summary: cookie, free and browser routes first, Apify only for a classified trouble; the counts say how it went."""
+    trouble = sum(1 for c in CALLS if c["allowed"] and c["trigger"] in TRIGGERS)
+    owner = sum(1 for c in CALLS if c["allowed"] and c["trigger"] in OWNER_MODES)
+    refused = sum(1 for c in CALLS if not c["allowed"])
+    unclass = sum(1 for c in CALLS if c["trigger"] == "UNCLASSIFIED")
+    return (f"route order: cookie, free and browser routes first, Apify only on a classified trouble ({'ENFORCED' if _REQUIRE['on'] else 'NOT enforced: require_trigger is off'}): "
+            f"{len(CALLS)} Apify read(s) this run = {trouble} after a classified trouble + {owner} you asked for + {refused} refused + {unclass} unclassified")
+
+
 def table_lines():
     """The route table for the summary: one row per (feature, actor, reason) with calls, items asked and read, then the count of reads with no declared reason."""
     if not CALLS:
-        return ["route table: no Apify read was made this run (the cookie, free and browser routes answered)"] + _qskip_lines()
+        return ["route table: no Apify read was made this run (the cookie, free and browser routes answered)", _order_line()] + _qskip_lines()
     rows = {}
     for c in CALLS:
         k = (c["feature"], c["actor"], c["trigger"], c["allowed"])
@@ -355,6 +365,7 @@ def table_lines():
     un = sum(1 for c in CALLS if c["trigger"] == "UNCLASSIFIED")
     if un:
         lines.append(f"route table: {un} Apify read(s) came from a lane that declares no reason yet (UNCLASSIFIED): classify each from the route table of a live run")
+    lines.append(_order_line())
     return lines + _qskip_lines()
 
 
