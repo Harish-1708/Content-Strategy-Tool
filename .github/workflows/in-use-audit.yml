@@ -2,6 +2,9 @@ name: In-use audit
 # FOLLOW-UP 41 items 9 and 10: one click prints, per feature that came from an outside repository (ArcReel, OpenMontage, Agent-Reach, Scrapling, FreeLLMAPI, the skills), whether it is called by production code and named by a workflow.
 # The same click prints the Phase 2 pre-move check (item 8). Static evidence read from the repository files: nothing is called, nothing is spent, no secret is used, nothing is saved. Exit 1 when a feature is defined only or not found, so it is seen.
 on:
+  push:
+    branches: [main]
+    paths: ["*.yaml", "contentintel/**", "wiring_allow.txt", ".github/workflows/**"]          # FOLLOW-UP 71 item 14/18: a change to a setting file or the code is audited the same day, not at the next Monday
   schedule:
     - cron: "37 5 * * 1"          # FOLLOW-UP 70 item 18: the audit now runs by itself every Monday (read-only: nothing is called, spent or saved)
   workflow_dispatch:
@@ -23,7 +26,7 @@ jobs:
           code=0
           python -m contentintel.inuse_audit 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           python -m contentintel.premove 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
-          python -m contentintel.brand_guard 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
+          python -m contentintel.brand_guard --read-only 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           python -m contentintel.oracle_backup 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           python -m contentintel.creative_plan 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           python -m contentintel.browser_accounts 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
@@ -31,3 +34,11 @@ jobs:
           python -m contentintel.config_audit 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?       # FOLLOW-UP 70 item 14: every yaml key must be read by code (fails loudly on an unread key or an unsupported raw-read claim)
           python -m contentintel.wiring_audit 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?       # FOLLOW-UP 60 item 10: wired caller (file:line) vs live-run evidence; flags TEST-ONLY / ORPHAN modules
           exit "$code"
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job audit ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi

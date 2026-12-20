@@ -116,3 +116,11 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           curl -sS --max-time 60 "${auth[@]}" "$url/healthz" | bash .github/scripts/result-first-tee.sh || echo "the service did not answer" | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job cloudrun ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
