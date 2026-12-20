@@ -106,10 +106,11 @@ def verdict(way, taken, kept, outcome):
     return f"{way.upper()}: Passed ({taken} taken in, {kept} kept)"
 
 
-def zero_cause_lines(way, taken, kept, outcome, every_call, mine):
+def zero_cause_lines(way, taken, kept, outcome, every_call, mine, data_dir=None, since=""):
     """FOLLOW-UP 67 (Collect #120: primary 1 taken / 0 kept, AI 0 / 0, Idea Bank +0): when a method took in nothing or kept nothing, the measured facts that can explain it are printed together under ONE heading, each with its number, so a zero is never bare. Only what the run measured is said; no cause is guessed."""
+    extra = reconcile_lines(way, taken, kept, outcome, data_dir, since)                      # FOLLOW-UP 70 item 5: ALWAYS printed (a loss is named even when something was kept)
     if taken and kept:
-        return []
+        return extra
     from . import yield_ledger as YL
     refused = {}
     for c in mine:
@@ -122,7 +123,61 @@ def zero_cause_lines(way, taken, kept, outcome, every_call, mine):
              f"{sum(int(c.get('read') or 0) for c in allowed)} paid item(s) were read",
              f"{len(throttled)} source(s) are currently throttled by yield" + (": " + ", ".join(throttled[:8]) if throttled else ""),
              f"its workflow step ended '{outcome or 'not given'}'"]
-    return [f"  ZERO CAUSE ({way}: {taken} taken in, {kept} kept): " + "; ".join(facts) + ". If the calls and items are non-zero the sources answered and nothing new passed the Idea Bank (see PRIMARY THIN / KEPT 0 above); if they are zero, nothing was asked (throttle, switch or cap)."]
+    return extra + [f"  ZERO CAUSE ({way}: {taken} taken in, {kept} kept): " + "; ".join(facts) + ". If the calls and items are non-zero the sources answered and nothing new passed the Idea Bank (see PRIMARY THIN / KEPT 0 above); if they are zero, nothing was asked (throttle, switch or cap)."]
+
+
+def _read_json(path):
+    import json
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def reconcile_lines(way, taken, kept, outcome, data_dir, since):
+    """FOLLOW-UP 70 item 5 (Collect #120: primary 1 taken / 0 kept, AI 0/0, Idea Bank +0, a green run): read -> known or duplicate -> the brand's own -> over the max-new cap -> taken in -> below the keep line -> kept, with the counts adding up and every loss
+    NAMED: known/reused rows, duplicate rejection (exact, near, same picture, same mechanism), own-brand rejection, the max-new-per-run limit, score rejection, an empty source, and failed reads of the browser, cookie or any source (the collector health ledger). The AI way
+    is reported by its INTAKE and quality (what reached the Idea Bank and what the keep line took out), apart from whether the scout step itself succeeded."""
+    out = []
+    keep_line = keep_from()
+    below = max(0, int(taken) - int(kept))
+    if way == PRIMARY and data_dir:
+        gate = _read_json(Path(data_dir) / "_shared" / "intake_gate_last.json")
+        tot = {}
+        brands = 0
+        for slug, entry in sorted(gate.items()):
+            if isinstance(entry, dict) and str(entry.get("at") or "") >= str(since or "") and isinstance(entry.get("counts"), dict):
+                brands += 1
+                for k, v in entry["counts"].items():
+                    tot[k] = tot.get(k, 0) + int(v or 0)
+        if brands:
+            dup = sum(tot.get(k, 0) for k in ("known_id", "canonical_url", "exact_text", "near", "media", "mechanism"))
+            named = dup + tot.get("own", 0) + tot.get("queued", 0) + tot.get("new", 0)
+            gap = tot.get("read", 0) + tot.get("carried", 0) - named
+            out.append(f"  RECONCILE ({way}, {brands} brand(s)): read {tot.get('read', 0)} (+{tot.get('carried', 0)} carried in) -> already known or duplicate {dup} (known id {tot.get('known_id', 0)}, canonical address {tot.get('canonical_url', 0)}, exact text {tot.get('exact_text', 0)}, "
+                       f"near {tot.get('near', 0)}, same picture {tot.get('media', 0)}, same mechanism {tot.get('mechanism', 0)}) -> the brand's own {tot.get('own', 0)} -> over the max-new-per-run limit {tot.get('queued', 0)} (carried to the next run) -> genuinely new {tot.get('new', 0)} "
+                       f"({tot.get('ambiguous', 0)} of them stored-labelled as a variation) -> taken in {taken} -> scored below the keep line ({keep_line:g}) {below} -> kept {kept}; unexplained: {gap if gap > 0 else 0}"
+                       + ("" if gap <= 0 else " (the rest were counted by an earlier layer of the gate, not lost)"))
+        else:
+            out.append(f"  RECONCILE ({way}): no brand's intake counters were recorded for this run (the Idea Bank step did not reach the duplicate gate), so the loss cannot be split: taken in {taken}, below the keep line {below}, kept {kept}")
+    elif way == SECONDARY:
+        out.append(f"  RECONCILE ({way}, AI intake and quality, apart from the scout step): the scout step ended '{outcome or 'not given'}' (that says the step ran, NOT that ideas arrived); intake: {taken} idea(s) reached the Idea Bank; {below} scored below the keep line ({keep_line:g}); {kept} kept")
+    health = _read_json(Path(data_dir) / "_shared" / "collector_health.json").get("routes", {}) if data_dir else {}
+    failed, empty, browser = {}, 0, 0
+    for key, entry in health.items():
+        for h in (entry or {}).get("history", [])[-5:]:
+            if str(h.get("at") or "") < str(since or ""):
+                continue
+            if not h.get("ok"):
+                code = str(h.get("code") or "unclassified")
+                failed[code] = failed.get(code, 0) + 1
+                if any(w in (key + " " + code).lower() for w in ("browser", "scrapling", "session", "cookie", "login", "challenge", "chrome", "agent_browser")):
+                    browser += 1
+            elif int(h.get("items") or 0) == 0:
+                empty += 1
+    if failed or empty:
+        out.append(f"  SOURCE FAILURES ({way}, this run, from the collector health ledger): {sum(failed.values())} failed read(s)" + (" (" + ", ".join(f"{k} x {n}" for k, n in sorted(failed.items())) + ")" if failed else "") + f", of which {browser} browser, session or cookie failure(s); {empty} read(s) that worked but returned an EMPTY source")
+    return out
 
 
 def method_accounting(data_dir, totals, since, env=None):
@@ -153,7 +208,7 @@ def method_accounting(data_dir, totals, since, env=None):
             if total_read:
                 YL.record(f"{paid[way][0]['feature']}/{actor}", asked=got, kept=int(round(kept * got / total_read)), spent_items=got, when=since)
         out.append(verdict(way, taken, kept, outcome))
-        out += zero_cause_lines(way, taken, kept, outcome, every_call, [c for c in every_call if c.get("feature") == ("collect" if way == PRIMARY else "inspiration")])
+        out += zero_cause_lines(way, taken, kept, outcome, every_call, [c for c in every_call if c.get("feature") == ("collect" if way == PRIMARY else "inspiration")], data_dir=data_dir, since=since)
         out.append(RL.intake_line(way, items, taken, kept)[0])                              # FOLLOW-UP 59: identity 2 (read = kept + rejected + already known) printed per method
         out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f}" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
     reasons = {}
@@ -213,4 +268,5 @@ def apify_gateway_lines(usage, month, today, cap=None, serving=None, readings=No
     cfg = GW.load_config()
     total = cap or GW.effective_cap(AB.shared_items(), usage, month, today, cfg)[0]                  # FOLLOW-UP 65 item 2: the LIVE cap when the keys can be read (the pacing numbers follow it), else the fallback
     return (GW.report_lines(usage, month, today, cfg, total) + GW.key_lines(cfg, today, serving, readings) + GW.cap_proof_lines(cfg, usage, month, today)
+            + [GW.fallback_label_line(cfg, GW.live_total(cfg, usage, month, today) if cfg.get("enabled", True) else None)]
             + GW.live_lines(cfg, today, GW.live_readings(cfg)) + AB.pacing_lines() + _CA.effective_lines(cfg))                  # FOLLOW-UP 61 item 8: live per-key balance and cycle end, every Collect

@@ -130,10 +130,6 @@ def end_lane():
     _CTX["persist"] = False
 
 
-def current_trigger():
-    return _CTX["trigger"]
-
-
 def require_trigger(on=True):
     _REQUIRE["on"] = bool(on)
 
@@ -295,10 +291,28 @@ def query_note(actor, payload, got, now_iso):
     QDIRTY.append(key)
 
 
+SITES = ("tiktok", "instagram", "facebook", "reddit", "youtube", "twitter", "linkedin", "pinterest", "google")
+
+
+def site_of(actor):
+    """FOLLOW-UP 70 item 6: the breaker is scoped by SITE (the platform the actor reads), not by actor name, so a wall on one TikTok actor also stops the other TikTok actors this run while Instagram or Reddit keep going. An actor naming no known site is its own site."""
+    low = str(actor).lower()
+    for name in SITES:
+        if name in low:
+            return name
+    return low
+
+
+def session_of():
+    """The session scope: the brand (feature) the read is made for, so one brand's expired session does not stop another brand's reads."""
+    from . import apify_gateway as _GW
+    return "apify:" + str(_GW.active() or "unassigned")
+
+
 def gate(actor):
     """(allowed, line): the circuit breaker. An actor that hit walls/challenges twice this run is not asked again (never hammered)."""
-    if BREAKER is not None and not BREAKER.allowed(actor, "apify"):
-        return False, f"route ladder: Apify NOT used for {actor}: the circuit breaker is open (two walls or challenges already this run)"
+    if BREAKER is not None and not BREAKER.allowed(site_of(actor), session_of()):
+        return False, f"route ladder: Apify NOT used for {actor}: the circuit breaker is open for {site_of(actor)} / {session_of()} (two walls or challenges already this run)"
     return True, ""
 
 
@@ -317,7 +331,7 @@ def after(exc=None, got=None):
         c["failed"] = 1
     c["outcome"] = trouble or ("ok" if got else "")
     if BREAKER is not None and trouble:
-        BREAKER.record(c["actor"], "apify", trouble)
+        BREAKER.record(site_of(c["actor"]), session_of(), trouble)
     return trouble
 
 

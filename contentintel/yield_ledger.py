@@ -118,15 +118,6 @@ def stats_matching(prefix, needle):
     return {"runs": runs, "asked": asked, "kept": kept, "yield": (kept / asked) if asked else None}
 
 
-def rank(sources):
-    """Sources ordered by what they keep (best yield first; sources with no history keep their given order, after the proven ones are not pushed behind unknown ones: unknown = neutral 0.5)."""
-    def key(item):
-        i, s = item
-        y = stats(s)["yield"]
-        return (-(0.5 if y is None else y), i)
-    return [s for _, s in sorted(enumerate(sources), key=key)]
-
-
 def report_lines(sources=None):
     data = _load()
     names = sorted(data) if sources is None else [s for s in sources if s in data]

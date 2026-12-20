@@ -227,6 +227,34 @@ class CookieReader:
         self.topic_filter = topic_filter
         self.platforms = platforms
         self.pages, self.stopped, self.announced = {p: 0 for p in platforms}, {}, set()
+        self.outcome = {}                                                                                # platform -> the trigger the LAST ask ended in ("" = it read posts)
+        self.summary = {p: {"asked": 0, "read": 0, "posts": 0, "trouble": {}} for p in platforms}
+
+    def apify_trigger(self, platform):
+        """FOLLOW-UP 70 item 1: what Apify may do for this platform after the stored-session route. "" = the session route read posts (Apify NOT asked); a name from route_ladder.TRIGGERS = classified trouble
+        (Apify may be asked, for that reason); "NO_FREE_ROUTE" = the owner has the session route switched off, so Apify is the only route (as before this reader existed)."""
+        return self.outcome.get(platform, "NO_FREE_ROUTE")
+
+    def _note_outcome(self, platform, trigger, posts=0):
+        self.outcome[platform] = trigger
+        sm = self.summary[platform]
+        sm["asked"] += 1
+        if trigger:
+            sm["trouble"][trigger] = sm["trouble"].get(trigger, 0) + 1
+        else:
+            sm["read"] += 1
+            sm["posts"] += posts
+
+    def summary_lines(self):
+        """One line per platform at the end of the Voice run: cookie route attempted first, how many asks read posts, the classified trouble, and the Apify decision that followed."""
+        out = []
+        for p in self.platforms:
+            sm = self.summary[p]
+            if not sm["asked"]:
+                continue
+            trouble = ", ".join(f"{k} x{v}" for k, v in sorted(sm["trouble"].items())) or "none"
+            out.append(f"voice cookie route {p}: tried FIRST for {sm['asked']} ask(s); {sm['read']} read posts ({sm['posts']} post(s) kept on topic); classified trouble: {trouble}; Apify {'asked only for the trouble asks' if sm['trouble'] else 'not needed'}")
+        return out
 
     def _gate(self, platform):
         from . import session_live as SL
@@ -248,6 +276,17 @@ class CookieReader:
             return f"the page limit for this run ({MAX_PAGES_PER_PLATFORM} per platform) is reached"
         return ""
 
+    def _gate_trigger(self, platform, why):
+        if "switched off" in why:
+            return "NO_FREE_ROUTE"                                                                       # the owner turned the session route off: Apify is the only route, as before
+        if "stopped for this run" in why:
+            return self.stopped_class.get(platform, "ROUTE_FAILED")
+        if "page limit" in why:
+            return "TIME_BUDGET"
+        return "NO_SESSION"                                                                              # no contact, no stored secret or no live proof yet
+
+    stopped_class = {}
+
     def run(self, topic, entity=""):
         from . import session_live as SL
         from . import voice as VOICE
@@ -258,6 +297,7 @@ class CookieReader:
                 continue
             why = self._gate(platform)
             if why:
+                self._note_outcome(platform, self._gate_trigger(platform, why))
                 if (platform, why) not in self.announced:
                     self.announced.add((platform, why))
                     notes.append(f"voice cookie reader {platform}: skipped: {why}")
@@ -267,6 +307,8 @@ class CookieReader:
                 res = (self.worker_page or SL._worker_page)(platform, url, self.settings, self.contact, self.python, self.environ, self.runner, with_session=True, reading=True)
             except K.Failure as exc:
                 self.stopped[platform] = f"{exc.code}: {exc.message}"[:160]
+                self.stopped_class = {**self.stopped_class, platform: "ROUTE_FAILED"}
+                self._note_outcome(platform, "ROUTE_FAILED")
                 notes.append(f"voice cookie reader {platform}: {url}: NOT READ ({self.stopped[platform]}); not asked again this run")
                 continue
             html = str(res.get("html") or "")
@@ -274,6 +316,9 @@ class CookieReader:
             rows = parse(platform, html)
             if not res.get("ok") or SL.looks_like_challenge(res.get("status"), html, title) or (not rows and is_login_wall(html, title)):
                 self.stopped[platform] = "the page was a login wall, a challenge or an error: the session is left alone for the rest of this run"
+                trig = "CHALLENGE" if SL.looks_like_challenge(res.get("status"), html, title) else ("LOGIN_WALL" if is_login_wall(html, title) else "ROUTE_FAILED")
+                self.stopped_class = {**self.stopped_class, platform: trig}
+                self._note_outcome(platform, trig)
                 notes.append(f"voice cookie reader {platform}: {url}: NOT READ ({self.stopped[platform]})")
                 continue
             keep = [r for r in rows if (self.topic_filter or VOICE.on_topic)(r, topic)]
@@ -281,6 +326,7 @@ class CookieReader:
             for it in made:
                 it["entity"] = entity
             items += made
+            self._note_outcome(platform, "" if made else ("FIELD_MISSING" if (html and not rows) else "EMPTY_UNREADABLE"), len(made))
             line = f"voice cookie reader {platform}: read {url} through the stored session: {len(html)} characters, {len(rows)} post(s) found, {len(keep)} on topic {topic!r}, {len(made)} added"
             if html and not rows:
                 line += " (!! PARTLY: the page came back but no post could be read from it: the layout may differ from the 2026-12-20 capture; the selectors are in session_reader.py)"

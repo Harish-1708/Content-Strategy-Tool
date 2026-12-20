@@ -54,7 +54,7 @@ def _read(path):
         return {}
 
 
-def brand_evidence(slug, data_dir, brands_dir, now, inspiration_input):
+def brand_evidence(slug, data_dir, brands_dir, now, inspiration_input, angles=None):
     """Everything the scout is allowed to think from, for one brand, read from what exists: its name, what the catalogue sells, approved claims (the existing brand input), the story bank material, the stored creative intel and the date.
     A missing file is simply absent: nothing is assumed."""
     parts = [f"Brand: {inspiration_input.get('name', slug)}", f"Sells: {inspiration_input.get('sells', '') or 'not known'}"]
@@ -70,7 +70,7 @@ def brand_evidence(slug, data_dir, brands_dir, now, inspiration_input):
         parts.append("Creative intel (what has worked): " + json.dumps(intel, ensure_ascii=False)[:600])
     try:
         from . import gap_matrix as GM
-        brief, _line = GM.evidence(slug, data_dir, int(os.environ.get("SCOUT_ANGLES_HINT", "6") or 6))
+        brief, _line = GM.evidence(slug, data_dir, int(angles) if angles else int(os.environ.get("SCOUT_ANGLES_HINT", "") or CONTROLS["scout_angles"]))          # FOLLOW-UP 70 item 10: the owner's configured scout_angles, not a fixed six
         if brief:
             parts.append(brief)
         if _line:

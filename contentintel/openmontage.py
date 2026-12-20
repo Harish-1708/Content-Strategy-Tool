@@ -52,22 +52,6 @@ def choose(candidates, weights=None):
     return best, ranking
 
 
-def candidates_for_job(router, lane_name, now, measured_quality=None, data_class="public"):
-    """The providers that could take a job right now, as scored candidates: quality from the measured rank (first = 1.0, then falling), headroom from the usage ledger, healthy from the router's own eligibility."""
-    lane = router.lanes[lane_name]
-    rows = {}
-    for rank, r in enumerate(router._routes(lane, now)):
-        pid = r["provider"]
-        if pid in rows:
-            continue
-        ok, why = router._eligible(lane, r, data_class, now)
-        provider = router.registry.providers.get(pid)
-        load = router.usage.load(provider, now) if provider is not None and pid != "claude" else 0.0
-        q = (measured_quality or {}).get(pid, max(0.2, 1.0 - 0.08 * rank))
-        rows[pid] = {"name": pid, "model": r["model"], "quality": q, "headroom": max(0.0, 1.0 - load), "latency_s": 0.0, "cost_usd": 0.0 if not getattr(provider, "paid", False) else 0.05, "healthy": ok, "why": why}
-    return list(rows.values())
-
-
 class Manifest:
     """The record of one multi-step run. Steps are appended as they start and closed as they finish; the manifest is written to disk after every change so a run that dies still leaves its trail."""
     def __init__(self, run, path=None, now=""):

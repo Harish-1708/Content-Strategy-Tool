@@ -220,7 +220,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
     builtin = VOICE.BuiltinVoice(get, (clock or time.time)())
     worst = 0
     cookie_reader = None
-    if getattr(args, "cookie_reader", True) and args.mode in ("research", "competitors") and not args.dry_run:                   # FOLLOW-UP 68: the stored-session reader for TikTok and Instagram (ON; every gate prints its reason)
+    if getattr(args, "cookie_reader", True) and args.mode in ("research", "competitors", "discover") and not args.dry_run:                   # FOLLOW-UP 68: the stored-session reader for TikTok and Instagram (ON; every gate prints its reason)
         from . import session_live as _SL, session_reader as _SR
         cookie_reader = _SR.CookieReader(settings, environ, runner, now, _SL.SessionLedger(), contact=(environ.get("OBSERVATORY_CONTACT") or ((settings.get("politeness") or {}).get("contact") or "")).strip(), python=environ.get("SCRAPLING_PYTHON", ""))
     apify_all = _apify_lane(args, store, now, environ, slugs) if args.apify and args.mode in ("research", "competitors") and not args.dry_run else (None, None)          # ONE lane for the whole run: the per-run allowance is shared by every brand under --all
@@ -260,6 +260,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
         judge_usage = research_mod.Ledger(store.load_usage(), now[:7]) if args.mode == "discover" else None
         trending_lane = list((kept or {}).get("trending", [])) if isinstance(kept, dict) else []          # the small capped lane of trending topics (never audience voice)
         run_entities = {}
+        cookie_done = set()
         apify_lane, ledger = apify_all if args.mode in ("research", "competitors") and args.apify else (None, None)
         for topic, peers in jobs:
             try:
@@ -323,6 +324,10 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                     apify_lane.brand_words = tuple(VOICE.topic_words(brand.name))                  # a Reddit post that names the brand is on-topic whatever the search words were
                     from . import route_ladder as _RL
                     apify_lane.reddit_trigger = _RL.voice_reddit_trigger(status, VOICE.reddit_lane()) or "EMPTY_UNREADABLE"
+                    if cookie_reader is not None:                                                  # FOLLOW-UP 70 item 1: the stored-session route first; Apify below only on its classified trouble
+                        kept, fresh_c = _cookie_ask(cookie_reader, slug, ask, entity, kept, now, run_entities, cookie_done)
+                        total_new += fresh_c
+                        apify_lane.cookie_first = cookie_reader.apify_trigger
                     try:
                         extra, notes = apify_lane.run(ask, share=share, entity=entity, reddit_backup=VOICE.reddit_wanted(status))          # Reddit's Apify actor: research.yaml apify.reddit_lane (always by default; backup = only when the public search failed)
                     finally:
@@ -335,16 +340,13 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                         total_new += fresh_a
                         for it in extra:
                             run_entities[it.get("entity") or ""] = run_entities.get(it.get("entity") or "", 0) + 1
-            if cookie_reader is not None:                                                                  # FOLLOW-UP 68: TikTok and Instagram read through the stored login sessions, after the free and Apify lanes
-                for ask, entity in ([(topic, "")] if args.mode == "research" else [(p, p) for p in peers]):
-                    extra_c, notes_c = cookie_reader.run(ask, entity)
-                    for note in notes_c:
-                        print(f"{slug}: {note}")
-                    if extra_c:
-                        kept, fresh_c = VOICE.merge(kept, extra_c, now)
-                        total_new += fresh_c
-                        for it in extra_c:
-                            run_entities[it.get("entity") or ""] = run_entities.get(it.get("entity") or "", 0) + 1
+            if cookie_reader is not None:                                                                  # FOLLOW-UP 68/70: asks not yet read in the Apify loop above (Apify off, or discover mode: the brand's own seeds)
+                cookie_asks = [(topic, "")] if args.mode == "research" else ([(p, p) for p in peers] if args.mode == "competitors" else [(sd, "") for sd in discover_seeds])
+                for ask, entity in cookie_asks:
+                    kept, fresh_c = _cookie_ask(cookie_reader, slug, ask, entity, kept, now, run_entities, cookie_done)
+                    total_new += fresh_c
+                for line in cookie_reader.summary_lines():
+                    print(f"{slug}: {line}")
             if which not in ("builtin", "none") and external.engine_notes and VOICE.failed_sources(status):
                 print(f"{slug}: some sources failed; the engine said: {external.engine_notes}")
             if which not in ("builtin", "none") and status.get("youtube") in VOICE.FAILED:
@@ -432,6 +434,22 @@ def _env_number(environ, name, default, low, high, cast):
     except ValueError:
         return default
     return cast(min(high, max(low, value)))
+
+
+def _cookie_ask(reader, slug, ask, entity, kept, now, run_entities, done):
+    """FOLLOW-UP 70 item 1: one ask through the stored-session reader, once per (ask, entity); its items are merged into the voice and its lines printed. Returns (kept, new items)."""
+    if (ask, entity) in done:
+        return kept, 0
+    done.add((ask, entity))
+    extra_c, notes_c = reader.run(ask, entity)
+    for note in notes_c:
+        print(f"{slug}: {note}")
+    if not extra_c:
+        return kept, 0
+    kept, fresh = VOICE.merge(kept, extra_c, now)
+    for it in extra_c:
+        run_entities[it.get("entity") or ""] = run_entities.get(it.get("entity") or "", 0) + 1
+    return kept, fresh
 
 
 def _apify_lane(args, store, now, environ, slugs=()):

@@ -332,13 +332,6 @@ def available_engines(preferred="auto"):
     return found
 
 
-def start_patchright():
-    """Start patchright's driver (its own Playwright, patched so the browser
-    does not advertise that it is automated)."""
-    from patchright.sync_api import sync_playwright
-    return sync_playwright().start()
-
-
 def launch_camoufox(pw, identity, cfg):
     """Open a Camoufox context for one account on the shared Playwright
     instance. The context is persistent, so the profile directory holds the
@@ -391,22 +384,6 @@ def launch_patchright(driver, identity, cfg, headless=True, xvfb=None):
         except Exception:
             pass
     return context
-
-
-def launch_plain(pw, identity, headless=True):
-    """Open a plain Playwright context for one account, with the identity's
-    user agent, viewport, timezone, locale and proxy applied. This is the
-    last resort when neither stealth engine is installed; it is still better
-    than the old fixed values, and it is what runs when the layer is off.
-    """
-    browser = pw.chromium.launch(headless=headless, args=["--no-sandbox"])
-    context = browser.new_context(
-        viewport={"width": identity["viewport"][0], "height": identity["viewport"][1]},
-        user_agent=identity["user_agent"],
-        timezone_id=identity["timezone_id"],
-        locale=identity["locale"],
-        proxy=identity["proxy"])
-    return context, browser
 
 
 class Xvfb:

@@ -666,6 +666,7 @@ class ApifyVoice:
                 for r in raw if isinstance(r, dict) and (r.get("title") or r.get("body"))]
 
     reddit_trigger = "EMPTY_UNREADABLE"
+    cookie_first = None                                                  # FOLLOW-UP 70 item 1: a callable platform -> "" (the cookie route answered, do not ask Apify) or a classified trouble; None = no cookie reader this run (Apify as before)
 
     def run(self, topic, share=None, entity="", reddit_backup=False):
         """(items, notes). `share` limits the items this one ask may read (competitors mode splits the run's allowance between the competitors; the brand itself is not asked). Raises nothing: a refusal or a missing allowance is a note."""
@@ -679,6 +680,13 @@ class ApifyVoice:
             n = min(self.room(), budget - read_here)
             from . import route_ladder as RL                                                  # FOLLOW-UP 57: say WHY Apify is asked, per source: Reddit = the free search failed (or the owner's compare mode); TikTok and Instagram have no free reader in this engine
             RL.set_trigger(self.reddit_trigger if source == "reddit" else "NO_FREE_ROUTE", persist=True)
+            if source in ("tiktok", "instagram") and self.cookie_first is not None:                  # FOLLOW-UP 70 item 1: the stored-session route is asked FIRST; Apify only on its classified trouble
+                trig = self.cookie_first(source)
+                if not trig:
+                    notes.append(f"apify {source} for {topic!r}: NOT asked: the stored-session route read it first and answered with posts; Apify is only the backup on a classified trouble (login wall, challenge, layout failure, empty or blocked read, no usable session)")
+                    continue
+                RL.set_trigger(trig, persist=True)
+                notes.append(f"apify {source} for {topic!r}: asked because the stored-session route ended in {trig}")
             if source == "reddit" and reddit_held():
                 notes.append(f"apify reddit for {topic!r}: not asked (Reddit through Apify is on hold by the owner's decision: its residential proxy costs about 8 dollars a GB)")
                 read_here += self._archive_instead(topic, notes, items)                        # F16 item 4: the hold is about APIFY money; the free archive costs none, so it is still asked

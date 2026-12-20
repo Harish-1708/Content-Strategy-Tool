@@ -872,6 +872,33 @@ def _status_rows(brand, store, latest, registry, now):
     ]
 
 
+def _refresh_idea_decisions(spreadsheet, brand, store, report):
+    """FOLLOW-UP 70 item 3: the Methods tab, the priority column and the shown order all use the owner's Decision column. Read it LIVE from the Idea Bank tab first (only read: the Decision and Notes cells are never written
+    here), keep the last-good copy fresh, and say in the summary whether the live read or an older copy decided. A failed read says the age of the copy used."""
+    if spreadsheet is None:
+        report.notes.append("Idea Bank decisions: no sheet yet, so no Decision column to read (the saved copy, if any, is used and labelled)")
+        return
+    try:
+        ws = _call(spreadsheet.worksheet, IDEABANK)
+    except gspread.exceptions.WorksheetNotFound:
+        report.notes.append("Idea Bank decisions read live: 0 (no Idea Bank tab in this sheet yet); Decision column unchanged: nothing is written to it")
+        return
+    except Exception as exc:                                                                    # noqa: BLE001
+        report.notes.append(f"Idea Bank decisions NOT read live ({exc.__class__.__name__}); " + _cache_label(store, brand.slug))
+        return
+    try:
+        got = ib.read_decisions(ws, call=_call)
+        _save_decisions_cache(store, brand.slug, got)
+        report.notes.append(f"Idea Bank decisions read live: {len(got)} decision(s) from the sheet just now; cache used: no; the Methods tab, the priority column and the shown order use them; the Decision and Notes columns are never written by this step")
+    except Exception as exc:                                                                    # noqa: BLE001 - a failed read never stops the sheet; the older copy is used and its date is said
+        report.notes.append(f"Idea Bank decisions NOT read live ({str(exc)[:100]}); " + _cache_label(store, brand.slug))
+
+
+def _cache_label(store, slug):
+    cached = _load_decisions_cache(store, slug)
+    return (f"the copy saved at {cached['saved_at']} ({len(cached['decisions'])} decision(s)) is used: it may be older than the sheet" if cached else "no saved copy exists either, so no decision is used this run")
+
+
 def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=None, health_rows=None):
     """Sync one brand's spreadsheet. Returns a SheetReport."""
     report = report or SheetReport(brand=brand.slug, dry_run=dry_run)
@@ -946,6 +973,7 @@ def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=Non
         rows = {r["route_key"]: {c: _typed(c, r[c]) for c in health_mod.SHEET_COLUMNS} for r in health_rows}
         _sync_table(ws, tab=COLLECTOR_HEALTH, columns=health_mod.SHEET_COLUMNS, rows_by_key=rows, key_col="route_key", report=report, dry_run=dry_run)
 
+    _refresh_idea_decisions(spreadsheet, brand, store, report)
     _read_competitor_decisions(spreadsheet, brand, store, now, report, dry_run)
     _read_controls(spreadsheet, brand, store, now, report, dry_run)
     _read_canon_decisions(spreadsheet, brand, store, now, report, dry_run)

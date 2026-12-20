@@ -452,6 +452,21 @@ def run_trial(prompt, brand, env, out_dir, verdicts_path=None,
 
 
 def main(argv=None):
+    """FOLLOW-UP 70 item 15: the run's result is the LAST line AND is picked up by the result-first block (it starts with RESULT:), so a failed or timed-out run never leaves an empty summary."""
+    try:
+        code = _main(argv)
+    except SystemExit as exc:                                                                  # a refused argument keeps its exit (callers and tests read it), after the RESULT line
+        print("photo-trial: RESULT: FAILED, NOT the expected result: the arguments were refused (exit code " + str(exc.code) + ")")
+        raise
+    except Exception as exc:                                                                   # noqa: BLE001 - said, then re-raised as a failing exit code
+        print(f"photo-trial: RESULT: FAILED, NOT the expected result: {exc.__class__.__name__}: {str(exc)[:160]}")
+        raise
+    dry = "--dry-run" in (argv if argv is not None else sys.argv[1:])
+    print("photo-trial: RESULT: " + (("dry run finished, expected result: the plan was printed and no " + ("image" if "photo" == "photo" else "generation") + " was made") if code == 0 and dry else "finished, expected result: the trial ran and its verdict is above" if code == 0 else f"FAILED, NOT the expected result (exit code {code}): the lines above say why"))
+    return code
+
+
+def _main(argv=None):
     parser = argparse.ArgumentParser(
         prog="python -m contentintel.photo_trial",
         description="One photo per run, from Pollinations image generation "

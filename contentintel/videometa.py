@@ -16,7 +16,6 @@ import json
 import re
 import subprocess
 import sys
-import tempfile
 from datetime import datetime, timezone
 
 from . import contract as K
@@ -243,6 +242,3 @@ def line(facts):
         bits.append("has captions")
     return "; ".join(bits)
 
-
-def tmpdir():
-    return tempfile.TemporaryDirectory(prefix="vmeta-")

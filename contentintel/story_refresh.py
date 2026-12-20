@@ -8,7 +8,9 @@ The rules (the owner's, and enforced by the code, not by good intentions):
     reads only the fact and the quotation must confirm it. A fact without a source, with a quotation not found in the page, or that the reviewer cannot confirm does not go in (it is counted and named).
 The watchlist for the first refresh is the brand's own Gaps (its claims seed). Searching uses the tool's Serper search; the extraction and the review go through the tool's routed AI client.
 """
+import json
 import re
+from pathlib import Path
 import time
 from . import canon as C
 
@@ -177,6 +179,38 @@ def compare(reg, fact, category, *, name="", claude=None, report=None):
     return compare_many(reg, [(fact, category)], name=name, claude=claude, report=report)[0]
 
 
+def _retry_path(reg):
+    path = getattr(reg, "path", None)                                                             # a registry without a file (a test double) keeps no retry list
+    return Path(path).parent / "refresh_retry.json" if path else None
+
+
+def _retry_load(reg):
+    """FOLLOW-UP 70 item 12: {url: {reason, attempts, last}}: the pages whose extraction or review failed for a TRANSIENT reason; they are NOT marked as read and are tried again first on the next refresh."""
+    try:
+        got = json.loads(_retry_path(reg).read_text(encoding="utf-8"))
+        return got if isinstance(got, dict) else {}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {}
+
+
+def _note_retry(reg, retry, url, reason, now, report):
+    entry = retry.get(url) or {"attempts": 0}
+    retry[url] = {"reason": str(reason)[:160], "attempts": int(entry.get("attempts", 0)) + 1, "last": now}
+    _retry_save(reg, retry)
+    report["retry_failed"] = report.get("retry_failed", 0) + 1
+
+
+def _retry_save(reg, data):
+    try:
+        path = _retry_path(reg)
+        if path is None:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, indent=1, sort_keys=True), encoding="utf-8")
+    except OSError:
+        pass                                                                                     # the retry list is a help: a failed write never stops the refresh
+
+
 def _short(text, limit):
     text = (text or "").strip()
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + " ..."
@@ -214,6 +248,12 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
                 continue
             urls_this_run.add(url)
             candidates.append((url, r.get("title") or ""))
+    retry = _retry_load(reg)
+    due = [(u, "") for u in sorted(retry) if u not in seen]
+    if due:
+        candidates = due + [c for c in candidates if c[0] not in retry]                                                              # the pages that failed for a transient reason last time go first
+        print(f"story refresh: retry list: {len(due)} page(s) failed last time for a transient reason (extraction or reviewer) and are tried again first: " + "; ".join(f"{u[:60]} ({retry[u]['reason'][:50]}, attempt {retry[u]['attempts'] + 1})" for u, _t in due[:4]), flush=True)
+    report["retry_tried"], report["retry_done"], report["retry_failed"] = len(due), 0, 0
     capped = False
     for url, title in candidates[:max_pages]:
         if over():
@@ -244,7 +284,9 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
                 facts = (for_job(claude, "story_extract").json_task(EXTRACT_SYSTEM, f"Brand: {name}\nPage address: {url}\nPage text:\n{text}", 1500) or {}).get("facts") or []
             except Exception as exc:                                                   # noqa: BLE001 - an AI failure is named, never fatal
                 report["errors"] += 1
-                report["notes"].append(f"{url}: the extraction failed ({_why(exc)})")
+                report["notes"].append(f"{url}: the extraction failed ({_why(exc)}); NOT marked as read: it is on the retry list for the next refresh")
+                record = False
+                _note_retry(reg, retry, url, f"the extraction failed ({_why(exc)})", now, report)
                 continue
             checked = []
             for f in facts[:10] if isinstance(facts, list) else []:
@@ -268,7 +310,9 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
                 verdicts = (for_job(claude, "story_review").json_task(REVIEW_SYSTEM, f"Brand: {name}\nSource: {url}\n{items}", 800) or {}).get("verdicts") or []
             except Exception as exc:                                                   # noqa: BLE001 - no reviewer, no entry
                 report["errors"] += 1
-                report["notes"].append(f"{url}: the reviewer could not be asked ({_why(exc)}), so nothing from this page was added")
+                report["notes"].append(f"{url}: the reviewer could not be asked ({_why(exc)}), so nothing from this page was added; NOT marked as read: it is on the retry list for the next refresh")
+                record = False
+                _note_retry(reg, retry, url, f"the reviewer could not be asked ({_why(exc)})", now, report)
                 continue
             report["pages_ok"] += 1
             ok = {v.get("i") for v in verdicts if isinstance(v, dict) and v.get("supported") is True and v.get("about_brand") is True}
@@ -297,6 +341,10 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
             raise
         finally:
             if record:
+                if url in retry:                                                                     # a retried page that was handled this time leaves the retry list
+                    retry.pop(url, None)
+                    _retry_save(reg, retry)
+                    report["retry_done"] = report.get("retry_done", 0) + 1
                 reg.record_sources([url], now)                                             # recorded as soon as the page was handled: an exception later cannot make the next refresh read it again
     if timed_out:
         report["notes"].append(f"the time budget of {max_seconds} s for one refresh was reached ({clock() - started:.0f} s used): the searches and pages not yet read are left for the next refresh (the step itself is cut at 10 minutes)")
