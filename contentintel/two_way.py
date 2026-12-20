@@ -106,6 +106,25 @@ def verdict(way, taken, kept, outcome):
     return f"{way.upper()}: Passed ({taken} taken in, {kept} kept)"
 
 
+def zero_cause_lines(way, taken, kept, outcome, every_call, mine):
+    """FOLLOW-UP 67 (Collect #120: primary 1 taken / 0 kept, AI 0 / 0, Idea Bank +0): when a method took in nothing or kept nothing, the measured facts that can explain it are printed together under ONE heading, each with its number, so a zero is never bare. Only what the run measured is said; no cause is guessed."""
+    if taken and kept:
+        return []
+    from . import yield_ledger as YL
+    refused = {}
+    for c in mine:
+        if not c.get("allowed"):
+            refused[str(c.get("reason") or "no reason recorded")] = refused.get(str(c.get("reason") or "no reason recorded"), 0) + 1
+    allowed = [c for c in mine if c.get("allowed")]
+    state = YL._state()
+    throttled = sorted(k for k, v in state.items() if v.get("throttled_in_a_row"))
+    facts = [f"{len(mine)} Apify call(s) were logged for this way ({len(allowed)} allowed, {len(mine) - len(allowed)} refused" + (": " + ", ".join(f"{k} x {n}" for k, n in sorted(refused.items())) if refused else "") + ")",
+             f"{sum(int(c.get('read') or 0) for c in allowed)} paid item(s) were read",
+             f"{len(throttled)} source(s) are currently throttled by yield" + (": " + ", ".join(throttled[:8]) if throttled else ""),
+             f"its workflow step ended '{outcome or 'not given'}'"]
+    return [f"  ZERO CAUSE ({way}: {taken} taken in, {kept} kept): " + "; ".join(facts) + ". If the calls and items are non-zero the sources answered and nothing new passed the Idea Bank (see PRIMARY THIN / KEPT 0 above); if they are zero, nothing was asked (throttle, switch or cap)."]
+
+
 def method_accounting(data_dir, totals, since, env=None):
     """FOLLOW-UP 58 (Collect split order): per method, side by side and never blended: verdict, taken in, kept, paid Apify items and estimated dollars from this run's route table, cost per kept idea, and the cost ceiling
     check (owner setting cost_per_kept_ceiling_usd in apify_gateway.yaml: a method over it is said so, the other is not drained). Also writes each method's result into the yield ledger (rotation by yield)."""
@@ -114,7 +133,8 @@ def method_accounting(data_dir, totals, since, env=None):
     env = os.environ if env is None else env
     cfg = GW.load_config()
     ceiling = float(cfg.get("cost_per_kept_ceiling_usd", 1.0))
-    calls = [c for c in RL.calls_since(data_dir, since) if c.get("allowed")]
+    every_call = RL.calls_since(data_dir, since)
+    calls = [c for c in every_call if c.get("allowed")]
     paid = {PRIMARY: [c for c in calls if c["feature"] in ("collect",)], SECONDARY: [c for c in calls if c["feature"] in ("inspiration",)]}
     out = []
     for way, outcome in ((PRIMARY, env.get("PRIMARY_OUTCOME", "")), (SECONDARY, env.get("SECONDARY_OUTCOME", ""))):
@@ -125,11 +145,15 @@ def method_accounting(data_dir, totals, since, env=None):
         YL.record(f"method/{way}", asked=max(taken, kept), kept=kept, spent_items=items, when=since)
         over = (f"; OVER the owner's ceiling of ${ceiling:.2f} per kept idea (apify_gateway.yaml cost_per_kept_ceiling_usd): this method is asked for fewer paid items next run, the other method keeps its own reserve" if per is not None and per > ceiling else "")
         total_read = sum(int(c.get("read") or 0) for c in paid[way])
-        for actor in sorted({c["actor"] for c in paid[way]}):                              # each paid source gets its share of the method's kept ideas (by items read), so the throttle and the rotation can tell a source that keeps from one that does not
+        no_evidence = (taken == 0 and kept == 0)                                          # FOLLOW-UP 67: a method that took in NOTHING says nothing about any one source: recording 0 kept against every actor made them all look dead, and the throttle then starved them (Collect #120)
+        if no_evidence and paid[way]:
+            out.append(f"  yield ledger: NOT recorded for the {len({c['actor'] for c in paid[way]})} paid source(s) of {way}: the method took in 0, so a 0 is not evidence against any one source (it would only teach the throttle to starve them)")
+        for actor in sorted({c["actor"] for c in paid[way]} if not no_evidence else ()):                              # each paid source gets its share of the method's kept ideas (by items read), so the throttle and the rotation can tell a source that keeps from one that does not
             got = sum(int(c.get("read") or 0) for c in paid[way] if c["actor"] == actor)
             if total_read:
                 YL.record(f"{paid[way][0]['feature']}/{actor}", asked=got, kept=int(round(kept * got / total_read)), spent_items=got, when=since)
         out.append(verdict(way, taken, kept, outcome))
+        out += zero_cause_lines(way, taken, kept, outcome, every_call, [c for c in every_call if c.get("feature") == ("collect" if way == PRIMARY else "inspiration")])
         out.append(RL.intake_line(way, items, taken, kept)[0])                              # FOLLOW-UP 59: identity 2 (read = kept + rejected + already known) printed per method
         out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f}" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
     reasons = {}

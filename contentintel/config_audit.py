@@ -28,6 +28,9 @@ LOADERS = {                                                                     
     "observatory.yaml": [("contentintel.observatory.config", "load_settings")],
     "research.yaml": [("contentintel.collectors", "load_collector_settings"), ("contentintel.ideabank", "load_settings"), ("contentintel.research", "load_settings")],
     "claims_gate.yaml": [("contentintel.canon", "load_gate")],
+    "browser.yaml": [("contentintel.browser", "load_browser_settings")],                  # FOLLOW-UP 67: the three files the first sweep named only by name
+    "sheets.yaml": [("contentintel.config_audit", "_sheets_view")],
+    "services_extra.yaml": [("contentintel.config_audit", "_services_extra_view")],
     "collect_methods.yaml": [("contentintel.config_audit", "_collect_methods_view")],
     "sources.yaml": [("contentintel.sources", "load_sources")],
     "ai_health.yaml": [("contentintel.ai.provider_health", "load_config")],
@@ -46,11 +49,26 @@ RAW_READS = {                                                                   
     ("quality.yaml", "brief.hold_unverified_claims"): "contentintel/brief.py",
     ("quality.yaml", "duplicate_gate.rotation"): "contentintel/rotation.py",
     ("quality.yaml", "canon.auto_approve"): "contentintel/batch2_cli.py",
+    ("services_extra.yaml", "purposes"): "contentintel/services.py",
+    ("services_extra.yaml", "services"): "contentintel/services.py",
     ("research.yaml", "collectors.apify.reddit_hold"): "contentintel/apify.py",
     ("research.yaml", "collectors.apify.reddit_lane"): "contentintel/apify.py",
 }
 
 EXPECTED_UNREAD: dict[str, list[str]] = {}                                              # filled by the sweep's own result when it is reviewed; empty = every key proved
+
+
+def _services_extra_view(path):
+    """services_extra.yaml is read by services.load_declared, which REGISTERS what it reads (a global side effect), so the sweep cannot call it with changed values; its two keys are proved by name in RAW_READS instead."""
+    return None
+
+
+def _sheets_view(path):
+    """What sheets.yaml decides: the spreadsheet id wired to each brand (slugs taken from the file itself)."""
+    import yaml
+    from . import sheets
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    return sheets.load_sheet_config(path, list((raw.get("sheets") or {}).keys()))
 
 
 def _collect_methods_view(path):

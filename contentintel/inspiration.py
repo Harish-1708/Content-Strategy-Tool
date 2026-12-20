@@ -411,6 +411,7 @@ def summary_counts(record):
 
 
 
+KNOWN_SOURCES = ("reddit", "youtube", "web", "tiktok", "instagram", "archive", "inbox", "set-aside")          # FOLLOW-UP 67: every source name this code gathers from; a stored item with any other source name was not produced by it
 SOURCES_SHOWN = ("reddit", "youtube", "web", "tiktok", "instagram", "archive")           # a source with nothing at all is still named, with its exact reason, so a 0 is never silent
 
 
@@ -435,11 +436,15 @@ def source_lines(record, gathered=None, said=None):
             reasons[g] = reasons.get(g, 0) + 1
         mech = sum(1 for i in kept if i.get("mechanism"))
         adapted = sum(1 for i in kept if i.get("adapted"))
-        line = f"inspiration: source {s}: gathered this run {gathered.get(s, 0)}; in the list {len(kept)} (mechanism {mech}, adapted for brands {adapted}); judged on marketing {judged}; set aside {len(away)}" + (" (" + ", ".join(f"{n} x {r}" for r, n in sorted(reasons.items(), key=lambda kv: -kv[1])) + ")" if reasons else "")
+        line = (f"inspiration: !! FOREIGN SOURCE NAME '{s}' (not one of this code's sources: {', '.join(KNOWN_SOURCES)}; stored items of an older or other tool): " if s not in KNOWN_SOURCES else "") + f"inspiration: source {s}: gathered this run {gathered.get(s, 0)}; in the list {len(kept)} (mechanism {mech}, adapted for brands {adapted}); judged on marketing {judged}; set aside {len(away)}" + (" (" + ", ".join(f"{n} x {r}" for r, n in sorted(reasons.items(), key=lambda kv: -kv[1])) + ")" if reasons else "")
         if not kept:
             why = said.get(s) or ("nothing was gathered from it this run and none is stored" if not gathered.get(s) and not away else "all " + str(len(away)) + " stored set aside (" + ", ".join(sorted(reasons)) + ")" if away and not gathered.get(s) else "gathered " + str(gathered.get(s, 0)) + " but none survived the mechanism and marketing lines: see the set-aside reasons")
             line += f"; 0 kept because: {why}"
         out.append(line)
+    _foreign = [n for n in names if n not in KNOWN_SOURCES]
+    if _foreign:                                                                      # FOLLOW-UP 67 (Collect #120: per-brand lines kashmir/india/world/tech/sports/film): these are STORED items whose source is not one this code gathers from (the saved prabhat-era bank); named once, flagged, never deleted
+        _n = sum(1 for x in items + aside if str(x.get("source") or "") in _foreign)
+        out.append(f"inspiration: BRAND/SOURCE GUARD: {_n} stored item(s) carry the source name(s) {', '.join(_foreign)}, which are neither a brand of brands/ nor a source this code gathers from. They are not counted as brands anywhere, nothing is deleted, and they are a PARTLY note until the owner removes them from the record (data/_shared/inspiration.json) or says to keep them")
     return out
 
 
@@ -516,6 +521,29 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     acct = {"no_answer": 0, "fit_aside": 0, "market_aside": 0, "claims_aside": 0, "time_cut": 0}                  # FOLLOW-UP 50 D7: every reference judged this run ends in exactly one of these, so the three counts printed below always add up
     _end = time.monotonic() + max(1.0, float(cfg.get("max_minutes", 22) or 22)) * 60                  # FOLLOW-UP 55 (Inspiration #20 ran past its 30-minute job cap and was cancelled with nothing saved): the run stops STARTING new work after max_minutes, keeps what it has and says what is left
     cut_at = None
+    import threading as _th
+    _par, _plock = {}, _th.Lock()
+
+    def _T(stage, fn):
+        """FOLLOW-UP 67: times every call of one stage and counts how many ran at the same moment (the parallel proof line)."""
+        st = _par.setdefault(stage, {"calls": 0, "sum": 0.0, "peak": 0, "live": 0, "wall": 0.0})
+
+        def run(*a, **k):
+            with _plock:
+                st["live"] += 1
+                st["peak"] = max(st["peak"], st["live"])
+            t0 = time.monotonic()
+            try:
+                return fn(*a, **k)
+            finally:
+                with _plock:
+                    st["live"] -= 1
+                    st["calls"] += 1
+                    st["sum"] += time.monotonic() - t0
+        return run
+
+    def _wall(stage, t0):
+        _par.setdefault(stage, {"calls": 0, "sum": 0.0, "peak": 0, "live": 0, "wall": 0.0})["wall"] += time.monotonic() - t0
     workers = max(1, int(cfg.get("parallel_judges", 4) or 1))                                    # FOLLOW-UP 60 item 5: bounded parallel judging (ON: 4 at a time; 1 = one by one, the owner sets it in inspiration.yaml); the pool client is thread-safe
     lines.append(f"inspiration: judging {len(todo)} reference(s) on mechanism, up to {workers} at a time")
 
@@ -534,11 +562,13 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
                 cut_at = todo[g]["id"]
                 return
             group = todo[g:g + workers]
+            _t0 = time.monotonic()
             if workers == 1:
-                got = [_mech_of(group[0])]
+                got = [_T("mechanism judging", _mech_of)(group[0])]
             else:
                 with ThreadPoolExecutor(max_workers=workers) as ex:
-                    got = list(ex.map(_mech_of, group))
+                    got = list(ex.map(_T("mechanism judging", _mech_of), group))
+            _wall("mechanism judging", _t0)
             for ref, (m, e) in zip(group, got):
                 yield ref, m, e
 
@@ -566,12 +596,15 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             acct["time_cut"] += len(_batch) - _k                                                  # FOLLOW-UP 60 item 2: judged on mechanism, cut by the clock before the marketing judgment: counted, not lost
             break
         _subs = [_batch[_j:_j + BATCH] for _j in range(_k, min(len(_batch), _k + BATCH * workers), BATCH)]
+        _t0 = time.monotonic()
+        _jm = _T("marketing judging", lambda _s: judge_many(client, _s, audiences))
         if workers == 1 or len(_subs) == 1:
-            _got = [judge_many(client, _s, audiences) for _s in _subs]
+            _got = [_jm(_s) for _s in _subs]
         else:
             from concurrent.futures import ThreadPoolExecutor
             with ThreadPoolExecutor(max_workers=workers) as _ex:                                # FOLLOW-UP 60 item 5: up to `workers` marketing batches at a time
-                _got = list(_ex.map(lambda _s: judge_many(client, _s, audiences), _subs))
+                _got = list(_ex.map(_jm, _subs))
+        _wall("marketing judging", _t0)
         for _g in _got:
             marks.update(_g)                                                                    # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
     items = []
@@ -594,12 +627,15 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
         _tasks = [(r, m, b) for r, m in _group for b in brands]
         if not _tasks:
             return
+        _t0 = time.monotonic()
+        _ad = _T("adaptation", lambda t: adapt(client, t[1], t[0], t[2]))
         if workers == 1 or len(_tasks) == 1:
-            _out = [adapt(client, m, r, b) for r, m, b in _tasks]
+            _out = [_ad(t) for t in _tasks]
         else:
             from concurrent.futures import ThreadPoolExecutor
             with ThreadPoolExecutor(max_workers=workers) as _ex:
-                _out = list(_ex.map(lambda t: adapt(client, t[1], t[0], t[2]), _tasks))
+                _out = list(_ex.map(_ad, _tasks))
+        _wall("adaptation", _t0)
         for (r, _m, _b), res in zip(_tasks, _out):
             _adapted.setdefault(r["id"], []).append(res)
     for _pos, (ref, mech) in enumerate(kept):
@@ -696,6 +732,9 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     if aside_new:
         reasons = __import__("collections").Counter(a["reason"].split(" is below")[0].split(" (")[0][:60] for a in aside_new)
         lines.append(f"inspiration: {len(aside_new)} reference(s) set aside with the reason recorded (this run; {len(reasons)} reason group(s), all shown, adding up to {sum(reasons.values())}): " + "; ".join(f"{n} x {r}" for r, n in reasons.most_common()))
+    for _stage, _st in _par.items():                                                          # FOLLOW-UP 67: the parallel PROOF, measured in this run: calls, wall time against the time the same calls would take one at a time, and the most that ran at once
+        if _st["calls"]:
+            lines.append(f"inspiration parallel proof: {_stage}: {_st['calls']} call(s), {_st['wall']:.1f}s on the clock against {_st['sum']:.1f}s if one at a time ({(_st['sum'] / _st['wall']) if _st['wall'] > 0 else 1.0:.1f}x), at most {_st['peak']} at once (owner setting parallel_judges = {workers})")
     record = {"note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent", "updated_at": now, "judged_this_run": judged,
               "marketing_judged": sum(1 for i in kept_all if i.get("marketing")), "marketing_version": MARKETING_VERSION, "reject_line": {k: cfg.get(k) for k in ("reject_below", "min_resonance", "require_creative", "min_fit")}, "tuning": tuning,
               "items": kept_all, "set_aside": _unique_aside(aside_new, stay + [a for a in gone if a not in stay and a.get("id") not in {r["id"] for r in todo}])[:SET_ASIDE_KEEP]}

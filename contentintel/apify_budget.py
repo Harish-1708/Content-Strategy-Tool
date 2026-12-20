@@ -23,7 +23,11 @@ STILL AN ASSUMPTION, NOT READ: Instagram and the sessions page reader (0.005 an 
   (items = dollars / cost; the daily number = items / 30 x 4, rounded up; the shares add to 100%, the dollars to 20.00)
 
 With fewer working keys everything scales down with the keys (5 dollars each). The numbers below are computed, never typed in twice."""
+import json
 import math
+import os
+from datetime import datetime, timezone
+from pathlib import Path
 
 MONTH_USD_PER_KEY = 5.0                # FALLBACK ONLY (FOLLOW-UP 65 item 2): used when no key could be read; a live read (set_live_pool) replaces it with what the keys report
 WORKING_KEYS = 5                       # FALLBACK ONLY: the key count the built-in Collect default and research.yaml carry when no key can be read; a live read replaces it
@@ -39,6 +43,31 @@ def set_live_pool(keys, usd):
     """FOLLOW-UP 65 item 2: the keys whose billing cycle has not ended and the dollars they may spend this cycle (sum of their limits), as Apify reports them. Every plan/items/room/shared_items without an explicit key count follows it."""
     if int(keys) > 0 and float(usd) > 0:
         _LIVE_POOL.update({"keys": int(keys), "usd": float(usd)})
+        _remember(int(keys), float(usd))
+
+
+def _pool_file():
+    return Path(os.environ.get("CONTENTINTEL_POOL_FILE") or "data/_shared/apify_pool_last.json")
+
+
+def _remember(keys, usd):
+    """FOLLOW-UP 67: the last pool a run really READ is kept (keys, dollars, day) so that a later run that cannot read any key plans with what Apify last said and not with the built-in 5 x 5 dollars."""
+    try:
+        _pool_file().parent.mkdir(parents=True, exist_ok=True)
+        _pool_file().write_text(json.dumps({"keys": keys, "usd": usd, "day": datetime.now(timezone.utc).strftime("%Y-%m-%d")}), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def last_known():
+    """(keys, dollars, day) of the last live read, or None."""
+    try:
+        d = json.loads(_pool_file().read_text(encoding="utf-8"))
+        if int(d["keys"]) > 0 and float(d["usd"]) > 0:
+            return int(d["keys"]), float(d["usd"]), str(d.get("day") or "")
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
 
 
 def live_keys():
@@ -64,6 +93,10 @@ def _resolve(keys, legacy_default, what):
         return int(keys)
     if _LIVE_POOL["keys"]:
         return _LIVE_POOL["keys"]
+    lk = last_known()
+    if lk:
+        _FALLBACK.setdefault(what, f"{what} used {lk[0]} key(s) holding ${lk[1]:.2f} from the LAST KNOWN live read of {lk[2]} (no built-in number decided)")
+        return lk[0]
     _FALLBACK.setdefault(what, f"{what} used {legacy_default} key(s) x {MONTH_USD_PER_KEY:.2f} dollars from the fallback numbers in apify_budget.py")
     return legacy_default
 
@@ -72,6 +105,9 @@ def usd_per_key():
     """Dollars one key may spend in a cycle: the live pool's own average, else the fallback."""
     if _LIVE_POOL["keys"] and _LIVE_POOL["usd"]:
         return _LIVE_POOL["usd"] / _LIVE_POOL["keys"]
+    lk = last_known()
+    if lk:
+        return lk[1] / lk[0]
     return MONTH_USD_PER_KEY
 
 
@@ -81,7 +117,7 @@ def pacing_lines():
         p = plan(None)
         return [f"apify pacing: LIVE: {_LIVE_POOL['keys']} key(s) whose cycle has not ended hold ${_LIVE_POOL['usd']:.2f} a month, so Voice may read {p['voice']['per_day']} item(s) a day and {p['voice']['items']} a month, Collect's share is {p['collect']['items']} a month, the reserve ${p['reserve']['usd']:.2f} (no fixed 5 dollars a key or 4 or 5 keys is assumed)"]
     if _FALLBACK:
-        return ["apify pacing: !! PACING FALLBACK, counts as PARTLY and never as Passed: no key could be read in this run, so " + "; ".join(sorted(_FALLBACK.values())) + f" (configured fallback: {WORKING_KEYS} key(s) x {MONTH_USD_PER_KEY:.2f} dollars; a lapsed key or a different key count is NOT reflected)"]
+        return ["apify pacing: !! PACING FALLBACK, counts as PARTLY and never as Passed: no key could be read in this run, so " + "; ".join(sorted(_FALLBACK.values())) + (f" (the last real read is the stand-in; a key that lapsed since {last_known()[2]} is NOT reflected)" if last_known() else f" (configured fallback: {WORKING_KEYS} key(s) x {MONTH_USD_PER_KEY:.2f} dollars; a lapsed key or a different key count is NOT reflected)")]
     return []
 
 
