@@ -108,9 +108,14 @@ jobs:
           print(f"CATCH MAP SOURCE: Tests #{os.environ['RUN_NUM']} (run id {os.environ['RUN_ID']}), {os.environ['NOTE']}")
           for f in files:
               merged.update(json.load(open(f)))
-          if files:
+          old_map = json.load(open("tests/sabotage/catch_map.json")) if glob.glob("tests/sabotage/catch_map.json") else {}
+          src = {"run_id": os.environ["RUN_ID"], "run_number": os.environ["RUN_NUM"], "slice_files": len(files), "bugs": len(merged)}
+          unchanged = bool(files) and merged == old_map and {k: last.get(k) for k in src} == src          # FOLLOW-UP 67: the same maps from the same run again must not rewrite the files only to move a timestamp (it made a save commit that changed nothing)
+          if files and not unchanged:
               json.dump(merged, open("tests/sabotage/catch_map.json", "w"), indent=1, sort_keys=True)
-              json.dump({"run_id": os.environ["RUN_ID"], "run_number": os.environ["RUN_NUM"], "slice_files": len(files), "bugs": len(merged), "merged_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}, open("tests/sabotage/catch_map_source.json", "w"), indent=1, sort_keys=True)
+              json.dump({**src, "merged_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}, open("tests/sabotage/catch_map_source.json", "w"), indent=1, sort_keys=True)
+          if unchanged:
+              print("CATCH MAP TIMESTAMP: the merge is identical to the saved one (same run, same maps): files left as they are, no save commit")
           same = str(last.get("run_id")) == os.environ["RUN_ID"]
           if not files:
               print("CATCH MAP RESULT: NO-OP, PARTLY: the run has slice artifacts but no catch_map.json inside them; nothing changed and this is NOT proof")
