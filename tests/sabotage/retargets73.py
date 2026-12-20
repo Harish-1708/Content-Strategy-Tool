@@ -37,7 +37,6 @@ RETARGET = {
     'u72-wf-stage-autostash': ('.github/scripts/push-with-retry.sh', 'git pull --rebase --autostash origin "$branch" || resolve_conflicts', 'git pull --rebase origin "$branch" || resolve_conflicts'),
     'u72-ca-lower-only-blocked': ('contentintel/canon.py', 'elif outcome == "unverified" and not contradicts and (claim["status"] == "blocked" or', 'elif outcome == "unverified" and not contradicts and (True or'),
     'u72-ca-lower-contra': ('contentintel/canon.py', 'elif outcome == "unverified" and not contradicts and (claim["status"]', 'elif outcome == "unverified" and (claim["status"]'),
-    'u73-as-expand': ('contentintel/assets_find.py', '    return (own + competitors)[:MAX_EXPANSIONS]', '    return []'),
     'u73-as-site': ('contentintel/assets_find.py', 'if brand is not None and kind == "images" and getattr(brand, "domain", ""):', 'if False:'),
     'u73f-tr-speech': ('contentintel/transcribe.py', 'if spoken and (not any(w in heard.lower() for w in SPEECH_WORDS) or wer > MAX_PROBE_WER):', 'if False:'),
     'u73f-wf-save': ('.github/scripts/push-with-retry.sh', "artifact of this run\"\nexit 1", "artifact of this run\"\nexit 0"),

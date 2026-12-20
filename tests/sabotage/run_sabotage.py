@@ -2890,7 +2890,7 @@ MUTATIONS = [
      'expired links are not refreshed by default'),
     ('u33-default-limit', 'contentintel/ideabank.py', '    link_refreshes_per_run: int = 10\n', '    link_refreshes_per_run: int = 0\n',
      'no link is refreshed by default'),
-    ('u33-new-item-field', 'contentintel/ideabank.py', '"media_role": "", "rescued": False, "approved": False, "link_refreshes": 0}', '"media_role": "", "rescued": False, "approved": False}',
+    ('u33-new-item-field', 'contentintel/ideabank.py', '"media_role": "", "rescued": False, "approved": False, "link_refreshes": 0,', '"media_role": "", "rescued": False, "approved": False,',
      'a field is added for old items but not for new ones, so a second run changes the bank'),
     # ---- update-32: the real arguments and browser startup, approved items protected, where rows are added ----
     ('u34-hide-bugs', 'contentintel/cli.py', '    except (AttributeError, TypeError, NameError):\n        raise', '    except KeyError:\n        raise',
