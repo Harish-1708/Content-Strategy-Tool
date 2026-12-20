@@ -1,4 +1,9 @@
 {
+ "checkpoint": {
+  "at": "2026-12-20T14:51:01Z",
+  "kept_this_run": 0,
+  "set_aside_this_run": 0
+ },
  "items": [
   {
    "adapted": {
@@ -9995,5 +10000,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-20T05:52:35Z"
+ "updated_at": "2026-12-20T14:51:01Z"
 }

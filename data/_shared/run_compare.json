@@ -1,0 +1,20 @@
+[
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-20T14:33:46Z",
+  "day": "2026-12-20",
+  "metrics": {
+   "primary": {
+    "taken": 1,
+    "kept": 0,
+    "examples": []
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
+ }
+]
