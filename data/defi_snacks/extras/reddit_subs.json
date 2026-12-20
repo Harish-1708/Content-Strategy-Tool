@@ -16,17 +16,17 @@
  },
  "chocolate": {
   "dropped": 5,
-  "kept": 3,
+  "kept": 7,
   "last": "2026-12-20"
  },
  "healthyeating": {
-  "dropped": 19,
+  "dropped": 28,
   "kept": 8,
   "last": "2026-12-20"
  },
  "healthysnacks": {
   "dropped": 1,
-  "kept": 7,
+  "kept": 8,
   "last": "2026-12-20"
  },
  "keto": {
@@ -51,7 +51,7 @@
  },
  "snacks": {
   "dropped": 70,
-  "kept": 20,
+  "kept": 22,
   "last": "2026-12-20"
  }
 }
