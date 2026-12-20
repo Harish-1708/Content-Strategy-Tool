@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 
 from contentintel import contract as K
-from contentintel import gmail_otp as OTP
 from contentintel import session_chain as CH
 from contentintel import sessions as S
 from conftest import ROOT
@@ -338,62 +337,6 @@ def test_the_chain_logs_which_route_ran_and_why_the_others_did_not():
     assert lines == ["reddit: route used: session (1 item(s)) | primary: NEED_SETUP (no key); session: ok (1 item(s))"]
 
 
-# ---- the Gmail code reader --------------------------------------------------------------------------------------------------------------------------
-
-def mail(sender, body, when):
-    return (f"From: {sender}\nDate: {when}\nSubject: code\nContent-Type: text/plain\n\n{body}\n").encode()
-
-
-class FakeBox:
-    def __init__(self, messages, login_error=None, arrive_after=0):
-        self.messages, self.login_error, self.arrive_after, self.selects, self.loggedout, self.logins = messages, login_error, arrive_after, 0, False, []
-
-    def login(self, address, password):
-        self.logins.append((address, password))
-        if self.login_error:
-            raise self.login_error
-
-    def select(self, name):
-        self.selects += 1
-
-    def search(self, charset, criterion):
-        visible = self.messages if self.selects > self.arrive_after else []
-        return "OK", [b" ".join(str(i + 1).encode() for i in range(len(visible)))]
-
-    def fetch(self, number, parts):
-        return "OK", [(b"1", self.messages[int(number) - 1])]
-
-    def logout(self):
-        self.loggedout = True
-
-
-def test_the_code_comes_from_the_newest_matching_message_after_the_time_given():
-    old = mail("security@instagram.com", "Your code is 111111", "Tue, 10 Nov 2026 08:00:00 +0000")
-    wrong = mail("news@shop.example", "Your code is 222222", "Wed, 11 Nov 2026 09:58:00 +0000")
-    right = mail("security@instagram.com", "Your code is 333333.", "Wed, 11 Nov 2026 09:59:00 +0000")
-    box = FakeBox([old, wrong, right])
-    code = OTP.fetch_code("me@gmail.example", "abcd efgh ijkl mnop", sender_hint="instagram.com", since_epoch=epoch("2026-11-11"), imap_factory=lambda: box, sleep=lambda s: None)
-    assert code == "333333" and box.loggedout and box.logins == [("me@gmail.example", "abcd efgh ijkl mnop")]
-    assert OTP.fetch_code("me@gmail.example", "p", sender_hint="instagram.com", since_epoch=epoch("2026-11-10"), imap_factory=lambda: FakeBox([old]), sleep=lambda s: None) == "111111"
-    assert OTP.fetch_code("me@gmail.example", "p", sender_hint="instagram.com", since_epoch=epoch("2026-11-12"), polls=1, imap_factory=lambda: FakeBox([old, right]), sleep=lambda s: None) is None   # too old
-
-
-def test_the_reader_looks_a_bounded_number_of_times_waits_between_looks_and_gives_up_with_none():
-    waits = []
-    box = FakeBox([mail("security@instagram.com", "code 444444", "Wed, 11 Nov 2026 09:59:00 +0000")], arrive_after=2)
-    assert OTP.fetch_code("a@b.example", "p", polls=4, wait_seconds=7, imap_factory=lambda: box, sleep=waits.append) == "444444" and waits == [7, 7]          # it arrived on the third look
-    waits.clear()
-    assert OTP.fetch_code("a@b.example", "p", polls=3, wait_seconds=5, imap_factory=lambda: FakeBox([]), sleep=waits.append) is None and waits == [5, 5]
-
-
-def test_a_failed_mail_login_or_missing_credentials_is_need_setup_and_never_shows_the_account():
-    err = failure(OTP.fetch_code, "me@gmail.example", "secret app password", imap_factory=lambda: FakeBox([], login_error=OSError("auth failed for me@gmail.example")))
-    assert err.code == K.NEED_SETUP and "app password" in str(err) and "me@gmail.example" not in str(err) and "secret app password" not in str(err)
-    assert failure(OTP.fetch_code, "", "p").code == K.NEED_SETUP and failure(OTP.fetch_code, "a@b.example", "").code == K.NEED_SETUP
-
-
-# ---- nothing secret is committed or printed -----------------------------------------------------------------------------------------------------------
-
 SKIP_DIRS = {".git", "data", "node_modules", "__pycache__", ".pytest_cache", "gateway-src", "ai-work", "external"}
 
 
@@ -476,17 +419,6 @@ def test_a_decoded_session_larger_than_the_limit_is_refused_even_when_the_pasted
         assert "too large to be a session" in str(seen.value)
     ok = {"cookies": [cookie("sessionid", "x" * 1000)], "origins": []}
     assert S.decode_session(b64(ok))["cookies"][0]["value"] == "x" * 1000
-
-
-def test_when_two_valid_codes_compete_the_newest_wins_and_a_newer_message_from_another_sender_is_never_used():
-    earlier = mail("security@instagram.com", "Your code is 555555", "Wed, 11 Nov 2026 09:00:00 +0000")
-    later = mail("security@instagram.com", "Your code is 666666", "Wed, 11 Nov 2026 09:30:00 +0000")
-    got = lambda *msgs, **kw: OTP.fetch_code("me@gmail.example", "p", since_epoch=epoch("2026-11-11"), polls=1, imap_factory=lambda: FakeBox(list(msgs)), sleep=lambda s: None, **kw)
-    assert got(earlier, later, sender_hint="instagram.com") == "666666" and got(later, earlier, sender_hint="instagram.com") == "555555"      # the order in the mailbox, not the code, decides: the last message is the newest
-    shop = mail("news@shop.example", "Your code is 888888", "Wed, 11 Nov 2026 09:59:00 +0000")
-    assert got(earlier, shop, sender_hint="instagram.com") == "555555"                                         # the newest message is from another sender: it is skipped
-    assert got(earlier, shop) == "888888"                                                                       # with no sender named, the newest message counts
-    assert got(earlier, shop, sender_hint="INSTAGRAM.com") == "555555"                                          # the sender is matched without regard to case
 
 
 # ---- Update 54: Reddit's words in the visible text, the either-or expiry, and the page shape in the evidence ---------------------------------------------

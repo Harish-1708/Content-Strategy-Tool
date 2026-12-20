@@ -443,7 +443,7 @@ def test_no_module_of_the_package_is_imported_only_by_tests():
     assert orphans == KNOWN_ORPHANS, f"modules with no live importer (test-only or dead): {orphans}"
 
 
-KNOWN_ORPHANS = ["gmail_otp"]          # NOT BUILT on purpose, listed in the Follow-up 58 answer: automatic re-login is not enabled for any platform (sessions.refresh_session); a NEW entry here fails this test
+KNOWN_ORPHANS = []          # FOLLOW-UP 59: gmail_otp was REMOVED (nothing logs in again automatically, so nothing could ever ask for the code); the guard now allows NO unexplained exception
 
 
 # ---- behaviour pins added after the first sabotage run left seven checks uncaught ------------------------------------------------------------------------------------------------------

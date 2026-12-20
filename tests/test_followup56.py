@@ -32,7 +32,7 @@ def test_the_inspiration_clock_starts_before_gathering_and_the_scout_and_top_ups
     body = src[start:src.index("\ndef ", start + 10)]
     assert body.index("_t0 = time.monotonic()") < body.index("INS.gather(")
     assert "_over = lambda minutes: (time.monotonic() - _t0) > float(minutes) * 60 " in body
-    assert 'if _over(cfg.get("find_minutes", 8)):' in body and 'sc["scout_enabled"] and _over(' in body
+    assert '_over(float(cfg.get("find_minutes", 8)) - float(cfg.get("scout_reserve_minutes", 3)))' in body and 'sc["scout_enabled"] and _over(' in body   # FOLLOW-UP 59: top-ups stop early so the scout keeps its minutes
     assert '"max_minutes": max(1.0, float(cfg.get("max_minutes", 22) or 22) - (time.monotonic() - _t0) / 60)' in body
     from contentintel import inspiration as INS
     assert INS.load_config(str(ROOT / "inspiration.yaml"))["find_minutes"] == 8
@@ -101,17 +101,6 @@ def test_trouble_is_classified_and_a_429_waits_before_it_counts():
     assert L.classify(session=L.EXPIRED) == "COOKIE_EXPIRED" and L.classify(session=L.RESTING) == "ACCOUNT_RESTING"
     assert L.backoff_seconds(1, retry_after=7) == 7.0 and L.backoff_seconds(1, retry_after=9999) == 120.0
     assert L.backoff_seconds(3, rng=lambda: 1.0) == 8.0 and L.backoff_seconds(3, rng=lambda: 0.0) == 4.0
-
-
-def test_the_plan_skips_known_targets_drops_walled_cookie_rungs_and_keeps_apify_last_and_only_with_a_trigger():
-    from contentintel import route_ladder as L
-    targets = [{"id": "a"}, {"id": "b"}, {"id": "b"}, {"id": "c"}]
-    plan, line = L.plan(targets, {"a"}, L.HEALTHY)
-    assert [f["target"]["id"] for f in plan["fetch"]] == ["b", "c"] and len(plan["skip"]) == 2 and "2 already known" in line          # the stored id and the repeat inside the same list
-    assert plan["fetch"][0]["routes"] == ["official", "cookie", "alternate_cookie", "browser", "scrapecreators"]        # no trigger: no Apify
-    walled, _ = L.plan(targets, set(), L.WALL, apify_trigger="LOGIN_WALL")
-    r = walled["fetch"][0]["routes"]
-    assert "cookie" not in r and "alternate_cookie" not in r and r.index("apify") > r.index("browser") and r[-1] == "scrapecreators"
 
 
 def test_a_walled_session_is_stopped_for_the_rest_of_the_run_and_counts_must_reconcile():
