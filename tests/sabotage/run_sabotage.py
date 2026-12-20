@@ -2221,7 +2221,7 @@ MUTATIONS = [
      "a row with a person's decision is deleted"),
     ('u23-sheet-key', 'contentintel/sheets.py', '        if key in remove_keys:', '        if True:',
      'every row is deleted'),
-    ('u23-sheet-empty-tab', 'contentintel/sheets.py', '    elif gone:\n        try:', '    elif False:\n        try:',
+    ('u23-sheet-empty-tab', 'contentintel/sheets.py', '    elif spreadsheet is not None:                          # FOLLOW-UP 60 item 4', '    elif False:                          # FOLLOW-UP 60 item 4',
      'a tab whose items were all removed keeps its rows'),
     ('u23-sheet-note', 'contentintel/sheets.py', 'report.notes.append(f"Idea Bank: removed {deleted} row(s)', 'report.notes.append(f"removed {deleted} row(s)',
      'the row removal is not reported properly'),

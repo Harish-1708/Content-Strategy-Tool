@@ -1986,7 +1986,7 @@ U113A = [                                                                       
     ('u113-auto-needs', 'contentintel/canon.py', ' or entry.get("needs") or entry.get("owner_blocked"):', ':', 'an uncertain proposal can be auto approved by a hand-written event'),
     ('u113-auto-owner-reject', 'contentintel/canon.py', 'o.get("approved_by") == "owner" and " ".join(o["text"].split()) == norm', 'False and " ".join(o["text"].split()) == norm', 'a text the owner rejected is approved again'),
     ('u113-auto-caller', 'contentintel/batch2_cli.py', '    res = reg.auto_approve(now, enabled)', '    res = {"approved": [], "left": [], "enabled": False}', 'automatic approval is never called'),
-    ('u113-archive-caller', 'contentintel/sync.py', '    arch = archive_mod.update(store, brand.slug, prev, records, now) ', '    arch = {"archived": [], "restored": [], "refreshed": [], "total": 0, "names": {}} ', 'products that leave the feed are no longer archived'),
+    ('u113-archive-caller', 'contentintel/sync.py', '    arch = archive_mod.update(store, brand.slug, prev, records, now, registry) ', '    arch = {"archived": [], "restored": [], "refreshed": [], "total": 0, "names": {}} ', 'products that leave the feed are no longer archived'),
     ('u113-archive-keep', 'contentintel/catalogue_archive.py', '        if pid not in now_ids and pid not in archive:', '        if False:', 'the archive keeps nothing'),
     ('u113-method-input', 'contentintel/collect_primary.py', '    if method not in ("primary", "both"):\n        return 0', '    if False:\n        return 0', 'the method input is ignored by the primary entry point'),
     ('u113-gap-caller', 'contentintel/scout.py', 'brief, _line = GM.evidence(slug, data_dir, int(os.environ.get("SCOUT_ANGLES_HINT", "6") or 6))', 'brief, _line = "", ""', 'the scout never gets the idea brief'),
@@ -1995,7 +1995,7 @@ U113A = [                                                                       
     ('u113-sheet-columns', 'contentintel/ideabank.py', '"source_method", "lane", "adaptation_note"]', '"source_method", "lane"]', 'the Sheet loses the adaptation column'),
     ('u113-default-rules', 'contentintel/cli.py', '        args.brief = _resolved', '        pass', 'a missing rules folder stops the Brief again'),
     ('u113-embed-layer', 'contentintel/dupgate.py', '            self.emb = _EMB.default() ', '            self.emb = None ', 'the meaning layer never runs'),
-    ('u113-inspiration-clock', 'contentintel/inspiration.py', '            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref[\'id\']}: the rest are not saved this run and are gathered again next run")\n            break\n', '            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref[\'id\']}: the rest are not saved this run and are gathered again next run")\n            pass\n', 'adaptation can run past the whole-run limit'),
+    ('u113-inspiration-clock', 'contentintel/inspiration.py', '            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref[\'id\']}: the rest are not saved this run and are gathered again next run")\n            acct["time_cut"] += len(kept) - _pos                                                  # FOLLOW-UP 60 item 2: counted in the accounting line below\n            break\n', '            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref[\'id\']}: the rest are not saved this run and are gathered again next run")\n            acct["time_cut"] += len(kept) - _pos                                                  # FOLLOW-UP 60 item 2: counted in the accounting line below\n            pass\n', 'adaptation can run past the whole-run limit'),
     ('u113-pushed-sha', '.github/scripts/push-with-retry.sh', '      pushed="$(git ls-remote origin "refs/heads/$branch" 2>/dev/null | cut -c1-7)"', '      pushed=""', 'the summary quotes no pushed SHA'),
 ]
 
@@ -2025,4 +2025,24 @@ U114A = [                                                                       
     ('u114-photo-trial-result-first', '.github/workflows/photo-trial.yml', '2>&1 | bash .github/scripts/result-first-tee.sh', '2>&1 | tee -a "$GITHUB_STEP_SUMMARY"', 'the photo trial writes its summary log-first again'),
     ('u114-video-trial-result-first', '.github/workflows/video-trial.yml', '2>&1 | bash .github/scripts/result-first-tee.sh', '2>&1 | tee -a "$GITHUB_STEP_SUMMARY"', 'the video trial writes its summary log-first again'),
     ('u114-quality-jina-key', '.github/workflows/collect.yml', "          BRAND: ${{ inputs.brand }}\n          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 59: this step can embed too", "          BRAND: ${{ inputs.brand }}\n          # FOLLOW-UP 59: this step can embed too", 'the quality step has no embedding key again'),
+]
+
+U115A = [
+    ('u115-archive-suspected', 'contentintel/catalogue_archive.py', 'entry.get("presence") not in ("suspected_removed", "confirmed_removed")', 'entry.get("presence") not in ("confirmed_removed",)', 'a suspected removal is kept in the catalogue instead of archived'),
+    ('u115-archive-registry-pass', 'contentintel/sync.py', 'archive_mod.update(store, brand.slug, prev, records, now, registry)', 'archive_mod.update(store, brand.slug, prev, records, now)', 'the sync stops handing the registry to the archive'),
+    ('u115-rank-use-bonus', 'contentintel/ideabank.py', '            base += 10\n            why.append(f"mechanism \'{mech(it)}\' is one you marked Use")', '            base += 0\n            why.append(f"mechanism \'{mech(it)}\' is one you marked Use")', 'a mechanism the owner marked Use no longer ranks higher'),
+    ('u115-rank-decided-last', 'contentintel/ideabank.py', 'scored[i] = (decided, -base, i,', 'scored[i] = (False, -base, i,', 'decided items are ranked among the waiting ones'),
+    ('u115-rollup-skip', 'contentintel/method_rollup.py', '        elif d in ("skip", "reject", "rejected", "remove"):\n            a["skip"] += 1', '        elif d in ("reject", "rejected", "remove"):\n            a["skip"] += 1', 'a Skip decision is counted as waiting'),
+    ('u115-brief-fill-label', 'contentintel/brief.py', 'tag = "[written by the tool from the concepts] "', 'tag = ""', 'the tool-written brief fields lose their label'),
+    ('u115-brief-fill-overwrite', 'contentintel/brief.py', '        if v and not one(brief.get(f)):', '        if v:', 'a field the model filled is overwritten'),
+    ('u115-qskip-new', 'contentintel/route_ladder.py', 'int(last.get("new", 1)) > 0:', 'int(last.get("new", 1)) > -1:', 'a search that found new posts is also skipped'),
+    ('u115-qskip-cooldown', 'contentintel/route_ladder.py', 'hrs >= float(cooldown_hours)', 'hrs >= float(cooldown_hours) * 1000', 'the cooldown never ends'),
+    ('u115-local-key', 'contentintel/embeddings.py', 'return f"{_h(text)}|{p[\'model\']}|{p[\'dims\']}"', 'return f"{_h(text)}"', 'vectors of different models share one cache key'),
+    ('u115-breaker-limit', 'contentintel/engines.py', 'SKIP_AFTER = 2\n', 'SKIP_AFTER = 10**6\n', 'a failing fast engine is asked on every read'),
+    ('u115-counter-ok', 'contentintel/engines.py', '                st["ok"] += 1\n                st["streak"] = 0\n', '                st["streak"] = 0\n', 'the engine counter never counts an answer'),
+    ('u115-keepfrom-fallback', 'contentintel/two_way.py', 'return int(_ib.load_settings().min_relevance)', 'return KEEP_FROM', 'the kept line ignores the Idea Bank setting'),
+    ('u115-wiring-testonly', 'contentintel/wiring_audit.py', 'verdict = "TEST-ONLY" if name not in ok_test', 'verdict = "WIRED" if name not in ok_test', 'a module only tests call is reported as wired'),
+    ('u115-story-checkpoint', 'contentintel/story_refresh.py', 'story refresh: checkpoint:', 'story refresh: note:', 'the checkpoint line disappears'),
+    ('u115-queue-verdict', '.github/workflows/queue-watch.yml', 'VERDICT for $name #$num: restartable:', 'NOTE for $name #$num: restartable:', 'a lost run gets no verdict line'),
+    ('u115-time-cut', 'contentintel/inspiration.py', 'cut by the time limit', 'cut by the clock', 'the Inspiration count identity loses the time-cut term'),
 ]
