@@ -836,6 +836,8 @@ def _brief(args, store):
     if _note:
         print(f"{brand.slug}: {_note}")
         args.brief = _resolved
+    else:
+        print(f"{brand.slug}: rules: briefs/{args.brief}/rules.yaml, the folder you named (no default needed)")
     path = Path(args.briefs_dir) / args.brief / "rules.yaml"
     if not path.is_file():
         found = rules_mod.rules_folders_for(Path(args.briefs_dir), brand.slug)                  # FOLLOW-UP 33 §1.4 (Brief #39 stopped after 8 minutes: the rules folder named was 'duderobe', the real one is 'duderobe-swipe-to-robe')
@@ -1679,9 +1681,15 @@ def main(argv=None):
         except Exception:                                                                    # noqa: BLE001 - a report line never fails a run
             pass
         try:
+            if (argv or sys.argv[1:] or [''])[0] == 'collect':                                # FOLLOW-UP 59 (Collect #116 showed no prime/yield/throttle line): the evidence lines are printed on EVERY Collect, also when nothing was read from Apify
+                from . import yield_ledger as _YL
+                _yl = _YL.report_lines()
+                print(f"yield ledger (kept per asked, per source; a source under {int(100 * 0.3)}% after 3 runs is throttled): " + (f"{len(_yl)} source(s) tracked" if _yl else "no history yet, so nothing is throttled"))
+                for _l in _yl[:12]:
+                    print(_l)
             if _RL.CALLS:
                 _RL.persist("data", sync_mod.utc_now())                                       # FOLLOW-UP 58: kept for the 'Collect result by method' step and the cost-per-kept line
-            for _line in _RL.table_lines() if _RL.CALLS else ():                              # FOLLOW-UP 57: the route table of the run: every Apify read, its reason and its result (a run with no Apify read prints nothing here)
+            for _line in _RL.table_lines() if (_RL.CALLS or (argv or sys.argv[1:] or [''])[0] == 'collect') else ():                              # FOLLOW-UP 57: the route table of the run: every Apify read, its reason and its result (a run with no Apify read prints nothing here)
                 print(_line)
         except Exception:                                                                    # noqa: BLE001 - a report line never fails a run
             pass

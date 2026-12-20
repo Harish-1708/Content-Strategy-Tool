@@ -48,6 +48,8 @@ class Embedder:
         self.data.setdefault("tokens_used", 0)
         self.embedded, self.cached, self.notes, self.provider, self.dirty = 0, 0, [], None, False
         self.dead = set()
+        self.loaded_tokens = int(self.data.get("tokens_used", 0))
+        self.loaded_n = len(self.data["vectors"])
 
     def available(self):
         return [p for p in PROVIDERS if all((self.env.get(k) or "").strip() for k in p["env"]) and p["name"] not in self.dead]
@@ -110,6 +112,15 @@ class Embedder:
     def save(self):
         if not self.dirty:
             return
+        try:                                                                                 # FOLLOW-UP 59 (live: 'embedded now 1235, 0 from the cache' on every brand): one embedder per brand each loaded the file at its start and the LAST to save overwrote the others. Now the file on disk is re-read and MERGED at save time.
+            disk = json.loads(self.path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            disk = {}
+        merged = dict(disk.get("vectors") or {})
+        merged.update(self.data["vectors"])
+        self.data["vectors"] = merged
+        self.data["tokens_used"] = int(disk.get("tokens_used", 0)) + int(self.data.get("tokens_used", 0)) - self.loaded_tokens
+        self.loaded_tokens = int(self.data["tokens_used"])
         vec = self.data["vectors"]
         if len(vec) > self.limit:                                                           # oldest first out: the cache stays small enough for the repository
             for k in list(vec)[:len(vec) - self.limit]:
@@ -122,8 +133,9 @@ class Embedder:
 
     def report(self):
         left = max(0, FREE_ALLOWANCE_TOKENS - int(self.data.get("tokens_used", 0)))
-        used = self.provider or "none"
-        return [f"embeddings: provider {used}; {self.embedded} text(s) embedded now, {self.cached} taken from the cache; tokens used so far {int(self.data.get('tokens_used', 0))}, about {left} of the {FREE_ALLOWANCE_TOKENS} free tokens left (a local counter)"] + self.notes
+        avail = self.available()
+        used = self.provider or (f"{avail[0]} (ready, not asked: nothing needed a vector in this run)" if avail else "none (no embedding key is set in this step: JINA_API_KEY, CLOUDFLARE_*, VOYAGE_API_KEY)")
+        return [f"embeddings: provider {used}; {self.embedded} text(s) embedded now, {self.cached} taken from the cache; tokens used so far {int(self.data.get('tokens_used', 0))}, about {left} of the {FREE_ALLOWANCE_TOKENS} free tokens left (a local counter); cache file {self.path} holds {len(self.data['vectors'])} vector(s) ({self.loaded_n} when this run started)"] + self.notes
 
 
 def text_of(item):

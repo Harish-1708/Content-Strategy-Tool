@@ -715,6 +715,21 @@ def bounds_lines(readings, today="", identities=None):
     return lines
 
 
+def cap_vs_dollars_lines(known, left):
+    """FOLLOW-UP 59 (the 3625-vs-$25 reconcile line): the item cap against the money, per key and in total, and the order the keys are spent in. The item cap is the gateway's `total` (5 keys x 725);
+    priced at the highest item price it is worth less than the $25 the keys hold, so the CAP binds first and the dollars are the outer fence. A key with money is never paused: the soonest-lapsing key with
+    money is used first and the next takes over (see ApifyPool); the run stops only when the total is spent. Read-only: it reads the config and the readings, spends nothing."""
+    try:
+        from . import apify_gateway as GW
+        cap = int(GW.load_config().get("total", 0) or 0)
+    except Exception:                                                                              # noqa: BLE001 - a report line never stops a run
+        return []
+    limit = sum(r["limit"] for r in known)
+    order = sorted((r for r in known if r.get("ends") and r["limit"] - r["used"] >= MIN_CALL_USD), key=lambda r: r["ends"])
+    first = f"; spent first: the key whose cycle ends {order[0]['ends']}, then the next soonest, none paused while it has money" if order else ""
+    return [f"  reconcile cap vs money: item cap {cap} = {len(known)} key(s) x {cap // max(1, len(known))}; at the highest item price ($0.005) that is ${cap * 0.005:.2f} of the ${limit:.2f} the keys hold, ${left:.2f} still unspent{first}"]
+
+
 def budget_report(client):
     """(lines to print, dollars left in all keys or None). The remaining Apify money in this monthly cycle, per key and in total, as Apify itself reports it; every month is its own budget and nothing is carried forward."""
     readings = client.usages() if hasattr(client, "usages") else [client.usage() if hasattr(client, "usage") else None]
@@ -730,7 +745,7 @@ def budget_report(client):
     lines = lines + bounds_lines(readings, identities=[c.identity() if hasattr(c, "identity") else None for c in clients])
     ends = {r["ends"] for r in known if r["ends"]}
     different = "; the keys' cycles end on different days (see each key), so this total is not one window" if len(ends) > 1 else ""
-    return [f"Apify budget this cycle (each key's allowance is per monthly cycle and nothing carries forward): ${left:.2f} left of ${sum(r['limit'] for r in known):.2f} across {len(known)} key(s){different}"] + lines, left
+    return [f"Apify budget this cycle (each key's allowance is per monthly cycle and nothing carries forward): ${left:.2f} left of ${sum(r['limit'] for r in known):.2f} across {len(known)} key(s){different}"] + lines + cap_vs_dollars_lines(known, left), left
 
 
 def cycle_start(ends):

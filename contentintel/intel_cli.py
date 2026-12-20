@@ -270,8 +270,8 @@ def run_inspiration(args, store, now, client=None, archive=None):
     for _pass in range(1, int(cfg["topup_passes"]) + 1):
         if _n_fresh >= int(cfg["topup_min_fresh"]):
             break
-        if _over(cfg.get("find_minutes", 8)):
-            print(f"inspiration: TIME LIMIT: the finding stage has used its {cfg.get('find_minutes', 8)} minute(s); the next top-up passes are skipped so the judging still has its time")
+        if _over(float(cfg.get("find_minutes", 8)) - float(cfg.get("scout_reserve_minutes", 3))):                    # FOLLOW-UP 59 (Inspiration #24: the top-up passes used the whole finding budget and the scout was skipped: 0 usable angles): the scout's minutes are RESERVED, the top-ups stop before them
+            print(f"inspiration: TIME LIMIT: the finding stage keeps its last {cfg.get('scout_reserve_minutes', 3)} minute(s) of {cfg.get('find_minutes', 8)} for the AI scout; the next top-up passes are skipped so the scout and the judging still have their time")
             break
         _more, _more_notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day + _pass, web_search=web_search)
         _have = {r["id"] for r in refs}
@@ -295,8 +295,8 @@ def run_inspiration(args, store, now, client=None, archive=None):
     sc = SCOUT.controls(cfg)
     print(SCOUT.controls_line(sc))
     scout_refs, scout_angles, scout_state = [], [], SCOUT.load_state(args.data_dir)
-    if sc["scout_enabled"] and _over(cfg.get("find_minutes", 8)):
-        print(f"inspiration scout: skipped, the finding stage already used its {cfg.get('find_minutes', 8)} minute(s); the fixed-query route carries on alone and the scout runs again next time")
+    if sc["scout_enabled"] and _over(float(cfg.get("find_minutes", 8)) + 1.0):                                  # the reserved minutes are the scout's: it is only skipped when even those are gone (gathering alone ran past the budget)
+        print(f"inspiration scout: skipped, the finding stage already used its {cfg.get('find_minutes', 8)} minute(s) (+1); the fixed-query route carries on alone and the scout runs again next time")
         sc = {**sc, "scout_enabled": False}
     if sc["scout_enabled"]:                                                                                # FOLLOW-UP 43 section 8: the AI scout; a failure of any part leaves the fixed-query route to carry on alone
         scout_client = _job_client_for(client, SCOUT.JOB)

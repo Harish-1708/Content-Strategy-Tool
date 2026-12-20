@@ -108,6 +108,7 @@ def method_accounting(data_dir, totals, since, env=None):
             if total_read:
                 YL.record(f"{paid[way][0]['feature']}/{actor}", asked=got, kept=int(round(kept * got / total_read)), spent_items=got, when=since)
         out.append(verdict(way, taken, kept, outcome))
+        out.append(RL.intake_line(way, items, taken, kept)[0])                              # FOLLOW-UP 59: identity 2 (read = kept + rejected + already known) printed per method
         out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f}" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
     reasons = {}
     for c in calls:

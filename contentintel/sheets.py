@@ -689,6 +689,24 @@ def _style_header(ws):
     _call(ws.format, "1:1", {"textFormat": {"bold": True}})
 
 
+def _header_proof(ws, slug, dry_run):
+    """FOLLOW-UP 59 (Sheets #49 printed no proof of the five new columns): read the Idea Bank header row back from the sheet AFTER the write and say where the five
+    appended columns sit and that the owner's Decision column is where it was. A failed read is said, never hidden, and never stops the update."""
+    from . import ideabank as _ib
+    new = list(_ib.IDEABANK_COLUMNS[-5:])
+    if ws is None or dry_run:
+        return f"header proof ({slug}): not read ({'dry run' if dry_run else 'no Idea Bank tab'}); the five columns appended at the END are {', '.join(new)}"
+    try:
+        head = [str(h) for h in (_call(ws.row_values, 1) or [])]
+    except Exception as exc:                                                                       # noqa: BLE001 - the proof never stops the update
+        return f"header proof ({slug}): could not read the header back ({type(exc).__name__})"
+    pos = {c: head.index(c) + 1 for c in new if c in head}
+    dec = head.index("Decision") + 1 if "Decision" in head else None
+    ok = len(pos) == 5
+    return (f"header proof ({slug}): columns proof {'OK' if ok else 'MISSING ' + ', '.join(c for c in new if c not in pos)}: "
+            + ", ".join(f"{c}=col {n}" for c, n in pos.items()) + f"; Decision=col {dec if dec else 'not found'} (untouched: this tool only reads it); {len(head)} columns in all")
+
+
 def _sync_table(ws, *, tab, columns, rows_by_key, key_col, report, dry_run,
                 starter_manual=(), update_existing=True, removed=None, stamp=None):
     """Bring one tab in line with `rows_by_key` without touching columns the tool doesn't own."""
@@ -929,6 +947,7 @@ def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=Non
                     dry_run=dry_run, starter_manual=STARTER_MANUAL[IDEABANK])
         if ws is not None and not dry_run and IDEABANK in created:
             _decision_dropdown(spreadsheet, ws)
+        report.notes.append(_header_proof(ws, brand.slug, dry_run))
     elif gone:
         try:
             ws = _call(spreadsheet.worksheet, IDEABANK)

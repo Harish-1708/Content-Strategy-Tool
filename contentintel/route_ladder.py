@@ -1,5 +1,5 @@
 """FOLLOW-UP 56 (owner rule 2026-12-18): cookie and free routes first, Apify only on classified trouble. One planner for every platform, feature and method (the old primary AND the AI secondary).
-Pure functions: nothing here fetches or spends. A caller asks `plan()` for the order of routes, asks `apify_allowed()` before any Apify call (the answer carries the reason code that is printed with the call),
+Pure functions: nothing here fetches or spends. A caller asks `apify_allowed()` before any Apify call (the answer carries the reason code that is printed with the call),
 and reports each outcome to a `Breaker` so a walled session is not hammered. Brand-agnostic: nothing in here names a brand, platform or query."""
 import random
 
@@ -49,27 +49,6 @@ def apify_allowed(trigger, targets_after_dedupe, route_enabled=True):
     return True, f"route ladder: Apify used for {trigger}: {n} target(s) after the duplicate check"
 
 
-def plan(targets, known_ids, session_state=None, apify_trigger=None):
-    """For each target (dict with 'id' and optional 'url'): skip the known ones (bank or already seen this run: no fetch, no spend), order the rest by the ladder.
-    Returns ({'skip': [...], 'fetch': [{target, routes}]}, line). A session that is a WALL, EXPIRED or RESTING drops the cookie rungs; Apify stays last and only with a trigger."""
-    state = session_state or UNKNOWN
-    skip, fetch = [], []
-    seen = set(known_ids or ())
-    for t in targets:
-        key = t.get("id") or t.get("url")
-        if key in seen:
-            skip.append(t)
-            continue
-        seen.add(key)
-        routes = [r for r in LADDER if r != "bank"]
-        if state in (WALL, EXPIRED, RESTING):
-            routes = [r for r in routes if r not in ("cookie", "alternate_cookie")]
-        if apify_trigger not in TRIGGERS:
-            routes = [r for r in routes if r != "apify"]
-        fetch.append({"target": t, "routes": routes})
-    return {"skip": skip, "fetch": fetch}, f"route ladder: {len(targets)} target(s): {len(skip)} already known (no fetch, no spend), {len(fetch)} to fetch; session {state}; Apify {'allowed for ' + apify_trigger if apify_trigger in TRIGGERS else 'not allowed (no trouble)'}"
-
-
 class Breaker:
     """Per (site, session) circuit breaker for one run: after `limit` walls/challenges the session is stopped for the rest of the run (never hammered); the cooldown can be persisted by the caller."""
     def __init__(self, limit=2):
@@ -95,6 +74,21 @@ def reconcile(asked, fetched, skipped_dup, blocked, failed, kept, rejected, dup)
     if fetched != kept + rejected + dup:
         problems.append(f"fetched {fetched} != kept {kept} + rejected {rejected} + dup {dup}")
     return problems
+
+
+def intake_line(way, read, taken, kept):
+    """FOLLOW-UP 59 (identity 2 live): after Collect's intake, what the paid reads of one method became. `read` = Apify items read for it, `taken` = new items it put in the Idea Bank, `kept` = taken
+    and scored high enough. rejected = taken - kept; dup (read, not new: already known or a repeat) = read - taken. Free routes can add items without a paid read, so taken may exceed read: then the
+    surplus is said, not hidden. Returns (line, problems); the problems come from reconcile() identity 2 on the counts that are comparable (the paid part)."""
+    paid_taken = min(taken, read)
+    rejected = max(0, paid_taken - min(kept, paid_taken))
+    kept_paid = min(kept, paid_taken)
+    dup = max(0, read - paid_taken)
+    problems = reconcile(read, read, 0, 0, 0, kept_paid, rejected, dup)
+    free = max(0, taken - read)
+    line = (f"  {way} intake reconcile: {read} paid item(s) read = {kept_paid} kept + {rejected} rejected + {dup} already known or repeated" + (f"; {free} more item(s) came from the free routes with no paid read" if free else "")
+            + ("; BOTH IDENTITIES HOLD (identity 1 is the 'route reconcile' line of the Collect log)" if not problems else "; DO NOT RECONCILE: " + "; ".join(problems)))
+    return line, problems
 
 
 # ---- FOLLOW-UP 57: the ladder is called from the ONE place every Apify read passes (apify.CappedApify.run) -----------------------------------------------
