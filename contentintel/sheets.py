@@ -974,6 +974,11 @@ def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=Non
         _sync_table(ws, tab=COLLECTOR_HEALTH, columns=health_mod.SHEET_COLUMNS, rows_by_key=rows, key_col="route_key", report=report, dry_run=dry_run)
 
     _refresh_idea_decisions(spreadsheet, brand, store, report)
+    try:                                                                                       # FOLLOW-UP 71 item 4: the read-only wrong-brand guard inside the Sheets update (a note in the report; nothing is changed)
+        from . import brand_guard as _BG
+        report.notes.append(_BG.live_check_line("Sheets", store.data_dir))
+    except Exception:                                                                          # noqa: BLE001 - the guard never stops a sheet update
+        pass
     _read_competitor_decisions(spreadsheet, brand, store, now, report, dry_run)
     _read_controls(spreadsheet, brand, store, now, report, dry_run)
     _read_canon_decisions(spreadsheet, brand, store, now, report, dry_run)

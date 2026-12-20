@@ -357,13 +357,15 @@ def run_inspiration(args, store, now, client=None, archive=None):
         extra = min(len(scout_refs), sc["scout_extra_judged"])
         run_cfg = {**run_cfg, "max_judged": cfg["max_judged"] + extra}
         print(f"inspiration scout: judging cap {cfg['max_judged']} + {extra} for the scout's candidates = {run_cfg['max_judged']} (the two routes alternate in one list, so neither halves the other; owner control scout_extra_judged)")
-    def _checkpoint(items_so_far, aside_so_far):                                                              # FOLLOW-UP 61 item 4: the partial result is merged into the shared record and written at once (atomic replace)
+    def _checkpoint(items_so_far, aside_so_far, progress=None):                                               # FOLLOW-UP 61 item 4: the partial result is merged into the shared record and written at once (atomic replace); FOLLOW-UP 71 item 10: and so is the progress (gathered, judged, mechanism-kept, marketing-kept, adapted) with the unfinished kept references
         part = dict(previous)
         ids = {i["id"] for i in items_so_far}
         part["items"] = list(items_so_far) + [i for i in previous.get("items", []) if i.get("id") not in ids]
         part["set_aside"] = INS._unique_aside(list(aside_so_far), [a for a in previous.get("set_aside", []) if isinstance(a, dict)])[:INS.SET_ASIDE_KEEP]
         part["updated_at"] = now
-        part["checkpoint"] = {"at": now, "kept_this_run": len(items_so_far), "set_aside_this_run": len(aside_so_far)}
+        part["checkpoint"] = {"at": now, "kept_this_run": len(items_so_far), "set_aside_this_run": len(aside_so_far), **({"progress": {k: v for k, v in progress.items() if k != "pending"}} if progress else {})}
+        if progress is not None:
+            part["pending"] = progress.get("pending") or []
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(part, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
@@ -435,6 +437,8 @@ def run_collect_methods(args, store, now):
     from .brands import roster_lines as _roster
     for line in _roster(args.brands_dir, "sheets.yaml", store.data_dir):                      # FOLLOW-UP 65 item 3a: the brands this Collect is about, from the one source, first
         print(line)
+    from . import brand_guard as _BG                                                          # FOLLOW-UP 71 item 4: the READ-ONLY wrong-brand guard inside this live run (Collect, Brief, Sheets and Sync call it the same way)
+    print(_BG.live_check_line("Collect", store.data_dir, args.brands_dir))
     for line in lines + TW.method_accounting(store.data_dir, _totals, since) + AB.finish(store.data_dir, _totals, since, now[:10]) + _cmp + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7], today=now[:10])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
         print(line)
     return 0
@@ -481,6 +485,19 @@ def run_secondary_intake(args, store, now):
         bank = IB.normalise_bank(store.read_ideabank(slug))
         new, c = AS.intake(bank, refs, slug, now, min_resonance=cfg["ai_min_resonance"], min_relevance=min_rel, max_new=cfg["ai_max_new_per_run"], wildcard_min_resonance=cfg["wildcard_min_resonance"], reuse=reuse, judge=_judge)
         print(f"duplicate gate: {slug}: AI scout: read {len(refs)} reference(s) -> already in this bank {c['already']} -> same mechanism and angle {c['same_mechanism']} -> reference reuse capped {c['reuse_capped']} -> ambiguous stored-labelled {c['ambiguous']} -> genuinely new stored {c['added']}")
+        try:                                                                                 # FOLLOW-UP 71 item 5: the AI way's intake causes are kept apart from the primary's, so the Collect reconcile can name them (known, same mechanism, reuse cap, ambiguous, empty source)
+            import json as _json
+            from pathlib import Path as _P
+            _path = _P(store.data_dir) / "_shared" / "secondary_intake_last.json"
+            try:
+                _doc = _json.loads(_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                _doc = {}
+            _doc[slug] = {"at": now, "refs": len(refs), "counts": {k: int(v) for k, v in c.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}}
+            _path.parent.mkdir(parents=True, exist_ok=True)
+            _path.write_text(_json.dumps(_doc, indent=1, sort_keys=True), encoding="utf-8")
+        except Exception:                                                                    # noqa: BLE001 - a help for the summary, never a stop
+            pass
         if new:
             store.write_ideabank(slug, bank)
         total += len(new)

@@ -246,13 +246,6 @@ def resolve_identity(site, cfg, env=None, identities_path=None, rng=None):
     return identity
 
 
-def identity_summary(identity):
-    """One line describing an identity, safe to print (no proxy address)."""
-    width, height = identity["viewport"]
-    proxy = "off" if identity["proxy"] is None else "on"
-    return (f"{identity['site']}: {identity['os']} {width}x{height} "
-            f"{identity['timezone_id']} proxy {proxy}")
-
 
 # ---------------------------------------------------------------------------
 # Proxy

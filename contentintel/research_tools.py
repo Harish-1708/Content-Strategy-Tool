@@ -226,6 +226,8 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
     apify_all = _apify_lane(args, store, now, environ, slugs) if args.apify and args.mode in ("research", "competitors") and not args.dry_run else (None, None)          # ONE lane for the whole run: the per-run allowance is shared by every brand under --all
     for n_slug, slug in enumerate(slugs):
         brand = load_brand(slug, args.brands_dir)
+        from . import apify_gateway as _GWb
+        _GWb.set_brand(slug)                                                                   # FOLLOW-UP 71 item 6: the breaker's session scope is this brand
         if args.mode == "discover":
             jobs = [("", ())] if not args.topic else [(t, ()) for t in args.topic]
         elif args.mode == "competitors":
@@ -263,13 +265,18 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
         cookie_done = set()
         apify_lane, ledger = apify_all if args.mode in ("research", "competitors") and args.apify else (None, None)
         for topic, peers in jobs:
+            discover_seeds = (_seed_keywords(args, store, slug) or VOICE.topics_for(brand, store, limit=3)) if args.mode == "discover" else []          # F27 2.2: DeFi and DudeRobe had NO seed phrase, so their Reddit discover asked nothing ('no phrase to ask'): the brand's own catalogue topics and name are the fallback
+            if cookie_reader is not None:                                                  # FOLLOW-UP 71 item 1: the stored-session route is asked FIRST for every mode (research, competitors AND discover, which has no Apify lane), before the engine gather and the merge; Apify runs after, only on the classified trouble
+                _asks = [(topic, "")] if args.mode == "research" else ([(p, p) for p in peers] if args.mode == "competitors" else [(sd, "") for sd in discover_seeds])
+                for _ask, _entity in _asks:
+                    kept, fresh_c = _cookie_ask(cookie_reader, slug, _ask, _entity, kept, now, run_entities, cookie_done)
+                    total_new += fresh_c
             try:
                 items, status, which = VOICE.gather(settings, topic, mode=args.mode, peers=peers, depth=args.depth, now=now, external=external, builtin=builtin)
             except K.Failure as exc:
                 worst = max(worst, 0)
                 print(f"{slug}: {args.mode} {topic or 'trending'!r}: {exc.code}: {exc.message}" + (f" (the last30days engine had also failed: {external.last_error})" if external.last_error else ""))
                 items, status, which = [], {}, "none"                                  # the Apify lane still runs below: one reader failing does not silence the other
-            discover_seeds = (_seed_keywords(args, store, slug) or VOICE.topics_for(brand, store, limit=3)) if args.mode == "discover" else []          # F27 2.2: DeFi and DudeRobe had NO seed phrase, so their Reddit discover asked nothing ('no phrase to ask'): the brand's own catalogue topics and name are the fallback
             if args.mode == "discover" and status.get("reddit") in VOICE.FAILED:                # F17 N10: the engine's own Reddit read failed: the free public archive is asked for the brand's market phrases, and the line says so
                 got, note = VOICE.archive_discover(discover_seeds, http=getattr(builtin, "archive_http", None))
                 items = list(items) + got
@@ -324,10 +331,20 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                     apify_lane.brand_words = tuple(VOICE.topic_words(brand.name))                  # a Reddit post that names the brand is on-topic whatever the search words were
                     from . import route_ladder as _RL
                     apify_lane.reddit_trigger = _RL.voice_reddit_trigger(status, VOICE.reddit_lane()) or "EMPTY_UNREADABLE"
-                    if cookie_reader is not None:                                                  # FOLLOW-UP 70 item 1: the stored-session route first; Apify below only on its classified trouble
-                        kept, fresh_c = _cookie_ask(cookie_reader, slug, ask, entity, kept, now, run_entities, cookie_done)
-                        total_new += fresh_c
+                    if cookie_reader is not None:                                                  # the cookie asks already ran before the gather above; Apify below runs only on the classified trouble they recorded
                         apify_lane.cookie_first = cookie_reader.apify_trigger
+                    gate_blocked = False
+                    try:                                                                           # FOLLOW-UP 71 item 9: every Voice read gets its own gateway decision (own reserve, the SHARED surplus room, what other features lend); a blocked read makes no Apify call and says so
+                        from . import apify_gateway as _GWv
+                        _GWv.set_feature("voice")
+                        _dec = _GWv.preflight("voice", int(share or apify_lane.room() or 0), ledger.usage, now[:7], now[:10])
+                        print(f"{slug}: {_dec.line}")
+                        gate_blocked = bool(_dec.blocked)
+                    except Exception as _exc:                                                      # noqa: BLE001 - a status decision never fails the run
+                        print(f"{slug}: apify gateway decision for this Voice read could not be made ({type(_exc).__name__}): the lane's own per-run and monthly limits stand")
+                    if gate_blocked:
+                        print(f"{slug}: Apify NOT asked for {ask!r}: the gateway has no room for the voice feature (the cookie, free and browser routes answered)")
+                        continue
                     try:
                         extra, notes = apify_lane.run(ask, share=share, entity=entity, reddit_backup=VOICE.reddit_wanted(status))          # Reddit's Apify actor: research.yaml apify.reddit_lane (always by default; backup = only when the public search failed)
                     finally:
@@ -340,11 +357,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                         total_new += fresh_a
                         for it in extra:
                             run_entities[it.get("entity") or ""] = run_entities.get(it.get("entity") or "", 0) + 1
-            if cookie_reader is not None:                                                                  # FOLLOW-UP 68/70: asks not yet read in the Apify loop above (Apify off, or discover mode: the brand's own seeds)
-                cookie_asks = [(topic, "")] if args.mode == "research" else ([(p, p) for p in peers] if args.mode == "competitors" else [(sd, "") for sd in discover_seeds])
-                for ask, entity in cookie_asks:
-                    kept, fresh_c = _cookie_ask(cookie_reader, slug, ask, entity, kept, now, run_entities, cookie_done)
-                    total_new += fresh_c
+            if cookie_reader is not None:                                                                  # FOLLOW-UP 68/70/71: the cookie asks ran first (above); the per-platform outcome lines are printed once the ask is over
                 for line in cookie_reader.summary_lines():
                     print(f"{slug}: {line}")
             if which not in ("builtin", "none") and external.engine_notes and VOICE.failed_sources(status):
@@ -441,6 +454,8 @@ def _cookie_ask(reader, slug, ask, entity, kept, now, run_entities, done):
     if (ask, entity) in done:
         return kept, 0
     done.add((ask, entity))
+    from . import route_ladder as _RLn
+    _RLn.note_route("cookie")                                                              # FOLLOW-UP 71 item 6: the cookie route was really asked before any Apify read of this lane
     extra_c, notes_c = reader.run(ask, entity)
     for note in notes_c:
         print(f"{slug}: {note}")

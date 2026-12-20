@@ -118,6 +118,7 @@ def classify_pairs(claude, name, pairs, *, report=None, fallback="unrelated", ma
     for start in range(0, len(pairs), PAIRS_PER_CALL):
         if report is not None and max_calls and report["calls"] >= max_calls:
             report["notes"].append(f"the call limit of {max_calls} was reached: {len(pairs) - start} pair(s) were not compared (treated as {fallback})")
+            report["compare_failed"] = report.get("compare_failed", 0) + 1
             break
         chunk = pairs[start:start + PAIRS_PER_CALL]
         body = "\n".join(f"PAIR {i}:\n  A (already in the ledger): {a}\n  B (new): {b}" for i, (a, b) in enumerate(chunk))
@@ -128,6 +129,7 @@ def classify_pairs(claude, name, pairs, *, report=None, fallback="unrelated", ma
         except Exception as exc:                                                       # noqa: BLE001 - no answer: the fallback, and it is named
             if report is not None:
                 report["errors"] += 1
+                report["compare_failed"] = report.get("compare_failed", 0) + 1
                 report["notes"].append(f"{len(chunk)} pair(s) could not be compared ({_why(exc)}): treated as {fallback}")
             continue
         for item in answer if isinstance(answer, list) else []:
@@ -188,9 +190,21 @@ def _retry_load(reg):
     """FOLLOW-UP 70 item 12: {url: {reason, attempts, last}}: the pages whose extraction or review failed for a TRANSIENT reason; they are NOT marked as read and are tried again first on the next refresh."""
     try:
         got = json.loads(_retry_path(reg).read_text(encoding="utf-8"))
-        return got if isinstance(got, dict) else {}
     except (OSError, ValueError, AttributeError, TypeError):
         return {}
+    if not isinstance(got, dict):
+        return {}
+    clean = {}
+    for url, e in got.items():                                                                   # FOLLOW-UP 71 item 12: a malformed entry (not a record, no reason, a text for the attempts) is repaired or dropped, never allowed to crash the refresh
+        if not isinstance(url, str) or not url.startswith("http"):
+            continue
+        e = e if isinstance(e, dict) else {}
+        try:
+            n = max(0, int(e.get("attempts", 0)))
+        except (TypeError, ValueError):
+            n = 0
+        clean[url] = {"reason": str(e.get("reason") or "an earlier transient failure")[:160], "attempts": n, "last": str(e.get("last") or "")}
+    return clean
 
 
 def _note_retry(reg, retry, url, reason, now, report):
@@ -253,7 +267,8 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
     if due:
         candidates = due + [c for c in candidates if c[0] not in retry]                                                              # the pages that failed for a transient reason last time go first
         print(f"story refresh: retry list: {len(due)} page(s) failed last time for a transient reason (extraction or reviewer) and are tried again first: " + "; ".join(f"{u[:60]} ({retry[u]['reason'][:50]}, attempt {retry[u]['attempts'] + 1})" for u, _t in due[:4]), flush=True)
-    report["retry_tried"], report["retry_done"], report["retry_failed"] = len(due), 0, 0
+    report["retry_tried"], report["retry_done"], report["retry_failed"] = 0, 0, 0                      # retry_tried counts the pages that were really ATTEMPTED (a cap or the time budget can stop the loop before a due page is reached)
+    due_urls = {u for u, _t in due}
     capped = False
     for url, title in candidates[:max_pages]:
         if over():
@@ -265,11 +280,14 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
         if max_calls and report["calls"] + 2 > max_calls:                                           # a page needs at least an extraction and a review
             out_of_calls = True
             break
+        if url in due_urls:
+            report["retry_tried"] += 1
         try:
             html = get(url)
         except Exception as exc:                                                       # noqa: BLE001
             report["errors"] += 1
-            report["notes"].append(f"{url}: could not be fetched ({type(exc).__name__})")
+            report["notes"].append(f"{url}: could not be fetched ({type(exc).__name__}); NOT marked as read: it is on the retry list for the next refresh")
+            _note_retry(reg, retry, url, f"the page could not be fetched ({type(exc).__name__})", now, report)          # FOLLOW-UP 71 item 12: a fetch failure is a transient failure too
             continue
         report["pages"] += 1
         record = True
@@ -320,7 +338,13 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
             for i, (fact, quote, cat) in enumerate(checked):
                 if i not in ok:
                     report["rejected"].append(f"{url}: the reviewer did not confirm \"{fact[:60]}\"")
+            _cf = report.get("compare_failed", 0)
             verdicts_for = compare_many(reg, [(fact, cat) for fact, _q, cat in confirmed], name=name, claude=claude, report=report, max_calls=max_calls)          # every pair of the page goes to the reviewer together
+            if report.get("compare_failed", 0) > _cf:                                  # FOLLOW-UP 71 item 12: the conflict check did not finish for this page (the reviewer failed or the call limit stopped it): nothing is added from it as "unrelated", and it is NOT marked as read
+                report["notes"].append(f"{url}: the conflict check could not be finished, so nothing from this page was added; NOT marked as read: it is on the retry list for the next refresh")
+                record = False
+                _note_retry(reg, retry, url, "the conflict check could not be finished", now, report)
+                continue
             for (fact, quote, cat), (kind, existing) in zip(confirmed, verdicts_for):
                 if report["added"] + report["conflicts"] >= max_new:
                     capped, record = True, False                                         # this page was not finished: it is NOT marked as read, so the next refresh takes it again

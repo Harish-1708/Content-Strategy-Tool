@@ -99,7 +99,7 @@ def intake_line(way, read, taken, kept):
 #   nothing declared (a lane not yet classified)         -> allowed, counted as UNCLASSIFIED and listed so it can be classified from live evidence (owner switch require_trigger refuses them too)
 OWNER_MODES = ("OWNER_BACKEND", "OWNER_COMPARE", "ACCEPTANCE_PROBE", "NO_FREE_ROUTE")
 CALLS = []
-_CTX = {"trigger": None, "persist": False}
+_CTX = {"trigger": None, "persist": False, "tried": []}
 _REQUIRE = {"on": True}                      # FOLLOW-UP 58 (strict order): ON by default: an Apify read whose lane declares no reason is REFUSED, never silently allowed
 BREAKER = None                                # one per run (reset_run): a walled actor is not hammered
 KNOWN = set()                                 # canonical addresses the Idea Bank already holds: a read for one of them is skipped before any spend
@@ -113,9 +113,19 @@ def reset_run():
     KNOWN.clear()
     del QSKIPPED[:]
     del QDIRTY[:]                                  # a new run starts with nothing to persist
+    PROV.clear()                                   # FOLLOW-UP 71 item 8: and no item -> actor map from an earlier run
     BREAKER = Breaker()
     _CTX["trigger"] = None
     _CTX["persist"] = False
+    _CTX["tried"] = []
+    from . import apify_gateway as _GWr
+    _GWr.set_brand("")
+
+
+def note_route(name):
+    """FOLLOW-UP 71 item 6: a route that was REALLY tried before Apify (cache, free, cookie, alternate, browser) is noted by the code that tried it; the Apify read that follows carries the list, and the route table prints it with the final route. Nothing is noted that was not tried."""
+    if name and name not in _CTX["tried"]:
+        _CTX["tried"].append(name)
 
 
 def set_trigger(code, persist=False):
@@ -128,6 +138,7 @@ def set_trigger(code, persist=False):
 def end_lane():
     _CTX["trigger"] = None
     _CTX["persist"] = False
+    _CTX["tried"] = []
 
 
 def require_trigger(on=True):
@@ -146,7 +157,7 @@ def judge_call(feature, actor, asked):
         line = f"route ladder: Apify {'used' if ok else 'NOT used'} by {feature} ({actor}): the lane declared no reason (UNCLASSIFIED)"
     else:
         ok, line = False, f"route ladder: Apify NOT used by {feature} ({actor}): '{trigger}' is not a classified trouble; the cookie, free and browser routes answer"
-    CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0, "failed": 0, "skipped": 0, "outcome": ""})
+    CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0, "failed": 0, "skipped": 0, "outcome": "", "tried": (["cache"] if (KNOWN or QMEM) else []) + list(_CTX["tried"]), "final": "apify" if ok else "refused (the next route answers)"})
     if not _CTX["persist"]:
         _CTX["trigger"] = None                                                         # one reason, one read
     return ok, line
@@ -155,6 +166,45 @@ def judge_call(feature, actor, asked):
 def note_result(got):
     if CALLS:
         CALLS[-1]["got"] = int(got)
+
+
+PROV = {}                                                                         # canonical address / id -> the Apify actor that returned it (FOLLOW-UP 71 item 8: item-level provenance)
+_PROV_KEYS = ("url", "webVideoUrl", "postUrl", "permalink", "inputUrl", "videoUrl", "link")
+_PROV_IDS = ("id", "shortCode", "postId", "adArchiveID", "ad_archive_id")
+
+
+def _prov_keys(row):
+    if not isinstance(row, dict):
+        return []
+    keys = []
+    for k in _PROV_KEYS:
+        v = row.get(k)
+        if isinstance(v, str) and v.startswith("http"):
+            keys.append("u:" + _addr(v))
+    for k in _PROV_IDS:
+        v = row.get(k)
+        if v not in (None, "") and not isinstance(v, (dict, list)):
+            keys.append("i:" + str(v))
+    return keys
+
+
+def note_items(actor, got):
+    """Called after every allowed Apify read: remembers which actor returned which item (by address and by id), so the item saved from it carries its source actor and the per-actor yield is MEASURED, not apportioned."""
+    for row in got or []:
+        for k in _prov_keys(row):
+            PROV[k] = str(actor)
+
+
+def actor_for(row, data_dir=""):
+    """The actor that returned this row (a normalised row or a raw one), from this process or from the persisted provenance file; "" when it is not known."""
+    for k in _prov_keys(row) + (["u:" + _addr(row.get("url"))] if isinstance(row, dict) and isinstance(row.get("url"), str) else []):
+        if k in PROV:
+            return PROV[k]
+    sid = str((row or {}).get("source_item_id") or "") if isinstance(row, dict) else ""
+    for cand in ((sid, sid.split(":", 1)[1]) if ":" in sid else (sid,)):
+        if cand and ("i:" + cand) in PROV:
+            return PROV["i:" + cand]
+    return ""
 
 
 # ---- FOLLOW-UP 58: the ladder is WALKED live (the pieces below are called from apify.py on every read; nothing here is test-only) ---------------------------------------------------------
@@ -306,7 +356,7 @@ def site_of(actor):
 def session_of():
     """The session scope: the brand (feature) the read is made for, so one brand's expired session does not stop another brand's reads."""
     from . import apify_gateway as _GW
-    return "apify:" + str(_GW.active() or "unassigned")
+    return "apify:" + str(_GW.active() or "unassigned") + ":" + str(_GW.active_brand() or "all-brands")
 
 
 def gate(actor):
@@ -361,14 +411,14 @@ def table_lines():
         return ["route table: no Apify read was made this run (the cookie, free and browser routes answered)", _order_line()] + _qskip_lines()
     rows = {}
     for c in CALLS:
-        k = (c["feature"], c["actor"], c["trigger"], c["allowed"])
+        k = (c["feature"], c["actor"], c["trigger"], c["allowed"], ">".join(c.get("tried") or []) or "none declared", c.get("final", "apify"))
         r = rows.setdefault(k, [0, 0, 0])
         r[0] += 1
         r[1] += c["asked"]
         r[2] += c["got"]
-    lines = ["route table (Apify reads this run: feature | actor | reason | calls | asked | read):"]
-    for (feature, actor, trigger, allowed), (n, asked, got) in sorted(rows.items()):
-        lines.append(f"  {feature} | {actor} | {trigger}{'' if allowed else ' (REFUSED)'} | {n} | {asked} | {got}")
+    lines = ["route table (Apify reads this run: feature | actor | reason | routes tried before | final route | calls | asked | read):"]
+    for (feature, actor, trigger, allowed, tried, final), (n, asked, got) in sorted(rows.items()):
+        lines.append(f"  {feature} | {actor} | {trigger}{'' if allowed else ' (REFUSED)'} | tried: {tried} | final: {final} | {n} | {asked} | {got}")
     asked = sum(c["asked"] for c in CALLS)
     fetched = sum(c["got"] for c in CALLS if c["allowed"] and not c["failed"])
     skipped = sum(c.get("skipped", 0) for c in CALLS)
@@ -404,7 +454,35 @@ def persist(data_dir="data", at=""):
         path.write_text(json.dumps(old, indent=1), encoding="utf-8")
     except OSError:
         return 0
+    try:                                                                                          # FOLLOW-UP 71 item 8: the item -> actor map is kept for the later steps (Collect result by method runs in another process); newest 20000 entries
+        ppath = Path(data_dir) / "_shared" / "apify_provenance.json"
+        try:
+            prov = json.loads(ppath.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            prov = {}
+        prov = prov if isinstance(prov, dict) else {}
+        prov.update(PROV)
+        if len(prov) > 20000:
+            prov = dict(list(prov.items())[-20000:])
+        ppath.write_text(json.dumps(prov), encoding="utf-8")
+    except OSError:
+        pass
     return len(CALLS)
+
+
+def load_provenance(data_dir):
+    """Merges the persisted item -> actor map into this process (the Collect result step runs apart from the reads)."""
+    import json
+    from pathlib import Path
+    try:
+        got = json.loads((Path(data_dir) / "_shared" / "apify_provenance.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    if isinstance(got, dict):
+        for k, v in got.items():
+            PROV.setdefault(str(k), str(v))
+        return len(got)
+    return 0
 
 
 def calls_since(data_dir, since):

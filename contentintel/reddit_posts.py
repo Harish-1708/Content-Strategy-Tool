@@ -194,6 +194,8 @@ def _read_no_login(apify, query, subreddit, n, state=None, slug="", first_counte
 
 def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), archive_http=None, per_query=PER_QUERY, actor_state=None, client=None):
     """(saved_new, notes) for one brand. Nothing to search for: a plain line saying what to add. `actor_state` is shared by all brands of one run, so one broken actor call stops the actor for the whole run."""
+    from . import apify_gateway as _GWb
+    _GWb.set_brand(getattr(brand, "slug", "") or "")                                       # FOLLOW-UP 71 item 6: the breaker is scoped by site + this brand's session
     pairs = queries_for(cfg, getattr(brand, "name", "") or brand.slug)
     from . import reddit_discovery as RD                                          # FOLLOW-UP 52: subreddit-first, topic words, tool-found subreddits, AI judge
     memory = RD.load_memory(store, brand.slug)

@@ -38,9 +38,6 @@ def read(checkout=None, snapshot=None):
     return [], "nothing (no checkout and no snapshot)"
 
 
-def make_snapshot(entries, taken, commit=""):
-    return {"source": "https://github.com/yihui-dev/awesome-opus5-5-videos (data/videos.json, MIT; prompts belong to their creators)", "commit": commit, "taken": taken, "entries": entries}
-
 
 def _words(text):
     return set(re.findall(r"[a-z0-9]{4,}", str(text).lower()))

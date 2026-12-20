@@ -449,6 +449,8 @@ def run_research(brands, store, *, providers, settings, now, configs=None, dry_r
 
     attempted = 0
     for brand in brands:
+        from . import apify_gateway as _GWb
+        _GWb.set_brand(brand.slug)                                                            # FOLLOW-UP 71 item 6: the breaker's session scope is this brand
         report = BrandReport(slug=brand.slug, name=brand.name)
         result.brands[brand.slug] = report
         config = (configs or {}).get(brand.slug) or load_brand_research(brand, root)

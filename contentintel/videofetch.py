@@ -124,10 +124,6 @@ def find_video_url(page_html, platform):
     return ""
 
 
-def find_cover_url(page_html):
-    found = _OG_IMAGE.search(page_html or "")
-    return _unescape(found.group(1) or found.group(2)) if found else ""
-
 
 def browser_download(url, dest_dir, factory, max_mb):
     """The video through the logged-in browser: open the post, read the video's address from the page, fetch it with the browser's own

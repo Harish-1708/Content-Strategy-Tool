@@ -52,9 +52,6 @@ def read(checkout=None, snapshot=None):
     return [], "nothing (no checkout and no snapshot)"
 
 
-def make_snapshot(entries, commit, taken):
-    return {"source": "https://github.com/cheaper-inference/OmniRoute (open-sse/config/freeModelCatalog.data.ts, MIT)", "commit": commit, "taken": taken, "entries": entries}
-
 
 def _norm(text):
     return re.sub(r"[^a-z0-9]", "", str(text).lower())
