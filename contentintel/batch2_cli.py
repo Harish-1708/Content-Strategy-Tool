@@ -253,6 +253,7 @@ def run_canon(args, store, now, *, clients=None):
             print(f"canon: {slug}: refresh: {rep['queries']} searches, {rep['pages']} pages read, {rep['facts_seen']} facts seen: {rep['added']} added as UNVERIFIED, {rep['conflicts']} kept as CONFLICTS "
                   f"for you to decide, {rep['duplicates']} already known, {len(rep['rejected'])} dropped (no source, quotation not in the page, or not confirmed); {rep['calls']} AI call(s). "
                   "Nothing was deleted or changed, and nothing is verified or canon.")
+            print(f"canon: {slug}: refresh retry list: {rep.get('retry_tried', 0)} page(s) tried again from the last run, {rep.get('retry_done', 0)} handled this time, {rep.get('retry_failed', 0)} failed for a transient reason this run and wait for the next refresh (never marked as read; old story-bank data untouched)")
             for line in rep["rejected"][:20]:
                 print(f"canon:   dropped: {line}")
             if len(rep["rejected"]) > 20:

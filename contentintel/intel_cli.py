@@ -328,7 +328,7 @@ def run_inspiration(args, store, now, client=None, archive=None):
         scout_client = _job_client_for(client, SCOUT.JOB)
         print(SCOUT.staleness_line(scout_state, now, sc))
         try:
-            evidence = [SCOUT.brand_evidence(b["slug"], args.data_dir, args.brands_dir, now, b) for b in brands]
+            evidence = [SCOUT.brand_evidence(b["slug"], args.data_dir, args.brands_dir, now, b, angles=sc["scout_angles"]) for b in brands]
             from . import gap_matrix as _GM
             _stored = [" ".join(str(i.get(k) or "") for k in ("mechanism", "concept", "hook_line", "angle", "title")) for _its in _GM.load_banks(args.data_dir).values() for i in _its]
             scout_angles, sl = SCOUT.derive(scout_client, evidence, now, scout_state, sc, stored=_stored)

@@ -404,6 +404,17 @@ def _job_client(client, job):
     return client.for_job(job) if callable(getattr(client, "for_job", None)) else client
 
 
+def _picture_judge(args, store):
+    """FOLLOW-UP 70 item 7: the duplicate judge for the picture-hash layer (same free-pool lane as the AI-scout gate: duplicate_judge, never Claude). None when no pool route is configured: ambiguous pictures are then kept and labelled for a person."""
+    try:
+        from . import dup_judge as _DJ
+        _jc = _routed(_NoClaude(), "autoseeds", args, store)
+        _jc = _jc.for_job("duplicate_judge") if callable(getattr(_jc, "for_job", None)) else None
+        return _DJ.make_judge(_jc, report={}) if _jc is not None else None
+    except Exception:                                                                        # noqa: BLE001 - no judge: ambiguous pairs are stored and labelled, as before
+        return None
+
+
 def _routed(claude, purpose, args, store):
     """The module's Claude client, or an adapter that tries the AI Gateway first when the owner routed this purpose there (services.ai_gateway.routes.<purpose> = gateway_first). Unchanged by default."""
     hub = _hub_settings(args) if claude is not None else None
@@ -665,7 +676,7 @@ def _ideabank(args, store):
         _, lines = ib_mod.run_ideabank(brand, store, settings=settings, now=now, claude=claude, drive=drive, get=_get(),
                                        dry_run=args.dry_run, budget=budget, skip_brands=_skipped_brands(brand, args.brands_dir),
                                        audit=args.audit, video_runner=_video_runner(args), cookies=_cookie_secrets(), rescues=rescues, protected=protected,
-                                       browser_factory=_ad_browser_factory(args), health=ledger, video_facts=video_facts, pace_fn=pace_fn, motion_entries=motion_entries)
+                                       browser_factory=_ad_browser_factory(args), health=ledger, video_facts=video_facts, pace_fn=pace_fn, motion_entries=motion_entries, picture_judge=_picture_judge(args, store))
         print("\n".join([n for n in (note, note2) if n] + lines))
     _save_health(ledger, store, args)
     return 0
@@ -788,7 +799,7 @@ def _run_request(args, store, brand, request, settings, csettings, claude, budge
                                             "formats": req.get("formats") or []},
                                    web_sources=web, budget=budget if claude else None, since=started,
                                    skip_brands=_skipped_brands(brand, args.brands_dir), video_runner=_video_runner(args), cookies=_cookie_secrets(),
-                                   rescues=rescues, protected=protected, browser_factory=_ad_browser_factory(args))
+                                   rescues=rescues, protected=protected, browser_factory=_ad_browser_factory(args), picture_judge=_picture_judge(args, store))
         return new_items, [n for n in (note, note2) if n] + lines
 
     done = planner_mod.execute_request(store, brand, request, now=now, collect_runner=collect_runner, research_runner=research_runner,

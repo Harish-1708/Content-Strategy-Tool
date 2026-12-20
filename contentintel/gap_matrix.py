@@ -37,15 +37,21 @@ def axis_value(item, axis):
 
 
 def load_banks(data_dir, slugs=None):
-    """{slug: [item dicts]} from data/<slug>/ideabank.json (whatever exists; a missing or unreadable bank is simply absent)."""
+    """{slug: [item dicts]} from the brand's Idea Bank: data/<slug>/ideabank/items.json (where the tool really keeps it: FOLLOW-UP 70 item 8, the old path ideabank.json never existed, so no live gap, trending, decision or
+    novelty evidence ever received an item), then the old data/<slug>/ideabank.json when only that exists. A missing or unreadable bank is simply absent."""
     out = {}
     root = Path(data_dir)
     for d in sorted(p for p in root.iterdir() if p.is_dir()) if root.is_dir() else []:
         if d.name.startswith("_") or (slugs and d.name not in slugs):
             continue
-        try:
-            bank = json.loads((d / "ideabank.json").read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+        bank = None
+        for rel in (Path("ideabank") / "items.json", Path("ideabank.json")):
+            try:
+                bank = json.loads((d / rel).read_text(encoding="utf-8"))
+                break
+            except (OSError, ValueError):
+                continue
+        if not isinstance(bank, dict):
             continue
         items = [i for i in (bank.get("items") or {}).values() if isinstance(i, dict) and i.get("state") != "removed"]
         if items:

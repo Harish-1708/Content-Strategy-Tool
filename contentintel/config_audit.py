@@ -199,11 +199,26 @@ def effective_lines(cfg=None):
     return ["apify gateway settings in effect (apify_gateway.yaml, then CONTENTINTEL_PREFETCH): " + ", ".join(f"{k}={cfg.get(k)}" for k in keys)]
 
 
+def verdict_line(result, problems):
+    files = len(result)
+    keys = sum(r["keys"] for r in result.values())
+    proved = sum(len(r["proved"]) for r in result.values())
+    raw = sum(len(r["raw"]) for r in result.values())
+    unread = sum(len(r["unread"]) for r in result.values())
+    ok = not unread and not problems
+    return (f"CONFIG AUDIT RESULT: {'PASSED' if ok else 'FAILED'}: {files} yaml file(s) checked, {keys} key(s): {proved} proved read by a loader (changing it changed what the loader decided), {raw} read from the parsed file by a named module, "
+            f"{unread} NOT READ by any code; {len(problems)} raw-read claim(s) that the named module does not support" + ("" if ok else " (the build must not claim these settings work until they are wired)"))
+
+
 def main():
     result = sweep()
+    problems = raw_read_problems()                                                      # FOLLOW-UP 70 item 14: a RAW_READS claim that the named module does not back up fails the audit too
+    print(verdict_line(result, problems))
     for line in summary_lines(result):
         print(line)
-    return 1 if any(r["unread"] for r in result.values()) else 0
+    for line in problems:
+        print(f"config sweep: !! {line}")
+    return 1 if (any(r["unread"] for r in result.values()) or problems) else 0
 
 
 if __name__ == "__main__":

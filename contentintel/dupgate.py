@@ -110,7 +110,7 @@ def hamming(a, b):
 
 
 def phash(path):
-    """64-bit perceptual hash (DCT) of an image file as 16 hex characters, or '' when it cannot be read."""
+    """64-bit perceptual hash (DCT) of an image file (a path or a file object) as 16 hex characters, or '' when it cannot be read."""
     try:
         import numpy as np
         from PIL import Image
@@ -124,6 +124,12 @@ def phash(path):
         return f"{int(''.join('1' if b else '0' for b in bits), 2):016x}"
     except Exception:                                                                    # noqa: BLE001 - a picture that cannot be read simply has no hash
         return ""
+
+
+def phash_bytes(data):
+    """FOLLOW-UP 70 item 7: the perceptual hash of a picture held in memory (the live producer: ideabank.save_assets calls it for every picture it saves)."""
+    import io
+    return phash(io.BytesIO(data))
 
 
 def body_of(item):

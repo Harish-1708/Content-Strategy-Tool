@@ -572,11 +572,27 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             for ref, (m, e) in zip(group, got):
                 yield ref, m, e
 
+    items = []
+
+    def _ckpt(why):
+        """FOLLOW-UP 61 item 4: everything judged so far is saved NOW (the caller merges it into the shared record), so a cancelled run or the job limit loses nothing and the next run resumes (judged references are skipped as already kept or set aside)."""
+        if checkpoint is None:
+            return
+        try:
+            lines.append(f"inspiration: checkpoint ({why}): {len(items)} kept so far and {len(aside_new)} set aside saved; {judged} judged on mechanism, {acct['time_cut']} cut by the time limit")
+            checkpoint(items, aside_new)
+        except Exception as exc:                                                                 # noqa: BLE001 - a failed checkpoint never stops the judging
+            lines.append(f"inspiration: checkpoint ({why}) failed ({exc.__class__.__name__}); the full save at the end still runs")
+    _sinceck = [0]
     for ref, mech, _err in _answers():
         if _err is not None:
             lines.append(f"inspiration: {ref['id']}: not judged ({_err.__class__.__name__})")
             continue
         judged += 1
+        _sinceck[0] += 1
+        if _sinceck[0] >= max(6, workers * 3):                                                   # FOLLOW-UP 70 item 10: a checkpoint DURING mechanism judging (everything judged so far is saved), not only after it
+            _sinceck[0] = 0
+            _ckpt("during mechanism judging")
         if not mech:
             acct["no_answer"] += 1
             lines.append(f"inspiration: {ref['id']}: no usable answer")
@@ -605,19 +621,9 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             with ThreadPoolExecutor(max_workers=workers) as _ex:                                # FOLLOW-UP 60 item 5: up to `workers` marketing batches at a time
                 _got = list(_ex.map(_jm, _subs))
         _wall("marketing judging", _t0)
+        _ckpt("during marketing judging")                                                       # FOLLOW-UP 70 item 10: and after every group of marketing batches
         for _g in _got:
             marks.update(_g)                                                                    # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
-    items = []
-
-    def _ckpt(why):
-        """FOLLOW-UP 61 item 4: everything judged so far is saved NOW (the caller merges it into the shared record), so a cancelled run or the job limit loses nothing and the next run resumes (judged references are skipped as already kept or set aside)."""
-        if checkpoint is None:
-            return
-        try:
-            lines.append(f"inspiration: checkpoint ({why}): {len(items)} kept so far and {len(aside_new)} set aside saved; {judged} judged on mechanism, {acct['time_cut']} cut by the time limit")
-            checkpoint(items, aside_new)
-        except Exception as exc:                                                                 # noqa: BLE001 - a failed checkpoint never stops the judging
-            lines.append(f"inspiration: checkpoint ({why}) failed ({exc.__class__.__name__}); the full save at the end still runs")
     _ckpt("after judging on mechanism and marketing, before adapting")
     _adapted = {}                                                                                  # FOLLOW-UP 65 item 3e (Collect #120: the 30-minute limit hit during judging/adapting): ref id -> [(got, miss) per brand], computed `workers` references at a time
     lines.append(f"inspiration: adapting {len(kept)} reference(s) for {len(brands)} brand(s), up to {workers} adaptation call(s) at a time (owner setting parallel_judges; the whole-run clock and the checkpoints still apply)")

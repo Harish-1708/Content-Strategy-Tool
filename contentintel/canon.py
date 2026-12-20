@@ -67,11 +67,6 @@ def _words(text):
     return {w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith("ss") else w for w in words}          # awards = award: a plural does not hide a claim
 
 
-def _overlap(a, b):
-    wa, wb = _words(a), _words(b)
-    return len(wa & wb) / min(len(wa), len(wb)) if wa and wb else 0.0
-
-
 GATE_FILE = "claims_gate.yaml"
 _DEFAULT_GATE = {"threshold": 0.6, "aliases": {"gma": "good morning america"}, "negations": ["no", "not", "never", "without", "zero", "none", "n't", "nor"], "generic_words": [], "extra_sensitive": {}}
 

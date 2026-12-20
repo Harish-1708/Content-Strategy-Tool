@@ -434,7 +434,13 @@ class Apify(Provider):
     items_read = 0                                                                        # F20: a single key counts what it read too (F19 M13 counted only a pool, so a one-key setup would have left the month's counter still)
 
     def run(self, actor, payload, **kwargs):
-        got = self._run(actor, payload, **kwargs)
+        """FOLLOW-UP 70 item 6: a raw single-key read goes through the SAME route ladder as the pool and the capped client (reason judged, breaker, pre-fetch skip, yield throttle, outcome classified): it can no longer bypass it. Inside the ladder's own
+        call (the pool or the capped client already judged this read) it runs as before, so nothing is judged twice."""
+        if getattr(_LADDER, "active", False) or "max_items" not in kwargs or "max_cost_usd" not in kwargs:
+            got = self._run(actor, payload, **kwargs)
+        else:
+            rest = {k: v for k, v in kwargs.items() if k not in ("max_items", "max_cost_usd")}
+            got = _ladder_run(lambda a, p, **k: self._run(a, p, **rest, **k), actor, payload, kwargs["max_items"], kwargs["max_cost_usd"])
         self.items_read = self.items_read + len(got or [])
         return got
 
@@ -539,12 +545,17 @@ def _retry_after(exc):
     return int(m.group(1)) if m else None
 
 
+import threading as _threading
+_LADDER = _threading.local()                                                                 # FOLLOW-UP 70 item 6: set while the ladder's own read runs (a read inside it is not judged a second time)
+
+
 def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     """FOLLOW-UP 58: the route ladder WALKED on every Apify read (called by ApifyPool.run and by CappedApify.run for a single key): judge the reason (refuse an undeclared or non-trouble one), the circuit
     breaker, the pre-fetch skip of targets the bank already holds, the yield throttle, then the read, then classify the outcome (wall / challenge / empty) for the breaker and the route table."""
     from . import apify_gateway as _GW, route_ladder as RL
     cfg = _GW.load_config()
     RL.require_trigger(bool(cfg.get("require_route_reason", True)) and os.environ.get("CONTENTINTEL_ROUTE_REASON", "").lower() != "off")          # the env switch is for tests of OTHER things; production never sets it
+    probe = RL._CTX.get("trigger") == "ACCEPTANCE_PROBE"                                       # FOLLOW-UP 70 item 6: an owner-requested probe proves the route, so the same-search cooldown never skips it
     ok, line = RL.judge_call(_GW.active() or "unassigned", actor, max_items)
     if not ok:
         raise ProviderConfigError(line)
@@ -558,7 +569,7 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
         raise ProviderConfigError(line2)
     import datetime as _dt
     _q_skip, _q_line = RL.query_skip(actor, payload, float(cfg.get("query_cooldown_hours", 20)), _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    if _q_skip:                                                                              # FOLLOW-UP 60 item 1: the same search, read recently with nothing new, is not paid for again
+    if _q_skip and not probe:                                                                              # FOLLOW-UP 60 item 1: the same search, read recently with nothing new, is not paid for again
         RL.CALLS[-1]["allowed"] = False
         RL.CALLS[-1]["qskip"] = True                                                         # FOLLOW-UP 63 item 6: counted by the A/B pre-fetch comparison
         raise ProviderConfigError(_q_line)
@@ -567,11 +578,15 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
         asked, _yline = _YL.throttle(_GW.active() or "unassigned", actor, asked, floor=float(cfg.get("yield_floor", 0.5)), min_runs=int(cfg.get("yield_min_runs", 3)), lift_every=int(cfg.get("yield_lift_every", 3)))
         if _yline:
             print(_yline)                                                                    # FOLLOW-UP 65 item 3b: a throttle, a lift or a suspension is SAID (it used to act silently)
+    was = getattr(_LADDER, "active", False)
+    _LADDER.active = True
     try:
         got = call(actor, payload2, max_items=asked, max_cost_usd=max_cost_usd)
     except Exception as exc:                                                                 # noqa: BLE001 - classified and re-raised unchanged
         RL.after(exc=exc)
         raise
+    finally:
+        _LADDER.active = was
     RL.note_result(len(got or []))
     RL.after(got=got)
     RL.query_note(actor, payload, got, _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))

@@ -170,12 +170,29 @@ def cap_proof_lines(cfg, usage, month, today, live=None):
         live = live_total(cfg, usage, month, today) if cfg.get("enabled", True) else None
     used = int(total_used(usage, month))
     if live is None:
-        return [f"apify cap proof: PARTLY, NOT PROVEN live: no key could be read (or live_total is switched off), so the cap is the configured {configured} item(s); used {used}. Check that APIFY_TOKEN .. APIFY_TOKEN_5 are set"]
+        return _with_labels(cfg, None, [f"apify cap proof: PARTLY, NOT PROVEN live: no key could be read (or live_total is switched off), so the cap is the configured {configured} item(s); used {used}. Check that APIFY_TOKEN .. APIFY_TOKEN_5 are set"])
     room = live - used
     diff = live - configured
-    return [f"apify cap proof: the cap is LIVE: {live} item(s) = {_LIVE['used0']} used before the read + ${_LIVE['left_usd']:.2f} left on {_LIVE['keys'] - _LIVE['ended']} key(s) whose cycle has not ended ({_LIVE['ended']} ended) x {cfg.get('items_per_usd', 145)} items per dollar; "
+    return _with_labels(cfg, live, [f"apify cap proof: the cap is LIVE: {live} item(s) = {_LIVE['used0']} used before the read + ${_LIVE['left_usd']:.2f} left on {_LIVE['keys'] - _LIVE['ended']} key(s) whose cycle has not ended ({_LIVE['ended']} ended) x {cfg.get('items_per_usd', 145)} items per dollar; "
             f"the configured {configured} is only the fallback and differs by {diff:+d}",
-            f"apify never-pause proof: {used} of {live} item(s) used, {max(0, room)} of room left: " + ("reads continue, no feature is refused while the live keys hold credit" if room > 0 else "!! THE LIVE CAP IS USED UP: this is the only case in which a read is refused (credit on the live keys is exhausted)")]
+            f"apify never-pause proof: {used} of {live} item(s) used, {max(0, room)} of room left: " + ("reads continue, no feature is refused while the live keys hold credit" if room > 0 else "!! THE LIVE CAP IS USED UP: this is the only case in which a read is refused (credit on the live keys is exhausted)")])
+
+
+def _with_labels(cfg, live, lines):
+    return list(lines)
+
+
+def fallback_label_line(cfg, live):
+    """FOLLOW-UP 70 item 9: every built-in fallback number is LABELLED where it can decide something: the configured total (3625), items per dollar (145), the 5-keys x 5-dollars pool and Collect's raise (700, scaled with the live dollars). One line, saying for each whether the LIVE reading replaced it or the
+    fallback decided (and so the run counts as PARTLY, never Passed). The $25 pool is never hard-coded here: the live dollars the keys report decide, and the old 20-dollar figure only scales the raise (700 items for 20 dollars)."""
+    from . import apify_budget as _AB
+    liveread = live is not None
+    pool = _AB._LIVE_POOL
+    parts = [f"cap {int(cfg.get('total', 0))}: " + ("replaced by the LIVE cap" if liveread else "FALLBACK in use"),
+             f"items per dollar {cfg.get('items_per_usd', 145)}: " + ("applied to the live dollars" if liveread else "FALLBACK (no live dollars)"),
+             "pool " + (f"{pool['keys']} key(s) / ${pool['usd']:.2f}: LIVE" if pool.get("keys") else f"{_AB.WORKING_KEYS} keys x ${_AB.MONTH_USD_PER_KEY:g}: FALLBACK"),
+             f"Collect raise {_AB.COLLECT_RAISE} (per 20 dollars): " + (f"scaled to {_AB.raise_for(pool['keys'])} by the live pool" if pool.get("keys") else "FALLBACK scaling")]
+    return "apify fallback values: " + "; ".join(parts) + ("" if liveread else "; !! counts as PARTLY and never as Passed")
 
 
 def preflight(feature, ask, usage, month, today, cfg=None, total=None):
@@ -228,13 +245,6 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
 
 def note_borrow(feature, n):
     _RUN_BORROW[feature] = _RUN_BORROW.get(feature, 0) + int(n)
-
-
-def charge_feature(usage, month, feature, n):
-    """Count n items against the feature (the shared counter is charged by the caller as before)."""
-    months = usage.setdefault("months", {}).setdefault(month, {})
-    name = f"apify_feat_{feature}_items"
-    months[name] = round(months.get(name, 0) + n, 4)
 
 
 def charge_active(usage, month, n):
@@ -331,7 +341,3 @@ def live_lines(cfg, today, readings):
     recon = _AB.pool_reconcile_lines(_AB.pool_rows({n: (readings or {}).get(n) for n in names}, day, {k["name"]: k.get("account") for k in cfg.get("keys") or []}))
     return lines[:-1] + recon + lines[-1:]
 
-
-def acceptance_slice_line(usage, month, today, cfg=None):
-    d = preflight("acceptance", 1, usage, month, today, cfg)
-    return "" if not d.blocked else "Apify routes NOT TESTED this month: cap (Acceptance reserve and surplus are used up); this is not a failure of any route"

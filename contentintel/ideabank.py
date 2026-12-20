@@ -341,6 +341,22 @@ def _gate_cfg():
     return DG.load_config(str(Path(__file__).resolve().parent.parent / "quality.yaml"))
 
 
+def _remember_gate(store, slug, counts, queued_size, max_new, now):
+    """The duplicate gate's counters of this brand's intake, kept in data/_shared/intake_gate_last.json (read by two_way.zero_cause_lines). Never stops the run."""
+    import json as _json
+    try:
+        path = Path(store.data_dir) / "_shared" / "intake_gate_last.json"
+        try:
+            doc = _json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            doc = {}
+        doc[slug] = {"at": now, "counts": dict(counts), "carry_over_waiting": int(queued_size or 0), "max_new_per_run": int(max_new)}
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_json.dumps(doc, indent=1, sort_keys=True), encoding="utf-8")
+    except Exception:                                                                              # noqa: BLE001 - a help for the summary, never a stop
+        pass
+
+
 def _gate_new(skipped):
     return skipped.setdefault("gate", DG.new_counts())
 
@@ -613,12 +629,13 @@ def _record(item, name, file_id, md5, data, check, source):
                            "verified": True})
 
 
-def save_assets(bank, ids, brand_name, drive, get, settings, brand_folder=None, now=None):
+def save_assets(bank, ids, brand_name, drive, get, settings, brand_folder=None, now=None, judge=None, media_cfg=None):
     """Save the picture or video of each given item in its own Drive folder, and note the folder on the item.
     Every file is checked before it is uploaded (it must be whole, readable and not blank) and again after (Drive must hold exactly the
     bytes that were sent). A file that is byte for byte the same as one already saved for another kept item is not saved again: that item is
     a copy and is removed. Returns (saved, lines). An item with nothing to save gets no folder."""
     lines, saved, expired = [], 0, 0
+    stats = {"hashed": 0, "twins": 0, "judged": 0, "removed": 0, "waiting": 0}
     clock = _parse_time(now) or datetime.now(timezone.utc)
     cache = {"brand": brand_folder}
     hashes = {a["sha256"]: i for i, it in bank["items"].items() if state_of(it) == "kept" for a in it["assets"] if a.get("sha256")}
@@ -643,6 +660,9 @@ def save_assets(bank, ids, brand_name, drive, get, settings, brand_folder=None, 
         if twin and twin != idea_id and _remove(item, f"a copy of {twin} (the very same file)", twin):          # a rescued item is never removed
             lines.append(f"{idea_id}: removed, it is a copy of {twin} (the very same file)")
             continue
+        removed = _picture_twin(bank, idea_id, item, data, check, judge, media_cfg, lines, stats)          # FOLLOW-UP 70 item 7: the live picture-hash producer and its judge route
+        if removed:
+            continue
         try:
             folder = _ensure_item_folder(item, brand_name, drive, cache)
             name = f"{idea_id}-{check.kind}.{check.ext}"
@@ -659,7 +679,47 @@ def save_assets(bank, ids, brand_name, drive, get, settings, brand_folder=None, 
     if expired:
         lines.append(f"{expired} item(s): the picture or video link has expired (Meta's links last only hours or days), so no file was saved; "
                      "it is saved if the ad is collected again")
+    if stats["hashed"] and media_cfg is not None:                                              # the live caller passes the quality settings; the line is the live proof of the layer
+        lines.append(f"picture hash (duplicate layer 3, live): {stats['hashed']} picture(s) hashed as they were saved -> {stats['twins']} looked like a picture already in the bank -> "
+                     f"{stats['judged']} sent to the duplicate judge -> {stats["removed"]} dropped as the same creative -> {stats['waiting']} kept and labelled for a person")
     return saved, lines
+
+
+def _picture_twin(bank, idea_id, item, data, check, judge, media_cfg, lines, stats):
+    """FOLLOW-UP 70 item 7: hash the saved picture (kept on the item as `phash`, so Gate.classify layer 3 can compare later items with it), look for a kept item with a hash within `media_hamming`, and send an AMBIGUOUS pair to the
+    duplicate judge. True only when the judge says it is the same creative AND the item may be removed (a rescued item is never removed); an undecided pair is kept and labelled `asset_note` for a person."""
+    if check.kind != "image":
+        return False
+    h = DG.phash_bytes(data)
+    if not h:
+        return False
+    item["phash"] = h
+    stats["hashed"] += 1
+    cfg = media_cfg or DG.DEFAULTS
+    best, dist = None, 65
+    for oid, other in bank["items"].items():
+        if oid == idea_id or state_of(other) != "kept" or not other.get("phash"):
+            continue
+        d = DG.hamming(h, other["phash"])
+        if d < dist:
+            best, dist = oid, d
+    if best is None or dist > cfg.get("media_hamming_ambiguous", 10):
+        return False
+    stats["twins"] += 1
+    verdict = None
+    if judge is not None:
+        stats["judged"] += 1
+        try:
+            verdict = judge(item, bank["items"][best])
+        except Exception:                                                                    # noqa: BLE001 - an unanswered judge leaves the pair for a person
+            verdict = None
+    if verdict is True and _remove(item, f"the same picture as {best} (hash distance {dist}; the duplicate judge agreed it is the same creative)", best):
+        stats["removed"] += 1
+        lines.append(f"{idea_id}: removed, the same creative as {best} (picture hash distance {dist}, duplicate judge agreed)")
+        return True
+    stats["waiting"] += 1
+    item["asset_note"] = f"looks like the picture of {best} (hash distance {dist}); " + ("the duplicate judge did not call it the same creative" if verdict is False else "no judge answer: for a person")
+    return False
 
 
 def needs_link_refresh(item, settings, clock):
@@ -1877,7 +1937,7 @@ def _ledger_line(slug, bank, ids_before, kept_before, after):
 
 def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=None, request=None, web_sources=None,
                  dry_run=False, budget=None, since="", skip_brands=(), audit=False, video_runner=None, cookies=None, rescues=(), browser_factory=None, protected=None, health=None,
-                 video_facts=None, pace_fn=None, motion_entries=None):
+                 video_facts=None, pace_fn=None, motion_entries=None, picture_judge=None):
     """Take new sourced items into the brand's bank, keep only what is useful, save its files and score it. Returns (new ids, summary lines).
 
     In order: leave out the brand's own content and copies; tidy what is already in the bank the same way; score what is not scored; keep
@@ -1919,6 +1979,7 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
         return new, lines
     if skipped.get("gate", {}).get("read"):
         lines.append(DG.accounting_line(brand.slug, "primary (collected and web)", skipped["gate"], f"carry-over queue {skipped.get('carry_over_size', 0)} waiting"))
+        _remember_gate(store, brand.slug, skipped["gate"], skipped.get("carry_over_size", 0), settings.max_new_per_run, now)          # FOLLOW-UP 70 item 5: the Collect summary reads these to NAME why a method took in or kept nothing
     ph.mark("intake", f"{len(new)} new")
     before = _counts(bank)
     kept_before = {i for i, it in bank["items"].items() if state_of(it) == "kept"}
@@ -1990,7 +2051,7 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
     try:
         if settings.save_assets and drive is not None and get is not None:
             ph.out(f"{brand.slug}: saving pictures for {len(retry)} item(s) ...")
-            saved, notes = save_assets(bank, retry, brand.name, drive, get, settings, now=now)
+            saved, notes = save_assets(bank, retry, brand.name, drive, get, settings, now=now, judge=picture_judge, media_cfg=_gate_cfg())
             lines += notes
             lines.append(f"{brand.slug}: files saved for {saved} item(s)")
             ph.mark("saving pictures", f"{saved} item(s)")

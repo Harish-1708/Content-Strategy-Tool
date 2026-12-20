@@ -10,7 +10,7 @@ import re
 import sys
 from pathlib import Path
 
-FOLDERS = ("briefs", "ideabank")
+FOLDERS = ("briefs", "ideabank", "extras", "research")                                        # FOLLOW-UP 70 item 4: also the brand's extras (voice, learning, stages, forecasts...) and research files, not only briefs and the idea bank
 SUFFIXES = (".json", ".md", ".txt", ".csv", ".jsonl")
 MIN_TERM = 4
 
@@ -46,21 +46,26 @@ def _pattern(term):
     return re.compile(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])", re.I)
 
 
+SCANNED = {"files": 0}                                                                                  # FOLLOW-UP 70 item 4: how many files the last scan read (the summary line says it)
+
+
 def scan(data_dir="data", brands_dir="brands"):
     """[(slug, file, other_brand, term, snippet)] for every file of a brand that names another brand. A term that the brand's own terms contain (a shared word) is never a finding."""
     terms = brand_terms(brands_dir)
     findings = []
+    SCANNED["files"] = 0
     for slug in terms:
         own = [t.lower() for t in terms[slug]]
         for folder in FOLDERS:
             root = Path(data_dir) / slug / folder
             if not root.is_dir():
                 continue
-            for f in sorted(p for p in root.rglob("*") if p.is_file() and p.suffix in SUFFIXES):
+            for f in sorted(p for p in root.rglob("*") if p.is_file() and p.suffix in SUFFIXES and not p.name.startswith(("wrong_brand", "voice_set_aside")) and p.name not in (SIDE_FILE, "voice.json")):          # the monitor's own side files (what it moved aside, its flags and proposals) name the other brand on purpose; voice.json is judged by the ASKED TOPIC (fix), because a thread may mention another brand
                 try:
                     text = f.read_text(encoding="utf-8", errors="replace")
                 except OSError:
                     continue
+                SCANNED["files"] += 1
                 for other, ts in terms.items():
                     if other == slug:
                         continue
@@ -273,6 +278,22 @@ def lines(findings, brands_dir="brands"):
     return out
 
 
+def summary_line(brands, scanned, found, quarantined, applied, pending):
+    """FOLLOW-UP 70 item 4: the one line a scheduled run is read by."""
+    return (f"wrong-brand monitor SUMMARY: {brands} brand(s) scanned over {scanned} file(s); {found} foreign or wrong-brand row(s) found" + (" (proposals written, nothing deleted)" if found else " (none)")
+            + f"; {quarantined} quarantined by the fix this run; approved proposals: {applied} applied, {pending} still waiting for your decision")
+
+
+def _pending(data_dir):
+    n = 0
+    for path in Path(data_dir).glob(f"*/{PROPOSALS}"):
+        try:
+            n += sum(1 for r in json.loads(path.read_text(encoding="utf-8")).get("proposals", []) if r.get("decision") == "pending")
+        except (OSError, ValueError):
+            continue
+    return n
+
+
 def main(argv=None):
     a = list(argv if argv is not None else sys.argv[1:])
     data_dir = a[0] if a else "data"
@@ -286,15 +307,19 @@ def main(argv=None):
         a = [x for x in a if x != "--apply-approved"]
         data_dir = a[0] if a else "data"
         brands_dir = a[1] if len(a) > 1 else "brands"
-        for line in apply_approved(data_dir, brands_dir):
+        _applied_lines = apply_approved(data_dir, brands_dir)
+        for line in _applied_lines:
             print(line)
     elif a and a[0].startswith("--"):
         print("usage: python -m contentintel.brand_guard [data_dir [brands_dir]] | --apply-approved [data_dir [brands_dir]]")
         return 2
+    _quarantined = 0
     if autofix:
         data_dir = a[0] if a and not a[0].startswith("--") else data_dir
-        for line in fix(data_dir, brands_dir):
+        _fix_lines = fix(data_dir, brands_dir)
+        for line in _fix_lines:
             print(line)
+        _quarantined = sum(int(m.group(1)) for m in (re.match(r"brand-fix: \S+: (\d+) ", l) for l in _fix_lines) if m)
     fnd = scan(data_dir, brands_dir)
     _kept = kept(data_dir)
     fnd = [f for f in fnd if (f[0], f[1], f[3]) not in _kept]                                      # a finding the person decided to keep is not raised again
@@ -302,6 +327,8 @@ def main(argv=None):
     propose(fnd, data_dir, brands_dir)
     for line in lines(fnd, brands_dir):
         print(line)
+    _ap = locals().get("_applied_lines") or []
+    print(summary_line(len(brand_terms(brands_dir)), SCANNED["files"], len(fnd), _quarantined, sum(1 for l in _ap if " replaced by " in l or "marked applied" in l), _pending(data_dir)))
     if fnd:
         print(f"brand-fix: {len(fnd)} proposal(s) written to data/<brand>/{PROPOSALS} as pending: set decision to apply or keep in GitHub's editor, then run the monitor with --apply-approved (nothing is rewritten until then)")
     return 1 if fnd else 0
