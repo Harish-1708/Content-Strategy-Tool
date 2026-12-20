@@ -340,7 +340,7 @@ def test_the_workflow_step_is_run_for_real_and_prints_what_the_commands_print(tm
     root = make_repo(tmp_path)                                                                       # a checkout that is NOT the pinned commit: verify must fail, and say so
     work = tmp_path / "work"
     work.mkdir()
-    for name in ("external_skills.yaml", "brands", "claims_gate.yaml"):
+    for name in ("external_skills.yaml", "brands", "claims_gate.yaml", ".github"):          # FOLLOW-UP 70: the step now pipes through the result-first script
         src = Path(name)
         (work / name).symlink_to(src.resolve(), target_is_directory=src.is_dir())
     env = {**os.environ, "PYTHONPATH": os.getcwd(), "AARON_SKILLS_DIR": str(root), "TEXT": "Featured on Good Morning America."}

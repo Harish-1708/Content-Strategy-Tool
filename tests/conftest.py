@@ -212,3 +212,14 @@ def _reset_the_live_apify_pool(tmp_path, monkeypatch):
     AB.reset_live_pool()
     yield
     AB.reset_live_pool()
+
+
+import pytest as _pytest_f70
+
+
+@_pytest_f70.fixture(autouse=True)
+def _fresh_route_ladder_run():
+    """FOLLOW-UP 70 item 6: a raw single-key Apify read now walks the route ladder too, so each test starts with a fresh breaker, call list and reason (as a new run does)."""
+    from contentintel import route_ladder as _RL
+    _RL.reset_run()
+    yield

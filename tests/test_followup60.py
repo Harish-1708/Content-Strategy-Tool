@@ -273,13 +273,13 @@ def test_the_wiring_audit_flags_a_module_only_tests_call_and_names_the_live_call
     (pkg / "__init__.py").write_text("")
     (pkg / "live.py").write_text("X = 1\n")
     (pkg / "dead.py").write_text("X = 1\n")
-    (pkg / "caller.py").write_text("from . import live\n")
-    (tests / "test_x.py").write_text("from contentintel import dead\n")
+    (pkg / "caller.py").write_text("from . import live\nlive.X\n")
+    (tests / "test_x.py").write_text("from contentintel import dead\ndead.X\n")
     monkeypatch.setattr(WA, "ROOT", tmp_path)
     monkeypatch.setattr(WA, "PKG", pkg)
     rows, bad = WA.audit(tmp_path / "data")
     by = {r[0]: r for r in rows}
-    assert by["live"][1] == "WIRED" and by["live"][2] == "contentintel/caller.py:1"
+    assert by["live"][1] == "WIRED" and by["live"][2] == "contentintel/caller.py:1"        # FOLLOW-UP 70: the import is followed by a USE (an import that is never called no longer counts)
     assert by["dead"][1] == "TEST-ONLY" and "dead" in bad
 
 

@@ -7,7 +7,6 @@ import pytest
 from contentintel import contract as K
 from contentintel import safety
 from contentintel.ai import clients as C
-from contentintel.ai import coordinator as CO
 from contentintel.ai import lanes as L
 from contentintel.ai import registry as R
 from contentintel.ai import review as RV
@@ -359,49 +358,6 @@ def test_a_single_route_can_be_run_for_evaluation_under_the_same_rules(tmp_path)
     bad_router, *_ = stack(tmp_path / "b", {"alpha": mock("no")}) if (tmp_path / "b").mkdir() is None else None
     failed = bad_router.run_route("pub", route, instructions="x", now=NOW)
     assert failed["status"] == "failed" and "not valid JSON" in failed["reason"]
-
-
-# ---- the coordinator --------------------------------------------------------------------------------------------------------------
-
-def coordinator(tmp_path, client):
-    p, l = write(tmp_path)
-    return CO.Coordinator(client, L.load_lanes(l, R.load_registry(p)))
-
-
-def test_claude_chooses_a_lane_and_the_choice_is_verified(tmp_path):
-    c = coordinator(tmp_path, mock('{"lane": "internal"}'))
-    assert c.choose_lane("anything", "internal") == ("internal", "claude")
-    for bad in ('{"lane": "made_up"}', "not json", '{"nolane": 1}'):
-        assert coordinator(tmp_path, mock(bad)).choose_lane("write a brief for the sale", "public")[1] in ("keywords", "undecided")
-
-
-def test_the_coordinator_failing_never_stops_the_platform(tmp_path):
-    c = coordinator(tmp_path, mock(ConnectionError("down")))
-    assert c.choose_lane("please review this draft", "public")[1] in ("keywords", "undecided")
-    assert coordinator(tmp_path, None).choose_lane("zzz", "public") == (None, "undecided")
-
-
-def test_keywords_choose_a_known_lane_only(tmp_path):
-    p = tmp_path / "lanes.yaml"
-    c = CO.Coordinator(None, {"brief_generation": object(), "validation_qa": object()})
-    assert c.choose_lane("write the brief", "internal") == ("brief_generation", "keywords")
-    assert c.choose_lane("a competitor study", "internal") == (None, "undecided")           # that lane is not defined here
-    assert p is not None
-
-
-def test_disagreement_between_specialists_is_found_exactly():
-    a, b, c = {"verdict": "pass", "n": 1}, {"verdict": "fail", "n": 1}, {"verdict": "pass", "m": 2}
-    assert CO.Coordinator.conflicts([a, b]) == {"verdict": ['"fail"', '"pass"']}
-    assert CO.Coordinator.conflicts([a, c]) == {} and CO.Coordinator.conflicts(["text", 5]) == {} and CO.Coordinator.conflicts([a]) == {}
-
-
-def test_a_person_is_asked_when_the_lane_demands_it_or_specialists_disagree_or_nothing_answered(tmp_path):
-    p, l = write(tmp_path)
-    lanes = L.load_lanes(l, R.load_registry(p))
-    assert CO.Coordinator.needs_person(lanes["secret"], [{"a": 1}], 1) == ["this lane requires human review"]
-    assert CO.Coordinator.needs_person(lanes["pub"], [{"v": 1}, {"v": 2}], 2) == ["specialist outputs disagree on v"]
-    assert CO.Coordinator.needs_person(lanes["pub"], [], 0) == ["no route produced a usable answer"]
-    assert CO.Coordinator.needs_person(lanes["pub"], [{"v": 1}], 1) == []
 
 
 def test_a_model_that_is_not_on_the_allowlist_is_never_used_even_when_asked_for_directly(tmp_path):

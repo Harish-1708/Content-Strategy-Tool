@@ -380,7 +380,7 @@ def run_step(tmp_path, action, brand="swoveralls", extra=None):
     script = next(s["run"] for s in wf["jobs"]["skills"]["steps"] if s.get("name") == "Run it")
     work = tmp_path / "work"
     work.mkdir(exist_ok=True)
-    for name in ("external_skills.yaml", "brands", "claims_gate.yaml"):
+    for name in ("external_skills.yaml", "brands", "claims_gate.yaml", ".github"):
         link = work / name
         if not link.exists():
             link.symlink_to(Path(name).resolve(), target_is_directory=Path(name).is_dir())

@@ -495,7 +495,7 @@ def test_every_scheduled_workflow_has_a_seeded_job_and_every_command_is_one_the_
         assert OB.same_code(job["command"], text) and OB.cron_matches(job, text)[0], name
     for needed in ("inspiration", "collect", "observatory", "acceptance", "research", "creative-intel", "provider-health", "catalogue-sync", "batch3-tools"):
         assert needed in OCFG["jobs"]
-    assert set(OCFG["manual_only"]) >= {"brief", "stage-tools", "in-use-audit", "research-tools"}
+    assert set(OCFG["manual_only"]) >= {"brief", "stage-tools", "research-tools"} and "in-use-audit.yml" in OCFG["not_seeded"] and "brand-fix.yml" in OCFG["not_seeded"]          # FOLLOW-UP 70: the audit and the wrong-brand monitor now run by themselves, on GitHub's own schedule
 
 
 def test_a_monthly_window_opens_on_the_anchor_day_and_a_cron_that_disagrees_with_its_anchor_is_caught():
@@ -1106,8 +1106,8 @@ def test_voice_is_not_saved_for_the_wrong_brand_and_the_idea_bank_ignores_it(tmp
 
 def test_the_brand_fix_workflow_runs_the_fix_with_write_access_and_saves_the_data():
     wf = Path(".github/workflows/brand-fix.yml").read_text(encoding="utf-8")
-    assert "python -m contentintel.brand_guard 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?" in wf and "--no-fix" not in wf
-    assert "permissions:\n  contents: write" in wf and "git add -f data" in wf and "workflow_dispatch:" in wf and "schedule" not in wf
+    assert "python -m contentintel.brand_guard $flag 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?" in wf and "--no-fix" not in wf
+    assert "permissions:\n  contents: write" in wf and "git add -f data" in wf and "workflow_dispatch:" in wf and "schedule:" in wf and "apply_approved" in wf
     assert "brand-fix" in Path("runner.yaml").read_text(encoding="utf-8")
 
 

@@ -123,6 +123,8 @@ def _run_the_tests_step(tmp_path, pytest_code, pytest_output):
     (shim / "python").chmod(0o755)
     summary = tmp_path / "summary.md"
     summary.write_text("")
+    if not (tmp_path / ".github").exists():
+        (tmp_path / ".github").symlink_to(ROOT / ".github")                                   # FOLLOW-UP 70: the step pipes through .github/scripts/result-first-tee.sh
     env = dict(os.environ, PATH=f"{shim}:{os.environ['PATH']}", GITHUB_STEP_SUMMARY=str(summary))
     done = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", script], cwd=tmp_path, env=env, capture_output=True, text=True)
     return done.returncode, summary.read_text()

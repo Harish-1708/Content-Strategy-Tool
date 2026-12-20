@@ -180,6 +180,12 @@ def test_the_voice_run_calls_the_reader_for_every_ask_and_saves_its_items(tmp_pa
         def __init__(self, *a, **k):
             pass
 
+        def apify_trigger(self, platform):
+            return ""
+
+        def summary_lines(self):
+            return []
+
         def run(self, topic, entity=""):
             asked.append((topic, entity))
             it = VOICE._row_item({"url": "https://www.tiktok.com/@zz/video/1", "title": "Overalls haul for winter", "text": "Overalls haul for winter and more words", "likes": 5}, "tiktok", topic, mode="session")

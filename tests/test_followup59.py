@@ -29,7 +29,7 @@ def test_every_workflow_that_writes_a_command_summary_is_result_first_and_the_co
     files = sorted(WF.glob("*.yml"))
     first = [f for f in files if "result-first-tee.sh" in f.read_text(encoding="utf-8")]
     calls = sum(f.read_text(encoding="utf-8").count("result-first-tee.sh") for f in first)
-    assert len(files) == 37 and len(first) == 31 and calls >= 97                          # the numbers quoted in the Follow-up 59 answer
+    assert len(files) == 37 and len(first) == 37 and calls >= 100                         # FOLLOW-UP 70 item 15: 37 of 37 (it was 31 of 37 in the Follow-up 59 answer)
     plain = [f.name for f in files if 'tee -a "$GITHUB_STEP_SUMMARY"' in f.read_text(encoding="utf-8")]
     assert plain == ["agent-reach-cloudrun.yml", "research-tools.yml", "tests.yml"] or set(plain) <= {"agent-reach-cloudrun.yml", "research-tools.yml", "tests.yml"}
 
