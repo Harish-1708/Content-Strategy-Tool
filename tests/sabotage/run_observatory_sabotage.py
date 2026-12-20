@@ -1045,6 +1045,7 @@ from update70_mutations import U109A as _U109A        # Update 106 v53, follow-u
 from update70_mutations import U110A as _U110A        # Update 107 v54, follow-up 55
 from update70_mutations import U112A as _U112A
 from update70_mutations import U113A as _U113A
+from update70_mutations import U114A as _U114A
 from update70_mutations import U111A as _U111A        # Update 108 v55, follow-up 56
 MUTATIONS.extend(_U99A)
 MUTATIONS.extend(_U100A)
@@ -1061,9 +1062,10 @@ MUTATIONS.extend(_U110A)
 MUTATIONS.extend(_U111A)
 MUTATIONS.extend(_U112A)
 MUTATIONS.extend(_U113A)
+MUTATIONS.extend(_U114A)
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A, *_U106A, *_U107A, *_U108A, *_U109A, *_U110A, *_U111A, *_U112A, *_U113A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A, *_U106A, *_U107A, *_U108A, *_U109A, *_U110A, *_U111A, *_U112A, *_U113A, *_U114A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}

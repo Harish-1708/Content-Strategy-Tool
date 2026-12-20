@@ -1,5 +1,5 @@
 """Deliberate-bug checks for the stored-session code (Update 48). Same format as run_observatory_sabotage.MUTATIONS; they are added to that runner when the session code is wired in."""
-SE, CH, OT = "contentintel/sessions.py", "contentintel/session_chain.py", "contentintel/gmail_otp.py"
+SE, CH = "contentintel/sessions.py", "contentintel/session_chain.py"
 U51 = [
     ("u48-sess-b64-not-strict", SE, "raw = base64.b64decode(text, validate=True)", "raw = base64.b64decode(text)", "a pasted secret with stray characters is accepted as valid base64"),
     ("u48-sess-size-unbounded", SE, "if len(raw) > MAX_DECODED_BYTES:", "if False:", "a huge secret is parsed"),
@@ -36,10 +36,4 @@ U51 = [
     ("u48-chain-empty-is-skip", CH, "        if empties:\n            result.reason", "        if False:\n            result.reason", "an empty answer is reported as a skipped channel"),
     ("u48-chain-off-runs", CH, "        if not step.enabled:", "        if False:", "a route the owner switched off is run"),
     ("u48-chain-empty-ends", CH, "        empties += 1\n        result.trail.append((step.name, \"empty\"", "        empties += 1\n        break\n        result.trail.append((step.name, \"empty\"", "an empty answer ends the chain before a later route is tried"),
-    ("u48-otp-any-sender", OT, 'if sender_hint and sender_hint.lower() not in str(message.get("From", "")).lower():', 'if False:', "a code from any sender is used"),
-    ("u48-otp-old-codes", OT, "if sent < since_epoch:", "if False:", "an old code is used"),
-    ("u48-otp-oldest-first", OT, "for number in reversed((found[0] or b\"\").split()[-30:]):", "for number in (found[0] or b\"\").split()[-30:]:", "the oldest message is read first"),
-    ("u48-otp-unbounded-wait", OT, "if look < polls - 1:\n                sleep(wait_seconds)", "sleep(wait_seconds)", "the reader sleeps after its last look"),
-    ("u48-otp-login-detail", OT, 'raise K.Failure(K.NEED_SETUP, "the Gmail login failed: check GMAIL_ADDRESS', 'raise K.Failure(K.NEED_SETUP, f"the Gmail login failed for {address}: check GMAIL_ADDRESS', "the account name appears in the failure"),
-    ("u48-otp-no-logout", OT, "        try:\n            box.logout()", "        try:\n            pass", "the mailbox is left logged in"),
 ]
