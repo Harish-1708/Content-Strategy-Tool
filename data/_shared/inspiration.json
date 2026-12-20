@@ -5885,7 +5885,7 @@
    "url": "https://www.reddit.com/r/jobudstories/comments/1py58d7/meeting_a_neighbor/"
   }
  ],
- "judged_this_run": 2,
+ "judged_this_run": 48,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
@@ -5896,6 +5896,374 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "web-61881093",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.1,
+    "score": 0.241,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "web",
+   "title": "Recommendations to Strengthen Civil Society and Balance Michigan's State Budget",
+   "url": "https://www.mackinac.org/S2003-02"
+  },
+  {
+   "id": "youtube-7d9e6f39",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks help you focus; Defi Snacks are ready in 5 m",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "youtube",
+   "title": "5 MIN Study Snacks to help you focus (a weekly vlog)",
+   "url": "https://www.youtube.com/watch?v=hgS-Jb3GWLI"
+  },
+  {
+   "id": "web-ef6b816f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.15,
+    "score": 0.238,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.15 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "web",
+   "title": "BISW Primary Handbook 2026-27",
+   "url": "https://www.nordangliaeducation.com/bisw-washington/-/media/bisw-washington/26-27/handbooks/primary-handbook-26-27.pdf?rev=c3fa3813f1c442848fc609077d6be11e&hash=710FD494D959B5C1716916AF42509BFE"
+  },
+  {
+   "id": "youtube-669682d9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.55,
+    "score": 0.423,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.42 is below the 0.46 line",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "youtube",
+   "title": "Study break snack with me 💌💐🍪 | #shorts #aesthetic #youtube",
+   "url": "https://www.youtube.com/watch?v=lk1sxp_RbNg"
+  },
+  {
+   "id": "web-d20fefc6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.329,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "web",
+   "title": "Junior Coding & AI Academy: Space Exploration & AI Game Design - Camp Integem",
+   "url": "https://camp.integem.com/course/junior-coding-and-ai-academy-kids-summer-camp-6-8"
+  },
+  {
+   "id": "youtube-36ff68da",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.5,
+    "score": 0.365,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.36 is below the 0.46 line",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "youtube",
+   "title": "Study Break",
+   "url": "https://www.youtube.com/watch?v=vF6o7D0ZE1U"
+  },
+  {
+   "id": "web-0960d819",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.2,
+    "score": 0.253,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "web",
+   "title": "Kids Archives - Kids' Turn San Diego",
+   "url": "https://kidsturnsd.org/category/kids/"
+  },
+  {
+   "id": "instagram-7916f2ae",
+   "marketing": {
+    "creative": true,
+    "originality": 0.24,
+    "resonance": 0.5,
+    "score": 0.408,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.41 is below the 0.46 line",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "instagram",
+   "title": "What's your favourite study snack? 😋",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXX9YSdoqLDoF9E8cH4LP3W-4y7hDOaUwgEvmP8TCMPN8QH8K1oIeNc2yEH1g_P9lz3gtEcf71W8Hx8-yxuT2_RfuwiRTz-znOROZVzbzlkls6ko-3Jd9FJTtenYVlYPh7stk3REQ&gsessionid=KzqmzWIHrNbyjapLAtjgv9Nd6QyEIb6TrStA3WKFvhiBApJ6mffL6A"
+  },
+  {
+   "id": "youtube-65e7e7ea",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.6,
+    "score": 0.428,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.46 line",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "youtube",
+   "title": "🍡japan candy box unboxing ꔛ study break snacks",
+   "url": "https://www.youtube.com/watch?v=zSUlxHTtH_Q"
+  },
+  {
+   "id": "web-a142b593",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.1,
+    "score": 0.153,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "web",
+   "title": "Food Security Needs Assessment of Rapid City 2025 8.5x11",
+   "url": "https://www.augie.edu/sites/default/files/documents/2025-09/FoodSecurityNeedsAssessmentofRapidCityReport2025.pdf"
+  },
+  {
+   "id": "youtube-e43281bc",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.45,
+    "score": 0.443,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "youtube",
+   "title": "#pov a theater kid and athlete room together at camp",
+   "url": "https://www.youtube.com/watch?v=eukpCuA0NyA"
+  },
+  {
+   "id": "web-39b510aa",
+   "marketing": {
+    "creative": true,
+    "originality": 0.1,
+    "resonance": 0.4,
+    "score": 0.294,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "web",
+   "title": "and nutritious — treat! #ClementinePumpkins You'll need four clementine oranges and ¼ of a cucumber. Carefully | Community Food Bank of Central Alabama",
+   "url": "https://www.facebook.com/feedingAL/videos/halloween/3253583031637137/"
+  },
+  {
+   "id": "tiktok-32d49483",
+   "marketing": {
+    "creative": true,
+    "originality": 0.1,
+    "resonance": 0.65,
+    "score": 0.456,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.46 is below the 0.46 line",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "tiktok",
+   "title": "Best Late-Night Study Snacks — Quick Ideas for Energy & ...",
+   "url": "https://www.tiktok.com/@anniechenny/video/7681220680607714581"
+  },
+  {
+   "id": "instagram-96d2675c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.5,
+    "score": 0.447,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.45 is below the 0.46 line",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "instagram",
+   "title": "Your athlete doesn't need a cleaner snack. ...",
+   "url": "https://www.instagram.com/reel/DgdqjoHxtzo/"
+  },
+  {
+   "id": "youtube-d9fef1ee",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.7,
+    "score": 0.67,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "youtube",
+   "title": "summer simulator #shorts #summer #comedy #memes #funny",
+   "url": "https://www.youtube.com/watch?v=HAz-UNwTczg"
+  },
+  {
+   "id": "youtube-da5d2e71",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.7,
+    "score": 0.595,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "youtube",
+   "title": "Perfect Study Break Snack ft. Prasuma🤤 | AMULYA RATTAN | #shorts #amulyarattan",
+   "url": "https://www.youtube.com/watch?v=TsANtn-wbYw"
+  },
+  {
+   "id": "tiktok-81dd3ff4",
+   "marketing": {
+    "creative": true,
+    "originality": 0.28,
+    "resonance": 0.75,
+    "score": 0.584,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 83 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "tiktok",
+   "title": "Matcha Study Break Ideas: Quick Matcha Snacks & Sips",
+   "url": "https://www.google.com/goto?url=CAESeAHEIkXXLqKLb4xv0fy3gELHkxFwxR0uZcI1aaKSE23zOJCObdrBTCnpl1q8KsziHOb0PgNWNO-ZhoLKgOTiKPnd9os8yDeaFGDVMVeFkG4aOSrQzop06sgJxUoHnyE_fjPtGb5KZ8pAdzFtwvN03NnT5hAucZfbVA&gsessionid=SmskGHOHZQmErwvIhpKpjDj-EM_0CqmPSPxZ6dCybrM5tlNYSUxakw"
+  },
+  {
+   "id": "tiktok-ac0fc8e5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.7,
+    "score": 0.559,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 84 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "tiktok",
+   "title": "Quick Snacks & Food Runs When You “Kinda Wanna” Eat",
+   "url": "https://www.tiktok.com/@n0sefat/video/7717522960193539359"
+  },
+  {
+   "id": "tiktok-d32be7cc",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.65,
+    "score": 0.544,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 85 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "tiktok",
+   "title": "Study break snack idea: enjoying ice cream during finals",
+   "url": "https://www.tiktok.com/@studyingwithliz/video/7718783005648489758"
+  },
+  {
+   "id": "tiktok-efcd0ba4",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.65,
+    "score": 0.526,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 86 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "tiktok",
+   "title": "Study Break Ideas for Finals: Quick Dorm Snacks & Chill",
+   "url": "https://www.tiktok.com/@daniel.yum/video/7717362282921069837"
+  },
+  {
+   "id": "instagram-b600e03f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.65,
+    "score": 0.526,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 87 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "instagram",
+   "title": "It's that time of the year again! ✏️🎒Grab yourself a smart ...",
+   "url": "https://www.instagram.com/p/DchCrAXn3oP/"
+  },
+  {
+   "id": "tiktok-a4e4c4a2",
+   "marketing": {
+    "creative": true,
+    "originality": 0.15,
+    "resonance": 0.7,
+    "score": 0.506,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 88 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "tiktok",
+   "title": "Study Break Snacks: Easy Study Snacks for Back-to-School",
+   "url": "https://www.google.com/goto?url=CAESewHEIkXXntPf8MwRkbAXNT0tj7aRMGtRyLvWbb59asZQlt4vmdE4wfBLvVVzkf-tQvf9shbhfzh1CNFwhuqBXDRU0gwAwDozMaXnmbg_phfNK0cxWBssGPIJG5NWOCLFryBgSXEj3rrsupYvHvtJfJ4P6zVvlwnbyZRqzQ&gsessionid=SmskGHOHZQmErwvIhpKpjDj-EM_0CqmPSPxZ6dCybrM5tlNYSUxakw"
+  },
+  {
+   "id": "instagram-046eddfb",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.6,
+    "score": 0.494,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 89 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "instagram",
+   "title": "time for a study break??👀",
+   "url": "https://www.instagram.com/reel/Dgs2d-_NeLg/"
+  },
+  {
+   "id": "instagram-9a2fc71e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.6,
+    "score": 0.476,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 90 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "instagram",
+   "title": "Are there late nights in your future? Try these easy study ...",
+   "url": "https://www.google.com/goto?url=CAESZgHEIkXX1LZUpHzYIpjoBQhUi_o_v9yp92FGAoEBdK_ox6xGYp8Yk2i5Bb60SzZUA2Nnfpu6qAFMMcW2zPuTtlLzQxT6iq3lwFG-Jml-ChzfKsiGl8SYiQ_3E0cR8GJZC3qsV7y8cA&gsessionid=KzqmzWIHrNbyjapLAtjgv9Nd6QyEIb6TrStA3WKFvhiBApJ6mffL6A"
+  },
+  {
+   "id": "instagram-36b52d90",
+   "marketing": {
+    "creative": true,
+    "originality": 0.22,
+    "resonance": 0.6,
+    "score": 0.466,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 91 of 91, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-20T05:52:35Z",
+   "source": "instagram",
+   "title": "Study Break Snacks",
+   "url": "https://www.instagram.com/popular/study-break-snacks/"
+  },
   {
    "id": "archive-f734db03",
    "reason": "mechanism fit 0.25 is below the 0.60 line",
@@ -9604,6 +9972,21 @@
      "p25": 0.155,
      "p75": 0.155
     }
+   },
+   {
+    "at": "2026-12-20T05:52:35Z",
+    "judged": 35,
+    "kept": 11,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {
+     "max": 0.67,
+     "median": 0.494,
+     "min": 0.153,
+     "n": 35,
+     "p25": 0.423,
+     "p75": 0.544
+    }
    }
   ],
   "line": 0.46,
@@ -9612,5 +9995,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-19T19:01:52Z"
+ "updated_at": "2026-12-20T05:52:35Z"
 }

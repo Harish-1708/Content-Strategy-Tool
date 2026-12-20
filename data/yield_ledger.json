@@ -52,6 +52,13 @@
    "new": 0,
    "spent": 0,
    "when": "2026-12-19T18:49:51Z"
+  },
+  {
+   "asked": 1,
+   "kept": 0,
+   "new": 0,
+   "spent": 0,
+   "when": "2026-12-20T05:37:43Z"
   }
  ],
  "method/SECONDARY (AI loop)": [
@@ -89,6 +96,13 @@
    "new": 0,
    "spent": 0,
    "when": "2026-12-19T18:49:51Z"
+  },
+  {
+   "asked": 0,
+   "kept": 0,
+   "new": 0,
+   "spent": 0,
+   "when": "2026-12-20T05:37:43Z"
   }
  ],
  "route/defi_snacks/collector: instagram via apify": [
@@ -191,6 +205,13 @@
    "new": 1,
    "spent": 1,
    "when": "2026-12-19T18:19:17Z"
+  },
+  {
+   "asked": 1,
+   "kept": 0,
+   "new": 0,
+   "spent": 1,
+   "when": "2026-12-20T05:37:43Z"
   }
  ]
 }
