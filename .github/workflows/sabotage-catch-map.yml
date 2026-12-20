@@ -1,0 +1,77 @@
+# FOLLOW-UP 59: the FULL catch map. After a Tests run that included the full sabotage check, this merges every observatory slice's catch map (which test file caught each deliberate bug)
+# into ONE tests/sabotage/catch_map.json and commits it, so the next run tries each bug against its own catching file first. It never changes a test or the code, never fails a Tests run, and
+# does nothing when the Tests run had no slice maps. Actions > Sabotage catch map (it also starts by itself when a Tests run finishes on main).
+name: Sabotage catch map
+
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "The Tests run to read the slice maps from (its number in the address bar). Blank = the latest finished Tests run."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: catalogue-data
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_branch == 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Merge the slice maps into one catch map
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+        shell: bash
+        run: |
+          set +e
+          mkdir -p obs-slices
+          if [ -z "$RUN_ID" ]; then RUN_ID="$(gh run list --workflow Tests --branch main --status completed --limit 1 --json databaseId --jq '.[0].databaseId')"; fi
+          echo "catch map: reading the slice maps of Tests run id $RUN_ID"
+          gh run download "$RUN_ID" -p 'sabotage-obs-slice-*' -D obs-slices 2>&1 | tail -3
+          python - <<'PY' 2>&1 | bash .github/scripts/result-first-tee.sh
+          import glob, json
+          merged = json.load(open("tests/sabotage/catch_map.json")) if glob.glob("tests/sabotage/catch_map.json") else {}
+          before = len(merged)
+          files = sorted(glob.glob("obs-slices/*/catch_map.json"))
+          for f in files:
+              merged.update(json.load(open(f)))
+          if files:
+              json.dump(merged, open("tests/sabotage/catch_map.json", "w"), indent=1, sort_keys=True)
+          print(f"catch map: {len(merged)} bug(s) mapped to the test file that catches each ({before} before), merged from {len(files)} slice file(s)" + ("" if files else "; NO slice map was found in that Tests run (it was not a full sabotage run), nothing changed"))
+          PY
+
+      - name: Save the data
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "sabotage-catch-map"
+          git config user.email "sabotage-catch-map@users.noreply.github.com"
+          git add tests/sabotage/catch_map.json
+          if git diff --cached --quiet; then
+            echo "No catch map changes to save."
+          else
+            git commit -m "Sabotage catch map $(date -u +%Y-%m-%dT%H:%MZ)"
+            bash .github/scripts/push-with-retry.sh
+          fi
+
+      - name: Keep the unsaved data (only when the save failed)
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unsaved-data
+          path: unsaved-data/
+          if-no-files-found: ignore
+          retention-days: 14

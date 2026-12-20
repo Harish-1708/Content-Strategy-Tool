@@ -124,13 +124,13 @@ jobs:
             fi
             args=(--recon --site "${{ inputs.site }}" --brand "${{ inputs.brand }}" --out debug/generation --recon-out data/_shared/generation_recon.json)
             if ${{ inputs.dry_run }}; then args+=(--dry-run); fi
-            "$RUNNER_TEMP/gen-env/bin/python" -m contentintel.video_trial "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+            "$RUNNER_TEMP/gen-env/bin/python" -m contentintel.video_trial "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
             code=${PIPESTATUS[0]}
           elif [ "${{ inputs.mode }}" = "image" ]; then
             if [ "${{ inputs.site }}" = "dreamina-image" ] || [ "${{ inputs.site }}" = "kling-image" ] || [ "${{ inputs.site }}" = "gemini-image" ]; then
               args=(--site "${{ inputs.site }}" --brand "${{ inputs.brand }}" --prompt "${{ inputs.prompt }}" --out debug/generation --verdicts data/_shared/video_trial.json)
               if ${{ inputs.dry_run }}; then args+=(--dry-run); fi
-              "$RUNNER_TEMP/gen-env/bin/python" -m contentintel.video_trial "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+              "$RUNNER_TEMP/gen-env/bin/python" -m contentintel.video_trial "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
               code=${PIPESTATUS[0]}
             elif [ "${{ inputs.site }}" = "pixverse" ] || [ "${{ inputs.site }}" = "google_flow" ] || [ "${{ inputs.site }}" = "dreamina" ] || [ "${{ inputs.site }}" = "kling" ] || [ "${{ inputs.site }}" = "luma" ]; then
               echo "${{ inputs.site }} is a video site, not an image site — run mode=video for it."
@@ -139,7 +139,7 @@ jobs:
             else
               args=(--brand "${{ inputs.brand }}" --prompt "${{ inputs.prompt }}" --model "${{ inputs.model }}" --out debug/generation --verdicts data/_shared/photo_trial.json)
               if ${{ inputs.dry_run }}; then args+=(--dry-run); fi
-              "$RUNNER_TEMP/gen-env/bin/python" -m contentintel.photo_trial "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+              "$RUNNER_TEMP/gen-env/bin/python" -m contentintel.photo_trial "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
               code=${PIPESTATUS[0]}
             fi
           else
@@ -155,7 +155,7 @@ jobs:
             fi
             args=(--site "${{ inputs.site }}" --brand "${{ inputs.brand }}" --prompt "${{ inputs.prompt }}" --out debug/generation --verdicts data/_shared/video_trial.json)
             if ${{ inputs.dry_run }}; then args+=(--dry-run); fi
-            "$RUNNER_TEMP/gen-env/bin/python" -m contentintel.video_trial "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+            "$RUNNER_TEMP/gen-env/bin/python" -m contentintel.video_trial "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
             code=${PIPESTATUS[0]}
           fi
           echo '```' >> "$GITHUB_STEP_SUMMARY"

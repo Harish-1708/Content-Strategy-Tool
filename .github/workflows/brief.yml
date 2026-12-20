@@ -113,6 +113,7 @@ jobs:
           echo "Inputs checked: ask $([ -n "${IN_ASK// }" ] && echo SET || echo 'blank (revise or framing-only run)'); offer $([ -n "${IN_OFFER// }" ] && echo "SET (read fresh from the brand's site)" || echo 'blank (no offer stated)')."
 
       - uses: actions/checkout@v6
+        id: checkout
 
       - name: Check the rules folder before anything is spent
         env:
@@ -253,7 +254,7 @@ jobs:
           exit "$code"
 
       - name: Save the data
-        if: always()
+        if: always() && steps.checkout.outcome == 'success'          # FOLLOW-UP 59 (Brief #64: an empty 'ask' stopped the run BEFORE the checkout and this step then failed with git exit 128): no checkout, nothing to save
         shell: bash
         run: |
           git config user.name "catalogue-brief"

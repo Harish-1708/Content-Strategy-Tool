@@ -73,7 +73,7 @@ jobs:
           args=(--brand "${{ inputs.brand }}" --prompt "${{ inputs.prompt }}" --model "${{ inputs.model }}" --out debug/photo-trial --verdicts data/_shared/photo_trial.json)
           if ${{ inputs.dry_run }}; then args+=(--dry-run); fi
           { echo "### Photo trial"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          "$RUNNER_TEMP/photo-env/bin/python" -m contentintel.photo_trial "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          "$RUNNER_TEMP/photo-env/bin/python" -m contentintel.photo_trial "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

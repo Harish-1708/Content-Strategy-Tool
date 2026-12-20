@@ -309,13 +309,13 @@ jobs:
           obs = [json.load(open(f)) for f in sorted(glob.glob("obs-slices/*/slice.json"))]
           otried = sum(r["tried"] for r in obs)
           ocaught = sum(r["caught"] for r in obs)
-          print(f"GRAND TOTAL (observatory): {len(obs)} of 6 slice(s) reported; {otried} deliberate bug(s) tried, {ocaught} caught, {otried - ocaught} not caught or broken")
-          if len(obs) < 6:
-              print(f"  OBSERVATORY: {6 - len(obs)} slice(s) left NO counts (crashed or never started): their bugs are UNKNOWN, not zero; the totals above are partial and this run does not count as complete")
+          print(f"GRAND TOTAL (observatory): {len(obs)} of 8 slice(s) reported; {otried} deliberate bug(s) tried, {ocaught} caught, {otried - ocaught} not caught or broken")
+          if len(obs) < 8:
+              print(f"  OBSERVATORY: {8 - len(obs)} slice(s) left NO counts (crashed or never started): their bugs are UNKNOWN, not zero; the totals above are partial and this run does not count as complete")
           for r in rows:
               print(f"  slice {r['slice']}: {r['caught']} of {r['tried']} caught" + ("" if r["started"] else " (PENDING / NO VERDICT: its checks had not started when the totals ran)"))
           if len(rows) < 12:
               print(f"  {12 - len(rows)} slice(s) left no counts at all: they did not get as far as the checks")
-          if never or len(rows) < 12 or caught != tried or len(obs) < 6 or ocaught != otried:
+          if never or len(rows) < 12 or caught != tried or len(obs) < 8 or ocaught != otried:
               raise SystemExit(1)
           PY

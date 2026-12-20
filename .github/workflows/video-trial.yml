@@ -80,7 +80,7 @@ jobs:
           args=(--site "${{ inputs.site }}" --brand "${{ inputs.brand }}" --prompt "${{ inputs.prompt }}" --out debug/video-trial --verdicts data/_shared/video_trial.json)
           if ${{ inputs.dry_run }}; then args+=(--dry-run); fi
           { echo "### Video trial"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          "$RUNNER_TEMP/video-env/bin/python" -m contentintel.video_trial "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          "$RUNNER_TEMP/video-env/bin/python" -m contentintel.video_trial "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

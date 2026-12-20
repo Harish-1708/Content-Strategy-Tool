@@ -531,6 +531,7 @@ jobs:
         timeout-minutes: 25              # FOLLOW-UP 53: a hung AI call is cut here; the primary result is already saved by the step above
         shell: bash
         env:
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 59: this step can embed too (Collect #117 printed 'provider none' from a step that had no key)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}          # FOLLOW-UP 55 (Collect #110: 'YouTube source: not used', 'web source: not used'): the scout's fresh sources were never given their keys in this step, so it found 0 new
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
@@ -574,6 +575,7 @@ jobs:
         shell: bash
         env:
           BRAND: ${{ inputs.brand }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 59: this step can embed too (Collect #117 printed 'provider none' from a step that had no key)
         run: |
           set +e
           args=(--brand all)
