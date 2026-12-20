@@ -58,14 +58,14 @@
    "app": "Judge.me",
    "attempts": 0,
    "browser_checked": true,
-   "claimed_total": 2493,
+   "claimed_total": 2532,
    "complete": false,
    "found": 998,
    "id_source": "the page's own product number",
-   "note": "page 101 repeated reviews already read from this product: stopped; other sort orders were tried: 1040 held now of the app's 2493; the review app says 2493 reviews, 1040 were read",
+   "note": "page 101 repeated reviews already read from this product: stopped; other sort orders were tried: 1081 held now of the app's 2532; the review app says 2532 reviews, 1081 were read",
    "pages": 110,
    "product_id": "9916033073438",
-   "read_at": "2026-12-13T22:00:54Z",
+   "read_at": "2026-12-20T12:43:54Z",
    "shared_with": "",
    "topup_at": "2026-12-02T19:08:30Z"
   },
@@ -380,9 +380,339 @@
    "topup_at": "2026-11-27T05:20:45Z"
   }
  },
- "count": 1808,
+ "count": 1849,
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [
+  {
+   "body": "Son in Law is going to love it. Great quality!!",
+   "date": "2026-12-20",
+   "handle": "indoorcamo",
+   "id": "RV-af8ca4ab",
+   "rating": 5,
+   "reviewer": "Debra",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I gave the gift early, so glad I did! He loves it 🥶",
+   "date": "2026-12-19",
+   "handle": "indoorcamo",
+   "id": "RV-2b77c060",
+   "rating": 5,
+   "reviewer": "Patricia C Heenan",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "the robes seem to be very nice..I’ll know better once the men for whom the robes were ordered open them on Christmas Day.",
+   "date": "2026-12-18",
+   "handle": "indoorcamo",
+   "id": "RV-9a993443",
+   "rating": 5,
+   "reviewer": "Debbie Loney",
+   "source": "judge.me widget (all review pages)",
+   "title": "don't know yet",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "He loves it - would like an interior tie strap or an ability to keep the chest area closed but…loves the material, fit & look",
+   "date": "2026-12-18",
+   "handle": "indoorcamo",
+   "id": "RV-7ea179f4",
+   "rating": 5,
+   "reviewer": "Brandall",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Love the robe and pants combo.",
+   "date": "2026-12-18",
+   "handle": "indoorcamo",
+   "id": "RV-5332477d",
+   "rating": 5,
+   "reviewer": "Gregory Breiner",
+   "source": "judge.me widget on the product page",
+   "title": "Fantastic and comfy",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I like the order exact I got the wrong size it should have been xl I got xtra small",
+   "date": "2026-12-18",
+   "handle": "indoorcamo",
+   "id": "RV-509c33a3",
+   "rating": 4,
+   "reviewer": "Deirdre Bogner",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "This is the first time I’ve bought from DudeRobe. I bought my husband the robe and pants and he loves them both! He wears the robe around the house nonstop!",
+   "date": "2026-12-18",
+   "handle": "indoorcamo",
+   "id": "RV-4110f5cb",
+   "rating": 5,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget on the product page",
+   "title": "DudeRobe is awesome!",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Love the robe!",
+   "date": "2026-12-18",
+   "handle": "indoorcamo",
+   "id": "RV-26c09db7",
+   "rating": 5,
+   "reviewer": "Greg",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Excellent robe. My husband loves it!",
+   "date": "2026-12-17",
+   "handle": "indoorcamo",
+   "id": "RV-c644f14d",
+   "rating": 5,
+   "reviewer": "Tammy",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Love everything!! So does he!",
+   "date": "2026-12-17",
+   "handle": "indoorcamo",
+   "id": "RV-94afd751",
+   "rating": 5,
+   "reviewer": "Christa",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "As advertised. Finally a robe that feels like clothing. The tapered sleeves are a game changer",
+   "date": "2026-12-17",
+   "handle": "indoorcamo",
+   "id": "RV-677d9ab6",
+   "rating": 5,
+   "reviewer": "Jason",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Superb gave one to my best buddy for Christmas",
+   "date": "2026-12-17",
+   "handle": "indoorcamo",
+   "id": "RV-674e63ee",
+   "rating": 5,
+   "reviewer": "Daniel A. Collins",
+   "source": "judge.me widget (all review pages)",
+   "title": "Superb",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Not given yet.",
+   "date": "2026-12-17",
+   "handle": "indoorcamo",
+   "id": "RV-4b27d780",
+   "rating": 5,
+   "reviewer": "Susan Jurgensen",
+   "source": "judge.me widget (all review pages)",
+   "title": "They are for Christmas!",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Can’t wait to give these for Christmas gifts!",
+   "date": "2026-12-17",
+   "handle": "indoorcamo",
+   "id": "RV-171f78c4",
+   "rating": 5,
+   "reviewer": "Beth Wells",
+   "source": "judge.me widget (all review pages)",
+   "title": "Comfy!",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I ordered two robes, two different styles and two packages came, but only one robe in each package. It’s been 10 days and no response or resolution and the company makes it impossible to reach a real person- only email and text options. Needed these for Christmas and am very frustrated",
+   "date": "2026-12-16",
+   "handle": "indoorcamo",
+   "id": "RV-c5317210",
+   "rating": 2,
+   "reviewer": "Nancy",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "The DudeRobe",
+   "date": "2026-12-16",
+   "handle": "indoorcamo",
+   "id": "RV-c043f582",
+   "rating": 5,
+   "reviewer": "WALTER TENNILLE",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "My husband has dedicated robe time at home now. He is very cozy and happy. 😊 Great quality robe.",
+   "date": "2026-12-16",
+   "handle": "indoorcamo",
+   "id": "RV-93b6c852",
+   "rating": 5,
+   "reviewer": "Erica Dayton",
+   "source": "judge.me widget (all review pages)",
+   "title": "Dude robe for husband",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "The moment my DudeRobe arrived, I just fell in love with it. It’s so comfortable. The fabric is so cool or warm as it were, and I love that I won’t lose the belt and the cuffed sleeves are fantastic. I haven’t knocked over a coffee cup yet! Overall, I’m thrilled. 🤩",
+   "date": "2026-12-16",
+   "handle": "indoorcamo",
+   "id": "RV-8df7d2ae",
+   "rating": 5,
+   "reviewer": "Mark Palmer",
+   "source": "judge.me widget (all review pages)",
+   "title": "Love my new robe!",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I just love my new smoking jacket, Very Comfy And fits Great!!",
+   "date": "2026-12-16",
+   "handle": "indoorcamo",
+   "id": "RV-7bb5b801",
+   "rating": 5,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget (all review pages)",
+   "title": "The Hef Smoking Jacket",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I paid extra for two deliveries and was not delivered on time. Dude not happy with your time to get the item out the door. Also UPS should not state that 2nd shipping is possible if it can’t be done. Thursday to Tuesday is not two days.",
+   "date": "2026-12-16",
+   "handle": "indoorcamo",
+   "id": "RV-22bddbf7",
+   "rating": 1,
+   "reviewer": "Kelly",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Hasn’t taken it off. Now there are two",
+   "date": "2026-12-15",
+   "handle": "indoorcamo",
+   "id": "RV-f9474143",
+   "rating": 5,
+   "reviewer": "Bruce H Cahan",
+   "source": "judge.me widget (all review pages)",
+   "title": "Hasn't taken it off",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "extremely well made, super comfy and classy! great company to do business with all around!",
+   "date": "2026-12-15",
+   "handle": "indoorcamo",
+   "id": "RV-af3085a0",
+   "rating": 5,
+   "reviewer": "Kim Arabia",
+   "source": "judge.me widget (all review pages)",
+   "title": "Incredible robe all around",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Answering this will be easier for me after Xmas day when I deliver to grandchildren. As I said to you prior Four of them are 6’3 and over. If they don’t for them I would love to know how this will get resolved. I’m hoping they will fit as I think they are great. Please resend this survey to me again in a couple of weeks",
+   "date": "2026-12-15",
+   "handle": "indoorcamo",
+   "id": "RV-067c2b22",
+   "rating": 5,
+   "reviewer": "Rachel Uttley",
+   "source": "judge.me widget (all review pages)",
+   "title": "Good quality and they were received in a timely manner. Let's hope they all fit!",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I basically live in this thing when I am home. Keeps me warm inside the house when the heat is off, and when I go outside to take out the trash. I live in southern California, so its not snowing or anything, but its enough. The tapered sleeves stay out of my food, and the pockets are a good angle for my hands, but not so much for stuff. They aren't deep enough. Liked it so much I bought one for my wife.",
+   "date": "2026-12-14",
+   "handle": "indoorcamo",
+   "id": "RV-e248b48e",
+   "rating": 5,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget (all review pages)",
+   "title": "All about this robe",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "It's the same thing you love in a unique color pattern. What could go wrong?",
+   "date": "2026-12-14",
+   "handle": "indoorcamo",
+   "id": "RV-da31353a",
+   "rating": 5,
+   "reviewer": "Jared Annes",
+   "source": "judge.me widget (all review pages)",
+   "title": "Looks great, feels great",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Very nicely made! Can’t wait to gift this to my boyfriend for Christmas!",
+   "date": "2026-12-14",
+   "handle": "indoorcamo",
+   "id": "RV-c339e2ae",
+   "rating": 5,
+   "reviewer": "Alex Sponcia",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "The robes and blanket are very nice, but they did not ship the pants, so only partially received",
+   "date": "2026-12-14",
+   "handle": "indoorcamo",
+   "id": "RV-bc57d8f5",
+   "rating": 2,
+   "reviewer": "Kevin",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I got this robe as a gift for my husband. He loves it and the fit is great.",
+   "date": "2026-12-14",
+   "handle": "indoorcamo",
+   "id": "RV-b5581cbd",
+   "rating": 5,
+   "reviewer": "Cynthia Goffinet",
+   "source": "judge.me widget (all review pages)",
+   "title": "Dude Robe ....the perfect gift",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Can’t seem to navigate an exchange. There is no human customer service and the automated is lacking.",
+   "date": "2026-12-14",
+   "handle": "indoorcamo",
+   "id": "RV-782e0bff",
+   "rating": 1,
+   "reviewer": "Loren",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Sage green is a really awful color!",
+   "date": "2026-12-14",
+   "handle": "indoorcamo",
+   "id": "RV-1aad6e47",
+   "rating": 1,
+   "reviewer": "Loren",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
   {
    "body": "very high quality..so comfortable",
    "date": "2026-12-13",
@@ -727,6 +1057,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "Still waiting for my order…",
+   "date": "2026-12-04",
+   "handle": "indoorcamo",
+   "id": "RV-8138f656",
+   "rating": 2,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget (all review pages)",
+   "title": "Haven't received it yet…",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
    "body": "good quality",
    "date": "2026-12-04",
    "handle": "indoorcamo",
@@ -756,6 +1097,17 @@
    "rating": 1,
    "reviewer": "Mary",
    "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Way foo heavy.",
+   "date": "2026-12-03",
+   "handle": "indoorcamo",
+   "id": "RV-e90a7280",
+   "rating": 3,
+   "reviewer": "Jeff Row",
+   "source": "judge.me widget (all review pages)",
    "title": "",
    "url": "https://duderobe.com/products/indoorcamo"
   },
@@ -805,6 +1157,28 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "I have not received my robe and it’s been 2 weeks.",
+   "date": "2026-12-02",
+   "handle": "indoorcamo",
+   "id": "RV-953b2949",
+   "rating": 1,
+   "reviewer": "kathleen schude",
+   "source": "judge.me widget (all review pages)",
+   "title": "Still have yet to receive",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Disappointing customer service experience. Just two days after I received my item, the company launched a promotion on it. When I reached out to ask for the promotion of free pants with each robe purchase, they refused to honor the new promotion. Instead of keeping my money, I will be returning the item. Very frustrating policy that pushes customers away rather than retaining them.",
+   "date": "2026-12-02",
+   "handle": "indoorcamo",
+   "id": "RV-79b5a801",
+   "rating": 1,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget (all review pages)",
+   "title": "Disappointing customer service experience",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
    "body": "Beautiful light pink color, super cozy like wearing your favorite sweatshirt.",
    "date": "2026-12-02",
    "handle": "the-sherobe",
@@ -814,6 +1188,17 @@
    "source": "judge.me widget on the product page",
    "title": "Love the pink",
    "url": "https://duderobe.com/products/the-sherobe"
+  },
+  {
+   "body": "Just not happy Need to return",
+   "date": "2026-12-02",
+   "handle": "indoorcamo",
+   "id": "RV-34c0e14e",
+   "rating": 2,
+   "reviewer": "Joseph Harnit",
+   "source": "judge.me widget (all review pages)",
+   "title": "Sizing options are not good",
+   "url": "https://duderobe.com/products/indoorcamo"
   },
   {
    "body": "Beautiful light pink color, super cozy like wearing your favorite sweatshirt.",
@@ -849,6 +1234,28 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "I purchased 2 of your robes as gifts for Christmas from your company and a week later the company had a sale that if you purchase a robe you get a pair of matching pants for free. I asked if they’d honor that offer to the robes I purchased and they said no because it wasn’t ordered during the free pants offer. Other companies would have honored the deal and sent me two pants no questions asked but instead they said no. I’m returning the tones out of spite for being a cheap company with no customer service appreciation. Don’t buy their stuff because if you do a week later they’ll have a better offer but won’t offer it to you. Dont do Duderobes. Go to old navy, macys air another store for your robes and matching pants",
+   "date": "2026-12-01",
+   "handle": "indoorcamo",
+   "id": "RV-3c886581",
+   "rating": 1,
+   "reviewer": "Raul Rodriguez",
+   "source": "judge.me widget (all review pages)",
+   "title": "Cheap company",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Style is great, feature are amazing, but the robe is not warm and cozy.",
+   "date": "2026-12-01",
+   "handle": "indoorcamo",
+   "id": "RV-347c3b72",
+   "rating": 3,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget (all review pages)",
+   "title": "Love the style, not cozy enough",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
    "body": "I ordered these under the “best sale of the season” and the next week they offered the same sale plus free pants!",
    "date": "2026-12-01",
    "handle": "indoorcamo",
@@ -860,6 +1267,28 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "I bought this as a Christmas gift for my husband. I am very disappointed to see that you offered feee pajama pants with a purchase this weekend. I would have waited to make my purchase",
+   "date": "2026-11-30",
+   "handle": "indoorcamo",
+   "id": "RV-755fcf17",
+   "rating": 1,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget (all review pages)",
+   "title": "None",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Haven’t received it",
+   "date": "2026-11-30",
+   "handle": "indoorcamo",
+   "id": "RV-22cdf8c5",
+   "rating": 3,
+   "reviewer": "Brenda Bennett",
+   "source": "judge.me widget (all review pages)",
+   "title": "Haven't received it",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
    "body": "Not very cozy. Recommend against.",
    "date": "2026-11-29",
    "handle": "indoorcamo",
@@ -868,6 +1297,17 @@
    "reviewer": "Ashley",
    "source": "judge.me widget on the product page",
    "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Still waiting for order.",
+   "date": "2026-11-29",
+   "handle": "indoorcamo",
+   "id": "RV-c97fa7a0",
+   "rating": 1,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget (all review pages)",
+   "title": "Order not received",
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
@@ -14417,6 +14857,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "A delicious robe",
+   "date": "2025-01-08",
+   "handle": "indoorcamo",
+   "id": "RV-46b07530",
+   "rating": 5,
+   "reviewer": "Bruce H Cahan",
+   "source": "judge.me widget (all review pages)",
+   "title": "I gave it to my husband for Chanukah and he wears it everyday",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
    "body": "Purchased a Christmas gift for hubby. He loves the feel, the fact that it has a hoodie, and that he cannot lose the belt. This is a winner!",
    "date": "2025-01-08",
    "handle": "indoorcamo",
@@ -20622,7 +21073,7 @@
   "judge.me widget on the product page",
   "the rendered product page itself (reviews written into the page, no app request)"
  ],
- "updated": "2026-12-13T22:00:54Z",
+ "updated": "2026-12-20T12:43:54Z",
  "whitespace_only_changed": 345,
- "widget_header_dropped": 26
+ "widget_header_dropped": 28
 }
