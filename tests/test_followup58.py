@@ -262,7 +262,7 @@ def test_the_sheet_gets_the_new_columns_at_the_END_and_the_decision_column_is_un
     from contentintel import ideabank as IB
     cols = IB.IDEABANK_COLUMNS
     assert cols[-5:] == ["relevance_score", "resonance_score", "source_method", "lane", "adaptation_note"] and "decision" not in [c.lower() for c in cols]
-    assert cols[-6] == "scored_by" and len(cols) == len(set(cols))
+    assert cols[-7] == "scored_by" and cols[-6] == "priority" and len(cols) == len(set(cols))
 
 
 def test_ai_items_show_both_scores_the_method_the_lane_and_the_adaptation_and_primary_items_say_primary():
@@ -352,7 +352,7 @@ def test_a_product_that_leaves_the_feed_is_archived_never_deleted_and_comes_back
 
 def test_the_sync_calls_the_archive_and_prints_its_counts_and_a_blocked_fetch_changes_nothing():
     src = (ROOT / "contentintel" / "sync.py").read_text(encoding="utf-8")
-    assert "archive_mod.update(store, brand.slug, prev, records, now)" in src and "archive_mod.line(" in src
+    assert "archive_mod.update(store, brand.slug, prev, records, now, registry)" in src and "archive_mod.line(" in src
     assert src.index("if gate.status == \"fail\":") < src.index("archive_mod.update(")          # a failed completeness check returns before anything is archived
     push = (ROOT / ".github" / "scripts" / "push-with-retry.sh").read_text(encoding="utf-8")
     assert "git ls-remote origin" in push and "PUSHED SHA" in push
