@@ -11,7 +11,7 @@ import yaml
 FEATURES = ("collect", "voice", "acceptance", "inspiration", "other")
 ALIASES = {"observatory": "other", "reviews": "other", "research": "other", "sessions_read": "other", "footage": "collect", "facebook": "collect", "reddit": "collect", "reddit_backup": "collect"}
 DEFAULTS = {"enabled": True, "total": 3625, "explicit_reserves": False, "reserve": {"collect": 1200, "voice": 700, "acceptance": 400, "inspiration": 200, "other": 200},
-            "surplus": 200, "items_per_key": 725, "borrow_cap_per_run": 1.0, "lend_fraction": 1.0, "release_unused_days_before_month_end": 3,
+            "surplus": 200, "items_per_key": 725, "items_per_usd": 145, "live_total": True, "borrow_cap_per_run": 1.0, "lend_fraction": 1.0, "release_unused_days_before_month_end": 3,
             "prefetch_skip": True, "query_cooldown_hours": 20, "require_route_reason": True, "yield_throttle": True, "cost_per_kept_ceiling_usd": 1.0, "yield_floor": 0.5, "yield_min_runs": 3}          # FOLLOW-UP 58: ladder switches, ALL ON by default (owner turns one off here)
 CONFIG = str(Path(__file__).resolve().parent.parent / "apify_gateway.yaml")
 _ACTIVE = [None]
@@ -50,10 +50,10 @@ def load_config(path=CONFIG):
     except (OSError, yaml.YAMLError):
         data = {}
     given = data.get("gateway") or {}
-    for key in ("enabled", "explicit_reserves"):
+    for key in ("enabled", "explicit_reserves", "live_total"):
         if isinstance(given.get(key), bool):
             cfg[key] = given[key]
-    for key in ("total", "surplus", "release_unused_days_before_month_end", "items_per_key"):
+    for key in ("total", "surplus", "release_unused_days_before_month_end", "items_per_key", "items_per_usd"):
         if isinstance(given.get(key), int) and not isinstance(given.get(key), bool) and given[key] >= 0:
             cfg[key] = given[key]
     if isinstance(given.get("lend_fraction"), (int, float)) and 0 <= given["lend_fraction"] <= 1:
@@ -113,10 +113,40 @@ class Decision:
         self.from_reserve, self.from_surplus, self.released, self.line, self.blocked = from_reserve, from_surplus, released, line, blocked
 
 
+_LIVE = {"done": False, "left_usd": None, "keys": 0, "ended": 0, "used0": 0}
+
+
+def reset_live():
+    _LIVE.update({"done": False, "left_usd": None, "keys": 0, "ended": 0, "used0": 0})
+
+
+def live_total(cfg, usage, month, today, environ=None, client_factory=None):
+    """FOLLOW-UP 62 item 2: the month's item cap from what the keys HOLD, read once per run from Apify (live_readings): items already used this month + (money left on the keys whose cycle has not ended) x items_per_usd.
+    No key count and no dollar total is written in code: a key that lapses or is added changes the cap by itself, and the cap never pauses a feature while credit remains. None when no key could be read
+    (then the configured `total` stands and the line says so)."""
+    if not cfg.get("live_total", True):
+        return None
+    if not _LIVE["done"]:
+        _LIVE["done"] = True
+        rd = live_readings(cfg, environ, client_factory)
+        got = [r for r in rd.values() if isinstance(r, dict)]
+        if got:
+            day = str(today)[:10]
+            live = [r for r in got if not (r.get("ends") and r["ends"] < day)]
+            _LIVE.update({"left_usd": sum(max(0.0, r["limit"] - r["used"]) for r in live), "keys": len(got), "ended": len(got) - len(live), "used0": int(total_used(usage, month))})          # the items used BEFORE the read: the money read is what was left at that moment
+    if _LIVE["left_usd"] is None:
+        return None
+    return int(_LIVE["used0"]) + int(_LIVE["left_usd"] * float(cfg.get("items_per_usd", 145)))
+
+
 def preflight(feature, ask, usage, month, today, cfg=None, total=None):
     """How many of `ask` items this feature may read now, from its own reserve first and then from the surplus, and one plain line saying so."""
     cfg = cfg or load_config()
     feature = canonical(feature)
+    live = live_total(cfg, usage, month, today) if cfg.get("enabled", True) else None
+    configured_total = total if total is not None else cfg["total"]
+    if live is not None:
+        total = live                                                                           # FOLLOW-UP 62 item 2: the cap IS what the live keys hold; the configured number is only the fallback
     reserves, surplus_total = plan(cfg, total)
     cap_total = int(total if total is not None else cfg["total"])
     hard_left = max(0, cap_total - total_used(usage, month))
@@ -148,6 +178,8 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
             + (f", {released} released from unused reserves in the last {cfg['release_unused_days_before_month_end']} days of the month" if released else "") + f"); all Apify use {total_used(usage, month):g} of {cap_total}"
             + (f"; {unowned} item(s) counted before the gateway or with no feature named are spread over the reserves" if unowned else "")
             + f"; reserves left {sum(max(0, reserves[f] - used[f]) for f in FEATURES)} + surplus left {surplus_left - released} = {sum(max(0, reserves[f] - used[f]) for f in FEATURES) + surplus_left - released} against the cap's {hard_left} left)")
+    line += (f"; cap from the LIVE keys: {_LIVE['keys']} key(s) read, ${_LIVE['left_usd']:.2f} left on the keys whose cycle has not ended ({_LIVE['ended']} ended) x {cfg.get('items_per_usd', 145)} items per dollar + {_LIVE['used0']} used before the read = {cap_total} (the configured {configured_total} is only the fallback)"
+             if live is not None else f"; cap from the configured total {cap_total} (no Apify key could be read in this run, so nothing live is known)")
     if blocked or allowed < ask:
         why = (f"the month's whole cap is used up ({total_used(usage, month):g} of {cap_total})" if hard_left <= 0 else
                f"{feature} has used {used[feature]:g} of its {reserves[feature]} reserve and the surplus cannot cover the rest")

@@ -46,6 +46,16 @@ def scope_line(args, slugs, stage):
     return f"secondary scope: {stage}: brand input '{getattr(args, 'brand', 'all')}' -> brands touched: {', '.join(slugs) or 'none'}" + ("" if ok else f"  !! SCOPE LEAK: a single brand was asked but {len(slugs)} would run") + (" (single brand: items adapted for other brands are not read)" if one else " (all brands)")
 
 
+def unknown_brand(args):
+    """FOLLOW-UP 62 (Inspiration #24 said 'Brand prabhat; bank 0 entries'): a brand input that is not a folder of brands/ is refused BEFORE any work, naming the brands that exist. Nothing in this repository writes
+    brands/prabhat/...: a name that is not a real brand can only arrive as the dispatch input, and the run used to carry on with an empty bank for it. '' when the input is fine."""
+    brand = str(getattr(args, "brand", "all") or "all")
+    if brand == "all":
+        return ""
+    real = list_brand_slugs(args.brands_dir)
+    return "" if (brand in real or (Path(args.brands_dir) / brand).is_dir()) else f"brand '{brand}' is not a brand of this repository (brands/ holds: {', '.join(real) or 'none'}): nothing was run, nothing was saved. Dispatch again with one of these names or 'all'."
+
+
 def _slugs(args):
     return list_brand_slugs(args.brands_dir) if getattr(args, "brand", "all") == "all" else [args.brand]
 
@@ -257,6 +267,11 @@ def run_inspiration(args, store, now, client=None, archive=None):
     if not cfg["enabled"]:
         print("inspiration: switched off in inspiration.yaml")
         return 0
+    _bad = unknown_brand(args)
+    if _bad:
+        print(f"inspiration: {_bad}")
+        print(f"::error title=Unknown brand::{_bad}")
+        return 1
     slugs = _slugs(args)                                                                                     # FOLLOW-UP 61 item 9 (secondary scoping): a single brand input scopes the stage to THAT brand (it used to read every brand's folder and adapt for all of them, whatever the input)
     brands = [INS.brand_input(slug, args.data_dir, args.brands_dir) for slug in slugs]
     print(scope_line(args, slugs, "AI scout / inspiration"))                                              # FOLLOW-UP 61 (secondary scoping): the brand input and the brands this stage will touch, said before any work
@@ -422,6 +437,11 @@ def run_secondary_intake(args, store, now):
     if not cfg["enabled"]:
         print("secondary intake: switched off in quality.yaml")
         return 0
+    _bad = unknown_brand(args)
+    if _bad:
+        print(f"secondary intake: {_bad}")
+        print("SECONDARY_ADDED=0")
+        return 1
     refs, total = AS.load_inspiration(store.data_dir), 0
     print(scope_line(args, _slugs(args), "AI scout intake"))
     try:

@@ -671,7 +671,7 @@ def build_apify(environ):
     return Apify(tokens[0]) if len(tokens) == 1 else ApifyPool(tokens)
 
 
-KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 5.0, 20.0, 0.05      # Harish's stated budget: $5 per key per month, $20 across the four keys, nothing carried forward; a reading that differs is SAID, never acted on
+ALLOWANCE_TOLERANCE_USD = 0.05      # FOLLOW-UP 62 item 2: no fixed dollar allowance or key count is written here any more: the expected allowance is what the keys themselves report (their median), the total is the sum of what they report; nothing carried forward; a reading that differs is SAID, never acted on
 
 
 def identity_text(who):
@@ -700,12 +700,14 @@ def bounds_lines(readings, today="", identities=None):
     except ValueError:
         now = date.today()
     lines, live = [], [(n, r) for n, r in enumerate(readings, 1) if r is not None]
+    import statistics
+    typical = statistics.median([r["limit"] for _n, r in live]) if live else 0.0                       # FOLLOW-UP 62 item 2: 'expected' is what the readable keys typically report, not a number written in code
     soonest = min((r["ends"] for _n, r in live if r.get("ends") and r["limit"] - r["used"] >= MIN_CALL_USD), default="")
     for n, r in enumerate(readings, 1):
         if r is None:
             lines.append(f"  apify bounds key {n}{_who(identities, n)}: usage could not be read: no bound can be checked for this key (explicit)")
             continue
-        within = abs(r["limit"] - KEY_ALLOWANCE_USD) <= ALLOWANCE_TOLERANCE_USD
+        within = abs(r["limit"] - typical) <= ALLOWANCE_TOLERANCE_USD
         try:
             days = (date.fromisoformat(r["ends"]) - now).days if r.get("ends") else None
         except ValueError:
@@ -714,9 +716,9 @@ def bounds_lines(readings, today="", identities=None):
         left = r["limit"] - r["used"]
         spent_first = (" ; next to lapse with money left: spent first" if soonest and r.get("ends") == soonest and left >= MIN_CALL_USD
                        else f" ; ${max(0.0, left):.2f} is below the ${MIN_CALL_USD:.2f} smallest call: nothing is spent on this key" if left < MIN_CALL_USD else "")
-        lines.append(f"  apify bounds key {n}{_who(identities, n)}: allowance ${r['limit']:.2f} against the expected ${KEY_ALLOWANCE_USD:.2f}: " + ("within bounds" if within else "DIFFERENT (said only: no cap was changed)") + f"; ${max(0.0, r['limit'] - r['used']):.2f} left; {when}{spent_first}")
+        lines.append(f"  apify bounds key {n}{_who(identities, n)}: allowance ${r['limit']:.2f} against the typical ${typical:.2f} of the keys read: " + ("within bounds" if within else "DIFFERENT (said only: no cap was changed)") + f"; ${max(0.0, r['limit'] - r['used']):.2f} left; {when}{spent_first}")
     total = sum(r["limit"] for _n, r in live)
-    expected = KEY_ALLOWANCE_USD * max(1, len(readings))                                  # FOLLOW-UP 55: the expected total follows the number of keys given to this run ($5 each: 5 keys = $25)
+    expected = typical * max(1, len(readings))                                            # FOLLOW-UP 62 item 2: the total expected follows the keys' own typical allowance and the number of keys given to this run
     lines.append(f"  apify bounds total: ${total:.2f} across {len(live)} readable key(s) against the expected ${expected:.2f} for {len(readings)} key(s): " + ("within bounds" if len(live) == len(readings) and abs(total - expected) <= len(readings) * ALLOWANCE_TOLERANCE_USD else "not comparable or different (said only)"))
     return lines
 
