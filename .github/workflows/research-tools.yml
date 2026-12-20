@@ -54,6 +54,10 @@ on:
         description: "voice (research and competitors modes): also ask Apify's TikTok and Instagram scrapers (ON by default; needs APIFY_TOKEN; at most 40 items in the whole run and 60 a month for voice, never beyond the monthly Apify allowance in research.yaml (collectors.apify.monthly_items), which the Collect step and voice both draw from; each call has a cost ceiling Apify enforces: 0.50 dollars for TikTok, 0.25 for Instagram). Untick to switch it off"
         type: boolean
         default: true
+      cookie_reader:
+        description: "voice (research and competitors modes): also read TikTok and Instagram pages through the stored login sessions (ON by default; only after a live session check passed in the last 14 days; at most 3 pages per platform in a run)"
+        type: boolean
+        default: true
       use_scrapecreators:
         description: "Hand the ScrapeCreators key to the voice engine (OFF: owner decision 2026-12-16, cookies are the main route; its credits are spent)"
         type: boolean
@@ -182,6 +186,8 @@ jobs:
           KIND: ${{ inputs.kind }}
           DRY_RUN: ${{ inputs.dry_run }}
           USE_APIFY: ${{ inputs.apify }}
+          USE_COOKIE_READER: ${{ inputs.cookie_reader }}
+          OBSERVATORY_CONTACT: ${{ secrets.OBSERVATORY_CONTACT }}          # FOLLOW-UP 68: the browser worker is not started without a contact address (the same secret the Observatory and Acceptance use)
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
@@ -212,6 +218,13 @@ jobs:
               if [ -n "$TOPIC" ]; then args+=(--topic "$TOPIC"); fi
               if [ -n "$PEERS" ]; then args+=(--peers "$PEERS"); fi
               if [ "$USE_APIFY" = "false" ]; then args+=(--no-apify); fi
+              if [ "$USE_COOKIE_READER" = "false" ]; then args+=(--no-cookie-reader); fi
+              if [ "$USE_COOKIE_READER" != "false" ] && [ "$MODE" != "discover" ] && [ "$DRY_RUN" != "true" ] && { [ -n "$INSTAGRAM_SESSION_B64" ] || [ -n "$TIKTOK_SESSION_B64" ]; }; then          # FOLLOW-UP 68 - the isolated browser the session reader needs (the same steps Acceptance uses); a failed install is said and the reader then skips with its reason
+                if [ ! -x "$RUNNER_TEMP/scrapling-env/bin/python" ]; then
+                  python -m venv "$RUNNER_TEMP/scrapling-env" && "$RUNNER_TEMP/scrapling-env/bin/pip" install -q -r requirements-scrapling.txt && "$RUNNER_TEMP/scrapling-env/bin/python" -m patchright install --with-deps chromium || echo "voice cookie reader: the browser environment could not be installed; the reader will say so"
+                fi
+                if [ -x "$RUNNER_TEMP/scrapling-env/bin/python" ]; then export SCRAPLING_PYTHON="$RUNNER_TEMP/scrapling-env/bin/python"; fi
+              fi
               if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi ;;
             analyze) args=(analyze); if [ -n "$VIDEO_URL" ]; then args+=(--url "$VIDEO_URL" --comments --pace); fi ;;
             pool) args=(pool); if [ -d gateway-src ]; then args+=(--gateway-dir gateway-src); fi ;;
