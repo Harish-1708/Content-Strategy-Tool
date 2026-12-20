@@ -227,7 +227,7 @@ def test_the_budget_report_ends_with_the_cap_versus_money_line():
 
 def test_the_catch_map_workflow_writes_the_merged_file_only_when_slice_maps_were_found():
     text = _wf("sabotage-catch-map.yml")
-    assert "if files:" in text and "json.dump(merged, open(\"tests/sabotage/catch_map.json\", \"w\")" in text and "NO slice maps" in text
+    assert "if files and not unchanged:" in text and "json.dump(merged, open(\"tests/sabotage/catch_map.json\", \"w\")" in text and "NO slice maps" in text
 
 
 def test_a_cache_that_already_holds_tokens_is_not_counted_twice_when_saved(tmp_path):

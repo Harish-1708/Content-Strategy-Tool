@@ -205,9 +205,10 @@ def _tests_never_write_into_the_real_run_summary(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def _reset_the_live_apify_pool():
+def _reset_the_live_apify_pool(tmp_path, monkeypatch):
     """FOLLOW-UP 65 item 2: the live key count and dollars (apify_budget.set_live_pool) and the fallback notes are process-wide: every test starts from the fallback numbers and leaves nothing behind."""
     from contentintel import apify_budget as AB
+    monkeypatch.setenv("CONTENTINTEL_POOL_FILE", str(tmp_path / "_pool_last_known.json"))                 # FOLLOW-UP 67: the last-known pool file is per test, so no test reads another's pool
     AB.reset_live_pool()
     yield
     AB.reset_live_pool()
