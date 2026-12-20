@@ -264,4 +264,4 @@ def test_a_tidy_that_removes_137_rows_stays_far_below_the_write_quota(tmp_path, 
     report, error = one(swov, store, client)
     used = sum(len(w.write_calls) for w in sp.worksheets()) + len(sp.batches) - before
     assert error is None and len(row_ids(sp)) == 13 and used < 15 and "delete_rows" not in [c for w in sp.worksheets() for c in w.write_calls]
-    assert "removed 137 row(s)" in report.notes[-1]
+    assert any("removed 137 row(s)" in n for n in report.notes)

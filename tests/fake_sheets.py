@@ -70,6 +70,14 @@ class FakeWorksheet:
                 self._put(top + r, left + c, value)
 
     # -- the gspread surface the tool uses -------------------------------------------
+    def row_values(self, row, major_dimension=None, value_render_option=None):
+        """One row as a list (trailing empty cells dropped, as the real API does): FOLLOW-UP 65, the header proof reads the header row back with it."""
+        values = self.get_all_values(value_render_option=value_render_option)
+        got = list(values[row - 1]) if 0 < row <= len(values) else []
+        while got and got[-1] == "":
+            got.pop()
+        return got
+
     def get_all_values(self, range_name=None, value_render_option=None):
         live = self._live()
         if not live:
