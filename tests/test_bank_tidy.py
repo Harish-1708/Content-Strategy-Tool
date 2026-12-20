@@ -468,7 +468,7 @@ def test_the_rows_of_removed_items_are_deleted_from_the_sheet(store_in_tmp, swov
     remove(store, ["IB-0002"])
     report, error = one(swov, store, client)
     assert error is None and row_ids(sp) == ["IB-0001", "IB-0003"]
-    assert "Idea Bank: removed 1 row(s) of items that were copies, the brand's own content or not relevant enough" in report.lines()[-1]
+    assert "Idea Bank: removed 1 row(s) of items that were copies, the brand's own content or not relevant enough" in "\n".join(report.lines())                    # FOLLOW-UP 65: the Methods proof note is the last line now, so the tidy note is looked for among all of them
 
 
 def test_a_row_a_person_wrote_on_is_never_deleted(store_in_tmp, swov):
@@ -484,8 +484,7 @@ def test_a_row_a_person_wrote_on_is_never_deleted(store_in_tmp, swov):
     remove(store, ["IB-0001", "IB-0002", "IB-0003"])
     report, _ = one(swov, store, client)
     assert row_ids(sp) == ["IB-0001", "IB-0002"]
-    assert report.notes[-1].endswith("removed 1 row(s) of items that were copies, the brand's own content or not relevant enough; kept 2 row(s) you had written a Decision or Notes on") or \
-        "kept 2 row(s) you had written a Decision or Notes on" in report.notes[-1]
+    assert any(n.endswith("removed 1 row(s) of items that were copies, the brand's own content or not relevant enough; kept 2 row(s) you had written a Decision or Notes on") or "kept 2 row(s) you had written a Decision or Notes on" in n for n in report.notes)
 
 
 def test_rows_are_deleted_from_the_bottom_so_none_is_missed(store_in_tmp, swov):

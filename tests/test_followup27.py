@@ -395,7 +395,7 @@ def test_the_apify_budget_command_prints_the_reconciliation(monkeypatch, tmp_pat
         def usages(self):
             return READINGS
     monkeypatch.setattr(RT.apify_mod, "build_apify", lambda environ: Client())
-    monkeypatch.setattr(RT.apify_mod, "budget_report", lambda client: (["Apify budget this cycle: x"], 3.55))
+    monkeypatch.setattr(RT.apify_mod, "budget_report", lambda client, today="": (["Apify budget this cycle: x"], 3.55))
     store = Store(tmp_path / "data")
     usage = store.load_usage()
     usage["apify_daily"] = {"2026-11-15": 1428}

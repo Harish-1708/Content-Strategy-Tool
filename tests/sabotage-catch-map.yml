@@ -1,0 +1,143 @@
+# FOLLOW-UP 59: the FULL catch map. After a Tests run that included the full sabotage check, this merges every observatory slice's catch map (which test file caught each deliberate bug)
+# into ONE tests/sabotage/catch_map.json and commits it, so the next run tries each bug against its own catching file first. It never changes a test or the code, never fails a Tests run, and
+# does nothing when the Tests run had no slice maps. Actions > Sabotage catch map (it also starts by itself when a Tests run finishes on main).
+name: Sabotage catch map
+
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "The Tests run to read the slice maps from (its number in the address bar). Blank = the latest finished Tests run."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+# FOLLOW-UP 62 item 3 (catch-map #6 was cancelled by the scheduled Catalogue #165: ONE pending run per group, and this workflow shared the catalogue-data group): it has its OWN group now. It writes only
+# tests/sabotage/catch_map.json (no catalogue data), so it never needs the catalogue lock; two catch-map runs queue against each other only, a Catalogue sync can no longer displace it, and
+# push-with-retry.sh handles a push that races a sync.
+concurrency:
+  group: sabotage-catch-map
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion != 'cancelled') }}          # FOLLOW-UP 65 item 6: a cancelled push run (the older push of a package pushed in parts) never starts a merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Queue proof (this workflow's own group, and how long this run waited)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          # FOLLOW-UP 63 (catch-map own group proof): reads the group from THIS workflow file and the run's own queue time, so the summary shows that the merge neither shares the catalogue-data lock nor waited for it.
+          set +e
+          grp="$(grep -m1 '^  group:' .github/workflows/sabotage-catch-map.yml | sed 's/^  group: *//')"
+          created="$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID" --jq '.created_at' 2>/dev/null)"
+          started="$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID" --jq '.run_started_at' 2>/dev/null)"
+          waited="unknown"
+          if [ -n "$created" ] && [ -n "$started" ]; then waited="$(( $(date -u -d "$started" +%s) - $(date -u -d "$created" +%s) )) s"; fi
+          inprog="$(gh api "repos/$REPO/actions/runs?status=in_progress&per_page=50" --jq '[.workflow_runs[].name] | length' 2>/dev/null || echo '?')"
+          { echo "### Catch map queue proof"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "QUEUE GROUP: $grp (its own group: $( [ "$grp" = "catalogue-data" ] && echo 'NOT PROVEN, it is the catalogue-data group again' || echo 'PROVEN, it is not catalogue-data, so a Catalogue sync cannot cancel or delay this merge'))"
+            echo "QUEUE WAIT: this run waited $waited between being created and starting; $inprog run(s) of any workflow are in progress now"
+            # FOLLOW-UP 64 item 6: GitHub keeps ONE waiting run per group and cancels the older waiting one SILENTLY when a newer run of the group arrives; this run says so when it took such a place
+            since3="$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)"
+            replaced="$(gh api "repos/$REPO/actions/runs?status=cancelled&per_page=30&created=>=$since3" --jq ".workflow_runs[] | select(.name == \"Sabotage catch map\" and .id != $GITHUB_RUN_ID and .created_at < \"$created\") | [.run_number, .event, .created_at] | @tsv" 2>/dev/null)"
+            if [ -n "$replaced" ]; then
+              while IFS=$'\t' read -r rn rev rat; do
+                [ -z "$rn" ] && continue
+                echo "REPLACED: Sabotage catch map #$rn ($rev, created $rat) was cancelled while it waited, because GitHub keeps one waiting run per group and this run took its place. Nothing was merged by #$rn. This run merges the Tests run it names or, with none named, the latest finished Tests run on main; if #$rn was waiting for a DIFFERENT Tests run, dispatch Sabotage catch map once with that Tests run's number."
+              done <<< "$replaced"
+            else
+              echo "REPLACED: no earlier catch-map run was cancelled while waiting in the last 3 hours (nothing was displaced by this run)"
+            fi
+          } | bash .github/scripts/result-first-tee.sh
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Merge the slice maps into one catch map
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+        shell: bash
+        run: |
+          # FOLLOW-UP 65 item 6 (catch-map #22 to #25 were Success and merged 0 slice files: they ran on every push part, before any full sabotage run had produced slice maps): the merge reads the Tests run it was started for, and when that run has NO slice maps it
+          # looks back for the newest FINISHED Tests run on main that has them (for example the full sabotage run), says which run it used, and never presents a merge with no slice files as proof.
+          set +e
+          mkdir -p obs-slices
+          if [ -z "$RUN_ID" ]; then RUN_ID="$(gh run list --workflow Tests --branch main --status completed --limit 1 --json databaseId --jq '.[0].databaseId')"; fi
+          slices_of() { gh api "repos/$REPO/actions/runs/$1/artifacts?per_page=100" --jq '[.artifacts[] | select((.name | startswith("sabotage-obs-slice-")) and (.expired | not))] | length' 2>/dev/null; }
+          n="$(slices_of "$RUN_ID")"
+          note="the Tests run this merge was started for"
+          if [ "${n:-0}" = "0" ]; then
+            echo "catch map: Tests run id $RUN_ID has NO slice maps (it was not a full sabotage run, or it was cancelled); looking back for the newest finished Tests run on main that has them"
+            for id in $(gh run list --workflow Tests --branch main --status completed --limit 40 --json databaseId --jq '.[].databaseId' 2>/dev/null); do
+              c="$(slices_of "$id")"
+              if [ "${c:-0}" != "0" ]; then RUN_ID="$id"; n="$c"; note="the newest finished Tests run on main that has slice maps (the run this merge was started for had none)"; break; fi
+            done
+          fi
+          num="$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '.run_number' 2>/dev/null)"
+          if [ "${n:-0}" = "0" ]; then
+            { echo "CATCH MAP SOURCE: none: no finished Tests run on main with slice maps was found in the last 40 runs"
+              echo "CATCH MAP RESULT: NO-OP, PARTLY: nothing was merged; this is NOT proof that the catch map is complete (run the full sabotage Tests, then this workflow)"
+              echo "::warning title=Catch map not merged::no slice maps found: nothing merged"; } | bash .github/scripts/result-first-tee.sh
+            exit 0
+          fi
+          echo "catch map: reading the slice maps of Tests #$num (run id $RUN_ID): $n slice artifact(s)"
+          gh run download "$RUN_ID" -p 'sabotage-obs-slice-*' -D obs-slices 2>&1 | tail -3
+          RUN_ID="$RUN_ID" RUN_NUM="$num" NOTE="$note" python - <<'PY' 2>&1 | bash .github/scripts/result-first-tee.sh
+          import datetime, glob, json, os
+          merged = json.load(open("tests/sabotage/catch_map.json")) if glob.glob("tests/sabotage/catch_map.json") else {}
+          before = len(merged)
+          files = sorted(glob.glob("obs-slices/*/catch_map.json"))
+          try:
+              last = json.load(open("tests/sabotage/catch_map_source.json"))
+          except (OSError, ValueError):
+              last = {}
+          print(f"CATCH MAP SOURCE: Tests #{os.environ['RUN_NUM']} (run id {os.environ['RUN_ID']}), {os.environ['NOTE']}")
+          for f in files:
+              merged.update(json.load(open(f)))
+          if files:
+              json.dump(merged, open("tests/sabotage/catch_map.json", "w"), indent=1, sort_keys=True)
+              json.dump({"run_id": os.environ["RUN_ID"], "run_number": os.environ["RUN_NUM"], "slice_files": len(files), "bugs": len(merged), "merged_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}, open("tests/sabotage/catch_map_source.json", "w"), indent=1, sort_keys=True)
+          same = str(last.get("run_id")) == os.environ["RUN_ID"]
+          if not files:
+              print("CATCH MAP RESULT: NO-OP, PARTLY: the run has slice artifacts but no catch_map.json inside them; nothing changed and this is NOT proof")
+          else:
+              print(f"CATCH MAP RESULT: MERGED {len(files)} slice file(s) from Tests #{os.environ['RUN_NUM']}: {len(merged)} bug(s) mapped to the test file that catches each ({before} before)" + (" (this Tests run was already merged earlier: the same maps were applied again, nothing new)" if same else ""))
+          PY
+
+      - name: Save the data
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "sabotage-catch-map"
+          git config user.email "sabotage-catch-map@users.noreply.github.com"
+          git add tests/sabotage/catch_map.json
+          [ -f tests/sabotage/catch_map_source.json ] && git add tests/sabotage/catch_map_source.json
+          if git diff --cached --quiet; then
+            echo "No catch map changes to save."
+          else
+            git commit -m "Sabotage catch map $(date -u +%Y-%m-%dT%H:%MZ)"
+            bash .github/scripts/push-with-retry.sh
+          fi
+
+      - name: Keep the unsaved data (only when the save failed)
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unsaved-data
+          path: unsaved-data/
+          if-no-files-found: ignore
+          retention-days: 14

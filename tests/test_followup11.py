@@ -424,7 +424,7 @@ def test_a_voice_run_whose_every_ask_was_refused_says_that_no_call_was_made():
 
 def test_collect_prints_the_money_apify_has_left_whenever_apify_can_be_used(monkeypatch):
     from contentintel import cli
-    monkeypatch.setattr(cli, "apify_budget_lines", lambda apify: ["Apify budget: $12.40 left on the best key", "Apify keys: 2"])
+    monkeypatch.setattr(cli, "apify_budget_lines", lambda apify, today="": ["Apify budget: $12.40 left on the best key", "Apify keys: 2"])
     seen = []
     cli._print_apify_budget(object(), "apify", out=seen.append)
     assert seen == ["Apify budget: $12.40 left on the best key", "Apify keys: 2"]
