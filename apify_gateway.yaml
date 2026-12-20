@@ -4,6 +4,8 @@
 gateway:
   enabled: true
   total: 3625                  # FOLLOW-UP 55 (owner decision 2026-12-18: five keys x $5 = $25 a month, do not pause): 725 items a key x 5 keys. Was 2900 for four keys. Every reserve below is re-split in the same proportions (explicit_reserves false): collect 1500, voice 875, acceptance 500, inspiration 250, other 250, surplus 250
+  items_per_usd: 145           # FOLLOW-UP 62 item 2: items one dollar buys (the cap is derived LIVE from the money the keys hold x this rate; no key count or dollar total is assumed in code)
+  live_total: true             # ON: read each key's money and cycle end from Apify once per run and use it as the cap; false = the configured total below
   items_per_key: 725           # total = items_per_key x the number of keys listed below (a test keeps the two in step)
   explicit_reserves: false     # true: use the numbers below as written, whatever the total
   reserve:

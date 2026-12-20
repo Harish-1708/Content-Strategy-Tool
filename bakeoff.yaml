@@ -22,7 +22,7 @@ engines:
     timeout: 60
   agent_browser:
     label: agent-browser, public pages only (its logged-in sessions trial is separate and comes later, under the session caps)
-    command: "sh -c 'agent-browser open {url} >/dev/null && agent-browser get html html'"      # README: `agent-browser open <url>` then `agent-browser get html <selector>`; installed by the workflow (npm install -g agent-browser; agent-browser install --with-deps)
+    command: "bash .github/scripts/agent-browser-read.sh {url}"      # README: `agent-browser open <url>` then `agent-browser get html <selector>`; installed by the workflow (npm install -g agent-browser; agent-browser install --with-deps)
     timeout: 90
 
 # FOLLOW-UP 54: the completeness check. The chain still takes the first usable engine (speed), then one cheap second read by the next fast engine; when that read has clearly more visible words the fuller read is taken
