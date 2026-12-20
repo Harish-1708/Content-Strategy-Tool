@@ -229,7 +229,7 @@ jobs:
           if [ "$INCLUDE_MAYBE" = "true" ]; then args+=(--include-maybe); fi
           if [ "$FRAMING_ONLY" = "true" ]; then args+=(--relabel); fi
           { echo "### Brief"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel brief "${args[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
+          { echo "Brief inputs: brand=$BRAND rules=${BRIEF:-default} kind=${KIND:-auto} ask=${#ASK} characters request=${REQUEST_ID:-none} revise=${REVISE:-no}"; python -m contentintel brief "${args[@]}"; } 2>&1 | bash .github/scripts/result-first-tee.sh          # FOLLOW-UP 60 item 12: the summary names the inputs the brief really ran with
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

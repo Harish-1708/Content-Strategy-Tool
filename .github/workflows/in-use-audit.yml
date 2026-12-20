@@ -26,4 +26,5 @@ jobs:
           python -m contentintel.creative_plan 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           python -m contentintel.browser_accounts 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           python -m contentintel.rows_ledger 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
+          python -m contentintel.wiring_audit 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?       # FOLLOW-UP 60 item 10: wired caller (file:line) vs live-run evidence; flags TEST-ONLY / ORPHAN modules
           exit "$code"

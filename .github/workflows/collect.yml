@@ -179,8 +179,22 @@ jobs:
           cache-dependency-path: |
             requirements.txt
             requirements-browser.txt
+            requirements-embeddings.txt
 
       - run: pip install -r requirements.txt
+
+      - name: Local embedding backup (model cached between runs)        # FOLLOW-UP 60 item 6: used only when Jina, Cloudflare and Voyage cannot answer; a failure here never stops the run
+        id: embed-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/fastembed
+          key: fastembed-bge-small-en-v1.5-v1
+
+      - name: Install the local embedding backup
+        shell: bash
+        run: |
+          pip install -q -r requirements-embeddings.txt && echo "local embedding backup: fastembed installed (model cache hit: ${{ steps.embed-cache.outputs.cache-hit || 'false' }})" || echo "::warning title=Local embeddings::fastembed could not be installed; the local backup is not available in this run (Jina, Cloudflare and Voyage are unaffected)"
+          echo "FASTEMBED_CACHE_PATH=$HOME/.cache/fastembed" >> "$GITHUB_ENV"
 
       - name: Set up the free provider pool
         uses: ./.github/actions/ai-pool

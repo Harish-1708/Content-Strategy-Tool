@@ -34,6 +34,7 @@ jobs:
               [ "$event" = "schedule" ] && echo "$name" >> "$RUNNER_TEMP/qw/requeue.txt"
               case "$event" in schedule) kind="a SCHEDULED run";; workflow_dispatch) kind="a person's manual dispatch";; push) kind="a run started by a code push (not a person's dispatch)";; *) kind="a run started by the '$event' event";; esac
               echo "LOST: $name #$num ($kind, created $created) was cancelled while waiting: no job ever started, nothing was done, nothing was saved." | tee -a "$RUNNER_TEMP/qw/lost.txt"
+              if [ "$event" = "schedule" ]; then echo "  VERDICT for $name #$num: restartable: it carried no inputs, so this watcher starts it again (once per workflow, when none is waiting)." | tee -a "$RUNNER_TEMP/qw/lost.txt"; else echo "  VERDICT for $name #$num: NOT restartable by this watcher: GitHub does not keep a dispatch's inputs, so dispatch it again by hand; nothing was lost except the run itself." | tee -a "$RUNNER_TEMP/qw/lost.txt"; fi
               # FOLLOW-UP 52: a lost run is ALWAYS listed above; the yellow annotation is raised only for one created in the last 26 hours (a daily check), so the same old runs do not warn again every day
               if [ "$(date -u -d "$created" +%s 2>/dev/null || echo 0)" -ge "$(date -u -d '26 hours ago' +%s)" ]; then echo "::warning title=Run lost in the queue::$name #$num ($kind) was cancelled before any job started"; fi
             fi

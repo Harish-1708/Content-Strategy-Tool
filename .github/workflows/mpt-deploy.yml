@@ -13,6 +13,9 @@ on:
 permissions:
   contents: read
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"          # FOLLOW-UP 60 item 8: the google-github-actions steps are still built for Node 20; they run on Node 24 like every other workflow
+
 jobs:
   deploy:
     if: inputs.host_ready == 'yes'
