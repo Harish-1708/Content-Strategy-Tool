@@ -111,6 +111,8 @@ def reset_run():
     del CALLS[:]
     del SKIPPED[:]
     KNOWN.clear()
+    del QSKIPPED[:]
+    del QDIRTY[:]                                  # a new run starts with nothing to persist
     BREAKER = Breaker()
     _CTX["trigger"] = None
     _CTX["persist"] = False
@@ -209,6 +211,90 @@ def prefetch(actor, payload, asked, enabled=True):
     return out, max(1, min(int(asked), per * kept)), len(skipped), f"route ladder: {len(skipped)} of {total} target(s) already in the Idea Bank: skipped before any spend"
 
 
+# ---- FOLLOW-UP 60 item 1: the QUERY MEMORY: a search or hashtag read names no page, so it cannot be skipped by address. What can be known before paying is how the SAME query did last time. -------------------
+QMEM = {}                                    # query key -> {"at": iso, "read": n, "new": n_not_known}; loaded once per run by load_query_memory, saved by persist_query_memory
+QSKIPPED = []                                # (actor, query key, hours since, new found): searches skipped before spend, for the route table
+QDIRTY = []
+
+
+def _qkey(actor, payload):
+    """A stable key for one search/hashtag read: the actor plus the payload without its size limits. None for a read that names specific pages (those are skipped by address in prefetch)."""
+    import json
+    if not isinstance(payload, dict) or any(isinstance(payload.get(k), list) and payload.get(k) for k in URL_KEYS):
+        return None
+    body = {k: v for k, v in payload.items() if not str(k).lower().startswith(("max", "limit", "result", "proxy", "download", "add"))}
+    return actor + "|" + json.dumps(body, sort_keys=True, default=str)[:400] if body else None
+
+
+def load_query_memory(data_dir="data"):
+    import json
+    from pathlib import Path
+    QMEM.clear()
+    try:
+        QMEM.update(json.loads((Path(data_dir) / "_shared" / "query_memory.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        pass
+    return len(QMEM)
+
+
+def persist_query_memory(data_dir="data"):
+    """Writes the query memory (only when this run changed it). Entries older than 60 days are dropped so the file stays small. Called from cli.main's finally, next to persist()."""
+    import json
+    from pathlib import Path
+    if not QDIRTY:
+        return 0
+    path = Path(data_dir) / "_shared" / "query_memory.json"
+    cut = (__import__("datetime").datetime.now(__import__("datetime").timezone.utc) - __import__("datetime").timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    keep = {k: v for k, v in QMEM.items() if str(v.get("at", "")) >= cut}
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(keep, indent=1, sort_keys=True), encoding="utf-8")
+    except OSError:
+        return 0
+    return len(keep)
+
+
+def _hours_since(iso, now_iso):
+    import datetime as dt
+    try:
+        a = dt.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ")
+        b = dt.datetime.strptime(now_iso, "%Y-%m-%dT%H:%M:%SZ")
+        return (b - a).total_seconds() / 3600.0
+    except (TypeError, ValueError):
+        return None
+
+
+def query_skip(actor, payload, cooldown_hours, now_iso):
+    """(skip, line): a search/hashtag read whose LAST read (within `cooldown_hours`) found nothing new for the bank is not paid for again yet: the same query, asked again soon, returns the same posts.
+    A query never read before, one that found something new last time, or one older than the cooldown is read as usual. cooldown_hours 0 switches it off (apify_gateway.yaml query_cooldown_hours)."""
+    key = _qkey(actor, payload)
+    if not key or not cooldown_hours or not QMEM:
+        return False, ""
+    last = QMEM.get(key)
+    if not last:
+        return False, ""
+    hrs = _hours_since(last.get("at", ""), now_iso)
+    if hrs is None or hrs >= float(cooldown_hours) or int(last.get("new", 1)) > 0:
+        return False, ""
+    QSKIPPED.append((actor, key, round(hrs, 1), int(last.get("new", 0))))
+    return True, f"route ladder: the same search for {actor} was read {hrs:.1f} h ago and found {last.get('new', 0)} new post(s) of {last.get('read', 0)}: skipped before any spend (it is asked again after {cooldown_hours} h; apify_gateway.yaml query_cooldown_hours)"
+
+
+def query_note(actor, payload, got, now_iso):
+    """After a search/hashtag read: remember when it was read, how many posts came back and how many of them the Idea Bank did NOT already hold."""
+    key = _qkey(actor, payload)
+    if not key or got is None:
+        return
+    rows = list(got or [])
+    new = 0
+    for r in rows:
+        u = r.get("url") or r.get("postUrl") or r.get("webVideoUrl") or r.get("inputUrl") if isinstance(r, dict) else None
+        if not u or _addr(u) not in KNOWN:
+            new += 1
+    QMEM[key] = {"at": now_iso, "read": len(rows), "new": new}
+    QDIRTY.append(key)
+
+
 def gate(actor):
     """(allowed, line): the circuit breaker. An actor that hit walls/challenges twice this run is not asked again (never hammered)."""
     if BREAKER is not None and not BREAKER.allowed(actor, "apify"):
@@ -235,10 +321,20 @@ def after(exc=None, got=None):
     return trouble
 
 
+def _qskip_lines():
+    """The per-lane count of searches skipped before spend by the query memory (printed under the route table)."""
+    if not QSKIPPED:
+        return ["route ladder: 0 search(es) skipped before spend by the query memory this run"]
+    lanes = {}
+    for actor, _k, _h, _n in QSKIPPED:
+        lanes[actor] = lanes.get(actor, 0) + 1
+    return [f"route ladder: {len(QSKIPPED)} search(es) skipped before spend by the query memory (same query, nothing new last time): " + ", ".join(f"{a} x{n}" for a, n in sorted(lanes.items()))]
+
+
 def table_lines():
     """The route table for the summary: one row per (feature, actor, reason) with calls, items asked and read, then the count of reads with no declared reason."""
     if not CALLS:
-        return ["route table: no Apify read was made this run (the cookie, free and browser routes answered)"]
+        return ["route table: no Apify read was made this run (the cookie, free and browser routes answered)"] + _qskip_lines()
     rows = {}
     for c in CALLS:
         k = (c["feature"], c["actor"], c["trigger"], c["allowed"])
@@ -259,7 +355,7 @@ def table_lines():
     un = sum(1 for c in CALLS if c["trigger"] == "UNCLASSIFIED")
     if un:
         lines.append(f"route table: {un} Apify read(s) came from a lane that declares no reason yet (UNCLASSIFIED): classify each from the route table of a live run")
-    return lines
+    return lines + _qskip_lines()
 
 
 def persist(data_dir="data", at=""):

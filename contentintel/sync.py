@@ -188,7 +188,7 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
         store.save_baseline(brand.slug, {"count": len(records), "confirmed_by": "automatic (the fetch was complete and the store's own data agrees)", "confirmed_at": now,
                                          "snapshot": path or (latest or {}).get("snapshot", ""), "previous_count": baseline["count"] if baseline else None})
         wrote.append("baseline")
-    arch = archive_mod.update(store, brand.slug, prev, records, now)                       # FOLLOW-UP 58: a product that left the feed is archived (never deleted); one that came back is restored
+    arch = archive_mod.update(store, brand.slug, prev, records, now, registry)                       # FOLLOW-UP 58: a product that left the feed is archived (never deleted); one that came back is restored
     if arch["archived"] or arch["restored"]:
         wrote.append(f"archive: {len(arch['archived'])} archived, {len(arch['restored'])} restored")
     if store.save_registry(brand.slug, registry):

@@ -3,7 +3,8 @@ Providers in order (the first that answers wins; a failure / 429 / out-of-allowa
   1. Jina  jina-embeddings-v3 (existing JINA_API_KEY; 256 dimensions, Matryoshka)   WIRED NOW
   2. Cloudflare Workers AI @cf/baai/bge-m3 (CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN)   WIRED, dormant until the Phase 2 Cloudflare account's two secrets exist
   3. Voyage AI (VOYAGE_API_KEY; slow fallback: 3 RPM without a payment method)   WIRED, dormant until the key exists
-  4. local bge/e5 on the runner: NOT wired (a model download on every run costs minutes; owner: me, only if 1-3 are exhausted in a live run)
+  4. LOCAL BAAI/bge-small-en-v1.5 (fastembed, ONNX, 384 dimensions, no key, no allowance)   WIRED (FOLLOW-UP 60 item 6): used only when 1-3 cannot answer; the workflow installs fastembed and caches the model
+     between runs (actions/cache on ~/.cache/fastembed), so the download is paid once. A run without fastembed installed simply has no local backup (said in the report line).
 Every vector is cached by sha256(text) + model + dimensions in data/_shared/embeddings.json, only NEW or CHANGED texts are embedded, and each run prints the provider used, the texts embedded vs cached and the tokens used against
 the free allowance (a local counter: Jina's own balance is not read here). Owner switch: quality.yaml duplicate_gate.layer_embedding (ON by default). Brand-agnostic."""
 import hashlib
@@ -20,6 +21,7 @@ PROVIDERS = (
     {"name": "jina", "model": "jina-embeddings-v3", "dims": 256, "env": ("JINA_API_KEY",)},
     {"name": "cloudflare", "model": "@cf/baai/bge-m3", "dims": 1024, "env": ("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN")},
     {"name": "voyage", "model": "voyage-3.5-lite", "dims": 512, "env": ("VOYAGE_API_KEY",)},
+    {"name": "local", "model": "BAAI/bge-small-en-v1.5", "dims": 384, "env": ()},
 )
 BATCH = 64
 
@@ -37,8 +39,9 @@ def cosine(a, b):
 
 
 class Embedder:
-    def __init__(self, env=None, cache_path=CACHE_PATH, post=None, cache_limit=6000):
+    def __init__(self, env=None, cache_path=CACHE_PATH, post=None, cache_limit=6000, local=None):
         self.env = os.environ if env is None else env
+        self._local, self._local_model = local, None                                    # `local`: a callable (texts) -> vectors, for tests; None = fastembed when it is installed
         self.path, self.post, self.limit = Path(cache_path), post or requests.post, cache_limit
         try:
             self.data = json.loads(self.path.read_text(encoding="utf-8"))
@@ -51,13 +54,29 @@ class Embedder:
         self.loaded_tokens = int(self.data.get("tokens_used", 0))
         self.loaded_n = len(self.data["vectors"])
 
+    def _local_ready(self):
+        if self._local is not None:
+            return True
+        import importlib.util
+        return importlib.util.find_spec("fastembed") is not None
+
     def available(self):
-        return [p for p in PROVIDERS if all((self.env.get(k) or "").strip() for k in p["env"]) and p["name"] not in self.dead]
+        return [p for p in PROVIDERS if all((self.env.get(k) or "").strip() for k in p["env"]) and p["name"] not in self.dead and (p["name"] != "local" or self._local_ready())]
 
     def _key(self, text, p):
         return f"{_h(text)}|{p['model']}|{p['dims']}"
 
+    def _call_local(self, p, texts):
+        if self._local is not None:
+            return [list(v) for v in self._local(list(texts))]
+        if self._local_model is None:
+            from fastembed import TextEmbedding                                        # imported only when the local backup is actually needed (the model is loaded from the cache the workflow restores)
+            self._local_model = TextEmbedding(model_name=p["model"], cache_dir=self.env.get("FASTEMBED_CACHE_PATH") or None)
+        return [[float(x) for x in v] for v in self._local_model.embed(list(texts))]
+
     def _call(self, p, texts):
+        if p["name"] == "local":
+            return self._call_local(p, texts)
         if p["name"] == "jina":
             r = self.post("https://api.jina.ai/v1/embeddings", headers={"Authorization": "Bearer " + self.env["JINA_API_KEY"].strip(), "Content-Type": "application/json"},
                           json={"model": p["model"], "task": "text-matching", "dimensions": p["dims"], "input": list(texts)}, timeout=60)
@@ -134,7 +153,9 @@ class Embedder:
     def report(self):
         left = max(0, FREE_ALLOWANCE_TOKENS - int(self.data.get("tokens_used", 0)))
         avail = self.available()
-        used = self.provider or (f"{avail[0]} (ready, not asked: nothing needed a vector in this run)" if avail else "none (no embedding key is set in this step: JINA_API_KEY, CLOUDFLARE_*, VOYAGE_API_KEY)")
+        used = self.provider or (f"{avail[0]['name']} (ready, not asked: nothing needed a vector in this run)" if avail else "none (no embedding key is set in this step: JINA_API_KEY, CLOUDFLARE_*, VOYAGE_API_KEY, and the local backup fastembed is not installed)")
+        if self.provider == "local" or any(p["name"] == "local" for p in avail):
+            used += f"; local backup {'USED' if self.provider == 'local' else 'ready'} (BAAI/bge-small-en-v1.5, 384 dimensions, cached by text+model+dimensions, its vectors are never compared with another model's)"
         return [f"embeddings: provider {used}; {self.embedded} text(s) embedded now, {self.cached} taken from the cache; tokens used so far {int(self.data.get('tokens_used', 0))}, about {left} of the {FREE_ALLOWANCE_TOKENS} free tokens left (a local counter); cache file {self.path} holds {len(self.data['vectors'])} vector(s) ({self.loaded_n} when this run started)"] + self.notes
 
 

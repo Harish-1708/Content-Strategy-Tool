@@ -660,6 +660,28 @@ class _JobClient:
         return getattr(self._routed, name)
 
 
+class _Sync:
+    """FOLLOW-UP 60 item 5 (thread-safe pool client): wraps one of the router's bookkeeping objects (usage ledger, health, review queue) so that every method call holds ONE lock. These calls only
+    update counters and lists (no network, no waiting), so the lock is held for microseconds; the slow part of a call (the provider's answer) is never inside it. Attributes pass straight through."""
+
+    def __init__(self, inner, lock):
+        object.__setattr__(self, "_inner", inner)
+        object.__setattr__(self, "_lock", lock)
+
+    def __getattr__(self, name):
+        got = getattr(self._inner, name)
+        if not callable(got):
+            return got
+
+        def locked(*a, **k):
+            with self._lock:
+                return got(*a, **k)
+        return locked
+
+    def __setattr__(self, name, value):
+        setattr(self._inner, name, value)
+
+
 class RoutedClaude:
     """A Claude-compatible client (complete, json_task, json_task_with_images and everything else the wrapped client has) that, for a purpose the owner routed gateway_first, asks the AI Gateway first and
     falls back to the wrapped client when the gateway has no usable answer. Modules keep calling the same three methods and need no change. Pictures always go to the wrapped client: the free providers
@@ -668,14 +690,27 @@ class RoutedClaude:
     def __init__(self, inner, purpose, stack_factory, now_fn):
         self.inner, self.purpose, self._factory, self._now = inner, purpose, stack_factory, now_fn
         self._stack, self.calls, self.notes = None, [], []
+        import threading
+        self._init_lock, self._local = threading.RLock(), threading.local()                 # FOLLOW-UP 60 item 5: the lazy start is done once however many workers ask, and each worker keeps its own "who answered last"
         self.allow_claude = True                      # F20 N12: False when the month's Claude allowance is used up: the free pool may still answer, Claude is not asked
         self.exclude_providers = ()                   # FOLLOW-UP 51: providers the next call must NOT use (a second opinion is asked of a different provider than the first answer)
-        self.last_route = ""                          # F14 item 13: who answered the last JSON call ("groq/llama-3.3", or "claude"), so a summary can name its judge
+
+    @property
+    def last_route(self):                             # F14 item 13: who answered the last JSON call ("groq/llama-3.3", or "claude"), so a summary can name its judge (per thread since FOLLOW-UP 60)
+        return getattr(self._local, "route", "")
+
+    @last_route.setter
+    def last_route(self, value):
+        self._local.route = value
 
     def __getattr__(self, name):                    # model, check, answer, prepare_prompt and anything else Claude offers
         return getattr(self.inner, name)
 
     def _router(self):
+        with self._init_lock:
+            return self._router_locked()
+
+    def _router_locked(self):
         if self._stack is None:
             try:
                 self._stack = self._factory() or False
@@ -685,6 +720,14 @@ class RoutedClaude:
                 self.notes.append(f"AI Gateway not available: {exc.__class__.__name__}: {str(exc)[:600]}")
                 self._stack = False
             if self._stack:
+                try:                                                                              # FOLLOW-UP 60 item 5: the router's counters and queues take turns (a single shared lock); the pacer already has its own
+                    import threading
+                    _lock = threading.RLock()
+                    for _name in ("usage", "health", "review"):
+                        if hasattr(self._stack[0], _name) and not isinstance(getattr(self._stack[0], _name), _Sync):
+                            setattr(self._stack[0], _name, _Sync(getattr(self._stack[0], _name), _lock))
+                except Exception:                                                                 # noqa: BLE001 - the unwrapped objects still work for one caller at a time
+                    pass
                 import atexit
                 atexit.register(self.close)
         return self._stack or None

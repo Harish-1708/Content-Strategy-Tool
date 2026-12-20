@@ -1705,6 +1705,29 @@ def cap_single_reference(brief, items, cap):
     return [f"single-reference cap: only ONE approved Idea Bank item exists, so the brief keeps {cap} concept(s) and drops {dropped} that would rest on the same reference (variety cannot be proven from one item); approve more items to get more concepts (setting brief_single_reference_max_concepts, 0 = no cap)"]
 
 
+def fill_from_concepts(brief, ask):
+    """FOLLOW-UP 60 item 12 (Brief #65: objective, audience and key_message came back as lines copied from the ask): before the ask-copy label, a field still empty is written from the brief's OWN
+    concepts: the key message from the angle most concepts share (the first concept's when none repeats), the audience from the audience the concepts name (else the one the ask names), the objective from
+    the ask's own goal sentence plus how many concepts answer it. Every such line is labelled 'written by the tool from the concepts'. Nothing is invented. Returns the notes."""
+    concepts = [c for c in (brief.get("concepts") or []) if isinstance(c, dict)]
+    if not concepts:
+        return []
+    one = lambda v: " ".join(str(v or "").split())                                                  # noqa: E731
+    angles = [one(c.get("angle") or c.get("big_idea") or c.get("idea")) for c in concepts if one(c.get("angle") or c.get("big_idea") or c.get("idea"))]
+    auds = [one(c.get("audience")) for c in concepts if one(c.get("audience"))]
+    goal = one(str(ask or "").replace("\n", " ").split(".")[0])[:200]
+    tag = "[written by the tool from the concepts] "
+    fills = {"key_message": (tag + (max(sorted(set(angles)), key=angles.count) if angles else ""))[:300] if angles else "",
+             "audience": (tag + max(sorted(set(auds)), key=auds.count))[:300] if auds else "",
+             "objective": f"{tag}{goal}: {len(concepts)} concept(s) answer it" if goal else ""}
+    done = []
+    for f, v in fills.items():
+        if v and not one(brief.get(f)):
+            brief[f] = v
+            done.append(f)
+    return [f"field(s) {', '.join(done)} were still empty after two short field calls: written from the brief's own concepts and labelled (nothing invented)"] if done else []
+
+
 def label_empty_fields(brief, ask):
     """FOLLOW-UP 57: an objective, audience or key message that is STILL empty after the one short field call is never left blank: the tool writes a plain line from the ask's own words and LABELS it as tool-written, so the brief carries no empty field and a person can see
     which lines the model did not write. Nothing is invented: the line is the ask itself (or the audience the ask names). Returns the notes."""
@@ -1871,6 +1894,9 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     def finish(brief, violations):
         """Everything done to a written brief before it is assessed: the offer, the customer quotes, the footage cuts. Used for the first version and for every automatic revision."""
         notes.extend(ask_missing_fields(brief, ask, brand.name, SR.for_job(claude_for(settings.brief_models[0]), "brief_revise"), budget))          # FOLLOW-UP 52: only the empty fields, one short call, BEFORE any whole-brief revision
+        if any(not " ".join(str(brief.get(f) or "").split()) for f in ("objective", "audience", "key_message")):                       # FOLLOW-UP 60 item 12: ONE more short call before any copy of the ask
+            notes.extend(ask_missing_fields(brief, ask, brand.name, SR.for_job(claude_for(settings.brief_models[0]), "brief_revise"), budget))
+        notes.extend(fill_from_concepts(brief, ask))
         notes.extend(label_empty_fields(brief, ask))                                                          # FOLLOW-UP 57: still empty after the short call: filled from the ask and labelled, never blank
         notes.extend(cap_single_reference(brief, items, getattr(settings, "brief_single_reference_max_concepts", 0)))                      # FOLLOW-UP 57: one approved item never carries 3 of 3 concepts
         notes.extend(derive_core_fields(brief, ask, for_person))                                              # FOLLOW-UP 50 D4: before the checks, so an empty field the tool can fill honestly is not reported as empty

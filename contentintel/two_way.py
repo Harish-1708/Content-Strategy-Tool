@@ -10,7 +10,17 @@ import json
 from pathlib import Path
 
 PRIMARY, SECONDARY = "PRIMARY (collectors and fixed methods)", "SECONDARY (AI loop)"
-KEEP_FROM = 30                                                                  # the Idea Bank's own line: a score below this is not kept
+KEEP_FROM = 30                                                                  # the fallback line when the Idea Bank's own setting cannot be read
+
+
+def keep_from():
+    """FOLLOW-UP 60 item 13 (KEEP_FROM): the line a score must reach to count as KEPT is the Idea Bank's own `min_relevance` (research.yaml > ideabank), the owner's control, not a number copied here
+    (it was a fixed 30 while the bank's line is 50, so a way could show 'kept' items the bank would have refused). Falls back to KEEP_FROM when the setting cannot be read."""
+    try:
+        from . import ideabank as _ib
+        return int(_ib.load_settings().min_relevance)
+    except Exception:                                                               # noqa: BLE001 - a settings problem never stops the report
+        return KEEP_FROM
 BUCKETS = ((0, 10), (10, 20), (20, 30), (30, 40), (40, 60), (60, 101))
 
 
@@ -42,6 +52,7 @@ def histogram(scores):
 def rollup(data_dir, slugs, since):
     """(lines, totals). `since` is the run's start time (ISO, UTC): an item counts as THIS run's when its added_at is not earlier."""
     lines, totals = [], {PRIMARY: [0, 0], SECONDARY: [0, 0]}
+    _line = keep_from()
     for slug in slugs:
         mine = [i for i in _items(data_dir, slug) if str(i.get("added_at") or "") >= since]
         by_way = {PRIMARY: [], SECONDARY: []}
@@ -49,7 +60,7 @@ def rollup(data_dir, slugs, since):
             by_way[way_of(it.get("method"))].append(it)
         parts = []
         for way, rows in by_way.items():
-            kept = [r for r in rows if r.get("state") != "removed" and (_score(r) or 0) >= KEEP_FROM]
+            kept = [r for r in rows if r.get("state") != "removed" and (_score(r) or 0) >= _line]
             totals[way][0] += len(rows)
             totals[way][1] += len(kept)
             names = {}
@@ -66,8 +77,8 @@ def rollup(data_dir, slugs, since):
         lines.append(f"{slug}: " + " | ".join(parts) + (f" | score spread of the {len(scores)} scored: {histogram(scores)}" if scores else " | nothing scored this run"))
         if not by_way[PRIMARY]:
             lines.append(f"{slug}: PRIMARY THIN: no new item reached the Idea Bank from the collectors. Either every row they read was already in the catalogue (the Idea Bank skips known rows), or a source returned nothing (see the route lines above: no handles, no channel found, a login wall, or off-topic rows set aside).")
-        elif not [r for r in by_way[PRIMARY] if (_score(r) or 0) >= KEEP_FROM]:
-            lines.append(f"{slug}: PRIMARY TOOK IN {len(by_way[PRIMARY])} BUT KEPT 0: every one scored under {KEEP_FROM}; the score spread above shows whether the scorer was low across the board (a scorer problem: see the 'scoring second opinion' line) or the items were really off-topic.")
+        elif not [r for r in by_way[PRIMARY] if (_score(r) or 0) >= _line]:
+            lines.append(f"{slug}: PRIMARY TOOK IN {len(by_way[PRIMARY])} BUT KEPT 0: every one scored under {_line}; the score spread above shows whether the scorer was low across the board (a scorer problem: see the 'scoring second opinion' line) or the items were really off-topic.")
     p, s = totals[PRIMARY], totals[SECONDARY]
     head = (f"Collect by method: {PRIMARY}: {p[0]} taken in, {p[1]} kept; {SECONDARY}: {s[0]} taken in, {s[1]} kept; "
             f"the primary way's result was saved (committed) in its own step before the secondary loop started" )

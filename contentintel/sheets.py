@@ -279,6 +279,17 @@ def _canon_tabs(brand, store, now, report):
         return []
 
 
+def _method_tabs(brand, store, now, report):
+    """FOLLOW-UP 60 item 4: the Methods tab (Primary against AI, counted from the brand's Idea Bank). Never stops the rest of the sheet."""
+    try:
+        from . import method_rollup as MR
+        bank = ib.normalise_bank(store.read_ideabank(brand.slug))
+        return [MR.sheet_tab(store.data_dir, brand.slug, bank)] if bank["items"] else []                 # the tab appears once the Idea Bank has items
+    except Exception as exc:                                                                   # noqa: BLE001
+        report.notes.append(f"Methods tab skipped: {exc}")
+        return []
+
+
 def _read_canon_decisions(spreadsheet, brand, store, now, report, dry_run):
     """Read the owner's Decision column in the Canon and Claims tabs (approve / reject, verified / blocked ...) and record it, before the tabs are rewritten. Only the owner can approve canon or verify a
     claim: this is the one place those decisions enter. Never stops the sheet update."""
@@ -914,7 +925,7 @@ def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=Non
     _read_competitor_decisions(spreadsheet, brand, store, now, report, dry_run)
     _read_controls(spreadsheet, brand, store, now, report, dry_run)
     _read_canon_decisions(spreadsheet, brand, store, now, report, dry_run)
-    for tab in _observatory_tabs(brand, store, now, report) + _canon_tabs(brand, store, now, report) + _controls_tabs(brand, store, now, report) + _connection_tabs(store, now, report) + _session_tabs(store, now, report) + _ai_tabs(store, now, report):     # what the competitor observatory has found, and how the AI providers are doing
+    for tab in _observatory_tabs(brand, store, now, report) + _method_tabs(brand, store, now, report) + _canon_tabs(brand, store, now, report) + _controls_tabs(brand, store, now, report) + _connection_tabs(store, now, report) + _session_tabs(store, now, report) + _ai_tabs(store, now, report):     # what the competitor observatory has found, and how the AI providers are doing
         ws = _ensure_tab(spreadsheet, tab["title"], report, dry_run, created)
         rows = {key: {c: _typed(c, _plain(row.get(c))) for c in tab["columns"]} for key, row in tab["rows_by_key"].items()}
         try:
@@ -937,7 +948,8 @@ def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=Non
                 report.notes.append(f"{tab['title']}: stale rows were not removed ({exc.__class__.__name__})")
 
     bank = ib.normalise_bank(store.read_ideabank(brand.slug))
-    shown = ib.sheet_rows(bank)
+    from . import gap_matrix as _gm                                                            # FOLLOW-UP 60 item 3: the owner's Use/Skip orders what is shown (read only)
+    shown = ib.sheet_rows(bank, _gm.owner_decisions(store.data_dir, brand.slug))
     gone = {i for i, it in bank["items"].items() if ib.state_of(it) != "kept"}      # copies, the brand's own, not relevant, or not scored yet
     ws = None
     if shown:                                    # items judged useful, waiting for a human decision
@@ -947,12 +959,17 @@ def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=Non
                     dry_run=dry_run, starter_manual=STARTER_MANUAL[IDEABANK])
         if ws is not None and not dry_run and IDEABANK in created:
             _decision_dropdown(spreadsheet, ws)
-        report.notes.append(_header_proof(ws, brand.slug, dry_run))
-    elif gone:
+    elif spreadsheet is not None:                          # FOLLOW-UP 60 item 4: also with nothing to show, the tab (if there is one) is found so its header can still be proved
         try:
             ws = _call(spreadsheet.worksheet, IDEABANK)
         except gspread.exceptions.WorksheetNotFound:
             ws = None
+        if ws is not None and not dry_run:                 # an older tab with nothing to show still gets the five columns at its END (header only; no row is touched)
+            try:
+                _sync_table(ws, tab=IDEABANK, columns=ib.IDEABANK_COLUMNS, rows_by_key={}, key_col="idea_id", report=report, dry_run=dry_run, starter_manual=STARTER_MANUAL[IDEABANK])
+            except Exception as exc:                                                   # noqa: BLE001 - never stops the update
+                report.notes.append(f"Idea Bank: header not refreshed ({exc.__class__.__name__})")
+    report.notes.append(_header_proof(ws, brand.slug, dry_run))                                # proof on EVERY update, 0 rows or not
     if ws is not None and gone and not dry_run:
         deleted, kept_rows = _prune_rows(spreadsheet, ws, "idea_id", gone)
         if deleted or kept_rows:

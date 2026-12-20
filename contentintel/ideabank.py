@@ -1682,7 +1682,7 @@ def rescue_items(bank, ids, drive=None):
 IDEABANK_COLUMNS = ["idea_id", "kind", "platform", "title", "handle", "url", "posted_at", "score", "fit", "idea", "format", "mechanism", "technique", "concept",
                     "summary", "how_to_use", "hook_line", "first_test", "audience", "channel", "risk", "topic", "region", "request_id", "likes", "comments", "shares", "views", "days_running",
                     "signal", "preview", "visual_hook", "look", "outlier", "sound", "pace", "people_say", "motion_idea", "drive_folder", "assets", "asset_note", "added_at", "scored_at", "method", "scored_by",
-                    "relevance_score", "resonance_score", "source_method", "lane", "adaptation_note"]       # FOLLOW-UP 58: appended at the END so every existing column and the owner's Decision column stay where they are
+                    "priority", "relevance_score", "resonance_score", "source_method", "lane", "adaptation_note"]       # FOLLOW-UP 58: appended at the END so every existing column and the owner's Decision column stay where they are
 
 
 def _num_or_blank(v):
@@ -1696,9 +1696,48 @@ def source_method(item):
     return "Primary"
 
 
-def sheet_rows(bank):
+def rank_kept(bank, decisions=None):
+    """FOLLOW-UP 60 item 3 (Stage 6 learning wired into ORDER): the kept items of one brand in the order they are worth the owner's time. Base = the item's own score; +10 when its mechanism is one the owner marked Use
+    (or approved) on other items of this brand, -10 when it is one the owner set aside; +5 per 20 points of resonance (the engagement proxy, 0 when unknown). Items the owner already decided are listed last
+    (nothing is waiting on them). Returns {idea_id: (rank, label)}; rank 1 is first. A pure ordering and a label: no item is removed or changed, and the owner's Decision is only READ."""
+    decisions = decisions or {}
+    kept = {i: it for i, it in bank["items"].items() if state_of(it) == "kept"}
+    mech = lambda it: _norm(it.get("mechanism") or it.get("hook_type"))                                  # noqa: E731
+    liked, disliked = {}, {}
+    for i, it in kept.items():
+        d = str(decisions.get(i, "")).lower()
+        if mech(it) and d in ("use", "approve", "approved"):
+            liked[mech(it)] = liked.get(mech(it), 0) + 1
+        elif mech(it) and d in ("skip", "reject", "rejected", "remove"):
+            disliked[mech(it)] = disliked.get(mech(it), 0) + 1
+    scored = {}
+    for i, it in kept.items():
+        d = str(decisions.get(i, "")).lower()
+        decided = d in ("use", "approve", "approved", "skip", "reject", "rejected", "remove", "maybe")
+        base, why = float(it.get("score") or 0), []
+        if mech(it) in liked:
+            base += 10
+            why.append(f"mechanism '{mech(it)}' is one you marked Use")
+        if mech(it) in disliked and mech(it) not in liked:
+            base -= 10
+            why.append(f"mechanism '{mech(it)}' is one you set aside")
+        res = it.get("resonance_score")
+        if isinstance(res, (int, float)) and not isinstance(res, bool):
+            base += 5 * (float(res) / 20.0)
+            why.append(f"resonance {int(res)}")
+        scored[i] = (decided, -base, i, "decided: " + d if decided else ("; ".join(why) or "by score"))
+    out = {}
+    for rank, i in enumerate(sorted(scored, key=lambda k: scored[k][:3]), start=1):
+        out[i] = (rank, scored[i][3])
+    return out
+
+
+def sheet_rows(bank, decisions=None):
     rows = {}
-    for idea_id, item in bank["items"].items():
+    ranks = rank_kept(bank, decisions)
+    order = sorted(bank["items"], key=lambda i: ranks.get(i, (10 ** 9, ""))[0])                    # ranked order: new rows are appended in it; rows already in the Sheet never move
+    for idea_id in order:
+        item = bank["items"][idea_id]
         if state_of(item) != "kept":                    # waiting to be scored, or removed: not shown
             continue
         m = item["metrics"]
@@ -1718,7 +1757,7 @@ def sheet_rows(bank):
                          "asset_note": item["asset_note"], "added_at": item["added_at"], "scored_at": item["scored_at"],
                          "method": item.get("method") or method_label(item.get("platform", ""), None, item) + " (earlier run: route not recorded)",
                          "scored_by": item.get("scored_by") or ("AI scoring (route not recorded)" if item.get("scored_at") else ""),
-                         "relevance_score": _num_or_blank(item.get("relevance_score", item.get("fit"))), "resonance_score": _num_or_blank(item.get("resonance_score")),
+                         "priority": f"{ranks[idea_id][0]} ({ranks[idea_id][1]})", "relevance_score": _num_or_blank(item.get("relevance_score", item.get("fit"))), "resonance_score": _num_or_blank(item.get("resonance_score")),
                          "source_method": source_method(item), "lane": item.get("lane_class") or item.get("lane", "") or "", "adaptation_note": item.get("adaptation_note", "") or ""}
     return rows
 

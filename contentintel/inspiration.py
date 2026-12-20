@@ -17,7 +17,7 @@ CONFIG = "inspiration.yaml"
 SHARED = Path("_shared") / "inspiration.json"
 KEEP = 80
 DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25, "min_judged": 8}, "youtube_queries_per_run": 5, "youtube_per_query": 6, "web_queries_per_run": 2, "web_per_query": 5, "web_sites": ["", "tiktok.com", "instagram.com"],
-            "max_minutes": 22, "find_minutes": 8, "scout_reserve_minutes": 3, "scout_enabled": True, "scout_angles": 6, "scout_queries_per_angle": 2, "scout_max_queries": 24, "scout_max_rounds": 2, "scout_follow_per_round": 4, "scout_per_query": 5, "scout_deadline_seconds": 240,
+            "max_minutes": 22, "find_minutes": 8, "scout_reserve_minutes": 3, "parallel_judges": 4, "scout_enabled": True, "scout_angles": 6, "scout_queries_per_angle": 2, "scout_max_queries": 24, "scout_max_rounds": 2, "scout_follow_per_round": 4, "scout_per_query": 5, "scout_deadline_seconds": 240,
             "scout_refresh_days": 7, "scout_drop_after": 3, "scout_recent_runs": 5, "scout_max_tokens": 1800, "scout_extra_judged": 24,
             "topup_min_fresh": 12, "topup_passes": 3}
 MARKETING_VERSION = 2                                                                # F27 2.3: a judgment made by an older prompt is made again (the first one gave 0.8 resonance to 77 of 80 references)
@@ -513,17 +513,38 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     aside_new = []
     audiences = audiences_text(brands)
     lines.append(f"inspiration: {len(refs)} reference(s) gathered; {len(refs) - len(fresh)} already kept" + (" or set aside" if gone else "") + f" in an earlier run (skipped); {len(fresh) - len(todo)} over this run's limit of {cfg['max_judged']} (not judged now, gathered again next run); {len(todo)} judged now")
-    acct = {"no_answer": 0, "fit_aside": 0, "market_aside": 0, "claims_aside": 0}                  # FOLLOW-UP 50 D7: every reference judged this run ends in exactly one of these, so the three counts printed below always add up
+    acct = {"no_answer": 0, "fit_aside": 0, "market_aside": 0, "claims_aside": 0, "time_cut": 0}                  # FOLLOW-UP 50 D7: every reference judged this run ends in exactly one of these, so the three counts printed below always add up
     _end = time.monotonic() + max(1.0, float(cfg.get("max_minutes", 22) or 22)) * 60                  # FOLLOW-UP 55 (Inspiration #20 ran past its 30-minute job cap and was cancelled with nothing saved): the run stops STARTING new work after max_minutes, keeps what it has and says what is left
     cut_at = None
-    for ref in todo:
-        if time.monotonic() > _end:
-            cut_at = ref["id"]
-            break
+    workers = max(1, int(cfg.get("parallel_judges", 4) or 1))                                    # FOLLOW-UP 60 item 5: bounded parallel judging (ON: 4 at a time; 1 = one by one, the owner sets it in inspiration.yaml); the pool client is thread-safe
+    lines.append(f"inspiration: judging {len(todo)} reference(s) on mechanism, up to {workers} at a time")
+
+    def _mech_of(ref):
         try:
-            mech = parse_mechanism(client.json_task(MECH_SYSTEM, f"Reference ({ref['source']}): {ref['title']}\n{ref['text']}\n{ref['url']}", 500))
+            return parse_mechanism(client.json_task(MECH_SYSTEM, f"Reference ({ref['source']}): {ref['title']}\n{ref['text']}\n{ref['url']}", 500)), None
         except Exception as exc:                                                              # noqa: BLE001
-            lines.append(f"inspiration: {ref['id']}: not judged ({exc.__class__.__name__})")
+            return None, exc
+
+    def _answers():
+        """(ref, mech, error) in the original order; the clock is checked before every group of `workers` calls, so a run still stops starting new work on time."""
+        nonlocal cut_at
+        from concurrent.futures import ThreadPoolExecutor
+        for g in range(0, len(todo), workers):
+            if time.monotonic() > _end:
+                cut_at = todo[g]["id"]
+                return
+            group = todo[g:g + workers]
+            if workers == 1:
+                got = [_mech_of(group[0])]
+            else:
+                with ThreadPoolExecutor(max_workers=workers) as ex:
+                    got = list(ex.map(_mech_of, group))
+            for ref, (m, e) in zip(group, got):
+                yield ref, m, e
+
+    for ref, mech, _err in _answers():
+        if _err is not None:
+            lines.append(f"inspiration: {ref['id']}: not judged ({_err.__class__.__name__})")
             continue
         judged += 1
         if not mech:
@@ -537,18 +558,28 @@ def run(cfg, client, refs, brands, now, *, previous=None):
             kept.append((ref, mech))
     marks = {}
     _batch = [(ref["id"], mech, ref) for ref, mech in kept]
-    for _k in range(0, len(_batch), BATCH):                                                     # FOLLOW-UP 58 (Inspiration #23 ran 27 minutes and the step was killed with an empty summary): the marketing judgment is checked against the whole-run clock BEFORE each batch too
+    for _k in range(0, len(_batch), BATCH * workers):                                            # FOLLOW-UP 58 (Inspiration #23 ran 27 minutes and the step was killed with an empty summary): the marketing judgment is checked against the whole-run clock BEFORE each batch too
         if time.monotonic() > _end:
             cut_at = cut_at or "marketing judgment"
             lines.append(f"inspiration: TIME LIMIT reached before the marketing judgment of {len(_batch) - _k} reference(s): they are not saved this run and are gathered again next run")
             kept = [(r, m) for r, m in kept if r["id"] in {b[0] for b in _batch[:_k]}]
+            acct["time_cut"] += len(_batch) - _k                                                  # FOLLOW-UP 60 item 2: judged on mechanism, cut by the clock before the marketing judgment: counted, not lost
             break
-        marks.update(judge_many(client, _batch[_k:_k + BATCH], audiences))               # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
+        _subs = [_batch[_j:_j + BATCH] for _j in range(_k, min(len(_batch), _k + BATCH * workers), BATCH)]
+        if workers == 1 or len(_subs) == 1:
+            _got = [judge_many(client, _s, audiences) for _s in _subs]
+        else:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=workers) as _ex:                                # FOLLOW-UP 60 item 5: up to `workers` marketing batches at a time
+                _got = list(_ex.map(lambda _s: judge_many(client, _s, audiences), _subs))
+        for _g in _got:
+            marks.update(_g)                                                                    # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
     items = []
-    for ref, mech in kept:
+    for _pos, (ref, mech) in enumerate(kept):
         if time.monotonic() > _end:                                                              # FOLLOW-UP 58: the adaptation (one call per brand per reference) is the slow part: it stops starting new work at the limit, everything adapted so far is kept and saved
             cut_at = cut_at or ref["id"]
             lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref['id']}: the rest are not saved this run and are gathered again next run")
+            acct["time_cut"] += len(kept) - _pos                                                  # FOLLOW-UP 60 item 2: counted in the accounting line below
             break
         market = marks.get(ref["id"])
         reason = rejection(market, cfg)
@@ -623,7 +654,7 @@ def run(cfg, client, refs, brands, now, *, previous=None):
     new_line, tuning, tune_lines = tune_line(previous.get("tuning"), cfg, judged_scores, watch_survived, watch_regret, len(items), len(judged_scores), now)
     tuning["watch"] = [i["id"] for i in kept_all if i.get("marketing") and i["marketing"]["score"] < new_line + 0.1][:200]
     lines += tune_lines
-    lines.append(f"inspiration: accounting: {judged} judged on mechanism = {acct['no_answer']} with no usable answer (not saved; gathered again next run) + {acct['fit_aside']} set aside on mechanism fit + {acct['market_aside']} set aside by the marketing judge + {acct['claims_aside']} set aside by the brand-name and claims check + {len(items)} kept; "
+    lines.append(f"inspiration: accounting: {judged} judged on mechanism = {acct['no_answer']} with no usable answer (not saved; gathered again next run) + {acct['fit_aside']} set aside on mechanism fit + {acct['market_aside']} set aside by the marketing judge + {acct['claims_aside']} set aside by the brand-name and claims check + {acct['time_cut']} cut by the time limit (not saved, gathered again next run) + {len(items)} kept; "
                  f"the self-tuning line counts only the references the marketing judge scored ({len(judged_scores)}), and the new set-aside entries saved are {len(aside_new)} (they also include stored references set aside again this run)" + ("" if judged == sum(acct.values()) + len(items) else f"; MISMATCH: {judged - sum(acct.values()) - len(items)} reference(s) are unaccounted for"))
     refused_adapt = sum(1 for a in aside_new if str(a.get("reason", "")).startswith("no adaptation survived"))
     refused_scored = sum(1 for a in aside_new if "score" in str(a.get("reason", "")) or "resonance" in str(a.get("reason", "")))

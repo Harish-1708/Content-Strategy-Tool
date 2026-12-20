@@ -556,6 +556,11 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     if payload2 is None:
         RL.CALLS[-1]["allowed"] = False
         raise ProviderConfigError(line2)
+    import datetime as _dt
+    _q_skip, _q_line = RL.query_skip(actor, payload, float(cfg.get("query_cooldown_hours", 20)), _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    if _q_skip:                                                                              # FOLLOW-UP 60 item 1: the same search, read recently with nothing new, is not paid for again
+        RL.CALLS[-1]["allowed"] = False
+        raise ProviderConfigError(_q_line)
     if cfg.get("yield_throttle", True):
         from . import yield_ledger as _YL
         asked, _yline = _YL.throttle(_GW.active() or "unassigned", actor, asked, floor=float(cfg.get("yield_floor", 0.5)), min_runs=int(cfg.get("yield_min_runs", 3)))
@@ -566,6 +571,7 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
         raise
     RL.note_result(len(got or []))
     RL.after(got=got)
+    RL.query_note(actor, payload, got, _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     return got
 
 

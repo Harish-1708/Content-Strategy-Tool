@@ -78,6 +78,30 @@ def usable(html, min_words):
     return (False, f"the page shows a check ('{hit}' in its {where})") if hit else (True, "")
 
 
+# ---- FOLLOW-UP 60 item 9: the ENGINE-ORDER COUNTER and the per-run breaker. Engine proof showed Lightpanda failing 3 of 3 (no_active_page) while Chrome carried every read: the chain order is honoured as always
+# (agent-browser, Lightpanda, Chrome), every read is counted per engine, and a FAST engine that failed twice in a row in this run is not asked again in this run (Chrome and the engines that answer carry on), said once.
+STATS = {}                                   # engine name -> {"asked": n, "ok": n, "failed": n, "streak": consecutive failures, "last_why": text}
+SKIP_AFTER = 2
+BREAKER_ON = True                            # the live proof switches it off: it must SEE every engine fail or answer on every address
+
+
+def _stat(name):
+    return STATS.setdefault(name, {"asked": 0, "ok": 0, "failed": 0, "streak": 0, "last_why": ""})
+
+
+def stats_lines(chain=None):
+    """The engine-order counter for the summary: the chain order, then per engine how many reads it was asked, answered, failed (and why), and which were stopped for the rest of the run."""
+    if not STATS:
+        return []
+    order = [n for n, _ in (chain or [])] or list(STATS)
+    parts = []
+    for n in order:
+        s = STATS.get(n)
+        if s:
+            parts.append(f"{n}: asked {s['asked']}, answered {s['ok']}, failed {s['failed']}" + (f" (last: {str(s['last_why'])[:60]})" if s["failed"] else "") + (" [not asked again this run]" if s["streak"] >= SKIP_AFTER and n != "chrome" else ""))
+    return ["engine order: " + " -> ".join(order) + "; " + "; ".join(parts)]
+
+
 def read_page(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, force_fail=(), runner=None, clock=time.monotonic):
     """{'html', 'engine', 'seconds', 'tried': [{'engine','ok','seconds','why'}], 'fell_back'} : the first engine that gives a usable page wins; html is '' and engine '' when every engine failed."""
     kw = {"runner": runner} if runner else {}
@@ -86,16 +110,26 @@ def read_page(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, force_fail=(), ru
         if name in force_fail:
             tried.append({"engine": name, "ok": False, "seconds": 0.0, "why": "forced to fail for the fall-back proof", "words_raw": 0, "words_visible": 0, "source_check_words": [], "text_start": ""})
             continue
+        st = _stat(name)
+        if BREAKER_ON and st["streak"] >= SKIP_AFTER and name != "chrome" and not force_fail:                 # failed twice in a row in this run: not asked again (Chrome is always asked)
+            tried.append({"engine": name, "ok": False, "seconds": 0.0, "why": f"not asked: it failed {st['streak']} reads in a row in this run ({str(st['last_why'])[:60]})", "words_raw": 0, "words_visible": 0, "source_check_words": [], "text_start": ""})
+            continue
         html, secs, why = bakeoff.run_engine(engine, url, clock=clock, **kw)
+        st["asked"] += 1
         dbg = {"words_raw": len(bakeoff.words(html)) if html else 0, "words_visible": len(bakeoff.words(visible_text(html))) if html else 0, "source_check_words": raw_hits(html) if html else [], "text_start": visible_text(html)[:1500] if html else ""}
         if html is not None:
             ok, why = usable(html, min_words)
             if ok:
+                st["ok"] += 1
+                st["streak"] = 0
                 tried.append({"engine": name, "ok": True, "seconds": secs, "why": "", **dbg})
                 result = {"html": html, "engine": name, "seconds": secs, "tried": tried, "fell_back": len(tried) > 1}
                 if not force_fail and completeness_cfg()["enabled"]:
                     _complete(result, chain, url, min_words, kw, clock, name, dbg["words_visible"])
                 return result
+        st["failed"] += 1
+        st["streak"] += 1
+        st["last_why"] = why
         tried.append({"engine": name, "ok": False, "seconds": secs, "why": why, **dbg})
     return {"html": "", "engine": "", "seconds": 0.0, "tried": tried, "fell_back": True}
 
@@ -233,6 +267,8 @@ def verdict_lines(saved, chain, min_gap=100):
 
 def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug_dir="debug/engine-proof"):
     """The live proof: every address read once normally, then once with the first fast engine FORCED to fail (the fall-back must carry the read), then once with every fast engine forced to fail (Chrome alone). Returns (ok, lines)."""
+    global BREAKER_ON
+    BREAKER_ON = False
     chain, min_words = load_chain(config)
     fast = [n for n, _ in chain if n != "chrome"]
     ok = True

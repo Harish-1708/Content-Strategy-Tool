@@ -10,7 +10,7 @@ def _fp(rec):
     return json.dumps(keep, sort_keys=True, default=str)
 
 
-def update(store, slug, prev_products, records, now):
+def update(store, slug, prev_products, records, now, registry=None):
     """Returns {archived: [ids], restored: [ids], refreshed: [ids], total: n, names: {id: title}} and writes archive.json when anything changed."""
     path = store.dir(slug) / "archive.json"
     archive = _read(path, default={}) or {}
@@ -22,6 +22,14 @@ def update(store, slug, prev_products, records, now):
             archive[pid] = {"record": rec, "archived_at": now, "last_seen": (rec or {}).get("fetched_at", ""), "title": (rec or {}).get("title", "")}
             out["archived"].append(pid)
             out["names"][pid] = (rec or {}).get("title", "")
+    for pid, entry in (registry or {}).items():                                              # FOLLOW-UP 60 item 14: a SUSPECTED removal (already in the registry, no longer in the last snapshot) is archived too, from its last record
+        pid = str(pid)
+        if pid in now_ids or pid in archive or entry.get("presence") not in ("suspected_removed", "confirmed_removed"):
+            continue
+        rec = entry.get("last_record") or {"title": entry.get("title", ""), "handle": entry.get("handle", "")}
+        archive[pid] = {"record": rec, "archived_at": now, "last_seen": rec.get("fetched_at", ""), "title": entry.get("title", "") or rec.get("title", ""), "reason": entry.get("presence")}
+        out["archived"].append(pid)
+        out["names"][pid] = archive[pid]["title"]
     for pid, rec in records.items():
         pid = str(pid)
         if pid in archive:

@@ -721,6 +721,8 @@ def _prime_known(args, store, brands):
                 if u:
                     addrs.append(DG.canonical_url(u))
     n = RL.set_known(addrs)
+    qn = RL.load_query_memory("data")                                                      # FOLLOW-UP 60 item 1: what each search/hashtag read found last time
+    print(f"route ladder: query memory holds {qn} earlier search/hashtag read(s); one asked again within the cooldown after finding nothing new is skipped before any spend (apify_gateway.yaml query_cooldown_hours)")
     print(f"route ladder: {n} address(es) already in the Idea Bank are known before any Apify spend (reads for those pages are skipped; switch prefetch_skip in apify_gateway.yaml)")
     return n
 
@@ -838,6 +840,11 @@ def _brief(args, store):
         args.brief = _resolved
     else:
         print(f"{brand.slug}: rules: briefs/{args.brief}/rules.yaml, the folder you named (no default needed)")
+    try:                                                                                    # FOLLOW-UP 60 item 12 (Brief #65 had no CANON STATE line): the canon the brief will use, stated before it is written
+        from . import batch2_cli as _b2, canon as _canon
+        _b2._auto_canon(_canon.Registry(store.data_dir, brand.slug), brand.slug, sync_mod.utc_now())
+    except Exception as exc:                                                                # noqa: BLE001 - a status line never stops a brief
+        print(f"{brand.slug}: CANON STATE not read ({exc.__class__.__name__}: {str(exc)[:100]})")
     path = Path(args.briefs_dir) / args.brief / "rules.yaml"
     if not path.is_file():
         found = rules_mod.rules_folders_for(Path(args.briefs_dir), brand.slug)                  # FOLLOW-UP 33 §1.4 (Brief #39 stopped after 8 minutes: the rules folder named was 'duderobe', the real one is 'duderobe-swipe-to-robe')
@@ -1686,6 +1693,11 @@ def main(argv=None):
                 _yl = _YL.report_lines()
                 print(f"yield ledger (kept per asked, per source; a source under {int(100 * 0.3)}% after 3 runs is throttled): " + (f"{len(_yl)} source(s) tracked" if _yl else "no history yet, so nothing is throttled"))
                 for _l in _yl[:12]:
+                    print(_l)
+            _RL.persist_query_memory("data")
+            from . import engines as _EN
+            if _EN.STATS:
+                for _l in _EN.stats_lines(_EN.load_chain()[0]):                              # FOLLOW-UP 60 item 9: the engine-order counter (printed only when a page was read through the chain)
                     print(_l)
             if _RL.CALLS:
                 _RL.persist("data", sync_mod.utc_now())                                       # FOLLOW-UP 58: kept for the 'Collect result by method' step and the cost-per-kept line

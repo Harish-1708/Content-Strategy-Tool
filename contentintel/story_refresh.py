@@ -190,6 +190,7 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
     seen = reg.refresh_seen()
     report = {"queries": 0, "pages": 0, "pages_ok": 0, "facts_seen": 0, "added": 0, "conflicts": 0, "duplicates": 0, "rejected": [], "calls": 0, "errors": 0, "notes": []}
     out_of_calls = False
+    print(f"story refresh: checkpoint: {len(seen)} page(s) from earlier refreshes are already read and are skipped; every page is marked read the moment it is handled, so a cut or cancelled run resumes here", flush=True)      # FOLLOW-UP 60 item 11
     candidates, urls_this_run = [], set()
     started = clock()
     over = lambda: bool(max_seconds) and clock() - started >= max_seconds            # noqa: E731  FOLLOW-UP 51 (Brief #49: this step ran 10 minutes with NO line printed and was cut): a time budget checked before every search and page, and a progress line for each, so the log says where the time went

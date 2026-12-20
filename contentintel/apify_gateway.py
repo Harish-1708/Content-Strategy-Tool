@@ -12,7 +12,7 @@ FEATURES = ("collect", "voice", "acceptance", "inspiration", "other")
 ALIASES = {"observatory": "other", "reviews": "other", "research": "other", "sessions_read": "other", "footage": "collect", "facebook": "collect", "reddit": "collect", "reddit_backup": "collect"}
 DEFAULTS = {"enabled": True, "total": 3625, "explicit_reserves": False, "reserve": {"collect": 1200, "voice": 700, "acceptance": 400, "inspiration": 200, "other": 200},
             "surplus": 200, "items_per_key": 725, "borrow_cap_per_run": 1.0, "lend_fraction": 1.0, "release_unused_days_before_month_end": 3,
-            "prefetch_skip": True, "require_route_reason": True, "yield_throttle": True, "cost_per_kept_ceiling_usd": 1.0, "yield_floor": 0.5, "yield_min_runs": 3}          # FOLLOW-UP 58: ladder switches, ALL ON by default (owner turns one off here)
+            "prefetch_skip": True, "query_cooldown_hours": 20, "require_route_reason": True, "yield_throttle": True, "cost_per_kept_ceiling_usd": 1.0, "yield_floor": 0.5, "yield_min_runs": 3}          # FOLLOW-UP 58: ladder switches, ALL ON by default (owner turns one off here)
 CONFIG = str(Path(__file__).resolve().parent.parent / "apify_gateway.yaml")
 _ACTIVE = [None]
 _RUN_BORROW = {}
