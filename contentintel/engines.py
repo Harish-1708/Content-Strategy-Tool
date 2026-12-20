@@ -278,6 +278,31 @@ def verdict_lines(saved, chain, min_gap=100):
     return lines
 
 
+RUNGS = (("agent_browser", "agent-browser (opens the page first, then reads; .github/scripts/agent-browser-read.sh)"), ("lightpanda", "Lightpanda (lightpanda fetch --dump html)"))
+
+
+def rung_proof_lines(saved):
+    """FOLLOW-UP 63 (agent-browser real proof): one line per fast rung saying whether IT, on its own, opened and read each page in the engine proof (from the all-engines comparison, which asks every rung) or why not.
+    A rung that was not in the chain says so. 'NOT PROVEN' quotes the rung's own reason (for agent-browser: its `no_active_page` text) so the failure is readable in the summary."""
+    lines = []
+    for name, label in RUNGS:
+        got, failed = [], []
+        for url, rec in saved.items():
+            row = next((r for r in rec.get("compare", []) if r.get("engine") == name), None)
+            if row is None:
+                continue
+            (got if row.get("ok") else failed).append((url, row))
+        if not got and not failed:
+            lines.append(f"engine-proof: {name} rung: not in the chain of this run, so nothing is proven for it")
+            continue
+        for url, row in got:
+            lines.append(f"engine-proof: {name} rung: PROVEN on {url}: {label} read {row['words_visible']} visible words in {row['seconds']} s")
+        for url, row in failed:
+            lines.append(f"engine-proof: {name} rung: NOT PROVEN on {url}: {row.get('why') or 'no reason given'}")
+        lines.append(f"engine-proof: {name} rung: {len(got)} of {len(got) + len(failed)} page(s) read")
+    return lines
+
+
 def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug_dir="debug/engine-proof"):
     """The live proof: every address read once normally, then once with the first fast engine FORCED to fail (the fall-back must carry the read), then once with every fast engine forced to fail (Chrome alone). Returns (ok, lines)."""
     global BREAKER_ON
@@ -305,6 +330,8 @@ def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug
         saved[url] = {"compare": cmp_["rows"], "chosen": cmp_["chosen"], "fullest": cmp_["fullest"], "gap_words": cmp_["gap"], "proven": good, "normal": normal["tried"], "first_forced": one["tried"], "all_fast_forced": alone["tried"]}
         ok = ok and good
     for _v in verdict_lines(saved, chain):
+        out(_v)
+    for _v in rung_proof_lines(saved):                                                      # FOLLOW-UP 63: the agent-browser and Lightpanda rungs, each proven or not on its own
         out(_v)
     if debug_dir and saved:                                                                 # F29 R2: a NOT PROVEN can always be diagnosed: per engine the words, the check-word context and the start of the visible text
         import json

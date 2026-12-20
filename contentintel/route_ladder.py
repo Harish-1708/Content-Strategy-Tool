@@ -383,7 +383,7 @@ def persist(data_dir="data", at=""):
     except (OSError, ValueError):
         old = []
     for c in CALLS:
-        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "usd": round(c["got"] * AB.ACTOR_COST.get(str(c["actor"]), 0.005), 4)})
+        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": round(c["got"] * AB.ACTOR_COST.get(str(c["actor"]), 0.005), 4)})
     del old[:-2000]
     try:
         path.parent.mkdir(parents=True, exist_ok=True)

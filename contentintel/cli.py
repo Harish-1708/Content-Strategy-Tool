@@ -723,7 +723,11 @@ def _prime_known(args, store, brands):
     n = RL.set_known(addrs)
     qn = RL.load_query_memory("data")                                                      # FOLLOW-UP 60 item 1: what each search/hashtag read found last time
     print(f"route ladder: query memory holds {qn} earlier search/hashtag read(s); one asked again within the cooldown after finding nothing new is skipped before any spend (apify_gateway.yaml query_cooldown_hours)")
+    from . import ab_prefetch as _AB
+    from . import apify_gateway as _GWc
+    _c = _GWc.load_config()
     print(f"route ladder: {n} address(es) already in the Idea Bank are known before any Apify spend (reads for those pages are skipped; switch prefetch_skip in apify_gateway.yaml)")
+    print(f"route ladder: pre-fetch arm {_AB.arm().upper()} (prefetch_skip {'on' if _c.get('prefetch_skip') else 'OFF'}, search cooldown {_c.get('query_cooldown_hours')} h; the Collect input prefetch = off runs the baseline arm for the A/B pair)")
     return n
 
 

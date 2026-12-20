@@ -560,6 +560,7 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     _q_skip, _q_line = RL.query_skip(actor, payload, float(cfg.get("query_cooldown_hours", 20)), _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     if _q_skip:                                                                              # FOLLOW-UP 60 item 1: the same search, read recently with nothing new, is not paid for again
         RL.CALLS[-1]["allowed"] = False
+        RL.CALLS[-1]["qskip"] = True                                                         # FOLLOW-UP 63 item 6: counted by the A/B pre-fetch comparison
         raise ProviderConfigError(_q_line)
     if cfg.get("yield_throttle", True):
         from . import yield_ledger as _YL

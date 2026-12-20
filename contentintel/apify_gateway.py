@@ -3,6 +3,7 @@ may always spend its own monthly reserve, may borrow only from a shared surplus 
 fall into the surplus in the last days of the month. A read that does not fit is refused BEFORE any spend with one loud line naming the feature, the ask, what is left and who answered instead.
 The total cap is still the hard stop."""
 import calendar
+import os
 from datetime import date
 from pathlib import Path
 
@@ -50,12 +51,22 @@ def load_config(path=CONFIG):
     except (OSError, yaml.YAMLError):
         data = {}
     given = data.get("gateway") or {}
-    for key in ("enabled", "explicit_reserves", "live_total"):
+    for key in ("enabled", "explicit_reserves", "live_total", "prefetch_skip", "require_route_reason", "yield_throttle"):          # FOLLOW-UP 63: the ladder switches in the yaml were never read (only DEFAULTS counted): now the owner's value is used
         if isinstance(given.get(key), bool):
             cfg[key] = given[key]
     for key in ("total", "surplus", "release_unused_days_before_month_end", "items_per_key", "items_per_usd"):
         if isinstance(given.get(key), int) and not isinstance(given.get(key), bool) and given[key] >= 0:
             cfg[key] = given[key]
+    for key in ("query_cooldown_hours", "cost_per_kept_ceiling_usd"):
+        if isinstance(given.get(key), (int, float)) and not isinstance(given.get(key), bool) and given[key] >= 0:
+            cfg[key] = float(given[key])
+    if isinstance(given.get("yield_floor"), (int, float)) and not isinstance(given.get("yield_floor"), bool) and 0 <= given["yield_floor"] <= 1:
+        cfg["yield_floor"] = float(given["yield_floor"])
+    if isinstance(given.get("yield_min_runs"), int) and not isinstance(given.get("yield_min_runs"), bool) and given["yield_min_runs"] >= 0:
+        cfg["yield_min_runs"] = given["yield_min_runs"]
+    if os.environ.get("CONTENTINTEL_PREFETCH", "").strip().lower() in ("off", "0", "false", "no"):          # FOLLOW-UP 63 item 6: the BASELINE arm of the A/B pair (Collect input prefetch = off): nothing is skipped before spend
+        cfg["prefetch_skip"] = False
+        cfg["query_cooldown_hours"] = 0.0
     if isinstance(given.get("lend_fraction"), (int, float)) and 0 <= given["lend_fraction"] <= 1:
         cfg["lend_fraction"] = float(given["lend_fraction"])
     if isinstance(given.get("borrow_cap_per_run"), (int, float)) and 0 <= given["borrow_cap_per_run"] <= 1:
@@ -137,6 +148,22 @@ def live_total(cfg, usage, month, today, environ=None, client_factory=None):
     if _LIVE["left_usd"] is None:
         return None
     return int(_LIVE["used0"]) + int(_LIVE["left_usd"] * float(cfg.get("items_per_usd", 145)))
+
+
+def cap_proof_lines(cfg, usage, month, today, live=None):
+    """FOLLOW-UP 63 (Apify live cap proof): the cap and the never-pause rule, shown in the RESULT summary (the per-read lines are in the Collect log). Reads the live keys once per process (a free account read).
+    `live` may be given (tests); otherwise live_total() is asked."""
+    configured = int(cfg.get("total", 0))
+    if live is None:
+        live = live_total(cfg, usage, month, today) if cfg.get("enabled", True) else None
+    used = int(total_used(usage, month))
+    if live is None:
+        return [f"apify cap proof: NOT PROVEN live: no key could be read (or live_total is switched off), so the cap is the configured {configured} item(s); used {used}. Check that APIFY_TOKEN .. APIFY_TOKEN_5 are set"]
+    room = live - used
+    diff = live - configured
+    return [f"apify cap proof: the cap is LIVE: {live} item(s) = {_LIVE['used0']} used before the read + ${_LIVE['left_usd']:.2f} left on {_LIVE['keys'] - _LIVE['ended']} key(s) whose cycle has not ended ({_LIVE['ended']} ended) x {cfg.get('items_per_usd', 145)} items per dollar; "
+            f"the configured {configured} is only the fallback and differs by {diff:+d}",
+            f"apify never-pause proof: {used} of {live} item(s) used, {max(0, room)} of room left: " + ("reads continue, no feature is refused while the live keys hold credit" if room > 0 else "!! THE LIVE CAP IS USED UP: this is the only case in which a read is refused (credit on the live keys is exhausted)")]
 
 
 def preflight(feature, ask, usage, month, today, cfg=None, total=None):

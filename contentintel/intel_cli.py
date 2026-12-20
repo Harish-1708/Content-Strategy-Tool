@@ -417,7 +417,8 @@ def run_collect_methods(args, store, now):
     since = str(getattr(args, "since", "") or "") or (now[:10] + "T00:00:00Z")
     slugs = _slugs(args)
     lines, _totals = TW.rollup(store.data_dir, slugs, since)
-    for line in lines + TW.method_accounting(store.data_dir, _totals, since) + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
+    from . import ab_prefetch as AB                                                       # FOLLOW-UP 63 item 6: the A/B pre-fetch arm and its no-regression comparison, printed on every Collect result
+    for line in lines + TW.method_accounting(store.data_dir, _totals, since) + AB.finish(store.data_dir, _totals, since, now[:10]) + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
         print(line)
     return 0
 
