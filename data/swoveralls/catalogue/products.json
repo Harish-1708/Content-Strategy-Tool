@@ -2082,7 +2082,7 @@
    "variant_count": 7,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755992146031,
      "options": [
@@ -6747,7 +6747,7 @@
      "title": "M / Duck Camo"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753418711151,
      "options": [
@@ -12478,7 +12478,7 @@
      "title": "M / Navy"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 31721259008111,
      "options": [

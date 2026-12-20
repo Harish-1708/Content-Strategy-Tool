@@ -55,7 +55,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15606113009775,"Corduroy Swoveralls - Forest Green (Rust Spots, Final Sale)",67781417369711,2XL / Forest Green,Size=2XL; Color=Forest Green,SWDISC-002-2XL,59.99,129.00,true
 15606113009775,"Corduroy Swoveralls - Forest Green (Rust Spots, Final Sale)",67781417402479,3XL / Forest Green,Size=3XL; Color=Forest Green,SWDISC-002-3XL,59.99,129.00,true
 15606113009775,"Corduroy Swoveralls - Forest Green (Rust Spots, Final Sale)",67781417435247,4XL / Forest Green,Size=4XL; Color=Forest Green,SWDISC-002-4XL,59.99,129.00,true
-15347005816943,Grid Fleece Swoveralls - Glacier Navy,53755992146031,S / Glacier Navy,Size=S; Color=Glacier Navy,SWPANTSGRID-179-S,129.00,,true
+15347005816943,Grid Fleece Swoveralls - Glacier Navy,53755992146031,S / Glacier Navy,Size=S; Color=Glacier Navy,SWPANTSGRID-179-S,129.00,,false
 15347005816943,Grid Fleece Swoveralls - Glacier Navy,53755992178799,M / Glacier Navy,Size=M; Color=Glacier Navy,SWPANTSGRID-179-M,129.00,,true
 15347005816943,Grid Fleece Swoveralls - Glacier Navy,53755992211567,L / Glacier Navy,Size=L; Color=Glacier Navy,SWPANTSGRID-179-L,129.00,,true
 15347005816943,Grid Fleece Swoveralls - Glacier Navy,53755992244335,XL / Glacier Navy,Size=XL; Color=Glacier Navy,SWPANTSGRID-179-XL,129.00,,true
@@ -188,7 +188,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 7969918091375,Swoveralls - Dog Days - Coming Soon!,43949671710831,4XL / Dog Days Navy,Size=4XL; Color=Dog Days Navy,SWPANTS-BMF-4XL,110.00,,false
 15346055970927,Swoveralls - Duck Camo,53753418645615,S / Duck Camo,Size=S; Color=Duck Camo,SWPANTS-341-S,110.00,,true
 15346055970927,Swoveralls - Duck Camo,53753418678383,M / Duck Camo,Size=M; Color=Duck Camo,SWPANTS-341-M,110.00,,true
-15346055970927,Swoveralls - Duck Camo,53753418711151,L / Duck Camo,Size=L; Color=Duck Camo,SWPANTS-341-L,110.00,,true
+15346055970927,Swoveralls - Duck Camo,53753418711151,L / Duck Camo,Size=L; Color=Duck Camo,SWPANTS-341-L,110.00,,false
 15346055970927,Swoveralls - Duck Camo,53753418743919,XL / Duck Camo,Size=XL; Color=Duck Camo,SWPANTS-341-XL,110.00,,false
 15346055970927,Swoveralls - Duck Camo,53753418776687,2XL / Duck Camo,Size=2XL; Color=Duck Camo,SWPANTS-341-2XL,110.00,,false
 15346055970927,Swoveralls - Duck Camo,53753418809455,3XL / Duck Camo,Size=3XL; Color=Duck Camo,SWPANTS-341-3XL,110.00,,false
@@ -369,7 +369,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 4483773431919,Swovie Shorts - Navy,31721258877039,XS / Navy,Size=XS; Color=Navy,S20-XS-NVY,79.00,,true
 4483773431919,Swovie Shorts - Navy,31721258942575,S / Navy,Size=S; Color=Navy,S20-S-NVY,79.00,,true
 4483773431919,Swovie Shorts - Navy,31721258975343,M / Navy,Size=M; Color=Navy,S20-MED-NVY,79.00,,false
-4483773431919,Swovie Shorts - Navy,31721259008111,L / Navy,Size=L; Color=Navy,S20-LRG-NVY,79.00,,true
+4483773431919,Swovie Shorts - Navy,31721259008111,L / Navy,Size=L; Color=Navy,S20-LRG-NVY,79.00,,false
 4483773431919,Swovie Shorts - Navy,31721259040879,XL / Navy,Size=XL; Color=Navy,S20-XL-NVY,79.00,,false
 4483773431919,Swovie Shorts - Navy,31721259073647,2XL / Navy,Size=2XL; Color=Navy,S20-2XL-NVY,79.00,,false
 4483773431919,Swovie Shorts - Navy,31721259106415,3XL / Navy,Size=3XL; Color=Navy,S20-3XL-NVY,79.00,,false
