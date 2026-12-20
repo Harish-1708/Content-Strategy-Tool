@@ -369,18 +369,6 @@ class AnthropicClient:
                           latency_ms=int((self.clock() - t0) * 1000), model=str(data.get("model") or route["model"]))
 
 
-class ClaudeAdapter:
-    """The existing Claude client behind the same interface. It needs a funded API key; the mock stands in until one is approved."""
-
-    def __init__(self, claude, clock=time.monotonic):
-        self.claude, self.clock = claude, clock
-
-    def complete(self, route, system, prompt, max_tokens, timeout=90, expect_platform=None, lane=None):
-        t0 = self.clock()
-        text = self.claude.complete(system, prompt, max_tokens)
-        return Completion(text=text, tokens_in=_estimate(system + prompt), tokens_out=_estimate(text), latency_ms=int((self.clock() - t0) * 1000),
-                          model=getattr(self.claude, "model", route["model"]), estimated=True)
-
 
 class MockClient:
     """A scripted stand-in. Each item is a string, a Completion, or an exception to raise. Calls are recorded for assertions."""
