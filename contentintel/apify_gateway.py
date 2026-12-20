@@ -150,6 +150,14 @@ def live_total(cfg, usage, month, today, environ=None, client_factory=None):
     return int(_LIVE["used0"]) + int(_LIVE["left_usd"] * float(cfg.get("items_per_usd", 145)))
 
 
+def effective_cap(configured, usage, month, today, cfg=None):
+    """FOLLOW-UP 64 item 5: the month's item cap a caller must test against: the LIVE cap when the keys can be read, else the configured number. A caller that took `configured - used` as its ask would pause
+    Collect, Voice or Acceptance while a live key still holds credit (configured 3625 against a live cap above it); every ask is built from this instead. Free: one account read per key per process."""
+    cfg = cfg or load_config()
+    live = live_total(cfg, usage, month, today) if cfg.get("enabled", True) else None
+    return (int(live), "live") if live is not None else (int(configured), "configured")
+
+
 def cap_proof_lines(cfg, usage, month, today, live=None):
     """FOLLOW-UP 63 (Apify live cap proof): the cap and the never-pause rule, shown in the RESULT summary (the per-read lines are in the Collect log). Reads the live keys once per process (a free account read).
     `live` may be given (tests); otherwise live_total() is asked."""
@@ -158,7 +166,7 @@ def cap_proof_lines(cfg, usage, month, today, live=None):
         live = live_total(cfg, usage, month, today) if cfg.get("enabled", True) else None
     used = int(total_used(usage, month))
     if live is None:
-        return [f"apify cap proof: NOT PROVEN live: no key could be read (or live_total is switched off), so the cap is the configured {configured} item(s); used {used}. Check that APIFY_TOKEN .. APIFY_TOKEN_5 are set"]
+        return [f"apify cap proof: PARTLY, NOT PROVEN live: no key could be read (or live_total is switched off), so the cap is the configured {configured} item(s); used {used}. Check that APIFY_TOKEN .. APIFY_TOKEN_5 are set"]
     room = live - used
     diff = live - configured
     return [f"apify cap proof: the cap is LIVE: {live} item(s) = {_LIVE['used0']} used before the read + ${_LIVE['left_usd']:.2f} left on {_LIVE['keys'] - _LIVE['ended']} key(s) whose cycle has not ended ({_LIVE['ended']} ended) x {cfg.get('items_per_usd', 145)} items per dollar; "
@@ -206,7 +214,7 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
             + (f"; {unowned} item(s) counted before the gateway or with no feature named are spread over the reserves" if unowned else "")
             + f"; reserves left {sum(max(0, reserves[f] - used[f]) for f in FEATURES)} + surplus left {surplus_left - released} = {sum(max(0, reserves[f] - used[f]) for f in FEATURES) + surplus_left - released} against the cap's {hard_left} left)")
     line += (f"; cap from the LIVE keys: {_LIVE['keys']} key(s) read, ${_LIVE['left_usd']:.2f} left on the keys whose cycle has not ended ({_LIVE['ended']} ended) x {cfg.get('items_per_usd', 145)} items per dollar + {_LIVE['used0']} used before the read = {cap_total} (the configured {configured_total} is only the fallback)"
-             if live is not None else f"; cap from the configured total {cap_total} (no Apify key could be read in this run, so nothing live is known)")
+             if live is not None else f"; !! FALLBACK CAP, counts as PARTLY and never as Passed: cap from the configured total {cap_total} (no Apify key could be read in this run, so nothing live is known: a lapsed key or a different key count is NOT reflected)")
     if blocked or allowed < ask:
         why = (f"the month's whole cap is used up ({total_used(usage, month):g} of {cap_total})" if hard_left <= 0 else
                f"{feature} has used {used[feature]:g} of its {reserves[feature]} reserve and the surplus cannot cover the rest")

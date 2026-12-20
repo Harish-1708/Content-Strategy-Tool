@@ -36,7 +36,11 @@ def summarize(rows, since):
     """What this run's Apify reads show (rows are data/_shared/apify_runs.json entries with at >= since)."""
     mine = [r for r in rows if str(r.get("at") or "") >= str(since)]
     arms = [r.get("arm") for r in mine if r.get("arm")]
-    return {"calls": len(mine), "asked": sum(int(r.get("asked") or 0) for r in mine if r.get("allowed")), "read": sum(int(r.get("read") or 0) for r in mine),
+    sec = [r for r in mine if str(r.get("feature") or "") == "inspiration"]                  # the AI loop reads under the inspiration feature; everything else is the primary way
+    pri = [r for r in mine if str(r.get("feature") or "") != "inspiration"]
+    by = {"primary": {"targets": sum(int(r.get("skipped") or 0) for r in pri), "searches": sum(1 for r in pri if r.get("qskip"))},
+          "secondary": {"targets": sum(int(r.get("skipped") or 0) for r in sec), "searches": sum(1 for r in sec if r.get("qskip"))}}
+    return {"by_method": by, "calls": len(mine), "asked": sum(int(r.get("asked") or 0) for r in mine if r.get("allowed")), "read": sum(int(r.get("read") or 0) for r in mine),
             "skipped_targets": sum(int(r.get("skipped") or 0) for r in mine), "skipped_searches": sum(1 for r in mine if r.get("qskip")), "arm": (arms[-1] if arms else None)}
 
 
@@ -78,4 +82,7 @@ def finish(data_dir, totals, since, today, rows=None, prefs=None):
     text, _bad = verdict(rec, other)
     head = (f"A/B pre-fetch: this run is arm {me.upper()} ({'skip before spend ON: pages the Idea Bank holds and searches repeated within the cooldown are not paid for' if me == 'on' else 'BASELINE: nothing is skipped before spend'}); "
             f"{s['calls']} Apify read(s) recorded, {s['skipped_targets']} target(s) and {s['skipped_searches']} search(es) skipped before spend, primary kept {rec['primary_kept']} of {rec['primary_taken']}")
-    return [head, text]
+    bm = s["by_method"]
+    per = (f"A/B pre-fetch: skipped before spend, per method: PRIMARY (collectors and fixed methods) {bm['primary']['targets']} target(s) + {bm['primary']['searches']} search(es); "
+           f"SECONDARY (AI loop) {bm['secondary']['targets']} target(s) + {bm['secondary']['searches']} search(es)")
+    return [head, per, text]

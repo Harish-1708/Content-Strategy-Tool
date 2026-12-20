@@ -742,7 +742,8 @@ def _collect_reserve(settings, store):
     usage = store.load_usage()
     used = research_mod.Ledger(usage, now[:7]).month_used("apify_items")
     GW.set_feature("collect")
-    d = GW.preflight("collect", max(0, settings.apify_monthly_items - int(used)), usage, now[:7], now[:10], cfg, settings.apify_monthly_items)
+    cap, _src = GW.effective_cap(settings.apify_monthly_items, usage, now[:7], now[:10], cfg)          # FOLLOW-UP 64 item 5: the ask follows the LIVE cap, not the configured number (which could be lower than what the live keys hold)
+    d = GW.preflight("collect", max(0, cap - int(used)), usage, now[:7], now[:10], cfg, settings.apify_monthly_items)
     print(d.line)
     return dataclasses.replace(settings, apify_monthly_items=int(used) + int(d.allowed))
 
@@ -906,6 +907,8 @@ def _brief(args, store):
         return 1
     print(f"Brief {record['id']} ({record['status']}): {record['title']}")
     print(_brief_summary_line(record))
+    for _l in _brief_compare_lines(store, brand, record):                                 # FOLLOW-UP 64 item 2: concepts kept now against the previous brief of this brand, with examples
+        print(f"  {_l}")
     variety = brief_mod.diversity_line(record.get("content") or {})
     if variety:
         print(f"  {variety}")
@@ -915,6 +918,17 @@ def _brief(args, store):
     for v in record["violations"]:
         print(f"  {v['severity']}: {v['where']}: {v['message']}")
     return 0
+
+
+def _brief_compare_lines(store, brand, record):
+    """FOLLOW-UP 64 item 2 (audit item 25): the compare-vs-previous line of a brief (kept concepts and examples against the previous brief of this brand). A compare line never fails a brief."""
+    try:
+        from . import run_compare as _RC
+        cs = (record.get("content") or {}).get("concepts", [])
+        return _RC.compare(store.data_dir, "brief", brand.slug, record["id"], str(record.get("created_at", ""))[:10] or sync_mod.utc_now()[:10],
+                           {"concepts": {"taken": len(record.get("items", [])), "kept": len(cs), "examples": [str(x.get("title") or x.get("name") or x.get("hook") or "concept") if isinstance(x, dict) else str(x) for x in cs]}})
+    except Exception:                                                                         # noqa: BLE001
+        return []
 
 
 def _brief_summary_line(record):
@@ -1568,7 +1582,7 @@ def _acceptance_context(args, store, registry, now):
         _usage = store.load_usage()
         used = research_mod.Ledger(_usage, now[:7]).month_used("apify_items")
         _d = _gw.preflight("acceptance", 1, _usage, now[:7], now[:10], None, settings.apify_monthly_items)
-        if settings.apify_monthly_items - used < 1 or _d.blocked:                       # FOLLOW-UP 54: a cap block is NOT TESTED, never a failed route (it was counted as a failure in Acceptance #55)
+        if _gw.effective_cap(settings.apify_monthly_items, _usage, now[:7], now[:10])[0] - used < 1 or _d.blocked:                       # FOLLOW-UP 54: a cap block is NOT TESTED, never a failed route (it was counted as a failure in Acceptance #55)
             raise acceptance_mod.Skipped(f"skipped: NOT TESTED, cap-blocked (not a route failure): {_d.line}")
         before = int(getattr(apify, "items_read", 0) or 0)
         try:

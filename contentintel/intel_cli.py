@@ -408,6 +408,11 @@ def run_inspiration(args, store, now, client=None, archive=None):
         print(f"inspiration: RESULT PARTIAL: {judged_now} judged this run and saved; the whole-run time limit stopped new work (see the TIME LIMIT lines): the rest waits for the next run, nothing judged was lost")
     else:
         print(f"inspiration: RESULT OK: {judged_now} judged this run")
+    from . import run_compare as RC                                                       # FOLLOW-UP 64 item 2: kept now against the previous Inspiration run, with examples
+    _kept_now = [it for it in record.get("items", []) if str(it.get("found_at") or "") >= now[:10]]
+    for _l in RC.compare(args.data_dir, "inspiration", getattr(args, "brand", "all") or "all", now, now[:10],
+                         {"kept": {"taken": judged_now, "kept": len(_kept_now), "examples": [str(it.get("title") or it.get("idea") or it.get("url") or it.get("id")) for it in _kept_now]}}):
+        print(_l)
     return 0
 
 
@@ -418,7 +423,11 @@ def run_collect_methods(args, store, now):
     slugs = _slugs(args)
     lines, _totals = TW.rollup(store.data_dir, slugs, since)
     from . import ab_prefetch as AB                                                       # FOLLOW-UP 63 item 6: the A/B pre-fetch arm and its no-regression comparison, printed on every Collect result
-    for line in lines + TW.method_accounting(store.data_dir, _totals, since) + AB.finish(store.data_dir, _totals, since, now[:10]) + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
+    from . import run_compare as RC                                                       # FOLLOW-UP 64 item 2 (audit item 25): a compare line against the previous Collect, per method, with examples
+    _cmp = RC.compare(store.data_dir, "collect", getattr(args, "brand", "all") or "all", since, now[:10],
+                      {"primary": {"taken": _totals[TW.PRIMARY][0], "kept": _totals[TW.PRIMARY][1], "examples": TW.run_examples(store.data_dir, slugs, since, TW.PRIMARY)},
+                       "ai": {"taken": _totals[TW.SECONDARY][0], "kept": _totals[TW.SECONDARY][1], "examples": TW.run_examples(store.data_dir, slugs, since, TW.SECONDARY)}})
+    for line in lines + TW.method_accounting(store.data_dir, _totals, since) + AB.finish(store.data_dir, _totals, since, now[:10]) + _cmp + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7], today=now[:10])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
         print(line)
     return 0
 

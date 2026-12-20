@@ -583,16 +583,24 @@ class ApifyVoice:
             return 10 ** 9
         return max(0, cap - AB.day_used(self.ledger, "voice_apify_items", self.day))
 
+    def _cap(self):
+        """FOLLOW-UP 64 item 5: the month's shared item cap, LIVE when the keys can be read (else the configured shared_cap): Voice is never held to a smaller configured number while a live key has credit."""
+        from . import apify_gateway as _gw
+        try:
+            return _gw.effective_cap(self.shared_cap, self.ledger.usage, self.ledger.month, self.day or f"{self.ledger.month}-01")[0]
+        except Exception:                                                                  # noqa: BLE001 - an unreadable live cap falls back to the configured one
+            return self.shared_cap
+
     def shared_room(self):
         """Items left under the month's shared Apify counter (all Apify use, Collect and Voice together)."""
         from . import apify_gateway as _gw                                                # FOLLOW-UP 54: Voice's own reserve, then the surplus; Collect cannot take it
         _gw.set_feature("voice")
-        hard = max(0, int(self.shared_cap - self.ledger.month_used("apify_items")))
+        hard = max(0, int(self._cap() - self.ledger.month_used("apify_items")))
         d = _gw.preflight("voice", hard, self.ledger.usage, self.ledger.month, self.day or f"{self.ledger.month}-01", None, self.shared_cap)
         return min(hard, d.allowed)
 
     def room(self):
-        return max(0, min(self.day_room(), self.per_run - self.spent_this_run, (self.brand_cap - self.spent_this_run) if self.brand_cap is not None else self.per_run, self.monthly - self.ledger.month_used("voice_apify_items"), self.shared_cap - self.ledger.month_used("apify_items")))
+        return max(0, min(self.day_room(), self.per_run - self.spent_this_run, (self.brand_cap - self.spent_this_run) if self.brand_cap is not None else self.per_run, self.monthly - self.ledger.month_used("voice_apify_items"), self._cap() - self.ledger.month_used("apify_items")))
 
     def _no_login_reddit(self, topic, n, exc, notes):
         """When the Reddit actor call failed, say why in plain words and try the routes that need no login: (1) the no-login actor once per run after ANY failure of the logged-in actor (a refused or expired token, 'Invalid input', a failed run, an outage; apify.reddit_fallback_actor); (2) the public Reddit archive (reddit_archive.py: no login, no proxy, no Apify money). None when nothing answered (the other brands and sources carry on).

@@ -85,6 +85,17 @@ def rollup(data_dir, slugs, since):
     return [head] + lines, totals
 
 
+def run_examples(data_dir, slugs, since, way, n=3):
+    """FOLLOW-UP 64 item 2: titles of the best-scored kept items THIS run took in by one way (for the compare line)."""
+    line = keep_from()
+    rows = []
+    for slug in slugs:
+        for it in _items(data_dir, slug):
+            if str(it.get("added_at") or "") >= since and way_of(it.get("method")) == way and it.get("state") != "removed" and (_score(it) or 0) >= line:
+                rows.append((_score(it) or 0, f"{slug}: {it.get('title') or it.get('text') or it.get('url') or it.get('id')}"))
+    return [r[1] for r in sorted(rows, key=lambda x: -x[0])[:n]]
+
+
 def verdict(way, taken, kept, outcome):
     """FOLLOW-UP 58: one honest verdict per method, never blended: Failed (its step failed and it took nothing in), Partly (it ran but took in nothing, kept nothing, or its step did not finish), Passed."""
     out = str(outcome or "").lower()
@@ -139,11 +150,17 @@ def inspiration_line(data_dir, since):
             f"{len(rec.get('items') or [])} proposal(s) in the list, {rec.get('judged_this_run', 0)} judged this run, {len(rec.get('set_aside') or [])} set aside")
 
 
-def apify_cap_line(usage, month, cap=None):
+def apify_cap_line(usage, month, cap=None, today=""):
     """FOLLOW-UP 53 (Voice #99, Acceptance #54): when the month's shared Apify allowance is used up, SAY it loudly in the Collect summary, so a thin result or a skipped route reads as 'cap reached', never as a quiet failure. Credits reset monthly; keys stay."""
     from . import apify_budget as AB
+    src = "configured"
+    if cap is None and today:                                                                # FOLLOW-UP 64 item 5: the summary line follows the LIVE cap (no key count or dollar total is assumed)
+        from . import apify_gateway as GW
+        cap, src = GW.effective_cap(AB.shared_items(AB.WORKING_KEYS), usage, month, today)
     cap = cap or AB.shared_items(AB.WORKING_KEYS)
     used = (usage.get("months", {}).get(month, {}) or {}).get("apify_items", 0)
+    if cap is not None and src == "configured" and today:
+        return (f"APIFY CAP (FALLBACK, PARTLY: no key could be read, so this is the configured number, not the live one): {used:g} of {cap} items used in {month}" + (" and the CONFIGURED cap is reached; check the keys before believing Apify is paused" if used >= cap else f" ({cap - used:g} left)"))
     if used >= cap:
         return f"APIFY CAP REACHED: {used:g} of {cap} items used in {month} (shared by Collect and Voice); Apify routes are paused until the month resets, so Apify-only sources (Reddit, X, LinkedIn reads) are expected to be thin or skipped; the browser, API and archive routes carry on"
     return f"Apify allowance {month}: {used:g} of {cap} items used ({cap - used:g} left)"
