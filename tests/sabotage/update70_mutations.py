@@ -2078,3 +2078,24 @@ U117A = [
     ('u117-queue-ghside', '.github/workflows/queue-watch.yml', 'NO HOLDER: no run in this repository is in progress', 'NO HOLDER', 'the verdict for a wait on GitHub itself is lost'),
     ('u117-unknown-brand', 'contentintel/intel_cli.py', '    return "" if (brand in real or (Path(args.brands_dir) / brand).is_dir()) else f"brand', '    return "" if True else f"brand', 'a brand that does not exist runs with an empty bank'),
 ]
+
+U118A = [
+    ('u118-yaml-switch', 'contentintel/apify_gateway.py', '"live_total", "prefetch_skip", "require_route_reason", "yield_throttle"):', '"live_total"):', 'the owner switches prefetch_skip / yield_throttle in the yaml are ignored again'),
+    ('u118-env-arm', 'contentintel/apify_gateway.py', '        cfg["query_cooldown_hours"] = 0.0\n', '        pass\n', 'the baseline arm still skips repeated searches'),
+    ('u118-arm-default', 'contentintel/ab_prefetch.py', 'in ("off", "0", "false", "no") else "on"', 'in ("never",) else "on"', 'the arm can never be OFF'),
+    ('u118-ab-tolerance', 'contentintel/ab_prefetch.py', 'if off["primary_kept"] > 0 and on["primary_kept"] < TOLERANCE * off["primary_kept"]:', 'if False:', 'a primary regression is never reported'),
+    ('u118-ab-dedupe', 'contentintel/ab_prefetch.py', 'hist = [h for h in load(data_dir) if h.get("since") != rec["since"]]', 'hist = load(data_dir)', 'the same run is recorded twice'),
+    ('u118-ab-qskip', 'contentintel/apify.py', '        RL.CALLS[-1]["qskip"] = True ', '        pass ', 'skipped searches are not counted'),
+    ('u118-ab-wired', 'contentintel/intel_cli.py', ' + AB.finish(store.data_dir, _totals, since, now[:10]) + [', ' + [', 'the A/B comparison is never printed'),
+    ('u118-persist-arm', 'contentintel/route_ladder.py', '"arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), ', '', 'a recorded read does not carry its arm'),
+    ('u118-cap-proof-room', 'contentintel/apify_gateway.py', 'if room > 0 else "!! THE LIVE CAP', 'if True else "!! THE LIVE CAP', 'a used-up live cap is reported as reads continue'),
+    ('u118-cap-proof-wired', 'contentintel/two_way.py', 'GW.cap_proof_lines(cfg, usage, month, today) + ', '', 'the cap proof is not in the Collect summary'),
+    ('u118-rung-wired', 'contentintel/engines.py', '    for _v in rung_proof_lines(saved):', '    for _v in []:', 'the engine proof prints no rung lines'),
+    ('u118-rung-failed', 'contentintel/engines.py', '        for url, row in failed:', '        for url, row in []:', 'a failed rung is never named'),
+    ('u118-queue-capacity', '.github/workflows/queue-watch.yml', 'if [ "$njobs" -ge "$limit" ]; then v="RUNNER CAPACITY', 'if false; then v="RUNNER CAPACITY', 'runner capacity is never named as the cause'),
+    ('u118-tests-group', '.github/workflows/tests.yml', "&& 'sabotage' || 'plain'", "&& 'plain' || 'plain'", 'a plain Tests dispatch waits behind a sabotage run again'),
+    ('u118-max-parallel', '.github/workflows/tests.yml', 'max-parallel: ${{ inputs.slices_at_once || 8 }}', 'max-parallel: 12', 'the full sabotage takes every runner again'),
+    ('u118-catchmap-proof', '.github/workflows/sabotage-catch-map.yml', "NOT PROVEN, it is the catalogue-data group again", "PROVEN", 'the catch-map proof cannot fail'),
+    ('u118-script-proof', '.github/scripts/agent-browser-read.sh', 'log "PROOF opened=yes', ': "PROOF opened=yes', 'the agent-browser script prints no proof line'),
+    ('u118-collect-arm-env', '.github/workflows/collect.yml', "CONTENTINTEL_PREFETCH: ${{ inputs.prefetch || 'on' }}", 'CONTENTINTEL_PREFETCH: on', 'the Collect input never reaches the run'),
+]
