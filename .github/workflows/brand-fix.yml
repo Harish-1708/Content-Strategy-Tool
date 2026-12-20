@@ -5,7 +5,14 @@ name: Brand fix
 # THIS button cleans what is already stored and SAVES (commits) the cleaned data: it moves those voice items and clears those `people_say` lines, keeping every original in data/<brand>/extras/wrong_brand_removed.json (nothing is deleted), then prints the monitor.
 # No model, no network, no secret. Safe to run again: a clean store changes nothing.
 on:
+  schedule:
+    - cron: "23 4 * * *"          # FOLLOW-UP 70 item 4: the wrong-brand monitor now runs every day by itself (it moves wrong-brand rows aside and writes proposals; nothing is deleted)
   workflow_dispatch:
+    inputs:
+      apply_approved:
+        description: "also apply the proposals you set to apply in data/<brand>/wrong_brand_proposals (default: yes; pending and keep are never touched)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -32,7 +39,8 @@ jobs:
           set -o pipefail
           { echo "### Brand fix"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
-          python -m contentintel.brand_guard 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
+          if [ "${{ inputs.apply_approved }}" = "false" ]; then flag=""; else flag="--apply-approved"; fi
+          python -m contentintel.brand_guard $flag 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 

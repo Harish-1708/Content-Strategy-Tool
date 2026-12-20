@@ -91,7 +91,8 @@ jobs:
           if [ "${n:-0}" = "0" ]; then
             { echo "CATCH MAP SOURCE: none: no finished Tests run on main with slice maps was found in the last 40 runs"
               echo "CATCH MAP RESULT: NO-OP, PARTLY: nothing was merged; this is NOT proof that the catch map is complete (run the full sabotage Tests, then this workflow)"
-              echo "::warning title=Catch map not merged::no slice maps found: nothing merged"; } | bash .github/scripts/result-first-tee.sh
+              echo "CATCH MAP VERDICT: PARTLY (slice files found: 0; entries before/after: unchanged; save commit: NO, nothing merged to save)"
+              echo "::warning title=Catch map not merged::no slice maps found: nothing merged (verdict PARTLY)"; } | bash .github/scripts/result-first-tee.sh
             exit 0
           fi
           echo "catch map: reading the slice maps of Tests #$num (run id $RUN_ID): $n slice artifact(s)"
@@ -119,7 +120,13 @@ jobs:
           same = str(last.get("run_id")) == os.environ["RUN_ID"]
           if not files:
               print("CATCH MAP RESULT: NO-OP, PARTLY: the run has slice artifacts but no catch_map.json inside them; nothing changed and this is NOT proof")
+              print(f"CATCH MAP VERDICT: PARTLY (slice files found: 0; entries before/after: {before}/{before}; save commit: NO, nothing merged to save)")
+              print("::warning title=Catch map not merged::the slice artifacts hold no catch_map.json (verdict PARTLY)")
+          elif unchanged:
+              print(f"CATCH MAP VERDICT: PASSED (slice files found: {len(files)}; entries before/after: {before}/{len(merged)}; save commit: NO, the merge is identical to the saved one so there is nothing to save)")
           else:
+              print(f"CATCH MAP VERDICT: PASSED (slice files found: {len(files)}; entries before/after: {before}/{len(merged)}; save commit: YES if the files differ from main, made by the next step; REPLACED entries are detected by comparing the maps, so an entry that moved to another test file counts as changed)")
+          if files:
               print(f"CATCH MAP RESULT: MERGED {len(files)} slice file(s) from Tests #{os.environ['RUN_NUM']}: {len(merged)} bug(s) mapped to the test file that catches each ({before} before)" + (" (this Tests run was already merged earlier: the same maps were applied again, nothing new)" if same else ""))
           PY
 

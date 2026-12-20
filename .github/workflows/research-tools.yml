@@ -114,6 +114,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
+      - name: Install the page-reading engines (agent-browser, Lightpanda, Chrome; one shared step)
+        continue-on-error: true
+        timeout-minutes: 8
+        shell: bash
+        run: bash .github/scripts/install-engines.sh 2>&1 | bash .github/scripts/result-first-tee.sh          # FOLLOW-UP 70 item 11: so the engine chain (agent_browser, lightpanda, chrome) finds its engines here too
 
       - name: Set up the free provider pool
         uses: ./.github/actions/ai-pool
@@ -219,7 +224,7 @@ jobs:
               if [ -n "$PEERS" ]; then args+=(--peers "$PEERS"); fi
               if [ "$USE_APIFY" = "false" ]; then args+=(--no-apify); fi
               if [ "$USE_COOKIE_READER" = "false" ]; then args+=(--no-cookie-reader); fi
-              if [ "$USE_COOKIE_READER" != "false" ] && [ "$MODE" != "discover" ] && [ "$DRY_RUN" != "true" ] && { [ -n "$INSTAGRAM_SESSION_B64" ] || [ -n "$TIKTOK_SESSION_B64" ]; }; then          # FOLLOW-UP 68 - the isolated browser the session reader needs (the same steps Acceptance uses); a failed install is said and the reader then skips with its reason
+              if [ "$USE_COOKIE_READER" != "false" ] && [ "$DRY_RUN" != "true" ] && { [ -n "$INSTAGRAM_LOGIN_SESSION" ] || [ -n "$INSTAGRAM_SESSION_B64" ] || [ -n "$TIKTOK_SESSION_B64" ]; }; then          # FOLLOW-UP 68 - the isolated browser the session reader needs (the same steps Acceptance uses); a failed install is said and the reader then skips with its reason (any stored session starts it, the Instagram login session included, and so does discover mode)
                 if [ ! -x "$RUNNER_TEMP/scrapling-env/bin/python" ]; then
                   python -m venv "$RUNNER_TEMP/scrapling-env" && "$RUNNER_TEMP/scrapling-env/bin/pip" install -q -r requirements-scrapling.txt && "$RUNNER_TEMP/scrapling-env/bin/python" -m patchright install --with-deps chromium || echo "voice cookie reader: the browser environment could not be installed; the reader will say so"
                 fi

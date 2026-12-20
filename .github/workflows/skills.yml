@@ -139,18 +139,23 @@ jobs:
           set -o pipefail
           brand_args=()
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then brand_args=(--brand "$BRAND"); fi
-          case "$ACTION" in
-            status|verify|update-report|catalogue) python -m contentintel skills --action "$ACTION" ;;
-            seed-claims) python -m contentintel canon --action seed "${brand_args[@]}" ;;
-            claims-status) python -m contentintel canon --action status "${brand_args[@]}" ;;
-            gate) python -m contentintel canon --action gate --text "$TEXT" "${brand_args[@]}" ;;
-            refresh-story-bank) python -m contentintel canon --action refresh "${brand_args[@]}" ;;
-            foundation) python -m contentintel canon --action foundation --steps "$STEPS" --max-steps "$MAX_STEPS" --max-calls "$MAX_CALLS" "${brand_args[@]}" ;;
-            reclassify-conflicts) python -m contentintel canon --action reclassify-conflicts --max-calls "$MAX_CALLS" "${brand_args[@]}" ;;
-            spot-check) python -m contentintel canon --action spot-check "${brand_args[@]}" ;;
-            verify-claims) python -m contentintel canon --action verify-claims --max-claims "$MAX_CLAIMS" --max-minutes 75 "${brand_args[@]}" ;;
-            stage) python -m contentintel canon --action stage --stage "$STAGE" --max-calls "$MAX_CALLS" "${brand_args[@]}" ;;
-          esac
+          {
+            rc=0
+            case "$ACTION" in
+              status|verify|update-report|catalogue) python -m contentintel skills --action "$ACTION" ;;
+              seed-claims) python -m contentintel canon --action seed "${brand_args[@]}" ;;
+              claims-status) python -m contentintel canon --action status "${brand_args[@]}" ;;
+              gate) python -m contentintel canon --action gate --text "$TEXT" "${brand_args[@]}" ;;
+              refresh-story-bank) python -m contentintel canon --action refresh "${brand_args[@]}" ;;
+              foundation) python -m contentintel canon --action foundation --steps "$STEPS" --max-steps "$MAX_STEPS" --max-calls "$MAX_CALLS" "${brand_args[@]}" ;;
+              reclassify-conflicts) python -m contentintel canon --action reclassify-conflicts --max-calls "$MAX_CALLS" "${brand_args[@]}" ;;
+              spot-check) python -m contentintel canon --action spot-check "${brand_args[@]}" ;;
+              verify-claims) python -m contentintel canon --action verify-claims --max-claims "$MAX_CLAIMS" --max-minutes 75 "${brand_args[@]}" ;;
+              stage) python -m contentintel canon --action stage --stage "$STAGE" --max-calls "$MAX_CALLS" "${brand_args[@]}" ;;
+            esac || rc=$?
+            if [ "$rc" = "0" ]; then echo "RESULT: skills action $ACTION finished, expected result"; else echo "RESULT: skills action $ACTION FAILED, NOT the expected result (exit code $rc)"; fi
+            exit "$rc"
+          } 2>&1 | bash .github/scripts/result-first-tee.sh
 
       - name: Save the data
         if: always()          # every action that writes data (the step saves only what exists and changed): one failing step never loses a run's data

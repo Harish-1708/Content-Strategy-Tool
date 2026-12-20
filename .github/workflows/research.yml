@@ -103,6 +103,11 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - run: pip install -r requirements.txt
+      - name: Install the page-reading engines (agent-browser, Lightpanda, Chrome; one shared step)
+        continue-on-error: true
+        timeout-minutes: 8
+        shell: bash
+        run: bash .github/scripts/install-engines.sh 2>&1 | bash .github/scripts/result-first-tee.sh          # FOLLOW-UP 70 item 11: so the engine chain (agent_browser, lightpanda, chrome) finds its engines here too
 
       - name: Set up the free provider pool
         uses: ./.github/actions/ai-pool

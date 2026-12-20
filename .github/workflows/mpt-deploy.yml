@@ -17,6 +17,14 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"          # FOLLOW-UP 60 item 8: the google-github-actions steps are still built for Node 20; they run on Node 24 like every other workflow
 
 jobs:
+  notice:
+    if: inputs.host_ready != 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Nothing deployed (the deploy is OFF until host_ready is yes)
+        run: |
+          echo "RESULT: nothing was deployed, expected: host_ready was not yes (the Cloud Run deploy stays OFF until you decide)" | bash .github/scripts/result-first-tee.sh
   deploy:
     if: inputs.host_ready == 'yes'
     runs-on: ubuntu-latest
@@ -39,3 +47,7 @@ jobs:
           source: mpt
           env_vars: PIXABAY_API_KEY=${{ env.PIXABAY_API_KEY }}
           flags: --no-allow-unauthenticated --memory=4Gi --cpu=2 --timeout=900          # private: only a caller with a Google identity token (MPT_TOKEN) can use it
+      - name: Result of the deploy
+        if: always()
+        run: |
+          echo "RESULT: MoneyPrinterTurbo deploy ${{ job.status }} (the steps above name the failing one when it is not success); the service is private (no unauthenticated access)" | bash .github/scripts/result-first-tee.sh

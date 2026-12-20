@@ -13,7 +13,8 @@ jobs:
   notice:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v6
       - name: Concat is dropped
         run: |
           echo "Concat is DROPPED: a desktop GUI editor with no headless render command. Nothing was installed or run. See concat.yaml. Delete this workflow file when you like."
-          { echo "### Concat gate"; echo "Concat is DROPPED (2026-11-24): a desktop GUI editor with no headless render command; no host plan. See concat.yaml."; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "RESULT: nothing was run, expected: concat is DROPPED (nothing to gate)"; echo "### Concat gate"; echo "Concat is DROPPED (2026-11-24): a desktop GUI editor with no headless render command; no host plan. See concat.yaml."; } | bash .github/scripts/result-first-tee.sh

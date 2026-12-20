@@ -188,6 +188,11 @@ jobs:
             requirements-embeddings.txt
 
       - run: pip install -r requirements.txt
+      - name: Install the page-reading engines (agent-browser, Lightpanda, Chrome; one shared step)
+        continue-on-error: true
+        timeout-minutes: 8
+        shell: bash
+        run: bash .github/scripts/install-engines.sh 2>&1 | bash .github/scripts/result-first-tee.sh          # FOLLOW-UP 70 item 11: so the engine chain (agent_browser, lightpanda, chrome) finds its engines here too
 
       - name: Local embedding backup (model cached between runs)        # FOLLOW-UP 60 item 6: used only when Jina, Cloudflare and Voyage cannot answer; a failure here never stops the run
         id: embed-cache
