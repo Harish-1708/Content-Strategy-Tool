@@ -16,6 +16,7 @@ gateway:
   lend_fraction: 1.0           # FOLLOW-UP 56: when the own reserve and the surplus are used, a feature may borrow this share (1.0 = all) of what the OTHER features still have unused. Owner rule 2026-12-18: borrow, never pause, the only hard stop is the whole $25 cap; set below 1 only if you want other features protected
   borrow_cap_per_run: 1.0      # one run may borrow at most this share of the whole surplus
   prefetch_skip: true        # FOLLOW-UP 58: an Apify read for a specific page the Idea Bank already holds is skipped before any spend
+  query_cooldown_hours: 20   # FOLLOW-UP 60: a search or hashtag read repeated within this many hours after it found nothing new is skipped before any spend (0 = off)
   require_route_reason: true   # FOLLOW-UP 58: an Apify read whose lane declares no classified reason is refused (no silent UNCLASSIFIED spend)
   yield_throttle: true       # FOLLOW-UP 58: a source that kept almost nothing in its last runs is asked for fewer items (never below yield_floor of the ask)
   yield_floor: 0.5

@@ -1,0 +1,1 @@
+fastembed>=0.3      # FOLLOW-UP 60: the LOCAL backup of the embedding layer (BAAI/bge-small-en-v1.5, ONNX); installed by Collect, optional everywhere else
