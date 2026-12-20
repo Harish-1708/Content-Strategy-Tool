@@ -41,6 +41,44 @@ jobs:
           done <<< "$runs"
           if [ "$lost" = "0" ]; then echo "No run was lost in the queue in the last 48 hours." | tee -a "$RUNNER_TEMP/qw/lost.txt"; else echo "$lost run(s) were lost in the queue: dispatch them again ONE AT A TIME (a second dispatch of the same workflow replaces the one still waiting)." | tee -a "$RUNNER_TEMP/qw/lost.txt"; fi
           echo "$lost" > "$RUNNER_TEMP/qw/count.txt"
+      - name: Name what every waiting run is waiting for (stalled queue verdict)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          # FOLLOW-UP 62 item 4 (Tests #1656, Collect #120 and Tests #1661 sat queued for over an hour with 0 in progress): a run that waits for a concurrency group has a HOLDER (a run of that group that is in progress); a run
+          # that waits while NOTHING in the repository is in progress is waiting on GitHub itself (runner capacity or an incident), not on this repository. This step names which, per waiting run.
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/qw"
+          : > "$RUNNER_TEMP/qw/stall.txt"
+          now="$(date -u +%s)"
+          running="$(gh api "repos/$REPO/actions/runs?status=in_progress&per_page=50" --jq '.workflow_runs[] | [.name, .run_number, .event] | @tsv' 2>/dev/null || true)"
+          nrun=0; [ -n "$running" ] && nrun="$(printf '%s\n' "$running" | grep -c .)"
+          waiting="$(gh api "repos/$REPO/actions/runs?status=queued&per_page=50" --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at] | @tsv' 2>/dev/null || true)"
+          stalled=0
+          while IFS=$'\t' read -r id name num event created; do
+            [ -z "${id:-}" ] && continue
+            age=$(( (now - $(date -u -d "$created" +%s 2>/dev/null || echo "$now")) / 60 ))
+            group="none"
+            file="$(grep -lx "name: $name" .github/workflows/*.yml 2>/dev/null | head -1)"
+            if [ -n "$file" ] && grep -q "group: catalogue-data" "$file"; then group="catalogue-data"; elif [ -n "$file" ] && grep -q "^  group: tests-" "$file"; then group="tests-$event"; fi
+            if [ "$age" -lt 20 ]; then echo "  waiting: $name #$num ($event) queued $age min: normal wait, under 20 minutes." | tee -a "$RUNNER_TEMP/qw/stall.txt"; continue; fi
+            stalled=$((stalled + 1))
+            holder=""
+            [ "$group" = "catalogue-data" ] && holder="$(printf '%s\n' "$running" | while IFS=$'\t' read -r rn rnum rev; do f2="$(grep -lx "name: $rn" .github/workflows/*.yml 2>/dev/null | head -1)"; [ -n "$f2" ] && grep -q "group: catalogue-data" "$f2" && echo "$rn #$rnum"; done | head -1)"
+            if [ -n "$holder" ]; then v="HOLDER FOUND: it waits behind $holder, which holds the catalogue-data lock (one running + one waiting; a further dispatch cancels the waiting one). Wait for it, or cancel it if it is stuck."
+            elif [ "$nrun" = "0" ]; then v="NO HOLDER: no run in this repository is in progress, so this run is waiting on GitHub itself (runner capacity or an incident), not on a lock here. Check githubstatus.com; cancel this run and dispatch it once more if it is still queued after 15 more minutes."
+            else v="NO LOCK HOLDER among the $nrun run(s) in progress (group $group): it waits for a free runner (the repository's parallel job limit may be used by the Tests slices). It starts when one finishes."
+            fi
+            echo "  STALLED: $name #$num ($event) queued $age min, group $group. VERDICT: $v" | tee -a "$RUNNER_TEMP/qw/stall.txt"
+            echo "::warning title=Run stalled in the queue::$name #$num has waited $age minutes: $v"
+          done <<< "$waiting"
+          {
+            echo "### Stalled queue verdict"
+            if [ -z "$waiting" ]; then echo "RESULT: no run is waiting in the queue now."; else echo "RESULT: $stalled waiting run(s) over 20 minutes; $nrun run(s) in progress."; fi
+            echo '```'; cat "$RUNNER_TEMP/qw/stall.txt"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Start a lost SCHEDULED run again (one at a time) and print the result first
         if: always()
         env:

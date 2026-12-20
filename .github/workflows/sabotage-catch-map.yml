@@ -18,8 +18,11 @@ permissions:
   contents: write
   actions: read
 
+# FOLLOW-UP 62 item 3 (catch-map #6 was cancelled by the scheduled Catalogue #165: ONE pending run per group, and this workflow shared the catalogue-data group): it has its OWN group now. It writes only
+# tests/sabotage/catch_map.json (no catalogue data), so it never needs the catalogue lock; two catch-map runs queue against each other only, a Catalogue sync can no longer displace it, and
+# push-with-retry.sh handles a push that races a sync.
 concurrency:
-  group: catalogue-data
+  group: sabotage-catch-map
   cancel-in-progress: false
 
 jobs:
