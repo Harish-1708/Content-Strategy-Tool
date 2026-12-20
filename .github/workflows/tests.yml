@@ -42,8 +42,29 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: write          # FOLLOW-UP 65 item 6: only so a push run that is no longer the newest code can cancel ITSELF (the step below); nothing else is written
     steps:
       - uses: actions/checkout@v6
+
+      - name: "Is this still the newest code? (push runs only, a stale run cancels itself instead of burning a runner)"
+        if: ${{ github.event_name == 'push' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # FOLLOW-UP 65 item 6: the concurrency group already cancels an older push run when a newer one is queued; this line PROVES it and covers a run that slipped through (the newest push is already at the head).
+          set +e
+          head="$(git ls-remote origin refs/heads/main 2>/dev/null | cut -f1)"
+          {
+            if [ -z "$head" ]; then echo "PUSH HEAD CHECK: could not read the head of main (not proof either way); this run carries on"
+            elif [ "$head" = "$GITHUB_SHA" ]; then echo "PUSH HEAD CHECK: CURRENT: this run tests ${GITHUB_SHA:0:7}, which is the head of main"
+            else
+              echo "PUSH HEAD CHECK: STALE: this run tests ${GITHUB_SHA:0:7} but main is already at ${head:0:7}; cancelling this run (the newer push has its own run)"
+              gh run cancel "$GITHUB_RUN_ID" 2>&1 | tail -1; sleep 45
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/setup-python@v6
         with:
@@ -248,6 +269,13 @@ jobs:
       matrix:
         chunk: ["1/12", "2/12", "3/12", "4/12", "5/12", "6/12", "7/12", "8/12", "9/12", "10/12", "11/12", "12/12"]
     steps:
+      - name: Slices at once (setting and trade-off)
+        if: ${{ matrix.chunk == '1/12' }}
+        env:
+          AT_ONCE: ${{ inputs.slices_at_once || 8 }}
+        shell: bash
+        run: |
+          echo "SLICES AT ONCE: $AT_ONCE of the 12 main slices run side by side (default 8; the Tests input slices_at_once raises or lowers it). TRADE-OFF: each running slice holds one runner for hours; the account runs about 20 jobs at once, and the full run also holds 1 test job and 8 observatory slices, so 8 leaves about 3 runners free for Collect, Catalogue and the other workflows; 12 finishes sooner but made those wait for hours (Tests #1656 / Collect #120). Raise it only when nothing else needs to run." | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:

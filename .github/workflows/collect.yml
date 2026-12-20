@@ -629,6 +629,7 @@ jobs:
           BRAND: ${{ inputs.brand }}
           PRIMARY_OUTCOME: ${{ steps.collect.outcome }}          # FOLLOW-UP 58: one verdict per method, never blended
           SECONDARY_OUTCOME: ${{ steps.secondary.outcome }}
+          OPTIONAL_STEPS: "Facebook Page posts=${{ steps.facebook.outcome }};Reddit posts=${{ steps.reddit.outcome }};Public engagement=${{ steps.engagement.outcome }};Observatory ideas=${{ steps.observatoryideas.outcome }};Velocity=${{ steps.velocity.outcome }};Sheets=${{ steps.sheets.outcome }};Docs=${{ steps.docs.outcome }}"          # FOLLOW-UP 65 item 3c: a step that may fail without failing the run is still named when it did (RESULT PARTLY)
         run: |
           brand=all
           if [ -n "$BRAND" ] && [ "$BRAND" != "all" ]; then brand="$BRAND"; fi
