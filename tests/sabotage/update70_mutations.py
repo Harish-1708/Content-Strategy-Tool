@@ -1627,7 +1627,7 @@ U93A = [
     ('u93-web-nosearch', 'contentintel/inspiration.py', 'not used this run (no SERPER_API_KEY or search given)', 'not used', 'a missing search key is not explained'),
     ('u93-web-wired', 'contentintel/intel_cli.py', 'day_number=day, web_search=web_search', 'day_number=day, web_search=None', 'the Inspiration command never runs the web sources'),
     ('u93-web-prefix', 'contentintel/intel_cli.py', '"inspiration: web",', '"inspiration: webX",', 'the web source notes are not always printed'),
-    ('u93-apify-bounds-key', 'contentintel/apify.py', 'KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 5.0, 20.0, 0.05', 'KEY_ALLOWANCE_USD, TOTAL_ALLOWANCE_USD, ALLOWANCE_TOLERANCE_USD = 50.0, 20.0, 0.05', 'a wrong per-key allowance is not flagged'),
+    ('u93-apify-bounds-key', 'contentintel/apify.py', 'within = abs(r["limit"] - typical) <= ALLOWANCE_TOLERANCE_USD', 'within = True', 'a wrong per-key allowance is not flagged'),
     ('u93-apify-stale', 'contentintel/apify.py', 'if days >= 0 else f"cycle end', 'if True else f"cycle end', 'a past cycle end is not called stale'),
     ('u93-apify-order', 'contentintel/apify.py', 'return sorted(enumerate(self.clients), key=ends)', 'return list(enumerate(self.clients))', 'the key about to lapse is not spent first'),
     ('u93-apify-wired', 'contentintel/apify.py', '    lines = lines + bounds_lines(readings, identities=[c.identity() if hasattr(c, "identity") else None for c in clients])\n', '', 'the budget report prints no bounds lines'),
@@ -2062,4 +2062,19 @@ U116A = [
     ('u116-live-wired', 'contentintel/two_way.py', 'GW.live_lines(cfg, today, GW.live_readings(cfg))', '[]', 'Collect stops printing the live balances'),
     ('u116-engine-retry', 'contentintel/engines.py', 'if html is None and NO_PAGE.search(str(why)) and name != "chrome":', 'if False:', 'a page that never opened is not retried'),
     ('u116-engine-proof-line', 'contentintel/engines.py', '; no page was read through the chain in this run', '; none', 'the proof line when no page was read changes'),
+]
+
+U117A = [
+    ('u117-ab-open-check', '.github/scripts/agent-browser-read.sh', 'open_page || { sleep 1; open_page; } || { log "no_active_page: the page could not be opened"; exit 3; }', 'open_page; true', 'a page that never opened is read anyway'),
+    ('u117-ab-eval-rescue', '.github/scripts/agent-browser-read.sh', 'html=$(agent-browser eval "document.documentElement.outerHTML" 2>&1); code=$?', 'html=""; code=1', 'the second read by eval is gone'),
+    ('u117-ab-command', 'bakeoff.yaml', 'command: "bash .github/scripts/agent-browser-read.sh {url}"', 'command: "sh -c \'agent-browser open {url} >/dev/null && agent-browser get html html\'"', 'the engine goes back to the unchecked open'),
+    ('u117-cap-live-used', 'contentintel/apify_gateway.py', 'return int(_LIVE["used0"]) + int(_LIVE["left_usd"] * float(cfg.get("items_per_usd", 145)))', 'return int(_LIVE["left_usd"] * float(cfg.get("items_per_usd", 145)))', 'the live cap forgets the items already used'),
+    ('u117-cap-ended', 'contentintel/apify_gateway.py', 'live = [r for r in got if not (r.get("ends") and r["ends"] < day)]', 'live = list(got)', 'an ended key still counts its money'),
+    ('u117-cap-applied', 'contentintel/apify_gateway.py', '        total = live                                                                           # FOLLOW-UP 62 item 2', '        pass                                                                                   # FOLLOW-UP 62 item 2', 'the live cap is read but never used'),
+    ('u117-cap-switch', 'contentintel/apify_gateway.py', 'if not cfg.get("live_total", True):', 'if False:', 'the owner switch live_total: false is ignored'),
+    ('u117-bounds-typical', 'contentintel/apify.py', 'within = abs(r["limit"] - typical) <= ALLOWANCE_TOLERANCE_USD', 'within = True', 'a key far from the others is not flagged'),
+    ('u117-catchmap-group', '.github/workflows/sabotage-catch-map.yml', 'group: sabotage-catch-map', 'group: catalogue-data', 'the catch map is back behind the catalogue lock'),
+    ('u117-queue-holder', '.github/workflows/queue-watch.yml', 'HOLDER FOUND', 'HOLDER', 'the stalled verdict stops naming the lock holder'),
+    ('u117-queue-ghside', '.github/workflows/queue-watch.yml', 'NO HOLDER: no run in this repository is in progress', 'NO HOLDER', 'the verdict for a wait on GitHub itself is lost'),
+    ('u117-unknown-brand', 'contentintel/intel_cli.py', '    return "" if (brand in real or (Path(args.brands_dir) / brand).is_dir()) else f"brand', '    return "" if True else f"brand', 'a brand that does not exist runs with an empty bank'),
 ]
