@@ -2123,7 +2123,7 @@ U119A = [
 
 
 U120A = [                                                                                    # FOLLOW-UP 65 (Update 117 / v64)
-    ('u120-live-keys', 'contentintel/apify_budget.py', '    if _LIVE_POOL["keys"]:\n        return _LIVE_POOL["keys"]\n    _FALLBACK.setdefault', '    if False:\n        return _LIVE_POOL["keys"]\n    _FALLBACK.setdefault', 'the plan ignores the live key count'),
+    ('u120-live-keys', 'contentintel/apify_budget.py', '    if _LIVE_POOL["keys"]:\n        return _LIVE_POOL["keys"]\n    lk = last_known()', '    if True:\n        return 4\n    lk = last_known()', 'the plan ignores the live key count'),
     ('u120-live-usd', 'contentintel/apify_budget.py', '    if _LIVE_POOL["keys"] and _LIVE_POOL["usd"]:\n        return _LIVE_POOL["usd"] / _LIVE_POOL["keys"]', '    if False:\n        return _LIVE_POOL["usd"] / _LIVE_POOL["keys"]', 'the plan assumes 5 dollars a key whatever the keys hold'),
     ('u120-fallback-loud', 'contentintel/apify_budget.py', '    if _FALLBACK:\n        return ["apify pacing: !! PACING FALLBACK', '    if False:\n        return ["apify pacing: !! PACING FALLBACK', 'a fallback number decides in silence'),
     ('u120-live-pool-ended', 'contentintel/apify_budget.py', 'live = [r for r in readings if isinstance(r, dict) and not (day and r.get("ends") and r["ends"] < day)]', 'live = [r for r in readings if isinstance(r, dict)]', 'a key whose cycle ended is counted as a live key'),
@@ -2144,7 +2144,7 @@ U120A = [                                                                       
     ('u120-roster-sheet-warning', 'contentintel/brands.py', '        if sheets and b not in sheets:', '        if False and b not in sheets:', 'a brand with no sheet is not warned about'),
     ('u120-roster-stray', 'contentintel/brands.py', '    if stray:', '    if False:', 'a data folder that is no brand is not named'),
     ('u120-roster-printed', 'contentintel/intel_cli.py', '    for line in _roster(args.brands_dir, "sheets.yaml", store.data_dir):', '    for line in []:', 'the Collect result does not print the roster'),
-    ('u120-adapt-parallel', 'contentintel/inspiration.py', '        if workers == 1 or len(_tasks) == 1:\n            _out = [adapt(client, m, r, b) for r, m, b in _tasks]', '        if True:\n            _out = [adapt(client, m, r, b) for r, m, b in _tasks]', 'the adaptation goes one call at a time again'),
+    ('u120-adapt-parallel', 'contentintel/inspiration.py', '        if workers == 1 or len(_tasks) == 1:\n            _out = [_ad(t) for t in _tasks]', '        if True:\n            _out = [_ad(t) for t in _tasks]', 'the adaptation goes one call at a time again'),
     ('u120-sheets-methods-always', 'contentintel/sheets.py', '        return [MR.sheet_tab(store.data_dir, brand.slug, bank)]  ', '        return [MR.sheet_tab(store.data_dir, brand.slug, bank)] if bank["items"] else []  ', 'the Methods tab waits for the first Idea Bank item'),
     ('u120-sheets-priority-proof', 'contentintel/sheets.py', 'new = ["priority"] + list(_ib.IDEABANK_COLUMNS[-5:])', 'new = list(_ib.IDEABANK_COLUMNS[-5:])', 'the header proof does not look for priority'),
     ('u120-sheets-methods-proof', 'contentintel/sheets.py', '    report.notes.append(_methods_proof(spreadsheet, brand.slug, dry_run))', '    pass', 'the Methods tab is never proved from the sheet'),
@@ -2155,4 +2155,21 @@ U120A = [                                                                       
     ('u120-catchmap-cancelled', '.github/workflows/sabotage-catch-map.yml', "github.event.workflow_run.conclusion != 'cancelled'", "github.event.workflow_run.conclusion != 'zzz'", 'a cancelled push run starts a merge'),
     ('u120-stale-cancel', '.github/workflows/tests.yml', 'gh run cancel "$GITHUB_RUN_ID" 2>&1 | tail -1; sleep 45', 'echo "left running"', 'a stale push run keeps burning a runner'),
     ('u120-slices-tradeoff', '.github/workflows/tests.yml', 'SLICES AT ONCE: $AT_ONCE of the 12 main slices run side by side', 'SLICES: $AT_ONCE of the 12 main slices run side by side', 'the slices-at-once setting is not printed'),
+]
+
+
+U121A = [                                                                                    # FOLLOW-UP 67 (Update 118 / v65)
+    ('u121-lastknown-resolve', 'contentintel/apify_budget.py', 'if lk:\n        _FALLBACK.setdefault(what', 'if False:\n        _FALLBACK.setdefault(what', 'a run that reads no key plans with the built-in 5 x 5 dollars although a real read exists'),
+    ('u121-lastknown-usd', 'contentintel/apify_budget.py', 'if lk:\n        return lk[1] / lk[0]', 'if False:\n        return lk[1] / lk[0]', 'the dollars per key ignore the last real read'),
+    ('u121-lastknown-save', 'contentintel/apify_budget.py', '        _remember(int(keys), float(usd))', '        pass', 'a live read is never remembered for the next run'),
+    ('u121-foreign-name', 'contentintel/inspiration.py', 'if s not in KNOWN_SOURCES else ""', 'if False else ""', 'a stored source that is not ours is not flagged on its own line'),
+    ('u121-foreign-summary', 'contentintel/inspiration.py', '    if _foreign:', '    if False:', 'the foreign-source guard summary is never printed'),
+    ('u121-par-proof-line', 'contentintel/inspiration.py', '        if _st["calls"]:', '        if False:', 'the parallel proof line is never printed'),
+    ('u121-par-peak', 'contentintel/inspiration.py', 'st["peak"] = max(st["peak"], st["live"])', 'st["peak"] = 1', 'the proof always claims one call at a time'),
+    ('u121-zero-cause', 'contentintel/two_way.py', '    if taken and kept:\n        return []\n    from . import yield_ledger as YL', '    if True:\n        return []\n    from . import yield_ledger as YL', 'a zero is printed without the measured facts'),
+    ('u121-no-evidence', 'contentintel/two_way.py', 'no_evidence = (taken == 0 and kept == 0)', 'no_evidence = False', 'a method that took in nothing is held against every source again'),
+    ('u121-sweep-browser', 'contentintel/config_audit.py', '"browser.yaml": [("contentintel.browser", "load_browser_settings")],', '"browser.yaml": [],', 'browser.yaml is no longer swept'),
+    ('u121-sweep-sheets', 'contentintel/config_audit.py', '"sheets.yaml": [("contentintel.config_audit", "_sheets_view")],', '"sheets.yaml": [],', 'sheets.yaml is no longer swept'),
+    ('u121-catchmap-unchanged', '.github/workflows/sabotage-catch-map.yml', 'unchanged = bool(files) and merged == old_map', 'unchanged = False and merged == old_map', 'an identical merge rewrites the files for a timestamp'),
+    ('u121-evidence-words', '.github/scripts/result-first-tee.sh', 'BRAND\\/SOURCE GUARD|FOREIGN SOURCE|ZERO CAUSE|inspiration parallel proof|CATCH MAP TIMESTAMP|', '', 'the new proof lines stay below the long log'),
 ]
