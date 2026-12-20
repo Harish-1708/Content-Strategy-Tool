@@ -110,7 +110,7 @@ U70 = [
     ('u70-sr-related', 'contentintel/story_refresh.py', '        if len(shared) >= 2 or anchors:', '        if True:', 'every claim is a candidate for a conflict'),
     ('u70-sr-contradicts', 'contentintel/story_refresh.py', 'ids = [cid for cid, relation in items if relation == "contradicts"]', 'ids = [cid for cid, relation in items]', 'every pair is called a conflict'),
     ('u70-sr-multi', 'contentintel/story_refresh.py', 'results[i] = ("conflict", ids) if ids else ("new", [])', 'results[i] = ("conflict", ids[:1]) if ids else ("new", [])', 'a fact that contradicts two claims is linked to only one'),
-    ('u70-sr-record', 'contentintel/story_refresh.py', '            if record:\n                reg.record_sources([url], now)', '            if False:\n                reg.record_sources([url], now)', 'no page is ever remembered'),
+    ('u70-sr-record', 'contentintel/story_refresh.py', '            if record:\n                if url in retry:', '            if False:\n                if url in retry:', 'no page is ever remembered'),
     ('u70-sr-partial', 'contentintel/story_refresh.py', 'capped, record = True, False', 'capped, record = True, True', 'an unfinished page is marked as read'),
     ('u70-sr-cap', 'contentintel/story_refresh.py', '        if capped:\n            break', '        if False:\n            break', 'pages after the limit are still fetched and reviewed'),
     ('u70-sr-fail', 'contentintel/batch2_cli.py', '            if rep["errors"] and not rep["pages_ok"]:', '            if False:', 'a refresh where nothing worked exits 0'),
@@ -1534,7 +1534,7 @@ U88A = [
     ('u88-stock-fallback', 'contentintel/storyboard_render.py', '        if use_stock and done.returncode != 0:', '        if False:', 'a clip that cannot be cut stops the whole concept'),
     ('u88-stock-credit', 'contentintel/storyboard_render.py', '            credits.append({"shot": n, "stock_clip": use_stock.get("id")', '            credits.append({"shot": n, "stock": use_stock.get("id")', 'a stock clip is used without its credit'),
     ('u88-stock-wired', 'contentintel/batch3_cli.py', 'SCL.download(recorded, outdir / "stock", fetch or _fetch) if recorded else ({}, [])', '({}, [])', 'the slideshow ignores the recorded clips'),
-    ('u88-decisions-retry', 'contentintel/sheets.py', 'ib.read_decisions(ws, call=_call)', 'ib.read_decisions(ws)', 'the Decisions read gives up at the first 429'),
+    ('u88-decisions-retry', 'contentintel/sheets.py', 'got = ib.read_decisions(ws, call=_call)                                           # a refused read', 'got = ib.read_decisions(ws)                                           # a refused read', 'the Decisions read gives up at the first 429'),
     ('u88-decisions-cache', 'contentintel/sheets.py', '        cached = _load_decisions_cache(store, brand.slug)\n        if cached is None:', '        cached = None\n        if cached is None:', 'a failed read loses the last good Decisions'),
     ('u88-tests-summary', '.github/workflows/tests.yml', 'echo "### Tests: ${result:-NO RESULT LINE', 'echo "### Tests (count): ${result:-NO RESULT LINE', 'the exact test count line is not in the summary'),
     ('u88-queue', '.github/workflows/brief.yml', 'group: catalogue-data', 'group: brief-${{ github.run_id }}', 'Brief runs write data while another run does'),
@@ -1806,7 +1806,7 @@ U103A = [
     ('u103-ap-clamp', 'contentintel/voice.py', 'self.per_run // REDDIT_RUN_SHARE) - self.reddit_used), self.shared_room())', 'self.per_run // REDDIT_RUN_SHARE) - self.reddit_used))', 'a Reddit ask ignores what is left of the shared counter'),
     ('u103-ap-over', 'contentintel/research_tools.py', '> lane.shared_cap else ""))', '> lane.shared_cap + 99999 else ""))', 'going over the shared cap is not said'),
     ('u103-ap-shared', 'contentintel/apify_budget.py', 'return items("collect", keys) + raise_for(keys) + items("voice", keys)', 'return items("collect", keys) + raise_for(keys)', "Voice's reads eat Collect's allowance again"),
-    ('u103-bf-wf', '.github/workflows/brand-fix.yml', 'python -m contentintel.brand_guard 2>&1 | bash', 'python -m contentintel.brand_guard --no-fix 2>&1 | bash', 'the Brand fix button only flags'),
+    ('u103-bf-wf', '.github/workflows/brand-fix.yml', 'python -m contentintel.brand_guard $flag 2>&1 | bash', 'python -m contentintel.brand_guard --no-fix 2>&1 | bash', 'the Brand fix button only flags'),
 ]
 
 
@@ -1989,7 +1989,7 @@ U113A = [                                                                       
     ('u113-archive-caller', 'contentintel/sync.py', '    arch = archive_mod.update(store, brand.slug, prev, records, now, registry) ', '    arch = {"archived": [], "restored": [], "refreshed": [], "total": 0, "names": {}} ', 'products that leave the feed are no longer archived'),
     ('u113-archive-keep', 'contentintel/catalogue_archive.py', '        if pid not in now_ids and pid not in archive:', '        if False:', 'the archive keeps nothing'),
     ('u113-method-input', 'contentintel/collect_primary.py', '    if method not in ("primary", "both"):\n        return 0', '    if False:\n        return 0', 'the method input is ignored by the primary entry point'),
-    ('u113-gap-caller', 'contentintel/scout.py', 'brief, _line = GM.evidence(slug, data_dir, int(os.environ.get("SCOUT_ANGLES_HINT", "6") or 6))', 'brief, _line = "", ""', 'the scout never gets the idea brief'),
+    ('u113-gap-caller', 'contentintel/scout.py', 'brief, _line = GM.evidence(slug, data_dir, int(angles) if angles else', 'brief, _line = "", ""; _unused = (int(angles) if angles else', 'the scout never gets the idea brief'),
     ('u113-lane-caller', 'contentintel/scout.py', '        kept, lline = GM.assign_lanes(kept, lcfg)', '        lline = ""', 'angles are never given a lane'),
     ('u113-novelty-caller', 'contentintel/scout.py', '            kept, nline = GM.novelty(kept, stored, float(lcfg["min_novelty"]))', '            nline = ""', 'repeats of stored ideas are never dropped'),
     ('u113-sheet-columns', 'contentintel/ideabank.py', '"source_method", "lane", "adaptation_note"]', '"source_method", "lane"]', 'the Sheet loses the adaptation column'),
@@ -2166,7 +2166,7 @@ U121A = [                                                                       
     ('u121-foreign-summary', 'contentintel/inspiration.py', '    if _foreign:', '    if False:', 'the foreign-source guard summary is never printed'),
     ('u121-par-proof-line', 'contentintel/inspiration.py', '        if _st["calls"]:', '        if False:', 'the parallel proof line is never printed'),
     ('u121-par-peak', 'contentintel/inspiration.py', 'st["peak"] = max(st["peak"], st["live"])', 'st["peak"] = 1', 'the proof always claims one call at a time'),
-    ('u121-zero-cause', 'contentintel/two_way.py', '    if taken and kept:\n        return []\n    from . import yield_ledger as YL', '    if True:\n        return []\n    from . import yield_ledger as YL', 'a zero is printed without the measured facts'),
+    ('u121-zero-cause', 'contentintel/two_way.py', '    if taken and kept:\n        return extra\n    from . import yield_ledger as YL', '    if True:\n        return extra\n    from . import yield_ledger as YL', 'a zero is printed without the measured facts'),
     ('u121-no-evidence', 'contentintel/two_way.py', 'no_evidence = (taken == 0 and kept == 0)', 'no_evidence = False', 'a method that took in nothing is held against every source again'),
     ('u121-sweep-browser', 'contentintel/config_audit.py', '"browser.yaml": [("contentintel.browser", "load_browser_settings")],', '"browser.yaml": [],', 'browser.yaml is no longer swept'),
     ('u121-sweep-sheets', 'contentintel/config_audit.py', '"sheets.yaml": [("contentintel.config_audit", "_sheets_view")],', '"sheets.yaml": [],', 'sheets.yaml is no longer swept'),
@@ -2188,9 +2188,25 @@ U122A = [                                                                       
     ('u122-wall-stop', 'contentintel/session_reader.py', '(not rows and is_login_wall(html, title))', '(False)', 'a login wall is parsed as an empty page and asked again'),
     ('u122-partly', 'contentintel/session_reader.py', '            if html and not rows:', '            if False:', 'a page with no readable post is not said to be partly'),
     ('u122-on-topic', 'contentintel/session_reader.py', 'keep = [r for r in rows if (self.topic_filter or VOICE.on_topic)(r, topic)]', 'keep = rows', 'every post on the page becomes voice about the topic'),
-    ('u122-wired-call', 'contentintel/research_tools.py', 'extra_c, notes_c = cookie_reader.run(ask, entity)', 'extra_c, notes_c = [], []', 'the Voice run never calls the reader'),
-    ('u122-wired-merge', 'contentintel/research_tools.py', 'kept, fresh_c = VOICE.merge(kept, extra_c, now)', 'fresh_c = 0', 'the reader\'s items are never saved'),
+    ('u122-wired-call', 'contentintel/research_tools.py', 'extra_c, notes_c = reader.run(ask, entity)', 'extra_c, notes_c = [], []', 'the Voice run never calls the reader'),
+    ('u122-wired-merge', 'contentintel/research_tools.py', '    kept, fresh = VOICE.merge(kept, extra_c, now)\n', '    fresh = 0\n', 'the reader\'s items are never saved'),
     ('u122-flag-default', 'contentintel/research_tools.py', '"--cookie-reader", action=argparse.BooleanOptionalAction, default=True', '"--cookie-reader", action=argparse.BooleanOptionalAction, default=False', 'the reader is OFF by default'),
     ('u122-wf-flag', '.github/workflows/research-tools.yml', 'if [ "$USE_COOKIE_READER" = "false" ]; then args+=(--no-cookie-reader); fi', ':', 'the workflow input cannot switch the reader off'),
     ('u122-wf-python', '.github/workflows/research-tools.yml', 'if [ -x "$RUNNER_TEMP/scrapling-env/bin/python" ]; then export SCRAPLING_PYTHON="$RUNNER_TEMP/scrapling-env/bin/python"; fi', ':', 'the browser the reader needs is installed but never handed to the run'),
+]
+
+
+U123A = [
+    ('u123-ladder-raw', 'contentintel/apify.py', 'if getattr(_LADDER, "active", False) or "max_items" not in kwargs or "max_cost_usd" not in kwargs:', 'if True:', 'a raw single-key Apify read bypasses the route ladder again'),
+    ('u123-breaker-site', 'contentintel/route_ladder.py', '    low = str(actor).lower()\n    for name in SITES:', '    low = str(actor).lower()\n    for name in ():', 'the breaker is scoped by actor name, not by site'),
+    ('u123-probe-cooldown', 'contentintel/apify.py', 'if _q_skip and not probe:', 'if _q_skip:', 'an owner probe is skipped by the same-search cooldown'),
+    ('u123-phash-store', 'contentintel/ideabank.py', '    item["phash"] = h\n', '    pass\n', 'a saved picture is never given a hash'),
+    ('u123-phash-judge', 'contentintel/ideabank.py', 'if verdict is True and _remove(', 'if False and _remove(', 'the judge answer never removes a same-creative picture'),
+    ('u123-phash-noremove', 'contentintel/ideabank.py', '    if best is None or dist > cfg.get("media_hamming_ambiguous", 10):', '    if True:', 'a picture twin is never looked for'),
+    ('u123-gap-path', 'contentintel/gap_matrix.py', 'for rel in (Path("ideabank") / "items.json", Path("ideabank.json")):', 'for rel in (Path("ideabank.json"),):', 'the gap matrix reads the path that never exists'),
+    ('u123-fallback-label', 'contentintel/apify_gateway.py', '"pool " + (f"{pool[\'keys\']} key(s) / ${pool[\'usd\']:.2f}: LIVE" if pool.get("keys") else', '"pool " + (f"{pool[\'keys\']} key(s) / ${pool[\'usd\']:.2f}: LIVE" if True else', 'a fallback pool is labelled LIVE'),
+    ('u123-config-verdict', 'contentintel/config_audit.py', '    ok = not unread and not problems\n', '    ok = True\n', 'the config audit passes with unread keys'),
+    ('u123-inspect-ckpt', 'contentintel/inspiration.py', '            _ckpt("during mechanism judging")', '            pass', 'no checkpoint while judging on mechanism'),
+    ('u123-catch-partly', '.github/workflows/sabotage-catch-map.yml', 'print(f"CATCH MAP VERDICT: PARTLY (slice files found: 0', 'print(f"CATCH MAP VERDICT: PASSED (slice files found: 0', 'a catch map with no slice files says PASSED'),
+    ('u123-brand-sched', '.github/workflows/brand-fix.yml', 'cron: "23 4 * * *"', 'cron: "23 4 31 2 *"', 'the wrong-brand monitor never runs on its schedule'),
 ]
