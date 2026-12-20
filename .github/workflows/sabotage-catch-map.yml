@@ -33,6 +33,27 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Queue proof (this workflow's own group, and how long this run waited)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          # FOLLOW-UP 63 (catch-map own group proof): reads the group from THIS workflow file and the run's own queue time, so the summary shows that the merge neither shares the catalogue-data lock nor waited for it.
+          set +e
+          grp="$(grep -m1 '^  group:' .github/workflows/sabotage-catch-map.yml | sed 's/^  group: *//')"
+          created="$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID" --jq '.created_at' 2>/dev/null)"
+          started="$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID" --jq '.run_started_at' 2>/dev/null)"
+          waited="unknown"
+          if [ -n "$created" ] && [ -n "$started" ]; then waited="$(( $(date -u -d "$started" +%s) - $(date -u -d "$created" +%s) )) s"; fi
+          inprog="$(gh api "repos/$REPO/actions/runs?status=in_progress&per_page=50" --jq '[.workflow_runs[].name] | length' 2>/dev/null || echo '?')"
+          { echo "### Catch map queue proof"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "QUEUE GROUP: $grp (its own group: $( [ "$grp" = "catalogue-data" ] && echo 'NOT PROVEN, it is the catalogue-data group again' || echo 'PROVEN, it is not catalogue-data, so a Catalogue sync cannot cancel or delay this merge'))"
+            echo "QUEUE WAIT: this run waited $waited between being created and starting; $inprog run(s) of any workflow are in progress now"
+          } | bash .github/scripts/result-first-tee.sh
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Merge the slice maps into one catch map
         env:
           GH_TOKEN: ${{ github.token }}

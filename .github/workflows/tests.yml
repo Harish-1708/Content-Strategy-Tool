@@ -20,6 +20,10 @@ on:
         description: "Run EVERY sabotage check, split into 18 parallel slices (the first script has 1,884 entries, 1,879 of them run (5 retired), and needs hours)"
         type: boolean
         default: false
+      slices_at_once:
+        description: "Full sabotage only: how many slices of the 12-slice 'main' set run at the same time (default 8). The account runs about 20 jobs at once; the full run used to start 21 at the peak (1 test + 8 observatory + 12 main), so Collect, Catalogue and every other run waited for a runner for hours (Tests #1656 / Collect #120 / Tests #1661). 8 leaves about 3 runners free; 12 is the old, fastest and blocking setting"
+        type: number
+        default: 8
       chunks:
         description: "Sabotage batches: which of the 12 slices of the UPDATED checks to run, for example 1/12,2/12,3/12,4/12 (blank = all 12). Run the next batch as a separate run so each batch banks its own result"
         type: string
@@ -31,7 +35,7 @@ permissions:
 # A push that follows another push cancels the first run: pushing a package file by file used to start one run per file, and the runs that met a half-pushed mix of old and new files showed red (Tests #1290-#1298).
 # Only the newest push's run completes. A run you start by hand is never cancelled by a push.
 concurrency:
-  group: tests-${{ github.event_name }}-${{ github.ref }}
+  group: tests-${{ github.event_name }}-${{ github.ref }}-${{ (github.event.inputs.sabotage == 'true' || github.event.inputs.sabotage_full == 'true') && 'sabotage' || 'plain' }}          # FOLLOW-UP 63 item 4: a plain Tests dispatch no longer waits (hours) behind a sabotage run, and a second plain dispatch no longer replaces a waiting sabotage run
   cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 
 jobs:
@@ -240,6 +244,7 @@ jobs:
     timeout-minutes: 345
     strategy:
       fail-fast: false
+      max-parallel: ${{ inputs.slices_at_once || 8 }}          # FOLLOW-UP 63 item 4: leaves runners free for the other workflows (see the slices_at_once input)
       matrix:
         chunk: ["1/12", "2/12", "3/12", "4/12", "5/12", "6/12", "7/12", "8/12", "9/12", "10/12", "11/12", "12/12"]
     steps:

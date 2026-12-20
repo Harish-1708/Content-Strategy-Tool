@@ -96,6 +96,11 @@ on:
         description: "Use accounts that are resting after an account warning (only once you have dealt with the warning); also skips the 12-hour gap between reads of an account for this run (the 2-pages-a-run and 4-a-day caps still apply)"
         type: boolean
         default: false
+      prefetch:
+        description: "A/B pair for skip-before-spend: on = the default (pages the Idea Bank holds and searches repeated within the cooldown are not paid for); off = the baseline run (nothing skipped). Run one of each, one at a time: the result summary compares them"
+        type: choice
+        options: ["on", "off"]
+        default: "on"
       backend:
         description: "How to collect ads and social posts"
         type: choice
@@ -143,6 +148,7 @@ jobs:
     runs-on: ubuntu-latest
     # F18 M7: no timeout-minutes here on purpose (the owner removed our 2-hour cap; GitHub's own 360-minute limit applies). Scoring is bounded by max_scoring_seconds per brand instead.
     env:
+      CONTENTINTEL_PREFETCH: ${{ inputs.prefetch || 'on' }}          # FOLLOW-UP 63 item 6: the A/B arm (the scheduled run has no inputs: arm on)
       COLLECT_METHOD: ${{ inputs.method }}          # FOLLOW-UP 58: primary / ai / both; empty (a scheduled run) means the default in collect_methods.yaml
       FREEAPI_ENCRYPTION_KEY: ${{ secrets.FREEAPI_ENCRYPTION_KEY }}
       FREEAPI_ADMIN_PASSWORD: ${{ secrets.FREEAPI_ADMIN_PASSWORD }}
