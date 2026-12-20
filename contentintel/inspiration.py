@@ -586,6 +586,22 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
         except Exception as exc:                                                                 # noqa: BLE001 - a failed checkpoint never stops the judging
             lines.append(f"inspiration: checkpoint ({why}) failed ({exc.__class__.__name__}); the full save at the end still runs")
     _ckpt("after judging on mechanism and marketing, before adapting")
+    _adapted = {}                                                                                  # FOLLOW-UP 65 item 3e (Collect #120: the 30-minute limit hit during judging/adapting): ref id -> [(got, miss) per brand], computed `workers` references at a time
+    lines.append(f"inspiration: adapting {len(kept)} reference(s) for {len(brands)} brand(s), up to {workers} adaptation call(s) at a time (owner setting parallel_judges; the whole-run clock and the checkpoints still apply)")
+
+    def _adapt_ahead(_from):
+        _group = [(r, m) for r, m in kept[_from:_from + workers] if r["id"] not in _adapted and not rejection(marks.get(r["id"]), cfg)]
+        _tasks = [(r, m, b) for r, m in _group for b in brands]
+        if not _tasks:
+            return
+        if workers == 1 or len(_tasks) == 1:
+            _out = [adapt(client, m, r, b) for r, m, b in _tasks]
+        else:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=workers) as _ex:
+                _out = list(_ex.map(lambda t: adapt(client, t[1], t[0], t[2]), _tasks))
+        for (r, _m, _b), res in zip(_tasks, _out):
+            _adapted.setdefault(r["id"], []).append(res)
     for _pos, (ref, mech) in enumerate(kept):
         if time.monotonic() > _end:                                                              # FOLLOW-UP 58: the adaptation (one call per brand per reference) is the slow part: it stops starting new work at the limit, everything adapted so far is kept and saved
             cut_at = cut_at or ref["id"]
@@ -601,8 +617,9 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             lines.append(f"inspiration: {ref['id']} set aside: {reason}")
             continue
         per_brand, why = {}, []
-        for b in brands:
-            got, miss = adapt(client, mech, ref, b)
+        if ref["id"] not in _adapted:
+            _adapt_ahead(_pos)                                                                      # the next `workers` references are adapted side by side (the clock was checked just above)
+        for b, (got, miss) in zip(brands, _adapted.get(ref["id"]) or [adapt(client, mech, ref, b) for b in brands]):
             if got:
                 per_brand[b["slug"]] = got
             else:

@@ -13,7 +13,7 @@ FEATURES = ("collect", "voice", "acceptance", "inspiration", "other")
 ALIASES = {"observatory": "other", "reviews": "other", "research": "other", "sessions_read": "other", "footage": "collect", "facebook": "collect", "reddit": "collect", "reddit_backup": "collect"}
 DEFAULTS = {"enabled": True, "total": 3625, "explicit_reserves": False, "reserve": {"collect": 1200, "voice": 700, "acceptance": 400, "inspiration": 200, "other": 200},
             "surplus": 200, "items_per_key": 725, "items_per_usd": 145, "live_total": True, "borrow_cap_per_run": 1.0, "lend_fraction": 1.0, "release_unused_days_before_month_end": 3,
-            "prefetch_skip": True, "query_cooldown_hours": 20, "require_route_reason": True, "yield_throttle": True, "cost_per_kept_ceiling_usd": 1.0, "yield_floor": 0.5, "yield_min_runs": 3}          # FOLLOW-UP 58: ladder switches, ALL ON by default (owner turns one off here)
+            "prefetch_skip": True, "query_cooldown_hours": 20, "require_route_reason": True, "yield_throttle": True, "cost_per_kept_ceiling_usd": 1.0, "yield_floor": 0.5, "yield_min_runs": 3, "yield_lift_every": 3}          # FOLLOW-UP 58: ladder switches, ALL ON by default (owner turns one off here)
 CONFIG = str(Path(__file__).resolve().parent.parent / "apify_gateway.yaml")
 _ACTIVE = [None]
 _RUN_BORROW = {}
@@ -64,6 +64,8 @@ def load_config(path=CONFIG):
         cfg["yield_floor"] = float(given["yield_floor"])
     if isinstance(given.get("yield_min_runs"), int) and not isinstance(given.get("yield_min_runs"), bool) and given["yield_min_runs"] >= 0:
         cfg["yield_min_runs"] = given["yield_min_runs"]
+    if isinstance(given.get("yield_lift_every"), int) and not isinstance(given.get("yield_lift_every"), bool) and given["yield_lift_every"] >= 0:
+        cfg["yield_lift_every"] = given["yield_lift_every"]
     if os.environ.get("CONTENTINTEL_PREFETCH", "").strip().lower() in ("off", "0", "false", "no"):          # FOLLOW-UP 63 item 6: the BASELINE arm of the A/B pair (Collect input prefetch = off): nothing is skipped before spend
         cfg["prefetch_skip"] = False
         cfg["query_cooldown_hours"] = 0.0
@@ -145,6 +147,8 @@ def live_total(cfg, usage, month, today, environ=None, client_factory=None):
             day = str(today)[:10]
             live = [r for r in got if not (r.get("ends") and r["ends"] < day)]
             _LIVE.update({"left_usd": sum(max(0.0, r["limit"] - r["used"]) for r in live), "keys": len(got), "ended": len(got) - len(live), "used0": int(total_used(usage, month))})          # the items used BEFORE the read: the money read is what was left at that moment
+            from . import apify_budget as _AB                                              # FOLLOW-UP 65 item 2: the pacing numbers (key count, dollars) follow what was just read, never a fixed 4 or 5 keys x 5 dollars
+            _AB.set_live_pool(*_AB.live_pool_from(got, day))
     if _LIVE["left_usd"] is None:
         return None
     return int(_LIVE["used0"]) + int(_LIVE["left_usd"] * float(cfg.get("items_per_usd", 145)))
@@ -317,12 +321,15 @@ def live_lines(cfg, today, readings):
             lines.append(f"  Apify key {k['name']} LIVE: ${r['used']:.2f} of ${r['limit']:.2f} used, ${left:.2f} left, cycle ends {r.get('ends') or 'unknown'}" + (" (ENDED: counted as 0 left)" if ended else "") + note)
         else:
             lines.append(f"  Apify key {k['name']} LIVE: " + (str(r) if r else "not read") + ("" if r == "no secret" else "") )
-    per = (cfg.get("items_per_key") or 0) / 5.0 if cfg.get("items_per_key") else 0
+    per = float(cfg.get("items_per_usd") or 0)                                                       # FOLLOW-UP 65 item 2: items per dollar from the config (it was items_per_key / a fixed 5.0)
     if read_n:
         lines.append(f"apify pool LIVE: {read_n} key(s) read, ${live_left:.2f} left of ${live_limit:.2f} in their current cycles" + (f" = about {int(live_left * per)} item(s) at {per:.0f} per dollar" if per else "") + f"; the configured total is {cfg.get('total')} (a total above what the live keys hold is NOT reachable: lower `total` in apify_gateway.yaml)")
     else:
         lines.append("apify pool LIVE: no key could be read in this run (secrets not set here or Apify did not answer); the configured numbers stand and are labelled as configured, not live")
-    return lines
+    from . import apify_budget as _AB                                                            # FOLLOW-UP 65 item 3d: the same readings, added up once, with the keys and accounts that have no money (printed before the pool summary line, which stays last)
+    names = [k["name"] for k in sorted(cfg.get("keys") or [], key=lambda k: str(k.get("lapses") or "9999-12-31"))]
+    recon = _AB.pool_reconcile_lines(_AB.pool_rows({n: (readings or {}).get(n) for n in names}, day, {k["name"]: k.get("account") for k in cfg.get("keys") or []}))
+    return lines[:-1] + recon + lines[-1:]
 
 
 def acceptance_slice_line(usage, month, today, cfg=None):

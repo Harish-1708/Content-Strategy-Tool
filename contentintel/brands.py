@@ -191,6 +191,35 @@ def list_brand_slugs(brands_dir="brands"):
                   if (p / "brand.yaml").is_file() and SLUG_RE.match(p.name))
 
 
+def roster_lines(brands_dir="brands", sheets_path="sheets.yaml", data_dir="data"):
+    """FOLLOW-UP 65 item 3a (Collect #120 showed per-brand lines for kashmir, india, world, tech, sports and film, which are not this agency's brands): the roster every Collect / Inspiration prints FIRST, from the ONE source of brands
+    (a folder under brands/ with a brand.yaml), next to the brands that have a Google Sheet in sheets.yaml and the folders that are NOT brands (a brands/ folder with no brand.yaml, a data/ folder with no brand). A brand that has no sheet, or a sheet with no brand,
+    is a WARNING line (never a block: nothing is refused or removed here). Nothing in the code names a brand."""
+    base = Path(brands_dir)
+    brands = list_brand_slugs(brands_dir)
+    no_yaml = sorted(p.name for p in base.iterdir() if p.is_dir() and p.name not in brands and not p.name.startswith((".", "_"))) if base.is_dir() else []
+    sheets = set()
+    try:
+        import yaml as _yaml
+        raw = _yaml.safe_load(Path(sheets_path).read_text(encoding="utf-8")) or {}
+        sheets = {str(k) for k, v in (raw.get("sheets") or {}).items() if v}
+    except Exception:                                                                    # noqa: BLE001 - a roster line never stops a run
+        sheets = set()
+    data = Path(data_dir)
+    stray = sorted(p.name for p in data.iterdir() if p.is_dir() and not p.name.startswith(("_", ".")) and p.name not in brands) if data.is_dir() else []
+    out = [f"BRAND ROSTER: {len(brands)} brand(s) from brands/*/brand.yaml: {', '.join(brands) or 'none'}; Google Sheets wired in sheets.yaml: {', '.join(sorted(sheets)) or 'none'}"]
+    for b in brands:
+        if sheets and b not in sheets:
+            out.append(f"BRAND ROSTER WARNING: '{b}' is a brand folder with no sheet in sheets.yaml: it is collected for anyway; if it is not a client, remove brands/{b}/")
+    for b in sorted(sheets - set(brands)):
+        out.append(f"BRAND ROSTER WARNING: sheets.yaml names '{b}' but there is no brands/{b}/brand.yaml")
+    if no_yaml:
+        out.append(f"BRAND ROSTER: folder(s) under brands/ with no brand.yaml, so NOT brands and never run: {', '.join(no_yaml)}")
+    if stray:
+        out.append(f"BRAND ROSTER: folder(s) under data/ that belong to no brand (left alone, never read as brands): {', '.join(stray)}")
+    return out
+
+
 def load_all(brands_dir="brands"):
     return {slug: load_brand(slug, brands_dir) for slug in list_brand_slugs(brands_dir)}
 

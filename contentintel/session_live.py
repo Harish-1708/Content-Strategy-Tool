@@ -859,7 +859,7 @@ def _x_handle(url):
 APIFY_PAGE_CEILING = 0.25                                                                   # dollars one page read may cost, enforced by Apify
 
 
-def apify_rows(platform, url, client, usage=None, now="", keys=4, environ=None):
+def apify_rows(platform, url, client, usage=None, now="", keys=None, environ=None):
     """The page through Apify's own infrastructure: public content only, no login, no risk to our account (Instagram refuses a GitHub runner's visit, Apify's servers are not refused). It cannot prove the
     session or read what only a logged-in person sees. One call, at most one item, 25 cents, counted against the share of the Apify month that belongs to the platform read (sessions read, X read or LinkedIn read, apify_budget)."""
     from . import apify_budget as AB

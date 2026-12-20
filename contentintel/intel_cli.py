@@ -273,6 +273,9 @@ def run_inspiration(args, store, now, client=None, archive=None):
         print(f"::error title=Unknown brand::{_bad}")
         return 1
     slugs = _slugs(args)                                                                                     # FOLLOW-UP 61 item 9 (secondary scoping): a single brand input scopes the stage to THAT brand (it used to read every brand's folder and adapt for all of them, whatever the input)
+    from .brands import roster_lines as _roster
+    for _l in _roster(args.brands_dir, "sheets.yaml", args.data_dir):                                       # FOLLOW-UP 65 item 3a
+        print(_l)
     brands = [INS.brand_input(slug, args.data_dir, args.brands_dir) for slug in slugs]
     print(scope_line(args, slugs, "AI scout / inspiration"))                                              # FOLLOW-UP 61 (secondary scoping): the brand input and the brands this stage will touch, said before any work
     from . import youtube_collect as YT
@@ -398,6 +401,8 @@ def run_inspiration(args, store, now, client=None, archive=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
     judged_now = int(record.get("judged_this_run", 0) or 0)
+    _new_items = [i for i in record.get("items", []) if str(i.get("found_at") or "") >= now[:10]]
+    print("inspiration per brand (kept this run, adapted for that brand; the names are the brands of brands/): " + ", ".join(f"{b['slug']} {sum(1 for i in _new_items if b['slug'] in (i.get('adapted') or {}))}/{len(_new_items)}" for b in brands))          # FOLLOW-UP 65 item 3a: per-brand counts under the real brand names
     if judged_now == 0:                                                                                      # FOLLOW-UP 52 (Inspiration #17: SUCCESS, judged 0, kept 0): never a plain green with nothing judged
         fresh_n = len([r for r in refs if r["id"] not in _known and not (r.get("url") and r["url"] in _known)])
         why = (f"only {fresh_n} of the {len(refs)} gathered reference(s) were new (the rest were already kept or set aside), even after {int(cfg['topup_passes'])} top-up pass(es)" if fresh_n < 1
@@ -427,6 +432,9 @@ def run_collect_methods(args, store, now):
     _cmp = RC.compare(store.data_dir, "collect", getattr(args, "brand", "all") or "all", since, now[:10],
                       {"primary": {"taken": _totals[TW.PRIMARY][0], "kept": _totals[TW.PRIMARY][1], "examples": TW.run_examples(store.data_dir, slugs, since, TW.PRIMARY)},
                        "ai": {"taken": _totals[TW.SECONDARY][0], "kept": _totals[TW.SECONDARY][1], "examples": TW.run_examples(store.data_dir, slugs, since, TW.SECONDARY)}})
+    from .brands import roster_lines as _roster
+    for line in _roster(args.brands_dir, "sheets.yaml", store.data_dir):                      # FOLLOW-UP 65 item 3a: the brands this Collect is about, from the one source, first
+        print(line)
     for line in lines + TW.method_accounting(store.data_dir, _totals, since) + AB.finish(store.data_dir, _totals, since, now[:10]) + _cmp + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7], today=now[:10])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
         print(line)
     return 0

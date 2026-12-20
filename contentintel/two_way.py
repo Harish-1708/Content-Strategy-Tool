@@ -136,6 +136,23 @@ def method_accounting(data_dir, totals, since, env=None):
     for c in calls:
         reasons[c.get("reason")] = reasons.get(c.get("reason"), 0) + int(c.get("read") or 0)
     out.append("  Apify reads by reason this run: " + (", ".join(f"{k} {v}" for k, v in sorted(reasons.items(), key=lambda x: -x[1])) if reasons else "none (the cookie, free and browser routes answered)"))
+    out += optional_step_lines(env.get("OPTIONAL_STEPS", ""))
+    return out
+
+
+def optional_step_lines(text):
+    """FOLLOW-UP 65 item 3c (Collect #120: the Reddit step FAILED with exit 1 and the run still said Success): `text` is 'Step name=outcome;Step name=outcome' from the workflow (steps that continue on error). A failed or cancelled one is printed as
+    OPTIONAL STEP FAILED with a ::warning, and the run counts as PARTLY, never Passed. Nothing is hidden when all of them ran: one line lists their outcomes."""
+    rows = [tuple(x.strip() for x in part.split("=", 1)) for part in str(text or "").split(";") if "=" in part]
+    if not rows:
+        return []
+    bad = [(n, o) for n, o in rows if o.lower() in ("failure", "cancelled")]
+    out = ["optional steps: " + ", ".join(f"{n} {o or 'unknown'}" for n, o in rows)]
+    for n, o in bad:
+        out.append(f"  OPTIONAL STEP FAILED: {n} ({o}): the run is still green because this step is allowed to fail, so this Collect counts as PARTLY and never as Passed; the reason is in that step's own section above")
+        out.append(f"::warning title=Optional step failed::{n} ended with {o}: this run is PARTLY, not Passed")
+    if bad:
+        out.append(f"  RESULT PARTLY: {len(bad)} optional step(s) failed: " + ", ".join(n for n, _o in bad))
     return out
 
 
@@ -156,8 +173,8 @@ def apify_cap_line(usage, month, cap=None, today=""):
     src = "configured"
     if cap is None and today:                                                                # FOLLOW-UP 64 item 5: the summary line follows the LIVE cap (no key count or dollar total is assumed)
         from . import apify_gateway as GW
-        cap, src = GW.effective_cap(AB.shared_items(AB.WORKING_KEYS), usage, month, today)
-    cap = cap or AB.shared_items(AB.WORKING_KEYS)
+        cap, src = GW.effective_cap(AB.shared_items(), usage, month, today)
+    cap = cap or AB.shared_items()
     used = (usage.get("months", {}).get(month, {}) or {}).get("apify_items", 0)
     if cap is not None and src == "configured" and today:
         return (f"APIFY CAP (FALLBACK, PARTLY: no key could be read, so this is the configured number, not the live one): {used:g} of {cap} items used in {month}" + (" and the CONFIGURED cap is reached; check the keys before believing Apify is paused" if used >= cap else f" ({cap - used:g} left)"))
@@ -168,7 +185,8 @@ def apify_cap_line(usage, month, cap=None, today=""):
 
 def apify_gateway_lines(usage, month, today, cap=None, serving=None, readings=None):
     """FOLLOW-UP 54: the gateway's account printed with the cap line: month to date by feature against its reserve, the surplus left, and one line per key (account, lapse date, items served)."""
-    from . import apify_gateway as GW, apify_budget as AB
+    from . import apify_gateway as GW, apify_budget as AB, config_audit as _CA
     cfg = GW.load_config()
-    total = cap or AB.shared_items(AB.WORKING_KEYS)
-    return GW.report_lines(usage, month, today, cfg, total) + GW.key_lines(cfg, today, serving, readings) + GW.cap_proof_lines(cfg, usage, month, today) + GW.live_lines(cfg, today, GW.live_readings(cfg))          # FOLLOW-UP 61 item 8: live per-key balance and cycle end, every Collect
+    total = cap or GW.effective_cap(AB.shared_items(), usage, month, today, cfg)[0]                  # FOLLOW-UP 65 item 2: the LIVE cap when the keys can be read (the pacing numbers follow it), else the fallback
+    return (GW.report_lines(usage, month, today, cfg, total) + GW.key_lines(cfg, today, serving, readings) + GW.cap_proof_lines(cfg, usage, month, today)
+            + GW.live_lines(cfg, today, GW.live_readings(cfg)) + AB.pacing_lines() + _CA.effective_lines(cfg))                  # FOLLOW-UP 61 item 8: live per-key balance and cycle end, every Collect

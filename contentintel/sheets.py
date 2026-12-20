@@ -284,7 +284,7 @@ def _method_tabs(brand, store, now, report):
     try:
         from . import method_rollup as MR
         bank = ib.normalise_bank(store.read_ideabank(brand.slug))
-        return [MR.sheet_tab(store.data_dir, brand.slug, bank)] if bank["items"] else []                 # the tab appears once the Idea Bank has items
+        return [MR.sheet_tab(store.data_dir, brand.slug, bank)]                                        # FOLLOW-UP 65 item 4: ALWAYS written (Primary and AI rows exist even with nothing counted yet), so the tab and its proof line appear on the first Sheets update
     except Exception as exc:                                                                   # noqa: BLE001
         report.notes.append(f"Methods tab skipped: {exc}")
         return []
@@ -704,18 +704,42 @@ def _header_proof(ws, slug, dry_run):
     """FOLLOW-UP 59 (Sheets #49 printed no proof of the five new columns): read the Idea Bank header row back from the sheet AFTER the write and say where the five
     appended columns sit and that the owner's Decision column is where it was. A failed read is said, never hidden, and never stops the update."""
     from . import ideabank as _ib
-    new = list(_ib.IDEABANK_COLUMNS[-5:])
+    new = ["priority"] + list(_ib.IDEABANK_COLUMNS[-5:])                                          # FOLLOW-UP 65 item 4: priority AND the five score/method columns are proved (the three Sheets read on 2026-12-20 had the five but no priority)
     if ws is None or dry_run:
-        return f"header proof ({slug}): not read ({'dry run' if dry_run else 'no Idea Bank tab'}); the five columns appended at the END are {', '.join(new)}"
+        return f"header proof ({slug}): not read ({'dry run' if dry_run else 'no Idea Bank tab'}); the columns proved on a live update are {', '.join(new)}"
     try:
         head = [str(h) for h in (_call(ws.row_values, 1) or [])]
     except Exception as exc:                                                                       # noqa: BLE001 - the proof never stops the update
         return f"header proof ({slug}): could not read the header back ({type(exc).__name__})"
     pos = {c: head.index(c) + 1 for c in new if c in head}
     dec = head.index("Decision") + 1 if "Decision" in head else None
-    ok = len(pos) == 5
+    ok = len(pos) == len(new)
     return (f"header proof ({slug}): columns proof {'OK' if ok else 'MISSING ' + ', '.join(c for c in new if c not in pos)}: "
             + ", ".join(f"{c}=col {n}" for c, n in pos.items()) + f"; Decision=col {dec if dec else 'not found'} (untouched: this tool only reads it); {len(head)} columns in all")
+
+
+def _methods_proof(spreadsheet, slug, dry_run):
+    """FOLLOW-UP 65 item 4: the Methods tab read back from the sheet AFTER the write: that it exists, which method rows it holds and their kept counts. Said on every update, 0 rows or not; a failed read is said, never hidden."""
+    if spreadsheet is None or dry_run:
+        return f"methods tab proof ({slug}): not read ({'dry run' if dry_run else 'no spreadsheet'}); the tab '{_method_title()}' is written on every update with a Primary row and an AI row"
+    try:
+        titles = [w.title for w in _call(spreadsheet.worksheets)]
+        if _method_title() not in titles:
+            return f"methods tab proof ({slug}): MISSING: no '{_method_title()}' tab in the sheet after the update"
+        values = _call(_call(spreadsheet.worksheet, _method_title()).get_all_values)
+    except Exception as exc:                                                                       # noqa: BLE001 - the proof never stops the update
+        return f"methods tab proof ({slug}): could not read the tab back ({type(exc).__name__})"
+    head = [str(h) for h in (values[0] if values else [])]
+    rows = {str(r[0]): r for r in values[1:] if r and str(r[0]).strip()}
+    kept = head.index("kept") if "kept" in head else None
+    shown = ", ".join(f"{m} kept {rows[m][kept] if kept is not None and kept < len(rows[m]) else '?'}" for m in ("Primary", "AI") if m in rows)
+    ok = "Primary" in rows and "AI" in rows
+    return f"methods tab proof ({slug}): {'OK' if ok else 'INCOMPLETE'}: '{_method_title()}' tab present with {len(rows)} method row(s) ({shown or 'no Primary or AI row'}); the Decision column of the Idea Bank is only read, never written by this tab"
+
+
+def _method_title():
+    from . import method_rollup as MR
+    return MR.TAB
 
 
 def _sync_table(ws, *, tab, columns, rows_by_key, key_col, report, dry_run,
@@ -1014,6 +1038,7 @@ def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=Non
         for title, new_ws in created.items():
             if title != STATUS:
                 _style_header(new_ws)
+    report.notes.append(_methods_proof(spreadsheet, brand.slug, dry_run))                         # FOLLOW-UP 65 item 4: the Methods tab proved from the sheet itself, after everything is written
     return report
 
 

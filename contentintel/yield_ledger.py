@@ -44,18 +44,64 @@ def stats(source):
     return {"runs": len(rows), "asked": asked, "kept": kept, "yield": (kept / asked) if asked else None, "items_per_kept": (spent / kept) if kept else None}
 
 
-def throttle(feature, actor, asked, floor=0.5, min_runs=3):
+def _state_path():
+    return _path().with_name("yield_throttle_state.json")
+
+
+def _state():
+    try:
+        return json.loads(_state_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_state(state):
+    try:
+        _state_path().parent.mkdir(parents=True, exist_ok=True)
+        _state_path().write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def _low(source, min_runs):
+    s = stats(source)
+    return s["runs"] >= min_runs and s["yield"] is not None and s["yield"] < 0.30
+
+
+def throttle(feature, actor, asked, floor=0.5, min_runs=3, lift_every=3):
     """(items, line). A source that kept (almost) nothing over its last runs is asked for fewer items: yield below 10% asks `floor` of the ask, below 30% the midpoint; never below `floor`, and only after `min_runs`
-    of history. A source with no history, or a good yield, is asked for exactly what it asked (nothing the old behaviour did is restricted for a source that works)."""
-    s = stats(f"{feature}/{actor}")
+    of history. A source with no history, or a good yield, is asked for exactly what it asked (nothing the old behaviour did is restricted for a source that works).
+    FOLLOW-UP 65 item 3b (Collect #120: six sources throttled at once, primary 1 taken / 0 kept): the throttle can never starve all intake. (1) SUSPENDED: when EVERY tracked source of the feature is under the 30% line, none is throttled (halving all of them
+    would only guarantee the next run keeps nothing either). (2) LIFT: a source throttled `lift_every` times in a row is asked for its FULL ask once, to test whether it recovered; its next result decides (owner setting yield_lift_every, 0 = never lift). Every outcome is a printed line."""
+    key = f"{feature}/{actor}"
+    s = stats(key)
     if s["runs"] < min_runs or s["yield"] is None:
         return int(asked), ""
     y = s["yield"]
     factor = 1.0 if y >= 0.30 else ((1.0 + floor) / 2 if y >= 0.10 else floor)
     n = max(1, int(round(int(asked) * factor)))
     if n >= int(asked):
+        _clear(key)
         return int(asked), ""
-    return n, f"yield throttle: {feature}/{actor} kept {s['kept']} of {s['asked']} asked over {s['runs']} run(s) ({y:.0%}): asks {n} of {asked} items (floor {floor:.0%}, owner setting yield_floor)"
+    tracked = [k for k in _load() if k.startswith(f"{feature}/")]
+    if len(tracked) >= 2 and all(_low(k, min_runs) for k in tracked):
+        return int(asked), f"yield throttle SUSPENDED: every one of the {len(tracked)} tracked source(s) of {feature} is under the 30% line, so throttling all of them would starve intake; {key} is asked the FULL {asked} item(s) (the throttle returns for a source once another recovers)"
+    state = _state()
+    row = state.setdefault(key, {"throttled_in_a_row": 0, "lifts": 0})
+    if int(lift_every) > 0 and row["throttled_in_a_row"] >= int(lift_every):
+        row["throttled_in_a_row"], row["lifts"] = 0, row["lifts"] + 1
+        _save_state(state)
+        return int(asked), f"yield throttle LIFT: {key} was throttled {int(lift_every)} times in a row ({s['kept']} kept of {s['asked']} asked over {s['runs']} run(s), {y:.0%}); this ask is the FULL {asked} item(s) to test whether it recovered (lift {row['lifts']}; owner setting yield_lift_every)"
+    row["throttled_in_a_row"] += 1
+    _save_state(state)
+    return n, f"yield throttle: {key} kept {s['kept']} of {s['asked']} asked over {s['runs']} run(s) ({y:.0%}): asks {n} of {asked} items (floor {floor:.0%}, owner setting yield_floor; {row['throttled_in_a_row']} of {int(lift_every)} throttled asks before a full-ask lift)"
+
+
+def _clear(key):
+    state = _state()
+    if key in state and state[key].get("throttled_in_a_row"):
+        state[key]["throttled_in_a_row"] = 0
+        _save_state(state)
 
 
 def stats_matching(prefix, needle):

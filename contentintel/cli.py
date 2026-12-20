@@ -443,10 +443,11 @@ def _voice_analyze_client(args, store):
     return client.for_job("voice_analyze") if callable(getattr(client, "for_job", None)) else None
 
 
-def _print_apify_budget(apify, backend, out=print):
-    """The money Apify says is left, before any Apify call of this run: printed whenever Apify can be used (not for a browser-only run)."""
+def _print_apify_budget(apify, backend, out=print, today=None):
+    """The money Apify says is left, before any Apify call of this run: printed whenever Apify can be used (not for a browser-only run). FOLLOW-UP 65 item 3d: with today's date (UTC unless given) a key whose cycle has ended is not counted as money, and the per-key reconciliation is printed."""
     if apify is not None and backend != "browser":
-        for line in apify_budget_lines(apify):
+        import datetime as _dt
+        for line in apify_budget_lines(apify, today if today is not None else _dt.datetime.now(_dt.timezone.utc).date().isoformat()):
             out(line)
 
 
@@ -1695,9 +1696,9 @@ def _registry_clients(args, store):
     return claude, search, get
 
 
-def apify_budget_lines(apify):
+def apify_budget_lines(apify, today=""):
     """The Apify budget lines for a run that may spend Apify money (empty with no key)."""
-    return apify_mod.budget_report(apify)[0] if apify is not None else []
+    return apify_mod.budget_report(apify, today)[0] if apify is not None else []
 
 
 _RUN = {}

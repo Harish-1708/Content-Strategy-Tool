@@ -430,9 +430,12 @@ def _apify_lane(args, store, now, environ, slugs=()):
     ledger = research_mod.Ledger(store.load_usage(), now[:7])
     shared = _collect_apify_cap(args, slugs)
     cost = _env_number(environ, "CONTENTINTEL_VOICE_APIFY_COST", None, 0.0, VOICE.ApifyVoice.HARD_CEILING, float)
-    keys = len(getattr(client, "clients", [client]))                                                   # each key brings its own 5 dollars a month: the item limits scale with the keys held
-    lines, left = apify_mod.budget_report(client)
+    keys = len(getattr(client, "clients", [client]))                                                   # the keys SET; replaced below by the keys that were READ and whose cycle has not ended
+    lines, left = apify_mod.budget_report(client, now[:10])
     for line in lines:
+        print(line)
+    keys = apify_budget_mod.live_keys() or keys                                                         # FOLLOW-UP 65 item 2: the item limits follow the LIVE keys (and the dollars they hold), not the number of secrets set
+    for line in apify_budget_mod.pacing_lines() or [f"apify pacing: !! PACING FALLBACK, counts as PARTLY: no key could be read, so the {keys} key(s) SET are assumed to hold {apify_budget_mod.MONTH_USD_PER_KEY:.2f} dollars each"]:
         print(line)
 
     def budget_fn():                                                                                   # re-read before each call (a transient failure at set-up no longer switches the guard off for the run); the best single key, since a call runs on one key
@@ -477,12 +480,14 @@ def run_apify_budget(args, *, environ=None):
     if client is None:
         print("Apify budget: no Apify key is set in this run (APIFY_TOKEN, APIFY_TOKEN_2, APIFY_TOKEN_3, APIFY_TOKEN_4).")
         return 1
-    lines, left = apify_mod.budget_report(client)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    lines, left = apify_mod.budget_report(client, today)
     for line in lines:
+        print(line)
+    for line in apify_budget_mod.pacing_lines():
         print(line)
     try:
         store = Store(args.data_dir)
-        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         readings = client.usages() if hasattr(client, "usages") else [client.usage() if hasattr(client, "usage") else None]
         usage = store.load_usage()
         for line in apify_mod.delta_lines(readings, usage.get("apify_billed_last"), (usage.get("lifetime") or {}).get("apify_items", 0), today) + apify_mod.reconcile_lines(readings, usage.get("apify_daily") or {}, today):
