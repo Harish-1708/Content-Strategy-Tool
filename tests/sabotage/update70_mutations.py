@@ -2173,3 +2173,24 @@ U121A = [                                                                       
     ('u121-catchmap-unchanged', '.github/workflows/sabotage-catch-map.yml', 'unchanged = bool(files) and merged == old_map', 'unchanged = False and merged == old_map', 'an identical merge rewrites the files for a timestamp'),
     ('u121-evidence-words', '.github/scripts/result-first-tee.sh', 'BRAND\\/SOURCE GUARD|FOREIGN SOURCE|ZERO CAUSE|inspiration parallel proof|CATCH MAP TIMESTAMP|', '', 'the new proof lines stay below the long log'),
 ]
+
+
+U122A = [                                                                                    # FOLLOW-UP 68 (Update 119 / v66)
+    ('u122-number-k', 'contentintel/session_reader.py', '{"": 1, "k": 1e3, "m": 1e6, "b": 1e9}', '{"": 1, "k": 1, "m": 1e6, "b": 1e9}', 'a count of 681.6K is read as 681'),
+    ('u122-tt-dedupe', 'contentintel/session_reader.py', '        if vid in seen:\n            continue\n        seen.add(vid)', '        if False:\n            continue\n        seen.add(vid)', 'one TikTok video is read once per link'),
+    ('u122-ig-ads', 'contentintel/session_reader.py', 'if any("ads/ig_redirect" in h for h in links) or', 'if False or', 'sponsored Instagram posts become audience voice'),
+    ('u122-ig-counts', 'contentintel/session_reader.py', 'for k in ("Like", "Comment", "Repost", "Share")) if m}', 'for k in ("Comment", "Repost", "Share")) if m}', 'Instagram likes are never read'),
+    ('u122-ig-grid-dup', 'contentintel/session_reader.py', '        if code in seen:\n            continue\n        img = a.first', '        if False:\n            continue\n        img = a.first', 'a grid post already read from the feed is added again'),
+    ('u122-gate-switch', 'contentintel/session_reader.py', '        if not on:\n            return why\n        if not self.contact:', '        if False:\n            return why\n        if not self.contact:', 'the owner\'s per-platform session switch is ignored'),
+    ('u122-gate-proof', 'contentintel/session_reader.py', 'if self.ledger is None or not self.ledger.proved(platform, self.now):', 'if False:', 'a session is used without a live check having passed'),
+    ('u122-gate-limit', 'contentintel/session_reader.py', 'if self.pages[platform] >= MAX_PAGES_PER_PLATFORM:', 'if False:', 'the page limit per platform is not kept'),
+    ('u122-session-used', 'contentintel/session_reader.py', 'self.environ, self.runner, with_session=True, reading=True)', 'self.environ, self.runner, with_session=False, reading=True)', 'the page is read without the login it was meant to use'),
+    ('u122-wall-stop', 'contentintel/session_reader.py', '(not rows and is_login_wall(html, title))', '(False)', 'a login wall is parsed as an empty page and asked again'),
+    ('u122-partly', 'contentintel/session_reader.py', '            if html and not rows:', '            if False:', 'a page with no readable post is not said to be partly'),
+    ('u122-on-topic', 'contentintel/session_reader.py', 'keep = [r for r in rows if (self.topic_filter or VOICE.on_topic)(r, topic)]', 'keep = rows', 'every post on the page becomes voice about the topic'),
+    ('u122-wired-call', 'contentintel/research_tools.py', 'extra_c, notes_c = cookie_reader.run(ask, entity)', 'extra_c, notes_c = [], []', 'the Voice run never calls the reader'),
+    ('u122-wired-merge', 'contentintel/research_tools.py', 'kept, fresh_c = VOICE.merge(kept, extra_c, now)', 'fresh_c = 0', 'the reader\'s items are never saved'),
+    ('u122-flag-default', 'contentintel/research_tools.py', '"--cookie-reader", action=argparse.BooleanOptionalAction, default=True', '"--cookie-reader", action=argparse.BooleanOptionalAction, default=False', 'the reader is OFF by default'),
+    ('u122-wf-flag', '.github/workflows/research-tools.yml', 'if [ "$USE_COOKIE_READER" = "false" ]; then args+=(--no-cookie-reader); fi', ':', 'the workflow input cannot switch the reader off'),
+    ('u122-wf-python', '.github/workflows/research-tools.yml', 'if [ -x "$RUNNER_TEMP/scrapling-env/bin/python" ]; then export SCRAPLING_PYTHON="$RUNNER_TEMP/scrapling-env/bin/python"; fi', ':', 'the browser the reader needs is installed but never handed to the run'),
+]
