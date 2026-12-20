@@ -172,10 +172,12 @@ def calibration_table(verdicts, candidates):
         sec = v.get("second") or {}
         rows.append((key, str(c.get("kind") or c.get("source") or c.get("type") or "?"), v.get("suitability", ""), v.get("relevant"), v.get("confidence"), v.get("provider", ""), sec.get("confidence"), sec.get("provider", ""), sec.get("agrees")))
     if not rows:
-        return []
+        return [f"judge calibration: n/a (no verdict this run, so no confidence to calibrate; the bar stays {AUTO_DECIDE_CONFIDENCE:.1f})"]          # FOLLOW-UP 64 item 9: said on EVERY run, never a missing line
     out = ["judge table (candidate | type | suitability | relevant | first answer | second answer | agree): " + " ;; ".join(
         f"{k[:40]} | {t} | {su} | {'yes' if rel else 'no'} | {c1:.2f} {p1} | " + (f"{c2:.2f} {p2}" if c2 is not None else "none") + f" | {'yes' if ag else 'no' if ag is not None else 'n/a'}" for k, t, su, rel, c1, p1, c2, p2, ag in rows if c1 is not None)]
     both = [(c1, c2) for _k, _t, _su, _r, c1, _p1, c2, _p2, ag in rows if c1 is not None and c2 is not None and ag]
+    if not both:
+        out.append(f"judge calibration: 0 verdict(s) where both providers agreed ({len(rows)} verdict(s) in all, {sum(1 for r in rows if r[6] is None)} with no second answer); nothing to calibrate yet, the bar stays {AUTO_DECIDE_CONFIDENCE:.1f}")
     if both:
         low = sum(1 for c1, c2 in both if c1 < AUTO_DECIDE_CONFIDENCE and c2 < AUTO_DECIDE_CONFIDENCE)
         out.append(f"judge calibration: {len(both)} verdict(s) where both providers agreed; {low} of them with BOTH confidences under {AUTO_DECIDE_CONFIDENCE:.1f} (first answers {min(c for c, _ in both):.2f} to {max(c for c, _ in both):.2f}, second answers {min(c for _, c in both):.2f} to {max(c for _, c in both):.2f})"
