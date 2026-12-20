@@ -1995,7 +1995,7 @@ U113A = [                                                                       
     ('u113-sheet-columns', 'contentintel/ideabank.py', '"source_method", "lane", "adaptation_note"]', '"source_method", "lane"]', 'the Sheet loses the adaptation column'),
     ('u113-default-rules', 'contentintel/cli.py', '        args.brief = _resolved', '        pass', 'a missing rules folder stops the Brief again'),
     ('u113-embed-layer', 'contentintel/dupgate.py', '            self.emb = _EMB.default() ', '            self.emb = None ', 'the meaning layer never runs'),
-    ('u113-inspiration-clock', 'contentintel/inspiration.py', '            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref[\'id\']}: the rest are not saved this run and are gathered again next run")\n            acct["time_cut"] += len(kept) - _pos                                                  # FOLLOW-UP 60 item 2: counted in the accounting line below\n            break\n', '            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref[\'id\']}: the rest are not saved this run and are gathered again next run")\n            acct["time_cut"] += len(kept) - _pos                                                  # FOLLOW-UP 60 item 2: counted in the accounting line below\n            pass\n', 'adaptation can run past the whole-run limit'),
+    ('u113-inspiration-clock', 'contentintel/inspiration.py', '            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref[\'id\']}: the rest are not saved this run and are gathered again next run")\n            acct["time_cut"] += len(kept) - _pos                                                  # FOLLOW-UP 60 item 2: counted in the accounting line below\n            _ckpt("time limit")\n            break\n', '            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref[\'id\']}: the rest are not saved this run and are gathered again next run")\n            acct["time_cut"] += len(kept) - _pos                                                  # FOLLOW-UP 60 item 2: counted in the accounting line below\n            _ckpt("time limit")\n            pass\n', 'adaptation can run past the whole-run limit'),
     ('u113-pushed-sha', '.github/scripts/push-with-retry.sh', '      pushed="$(git ls-remote origin "refs/heads/$branch" 2>/dev/null | cut -c1-7)"', '      pushed=""', 'the summary quotes no pushed SHA'),
 ]
 
@@ -2044,5 +2044,22 @@ U115A = [
     ('u115-wiring-testonly', 'contentintel/wiring_audit.py', 'verdict = "TEST-ONLY" if name not in ok_test', 'verdict = "WIRED" if name not in ok_test', 'a module only tests call is reported as wired'),
     ('u115-story-checkpoint', 'contentintel/story_refresh.py', 'story refresh: checkpoint:', 'story refresh: note:', 'the checkpoint line disappears'),
     ('u115-queue-verdict', '.github/workflows/queue-watch.yml', 'VERDICT for $name #$num: restartable:', 'NOTE for $name #$num: restartable:', 'a lost run gets no verdict line'),
-    ('u115-time-cut', 'contentintel/inspiration.py', 'cut by the time limit', 'cut by the clock', 'the Inspiration count identity loses the time-cut term'),
+    ('u115-time-cut', 'contentintel/inspiration.py', 'cut by the time limit (not saved, gathered again next run)', 'cut by the clock (not saved, gathered again next run)', 'the Inspiration count identity loses the time-cut term'),
+]
+
+U116A = [
+    ('u116-hook-shortest', 'contentintel/brief.py', 'key=lambda t: (len(str(t[-1]).split()), str(t[0])))[:limit]', 'key=lambda t: (-len(str(t[-1]).split()), str(t[0])))[:limit]', 'the longest hook is repaired first'),
+    ('u116-hook-checkpoint', 'contentintel/brief.py', 'hook repair: checkpoint: round', 'hook repair: note: round', 'the per-hook checkpoint line disappears'),
+    ('u116-inspiration-ckpt-first', 'contentintel/inspiration.py', '    _ckpt("after judging on mechanism and marketing, before adapting")\n', '', 'nothing is saved before the slow adaptation starts'),
+    ('u116-inspiration-ckpt-limit', 'contentintel/inspiration.py', '            _ckpt("time limit")\n', '', 'the time limit stops without a checkpoint'),
+    ('u116-cli-ckpt-merge', 'contentintel/intel_cli.py', 'checkpoint=_checkpoint)', 'checkpoint=None)', 'the CLI never hands the run a checkpoint'),
+    ('u116-scope-inspire', 'contentintel/intel_cli.py', '    slugs = _slugs(args)                                                                                     # FOLLOW-UP 61 item 9', '    slugs = list_brand_slugs(args.brands_dir)                                                                # FOLLOW-UP 61 item 9', 'a single brand input runs every brand again'),
+    ('u116-scope-leak', 'contentintel/intel_cli.py', 'ok = (len(slugs) == 1) if one else True', 'ok = True', 'a scope leak is never reported'),
+    ('u116-order-line', 'contentintel/route_ladder.py', '    lines.append(_order_line())\n', '', 'the route-order line is missing from the table'),
+    ('u116-routes-caller', 'contentintel/cli.py', '    print(_official_route_line())', '    pass', 'routes.py loses its live caller'),
+    ('u116-live-mismatch', 'contentintel/apify_gateway.py', 'r["ends"] != str(k["lapses"])', 'False', 'a key whose real cycle end differs from the file is not flagged'),
+    ('u116-live-ended', 'contentintel/apify_gateway.py', '            live_left += 0.0 if ended else left', '            live_left += left', 'an ended key counts its balance as left'),
+    ('u116-live-wired', 'contentintel/two_way.py', 'GW.live_lines(cfg, today, GW.live_readings(cfg))', '[]', 'Collect stops printing the live balances'),
+    ('u116-engine-retry', 'contentintel/engines.py', 'if html is None and NO_PAGE.search(str(why)) and name != "chrome":', 'if False:', 'a page that never opened is not retried'),
+    ('u116-engine-proof-line', 'contentintel/engines.py', '; no page was read through the chain in this run', '; none', 'the proof line when no page was read changes'),
 ]
