@@ -213,10 +213,12 @@ def test_a_fast_engine_that_fails_twice_is_not_asked_again_and_the_counter_says_
     for _ in range(4):
         r = EN.read_page("https://x.test", chain, 100)
         assert r["engine"] == "chrome"
-    assert seen.count("lightpanda") == 2 and seen.count("chrome") == 4                                              # asked twice, then stopped; Chrome always answers
+    assert seen.count("lightpanda") == 4 and seen.count("chrome") == 4                                              # two reads, each asked twice (one retry of a page that never opened), then stopped; Chrome always answers
     line = EN.stats_lines(chain)[0]
     assert line.startswith("engine order: lightpanda -> chrome") and "lightpanda: asked 2, answered 0, failed 2" in line and "not asked again" in line and "chrome: asked 4, answered 4" in line
+    assert any("no_active_page, retried 2 time(s)" in l and "Chrome" in l for l in EN.stats_lines(chain))
     EN.STATS.clear()
+    assert EN.stats_lines(chain)[0].startswith("engine order: lightpanda -> chrome; no page was read")                  # the proof line prints even with no read
 
 
 def test_the_engine_proof_switches_the_breaker_off_so_every_engine_is_seen():
@@ -237,7 +239,7 @@ def test_the_queue_watch_prints_a_verdict_per_lost_run_and_node24_is_forced_wher
 
 def test_inspiration_counts_the_cut_and_judges_in_parallel():
     text = (ROOT / "contentintel/inspiration.py").read_text()
-    assert '"time_cut"' in text and "cut by the time limit" in text and "ThreadPoolExecutor" in text and 'cfg.get("parallel_judges"' in text
+    assert '"time_cut"' in text and "cut by the time limit (not saved, gathered again next run)" in text and "ThreadPoolExecutor" in text and 'cfg.get("parallel_judges"' in text
     assert "parallel_judges: 4" in (ROOT / "inspiration.yaml").read_text()
 
 
@@ -285,7 +287,7 @@ def test_the_wiring_audit_runs_in_the_in_use_audit_workflow_and_the_real_repo_ha
     assert "python -m contentintel.wiring_audit" in (ROOT / ".github/workflows/in-use-audit.yml").read_text()
     from contentintel import wiring_audit as WA
     _rows, bad = WA.audit()
-    assert set(bad) <= {"routes"}                                                                                   # a NEW module nobody calls fails here
+    assert set(bad) == set()                                                                                   # a NEW module nobody calls fails here
 
 
 # ---- item 11: the story-bank refresh prints its checkpoint -------------------------------------------------------------------------------------------
