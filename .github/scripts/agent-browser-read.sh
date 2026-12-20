@@ -17,8 +17,10 @@ if [ $code -ne 0 ] || echo "$html" | grep -qi "no active page"; then
   log "get html answered '$(echo "$html" | head -c 100)': opening the page again, then reading with eval"
   open_page || { log "no_active_page: the page did not open the second time"; exit 3; }
   agent-browser wait --load networkidle >/dev/null 2>&1 || sleep 2
+  how="eval"
   html=$(agent-browser eval "document.documentElement.outerHTML" 2>&1); code=$?
   if [ $code -ne 0 ] || echo "$html" | grep -qi "no active page"; then log "no_active_page: eval answered '$(echo "$html" | head -c 100)'"; agent-browser close >/dev/null 2>&1; exit 3; fi
 fi
 agent-browser close >/dev/null 2>&1
+log "PROOF opened=yes read=${how:-get html} bytes=${#html}"
 printf '%s' "$html"
