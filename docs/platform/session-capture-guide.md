@@ -177,7 +177,7 @@ An expiry date is the earliest of the cookies that are all needed and the **late
 
 ## The Gmail code reader
 
-`contentintel/gmail_otp.py` is built and **unused**. It would only ever step in for a re-login where a platform emails a code, and only after that platform's flow has been proved live. Nothing calls it today, and no re-login is attempted anywhere: a refused or expired session always ends in "capture a new one".
+Removed in Update 111 (Follow-up 59). It was built and unused: no platform's re-login is automatic (a refused or expired session always ends in "capture a new session by hand"), so nothing could ever have asked it for a code. If a platform's emailed-code login is ever proved live, a reader is added then, with its caller.
 
 
 ## Update 58: what the live runs of Update 56 showed, and what was changed
