@@ -2615,7 +2615,7 @@
      "title": "Black / S-M"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 39369896656977,
      "options": [
@@ -2792,7 +2792,7 @@
      "title": "Grey / XXL/3XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974146334,
      "options": [
