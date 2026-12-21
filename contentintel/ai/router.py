@@ -212,7 +212,7 @@ class Router:
         client = self.clients[pid]
         source = f"ai:{pid}"
         attempt = {"provider": pid, "model": route["model"]}
-        got, _ = self.pacer.acquire(provider, self.pacer.max_wait if patient else self.pacer.fast_wait)
+        got, _ = self.pacer.acquire(provider, self.pacer.max_wait if patient else self.pacer.fast_wait, route["model"])
         if not got:
             return PACED
         held = 1                                                       # slots reserved at this provider: a retry with a smaller cap is another request and takes its own
@@ -230,7 +230,7 @@ class Router:
                     if err["code"] != contract.RATE_LIMITED and cap > MIN_CAP and TOO_BIG.search(str(err["message"])):
                         cap = max(MIN_CAP, cap // 2)                      # the provider refused this much output: ask for less, remember it, and ask again
                         self.learned_caps[(pid, route["model"])] = cap
-                        got, _ = self.pacer.acquire(provider, self.pacer.max_wait)
+                        got, _ = self.pacer.acquire(provider, self.pacer.max_wait, route["model"])
                         if not got:
                             return PACED
                         held += 1

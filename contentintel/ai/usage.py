@@ -71,6 +71,8 @@ class UsageLedger:
             fractions.append(d["requests"] / lim["requests_per_day"])
         if lim.get("tokens_per_day"):
             fractions.append((d["tokens_in"] + d["tokens_out"]) / lim["tokens_per_day"])
+        if lim.get("model_requests_per_day"):                                                     # FOLLOW-UP 75: the busiest MODEL decides how full a per-model-capped provider is
+            fractions.extend(b.get("requests", 0) / lim["model_requests_per_day"] for b in d.get("by_model", {}).values())
         return max(fractions) if fractions else d["requests"] / 1000
 
     def reliability(self, provider_id, now):
@@ -138,6 +140,8 @@ class UsageLedger:
         lim = provider.limits
         if lim.get("requests_per_day") is not None and d["requests"] + 1 > lim["requests_per_day"]:
             return False, "daily request limit reached"
+        if lim.get("model_requests_per_day") is not None and model and (d.get("by_model", {}).get(str(model), {}).get("requests", 0) + 1 > lim["model_requests_per_day"]):
+            return False, f"daily request limit of this MODEL reached ({lim['model_requests_per_day']} a day per model: the provider's own cap); the next ranked model or provider is tried"       # FOLLOW-UP 75
         if lim.get("tokens_per_day") is not None and d["tokens_in"] + d["tokens_out"] + est_tokens > lim["tokens_per_day"]:
             return False, "daily token limit reached"
         if lim.get("requests_per_month") is not None and self.month_requests(provider.id, now) + 1 > lim["requests_per_month"]:

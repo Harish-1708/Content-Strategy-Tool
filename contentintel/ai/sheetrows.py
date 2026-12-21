@@ -37,7 +37,9 @@ def rows(registry, usage, health_state, now):
             note.append("paid provider: spending counts against the caps")
         else:
             note.append("free plan: when the quota runs out this provider stops until it renews; nothing is bought or upgraded")
-            if daily is None:
+            if p.limits.get("model_requests_per_day") is not None:
+                note.append(f"free cap is PER MODEL: {p.limits['model_requests_per_day']:g} requests a day and {p.limits.get('model_requests_per_minute', 0):g} a minute for each model" + (f"; Whisper audio {p.limits['audio_minutes_per_hour']:g} minutes an hour and {p.limits['audio_minutes_per_day']:g} a day" if p.limits.get("audio_minutes_per_day") is not None else "") + " (read by the pool from ai_providers.yaml)")
+            elif daily is None:
                 note.append("free quota not known: no request ceiling is set here, and the provider stops by itself when it runs out")
         if p.direct:
             note.append("called directly, not through the gateway")

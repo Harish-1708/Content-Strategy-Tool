@@ -193,7 +193,7 @@ def load_registry(path=DEFAULT_PATH):
         if d.get("enabled") and status in ("unverified", "declared_only"):
             raise RegistryError(f"{where}: a provider whose terms are {status} cannot be enabled")
         limits = d.get("limits") or {}
-        _only(limits, ("requests_per_day", "tokens_per_day", "requests_per_minute", "requests_per_hour", "requests_per_month", "concurrency"), f"{where}.limits")
+        _only(limits, ("requests_per_day", "tokens_per_day", "requests_per_minute", "requests_per_hour", "requests_per_month", "concurrency", "model_requests_per_day", "model_requests_per_minute", "audio_minutes_per_hour", "audio_minutes_per_day"), f"{where}.limits")      # FOLLOW-UP 75: a provider whose free cap is PER MODEL (Groq) and one that caps audio minutes (Groq Whisper) state it here, read by the pool, not hardcoded in lane logic
         for k, v in limits.items():
             _num(v, f"{where}.limits.{k}")
         if "concurrency" in limits and (isinstance(limits["concurrency"], float) or limits["concurrency"] < 1):
