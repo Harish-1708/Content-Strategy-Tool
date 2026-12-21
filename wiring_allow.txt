@@ -38,7 +38,6 @@ function: reviews.clean  # built and covered by tests but no live caller (owner:
 function: services.unregister_purpose  # built and covered by tests but no live caller (owner: Harish, decision: wire or delete) [expires: 2027-03-31]
 function: story_refresh.compare  # built and covered by tests but no live caller (classify_pairs is the live path) (owner: Harish, decision: wire or delete) [expires: 2027-03-31]
 function: route_ladder.reset_provenance  # test reset hook: tests clear module state between cases; production never resets (owner: Harish, decision: keep as a test hook) [expires: 2027-03-31]
-function: observatory.social_profiles.build_reader  # built and covered by tests but no live caller (owner: Harish, decision: wire or delete) [expires: 2027-03-31]
 function: ai.smoke.run_smoke  # built and covered by tests but no live caller (owner: Harish, decision: wire or delete) [expires: 2027-03-31]
 function: ai.data_class.highest  # built and covered by tests but no live caller (owner: Harish, decision: wire or delete) [expires: 2027-03-31]
 function: sessions.Session.cookie_header  # FOUND DEAD by the v70 stricter detection (qualified workflow/dynamic/method uses, transitive deadness): only tests use it. PENDING the owner's decision: wire it or delete it (owner: Harish) [expires: 2027-03-31]
