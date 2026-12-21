@@ -198,7 +198,7 @@ jobs:
           git config user.name "stage-tools"
           git config user.email "stage-tools@users.noreply.github.com"
           add_each() { for f in "$@"; do if [ -e "$f" ]; then git add -f "$f"; else echo "not written by this run (skipped): $f"; fi; done; }          # ONE `git add` of several paths is refused WHOLE when any one is missing, and `2>/dev/null || true` hid it: nothing was ever saved
-          add_each data/_shared/transcribe_rankings.json data/_shared/bakeoff.json data/_shared/agent_browser_trial.json data/_shared/page_log.json data/*/extras/transcripts.json data/*/catalogue/transcripts.md          # only the files this tool writes
+          add_each data/_shared/ai_usage.json data/_shared/audio_minutes.json data/_shared/transcribe_rankings.json data/_shared/bakeoff.json data/_shared/agent_browser_trial.json data/_shared/page_log.json data/*/extras/transcripts.json data/*/catalogue/transcripts.md          # only the files this tool writes
           if git diff --cached --quiet; then
             echo "No data changes to save."
           else
@@ -233,7 +233,7 @@ jobs:
               steps = json.loads(os.environ.get("STEPS_JSON") or "")          # FOLLOW-UP 74 item 15: an unreadable steps context is said and fails, never read as "no step failed"
               if not isinstance(steps, dict):
                   raise ValueError("not a mapping")
-              if any(not isinstance(v, dict) or not isinstance(v.get("outcome"), str) or not v.get("outcome") for v in steps.values()):          # FOLLOW-UP 75 item 15: a steps context whose entry is not a record with an outcome (a bare value, an empty record) cannot say whether that step failed: it is unreadable too
+              if any(not isinstance(v, dict) or v.get("outcome") not in ("success", "failure", "cancelled", "skipped") or (v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") not in ("success", "failure", "cancelled", "skipped")) for v in steps.values()):          # FOLLOW-UP 75 item 15: a steps context whose entry is not a record with an outcome (a bare value, an empty record) cannot say whether that step failed: it is unreadable too
                   raise ValueError("a step has no outcome")
           except ValueError:
               steps, unreadable = {}, "RESULT PARTLY: the steps context of this job could not be read (empty or invalid), so this guard cannot say whether a step failed quietly: this run is PARTLY, not a pass"

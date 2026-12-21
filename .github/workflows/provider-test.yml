@@ -6,7 +6,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write                  # FOLLOW-UP 76: ONLY to save data/_shared/ai_usage.json (the calls this test made count toward the day's provider caps); the test itself still never gets the Claude key
+
+concurrency:
+  group: catalogue-data
+  cancel-in-progress: false
 
 jobs:
   providers:
@@ -60,6 +64,27 @@ jobs:
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
+      - name: Save the day's AI usage (this one file and nothing else)
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "provider-test"
+          git config user.email "provider-test@users.noreply.github.com"
+          if [ -e data/_shared/ai_usage.json ]; then git add -f data/_shared/ai_usage.json; else echo "not written by this run (skipped): data/_shared/ai_usage.json"; fi
+          if git diff --cached --quiet; then
+            echo "No usage change to save."
+          else
+            git commit -m "Provider test usage $(date -u +%Y-%m-%dT%H:%MZ)"
+            bash .github/scripts/push-with-retry.sh
+          fi
+      - name: Keep the unsaved data (only when the save failed)
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unsaved-data
+          path: unsaved-data/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
         if: always()
         env:
@@ -77,7 +102,7 @@ jobs:
               steps = json.loads(os.environ.get("STEPS_JSON") or "")          # FOLLOW-UP 74 item 15: an unreadable steps context is said and fails, never read as "no step failed"
               if not isinstance(steps, dict):
                   raise ValueError("not a mapping")
-              if any(not isinstance(v, dict) or not isinstance(v.get("outcome"), str) or not v.get("outcome") for v in steps.values()):          # FOLLOW-UP 75 item 15: a steps context whose entry is not a record with an outcome (a bare value, an empty record) cannot say whether that step failed: it is unreadable too
+              if any(not isinstance(v, dict) or v.get("outcome") not in ("success", "failure", "cancelled", "skipped") or (v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") not in ("success", "failure", "cancelled", "skipped")) for v in steps.values()):          # FOLLOW-UP 75 item 15: a steps context whose entry is not a record with an outcome (a bare value, an empty record) cannot say whether that step failed: it is unreadable too
                   raise ValueError("a step has no outcome")
           except ValueError:
               steps, unreadable = {}, "RESULT PARTLY: the steps context of this job could not be read (empty or invalid), so this guard cannot say whether a step failed quietly: this run is PARTLY, not a pass"
