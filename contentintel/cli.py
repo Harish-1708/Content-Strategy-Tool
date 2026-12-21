@@ -757,7 +757,7 @@ def _collect_reserve(settings, store):
     used = research_mod.Ledger(usage, now[:7]).month_used("apify_items")
     GW.set_feature("collect")
     cap, _src = GW.effective_cap(settings.apify_monthly_items, usage, now[:7], now[:10], cfg)          # FOLLOW-UP 64 item 5: the ask follows the LIVE cap, not the configured number (which could be lower than what the live keys hold)
-    d = GW.preflight("collect", max(0, cap - int(used)), usage, now[:7], now[:10], cfg, settings.apify_monthly_items)
+    d = GW.preflight("collect", max(0, cap - int(used)), usage, now[:7], now[:10], cfg, settings.apify_monthly_items, record=False)          # FOLLOW-UP 74 item 9: the planning ask is not a read
     print(d.line)
     return dataclasses.replace(settings, apify_monthly_items=int(used) + int(d.allowed))
 
@@ -1747,15 +1747,15 @@ def main(argv=None):
                 print(f"yield ledger (kept per asked, per source; a source under {int(100 * 0.3)}% after 3 runs is throttled): " + (f"{len(_yl)} source(s) tracked" if _yl else "no history yet, so nothing is throttled"))
                 for _l in _yl[:12]:
                     print(_l)
-            _RL.persist_query_memory("data")
+            _RL.persist_query_memory(_RUN.get("data_dir") or "data")
             from . import engines as _EN
             if _EN.STATS or (argv or sys.argv[1:] or [''])[0] in ("collect", "brief", "intel", "offer", "sync"):
                 for _l in _EN.stats_lines(_EN.load_chain()[0]):                              # FOLLOW-UP 60 item 9 / 61 item 1: the engine-order counter, printed by every command that can read a page (also when none was read)
                     print(_l)
             from . import apify_gateway as _GWs
-            _GWs.persist_steps("data", sync_mod.utc_now())                                    # FOLLOW-UP 73 item 9: the gateway decisions of this process, for the Collect result step (another process)
+            _GWs.persist_steps(_RUN.get("data_dir") or "data", sync_mod.utc_now())                                    # FOLLOW-UP 73 item 9: the gateway decisions of this process, for the Collect result step (another process)
             if _RL.CALLS:
-                _RL.persist("data", sync_mod.utc_now())                                       # FOLLOW-UP 58: kept for the 'Collect result by method' step and the cost-per-kept line
+                _RL.persist(_RUN.get("data_dir") or "data", sync_mod.utc_now())                                       # FOLLOW-UP 58: kept for the 'Collect result by method' step and the cost-per-kept line
             for _line in _RL.table_lines() if (_RL.CALLS or (argv or sys.argv[1:] or [''])[0] == 'collect') else ():                              # FOLLOW-UP 57: the route table of the run: every Apify read, its reason and its result (a run with no Apify read prints nothing here)
                 print(_line)
         except Exception:                                                                    # noqa: BLE001 - a report line never fails a run
@@ -1770,6 +1770,8 @@ def main(argv=None):
 def _main(argv=None):
     args = build_parser().parse_args(argv)
     _RUN["data_dir"] = args.data_dir
+    from . import yield_ledger as _YLbind
+    _YLbind.bind(args.data_dir)                                                                 # FOLLOW-UP 74 item 8: the throttle (apify._ladder_run), the CLI's ledger report and the method accounting all read ONE ledger: the one in THIS command's data folder
     store = Store(args.data_dir)
     try:
         if args.cmd == "sync":

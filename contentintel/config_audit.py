@@ -97,10 +97,19 @@ def _isolated(modules, call):
     import os
     saved = _snapshot(_transitive(modules))
     env = dict(os.environ)
+    before = set(sys.modules)
     try:
         return call()
     finally:
         _restore(saved)
+        for name in sorted((n for n in set(sys.modules) - before if n.startswith("contentintel.")), reverse=True):          # FOLLOW-UP 74 item 14: a contentintel module a loader imported for the FIRST time during the call was not in the snapshot, so whatever it registered stayed: it is removed again (a later import gives it fresh)
+            sys.modules.pop(name, None)
+            parent, _dot, child = name.rpartition(".")
+            if parent in sys.modules and hasattr(sys.modules[parent], child):
+                try:
+                    delattr(sys.modules[parent], child)
+                except AttributeError:
+                    pass
         os.environ.clear()
         os.environ.update(env)
 
@@ -142,7 +151,7 @@ def _leaves(d, path=()):
             yield from _leaves(v, path + (k,))
     elif isinstance(d, list):
         yield path, d
-        picks = sorted(set(list(range(min(3, len(d)))) + ([len(d) // 2, len(d) - 1] if d else [])))          # FOLLOW-UP 73 item 14: the first three, the MIDDLE and the last entry of a long list (every entry of a short one): the entries of a list share one reading code, and sweeping all of a 400-entry list costs minutes
+        picks = range(len(d))          # FOLLOW-UP 74 item 14: EVERY entry of a list (the first-three/middle/last sample of v70 let entry 3 of a long list go unproved): the entries of a list share one reading code, and sweeping all of a 400-entry list costs minutes
         for i in picks:
             yield from _leaves(d[i], path + (i,))
     else:
@@ -255,18 +264,64 @@ def _code_strings(tree):
     return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs]
 
 
-def _key_reads(tree):
-    """The text keys the code reads out of a mapping: .get("k"), ["k"], .pop("k"), "k" in mapping."""
+def _key_chains(tree):
+    """FOLLOW-UP 74 item 14: the KEY CHAINS the code reads, in order: `cfg.get("a").get("b")`, `cfg["a"]["b"]`, and through a variable (`x = cfg.get("a") or {}` then `x.get("b")`) are all the chain a, b. A chain is the sequence of text keys from a value to what is read out of it; `"k" in X` is a read of k out of X."""
     import ast
-    keys = set()
-    for n in ast.walk(tree):
-        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("get", "pop", "setdefault") and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
-            keys.add(n.args[0].value)
-        elif isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):
-            keys.add(n.slice.value)
-        elif isinstance(n, ast.Compare) and isinstance(n.left, ast.Constant) and isinstance(n.left.value, str) and any(isinstance(o, (ast.In, ast.NotIn)) for o in n.ops):
-            keys.add(n.left.value)
-    return keys
+    chains = set()
+
+    def chain(node, env):
+        if isinstance(node, ast.Name):
+            return env.get(node.id, ())
+        if isinstance(node, ast.BoolOp):
+            return chain(node.values[0], env)
+        if isinstance(node, ast.IfExp):
+            return chain(node.body, env)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("get", "pop", "setdefault") and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+            return chain(node.func.value, env) + (node.args[0].value,)
+        if isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant) and isinstance(node.slice.value, str):
+            return chain(node.value, env) + (node.slice.value,)
+        return ()
+
+    scopes = [n for n in ast.walk(tree) if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef))]
+    for scope in scopes:
+        env = {}
+        for n in ast.walk(scope):                                                                # assignments first (a simple name bound to a chain), in source order
+            if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+                c = chain(n.value, env)
+                if c:
+                    env[n.targets[0].id] = c
+        for n in ast.walk(scope):
+            if isinstance(n, (ast.Call, ast.Subscript)):
+                c = chain(n, env)
+                if c:
+                    chains.add(c)
+            if isinstance(n, ast.Return) and n.value is not None:                              # a chain RETURNED by a helper (`def section(d): return d.get("a").get("b")`): the caller reads the rest
+                cr = chain(n.value, env)
+                if cr:
+                    chains.add((_PASS,) + cr)
+            if isinstance(n, ast.Call):
+                for arg in list(n.args) + [k.value for k in n.keywords]:                       # a chain HANDED ON to a function: that function reads the rest
+                    ca = chain(arg, env)
+                    if ca:
+                        chains.add((_PASS,) + ca)
+            elif isinstance(n, ast.Compare) and isinstance(n.left, ast.Constant) and isinstance(n.left.value, str) and any(isinstance(o, (ast.In, ast.NotIn)) for o in n.ops) and n.comparators:
+                chains.add(chain(n.comparators[0], env) + (n.left.value,))
+    return chains
+
+
+_PASS = "\0passed"
+
+
+def _path_read(parts, chains):
+    """True when the dotted path is read as an ORDERED chain: one chain ends with the whole path, or the path splits in two where the first piece is HANDED ON (a call argument `g(cfg.get("a"))`, or the return value of a helper) and the second piece is read as a chain (inside `g`). A key read from something else, or from inside a different key (the words in the wrong order, or scattered), proves nothing."""
+    real = [c for c in chains if not (c and c[0] == _PASS)]
+    passed = [c[1:] for c in chains if c and c[0] == _PASS]
+
+    def ends(piece, pool):
+        return any(len(c) >= len(piece) and c[-len(piece):] == tuple(piece) for c in pool)
+    if ends(parts, real):
+        return True
+    return any(tuple(parts[:j]) in passed and ends(parts[j:], real) for j in range(1, len(parts)))          # the handed-on value is EXACTLY the first piece read from the top (not the same words read from inside another key)
 
 
 def raw_read_problems(root=ROOT):
@@ -281,12 +336,10 @@ def raw_read_problems(root=ROOT):
             bad.append(f"{fname}:{dotted}: {source} cannot be read as code ({exc.__class__.__name__})")
             continue
         parts = dotted.split(".")
-        reads = _key_reads(tree)
         if not any(c == fname or c.endswith("/" + fname) for c in _code_strings(tree)):          # FOLLOW-UP 73 item 14: the EXACT name as a code constant (a longer name that merely contains it, 'old_quality.yaml.bak', proves nothing)
             bad.append(f"{fname}:{dotted} is not read in {source}: the yaml's name is not a code constant there")
-        elif [k for k in parts if k not in reads]:
-            miss = [k for k in parts if k not in reads]
-            bad.append(f"{fname}:{dotted} is not read in {source}: no .get('{miss[0]}'), ['{miss[0]}'] or '{miss[0]}' in ... anywhere in its code (every word of the path is read, not only the last: {', '.join(parts)})")
+        elif not _path_read(parts, _key_chains(tree)):
+            bad.append(f"{fname}:{dotted} is not read in {source}: the path {'.'.join(parts)} is not read as an ORDERED chain of keys (.get or [] out of one another, directly or through a variable) anywhere in its code; every word must be read in that order, not only found")
     return bad
 
 

@@ -220,6 +220,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                         stats["notes"].append(f"the browser found no review list on {SNIFF_GIVE_UP} products in a row, so it is not used again for products in this run (the shop's own review pages are still opened); hosts the pages called: " + (", ".join(sniff_seen) or "none"))
                         sniff = None
         first_claim = SN.claimed_total(answer) if (chosen and answer) else None                              # the app's stated total is read from the FIRST page (the last page's text may hold none)
+        last_claim = first_claim                                                                           # FOLLOW-UP 74 item 20: ONE total for the whole product: the app's NEWEST stated one (the default-order loop below moves it), used by the unread remainder AND by the completeness check, so the two can never disagree
         known_for_handle = {r["id"] for r in R.load(store, slug).get("reviews", []) if r.get("handle") == handle}
         if chosen:
             reader, n = chosen, 1
@@ -320,9 +321,9 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                         dry = 0 if new2 else dry + 1
                         if dry >= dry_limit:
                             break
-                    _capped = page2 >= MAX_SORT_PAGES and gained > 0 and dry == 0
-                    if _capped:
-                        stats["notes"].append(f"{handle}: the route {kind}={order} reached the ceiling of {MAX_SORT_PAGES} pages while it was STILL giving new reviews: its later pages were NOT read this run (the next run goes on); this is a ceiling, not the end of the reviews")
+                    if page2 >= MAX_SORT_PAGES:                                                                   # FOLLOW-UP 74 item 20: the ceiling is ALWAYS said when a route reaches it (not only when its last page still gave something): a route that stopped there did not end on its own
+                        _still = gained > 0 and dry == 0
+                        stats["notes"].append(f"{handle}: the route {kind}={order} reached the ceiling of {MAX_SORT_PAGES} pages" + (" while it was STILL giving new reviews: its later pages were NOT read this run (the next run goes on); this is a ceiling, not the end of the reviews" if _still else f" ({gained} new review(s) from it, the last pages gave nothing new): reaching the ceiling is not proof that the route has no more, it only says the run stopped there"))
                     _ignored = bool(route_first_ids) and route_first_ids == default_first_ids
                     stats["notes"].append(f"{handle}: {'sort order' if kind == 'sort_by' else 'star filter'} {order!r} gave {gained} more review(s) in {page2} page(s)" + (f"; its FIRST page is the same reviews as the default order's first page: the app seems to IGNORE the parameter {kind}= (the name is UNPROVEN: no captured Judge.me request in this repository uses it)" if _ignored else f"; the parameter name {kind}= stays UNPROVEN live: no captured Judge.me request in this repository uses it, so {gained} new review(s) is this run's evidence only") + (f"; stopped after {dry} dry page(s) in a row (more than the {_held0} held review(s) span)" if dry >= dry_limit else ""))
                     if len({r['id'] for r in found} | known_for_handle) >= _claim:
@@ -375,7 +376,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                 elif answers is None:
                     sniff = None
                     sniff_all = None
-        claimed = (first_claim or (SN.claimed_total(answer) if (chosen and answer) else None)) if chosen else None
+        claimed = (last_claim or first_claim or (SN.claimed_total(answer) if (chosen and answer) else None)) if chosen else None
         claim_owner = stats.setdefault("claim_owner", {}).setdefault(claimed, handle) if claimed else handle
         if claimed and claim_owner != handle and claimed >= 100 and complete:                       # F17 item 23: luxury-mens-hooded-bathrobe and the-hef were told 2466, the same number indoorcamo was: one store-wide count shown for several products is not their own total
             note = (note + "; " if note else "") + f"the app's total ({claimed}) is the same one it gave {claim_owner}: a store-wide count, not this product's own, so it is not held against this product"

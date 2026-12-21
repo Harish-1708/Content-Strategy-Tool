@@ -518,22 +518,35 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     earlier = {i.get("id") for i in previous.get("items", [])} | {i.get("url") for i in previous.get("items", []) if i.get("url")} | {a.get("id") for a in stay} | {a.get("url") for a in stay if a.get("url")}
     fresh = [r for r in refs if r["id"] not in earlier and not (r.get("url") and r["url"] in earlier)]
     _pend_raw = [q for q in (previous.get("pending") or [])]
-    _pend_ok, _pend_dup, _pend_seen = [], 0, set()
-    for q in _pend_raw:                                                                           # FOLLOW-UP 73 item 10: every field the resume relies on is checked, a duplicate is counted once, and NaN, infinity and booleans are not a fit
-        if not (isinstance(q, dict) and isinstance(q.get("ref"), dict) and isinstance(q.get("mech"), dict)):
+    _pend_ok, _pend_dup, _pend_seen, _pend_urls = [], 0, set(), set()
+    for q in _pend_raw:                                                                           # FOLLOW-UP 73 item 10, completed in 74: EVERY field the resume uses is checked and rebuilt (id, source, title, text, url must be text; the mechanism goes through parse_mechanism), a malformed entry is skipped and counted (never a crash), and a duplicate by id OR by address is counted once
+        try:
+            if not (isinstance(q, dict) and isinstance(q.get("ref"), dict) and isinstance(q.get("mech"), dict)):
+                continue
+            _r0, _fit = q["ref"], q["mech"].get("fit")
+            if any(_r0.get(k) is not None and not isinstance(_r0.get(k), str) for k in ("id", "source", "title", "text", "url")):
+                continue
+            _rid = (_r0.get("id") or "").strip()
+            if not _rid or isinstance(_fit, bool) or not isinstance(_fit, (int, float)) or _fit != _fit or _fit in (float("inf"), float("-inf")) or not 0.0 <= float(_fit) <= 1.0:
+                continue
+            if not any((_r0.get(k) or "").strip() for k in ("title", "url", "text")):
+                continue
+            _mech = parse_mechanism(q["mech"])
+            if _mech is None:
+                continue
+            _ref = {**_r0, "id": _rid, "source": (_r0.get("source") or "pending").strip() or "pending", "title": _r0.get("title") or "", "text": _r0.get("text") or "", "url": (_r0.get("url") or "").strip()}
+        except Exception:                                                                         # noqa: BLE001 - a malformed saved entry is skipped, never a stop of the whole run
             continue
-        _rid, _fit = q["ref"].get("id"), q["mech"].get("fit")
-        if not (isinstance(_rid, str) and _rid.strip()) or isinstance(_fit, bool) or not isinstance(_fit, (int, float)) or _fit != _fit or _fit in (float("inf"), float("-inf")) or not 0.0 <= float(_fit) <= 1.0:
-            continue
-        if not any(isinstance(q["ref"].get(k), str) and q["ref"].get(k).strip() for k in ("title", "url", "text")):
-            continue
-        if _rid in _pend_seen:
+        if _rid in _pend_seen or (_ref["url"] and _ref["url"] in _pend_urls):
             _pend_dup += 1
             continue
         _pend_seen.add(_rid)
-        _pend_ok.append(q)
+        if _ref["url"]:
+            _pend_urls.add(_ref["url"])
+        _pend_ok.append({**q, "ref": _ref, "mech": _mech})
     pend = [q for q in _pend_ok if q["ref"]["id"] not in earlier and not (q["ref"].get("url") and q["ref"]["url"] in earlier) and float(q["mech"]["fit"]) >= cfg["min_fit"]]          # FOLLOW-UP 71 item 10 + 73: resumed WITHOUT a second mechanism call, unless the reference was kept or set aside since (by id OR by address) or the owner raised the fit line above its verdict
-    fresh = [r for r in fresh if r["id"] not in {q["ref"]["id"] for q in pend}]
+    _pend_ids, _pend_addr = {q["ref"]["id"] for q in pend}, {q["ref"]["url"] for q in pend if q["ref"].get("url")}
+    fresh = [r for r in fresh if r["id"] not in _pend_ids and not (r.get("url") and r["url"] in _pend_addr)]                  # FOLLOW-UP 74 item 10: a fresh reference with the address of a resumed one is the same reference
     todo = balanced(fresh, cfg["max_judged"])                                                    # FOLLOW-UP 51 (Inspiration #16: the 24 judged were all YouTube while web 10, TikTok 8 and Instagram 5 were never judged): each source gets its turn
     aside_new = []
     audiences = audiences_text(brands)

@@ -76,24 +76,30 @@ def _uses(path, tree, mods, lines=None, scan=None):
             for a in node.names:
                 full = (base + "." + a.name).strip(".")
                 if full in mods:
-                    bind_mod[a.asname or a.name] = full
+                    bind_mod.setdefault(a.asname or a.name, set()).add(full)                        # FOLLOW-UP 74 item 16: one name can be bound to DIFFERENT modules in different functions of one file (SP in commands.py is two modules); every binding counts
                 elif base in mods:
-                    bind_sym[a.asname or a.name] = (base, a.name)
+                    bind_sym.setdefault(a.asname or a.name, set()).add((base, a.name))
         elif isinstance(node, ast.Import):
             for a in node.names:
                 if a.name.startswith("contentintel."):
                     full = a.name[len("contentintel."):]
                     if full in mods:
-                        bind_mod[a.asname or a.name.split(".")[-1]] = full
+                        bind_mod.setdefault(a.asname or a.name.split(".")[-1], set()).add(full)
     for node in (ast.walk(tree) if scan is None else scan):                                           # FOLLOW-UP 73 item 16: `scan` limits the READING to one definition's nodes while the import bindings come from the whole file
         if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in bind_mod:
-            out.add((bind_mod[node.value.id], node.attr))
-            out.add((bind_mod[node.value.id], None))
-            lines.setdefault(bind_mod[node.value.id], node.lineno)
+            for bm in bind_mod[node.value.id]:
+                out.add((bm, node.attr))
+                out.add((bm, None))
+                lines.setdefault(bm, node.lineno)
+        elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id in bind_mod:
+            for bm in bind_mod[node.id]:                                                              # FOLLOW-UP 74 item 16: a module handed on as a VALUE (getattr(mod, "name"), a list of modules) is used too: its importer must show in the use graph
+                out.add((bm, None))
+                lines.setdefault(bm, node.lineno)
         elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id in bind_sym:
-            out.add(bind_sym[node.id])
-            out.add((bind_sym[node.id][0], None))
-            lines.setdefault(bind_sym[node.id][0], node.lineno)
+            for bs in bind_sym[node.id]:
+                out.add(bs)
+                out.add((bs[0], None))
+                lines.setdefault(bs[0], node.lineno)
         elif isinstance(node, ast.Call):                                                              # importlib.import_module("contentintel.x") / __import__("contentintel.x")
             fn = node.func.attr if isinstance(node.func, ast.Attribute) else getattr(node.func, "id", "")
             if fn in ("import_module", "__import__") and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str) and node.args[0].value.startswith("contentintel."):
@@ -139,15 +145,28 @@ def _usage():
     mods = set(_modules())
     prod_use, test_use = {}, {}
     first_prod, first_test = {}, {}
+    edges = {}                                                                               # FOLLOW-UP 74 item 16: importer -> modules it uses (production files only), for the reachability check below
     for path, (tree, is_test) in trees.items():
         own = _dotted(path)
         lines = {}
         for m, attr in _uses(path, tree, mods, lines):
             if m == own:
                 continue
+            if not is_test:
+                edges.setdefault(own, set()).add(m)
             (test_use if is_test else prod_use).setdefault(m, set()).add(attr)
             (first_test if is_test else first_prod).setdefault(m, f"{path.relative_to(ROOT)}:{lines.get(m, 1)}")
     wf = _workflow_modules(mods)
+    reach, todo = set(wf), list(wf)                                                         # a module counts as WIRED only if it is reachable from what a workflow runs: a module imported only by an ORPHAN module is itself an orphan (it was counted wired for being imported by dead code)
+    while todo:
+        for nxt in edges.get(todo.pop(), ()):
+            if nxt not in reach:
+                reach.add(nxt)
+                todo.append(nxt)
+    for m in list(prod_use):
+        if m not in reach:
+            prod_use.pop(m, None)
+            first_prod.pop(m, None)
     for m, (f, n) in wf.items():
         prod_use.setdefault(m, set()).add(None)
         first_prod[m] = f"{f}:{n}"
@@ -333,11 +352,21 @@ def _live_sets():
         by_simple.setdefault(simple, []).append((m, q, kind))
 
     live, queue = set(), []
+    pending = {}                                                                             # FOLLOW-UP 74 item 16: (module, class) -> methods a live scope READ by name before the class itself was found live; they become live only if the class does (a method of a class nothing uses is not used because another class has a method of the same name)
 
     def mark(key):
         if key in defs and key not in live:
             live.add(key)
             queue.append(key)
+            for q2 in pending.pop(key, ()):
+                mark((key[0], q2))
+
+    def mark_method(m, q):
+        cls = q.split(".")[0]
+        if (m, cls) in live or (m, cls) not in defs:
+            mark((m, q))
+        else:
+            pending.setdefault((m, cls), set()).add(q)
 
     def scope_reads(scope_key):
         site_mod, enclosing = scope_key
@@ -345,11 +374,14 @@ def _live_sets():
             mark((m, name))
         for attr in g["attrs"].get(scope_key, ()):
             for m, q, kind in by_simple.get(attr, ()):
-                if kind == "METHOD":                                                         # the receiver's class is not known to a static read: a read of the name from LIVE code counts, from dead code does not
-                    mark((m, q))
+                if kind == "METHOD":                                                         # the receiver's class is not known to a static read: a read of the name from LIVE code counts for the methods of LIVE classes (a class nothing uses keeps its methods dead), from dead code does not
+                    mark_method(m, q)
         for name in g["dyn"].get(scope_key, ()):
             for m, q, kind in by_simple.get(name, ()):
-                mark((m, q))                                                                 # getattr(obj, "name") from LIVE code
+                if kind == "METHOD":
+                    mark_method(m, q)
+                elif m == site_mod or m in g["imports"].get(site_mod, ()):                   # getattr(obj, "name") from LIVE code: a FUNCTION counts only when the site is in that module or imports it (a same-named function elsewhere is not it)
+                    mark((m, q))
 
     scopes = set(g["refs"]) | set(g["attrs"]) | set(g["dyn"])
     for sk in scopes:
@@ -357,10 +389,11 @@ def _live_sets():
             scope_reads(sk)
     for (m, name) in wf_pairs:
         mark((m, name))
+    wf_mods = {m for m, _n in wf_pairs}
     for attr in wf_attrs:
         for m, q, kind in by_simple.get(attr, ()):
-            if kind == "METHOD":
-                mark((m, q))
+            if kind == "METHOD" and m in wf_mods:                                           # FOLLOW-UP 74 item 16: a workflow's `.name(` marks a method only of a module that workflow imports from (a bare `.get(` in any workflow no longer keeps every `get` alive)
+                mark_method(m, q)
     for simple in _DEFAULT_ALLOWED_DYNAMIC:
         for m, q, kind in by_simple.get(simple, ()):
             mark((m, q))
@@ -412,10 +445,11 @@ def transitive_dead(dead=None):
                 users.setdefault(target, set()).add(f"{m}.{enc}")
     simple_of = {(m, q): simple for m, q, kind, simple in _all_defs() if kind == "METHOD"}
     for (m, enc), attrs in g["attrs"].items():                                              # a METHOD is used by the dead scopes that READ its name (a live reader would have kept it alive)
-        if enc is not None and (m, enc) in names:
+        reader = None if enc is None else ((m, enc) if (m, enc) in names else ((m, str(enc).split(".")[0]) if "." in str(enc) and (m, str(enc).split(".")[0]) in names else None))          # FOLLOW-UP 74 item 16: a hook method (do_GET, handle_starttag) is not a definition of its own: its reads belong to its dead CLASS
+        if reader is not None:
             for target in names:
-                if target in simple_of and simple_of[target] in attrs and target != (m, enc):
-                    users.setdefault(target, set()).add(f"{m}.{enc}")
+                if target in simple_of and simple_of[target] in attrs and target != reader:
+                    users.setdefault(target, set()).add(f"{reader[0]}.{reader[1]}")
     out = []
     for target, who in sorted(users.items()):
         out.append((target[0], target[1], sorted(who)))
@@ -496,6 +530,17 @@ def _write_targets(call, bound, locals_):
     return names
 
 
+_DEAD_KEYS = []
+
+
+def _dead_keys():
+    """{(module, qualified name)} of the production definitions no live scope reaches (cached per audit)."""
+    if not _DEAD_KEYS or _DEAD_KEYS[0][0] != (str(ROOT), str(PKG)):                              # recomputed when the audit points at another tree (a test's small package)
+        live, _g = _live_sets()
+        _DEAD_KEYS[:] = [((str(ROOT), str(PKG)), {k for k in ((m, q) for m, q, _kind, _s in _all_defs()) if k not in live})]
+    return _DEAD_KEYS[0][1]
+
+
 def _derived_trace_names(name):
     """FOLLOW-UP 72 item 18 / 73 item 18: REAL WRITER ATTRIBUTION BY THE ACTUAL WRITE. A module is the writer of a .json/.jsonl file only when a call that WRITES (write_text, dump, open for writing, a save/write helper) is AIMED at that file name: the name is quoted in the write call itself, or in a module-level name or a local variable the call uses. A file name that merely sits in the same function as some write (a read of one file next to the write of another) is not attributed."""
     import ast
@@ -512,7 +557,16 @@ def _derived_trace_names(name):
                 if isinstance(t, ast.Name):
                     bound[t.id] = node.value.value
     found = set()
-    scopes = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))] + [tree]
+    dead_defs = _dead_keys()                                                                  # FOLLOW-UP 74 item 18: a write inside a function nothing live calls makes NO claim that this module is a live writer (its file would be expected as live evidence of code that never runs)
+    owner = {}
+    for top in tree.body:
+        if isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            owner[id(top)] = top.name
+        elif isinstance(top, ast.ClassDef):
+            for sub_ in top.body:
+                if isinstance(sub_, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    owner[id(sub_)] = f"{top.name}.{sub_.name}"
+    scopes = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and (name, owner.get(id(n), "")) not in dead_defs] + [tree]
     for sc in scopes:
         body_nodes = list(ast.walk(sc)) if sc is not tree else [n for top in tree.body if not isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) for n in ast.walk(top)]
         locals_ = {}
@@ -634,7 +688,7 @@ def trace_summary(rows, data_dir=None):
 
 
 def audit(data_dir=None):
-    _AST.clear(); _CACHE.clear(); _GRAPH.clear(); del _TEXTS[:]                                                    # the files are parsed once PER AUDIT (a test may point ROOT and PKG elsewhere)
+    _AST.clear(); _CACHE.clear(); _GRAPH.clear(); del _TEXTS[:]; del _DEAD_KEYS[:]                                                    # the files are parsed once PER AUDIT (a test may point ROOT and PKG elsewhere)
     rows, bad = [], []
     ok_test = allowed()
     for name in _modules():
@@ -695,6 +749,9 @@ def allow_list_problems(dead, today=None):
 
 
 def main(argv=None):
+    import os as _os
+    partly_fails = "--partly-fails" in (argv or []) or _os.environ.get("WIRING_PARTLY_FAILS", "").strip().lower() in ("1", "true", "yes", "on")
+    partly_code = 1 if partly_fails else 0                                                       # FOLLOW-UP 74 item 15: the owner may decide that PARTLY fails this audit (flag --partly-fails, or workflow input partly_fails); until then it stays exit 0 (the line says PARTLY, the job is green), which is Harish's open decision
     rows, bad = audit()
     wired = sum(1 for r in rows if r[1] == "WIRED")
     print(f"wiring audit (audit vs live, subpackages included, AST call sites, not mentions): {len(rows)} module(s): {wired} WIRED to a live caller, {len(bad)} TEST-ONLY or ORPHAN without an owner allow-list entry")
@@ -726,13 +783,13 @@ def main(argv=None):
     if dead:
         print(f"::warning::wiring audit PARTLY: {len(dead)} definition(s) are NOT built ({len(to)} only tests use, {len(dead) - len(to)} nothing uses); each is owner-allowed with an unexpired date")
         print(f"wiring audit RESULT: PARTLY: every module is wired, but {len(dead)} owner-allowed definition(s) ({len(to)} test-only, {len(dead) - len(to)} unused) are NOT built and each carries an owner and an expiry date{(f"; also {len(untraced)} module(s) that write a data file have no live trace" if measured and untraced else "")}: not green until they are wired or deleted; an expired or stale entry turns this into FAILED")
-        return 0
+        return partly_code
     if not measured:
         print("wiring audit RESULT: PARTLY: every module is wired and every definition is used, but this checkout has no data/ folder, so the live traces are NOT MEASURED")
-        return 0
+        return partly_code
     if untraced:
         print(f"wiring audit RESULT: PARTLY: every module is wired and every definition is used, but {len(untraced)} of {len(traced) + len(untraced)} module(s) that write a data file have no live trace (a wired feature that never wrote its file on GitHub is not proven): not green until each has a trace")
-        return 0
+        return partly_code
     print("wiring audit RESULT: PASSED: every module is wired and every function, class and method is used by production code or a workflow")
     return 0
 

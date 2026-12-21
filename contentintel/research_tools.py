@@ -292,7 +292,7 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                     _RLd = None
                 if _RLd is not None and not got and not VOICE.reddit_held():
                     _RLd.note_route("archive")                                                     # the free routes really tried before the actor
-                    _RLd.set_trigger(_RLd.voice_reddit_trigger({"reddit": str(status.get("reddit") or "").split(" ")[0]}, VOICE.reddit_lane()) or "EMPTY_UNREADABLE")
+                    _RLd.set_trigger(_RLd.voice_reddit_trigger({"reddit": str(status.get("reddit") or "").split(" ")[0]}, VOICE.reddit_lane()) or "EMPTY_UNREADABLE", needs=("archive",))          # FOLLOW-UP 74 item 6: the reason claims the free archive was asked first; the ladder checks that note
                     from . import apify as AP2
                     raw_pool = AP2.build_apify(environ if environ is not None else os.environ) if actor_pool is None else actor_pool
                     pool = AP2.capped(raw_pool, store, now, _collect_apify_cap(args), "voice")
@@ -476,8 +476,7 @@ def _cookie_ask(reader, slug, ask, entity, kept, now, run_entities, done):
     if (ask, entity) in done:
         return kept, 0
     done.add((ask, entity))
-    from . import route_ladder as _RLn
-    _RLn.note_route("cookie")                                                              # FOLLOW-UP 71 item 6: the cookie route was really asked before any Apify read of this lane
+    # FOLLOW-UP 74 item 6: no lane-level "cookie tried" note here any more: it stayed on the ladder for every later read of the lane (a discover read, another peer) whether or not that read was asked through the session; the Voice lane notes it per read (voice.py)
     extra_c, notes_c = reader.run(ask, entity)
     for note in notes_c:
         print(f"{slug}: {note}")

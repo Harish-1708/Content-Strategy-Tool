@@ -53,17 +53,20 @@ def active_brand():
     return _BRAND[0]
 
 
+_PERSISTED = [0]                                                                             # FOLLOW-UP 74 item 9: how many of _STEPS are already in the file (a second persist writes only the new ones, and the reconcile never counts one decision twice)
 _STEPS = []                                                                                  # FOLLOW-UP 72 item 9: one entry per preflight of this run: (feature, 'LIVE' | 'FALLBACK', asked, may read)
 
 
 def reset_run():
     _RUN_BORROW.clear()
     del _STEPS[:]
+    _PERSISTED[0] = 0
 
 
 def persist_steps(data_dir, at):
     """FOLLOW-UP 73 item 9: the run's gateway decisions are kept in <data_dir>/_shared/apify_steps.json (newest 500), so the Collect result step, which is ANOTHER process than the reads, prints the same per-step account. Best effort: a failed write is said by the caller's silence, never a stop."""
-    if not _STEPS:
+    fresh = _STEPS[_PERSISTED[0]:]
+    if not fresh:
         return 0
     import json as _j
     path = Path(data_dir) / "_shared" / "apify_steps.json"
@@ -72,14 +75,15 @@ def persist_steps(data_dir, at):
         old = old if isinstance(old, list) else []
     except (OSError, ValueError):
         old = []
-    old += [{"at": str(at), "feature": f, "basis": b, "asked": int(a), "allowed": int(al)} for (f, b, a, al) in _STEPS]
+    old += [{"at": str(at), "feature": f, "basis": b, "asked": int(a), "allowed": int(al)} for (f, b, a, al) in fresh]
     del old[:-500]
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(_j.dumps(old, indent=1), encoding="utf-8")
     except OSError:
         return 0
-    return len(_STEPS)
+    _PERSISTED[0] = len(_STEPS)
+    return len(fresh)
 
 
 def steps_since(data_dir, since):
@@ -94,7 +98,7 @@ def steps_since(data_dir, since):
 
 def step_reconcile_lines(data_dir=None, since=""):
     """FOLLOW-UP 72 item 9: per STEP, which cap decided each read: the LIVE cap (read from the keys) or the FALLBACK (the configured number). Every step is counted, a mix of both in one run is printed as a MISMATCH (a read decided on a different cap than its neighbours), and a run with no read says so. [str]."""
-    steps = list(_STEPS) + (steps_since(data_dir, since) if data_dir else [])                  # FOLLOW-UP 73 item 9: this process's decisions plus those the earlier processes of the run persisted
+    steps = list(_STEPS[_PERSISTED[0]:]) + (steps_since(data_dir, since) if data_dir else [])          # FOLLOW-UP 74 item 9: decisions of this process that are already in the file come from the file only (never counted twice);                  # FOLLOW-UP 73 item 9: this process's decisions plus those the earlier processes of the run persisted
     if not steps:
         return ["apify step reconcile: no gateway decision was made in this run (no Apify read was asked for)"]
     live = [x for x in steps if x[1] == "LIVE"]
@@ -273,7 +277,7 @@ def fallback_label_line(cfg, live):
     return "apify fallback values: " + "; ".join(parts) + ("" if liveread else "; !! counts as PARTLY and never as Passed")
 
 
-def preflight(feature, ask, usage, month, today, cfg=None, total=None):
+def preflight(feature, ask, usage, month, today, cfg=None, total=None, record=True):
     """How many of `ask` items this feature may read now, from its own reserve first and then from the surplus, and one plain line saying so."""
     cfg = cfg or load_config()
     feature = canonical(feature)
@@ -319,7 +323,7 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
                f"{feature} has used {used[feature]:g} of its {reserves[feature]} reserve and the surplus cannot cover the rest")
         line += f". {'NO READ MADE' if blocked else 'READ CUT'}: {why}; the next route answers instead (archive, cookies, browser or free route)"
     from . import route_ladder as _RLp
-    if _RLp._CTX.get("trigger") != "ACCEPTANCE_PROBE":                                         # FOLLOW-UP 73 item 9: an owner-requested probe asks the gateway too, but it is not a read of the run; counting it inflated the step account
+    if record and _RLp._CTX.get("trigger") != "ACCEPTANCE_PROBE":                                         # FOLLOW-UP 73 item 9: an owner-requested probe asks the gateway too, but it is not a read of the run; counting it inflated the step account
         _STEPS.append((feature, "LIVE" if live is not None else "FALLBACK", int(ask), int(allowed)))
     return Decision(feature, ask, allowed, own_left, surplus_left, from_reserve, from_surplus, released, line, blocked)
 

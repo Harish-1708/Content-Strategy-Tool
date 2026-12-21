@@ -596,7 +596,7 @@ class ApifyVoice:
         from . import apify_gateway as _gw                                                # FOLLOW-UP 54: Voice's own reserve, then the surplus; Collect cannot take it
         _gw.set_feature("voice")
         hard = max(0, int(self._cap() - self.ledger.month_used("apify_items")))
-        d = _gw.preflight("voice", hard, self.ledger.usage, self.ledger.month, self.day or f"{self.ledger.month}-01", None, self.shared_cap)
+        d = _gw.preflight("voice", hard, self.ledger.usage, self.ledger.month, self.day or f"{self.ledger.month}-01", None, self.shared_cap, record=False)          # FOLLOW-UP 74 item 9: a room question is not a read: no step
         return min(hard, d.allowed)
 
     def room(self):
@@ -688,7 +688,8 @@ class ApifyVoice:
                 if not trig:
                     notes.append(f"apify {source} for {topic!r}: NOT asked: the stored-session route read it first and answered with posts; Apify is only the backup on a classified trouble (login wall, challenge, layout failure, empty or blocked read, no usable session)")
                     continue
-                RL.note_route("cookie")                                                           # FOLLOW-UP 73 item 6: the cookie ask WAS made (cookie_first just answered); the ladder records it so the Apify read that follows carries it and passes the cheaper-first check
+                if trig not in ("NO_FREE_ROUTE", "NO_SESSION"):                                   # FOLLOW-UP 74 item 6: a peer never asked (NO_SESSION) or a session route the owner switched off (NO_FREE_ROUTE) made NO cookie ask: nothing is recorded as tried
+                    RL.note_route("cookie")                                                       # FOLLOW-UP 73 item 6: the cookie ask WAS made (cookie_first just answered); the ladder records it so the Apify read that follows carries it and passes the cheaper-first check
                 RL.set_trigger(trig, persist=True, needs="cookie" if trig not in ("NO_FREE_ROUTE", "NO_SESSION") else None)          # FOLLOW-UP 73 item 6: a trouble the cookie route ended in needs a recorded cookie ask
                 notes.append(f"apify {source} for {topic!r}: asked because the stored-session route ended in {trig}")
             if source == "reddit" and reddit_held():

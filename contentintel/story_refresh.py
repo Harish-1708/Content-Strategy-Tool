@@ -321,9 +321,11 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
     _due, _waiting, _expired, _exhausted = retry_due({u: e for u, e in retry.items() if u not in seen}, now)
     for _u in _expired:                                                                          # FOLLOW-UP 72 item 12: expiry: dropped from the list (a search may find the page again)
         retry.pop(_u, None)
+    seen = set(seen)
     for _u in _exhausted:                                                                        # the cap: given up, marked read so it is not asked for again, and said
         retry.pop(_u, None)
         reg.record_sources([_u], now)
+        seen.add(_u)                                                                            # FOLLOW-UP 74 item 12: and the search results already gathered this run drop it too (they were filtered before it was given up)
         report["notes"].append(f"{_u}: given up after {RETRY_MAX_ATTEMPTS} failed attempts: marked read (it is not asked for again)")
     if _expired or _exhausted:
         _retry_save(reg, retry, report)
@@ -331,8 +333,8 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
     if _waiting:
         print("story refresh: retry list: " + str(len(_waiting)) + " page(s) are waiting out their backoff: " + "; ".join(f"{u[:50]} ({h:.0f} h left)" for u, h in _waiting[:5]))
     due = [(u, "") for u in _due]
-    if due:
-        candidates = due + [c for c in candidates if c[0] not in retry]                                                              # the pages that failed for a transient reason last time go first
+    candidates = due + [c for c in candidates if c[0] not in retry and c[0] not in seen]          # FOLLOW-UP 74 item 12: ALWAYS: a page waiting out its backoff is not asked for again by a search that found it (this used to apply only when some other page was due), and a page given up is never asked for again
+    if due:                                                            # the pages that failed for a transient reason last time go first
         print(f"story refresh: retry list: {len(due)} page(s) failed last time for a transient reason (extraction or reviewer) and are tried again first: " + "; ".join(f"{u[:60]} ({retry[u]['reason'][:50]}, attempt {retry[u]['attempts'] + 1})" for u, _t in due[:4]), flush=True)
     report["retry_tried"], report["retry_done"], report["retry_failed"] = 0, 0, 0                      # retry_tried counts the pages that were really ATTEMPTED (a cap or the time budget can stop the loop before a due page is reached)
     due_urls = {u for u, _t in due}

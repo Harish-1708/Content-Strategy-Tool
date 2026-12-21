@@ -250,6 +250,7 @@ class Apify(Provider):
                 self.last_note = "response contained: " + (f"list of {len(body)}" if isinstance(body, list) else type(body).__name__)
                 if not isinstance(body, list):
                     raise ProviderError(f"{self.label}: expected a list of items, got {type(body).__name__}")
+                _REAL["sync"] = int(_REAL.get("sync") or 0) + 1                      # FOLLOW-UP 74 item 8: a synchronous read returns the items and NO run record, so Apify's own cost for it is never seen: the read is priced by estimate and SAYS so
                 return body
             text = body if isinstance(body, str) else json.dumps(body)
             low = text.lower()
@@ -554,7 +555,35 @@ import threading as _threading
 _LADDER = _threading.local()                                                                 # FOLLOW-UP 70 item 6: set while the ladder's own read runs (a read inside it is not judged a second time)
 
 
-_REAL = {"usd": None, "runs": 0, "missing": 0}                                                                      # the last finished run's own reported cost (set by _fetch_dataset, taken by _ladder_run)
+class _RealState:
+    """FOLLOW-UP 74 item 8: the real-spend counters of the read IN PROGRESS, one set per THREAD (Inspiration judges and adapts side by side: a shared dict let one thread's runs be added to another thread's read). Dict-like for the code and the tests that use it."""
+    def __init__(self):
+        self._tl = _threading.local()
+
+    def _d(self):
+        d = getattr(self._tl, "d", None)
+        if d is None:
+            d = self._tl.d = {"usd": None, "runs": 0, "missing": 0, "sync": 0}
+        return d
+
+    def __getitem__(self, k):
+        return self._d()[k]
+
+    def __setitem__(self, k, v):
+        self._d()[k] = v
+
+    def get(self, k, default=None):
+        return self._d().get(k, default)
+
+    def update(self, other):
+        self._d().update(other)
+
+    def clear(self):
+        self._d().clear()
+        self._d().update({"usd": None, "runs": 0, "missing": 0, "sync": 0})
+
+
+_REAL = _RealState()                                                                      # the last finished run's own reported cost (set by _fetch_dataset, taken by _ladder_run)
 
 
 def _note_run_cost(run):
@@ -621,7 +650,7 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
             print(_yline)                                                                    # FOLLOW-UP 65 item 3b: a throttle, a lift or a suspension is SAID (it used to act silently)
     was = getattr(_LADDER, "active", False)
     _LADDER.active = True
-    _REAL.update({"usd": None, "runs": 0, "missing": 0})
+    _REAL.update({"usd": None, "runs": 0, "missing": 0, "sync": 0})
     try:
         got = call(actor, payload2, max_items=asked, max_cost_usd=max_cost_usd)
     except Exception as exc:                                                                 # noqa: BLE001 - classified and re-raised unchanged
@@ -631,7 +660,10 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     finally:
         _LADDER.active = was
     RL.note_result(len(got or []))
-    RL.note_real_usd(_real_usd_for(got))
+    _ru = _real_usd_for(got)
+    RL.note_real_usd(_ru)
+    if _ru is None:
+        RL.note_cost_basis("estimated at the listed price: a synchronous read returns no run record, so Apify's own cost was not seen" if int(_REAL.get("sync") or 0) and not int(_REAL.get("runs") or 0) else "estimated at the listed price: the run record carried no usable cost")
     RL.note_items(actor, got)                                                               # FOLLOW-UP 71 item 8: which actor returned which item
     RL.after(got=got)
     RL.query_note(actor, payload, got, _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
@@ -934,18 +966,19 @@ class CappedApify:
             raise ProviderConfigError(f"the Apify method {name!r} is not a capped read: only run() goes through the shared cap, the gateway and the route ladder; nothing was asked")
         return val
 
-    def _decision(self, ask):
+    def _decision(self, ask, record=True):
         from . import apify_gateway as GW
         if self._usage is None:
             return None
         usage = {"months": {self._month: dict(self._usage.get("months", {}).get(self._month, {}))}}
         usage["months"][self._month]["apify_items"] = self._used + self._spent
         usage["months"][self._month][f"apify_feat_{self.feature}_items"] = GW.feature_used(self._usage, self._month, self.feature) + self._spent
-        return GW.preflight(self.feature, ask, usage, self._month, self._today or f"{self._month}-01", None, self.cap)
+        extra = {} if record else {"record": False}                                        # a recording decision keeps the long-standing call shape; only a room query says it is not a read
+        return GW.preflight(self.feature, ask, usage, self._month, self._today or f"{self._month}-01", None, self.cap, **extra)
 
     def room(self):
         hard = max(0, int(self.cap - self._used - self._spent))
-        d = self._decision(hard)
+        d = self._decision(hard, record=False)                                           # FOLLOW-UP 74 item 9: asking how much ROOM is left is not a read: it adds no gateway step
         return hard if d is None else min(hard, d.allowed)
 
     def run(self, actor, payload, max_items=None, **kw):

@@ -163,7 +163,9 @@ def judge_call(feature, actor, asked):
     """(allowed, line). Called before an Apify read; records the decision either way."""
     trigger = _CTX["trigger"]
     need = _CTX.get("needs")
-    if need and need not in _CTX["tried"] and trigger in TRIGGERS:
+    missing = [n for n in ((need,) if isinstance(need, str) else tuple(need or ())) if n and n not in _CTX["tried"]]          # FOLLOW-UP 74 item 6: ANY cheaper route a reason claims (cookie, archive, free search, browser), one or several, must have been recorded for THIS read
+    if missing and trigger in TRIGGERS:
+        need = " and ".join(missing)
         ok, line = False, f"route ladder: Apify NOT used by {feature} ({actor}): the reason '{trigger}' claims the {need} route was tried first, but no {need} read was recorded for this read: the cheaper route is asked before Apify"
     elif trigger in TRIGGERS:
         ok, line = True, f"route ladder: Apify used by {feature} ({actor}) for {trigger}"
@@ -186,6 +188,12 @@ def note_real_usd(usd):
     """FOLLOW-UP 72 item 8: the cost Apify itself reported for the read just made (None when the run record did not carry one)."""
     if CALLS and usd is not None:
         CALLS[-1]["real_usd"] = float(usd)
+
+
+def note_cost_basis(text):
+    """FOLLOW-UP 74 item 8: WHY the last read was priced by estimate (a synchronous read has no run record), kept with the call and written to the run table."""
+    if CALLS:
+        CALLS[-1]["cost_basis"] = str(text)
 
 
 def note_result(got):
@@ -472,7 +480,7 @@ def persist(data_dir="data", at=""):
     except (OSError, ValueError):
         old = []
     for c in CALLS:
-        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": (round(float(c["real_usd"]), 4) if c.get("real_usd") is not None else round(c["got"] * AB.ACTOR_COST.get(str(c["actor"]), 0.005), 4)), "usd_real": c.get("real_usd") is not None})
+        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": (round(float(c["real_usd"]), 4) if c.get("real_usd") is not None else round(c["got"] * AB.ACTOR_COST.get(str(c["actor"]), 0.005), 4)), "usd_real": c.get("real_usd") is not None, "cost_basis": str(c.get("cost_basis") or "")})
     del old[:-2000]
     try:
         path.parent.mkdir(parents=True, exist_ok=True)

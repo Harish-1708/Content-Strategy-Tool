@@ -49,6 +49,7 @@ def histogram(scores):
     return ", ".join(cells)
 
 
+BRAND_ROWS, RUN_SLUGS = {}, []                                                   # FOLLOW-UP 74 item 5: way -> {brand: saved rows of this run}, and the brands the last rollup covered (kept apart from TRANSITIONS, whose shape other code compares)
 TRANSITIONS = {}                                                                 # way -> {"rows": n, "below": n, "removed": n, "unscored": n}: measured by rollup() on the saved items of this run
 
 
@@ -58,6 +59,8 @@ def rollup(data_dir, slugs, since):
     _YLb.bind(data_dir)                                                                         # FOLLOW-UP 73 item 8: the per-route yield is recorded in this data folder
     lines, totals = [], {PRIMARY: [0, 0], SECONDARY: [0, 0]}
     TRANSITIONS.clear()
+    BRAND_ROWS.clear()
+    RUN_SLUGS[:] = [str(x) for x in slugs]
     _line = keep_from()
     for slug in slugs:
         mine = [i for i in _items(data_dir, slug) if str(i.get("added_at") or "") >= since]
@@ -68,6 +71,7 @@ def rollup(data_dir, slugs, since):
         for way, rows in by_way.items():
             kept = [r for r in rows if r.get("state") != "removed" and (_score(r) or 0) >= _line]
             tr = TRANSITIONS.setdefault(way, {"rows": 0, "below": 0, "removed": 0, "unscored": 0})
+            BRAND_ROWS.setdefault(way, {})[slug] = BRAND_ROWS.setdefault(way, {}).get(slug, 0) + len(rows)                    # FOLLOW-UP 74 item 5: rows per brand, so the source counter is compared brand by brand
             tr["rows"] += len(rows)                       # FOLLOW-UP 71 item 5: each transition is counted WHERE it happens (here, on the saved items), not assumed from taken minus kept
             tr["removed"] += sum(1 for r in rows if r.get("state") == "removed")
             tr["unscored"] += sum(1 for r in rows if r.get("state") != "removed" and _score(r) is None)
@@ -159,17 +163,40 @@ def _browser_failures(data_dir, since):
     return n
 
 
-def _source_taken(way, data_dir, since):
-    """FOLLOW-UP 73 item 5: the number of ideas a way's intake STORED this run, from the intake's own counters (primary: new + stored-as-variation, from intake_gate_last.json; AI: added + ambiguous, from secondary_intake_last.json), or None when no counter of this run exists."""
+def _at_or_after(at, since):
+    """FOLLOW-UP 74 item 5: a stamp is this run's when it is not earlier than the run start, compared as TIMES (any ISO form, with or without Z or fractions), and as text only when one of them cannot be read."""
+    from datetime import datetime, timezone
+
+    def _t(v):
+        try:
+            d = datetime.fromisoformat(str(v).strip().replace("Z", "+00:00"))
+            return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            return None
+    a, b = _t(at), _t(since)
+    return (a >= b) if (a is not None and b is not None) else (str(at or "") >= str(since or ""))
+
+
+def _source_taken(way, data_dir, since, slugs=None):
+    """FOLLOW-UP 73 item 5, corrected in 74: the number of ideas a way's intake STORED this run, from the intake's own counters, or None when it cannot be stated for the brands of THIS call.
+    primary: `new` (the gate counts a stored-as-variation item in `new` AND in `ambiguous`: adding both counted it twice, a false MISMATCH whenever ambiguous > 0); AI: `added` (an ambiguous item is added too).
+    Only the brands named in `slugs` count (a run of one brand is not compared with another brand's counter), a counter older than the run is ignored, and a brand that has saved rows but NO counter of this run makes
+    the whole figure NOT MEASURED (a partial sum against all rows would be a false MISMATCH)."""
     if not data_dir:
         return None
-    name, keys = ("intake_gate_last.json", ("new", "ambiguous")) if way == PRIMARY else ("secondary_intake_last.json", ("added", "ambiguous"))
+    name, key = ("intake_gate_last.json", "new") if way == PRIMARY else ("secondary_intake_last.json", "added")
     doc = _read_json(Path(data_dir) / "_shared" / name)
+    doc = doc if isinstance(doc, dict) else {}
+    names = [str(x) for x in (slugs if slugs is not None else RUN_SLUGS)] or sorted(doc)
+    rows_by = BRAND_ROWS.get(way, {})
     total, seen = 0, 0
-    for _slug, e in sorted(doc.items()) if isinstance(doc, dict) else []:
-        if isinstance(e, dict) and str(e.get("at") or "") >= str(since or "") and isinstance(e.get("counts"), dict):
+    for slug in names:
+        e = doc.get(slug)
+        if isinstance(e, dict) and _at_or_after(e.get("at"), since) and isinstance(e.get("counts"), dict):
             seen += 1
-            total += sum(int(e["counts"].get(k) or 0) for k in keys)
+            total += int(e["counts"].get(key) or 0)
+        elif rows_by.get(slug, 0) > 0:
+            return None                                                                         # rows exist for this brand and its own counter is missing or older than the run: not comparable
     return total if seen else None
 
 
@@ -326,7 +353,8 @@ def method_accounting(data_dir, totals, since, env=None):
         out += zero_cause_lines(way, taken, kept, outcome, every_call, [c for c in every_call if c.get("feature") == ("collect" if way == PRIMARY else "inspiration")], data_dir=data_dir, since=since)
         out.append(RL.intake_line(way, items, taken, kept)[0])                              # FOLLOW-UP 59: identity 2 (read = kept + rejected + already known) printed per method
         _real_n = sum(1 for c in paid[way] if c.get("usd_real"))
-        out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f} ({_real_n} of {len(paid[way])} read(s) priced by Apify's own reported run cost, the rest estimated at the listed price)" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
+        _sync_n = sum(1 for c in paid[way] if "synchronous read" in str(c.get("cost_basis") or ""))
+        out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f} ({_real_n} of {len(paid[way])} read(s) priced by Apify's own reported run cost, the rest estimated at the listed price" + (f"; {_sync_n} of those were synchronous reads, which return no run record, so Apify's own cost for them is never seen" if _sync_n else "") + ")" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
     reasons = {}
     for c in calls:
         reasons[c.get("reason")] = reasons.get(c.get("reason"), 0) + int(c.get("read") or 0)
