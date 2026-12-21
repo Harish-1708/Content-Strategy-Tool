@@ -1,1041 +1,1041 @@
 {
- "saved_at": "2026-12-21T15:19Z",
- "decisions": {
-  "IB-0053": {
-   "decision": "use",
-   "notes": "Best reference in the set. Same product, a six-colour lineup, one headline ('Just dropped - pick your color'), a price-anchor badge and seasonal props. It looks AI-rendered, so it is cheap to copy."
-  },
-  "IB-0057": {
-   "decision": "maybe",
-   "notes": "The frame says 'Made for gamers': a niche-audience angle for a wearable-comfort product. Take the audience idea, not the 'nervous system' line (health-claim risk)."
-  },
-  "IB-0140": {
-   "decision": "maybe",
-   "notes": "Me every time I remember I own these' is a cheap, on-brand relatable meme."
-  },
-  "IB-0148": {
-   "decision": "use",
-   "notes": "451 days live from a direct competitor: the strongest proof of a working message in the set. The file was not saved, so open the link and study the creative itself before choosing an angle."
-  },
-  "IB-0114": {
-   "decision": "maybe",
-   "notes": "Hand-annotated outfit-board collage. A format reference for Pinterest and Instagram shopping, not an idea."
-  },
-  "IB-0181": {
-   "decision": "maybe",
-   "notes": "Direct category. 'A green deep enough to be a personality' is a line worth adapting for Forest Green."
-  },
-  "IB-0249": {
-   "decision": "maybe",
-   "notes": "The one gift guide worth making: comfort-first buying tips with a size guide. A hygiene asset, not a big idea."
-  },
-  "IB-0251": {
-   "decision": "skip",
-   "notes": "Gift guide by dad type. Table stakes and undifferentiated."
-  },
-  "IB-0254": {
-   "decision": "skip",
-   "notes": "Another gift guide. Generic."
-  },
-  "IB-0273": {
-   "decision": "skip",
-   "notes": "Whiskey-glass novelty. Irrelevant to apparel; 8.5M views do not make it relevant."
-  },
-  "IB-0275": {
-   "decision": "maybe",
-   "notes": "Gift-wrap hack that doubles as the present. Organic, low priority."
-  },
-  "IB-0280": {
-   "decision": "maybe",
-   "notes": "Text hook 'Dad said he wanted nothing... until...' is a good structure. The product shown is a keepsake box."
-  },
-  "IB-0287": {
-   "decision": "skip",
-   "notes": "Generic clipart 'gift ideas' graphic with no idea behind it."
-  },
-  "IB-0297": {
-   "decision": "skip",
-   "notes": "Slogan T-shirt humour: off-brand, and the slogan may be copyrighted."
-  },
-  "IB-0302": {
-   "decision": "maybe",
-   "notes": "Same POV-objection family as IB-0429. Take the hook and the wrapped-gift presentation only."
-  },
-  "IB-0310": {
-   "decision": "skip",
-   "notes": "Absurd visual gag with no product and tiny reach."
-  },
-  "IB-0313": {
-   "decision": "skip",
-   "notes": "A generic 20-gift grid. Every brand makes one, so there is nothing to learn from it."
-  },
-  "IB-0327": {
-   "decision": "use",
-   "notes": "Product-as-bouquet: the highest-scoring idea and a shareable gift-presentation hack."
-  },
-  "IB-0342": {
-   "decision": "skip",
-   "notes": "Hobby-dad guide. Relies on Garden Party, which is not on sale yet."
-  },
-  "IB-0350": {
-   "decision": "skip",
-   "notes": "He'll actually wear it' repeats IB-0249 and IB-0358."
-  },
-  "IB-0358": {
-   "decision": "maybe",
-   "notes": "Spouse-voice 'he actually wears it every weekend' is a proof angle, but only with real customers."
-  },
-  "IB-0364": {
-   "decision": "skip",
-   "notes": "Handprint craft. Not our product or our audience."
-  },
-  "IB-0376": {
-   "decision": "maybe",
-   "notes": "Strong vintage grid layout for a giveaway. A design reference only; giveaways need legal rules."
-  },
-  "IB-0389": {
-   "decision": "use",
-   "notes": "Persona-specific hook ('the perfect gift for a dad who works 10+ hour shifts'). Copy the structure, not the product."
-  },
-  "IB-0403": {
-   "decision": "maybe",
-   "notes": "Family-humour payoff (a daughter's verdict). Only 21 days live, so unproven."
-  },
-  "IB-0409": {
-   "decision": "skip",
-   "notes": "Jewellery ad with 0 views and 0 likes and low production. Unproven and off-category."
-  },
-  "IB-0410": {
-   "decision": "use",
-   "notes": "The one reaction-reveal to keep (the other four reaction clips repeat it). Works as seeding: customers film dad opening the box."
-  },
-  "IB-0411": {
-   "decision": "skip",
-   "notes": "Fourth copy of the reaction reveal. Keep IB-0410 only."
-  },
-  "IB-0412": {
-   "decision": "maybe",
-   "notes": "Effort story: a child saves up for the gift. Emotional, works with the kids' line, but involves minors."
-  },
-  "IB-0414": {
-   "decision": "skip",
-   "notes": "Repeat of the reaction reveal. Keep IB-0410 only."
-  },
-  "IB-0415": {
-   "decision": "skip",
-   "notes": "Repeat of the reaction reveal. Keep IB-0410 only."
-  },
-  "IB-0417": {
-   "decision": "skip",
-   "notes": "A tool-set joke. Weak link to apparel."
-  },
-  "IB-0418": {
-   "decision": "skip",
-   "notes": "Repeat of the reaction reveal. Keep IB-0410 only."
-  },
-  "IB-0421": {
-   "decision": "skip",
-   "notes": "Story details are not visible, so it is unverifiable."
-  },
-  "IB-0422": {
-   "decision": "skip",
-   "notes": "Weak: involves kids and the gift is unknown."
-  },
-  "IB-0423": {
-   "decision": "use",
-   "notes": "Running gag: the same gift every year, thrilled every time. The most brand-native idea here, because it plays on the colour range and on people living in their Swoveralls."
-  },
-  "IB-0424": {
-   "decision": "skip",
-   "notes": "Near-copy of IB-0423. Keep one."
-  },
-  "IB-0428": {
-   "decision": "use",
-   "notes": "Gifts dads secretly hate' carousel: a comparison hook with a clear alternative. Saveable and shareable."
-  },
-  "IB-0429": {
-   "decision": "use",
-   "notes": "POV objection hook ('Dad says he doesn't need anything'): the best hook family for reach, because it is easy to tag a dad in and cheap to make."
-  },
-  "IB-0448": {
-   "decision": "maybe",
-   "notes": "An article about static ad layouts: a resource, not an idea."
-  },
-  "IB-0008": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0150": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0454": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0469": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0470": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0472": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0490": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0496": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0498": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0502": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0516": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0518": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0537": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0550": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0556": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0566": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0587": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0592": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0602": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0610": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0613": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0628": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0643": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0650": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0652": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0654": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0671": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0682": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0683": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0686": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0687": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0692": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0695": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0696": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0702": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0708": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0709": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0710": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0712": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0715": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0716": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0717": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0719": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0720": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0721": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0724": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0732": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0735": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0739": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0741": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0743": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0747": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0749": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0751": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0755": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0758": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0803": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0811": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0820": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0823": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0825": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0826": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0827": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0829": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0831": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0832": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0833": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0835": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0844": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0845": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0853": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0854": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0860": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0861": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0875": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0889": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0895": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0903": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0904": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0906": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0907": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0910": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0919": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0927": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0932": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0935": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0936": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0941": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0946": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0984": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0988": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0990": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1027": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1033": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1045": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1047": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1081": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1084": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1086": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1147": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1163": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-0999": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1168": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1021": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1063": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1064": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1065": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1073": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1137": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1138": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1177": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1208": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1215": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1218": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1228": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1229": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1237": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1239": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1111": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1114": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1187": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1262": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1264": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1265": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1277": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1279": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1281": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1293": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1294": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1295": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1296": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1297": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1311": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1313": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1317": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1318": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1325": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1327": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1331": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1336": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1342": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1307": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1351": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1352": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1353": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1354": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1355": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1356": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1357": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1358": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1359": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1360": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1361": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1362": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1363": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1364": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1365": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1366": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1367": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1368": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1369": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1370": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1372": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1373": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1374": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1375": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1376": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1377": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1378": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1379": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1380": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1381": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1382": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1383": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1384": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1385": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1386": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1387": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1388": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1389": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1390": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1391": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1392": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1395": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1407": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1408": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1413": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1416": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1417": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1421": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1422": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1424": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1425": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1428": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1431": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1432": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1433": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1434": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1435": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1436": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1437": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1438": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1439": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1440": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1444": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1449": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1450": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1453": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1461": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1467": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1471": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1477": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1482": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1483": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1484": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1485": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1486": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1489": {
-   "decision": "",
-   "notes": ""
-  },
-  "IB-1491": {
-   "decision": "",
-   "notes": ""
+  "saved_at": "2026-12-21T15:53Z",
+  "decisions": {
+    "IB-0053": {
+      "decision": "use",
+      "notes": "Best reference in the set. Same product, a six-colour lineup, one headline ('Just dropped - pick your color'), a price-anchor badge and seasonal props. It looks AI-rendered, so it is cheap to copy."
+    },
+    "IB-0057": {
+      "decision": "maybe",
+      "notes": "The frame says 'Made for gamers': a niche-audience angle for a wearable-comfort product. Take the audience idea, not the 'nervous system' line (health-claim risk)."
+    },
+    "IB-0140": {
+      "decision": "maybe",
+      "notes": "Me every time I remember I own these' is a cheap, on-brand relatable meme."
+    },
+    "IB-0148": {
+      "decision": "use",
+      "notes": "451 days live from a direct competitor: the strongest proof of a working message in the set. The file was not saved, so open the link and study the creative itself before choosing an angle."
+    },
+    "IB-0114": {
+      "decision": "maybe",
+      "notes": "Hand-annotated outfit-board collage. A format reference for Pinterest and Instagram shopping, not an idea."
+    },
+    "IB-0181": {
+      "decision": "maybe",
+      "notes": "Direct category. 'A green deep enough to be a personality' is a line worth adapting for Forest Green."
+    },
+    "IB-0249": {
+      "decision": "maybe",
+      "notes": "The one gift guide worth making: comfort-first buying tips with a size guide. A hygiene asset, not a big idea."
+    },
+    "IB-0251": {
+      "decision": "skip",
+      "notes": "Gift guide by dad type. Table stakes and undifferentiated."
+    },
+    "IB-0254": {
+      "decision": "skip",
+      "notes": "Another gift guide. Generic."
+    },
+    "IB-0273": {
+      "decision": "skip",
+      "notes": "Whiskey-glass novelty. Irrelevant to apparel; 8.5M views do not make it relevant."
+    },
+    "IB-0275": {
+      "decision": "maybe",
+      "notes": "Gift-wrap hack that doubles as the present. Organic, low priority."
+    },
+    "IB-0280": {
+      "decision": "maybe",
+      "notes": "Text hook 'Dad said he wanted nothing... until...' is a good structure. The product shown is a keepsake box."
+    },
+    "IB-0287": {
+      "decision": "skip",
+      "notes": "Generic clipart 'gift ideas' graphic with no idea behind it."
+    },
+    "IB-0297": {
+      "decision": "skip",
+      "notes": "Slogan T-shirt humour: off-brand, and the slogan may be copyrighted."
+    },
+    "IB-0302": {
+      "decision": "maybe",
+      "notes": "Same POV-objection family as IB-0429. Take the hook and the wrapped-gift presentation only."
+    },
+    "IB-0310": {
+      "decision": "skip",
+      "notes": "Absurd visual gag with no product and tiny reach."
+    },
+    "IB-0313": {
+      "decision": "skip",
+      "notes": "A generic 20-gift grid. Every brand makes one, so there is nothing to learn from it."
+    },
+    "IB-0327": {
+      "decision": "use",
+      "notes": "Product-as-bouquet: the highest-scoring idea and a shareable gift-presentation hack."
+    },
+    "IB-0342": {
+      "decision": "skip",
+      "notes": "Hobby-dad guide. Relies on Garden Party, which is not on sale yet."
+    },
+    "IB-0350": {
+      "decision": "skip",
+      "notes": "He'll actually wear it' repeats IB-0249 and IB-0358."
+    },
+    "IB-0358": {
+      "decision": "maybe",
+      "notes": "Spouse-voice 'he actually wears it every weekend' is a proof angle, but only with real customers."
+    },
+    "IB-0364": {
+      "decision": "skip",
+      "notes": "Handprint craft. Not our product or our audience."
+    },
+    "IB-0376": {
+      "decision": "maybe",
+      "notes": "Strong vintage grid layout for a giveaway. A design reference only; giveaways need legal rules."
+    },
+    "IB-0389": {
+      "decision": "use",
+      "notes": "Persona-specific hook ('the perfect gift for a dad who works 10+ hour shifts'). Copy the structure, not the product."
+    },
+    "IB-0403": {
+      "decision": "maybe",
+      "notes": "Family-humour payoff (a daughter's verdict). Only 21 days live, so unproven."
+    },
+    "IB-0409": {
+      "decision": "skip",
+      "notes": "Jewellery ad with 0 views and 0 likes and low production. Unproven and off-category."
+    },
+    "IB-0410": {
+      "decision": "use",
+      "notes": "The one reaction-reveal to keep (the other four reaction clips repeat it). Works as seeding: customers film dad opening the box."
+    },
+    "IB-0411": {
+      "decision": "skip",
+      "notes": "Fourth copy of the reaction reveal. Keep IB-0410 only."
+    },
+    "IB-0412": {
+      "decision": "maybe",
+      "notes": "Effort story: a child saves up for the gift. Emotional, works with the kids' line, but involves minors."
+    },
+    "IB-0414": {
+      "decision": "skip",
+      "notes": "Repeat of the reaction reveal. Keep IB-0410 only."
+    },
+    "IB-0415": {
+      "decision": "skip",
+      "notes": "Repeat of the reaction reveal. Keep IB-0410 only."
+    },
+    "IB-0417": {
+      "decision": "skip",
+      "notes": "A tool-set joke. Weak link to apparel."
+    },
+    "IB-0418": {
+      "decision": "skip",
+      "notes": "Repeat of the reaction reveal. Keep IB-0410 only."
+    },
+    "IB-0421": {
+      "decision": "skip",
+      "notes": "Story details are not visible, so it is unverifiable."
+    },
+    "IB-0422": {
+      "decision": "skip",
+      "notes": "Weak: involves kids and the gift is unknown."
+    },
+    "IB-0423": {
+      "decision": "use",
+      "notes": "Running gag: the same gift every year, thrilled every time. The most brand-native idea here, because it plays on the colour range and on people living in their Swoveralls."
+    },
+    "IB-0424": {
+      "decision": "skip",
+      "notes": "Near-copy of IB-0423. Keep one."
+    },
+    "IB-0428": {
+      "decision": "use",
+      "notes": "Gifts dads secretly hate' carousel: a comparison hook with a clear alternative. Saveable and shareable."
+    },
+    "IB-0429": {
+      "decision": "use",
+      "notes": "POV objection hook ('Dad says he doesn't need anything'): the best hook family for reach, because it is easy to tag a dad in and cheap to make."
+    },
+    "IB-0448": {
+      "decision": "maybe",
+      "notes": "An article about static ad layouts: a resource, not an idea."
+    },
+    "IB-0008": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0150": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0454": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0469": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0470": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0472": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0490": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0496": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0498": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0502": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0516": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0518": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0537": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0550": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0556": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0566": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0587": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0592": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0602": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0610": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0613": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0628": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0643": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0650": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0652": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0654": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0671": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0682": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0683": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0686": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0687": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0692": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0695": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0696": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0702": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0708": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0709": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0710": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0712": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0715": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0716": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0717": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0719": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0720": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0721": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0724": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0732": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0735": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0739": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0741": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0743": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0747": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0749": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0751": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0755": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0758": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0803": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0811": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0820": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0823": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0825": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0826": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0827": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0829": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0831": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0832": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0833": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0835": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0844": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0845": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0853": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0854": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0860": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0861": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0875": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0889": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0895": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0903": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0904": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0906": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0907": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0910": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0919": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0927": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0932": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0935": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0936": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0941": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0946": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0984": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0988": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0990": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1027": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1033": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1045": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1047": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1081": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1084": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1086": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1147": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1163": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-0999": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1168": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1021": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1063": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1064": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1065": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1073": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1137": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1138": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1177": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1208": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1215": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1218": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1228": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1229": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1237": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1239": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1111": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1114": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1187": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1262": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1264": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1265": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1277": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1279": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1281": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1293": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1294": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1295": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1296": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1297": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1311": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1313": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1317": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1318": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1325": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1327": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1331": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1336": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1342": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1307": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1351": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1352": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1353": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1354": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1355": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1356": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1357": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1358": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1359": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1360": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1361": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1362": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1363": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1364": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1365": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1366": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1367": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1368": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1369": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1370": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1372": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1373": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1374": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1375": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1376": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1377": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1378": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1379": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1380": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1381": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1382": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1383": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1384": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1385": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1386": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1387": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1388": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1389": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1390": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1391": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1392": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1395": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1407": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1408": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1413": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1416": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1417": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1421": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1422": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1424": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1425": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1428": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1431": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1432": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1433": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1434": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1435": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1436": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1437": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1438": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1439": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1440": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1444": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1449": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1450": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1453": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1461": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1467": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1471": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1477": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1482": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1483": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1484": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1485": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1486": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1489": {
+      "decision": "",
+      "notes": ""
+    },
+    "IB-1491": {
+      "decision": "",
+      "notes": ""
+    }
   }
- }
 }
