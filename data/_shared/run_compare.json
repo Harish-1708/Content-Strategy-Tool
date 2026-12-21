@@ -67,5 +67,36 @@
     "examples": []
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-21T15:19:42Z",
+  "day": "2026-12-21",
+  "metrics": {
+   "kept": {
+    "taken": 25,
+    "kept": 0,
+    "examples": []
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-21T14:57:24Z",
+  "day": "2026-12-21",
+  "metrics": {
+   "primary": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
  }
 ]

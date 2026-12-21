@@ -80,6 +80,13 @@
    "new": 0,
    "spent": 0,
    "when": "2026-12-21T12:17:24Z"
+  },
+  {
+   "asked": 0,
+   "kept": 0,
+   "new": 0,
+   "spent": 0,
+   "when": "2026-12-21T14:57:24Z"
   }
  ],
  "method/SECONDARY (AI loop)": [
@@ -145,6 +152,13 @@
    "new": 0,
    "spent": 0,
    "when": "2026-12-21T12:17:24Z"
+  },
+  {
+   "asked": 0,
+   "kept": 0,
+   "new": 0,
+   "spent": 0,
+   "when": "2026-12-21T14:57:24Z"
   }
  ],
  "route/defi_snacks/collector: facebook via browser": [
