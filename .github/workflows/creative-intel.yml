@@ -42,6 +42,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Refresh the formula library
+        id: coe_refresh_the_formula_library
         if: github.event_name == 'schedule' || inputs.action == 'report' || inputs.action == 'refresh-library'
         continue-on-error: true          # a failed refresh never stops the report: the copy in the repository is used and the report says how old it is
         env:
@@ -68,6 +69,7 @@ jobs:
           exit "$code"
 
       - name: AI usage, price check and strict-JSON table (no model call)
+        id: coe_ai_usage_price_check_and_strict_json_tab
         if: github.event_name == 'schedule' || inputs.action == 'report'
         continue-on-error: true          # F14 item 10: the reconcile gate (ledger against the price list, 5%) runs every Monday and its result is saved; a mismatch shows as a red step but never stops the report
         run: |
@@ -104,7 +106,23 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job intel ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY

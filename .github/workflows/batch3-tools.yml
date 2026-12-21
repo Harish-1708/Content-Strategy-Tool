@@ -52,6 +52,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Install TimesFM (CPU)
+        id: coe_install_timesfm_cpu
         if: (inputs.action || 'forecast') == 'forecast'
         continue-on-error: true
         run: |
@@ -61,6 +62,7 @@ jobs:
           python -c "import timesfm3; print('timesfm3 module found at', timesfm3.__file__)"
 
       - name: Install the CLIP model (CPU)
+        id: coe_install_the_clip_model_cpu
         if: startsWith(inputs.action || 'forecast', 'stock')
         continue-on-error: true
         run: |
@@ -99,7 +101,7 @@ jobs:
           flag="--strict-briefs"; [ "$STRICT" = "no" ] && flag="--no-strict-briefs"
           # FOLLOW-UP 54 (Batch 3 #37: a red run left a summary with only 'ffmpeg ready'): the run's own exit code is kept, the RESULT is written to the summary FIRST, and only then the step fails.
           set +e
-          python -m contentintel batch3 --action "$ACTION" --brand "${BRAND:-all}" --query "$QUERY" "$flag" --skip-brands "$SKIP_BRANDS" 2>&1 | tee /tmp/batch3.log
+          python -m contentintel batch3 --action "$ACTION" --brand "${BRAND:-all}" --query "$QUERY" "$flag" --skip-brands "$SKIP_BRANDS" 2>&1 | tee /tmp/batch3.log | bash .github/scripts/result-first-tee.sh
           status=${PIPESTATUS[0]}
           set -e
           {
@@ -151,7 +153,23 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job batch3 ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY

@@ -141,14 +141,36 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "No Collect was saved in the last 5 days: this scheduled try runs it."
           fi
+      - name: Write the guard's decision to the summary
+        if: always()
+        env:
+          DECISION: ${{ steps.week.outputs.run }}
+        run: |
+          echo "Collect guard: this run proceeds to Collect = ${DECISION:-unknown} (true: Collect runs; false: this scheduled try was skipped on purpose because a real Collect was saved in the last 5 days)" | bash .github/scripts/result-first-tee.sh
       - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job guard ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
 
   collect:
     needs: guard
@@ -197,6 +219,7 @@ jobs:
 
       - run: pip install -r requirements.txt
       - name: Install the page-reading engines (agent-browser, Lightpanda, Chrome; one shared step)
+        id: coe_install_the_page_reading_engines_agent_b
         continue-on-error: true
         timeout-minutes: 8
         shell: bash
@@ -618,6 +641,7 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Update Google Sheets again (only when the secondary way added items)
+        id: coe_update_google_sheets_again_only_when_the
         if: always() && steps.secintake.outputs.added != '' && steps.secintake.outputs.added != '0'
         continue-on-error: true
         shell: bash
@@ -635,6 +659,7 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Collect result by method (primary and secondary)
+        id: coe_collect_result_by_method_primary_and_sec
         if: always() && (inputs.mode == 'collect' || inputs.mode == '')
         continue-on-error: true
         shell: bash
@@ -692,7 +717,61 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job collect ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
+
+  verdict:
+    if: ${{ always() }}
+    needs: [guard, collect]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Name every job that failed or was skipped because an earlier job failed
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 .github/scripts/needs-verdict.py 2>&1 | bash .github/scripts/result-first-tee.sh
+          exit "${PIPESTATUS[0]}"
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job verdict ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY

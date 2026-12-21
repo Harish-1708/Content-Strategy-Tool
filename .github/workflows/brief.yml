@@ -164,6 +164,7 @@ jobs:
           exit "$code"
 
       - name: Refresh the story bank first
+        id: coe_refresh_the_story_bank_first
         if: inputs.refresh_story_bank && !inputs.framing_only
         continue-on-error: true
         timeout-minutes: 10               # F28 R10: the refresh is a side job; 10 minutes of the job's 60 (the v26 timeout of 50 was put HERE by mistake and the brief step had none)
@@ -182,6 +183,7 @@ jobs:
           exit "$code"
 
       - name: Install the page engines for the offer read (only when an offer is given)
+        id: coe_install_the_page_engines_for_the_offer_r
         if: ${{ inputs.offer != '' }}
         continue-on-error: true
         timeout-minutes: 8
@@ -282,7 +284,23 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job brief ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
