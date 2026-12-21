@@ -150,12 +150,17 @@ jobs:
           python3 - <<'PY'
           import json, os
           # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          unreadable = ""
           try:
-              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+              steps = json.loads(os.environ.get("STEPS_JSON") or "")          # FOLLOW-UP 74 item 15: an unreadable steps context is said and fails, never read as "no step failed"
+              if not isinstance(steps, dict):
+                  raise ValueError("not a mapping")
           except ValueError:
-              steps = {}
+              steps, unreadable = {}, "RESULT PARTLY: the steps context of this job could not be read (empty or invalid), so this guard cannot say whether a step failed quietly: this run is PARTLY, not a pass"
           bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
           msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          if unreadable:
+              msgs.append(unreadable)
           for m in msgs:
               print(m)
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
