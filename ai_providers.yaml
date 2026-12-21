@@ -191,7 +191,11 @@ providers:
         in Data Controls'
       business_use: free plan is rate-limited for prototyping
     limits:
-      requests_per_day: 1000
+      requests_per_day: 1000             # the earlier provider-wide ceiling, KEPT (nothing already working is loosened or removed); the per-model caps below are the stricter, real ones
+      model_requests_per_day: 100        # FOLLOW-UP 75: Groq's free tier from 2026-12-14: 10 requests a minute and 100 a day PER MODEL (a 429 above it)
+      model_requests_per_minute: 10
+      audio_minutes_per_hour: 30         # Whisper models: 30 minutes of audio an hour and 2 hours a day
+      audio_minutes_per_day: 120
       tokens_per_day: 200000
     models:
     - id: llama-3.3-70b-versatile
