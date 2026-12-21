@@ -33,7 +33,7 @@ jobs:
           . .github/scripts/group-of.sh
           while IFS=$'\t' read -r id name num event created; do
             [ -z "${id:-}" ] && continue
-            started="$(qapi "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.started_at != null and .steps != null and (.steps | length) > 0)] | length')"
+            started="$(qapi "repos/$REPO/actions/runs/$id/jobs?per_page=100" --paginate --jq '[.jobs[] | select(.started_at != null and .steps != null and (.steps | length) > 0)] | length' | awk 'NF {n += $1; seen = 1} END {if (seen) print n + 0}')"          # FOLLOW-UP 74 item 13: ALL pages of the jobs (a run with more than 30 jobs, such as a full sabotage run, showed only its first page)
             if [ -z "$started" ]; then echo "UNKNOWN: $name #$num: its jobs could not be read (see the PARTLY line below), so it is NOT counted as lost or as started" | tee -a "$RUNNER_TEMP/qw/lost.txt"; continue; fi
             if [ "${started:-0}" = "0" ]; then
               lost=$((lost + 1))
@@ -73,7 +73,7 @@ jobs:
           done
           echo "  runner load: $njobs job(s) in progress across $nrun run(s); the account runs about $limit jobs at once." | tee -a "$RUNNER_TEMP/qw/stall.txt"
           waiting=""          # FOLLOW-UP 72 item 13: every status a run can wait in (queued, waiting for approval or an environment, pending), all pages
-          for st in queued waiting pending; do
+          for st in queued waiting pending requested; do          # FOLLOW-UP 74 item 13: "requested" is a status a run waits in too
             part="$(qapi "repos/$REPO/actions/runs?status=$st&per_page=50" --paginate --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at, .head_branch] | @tsv')"
             [ -n "$part" ] && waiting="$(printf '%s\n%s' "$waiting" "$part" | grep .)"
           done
@@ -127,17 +127,18 @@ jobs:
           since="$(cat "$RUNNER_TEMP/qw/since.txt" 2>/dev/null || echo unknown)"
           again=""
           # FOLLOW-UP 55 (Queue #6 lost 11 runs): a lost SCHEDULED run has no inputs, so it can be started again safely: once per workflow, at most 2 a day, only when no run of that workflow is waiting or running now.
-          n=0; : > "$RUNNER_TEMP/qw/restartfail.txt"
+          n=0; : > "$RUNNER_TEMP/qw/restartfail.txt"; : > "$RUNNER_TEMP/qw/restartnote.txt"          # FOLLOW-UP 74 item 13: restartnote.txt says what was NOT started and why (the daily cap, a busy workflow), so a skipped restart is never silent
           while read -r wf; do
             [ -z "$wf" ] && continue
-            [ "$n" -ge 2 ] && break
+            if [ "$n" -ge 2 ]; then echo "NOT STARTED AGAIN: $wf: the daily cap of 2 restarts was reached by earlier workflows in this list (start it by hand, one at a time)" >> "$RUNNER_TEMP/qw/restartnote.txt"; continue; fi
             # FOLLOW-UP 73 item 13: busy is read from EVERY waiting or running status, all pages (the old read looked at the newest 30 runs of any kind, so a busy workflow older than that was started a second time)
             busy=0; f0="$(api_failures)"
-            for st in queued in_progress waiting pending; do
+            for st in queued in_progress waiting pending requested; do
               c="$(qapi "repos/$REPO/actions/runs?status=$st&per_page=100" --paginate --jq "[.workflow_runs[] | select(.name == \"$wf\")] | length" | awk '{n += $1} END {print n + 0}')"
               busy=$((busy + ${c:-0}))
             done
             if [ "$(api_failures)" != "$f0" ]; then echo "NOT STARTED AGAIN: $wf: whether a run of it is waiting or running could not be read (a GitHub API call failed), so it was not started a second time blind" >> "$RUNNER_TEMP/qw/restartfail.txt"; continue; fi
+            if [ "$busy" != "0" ]; then echo "NOT STARTED AGAIN: $wf: $busy run(s) of it are already waiting or running, so a second one was not started" >> "$RUNNER_TEMP/qw/restartnote.txt"; fi
             if [ "$busy" = "0" ]; then
               if err="$(gh workflow run "$wf" 2>&1)"; then again="$again $wf;"; n=$((n + 1)); else echo "RESTART FAILED: $wf: gh workflow run said: $(printf '%s' "$err" | head -c 160 | tr '\n' ' ')" >> "$RUNNER_TEMP/qw/restartfail.txt"; fi
             fi
@@ -148,6 +149,7 @@ jobs:
             if [ -n "$again" ]; then echo "STARTED AGAIN by this watcher (scheduled runs only, one per workflow):$again"; else echo "Started again by this watcher: none (a scheduled run is started again only when no run of that workflow is waiting or running)."; fi
             echo "Why runs are lost: workflows that write data share ONE queue (group catalogue-data) that holds one running and ONE waiting run; every further dispatch cancels the waiting one. Dispatch ONE workflow at a time; a person's dispatch cannot be restarted by this watcher because GitHub does not keep its inputs."
             if [ -s "$RUNNER_TEMP/qw/restartfail.txt" ]; then echo "RESULT PARTLY: a lost scheduled run could NOT be started again:"; cat "$RUNNER_TEMP/qw/restartfail.txt"; fi
+            if [ -s "$RUNNER_TEMP/qw/restartnote.txt" ]; then echo "Not started again (said, not a failure):"; cat "$RUNNER_TEMP/qw/restartnote.txt"; fi
             echo '```'
             cat "$RUNNER_TEMP/qw/lost.txt"
             echo '```'
@@ -174,12 +176,17 @@ jobs:
           python3 - <<'PY'
           import json, os
           # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          unreadable = ""
           try:
-              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+              steps = json.loads(os.environ.get("STEPS_JSON") or "")          # FOLLOW-UP 74 item 15: an unreadable steps context is said and fails, never read as "no step failed"
+              if not isinstance(steps, dict):
+                  raise ValueError("not a mapping")
           except ValueError:
-              steps = {}
+              steps, unreadable = {}, "RESULT PARTLY: the steps context of this job could not be read (empty or invalid), so this guard cannot say whether a step failed quietly: this run is PARTLY, not a pass"
           bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
           msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          if unreadable:
+              msgs.append(unreadable)
           for m in msgs:
               print(m)
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
