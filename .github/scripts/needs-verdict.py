@@ -57,9 +57,9 @@ for n in failed:
 for n in skipped:
     if not failed:
         continue
-    if deps is None:
+    if deps is None or n not in deps:                                                    # FOLLOW-UP 76: a job this workflow file does not name (or no file) cannot be narrowed: blame every failed job rather than say nothing
         blamed = failed
-        note = " (the blame is NOT narrowed: the workflow file could not be read here)"
+        note = " (the blame is NOT narrowed: the workflow file could not be read here, or does not name this job)"
     else:
         up = _upstream(n, deps)
         blamed = [f for f in failed if f in up]
