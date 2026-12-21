@@ -681,13 +681,15 @@ class ApifyVoice:
         for source in ("tiktok", "instagram") + (("reddit",) if reddit_backup else ()):          # Reddit only as the BACKUP: when the public Reddit search failed in this ask
             n = min(self.room(), budget - read_here)
             from . import route_ladder as RL                                                  # FOLLOW-UP 57: say WHY Apify is asked, per source: Reddit = the free search failed (or the owner's compare mode); TikTok and Instagram have no free reader in this engine
+            RL.start_read()
             RL.set_trigger(self.reddit_trigger if source == "reddit" else "NO_FREE_ROUTE", persist=True)
             if source in ("tiktok", "instagram") and self.cookie_first is not None:                  # FOLLOW-UP 70 item 1: the stored-session route is asked FIRST; Apify only on its classified trouble
-                trig = self.cookie_first(source)
+                trig = self.cookie_first(source, entity)
                 if not trig:
                     notes.append(f"apify {source} for {topic!r}: NOT asked: the stored-session route read it first and answered with posts; Apify is only the backup on a classified trouble (login wall, challenge, layout failure, empty or blocked read, no usable session)")
                     continue
-                RL.set_trigger(trig, persist=True)
+                RL.note_route("cookie")                                                           # FOLLOW-UP 73 item 6: the cookie ask WAS made (cookie_first just answered); the ladder records it so the Apify read that follows carries it and passes the cheaper-first check
+                RL.set_trigger(trig, persist=True, needs="cookie" if trig not in ("NO_FREE_ROUTE", "NO_SESSION") else None)          # FOLLOW-UP 73 item 6: a trouble the cookie route ended in needs a recorded cookie ask
                 notes.append(f"apify {source} for {topic!r}: asked because the stored-session route ended in {trig}")
             if source == "reddit" and reddit_held():
                 notes.append(f"apify reddit for {topic!r}: not asked (Reddit through Apify is on hold by the owner's decision: its residential proxy costs about 8 dollars a GB)")

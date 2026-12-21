@@ -1752,6 +1752,8 @@ def main(argv=None):
             if _EN.STATS or (argv or sys.argv[1:] or [''])[0] in ("collect", "brief", "intel", "offer", "sync"):
                 for _l in _EN.stats_lines(_EN.load_chain()[0]):                              # FOLLOW-UP 60 item 9 / 61 item 1: the engine-order counter, printed by every command that can read a page (also when none was read)
                     print(_l)
+            from . import apify_gateway as _GWs
+            _GWs.persist_steps("data", sync_mod.utc_now())                                    # FOLLOW-UP 73 item 9: the gateway decisions of this process, for the Collect result step (another process)
             if _RL.CALLS:
                 _RL.persist("data", sync_mod.utc_now())                                       # FOLLOW-UP 58: kept for the 'Collect result by method' step and the cost-per-kept line
             for _line in _RL.table_lines() if (_RL.CALLS or (argv or sys.argv[1:] or [''])[0] == 'collect') else ():                              # FOLLOW-UP 57: the route table of the run: every Apify read, its reason and its result (a run with no Apify read prints nothing here)

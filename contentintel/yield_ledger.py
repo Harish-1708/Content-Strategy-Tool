@@ -5,8 +5,19 @@ import json
 import os
 from pathlib import Path
 
+_BOUND = {"dir": ""}
+
+
+def bind(data_dir):
+    """FOLLOW-UP 73 item 8: a caller that knows its data folder says so (method_accounting, rollup): the ledger then lives in <data_dir>/yield_ledger.json instead of a hard-coded 'data/'. In production data_dir IS 'data', so the file and its history are the same; the env override still wins."""
+    _BOUND["dir"] = str(data_dir or "")
+
+
 def _path():
-    return Path(os.environ.get("CONTENTINTEL_YIELD_FILE") or "data/yield_ledger.json")                 # read at every call so a test (or a run) can point it elsewhere
+    env = os.environ.get("CONTENTINTEL_YIELD_FILE")
+    if env:
+        return Path(env)
+    return Path(_BOUND["dir"] or "data") / "yield_ledger.json"                 # read at every call so a test (or a run) can point it elsewhere
 
 
 KEEP_RUNS = 12

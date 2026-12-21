@@ -279,6 +279,7 @@ class Gate:
         if len(words) < 4:
             return Verdict("new")
         best, best_sim = None, 0.0
+        via_emb = False                                                                    # FOLLOW-UP 73 item 7: the candidate came from the embedding's ambiguous band, not from shared words
         for iid, other in self.mech.items():
             sim = jaccard(words, other)
             if sim > best_sim:
@@ -289,10 +290,10 @@ class Gate:
                 self.emb_hits += 1
                 return Verdict("exact", "mechanism (same meaning, embedding)", ebest, round(esim, 3))
             if ebest is not None and esim >= cfg["embedding_ambiguous"]:
-                best, best_sim = ebest, max(esim, cfg["semantic_ambiguous"])
+                best, best_sim, via_emb = ebest, max(esim, cfg["semantic_ambiguous"]), True
         if best is None or best_sim < cfg["semantic_ambiguous"]:
             return Verdict("new")
-        if best_sim >= cfg["semantic_duplicate"]:
+        if best_sim >= cfg["semantic_duplicate"] and not via_emb:                          # an embedding AMBIGUOUS match is never lifted to a rejection by the word-overlap line: it goes to the judge below
             return Verdict("exact", "mechanism", best, round(best_sim, 3))
         if judge is not None:
             try:
@@ -303,7 +304,7 @@ class Gate:
                 return Verdict("near", "mechanism (judge: same angle)", best, round(best_sim, 3))
             if same is False:
                 return Verdict("new", "mechanism (judge: different execution)", best, round(best_sim, 3))
-        return Verdict("ambiguous", "mechanism", best, round(best_sim, 3), "same mechanism, execution not judged")
+        return Verdict("ambiguous", "mechanism (similar meaning, embedding)" if via_emb else "mechanism", best, round(best_sim, 3), "same mechanism, execution not judged")
 
 
 def merge_signal(original, candidate, now, via=""):

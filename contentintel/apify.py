@@ -344,6 +344,7 @@ class Apify(Provider):
             if status == "SUCCEEDED":
                 return run
             if status in ("FAILED", "ABORTED", "TIMED-OUT"):
+                _note_run_cost(run)                                                          # FOLLOW-UP 73 item 8: a run that ended FAILED, ABORTED or TIMED-OUT may still have been charged
                 said = cut_at_word(self._clean(str(run.get("statusMessage") or "").strip()), 300) if isinstance(run, dict) else ""
                 tail = self._log_tail(run_id) if status == "FAILED" else ""
                 raise ProviderError(f"{self.label}: the actor run {run_id} ended {status}"
@@ -359,10 +360,7 @@ class Apify(Provider):
         """The dataset items of a finished run, at most max_items."""
         run_id = run.get("id") if isinstance(run, dict) else None
         dataset_id = run.get("defaultDatasetId") if isinstance(run, dict) else None
-        try:                                                                                 # FOLLOW-UP 72 item 8: the REAL cost of the run as Apify itself reports it (usageTotalUsd of the finished run), kept for the route table and the method's cost line; absent -> the estimate stays and says so
-            _REAL["usd"] = float(run["usageTotalUsd"]) if isinstance(run, dict) and run.get("usageTotalUsd") is not None else None
-        except (TypeError, ValueError):
-            _REAL["usd"] = None
+        _note_run_cost(run)                                                                  # FOLLOW-UP 73 item 8: ADDED to the read's real spend (a split or failover read makes several runs), never overwritten
         if dataset_id:
             url = f"{self.base}/datasets/{dataset_id}/items"
         elif run_id:
@@ -556,7 +554,29 @@ import threading as _threading
 _LADDER = _threading.local()                                                                 # FOLLOW-UP 70 item 6: set while the ladder's own read runs (a read inside it is not judged a second time)
 
 
-_REAL = {"usd": None}                                                                      # the last finished run's own reported cost (set by _fetch_dataset, taken by _ladder_run)
+_REAL = {"usd": None, "runs": 0, "missing": 0}                                                                      # the last finished run's own reported cost (set by _fetch_dataset, taken by _ladder_run)
+
+
+def _note_run_cost(run):
+    """FOLLOW-UP 73 item 8: add one finished run's own reported cost (usageTotalUsd) to the read in progress. A read can make several runs (a failover to another key, a split read, a failed run that was still charged): each is ADDED. A run record with no cost leaves the read 'missing' (priced by the estimate as a whole, never half real)."""
+    _REAL["runs"] = int(_REAL.get("runs") or 0) + 1
+    try:
+        v = float(run["usageTotalUsd"]) if isinstance(run, dict) and run.get("usageTotalUsd") is not None else None
+    except (TypeError, ValueError):
+        v = None
+    if v is None or v != v or v < 0:
+        _REAL["missing"] = int(_REAL.get("missing") or 0) + 1
+    else:
+        _REAL["usd"] = float(_REAL.get("usd") or 0.0) + v
+
+
+def _real_usd_for(got):
+    """The read's real spend, or None when it must be estimated: no run reported a cost, a run's cost was missing, or the reported total is 0 while items came back (a not-yet-aggregated usage figure is a stale false zero, not a free read)."""
+    if not int(_REAL.get("runs") or 0) or int(_REAL.get("missing") or 0) or _REAL.get("usd") is None:
+        return None
+    if float(_REAL["usd"]) <= 0 and got:
+        return None
+    return float(_REAL["usd"])
 
 
 def _ladder_run(call, actor, payload, max_items, max_cost_usd):
@@ -566,6 +586,12 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     cfg = _GW.load_config()
     RL.require_trigger(bool(cfg.get("require_route_reason", True)) and os.environ.get("CONTENTINTEL_ROUTE_REASON", "").lower() != "off")          # the env switch is for tests of OTHER things; production never sets it
     probe = RL._CTX.get("trigger") == "ACCEPTANCE_PROBE"                                       # FOLLOW-UP 70 item 6: an owner-requested probe proves the route, so the same-search cooldown never skips it
+    try:
+        _c = float(max_cost_usd)
+    except (TypeError, ValueError):
+        _c = 0.0
+    if not _c > 0:                                                                                 # FOLLOW-UP 73 item 6: no ceiling (0, negative, NaN, not a number) = refused, here too (the pool reaches this function without the wrapper)
+        raise ProviderConfigError(f"the read of {actor} was refused: max_cost_usd is {max_cost_usd!r}; a read needs a ceiling above zero and nothing was spent")
     if int(max_items or 0) <= 0:                                                                 # FOLLOW-UP 72 item 6: a read of nothing is never judged, never started, never paid for (max_items=0 used to mean 'no limit' further down)
         raise ProviderConfigError(f"the read of {actor} was refused: max_items is {max_items}; nothing was run and nothing was spent")
     ok, line = RL.judge_call(_GW.active() or "unassigned", actor, max_items)
@@ -595,16 +621,17 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
             print(_yline)                                                                    # FOLLOW-UP 65 item 3b: a throttle, a lift or a suspension is SAID (it used to act silently)
     was = getattr(_LADDER, "active", False)
     _LADDER.active = True
-    _REAL["usd"] = None
+    _REAL.update({"usd": None, "runs": 0, "missing": 0})
     try:
         got = call(actor, payload2, max_items=asked, max_cost_usd=max_cost_usd)
     except Exception as exc:                                                                 # noqa: BLE001 - classified and re-raised unchanged
+        RL.note_real_usd(_real_usd_for([]))                                                  # FOLLOW-UP 73 item 8: a failed run that was still charged is spend too
         RL.after(exc=exc)
         raise
     finally:
         _LADDER.active = was
     RL.note_result(len(got or []))
-    RL.note_real_usd(_REAL["usd"])
+    RL.note_real_usd(_real_usd_for(got))
     RL.note_items(actor, got)                                                               # FOLLOW-UP 71 item 8: which actor returned which item
     RL.after(got=got)
     RL.query_note(actor, payload, got, _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
@@ -886,6 +913,9 @@ def best_key_left(client):
     return max(known) if known else None
 
 
+_PASSTHROUGH_METHODS = frozenset({"close", "usage_note", "describe"})                      # FOLLOW-UP 73 item 6: harmless helpers only; a paid read is never on this list
+
+
 class CappedApify:
     """F20 M16: the month's shared Apify item cap held in front of a pool that has no cap of its own. FOLLOW-UP 54: every read now names its FEATURE (apify_gateway): the feature
     spends its own monthly reserve first and borrows only from the shared surplus, so Collect cannot take Voice's or Acceptance's items. The hard total is still checked first."""
@@ -898,7 +928,11 @@ class CappedApify:
         GW.set_feature(self.feature)
 
     def __getattr__(self, name):
-        return getattr(self._inner, name)
+        """FOLLOW-UP 73 item 6: DATA of the wrapped pool (a count, a last error) passes through; a METHOD does not: `capped.run_actor(...)`, `capped.call(...)` and the like would reach a paid read around the cap, the gateway and the route ladder. Only `run` is a read, and `run` is defined above."""
+        val = getattr(self._inner, name)
+        if callable(val) and name not in _PASSTHROUGH_METHODS:
+            raise ProviderConfigError(f"the Apify method {name!r} is not a capped read: only run() goes through the shared cap, the gateway and the route ladder; nothing was asked")
+        return val
 
     def _decision(self, ask):
         from . import apify_gateway as GW
@@ -921,6 +955,12 @@ class CappedApify:
             raise ProviderConfigError(f"the month's shared Apify item cap is used up ({self._used + self._spent:g} of {self.cap}): no Apify read was made; the next route answers instead")
         if max_items is None or kw.get("max_cost_usd") is None:                              # FOLLOW-UP 72 item 6: no invented limit (it used to take the whole remaining cap and $1): a read states both, or it is refused here
             raise ProviderConfigError(f"the read of {actor} was refused: it did not declare {'max_items' if max_items is None else 'max_cost_usd'}; the shared cap is not a limit a read may take by default; nothing was run and nothing was spent")
+        try:
+            _cost = float(kw.get("max_cost_usd"))
+        except (TypeError, ValueError):
+            _cost = 0.0
+        if not _cost > 0:                                                                      # FOLLOW-UP 73 item 6: a cost ceiling of 0, below 0 or not a number is no ceiling at all (NaN compares false too): refused, nothing spent
+            raise ProviderConfigError(f"the read of {actor} was refused: max_cost_usd is {kw.get('max_cost_usd')!r}; a read needs a ceiling above zero and nothing was spent")
         if int(max_items) <= 0:                                                              # max_items=0 asks for nothing: it must never reach the actor (0 was read as 'no limit' and spent the whole remaining cap)
             raise ProviderConfigError(f"the read of {actor} was refused: max_items is {max_items}; a read of nothing is never started and nothing was spent")
         ask = int(max_items)

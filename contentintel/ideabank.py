@@ -2017,6 +2017,7 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
     if skipped["refreshed"]:
         lines.append(f"{brand.slug}: {skipped['refreshed']} picture or video link(s) were refreshed from this collection, for items with no file yet")
     if dry_run:
+        lines.append(f"{brand.slug}: picture hash (duplicate layer 3): NOT RUN in a dry run (no picture is downloaded or hashed, nothing is saved); the picture layer is judged only on a real run")          # FOLLOW-UP 73 item 7: the layer's absence from a dry run is said, not silent
         return new, lines
     if skipped.get("gate", {}).get("read"):
         lines.append(DG.accounting_line(brand.slug, "primary (collected and web)", skipped["gate"], f"carry-over queue {skipped.get('carry_over_size', 0)} waiting"))

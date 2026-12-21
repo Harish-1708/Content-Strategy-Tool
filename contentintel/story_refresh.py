@@ -215,21 +215,28 @@ def _retry_load(reg):
 def _note_retry(reg, retry, url, reason, now, report):
     entry = retry.get(url) or {"attempts": 0}
     retry[url] = {"reason": str(reason)[:160], "attempts": int(entry.get("attempts", 0)) + 1, "last": now}
-    _retry_save(reg, retry)
+    _retry_save(reg, retry, report)
     report["retry_failed"] = report.get("retry_failed", 0) + 1
 
 
-def _retry_save(reg, data):
+def _retry_save(reg, data, report=None):
+    """True when the list is on disk (or the registry keeps none). FOLLOW-UP 73 item 12: a failed write is SAID (in the report and on the log): the pages on the list would otherwise be read again next run without anyone knowing why."""
     try:
         path = _retry_path(reg)
         if path is None:
-            return
+            return True
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_name(path.name + ".tmp")                                                 # FOLLOW-UP 72 item 12: written whole to a temporary file and moved into place, so a cut run leaves the old list or the new one, never half of it
         tmp.write_text(json.dumps(data, indent=1, sort_keys=True), encoding="utf-8")
         tmp.replace(path)
-    except OSError:
-        pass                                                                                     # the retry list is a help: a failed write never stops the refresh
+        return True
+    except OSError as exc:                                                                       # the retry list is a help: a failed write never stops the refresh, but it is never silent either
+        if report is not None:
+            report["retry_save_failed"] = report.get("retry_save_failed", 0) + 1
+            if report["retry_save_failed"] == 1:
+                report.setdefault("notes", []).append(f"the retry list could not be saved ({type(exc).__name__}): the pages on it are NOT remembered, so they may be read again at the next refresh")
+                print(f"story refresh: !! the retry list could not be saved ({type(exc).__name__}); the failed pages are not remembered")
+        return False
 
 
 RETRY_MAX_ATTEMPTS = 4                                                                           # FOLLOW-UP 72 item 12: a page that failed this many times is given up (marked read, said) instead of being asked for again for ever
@@ -253,7 +260,7 @@ def retry_due(retry, now):
         e = retry[url]
         last = _ts(e.get("last"))
         n = int(e.get("attempts", 0))
-        if t_now is not None and last is not None and (t_now - last).days >= RETRY_EXPIRY_DAYS:
+        if t_now is not None and last is not None and (t_now - last).days >= RETRY_EXPIRY_DAYS and n >= 2:          # FOLLOW-UP 73 item 12: an entry that has failed ONCE and never been tried again is not expired (no refresh has had the chance to retry it); only one retried and still failing, then idle, is dropped
             expired.append(url)
         elif n >= RETRY_MAX_ATTEMPTS:
             exhausted.append(url)
@@ -304,6 +311,13 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
             urls_this_run.add(url)
             candidates.append((url, r.get("title") or ""))
     retry = _retry_load(reg)
+    _fixed = False
+    for _u, _e in retry.items():
+        if _ts(_e.get("last")) is None and int(_e.get("attempts", 0)) >= 1:                      # FOLLOW-UP 73 item 12: an entry whose time cannot be read used to be 'due now' for ever (no backoff at all); its backoff starts now
+            _e["last"] = now
+            _fixed = True
+    if _fixed:
+        _retry_save(reg, retry, report)
     _due, _waiting, _expired, _exhausted = retry_due({u: e for u, e in retry.items() if u not in seen}, now)
     for _u in _expired:                                                                          # FOLLOW-UP 72 item 12: expiry: dropped from the list (a search may find the page again)
         retry.pop(_u, None)
@@ -312,7 +326,7 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
         reg.record_sources([_u], now)
         report["notes"].append(f"{_u}: given up after {RETRY_MAX_ATTEMPTS} failed attempts: marked read (it is not asked for again)")
     if _expired or _exhausted:
-        _retry_save(reg, retry)
+        _retry_save(reg, retry, report)
         print(f"story refresh: retry list: {len(_expired)} entr(y/ies) expired after {RETRY_EXPIRY_DAYS} days, {len(_exhausted)} page(s) given up after {RETRY_MAX_ATTEMPTS} failed attempts")
     if _waiting:
         print("story refresh: retry list: " + str(len(_waiting)) + " page(s) are waiting out their backoff: " + "; ".join(f"{u[:50]} ({h:.0f} h left)" for u, h in _waiting[:5]))
@@ -352,7 +366,13 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
                 _note_retry(reg, retry, url, "the fetch returned an empty page", now, report)
                 continue
             text = page_text(html)
-            if len(text) < 200 or _norm(name) not in _norm(text):
+            if len(text) < 200:                                                          # FOLLOW-UP 73 item 12: a page with almost no text (a script shell, a block page, a cookie wall) is a failed read, not a page that says nothing about the brand: retried, never marked read
+                report["errors"] += 1
+                report["notes"].append(f"{url}: the page had almost no text ({len(text)} characters), which is a failed read and not a page about nothing; NOT marked as read: it is on the retry list for the next refresh")
+                record = False
+                _note_retry(reg, retry, url, f"the page had almost no text ({len(text)} characters)", now, report)
+                continue
+            if _norm(name) not in _norm(text):
                 report["rejected"].append(f"{url}: the page does not mention {name}")
                 report["pages_ok"] += 1
                 continue
@@ -426,7 +446,7 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
             if record:
                 if url in retry:                                                                     # a retried page that was handled this time leaves the retry list
                     retry.pop(url, None)
-                    _retry_save(reg, retry)
+                    _retry_save(reg, retry, report)
                     report["retry_done"] = report.get("retry_done", 0) + 1
                 reg.record_sources([url], now)                                             # recorded as soon as the page was handled: an exception later cannot make the next refresh read it again
     if timed_out:

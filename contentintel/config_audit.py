@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import importlib
 import json
+import sys
 import tempfile
 from pathlib import Path
 
@@ -59,6 +60,16 @@ EXPECTED_UNREAD: dict[str, list[str]] = {}                                      
 _SCALARS = (dict, list, set, tuple, str, int, float, bool, type(None))
 
 
+def _transitive(modules):
+    """FOLLOW-UP 73 item 14: the named loader modules AND every other contentintel module already loaded (a loader registers into the modules it imports: the gate, the ladder, the ledgers), so what a loader leaves behind is found and put back wherever it landed, not only in its own module."""
+    seen, out = set(), []
+    for m in list(modules) + [v for k, v in list(sys.modules.items()) if k.startswith("contentintel") and v is not None and hasattr(v, "__dict__")]:
+        if id(m) not in seen and m is not sys.modules.get(__name__):
+            seen.add(id(m))
+            out.append(m)
+    return out
+
+
 def _snapshot(modules):
     import copy
     return [(m, {k: copy.deepcopy(v) for k, v in vars(m).items() if isinstance(v, _SCALARS) and not k.startswith("__")}) for m in modules]
@@ -84,7 +95,7 @@ def _isolated(modules, call):
     """FOLLOW-UP 71 item 14 / 72 item 14: run a PRODUCTION loader (or a whole sweep of one file) that REGISTERS what it reads (a global side effect) without leaving anything behind. COMPLETE restoration: every module-level value of the named
     modules (dict, list, set, tuple AND text, numbers, flags, None) is copied first and put back exactly (a value the loader created is removed), and the process environment is restored as well."""
     import os
-    saved = _snapshot(modules)
+    saved = _snapshot(_transitive(modules))
     env = dict(os.environ)
     try:
         return call()
@@ -131,7 +142,7 @@ def _leaves(d, path=()):
             yield from _leaves(v, path + (k,))
     elif isinstance(d, list):
         yield path, d
-        picks = sorted(set(list(range(min(3, len(d)))) + ([len(d) - 1] if d else [])))          # the first three entries and the last one of a long list (every entry of a short one): the entries of a list share one reading code, and sweeping all of a 400-entry list costs minutes
+        picks = sorted(set(list(range(min(3, len(d)))) + ([len(d) // 2, len(d) - 1] if d else [])))          # FOLLOW-UP 73 item 14: the first three, the MIDDLE and the last entry of a long list (every entry of a short one): the entries of a list share one reading code, and sweeping all of a 400-entry list costs minutes
         for i in picks:
             yield from _leaves(d[i], path + (i,))
     else:
@@ -202,10 +213,11 @@ def _sweep_file(fname, path, loaders, raw):
         names = [getattr(ld, "__name__", str(ld)) for ld in loaders]
         keep = [i for i, (a, b) in enumerate(zip(base, again)) if a == b]                 # a loader whose own two loads differ (an object address in its output) cannot prove anything
         unstable = [names[i] for i in range(len(loaders)) if i not in keep]
-        empty = [names[i] for i in keep if base[i] in ("{}", "[]", "null", "None", "\"\"") or str(base[i]).startswith("ERR:")]          # FOLLOW-UP 72 item 14: a loader that gives NOTHING (or fails) on the unchanged file proves nothing
+        empty_idx = [i for i in keep if base[i] in ("{}", "[]", "null", "None", "\"\"") or str(base[i]).startswith("ERR:")]          # FOLLOW-UP 73 item 14: by POSITION, not by function name (two loaders both called load_config were dropped together, one for the other's fault)
+        empty = [names[i] for i in empty_idx]          # FOLLOW-UP 72 item 14: a loader that gives NOTHING (or fails) on the unchanged file proves nothing
         problems = ([f"loader {n} is UNSTABLE: two loads of the unchanged file differ, so it cannot prove any key" for n in unstable]
                     + [f"loader {n} returns nothing (or raises) on the unchanged file, so it cannot prove any key" for n in empty])
-        loaders, base = [loaders[i] for i in keep if names[i] not in empty], [base[i] for i in keep if names[i] not in empty]
+        loaders, base = [loaders[i] for i in keep if i not in empty_idx], [base[i] for i in keep if i not in empty_idx]
         if not loaders:
             return {"keys": len(list(_leaves(raw))), "proved": [], "raw": [], "unread": [], "problems": problems or ["no loader produced output"], "note": "no stable loader output to compare: NOT swept (and this FAILS the audit)"}
         proved, rawread, unread = [], [], []
@@ -268,11 +280,13 @@ def raw_read_problems(root=ROOT):
         except (OSError, SyntaxError) as exc:
             bad.append(f"{fname}:{dotted}: {source} cannot be read as code ({exc.__class__.__name__})")
             continue
-        last = dotted.split(".")[-1]
-        if not any(fname in c for c in _code_strings(tree)):
+        parts = dotted.split(".")
+        reads = _key_reads(tree)
+        if not any(c == fname or c.endswith("/" + fname) for c in _code_strings(tree)):          # FOLLOW-UP 73 item 14: the EXACT name as a code constant (a longer name that merely contains it, 'old_quality.yaml.bak', proves nothing)
             bad.append(f"{fname}:{dotted} is not read in {source}: the yaml's name is not a code constant there")
-        elif last not in _key_reads(tree):
-            bad.append(f"{fname}:{dotted} is not read in {source}: no .get('{last}'), ['{last}'] or '{last}' in ... anywhere in its code")
+        elif [k for k in parts if k not in reads]:
+            miss = [k for k in parts if k not in reads]
+            bad.append(f"{fname}:{dotted} is not read in {source}: no .get('{miss[0]}'), ['{miss[0]}'] or '{miss[0]}' in ... anywhere in its code (every word of the path is read, not only the last: {', '.join(parts)})")
     return bad
 
 

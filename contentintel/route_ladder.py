@@ -99,7 +99,7 @@ def intake_line(way, read, taken, kept):
 #   nothing declared (a lane not yet classified)         -> allowed, counted as UNCLASSIFIED and listed so it can be classified from live evidence (owner switch require_trigger refuses them too)
 OWNER_MODES = ("OWNER_BACKEND", "OWNER_COMPARE", "ACCEPTANCE_PROBE", "NO_FREE_ROUTE")
 CALLS = []
-_CTX = {"trigger": None, "persist": False, "tried": []}
+_CTX = {"trigger": None, "persist": False, "tried": [], "needs": None}
 _REQUIRE = {"on": True}                      # FOLLOW-UP 58 (strict order): ON by default: an Apify read whose lane declares no reason is REFUSED, never silently allowed
 BREAKER = None                                # one per run (reset_run): a walled actor is not hammered
 KNOWN = set()                                 # canonical addresses the Idea Bank already holds: a read for one of them is skipped before any spend
@@ -120,6 +120,7 @@ def reset_run():
     _CTX["tried"] = []
     from . import apify_gateway as _GWr
     _GWr.set_brand("")
+    _GWr.reset_run()                                                                          # FOLLOW-UP 73 item 9: a production run starts with no gateway decisions of an earlier call in the same process (reset_run existed but nothing in production called it)
 
 
 def reset_provenance():
@@ -133,17 +134,25 @@ def note_route(name):
         _CTX["tried"].append(name)
 
 
-def set_trigger(code, persist=False):
+def set_trigger(code, persist=False, needs=None):
     """FOLLOW-UP 58 (sticky-trigger fix): a reason belongs to ONE read unless the lane makes many reads in a loop (persist=True) and then ends the lane with end_lane(). After the read the reason is cleared,
     so the next lane can never inherit it: a lane that declares nothing is counted UNCLASSIFIED (and refused while require_trigger is on)."""
     _CTX["trigger"] = code
     _CTX["persist"] = bool(persist)
+    _CTX["needs"] = needs                                                                    # FOLLOW-UP 73 item 6: a cheaper route this reason CLAIMS was tried ("cookie"): judge_call refuses the Apify read when that route was never noted as tried
 
 
 def end_lane():
     _CTX["trigger"] = None
     _CTX["persist"] = False
+    _CTX["needs"] = None
     _CTX["tried"] = []
+
+
+def start_read():
+    """FOLLOW-UP 73 item 6: a lane that makes many reads under one persistent reason starts each read with NO routes tried; the cookie ask of the TikTok read is never shown on the Reddit read that follows."""
+    _CTX["tried"] = []
+    _CTX["needs"] = None
 
 
 def require_trigger(on=True):
@@ -153,7 +162,10 @@ def require_trigger(on=True):
 def judge_call(feature, actor, asked):
     """(allowed, line). Called before an Apify read; records the decision either way."""
     trigger = _CTX["trigger"]
-    if trigger in TRIGGERS:
+    need = _CTX.get("needs")
+    if need and need not in _CTX["tried"] and trigger in TRIGGERS:
+        ok, line = False, f"route ladder: Apify NOT used by {feature} ({actor}): the reason '{trigger}' claims the {need} route was tried first, but no {need} read was recorded for this read: the cheaper route is asked before Apify"
+    elif trigger in TRIGGERS:
         ok, line = True, f"route ladder: Apify used by {feature} ({actor}) for {trigger}"
     elif trigger in OWNER_MODES:
         ok, line = True, f"route ladder: Apify used by {feature} ({actor}) as an owner choice or a platform with no free route ({trigger})"
@@ -165,6 +177,7 @@ def judge_call(feature, actor, asked):
     CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0, "failed": 0, "skipped": 0, "outcome": "", "tried": list(_CTX["tried"]), "final": "apify" if ok else "refused (the next route answers)"})
     if not _CTX["persist"]:
         _CTX["trigger"] = None                                                         # one reason, one read
+        _CTX["needs"] = None
         _CTX["tried"] = []                                                             # FOLLOW-UP 72 item 6: and the routes tried belong to THIS read only; the next read starts with none (a cookie ask for one brand was shown on every later read)
     return ok, line
 

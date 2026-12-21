@@ -61,19 +61,51 @@ def reset_run():
     del _STEPS[:]
 
 
-def step_reconcile_lines():
-    """FOLLOW-UP 72 item 9: per STEP, which cap decided each read: the LIVE cap (read from the keys) or the FALLBACK (the configured number). Every step is counted, a mix of both in one run is printed as a MISMATCH (a read decided on a different cap than its neighbours), and a run with no read says so. [str]."""
+def persist_steps(data_dir, at):
+    """FOLLOW-UP 73 item 9: the run's gateway decisions are kept in <data_dir>/_shared/apify_steps.json (newest 500), so the Collect result step, which is ANOTHER process than the reads, prints the same per-step account. Best effort: a failed write is said by the caller's silence, never a stop."""
     if not _STEPS:
+        return 0
+    import json as _j
+    path = Path(data_dir) / "_shared" / "apify_steps.json"
+    try:
+        old = _j.loads(path.read_text(encoding="utf-8"))
+        old = old if isinstance(old, list) else []
+    except (OSError, ValueError):
+        old = []
+    old += [{"at": str(at), "feature": f, "basis": b, "asked": int(a), "allowed": int(al)} for (f, b, a, al) in _STEPS]
+    del old[:-500]
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_j.dumps(old, indent=1), encoding="utf-8")
+    except OSError:
+        return 0
+    return len(_STEPS)
+
+
+def steps_since(data_dir, since):
+    """The decisions persisted by the processes of THIS run (at >= since), as the same tuples _STEPS holds."""
+    import json as _j
+    try:
+        rows = _j.loads((Path(data_dir) / "_shared" / "apify_steps.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [(r.get("feature"), r.get("basis"), int(r.get("asked") or 0), int(r.get("allowed") or 0)) for r in rows if isinstance(r, dict) and str(r.get("at") or "") >= str(since or "")]
+
+
+def step_reconcile_lines(data_dir=None, since=""):
+    """FOLLOW-UP 72 item 9: per STEP, which cap decided each read: the LIVE cap (read from the keys) or the FALLBACK (the configured number). Every step is counted, a mix of both in one run is printed as a MISMATCH (a read decided on a different cap than its neighbours), and a run with no read says so. [str]."""
+    steps = list(_STEPS) + (steps_since(data_dir, since) if data_dir else [])                  # FOLLOW-UP 73 item 9: this process's decisions plus those the earlier processes of the run persisted
+    if not steps:
         return ["apify step reconcile: no gateway decision was made in this run (no Apify read was asked for)"]
-    live = [x for x in _STEPS if x[1] == "LIVE"]
-    fb = [x for x in _STEPS if x[1] == "FALLBACK"]
+    live = [x for x in steps if x[1] == "LIVE"]
+    fb = [x for x in steps if x[1] == "FALLBACK"]
     per = {}
-    for f, basis, ask, allowed in _STEPS:
+    for f, basis, ask, allowed in steps:
         d = per.setdefault(f, [0, 0, 0, 0])
         d[0 if basis == "LIVE" else 1] += 1
         d[2] += int(ask)
         d[3] += int(allowed)
-    lines = [f"apify step reconcile: {len(_STEPS)} gateway decision(s): {len(live)} on the LIVE cap, {len(fb)} on the FALLBACK cap" + (" (!! MISMATCH: the run mixes both: the reads were not decided on one cap)" if live and fb else "") + ("; FALLBACK counts as PARTLY, never Passed" if fb else "")]
+    lines = [f"apify step reconcile: {len(steps)} gateway decision(s): {len(live)} on the LIVE cap, {len(fb)} on the FALLBACK cap" + (" (!! MISMATCH: the run mixes both: the reads were not decided on one cap)" if live and fb else "") + ("; FALLBACK counts as PARTLY, never Passed" if fb else "")]
     lines += [f"  {f}: {d[0]} live + {d[1]} fallback decision(s); asked {d[2]}, allowed {d[3]}" for f, d in sorted(per.items())]
     return lines
 
@@ -286,7 +318,9 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
         why = (f"the month's whole cap is used up ({total_used(usage, month):g} of {cap_total})" if hard_left <= 0 else
                f"{feature} has used {used[feature]:g} of its {reserves[feature]} reserve and the surplus cannot cover the rest")
         line += f". {'NO READ MADE' if blocked else 'READ CUT'}: {why}; the next route answers instead (archive, cookies, browser or free route)"
-    _STEPS.append((feature, "LIVE" if live is not None else "FALLBACK", int(ask), int(allowed)))
+    from . import route_ladder as _RLp
+    if _RLp._CTX.get("trigger") != "ACCEPTANCE_PROBE":                                         # FOLLOW-UP 73 item 9: an owner-requested probe asks the gateway too, but it is not a read of the run; counting it inflated the step account
+        _STEPS.append((feature, "LIVE" if live is not None else "FALLBACK", int(ask), int(allowed)))
     return Decision(feature, ask, allowed, own_left, surplus_left, from_reserve, from_surplus, released, line, blocked)
 
 

@@ -224,6 +224,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
         if chosen:
             reader, n = chosen, 1
             first_page_ids = {r["id"] for r in got}                                                  # the default order's first page: a sort or filter route that gives the SAME first page ignored its parameter
+            end_reason, last_claim = "", first_claim                                                  # FOLLOW-UP 73 item 20: WHY the default order stopped (the sort and star routes are triggered by this, not by words in the note), and the newest total the app stated
             repeat_pages, page_sigs = 0, set()                                                       # FOLLOW-UP 71 item 20: pages that gave nothing new in a row, and the id-sets of the pages already read (a page whose set was read before means the app is LOOPING)
             while True:
                 for r in got:
@@ -243,6 +244,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                 if not fresh:                                                                        # nothing this page gave is new to THIS run: the same reviews come back (a store-wide set shared by the products, or an address that ignores the page)
                     owner = next((seen_in_run[r["id"]] for r in got if r["id"] in seen_in_run), handle)
                     shared_with = owner if owner != handle else ""
+                    end_reason = "shared" if owner != handle else "repeat"
                     complete = True
                     note = (f"gives the same reviews as {owner} (a store-wide set, not this product's own): stopped after page {n}" if owner != handle else f"page {n} repeated reviews already read from this product: stopped" + (f" (after {repeat_pages} more page(s) past the first repeat, and the app then gave {'a page it had already given' if _looping else 'nothing new'})" if repeat_pages else ""))
                     break
@@ -250,27 +252,37 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                     if isinstance(r, dict):
                         seen_in_run[r["id"]] = handle
                 if not first_reading and all(r["id"] in known for r in got) and (len({k for k in known_for_handle}) > len(got) or (first_claim and first_claim <= len(known_for_handle))):
+                    end_reason = "caught_up"
                     complete = True                                                                  # a top-up has caught up with what is stored: only when MORE than this one page is stored for the product, or the app's stated total is already stored (F14 item 3: DudeRobe products stored 10 once, every top-up saw "page 1 all known" and never read page 2, so "10 of 342" stayed)
                     break
                 if clock() > deadline:
+                    end_reason = "time"
                     note = f"stopped at the run's time limit after page {n}: the next run continues"
                     break
                 address = reader["next"](n + 1, answer)
                 if not address:
+                    end_reason = "nonext"
                     complete = True                                                                  # the app named no further page
                     break
                 n += 1
                 st, answer = get(address)
                 sleep(max(0.0, args.pause))
                 if st != 200:
+                    end_reason = "http"
                     note = f"{reader['app']}'s page address answered {st or 'nothing'} on page {n}"
                     break
+                _restated = SN.claimed_total(answer)
+                if _restated and _restated != last_claim:                                            # the app CORRECTED its total on a later page: the remainder is judged against the newest figure, and the change is said
+                    stats["notes"].append(f"{handle}: Judge.me restated its total on page {n}: {_restated} (the first page said {last_claim or 'none'}); the unread remainder uses {_restated}")
+                    last_claim = _restated
                 got = reader["parse"](answer)
                 if not got:
+                    end_reason = "empty"
                     complete = True                                                                  # an empty page: that was the last one
                     break
             held_now = len({r["id"] for r in found} | known_for_handle)
-            if reader["app"] == "Judge.me" and "repeated reviews already read from this product" in note and first_claim and first_claim > held_now:
+            _claim = last_claim or first_claim
+            if reader["app"] == "Judge.me" and _claim and _claim > held_now and end_reason in ("repeat", "nonext", "empty"):          # FOLLOW-UP 73 item 20: triggered by WHY the default order stopped (it repeated, named no further page, or gave an empty page) while reviews are still unread; not by a phrase in a note, and never after a time limit, an HTTP error or a store-wide shared set
                 # F19 item 23(a): the review app stops giving NEW reviews at about page 100 of its default order (indoorcamo: 1014 of 2467, page 101 repeated). Other sort orders reach other reviews: each is tried, a few
                 # pages first; one that gives nothing new is dropped at once, and what each gave is said. UNPROVEN live: the sort names are Judge.me's widget options and no run has used them.
                 _held0 = len({r["id"] for r in found} | known_for_handle)
@@ -308,17 +320,21 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                         dry = 0 if new2 else dry + 1
                         if dry >= dry_limit:
                             break
+                    _capped = page2 >= MAX_SORT_PAGES and gained > 0 and dry == 0
+                    if _capped:
+                        stats["notes"].append(f"{handle}: the route {kind}={order} reached the ceiling of {MAX_SORT_PAGES} pages while it was STILL giving new reviews: its later pages were NOT read this run (the next run goes on); this is a ceiling, not the end of the reviews")
                     _ignored = bool(route_first_ids) and route_first_ids == default_first_ids
-                    stats["notes"].append(f"{handle}: {'sort order' if kind == 'sort_by' else 'star filter'} {order!r} gave {gained} more review(s) in {page2} page(s)" + (f"; its FIRST page is the same reviews as the default order's first page: the app seems to IGNORE the parameter {kind}= (the name is UNPROVEN: no captured Judge.me request in this repository uses it)" if _ignored else "") + (f"; stopped after {dry} dry page(s) in a row (more than the {_held0} held review(s) span)" if dry >= dry_limit else ""))
-                    if len({r['id'] for r in found} | known_for_handle) >= first_claim:
+                    stats["notes"].append(f"{handle}: {'sort order' if kind == 'sort_by' else 'star filter'} {order!r} gave {gained} more review(s) in {page2} page(s)" + (f"; its FIRST page is the same reviews as the default order's first page: the app seems to IGNORE the parameter {kind}= (the name is UNPROVEN: no captured Judge.me request in this repository uses it)" if _ignored else f"; the parameter name {kind}= stays UNPROVEN live: no captured Judge.me request in this repository uses it, so {gained} new review(s) is this run's evidence only") + (f"; stopped after {dry} dry page(s) in a row (more than the {_held0} held review(s) span)" if dry >= dry_limit else ""))
+                    if len({r['id'] for r in found} | known_for_handle) >= _claim:
                         break
                 held_now = len({r["id"] for r in found} | known_for_handle)
-                note += f"; other sort orders were tried: {held_now} held now of the app's {first_claim} (star filters were tried too: unproven live)"
-            if reader["app"] == "Judge.me" and not first_claim:
+                note += f"; other sort orders were tried: {held_now} held now of the app's {_claim} (star filters were tried too: the parameters are UNPROVEN live)"
+            _claim = last_claim or first_claim
+            if reader["app"] == "Judge.me" and not _claim:
                 stats["notes"].append(f"{handle}: Judge.me stated no total on the first page: UNREAD REMAINDER UNKNOWN ({len({r['id'] for r in found} | known_for_handle)} held now)")
-            if reader["app"] == "Judge.me" and first_claim:                                           # FOLLOW-UP 71 item 20: the exact unread remainder of this product, said every time, never only when a ceiling was hit
+            if reader["app"] == "Judge.me" and _claim:                                                # FOLLOW-UP 71 item 20 / 73: the exact unread remainder of this product, against the app's NEWEST stated total, said every time, never only when a ceiling was hit
                 _held = len({r["id"] for r in found} | known_for_handle)
-                stats["notes"].append(f"{handle}: Judge.me states {first_claim} review(s); {_held} held now; UNREAD REMAINDER {max(0, first_claim - _held)}" + ("" if first_claim > _held else " (all read)"))
+                stats["notes"].append(f"{handle}: Judge.me states {_claim} review(s); {_held} held now; UNREAD REMAINDER {max(0, _claim - _held)}" + ("" if _claim > _held else " (all read)"))
         elif readers:
             refused = any(("answered" in t) or ("not asked" in t) for t in tried)
             complete = not refused                                                                   # an app that refused is tried again next run; apps that simply hold no reviews are not

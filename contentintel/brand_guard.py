@@ -299,14 +299,14 @@ def _pending(data_dir):
     return n
 
 
-def run(data_dir="data", brands_dir="brands", fix_it=True, apply=False, write=True):
+def run(data_dir="data", brands_dir="brands", fix_it=False, apply=False, write=False):
     """FOLLOW-UP 71 item 4: the whole monitor as ONE call that returns STRUCTURED counts (a dict), never text to parse: {'brands', 'files', 'found', 'quarantined', 'applied', 'pending', 'lines', 'findings'}.
-    write=False is the READ-ONLY mode (no fix, no apply, no proposals or corrections written): what the live workflows (Collect, Brief, Sheets, Sync) and the audit use."""
+    FOLLOW-UP 73 item 4: the DEFAULT call is READ-ONLY (fix_it=False, apply=False, write=False): it scans and counts and changes nothing. Rows move only with fix_it, the owner's approved proposals apply only with apply, and the flags and proposal files are written only with write: each an explicit act. What the live workflows (Collect, Brief, Sheets, Sync) and the audit use."""
     COUNTS["quarantined"] = COUNTS["applied"] = 0
     lines_out = []
-    if apply and write:
-        lines_out += apply_approved(data_dir, brands_dir)
-    if fix_it and write:
+    if apply:
+        lines_out += apply_approved(data_dir, brands_dir)                                           # the owner's own approval is the act; nothing else writes here
+    if fix_it:
         lines_out += fix(data_dir, brands_dir)
     fnd = scan(data_dir, brands_dir)
     _kept = kept(data_dir)
@@ -334,17 +334,20 @@ def main(argv=None):
     autofix = "--fix" in a                                                                       # FOLLOW-UP 72 item 4: moving rows aside is an explicit act (--fix); the default run only scans and writes proposals, it never rewrites data (the daily schedule used to mutate by default)
     apply = "--apply-approved" in a
     readonly = "--read-only" in a
-    a = [x for x in a if x not in ("--fix", "--no-fix", "--apply-approved", "--read-only")]
+    propose_flag = "--propose" in a                                                              # FOLLOW-UP 73 item 4: writing the flag and proposal files is its own explicit act (--propose); --fix does it too
+    a = [x for x in a if x not in ("--fix", "--no-fix", "--apply-approved", "--read-only", "--propose")]
     if a and a[0].startswith("--"):
-        print("usage: python -m contentintel.brand_guard [data_dir [brands_dir]] | --apply-approved [data_dir [brands_dir]] (also --fix to move wrong-brand rows aside, --read-only)")
+        print("usage: python -m contentintel.brand_guard [data_dir [brands_dir]] | --apply-approved [data_dir [brands_dir]] (also --propose to write the proposals, --fix to move wrong-brand rows aside, --read-only)")
         return 2
     data_dir = a[0] if a else "data"
     brands_dir = a[1] if len(a) > 1 else "brands"
-    r = run(data_dir, brands_dir, fix_it=autofix and not readonly, apply=apply and not readonly, write=not readonly)
+    r = run(data_dir, brands_dir, fix_it=autofix and not readonly, apply=apply and not readonly, write=(autofix or propose_flag) and not readonly)          # FOLLOW-UP 73 item 4: the flags and proposals are written only with --fix; a scheduled run (--apply-approved alone) never creates or empties one
     for line in r["lines"]:
         print(line)
     print(summary_line(r["brands"], r["files"], r["found"], r["quarantined"], r["applied"], r["pending"]))
-    if r["found"] and not readonly:
+    if r["found"] and not readonly and not (autofix or propose_flag):
+        print(f"brand-fix: {r['found']} finding(s) counted; NO proposal or flag was written (a default run changes nothing): run it by hand with write_proposals ticked (--propose) to write the proposals, or move_rows (--fix) to also move the rows")
+    elif r["found"] and not readonly:
         print(f"brand-fix: {r['found']} proposal(s) written to data/<brand>/{PROPOSALS} as pending: set decision to apply or keep in GitHub's editor, then run the monitor with --apply-approved (nothing is rewritten until then)")
     return 1 if r["found"] else 0
 

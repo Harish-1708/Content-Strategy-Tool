@@ -62,7 +62,7 @@ def _resolve(path, level, module):
     return None
 
 
-def _uses(path, tree, mods, lines=None):
+def _uses(path, tree, mods, lines=None, scan=None):
     """What ONE file USES of the package, by AST: {(module, attr or None)} where attr None means 'the module itself is used' (called or read through an attribute). An import that nothing uses yields nothing."""
     import ast
     bind_mod, bind_sym, out = {}, {}, set()
@@ -85,7 +85,7 @@ def _uses(path, tree, mods, lines=None):
                     full = a.name[len("contentintel."):]
                     if full in mods:
                         bind_mod[a.asname or a.name.split(".")[-1]] = full
-    for node in ast.walk(tree):
+    for node in (ast.walk(tree) if scan is None else scan):                                           # FOLLOW-UP 73 item 16: `scan` limits the READING to one definition's nodes while the import bindings come from the whole file
         if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in bind_mod:
             out.add((bind_mod[node.value.id], node.attr))
             out.add((bind_mod[node.value.id], None))
@@ -240,44 +240,203 @@ def _qualified_uses():
     return cross, inside, tst
 
 
-_DYN = {}
-
-
-def _dynamic_names():
-    """{name: n} used by getattr/hasattr/setattr("name") in production or called by name in a workflow's inline python."""
+def _enclosing_nodes(tree):
+    """{enclosing key: [nodes]} of one file: a top-level function is (name), a METHOD is (Class.method), the rest of a class (decorators, class attributes) is (Class), and module-level code is None."""
     import ast
-    if not _DYN:
-        _DYN["__init__"] = 0
-        for path, (tree, is_test) in _trees().items():
-            if is_test:
-                continue
-            for node in ast.walk(tree):
-                if isinstance(node, ast.Call) and getattr(node.func, "id", "") in ("getattr", "hasattr", "setattr") and len(node.args) > 1 and isinstance(node.args[1], ast.Constant) and isinstance(node.args[1].value, str):
-                    _DYN[node.args[1].value] = _DYN.get(node.args[1].value, 0) + 1
-        wf = "\n".join(re.sub(r"(^|\s)#.*$", "", l) for p in (ROOT / ".github").rglob("*.yml") for l in p.read_text(encoding="utf-8", errors="ignore").splitlines())
-        for w in re.findall(r"[A-Za-z_]\w*(?=\()", wf):
-            _DYN[w] = _DYN.get(w, 0) + 1
-    return _DYN
+    out = {}
+    for top in tree.body:
+        if isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            out[top.name] = list(ast.walk(top))
+        elif isinstance(top, ast.ClassDef):
+            out[top.name] = []
+            for sub in top.body:
+                if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    out[f"{top.name}.{sub.name}"] = list(ast.walk(sub))
+                else:
+                    out[top.name] += list(ast.walk(sub))
+            out[top.name] += list(top.decorator_list) + [b for b in top.bases]
+        else:
+            out.setdefault(None, []).extend(ast.walk(top))
+    return out
+
+
+_GRAPH = {}
+
+
+def _graph():
+    """FOLLOW-UP 73 item 16: the whole production use graph, built once per audit. {'refs': {(mod, enclosing): set of used (mod, name) pairs}, 'attrs': {(mod, enclosing): set of attribute names read}, 'dyn': {(mod, enclosing): set of getattr names}, 'imports': {mod: set of modules it uses}}."""
+    import ast
+    if _GRAPH:
+        return _GRAPH
+    mods = set(_modules())
+    refs, attrs, dyn, imports = {}, {}, {}, {}
+    for path, (tree, is_test) in _trees().items():
+        if is_test:
+            continue
+        own = _dotted(path)
+        tops = {n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
+        for key, nodes in _enclosing_nodes(tree).items():
+            k = (own, key)
+            for m, attr in _uses(path, tree, mods, scan=nodes):
+                if m != own:
+                    imports.setdefault(own, set()).add(m)
+                if attr and m != own:
+                    refs.setdefault(k, set()).add((m, attr))
+            for n in nodes:
+                if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id in tops and (key is None or n.id != str(key).split(".")[0]):
+                    refs.setdefault(k, set()).add((own, n.id))                                   # a use of a sibling definition of the same module (a definition's own name inside itself is recursion, not use)
+                if isinstance(n, ast.Attribute):
+                    attrs.setdefault(k, set()).add(n.attr)
+                elif isinstance(n, ast.Call) and getattr(n.func, "id", "") in ("getattr", "hasattr", "setattr") and len(n.args) > 1 and isinstance(n.args[1], ast.Constant) and isinstance(n.args[1].value, str):
+                    dyn.setdefault(k, set()).add(n.args[1].value)
+                    attrs.setdefault(k, set()).add(n.args[1].value)
+                elif isinstance(n, ast.ImportFrom):
+                    for a in n.names:
+                        attrs.setdefault(k, set()).add(a.name)
+    _GRAPH.update({"refs": refs, "attrs": attrs, "dyn": dyn, "imports": imports})
+    return _GRAPH
+
+
+def _workflow_uses():
+    """FOLLOW-UP 73 item 16: what a workflow's inline python USES, QUALIFIED: ({(module, name)}, {attribute names called as x.name(...)}). `from contentintel.x import a, b`, `contentintel.x.name(` and `from contentintel import x [as y]` then `y.name(` count; a bare word followed by a bracket anywhere in the file (a shell command, a word in a message) no longer does."""
+    mods = set(_modules())
+    pairs, attrs = set(), set()
+    for p in (ROOT / ".github").rglob("*.yml"):
+        text = "\n".join(re.sub(r"(^|\s)#.*$", "", l) for l in p.read_text(encoding="utf-8", errors="ignore").splitlines())
+        for m in re.finditer(r"from\s+contentintel\.([\w.]+)\s+import\s+\(?([\w\s,]+)", text):
+            if m.group(1) in mods:
+                for nm in re.split(r"[\s,]+", m.group(2)):
+                    if nm and nm != "as":
+                        pairs.add((m.group(1), nm))
+        for m in re.finditer(r"contentintel\.([\w.]+?)\.(\w+)\s*\(", text):
+            if m.group(1) in mods:
+                pairs.add((m.group(1), m.group(2)))
+        for m in re.finditer(r"from\s+contentintel\s+import\s+([\w\s,]+)", text):
+            for item in re.split(r"\s*,\s*", m.group(1).strip()):
+                bits = item.split()
+                if bits and bits[0] in mods:
+                    alias = bits[2] if len(bits) >= 3 and bits[1] == "as" else bits[0]
+                    for c in re.finditer(r"\b" + re.escape(alias) + r"\.(\w+)\s*\(", text):
+                        pairs.add((bits[0], c.group(1)))
+        for c in re.finditer(r"\.(\w+)\s*\(", text):
+            attrs.add(c.group(1))
+    return pairs, attrs
+
+
+def _live_sets():
+    """FOLLOW-UP 73 item 16: reachability over the use graph. ROOTS are module-level code of every production module, what a workflow runs or imports, and the names the owner allows dynamically (main). A definition is LIVE when a live scope references it, QUALIFIED to its module: an import of that name from that module, `module.name`, a use inside the module, a getattr or a method attribute read made from live code. Returns (live defs {(mod, qual)}, graph)."""
+    g = _graph()
+    wf_pairs, wf_attrs = _workflow_uses()
+    defs = {(m, q): (kind, simple) for m, q, kind, simple in _all_defs()}
+    by_simple = {}
+    for (m, q), (kind, simple) in defs.items():
+        by_simple.setdefault(simple, []).append((m, q, kind))
+
+    live, queue = set(), []
+
+    def mark(key):
+        if key in defs and key not in live:
+            live.add(key)
+            queue.append(key)
+
+    def scope_reads(scope_key):
+        site_mod, enclosing = scope_key
+        for (m, name) in g["refs"].get(scope_key, ()):
+            mark((m, name))
+        for attr in g["attrs"].get(scope_key, ()):
+            for m, q, kind in by_simple.get(attr, ()):
+                if kind == "METHOD":                                                         # the receiver's class is not known to a static read: a read of the name from LIVE code counts, from dead code does not
+                    mark((m, q))
+        for name in g["dyn"].get(scope_key, ()):
+            for m, q, kind in by_simple.get(name, ()):
+                mark((m, q))                                                                 # getattr(obj, "name") from LIVE code
+
+    scopes = set(g["refs"]) | set(g["attrs"]) | set(g["dyn"])
+    for sk in scopes:
+        if sk[1] is None:                                                                    # module-level code runs at import
+            scope_reads(sk)
+    for (m, name) in wf_pairs:
+        mark((m, name))
+    for attr in wf_attrs:
+        for m, q, kind in by_simple.get(attr, ()):
+            if kind == "METHOD":
+                mark((m, q))
+    for simple in _DEFAULT_ALLOWED_DYNAMIC:
+        for m, q, kind in by_simple.get(simple, ()):
+            mark((m, q))
+    for key, (kind, simple) in defs.items():
+        if simple.startswith("__") or simple.startswith("test_"):
+            mark(key)
+    while queue:
+        m, q = queue.pop()
+        scope_reads((m, q))
+        if "." not in q:                                                                     # a live CLASS: its dunder methods and the hook methods the standard library calls by name (handle_starttag, do_GET: not definitions here, so never marked) run with it
+            for (m2, enc2) in scopes:
+                if m2 == m and enc2 and str(enc2).startswith(q + ".") and (m2, enc2) not in defs:
+                    scope_reads((m2, enc2))
+            for (m2, q2) in list(defs):
+                if m2 == m and q2.startswith(q + ".") and (defs[(m2, q2)][1].startswith("__")):
+                    mark((m2, q2))
+    return live, g
 
 
 def dead_functions():
-    """FOLLOW-UP 72 item 16: QUALIFIED dead detection. A module-level function or class is used when production code reaches it BY ITS MODULE (an import of that name from that module, `module.name`, or a use inside the module outside its own body) or by a dynamic getattr/workflow call of its name; a bare word shared with another module's function no longer counts. A METHOD is judged by its name (the receiver's type is not known statically). [(module, qualified name, kind, 'TEST-ONLY' | 'UNUSED')]."""
+    """FOLLOW-UP 72 item 16 / 73 item 16: QUALIFIED, TRANSITIVE dead detection. A definition is used only when a LIVE scope reaches it (see _live_sets): a function used only by a dead function, or only by itself, is dead too. A dynamic getattr, a workflow's inline python (only a qualified import or call) and a method's attribute read count only when they are made from LIVE code (never from dead code, a test, a comment or a shell word). Returns [(module, qualified name, kind, 'TEST-ONLY' | 'UNUSED')]."""
+    live, g = _live_sets()
     prod, test = _name_uses()
     cross, inside, qtest = _qualified_uses()
-    dyn = _dynamic_names()
     out = []
     for mod, qual, kind, simple in _all_defs():
         if simple.startswith("__") or simple in _DEFAULT_ALLOWED_DYNAMIC or simple.startswith("test_"):
             continue
-        if kind == "METHOD":
-            used, was_test = prod[simple] > 0, test[simple] > 0
-        else:
-            q = (mod, simple)
-            used = dyn.get(simple, 0) > 0 or q in cross or inside.get(q, 0) > 0
-            was_test = q in qtest or test[simple] > 0
-        if not used:
-            out.append((mod, qual, kind, "TEST-ONLY" if was_test else "UNUSED"))
+        if (mod, qual) in live:
+            continue
+        was_test = (q_test(qtest, mod, simple) if kind != "METHOD" else test[simple] > 0)
+        out.append((mod, qual, kind, "TEST-ONLY" if was_test else "UNUSED"))
     return out
+
+
+def q_test(qtest, mod, simple):
+    return (mod, simple) in qtest
+
+
+def transitive_dead(dead=None):
+    """FOLLOW-UP 73 item 16: of the dead definitions, those whose ONLY users are other dead definitions: [(module, name, [the dead definitions that use it])]. They are covered by the owner's decision on the roots they hang from (one decision, not forty)."""
+    dead = dead_functions() if dead is None else dead
+    names = {(d[0], d[1]) for d in dead}
+    g = _graph()
+    users = {}
+    for (m, enc), used in g["refs"].items():
+        for target in used:
+            if target in names and enc is not None and (m, enc) in names and (m, enc) != target:
+                users.setdefault(target, set()).add(f"{m}.{enc}")
+    simple_of = {(m, q): simple for m, q, kind, simple in _all_defs() if kind == "METHOD"}
+    for (m, enc), attrs in g["attrs"].items():                                              # a METHOD is used by the dead scopes that READ its name (a live reader would have kept it alive)
+        if enc is not None and (m, enc) in names:
+            for target in names:
+                if target in simple_of and simple_of[target] in attrs and target != (m, enc):
+                    users.setdefault(target, set()).add(f"{m}.{enc}")
+    out = []
+    for target, who in sorted(users.items()):
+        out.append((target[0], target[1], sorted(who)))
+    return out
+
+
+def covered(dead, okf=None):
+    """FOLLOW-UP 73 item 16: the dead definitions the owner's decisions COVER: an allow-listed one, and one whose only users are covered dead definitions (it hangs from a decision already made: wiring or deleting the root decides it too). A definition used only by itself or by an undecided one is NOT covered. Returns the set of 'module.name'."""
+    okf = allowed_functions() if okf is None else okf
+    names = {f"{d[0]}.{d[1]}" for d in dead}
+    users = {f"{t[0]}.{t[1]}": {u for u in t[2]} for t in transitive_dead(dead)}
+    cov = {n for n in names if n in okf}
+    changed = True
+    while changed:
+        changed = False
+        for n in names - cov:
+            u = users.get(n)
+            if u and u <= cov:
+                cov.add(n)
+                changed = True
+    return cov
 
 
 def allowed():
@@ -323,24 +482,32 @@ def _is_write_call(node):
     return False
 
 
+def _write_targets(call, bound, locals_):
+    """The data-file names ONE write call is aimed at: the names quoted in the call itself (its receiver chain and its arguments), the module-level names bound to a file name, and a local variable assigned a path that contains one (`p = d / "x.json"; p.write_text(..)`)."""
+    import ast
+    names = set()
+    for n in ast.walk(call):
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and re.fullmatch(r"[A-Za-z0-9_\-]+\.jsonl?", n.value) and not n.value.startswith(("test_", "tmp")):
+            names.add(n.value)
+        elif isinstance(n, ast.Name):
+            if n.id in bound:
+                names.add(bound[n.id])
+            names |= locals_.get(n.id, set())
+    return names
+
+
 def _derived_trace_names(name):
-    """FOLLOW-UP 72 item 18: REAL WRITER ATTRIBUTION. A module is the writer of a .json/.jsonl file only when that file name is quoted in a function (or at module level) that also WRITES (write_text, dump, open for writing, a save/write helper). A file name quoted only where the module READS it (another module's output) no longer makes it a writer. The old rule counted every quoted name, so readers were audited as writers. {file name}."""
+    """FOLLOW-UP 72 item 18 / 73 item 18: REAL WRITER ATTRIBUTION BY THE ACTUAL WRITE. A module is the writer of a .json/.jsonl file only when a call that WRITES (write_text, dump, open for writing, a save/write helper) is AIMED at that file name: the name is quoted in the write call itself, or in a module-level name or a local variable the call uses. A file name that merely sits in the same function as some write (a read of one file next to the write of another) is not attributed."""
     import ast
     path = PKG.joinpath(*name.split(".")).with_suffix(".py")
     try:
         tree = ast.parse(path.read_text(encoding="utf-8", errors="ignore"))
     except (OSError, SyntaxError, ValueError):
         return set()
-    consts = {}
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Constant) and isinstance(node.value, str) and re.fullmatch(r"[A-Za-z0-9_\-]+\.jsonl?", node.value) and not node.value.startswith(("test_", "tmp")):
-            consts[node.value] = node.value
-    if not consts:
-        return set()
-    # module-level string constants (FILE = "x.json") are bound to a name that a writing function then uses
+    pat = re.compile(r"[A-Za-z0-9_\-]+\.jsonl?")
     bound = {}
     for node in tree.body:
-        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant) and node.value.value in consts:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str) and pat.fullmatch(node.value.value) and not node.value.value.startswith(("test_", "tmp")):
             for t in node.targets:
                 if isinstance(t, ast.Name):
                     bound[t.id] = node.value.value
@@ -348,42 +515,101 @@ def _derived_trace_names(name):
     scopes = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))] + [tree]
     for sc in scopes:
         body_nodes = list(ast.walk(sc)) if sc is not tree else [n for top in tree.body if not isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) for n in ast.walk(top)]
-        if not any(_is_write_call(n) for n in body_nodes):
-            continue
+        locals_ = {}
+        for n in body_nodes:                                                                  # local variables that hold a path containing a file name
+            if isinstance(n, ast.Assign) and not any(isinstance(c, ast.Call) and (c.func.attr if isinstance(c.func, ast.Attribute) else getattr(c.func, "id", "")) in ("loads", "load", "read_text", "read_bytes", "read", "readlines", "open") for c in ast.walk(n.value)):          # a variable that holds what a file CONTAINS is not a variable that holds where to write
+                held = set()
+                for c in ast.walk(n.value):
+                    if isinstance(c, ast.Constant) and isinstance(c.value, str) and pat.fullmatch(c.value) and not c.value.startswith(("test_", "tmp")):
+                        held.add(c.value)
+                    elif isinstance(c, ast.Name) and c.id in bound:
+                        held.add(bound[c.id])
+                if held:
+                    for t in n.targets:
+                        if isinstance(t, ast.Name):
+                            locals_[t.id] = locals_.get(t.id, set()) | held
         for n in body_nodes:
-            if isinstance(n, ast.Constant) and n.value in consts:
-                found.add(n.value)
-            elif isinstance(n, ast.Name) and n.id in bound:
-                found.add(bound[n.id])
+            if _is_write_call(n):
+                found |= _write_targets(n, bound, locals_)
     return found
 
 
-def trace_content(name, data_dir=None):
-    """(relative path, modified iso, entries) of the newest data file the module leaves, with its CONTENT counted (a file that exists but is empty is not a trace); None when there is none."""
+TRACE_MAX_AGE_DAYS = 14                                                                     # FOLLOW-UP 73 item 18: a trace older than this is not LIVE evidence (the feature may have stopped writing)
+_TRACE_SKIP_PARTS = ("tests", "test", "fixtures", "fixture", "tmp", "backup", "backups", "node_modules", ".git", "__pycache__", "sample", "samples", "example", "examples")
+
+
+def _trace_path_ok(f, data):
+    """FOLLOW-UP 73 item 18 (path proof): a same-named file under a test, fixture, backup or temporary folder, or buried more than four folders deep, is not the feature's trace."""
+    rel = f.relative_to(data).parts
+    return len(rel) <= 4 and not any(p.lower() in _TRACE_SKIP_PARTS or p.lower().startswith(("tmp", "bak")) for p in rel[:-1])
+
+
+def _trace_schema(f):
+    """FOLLOW-UP 73 item 18 (schema proof): (entries, why-not). A .json file must parse to a non-empty object or list that holds something (not only empty values); a .jsonl file must have every non-blank line parse as a JSON object. Garbage, a bare number or an empty shell is not a trace."""
     import json
+    try:
+        text = f.read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        return 0, "unreadable"
+    if f.suffix == ".json":
+        try:
+            body = json.loads(text)
+        except ValueError:
+            return 0, "not valid JSON"
+        if isinstance(body, dict):
+            held = [v for v in body.values() if v not in (None, "", [], {}, 0, False)]
+            return (len(body), "") if held else (0, "an object with only empty values")
+        if isinstance(body, list):
+            return (len(body), "") if body else (0, "an empty list")
+        return 0, "a bare value, not a record store"
+    rows = [l for l in text.splitlines() if l.strip()]
+    for l in rows:
+        try:
+            if not isinstance(json.loads(l), dict):
+                return 0, "a line is not a JSON object"
+        except ValueError:
+            return 0, "a line is not valid JSON"
+    return (len(rows), "") if rows else (0, "no lines")
+
+
+def trace_status(name, data_dir=None, now=None, max_age_days=None):
+    """FOLLOW-UP 73 item 18: ('TRACED' | 'STALE' | 'INVALID' | 'NONE', detail, (relative path, iso time, entries) or None). TRACED = the newest candidate file is at an accepted PATH, passes the SCHEMA proof and is FRESH (modified within `max_age_days`, default 14)."""
+    import datetime as dt
     data = Path(data_dir or ROOT / "data")
     if not data.is_dir():
-        return None
+        return "NONE", "no data/ folder", None
+    max_age = TRACE_MAX_AGE_DAYS if max_age_days is None else max_age_days
+    now = now or dt.datetime.now(dt.timezone.utc)
     names = set()
     if name in FEATURE_TRACES:
         names.add(Path(FEATURE_TRACES[name][0]).name)
     names |= _derived_trace_names(name)
-    best = None
+    cands = []
     for fn in names:
         for f in data.rglob(fn):
-            try:
-                if not f.is_file() or f.stat().st_size < 3:
-                    continue
-                body = json.loads(f.read_text(encoding="utf-8")) if f.suffix == ".json" else [l for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
-            except (OSError, ValueError):
-                continue
-            n = len(body) if isinstance(body, (list, dict)) else 1
-            if n and (best is None or f.stat().st_mtime > best[3]):
-                best = (str(f.relative_to(data)), None, n, f.stat().st_mtime)
-    if not best:
-        return None
-    import datetime as dt
-    return best[0], dt.datetime.fromtimestamp(best[3], dt.timezone.utc).strftime("%Y-%m-%d %H:%MZ"), best[2]
+            if f.is_file() and f.stat().st_size >= 3 and _trace_path_ok(f, data):
+                cands.append(f)
+    if not cands:
+        return "NONE", "no file of the expected name at an accepted path", None
+    cands.sort(key=lambda f: f.stat().st_mtime, reverse=True)
+    why_not = ""
+    for f in cands:
+        n, why = _trace_schema(f)
+        if not n:
+            why_not = why_not or f"{f.relative_to(data)}: {why}"
+            continue
+        mt = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc)
+        row = (str(f.relative_to(data)), mt.strftime("%Y-%m-%d %H:%MZ"), n)
+        if (now - mt).days > max_age:
+            return "STALE", f"{row[0]} was last written {(now - mt).days} day(s) ago (older than {max_age})", row
+        return "TRACED", "", row
+    return "INVALID", why_not, None
+
+
+def trace_content(name, data_dir=None, now=None):
+    """(relative path, modified iso, entries) of the newest FRESH, schema-valid data file the module leaves, at an accepted path; None when there is none (a stale, invalid or misplaced file is not a trace)."""
+    status, _why, row = trace_status(name, data_dir, now)
+    return row if status == "TRACED" else None
 
 
 def trace_counts(rows, data_dir=None):
@@ -398,12 +624,17 @@ def trace_summary(rows, data_dir=None):
     claimed = [r[0] for r in rows if r[0] in FEATURE_TRACES or _derived_trace_names(r[0])]
     traced = [n for n in claimed if trace_content(n, data_dir)]
     untraced = [n for n in claimed if n not in traced]
-    return (f"wiring audit (live traces, content checked): {len(traced)} traced, {len(untraced)} untraced of {len(claimed)} module(s) that write a data file ({len(FEATURE_TRACES)} registered explicitly, the rest registered from their own source); "
-            f"untraced: {', '.join(untraced[:40]) or 'none'}" + (" (no data/ folder in this checkout: the live runs supply the traces)" if not (Path(data_dir or ROOT / 'data')).is_dir() else ""))
+    kinds = {}
+    for n in untraced:
+        k = trace_status(n, data_dir)[0]
+        kinds.setdefault(k, []).append(n)
+    detail = "; ".join(f"{k}: {', '.join(v[:12])}" for k, v in sorted(kinds.items()) if k in ("STALE", "INVALID"))
+    return (f"wiring audit (live traces: path, schema and freshness proved, content counted): {len(traced)} traced, {len(untraced)} untraced of {len(claimed)} module(s) that write a data file ({len(FEATURE_TRACES)} registered explicitly, the rest registered from their own source); "
+            f"untraced: {', '.join(untraced[:40]) or 'none'}" + (f" [{detail}]" if detail else "") + (" (no data/ folder in this checkout: the live runs supply the traces)" if not (Path(data_dir or ROOT / 'data')).is_dir() else ""))
 
 
 def audit(data_dir=None):
-    _AST.clear(); _CACHE.clear(); _DYN.clear(); del _TEXTS[:]                                                    # the files are parsed once PER AUDIT (a test may point ROOT and PKG elsewhere)
+    _AST.clear(); _CACHE.clear(); _GRAPH.clear(); del _TEXTS[:]                                                    # the files are parsed once PER AUDIT (a test may point ROOT and PKG elsewhere)
     rows, bad = [], []
     ok_test = allowed()
     for name in _modules():
@@ -472,11 +703,13 @@ def main(argv=None):
             print(f"  {name} | {verdict} | caller {caller} | {ev}")
     dead = dead_functions()
     okf = allowed_functions()
-    unlisted = [d for d in dead if f"{d[0]}.{d[1]}" not in okf]
+    cov = covered(dead, okf)
+    unlisted = [d for d in dead if f"{d[0]}.{d[1]}" not in cov]
     to = [d for d in dead if d[3] == "TEST-ONLY"]
     print(f"wiring audit (functions, classes and methods): {len(dead)} definition(s) are used by no production code or workflow: {len(to)} only tests use (NOT built), {len(dead) - len(to)} nothing uses; {len(dead) - len(unlisted)} of them are on the owner's allow list")
+    _td = {(t[0], t[1]): t[2] for t in transitive_dead(dead)}
     for mod, qual, kind, how in dead:
-        print(f"  {how} {kind}: {mod}.{qual}" + ("  (allowed by the owner)" if f"{mod}.{qual}" in okf else ""))
+        print(f"  {how} {kind}: {mod}.{qual}" + ("  (allowed by the owner)" if f"{mod}.{qual}" in okf else (f"  (used only by dead code: {', '.join(_td.get((mod, qual), [])[:3])}; covered by the decision on that)" if f"{mod}.{qual}" in cov else "")))
     for name in bad:
         print(f"  NOT WIRED: {name}: no module or workflow calls it (tests do not count). Wire it, delete it, or list it in wiring_allow.txt with a reason.")
     probs = allow_list_problems(dead)

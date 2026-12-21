@@ -518,8 +518,21 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     earlier = {i.get("id") for i in previous.get("items", [])} | {i.get("url") for i in previous.get("items", []) if i.get("url")} | {a.get("id") for a in stay} | {a.get("url") for a in stay if a.get("url")}
     fresh = [r for r in refs if r["id"] not in earlier and not (r.get("url") and r["url"] in earlier)]
     _pend_raw = [q for q in (previous.get("pending") or [])]
-    _pend_ok = [q for q in _pend_raw if isinstance(q, dict) and isinstance(q.get("ref"), dict) and isinstance(q.get("mech"), dict) and q["ref"].get("id") and isinstance(q["mech"].get("fit"), (int, float))]
-    pend = [q for q in _pend_ok if q["ref"]["id"] not in earlier]          # FOLLOW-UP 71 item 10: references an earlier run judged kept on mechanism but did not finish: resumed here WITHOUT a second mechanism call
+    _pend_ok, _pend_dup, _pend_seen = [], 0, set()
+    for q in _pend_raw:                                                                           # FOLLOW-UP 73 item 10: every field the resume relies on is checked, a duplicate is counted once, and NaN, infinity and booleans are not a fit
+        if not (isinstance(q, dict) and isinstance(q.get("ref"), dict) and isinstance(q.get("mech"), dict)):
+            continue
+        _rid, _fit = q["ref"].get("id"), q["mech"].get("fit")
+        if not (isinstance(_rid, str) and _rid.strip()) or isinstance(_fit, bool) or not isinstance(_fit, (int, float)) or _fit != _fit or _fit in (float("inf"), float("-inf")) or not 0.0 <= float(_fit) <= 1.0:
+            continue
+        if not any(isinstance(q["ref"].get(k), str) and q["ref"].get(k).strip() for k in ("title", "url", "text")):
+            continue
+        if _rid in _pend_seen:
+            _pend_dup += 1
+            continue
+        _pend_seen.add(_rid)
+        _pend_ok.append(q)
+    pend = [q for q in _pend_ok if q["ref"]["id"] not in earlier and not (q["ref"].get("url") and q["ref"]["url"] in earlier) and float(q["mech"]["fit"]) >= cfg["min_fit"]]          # FOLLOW-UP 71 item 10 + 73: resumed WITHOUT a second mechanism call, unless the reference was kept or set aside since (by id OR by address) or the owner raised the fit line above its verdict
     fresh = [r for r in fresh if r["id"] not in {q["ref"]["id"] for q in pend}]
     todo = balanced(fresh, cfg["max_judged"])                                                    # FOLLOW-UP 51 (Inspiration #16: the 24 judged were all YouTube while web 10, TikTok 8 and Instagram 5 were never judged): each source gets its turn
     aside_new = []
@@ -583,9 +596,9 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     resumed = len(pend)
     carry_over = []                                                                              # FOLLOW-UP 72 item 10: kept on mechanism but cut by the clock BEFORE their marketing judgment: carried to the next run (they used to be dropped from the record with the cut)
     if len(_pend_raw) != len(_pend_ok):
-        lines.append(f"inspiration: {len(_pend_raw) - len(_pend_ok)} of the {len(_pend_raw)} pending reference(s) saved by an earlier run were not usable (no reference, or no mechanism verdict with a fit) and are ignored; they are gathered again if still on the web")
+        lines.append(f"inspiration: {len(_pend_raw) - len(_pend_ok)} of the {len(_pend_raw)} pending reference(s) saved by an earlier run were not usable (no reference or title, no mechanism verdict with a finite fit between 0 and 1" + (f", {_pend_dup} saved twice" if _pend_dup else "") + ") and are ignored; they are gathered again if still on the web")
     if len(_pend_ok) != len(pend):
-        lines.append(f"inspiration: {len(_pend_ok) - len(pend)} pending reference(s) were already kept or set aside since they were saved: skipped")
+        lines.append(f"inspiration: {len(_pend_ok) - len(pend)} pending reference(s) were already kept or set aside since they were saved (or fall under this run's fit line): not resumed")
     if pend:
         lines.append(f"inspiration: {len(pend)} reference(s) judged kept on mechanism by an earlier run are resumed (not judged on mechanism again)")
     items = []
@@ -606,6 +619,8 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
                 checkpoint(items, aside_new)
         except Exception as exc:                                                                 # noqa: BLE001 - a failed checkpoint never stops the judging
             lines.append(f"inspiration: checkpoint ({why}) failed ({exc.__class__.__name__}); the full save at the end still runs")
+    _cap_said = [False]
+
     def _pending_rows(_done):
         rows = [{"ref": r, "mech": m} for r, m in carry_over + kept if r["id"] not in _done]
         seen_ids, out = set(), []
@@ -614,7 +629,9 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
                 seen_ids.add(q["ref"]["id"])
                 out.append(q)
         if len(out) > PENDING_CAP:
-            lines.append(f"inspiration: {len(out) - PENDING_CAP} pending reference(s) beyond the carry limit of {PENDING_CAP} are NOT carried (they are gathered and judged again): a stated limit, not a silent one")
+            if not _cap_said[0]:                                                                  # FOLLOW-UP 73 item 10: said ONCE per run, not at every checkpoint
+                _cap_said[0] = True
+                lines.append(f"inspiration: {len(out) - PENDING_CAP} pending reference(s) beyond the carry limit of {PENDING_CAP} are NOT carried (they are gathered and judged again): a stated limit, not a silent one")
             out = out[:PENDING_CAP]
         return out
     _sinceck = [0]

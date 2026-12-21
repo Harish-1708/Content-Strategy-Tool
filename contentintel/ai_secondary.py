@@ -125,6 +125,13 @@ def intake(bank, refs, slug, now, *, min_resonance=50, min_relevance=50, max_new
             counts["reuse_capped"] += 1                                                  # one reference may feed at most this many brands in a run; counted, never silent
             continue
         verdict = gate.classify_mechanism(item, judge)
+        if verdict.kind in ("exact", "near") and "embedding" in str(verdict.layer):          # FOLLOW-UP 73 item 7: a same-meaning match by the embedding is judged here too (the web intake already does): 'same' rejects, 'different' is a variation, no answer stores and labels
+            _jc = {}
+            verdict = IB._judged_verdict(verdict, item, gate, judge, _jc)
+            if _jc.get("judged") and verdict.kind == "new":
+                counts["judged_different"] += 1
+            elif _jc.get("judged"):
+                counts["judged_same"] += 1
         if verdict.kind in ("exact", "near"):
             counts["same_mechanism"] += 1
             original = gate.items.get(verdict.original)
