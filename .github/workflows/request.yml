@@ -305,7 +305,7 @@ jobs:
               steps = json.loads(os.environ.get("STEPS_JSON") or "")          # FOLLOW-UP 74 item 15: an unreadable steps context is said and fails, never read as "no step failed"
               if not isinstance(steps, dict):
                   raise ValueError("not a mapping")
-              if any(not isinstance(v, dict) or not isinstance(v.get("outcome"), str) or not v.get("outcome") for v in steps.values()):          # FOLLOW-UP 75 item 15: a steps context whose entry is not a record with an outcome (a bare value, an empty record) cannot say whether that step failed: it is unreadable too
+              if any(not isinstance(v, dict) or v.get("outcome") not in ("success", "failure", "cancelled", "skipped") or (v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") not in ("success", "failure", "cancelled", "skipped")) for v in steps.values()):          # FOLLOW-UP 75 item 15: a steps context whose entry is not a record with an outcome (a bare value, an empty record) cannot say whether that step failed: it is unreadable too
                   raise ValueError("a step has no outcome")
           except ValueError:
               steps, unreadable = {}, "RESULT PARTLY: the steps context of this job could not be read (empty or invalid), so this guard cannot say whether a step failed quietly: this run is PARTLY, not a pass"
