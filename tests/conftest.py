@@ -223,4 +223,6 @@ def _fresh_route_ladder_run():
     from contentintel import route_ladder as _RL
     _RL.reset_run()
     _RL.reset_provenance()
+    from contentintel import yield_ledger as _YLc
+    _YLc.bind("")                                                                    # FOLLOW-UP 73 item 8: a data folder bound by one test never leaks into the next
     yield

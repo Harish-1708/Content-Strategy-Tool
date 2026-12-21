@@ -418,7 +418,7 @@ def test_a_file_that_names_another_brand_is_flagged_and_written_down_without_del
     assert BG.lines(found, brands)[0] == "wrong-brand monitor: 1 file(s) of 3 brand(s) name another brand"
     assert BG.main([data, brands]) == 1
     bad.write_text("clean")
-    assert BG.main([data, brands]) == 0 and json.loads((d / "bravo" / "wrong_brand_flags.json").read_text()) == {"flagged": []} or not (d / "bravo" / "wrong_brand_flags.json").exists()
+    assert BG.main(["--propose", data, brands]) == 0 and json.loads((d / "bravo" / "wrong_brand_flags.json").read_text()) == {"flagged": []} or not (d / "bravo" / "wrong_brand_flags.json").exists()
 
 
 def test_the_monitor_ignores_short_terms_whole_word_misses_and_a_brands_own_name(tmp_path):

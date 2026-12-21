@@ -180,7 +180,7 @@ def test_the_voice_run_calls_the_reader_for_every_ask_and_saves_its_items(tmp_pa
         def __init__(self, *a, **k):
             pass
 
-        def apify_trigger(self, platform):
+        def apify_trigger(self, platform, entity=None):
             return ""
 
         def begin_brand(self, brands_left):

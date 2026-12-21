@@ -74,7 +74,7 @@ def test_a_zero_names_the_measured_facts_and_a_method_that_took_in_nothing_is_no
     assert YL.stats("collect/clockworks/tiktok")["runs"] == 0                             # nothing was written against the source
     totals = {TW.PRIMARY: [5, 2], TW.SECONDARY: [0, 0]}
     out2 = "\n".join(TW.method_accounting(str(tmp_path / "data"), totals, "2026-12-20T00:00:00Z", env={}))
-    assert f"ZERO CAUSE ({TW.PRIMARY}" not in out2 and YL.stats("collect/clockworks/tiktok")["runs"] == 1
+    assert f"ZERO CAUSE ({TW.PRIMARY}" not in out2 and YL.stats("collect/clockworks/tiktok")["runs"] == 0 and "NOT measured, NOT recorded" in out2          # FOLLOW-UP 73 item 8: a share worked out from a total is a guess, so it is printed and never recorded
 
 
 def test_the_three_files_that_were_only_named_are_now_swept_key_by_key():

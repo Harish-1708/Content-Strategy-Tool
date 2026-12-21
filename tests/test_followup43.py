@@ -831,6 +831,8 @@ def test_a_wrong_brand_flag_is_corrected_only_after_a_person_sets_apply_and_a_ke
     wrong.write_text('{"idea": "Bravo Bakes loves this"}', encoding="utf-8")
     rival.write_text('{"idea": "a rival, Bravo Bakes, did this"}', encoding="utf-8")
     assert BG.main([str(data), str(brands)]) == 1
+    assert not (data / "alpha" / BG.PROPOSALS).exists() and not (data / "alpha" / "wrong_brand_flags.json").exists()      # FOLLOW-UP 73 item 4: the default run writes nothing
+    assert BG.main(["--propose", str(data), str(brands)]) == 1
     doc = _j.loads((data / "alpha" / BG.PROPOSALS).read_text())
     assert {r["file"]: r["decision"] for r in doc["proposals"]} == {"alpha/ideabank/wrong.json": "pending", "alpha/ideabank/rival.json": "pending"} and doc["proposals"][0]["replace_with"] == "Alpha Goods"
     assert wrong.read_text() == '{"idea": "Bravo Bakes loves this"}'                                  # nothing is rewritten while pending

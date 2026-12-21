@@ -28,7 +28,7 @@ def _voice_run(tmp_path, monkeypatch, capsys, *argv):
         def __init__(self, *a, **k):
             pass
 
-        def apify_trigger(self, platform):
+        def apify_trigger(self, platform, entity=None):
             return ""
 
         def begin_brand(self, brands_left):
@@ -136,8 +136,10 @@ def test_below_the_keep_line_is_measured_not_assumed_and_the_remainder_is_real(t
     _l, totals = TW.rollup(str(tmp_path), ["b1"], "2026-12-20T00:00:00Z")
     tr = TW.TRANSITIONS[TW.PRIMARY]
     assert tr == {"rows": 4, "below": 1, "removed": 1, "unscored": 1} and totals[TW.PRIMARY] == [4, 1]
+    (tmp_path / "_shared").mkdir(exist_ok=True)
+    (tmp_path / "_shared" / "intake_gate_last.json").write_text(json.dumps({"b1": {"at": "2026-12-20T00:30:00Z", "counts": {"read": 4, "new": 4}}}), encoding="utf-8")
     out = "\n".join(TW.reconcile_lines(TW.PRIMARY, 4, 1, "success", str(tmp_path), "2026-12-20T00:00:00Z"))
-    assert "removed 1" in out and "not scored 1" in out and "taken in 4 against 4 saved row(s)" in out and "MISMATCH" not in out
+    assert "removed 1" in out and "not scored 1" in out and "the intake stored 4 at its source against 4 saved row(s)" in out and "MISMATCH" not in out
 
 
 def test_the_health_check_reads_every_entry_of_the_run_not_the_last_five(tmp_path):
@@ -336,11 +338,11 @@ def test_the_wiring_audit_sees_a_use_through_an_alias_and_a_method(tmp_path, mon
     tests.mkdir()
     (pkg / "__init__.py").write_text("")
     (pkg / "lib.py").write_text("def used():\n    return 1\n\n\ndef unused():\n    return 2\n\n\nclass K:\n    def meth(self):\n        return 3\n")
-    (pkg / "main.py").write_text("from .lib import used as _u, K\n\n\ndef go():\n    return _u() + K().meth()\n")
+    (pkg / "main.py").write_text("from .lib import used as _u, K\n\n\ndef main():\n    return _u() + K().meth()\n")
     (tests / "test_x.py").write_text("from contentintel import lib\nlib.unused()\n")
     monkeypatch.setattr(WA, "ROOT", tmp_path)
     monkeypatch.setattr(WA, "PKG", pkg)
-    for _cache in ("_CACHE", "_AST"):
+    for _cache in ("_CACHE", "_AST", "_GRAPH"):
         getattr(WA, _cache).clear() if hasattr(WA, _cache) else None
     dead = [(m, q, k, why) for m, q, k, why in WA.dead_functions()]
     names = {(m, q): why for m, q, _k, why in dead}

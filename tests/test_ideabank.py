@@ -645,7 +645,7 @@ def test_files_can_be_switched_off(store, swov, drive):
 def test_a_dry_run_counts_and_changes_nothing(store, swov, drive, tmp_path):
     seeded(store)
     new, lines = full_run(store, swov, drive, dry_run=True)
-    assert len(new) == 2 and lines == ["swoveralls: 2 new item(s) taken in"] and not (tmp_path / "data" / "swoveralls" / "ideabank").exists()
+    assert len(new) == 2 and lines[0] == "swoveralls: 2 new item(s) taken in" and len(lines) == 2 and "picture hash (duplicate layer 3): NOT RUN in a dry run" in lines[1] and not (tmp_path / "data" / "swoveralls" / "ideabank").exists()
 
 
 def test_a_second_run_adds_nothing_and_does_not_touch_drive_again(store, swov, drive):
@@ -717,7 +717,7 @@ def test_the_intake_line_says_how_many_items_of_the_whole_store_were_looked_at_a
     seeded(store)
     store.append_collected("swoveralls", record([row("instagram", "C", handle="u", title="post A", text="caption A", url="https://www.instagram.com/p/C/", media_url="https://cdn.example/C.jpg", likes=10)]))
     new, lines = full_run(store, swov, drive, dry_run=True)
-    assert len(new) == 2 and lines == ["swoveralls: 2 new item(s) taken in (of 3 looked at in the whole Collected store, earlier runs included; left out 1 cop(ies), which are counted again every run because they are never taken in)"]
+    assert len(new) == 2 and lines[:1] == ["swoveralls: 2 new item(s) taken in (of 3 looked at in the whole Collected store, earlier runs included; left out 1 cop(ies), which are counted again every run because they are never taken in)"] and len(lines) == 2 and "picture hash (duplicate layer 3): NOT RUN in a dry run" in lines[1]
     new, lines = full_run(store, swov, drive, dry_run=True)
     assert lines[0].startswith("swoveralls: 2 new item(s) taken in (of 3 looked at")                          # a dry run changes nothing, so the same copy is met again
 

@@ -217,7 +217,7 @@ def _reader():
     rd = R.CookieReader.__new__(R.CookieReader)
     rd.platforms = ("tiktok", "instagram")
     rd.pages = {"tiktok": 0, "instagram": 0}
-    rd.stopped, rd.announced, rd.outcome = {}, set(), {}
+    rd.stopped, rd.announced, rd.outcome, rd.outcome_for = {}, set(), {}, {}
     rd.summary = {p: {"asked": 0, "read": 0, "posts": 0, "trouble": {}} for p in rd.platforms}
     return rd
 
@@ -291,17 +291,18 @@ def _collect121(tmp_path):
     sh.mkdir()
     (sh / "collector_health.json").write_text(json.dumps({"routes": {"browser/tiktok": {"history": [{"at": "2026-12-20T01:10:00Z", "ok": False, "code": "LOGIN_WALL"}] * 2}}}), encoding="utf-8")
     (sh / "secondary_intake_last.json").write_text(json.dumps({"b1": {"at": "2026-12-20T03:00:00Z", "refs": 9, "counts": {"already": 1, "not_adapted": 2, "below_resonance": 1, "same_mechanism": 0, "added": 0, "max_new_cut": 5}}}), encoding="utf-8")
-    (sh / "inspiration.json").write_text(json.dumps({"items": [{"id": "a"}, {"id": "b", "marketing": {"score": 70}}], "pending": [{"ref": {"id": "c"}}] * 3, "set_aside": [{"reason": "not judged: the clock"}, {"reason": "resonance below"}]}), encoding="utf-8")
+    (sh / "inspiration.json").write_text(json.dumps({"items": [{"id": "a", "found_at": "2026-12-20T10:00:00Z"}, {"id": "old", "found_at": "2026-11-01T10:00:00Z"}, {"id": "b", "marketing": {"score": 70}, "found_at": "2026-12-20T10:00:00Z"}], "pending": [{"ref": {"id": "c"}}] * 3, "set_aside": [{"reason": "not judged: the clock", "at": "2026-12-20T11:00:00Z"}, {"reason": "resonance below"}]}), encoding="utf-8")
     TW.rollup(str(tmp_path), ["b1"], "2026-12-20T00:00:00Z")
     return TW
 
 
 def test_the_remainder_is_a_real_check_and_a_step_that_reports_more_than_was_saved_is_called_a_mismatch(tmp_path):
     TW = _collect121(tmp_path)
+    (tmp_path / "_shared" / "intake_gate_last.json").write_text(json.dumps({"b1": {"at": "2026-12-20T03:00:00Z", "counts": {"read": 1, "new": 1}}}), encoding="utf-8")
     ok = "\n".join(TW.reconcile_lines(TW.PRIMARY, 1, 0, "success", str(tmp_path), "2026-12-20T00:00:00Z"))
-    assert "taken in 1 against 1 saved row(s)" in ok and "MISMATCH" not in ok and "below the keep line 1" in ok
+    assert "the intake stored 1 at its source against 1 saved row(s)" in ok and "MISMATCH" not in ok and "below the keep line (50) 1" in ok
     bad = "\n".join(TW.reconcile_lines(TW.PRIMARY, 3, 0, "success", str(tmp_path), "2026-12-20T00:00:00Z"))
-    assert "2 (taken in 3 against 1 saved row(s)" in bad and "!! MISMATCH" in bad
+    assert "the step reported 3 taken in but the intake stored 1 at its source (difference 2) !! MISMATCH" in bad
 
 
 def test_an_unmeasured_call_says_not_measured_instead_of_inventing_taken_minus_kept(tmp_path):
@@ -316,7 +317,7 @@ def test_the_ai_way_names_browser_cap_reserve_and_max_new_causes_and_the_health_
     prim = "\n".join(TW.zero_cause_lines(TW.PRIMARY, 1, 0, "success", [], [], str(tmp_path), "2026-12-20T00:00:00Z"))
     ai = "\n".join(TW.zero_cause_lines(TW.SECONDARY, 0, 0, "cancelled", [], [], str(tmp_path), "2026-12-20T00:00:00Z"))
     assert "browser, session or cookie failures this run 2" in ai and "over the max-new-per-run limit 5" in ai and "not adapted for the brand 2" in ai and "resonance below the line 1" in ai
-    assert "1 item(s) awaiting judgment, 3 kept on mechanism but cut by the clock" in ai and "1 set aside as never judged" in ai
+    assert "1 item(s) found this run awaiting judgment (+1 older), 3 kept on mechanism but cut by the clock" in ai and "1 set aside this run as never judged" in ai
     assert "SOURCE FAILURES" in prim and "SOURCE FAILURES" not in ai                          # one run-wide fact, printed once
 
 
@@ -459,6 +460,7 @@ def test_the_apify_run_cost_reported_by_apify_is_kept_for_the_route_table_and_pe
     f.base, f.label = "https://x", "k"
     f._call = lambda *a, **k: [{"id": "1", "url": "https://www.instagram.com/p/Z/"}]
     f._auth = lambda: {}
+    AP._REAL.update({"usd": None, "runs": 0, "missing": 0})                                       # FOLLOW-UP 73 item 8: costs are ADDED within one read, so a test starts the read blank
     f._fetch_dataset({"id": "r", "defaultDatasetId": "d", "usageTotalUsd": 0.0731}, max_items=3)
     assert AP._REAL["usd"] == 0.0731
     RL.judge_call("collect", "a/b", 3)
@@ -563,7 +565,7 @@ def test_the_retry_list_has_a_backoff_an_attempt_cap_and_an_expiry():
              "https://a.example/second": {"attempts": 2, "last": "2026-12-20T10:00:00Z", "reason": "x"},           # 2 failures: waits 6 h, 2 h passed
              "https://a.example/ready": {"attempts": 2, "last": "2026-12-20T04:00:00Z", "reason": "x"},            # 8 h passed
              "https://a.example/capped": {"attempts": 4, "last": "2026-12-20T04:00:00Z", "reason": "x"},
-             "https://a.example/old": {"attempts": 1, "last": "2026-10-01T04:00:00Z", "reason": "x"}}
+             "https://a.example/old": {"attempts": 2, "last": "2026-10-01T04:00:00Z", "reason": "x"}}
     due, waiting, expired, exhausted = SR.retry_due(retry, now)
     assert sorted(due) == ["https://a.example/ready", "https://a.example/waiting"]
     assert [u for u, _h in waiting] == ["https://a.example/second"] and expired == ["https://a.example/old"] and exhausted == ["https://a.example/capped"]
@@ -574,7 +576,7 @@ def test_a_capped_page_is_given_up_and_marked_read_and_an_expired_one_is_dropped
     from contentintel import story_refresh as SR
     r = reg(tmp_path)
     _retry_file(r).parent.mkdir(parents=True, exist_ok=True)
-    _retry_file(r).write_text(json.dumps({"https://news.example/c": {"attempts": 4, "last": AT, "reason": "x"}, "https://news.example/o": {"attempts": 1, "last": "2020-01-01T00:00:00Z", "reason": "x"}}), encoding="utf-8")
+    _retry_file(r).write_text(json.dumps({"https://news.example/c": {"attempts": 4, "last": AT, "reason": "x"}, "https://news.example/o": {"attempts": 2, "last": "2020-01-01T00:00:00Z", "reason": "x"}}), encoding="utf-8")
     rep = SR.run(r, NAME, [], search=search_for([]), get=lambda u: "", claude=Claude([]), now=AT, max_queries=1)
     assert "https://news.example/c" in r.refresh_seen() and any("given up after 4 failed attempts" in n for n in rep["notes"])
     assert json.loads(_retry_file(r).read_text()) == {}
@@ -732,9 +734,9 @@ def _run_guard(tmp_path, wf, job, job_status, steps):
 def test_the_guard_names_a_continue_on_error_failure_even_when_the_job_shows_success(tmp_path):
     steps = {"coe_collect": {"outcome": "failure", "conclusion": "success"}, "fine": {"outcome": "success", "conclusion": "success"}, "skipped": {"outcome": "skipped", "conclusion": "skipped"}}
     r, summary = _run_guard(tmp_path, "collect.yml", "collect", "success", steps)
-    assert "RESULT PARTLY: step 'coe_collect' ended failure but is allowed to continue" in summary and "fine" not in summary and "skipped" not in summary and r.returncode == 0
+    assert "RESULT PARTLY: step 'coe_collect' ended failure but is allowed to continue" in summary and "fine" not in summary and "skipped" not in summary and r.returncode == 1          # FOLLOW-UP 73 item 15: PARTLY is RED
     r2, clean = _run_guard(tmp_path, "collect.yml", "collect", "success", {"a": {"outcome": "success", "conclusion": "success"}})
-    assert clean.strip() == ""                                                                  # nothing wrong, nothing printed
+    assert clean.strip() == "" and r2.returncode == 0                                          # nothing wrong, nothing printed, green
     r3, failed = _run_guard(tmp_path, "collect.yml", "collect", "failure", {})
     assert "RESULT: job collect ended failure, NOT the expected result" in failed
 
@@ -786,7 +788,7 @@ def _mini_pkg(tmp_path, monkeypatch, files, test_src=""):
     (tests / "test_x.py").write_text(test_src)
     monkeypatch.setattr(WA, "ROOT", tmp_path)
     monkeypatch.setattr(WA, "PKG", pkg)
-    for c in (WA._CACHE, WA._AST, WA._DYN):
+    for c in (WA._CACHE, WA._AST, WA._GRAPH):
         c.clear()
     (tmp_path / "wiring_allow.txt").write_text("main  # the entry module of this tiny package\nwriter  # entry\n")
     return WA
@@ -795,10 +797,10 @@ def _mini_pkg(tmp_path, monkeypatch, files, test_src=""):
 @pytest.fixture(autouse=True)
 def _wiring_caches_clean():
     from contentintel import wiring_audit as WA
-    for c in (WA._CACHE, WA._AST, WA._DYN):
+    for c in (WA._CACHE, WA._AST, WA._GRAPH):
         c.clear()
     yield
-    for c in (WA._CACHE, WA._AST, WA._DYN):
+    for c in (WA._CACHE, WA._AST, WA._GRAPH):
         c.clear()
 
 
@@ -806,7 +808,7 @@ def test_two_modules_with_a_function_of_the_same_name_no_longer_cover_for_each_o
     WA = _mini_pkg(tmp_path, monkeypatch, {
         "a.py": "def clean():\n    return 1\n",
         "b.py": "def clean():\n    return 2\n",
-        "main.py": "from .b import clean\n\n\ndef go():\n    return clean()\n"})
+        "main.py": "from .b import clean\n\n\ndef main():\n    return clean()\n"})
     dead = {(m, q) for m, q, _k, _w in WA.dead_functions()}
     assert ("a", "clean") in dead and ("b", "clean") not in dead          # the bare-name count said NEITHER was dead
 
@@ -814,7 +816,7 @@ def test_two_modules_with_a_function_of_the_same_name_no_longer_cover_for_each_o
 def test_a_function_that_only_calls_itself_is_dead_and_a_caller_in_the_same_module_makes_it_used(tmp_path, monkeypatch):
     WA = _mini_pkg(tmp_path, monkeypatch, {
         "a.py": "def loop(n):\n    return loop(n - 1) if n else 0\n\n\ndef helper():\n    return 1\n\n\ndef top():\n    return helper()\n",
-        "main.py": "from .a import top\n\n\ndef go():\n    return top()\n"})
+        "main.py": "from .a import top\n\n\ndef main():\n    return top()\n"})
     dead = {(m, q) for m, q, _k, _w in WA.dead_functions()}
     assert ("a", "loop") in dead and ("a", "helper") not in dead and ("a", "top") not in dead
 
@@ -822,7 +824,7 @@ def test_a_function_that_only_calls_itself_is_dead_and_a_caller_in_the_same_modu
 def test_the_allow_list_is_pinned_and_every_entry_has_an_owner_and_an_unexpired_date():
     from contentintel import wiring_audit as WA
     entries = WA._function_entries()
-    assert len(entries) == 39, sorted(entries)                                      # a new allowed definition is a decision: change this number on purpose
+    assert len(entries) == 43, sorted(entries)                                      # FOLLOW-UP 73: 39 -> 38 -> 43: 38 because apify_gateway.reset_run is now WIRED (RL.reset_run calls it at every production run start, item 9), so its test-hook entry went stale and was removed; AND 5 pending entries were added for definitions the stricter detection newly found dead (owner decision pending); a new allowed definition is a decision: change this number on purpose
     assert all(o and e for o, e in entries.values())
     assert WA.allow_list_problems(WA.dead_functions(), today="2026-12-20") == []
     assert {"canon.is_medical_disclosure", "route_ladder.reset_provenance", "story_refresh.compare"} <= set(entries)
@@ -871,7 +873,7 @@ def test_untraced_writers_make_the_verdict_partly_not_passed_and_no_data_folder_
     out = capsys.readouterr().out
     assert "RESULT: PARTLY" in out and "1 of 1 module(s) that write a data file have no live trace" in out and "PASSED" not in out
     (tmp_path / "data" / "made.json").write_text('{"a": 1}')
-    for c in (WA._CACHE, WA._AST, WA._DYN):
+    for c in (WA._CACHE, WA._AST, WA._GRAPH):
         c.clear()
     assert WA.main() == 0
     assert "RESULT: PASSED" in capsys.readouterr().out
@@ -1145,7 +1147,7 @@ def test_the_isolation_restores_text_numbers_flags_and_the_environment(monkeypat
 def test_a_raw_read_claim_is_proved_from_code_not_from_a_comment_or_a_docstring(tmp_path, monkeypatch):
     from contentintel import config_audit as CA
     (tmp_path / "contentintel").mkdir()
-    (tmp_path / "contentintel" / "good.py").write_text('def f(cfg):\n    open("x.yaml")\n    return cfg.get("depth")\n')
+    (tmp_path / "contentintel" / "good.py").write_text('def f(cfg):\n    open("x.yaml")\n    return cfg.get("a").get("depth")\n')
     (tmp_path / "contentintel" / "comment.py").write_text('"""reads x.yaml and the depth key"""\n# cfg.get("depth") x.yaml\n\n\ndef f(cfg):\n    return 1\n')
     monkeypatch.setattr(CA, "RAW_READS", {("x.yaml", "a.depth"): "contentintel/good.py"})
     assert CA.raw_read_problems(tmp_path) == []
