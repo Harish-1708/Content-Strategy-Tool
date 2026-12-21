@@ -86,7 +86,8 @@ def test_the_provider_test_workflow_never_receives_the_claude_key_and_runs_the_c
     text = Path(".github/workflows/provider-test.yml").read_text(encoding="utf-8")
     assert "ANTHROPIC" not in text and "anthropic" not in text.lower()
     wf = yaml.safe_load(text)
-    assert list(wf[True]) == ["workflow_dispatch"] and wf["permissions"] == {"contents": "read"}
+    assert list(wf[True]) == ["workflow_dispatch"] and wf["permissions"] == {"contents": "write"}                               # FOLLOW-UP 76: write ONLY to save data/_shared/ai_usage.json (the test's calls count toward the day's caps)
+    assert [s["run"] for s in wf["jobs"]["providers"]["steps"] if s.get("name", "").startswith("Save the day")][0].count("git add") == 1 and "ai_usage.json" in [s["run"] for s in wf["jobs"]["providers"]["steps"] if s.get("name", "").startswith("Save the day")][0]
     job = wf["jobs"]["providers"]
     assert any(s.get("uses") == "./.github/actions/ai-pool" for s in job["steps"]) and "python -m contentintel ai connect --live" in next(s["run"] for s in job["steps"] if s.get("name") == "Try every provider")
     for key in ("FREEAPI_ENCRYPTION_KEY", "GROQ_API_KEY", "SAMBANOVA_API_KEY", "NARA_API_KEY", "XKIRO_API_KEY", "LLM7_API_KEY", "POLLINATIONS_API_KEY", "SILICONFLOW_API_KEY"):

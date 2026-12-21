@@ -668,9 +668,9 @@ def test_what_a_loader_registers_in_ANOTHER_module_is_put_back_too():
 def test_a_raw_read_proof_needs_every_word_of_the_path_and_the_exact_file_name(tmp_path, monkeypatch):
     from contentintel import config_audit as CA
     (tmp_path / "contentintel").mkdir()
-    (tmp_path / "contentintel" / "m.py").write_text('def f(cfg):\n    open("x.yaml")\n    return cfg.get("depth")\n')                      # reads depth, never the parent 'a'
-    (tmp_path / "contentintel" / "n.py").write_text('def f(cfg):\n    open("old_x.yaml.bak")\n    return cfg.get("a").get("depth")\n')            # reads the path, opens a DIFFERENT file
-    (tmp_path / "contentintel" / "ok.py").write_text('def f(cfg):\n    open("config/x.yaml")\n    return cfg.get("a").get("depth")\n')
+    (tmp_path / "contentintel" / "m.py").write_text('import yaml\n\n\ndef f():\n    cfg = yaml.safe_load(open("x.yaml"))\n    return cfg.get("depth")\n')                      # reads depth, never the parent 'a'
+    (tmp_path / "contentintel" / "n.py").write_text('import yaml\n\n\ndef f():\n    cfg = yaml.safe_load(open("old_x.yaml.bak"))\n    return cfg.get("a").get("depth")\n')            # reads the path, opens a DIFFERENT file
+    (tmp_path / "contentintel" / "ok.py").write_text('import yaml\n\n\ndef f():\n    cfg = yaml.safe_load(open("config/x.yaml"))\n    return cfg.get("a").get("depth")\n')
     for src, expect_bad in (("m", True), ("n", True), ("ok", False)):
         monkeypatch.setattr(CA, "RAW_READS", {("x.yaml", "a.depth"): f"contentintel/{src}.py"})
         assert bool(CA.raw_read_problems(tmp_path)) is expect_bad, src
@@ -761,7 +761,7 @@ def _wa(tmp_path, monkeypatch, files, workflow=""):
         d = tmp_path / ".github" / "workflows"
         d.mkdir(parents=True)
         (d / "w.yml").write_text(workflow)
-    for c in (WA._CACHE, WA._AST, WA._GRAPH):
+    for c in (WA._CACHE, WA._AST, WA._GRAPH, WA._BASES):
         c.clear()
     return WA
 
@@ -819,10 +819,10 @@ def test_the_real_repository_audit_is_partly_never_failed_and_never_passed_and_e
 @pytest.fixture(autouse=True)
 def _wiring_caches_clean_73():
     from contentintel import wiring_audit as WA
-    for c in (WA._CACHE, WA._AST, WA._GRAPH):
+    for c in (WA._CACHE, WA._AST, WA._GRAPH, WA._BASES):
         c.clear()
     yield
-    for c in (WA._CACHE, WA._AST, WA._GRAPH):
+    for c in (WA._CACHE, WA._AST, WA._GRAPH, WA._BASES):
         c.clear()
 
 
@@ -853,20 +853,20 @@ def _trace_world(tmp_path, monkeypatch, data_files):
 
 
 def test_a_fresh_valid_file_at_an_accepted_path_is_traced(tmp_path, monkeypatch):
-    WA, data = _trace_world(tmp_path, monkeypatch, [("_shared/made.json", '{"a": 1}', 1)])
+    WA, data = _trace_world(tmp_path, monkeypatch, [("_shared/made.json", '{"rows": [{"a": 1}]}', 1)])
     st, _why, row = WA.trace_status("w", str(data))
     assert st == "TRACED" and row[0] == "_shared/made.json" and row[2] == 1
 
 
 def test_a_stale_trace_is_not_live_evidence(tmp_path, monkeypatch):
-    WA, data = _trace_world(tmp_path, monkeypatch, [("_shared/made.json", '{"a": 1}', 40)])
+    WA, data = _trace_world(tmp_path, monkeypatch, [("_shared/made.json", '{"rows": [{"a": 1}]}', 40)])
     st, why, _row = WA.trace_status("w", str(data))
     assert st == "STALE" and "40 day(s) ago" in why and WA.trace_content("w", str(data)) is None
 
 
 @pytest.mark.parametrize("rel", ["tests/fixtures/made.json", "backup/made.json", "a/b/c/d/e/made.json", "tmp_run/made.json"])
 def test_a_same_named_file_in_a_test_backup_temporary_or_buried_folder_is_not_the_trace(tmp_path, monkeypatch, rel):
-    WA, data = _trace_world(tmp_path, monkeypatch, [(rel, '{"a": 1}', 1)])
+    WA, data = _trace_world(tmp_path, monkeypatch, [(rel, '{"rows": [{"a": 1}]}', 1)])
     assert WA.trace_status("w", str(data))[0] == "NONE"
 
 
@@ -889,7 +889,7 @@ def test_a_jsonl_trace_needs_every_line_to_be_a_json_object(tmp_path, monkeypatc
 
 
 def test_the_summary_line_says_which_untraced_modules_are_stale_or_invalid(tmp_path, monkeypatch):
-    WA, data = _trace_world(tmp_path, monkeypatch, [("_shared/made.json", '{"a": 1}', 40)])
+    WA, data = _trace_world(tmp_path, monkeypatch, [("_shared/made.json", '{"rows": [{"a": 1}]}', 40)])
     line = WA.trace_summary([("w", "WIRED", "-", "")], str(data))
     assert "0 traced, 1 untraced" in line and "STALE: w" in line and "path, schema and freshness proved" in line
 

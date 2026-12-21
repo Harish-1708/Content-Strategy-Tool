@@ -167,7 +167,7 @@ def test_the_save_steps_say_plainly_what_was_saved_and_skipped_and_hide_no_error
     sessions = Path(".github/workflows/sessions.yml").read_text(encoding="utf-8")
     assert "Saved: commit $(git rev-parse --short HEAD)" in sessions and "Skipped (this kind of run does not write it)" in sessions and "does not exist yet (this kind of run does not write it)" not in sessions
     skills = Path(".github/workflows/skills.yml").read_text(encoding="utf-8")
-    assert "git add -f data/_shared/skills_catalogue.json 2>/dev/null || true" not in skills and "if [ -e data/_shared/skills_catalogue.json ]; then git add -f" in skills
+    assert not any("2>/dev/null || true" in l for l in skills.splitlines() if "skills_catalogue.json" in l) and 'if [ -e "$f" ]; then git add -f "$f"; fi' in skills and "data/_shared/skills_catalogue.json data/_shared/ai_usage.json; do" in skills          # FOLLOW-UP 76: one path at a time, a missing file skipped in the open, no swallowed error
 
 
 def test_the_transcript_text_is_shown_in_the_run_summary():

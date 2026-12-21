@@ -747,7 +747,7 @@ def test_every_continue_on_error_step_has_an_id_so_the_guard_can_see_it():
 
 
 def _verdict(needs):
-    r = subprocess.run(["python3", str(ROOT / ".github" / "scripts" / "needs-verdict.py")], capture_output=True, text=True, env={**os.environ, "NEEDS_JSON": json.dumps({k: {"result": v} for k, v in needs.items()})})
+    r = subprocess.run(["python3", str(ROOT / ".github" / "scripts" / "needs-verdict.py")], capture_output=True, text=True, env={**os.environ, "GITHUB_WORKFLOW_REF": "", "WORKFLOW_FILE": "", "NEEDS_JSON": json.dumps({k: {"result": v} for k, v in needs.items()})})          # FOLLOW-UP 76: on GitHub the runner sets GITHUB_WORKFLOW_REF to the Tests workflow, whose jobs are not these made-up ones
     return r.returncode, r.stdout
 
 
@@ -873,7 +873,7 @@ def test_untraced_writers_make_the_verdict_partly_not_passed_and_no_data_folder_
     assert WA.main() == 0
     out = capsys.readouterr().out
     assert "RESULT: PARTLY" in out and "1 of 1 module(s) that write a data file have no live trace" in out and "PASSED" not in out
-    (tmp_path / "data" / "made.json").write_text('{"a": 1}')
+    (tmp_path / "data" / "made.json").write_text('{"rows": [{"a": 1}]}')
     for c in (WA._CACHE, WA._AST, WA._GRAPH):
         c.clear()
     assert WA.main() == 0
@@ -1148,7 +1148,7 @@ def test_the_isolation_restores_text_numbers_flags_and_the_environment(monkeypat
 def test_a_raw_read_claim_is_proved_from_code_not_from_a_comment_or_a_docstring(tmp_path, monkeypatch):
     from contentintel import config_audit as CA
     (tmp_path / "contentintel").mkdir()
-    (tmp_path / "contentintel" / "good.py").write_text('def f(cfg):\n    open("x.yaml")\n    return cfg.get("a").get("depth")\n')
+    (tmp_path / "contentintel" / "good.py").write_text('import yaml\n\n\ndef f():\n    cfg = yaml.safe_load(open("x.yaml"))\n    return cfg.get("a").get("depth")\n')
     (tmp_path / "contentintel" / "comment.py").write_text('"""reads x.yaml and the depth key"""\n# cfg.get("depth") x.yaml\n\n\ndef f(cfg):\n    return 1\n')
     monkeypatch.setattr(CA, "RAW_READS", {("x.yaml", "a.depth"): "contentintel/good.py"})
     assert CA.raw_read_problems(tmp_path) == []

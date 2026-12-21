@@ -222,6 +222,9 @@ def _fresh_route_ladder_run():
     """FOLLOW-UP 70 item 6: a raw single-key Apify read now walks the route ladder too, so each test starts with a fresh breaker, call list and reason (as a new run does)."""
     from contentintel import route_ladder as _RL
     _RL.reset_run()
+    from contentintel import two_way as _TW76
+    _TW76.RUN_BOUND[0] = False
+    _TW76.RUN_SLUGS[:] = []
     _RL.reset_provenance()
     from contentintel import yield_ledger as _YLc
     _YLc.bind("")                                                                    # FOLLOW-UP 73 item 8: a data folder bound by one test never leaks into the next

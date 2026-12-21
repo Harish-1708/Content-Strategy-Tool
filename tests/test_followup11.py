@@ -339,7 +339,7 @@ def test_the_health_command_runs_the_clean_up_only_when_auto_update_is_on_and_pu
     src = Path("contentintel/ai/commands.py").read_text(encoding="utf-8")
     assert 'if cfg["auto_update"]:' in src and "lc.clean(probes, router, cfg, now" in src and "lc.message_part(cleaned)" in src and 'removed_path=root / "ai_removed_models.json"' in src and "if lanes_file.is_file() else" in src
     wf = Path(".github/workflows/provider-health.yml").read_text(encoding="utf-8")
-    assert "data/_shared/ai_model_dead.json ai_lanes.yaml ai_removed_models.json" in wf and "ai_providers.yaml" not in wf.split("add_each data")[1].split("\n")[0]
+    assert "data/_shared/ai_model_dead.json data/_shared/ai_usage.json ai_lanes.yaml ai_removed_models.json" in wf and "ai_providers.yaml" not in wf.split("add_each data")[1].split("\n")[0]
 
 
 def test_the_two_dead_models_are_out_of_every_chain_and_on_the_removed_list_and_restoring_them_gives_back_the_old_file():

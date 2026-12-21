@@ -73,6 +73,7 @@ def test_every_cheaper_route_a_reason_claims_must_be_recorded_and_each_missing_o
     RL.note_route("cookie")
     ok, line = RL.judge_call("collect", "a/b", 5)
     assert not ok and "archive" in line and "cookie route was tried" not in line
+    RL._CTX["tried"] = []                                                                                      # FOLLOW-UP 76: a REFUSED read keeps what it tried (its retry is the same read); this is a NEW read with nothing tried
     RL.set_trigger("ROUTE_FAILED", needs=("cookie", "archive"))                                                # none recorded: BOTH are named
     ok2, line2 = RL.judge_call("collect", "a/b", 5)
     assert not ok2 and "cookie and archive route was tried" in line2
@@ -392,7 +393,7 @@ def test_a_module_first_imported_during_a_sweep_is_removed_again(tmp_path):
 def _chain_problem(tmp_path, monkeypatch, body):
     from contentintel import config_audit as CA
     (tmp_path / "contentintel").mkdir(exist_ok=True)
-    (tmp_path / "contentintel" / "m.py").write_text("def f(cfg):\n    open('x.yaml')\n" + body)
+    (tmp_path / "contentintel" / "m.py").write_text("import yaml\n\n\ndef f():\n    cfg = yaml.safe_load(open('x.yaml'))\n" + body)          # FOLLOW-UP 76: the mapping must COME from a yaml load (a bare parameter proves nothing)
     monkeypatch.setattr(CA, "RAW_READS", {("x.yaml", "a.depth"): "contentintel/m.py"})
     return CA.raw_read_problems(tmp_path)
 
