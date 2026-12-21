@@ -146,10 +146,26 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job test ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
 
   sabotage-plan:
     if: ${{ inputs.sabotage && !inputs.sabotage_full }}
@@ -171,20 +187,42 @@ jobs:
           bad = [c for c in chunks if not re.fullmatch(r"(?:[1-9]|1[0-2])/12", c)]
           if bad:
               print(f"::error::not a slice of the 12: {', '.join(bad)} (write them like 1/12,2/12,3/12,4/12)")
+              if os.environ.get("GITHUB_STEP_SUMMARY"):
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                      fh.write("not a slice of the 12: " + ", ".join(bad) + "\n")
               sys.exit(1)
           chunks = sorted(dict.fromkeys(chunks), key=lambda c: int(c.split("/")[0]))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("chunks=" + json.dumps(chunks) + "\n")
           print("slices to run:", ", ".join(chunks))
+          if os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("slices to run: " + ", ".join(chunks) + "\n")
           PY
       - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job sabotage-plan ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
 
   sabotage-updated:
     needs: sabotage-plan
@@ -224,15 +262,34 @@ jobs:
           SABOTAGE_SET: updated
           SABOTAGE_CHUNK: ${{ matrix.chunk }}
           SABOTAGE_WORKERS: "4"
-        run: python tests/sabotage/run_observatory_sabotage.py
+        run: |
+          set -u
+          python tests/sabotage/run_observatory_sabotage.py 2>&1 | bash .github/scripts/result-first-tee.sh
+          exit "${PIPESTATUS[0]}"
       - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job sabotage-updated ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
 
   sabotage-full-observatory:
     if: ${{ inputs.sabotage_full }}
@@ -272,7 +329,10 @@ jobs:
           SABOTAGE_WORKERS: "4"
           SABOTAGE_SLICE_JSON: slice-out/slice.json
           SABOTAGE_CATCH_JSON: slice-out/catch_map.json     # FOLLOW-UP 37 item 13: which test file caught each bug; committed as tests/sabotage/catch_map.json it makes the next run walk each bug's own catching file first
-        run: python tests/sabotage/run_observatory_sabotage.py
+        run: |
+          set -u
+          python tests/sabotage/run_observatory_sabotage.py 2>&1 | bash .github/scripts/result-first-tee.sh
+          exit "${PIPESTATUS[0]}"
       - name: Keep this slice's counts for the totals job
         if: always()
         uses: actions/upload-artifact@v6
@@ -287,10 +347,26 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job sabotage-full-observatory ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
 
   sabotage-full-main:
     if: ${{ inputs.sabotage_full }}
@@ -337,7 +413,10 @@ jobs:
           SABOTAGE_CHUNK: ${{ matrix.chunk }}
           SABOTAGE_WORKERS: "4"
           SABOTAGE_SLICE_JSON: slice-out/slice.json
-        run: python tests/sabotage/run_sabotage.py
+        run: |
+          set -u
+          python tests/sabotage/run_sabotage.py 2>&1 | bash .github/scripts/result-first-tee.sh
+          exit "${PIPESTATUS[0]}"
       - name: Keep this slice's counts for the totals job
         if: always()
         uses: actions/upload-artifact@v6
@@ -350,10 +429,26 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job sabotage-full-main ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
   sabotage-full-total:
     if: ${{ always() && inputs.sabotage_full }}
     needs: [sabotage-full-main, sabotage-full-observatory]
@@ -397,7 +492,61 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job sabotage-full-total ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
+
+  verdict:
+    if: ${{ always() }}
+    needs: [test, sabotage-plan, sabotage-updated, sabotage-full-observatory, sabotage-full-main, sabotage-full-total]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Name every job that failed or was skipped because an earlier job failed
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 .github/scripts/needs-verdict.py 2>&1 | bash .github/scripts/result-first-tee.sh
+          exit "${PIPESTATUS[0]}"
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job verdict ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY

@@ -70,6 +70,7 @@ jobs:
           ffmpeg -version | head -1
 
       - name: Install Lightpanda (bake-off engine)
+        id: coe_install_lightpanda_bake_off_engine
         if: inputs.action == 'bakeoff' || inputs.action == 'engine-proof'
         continue-on-error: true
         run: |
@@ -80,6 +81,7 @@ jobs:
           LIGHTPANDA_DISABLE_TELEMETRY=true "$HOME/bin/lightpanda" version
 
       - name: Install Obscura (bake-off engine)
+        id: coe_install_obscura_bake_off_engine
         if: inputs.action == 'bakeoff'
         continue-on-error: true
         run: |
@@ -90,6 +92,7 @@ jobs:
           "$HOME/bin/obscura" --help | head -5
 
       - name: Install agent-browser (bake-off engine, public pages only)
+        id: coe_install_agent_browser_bake_off_engine_pu
         if: inputs.action == 'bakeoff' || inputs.action == 'agent-browser-trial' || inputs.action == 'engine-proof'
         continue-on-error: true
         run: |
@@ -148,6 +151,7 @@ jobs:
           espeak-ng -w data/_probe/probe_speech.wav "This is a test of the transcription chain. One, two, three." && ls -la data/_probe/probe_speech.wav
 
       - name: Install the local transcription backup (Faster-Whisper)
+        id: coe_install_the_local_transcription_backup_f
         if: inputs.action != 'bakeoff' && inputs.action != 'agent-browser-trial' && inputs.action != 'engine-proof'
         continue-on-error: true
         run: pip install "faster-whisper==1.1.1" "av==13.1.0"          # a pinned, compatible pair: the unpinned install broke with "unexpected keyword argument metadata_errors"
@@ -216,7 +220,23 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job stage ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY

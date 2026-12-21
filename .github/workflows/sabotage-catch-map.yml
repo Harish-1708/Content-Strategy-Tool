@@ -120,7 +120,7 @@ jobs:
           import re, yaml                                                                          # FOLLOW-UP 71 item 19: the COMPLETE slice set is the number of chunks the full sabotage job runs; a partial set is named, not passed
           try:
               _wf = yaml.safe_load(open(".github/workflows/tests.yml"))
-              expected = next(len(j["strategy"]["matrix"]["chunk"]) for j in _wf["jobs"].values() if "run_observatory_sabotage" in json.dumps(j))
+              expected = next(len(j["strategy"]["matrix"]["chunk"]) for j in _wf["jobs"].values() if "sabotage-obs-slice-" in json.dumps(j) and isinstance(j.get("strategy", {}).get("matrix", {}).get("chunk"), list))          # FOLLOW-UP 72 item 19: the job that UPLOADS the sabotage-obs-slice-N artifacts and its literal chunk list (8), never the length of the matrix expression text (that was 51)
           except Exception:
               expected = 8
           have = sorted({int(m.group(1)) for d in glob.glob("obs-slices/*") for m in [re.search(r"sabotage-obs-slice-(\d+)$", d)] if m})
@@ -170,18 +170,19 @@ jobs:
             if bash .github/scripts/push-with-retry.sh && [ "$(git rev-parse HEAD)" = "$(git ls-remote origin HEAD | cut -c1-40)" ]; then saved="$(git rev-parse --short HEAD)"; else saved="FAILED"; fi
           fi
           rc=0
-          {
-            case "$state:$saved" in
-              merged:FAILED|partial:FAILED) echo "CATCH MAP VERDICT: FAILED (the merge was made but the save commit could not be verified on the remote; the merged map is in the unsaved-data artifact)"; rc=1 ;;
-              merged:no) echo "CATCH MAP VERDICT: FAILED (merged, but no change reached the index: nothing to save was not expected here)"; rc=1 ;;
-              merged:*) echo "CATCH MAP VERDICT: PASSED (merged and saved: save commit $saved verified on the remote)" ;;
-              identical:*) echo "CATCH MAP VERDICT: PASSED (identical merge, files untouched, no save commit needed)" ;;
-              partial:*) echo "CATCH MAP VERDICT: PARTLY (an incomplete slice set was merged; save commit: $saved; run the full sabotage Tests again for the missing slices)"; rc=1 ;;
-              noop:*) echo "CATCH MAP VERDICT: PARTLY (no-op, nothing merged; this run ends red on purpose so it is never read as a pass)"; rc=1 ;;
-              download_failed:*) echo "CATCH MAP VERDICT: FAILED (the slice maps could not be downloaded)"; rc=1 ;;
-              *) echo "CATCH MAP VERDICT: FAILED (the merge step did not finish: state '$state')"; rc=1 ;;
-            esac
-          } | bash .github/scripts/result-first-tee.sh
+          remote_ok="no"
+          if [ "$(git rev-parse HEAD)" = "$(git ls-remote origin HEAD | cut -c1-40)" ] && git diff --quiet HEAD -- tests/sabotage/catch_map.json tests/sabotage/catch_map_source.json; then remote_ok="yes"; fi
+          case "$state:$saved" in
+            merged:FAILED|partial:FAILED) verdict="CATCH MAP VERDICT: FAILED (the merge was made but the save commit could not be verified on the remote; the merged map is in the unsaved-data artifact)"; rc=1 ;;
+            merged:no) verdict="CATCH MAP VERDICT: FAILED (merged, but no change reached the index: nothing to save was not expected here)"; rc=1 ;;
+            merged:*) verdict="CATCH MAP VERDICT: PASSED (merged and saved: save commit $saved verified on the remote)" ;;
+            identical:*) if [ "$remote_ok" = "yes" ]; then verdict="CATCH MAP VERDICT: PASSED (identical merge, and the saved files equal the remote head: verified, no save commit needed)"; else verdict="CATCH MAP VERDICT: FAILED (identical merge, but the saved files do not match the remote head, so it cannot be called saved)"; rc=1; fi ;;
+            partial:*) verdict="CATCH MAP VERDICT: PARTLY (an incomplete slice set was merged; save commit: $saved; run the full sabotage Tests again for the missing slices)"; rc=1 ;;
+            noop:*) verdict="CATCH MAP VERDICT: PARTLY (no-op, nothing merged; this run ends red on purpose so it is never read as a pass)"; rc=1 ;;
+            download_failed:*) verdict="CATCH MAP VERDICT: FAILED (the slice maps could not be downloaded)"; rc=1 ;;
+            *) verdict="CATCH MAP VERDICT: FAILED (the merge step did not finish: state '$state')"; rc=1 ;;
+          esac
+          printf '%s\n' "$verdict" | bash .github/scripts/result-first-tee.sh          # the verdict is printed from the main shell: the exit status below is NOT lost inside a pipeline subshell (FOLLOW-UP 72 item 19)
           exit $rc
 
       - name: Keep the unsaved data (only when the save failed)
@@ -196,7 +197,23 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job merge ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY

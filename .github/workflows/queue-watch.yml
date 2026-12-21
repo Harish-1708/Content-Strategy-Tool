@@ -27,7 +27,7 @@ jobs:
           . .github/scripts/qapi.sh
           since="$(date -u -d '48 hours ago' +%Y-%m-%dT%H:%M:%SZ)"
           mkdir -p "$RUNNER_TEMP/qw"; : > "$RUNNER_TEMP/qw/apifail.txt"; : > "$RUNNER_TEMP/qw/lost.txt"; : > "$RUNNER_TEMP/qw/requeue.txt"; echo "$since" > "$RUNNER_TEMP/qw/since.txt"
-          runs="$(qapi "repos/$REPO/actions/runs?status=cancelled&per_page=100&created=>=$since" --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at] | @tsv')"
+          runs="$(qapi "repos/$REPO/actions/runs?status=cancelled&per_page=100&created=>=$since" --paginate --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at] | @tsv')"
           lost=0
           . .github/scripts/group-of.sh
           while IFS=$'\t' read -r id name num event created; do
@@ -62,16 +62,20 @@ jobs:
           . .github/scripts/group-of.sh          # group_of FILE EVENT BRANCH: the workflow's real concurrency group for that run
           . .github/scripts/qapi.sh
           now="$(date -u +%s)"
-          running="$(qapi "repos/$REPO/actions/runs?status=in_progress&per_page=50" --jq '.workflow_runs[] | [.name, .run_number, .event, .head_branch] | @tsv')"
+          running="$(qapi "repos/$REPO/actions/runs?status=in_progress&per_page=50" --paginate --jq '.workflow_runs[] | [.name, .run_number, .event, .head_branch] | @tsv')"
           nrun=0; [ -n "$running" ] && nrun="$(printf '%s\n' "$running" | grep -c .)"
           # FOLLOW-UP 63 item 4 (root cause): a run can wait with NO lock holder because the ACCOUNT is out of runners (about 20 jobs at once). A full sabotage run starts one job per slice, so the jobs in progress are counted here, not only the runs.
           limit="${RUNNER_LIMIT:-20}"; njobs=0
-          for rid in $(qapi "repos/$REPO/actions/runs?status=in_progress&per_page=50" --jq '.workflow_runs[].id' 2>/dev/null); do
-            j="$(qapi "repos/$REPO/actions/runs/$rid/jobs?per_page=100" --jq '[.jobs[] | select(.status == "in_progress")] | length')"
+          for rid in $(qapi "repos/$REPO/actions/runs?status=in_progress&per_page=50" --paginate --jq '.workflow_runs[].id' 2>/dev/null); do
+            j="$(qapi "repos/$REPO/actions/runs/$rid/jobs?per_page=100" --paginate --jq '[.jobs[] | select(.status == "in_progress")] | length' | awk '{n += $1} END {print n + 0}')"
             njobs=$((njobs + ${j:-0}))
           done
           echo "  runner load: $njobs job(s) in progress across $nrun run(s); the account runs about $limit jobs at once." | tee -a "$RUNNER_TEMP/qw/stall.txt"
-          waiting="$(qapi "repos/$REPO/actions/runs?status=queued&per_page=50" --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at, .head_branch] | @tsv')"
+          waiting=""          # FOLLOW-UP 72 item 13: every status a run can wait in (queued, waiting for approval or an environment, pending), all pages
+          for st in queued waiting pending; do
+            part="$(qapi "repos/$REPO/actions/runs?status=$st&per_page=50" --paginate --jq '.workflow_runs[] | [.id, .name, .run_number, .event, .created_at, .head_branch] | @tsv')"
+            [ -n "$part" ] && waiting="$(printf '%s\n%s' "$waiting" "$part" | grep .)"
+          done
           stalled=0
           while IFS=$'\t' read -r id name num event created br; do
             [ -z "${id:-}" ] && continue
@@ -81,8 +85,8 @@ jobs:
             if [ "$age" -lt 20 ]; then echo "  waiting: $name #$num ($event) queued $age min: normal wait, under 20 minutes." | tee -a "$RUNNER_TEMP/qw/stall.txt"; continue; fi
             stalled=$((stalled + 1))
             holder="$(printf '%s\n' "$running" | while IFS=$'\t' read -r rn rnum rev rbr; do f2="$(grep -lx "name: $rn" .github/workflows/*.yml 2>/dev/null | head -1)"; [ "$group" != "none" ] && [ "$(group_of "$f2" "$rev" "${rbr:-main}")" = "$group" ] && echo "$rn #$rnum ($rev)"; done | head -1)"
-            if [ "$njobs" -ge "$limit" ]; then v="RUNNER CAPACITY: $njobs job(s) are in progress and the account runs about $limit at once, so this run waits for a free runner, not for a lock. The usual cause is a full sabotage run (one job per slice): wait for it, or start it with a smaller slices_at_once next time."
-            elif [ -n "$holder" ]; then v="HOLDER FOUND: it waits behind $holder, which holds the $group queue$( [ "$(group_exact "$group")" = "no" ] && echo " (the sabotage/plain part of the Tests group is not visible through the API: this is the holder of the same resolved group prefix, not proven to be the exact group)") (one running + one waiting; a further dispatch cancels the waiting one). Wait for it, or cancel it if it is stuck."
+            if [ -n "$holder" ]; then v="HOLDER FOUND: it waits behind $holder, which holds the $group queue$( [ "$(group_exact "$group")" = "no" ] && echo " (the sabotage/plain part of the Tests group is not visible through the API: this is the holder of the same resolved group prefix, not proven to be the exact group)") (one running + one waiting; a further dispatch cancels the waiting one). Wait for it, or cancel it if it is stuck."
+            elif [ "$njobs" -ge "$limit" ]; then v="RUNNER CAPACITY: $njobs job(s) are in progress and the account runs about $limit at once, so this run waits for a free runner, not for a lock. The usual cause is a full sabotage run (one job per slice): wait for it, or start it with a smaller slices_at_once next time."
             elif [ "$nrun" = "0" ]; then v="NO HOLDER: no run in this repository is in progress, so this run is waiting on GitHub itself (runner capacity or an incident), not on a lock here. Check githubstatus.com; cancel this run and dispatch it once more if it is still queued after 15 more minutes."
             else v="NO LOCK HOLDER among the $nrun run(s) in progress (group $group): it waits for a free runner (the repository's parallel job limit may be used by the Tests slices). It starts when one finishes."
             fi
@@ -103,6 +107,10 @@ jobs:
             if [ "$(api_failures)" != "0" ]; then echo "RESULT: PARTLY, NOT the expected result: the queue could not be read in full ($(api_failures) GitHub API call(s) failed): this is NOT 'no run waiting'."; api_partly_line; echo "::warning title=Queue could not be read::$(api_failures) API call(s) failed"; elif [ -z "$waiting" ]; then echo "RESULT: no run is waiting in the queue now."; else echo "RESULT: $stalled waiting run(s) over 20 minutes; $nrun run(s) in progress."; fi
             echo '```'; cat "$RUNNER_TEMP/qw/stall.txt"; echo '```'
           } | bash .github/scripts/result-first-tee.sh > /dev/null          # the summary block only: the same lines were already printed to the log above
+          if [ "$(api_failures)" != "0" ]; then          # FOLLOW-UP 72 item 13: PARTLY is not green: the job fails, so a queue that could not be read in full never shows a green tick
+            echo "::error title=Queue could not be read in full::$(api_failures) GitHub API call(s) failed: this verdict is PARTLY and the job fails on purpose"
+            exit 1
+          fi
       - name: Start a lost SCHEDULED run again (one at a time) and print the result first
         if: ${{ always() && (github.event_name != 'schedule' || github.event.schedule == '41 5 * * *') }}
         env:
@@ -131,11 +139,31 @@ jobs:
             cat "$RUNNER_TEMP/qw/lost.txt"
             echo '```'
           } | bash .github/scripts/result-first-tee.sh > /dev/null          # the summary block only: the same lines were already printed to the log above
+          if [ "$(api_failures)" != "0" ]; then
+            echo "::error title=Lost-run list could not be read in full::$(api_failures) GitHub API call(s) failed: this verdict is PARTLY and the job fails on purpose"
+            exit 1
+          fi
       - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
         run: |
           if [ "$JOB_STATUS" != "success" ]; then
             echo "RESULT: job watch ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          PY
