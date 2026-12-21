@@ -359,6 +359,10 @@ def test_the_workflow_is_scheduled_daily_commits_only_the_two_generated_files_an
     steps = wf["jobs"]["health"]["steps"]
     save = next(s for s in steps if s.get("name", "").startswith("Save the generated lists"))["run"]
     assert "add_each data/_shared/provider_health.json data/_shared/ai_rankings.json" in save and "git add -f data" not in save.replace("git add -f \"$f\"", "")
+    _line = next(l for l in save.splitlines() if l.strip().startswith("add_each data/"))
+    _n = len(_line.split("#")[0].split()) - 1
+    _name = next(s for s in steps if s.get("name", "").startswith("Save the generated lists"))["name"]
+    assert f"these {['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][_n]} files" in _name and "data/_shared/ai_usage.json" in _line          # the step is named for exactly the number of files it commits
     assert "push-with-retry.sh" in save and "health_message.txt" in save and "::error title=Save failed::" in Path(".github/scripts/push-with-retry.sh").read_text(encoding="utf-8")
     probe = next(s for s in steps if s.get("name") == "Probe, score and decide")["run"]
     assert "python -u -m contentintel ai health --live" in probe and any(s.get("uses") == "./.github/actions/ai-pool" for s in steps)

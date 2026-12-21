@@ -118,7 +118,7 @@ def test_the_billing_ledger_totals_each_provider_and_job_for_today_and_the_month
     assert rep["today"]["groq"]["requests"] == 4 and rep["today"]["groq"]["tokens"] == 650 and rep["today"]["groq"]["lanes"]["foundation_json"]["requests"] == 3 and "cohere" not in rep["today"]
     assert rep["month_totals"]["cohere"]["failures"] == 1 and rep["month_totals"]["groq"]["requests"] == 4 and rep["month_totals"]["groq"]["cost_usd"] == 0.0
     lines = U.billing_lines(rep, reg)
-    assert lines[0] == "Billing ledger, today (2026-11-19): 4 request(s), $0.0000" and "groq: 4 request(s) of" in lines[1] and "by job: foundation_json 3, claim_verify_json 1" in lines[1]
+    assert lines[0].startswith("Billing ledger, today (2026-11-19, UTC day") and lines[0].endswith("): 4 request(s), $0.0000") and "groq: 4 request(s) of" in lines[1] and "by job: foundation_json 3, claim_verify_json 1" in lines[1]
     assert lines[2].startswith("Billing ledger, this month (2026-11): 5 request(s)")
 
 
