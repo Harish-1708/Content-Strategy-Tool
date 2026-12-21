@@ -7,17 +7,27 @@
  "BuyItForLife": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-20"
+  "last": "2026-12-21"
+ },
+ "Cozy": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-21"
  },
  "GiftIdeas": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-20"
+  "last": "2026-12-21"
  },
  "clothing": {
   "dropped": 0,
   "kept": 0,
   "last": "2026-12-19"
+ },
+ "femalefashionadvice": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-21"
  },
  "frugalmalefashion": {
   "dropped": 0,
@@ -32,12 +42,12 @@
  "hoodies": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-19"
+  "last": "2026-12-21"
  },
  "malefashionadvice": {
   "dropped": 30,
   "kept": 8,
-  "last": "2026-12-20"
+  "last": "2026-12-21"
  },
  "malelifestyle": {
   "dropped": 0,

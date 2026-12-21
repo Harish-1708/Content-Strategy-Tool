@@ -10123,22 +10123,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 5,
+   "consecutive_successes": 7,
    "history": [
-    {
-     "at": "2026-12-13T08:53:58Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-13T08:53:58Z",
-     "code": "",
-     "items": 1,
-     "ms": 1214,
-     "ok": true
-    },
     {
      "at": "2026-12-13T08:53:58Z",
      "code": "",
@@ -11524,6 +11510,20 @@
      "items": 1,
      "ms": 1316,
      "ok": true
+    },
+    {
+     "at": "2026-12-21T02:54:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 758,
+     "ok": true
+    },
+    {
+     "at": "2026-12-21T02:59:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 1410,
+     "ok": true
     }
    ],
    "last_error": {
@@ -11531,7 +11531,7 @@
     "code": "RATE_LIMITED",
     "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-20T14:46:05Z",
+   "last_success": "2026-12-21T02:59:13Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -12035,30 +12035,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 3,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-19T15:12:55Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-19T15:13:15Z",
-     "code": "",
-     "items": 1,
-     "ms": 2462,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T15:13:27Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-19T15:13:27Z",
      "code": "UPSTREAM_BROKEN",
@@ -13437,14 +13416,35 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-21T02:54:27Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-21T02:54:27Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-21T02:58:19Z",
+     "code": "",
+     "items": 1,
+     "ms": 45392,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-20T14:46:05Z",
+    "at": "2026-12-21T02:54:27Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
+    "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-20T14:39:13Z",
+   "last_success": "2026-12-21T02:58:19Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
@@ -18580,15 +18580,8 @@
   "ai:requesty|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 5,
+   "consecutive_successes": 6,
    "history": [
-    {
-     "at": "2026-12-07T11:05:08Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-07T11:05:33Z",
      "code": "TIMEOUT",
@@ -19981,6 +19974,13 @@
      "items": 1,
      "ms": 45747,
      "ok": true
+    },
+    {
+     "at": "2026-12-21T02:59:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 45616,
+     "ok": true
     }
    ],
    "last_error": {
@@ -19988,7 +19988,7 @@
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-20T06:01:08Z",
+   "last_success": "2026-12-21T02:59:27Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:requesty",

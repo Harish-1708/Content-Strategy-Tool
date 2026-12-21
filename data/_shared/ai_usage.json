@@ -12044,6 +12044,93 @@
     "tokens_in": 2889,
     "tokens_out": 5103
    }
+  },
+  "2026-12-21": {
+   "groq": {
+    "by_lane": {
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 2421
+     },
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 542
+     }
+    },
+    "by_model": {
+     "openai/gpt-oss-120b": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens_in": 1838,
+      "tokens_out": 1125
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 2168,
+    "requests": 2,
+    "tokens_in": 1838,
+    "tokens_out": 1125
+   },
+   "kilo": {
+    "by_lane": {
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 3921
+     },
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1652
+     }
+    },
+    "by_model": {
+     "kilo-auto/free": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 143,
+      "tokens_out": 700
+     },
+     "nvidia/nemotron-3.5-super-vl:free": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens_in": 1153,
+      "tokens_out": 3577
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 2,
+    "latency_ms": 101890,
+    "requests": 3,
+    "tokens_in": 1296,
+    "tokens_out": 4277
+   },
+   "requesty": {
+    "by_lane": {
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 3195
+     }
+    },
+    "by_model": {
+     "requesty/google/gemma-4-31b-it": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 1609,
+      "tokens_out": 1586
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 45616,
+    "requests": 1,
+    "tokens_in": 1609,
+    "tokens_out": 1586
+   }
   }
  }
 }
