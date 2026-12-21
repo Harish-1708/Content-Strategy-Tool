@@ -630,7 +630,7 @@ def test_two_loaders_with_the_same_function_name_are_judged_one_by_one(tmp_path)
 def test_the_middle_entry_of_a_long_list_is_swept_too():
     from contentintel import config_audit as CA
     paths = [p for p, _v in CA._leaves({"k": list(range(9))}) if len(p) == 2]
-    assert [p[1] for p in paths] == [0, 1, 2, 4, 8]                       # first three, the MIDDLE (index 4) and the last
+    assert [p[1] for p in paths] == list(range(9))                        # FOLLOW-UP 74 item 14: EVERY entry (the old first-three/middle/last sample let entry 3 go unproved)
 
 
 def test_a_middle_list_entry_that_no_loader_reads_is_named_unread(tmp_path):
@@ -832,7 +832,8 @@ def test_a_module_is_the_writer_of_the_file_its_write_is_aimed_at_not_of_one_it_
         "mix.py": "import json\n\n\ndef sync(p):\n    old = json.loads((p / 'source.json').read_text())\n    (p / 'result.json').write_text(json.dumps(old))\n",
         "viavar.py": "import json\n\n\ndef keep(p, d):\n    target = p / 'held.json'\n    target.write_text(json.dumps(d))\n",
         "viaconst.py": "import json\nNAME = 'named.jsonl'\n\n\ndef keep(p, d):\n    out = open(p / NAME, 'a')\n    out.write(json.dumps(d))\n",
-        "reads.py": "import json\n\n\ndef look(p):\n    x = json.loads((p / 'only_read.json').read_text())\n    print(x)\n"})
+        "reads.py": "import json\n\n\ndef look(p):\n    x = json.loads((p / 'only_read.json').read_text())\n    print(x)\n",
+        "main.py": "from . import mix, viavar, viaconst, reads\n\n\ndef main(p):\n    mix.sync(p)\n    viavar.keep(p, {})\n    viaconst.keep(p, {})\n    reads.look(p)\n"})
     assert WA._derived_trace_names("mix") == {"result.json"}                              # the old rule also named source.json
     assert WA._derived_trace_names("viavar") == {"held.json"}
     assert WA._derived_trace_names("viaconst") == {"named.jsonl"}
@@ -840,7 +841,7 @@ def test_a_module_is_the_writer_of_the_file_its_write_is_aimed_at_not_of_one_it_
 
 
 def _trace_world(tmp_path, monkeypatch, data_files):
-    WA = _wa(tmp_path, monkeypatch, {"w.py": "import json\n\n\ndef save(p, d):\n    (p / 'made.json').write_text(json.dumps(d))\n"})
+    WA = _wa(tmp_path, monkeypatch, {"w.py": "import json\n\n\ndef save(p, d):\n    (p / 'made.json').write_text(json.dumps(d))\n", "main.py": "from . import w\n\n\ndef main(p):\n    return w.save(p, {})\n"})
     data = tmp_path / "data"
     for rel, text, age_days in data_files:
         f = data / rel
@@ -877,7 +878,7 @@ def test_a_file_that_is_not_a_record_store_fails_the_schema_proof(tmp_path, monk
 
 
 def test_a_jsonl_trace_needs_every_line_to_be_a_json_object(tmp_path, monkeypatch):
-    WA = _wa(tmp_path, monkeypatch, {"w.py": "def keep(p):\n    open(p / 'log.jsonl', 'a').write('x')\n"})
+    WA = _wa(tmp_path, monkeypatch, {"w.py": "def keep(p):\n    open(p / 'log.jsonl', 'a').write('x')\n", "main.py": "from . import w\n\n\ndef main(p):\n    return w.keep(p)\n"})
     data = tmp_path / "data"
     data.mkdir()
     (data / "log.jsonl").write_text('{"a": 1}\n{"b": 2}\n', encoding="utf-8")

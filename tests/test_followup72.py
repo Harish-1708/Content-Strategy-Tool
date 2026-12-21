@@ -824,7 +824,7 @@ def test_a_function_that_only_calls_itself_is_dead_and_a_caller_in_the_same_modu
 def test_the_allow_list_is_pinned_and_every_entry_has_an_owner_and_an_unexpired_date():
     from contentintel import wiring_audit as WA
     entries = WA._function_entries()
-    assert len(entries) == 43, sorted(entries)                                      # FOLLOW-UP 73: 39 -> 38 -> 43: 38 because apify_gateway.reset_run is now WIRED (RL.reset_run calls it at every production run start, item 9), so its test-hook entry went stale and was removed; AND 5 pending entries were added for definitions the stricter detection newly found dead (owner decision pending); a new allowed definition is a decision: change this number on purpose
+    assert len(entries) == 42, sorted(entries)                                      # FOLLOW-UP 74: 43 -> 42 (observatory.social_profiles.build_reader is wired: commands.py calls it through SP, a name bound to two modules in one file that the audit used to read as one). FOLLOW-UP 73: 39 -> 38 -> 43: 38 because apify_gateway.reset_run is now WIRED (RL.reset_run calls it at every production run start, item 9), so its test-hook entry went stale and was removed; AND 5 pending entries were added for definitions the stricter detection newly found dead (owner decision pending); a new allowed definition is a decision: change this number on purpose
     assert all(o and e for o, e in entries.values())
     assert WA.allow_list_problems(WA.dead_functions(), today="2026-12-20") == []
     assert {"canon.is_medical_disclosure", "route_ladder.reset_provenance", "story_refresh.compare"} <= set(entries)
@@ -858,7 +858,8 @@ def test_a_file_name_a_module_only_reads_does_not_make_it_the_writer(tmp_path, m
     WA = _mini_pkg(tmp_path, monkeypatch, {
         "writer.py": "import json\n\nFILE = 'made.json'\n\n\ndef save(d, p):\n    (p / FILE).write_text(json.dumps(d))\n",
         "reader.py": "import json\n\n\ndef load(p):\n    return json.loads((p / 'made.json').read_text())\n",
-        "inline.py": "def keep(p):\n    open(p / 'kept.jsonl', 'a').write('x')\n"})
+        "inline.py": "def keep(p):\n    open(p / 'kept.jsonl', 'a').write('x')\n",
+        "main.py": "from . import writer, reader, inline\n\n\ndef main(p):\n    writer.save({}, p)\n    reader.load(p)\n    inline.keep(p)\n"})          # FOLLOW-UP 74 item 18: only a write in a function something live CALLS makes a claim
     assert WA._derived_trace_names("writer") == {"made.json"}
     assert WA._derived_trace_names("reader") == set()                               # the old rule listed it as a writer too
     assert WA._derived_trace_names("inline") == {"kept.jsonl"}

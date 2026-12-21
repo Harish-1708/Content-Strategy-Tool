@@ -275,6 +275,7 @@ def test_the_wiring_audit_flags_a_module_only_tests_call_and_names_the_live_call
     (pkg / "dead.py").write_text("X = 1\n")
     (pkg / "caller.py").write_text("from . import live\nlive.X\n")
     (tests / "test_x.py").write_text("from contentintel import dead\ndead.X\n")
+    (gh / "w.yml").write_text("jobs:\n  a:\n    steps:\n      - run: python -m contentintel.caller\n")      # FOLLOW-UP 74 item 16: a module is WIRED only when a workflow reaches it
     monkeypatch.setattr(WA, "ROOT", tmp_path)
     monkeypatch.setattr(WA, "PKG", pkg)
     rows, bad = WA.audit(tmp_path / "data")
