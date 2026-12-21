@@ -5885,1229 +5885,11 @@
    "url": "https://www.reddit.com/r/jobudstories/comments/1py58d7/meeting_a_neighbor/"
   }
  ],
- "judged_this_run": 25,
+ "judged_this_run": 44,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "pending": [
-  {
-   "mech": {
-    "emotion": "Curiosity and wonder; makes product creation feel magical and accessible.",
-    "fit": 0.92,
-    "format": "Vertical short-form video that animates a static product photo using AI motion tools (parallax, subtle movement, sparkle",
-    "hook": "Text overlay promising a transformation: 'AI Turned This [Product] Photo into a Video' plus a CTA asking viewers if they want to replicate it.",
-    "music_feel": "Light, magical, clean instrumental with subtle chime/sparkle SFX and a steady, u",
-    "occasions": [
-     "product launch",
-     "holiday sale",
-     "new collection drop",
-     "small business promo",
-     "back-to-school",
-     "gift season"
-    ],
-    "structure": "Static product image -> AI-animated reveal with motion and sparkle effects -> loop back to still or end on product shot -> text CTA.",
-    "why": "The mechanism is a technique (AI photo-to-video animation) rather than a subject, so any brand can swap the product and occasion while keeping the same hook and structure."
-   },
-   "ref": {
-    "id": "youtube-2be48aef",
-    "scout": {
-     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
-     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
-     "lane": "transfer",
-     "parent": "",
-     "query": "dynamic product visual montage"
-    },
-    "signals": {
-     "comments": 28,
-     "likes": 1880,
-     "views": 206342
-    },
-    "source": "youtube",
-    "text": "Want to make a product video like this?",
-    "title": "AI Turned This Bag Photo into a Video  👜✨",
-    "url": "https://www.youtube.com/watch?v=ESqMeE47m2M"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Empowerment and curiosity; the viewer feels they can immediately replicate the t",
-    "fit": 0.95,
-    "format": "Creator-led short tutorial / process breakdown (on-camera or voiceover demonstrating a technique)",
-    "hook": "Direct problem-solution question paired with a promise to explain everything ('How to make a dynamic short edit? I explain it all')",
-    "music_feel": "Rhythmic, clean, and paced to match editing cuts—upbeat instrumental with clear ",
-    "occasions": [
-     "Back-to-school",
-     "Product launch",
-     "Seasonal campaign",
-     "Brand awareness",
-     "Evergreen educational content"
-    ],
-    "structure": "Hook/problem → Quick teaser of the result → Step-by-step walkthrough → Recap → Channel CTA",
-    "why": "The teach-a-quick-skill tutorial mechanism is universally reusable because any brand can adapt it to explain something valuable in its own category."
-   },
-   "ref": {
-    "id": "youtube-4df397eb",
-    "scout": {
-     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
-     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
-     "lane": "transfer",
-     "parent": "",
-     "query": "dynamic product visual montage"
-    },
-    "signals": {
-     "comments": 28,
-     "likes": 55,
-     "views": 1043
-    },
-    "source": "youtube",
-    "text": "Rejoignez cette chaîne pour bénéficier d'avantages exclusifs :",
-    "title": "Comment faire un montage vidéo dynamique et court? Je vous explique tout! nKo",
-    "url": "https://www.youtube.com/watch?v=o_xiUMci1os"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Amusement mixed with secondhand embarrassment and relatability—everyone has zone",
-    "fit": 0.9,
-    "format": "Short-form clip cut from a longer business-pitch reality show, isolating one Q&A exchange between a founder and an inves",
-    "hook": "A high-stakes, jargon-heavy presentation is suddenly interrupted by a dead-simple, almost naive question ('What's in the food?'), creating an expectation-subver",
-    "music_feel": "Dramatic reality-TV underscore that abruptly cuts or dips for comedic timing, le",
-    "occasions": [
-     "product launches",
-     "explainer videos",
-     "B2B sales pitches",
-     "customer onboarding",
-     "team meetings",
-     "industry conferences"
-    ],
-    "structure": "Setup (founder delivers complex pitch) → Interruption (investor asks a basic question) → Beat of silence/awkward reaction → Punchline (founder/investor reactions reveal the absurdity).",
-    "why": "The mechanism of contrasting expert complexity with a childlike simplicity question is industry-agnostic and works for any brand explaining a product or service."
-   },
-   "ref": {
-    "id": "youtube-2c9512af",
-    "scout": {
-     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
-     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
-     "lane": "explore",
-     "parent": "",
-     "query": "snack brand founder story interview"
-    },
-    "signals": {
-     "comments": 6848,
-     "likes": 327271,
-     "views": 14237071
-    },
-    "source": "youtube",
-    "text": "Click here to subscribe: https://www.youtube.com/c/sharktankindia",
-    "title": "Pitcher की Presentation के बाद Aman ने पूछा ‘Khaane Me Kya Hai?’ | Shark Tank India S3 | Full Pitch",
-    "url": "https://www.youtube.com/watch?v=feqafo-7Dok"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Awe, disbelief, and aspirational inspiration (the underdog 'if they can, I can' ",
-    "fit": 0.92,
-    "format": "Short-form underdog founder origin story / business case study (vertical video, B-roll or talking head with bold text ov",
-    "hook": "One-sentence contrast between a shockingly humble starting wage (₹90/month) and an outrageous current scale (₹5,000 crore), punctuated by disbelief emojis",
-    "music_feel": "Dramatic, rising instrumental with cinematic or motivational undertones; tension",
-    "occasions": [
-     "Entrepreneurship motivation",
-     "Founder stories",
-     "Underdog vs incumbent campaigns",
-     "New Year / fresh-start content",
-     "Independence Day or local pride moments",
-     "Business anniversary or milestone posts"
-    ],
-    "structure": "Specific humble origin → early struggle → scaling milestones → direct triumph over established incumbents, compressed into a short emotional arc",
-    "why": "The mechanism is a contrast-driven underdog arc that any brand can reuse by swapping in its own founder's modest start and current market position."
-   },
-   "ref": {
-    "id": "youtube-ea666d5f",
-    "scout": {
-     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
-     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
-     "lane": "explore",
-     "parent": "",
-     "query": "snack brand founder story interview"
-    },
-    "signals": {
-     "comments": 1058,
-     "likes": 407450,
-     "views": 9302315
-    },
-    "source": "youtube",
-    "text": "A 15-year-old boy earning ₹90 a month at a cinema canteen went on to build a ₹5,000 crore snack empire. 😳🥔",
-    "title": "How Balaji Wafers beat Lays and Haldirams🔥",
-    "url": "https://www.youtube.com/watch?v=Xj6Ua-We71M"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Underdog inspiration and aspirational pride; the feeling that ordinary beginning",
-    "fit": 0.92,
-    "format": "Vertical short-form founder origin story: talking-head interview clips mixed with archival photos, B-roll of product/fac",
-    "hook": "A stark contrast question: \"How does someone go from earning ₹3 a day to building a ₹4,000 crore company?\"—extreme low vs. extreme high in one sentence.",
-    "music_feel": "Cinematic motivational score: soft, emotional strings/piano at the start, swelli",
-    "occasions": [
-     "Independence Day",
-     "Republic Day",
-     "New Year",
-     "Diwali",
-     "Founder's birthday",
-     "Entrepreneurship Day",
-     "Graduation season",
-     "Product anniversary"
-    ],
-    "structure": "Chronological rags-to-riches arc: humble origin → early struggle/turning point → first breakthrough → scaling milestones → present-day scale and legacy, each beat marked by a big number or date.",
-    "why": "The rags-to-riches founder arc with numeric milestones is a transferable storytelling skeleton that any brand can layer over its own origin, customer transformation, or product evolution."
-   },
-   "ref": {
-    "id": "youtube-ccc5eb7b",
-    "scout": {
-     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
-     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
-     "lane": "explore",
-     "parent": "",
-     "query": "snack brand founder story interview"
-    },
-    "signals": {
-     "comments": 438,
-     "likes": 48170,
-     "views": 1089098
-    },
-    "source": "youtube",
-    "text": "How does someone go from earning just ₹3 a day to building a ₹4,000 crore company loved by crores of Indians? This video tells the inspiring journey of Chandubhai Virani, founder of Balaji Wafers, one",
-    "title": "From ₹3 a Day to ₹4,000 Crore | Balaji Wafers Founder Chandubhai Virani Story #business #motivation",
-    "url": "https://www.youtube.com/watch?v=BlcFKUvu4JA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity, transparency-driven trust, and quiet pride in how things are built",
-    "fit": 0.92,
-    "format": "Episodic factory-tour / behind-the-scenes documentary short, titled as \"Inside [Category] Factory | Ep. #N ft. [Brand]\"",
-    "hook": "Scale claim plus access promise: \"India's Biggest [Category] Factory\" with founder cameo and episode number to signal serialized insider access",
-    "music_feel": "Clean, rhythmic, mid-tempo industrial-ambient with subtle motivational lift; per",
-    "occasions": [
-     "Product launch",
-     "Brand trust/transparency campaign",
-     "Founder story series",
-     "Health/wellness season",
-     "Gifting season",
-     "B2B wholesale pitch",
-     "Sustainability or quality messaging"
-    ],
-    "structure": "Hook with machinery/scale montage → founder origin snippet → linear walkthrough raw material → production → quality control → packaging → team/culture human moments → founder closing vision",
-    "why": "The factory-tour mechanism transfers to any physical-product brand because it swaps subject for process, using access and scale as the hook rather than category specifics."
-   },
-   "ref": {
-    "id": "youtube-c98bb1e5",
-    "scout": {
-     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
-     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
-     "lane": "explore",
-     "parent": "",
-     "query": "snack brand founder story interview"
-    },
-    "signals": {
-     "comments": 116,
-     "likes": 8996,
-     "views": 632193
-    },
-    "source": "youtube",
-    "text": "Farmley, co-founded by Abhishek Agarwal and Akash Sharma in 2019, is revolutionizing the dry fruits and nuts market with innovative snacking solutions. Initially launched as a B2B wholesale supplier o",
-    "title": "Inside India’s Biggest Healthy Snack Factory | Ep. #20 ft. Farmley",
-    "url": "https://www.youtube.com/watch?v=nPfZwuBnKJY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Ambitious curiosity and insider FOMO",
-    "fit": 0.88,
-    "format": "Podcast-style talking-head clip with a bold numeric claim in the title/thumbnail, fast-cut B-roll, and an integrated spo",
-    "hook": "₹100 Crore blueprint + \"secrets nobody talks about\" — a big-money promise paired with insider exclusivity",
-    "music_feel": "Driving, cinematic motivational beat with rising tension and clean drops",
-    "occasions": [
-     "product launch",
-     "quarterly planning",
-     "New Year campaigns",
-     "B2B lead generation",
-     "anniversary sales"
-    ],
-    "structure": "Bold financial claim → hidden framework reveal → numbered steps → proof/result → sponsor placement → CTA",
-    "why": "The big-number secret-blueprint formula transfers to any category because it sells a result and insider access, not a specific product."
-   },
-   "ref": {
-    "id": "youtube-47192325",
-    "scout": {
-     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
-     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
-     "lane": "explore",
-     "parent": "",
-     "query": "snack brand founder story interview"
-    },
-    "signals": {
-     "comments": 149,
-     "likes": 3437,
-     "views": 706882
-    },
-    "source": "youtube",
-    "text": "👉Check out Odoo: https://www.odoo.com/r/bJ0",
-    "title": "Super You's EPIC ₹100 Crore Blueprint: INSANE Marketing SECRETS Nobody Talks About! IBP 46",
-    "url": "https://www.youtube.com/watch?v=G8UK7WcdF1Y"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Cheerful, curious, safe, and encouraging",
-    "fit": 0.88,
-    "format": "Host-led short-form tutorial where an energetic presenter makes a simple, visually appealing food item step-by-step for ",
-    "hook": "Promise of making a fun, colorful treat (healthy snacks/popsicles) with a familiar, enthusiastic character",
-    "music_feel": "Bouncy, major-key children's music with simple percussion and a light, repetitiv",
-    "occasions": [
-     "snack time",
-     "summer",
-     "back-to-school",
-     "weekend activities",
-     "healthy-habit campaigns",
-     "birthday parties"
-    ],
-    "structure": "Quick intro showing the finished treat -> ingredient reveal -> sequential simple steps -> final reveal/tasting -> call to subscribe",
-    "why": "The mechanism of an enthusiastic host guiding viewers through easy steps to a colorful, desirable result works for any brand teaching a simple process or product use."
-   },
-   "ref": {
-    "id": "youtube-a49546b5",
-    "scout": {
-     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
-     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
-     "lane": "explore",
-     "parent": "",
-     "query": "how healthy snack was created documentary"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 21799,
-     "views": 19534184
-    },
-    "source": "youtube",
-    "text": "SUBSCRIBE and watch Moonbug Kids - ‘Healthy Habits’ and watch cartoons for toddlers weekly!",
-    "title": "Blippi Makes Healthy Snacks & Popsicles | Kids Cartoon Show | Toddler Songs | Healthy Habits",
-    "url": "https://www.youtube.com/watch?v=ZNBvZnsEegk"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Transparent, wholesome, trust-building; care and craftsmanship for family health",
-    "fit": 0.92,
-    "format": "Founder-led behind-the-scenes \"how it's made\" process video, likely vertical short-form, mixing macro shots of raw ingre",
-    "hook": "Curiosity gap: a familiar snack shown in raw, unprocessed form with the question of how it becomes the finished package.",
-    "music_feel": "Light, organic acoustic or soft indie folk with natural/ASMR sound layers (waves",
-    "occasions": [
-     "back-to-school",
-     "New Year health resolutions",
-     "summer snacking",
-     "holiday gifting",
-     "lunchbox season"
-    ],
-    "structure": "Founder intro/mission → raw ingredient at source → step-by-step transformation (harvest, wash, cut, roast, season) → quality check/packaging → final product shot with brand logo.",
-    "why": "The step-by-step transparency mechanism builds trust for any physical product by showing origin, care, and process, making it reusable across food, beauty, apparel, and CPG categories."
-   },
-   "ref": {
-    "id": "youtube-6acdb0a2",
-    "scout": {
-     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
-     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
-     "lane": "explore",
-     "parent": "",
-     "query": "how healthy snack was created documentary"
-    },
-    "signals": {
-     "comments": 1863,
-     "likes": 19772,
-     "views": 1359728
-    },
-    "source": "youtube",
-    "text": "GimMe Seaweed's founders Annie Chun and Steve Broad created a line of organic roasted seaweed snacks that taste good and are healthy for families. We took a look at how they harvest and create their r",
-    "title": "How Roasted Seaweed Snacks Are Made",
-    "url": "https://www.youtube.com/watch?v=mF-kEJ9Bzw8"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity, calm fascination, and oddly satisfying ASMR-like engagement",
-    "fit": 0.93,
-    "format": "Satisfying process montage showing raw materials transforming into finished goods through rapid-fire factory clips",
-    "hook": "Curiosity gap inviting viewers to watch everyday items being made, usually with a satisfying input-to-output visual",
-    "music_feel": "Rhythmic, mechanical yet melodic electronic or lo-fi track with percussive hits ",
-    "occasions": [
-     "product launches",
-     "brand transparency campaigns",
-     "holiday gift guides",
-     "new collection drops",
-     "sustainability or ethical manufacturing "
-    ],
-    "structure": "Quick succession of short manufacturing sequences, each isolating one product's assembly line from start to finish, often looped or synced to cuts",
-    "why": "The input-to-process-to-output montage works for any physical product because it relies on visual transformation and curiosity rather than a specific category."
-   },
-   "ref": {
-    "id": "youtube-dceb318f",
-    "scout": {
-     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
-     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
-     "lane": "explore",
-     "parent": "",
-     "query": "how healthy snack was created documentary"
-    },
-    "signals": {
-     "comments": 306,
-     "likes": 6662,
-     "views": 1378590
-    },
-    "source": "youtube",
-    "text": "From soft pretzels to salty chips, come see how all the best foods and snacks are made!",
-    "title": "How the Best Foods and Snacks Are Made | How It's Made | Science Channel",
-    "url": "https://www.youtube.com/watch?v=GRL6zfsFKhM"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Aspirational disbelief mixed with practical ambition",
-    "fit": 0.88,
-    "format": "Founder-exit case study (talking-head + B-roll + on-screen metrics)",
-    "hook": "Outcome-first curiosity gap: \"You Won't Believe How I Built [X] and Sold It For [Big Number]\"",
-    "music_feel": "Cinematic, rising-tension motivational track that swells at the exit reveal",
-    "occasions": [
-     "New Year career resets",
-     "product launch anniversaries",
-     "funding or exit announcements",
-     "back-to-work season",
-     "festival sales campaigns"
-    ],
-    "structure": "Origin insight → early struggle/grind → breakthrough moment → scale milestones → exit reveal → lesson + CTA",
-    "why": "The outcome-first founder-story skeleton can be swapped for any brand origin, customer transformation, or product milestone without changing the edit rhythm."
-   },
-   "ref": {
-    "id": "youtube-4ea30ec4",
-    "scout": {
-     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
-     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
-     "lane": "explore",
-     "parent": "",
-     "query": "how healthy snack was created documentary"
-    },
-    "signals": {
-     "comments": 159,
-     "likes": 6132,
-     "views": 292787
-    },
-    "source": "youtube",
-    "text": "✨Join GrowthX : https://growthx.cc/growthx-member",
-    "title": "You Won't Believe How I Built a Healthy Snack Empire and Sold It For 500 Crores",
-    "url": "https://www.youtube.com/watch?v=_DU6GL0BfsE"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Thoughtful warmth, affordable intimacy, and excitement of giving something perso",
-    "fit": 0.92,
-    "format": "Vertical short-form unboxing/DIY gift reveal with fast cuts, text overlays, and POV hands-on assembly",
-    "hook": "On-screen text \"Vday GIFT IDEA\" with emojis and a quick flash of the finished handmade present or mystery package",
-    "music_feel": "Light, upbeat acoustic or lo-fi pop with satisfying ASMR sounds (ripping paper, ",
-    "occasions": [
-     "Valentine's Day",
-     "Galentine's Day",
-     "Anniversaries",
-     "Birthdays",
-     "Mother's Day",
-     "Bridal showers",
-     "Holiday gifting"
-    ],
-    "structure": "Gift occasion prompt → materials/quick DIY steps → unboxing/packaging → final reveal → gifting moment or reaction",
-    "why": "The unboxing-to-reveal mechanism is product-agnostic and lets any brand showcase a giftable item through a quick, emotional DIY narrative."
-   },
-   "ref": {
-    "id": "youtube-5f6da410",
-    "scout": {
-     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
-     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "last minute gift snack unboxing"
-    },
-    "signals": {
-     "comments": 1189,
-     "likes": 581087,
-     "views": 41300311
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Vday GIFT IDEA😍🎁 #unboxing #diy #homedecor #handmade #valentinesday #galentinesday",
-    "url": "https://www.youtube.com/watch?v=vMst1slWO-Y"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Relatable last-minute stress resolved by simple, thoughtful action; warm, low-st",
-    "fit": 0.92,
-    "format": "Vertical short-form tutorial (under 60 seconds) with fast-cut DIY steps, text overlays, and a final gift-reveal shot",
-    "hook": "Urgency-based problem statement: \"Last minute\" + a specific holiday, positioning the video as a quick rescue for procrastinators",
-    "music_feel": "Light, upbeat acoustic or pop instrumental with a steady build toward the reveal",
-    "occasions": [
-     "Father's Day",
-     "Mother's Day",
-     "birthdays",
-     "Christmas",
-     "anniversaries",
-     "Valentine's Day",
-     "graduation",
-     "any last-minute gift-giving occasion"
-    ],
-    "structure": "Hook (time pressure) → Problem (no gift yet) → 3–5 rapid DIY steps with on-screen text → Finished product → Gifting/reaction moment",
-    "why": "The \"last-minute DIY gift\" mechanism is occasion-agnostic and relies on urgency, speed, and a tangible payoff that any brand can adapt to any product or holiday."
-   },
-   "ref": {
-    "id": "youtube-f30de96b",
-    "scout": {
-     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
-     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "last minute gift snack unboxing"
-    },
-    "signals": {
-     "comments": 315,
-     "likes": 32296,
-     "views": 4198995
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Last minute Father’s Day gift idea ! #fathersday #gift #ideas #DIY #momlife",
-    "url": "https://www.youtube.com/watch?v=RfED18OtG1Y"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Thoughtful appreciation mixed with relief from a small everyday frustration",
-    "fit": 0.92,
-    "format": "Short-form product gift recommendation / problem-solution demo",
-    "hook": "Bold claim plus replacement framing: \"The Best Gift for Father's Day\" paired with \"Say goodbye to traditional lighters\"",
-    "music_feel": "Warm, sentimental build with a modern, clean beat; acoustic or light electronic ",
-    "occasions": [
-     "Father's Day",
-     "birthdays",
-     "Christmas",
-     "anniversaries",
-     "retirement",
-     "groomsmen gifts"
-    ],
-    "structure": "Hook (claim + problem) → Pain point with old solution → Product reveal → Quick benefit demos (windproof, rechargeable, sleek) → Dad/lifestyle usage moments → CTA",
-    "why": "The mechanism is a reusable \"upgrade an old habit\" gift format that any brand can apply by swapping the product and occasion while keeping the problem-solution-emotion arc."
-   },
-   "ref": {
-    "id": "youtube-7ea020f6",
-    "scout": {
-     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
-     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "last minute gift snack unboxing"
-    },
-    "signals": {
-     "comments": 42,
-     "likes": 3958,
-     "views": 604103
-    },
-    "source": "youtube",
-    "text": "Say goodbye to traditional lighters",
-    "title": "The Best Gift for Father's Day",
-    "url": "https://www.youtube.com/watch?v=qPvJPgEwfgA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Relatable, warm, slightly anxious about gifting, communal and conversational",
-    "fit": 0.92,
-    "format": "Vertical short-form UGC prompt / community question video where a brand asks followers to share personal stories in the ",
-    "hook": "A direct, personal question timed to a last-minute gifting moment: “What did your partner give you?”",
-    "music_feel": "Light, romantic, trending soft-pop or lo-fi background track that feels native t",
-    "occasions": [
-     "Valentine's Day",
-     "anniversaries",
-     "birthdays",
-     "Mother's Day",
-     "Christmas",
-     "any last-minute gifting season"
-    ],
-    "structure": "Seasonal urgency hook → open-ended audience question → branded hashtags/CTA → invitation for comment-based UGC",
-    "why": "The mechanism swaps a product pitch for a low-effort personal question tied to a time-bound occasion, which any brand can replicate for any gifting or seasonal moment."
-   },
-   "ref": {
-    "id": "youtube-f0344463",
-    "scout": {
-     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
-     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "last minute gift snack unboxing"
-    },
-    "signals": {
-     "comments": 15,
-     "likes": 2945,
-     "views": 255641
-    },
-    "source": "youtube",
-    "text": "Was habt ihr von eurem Partner geschenkt bekommen? ❤️ #sparhandy #valentinstag #geschenkideen #highmobile #mobilfunktarif",
-    "title": "Last Minute Geschenkideen ❤️",
-    "url": "https://www.youtube.com/watch?v=hvNOfKQMEsg"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity, instant gratification, delight, and FOMO around a free surprise",
-    "fit": 0.92,
-    "format": "Vertical short-form POV unboxing/reveal (under 60s), fast cuts, text overlays, mystery box to product close-ups",
-    "hook": "Closed surprise gift box with on-screen text asking what’s inside / promising a free gift in the first 1–2 seconds",
-    "music_feel": "Upbeat, playful, fast-tempo with a percussive drop on the reveal and crisp ASMR-",
-    "occasions": [
-     "product launches",
-     "festive gifting seasons",
-     "customer appreciation",
-     "referral or new-user acquisition",
-     "flash sales",
-     "back-to-school",
-     "Valentine’s",
-     "holiday campaigns"
-    ],
-    "structure": "1) Mystery box hook + question text; 2) rapid tear-open and item pop-out montage; 3) quick close-ups of each item synced to beats; 4) final satisfied reaction + CTA to claim/redeem",
-    "why": "The mystery-box unboxing mechanism is subject-agnostic and drives curiosity plus instant gratification for any physical product or offer."
-   },
-   "ref": {
-    "id": "youtube-660bf0e8",
-    "scout": {
-     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
-     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "last minute gift snack unboxing"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 17,
-     "views": 2798
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Flipkart minutes surprise gift box. #flipkart #gift #free #unboxing #shortvideo #shorts",
-    "url": "https://www.youtube.com/watch?v=IrHlyTNerpA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Aspirational curiosity and shock",
-    "fit": 0.9,
-    "format": "High-ticket item reaction/review",
-    "hook": "Price-first shock value (leading with a specific, high dollar amount to trigger immediate curiosity)",
-    "music_feel": "High-energy, rhythmic, and trendy",
-    "occasions": [
-     "Luxury product launches",
-     "Gift reveals",
-     "Premium vs. Budget comparisons",
-     "Splurge/Treat-yourself content"
-    ],
-    "structure": "Price reveal -> Visual showcase of the item -> Immediate sensory reaction/tasting -> Final verdict/commentary",
-    "why": "The 'price-shock' hook is a universal driver for engagement that works for any product with a premium tier or a high perceived value."
-   },
-   "ref": {
-    "id": "youtube-99635761",
-    "scout": {
-     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
-     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack flavor"
-    },
-    "signals": {
-     "comments": 25936,
-     "likes": 6765848,
-     "views": 193298624
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "He brought $200 Caviar 💰🤑",
-    "url": "https://www.youtube.com/watch?v=FJGCFdVTFlA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Confidence, curiosity, and the satisfaction of a 'life hack'.",
-    "fit": 0.9,
-    "format": "POV Observational / 'Bold Move' Storytelling",
-    "hook": "An unconventional or 'rule-breaking' action that immediately grabs attention through audacity.",
-    "music_feel": "Confident, rhythmic, and upbeat.",
-    "occasions": [
-     "Product launches",
-     "Life hacks",
-     "Luxury upgrades",
-     "Comparison videos",
-     "User-generated content style ads"
-    ],
-    "structure": "Contextual setup (the environment) → The surprising action (the 'hack' or bold move) → The high-quality payoff/result.",
-    "why": "The 'bold action' framework can be applied to any product that offers a superior alternative to a standard experience."
-   },
-   "ref": {
-    "id": "youtube-37baa6de",
-    "scout": {
-     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
-     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack flavor"
-    },
-    "signals": {
-     "comments": 25323,
-     "likes": 4652382,
-     "views": 165406647
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "He brought his own meat 🍖🥩",
-    "url": "https://www.youtube.com/watch?v=WAo7xsbgOFc"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "awe‑filled excitement and wonder",
-    "fit": 0.88,
-    "format": "short‑form, fast‑paced montage video (≈1‑3 min) with on‑screen text and voice‑over",
-    "hook": "Bold \"World's Largest X\" claim that sparks instant curiosity",
-    "music_feel": "high‑energy, upbeat electronic/pop that builds tension then drops on the reveal",
-    "occasions": [
-     "product launch",
-     "holiday gifting",
-     "back‑to‑school",
-     "summer promotion",
-     "brand anniversary",
-     "limited‑edition release"
-    ],
-    "structure": "1️⃣ Hook intro with claim, 2️⃣ Teaser of scale, 3️⃣ Rapid step‑by‑step creation montage, 4️⃣ Dramatic reveal, 5️⃣ Call‑to‑action",
-    "why": "The novelty‑scale format creates universal curiosity and can showcase any brand’s product as a spectacular, shareable event"
-   },
-   "ref": {
-    "id": "youtube-62202887",
-    "scout": {
-     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
-     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack flavor"
-    },
-    "signals": {
-     "comments": 4430,
-     "likes": 1849338,
-     "views": 45434051
-    },
-    "source": "youtube",
-    "text": "subscribe!",
-    "title": "I Made The World’s Largest MrBeast Chocolate Bar!",
-    "url": "https://www.youtube.com/watch?v=xiG1pNGi1WY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Tension and curiosity shifting to relief and validation",
-    "fit": 0.9,
-    "format": "Authority Stress Test",
-    "hook": "Negative Authority Hook (A high-status figure or expert seemingly rejects or hates the product)",
-    "music_feel": "High-tempo, rhythmic, and syncopated to match fast-cut editing",
-    "occasions": [
-     "Product launches",
-     "Collaborations",
-     "Quality proofs",
-     "Brand pivots",
-     "User-generated content campaigns"
-    ],
-    "structure": "Shocking negative claim -> Rapid context setup -> Live demonstration/trial -> Plot twist/Positive resolution -> Final verdict",
-    "why": "It leverages the curiosity gap by starting with a negative premise that forces the viewer to stay until the resolution."
-   },
-   "ref": {
-    "id": "youtube-91d7656e",
-    "scout": {
-     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
-     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack flavor"
-    },
-    "signals": {
-     "comments": 4118,
-     "likes": 545742,
-     "views": 57302355
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Mrbeast HATES my new chips!😩",
-    "url": "https://www.youtube.com/watch?v=pVPGbbEOJDg"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Friendly neighborhood curiosity and low-pressure FOMO",
-    "fit": 0.92,
-    "format": "Short-form local discovery spot: business name + city + hero product, framed as a community recommendation",
-    "hook": "Direct call-to-action with a geo-specific callout ('Check out [business] in [city]!') plus niche hashtag cluster",
-    "music_feel": "Light, upbeat, breezy instrumental—like a weekend stroll through a food market",
-    "occasions": [
-     "weekend outings",
-     "lunch breaks",
-     "local festivals",
-     "summer evenings",
-     "holiday markets"
-    ],
-    "structure": "Caption hook -> fast cuts of product/location -> location tag -> community hashtag cluster",
-    "why": "It is a plug-and-play local discovery template: any brand can insert its name, city, and hero item while keeping the same hook, structure, and feel."
-   },
-   "ref": {
-    "id": "youtube-cb174bd7",
-    "scout": {
-     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
-     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack flavor"
-    },
-    "signals": {
-     "comments": 8184,
-     "likes": 1111046,
-     "views": 23721818
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Check out Flavor Hive food truck in Alexandria, VA! #foodie #chips #alexandriava #dmvfoodie",
-    "url": "https://www.youtube.com/watch?v=9ABppSb0CE8"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Anticipatory curiosity mixed with tactile satisfaction and wholesome, handmade w",
-    "fit": 0.9,
-    "format": "Vertical short-form DIY/unboxing hybrid: a fast-cut paper-craft montage that builds toward a blind-bag reveal, using tex",
-    "hook": "Curiosity gap: show the sealed mystery bag or finished mini figure first, then ask \"what's inside?\" before flashing back to the making process.",
-    "music_feel": "Light, playful instrumental with crisp ASMR paper sounds (crinkles, snips, tape)",
-    "occasions": [
-     "gift-giving seasons",
-     "holidays",
-     "back-to-school",
-     "fan-event drops",
-     "birthdays",
-     "craft weekends",
-     "limited-edition product launches"
-    ],
-    "structure": "1) Hook/reveal teaser (0-3s), 2) Rapid assembly montage—folding, cutting, gluing, decorating (3-15s), 3) Blind-bag opening or final character placement (15-25s), 4) Loop-friendly outro with the finish",
-    "why": "The blind-bag-plus-DIY mechanism is a curiosity-driven reveal format that any brand can adapt to physical products, packaging, or unboxing experiences regardless of category."
-   },
-   "ref": {
-    "id": "youtube-f532fb16",
-    "scout": {
-     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
-     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
-     "lane": "proven",
-     "parent": "",
-     "query": "custom snack pack interactive"
-    },
-    "signals": {
-     "comments": 1142,
-     "likes": 230044,
-     "views": 55108962
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "K-pop Rumi jinu DIY paper Craft Blind Bag #kpop #diy #rumi",
-    "url": "https://www.youtube.com/watch?v=0arKamxOgbA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Efficient, accessible, low-commitment curiosity",
-    "fit": 0.9,
-    "format": "Bite-sized branded series episode (\"Snack Pack\") focused on one specific topic in a few minutes",
-    "hook": "Meta format introduction: names the series edition, defines it as bite-sized and single-topic, setting an immediate expectation of brevity",
-    "music_feel": "Light, upbeat, unobtrusive background track that supports quick pacing without d",
-    "occasions": [
-     "product feature launch",
-     "how-to tutorial",
-     "weekly tip",
-     "seasonal campaign burst",
-     "event recap"
-    ],
-    "structure": "Format definition/frame -> narrow topic deep dive -> concise wrap-up, repeatable as a modular segment within a larger show",
-    "why": "The mechanism is a reusable short-form container: name the mini-series, promise a single topic in a few minutes, then deliver one focused lesson."
-   },
-   "ref": {
-    "id": "youtube-862665ab",
-    "scout": {
-     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
-     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
-     "lane": "proven",
-     "parent": "",
-     "query": "custom snack pack interactive"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 5,
-     "views": 248
-    },
-    "source": "youtube",
-    "text": "Welcome to The Xamarin Show Snack Pack Edition. A Snack Pack is bite sized episode that is focused on a specific topic and covered in just a few minutes. In this episode we take a look at how to get s",
-    "title": "The Xamarin Show | Snack Pack 4: Interactive Learning with Xamarin Workbooks",
-    "url": "https://www.youtube.com/watch?v=n1iLBYgqCpE"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Surprise, curiosity, and \"I had no idea\" satisfaction",
-    "fit": 0.92,
-    "format": "Origin-story micro-documentary / surprising brand-history reveal",
-    "hook": "A universally recognized product paired with a shocked emoji and the promise of an unknown invention story (\"How [X] Was Invented 😳\")",
-    "music_feel": "Investigative or quirky build with a bass drop, record scratch, or record-stop o",
-    "occasions": [
-     "product anniversaries",
-     "National Snack Day",
-     "Super Bowl",
-     "back-to-school",
-     "movie night",
-     "launch campaigns",
-     "Throwback Thursday"
-    ],
-    "structure": "Setup (everyone knows the product) → twist (the accidental, unlikely, or disputed inventor/origin) → quick visual proof or reenactment → payoff (how it became iconic) → brand or product tag",
-    "why": "Any brand can substitute its own product, founder myth, or accidental discovery and keep the same shocked-hook, fast-cut reveal structure."
-   },
-   "ref": {
-    "id": "youtube-6e4c9ae5",
-    "scout": {
-     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
-     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
-     "lane": "explore",
-     "parent": "",
-     "query": "founder origin story snack brand"
-    },
-    "signals": {
-     "comments": 1404,
-     "likes": 364780,
-     "views": 56971425
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "How Hot Cheetos Were Invented 😳",
-    "url": "https://www.youtube.com/watch?v=rmRXKBLC46E"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Inspiring underdog triumph and cultural pride, with a 'anyone can change the gam",
-    "fit": 0.9,
-    "format": "Vertical short-form video (under 60 seconds) combining archival or reenactment footage with bold text overlays and a vir",
-    "hook": "A superlative claim about an unexpected outsider ('This Man Invented The Best X in History') paired with a low-status job title to create immediate underdog con",
-    "music_feel": "Cinematic and rising, with a percussive build that moves from quiet beginnings t",
-    "occasions": [
-     "Heritage or history months",
-     "Founder or employee spotlight campaigns",
-     "Product innovation launches",
-     "Career milestone or promotion moments",
-     "New Year or back-to-work motivation",
-     "Underdog or disruption-themed brand posi"
-    ],
-    "structure": "Humble origin / overlooked role → personal cultural insight → industry disruption → iconic legacy (underdog origin arc)",
-    "why": "The underdog-origin-plus-bold-claim mechanism transfers to any brand because it relies on an unexpected protagonist and a cultural insight rather than a specific product category."
-   },
-   "ref": {
-    "id": "youtube-c6df6a1e",
-    "scout": {
-     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
-     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
-     "lane": "explore",
-     "parent": "",
-     "query": "founder origin story snack brand"
-    },
-    "signals": {
-     "comments": 504,
-     "likes": 395466,
-     "views": 9474127
-    },
-    "source": "youtube",
-    "text": "This is the inspiring true story of Richard Montañez who, as a Frito Lay janitor, disrupted the food industry by channeling his Mexican heritage to turn Flamin' Hot Cheetos from a snack into an iconic",
-    "title": "This Man Invented The Best Spicy Sauce In History #shorts #viral",
-    "url": "https://www.youtube.com/watch?v=MhgGEeIMleI"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Nostalgic pride and aspirational trust in a homegrown success story",
-    "fit": 0.92,
-    "format": "Vertical short-form brand origin explainer (voiceover over B-roll/archival clips with text overlays)",
-    "hook": "Curiosity-gap title asking how a familiar local brand became category leader, plus a direct audience question (\"What is your favorite Indian brand?\") to drive c",
-    "music_feel": "Mid-tempo Indian fusion or lo-fi beat with traditional instrumentation (tabla/fl",
-    "occasions": [
-     "Independence Day",
-     "Republic Day",
-     "Diwali/festive gifting",
-     "Brand anniversary",
-     "Local-vs-global conversations",
-     "Entrepreneurship/business content days"
-    ],
-    "structure": "Humble founding → early struggle/product insight → scaling strategy/moat → market dominance → present-day legacy → open-ended community question",
-    "why": "The origin-story-plus-question format is category-agnostic, letting any brand swap in its own founding arc and end with a community prompt."
-   },
-   "ref": {
-    "id": "youtube-a4bb3a0e",
-    "scout": {
-     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
-     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
-     "lane": "explore",
-     "parent": "",
-     "query": "founder origin story snack brand"
-    },
-    "signals": {
-     "comments": 1234,
-     "likes": 218839,
-     "views": 4423643
-    },
-    "source": "youtube",
-    "text": "What is your favorite Indian brand?",
-    "title": "How did Haldiram’s become India’s biggest snack company?",
-    "url": "https://www.youtube.com/watch?v=wog8aCXKpGo"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Underdog inspiration and entrepreneurial validation",
-    "fit": 0.92,
-    "format": "Founder origin story short: talking-head interview clips overlaid with bold milestone captions and product/packaging B-r",
-    "hook": "A dramatic dollar-amount contrast: a tiny $6,500 side-hustle investment versus $244 million in annual revenue",
-    "music_feel": "Motivational, steadily building instrumental with a clean, confident beat—uplift",
-    "occasions": [
-     "New Year's resolutions",
-     "National Small Business Week",
-     "graduation season",
-     "back-to-school side-hustle content",
-     "brand anniversary milestones"
-    ],
-    "structure": "Chronological rags-to-riches arc: problem/opportunity → small initial investment → early years of grinding → first major retail breakthrough (Trader Joe's) → current scale, told through dated captions",
-    "why": "The origin-story-with-milestones mechanism transfers to any brand because it relies on a numeric contrast and a founder's voice rather than the specific product category."
-   },
-   "ref": {
-    "id": "youtube-695cdca1",
-    "scout": {
-     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
-     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
-     "lane": "explore",
-     "parent": "",
-     "query": "founder origin story snack brand"
-    },
-    "signals": {
-     "comments": 441,
-     "likes": 14349,
-     "views": 1316908
-    },
-    "source": "youtube",
-    "text": "Looking to make a healthier-for-you meat snack, friends Pete Maldonado and Rashid Ali together put forth $6,500 to launch their \"side hustle\" back in 2012. After four years, Trader Joe's began selling",
-    "title": "Chomps: How We Turned $6,500 Into A Business Bringing In $244 Million A Year",
-    "url": "https://www.youtube.com/watch?v=pG_xSaaFONY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Affectionate rivalry, warm nostalgia, lighthearted humor, and low-stakes competi",
-    "fit": 0.9,
-    "format": "Split-screen or sequential \"Me vs [Archetype]\" challenge where two approaches to the same task are filmed side-by-side o",
-    "hook": "Playful challenge invitation framed as a friendly rivalry between the creator and a beloved elder (\"Something unusual awaits... take on the new challenge\")",
-    "music_feel": "Upbeat, comedic, fast-paced with playful pizzicato or folk/accordion accents, ti",
-    "occasions": [
-     "Family holidays",
-     "Weekend cooking content",
-     "Back-to-school lunchbox prep",
-     "Ramadan or festive iftar prep",
-     "Birthday celebrations",
-     "Any intergenerational product comparison"
-    ],
-    "structure": "Challenge setup → Round 1: traditional/old-school method → Round 2: modern/chaotic method → Taste test or judgment → Funny winner/loser reveal with reaction shots",
-    "why": "The \"me vs archetype\" challenge scaffold turns any product or routine comparison into a repeatable, low-stakes entertainment format that works across categories."
-   },
-   "ref": {
-    "id": "youtube-ce4193df",
-    "scout": {
-     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
-     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
-     "lane": "explore",
-     "parent": "",
-     "query": "how DEFI snacks were created"
-    },
-    "signals": {
-     "comments": 229,
-     "likes": 5939,
-     "views": 1717252
-    },
-    "source": "youtube",
-    "text": "Quelque chose d'inhabituel vous attend aujourd'hui ! Relevez le nouveau défi, ce sera très amusant !",
-    "title": "Défi De Cuisine Moi vs Grand-Mère | Situations Alimentaires Amusantes par Bubba DO Challenge",
-    "url": "https://www.youtube.com/watch?v=N2kd67tJE-Y"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful intergenerational rivalry mixed with warmth and curiosity; nostalgic com",
-    "fit": 0.9,
-    "format": "Three-way comparative challenge: three distinct personas/styles compete in the same category using contrasting approache",
-    "hook": "X vs Y vs Me: the ultimate [category] challenge — instant rivalry plus a promise to compare opposites",
-    "music_feel": "Upbeat, split-personality track: cozy/acoustic for traditional segments, punchy ",
-    "occasions": [
-     "snack time",
-     "back-to-school",
-     "holidays",
-     "weekend treats",
-     "generational moments",
-     "product launches",
-     "any food or lifestyle category moment"
-    ],
-    "structure": "Intro hook → each contestant reveals their version in turn (old-school, viral/aesthetic, personal) → quick reactions or tests → final pick / \"which team are you?\" call-to-action",
-    "why": "The X vs Y vs Me challenge mechanism is category-agnostic and drives engagement through contrast, friendly rivalry, and audience voting."
-   },
-   "ref": {
-    "id": "youtube-6d231771",
-    "scout": {
-     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
-     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
-     "lane": "explore",
-     "parent": "",
-     "query": "how DEFI snacks were created"
-    },
-    "signals": {
-     "comments": 2,
-     "likes": 3,
-     "views": 505
-    },
-    "source": "youtube",
-    "text": "Rumi, Mamie et moi nous affrontons dans le défi ultime des snacks ! 🍔✨ Des douceurs maison réconfortantes aux plats tendances viraux et snacks colorés et esthétiques, chacun apporte ses MEILLEURES idé",
-    "title": "Rumi contre Mamie contre Moi ! Le défi ultime des snacks 🍔 Du fait maison à la nourriture virale",
-    "url": "https://www.youtube.com/watch?v=GA8keOTwtc8"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Trustworthy, upbeat, solution-oriented wellness energy",
-    "fit": 0.85,
-    "format": "Host-guest interview / talk-show product feature",
-    "hook": "Host introduces the founder and frames the product as a solution to a common craving (chocolate that actually keeps you full)",
-    "music_feel": "Light, clean, upbeat acoustic or corporate-pop background track",
-    "occasions": [
-     "New Year health resolutions",
-     "back-to-school snacking",
-     "post-workout refuel",
-     "guilt-free treat moments",
-     "wellness-focused gifting"
-    ],
-    "structure": "Intro and guest welcome → founder’s origin story → product deep-dive on ingredients and benefits → usage occasions → call to action / where to buy",
-    "why": "The founder-interview mechanism lets any brand borrow credibility and educational authority while turning product features into a relatable human story."
-   },
-   "ref": {
-    "id": "youtube-fa2051ce",
-    "scout": {
-     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
-     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
-     "lane": "explore",
-     "parent": "",
-     "query": "how DEFI snacks were created"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 2,
-     "views": 277
-    },
-    "source": "youtube",
-    "text": "Today Donna is joined by Tatyana Jones to discuss how she provides healthy chocolate snacks packed with protein and fiber to keep you satisfied and healthy.",
-    "title": "The Donna Drake Show on DEFI SNACKS with TATYANA JONES",
-    "url": "https://www.youtube.com/watch?v=PMAU2RDC27M"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Comfort, coziness, relief, and low-stakes self-care; the feeling of finally slow",
-    "fit": 0.9,
-    "format": "Vertical short-form lifestyle product demo: POV close-ups of fabric texture, a person slipping into the robe at home, an",
-    "hook": "A tactile close-up of the waffle weave paired with a relatable caption like \"after a long day\" or \"weekend mode activated,\" stopping the scroll with softness.",
-    "music_feel": "Mellow lo-fi or soft acoustic with low tempo, fabric-rustle ASMR layers, warm an",
-    "occasions": [
-     "morning routine",
-     "post-shower wind-down",
-     "work-from-home comfort",
-     "self-care Sunday",
-     "fall/winter cozy season",
-     "holiday gifting",
-     "Father's Day",
-     "birthday treat-yourself"
-    ],
-    "structure": "Hook (cozy texture + relatable text) → Transition (cold/rushed morning vs. wrapped in robe) → Feature montage (belt, pockets, hood, fabric drape) → Lifestyle vignettes (slow morning, post-shower, unwi",
-    "why": "The mechanism is a comfort-first POV demo that transfers to any soft, wearable, or home-good product by swapping the robe for pajamas, blankets, slippers, or loungewear while keeping the same hook and"
-   },
-   "ref": {
-    "id": "youtube-4389559b",
-    "scout": {
-     "angle": "Gift‑focused \"Weekend Reset\" vignette: partner surprises loved one with a DudeRobe, highlighting the relief of solving t",
-     "angle_key": "gift focused weekend reset vignette partner surprises loved one with a duderobe highlighti",
-     "lane": "proven",
-     "parent": "",
-     "query": "lazy weekend robe gift idea"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 1,
-     "views": 28
-    },
-    "source": "youtube",
-    "text": "Details Product & Special Discount Here 🛒 https://amzn.to/49YBvhq",
-    "title": "Cozy Waffle Kimono Robe for Men! Comfortable Loungewear & Bathrobe 🛀🔥 | Perfect for Relaxing at Home",
-    "url": "https://www.youtube.com/watch?v=Et-WI4etitA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Cozy indulgence, relief, and low-effort thoughtfulness",
-    "fit": 0.9,
-    "format": "Vertical short-form product gift recommendation, direct-to-camera or B-roll with text overlays, under 60 seconds",
-    "hook": "Superlative benefit claim delivered in the first seconds ('ultimate gift for pure, unadulterated relaxation') that frames the product as a solution to stress or",
-    "music_feel": "Slow, spa-like instrumental or lo-fi beat with soft textures, possibly ASMR fabr",
-    "occasions": [
-     "holidays",
-     "birthdays",
-     "Mother's Day",
-     "Valentine's Day",
-     "anniversaries",
-     "bridal showers",
-     "self-care Sundays",
-     "housewarming"
-    ],
-    "structure": "Hook/claim → product reveal → close-up sensory details (fabric, fit, movement) → lifestyle moment of use → clear gifting occasion tie-in and CTA",
-    "why": "The mechanism is a benefit-first gift template that any brand can reuse by leading with a sensory outcome rather than product features."
-   },
-   "ref": {
-    "id": "youtube-49158c2c",
-    "scout": {
-     "angle": "Gift‑focused \"Weekend Reset\" vignette: partner surprises loved one with a DudeRobe, highlighting the relief of solving t",
-     "angle_key": "gift focused weekend reset vignette partner surprises loved one with a duderobe highlighti",
-     "lane": "proven",
-     "parent": "",
-     "query": "lazy weekend robe gift idea"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 0,
-     "views": 47
-    },
-    "source": "youtube",
-    "text": "Hey everyone, and welcome back to KadoWizard! Today, I am beyond excited to share with you what I believe is the ultimate gift for pure, unadulterated relaxation: the Nivard Satin Robe! If you're sear",
-    "title": "Nivard Satin Robe: Pure Relaxation Gift - Gift Idea #shorts | KadoWizard",
-    "url": "https://www.youtube.com/watch?v=Cn_aL2RlvHA"
-   }
-  },
   {
    "mech": {
     "emotion": "Calm, intimate, indulgent nostalgia",
@@ -9739,6 +8521,2890 @@
     "text": "This fast‑paced montage stitches together a wide range of different commercial clips with snappy transitions and upbeat rhythm.",
     "title": "High‑Energy Multi‑Ad Montage Compilation ⚡ #AdMontage #PromoCompilation",
     "url": "https://www.youtube.com/watch?v=HVVBMBUj9ak"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Nostalgic freedom mixed with quiet, mature pride—longing for past lightness but ",
+    "fit": 0.92,
+    "format": "Long-form personal archive post: a dated \"X years of [lifestyle]\" reflection that contrasts a past constrained era with ",
+    "hook": "A high-specificity time claim (\"15+ years\") paired with an unexpected role (\"helicopter pilot\") and an extreme constraint (\"21L / 35L backpack\") that creates in",
+    "music_feel": "Warm acoustic fingerpicking or soft electric piano, steady mid-tempo, reflective",
+    "occasions": [
+     "brand anniversary",
+     "New Year resolutions",
+     "moving or relocation seasons",
+     "back-to-work or back-to-school",
+     "sustainability or Earth Day",
+     "gift guides",
+     "product longevity campaigns"
+    ],
+    "structure": "Origin story (how it started) → peak constraint era (what life was like) → present-day evolution (how it changed with marriage, house, hobbies) → philosophy (intentional ownership, not deprivation) → ",
+    "why": "The mechanism is a timeline-plus-constraint framework that any brand can adapt to show heritage, evolving customer needs, and proof of durability or intentionality without being tied to travel or mini"
+   },
+   "ref": {
+    "id": "archive-a256d009",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack pack challenge"
+    },
+    "signals": {
+     "comments": 81,
+     "upvotes": 672
+    },
+    "source": "archive",
+    "text": "Over 15 years ago, I got rid of everything I owned that wouldn't fit into a 35L backpack and my old issued 80L seabag. It was an outstanding way to live—it presented minor challenges, but it freed up funds, since I didn't have room for more stuff. I was single, traveling for work as a helicopter pilot, and it was great. I guess I was now a \"minimalist.\" To be fair, I didn't come up with the idea myself: it came from an article by Andrew Hyde, a traveling tech consultant who at the time claimed to own only 15 things. In that traveling-pilot life, it was genuinely nice to know I had all of my belongings with me. I was free. Home truly was where I made it.\n\nI still believe in the concept, but now—married, with a house, and with hobbies that require some tools and gear—I have more stuff. I don't have anything in storage or boxed up in a basement; if I own it, I use it. In fact, I can fit eve",
+    "title": "The OneBagging Rotorhead: 15+ years of onebagging as a helicopter pilot (21L, full list)",
+    "url": "https://www.reddit.com/r/onebag/comments/1vf7cyy/the_onebagging_rotorhead_15_years_of_onebagging/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful urgency and indulgent decision-making; taps into nostalgia and the satis",
+    "fit": 0.95,
+    "format": "Interactive combo-builder short: a scenario-driven \"pick one from each row\" menu where viewers assemble their ideal bund",
+    "hook": "Immersive first-person scenario with urgency (\"You just walked in with ONE mission\") plus alert emoji, turning a routine errand into a high-stakes challenge.",
+    "music_feel": "Fast, upbeat, rhythmic track with quick cuts synced to the beat; energetic but n",
+    "occasions": [
+     "late-night cravings",
+     "road trips",
+     "game day",
+     "movie nights",
+     "study sessions",
+     "post-workout refuel",
+     "party prep",
+     "summer travel"
+    ],
+    "structure": "Set the scene and mission -> display categorized rows/options -> instruct viewer to select one per category -> end with comment-bait question asking for their combo.",
+    "why": "The \"build your perfect run\" mechanic is category-agnostic, letting any brand swap in their own product rows to drive comments and personalization."
+   },
+   "ref": {
+    "id": "youtube-1ce55f88",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack pack challenge"
+    },
+    "signals": {
+     "comments": 8,
+     "likes": 21,
+     "views": 2929
+    },
+    "source": "youtube",
+    "text": "You just walked into a gas station with ONE mission… build the perfect snack run! 🚨🍫 Pick ONE from each row and create your ultimate combo. Chips, candy, drinks and hot food — what are you grabbing? 👀",
+    "title": "BUILD YOUR PERFECT GAS STATION SNACK RUN! 🚨🍫 #snacks #food #foodchallenge #gasstation #shorts",
+    "url": "https://www.youtube.com/watch?v=ZWvLMBNzjmI"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Whimsical celebration mixed with FOMO and community inclusivity",
+    "fit": 0.92,
+    "format": "Limited-time seasonal event announcement / content drop shared to a community forum",
+    "hook": "Invitation to a cute-character “party” with exclusive, temporary content",
+    "music_feel": "Bright, bouncy, major-key festival or party music with playful, whimsical instru",
+    "occasions": [
+     "product launches",
+     "seasonal events",
+     "limited-time modes",
+     "creator tool updates",
+     "accessibility announcements",
+     "brand anniversary celebrations"
+    ],
+    "structure": "Headline hook → emotional premise (adorable mascots) → bullet list of new tangible goods (cars, track, accessibility, creator props, horns) → teaser for deeper breakdown",
+    "why": "The cute-character party plus exclusive temporary content plus community tools formula is subject-agnostic and works for any brand with collectibles, seasonal drops, or user-generated content."
+   },
+   "ref": {
+    "id": "archive-ead53eef",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack pack challenge"
+    },
+    "signals": {
+     "comments": 71,
+     "upvotes": 141
+    },
+    "source": "archive",
+    "text": "# Join the Horizon Mascot Party in Forza Horizon 6\n\n10 August 2026**- Playground Games**\n\nGet ready to appreciate those adorable little mascots found all over Forza Horizon 6 with the latest series update, Horizon Mascot Party!\n\nExperience this fun-filled celebration while behind the wheel of **3 new-to-Horizon cars**, including the 1970 Honda N600, at the new temporary **Evolving World Edamame Time Attack Circuit** that's available just for Horizon Mascot Party. This update also introduces support for **American and British Sign Language** in cinematics, and creators can include their favorite mascots in their races and garage layouts with new props in **EventLab**.\n\nWhat's more, for those of you who need a new **Car Horn**, two more have been added, including a **Mascot Car Horn and Fus-Roh-Dah**, inspired by a game we all know and love.\n\nBefore we jump into the update breakdown, we've",
+    "title": "Join the Horizon Mascot Party in Forza Horizon 6",
+    "url": "https://www.reddit.com/r/forza/comments/1vkqpyw/join_the_horizon_mascot_party_in_forza_horizon_6/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful, satisfying, and nostalgic; the tactile act of choosing and filling crea",
+    "fit": 0.9,
+    "format": "Vertical short-form video showing a hands-on DIY/customization station at a physical retail location, with close-ups of ",
+    "hook": "A participatory 'build your own' offer tied to a specific place, using an exclamation and emojis to signal immediacy and fun.",
+    "music_feel": "Bright, bouncy, upbeat instrumental with crisp percussive sounds (pizzicato, pop",
+    "occasions": [
+     "weekend mall trips",
+     "holiday gifting",
+     "back-to-school treats",
+     "family outings",
+     "date ideas",
+     "last-minute gift stations"
+    ],
+    "structure": "Hook (location + activity) → quick montage of choosing and adding items → sealing the container → reveal of the finished personalized product → location and call to action.",
+    "why": "The 'build your own branded container' mechanism is product-agnostic and turns any in-store activation into tactile, shareable short-form content."
+   },
+   "ref": {
+    "id": "youtube-c6b503dc",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack pack challenge"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 2,
+     "views": 150
+    },
+    "source": "youtube",
+    "text": "BUILD YOUR OWN APOLLO SNACK CANISTER AT MID VALLEY MEGAMALL! 🍫📦✨",
+    "title": "Apollo now in Mid Valley",
+    "url": "https://www.youtube.com/watch?v=QImmHJKNIao"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Rambling, unpolished vulnerability; proud but still struggling, which feels more",
+    "fit": 0.9,
+    "format": "Long-form personal testimony repurposed as short-form storytime, justified by a platform-native \"I tried to reply but co",
+    "hook": "Meta frustration about being blocked from posting a long comment, paired with an extreme transformation metric",
+    "music_feel": "Lo-fi, mellow, conversational vlog track—steady and intimate, not motivational o",
+    "occasions": [
+     "January resolutions",
+     "post-holiday reset",
+     "back-to-routine season",
+     "summer prep",
+     "maintenance or plateau content"
+    ],
+    "structure": "Reason for posting → identity stats and proof → current daily routine → diet philosophy → the unsolved maintenance struggle → one specific product example",
+    "why": "The mechanism is a permission structure for long, specific, slightly disorganized storytelling that builds trust through a relatable \"I had to share this anyway\" frame, reusable for any transformation"
+   },
+   "ref": {
+    "id": "archive-95ef930e",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack pack challenge"
+    },
+    "signals": {
+     "comments": 16,
+     "upvotes": 41
+    },
+    "source": "archive",
+    "text": "I tried to reply to another post with this information - they were asking about calorie count and stuff. It wouldn’t let me post it even after resetting the app and I’d written so much I had to share lol. It’s long, somewhat rambling, and kinda disorganized, fyi. \n\n——————————————————————————————\n\n5’3”, 41F, 116lbs, 15.3% body fat, I’ve lost 185lbs\n\nI am extremely active so my TDEE is 2600. I weigh lift/functional strength train 6x a week and do 45min of cardio 6x a week. My job is very active so I get around 35k steps 5 days a week and aim for 7k steps for the days I’m off. \n\nI’ve been eating a whole food diet for 2 years now and I try to avoid simple carbs and added sugar. It can be difficult to eat enough to maintain because healthy whole foods are lower in calories but higher in fiber so I fill up fast. For breakfast, I have Greek yogurt with 30g NuTrail granola (no added sugar, low c",
+    "title": "My experience in weight loss - I’ve lost 185lbs",
+    "url": "https://www.reddit.com/r/PetiteFitness/comments/1rjt8qg/my_experience_in_weight_loss_ive_lost_185lbs/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Awkward amusement, social tension, and surprise.",
+    "fit": 0.9,
+    "format": "Vertical street-interview short: creator approaches strangers in a public place with an unusual request or challenge, ca",
+    "hook": "A bold, slightly absurd ask made directly to a stranger on camera (e.g., \"Bring Your Own Bag\"), framed with a shocked emoji to promise an unexpected reaction.",
+    "music_feel": "Light, quirky, fast-paced comedy track with a sudden stop or record-scratch beat",
+    "occasions": [
+     "Earth Day / sustainability launches",
+     "Back-to-school",
+     "Holiday shopping",
+     "Plastic-ban announcements",
+     "Community clean-up events",
+     "Any brand challenge or dare campaign"
+    ],
+    "structure": "Approach → Pose the challenge → Capture the stranger's real-time confusion/refusal/compliance → Punchline or twist → Loop-friendly CTA.",
+    "why": "The street-reaction challenge format is subject-agnostic and can be adapted to any product, cause, or seasonal prompt by simply changing the ask."
+   },
+   "ref": {
+    "id": "youtube-b4488cb3",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack pack challenge"
+    },
+    "signals": {
+     "comments": 349,
+     "likes": 378661,
+     "views": 7651244
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "US Viral's Bring Your Own Bag 😳 In Street's Of Indore ! #shorts",
+    "url": "https://www.youtube.com/watch?v=bQOOHb9GEI0"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Solidarity, relief, and vulnerability—turning anxiety into shared experience",
+    "fit": 0.92,
+    "format": "First-person \"what I wish I knew\" long-form advice post with photo documentation, personal context, and explicit disclai",
+    "hook": "I found threads like this insanely helpful during panicked Google searches, so I’m sharing my 1-month update to help someone else feel less alone",
+    "music_feel": "Intimate, lo-fi acoustic or soft piano; steady, confessional, low-energy backgro",
+    "occasions": [
+     "Post-purchase onboarding",
+     "Aftercare or recovery education",
+     "New-user anxiety moments",
+     "Milestone anniversaries",
+     "Seasonal transitions",
+     "Crisis or \"what to expect\" searches"
+    ],
+    "structure": "Helpful-intent hook → personal context and disclaimers → numbered tips/observations → photo proof → community call-to-action",
+    "why": "The mechanism is a relatable insider’s honest guide with caveats and visual proof, which any brand can adapt to educate and build trust without sounding like an ad."
+   },
+   "ref": {
+    "id": "archive-0275163e",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack pack challenge"
+    },
+    "signals": {
+     "comments": 3,
+     "upvotes": 23
+    },
+    "source": "archive",
+    "text": "Hey y'all! I found these kinds of threads to be insanely helpful in preparation for and during my recovery, so I wanted to throw some of my experiences in with some photos to help, and add a little content to the panicked google searches. Hopefully someone sees this and finds some solidarity or a good tip!! Sorry this is insanely long but it's all fresh so I wanted to be thorough.\n\n*CAVEAT: I am 30 y/o, able-bodied, pretty active, financially okay, and had small titties to start. I understand that the advice and experiences below will not be universal nor is it from a medical professional, and I implore that you understand that too. Our stories and experiences are some of the most valuable things we can offer, especially in a community that does not have enough specified medical attention on the whole (though there is a lot of public attention!). Feel free to comment your personal experi",
+    "title": "Too Many Pieces of Advice and Observations at 1 month post DI w/ grafts (later photos sometimes icky/gorey, proceed with caution)",
+    "url": "https://www.reddit.com/r/TopSurgery/comments/1r1fxc1/too_many_pieces_of_advice_and_observations_at_1/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Rebellious cleverness and smug satisfaction; the viewer feels let in on a secret",
+    "fit": 0.9,
+    "format": "Vertical short-form contrarian tutorial / product hack",
+    "hook": "On-screen text or spoken command “Don’t listen to the box!” that directly contradicts package instructions and creates an immediate curiosity gap",
+    "music_feel": "Playful, mischievous upbeat track with a sharp beat drop timed to the moment the",
+    "occasions": [
+     "birthdays",
+     "holiday gatherings",
+     "treat-yourself moments",
+     "back-to-school snacks",
+     "weekend baking"
+    ],
+    "structure": "Show the standard boxed instructions (the expected way) → creator deliberately ignores them and demonstrates an alternative method → close-up reveal of the finished cake → satisfying payoff (slice or ",
+    "why": "The “ignore the instructions” framework is category-agnostic, letting any brand position its product as a smarter workaround to default expectations."
+   },
+   "ref": {
+    "id": "youtube-9094e94b",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack box DIY TikTok"
+    },
+    "signals": {
+     "comments": 8927,
+     "likes": 1295627,
+     "views": 24009000
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Don’t listen to the box! Credit to theotherkendric on TikTok #cake",
+    "url": "https://www.youtube.com/watch?v=SYxj_YuStDA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Guilt-free aspiration: wanderlust made practical, inclusive, and purposeful",
+    "fit": 0.9,
+    "format": "Curated top-N listicle with an accessible-alternative hook and segmented audience framing",
+    "hook": "Names a desirable but out-of-reach experience (safari/Jane Goodall), then positions the list as the ethical, affordable, local alternative",
+    "music_feel": "Warm, light, cinematic acoustic/indie-pop with a gentle sense of discovery and o",
+    "occasions": [
+     "Travel planning",
+     "Gift guides",
+     "Sustainability/Earth moments",
+     "Family weekend content",
+     "Back-to-school/education",
+     "Holiday wishlists"
+    ],
+    "structure": "Barrier/aspiration gap → purpose-driven justification (conservation/ethics) → \"for everyone\" audience segmentation → curated recommendations",
+    "why": "The barrier-to-accessible-alternative listicle structure transfers to any category where desire outpaces budget, access, or expertise."
+   },
+   "ref": {
+    "id": "archive-9cf85dac",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack pack challenge"
+    },
+    "signals": {
+     "upvotes": 8
+    },
+    "source": "archive",
+    "text": "Not all of us can jet off on safaris or pretend to be Jane Goodall on a gorilla adventure. If that’s you but you still dream of animal encounters, then one of these top-ranked zoos in the world needs to be on your travel itinerary. \n\nThere are few better ways to see exotic creatures ethically and safely than to visit a zoo. Your visit often also supports conservation efforts, whether that’s breeding programs to repopulate endangered species, revitalizing habitats that have been damaged by natural disasters or human interference, or fighting animal trafficking.  \n\nThere’s a zoo for everyone, too. While this is hardly a complete list of the best zoos in the world, it does include some of our favorites, whether you’re looking for educational programs for the kids, a chance to come face-to-face with your favorite critter, or you simply can’t say no to getting up close and personal with the a",
+    "title": "15 Best Zoos Around the World You Need to Visit",
+    "url": "https://www.reddit.com/r/zoophotos/comments/1s821ao/15_best_zoos_around_the_world_you_need_to_visit/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy satisfaction, childlike wonder, tactile calm, and pride in handmade craftsm",
+    "fit": 0.92,
+    "format": "Vertical short-form DIY/making video showing step-by-step assembly of a miniature scene from humble materials, ending wi",
+    "hook": "Unexpected material transformation — a familiar, desirable place built from plain cardboard, creating immediate curiosity about how it will look finished.",
+    "music_feel": "Light, whimsical, plucky acoustic or lo-fi beat with soft percussive taps matchi",
+    "occasions": [
+     "Back-to-school",
+     "Holiday gift guides",
+     "Earth Day / sustainability campaigns",
+     "Product launches",
+     "Unboxing or packaging reveals",
+     "Rainy-day activity content",
+     "Brand anniversary or behind-the-scenes"
+    ],
+    "structure": "Raw materials → cutting/shaping → assembly → detailing/painting → miniature product placement → final aesthetic reveal (often with a hand entering frame for scale).",
+    "why": "The mechanism relies on universal visual satisfaction—transforming ordinary materials into a detailed miniature world—which any brand can adapt to showcase products, packaging, or processes without de"
+   },
+   "ref": {
+    "id": "youtube-8d171412",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack box DIY TikTok"
+    },
+    "signals": {
+     "likes": 11084,
+     "views": 990054
+    },
+    "source": "youtube",
+    "text": "#shorts #viral #diy #diycardboardcraft #cardboard #bakery #diybakery #fyp #diydonutshop #donuts #shop #preppy #aesthetic #craft #tiktok",
+    "title": "cardboard bakery #shorts #fyp #cardboardcraft",
+    "url": "https://www.youtube.com/watch?v=SAruBEcAIHE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet gratitude, humble nostalgia, and community appreciation",
+    "fit": 0.92,
+    "format": "Developer blog / patch notes article opened with a personal, conversational letter from the team before the technical de",
+    "hook": "A direct address that announces a major ending ('final patch notes') then immediately walks it back with self-aware humor ('Well, that's a bit of a fib')",
+    "music_feel": "Warm, reflective, slightly melancholic acoustic or soft piano with a hopeful, un",
+    "occasions": [
+     "product finales",
+     "last major updates",
+     "year-in-review",
+     "anniversaries",
+     "feature retirements",
+     "brand farewells",
+     "season endings"
+    ],
+    "structure": "Human opener → behind-the-scenes stats and shared memories (bugs, typos, overnight shifts, studio snacks) → 'All for you' player dedication → transition to dense technical notes",
+    "why": "The mechanism of framing dry technical updates with a human, self-deprecating 'from the team' letter makes any announcement feel like a shared milestone rather than a changelog."
+   },
+   "ref": {
+    "id": "archive-3b94a57a",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "seasonal snack visual effects"
+    },
+    "signals": {
+     "comments": 621,
+     "upvotes": 2721
+    },
+    "source": "archive",
+    "text": "Source: https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0\n\n---\n\nBefore we dig into our final slate of patch notes (which is over 17,000 words...), a message from the Destiny 2 Dev Team:\n\nHey, all. Welcome to our final patch notes article for Destiny 2. Well, that's a bit of a fib. We'll still have a few maintenance patches and smaller hotfixes after today... but this is our final *major* patch for Destiny 2.\n\nIt's been an incredible ride. Thousands of patch notes shipped. A ridiculous amount of bugs squashed (released AND unreleased). Hundreds of typos fixed after publish (our bad...). Countless hours in triage meetings looking to do what's best by our players. Years of overnight shifts in the BNOC (formerly DOC). All for you.\n\nThere were a few things that were unrelated... like emails about snacks missing from the studio kitchen or messages to our IT team apologizing for for",
+    "title": "Destiny 2 Update 9.7.0",
+    "url": "https://www.reddit.com/r/DestinyTheGame/comments/1u14dbj/destiny_2_update_970/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Calm satisfaction, tactile comfort, and orderly anticipation",
+    "fit": 0.92,
+    "format": "POV \"make with me\" / restock ASMR short-form video",
+    "hook": "Empty container plus the promise of filling it, paired with crisp ASMR trigger sounds and satisfying visual organization",
+    "music_feel": "Muted lo-fi or ambient bed with amplified crisp ASMR textures (crinkles, clinks,",
+    "occasions": [
+     "back-to-school",
+     "holiday gifting",
+     "party prep",
+     "self-care Sunday",
+     "New Year organization",
+     "picnic season",
+     "movie night",
+     "Ramadan prep"
+    ],
+    "structure": "Start with empty vessel → show items one by one → place each item methodically with close-up sound focus → final sealed or reveal shot",
+    "why": "The empty-vessel-to-full-reveal ASMR restock mechanism works for any physical product category because it sells the feeling of preparation and order, not the specific items."
+   },
+   "ref": {
+    "id": "youtube-4afe5c38",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack box DIY TikTok"
+    },
+    "signals": {
+     "comments": 15,
+     "likes": 1214,
+     "views": 32238
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "make a snackle box with me #snacks #snacklebox #asmr #asmrsounds #snackrestock #restock #satisfying",
+    "url": "https://www.youtube.com/watch?v=A2v2ij31Fcs"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Anticipatory FOMO mixed with neighborly helpfulness and local pride.",
+    "fit": 0.92,
+    "format": "Weekly curated local events roundup presented as a scannable text list with date headers, bolded event titles, one-line ",
+    "hook": "Find your Fun in [Place] this week [date range] — positioned as a local insider tip from a named curator.",
+    "music_feel": "Upbeat, eclectic, community-radio energy — indie, jam-band, or lively acoustic s",
+    "occasions": [
+     "Weekly weekend guide",
+     "Event promotion",
+     "Local discovery series",
+     "Seasonal activity roundup",
+     "Community engagement post"
+    ],
+    "structure": "Intro line with curator identity and radius → emoji category key → chronological date blocks → bold event name + venue + 1-2 sentence sensory description → closing question asking for missing events.",
+    "why": "The mechanism is a reusable curation format where a trusted local voice distills a week of happenings into a scannable list that drives comments and repeat engagement."
+   },
+   "ref": {
+    "id": "archive-cb0a25e9",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "seasonal snack visual effects"
+    },
+    "signals": {
+     "upvotes": 8
+    },
+    "source": "archive",
+    "text": "Dallas from FunScout with this weeks happenings roughly 5 miles from downtown Albany. 🎶🍻🎤🖼️\n\nOf course there is a lot more happening around the capital region outside of downtown which you can check on FunScout if you don't mind traveling a bit further. Did I miss something? Please share in the comments!\n\n📍 Thu, Jul 16\n\n**Benson Boone: Wanted Man Tour 2026 — MVP Arena**\nExpect a high-energy concert as Benson Boone brings his chart-topping hits and powerful stage presence to fans for a memorable arena show.\n\n**Alive at Five: Pigeons Playing Ping Pong — Albany**\nClosing out a six-week free summer series, Pigeons Playing Ping Pong deliver an energetic, improvisational jam-band set full of dancing, singalongs, and lively fan interaction.\n\n**Alive at Five: THE NOLANAUTS, PIGEONS PLAYING PING PONG — Albany**\nThe Nolanauts kick off Funk & Jam Night with punchy horns, deep grooves, and lively Ne",
+    "title": "Find your Fun in Albany this week (7/16-7/19)",
+    "url": "https://www.reddit.com/r/Albany/comments/1uy8amg/find_your_fun_in_albany_this_week_716719/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Thoughtful, personal, affordable luxury — the feeling of sending a curated, cust",
+    "fit": 0.92,
+    "format": "Vertical short-form product unboxing / pack-with-me reveal (hands-only or POV), fast-cut, satisfying packaging assembly ",
+    "hook": "Direct question combining price + bonus: \"murah\" (affordable) + \"bonus kartu ucapan aesthetic dan custom foto\" — a value-first curiosity gap before showing the ",
+    "music_feel": "Lo-fi / chill acoustic or trending aesthetic TikTok audio — soft, cozy, slightly",
+    "occasions": [
+     "birthdays",
+     "anniversaries",
+     "Valentine's Day",
+     "graduation",
+     "thank-you gifts",
+     "long-distance care packages",
+     "holidays",
+     "any gifting season"
+    ],
+    "structure": "Tease the offer → open the box → close-up of snacks + aesthetic card + custom photo insert → satisfying close/seal → CTA overlay/voiceover to visit TikTok shop.",
+    "why": "The mechanism is a value-first hook plus an aesthetic unboxing reveal with a customizable insert, which any brand can layer over physical products to make shipping feel like a gift."
+   },
+   "ref": {
+    "id": "youtube-439039a5",
+    "scout": {
+     "angle": "Build‑Your‑Own flavor pack challenge",
+     "angle_key": "build your own flavor pack challenge",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack box DIY TikTok"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 127,
+     "views": 204
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Snack box murah bonus kartu ucapan aesthetic dan custom foto? cek tiktok @ojolalisnack",
+    "url": "https://www.youtube.com/watch?v=xiUuJjGOknw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Quiet anxiety met with calm, non-judgmental empathy and gentle authority.",
+    "fit": 0.92,
+    "format": "First-person, scene-setting social caption or long-form post that opens with a cinematic moment of vulnerability, then p",
+    "hook": "It usually begins with a small pause in conversation — a consultation room, a distracted patient, a doctor’s mention of elevated sugar, and everything else fadi",
+    "music_feel": "Sparse, warm ambient piano or acoustic texture with slow tempo and space between",
+    "occasions": [
+     "health diagnosis moments",
+     "maternal health awareness",
+     "new parent or pregnancy content",
+     "seasonal wellness campaigns",
+     "lifestyle-change or new-beginning moment"
+    ],
+    "structure": "Atmospheric scene → emotional identification (confusion, worry, self-blame) → direct address to the reader’s search intent → gentle normalization/reassurance → educational transition.",
+    "why": "The mechanism works because it witnesses the customer’s anxiety, normalizes the problem without shame, and earns trust before teaching, so any brand can swap the subject while keeping the emotional ar"
+   },
+   "ref": {
+    "id": "archive-ee9fa04b",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "seasonal snack visual effects"
+    },
+    "signals": {
+     "upvotes": 1
+    },
+    "source": "archive",
+    "text": "It usually begins with a small pause in conversation.\n\nYou are sitting inside the consultation room, listening half-attentively, already thinking about your next meal or whether the baby has moved enough today. Then your doctor mentions your report shows slightly elevated sugar levels. And suddenly, everything else fades into the background.\n\nI have seen that expression many times — the mix of confusion, worry, and quiet self-blame. If you are here searching for answers about **how to reduce blood sugar level during pregnancy, you are probably standing at that same emotional crossroads.**\n\nLet me reassure you gently. Elevated sugar during pregnancy is common. It does not mean you have failed. It simply means your body is asking for a little more support during a very demanding phase of life.\n\n# Why Sugar Levels Change During Pregnancy\n\nPregnancy transforms metabolism in ways most people ",
+    "title": "How to Reduce Blood Sugar Level During Pregnancy",
+    "url": "https://www.reddit.com/r/u_Apollo_ayurVAID/comments/1rg22lg/how_to_reduce_blood_sugar_level_during_pregnancy/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful skepticism mixed with curiosity and amusement, centered on \"will it actu",
+    "fit": 0.95,
+    "format": "First-person POV unboxing/review short-form video titled \"I Bought The Viral Internet [Product]🤯\"",
+    "hook": "Curiosity-gap title combining a personal purchase with a viral/trending product and a shock emoji, promising to test if internet hype is real",
+    "music_feel": "Trending, build-and-drop audio with comedic timing; light, curious, slightly mis",
+    "occasions": [
+     "Viral product moments",
+     "Holiday shopping",
+     "Prime Day / sales events",
+     "Back-to-school",
+     "Gift guides",
+     "New product launches"
+    ],
+    "structure": "Anticipation/purchase → unboxing → setup/assembly → real-world stress test or \"does it actually work?\" demo → humorous payoff or verdict → call to action",
+    "why": "The \"I bought the viral thing so you don't have to\" mechanism is product-agnostic and works for any brand that can frame an offer as trending, questionable, or worth testing."
+   },
+   "ref": {
+    "id": "youtube-d521f2e2",
+    "scout": {
+     "angle": "Weekend reset routine with DudeRobe",
+     "angle_key": "weekend reset routine with duderobe",
+     "lane": "proven",
+     "parent": "",
+     "query": "couch lounge outfit vlog"
+    },
+    "signals": {
+     "comments": 437,
+     "likes": 19899,
+     "views": 1236690
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "I Bought The Viral Internet Boneless Couch🤯",
+    "url": "https://www.youtube.com/watch?v=uwb_a692YAE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Operational relief and curiosity; the sense that a smart, modern shortcut is now",
+    "fit": 0.85,
+    "format": "Short-form educational explainer: \"Why [industry shift] is trending for [specific audience]\" with voiceover and text ove",
+    "hook": "Why are [X] becoming popular among [Y]? — a direct, audience-named question that signals insider relevance",
+    "music_feel": "Clean, upbeat corporate-modern: light kick, plucky synth or muted guitar, mid-te",
+    "occasions": [
+     "Product launch",
+     "Packaging or brand refresh",
+     "Seasonal SKU expansion",
+     "Marketplace onboarding",
+     "Q4 planning"
+    ],
+    "structure": "Macro context (audience growth, channel shift) → Role redefinition (X is now experience, not just utility) → Core advantage (speed + flexibility) → Contrast with legacy (large runs vs small batches) →",
+    "why": "It is a reusable audience-targeted explainer that frames a service as the answer to a specific growth pain point, so any brand can swap in their own trend, audience, and legacy contrast."
+   },
+   "ref": {
+    "id": "archive-214a3b70",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "seasonal snack visual effects"
+    },
+    "signals": {
+     "upvotes": 1
+    },
+    "source": "archive",
+    "text": "D2C brands in India are growing rapidly, especially in categories like snacks, health products, cosmetics, and personal care. With most of their sales happening online or through marketplaces, packaging has become much more than just a protective layer it’s a key part of branding, customer experience, and logistics. That’s one of the main reasons why [flexible Packaging and printing solutions in India](https://kanodiaindia.com/) are becoming increasingly popular among modern D2C companies.\n\nOne of the biggest advantages is speed and flexibility in production. Many D2C brands launch new products frequently or experiment with multiple SKUs. Traditional packaging methods often require large production runs, which can create unnecessary inventory. Flexible packaging supported by digital printing allows companies to produce smaller batches quickly and switch designs easily. This makes it easi",
+    "title": "Why are flexible Packaging and printing solutions in India becoming popular among D2C brands?",
+    "url": "https://www.reddit.com/r/KnaodiaIndia/comments/1rrpy7v/why_are_flexible_packaging_and_printing_solutions/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Aspirational coziness and affordable desire—the satisfaction of finding a beauti",
+    "fit": 0.9,
+    "format": "Vertical short-form minivlog / product reveal (under 60 seconds), showing a home textile in situ with quick cuts and on-",
+    "hook": "A desire-first line (\"Ye rug dekh ke dil kiya\" / \"Seeing this, my heart wanted it\") paired with a shock emoji and a color-matching promise, triggering instant \"",
+    "music_feel": "Light aesthetic lo-fi or trending soft-pop with a beat drop timed to the rug rev",
+    "occasions": [
+     "New home / moving",
+     "Festive home refresh (Diwali, Eid, Chris",
+     "Weekend redecorating",
+     "Budget makeover season",
+     "Housewarming gifting"
+    ],
+    "structure": "Sofa or space alone → rug reveal → close-up texture and color match → budget price flash → styled final shot, often ending on the emotional reaction line.",
+    "why": "The mechanism is a desire-hook plus visual color-match reveal, which any brand can reuse for any product by swapping the item and keeping the \"seeing it made me want it\" emotional arc."
+   },
+   "ref": {
+    "id": "youtube-56f89a8f",
+    "scout": {
+     "angle": "Weekend reset routine with DudeRobe",
+     "angle_key": "weekend reset routine with duderobe",
+     "lane": "proven",
+     "parent": "",
+     "query": "couch lounge outfit vlog"
+    },
+    "signals": {
+     "comments": 16,
+     "likes": 7296,
+     "views": 594502
+    },
+    "source": "youtube",
+    "text": "Ye rug dekh ke dil kiya —",
+    "title": "😱 Best Rug For Living Room Sofa Color Matching Carpet | Budget Home Decor #minivlog #shorts",
+    "url": "https://www.youtube.com/watch?v=oxq64py1r8k"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Respectful anticipation softened by generosity; the inconvenience of downtime is",
+    "fit": 0.93,
+    "format": "Scheduled downtime/update announcement framed as a formal notice to a titled community, bundling maintenance windows, go",
+    "hook": "A formal salutation (\"Honorable Leaders\") paired with a seasonally named version (\"Turn of the Year\") and a precise maintenance window that creates immediate ti",
+    "music_feel": "Ceremonial and warm with a ticking countdown undercurrent—formal strings or pian",
+    "occasions": [
+     "New Year",
+     "holiday season",
+     "end-of-year update",
+     "scheduled maintenance",
+     "product version launch",
+     "seasonal sale",
+     "server downtime"
+    ],
+    "structure": "Version/event title and maintenance window → regional time breakdown → compensation (currency delivered by mail) → gift code with reward, code fragment, and regional restriction → closing thank-you.",
+    "why": "The mechanism separates the service interruption from the reward, turning any downtime into a branded, time-limited goodwill moment that works across industries."
+   },
+   "ref": {
+    "id": "archive-c6f6664e",
+    "scout": {
+     "angle": "Animated origin‑story timeline set in a nostalgic home kitchen",
+     "angle_key": "animated origin story timeline set in a nostalgic home kitchen",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand origin story animation"
+    },
+    "signals": {
+     "comments": 14,
+     "upvotes": 19
+    },
+    "source": "archive",
+    "text": "https://preview.redd.it/npcp6maqv69g1.png?width=1416&format=png&auto=webp&s=a505accd261acbfcc11b04716ec405bc5115fb29\n\nHonorable Leaders:\n\n\"Persona 5: The Phantom X\" Version 4.7.2 \"Interwoven Encounters at the Turn of the Year\" will undergo maintenance and updates from 06:20 to 14:00 on December 25, 2025. The specific maintenance schedule and the latest content of the version are summarized below. Thank you for your continued support of \"Persona 5: The Phantom X\":\n\n\n\n**【Update Time】**\n\nCN/TW: December 25, 2025, 06:20 - 14:00  \nKR: December 25, 2025, 07:20 - 15:00\n\n\n\n**【Maintenance Compensation】**\n\nMeta Jewels \\* 600, issued via mail after the update concludes.\n\nhttps://preview.redd.it/u89fqprrv69g1.png?width=1192&format=png&auto=webp&s=b1458c09df4a36026fbee46f8ccadb4257e9e285\n\n**【Version Update Gift Code】**\n\nReward Content: Meta Jewels \\* 300\n\nCN only(?)\\[as of now\\]  \nRedemption Code: Bl",
+    "title": "\"Persona 5: The Phantom X\" Version 4.7.2 \"Interwoven Encounters at the Turn of the Year\" Update Announcement",
+    "url": "https://www.reddit.com/r/personaphantomx/comments/1putfd4/persona_5_the_phantom_x_version_472_interwoven/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Satisfying cleverness and aspirational home upgrade",
+    "fit": 0.92,
+    "format": "Vertical short-form product showcase using a rapid-cut montage to demonstrate one item in multiple configurations, rooms",
+    "hook": "Bold text claim (\"most versatile couch ever\") paired with an immediate visual of the item transformed into an unexpected setup",
+    "music_feel": "Clean, rhythmic upbeat track with beat-synced cuts, likely trending audio or lig",
+    "occasions": [
+     "new home or moving",
+     "seasonal refresh",
+     "small-space living",
+     "holiday hosting",
+     "back-to-school",
+     "gift guides"
+    ],
+    "structure": "Teaser/claim → quick succession of 4–6 use cases (different layouts, rooms, or modes) → final hero shot with CTA or price",
+    "why": "The \"one product, many configurations\" montage is category-agnostic and works for any physical good with adaptable uses."
+   },
+   "ref": {
+    "id": "youtube-c002d9d0",
+    "scout": {
+     "angle": "Weekend reset routine with DudeRobe",
+     "angle_key": "weekend reset routine with duderobe",
+     "lane": "proven",
+     "parent": "",
+     "query": "couch lounge outfit vlog"
+    },
+    "signals": {
+     "comments": 37,
+     "likes": 1565,
+     "views": 46269
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "the most versatile couch ever #newcouch #homedecor #greencouch",
+    "url": "https://www.youtube.com/watch?v=t9_VC5BZPRY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Wonder, playful empowerment, childlike imagination",
+    "fit": 0.92,
+    "format": "Kid-led POV transformation adventure where an everyday product acts as a magic trigger for quick costume/identity change",
+    "hook": "An ordinary snack (or product) unlocks a superhero transformation",
+    "music_feel": "Upbeat heroic cinematic with transformation whooshes and a triumphant beat drop",
+    "occasions": [
+     "back-to-school",
+     "snack time",
+     "birthday parties",
+     "movie premieres",
+     "holidays",
+     "summer",
+     "any 'power-up' moment"
+    ],
+    "structure": "Ordinary moment → product trigger → rapid montage of multiple transformations → hero solves a problem → return to normal with product in hand",
+    "why": "The mechanism swaps the specific hero and snack for any brand and any desired identity, making the 'ordinary object becomes extraordinary' template reusable across categories."
+   },
+   "ref": {
+    "id": "youtube-56bcdd4e",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "snack transformation video"
+    },
+    "signals": {
+     "likes": 67170,
+     "views": 119292054
+    },
+    "source": "youtube",
+    "text": "Andrea discovers a special way to become a superhero—by eating chips from a magical Pringles can! She transforms into Spider-Man, Hulk, and even Captain America, helping to stop Thanos from causing ch",
+    "title": "Andrea’s Superhero Snack Adventure! 🍏💪",
+    "url": "https://www.youtube.com/watch?v=0RmxJmUgm4Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful, whimsical, low-stakes spooky; safe-scary humor that feels cozy rather t",
+    "fit": 0.9,
+    "format": "Vertical short-form skit: cute kids in zombie makeup/costumes in a quick-cut, loopable video with on-screen text or voic",
+    "hook": "Absurd juxtaposition in the title/first frame: something scary (zombie babies) paired with something universally innocent and desirable (snacks), creating an im",
+    "music_feel": "Quirky upbeat track with light spooky flourishes (pizzicato strings, toy piano, ",
+    "occasions": [
+     "Halloween",
+     "spooky season",
+     "fall",
+     "snack/food promotions",
+     "costume events",
+     "trick-or-treat",
+     "back-to-school lunchboxes",
+     "birthday parties"
+    ],
+    "structure": "Setup (zombie babies appear menacingly) → beat of tension → reveal they only want snacks → cute/punchy resolution that invites a loop.",
+    "why": "The mechanism—cute/innocent subjects in an unexpected edgy aesthetic with a simple, universal desire—transfers to any product or season by swapping the costume and the object of desire."
+   },
+   "ref": {
+    "id": "youtube-6bf3fbe5",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "snack transformation video"
+    },
+    "signals": {
+     "comments": 4653,
+     "likes": 929844,
+     "views": 118760438
+    },
+    "source": "youtube",
+    "text": "#halloween #halloween2022 #spirithalloween #thatnateguyonyoutube #spooky #scary #zombiebabies",
+    "title": "ZOMBIE BABIES LOVE SNACKS!!",
+    "url": "https://www.youtube.com/watch?v=Yl_fUX_TliY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful nostalgia mixed with making-process satisfaction and indulgent reward.",
+    "fit": 0.9,
+    "format": "Short-form transformation DIY tutorial: a familiar character or object is remade into an unexpected edible/tangible vers",
+    "hook": "Visual promise of turning a well-known digital/iconic figure into a real-world snack, using an \"ultimate\" or \"epic\" claim to trigger curiosity and fandom recogn",
+    "music_feel": "Upbeat, whimsical, build-up-heavy track with a satisfying drop at the final reve",
+    "occasions": [
+     "gaming sessions",
+     "themed birthday parties",
+     "holiday treats",
+     "streamer watch parties",
+     "back-to-school snacks",
+     "fan tribute content"
+    ],
+    "structure": "Hook/reveal teaser → ingredients/tools → sequential transformation steps (molding, coloring, assembling) → final product close-up → tasting/usage moment.",
+    "why": "The \"transform a beloved icon into an unexpected physical product\" mechanism is brand-agnostic and works for any category that can show a making process and a payoff reveal."
+   },
+   "ref": {
+    "id": "youtube-576369dd",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "snack transformation video"
+    },
+    "signals": {
+     "comments": 3022,
+     "likes": 1146605,
+     "views": 85389772
+    },
+    "source": "youtube",
+    "text": "Welcome to our sweetest DIY adventure! In this video, we’re transforming the beloved world of Minecraft into delicious candy treats that every gamer will love. Join us as we guide you step-by-step thr",
+    "title": "Transforming Steve Minecraft into Epic Candy! The Ultimate Gamer Snack Recipe!",
+    "url": "https://www.youtube.com/watch?v=er4ccmi_c5k"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Frugal satisfaction, cozy curiosity, and guilt-free indulgence.",
+    "fit": 0.9,
+    "format": "Vertical short-form life-hack/recipe video under 60 seconds, text-overlay driven with satisfying close-ups and fast cuts",
+    "hook": "Counter-intuitive command (\"Stop Throwing Away Orange Peel!\") that reframes trash as treasure, plus a low-barrier promise (\"Only 2 Ingredients\").",
+    "music_feel": "Warm, whimsical acoustic or lo-fi beat with crisp ASMR-style crinkle/crunch soun",
+    "occasions": [
+     "sustainability/zero-waste moments",
+     "afternoon snack time",
+     "winter citrus season",
+     "budget-friendly cooking",
+     "homemade gift ideas",
+     "back-to-school lunchbox hacks"
+    ],
+    "structure": "Waste problem → unexpected solution → rapid ingredient/demo steps → satisfying payoff close-up → save/try CTA.",
+    "why": "The \"stop wasting X, make Y with two ingredients\" mechanism is subject-agnostic and works for any product or category that can be reframed as a hidden value or simple hack."
+   },
+   "ref": {
+    "id": "youtube-e2d41ae2",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "snack transformation video"
+    },
+    "signals": {
+     "comments": 32344,
+     "likes": 3768716,
+     "views": 76334566
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Stop Throwing Away Orange Peel! Make the Fondest Snack (Only 2 Ingredients)",
+    "url": "https://www.youtube.com/watch?v=L-mOHcyOkhE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Mischievous anticipation mixed with vicarious discomfort and satisfaction—viewer",
+    "fit": 0.9,
+    "format": "Vertical short-form challenge video: a color-wheel grid of snack items presented as a progressive spice-level dare.",
+    "hook": "Title-card promise of \"Extreme Spicy Snacks\" arranged in a \"Color Wheel,\" with a fire emoji signaling pain/reward; a visually arresting rainbow of products invi",
+    "music_feel": "Tense, playful build-up with sharp stings or beat drops timed to each reaction; ",
+    "occasions": [
+     "Snack challenges",
+     "Party games",
+     "Late-night content",
+     "Spicy food trends",
+     "Holiday gatherings",
+     "Dare videos"
+    ],
+    "structure": "1) Reveal the full color-wheel layout; 2) Host moves clockwise (or by spice level) tasting each item; 3) Cut to immediate facial reaction after each bite; 4) Escalating intensity builds to the hottest",
+    "why": "The color-wheel-plus-progressive-reaction mechanism is subject-agnostic and can be reskinned for any brand by swapping products for shades, flavors, or price points while keeping the same escalating d"
+   },
+   "ref": {
+    "id": "youtube-dcccea6b",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "snack transformation video"
+    },
+    "signals": {
+     "comments": 4460,
+     "likes": 1119727,
+     "views": 60241359
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Extreme Spicy Snacks Color Wheel!? 🥵",
+    "url": "https://www.youtube.com/watch?v=xCm6unSeu6s"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Wonder and cozy delight—magic in the mundane, sensory anticipation",
+    "fit": 0.92,
+    "format": "Vertical short-form food/ritual video with magical VFX overlays (glowing trails, shimmer) and close-up ASMR-style visual",
+    "hook": "A familiar classic gets a “magic” upgrade—one stir of the spoon ignites glowing energy and shimmering flavor bursts",
+    "music_feel": "Whimsical, sparkling chimes and light percussion that swell with the stir, warm ",
+    "occasions": [
+     "holidays",
+     "seasonal transitions",
+     "festive gatherings",
+     "weekend cooking",
+     "date night",
+     "Ramadan/iftar",
+     "Diwali",
+     "Thanksgiving"
+    ],
+    "structure": "Establish the everyday ritual → introduce the magical trigger (stir/spice) → sensory explosion (glow, shimmer, burst) → reveal the transformed result",
+    "why": "Any brand can swap in a familiar product or routine, add a “magic” visual trigger and sparkling audio, and reuse the same wonder-driven structure across seasons."
+   },
+   "ref": {
+    "id": "youtube-3b8f15ab",
+    "scout": {
+     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
+     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
+     "lane": "transfer",
+     "parent": "",
+     "query": "seasonal snack visual effects"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 1,
+     "views": 241
+    },
+    "source": "youtube",
+    "text": "Experience a fresh take on a classic seasonal favorite as vibrant flavor bursts come to life in this reimagined culinary scene. Every stir of the spoon ignites a trail of glowing energy and shimmering",
+    "title": "🥗 Magic Spices Infuse This Guava Chaat",
+    "url": "https://www.youtube.com/watch?v=fVLkh8veLd8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, soothing, low-arousal comfort and intimacy.",
+    "fit": 0.92,
+    "format": "Vertical short-form 'most relaxing interview ever' featuring a recognizable person doing slow, tactile, low-stakes actio",
+    "hook": "A bold calm promise—'most relaxing [category] ever'—paired with a familiar face doing something unexpectedly gentle.",
+    "music_feel": "Lo-fi or ambient bed with soft acoustic elements, minimal percussion, and ASMR t",
+    "occasions": [
+     "wind-down evenings",
+     "winter/hygge seasons",
+     "self-care Sundays",
+     "back-to-school stress relief",
+     "holiday cozy gifting",
+     "product launch unwind moments"
+    ],
+    "structure": "Hook/claim → montage of close-up sensory B-roll (touching, pouring, petting, sipping) → soft-spoken or whispered Q&A intercut with those actions → loopable, fade-out ending.",
+    "why": "The mechanism relies on a sensory framing and soft-spoken structure that any brand can replicate with its own spokesperson and tactile product moments instead of a celebrity and animals."
+   },
+   "ref": {
+    "id": "youtube-17a1d660",
+    "scout": {
+     "angle": "ASMR fabric rustle during a creepy office job interview",
+     "angle_key": "asmr fabric rustle during a creepy office job interview",
+     "lane": "transfer",
+     "parent": "",
+     "query": "ASMR robe interview"
+    },
+    "signals": {
+     "comments": 3158,
+     "likes": 862293,
+     "views": 11701939
+    },
+    "source": "youtube",
+    "text": "Tom Holland pets bunnies, drinks beer and tries ASMR in his Most Relaxing Interview Ever.",
+    "title": "Tom Holland cuddling puppies 🐶🐶🐶",
+    "url": "https://www.youtube.com/watch?v=CaRKq5vSOAw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy intimacy, safety, low-stakes curiosity, and comfort—viewers feel cared for ",
+    "fit": 0.92,
+    "format": "ASMR-style celebrity interview framed as \"the most relaxing [X] ever,\" combining whisper-soft dialogue, close-up tactile",
+    "hook": "A bold anti-hype promise—\"Most Relaxing Interview Ever\"—paired with a recognizable personality doing something unexpectedly gentle (hugging puppies) while teasi",
+    "music_feel": "Near-silent ambient bed or lo-fi texture with prominent mouth sounds, fabric rus",
+    "occasions": [
+     "bedtime wind-down",
+     "study/focus sessions",
+     "stress relief",
+     "rainy days",
+     "fall/winter cozy seasons",
+     "self-care Sundays"
+    ],
+    "structure": "Opens with immediate ASMR triggers and soft-spoken setup; alternates between calm Q&A and sensory close-ups (petting, pouring, sipping); builds toward a whispered reveal of normally exciting informati",
+    "why": "The mechanism is a format (hushed, sensory-rich interview with a reveal) that any brand can layer over a product, spokesperson, or seasonal moment without relying on the specific celebrity or animals."
+   },
+   "ref": {
+    "id": "youtube-cacfc433",
+    "scout": {
+     "angle": "ASMR fabric rustle during a creepy office job interview",
+     "angle_key": "asmr fabric rustle during a creepy office job interview",
+     "lane": "transfer",
+     "parent": "",
+     "query": "ASMR robe interview"
+    },
+    "signals": {
+     "comments": 753,
+     "likes": 36277,
+     "views": 998273
+    },
+    "source": "youtube",
+    "text": "Tom Holland pets bunnies, drinks beer and tries ASMR in his Most Relaxing Interview Ever.",
+    "title": "Tom Holland Hugs Puppies & Reveals Spoilers In ASMR | The Most Relaxing Interview Ever",
+    "url": "https://www.youtube.com/watch?v=zlrCo6aVN4s"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Intimacy mixed with slight tension; the viewer feels singled out, flattered, and",
+    "fit": 0.92,
+    "format": "POV ASMR roleplay interview where a recognizable persona speaks directly to the viewer as if they are the guest",
+    "hook": "Direct address (\"you\") combined with intimate close-mic whispering and a famous/powerful character persona, creating immediate parasocial attention",
+    "music_feel": "Minimal to none; focus on soft voice, breath, mouth sounds, and subtle ambient t",
+    "occasions": [
+     "product launch",
+     "customer appreciation",
+     "exclusive access campaign",
+     "holiday gift guide",
+     "behind-the-scenes reveal",
+     "brand anniversary"
+    ],
+    "structure": "Character establishes setting and role -> asks viewer personal questions with pauses for imagined answers -> escalates tone/intimacy -> ends with a personal sign-off or call to action",
+    "why": "The POV interview plus ASMR intimacy makes any brand feel like a personal conversation with a trusted authority, which works across industries and seasons."
+   },
+   "ref": {
+    "id": "youtube-a6859e82",
+    "scout": {
+     "angle": "ASMR fabric rustle during a creepy office job interview",
+     "angle_key": "asmr fabric rustle during a creepy office job interview",
+     "lane": "transfer",
+     "parent": "",
+     "query": "ASMR robe interview"
+    },
+    "signals": {
+     "comments": 302,
+     "likes": 14274,
+     "views": 345285
+    },
+    "source": "youtube",
+    "text": "Homelander Interviews You | The Boys ASMR Roleplay",
+    "title": "Homelander Interviews You | The Boys ASMR Roleplay",
+    "url": "https://www.youtube.com/watch?v=1KGJMBCt-cs"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Dread, vulnerability, and \"this could happen to me\" fascination",
+    "fit": 0.88,
+    "format": "First-person witness interview / testimonial short-form documentary, \"real story\" framing with audience-submitted conten",
+    "hook": "A viewer almost killed by [X] — high-stakes personal near-miss presented as true and submitted by the audience",
+    "music_feel": "Dark ambient drones, low tension pulses, sudden silences, minimal eerie stingers",
+    "occasions": [
+     "Halloween/spooky season",
+     "late-night content slots",
+     "autumn/winter",
+     "Friday the 13th",
+     "any \"uncanny\" or safety-awareness moment"
+    ],
+    "structure": "Credibility/intro → witness sets the scene → escalating encounter → climax/near-miss → aftermath and warning, intercut with atmospheric B-roll",
+    "why": "The near-miss testimonial mechanism transfers to any brand by replacing the ghost with a product failure, missed opportunity, or customer problem solved."
+   },
+   "ref": {
+    "id": "youtube-e5bfe8a6",
+    "scout": {
+     "angle": "ASMR fabric rustle during a creepy office job interview",
+     "angle_key": "asmr fabric rustle during a creepy office job interview",
+     "lane": "transfer",
+     "parent": "",
+     "query": "creepy job interview TikTok"
+    },
+    "signals": {
+     "comments": 1828,
+     "likes": 10787,
+     "views": 312771
+    },
+    "source": "youtube",
+    "text": "ZUSCHAUER fast von GEIST getötet (Real Creepy Story Interview) | MythenAkte",
+    "title": "ZUSCHAUER fast von GEIST getötet (Real Creepy Story Interview) | MythenAkte",
+    "url": "https://www.youtube.com/watch?v=pqauq_McD3I"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Awkward tension, dark humor, secondhand embarrassment",
+    "fit": 0.88,
+    "format": "Vertical short skit (single-location dialogue scene)",
+    "hook": "Immediate social violation: the interviewer does or says something deeply weird within the first few seconds",
+    "music_feel": "Sparse, unsettling ambient tone with sudden silence or a jarring sting; deadpan ",
+    "occasions": [
+     "Recruiting season",
+     "April onboarding",
+     "Halloween",
+     "April Fools",
+     "Career events",
+     "Internship applications"
+    ],
+    "structure": "Establish normal interview → escalating uncanny behavior → protagonist's silent discomfort → abrupt punchline or cut to black",
+    "why": "A high-stakes social scenario derailed by absurdity is a transferable frame for customer service, sales, onboarding, or product demos."
+   },
+   "ref": {
+    "id": "youtube-9e32d15b",
+    "scout": {
+     "angle": "ASMR fabric rustle during a creepy office job interview",
+     "angle_key": "asmr fabric rustle during a creepy office job interview",
+     "lane": "transfer",
+     "parent": "",
+     "query": "creepy job interview TikTok"
+    },
+    "signals": {
+     "comments": 24,
+     "likes": 6426,
+     "views": 121694
+    },
+    "source": "youtube",
+    "text": "元動画はこちら↓",
+    "title": "気味の悪い最終面接 #shorts",
+    "url": "https://www.youtube.com/watch?v=3W_9DOgsXYM"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Dread, uncanny fascination, and personal vulnerability (\"this could happen to me",
+    "fit": 0.82,
+    "format": "First-person \"real story\" interview short with subtitled testimony, atmospheric B-roll or re-enactment inserts, and a su",
+    "hook": "Title/thumbnail poses a binary question (\"Can X enter reality?\") plus a \"real\" claim to trigger curiosity and fear of the unknown",
+    "music_feel": "Low dark-ambient drones, minimalist tension pulses, long silences, occasional sh",
+    "occasions": [
+     "Halloween",
+     "spooky season",
+     "late-night/insomnia content",
+     "autumn/winter",
+     "mystery/true-crime campaigns",
+     "Friday the 13th"
+    ],
+    "structure": "Cold-open scare/teaser → guest introduction → chronological escalation of the uncanny event → climax with unresolved tension → call-to-action asking viewers if they believe it",
+    "why": "The mechanism is a reusable \"real-person uncanny testimony\" frame that swaps the monster for any brand-relevant mystery, origin story, or customer experience."
+   },
+   "ref": {
+    "id": "youtube-3da08a56",
+    "scout": {
+     "angle": "ASMR fabric rustle during a creepy office job interview",
+     "angle_key": "asmr fabric rustle during a creepy office job interview",
+     "lane": "transfer",
+     "parent": "",
+     "query": "creepy job interview TikTok"
+    },
+    "signals": {
+     "comments": 1098,
+     "likes": 4237,
+     "views": 87025
+    },
+    "source": "youtube",
+    "text": "TRAUM-MONSTER gelangt in die REALITÄT?! (Real Creepy Story Interview) | MythenAkte",
+    "title": "TRAUM-MONSTER gelangt in die REALITÄT?! (Real Creepy Story Interview) | MythenAkte",
+    "url": "https://www.youtube.com/watch?v=uw4302P7Ta4"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Unease, morbid curiosity, and adrenaline-fueled shock",
+    "fit": 0.92,
+    "format": "Vertical short-form compilation of brief, high-intensity interview clips with text overlays and an emoji-driven title",
+    "hook": "Shock-value claim paired with a wide-eyed emoji (😳) that creates an immediate curiosity/fear gap",
+    "music_feel": "Dark, suspenseful ambient drones with sudden stingers or heartbeat-like pulses",
+    "occasions": [
+     "Halloween",
+     "spooky season",
+     "true-crime binge sessions",
+     "late-night scrolling",
+     "Friday the 13th"
+    ],
+    "structure": "Fast-cut montage of 3–5 micro-clips, each showing a subject’s most unsettling moment, sequenced to escalate tension, with minimal context and heavy text emphasis",
+    "why": "The emoji-plus-superlative hook, rapid escalation of micro-clips, and tense audio bed are topic-agnostic and can be reskinned for any brand’s “most extreme,” “scariest,” or “wildest” content."
+   },
+   "ref": {
+    "id": "youtube-50ad2c5e",
+    "scout": {
+     "angle": "ASMR fabric rustle during a creepy office job interview",
+     "angle_key": "asmr fabric rustle during a creepy office job interview",
+     "lane": "transfer",
+     "parent": "",
+     "query": "creepy job interview TikTok"
+    },
+    "signals": {
+     "comments": 91,
+     "likes": 3762,
+     "views": 85221
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Scariest interviews with serial killers 😳#shorts #tiktok",
+    "url": "https://www.youtube.com/watch?v=2SF_SmL3hJk"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cringe-curiosity and shocked amusement",
+    "fit": 0.88,
+    "format": "Vertical interview soundbite cropped from a long-form conversation, with captions highlighting the most quotable line",
+    "hook": "An outlandish, confessional statement delivered deadpan within the first 2–3 seconds that triggers disbelief",
+    "music_feel": "Minimal to none; raw interview audio with optional tense sting or comedic record",
+    "occasions": [
+     "Customer testimonials",
+     "Founder or expert interviews",
+     "Man-on-the-street reactions",
+     "Unexpected product confessions",
+     "Holiday or seasonal 'wild' moments"
+    ],
+    "structure": "Cold open on the shocking quote → brief context/reaction shot → cut before resolution, designed to loop",
+    "why": "Any brand can interview a real person and extract one unbelievable line to create a scroll-stopping, shareable clip regardless of category."
+   },
+   "ref": {
+    "id": "youtube-59c44ad7",
+    "scout": {
+     "angle": "ASMR fabric rustle during a creepy office job interview",
+     "angle_key": "asmr fabric rustle during a creepy office job interview",
+     "lane": "transfer",
+     "parent": "",
+     "query": "creepy job interview TikTok"
+    },
+    "signals": {
+     "comments": 867,
+     "likes": 2852,
+     "views": 48876
+    },
+    "source": "youtube",
+    "text": "Golfer and Trump supporter John Daley shared his bizarre thoughts about Donald Trump with Tucker Carlson.",
+    "title": "Creepy Trump Supporter Says He Wants \"Daddy Trump\" in Tucker Carlson Interview",
+    "url": "https://www.youtube.com/watch?v=4JjJzXQX6QE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Warm gratitude mixed with whimsical, entitled playfulness",
+    "fit": 0.92,
+    "format": "Vertical short-form milestone thank-you animation featuring a mascot/character",
+    "hook": "Big number milestone (1 MILLION) paired with a playful, character-driven demand (\"GIMME SNACK\")",
+    "music_feel": "Bouncy, cartoonish, celebratory with light percussion and a cheeky melody",
+    "occasions": [
+     "subscriber milestones",
+     "brand anniversaries",
+     "customer appreciation",
+     "product launch celebrations",
+     "holiday thank-yous"
+    ],
+    "structure": "Gratitude opening (\"thanks for joining us\") -> brief journey nod (\"long road\") -> character punchline/demand -> loop-friendly end",
+    "why": "The milestone-plus-mascot-demand mechanism lets any brand swap the number, character, and reward while keeping the same grateful-but-playful emotional arc."
+   },
+   "ref": {
+    "id": "youtube-c28d9945",
+    "scout": {
+     "angle": "Animated origin‑story timeline set in a nostalgic home kitchen",
+     "angle_key": "animated origin story timeline set in a nostalgic home kitchen",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand origin story animation"
+    },
+    "signals": {
+     "comments": 10052,
+     "likes": 2332208,
+     "views": 158536700
+    },
+    "source": "youtube",
+    "text": "It's been a long road but thanks for joining us!",
+    "title": "Thank you for 1 MILLION GIMME SNACK #cat #animation",
+    "url": "https://www.youtube.com/watch?v=Y0Bfl9nIsbs"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy indulgence, playful aspiration, and in-group fandom energy",
+    "fit": 0.92,
+    "format": "Vertical short-form video using a character-named imperative hook over a sensory snack montage",
+    "hook": "'Snack Like Rumi!' — a direct invitation to emulate a specific persona's behavior",
+    "music_feel": "Bouncy, cute, K-pop-adjacent instrumental with crisp ASMR-style crunch and chew ",
+    "occasions": [
+     "snack breaks",
+     "study sessions",
+     "late-night cravings",
+     "watch parties",
+     "casual self-treats"
+    ],
+    "structure": "Rapid aesthetic close-ups of food prep/consumption, text overlay as the punchline, seamless loop back to the start",
+    "why": "The 'do X like [character]' frame turns any product into an identity-driven trend any brand can adapt."
+   },
+   "ref": {
+    "id": "youtube-d4e5243d",
+    "scout": {
+     "angle": "Animated origin‑story timeline set in a nostalgic home kitchen",
+     "angle_key": "animated origin story timeline set in a nostalgic home kitchen",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand origin story animation"
+    },
+    "signals": {
+     "comments": 102,
+     "likes": 116342,
+     "views": 44923500
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Snack Like Rumi! 👍 #kpopdemonhunter #snacks",
+    "url": "https://www.youtube.com/watch?v=QSi1w9_bO8s"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curious amusement mixed with light nostalgia; the feeling of learning a secret y",
+    "fit": 0.92,
+    "format": "Short-form origin-story explainer: fast-cut vertical video with voiceover, simple graphics/archival clips, and minimal o",
+    "hook": "A bold, counterintuitive claim about a mundane everyday object (e.g., how a famous snack was accidentally invented), delivered in the first few seconds.",
+    "music_feel": "Playful, quirky, upbeat instrumental—pizzicato strings, light percussion, or whi",
+    "occasions": [
+     "evergreen brand-origin content",
+     "snack/food campaigns",
+     "summer BBQs",
+     "back-to-school lunches",
+     "holiday party trivia",
+     "product launch anniversaries"
+    ],
+    "structure": "Setup (the ordinary object) → Inciting incident (the accident/mistake/person) → Absurd twist or unlikely path to success → Legacy/punchline that reframes the object.",
+    "why": "The mechanism is a reusable origin-story format that turns any ordinary product into a surprising, shareable micro-documentary regardless of category."
+   },
+   "ref": {
+    "id": "youtube-f4d869c0",
+    "scout": {
+     "angle": "Animated origin‑story timeline set in a nostalgic home kitchen",
+     "angle_key": "animated origin story timeline set in a nostalgic home kitchen",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand origin story animation"
+    },
+    "signals": {
+     "comments": 668,
+     "likes": 162938,
+     "views": 2358372
+    },
+    "source": "youtube",
+    "text": "More on smartnonsense.com 🌈",
+    "title": "The Invention of Fritos",
+    "url": "https://www.youtube.com/watch?v=bf314AMRGvg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Underdog triumph, surprise, inspiration, and validation of the unseen worker",
+    "fit": 0.93,
+    "format": "Vertical animated explainer / underdog origin story with fast-paced voiceover and on-screen text",
+    "hook": "A low-status worker (janitor) plus a failure (broken machine) equals an unexpected billion-dollar result, creating an immediate curiosity gap",
+    "music_feel": "Playful, quirky animation score that builds to a triumphant swell at the reveal",
+    "occasions": [
+     "product launch",
+     "founder story",
+     "employee spotlight",
+     "innovation challenge",
+     "National Snack Day",
+     "graduation",
+     "New Year resolutions"
+    ],
+    "structure": "Inciting incident (broken machine/waste) → overlooked protagonist takes initiative → initial rejection or obscurity → breakthrough success → moral about hidden value",
+    "why": "The underdog-origin mechanism turns any brand’s accidental invention or employee idea into a repeatable, emotionally resonant short-form narrative."
+   },
+   "ref": {
+    "id": "youtube-dddb6333",
+    "scout": {
+     "angle": "Animated origin‑story timeline set in a nostalgic home kitchen",
+     "angle_key": "animated origin story timeline set in a nostalgic home kitchen",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand origin story animation"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 47,
+     "views": 2230
+    },
+    "source": "youtube",
+    "text": "Discover the true origin of Flamin Hot Cheetos. A janitor at Frito-Lay turned a broken machine into a billion-dollar snack idea.",
+    "title": "A janitor, a broken machine… and the snack that changed everything. #animation #funfacts #History",
+    "url": "https://www.youtube.com/watch?v=OQvGtcDhFCg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Inspiration and pride",
+    "fit": 0.92,
+    "format": "Mini documentary with voiceover, archival photos, on‑screen text and B‑roll",
+    "hook": "From a single roadside stall to a national snack empire",
+    "music_feel": "Uplifting traditional Indian instrumental with hopeful crescendo",
+    "occasions": [
+     "Entrepreneurship Day",
+     "National holidays",
+     "Diwali",
+     "Holi",
+     "Back-to-school",
+     "Brand anniversary",
+     "New product launch"
+    ],
+    "structure": "Open with humble shop footage → narrator introduces founder’s vision → montage of early struggles and product creation → timeline of key growth milestones → present‑day brand presence → concluding ins",
+    "why": "The origin‑to‑empire narrative is a universally resonant template for building brand credibility"
+   },
+   "ref": {
+    "id": "youtube-a0ce4b85",
+    "scout": {
+     "angle": "Animated origin‑story timeline set in a nostalgic home kitchen",
+     "angle_key": "animated origin story timeline set in a nostalgic home kitchen",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand origin story animation"
+    },
+    "signals": {
+     "comments": 1,
+     "likes": 24,
+     "views": 1440
+    },
+    "source": "youtube",
+    "text": "Haldiram की कहानी | Haldiram Success Story in Hindi | How Haldiram Became India's Snack Empire — जानिए कैसे बीकानेर की एक छोटी सी भुजिया की दुकान भारत के सबसे पहचाने जाने वाले Snack Brands में शामिल ह",
+    "title": "एक छोटी दुकान से Haldiram का Snack Empire कैसे बना?",
+    "url": "https://www.youtube.com/watch?v=sYHwU1D2IGk"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Surprise, excitement, and instant gratification from unlocking a limited-time re",
+    "fit": 0.92,
+    "format": "Vertical short video featuring a text-based CTA, a screen-recorded button press or send action, and an instant reward re",
+    "hook": "On-screen text promising an exclusive anniversary gift with a shocked emoji, triggering curiosity and FOMO in the first second",
+    "music_feel": "Fast-paced hype gaming music with crisp reward chimes and a celebratory drop",
+    "occasions": [
+     "brand anniversaries",
+     "product launches",
+     "limited-time promotions",
+     "loyalty program rewards",
+     "holiday gift campaigns",
+     "milestone celebrations"
+    ],
+    "structure": "Hook text → rapid UI interaction (tap/send) → immediate badge/gift animation → exaggerated celebratory reaction",
+    "why": "The tap-to-receive reward loop is a platform-agnostic mechanism any brand can reuse for giveaways, feature announcements, or anniversary perks."
+   },
+   "ref": {
+    "id": "youtube-dfaac71d",
+    "scout": {
+     "angle": "Holiday gift‑reveal reaction montage with surprise box opening",
+     "angle_key": "holiday gift reveal reaction montage with surprise box opening",
+     "lane": "explore",
+     "parent": "",
+     "query": "gift reveal robe surprise"
+    },
+    "signals": {
+     "comments": 49,
+     "likes": 7931,
+     "views": 109902
+    },
+    "source": "youtube",
+    "text": "Garena Send Me V Badge Button 🤯| 9th Anniversary Gift 😍| #viralshorts #funnyshorts #freefire",
+    "title": "#robes",
+    "url": "https://www.youtube.com/watch?v=eKRBN6fOiNw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Heartwarming surprise, gratitude, and familial warmth",
+    "fit": 0.92,
+    "format": "Surprise gift reveal / reaction video",
+    "hook": "A loved one is surprised with a personalized gift; the camera captures the authentic, unscripted emotional reaction",
+    "music_feel": "Soft, sentimental acoustic or piano track that swells at the reveal and resolves",
+    "occasions": [
+     "holidays",
+     "birthdays",
+     "Mother's Day",
+     "anniversaries",
+     "graduations",
+     "bridal showers",
+     "Valentine's Day",
+     "just-because gifting"
+    ],
+    "structure": "Setup/anticipation → hidden-camera or POV reveal → recipient’s genuine tearful/happy reaction → close-ups of the personalized product → warm closing moment (hug or thank-you)",
+    "why": "The surprise-and-reaction structure is product-agnostic, so any brand can swap in their item and replicate the emotional payoff."
+   },
+   "ref": {
+    "id": "youtube-43050d17",
+    "scout": {
+     "angle": "Holiday gift‑reveal reaction montage with surprise box opening",
+     "angle_key": "holiday gift reveal reaction montage with surprise box opening",
+     "lane": "explore",
+     "parent": "",
+     "query": "gift reveal robe surprise"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 9,
+     "views": 753
+    },
+    "source": "youtube",
+    "text": "A heartwarming sister surprise! 💕 Ashley Jernigan surprises her sister with a beautiful personalized robe from Weezie, and her reaction is priceless! 🎁✨",
+    "title": "She Surprised Her Sister With the Most Beautiful Personalized Robe! 😍💖 | Weezie Gift Reveal",
+    "url": "https://www.youtube.com/watch?v=kf53s2ouMDU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Shock, secondhand embarrassment, curiosity, and amused disbelief.",
+    "fit": 0.88,
+    "format": "Short-form vertical video styled like clickbait, using an ordinary gift (a robe) as the setup for a staged family twist ",
+    "hook": "Overpromised shock (“You Won’t Believe This!”) tied to a secret hidden in a mundane gift, plus an awkward relationship angle (brother-in-law, bathroom mishap) t",
+    "music_feel": "Dramatic suspense build-up that drops into a comedic or meme-style sting at the ",
+    "occasions": [
+     "Holidays",
+     "Birthdays",
+     "Housewarming",
+     "Bridal or baby showers",
+     "Family gatherings",
+     "Gift-giving seasons"
+    ],
+    "structure": "Setup (gift presented) → Complication (awkward mishap/family detail) → Twist/revelation (secret about the robe) → Reaction shot (shock/amazement), likely with fast cuts and text overlays.",
+    "why": "The mechanism—hiding a surprising or awkward twist inside an ordinary gift and selling it with exaggerated shock—transfers to any product, season, or audience without relying on the specific robe or T"
+   },
+   "ref": {
+    "id": "youtube-819b1381",
+    "scout": {
+     "angle": "Holiday gift‑reveal reaction montage with surprise box opening",
+     "angle_key": "holiday gift reveal reaction montage with surprise box opening",
+     "lane": "explore",
+     "parent": "",
+     "query": "gift reveal robe surprise"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 2,
+     "views": 742
+    },
+    "source": "youtube",
+    "text": "We discover a surprising secret about a gift! Witness the unexpected twist involving a robe, a brother-in-law, and a bathroom mishap! What happens next will shock you. Prepare to be amazed! #RobeSecre",
+    "title": "Severance: Robe Revelation! 😲 You Won't Believe This! 🎁",
+    "url": "https://www.youtube.com/watch?v=_xiPVyY5GRM"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy curiosity, quiet indulgence, gentle surprise, aspirational calm",
+    "fit": 0.92,
+    "format": "Cinematic vertical lifestyle short: quiet domestic morning routine interrupted by a surprise front-door delivery and unb",
+    "hook": "A calm bathrobe morning is suddenly broken by an unexpected package at the door, creating a curiosity gap about what arrived",
+    "music_feel": "Soft, minimalist lo-fi or ambient piano; low BPM, airy and cinematic with a Pari",
+    "occasions": [
+     "product launches",
+     "holiday gifting",
+     "Valentine's Day",
+     "Mother's Day",
+     "back-to-school",
+     "seasonal transitions",
+     "brand anniversaries",
+     "self-care/treat-yourself campaigns"
+    ],
+    "structure": "1) Establish serene at-home atmosphere (robe, freshened up, quiet); 2) Disruption—knock/doorbell or delivery alert; 3) POV walk to the door; 4) Receive and open package; 5) Slow-motion product reveal ",
+    "why": "The mechanism swaps any product into a familiar calm-to-surprise narrative arc, making it reusable across categories without changing the format."
+   },
+   "ref": {
+    "id": "youtube-2892f974",
+    "scout": {
+     "angle": "Holiday gift‑reveal reaction montage with surprise box opening",
+     "angle_key": "holiday gift reveal reaction montage with surprise box opening",
+     "lane": "explore",
+     "parent": "",
+     "query": "gift reveal robe surprise"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 12,
+     "views": 333
+    },
+    "source": "youtube",
+    "text": "Experience a moment of calm and curiosity in this cinematic look at a quiet morning routine. A young woman, relaxing at home in her bathrobe after a morning freshening up, is caught off guard by a sud",
+    "title": "📦 A Surprise Delivery At The Front Door #aiunboxing #parisstyle #ysl #parisfashion",
+    "url": "https://www.youtube.com/watch?v=EljdofgfGDM"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, heartwarming, feeling seen, gentle surprise",
+    "fit": 0.92,
+    "format": "POV secret-desire gift reveal / unboxing",
+    "hook": "What every [audience] secretly wants — this adorable surprise will melt your heart",
+    "music_feel": "Soft acoustic guitar, light bells or chimes, warm and whimsical, swelling slight",
+    "occasions": [
+     "Mother's Day",
+     "birthdays",
+     "holiday gifting",
+     "Valentine's Day",
+     "self-care Sundays",
+     "anniversaries"
+    ],
+    "structure": "Tease a relatable hidden wish → reveal the product as the answer → linger on cozy/tactile details → show emotional reaction → soft gift-oriented CTA",
+    "why": "It sells the emotion of being understood through a gift reveal, which any brand can replicate by swapping the audience and product while keeping the same warm, surprise-driven arc."
+   },
+   "ref": {
+    "id": "youtube-32950049",
+    "scout": {
+     "angle": "Holiday gift‑reveal reaction montage with surprise box opening",
+     "angle_key": "holiday gift reveal reaction montage with surprise box opening",
+     "lane": "explore",
+     "parent": "",
+     "query": "gift reveal robe surprise"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 1,
+     "views": 323
+    },
+    "source": "youtube",
+    "text": "What Every Pet Mom Secretly Wants 🎀 — this adorable surprise will melt every animal lover’s heart! 🐾 Whether you’re shopping for yourself or another proud cat or dog mom, these cozy, cute, and thought",
+    "title": "A Robe Every Pet Mom Secretly Wants 🎀🐾 | The Cutest Gift Reveal Ever!",
+    "url": "https://www.youtube.com/watch?v=VxV36Gs-5s8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity and wonder; makes product creation feel magical and accessible.",
+    "fit": 0.92,
+    "format": "Vertical short-form video that animates a static product photo using AI motion tools (parallax, subtle movement, sparkle",
+    "hook": "Text overlay promising a transformation: 'AI Turned This [Product] Photo into a Video' plus a CTA asking viewers if they want to replicate it.",
+    "music_feel": "Light, magical, clean instrumental with subtle chime/sparkle SFX and a steady, u",
+    "occasions": [
+     "product launch",
+     "holiday sale",
+     "new collection drop",
+     "small business promo",
+     "back-to-school",
+     "gift season"
+    ],
+    "structure": "Static product image -> AI-animated reveal with motion and sparkle effects -> loop back to still or end on product shot -> text CTA.",
+    "why": "The mechanism is a technique (AI photo-to-video animation) rather than a subject, so any brand can swap the product and occasion while keeping the same hook and structure."
+   },
+   "ref": {
+    "id": "youtube-2be48aef",
+    "scout": {
+     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
+     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
+     "lane": "transfer",
+     "parent": "",
+     "query": "dynamic product visual montage"
+    },
+    "signals": {
+     "comments": 28,
+     "likes": 1880,
+     "views": 206342
+    },
+    "source": "youtube",
+    "text": "Want to make a product video like this?",
+    "title": "AI Turned This Bag Photo into a Video  👜✨",
+    "url": "https://www.youtube.com/watch?v=ESqMeE47m2M"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Empowerment and curiosity; the viewer feels they can immediately replicate the t",
+    "fit": 0.95,
+    "format": "Creator-led short tutorial / process breakdown (on-camera or voiceover demonstrating a technique)",
+    "hook": "Direct problem-solution question paired with a promise to explain everything ('How to make a dynamic short edit? I explain it all')",
+    "music_feel": "Rhythmic, clean, and paced to match editing cuts—upbeat instrumental with clear ",
+    "occasions": [
+     "Back-to-school",
+     "Product launch",
+     "Seasonal campaign",
+     "Brand awareness",
+     "Evergreen educational content"
+    ],
+    "structure": "Hook/problem → Quick teaser of the result → Step-by-step walkthrough → Recap → Channel CTA",
+    "why": "The teach-a-quick-skill tutorial mechanism is universally reusable because any brand can adapt it to explain something valuable in its own category."
+   },
+   "ref": {
+    "id": "youtube-4df397eb",
+    "scout": {
+     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
+     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
+     "lane": "transfer",
+     "parent": "",
+     "query": "dynamic product visual montage"
+    },
+    "signals": {
+     "comments": 28,
+     "likes": 55,
+     "views": 1043
+    },
+    "source": "youtube",
+    "text": "Rejoignez cette chaîne pour bénéficier d'avantages exclusifs :",
+    "title": "Comment faire un montage vidéo dynamique et court? Je vous explique tout! nKo",
+    "url": "https://www.youtube.com/watch?v=o_xiUMci1os"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Amusement mixed with secondhand embarrassment and relatability—everyone has zone",
+    "fit": 0.9,
+    "format": "Short-form clip cut from a longer business-pitch reality show, isolating one Q&A exchange between a founder and an inves",
+    "hook": "A high-stakes, jargon-heavy presentation is suddenly interrupted by a dead-simple, almost naive question ('What's in the food?'), creating an expectation-subver",
+    "music_feel": "Dramatic reality-TV underscore that abruptly cuts or dips for comedic timing, le",
+    "occasions": [
+     "product launches",
+     "explainer videos",
+     "B2B sales pitches",
+     "customer onboarding",
+     "team meetings",
+     "industry conferences"
+    ],
+    "structure": "Setup (founder delivers complex pitch) → Interruption (investor asks a basic question) → Beat of silence/awkward reaction → Punchline (founder/investor reactions reveal the absurdity).",
+    "why": "The mechanism of contrasting expert complexity with a childlike simplicity question is industry-agnostic and works for any brand explaining a product or service."
+   },
+   "ref": {
+    "id": "youtube-2c9512af",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 6848,
+     "likes": 327271,
+     "views": 14237071
+    },
+    "source": "youtube",
+    "text": "Click here to subscribe: https://www.youtube.com/c/sharktankindia",
+    "title": "Pitcher की Presentation के बाद Aman ने पूछा ‘Khaane Me Kya Hai?’ | Shark Tank India S3 | Full Pitch",
+    "url": "https://www.youtube.com/watch?v=feqafo-7Dok"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Awe, disbelief, and aspirational inspiration (the underdog 'if they can, I can' ",
+    "fit": 0.92,
+    "format": "Short-form underdog founder origin story / business case study (vertical video, B-roll or talking head with bold text ov",
+    "hook": "One-sentence contrast between a shockingly humble starting wage (₹90/month) and an outrageous current scale (₹5,000 crore), punctuated by disbelief emojis",
+    "music_feel": "Dramatic, rising instrumental with cinematic or motivational undertones; tension",
+    "occasions": [
+     "Entrepreneurship motivation",
+     "Founder stories",
+     "Underdog vs incumbent campaigns",
+     "New Year / fresh-start content",
+     "Independence Day or local pride moments",
+     "Business anniversary or milestone posts"
+    ],
+    "structure": "Specific humble origin → early struggle → scaling milestones → direct triumph over established incumbents, compressed into a short emotional arc",
+    "why": "The mechanism is a contrast-driven underdog arc that any brand can reuse by swapping in its own founder's modest start and current market position."
+   },
+   "ref": {
+    "id": "youtube-ea666d5f",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 1058,
+     "likes": 407450,
+     "views": 9302315
+    },
+    "source": "youtube",
+    "text": "A 15-year-old boy earning ₹90 a month at a cinema canteen went on to build a ₹5,000 crore snack empire. 😳🥔",
+    "title": "How Balaji Wafers beat Lays and Haldirams🔥",
+    "url": "https://www.youtube.com/watch?v=Xj6Ua-We71M"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Underdog inspiration and aspirational pride; the feeling that ordinary beginning",
+    "fit": 0.92,
+    "format": "Vertical short-form founder origin story: talking-head interview clips mixed with archival photos, B-roll of product/fac",
+    "hook": "A stark contrast question: \"How does someone go from earning ₹3 a day to building a ₹4,000 crore company?\"—extreme low vs. extreme high in one sentence.",
+    "music_feel": "Cinematic motivational score: soft, emotional strings/piano at the start, swelli",
+    "occasions": [
+     "Independence Day",
+     "Republic Day",
+     "New Year",
+     "Diwali",
+     "Founder's birthday",
+     "Entrepreneurship Day",
+     "Graduation season",
+     "Product anniversary"
+    ],
+    "structure": "Chronological rags-to-riches arc: humble origin → early struggle/turning point → first breakthrough → scaling milestones → present-day scale and legacy, each beat marked by a big number or date.",
+    "why": "The rags-to-riches founder arc with numeric milestones is a transferable storytelling skeleton that any brand can layer over its own origin, customer transformation, or product evolution."
+   },
+   "ref": {
+    "id": "youtube-ccc5eb7b",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 438,
+     "likes": 48170,
+     "views": 1089098
+    },
+    "source": "youtube",
+    "text": "How does someone go from earning just ₹3 a day to building a ₹4,000 crore company loved by crores of Indians? This video tells the inspiring journey of Chandubhai Virani, founder of Balaji Wafers, one",
+    "title": "From ₹3 a Day to ₹4,000 Crore | Balaji Wafers Founder Chandubhai Virani Story #business #motivation",
+    "url": "https://www.youtube.com/watch?v=BlcFKUvu4JA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, transparency-driven trust, and quiet pride in how things are built",
+    "fit": 0.92,
+    "format": "Episodic factory-tour / behind-the-scenes documentary short, titled as \"Inside [Category] Factory | Ep. #N ft. [Brand]\"",
+    "hook": "Scale claim plus access promise: \"India's Biggest [Category] Factory\" with founder cameo and episode number to signal serialized insider access",
+    "music_feel": "Clean, rhythmic, mid-tempo industrial-ambient with subtle motivational lift; per",
+    "occasions": [
+     "Product launch",
+     "Brand trust/transparency campaign",
+     "Founder story series",
+     "Health/wellness season",
+     "Gifting season",
+     "B2B wholesale pitch",
+     "Sustainability or quality messaging"
+    ],
+    "structure": "Hook with machinery/scale montage → founder origin snippet → linear walkthrough raw material → production → quality control → packaging → team/culture human moments → founder closing vision",
+    "why": "The factory-tour mechanism transfers to any physical-product brand because it swaps subject for process, using access and scale as the hook rather than category specifics."
+   },
+   "ref": {
+    "id": "youtube-c98bb1e5",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 116,
+     "likes": 8996,
+     "views": 632193
+    },
+    "source": "youtube",
+    "text": "Farmley, co-founded by Abhishek Agarwal and Akash Sharma in 2019, is revolutionizing the dry fruits and nuts market with innovative snacking solutions. Initially launched as a B2B wholesale supplier o",
+    "title": "Inside India’s Biggest Healthy Snack Factory | Ep. #20 ft. Farmley",
+    "url": "https://www.youtube.com/watch?v=nPfZwuBnKJY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Ambitious curiosity and insider FOMO",
+    "fit": 0.88,
+    "format": "Podcast-style talking-head clip with a bold numeric claim in the title/thumbnail, fast-cut B-roll, and an integrated spo",
+    "hook": "₹100 Crore blueprint + \"secrets nobody talks about\" — a big-money promise paired with insider exclusivity",
+    "music_feel": "Driving, cinematic motivational beat with rising tension and clean drops",
+    "occasions": [
+     "product launch",
+     "quarterly planning",
+     "New Year campaigns",
+     "B2B lead generation",
+     "anniversary sales"
+    ],
+    "structure": "Bold financial claim → hidden framework reveal → numbered steps → proof/result → sponsor placement → CTA",
+    "why": "The big-number secret-blueprint formula transfers to any category because it sells a result and insider access, not a specific product."
+   },
+   "ref": {
+    "id": "youtube-47192325",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 149,
+     "likes": 3437,
+     "views": 706882
+    },
+    "source": "youtube",
+    "text": "👉Check out Odoo: https://www.odoo.com/r/bJ0",
+    "title": "Super You's EPIC ₹100 Crore Blueprint: INSANE Marketing SECRETS Nobody Talks About! IBP 46",
+    "url": "https://www.youtube.com/watch?v=G8UK7WcdF1Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cheerful, curious, safe, and encouraging",
+    "fit": 0.88,
+    "format": "Host-led short-form tutorial where an energetic presenter makes a simple, visually appealing food item step-by-step for ",
+    "hook": "Promise of making a fun, colorful treat (healthy snacks/popsicles) with a familiar, enthusiastic character",
+    "music_feel": "Bouncy, major-key children's music with simple percussion and a light, repetitiv",
+    "occasions": [
+     "snack time",
+     "summer",
+     "back-to-school",
+     "weekend activities",
+     "healthy-habit campaigns",
+     "birthday parties"
+    ],
+    "structure": "Quick intro showing the finished treat -> ingredient reveal -> sequential simple steps -> final reveal/tasting -> call to subscribe",
+    "why": "The mechanism of an enthusiastic host guiding viewers through easy steps to a colorful, desirable result works for any brand teaching a simple process or product use."
+   },
+   "ref": {
+    "id": "youtube-a49546b5",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "how healthy snack was created documentary"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 21799,
+     "views": 19534184
+    },
+    "source": "youtube",
+    "text": "SUBSCRIBE and watch Moonbug Kids - ‘Healthy Habits’ and watch cartoons for toddlers weekly!",
+    "title": "Blippi Makes Healthy Snacks & Popsicles | Kids Cartoon Show | Toddler Songs | Healthy Habits",
+    "url": "https://www.youtube.com/watch?v=ZNBvZnsEegk"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Transparent, wholesome, trust-building; care and craftsmanship for family health",
+    "fit": 0.92,
+    "format": "Founder-led behind-the-scenes \"how it's made\" process video, likely vertical short-form, mixing macro shots of raw ingre",
+    "hook": "Curiosity gap: a familiar snack shown in raw, unprocessed form with the question of how it becomes the finished package.",
+    "music_feel": "Light, organic acoustic or soft indie folk with natural/ASMR sound layers (waves",
+    "occasions": [
+     "back-to-school",
+     "New Year health resolutions",
+     "summer snacking",
+     "holiday gifting",
+     "lunchbox season"
+    ],
+    "structure": "Founder intro/mission → raw ingredient at source → step-by-step transformation (harvest, wash, cut, roast, season) → quality check/packaging → final product shot with brand logo.",
+    "why": "The step-by-step transparency mechanism builds trust for any physical product by showing origin, care, and process, making it reusable across food, beauty, apparel, and CPG categories."
+   },
+   "ref": {
+    "id": "youtube-6acdb0a2",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "how healthy snack was created documentary"
+    },
+    "signals": {
+     "comments": 1863,
+     "likes": 19772,
+     "views": 1359728
+    },
+    "source": "youtube",
+    "text": "GimMe Seaweed's founders Annie Chun and Steve Broad created a line of organic roasted seaweed snacks that taste good and are healthy for families. We took a look at how they harvest and create their r",
+    "title": "How Roasted Seaweed Snacks Are Made",
+    "url": "https://www.youtube.com/watch?v=mF-kEJ9Bzw8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, calm fascination, and oddly satisfying ASMR-like engagement",
+    "fit": 0.93,
+    "format": "Satisfying process montage showing raw materials transforming into finished goods through rapid-fire factory clips",
+    "hook": "Curiosity gap inviting viewers to watch everyday items being made, usually with a satisfying input-to-output visual",
+    "music_feel": "Rhythmic, mechanical yet melodic electronic or lo-fi track with percussive hits ",
+    "occasions": [
+     "product launches",
+     "brand transparency campaigns",
+     "holiday gift guides",
+     "new collection drops",
+     "sustainability or ethical manufacturing "
+    ],
+    "structure": "Quick succession of short manufacturing sequences, each isolating one product's assembly line from start to finish, often looped or synced to cuts",
+    "why": "The input-to-process-to-output montage works for any physical product because it relies on visual transformation and curiosity rather than a specific category."
+   },
+   "ref": {
+    "id": "youtube-dceb318f",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "how healthy snack was created documentary"
+    },
+    "signals": {
+     "comments": 306,
+     "likes": 6662,
+     "views": 1378590
+    },
+    "source": "youtube",
+    "text": "From soft pretzels to salty chips, come see how all the best foods and snacks are made!",
+    "title": "How the Best Foods and Snacks Are Made | How It's Made | Science Channel",
+    "url": "https://www.youtube.com/watch?v=GRL6zfsFKhM"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Aspirational disbelief mixed with practical ambition",
+    "fit": 0.88,
+    "format": "Founder-exit case study (talking-head + B-roll + on-screen metrics)",
+    "hook": "Outcome-first curiosity gap: \"You Won't Believe How I Built [X] and Sold It For [Big Number]\"",
+    "music_feel": "Cinematic, rising-tension motivational track that swells at the exit reveal",
+    "occasions": [
+     "New Year career resets",
+     "product launch anniversaries",
+     "funding or exit announcements",
+     "back-to-work season",
+     "festival sales campaigns"
+    ],
+    "structure": "Origin insight → early struggle/grind → breakthrough moment → scale milestones → exit reveal → lesson + CTA",
+    "why": "The outcome-first founder-story skeleton can be swapped for any brand origin, customer transformation, or product milestone without changing the edit rhythm."
+   },
+   "ref": {
+    "id": "youtube-4ea30ec4",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "how healthy snack was created documentary"
+    },
+    "signals": {
+     "comments": 159,
+     "likes": 6132,
+     "views": 292787
+    },
+    "source": "youtube",
+    "text": "✨Join GrowthX : https://growthx.cc/growthx-member",
+    "title": "You Won't Believe How I Built a Healthy Snack Empire and Sold It For 500 Crores",
+    "url": "https://www.youtube.com/watch?v=_DU6GL0BfsE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Thoughtful warmth, affordable intimacy, and excitement of giving something perso",
+    "fit": 0.92,
+    "format": "Vertical short-form unboxing/DIY gift reveal with fast cuts, text overlays, and POV hands-on assembly",
+    "hook": "On-screen text \"Vday GIFT IDEA\" with emojis and a quick flash of the finished handmade present or mystery package",
+    "music_feel": "Light, upbeat acoustic or lo-fi pop with satisfying ASMR sounds (ripping paper, ",
+    "occasions": [
+     "Valentine's Day",
+     "Galentine's Day",
+     "Anniversaries",
+     "Birthdays",
+     "Mother's Day",
+     "Bridal showers",
+     "Holiday gifting"
+    ],
+    "structure": "Gift occasion prompt → materials/quick DIY steps → unboxing/packaging → final reveal → gifting moment or reaction",
+    "why": "The unboxing-to-reveal mechanism is product-agnostic and lets any brand showcase a giftable item through a quick, emotional DIY narrative."
+   },
+   "ref": {
+    "id": "youtube-5f6da410",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 1189,
+     "likes": 581087,
+     "views": 41300311
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Vday GIFT IDEA😍🎁 #unboxing #diy #homedecor #handmade #valentinesday #galentinesday",
+    "url": "https://www.youtube.com/watch?v=vMst1slWO-Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Relatable last-minute stress resolved by simple, thoughtful action; warm, low-st",
+    "fit": 0.92,
+    "format": "Vertical short-form tutorial (under 60 seconds) with fast-cut DIY steps, text overlays, and a final gift-reveal shot",
+    "hook": "Urgency-based problem statement: \"Last minute\" + a specific holiday, positioning the video as a quick rescue for procrastinators",
+    "music_feel": "Light, upbeat acoustic or pop instrumental with a steady build toward the reveal",
+    "occasions": [
+     "Father's Day",
+     "Mother's Day",
+     "birthdays",
+     "Christmas",
+     "anniversaries",
+     "Valentine's Day",
+     "graduation",
+     "any last-minute gift-giving occasion"
+    ],
+    "structure": "Hook (time pressure) → Problem (no gift yet) → 3–5 rapid DIY steps with on-screen text → Finished product → Gifting/reaction moment",
+    "why": "The \"last-minute DIY gift\" mechanism is occasion-agnostic and relies on urgency, speed, and a tangible payoff that any brand can adapt to any product or holiday."
+   },
+   "ref": {
+    "id": "youtube-f30de96b",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 315,
+     "likes": 32296,
+     "views": 4198995
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Last minute Father’s Day gift idea ! #fathersday #gift #ideas #DIY #momlife",
+    "url": "https://www.youtube.com/watch?v=RfED18OtG1Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Thoughtful appreciation mixed with relief from a small everyday frustration",
+    "fit": 0.92,
+    "format": "Short-form product gift recommendation / problem-solution demo",
+    "hook": "Bold claim plus replacement framing: \"The Best Gift for Father's Day\" paired with \"Say goodbye to traditional lighters\"",
+    "music_feel": "Warm, sentimental build with a modern, clean beat; acoustic or light electronic ",
+    "occasions": [
+     "Father's Day",
+     "birthdays",
+     "Christmas",
+     "anniversaries",
+     "retirement",
+     "groomsmen gifts"
+    ],
+    "structure": "Hook (claim + problem) → Pain point with old solution → Product reveal → Quick benefit demos (windproof, rechargeable, sleek) → Dad/lifestyle usage moments → CTA",
+    "why": "The mechanism is a reusable \"upgrade an old habit\" gift format that any brand can apply by swapping the product and occasion while keeping the problem-solution-emotion arc."
+   },
+   "ref": {
+    "id": "youtube-7ea020f6",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 42,
+     "likes": 3958,
+     "views": 604103
+    },
+    "source": "youtube",
+    "text": "Say goodbye to traditional lighters",
+    "title": "The Best Gift for Father's Day",
+    "url": "https://www.youtube.com/watch?v=qPvJPgEwfgA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Relatable, warm, slightly anxious about gifting, communal and conversational",
+    "fit": 0.92,
+    "format": "Vertical short-form UGC prompt / community question video where a brand asks followers to share personal stories in the ",
+    "hook": "A direct, personal question timed to a last-minute gifting moment: “What did your partner give you?”",
+    "music_feel": "Light, romantic, trending soft-pop or lo-fi background track that feels native t",
+    "occasions": [
+     "Valentine's Day",
+     "anniversaries",
+     "birthdays",
+     "Mother's Day",
+     "Christmas",
+     "any last-minute gifting season"
+    ],
+    "structure": "Seasonal urgency hook → open-ended audience question → branded hashtags/CTA → invitation for comment-based UGC",
+    "why": "The mechanism swaps a product pitch for a low-effort personal question tied to a time-bound occasion, which any brand can replicate for any gifting or seasonal moment."
+   },
+   "ref": {
+    "id": "youtube-f0344463",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 15,
+     "likes": 2945,
+     "views": 255641
+    },
+    "source": "youtube",
+    "text": "Was habt ihr von eurem Partner geschenkt bekommen? ❤️ #sparhandy #valentinstag #geschenkideen #highmobile #mobilfunktarif",
+    "title": "Last Minute Geschenkideen ❤️",
+    "url": "https://www.youtube.com/watch?v=hvNOfKQMEsg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, instant gratification, delight, and FOMO around a free surprise",
+    "fit": 0.92,
+    "format": "Vertical short-form POV unboxing/reveal (under 60s), fast cuts, text overlays, mystery box to product close-ups",
+    "hook": "Closed surprise gift box with on-screen text asking what’s inside / promising a free gift in the first 1–2 seconds",
+    "music_feel": "Upbeat, playful, fast-tempo with a percussive drop on the reveal and crisp ASMR-",
+    "occasions": [
+     "product launches",
+     "festive gifting seasons",
+     "customer appreciation",
+     "referral or new-user acquisition",
+     "flash sales",
+     "back-to-school",
+     "Valentine’s",
+     "holiday campaigns"
+    ],
+    "structure": "1) Mystery box hook + question text; 2) rapid tear-open and item pop-out montage; 3) quick close-ups of each item synced to beats; 4) final satisfied reaction + CTA to claim/redeem",
+    "why": "The mystery-box unboxing mechanism is subject-agnostic and drives curiosity plus instant gratification for any physical product or offer."
+   },
+   "ref": {
+    "id": "youtube-660bf0e8",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 17,
+     "views": 2798
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Flipkart minutes surprise gift box. #flipkart #gift #free #unboxing #shortvideo #shorts",
+    "url": "https://www.youtube.com/watch?v=IrHlyTNerpA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Aspirational curiosity and shock",
+    "fit": 0.9,
+    "format": "High-ticket item reaction/review",
+    "hook": "Price-first shock value (leading with a specific, high dollar amount to trigger immediate curiosity)",
+    "music_feel": "High-energy, rhythmic, and trendy",
+    "occasions": [
+     "Luxury product launches",
+     "Gift reveals",
+     "Premium vs. Budget comparisons",
+     "Splurge/Treat-yourself content"
+    ],
+    "structure": "Price reveal -> Visual showcase of the item -> Immediate sensory reaction/tasting -> Final verdict/commentary",
+    "why": "The 'price-shock' hook is a universal driver for engagement that works for any product with a premium tier or a high perceived value."
+   },
+   "ref": {
+    "id": "youtube-99635761",
+    "scout": {
+     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
+     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack flavor"
+    },
+    "signals": {
+     "comments": 25936,
+     "likes": 6765848,
+     "views": 193298624
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "He brought $200 Caviar 💰🤑",
+    "url": "https://www.youtube.com/watch?v=FJGCFdVTFlA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Confidence, curiosity, and the satisfaction of a 'life hack'.",
+    "fit": 0.9,
+    "format": "POV Observational / 'Bold Move' Storytelling",
+    "hook": "An unconventional or 'rule-breaking' action that immediately grabs attention through audacity.",
+    "music_feel": "Confident, rhythmic, and upbeat.",
+    "occasions": [
+     "Product launches",
+     "Life hacks",
+     "Luxury upgrades",
+     "Comparison videos",
+     "User-generated content style ads"
+    ],
+    "structure": "Contextual setup (the environment) → The surprising action (the 'hack' or bold move) → The high-quality payoff/result.",
+    "why": "The 'bold action' framework can be applied to any product that offers a superior alternative to a standard experience."
+   },
+   "ref": {
+    "id": "youtube-37baa6de",
+    "scout": {
+     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
+     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack flavor"
+    },
+    "signals": {
+     "comments": 25323,
+     "likes": 4652382,
+     "views": 165406647
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "He brought his own meat 🍖🥩",
+    "url": "https://www.youtube.com/watch?v=WAo7xsbgOFc"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "awe‑filled excitement and wonder",
+    "fit": 0.88,
+    "format": "short‑form, fast‑paced montage video (≈1‑3 min) with on‑screen text and voice‑over",
+    "hook": "Bold \"World's Largest X\" claim that sparks instant curiosity",
+    "music_feel": "high‑energy, upbeat electronic/pop that builds tension then drops on the reveal",
+    "occasions": [
+     "product launch",
+     "holiday gifting",
+     "back‑to‑school",
+     "summer promotion",
+     "brand anniversary",
+     "limited‑edition release"
+    ],
+    "structure": "1️⃣ Hook intro with claim, 2️⃣ Teaser of scale, 3️⃣ Rapid step‑by‑step creation montage, 4️⃣ Dramatic reveal, 5️⃣ Call‑to‑action",
+    "why": "The novelty‑scale format creates universal curiosity and can showcase any brand’s product as a spectacular, shareable event"
+   },
+   "ref": {
+    "id": "youtube-62202887",
+    "scout": {
+     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
+     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack flavor"
+    },
+    "signals": {
+     "comments": 4430,
+     "likes": 1849338,
+     "views": 45434051
+    },
+    "source": "youtube",
+    "text": "subscribe!",
+    "title": "I Made The World’s Largest MrBeast Chocolate Bar!",
+    "url": "https://www.youtube.com/watch?v=xiG1pNGi1WY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Tension and curiosity shifting to relief and validation",
+    "fit": 0.9,
+    "format": "Authority Stress Test",
+    "hook": "Negative Authority Hook (A high-status figure or expert seemingly rejects or hates the product)",
+    "music_feel": "High-tempo, rhythmic, and syncopated to match fast-cut editing",
+    "occasions": [
+     "Product launches",
+     "Collaborations",
+     "Quality proofs",
+     "Brand pivots",
+     "User-generated content campaigns"
+    ],
+    "structure": "Shocking negative claim -> Rapid context setup -> Live demonstration/trial -> Plot twist/Positive resolution -> Final verdict",
+    "why": "It leverages the curiosity gap by starting with a negative premise that forces the viewer to stay until the resolution."
+   },
+   "ref": {
+    "id": "youtube-91d7656e",
+    "scout": {
+     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
+     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack flavor"
+    },
+    "signals": {
+     "comments": 4118,
+     "likes": 545742,
+     "views": 57302355
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Mrbeast HATES my new chips!😩",
+    "url": "https://www.youtube.com/watch?v=pVPGbbEOJDg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Friendly neighborhood curiosity and low-pressure FOMO",
+    "fit": 0.92,
+    "format": "Short-form local discovery spot: business name + city + hero product, framed as a community recommendation",
+    "hook": "Direct call-to-action with a geo-specific callout ('Check out [business] in [city]!') plus niche hashtag cluster",
+    "music_feel": "Light, upbeat, breezy instrumental—like a weekend stroll through a food market",
+    "occasions": [
+     "weekend outings",
+     "lunch breaks",
+     "local festivals",
+     "summer evenings",
+     "holiday markets"
+    ],
+    "structure": "Caption hook -> fast cuts of product/location -> location tag -> community hashtag cluster",
+    "why": "It is a plug-and-play local discovery template: any brand can insert its name, city, and hero item while keeping the same hook, structure, and feel."
+   },
+   "ref": {
+    "id": "youtube-cb174bd7",
+    "scout": {
+     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
+     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack flavor"
+    },
+    "signals": {
+     "comments": 8184,
+     "likes": 1111046,
+     "views": 23721818
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Check out Flavor Hive food truck in Alexandria, VA! #foodie #chips #alexandriava #dmvfoodie",
+    "url": "https://www.youtube.com/watch?v=9ABppSb0CE8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Anticipatory curiosity mixed with tactile satisfaction and wholesome, handmade w",
+    "fit": 0.9,
+    "format": "Vertical short-form DIY/unboxing hybrid: a fast-cut paper-craft montage that builds toward a blind-bag reveal, using tex",
+    "hook": "Curiosity gap: show the sealed mystery bag or finished mini figure first, then ask \"what's inside?\" before flashing back to the making process.",
+    "music_feel": "Light, playful instrumental with crisp ASMR paper sounds (crinkles, snips, tape)",
+    "occasions": [
+     "gift-giving seasons",
+     "holidays",
+     "back-to-school",
+     "fan-event drops",
+     "birthdays",
+     "craft weekends",
+     "limited-edition product launches"
+    ],
+    "structure": "1) Hook/reveal teaser (0-3s), 2) Rapid assembly montage—folding, cutting, gluing, decorating (3-15s), 3) Blind-bag opening or final character placement (15-25s), 4) Loop-friendly outro with the finish",
+    "why": "The blind-bag-plus-DIY mechanism is a curiosity-driven reveal format that any brand can adapt to physical products, packaging, or unboxing experiences regardless of category."
+   },
+   "ref": {
+    "id": "youtube-f532fb16",
+    "scout": {
+     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
+     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack pack interactive"
+    },
+    "signals": {
+     "comments": 1142,
+     "likes": 230044,
+     "views": 55108962
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "K-pop Rumi jinu DIY paper Craft Blind Bag #kpop #diy #rumi",
+    "url": "https://www.youtube.com/watch?v=0arKamxOgbA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Efficient, accessible, low-commitment curiosity",
+    "fit": 0.9,
+    "format": "Bite-sized branded series episode (\"Snack Pack\") focused on one specific topic in a few minutes",
+    "hook": "Meta format introduction: names the series edition, defines it as bite-sized and single-topic, setting an immediate expectation of brevity",
+    "music_feel": "Light, upbeat, unobtrusive background track that supports quick pacing without d",
+    "occasions": [
+     "product feature launch",
+     "how-to tutorial",
+     "weekly tip",
+     "seasonal campaign burst",
+     "event recap"
+    ],
+    "structure": "Format definition/frame -> narrow topic deep dive -> concise wrap-up, repeatable as a modular segment within a larger show",
+    "why": "The mechanism is a reusable short-form container: name the mini-series, promise a single topic in a few minutes, then deliver one focused lesson."
+   },
+   "ref": {
+    "id": "youtube-862665ab",
+    "scout": {
+     "angle": "Interactive \"Build Your Own\" flavor carousel letting users tap to mix DEFI snack bites",
+     "angle_key": "interactive build your own flavor carousel letting users tap to mix defi snack bites",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack pack interactive"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 5,
+     "views": 248
+    },
+    "source": "youtube",
+    "text": "Welcome to The Xamarin Show Snack Pack Edition. A Snack Pack is bite sized episode that is focused on a specific topic and covered in just a few minutes. In this episode we take a look at how to get s",
+    "title": "The Xamarin Show | Snack Pack 4: Interactive Learning with Xamarin Workbooks",
+    "url": "https://www.youtube.com/watch?v=n1iLBYgqCpE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Surprise, curiosity, and \"I had no idea\" satisfaction",
+    "fit": 0.92,
+    "format": "Origin-story micro-documentary / surprising brand-history reveal",
+    "hook": "A universally recognized product paired with a shocked emoji and the promise of an unknown invention story (\"How [X] Was Invented 😳\")",
+    "music_feel": "Investigative or quirky build with a bass drop, record scratch, or record-stop o",
+    "occasions": [
+     "product anniversaries",
+     "National Snack Day",
+     "Super Bowl",
+     "back-to-school",
+     "movie night",
+     "launch campaigns",
+     "Throwback Thursday"
+    ],
+    "structure": "Setup (everyone knows the product) → twist (the accidental, unlikely, or disputed inventor/origin) → quick visual proof or reenactment → payoff (how it became iconic) → brand or product tag",
+    "why": "Any brand can substitute its own product, founder myth, or accidental discovery and keep the same shocked-hook, fast-cut reveal structure."
+   },
+   "ref": {
+    "id": "youtube-6e4c9ae5",
+    "scout": {
+     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
+     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
+     "lane": "explore",
+     "parent": "",
+     "query": "founder origin story snack brand"
+    },
+    "signals": {
+     "comments": 1404,
+     "likes": 364780,
+     "views": 56971425
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "How Hot Cheetos Were Invented 😳",
+    "url": "https://www.youtube.com/watch?v=rmRXKBLC46E"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Inspiring underdog triumph and cultural pride, with a 'anyone can change the gam",
+    "fit": 0.9,
+    "format": "Vertical short-form video (under 60 seconds) combining archival or reenactment footage with bold text overlays and a vir",
+    "hook": "A superlative claim about an unexpected outsider ('This Man Invented The Best X in History') paired with a low-status job title to create immediate underdog con",
+    "music_feel": "Cinematic and rising, with a percussive build that moves from quiet beginnings t",
+    "occasions": [
+     "Heritage or history months",
+     "Founder or employee spotlight campaigns",
+     "Product innovation launches",
+     "Career milestone or promotion moments",
+     "New Year or back-to-work motivation",
+     "Underdog or disruption-themed brand posi"
+    ],
+    "structure": "Humble origin / overlooked role → personal cultural insight → industry disruption → iconic legacy (underdog origin arc)",
+    "why": "The underdog-origin-plus-bold-claim mechanism transfers to any brand because it relies on an unexpected protagonist and a cultural insight rather than a specific product category."
+   },
+   "ref": {
+    "id": "youtube-c6df6a1e",
+    "scout": {
+     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
+     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
+     "lane": "explore",
+     "parent": "",
+     "query": "founder origin story snack brand"
+    },
+    "signals": {
+     "comments": 504,
+     "likes": 395466,
+     "views": 9474127
+    },
+    "source": "youtube",
+    "text": "This is the inspiring true story of Richard Montañez who, as a Frito Lay janitor, disrupted the food industry by channeling his Mexican heritage to turn Flamin' Hot Cheetos from a snack into an iconic",
+    "title": "This Man Invented The Best Spicy Sauce In History #shorts #viral",
+    "url": "https://www.youtube.com/watch?v=MhgGEeIMleI"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Nostalgic pride and aspirational trust in a homegrown success story",
+    "fit": 0.92,
+    "format": "Vertical short-form brand origin explainer (voiceover over B-roll/archival clips with text overlays)",
+    "hook": "Curiosity-gap title asking how a familiar local brand became category leader, plus a direct audience question (\"What is your favorite Indian brand?\") to drive c",
+    "music_feel": "Mid-tempo Indian fusion or lo-fi beat with traditional instrumentation (tabla/fl",
+    "occasions": [
+     "Independence Day",
+     "Republic Day",
+     "Diwali/festive gifting",
+     "Brand anniversary",
+     "Local-vs-global conversations",
+     "Entrepreneurship/business content days"
+    ],
+    "structure": "Humble founding → early struggle/product insight → scaling strategy/moat → market dominance → present-day legacy → open-ended community question",
+    "why": "The origin-story-plus-question format is category-agnostic, letting any brand swap in its own founding arc and end with a community prompt."
+   },
+   "ref": {
+    "id": "youtube-a4bb3a0e",
+    "scout": {
+     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
+     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
+     "lane": "explore",
+     "parent": "",
+     "query": "founder origin story snack brand"
+    },
+    "signals": {
+     "comments": 1234,
+     "likes": 218839,
+     "views": 4423643
+    },
+    "source": "youtube",
+    "text": "What is your favorite Indian brand?",
+    "title": "How did Haldiram’s become India’s biggest snack company?",
+    "url": "https://www.youtube.com/watch?v=wog8aCXKpGo"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Underdog inspiration and entrepreneurial validation",
+    "fit": 0.92,
+    "format": "Founder origin story short: talking-head interview clips overlaid with bold milestone captions and product/packaging B-r",
+    "hook": "A dramatic dollar-amount contrast: a tiny $6,500 side-hustle investment versus $244 million in annual revenue",
+    "music_feel": "Motivational, steadily building instrumental with a clean, confident beat—uplift",
+    "occasions": [
+     "New Year's resolutions",
+     "National Small Business Week",
+     "graduation season",
+     "back-to-school side-hustle content",
+     "brand anniversary milestones"
+    ],
+    "structure": "Chronological rags-to-riches arc: problem/opportunity → small initial investment → early years of grinding → first major retail breakthrough (Trader Joe's) → current scale, told through dated captions",
+    "why": "The origin-story-with-milestones mechanism transfers to any brand because it relies on a numeric contrast and a founder's voice rather than the specific product category."
+   },
+   "ref": {
+    "id": "youtube-695cdca1",
+    "scout": {
+     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
+     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
+     "lane": "explore",
+     "parent": "",
+     "query": "founder origin story snack brand"
+    },
+    "signals": {
+     "comments": 441,
+     "likes": 14349,
+     "views": 1316908
+    },
+    "source": "youtube",
+    "text": "Looking to make a healthier-for-you meat snack, friends Pete Maldonado and Rashid Ali together put forth $6,500 to launch their \"side hustle\" back in 2012. After four years, Trader Joe's began selling",
+    "title": "Chomps: How We Turned $6,500 Into A Business Bringing In $244 Million A Year",
+    "url": "https://www.youtube.com/watch?v=pG_xSaaFONY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Affectionate rivalry, warm nostalgia, lighthearted humor, and low-stakes competi",
+    "fit": 0.9,
+    "format": "Split-screen or sequential \"Me vs [Archetype]\" challenge where two approaches to the same task are filmed side-by-side o",
+    "hook": "Playful challenge invitation framed as a friendly rivalry between the creator and a beloved elder (\"Something unusual awaits... take on the new challenge\")",
+    "music_feel": "Upbeat, comedic, fast-paced with playful pizzicato or folk/accordion accents, ti",
+    "occasions": [
+     "Family holidays",
+     "Weekend cooking content",
+     "Back-to-school lunchbox prep",
+     "Ramadan or festive iftar prep",
+     "Birthday celebrations",
+     "Any intergenerational product comparison"
+    ],
+    "structure": "Challenge setup → Round 1: traditional/old-school method → Round 2: modern/chaotic method → Taste test or judgment → Funny winner/loser reveal with reaction shots",
+    "why": "The \"me vs archetype\" challenge scaffold turns any product or routine comparison into a repeatable, low-stakes entertainment format that works across categories."
+   },
+   "ref": {
+    "id": "youtube-ce4193df",
+    "scout": {
+     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
+     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
+     "lane": "explore",
+     "parent": "",
+     "query": "how DEFI snacks were created"
+    },
+    "signals": {
+     "comments": 229,
+     "likes": 5939,
+     "views": 1717252
+    },
+    "source": "youtube",
+    "text": "Quelque chose d'inhabituel vous attend aujourd'hui ! Relevez le nouveau défi, ce sera très amusant !",
+    "title": "Défi De Cuisine Moi vs Grand-Mère | Situations Alimentaires Amusantes par Bubba DO Challenge",
+    "url": "https://www.youtube.com/watch?v=N2kd67tJE-Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful intergenerational rivalry mixed with warmth and curiosity; nostalgic com",
+    "fit": 0.9,
+    "format": "Three-way comparative challenge: three distinct personas/styles compete in the same category using contrasting approache",
+    "hook": "X vs Y vs Me: the ultimate [category] challenge — instant rivalry plus a promise to compare opposites",
+    "music_feel": "Upbeat, split-personality track: cozy/acoustic for traditional segments, punchy ",
+    "occasions": [
+     "snack time",
+     "back-to-school",
+     "holidays",
+     "weekend treats",
+     "generational moments",
+     "product launches",
+     "any food or lifestyle category moment"
+    ],
+    "structure": "Intro hook → each contestant reveals their version in turn (old-school, viral/aesthetic, personal) → quick reactions or tests → final pick / \"which team are you?\" call-to-action",
+    "why": "The X vs Y vs Me challenge mechanism is category-agnostic and drives engagement through contrast, friendly rivalry, and audience voting."
+   },
+   "ref": {
+    "id": "youtube-6d231771",
+    "scout": {
+     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
+     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
+     "lane": "explore",
+     "parent": "",
+     "query": "how DEFI snacks were created"
+    },
+    "signals": {
+     "comments": 2,
+     "likes": 3,
+     "views": 505
+    },
+    "source": "youtube",
+    "text": "Rumi, Mamie et moi nous affrontons dans le défi ultime des snacks ! 🍔✨ Des douceurs maison réconfortantes aux plats tendances viraux et snacks colorés et esthétiques, chacun apporte ses MEILLEURES idé",
+    "title": "Rumi contre Mamie contre Moi ! Le défi ultime des snacks 🍔 Du fait maison à la nourriture virale",
+    "url": "https://www.youtube.com/watch?v=GA8keOTwtc8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Trustworthy, upbeat, solution-oriented wellness energy",
+    "fit": 0.85,
+    "format": "Host-guest interview / talk-show product feature",
+    "hook": "Host introduces the founder and frames the product as a solution to a common craving (chocolate that actually keeps you full)",
+    "music_feel": "Light, clean, upbeat acoustic or corporate-pop background track",
+    "occasions": [
+     "New Year health resolutions",
+     "back-to-school snacking",
+     "post-workout refuel",
+     "guilt-free treat moments",
+     "wellness-focused gifting"
+    ],
+    "structure": "Intro and guest welcome → founder’s origin story → product deep-dive on ingredients and benefits → usage occasions → call to action / where to buy",
+    "why": "The founder-interview mechanism lets any brand borrow credibility and educational authority while turning product features into a relatable human story."
+   },
+   "ref": {
+    "id": "youtube-fa2051ce",
+    "scout": {
+     "angle": "Founder‑origin story filmed in a home kitchen, narrating the discovery of the superfood bite to evoke warmth and nostalg",
+     "angle_key": "founder origin story filmed in a home kitchen narrating the discovery of the superfood bit",
+     "lane": "explore",
+     "parent": "",
+     "query": "how DEFI snacks were created"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 2,
+     "views": 277
+    },
+    "source": "youtube",
+    "text": "Today Donna is joined by Tatyana Jones to discuss how she provides healthy chocolate snacks packed with protein and fiber to keep you satisfied and healthy.",
+    "title": "The Donna Drake Show on DEFI SNACKS with TATYANA JONES",
+    "url": "https://www.youtube.com/watch?v=PMAU2RDC27M"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Comfort, coziness, relief, and low-stakes self-care; the feeling of finally slow",
+    "fit": 0.9,
+    "format": "Vertical short-form lifestyle product demo: POV close-ups of fabric texture, a person slipping into the robe at home, an",
+    "hook": "A tactile close-up of the waffle weave paired with a relatable caption like \"after a long day\" or \"weekend mode activated,\" stopping the scroll with softness.",
+    "music_feel": "Mellow lo-fi or soft acoustic with low tempo, fabric-rustle ASMR layers, warm an",
+    "occasions": [
+     "morning routine",
+     "post-shower wind-down",
+     "work-from-home comfort",
+     "self-care Sunday",
+     "fall/winter cozy season",
+     "holiday gifting",
+     "Father's Day",
+     "birthday treat-yourself"
+    ],
+    "structure": "Hook (cozy texture + relatable text) → Transition (cold/rushed morning vs. wrapped in robe) → Feature montage (belt, pockets, hood, fabric drape) → Lifestyle vignettes (slow morning, post-shower, unwi",
+    "why": "The mechanism is a comfort-first POV demo that transfers to any soft, wearable, or home-good product by swapping the robe for pajamas, blankets, slippers, or loungewear while keeping the same hook and"
+   },
+   "ref": {
+    "id": "youtube-4389559b",
+    "scout": {
+     "angle": "Gift‑focused \"Weekend Reset\" vignette: partner surprises loved one with a DudeRobe, highlighting the relief of solving t",
+     "angle_key": "gift focused weekend reset vignette partner surprises loved one with a duderobe highlighti",
+     "lane": "proven",
+     "parent": "",
+     "query": "lazy weekend robe gift idea"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 1,
+     "views": 28
+    },
+    "source": "youtube",
+    "text": "Details Product & Special Discount Here 🛒 https://amzn.to/49YBvhq",
+    "title": "Cozy Waffle Kimono Robe for Men! Comfortable Loungewear & Bathrobe 🛀🔥 | Perfect for Relaxing at Home",
+    "url": "https://www.youtube.com/watch?v=Et-WI4etitA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy indulgence, relief, and low-effort thoughtfulness",
+    "fit": 0.9,
+    "format": "Vertical short-form product gift recommendation, direct-to-camera or B-roll with text overlays, under 60 seconds",
+    "hook": "Superlative benefit claim delivered in the first seconds ('ultimate gift for pure, unadulterated relaxation') that frames the product as a solution to stress or",
+    "music_feel": "Slow, spa-like instrumental or lo-fi beat with soft textures, possibly ASMR fabr",
+    "occasions": [
+     "holidays",
+     "birthdays",
+     "Mother's Day",
+     "Valentine's Day",
+     "anniversaries",
+     "bridal showers",
+     "self-care Sundays",
+     "housewarming"
+    ],
+    "structure": "Hook/claim → product reveal → close-up sensory details (fabric, fit, movement) → lifestyle moment of use → clear gifting occasion tie-in and CTA",
+    "why": "The mechanism is a benefit-first gift template that any brand can reuse by leading with a sensory outcome rather than product features."
+   },
+   "ref": {
+    "id": "youtube-49158c2c",
+    "scout": {
+     "angle": "Gift‑focused \"Weekend Reset\" vignette: partner surprises loved one with a DudeRobe, highlighting the relief of solving t",
+     "angle_key": "gift focused weekend reset vignette partner surprises loved one with a duderobe highlighti",
+     "lane": "proven",
+     "parent": "",
+     "query": "lazy weekend robe gift idea"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 0,
+     "views": 47
+    },
+    "source": "youtube",
+    "text": "Hey everyone, and welcome back to KadoWizard! Today, I am beyond excited to share with you what I believe is the ultimate gift for pure, unadulterated relaxation: the Nivard Satin Robe! If you're sear",
+    "title": "Nivard Satin Robe: Pure Relaxation Gift - Gift Idea #shorts | KadoWizard",
+    "url": "https://www.youtube.com/watch?v=Cn_aL2RlvHA"
    }
   }
  ],
@@ -13864,6 +15530,14 @@
     "line": 0.46,
     "old": 0.46,
     "spread": {}
+   },
+   {
+    "at": "2026-12-21T17:27:26Z",
+    "judged": 0,
+    "kept": 0,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {}
    }
   ],
   "line": 0.46,
@@ -13872,5 +15546,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-21T15:19:42Z"
+ "updated_at": "2026-12-21T17:27:26Z"
 }
