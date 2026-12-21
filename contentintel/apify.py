@@ -643,7 +643,7 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
         RL.CALLS[-1]["tried"] = list(RL.CALLS[-1].get("tried") or []) + ([] if "cache" in (RL.CALLS[-1].get("tried") or []) else ["cache"])
         RL.CALLS[-1]["qskip"] = True                                                         # FOLLOW-UP 63 item 6: counted by the A/B pre-fetch comparison
         raise ProviderConfigError(_q_line)
-    _e_skip, _e_line = RL.empty_start_skip(actor, _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), calls=RL.CALLS[:-1])
+    _e_skip, _e_line = RL.empty_start_skip(actor, _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), calls=RL.CALLS[:-1]) if probe else (False, "")          # FOLLOW-UP 76: ONLY an owner probe is skipped for a likely-empty start; a Collect read of the same actor is never blocked by it
     if _e_skip:                                                                                            # FOLLOW-UP 75: an actor with an expensive START is not started again right after an empty run (the probe included: it says NOT TESTED)
         RL.CALLS[-1]["allowed"] = False
         RL.CALLS[-1]["qskip"] = True
@@ -661,8 +661,11 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     except Exception as exc:                                                                 # noqa: BLE001 - classified and re-raised unchanged
         _fu = _real_usd_for([])
         RL.note_real_usd(_fu)                                                                # FOLLOW-UP 73 item 8: a failed run that was still charged is spend too
-        if _fu is None:                                                                      # FOLLOW-UP 75 item 8: a read that FAILED carries its own note: what it cost is unknown, never silently counted as zero (mixed synchronous and asynchronous reads each say their own basis)
-            RL.note_cost_basis("the read FAILED and Apify returned no run record with a cost: whatever it was charged was not seen" + ("; a synchronous attempt returns no run record at all" if int(_REAL.get("sync") or 0) else ""))
+        if _fu is None:                                                                      # FOLLOW-UP 75 item 8 + 76: a read that FAILED carries its own note and its known part: what it cost is never silently counted as zero
+            _pk = _REAL.get("usd")
+            if _pk is not None and float(_pk) > 0:
+                RL.note_partial_usd(float(_pk))                                              # some runs of this read DID report a cost: that part is kept (as at least), not thrown away
+            RL.note_cost_basis("the read FAILED: Apify returned no complete run cost, so what it was charged is not known" + (f" (at least ${float(_pk):.4f} was reported by the runs that finished)" if _pk is not None and float(_pk) > 0 else " (counted as the start fee only)") + ("; a synchronous attempt returns no run record at all" if int(_REAL.get("sync") or 0) else ""))
         RL.after(exc=exc)
         raise
     finally:

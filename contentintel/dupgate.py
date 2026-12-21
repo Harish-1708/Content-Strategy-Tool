@@ -112,15 +112,26 @@ def hamming(a, b):
 def phash(path):
     """64-bit perceptual hash (DCT) of an image file (a path or a file object) as 16 hex characters, or '' when it cannot be read."""
     try:
-        import numpy as np
         from PIL import Image
         img = Image.open(path).convert("L").resize((32, 32))
-        a = np.asarray(img, dtype=float)
+        px = list(img.tobytes())
         n = 32
-        k = np.arange(n)
-        dct = np.cos(np.pi * (2 * k[None, :] + 1) * k[:, None] / (2 * n))
-        low = (dct @ a @ dct.T)[:8, :8]
-        bits = (low > np.median(low[1:].ravel() if low.size > 1 else low)).ravel()
+        try:
+            import numpy as np                                                          # the fast path when numpy is installed
+            a = np.asarray(px, dtype=float).reshape(n, n)
+            k = np.arange(n)
+            dct = np.cos(np.pi * (2 * k[None, :] + 1) * k[:, None] / (2 * n))
+            low = [[float(x) for x in row] for row in (dct @ a @ dct.T)[:8, :8]]
+        except ImportError:                                                             # FOLLOW-UP 76: numpy is NOT in requirements.txt, so the Tests job (and any workflow without it) got '' for every picture; the same transform in plain Python (8 x 8 low coefficients only) gives the hash there too
+            import math
+            c = [[math.cos(math.pi * (2 * x + 1) * u / (2 * n)) for x in range(n)] for u in range(8)]
+            rows = [[sum(c[v][y] * px[y * n + x] for y in range(n)) for x in range(n)] for v in range(8)]
+            low = [[sum(rows[v][x] * c[u][x] for x in range(n)) for u in range(8)] for v in range(8)]
+        flat = [x for row in low for x in row]
+        rest = sorted(flat[1:])
+        m = len(rest)
+        med = rest[m // 2] if m % 2 else (rest[m // 2 - 1] + rest[m // 2]) / 2.0
+        bits = [x > med for x in flat]
         return f"{int(''.join('1' if b else '0' for b in bits), 2):016x}"
     except Exception:                                                                    # noqa: BLE001 - a picture that cannot be read simply has no hash
         return ""

@@ -264,68 +264,176 @@ def _code_strings(tree):
     return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs]
 
 
-def _key_chains(tree):
-    """FOLLOW-UP 74 item 14: the KEY CHAINS the code reads, in order: `cfg.get("a").get("b")`, `cfg["a"]["b"]`, and through a variable (`x = cfg.get("a") or {}` then `x.get("b")`) are all the chain a, b. A chain is the sequence of text keys from a value to what is read out of it; `"k" in X` is a read of k out of X."""
+_YAML_LOADS = ("safe_load", "load", "full_load")
+
+
+def _flow_facts(tree):
+    """FOLLOW-UP 76 item 14: what the module's code really does with a loaded yaml, read from the syntax tree with REAL links, not word matching.
+    A value has a ROOT: "Y" (it came out of a yaml/json load call) or ("P", function, index) (the index-th parameter of a function). Its chains are (root, keys): `cfg.get("a").get("b")` is (root, ("a", "b")); a simple variable carries its chain, and a variable that is assigned something else LOSES it (a reassigned name proves nothing). A call to a function of this module returns what that function returns (a summary), so `x = section(cfg)` carries the chain through the helper. Only code that can RUN counts: statements under `if False`, after a return or raise, arguments of print(), and private functions nothing reachable refers to are left out.
+    Returns (reads, passes, reachable): reads = {(unit, root, keys)}, passes = {(unit, root, keys, callee, index)} where the callee's parameter number `index` receives that chain."""
     import ast
-    chains = set()
+    funcs = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+    params = {name: [a.arg for a in (f.args.posonlyargs + f.args.args)] for name, f in funcs.items()}
+    units = {"<module>": tree}
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            units[n.name if n.name not in units else f"{n.name}@{n.lineno}"] = n
 
-    def chain(node, env):
+    def live(node):
+        """the statements of a unit that can run, in source order (nested functions are their own units)"""
+        out = []
+
+        def block(stmts):
+            for st in stmts:
+                if isinstance(st, ast.If) and isinstance(st.test, ast.Constant) and not st.test.value:
+                    block(st.orelse)
+                    continue
+                if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    continue
+                out.append(st)
+                for field in ("body", "orelse", "finalbody"):
+                    sub = getattr(st, field, None)
+                    if isinstance(sub, list) and sub and isinstance(sub[0], ast.stmt):
+                        block(sub)
+                for h in getattr(st, "handlers", []) or []:
+                    block(h.body)
+                if isinstance(st, (ast.Return, ast.Raise)):
+                    return
+        block(node.body)
+        return out
+
+    def exprs(stmt):
+        """the expression nodes of one statement (nested statements are visited as statements of their own), without print() arguments"""
+        stack, got = [stmt], []
+        while stack:
+            n = stack.pop()
+            got.append(n)
+            for ch in ast.iter_child_nodes(n):
+                if isinstance(ch, (ast.stmt, ast.Lambda)):
+                    continue
+                if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "print" and ch is not n.func:
+                    continue
+                stack.append(ch)
+        return got
+
+    summaries = {}                                                                             # function -> {(root, keys)} it returns
+
+    def chains_of(node, env):
         if isinstance(node, ast.Name):
-            return env.get(node.id, ())
+            return set(env.get(node.id, ()))
         if isinstance(node, ast.BoolOp):
-            return chain(node.values[0], env)
+            return set().union(*[chains_of(v, env) for v in node.values])
         if isinstance(node, ast.IfExp):
-            return chain(node.body, env)
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("get", "pop", "setdefault") and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
-            return chain(node.func.value, env) + (node.args[0].value,)
+            return chains_of(node.body, env) | chains_of(node.orelse, env)
+        if isinstance(node, ast.Call):
+            f = node.func
+            if isinstance(f, ast.Attribute) and f.attr in _YAML_LOADS and isinstance(f.value, ast.Name) and f.value.id in ("yaml", "json"):
+                return {("Y", ())}
+            if isinstance(f, ast.Attribute) and f.attr in ("get", "pop", "setdefault") and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                return {(r, k + (node.args[0].value,)) for r, k in chains_of(f.value, env)}
+            if isinstance(f, ast.Name) and f.id in funcs:
+                out = set()
+                for r, k in summaries.get(f.id, ()):
+                    if isinstance(r, tuple) and r[0] == "P" and r[1] == f.id:
+                        a = node.args[r[2]] if r[2] < len(node.args) else None
+                        if a is not None:
+                            out |= {(r2, k2 + k) for r2, k2 in chains_of(a, env)}
+                    elif r == "Y":
+                        out.add((r, k))
+                return out
+            return set()
         if isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant) and isinstance(node.slice.value, str):
-            return chain(node.value, env) + (node.slice.value,)
-        return ()
+            return {(r, k + (node.slice.value,)) for r, k in chains_of(node.value, env)}
+        return set()
 
-    scopes = [n for n in ast.walk(tree) if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef))]
-    for scope in scopes:
+    def run_unit(name, node, record):
         env = {}
-        for n in ast.walk(scope):                                                                # assignments first (a simple name bound to a chain), in source order
-            if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
-                c = chain(n.value, env)
-                if c:
-                    env[n.targets[0].id] = c
-        for n in ast.walk(scope):
-            if isinstance(n, (ast.Call, ast.Subscript)):
-                c = chain(n, env)
-                if c:
-                    chains.add(c)
-            if isinstance(n, ast.Return) and n.value is not None:                              # a chain RETURNED by a helper (`def section(d): return d.get("a").get("b")`): the caller reads the rest
-                cr = chain(n.value, env)
-                if cr:
-                    chains.add((_PASS,) + cr)
-            if isinstance(n, ast.Call):
-                for arg in list(n.args) + [k.value for k in n.keywords]:                       # a chain HANDED ON to a function: that function reads the rest
-                    ca = chain(arg, env)
-                    if ca:
-                        chains.add((_PASS,) + ca)
-            elif isinstance(n, ast.Compare) and isinstance(n.left, ast.Constant) and isinstance(n.left.value, str) and any(isinstance(o, (ast.In, ast.NotIn)) for o in n.ops) and n.comparators:
-                chains.add(chain(n.comparators[0], env) + (n.left.value,))
-    return chains
+        if name != "<module>":
+            ps = [a.arg for a in (node.args.posonlyargs + node.args.args)]
+            for idx, pn in enumerate(ps):
+                if pn not in ("self", "cls"):
+                    env[pn] = {(("P", node.name, idx), ())}
+        returns = set()
+        for st in live(node):
+            for e in exprs(st):
+                if isinstance(e, ast.Call):
+                    for r, k in chains_of(e, env):
+                        record("read", name, r, k)
+                    if isinstance(e.func, ast.Name) and e.func.id in funcs:
+                        g = e.func.id
+                        for idx, a in enumerate(e.args):
+                            for r, k in chains_of(a, env):
+                                record("pass", name, r, k, g, idx)
+                        for kw in e.keywords:
+                            if kw.arg in params.get(g, []):
+                                for r, k in chains_of(kw.value, env):
+                                    record("pass", name, r, k, g, params[g].index(kw.arg))
+                elif isinstance(e, ast.Subscript):
+                    for r, k in chains_of(e, env):
+                        record("read", name, r, k)
+                elif isinstance(e, ast.Compare) and isinstance(e.left, ast.Constant) and isinstance(e.left.value, str) and any(isinstance(o, (ast.In, ast.NotIn)) for o in e.ops) and e.comparators:
+                    for r, k in chains_of(e.comparators[0], env):
+                        record("read", name, r, k + (e.left.value,))
+            if isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name):
+                got = chains_of(st.value, env)
+                if got:
+                    env[st.targets[0].id] = got
+                else:
+                    env.pop(st.targets[0].id, None)                                            # reassigned to something that is not a chain: the name proves nothing any more
+            elif isinstance(st, ast.Assign):
+                for t in st.targets:
+                    for nn in ast.walk(t):
+                        if isinstance(nn, ast.Name):
+                            env.pop(nn.id, None)
+            if isinstance(st, ast.Return) and st.value is not None:
+                returns |= chains_of(st.value, env)
+        return returns
+
+    for _ in range(3):                                                                         # summaries settle in a few rounds (helpers calling helpers)
+        for fname_, fnode in funcs.items():
+            summaries[fname_] = run_unit(fname_, fnode, lambda *a: None)
+    reads, passes = set(), set()
+
+    def record(kind, unit, r, k, g=None, idx=None):
+        if kind == "read":
+            reads.add((unit, r, k))
+        else:
+            passes.add((unit, r, k, g, idx))
+    for uname, unode in units.items():
+        run_unit(uname, unode, record)
+    # reachability: the module's own code and every PUBLIC function are roots; a private function counts only when a reachable unit names it
+    names_in = {}
+    for uname, unode in units.items():
+        names_in[uname] = {n.id for n in ast.walk(unode) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)} | {n.attr for n in ast.walk(unode) if isinstance(n, ast.Attribute)}
+    reach = {"<module>"} | {u for u in units if u != "<module>" and not u.split("@")[0].startswith("_")}
+    changed = True
+    while changed:
+        changed = False
+        for u in list(reach):
+            for nm in names_in.get(u, ()):
+                if nm in units and nm not in reach:
+                    reach.add(nm)
+                    changed = True
+    reads = {x for x in reads if x[0] in reach}
+    passes = {x for x in passes if x[0] in reach}
+    return reads, passes, reach
 
 
-_PASS = "\0passed"
+def _flow_proves(tree, parts):
+    """FOLLOW-UP 76 item 14: the dotted path is READ, with every hop linked: a read of exactly these keys out of a loaded yaml; or the first keys are read out of the load and HANDED to a function of this module as an argument, and THAT function (through its own parameter, again exactly, again through further helpers) reads the rest, in this order. Unrelated variables, dead or unreachable code, print() arguments, reassigned names and keys read in the wrong order prove nothing."""
+    reads, passes, _reach = _flow_facts(tree)
+    want = tuple(parts)
 
-
-def _path_read(parts, chains):
-    """True when the dotted path is read as an ORDERED chain: one chain ends with the whole path, or the path splits in two where the first piece is HANDED ON (a call argument `g(cfg.get("a"))`, or the return value of a helper) and the second piece is read as a chain (inside `g`). A key read from something else, or from inside a different key (the words in the wrong order, or scattered), proves nothing."""
-    real = [c for c in chains if not (c and c[0] == _PASS)]
-    passed = [c[1:] for c in chains if c and c[0] == _PASS]
-
-    def ends(piece, pool):
-        return any(len(c) >= len(piece) and c[-len(piece):] == tuple(piece) for c in pool)
-    if ends(parts, real):
-        return True
-    def chain(rest, depth):                                                                          # FOLLOW-UP 75 item 14: the handed-on sub-mapping may be handed on AGAIN (several helpers in a row): each hop must be exactly the next piece from the top, the last hop reads the leaf
-        if ends(rest, real):
+    def in_func(g, idx, rest, depth):
+        if not rest or depth > 6:
+            return False
+        root = ("P", g, idx)
+        if any(r == root and k == rest for _u, r, k in reads):
             return True
-        return depth < 4 and any(tuple(rest[:j]) in passed and chain(rest[j:], depth + 1) for j in range(1, len(rest)))
-    return any(tuple(parts[:j]) in passed and chain(parts[j:], 1) for j in range(1, len(parts)))          # the handed-on value is EXACTLY the first piece read from the top (not the same words read from inside another key)
+        return any(r == root and k == rest[:len(k)] and len(k) < len(rest) and in_func(h, m, rest[len(k):], depth + 1) for _u, r, k, h, m in passes)
+    if any(r == "Y" and k == want for _u, r, k in reads):
+        return True
+    return any(r == "Y" and k == want[:len(k)] and len(k) < len(want) and in_func(h, m, want[len(k):], 1) for _u, r, k, h, m in passes)
 
 
 def raw_read_problems(root=ROOT):
@@ -342,7 +450,7 @@ def raw_read_problems(root=ROOT):
         parts = dotted.split(".")
         if not any(c == fname or c.endswith("/" + fname) for c in _code_strings(tree)):          # FOLLOW-UP 73 item 14: the EXACT name as a code constant (a longer name that merely contains it, 'old_quality.yaml.bak', proves nothing)
             bad.append(f"{fname}:{dotted} is not read in {source}: the yaml's name is not a code constant there")
-        elif not _path_read(parts, _key_chains(tree)):
+        elif not _flow_proves(tree, parts):
             bad.append(f"{fname}:{dotted} is not read in {source}: the path {'.'.join(parts)} is not read as an ORDERED chain of keys (.get or [] out of one another, directly or through a variable) anywhere in its code; every word must be read in that order, not only found")
     return bad
 

@@ -30,7 +30,8 @@ def load_config(path=CONFIG_FILE):
     for name, e in engines.items():
         if not isinstance(e, dict) or set(e) - {"label", "command", "timeout", "note"}:
             raise ValueError(f"{path}: engine {name!r} may only have label, command, timeout and note")
-    return {"engines": engines, "urls": [str(u) for u in (data.get("urls") or [])], "runs": int(data.get("runs", 3)), "min_baseline_words": int(data.get("min_baseline_words", MIN_BASE_WORDS))}
+    return {"engines": engines, "urls": [str(u) for u in (data.get("urls") or [])], "runs": int(data.get("runs", 3)), "min_baseline_words": int(data.get("min_baseline_words", MIN_BASE_WORDS)),
+            "speed_abs_seconds": float(data.get("speed_abs_seconds", SPEED_ABS_S))}          # FOLLOW-UP 76 item 14: the stricter proof found this key was NEVER handed on (the yaml value was ignored, the default always used)
 
 
 def words(html):
