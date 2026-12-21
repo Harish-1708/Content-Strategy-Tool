@@ -303,4 +303,6 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY

@@ -6,15 +6,19 @@ name: Brand fix
 # No model, no network, no secret. Safe to run again: a clean store changes nothing.
 on:
   schedule:
-    - cron: "23 4 * * *"          # FOLLOW-UP 72 item 4: the daily monitor only SCANS and writes proposals (and applies the ones you approved); it never moves rows by itself. Moving rows aside is the move_rows button below.
+    - cron: "23 4 * * *"          # FOLLOW-UP 72 item 4: FOLLOW-UP 73: the daily monitor only SCANS and COUNTS (and applies the proposals you approved); it writes no flag or proposal and moves no row by itself. Moving rows aside is the move_rows button below.
   workflow_dispatch:
     inputs:
       apply_approved:
         description: "also apply the proposals you set to apply in data/<brand>/wrong_brand_proposals (default: yes; pending and keep are never touched)"
         type: boolean
         default: true
+      write_proposals:
+        description: "write the wrong-brand flags and proposals now (off by default: the daily run only scans and counts)"
+        type: boolean
+        default: false
       move_rows:
-        description: "also move wrong-brand rows aside now (off by default: the daily run only scans and writes proposals; the originals stay in data/<brand>/extras/wrong_brand either way)"
+        description: "also move wrong-brand rows aside now (off by default: the daily run only scans and counts; the originals stay in data/<brand>/extras/wrong_brand either way)"
         type: boolean
         default: false
 
@@ -44,6 +48,7 @@ jobs:
           { echo "### Brand fix"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           code=0
           if [ "${{ inputs.apply_approved }}" = "false" ]; then flag=""; else flag="--apply-approved"; fi
+          if [ "${{ inputs.write_proposals }}" = "true" ]; then flag="$flag --propose"; fi
           if [ "${{ inputs.move_rows }}" = "true" ]; then flag="$flag --fix"; fi
           python -m contentintel.brand_guard $flag 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
@@ -94,4 +99,6 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY

@@ -48,6 +48,8 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY
   deploy:
     if: inputs.host_ready == 'yes'
@@ -99,4 +101,49 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
+          PY
+  verdict:          # FOLLOW-UP 73 item 15: the closing check of this workflow too (notice and deploy exclude each other by design; a failed one is named, and a run in which NEITHER ran is not a pass)
+    if: ${{ always() }}
+    needs: [notice, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Name every job that failed, and say that one of the two ran
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          WORKFLOW_FILE: .github/workflows/mpt-deploy.yml
+        run: |
+          python3 .github/scripts/needs-verdict.py 2>&1 | bash .github/scripts/result-first-tee.sh
+          code="${PIPESTATUS[0]}"
+          ran="$(python3 -c 'import json,os; n=json.loads(os.environ["NEEDS_JSON"]); print(sum(1 for v in n.values() if v.get("result") in ("success","failure","cancelled")))')"
+          if [ "$ran" != "1" ]; then echo "RESULT: PARTLY: $ran of the two jobs (notice, deploy) ran; exactly one must, so this run is not a pass"; code=1; fi
+          exit "$code"
+      - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then
+            echo "RESULT: job verdict ended $JOB_STATUS, NOT the expected result: a step failed, hit its time limit or was cancelled (the step log above names which); read the log, nothing here is a pass" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python3 - <<'PY'
+          import json, os
+          # FOLLOW-UP 72 item 15: a step that FAILED but is allowed to continue (continue-on-error) leaves the job "success"; its outcome is read from the steps context, so it is named here and the run counts as PARTLY
+          try:
+              steps = json.loads(os.environ.get("STEPS_JSON") or "{}")
+          except ValueError:
+              steps = {}
+          bad = [(k, v) for k, v in steps.items() if isinstance(v, dict) and v.get("outcome") in ("failure", "cancelled") and v.get("conclusion") == "success"]
+          msgs = [f"RESULT PARTLY: step '{k}' ended {v.get('outcome')} but is allowed to continue (continue-on-error), so the job shows green: this run is PARTLY, not a pass; read that step's log" for k, v in bad]
+          for m in msgs:
+              print(m)
+          if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY
