@@ -1812,7 +1812,7 @@ MUTATIONS = [
      'a tab without the columns is read as if it had them'),
     ('u20-ib-assets-count', 'contentintel/ideabank.py', '"assets": len(item["assets"]),', '"assets": 0,',
      'the sheet never shows how many files were saved'),
-    ('u20-ib-dry-run', 'contentintel/ideabank.py', '    if dry_run:\n        return new, lines', '    if False:\n        return new, lines',
+    ('u20-ib-dry-run', 'contentintel/ideabank.py', '    if dry_run:\n        lines.append(f"{brand.slug}: picture hash (duplicate layer 3): NOT RUN in a dry run', '    if False:\n        lines.append(f"{brand.slug}: picture hash (duplicate layer 3): NOT RUN in a dry run',
      'a dry run changes the bank'),
     ('u20-ib-no-retry-files', 'contentintel/ideabank.py', '    retry = [i for i, it in bank["items"].items() if needs_assets(it)]', '    retry = []',
      'files that failed before are never tried again'),
