@@ -305,7 +305,7 @@ def test_a_capped_pool_reads_within_the_feature_reserve_and_counts_the_items_to_
     inner = Inner()
     usage = _usage(voice=690, collect=0)
     pool = CappedApify(inner, 690, 2900, "voice", usage, "2026-12", "2026-12-10")
-    got = pool.run("a", {}, max_items=50)
+    got = pool.run("a", {}, max_items=50, max_cost_usd=1.0)
     assert len(got) == 50 and inner.calls == [50] and "Apify gateway: voice" in pool.lines[0]       # 10 from its reserve, 25% of the surplus at most (50 here)
     assert pool.room() >= 0
 

@@ -1061,12 +1061,14 @@ def test_the_brand_fix_moves_the_other_brands_voice_and_clears_people_say_keeps_
     assert BG.main([str(d), str(brands), "--no-fix"]) == 0
 
 
-def test_the_brand_guard_main_fixes_by_default_and_not_with_no_fix(tmp_path, capsys):
+def test_the_brand_guard_main_does_not_move_rows_by_default_and_fixes_only_with_fix(tmp_path, capsys):
     from contentintel import brand_guard as BG
     d, brands = _wb_world(tmp_path)
-    assert BG.main([str(d), str(brands), "--no-fix"]) == 1                          # switched off: the monitor only flags (the idea bank names DudeRobe)
+    before = (d / "defi_snacks" / "extras" / "voice.json").read_text()
+    assert BG.main([str(d), str(brands)]) == 1                                       # FOLLOW-UP 72 item 4: the default run only flags (and writes proposals); the idea bank names DudeRobe
     assert "audience-voice item(s) asked for another brand" not in capsys.readouterr().out
-    assert BG.main([str(d), str(brands)]) == 0                                       # ON by default: fixed, so the monitor finds nothing left
+    assert (d / "defi_snacks" / "extras" / "voice.json").read_text() == before        # nothing was rewritten
+    assert BG.main([str(d), str(brands), "--fix"]) == 0                              # asked for: fixed, so the monitor finds nothing left
     assert "audience-voice item(s) asked for another brand moved out" in capsys.readouterr().out
 
 

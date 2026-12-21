@@ -344,14 +344,16 @@ WF = yaml.safe_load(WF_TEXT)
 
 def test_the_workflow_keeps_mock_and_live_in_separate_jobs():
     jobs = WF["jobs"]
-    assert set(jobs) == {"mock", "live"} and jobs["live"]["needs"] == "mock" and jobs["live"]["if"] == "inputs.live == true || inputs.catalog == true" and "if" not in jobs["mock"]
+    assert set(jobs) == {"mock", "live", "verdict"} and jobs["verdict"]["needs"] == ["mock", "live"] and jobs["live"]["needs"] == "mock" and jobs["live"]["if"] == "inputs.live == true || inputs.catalog == true" and "if" not in jobs["mock"]
     assert "Mock-provider" in jobs["mock"]["name"] and "Live-provider" in jobs["live"]["name"]
     assert set(WF[True]["workflow_dispatch"]["inputs"]) == {"live", "evaluate", "only", "catalog", "omniroute_proof", "strict"} and WF[True]["workflow_dispatch"]["inputs"]["live"]["default"] is False
     assert WF["concurrency"]["group"] == "catalogue-data" and "slack" not in WF_TEXT.lower().replace("no slack message", "")
 
 
 def test_both_jobs_build_exactly_the_pinned_commit_and_verify_it():
-    for job in WF["jobs"].values():
+    for jn, job in WF["jobs"].items():
+        if jn == "verdict":
+            continue                                                                         # the closing job builds nothing (FOLLOW-UP 72 item 15)
         build = next(s for s in job["steps"] if s.get("name") == "Fetch and build the pinned gateway")["run"]
         assert "ai/gateway.lock.json" in build and 'git fetch --quiet --depth 1 origin "$commit"' in build and 'test "$(git rev-parse HEAD)" = "$commit"' in build
         assert "npm ci --workspace=shared --workspace=server" in build

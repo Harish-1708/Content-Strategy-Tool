@@ -183,6 +183,9 @@ def test_the_voice_run_calls_the_reader_for_every_ask_and_saves_its_items(tmp_pa
         def apify_trigger(self, platform):
             return ""
 
+        def begin_brand(self, brands_left):
+            pass
+
         def summary_lines(self):
             return []
 

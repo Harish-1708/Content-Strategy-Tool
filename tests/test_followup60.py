@@ -239,7 +239,7 @@ def test_the_queue_watch_prints_a_verdict_per_lost_run_and_node24_is_forced_wher
 
 def test_inspiration_counts_the_cut_and_judges_in_parallel():
     text = (ROOT / "contentintel/inspiration.py").read_text()
-    assert '"time_cut"' in text and "cut by the time limit (not saved, gathered again next run)" in text and "ThreadPoolExecutor" in text and 'cfg.get("parallel_judges"' in text
+    assert '"time_cut"' in text and "cut by the time limit (kept on mechanism and carried to the next run)" in text and "ThreadPoolExecutor" in text and 'cfg.get("parallel_judges"' in text
     assert "parallel_judges: 4" in (ROOT / "inspiration.yaml").read_text()
 
 

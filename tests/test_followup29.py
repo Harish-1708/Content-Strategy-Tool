@@ -459,7 +459,7 @@ def test_the_reject_line_sets_weak_and_non_creative_references_aside_with_the_re
     assert {a["id"] for a in again["set_aside"]} == {"r1", "r2"} and sorted(i["id"] for i in again["items"]) == ["r0", "r3"]        # not gathered and judged a second time
     assert "judged" not in rec and rec["judged_this_run"] == 4 and rec["marketing_judged"] == 2                  # the old 'judged' counter (it read 24 after a run that judged 80) is gone
     acct = next(x for x in lines if x.startswith("inspiration: accounting:"))
-    assert "4 judged on mechanism = 0 with no usable answer" in acct and "+ 0 set aside on mechanism fit + 2 set aside by the marketing judge + 0 set aside by the brand-name and claims check + 0 cut by the time limit (not saved, gathered again next run) + 2 kept" in acct and "MISMATCH" not in acct      # FOLLOW-UP 50 D7: every judged reference ends in exactly one bucket
+    assert "4 judged on mechanism = 0 with no usable answer" in acct and "+ 0 set aside on mechanism fit + 2 set aside by the marketing judge + 0 set aside by the brand-name and claims check + 0 cut by the time limit (kept on mechanism and carried to the next run) + 2 kept" in acct and "MISMATCH" not in acct      # FOLLOW-UP 50 D7: every judged reference ends in exactly one bucket
 
 
 def test_a_reference_the_mechanism_judge_gave_no_answer_for_is_counted_in_the_accounting_line_not_lost():

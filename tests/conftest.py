@@ -222,4 +222,5 @@ def _fresh_route_ladder_run():
     """FOLLOW-UP 70 item 6: a raw single-key Apify read now walks the route ladder too, so each test starts with a fresh breaker, call list and reason (as a new run does)."""
     from contentintel import route_ladder as _RL
     _RL.reset_run()
+    _RL.reset_provenance()
     yield

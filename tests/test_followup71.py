@@ -31,6 +31,9 @@ def _voice_run(tmp_path, monkeypatch, capsys, *argv):
         def apify_trigger(self, platform):
             return ""
 
+        def begin_brand(self, brands_left):
+            pass
+
         def summary_lines(self):
             return []
 
@@ -132,9 +135,9 @@ def test_below_the_keep_line_is_measured_not_assumed_and_the_remainder_is_real(t
     _bank(tmp_path, "b1", rows)
     _l, totals = TW.rollup(str(tmp_path), ["b1"], "2026-12-20T00:00:00Z")
     tr = TW.TRANSITIONS[TW.PRIMARY]
-    assert tr == {"below": 1, "removed": 1, "unscored": 1} and totals[TW.PRIMARY] == [4, 1]
+    assert tr == {"rows": 4, "below": 1, "removed": 1, "unscored": 1} and totals[TW.PRIMARY] == [4, 1]
     out = "\n".join(TW.reconcile_lines(TW.PRIMARY, 4, 1, "success", str(tmp_path), "2026-12-20T00:00:00Z"))
-    assert "removed 1" in out and "not scored 1" in out and "remainder not in any of those: 0" in out
+    assert "removed 1" in out and "not scored 1" in out and "taken in 4 against 4 saved row(s)" in out and "MISMATCH" not in out
 
 
 def test_the_health_check_reads_every_entry_of_the_run_not_the_last_five(tmp_path):
@@ -142,7 +145,7 @@ def test_the_health_check_reads_every_entry_of_the_run_not_the_last_five(tmp_pat
     (tmp_path / "_shared").mkdir()
     hist = [{"at": "2026-12-20T01:00:00Z", "ok": False, "code": "LOGIN_WALL"} for _ in range(8)] + [{"at": "2026-12-20T02:00:00Z", "ok": True, "items": 3} for _ in range(5)]
     (tmp_path / "_shared" / "collector_health.json").write_text(json.dumps({"routes": {"browser/x": {"history": hist}}}), encoding="utf-8")
-    out = "\n".join(TW.reconcile_lines(TW.SECONDARY, 0, 0, "success", str(tmp_path), "2026-12-20T00:00:00Z"))
+    out = "\n".join(TW.reconcile_lines(TW.PRIMARY, 0, 0, "success", str(tmp_path), "2026-12-20T00:00:00Z"))
     assert "8 failed read(s)" in out and "LOGIN_WALL x 8" in out
 
 
@@ -174,6 +177,7 @@ def test_a_zero_taken_actor_is_recorded_as_a_measured_zero_when_other_actors_wer
     monkeypatch.setattr(YL, "_path", lambda: tmp_path / "yield.json")
     RL.reset_run()
     RL.note_items("a/one", [{"id": "5"}])
+    RL.note_items("a/two", [{"id": "77"}])                                              # FOLLOW-UP 72 item 8: it DID return rows (all already known), so its zero is attributable and real
     line = TW.keep_from()
     _bank(tmp_path, "b1", [{"added_at": "2026-12-20T01:00:00Z", "relevance": line + 1, "state": "kept", "method": "tiktok", "source_actor": "a/one"}])
     for actor, read in (("a/one", 4), ("a/two", 6)):
