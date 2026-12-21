@@ -116,7 +116,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
     def needs(handle):
         entry = state.get(handle) or {}
         return not entry.get("complete") or args.force or _days_between(entry.get("topup_at", ""), now) >= args.topup_days
-    todo = sorted((h for h in handles if needs(h)), key=lambda h: bool((state.get(h) or {}).get("complete")))                     # products never read in full come first
+    todo = todo_order([h for h in handles if needs(h)], state)                                                                    # products never read in full come first, the one with the LARGEST unread remainder first (FOLLOW-UP 76 item 20: the next run RESUMES what a time limit or a ceiling left)
     if not todo:
         newest = max((e.get("topup_at", "") for e in state.values()), default="")
         print(f"{slug}: up to date: all {len(handles)} product(s) were read in full and topped up on {newest[:10] or 'an earlier run'}; the next top-up is due {args.topup_days} days after that")
@@ -436,16 +436,34 @@ RATING_FILTERS = (5, 4, 3, 2, 1)                                         # FOLLO
 NOTES_SHOWN = 10
 
 
+def todo_order(handles, state):
+    """FOLLOW-UP 76 item 20: the order products are read in. A product never read in full comes before one that was; among those not read in full the one with the LARGEST unread remainder (the app's stated total minus what is held, from the last run's saved state) comes first, so a run stopped by its time limit or a ceiling is RESUMED where it left off, biggest gap first. Ties keep the catalogue order."""
+    def key(h):
+        e = state.get(h) or {}
+        if e.get("complete"):
+            return (1, 0)
+        try:
+            gap = max(0, int(e.get("claimed_total") or 0) - int(e.get("found") or 0))
+        except (TypeError, ValueError):
+            gap = 0
+        return (0, -gap)
+    return sorted(handles, key=key)
+
+
 def notes_to_print(notes, limit=None):
-    """FOLLOW-UP 75 item 20: the run line shows the first NOTES_SHOWN notes, but a note that names a CEILING (a route stopped at its page limit), an UNREAD REMAINDER or the 'stopped at the time limit' is never cut off by that limit: it is printed first, then the others up to the limit, and the rest is COUNTED in a final line (never dropped silently)."""
+    """FOLLOW-UP 75 item 20, tightened in 76: the run line shows the first NOTES_SHOWN notes, but a VITAL note (it names a ceiling, an unread remainder or the time limit; matched WITHOUT regard to capital letters, so the restated-total note 'the unread remainder uses ...' counts) is never cut off by that limit. Vital notes cannot flood the line either: identical ones are printed once, and at most twice the limit of them are shown. Everything not shown is COUNTED in a final line, never dropped silently."""
     limit = NOTES_SHOWN if limit is None else int(limit)
-    key = ("ceiling", "UNREAD REMAINDER", "time limit")
-    vital = [n for n in notes if any(k in n for k in key)]
-    rest = [n for n in notes if n not in vital]
+    key = ("ceiling", "unread remainder", "time limit")
+    seen, uniq = set(), []
+    for n in notes:
+        if n not in seen:
+            seen.add(n)
+            uniq.append(n)
+    vital = [n for n in uniq if any(k in str(n).lower() for k in key)][:2 * limit]
+    rest = [n for n in uniq if n not in vital]
     shown = vital + rest[:max(0, limit - len(vital))]
-    shown = shown[:max(limit, len(vital))]
     hidden = len(notes) - len(shown)
-    return shown + ([f"... and {hidden} more note(s) not printed here (counted, not dropped silently)"] if hidden > 0 else [])
+    return shown + ([f"... and {hidden} more note(s) not printed here (counted, not dropped silently; {len(notes) - len(uniq)} of them were exact repeats)"] if hidden > 0 else [])
 
 
 SORT_ORDERS = ("lowest_rating", "highest_rating", "oldest")       # Judge.me's widget sort options tried after the default order stops at its page ceiling (F19 item 23(a); unproven live)

@@ -68,6 +68,32 @@ def _uses(path, tree, mods, lines=None, scan=None):
     bind_mod, bind_sym, out = {}, {}, set()
     lines = {} if lines is None else lines
     short_files = {m.rsplit('.', 1)[-1] + '.py': m for m in mods}
+    chain = {}                                                                                      # FOLLOW-UP 76 item 16: SCOPE-AWARE binding. id(node) -> the functions that enclose it, innermost first. A name bound to one module in function A and to ANOTHER module in function B (observatory.social_profiles.build_reader vs review_sniff.build_reader in reviews_cli.py) is read in each scope against ITS OWN binding only; the old file-wide table credited both modules at every read.
+
+    def _annotate(node, funcs):
+        chain[id(node)] = funcs
+        inner = (node,) + funcs if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)) else funcs
+        for ch in ast.iter_child_nodes(node):
+            _annotate(ch, inner)
+
+    _annotate(tree, ())
+
+    def _scope_of(node):
+        f = chain.get(id(node), ())
+        return id(f[0]) if f else None
+
+    def _bind(table, name, scope, value):
+        table.setdefault(name, {}).setdefault(scope, set()).add(value)
+
+    def _look(table, name, node):
+        by_scope = table.get(name)
+        if not by_scope:
+            return ()
+        for f in chain.get(id(node), ()):
+            if id(f) in by_scope:
+                return by_scope[id(f)]
+        return by_scope.get(None, ())
+
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom):
             base = _resolve(path, node.level, node.module or "")
@@ -76,27 +102,27 @@ def _uses(path, tree, mods, lines=None, scan=None):
             for a in node.names:
                 full = (base + "." + a.name).strip(".")
                 if full in mods:
-                    bind_mod.setdefault(a.asname or a.name, set()).add(full)                        # FOLLOW-UP 74 item 16: one name can be bound to DIFFERENT modules in different functions of one file (SP in commands.py is two modules); every binding counts
+                    _bind(bind_mod, a.asname or a.name, _scope_of(node), full)
                 elif base in mods:
-                    bind_sym.setdefault(a.asname or a.name, set()).add((base, a.name))
+                    _bind(bind_sym, a.asname or a.name, _scope_of(node), (base, a.name))
         elif isinstance(node, ast.Import):
             for a in node.names:
                 if a.name.startswith("contentintel."):
                     full = a.name[len("contentintel."):]
                     if full in mods:
-                        bind_mod.setdefault(a.asname or a.name.split(".")[-1], set()).add(full)
+                        _bind(bind_mod, a.asname or a.name.split(".")[-1], _scope_of(node), full)
     for node in (ast.walk(tree) if scan is None else scan):                                           # FOLLOW-UP 73 item 16: `scan` limits the READING to one definition's nodes while the import bindings come from the whole file
         if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in bind_mod:
-            for bm in bind_mod[node.value.id]:
+            for bm in _look(bind_mod, node.value.id, node):
                 out.add((bm, node.attr))
                 out.add((bm, None))
                 lines.setdefault(bm, node.lineno)
         elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id in bind_mod:
-            for bm in bind_mod[node.id]:                                                              # FOLLOW-UP 74 item 16: a module handed on as a VALUE (getattr(mod, "name"), a list of modules) is used too: its importer must show in the use graph
+            for bm in _look(bind_mod, node.id, node):                                                              # FOLLOW-UP 74 item 16: a module handed on as a VALUE (getattr(mod, "name"), a list of modules) is used too: its importer must show in the use graph
                 out.add((bm, None))
                 lines.setdefault(bm, node.lineno)
         elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id in bind_sym:
-            for bs in bind_sym[node.id]:
+            for bs in _look(bind_sym, node.id, node):
                 out.add(bs)
                 out.add((bs[0], None))
                 lines.setdefault(bs[0], node.lineno)
@@ -170,8 +196,28 @@ def _usage():
     for m, (f, n) in wf.items():
         prod_use.setdefault(m, set()).add(None)
         first_prod[m] = f"{f}:{n}"
-    _CACHE.update({"prod": prod_use, "test": test_use, "first_prod": first_prod, "first_test": first_test, "wf": wf})
+    _CACHE.update({"reach": reach, "prod": prod_use, "test": test_use, "first_prod": first_prod, "first_test": first_test, "wf": wf})
     return _CACHE
+
+
+def _sees(site_mod, m, imports):
+    """FOLLOW-UP 76 item 16: can code in `site_mod` plausibly touch a class/function DEFINED in module `m`? Only when it is that module or the two are CONNECTED by imports (either direction: an object is built in one module and handed to another). A same-named method in a module with no import path to the site is NOT credited; a `self.name` read is narrowed further to the class family (see _live_sets)."""
+    if site_mod == m:
+        return True
+    seen, todo = {site_mod}, [site_mod]                                                         # the import CLOSURE in both directions: the code that builds an object and the code it is handed to
+    back = {}
+    for a, bs in imports.items():
+        for b in bs:
+            back.setdefault(b, set()).add(a)
+    while todo:
+        cur = todo.pop()
+        for nxt in list(imports.get(cur, ())) + list(back.get(cur, ())):
+            if nxt == m:
+                return True
+            if nxt not in seen:
+                seen.add(nxt)
+                todo.append(nxt)
+    return False
 
 
 def callers(name):
@@ -288,7 +334,7 @@ def _graph():
     if _GRAPH:
         return _GRAPH
     mods = set(_modules())
-    refs, attrs, dyn, imports = {}, {}, {}, {}
+    refs, attrs, dyn, imports, selfattrs, otherattrs = {}, {}, {}, {}, {}, {}
     for path, (tree, is_test) in _trees().items():
         if is_test:
             continue
@@ -306,13 +352,19 @@ def _graph():
                     refs.setdefault(k, set()).add((own, n.id))                                   # a use of a sibling definition of the same module (a definition's own name inside itself is recursion, not use)
                 if isinstance(n, ast.Attribute):
                     attrs.setdefault(k, set()).add(n.attr)
+                    if not (isinstance(n.value, ast.Name) and n.value.id in ("self", "cls")):
+                        otherattrs.setdefault(k, set()).add(n.attr)
+                    if isinstance(n.value, ast.Name) and n.value.id in ("self", "cls"):
+                        selfattrs.setdefault(k, set()).add(n.attr)                           # FOLLOW-UP 76 item 16: `self.name` / `cls.name` names a method of THIS class family, not of every class that has such a method
                 elif isinstance(n, ast.Call) and getattr(n.func, "id", "") in ("getattr", "hasattr", "setattr") and len(n.args) > 1 and isinstance(n.args[1], ast.Constant) and isinstance(n.args[1].value, str):
                     dyn.setdefault(k, set()).add(n.args[1].value)
                     attrs.setdefault(k, set()).add(n.args[1].value)
+                    otherattrs.setdefault(k, set()).add(n.args[1].value)
                 elif isinstance(n, ast.ImportFrom):
                     for a in n.names:
                         attrs.setdefault(k, set()).add(a.name)
-    _GRAPH.update({"refs": refs, "attrs": attrs, "dyn": dyn, "imports": imports})
+                        otherattrs.setdefault(k, set()).add(a.name)
+    _GRAPH.update({"refs": refs, "attrs": attrs, "dyn": dyn, "imports": imports, "selfattrs": selfattrs, "otherattrs": otherattrs})
     return _GRAPH
 
 
@@ -342,6 +394,49 @@ def _workflow_uses():
     return pairs, attrs
 
 
+_BASES = {}
+
+
+def _class_bases():
+    """{(module, class): [base names]} of every production class, once per audit."""
+    import ast
+    key = (str(PKG), len(_trees()))                                                          # rebuilt whenever the tree set changes (a test points PKG at a tiny package)
+    if _BASES.get("__key__") != key:
+        _BASES.clear()
+        _BASES["__key__"] = key
+        for path, (tree, is_test) in _trees().items():
+            if is_test:
+                continue
+            for node in tree.body:
+                if isinstance(node, ast.ClassDef):
+                    _BASES[(_dotted(path), node.name)] = [getattr(b, "id", getattr(b, "attr", "")) for b in node.bases]
+    return _BASES
+
+
+def _family(m, c):
+    """FOLLOW-UP 76 item 16: the class (module, name), every class it inherits from (resolved by name, its own module first) and every class that inherits from it."""
+    bases = {k: v for k, v in _class_bases().items() if k != "__key__"}
+    named = {}
+    for (mm, cc) in bases:
+        named.setdefault(cc, []).append((mm, cc))
+    fam, todo = {(m, c)}, [(m, c)]
+    while todo:
+        cur = todo.pop()
+        for b in bases.get(cur, ()):
+            for cand in ([(cur[0], b)] if (cur[0], b) in bases else named.get(b, [])):
+                if cand not in fam:
+                    fam.add(cand)
+                    todo.append(cand)
+    todo = [(m, c)]
+    while todo:
+        cur = todo.pop()
+        for key, bl in bases.items():
+            if cur[1] in bl and key not in fam:
+                fam.add(key)
+                todo.append(key)
+    return fam
+
+
 def _live_sets():
     """FOLLOW-UP 73 item 16: reachability over the use graph. ROOTS are module-level code of every production module, what a workflow runs or imports, and the names the owner allows dynamically (main). A definition is LIVE when a live scope references it, QUALIFIED to its module: an import of that name from that module, `module.name`, a use inside the module, a getattr or a method attribute read made from live code. Returns (live defs {(mod, qual)}, graph)."""
     g = _graph()
@@ -368,24 +463,39 @@ def _live_sets():
         else:
             pending.setdefault((m, cls), set()).add(q)
 
+    family = _family
+
     def scope_reads(scope_key):
         site_mod, enclosing = scope_key
         for (m, name) in g["refs"].get(scope_key, ()):
             mark((m, name))
-        for attr in g["attrs"].get(scope_key, ()):
+        cls = str(enclosing).split(".")[0] if enclosing and "." in str(enclosing) else (enclosing if (site_mod, enclosing) in defs and defs[(site_mod, enclosing)][0] == "CLASS" else None)
+        for attr in g["selfattrs"].get(scope_key, ()):
+            if cls is None:                                                                  # `cls`/`self` in a plain function is just a variable (a loop over classes): its receiver is unknown, so the import-evidence rule applies
+                for m, q, kind in by_simple.get(attr, ()):
+                    if kind == "METHOD" and _sees(site_mod, m, g["imports"]):
+                        mark_method(m, q)
+                continue
+            fam = family(site_mod, cls)
             for m, q, kind in by_simple.get(attr, ()):
-                if kind == "METHOD":                                                         # the receiver's class is not known to a static read: a read of the name from LIVE code counts for the methods of LIVE classes (a class nothing uses keeps its methods dead), from dead code does not
+                if kind == "METHOD" and (m, q.split(".")[0]) in fam:                   # FOLLOW-UP 76 item 16: `self.name` credits the method of this class, its bases and its subclasses only
+                    mark_method(m, q)
+        for attr in g["otherattrs"].get(scope_key, ()):
+            for m, q, kind in by_simple.get(attr, ()):
+                if kind == "METHOD" and _sees(site_mod, m, g["imports"]):                                                         # the receiver's class is not known to a static read: a read of the name from LIVE code counts for the methods of LIVE classes (a class nothing uses keeps its methods dead), from dead code does not
                     mark_method(m, q)
         for name in g["dyn"].get(scope_key, ()):
             for m, q, kind in by_simple.get(name, ()):
                 if kind == "METHOD":
-                    mark_method(m, q)
+                    if _sees(site_mod, m, g["imports"]):                                     # FOLLOW-UP 76 item 16: getattr(obj, "name") marks a METHOD only with import evidence, as for functions
+                        mark_method(m, q)
                 elif m == site_mod or m in g["imports"].get(site_mod, ()):                   # getattr(obj, "name") from LIVE code: a FUNCTION counts only when the site is in that module or imports it (a same-named function elsewhere is not it)
                     mark((m, q))
 
     scopes = set(g["refs"]) | set(g["attrs"]) | set(g["dyn"])
+    ran = set(_usage().get("reach", ())) | {m for m, _n in wf_pairs}                      # FOLLOW-UP 76 item 16: module-level code runs at import, but only a module something RUNS or IMPORTS from live code is a root: the module-level code of an ORPHAN module (nothing live imports it) is not.
     for sk in scopes:
-        if sk[1] is None:                                                                    # module-level code runs at import
+        if sk[1] is None and sk[0] in ran:
             scope_reads(sk)
     for (m, name) in wf_pairs:
         mark((m, name))
@@ -444,12 +554,25 @@ def transitive_dead(dead=None):
             if target in names and enc is not None and (m, enc) in names and (m, enc) != target:
                 users.setdefault(target, set()).add(f"{m}.{enc}")
     simple_of = {(m, q): simple for m, q, kind, simple in _all_defs() if kind == "METHOD"}
-    for (m, enc), attrs in g["attrs"].items():                                              # a METHOD is used by the dead scopes that READ its name (a live reader would have kept it alive)
-        reader = None if enc is None else ((m, enc) if (m, enc) in names else ((m, str(enc).split(".")[0]) if "." in str(enc) and (m, str(enc).split(".")[0]) in names else None))          # FOLLOW-UP 74 item 16: a hook method (do_GET, handle_starttag) is not a definition of its own: its reads belong to its dead CLASS
-        if reader is not None:
-            for target in names:
-                if target in simple_of and simple_of[target] in attrs and target != reader:
-                    users.setdefault(target, set()).add(f"{reader[0]}.{reader[1]}")
+    fn_of = {(m, q): simple for m, q, kind, simple in _all_defs() if kind == "FUNCTION"}
+    for scope in set(g["otherattrs"]) | set(g["selfattrs"]) | set(g["dyn"]):                 # FOLLOW-UP 76 item 16: a dead scope USES a dead definition only with the same evidence the live graph asks for: `self.x` -> this class family; another receiver -> a method of a module connected to the reader by imports; getattr("x") -> a method OR a function of a connected module. No phantom users from a same-named method elsewhere.
+        m, enc = scope
+        reader = None if enc is None else ((m, enc) if (m, enc) in names else ((m, str(enc).split(".")[0]) if "." in str(enc) and (m, str(enc).split(".")[0]) in names else None))          # a hook method (do_GET) of a dead class is read by the class
+        if reader is None:
+            continue
+        cls = str(enc).split(".")[0] if "." in str(enc) else (enc if (m, enc) in {(a, b.split(".")[0]) for (a, b) in simple_of} else None)
+        fam = _family(m, cls) if cls else set()
+        who = f"{reader[0]}.{reader[1]}"
+        for target in names:
+            if target == reader:
+                continue
+            if target in simple_of:
+                nm = simple_of[target]
+                hit = (nm in g["selfattrs"].get(scope, ()) and cls and (target[0], target[1].split(".")[0]) in fam) or ((nm in g["otherattrs"].get(scope, ()) or (cls is None and nm in g["selfattrs"].get(scope, ()))) and _sees(m, target[0], g["imports"])) or (nm in g["dyn"].get(scope, ()) and _sees(m, target[0], g["imports"]))
+                if hit:
+                    users.setdefault(target, set()).add(who)
+            elif target in fn_of and fn_of[target] in g["dyn"].get(scope, ()) and (target[0] == m or target[0] in g["imports"].get(m, ())):
+                users.setdefault(target, set()).add(who)
     out = []
     for target, who in sorted(users.items()):
         out.append((target[0], target[1], sorted(who)))
@@ -541,17 +664,45 @@ def _dead_keys():
     return _DEAD_KEYS[0][1]
 
 
-def _walk_live(scope, live_scope):
-    """FOLLOW-UP 75 item 18: every node of a function EXCEPT the bodies of nested functions that are dead (unused closures)."""
+def _walk_live(scope, live_scope, exclude=None):
+    """FOLLOW-UP 75 item 18, made real in 76: every node of a function that can RUN. Left out: the bodies of nested functions that are dead (an unused closure), the `exclude` function itself (a closure that only calls itself is not 'used'), statements under `if False` / `while 0`, statements after a return or raise, and a lambda that is not called on the spot (a lambda written and never called writes nothing)."""
     import ast
-    out, stack = [], [scope]
-    while stack:
-        n = stack.pop()
-        out.append(n)
-        for ch in ast.iter_child_nodes(n):
-            if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef)) and ch is not scope and live_scope.get(id(ch), True) is False:
+    _fn = (ast.FunctionDef, ast.AsyncFunctionDef)
+    out = [scope]
+
+    def exprs(st):
+        stack = [st]
+        while stack:
+            n = stack.pop()
+            out.append(n)
+            for ch in ast.iter_child_nodes(n):
+                if isinstance(ch, ast.stmt):
+                    continue
+                if isinstance(ch, ast.Lambda) and not (isinstance(n, ast.Call) and n.func is ch):
+                    continue
+                stack.append(ch)
+
+    def block(stmts):
+        for st in stmts:
+            if isinstance(st, (ast.If, ast.While)) and isinstance(st.test, ast.Constant) and not st.test.value:
+                block(getattr(st, "orelse", []))
                 continue
-            stack.append(ch)
+            if isinstance(st, _fn):
+                if st is exclude or live_scope.get(id(st), True) is False:
+                    continue
+                out.append(st)
+                block(st.body)
+                continue
+            exprs(st)
+            for field in ("body", "orelse", "finalbody"):
+                sub = getattr(st, field, None)
+                if isinstance(sub, list) and sub and isinstance(sub[0], ast.stmt):
+                    block(sub)
+            for h in getattr(st, "handlers", []) or []:
+                block(h.body)
+            if isinstance(st, (ast.Return, ast.Raise)):
+                return
+    block(scope.body)
     return out
 
 
@@ -589,13 +740,14 @@ def _derived_trace_names(name):
                 if id(child) in owner:
                     live = (name, owner[id(child)]) not in dead_defs
                 else:
-                    used = any(isinstance(x, ast.Name) and x.id == child.name and isinstance(x.ctx, ast.Load) for x in ast.walk(node) if x is not child)
+                    used = any(isinstance(x, ast.Name) and x.id == child.name and isinstance(x.ctx, ast.Load) for x in _walk_live(node, live_scope, exclude=child)) if isinstance(node, _fn) else True
                     live = parent_live and used
                 live_scope[id(child)] = live
                 _mark(child, live)
             else:
                 _mark(child, parent_live)
-    _mark(tree, True)
+    for _round in range(3):                                                                   # a closure used only by a dead sibling needs the sibling decided first: a few rounds settle it
+        _mark(tree, True)
     scopes = [n for n in ast.walk(tree) if isinstance(n, _fn) and live_scope.get(id(n), True)] + [tree]
     for sc in scopes:
         body_nodes = _walk_live(sc, live_scope) if sc is not tree else [n for top in tree.body if not isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) for n in ast.walk(top)]
@@ -642,9 +794,17 @@ def _trace_schema(f):
             return 0, "not valid JSON"
         if isinstance(body, dict):
             held = [v for v in body.values() if v not in (None, "", [], {}, 0, False)]
-            return (len(body), "") if held else (0, "an object with only empty values")
+            if not held:
+                return 0, "an object with only empty values"
+            if not any(isinstance(v, (dict, list)) for v in held) and len(held) < 2:                # FOLLOW-UP 76 item 18: {"x": 1} is not a record store: it needs a record (an object or list) or at least two filled values
+                return 0, "a thin object (no record inside, fewer than two filled values)"
+            return len(body), ""
         if isinstance(body, list):
-            return (len(body), "") if body else (0, "an empty list")
+            if not body:
+                return 0, "an empty list"
+            if not any(isinstance(v, (dict, list)) for v in body) and len(body) < 2:
+                return 0, "a thin list (no record inside, fewer than two values)"
+            return len(body), ""
         return 0, "a bare value, not a record store"
     rows = [l for l in text.splitlines() if l.strip()]
     for l in rows:
@@ -676,18 +836,17 @@ def trace_status(name, data_dir=None, now=None, max_age_days=None):
     if not cands:
         return "NONE", "no file of the expected name at an accepted path", None
     cands.sort(key=lambda f: f.stat().st_mtime, reverse=True)
-    why_not = ""
-    for f in cands:
-        n, why = _trace_schema(f)
-        if not n:
-            why_not = why_not or f"{f.relative_to(data)}: {why}"
-            continue
-        mt = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc)
-        row = (str(f.relative_to(data)), mt.strftime("%Y-%m-%d %H:%MZ"), n)
-        if (now - mt).days > max_age:
-            return "STALE", f"{row[0]} was last written {(now - mt).days} day(s) ago (older than {max_age})", row
-        return "TRACED", "", row
-    return "INVALID", why_not, None
+    f = cands[0]                                                                                 # FOLLOW-UP 76 item 18: the NEWEST file is the one that speaks: an invalid newest file is INVALID, an older valid copy cannot stand in for it
+    n, why = _trace_schema(f)
+    if not n:
+        return "INVALID", f"{f.relative_to(data)}: {why}", None
+    mt = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc)
+    row = (str(f.relative_to(data)), mt.strftime("%Y-%m-%d %H:%MZ"), n)
+    if mt > now + dt.timedelta(minutes=10):                                                      # dated in the future: its clock is wrong, so its age proves nothing
+        return "INVALID", f"{row[0]} is dated in the future ({row[1]}): its age cannot be trusted", None
+    if (now - mt).days > max_age:
+        return "STALE", f"{row[0]} was last written {(now - mt).days} day(s) ago (older than {max_age})", row
+    return "TRACED", "", row
 
 
 def trace_content(name, data_dir=None, now=None):
@@ -793,7 +952,7 @@ def main(argv=None):
     cov = covered(dead, okf)
     unlisted = [d for d in dead if f"{d[0]}.{d[1]}" not in cov]
     to = [d for d in dead if d[3] == "TEST-ONLY"]
-    print(f"wiring audit (functions, classes and methods): {len(dead)} definition(s) are used by no production code or workflow: {len(to)} only tests use (NOT built), {len(dead) - len(to)} nothing uses; {len(dead) - len(unlisted)} of them are on the owner's allow list")
+    print(f"wiring audit (functions, classes and methods): {len(dead)} definition(s) are used by no production code or workflow: {len(to)} only tests use (NOT built), {len(dead) - len(to)} nothing uses; {sum(1 for d in dead if f'{d[0]}.{d[1]}' in okf)} of them are on the owner's allow list, {len(dead) - len(unlisted) - sum(1 for d in dead if f'{d[0]}.{d[1]}' in okf)} more hang only from allow-listed ones (covered by that decision)")
     _td = {(t[0], t[1]): t[2] for t in transitive_dead(dead)}
     for mod, qual, kind, how in dead:
         print(f"  {how} {kind}: {mod}.{qual}" + ("  (allowed by the owner)" if f"{mod}.{qual}" in okf else (f"  (used only by dead code: {', '.join(_td.get((mod, qual), [])[:3])}; covered by the decision on that)" if f"{mod}.{qual}" in cov else "")))

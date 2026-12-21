@@ -49,6 +49,7 @@ def histogram(scores):
     return ", ".join(cells)
 
 
+RUN_BOUND = [False]                                                              # FOLLOW-UP 76 item 5: True once rollup() named the brands of this run: from then on an EMPTY brand list means NO brand is counted (never "all brands", which gave a false MISMATCH)
 BRAND_ROWS, RUN_SLUGS = {}, []                                                   # FOLLOW-UP 74 item 5: way -> {brand: saved rows of this run}, and the brands the last rollup covered (kept apart from TRANSITIONS, whose shape other code compares)
 TRANSITIONS = {}                                                                 # way -> {"rows": n, "below": n, "removed": n, "unscored": n}: measured by rollup() on the saved items of this run
 
@@ -61,6 +62,7 @@ def rollup(data_dir, slugs, since):
     TRANSITIONS.clear()
     BRAND_ROWS.clear()
     RUN_SLUGS[:] = [str(x) for x in slugs]
+    RUN_BOUND[0] = True
     _line = keep_from()
     for slug in slugs:
         mine = [i for i in _items(data_dir, slug) if str(i.get("added_at") or "") >= since]
@@ -163,6 +165,11 @@ def _browser_failures(data_dir, since):
     return n
 
 
+def _lst(v):
+    """FOLLOW-UP 76 item 5: a damaged container (a number, text, a mapping) is an empty list."""
+    return v if isinstance(v, list) else []
+
+
 def _num(v):
     """FOLLOW-UP 75 item 5: a counter that is not a number (a damaged file) counts as 0 and never stops the reconcile."""
     try:
@@ -195,14 +202,14 @@ def _source_taken(way, data_dir, since, slugs=None):
     name, key = ("intake_gate_last.json", "new") if way == PRIMARY else ("secondary_intake_last.json", "added")
     doc = _read_json(Path(data_dir) / "_shared" / name)
     doc = doc if isinstance(doc, dict) else {}
-    names = [str(x) for x in (slugs if slugs is not None else RUN_SLUGS)] or sorted(doc)
+    names = [str(x) for x in (slugs if slugs is not None else (RUN_SLUGS if RUN_BOUND[0] else sorted(doc)))] if (slugs is not None or RUN_BOUND[0]) else sorted(doc)
     rows_by = BRAND_ROWS.get(way, {})
     total, seen = 0, 0
     for slug in names:
         e = doc.get(slug)
         if isinstance(e, dict) and _at_or_after(e.get("at"), since) and isinstance(e.get("counts"), dict):
             seen += 1
-            total += int(e["counts"].get(key) or 0)
+            total += _num(e["counts"].get(key))                                                  # FOLLOW-UP 76 item 5: a damaged counter is 0, never a crash
         elif rows_by.get(slug, 0) > 0:
             return None                                                                         # rows exist for this brand and its own counter is missing or older than the run: not comparable
     return total if seen else None
@@ -234,7 +241,7 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
         brands = 0
         gate = gate if isinstance(gate, dict) else {}
         for slug, entry in sorted(gate.items()):
-            if RUN_SLUGS and str(slug) not in {str(x) for x in RUN_SLUGS}:                          # FOLLOW-UP 75 item 5: a run of some brands is not totalled with the counters other brands left in the same file
+            if RUN_BOUND[0] and str(slug) not in {str(x) for x in RUN_SLUGS}:                          # FOLLOW-UP 75 item 5: a run of some brands is not totalled with the counters other brands left in the same file
                 continue
             if isinstance(entry, dict) and _at_or_after(entry.get("at"), since) and isinstance(entry.get("counts"), dict):          # FOLLOW-UP 75 item 5: compared as TIMES, like the source count (text comparison broke on a stamp with fractions or an offset)
                 brands += 1
@@ -254,7 +261,7 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
         _stot, _sb, _refs = {}, 0, 0
         _sec = _sec if isinstance(_sec, dict) else {}
         for _slug, _e in sorted(_sec.items()):
-            if RUN_SLUGS and str(_slug) not in {str(x) for x in RUN_SLUGS}:
+            if RUN_BOUND[0] and str(_slug) not in {str(x) for x in RUN_SLUGS}:
                 continue
             if isinstance(_e, dict) and _at_or_after(_e.get("at"), since) and isinstance(_e.get("counts"), dict):
                 _sb += 1
@@ -263,14 +270,14 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
                     _stot[_k] = _stot.get(_k, 0) + _num(_v)
         if _sb:
             _insp = _read_json(Path(data_dir) / "_shared" / "inspiration.json") if data_dir else {}
-            _items_i = [i for i in (_insp.get("items") or []) if isinstance(i, dict)] if isinstance(_insp, dict) else []
+            _items_i = [i for i in _lst(_insp.get("items") if isinstance(_insp, dict) else None) if isinstance(i, dict)]
             _since = str(since or "")
             _await_all = [i for i in _items_i if not i.get("marketing")]
-            _await = sum(1 for i in _await_all if str(i.get("found_at") or "") >= _since)             # FOLLOW-UP 73 item 5: only the items found THIS run explain this run's intake; older ones are named apart, never added in
+            _await = sum(1 for i in _await_all if _at_or_after(i.get("found_at"), _since))          # FOLLOW-UP 76 item 5: dates compared as times             # FOLLOW-UP 73 item 5: only the items found THIS run explain this run's intake; older ones are named apart, never added in
             _await_old = len(_await_all) - _await
             _pend = len([q for q in (_insp.get("pending") or []) if isinstance(q, dict)]) if isinstance(_insp, dict) and isinstance(_insp.get("pending"), list) else 0          # FOLLOW-UP 75 item 5: only real entries are 'pending' (a damaged list is 0, not a crash)
-            _aside = [a for a in ((_insp.get("set_aside") or []) if isinstance(_insp, dict) else []) if isinstance(a, dict) and str(a.get("reason") or "").startswith(("not judged", "cut:"))]
-            _never = sum(1 for a in _aside if str(a.get("at") or a.get("found_at") or "") >= _since)
+            _aside = [a for a in _lst(_insp.get("set_aside") if isinstance(_insp, dict) else None) if isinstance(a, dict) and str(a.get("reason") or "").startswith(("not judged", "cut:"))]
+            _never = sum(1 for a in _aside if _at_or_after(a.get("at") or a.get("found_at"), _since))
             _never_old = len(_aside) - _never
             _bf = _browser_failures(data_dir, since)
             out.append(f"  AI CAUSES ({way}, {_sb} brand(s), apart from the primary way): {_refs} reference(s) read -> already in the bank {_stot.get('already', 0)} -> not adapted for the brand {_stot.get('not_adapted', 0)} -> resonance below the line {_stot.get('below_resonance', 0)} "
@@ -368,7 +375,8 @@ def method_accounting(data_dir, totals, since, env=None):
         out.append(RL.intake_line(way, items, taken, kept)[0])                              # FOLLOW-UP 59: identity 2 (read = kept + rejected + already known) printed per method
         _real_n = sum(1 for c in paid[way] if c.get("usd_real"))
         _sync_n = sum(1 for c in paid[way] if "synchronous read" in str(c.get("cost_basis") or ""))
-        out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f} ({_real_n} of {len(paid[way])} read(s) priced by Apify's own reported run cost, the rest estimated at the listed price" + (f"; {_sync_n} of those were synchronous reads, which return no run record, so Apify's own cost for them is never seen" if _sync_n else "") + ")" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
+        _fail_n = sum(1 for c in paid[way] if "FAILED" in str(c.get("cost_basis") or ""))          # FOLLOW-UP 76 item 8: the failed-read note is PRINTED in the run summary, not only saved
+        out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f} ({_real_n} of {len(paid[way])} read(s) priced by Apify's own reported run cost, the rest estimated at the listed price" + (f"; {_fail_n} read(s) FAILED: what Apify charged for them is not fully known (kept as 'at least' or the start fee only, never as zero)" if _fail_n else "") + (f"; {_sync_n} of those were synchronous reads, which return no run record, so Apify's own cost for them is never seen" if _sync_n else "") + ")" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
     reasons = {}
     for c in calls:
         reasons[c.get("reason")] = reasons.get(c.get("reason"), 0) + int(c.get("read") or 0)

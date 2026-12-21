@@ -253,18 +253,19 @@ AUDIO_FILE = "audio_minutes.json"
 
 
 def groq_audio_caps(providers_file=None):
-    """(minutes_per_hour, minutes_per_day) Groq Whisper may take, READ from the pool's provider data (ai_providers.yaml, groq.limits), never hardcoded here; (None, None) when the file does not state them."""
+    """(minutes_per_hour, minutes_per_day) Groq Whisper may take, READ from the pool's provider data (ai_providers.yaml, groq.limits), never hardcoded here. (None, None) ONLY when the file was read and states no audio caps. FOLLOW-UP 76: a file that cannot be read or parsed is NOT 'no caps': it raises a Failure that names the file and the reason, so Groq Whisper is not used blind (the next backend answers and the run line says why)."""
+    path = Path(providers_file) if providers_file else Path(__file__).resolve().parent.parent / "ai_providers.yaml"
     try:
         import yaml
-        path = Path(providers_file) if providers_file else Path(__file__).resolve().parent.parent / "ai_providers.yaml"
-        lim = (yaml.safe_load(path.read_text(encoding="utf-8")).get("providers", {}).get("groq", {}) or {}).get("limits") or {}
-        return lim.get("audio_minutes_per_hour"), lim.get("audio_minutes_per_day")
-    except Exception:                                                                                # noqa: BLE001 - an unreadable file means no caps known, said in the run line
-        return None, None
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        lim = (doc.get("providers", {}).get("groq", {}) or {}).get("limits") or {}
+    except Exception as exc:                                                                         # noqa: BLE001 - re-raised as a named, loud Failure
+        raise Failure(contract.UPSTREAM_BROKEN, f"the audio caps could not be read from {path.name} ({type(exc).__name__}: {str(exc)[:80]}): Groq Whisper is not used without knowing them; the next backend is used instead")
+    return lim.get("audio_minutes_per_hour"), lim.get("audio_minutes_per_day")
 
 
 def audio_minutes(path, *, runner=None):
-    """(minutes, how): the length of the audio. A WAV is read from its header, anything else with ffprobe when it is there, else ESTIMATED at one minute per megabyte (a 128 kbit file), and said so."""
+    """(minutes, how): the length of the audio. A WAV is read from its header, anything else with ffprobe when it is there (the Stage tools and Research tools workflows install it with ffmpeg), else ESTIMATED at one minute per megabyte (a 128 kbit file), and said so in the result. (None, 'unknown') when even the size cannot be read: never 0."""
     import subprocess
     p = Path(path)
     try:
@@ -282,7 +283,7 @@ def audio_minutes(path, *, runner=None):
     try:
         return p.stat().st_size / 1048576.0, "ESTIMATED at one minute per megabyte (the length could not be measured)"
     except OSError:
-        return 0.0, "unknown"
+        return None, "unknown"                                                                       # FOLLOW-UP 76: an unknown length is NOT zero minutes: the caller refuses the hosted send
 
 
 def _audio_used(shared_dir, wall):
@@ -305,6 +306,7 @@ def transcribe(path, *, backends, key="", post=None, loader=None, language=None,
     """Try the backends in order; the first that answers wins, the rest are the failover. Returns {text, language, segments, backend, seconds, tried: [(backend, why)]} or raises Failure with every reason."""
     tried = []
     cache = {}
+    audio_info = {}
 
     def hosted_file():
         """The audio the HOSTED backends take (Groq, Cloudflare): the file itself when its type is one they accept, else an ffmpeg conversion, made once and only when a hosted backend is reached. A missing ffmpeg is that
@@ -324,17 +326,20 @@ def transcribe(path, *, backends, key="", post=None, loader=None, language=None,
             if backend == "groq_whisper":
                 src = hosted_file()
                 minutes = 0.0
-                if shared_dir is not None:                                                            # FOLLOW-UP 75: Groq's Whisper free caps (30 minutes of audio an hour, 2 hours a day) are counted BEFORE sending; over a cap the next backend answers and the reason is printed
+                if shared_dir is not None:                                                            # FOLLOW-UP 75: Groq's Whisper free caps (30 minutes of audio an hour, 2 hours a day) are counted BEFORE sending; over a cap the next backend answers
                     cap_h, cap_d = caps if caps is not None else groq_audio_caps()
                     minutes, how = audio_minutes(src, runner=runner)
+                    if minutes is None:
+                        raise Failure(contract.UPSTREAM_BROKEN, "the length of the audio is unknown (its size could not be read), so its minutes cannot be counted against Groq Whisper's caps: not sent there, the next backend is used instead")
                     _rows, used_h, used_d = _audio_used(shared_dir, wall())
                     if cap_h is not None and used_h + minutes > cap_h:
                         raise Failure(contract.RATE_LIMITED, f"Groq Whisper's hourly audio cap would be exceeded ({used_h:.1f} of {cap_h:g} minutes used this hour, this file {minutes:.1f} minutes, {how}): the next backend is used instead")
                     if cap_d is not None and used_d + minutes > cap_d:
                         raise Failure(contract.RATE_LIMITED, f"Groq Whisper's daily audio cap would be exceeded ({used_d:.1f} of {cap_d:g} minutes used in 24 hours, this file {minutes:.1f} minutes, {how}): the next backend is used instead")
+                    _audio_note(shared_dir, wall(), minutes)                                          # FOLLOW-UP 76: counted when the request is MADE (a reservation), so a send that fails after reaching Groq, or a run that dies mid-send, still counts: never 0 for a failed send
+                    audio_info = {"audio_minutes": round(minutes, 2), "audio_minutes_how": how}
                 out = groq_whisper(Path(src).read_bytes(), Path(src).name, key=key, post=post, language=language)
-                if shared_dir is not None:
-                    _audio_note(shared_dir, wall(), minutes)
+                out = {**out, **audio_info}
             elif backend == "cloudflare_whisper":
                 out = cloudflare_whisper(Path(hosted_file()).read_bytes(), account=cloudflare[0], token=cloudflare[1], post=post)
             elif backend == "faster_whisper":
@@ -391,7 +396,7 @@ def silent_wav(seconds=1, rate=16000):
     return (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16) + b"data" + struct.pack("<I", len(data)) + data)
 
 
-def probe(workdir, *, key="", post=None, loader=None, clock=time.monotonic, cloudflare=("", ""), vibevoice="", runner=None):
+def probe(workdir, *, key="", post=None, loader=None, clock=time.monotonic, cloudflare=("", ""), vibevoice="", runner=None, shared_dir=None):
     """Ask every backend once with a second of silence: connected or why not, and how long it took. Returns {ranking: [backends that answered, fastest first], rows: [...]}."""
     path = Path(workdir) / "probe.wav"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -405,7 +410,7 @@ def probe(workdir, *, key="", post=None, loader=None, clock=time.monotonic, clou
     for backend in SEEDED_ORDER:
         t0 = clock()
         try:
-            out = transcribe(path, backends=(backend,), key=key, post=post, loader=loader, clock=clock, cloudflare=cloudflare, vibevoice=vibevoice, runner=runner)
+            out = transcribe(path, backends=(backend,), key=key, post=post, loader=loader, clock=clock, cloudflare=cloudflare, vibevoice=vibevoice, runner=runner, shared_dir=shared_dir)          # FOLLOW-UP 76: the probe's second of silence is counted too
             heard = " ".join(str(out.get("text", "")).split())[:120]
             wer = word_error_rate(SPEECH_TEXT, heard) if spoken else None
             if spoken and (not any(w in heard.lower() for w in SPEECH_WORDS) or wer > MAX_PROBE_WER):
