@@ -1154,7 +1154,7 @@ U74A = [                       # Update 73 v18 (follow-up 19): the new v18 code
     ('u74-move-pass', 'contentintel/drive.py', '"removeParents": ",".join(old)', '"removeParents": ""', 'a move copies instead of moving'),
 ]
 U75A = [                       # Update 73 v19 (follow-up 20): the new v19 code
-    ('u75-cap-room', 'contentintel/apify.py', '        hard = max(0, int(self.cap - self._used - self._spent))\n        d = self._decision(hard)', '        hard = int(self.cap)\n        d = self._decision(hard)', 'the shared cap never shrinks'),
+    ('u75-cap-room', 'contentintel/apify.py', '        hard = max(0, int(self.cap - self._used - self._spent))\n        d = self._decision(hard, record=False)', '        hard = int(self.cap)\n        d = self._decision(hard, record=False)', 'the shared cap never shrinks'),
     ('u75-cap-clip', 'contentintel/apify.py', 'max_items=min(ask, allowed), **kw)', 'max_items=ask, **kw)', 'a read may exceed the room left'),
     ('u75-giveback', 'contentintel/ideabank.py', 'self.used = max(0, self.used - n)\n        usage = self.store.read_claude_usage()', 'self.used = self.used\n        usage = self.store.read_claude_usage()', 'free-pool answers still count as Claude calls'),
     ('u75-allow', 'contentintel/services.py', '        if not self.allow_claude:\n            from .providers import ProviderError', '        if False:\n            from .providers import ProviderError', 'Claude is asked after the monthly limit'),
@@ -2271,7 +2271,7 @@ U126A = [
     ('u126-getattr-bypass', 'contentintel/apify.py', '        if callable(val) and name not in _PASSTHROUGH_METHODS:', '        if False:', 'a paid read reaches the pool around the cap through the wrapper'),
     ('u126-cost-zero', 'contentintel/apify.py', '        if not _cost > 0:', '        if False:', 'a read with no cost ceiling is allowed'),
     ('u126-cost-zero-ladder', 'contentintel/apify.py', '    if not _c > 0:', '    if False:', 'the pool path allows a read with no cost ceiling'),
-    ('u126-cheaper-first', 'contentintel/route_ladder.py', '    if need and need not in _CTX["tried"] and trigger in TRIGGERS:', '    if False:', 'Apify is allowed on a cookie trouble although no cookie ask was recorded'),
+    ('u126-cheaper-first', 'contentintel/route_ladder.py', '    if missing and trigger in TRIGGERS:', '    if False:', 'Apify is allowed on a cookie trouble although no cookie ask was recorded'),
     ('u126-start-read', 'contentintel/voice.py', '            RL.start_read()\n', '            pass\n', 'the cookie ask of one read is shown on the next read'),
     ('u126-note-cookie', 'contentintel/voice.py', '                RL.note_route("cookie")', '                pass', 'the cookie ask is never recorded, so every Apify read after a cookie trouble is refused'),
     # item 7: the embedding match is judged
@@ -2285,13 +2285,13 @@ U126A = [
     ('u126-apportioned-teaches', 'contentintel/two_way.py', '            elif total_read:\n                out.append(f"  actor yield (APPORTIONED, NOT measured, NOT recorded', '            elif total_read:\n                YL.record(f"{paid[way][0][\'feature\']}/{actor}", asked=got, kept=int(round(kept * got / total_read)), spent_items=got, when=since)\n                out.append(f"  actor yield (APPORTIONED, NOT measured, NOT recorded', 'a guessed share teaches the throttle again'),
     ('u126-ledger-datadir', 'contentintel/yield_ledger.py', '    return Path(_BOUND["dir"] or "data") / "yield_ledger.json"', '    return Path("data") / "yield_ledger.json"', 'the ledger ignores the data folder the caller names'),
     # item 9: the gateway's steps
-    ('u126-steps-not-persisted', 'contentintel/cli.py', '            _GWs.persist_steps("data", sync_mod.utc_now())', '            pass', 'the gateway decisions are lost when the process ends'),
-    ('u126-steps-probe', 'contentintel/apify_gateway.py', '    if _RLp._CTX.get("trigger") != "ACCEPTANCE_PROBE": ', '    if True: ', 'an acceptance probe is counted as a step of the run'),
+    ('u126-steps-not-persisted', 'contentintel/cli.py', '            _GWs.persist_steps(_RUN.get("data_dir") or "data", sync_mod.utc_now())', '            pass', 'the gateway decisions are lost when the process ends'),
+    ('u126-steps-probe', 'contentintel/apify_gateway.py', '    if record and _RLp._CTX.get("trigger") != "ACCEPTANCE_PROBE":', '    if record:', 'an acceptance probe is counted as a step of the run'),
     ('u126-steps-no-reset', 'contentintel/route_ladder.py', '    _GWr.reset_run()  ', '    pass  ', 'a production run keeps the gateway decisions of the one before'),
     ('u126-fallback-green', 'contentintel/two_way.py', '    if _fb:\n        out.append(f"  RESULT PARTLY: {len(_fb)} gateway decision(s)', '    if False:\n        out.append(f"  RESULT PARTLY: {len(_fb)} gateway decision(s)', 'a FALLBACK-cap decision in another process no longer makes the summary PARTLY'),
     # item 10: inspiration pending
     ('u126-pend-nan', 'contentintel/inspiration.py', 'or _fit != _fit or _fit in (float("inf"), float("-inf")) or not 0.0 <= float(_fit) <= 1.0:', ':', 'a NaN, infinite or out-of-range fit is resumed'),
-    ('u126-pend-dup', 'contentintel/inspiration.py', '        if _rid in _pend_seen:', '        if False:', 'a pending reference saved twice is resumed twice'),
+    ('u126-pend-dup', 'contentintel/inspiration.py', '        if _rid in _pend_seen or (_ref["url"] and _ref["url"] in _pend_urls):', '        if False:', 'a pending reference saved twice is resumed twice'),
     ('u126-pend-url', 'contentintel/inspiration.py', 'and not (q["ref"].get("url") and q["ref"]["url"] in earlier) and float(q["mech"]["fit"]) >= cfg["min_fit"]]', 'and float(q["mech"]["fit"]) >= cfg["min_fit"]]', 'a rejected reference resumes under another id with the same address'),
     ('u126-pend-fitline', 'contentintel/inspiration.py', ' and float(q["mech"]["fit"]) >= cfg["min_fit"]]', ']', 'a pending reference under this run\'s fit line is resumed'),
     ('u126-cap-spam', 'contentintel/inspiration.py', '            if not _cap_said[0]: ', '            if True: ', 'the carry-limit line is printed at every checkpoint'),
@@ -2303,12 +2303,12 @@ U126A = [
     # item 13: queue watch
     ('u126-queue-shared-fail', '.github/scripts/qapi.sh', 'qw_fail_file() { printf \'%s\' "${QW_FAIL:-${RUNNER_TEMP:-/tmp}/qw/apifail.txt}"; }', 'qw_fail_file() { printf \'%s\' "${RUNNER_TEMP:-/tmp}/qw/apifail.txt"; }', 'one step\'s failed call is counted against the next step\'s verdict'),
     ('u126-queue-restart-silent', '.github/workflows/queue-watch.yml', 'else echo "RESTART FAILED: $wf: gh workflow run said:', 'else echo "ok: $wf: gh workflow run said:', 'a failed restart of a lost run is silent'),
-    ('u126-queue-busy-one-page', '.github/workflows/queue-watch.yml', 'for st in queued in_progress waiting pending; do\n              c=', 'for st in queued; do\n              c=', 'a busy workflow is read from one status only'),
+    ('u126-queue-busy-one-page', '.github/workflows/queue-watch.yml', 'for st in queued in_progress waiting pending requested; do\n              c=', 'for st in queued; do\n              c=', 'a busy workflow is read from one status only'),
     # item 14: config audit
     ('u126-config-name-filter', 'contentintel/config_audit.py', '[loaders[i] for i in keep if i not in empty_idx]', '[loaders[i] for i in keep if names[i] not in empty]', 'two loaders with one function name are dropped together'),
-    ('u126-config-middle', 'contentintel/config_audit.py', '([len(d) // 2, len(d) - 1] if d else [])', '([len(d) - 1] if d else [])', 'the middle entry of a long list is never swept'),
+    ('u126-config-middle', 'contentintel/config_audit.py', '        picks = range(len(d))', '        picks = sorted({0, 1, 2, len(d) - 1} & set(range(len(d))))', 'the middle entry of a long list is never swept'),
     ('u126-config-isolation', 'contentintel/config_audit.py', '    saved = _snapshot(_transitive(modules))', '    saved = _snapshot(modules)', 'what a loader registers in another module is left behind'),
-    ('u126-config-rawpath', 'contentintel/config_audit.py', '        elif [k for k in parts if k not in reads]:', '        elif parts[-1] not in reads:', 'a raw-read claim is proved by the last word of the path only'),
+    ('u126-config-rawpath', 'contentintel/config_audit.py', '    if ends(parts, real):\n        return True', '    if parts[-1] in {c[-1] for c in real}:\n        return True', 'a raw-read claim is proved by the last word of the path only'),
     # item 15: result first
     ('u126-guard-green', '.github/workflows/queue-watch.yml', '          raise SystemExit(1 if msgs else 0)', '          raise SystemExit(0)', 'a PARTLY run ends green'),
     ('u126-needs-empty', '.github/scripts/needs-verdict.py', 'if not isinstance(needs, dict) or not needs:', 'if False:', 'an empty needs context ends green'),
@@ -2329,8 +2329,50 @@ U126A = [
     ('u126-catchmap-conflict', '.github/workflows/sabotage-catch-map.yml', '                  if bug in owner_slice and owner_slice[bug][1] != test:', '                  if False:', 'two slices that disagree on a bug are not a conflict'),
     ('u126-catchmap-folder-only', '.github/workflows/sabotage-catch-map.yml', '          have = sorted(good)', '          have = sorted({int(m.group(1)) for d in glob.glob("obs-slices/*") for m in [re.search(r"sabotage-obs-slice-(\\\\d+)$", d)] if m})', 'a slice folder without its file counts as present'),
     # item 20: reviews
-    ('u126-reviews-cap-silent', 'contentintel/reviews_cli.py', '                    if _capped:\n', '                    if False:\n', 'the 110-page ceiling is reached without a word'),
+    ('u126-reviews-cap-silent', 'contentintel/reviews_cli.py', '                    if page2 >= MAX_SORT_PAGES:', '                    if False:', 'the 110-page ceiling is reached without a word'),
     ('u126-reviews-trigger-note', 'contentintel/reviews_cli.py', 'and end_reason in ("repeat", "nonext", "empty"):', 'and end_reason == "repeat":', 'the sort routes are tried only after a repeated page'),
     ('u126-reviews-restated', 'contentintel/reviews_cli.py', '                if _restated and _restated != last_claim: ', '                if False: ', 'the unread remainder ignores a total the app restated'),
     ('u126-reviews-proven', 'contentintel/reviews_cli.py', 'the parameter name {kind}= stays UNPROVEN live: no captured Judge.me request in this repository uses it, so {gained} new review(s) is this run\'s evidence only', 'the parameter name {kind}= works: {gained} new review(s)', 'a route that worked once is called proven'),
+]
+
+
+U127A = [
+    # Follow-up 74 (v71): the twelve partly wired items
+    ('u127-src-ambiguous', 'contentintel/two_way.py', 'total += int(e["counts"].get(key) or 0)', 'total += int(e["counts"].get(key) or 0) + int(e["counts"].get("ambiguous") or 0)', 'an ambiguous item counted twice again'),
+    ('u127-src-partial', 'contentintel/two_way.py', '            return None                                                                         # rows exist for this brand and its own counter is missing or older than the run: not comparable', '            continue                                                                            # sabotage', 'a brand with rows and no counter no longer makes the figure NOT MEASURED'),
+    ('u127-src-date', 'contentintel/two_way.py', 'if isinstance(e, dict) and _at_or_after(e.get("at"), since) and isinstance(e.get("counts"), dict):', 'if isinstance(e, dict) and isinstance(e.get("counts"), dict):', 'a counter older than the run counted'),
+    ('u127-src-slugs', 'contentintel/two_way.py', 'names = [str(x) for x in (slugs if slugs is not None else RUN_SLUGS)] or sorted(doc)', 'names = sorted(doc)', 'every brand in the file counted, not those of this call'),
+    ('u127-needs-tuple', 'contentintel/route_ladder.py', 'else tuple(need or ())) if n and n not in _CTX["tried"]]', 'else ()) if n and n not in _CTX["tried"]]', 'a tuple of needed routes ignored'),
+    ('u127-needs-join', 'contentintel/route_ladder.py', 'need = " and ".join(missing)', 'need = missing[0] if len(missing) == 1 else "cookie"', 'only one missing route named'),
+    ('u127-cookie-note', 'contentintel/voice.py', '                if trig not in ("NO_FREE_ROUTE", "NO_SESSION"):                                   # FOLLOW-UP 74 item 6', '                if True:                                   # FOLLOW-UP 74 item 6', 'a cookie ask noted when none was made'),
+    ('u127-real-shared', 'contentintel/apify.py', '_REAL = _RealState()', '_REAL = {"usd": None, "runs": 0, "missing": 0, "sync": 0}', 'real-spend counters shared by all threads'),
+    ('u127-sync-count', 'contentintel/apify.py', '                _REAL["sync"] = int(_REAL.get("sync") or 0) + 1', '                _REAL["sync"] = 0', 'a synchronous read not counted'),
+    ('u127-cost-basis', 'contentintel/apify.py', '    if _ru is None:\n        RL.note_cost_basis(', '    if False:\n        RL.note_cost_basis(', 'no cost-basis note for an estimated read'),
+    ('u127-cost-basis-persist', 'contentintel/route_ladder.py', '        CALLS[-1]["cost_basis"] = str(text)', '        pass', 'the cost basis never kept'),
+    ('u127-sync-line', 'contentintel/two_way.py', '"synchronous read" in str(c.get("cost_basis") or "")', '"zzz" in str(c.get("cost_basis") or "")', 'the method line does not count synchronous reads'),
+    ('u127-cli-bind', 'contentintel/cli.py', '    _YLbind.bind(args.data_dir)', '    pass', 'the ledger not bound to the run data folder'),
+    ('u127-cli-persist-dir', 'contentintel/cli.py', '            _GWs.persist_steps(_RUN.get("data_dir") or "data", sync_mod.utc_now())', '            _GWs.persist_steps("data", sync_mod.utc_now())', 'steps saved in a fixed folder'),
+    ('u127-room-records', 'contentintel/apify.py', 'd = self._decision(hard, record=False)', 'd = self._decision(hard, record=True)', 'a room query adds a step'),
+    ('u127-step-persisted', 'contentintel/apify_gateway.py', '    _PERSISTED[0] = len(_STEPS)\n    return len(fresh)', '    return len(fresh)', 'saved steps written again next time'),
+    ('u127-step-twice', 'contentintel/apify_gateway.py', 'steps = list(_STEPS[_PERSISTED[0]:]) + (steps_since(data_dir, since) if data_dir else [])', 'steps = list(_STEPS) + (steps_since(data_dir, since) if data_dir else [])', 'saved steps counted a second time'),
+    ('u127-pend-type', 'contentintel/inspiration.py', 'if any(_r0.get(k) is not None and not isinstance(_r0.get(k), str) for k in ("id", "source", "title", "text", "url")):\n                continue', 'if False:\n                continue', 'non-text fields accepted'),
+    ('u127-pend-try', 'contentintel/inspiration.py', '        except Exception:                                                                         # noqa: BLE001 - a malformed saved entry is skipped', '        except KeyError:                                                                         # noqa: BLE001 - a malformed saved entry is skipped', 'a malformed entry can crash the run'),
+    ('u127-pend-url', 'contentintel/inspiration.py', 'if _rid in _pend_seen or (_ref["url"] and _ref["url"] in _pend_urls):', 'if _rid in _pend_seen:', 'twins by address kept'),
+    ('u127-pend-empty-id', 'contentintel/inspiration.py', '            if not _rid or isinstance(_fit, bool)', '            if isinstance(_fit, bool)', 'an empty id accepted'),
+    ('u127-retry-always', 'contentintel/story_refresh.py', 'candidates = due + [c for c in candidates if c[0] not in retry and c[0] not in seen]', 'candidates = due + [c for c in candidates if c[0] not in seen] if due else candidates', 'the backoff filter only when something is due'),
+    ('u127-retry-given-up', 'contentintel/story_refresh.py', '        seen.add(_u)                                                                            # FOLLOW-UP 74 item 12', '        pass                                                                            # FOLLOW-UP 74 item 12', 'a given-up page is asked for again'),
+    ('u127-qw-requested', '.github/workflows/queue-watch.yml', '          for st in queued waiting pending requested; do', '          for st in queued waiting pending; do', 'a requested run not listed as waiting'),
+    ('u127-qw-busy-requested', '.github/workflows/queue-watch.yml', '            for st in queued in_progress waiting pending requested; do', '            for st in queued in_progress waiting pending; do', 'a requested run not counted busy'),
+    ('u127-qw-jobs-page', '.github/workflows/queue-watch.yml', 'jobs?per_page=100" --paginate --jq \'[.jobs[] | select(.started_at != null', 'jobs?per_page=100" --jq \'[.jobs[] | select(.started_at != null', 'only the first page of jobs read'),
+    ('u127-qw-note', '.github/workflows/queue-watch.yml', '            if [ -s "$RUNNER_TEMP/qw/restartnote.txt" ]; then echo "Not started again (said, not a failure):"; cat "$RUNNER_TEMP/qw/restartnote.txt"; fi', '            :', 'what was not started again is not said'),
+    ('u127-cfg-all', 'contentintel/config_audit.py', 'picks = range(len(d))', 'picks = sorted({0, 1, 2, len(d) // 2, len(d) - 1} & set(range(len(d))))', 'a sample of list entries again'),
+    ('u127-cfg-modules', 'contentintel/config_audit.py', '            sys.modules.pop(name, None)', '            pass', 'a module imported by a sweep is left behind'),
+    ('u127-cfg-order', 'contentintel/config_audit.py', 'return any(tuple(parts[:j]) in passed and ends(parts[j:], real) for j in range(1, len(parts)))', 'return any(ends(parts[:j], real) and ends(parts[j:], real) for j in range(1, len(parts)))', 'the key proof not ordered'),
+    ('u127-cfg-return', 'contentintel/config_audit.py', '            if isinstance(n, ast.Return) and n.value is not None:', '            if False:', 'a chain returned by a helper not understood'),
+    ('u127-partly-code', 'contentintel/wiring_audit.py', 'partly_code = 1 if partly_fails else 0', 'partly_code = 0', 'the switch has no effect'),
+    ('u127-partly-flag', 'contentintel/wiring_audit.py', '"--partly-fails" in (argv or [])', '"--zzz" in (argv or [])', 'the flag is ignored'),
+    ('u127-partly-input', '.github/workflows/in-use-audit.yml', 'WIRING_PARTLY_FAILS="${{ inputs.partly_fails }}" ', '', 'the workflow does not pass the switch'),
+    ('u127-wire-reach', 'contentintel/wiring_audit.py', '        if m not in reach:\n            prod_use.pop(m, None)', '        if False:\n            prod_use.pop(m, None)', 'orphan chains count as wired'),
+    ('u127-wire-valueuse', 'contentintel/wiring_audit.py', 'elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id in bind_mod:', 'elif False:', 'a module handed on as a value not a use'),
+    ('u127-wire-deadkeys', 'contentintel/wiring_audit.py', '    dead_defs = _dead_keys()', '    dead_defs = set()', 'a write in dead code makes a claim'),
 ]
