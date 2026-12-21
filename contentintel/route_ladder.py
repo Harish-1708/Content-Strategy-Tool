@@ -117,6 +117,7 @@ def reset_run():
     BREAKER = Breaker()
     _CTX["trigger"] = None
     _CTX["persist"] = False
+    _CTX["needs"] = None                                                                       # FOLLOW-UP 76 item 6: a new run starts with no claim of the one before
     _CTX["tried"] = []
     from . import apify_gateway as _GWr
     _GWr.set_brand("")
@@ -177,8 +178,9 @@ def judge_call(feature, actor, asked):
     else:
         ok, line = False, f"route ladder: Apify NOT used by {feature} ({actor}): '{trigger}' is not a classified trouble; the cookie, free and browser routes answer"
     CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0, "failed": 0, "skipped": 0, "outcome": "", "tried": list(_CTX["tried"]), "final": "apify" if ok else "refused (the next route answers)"})
-    _CTX["needs"] = None                                                               # FOLLOW-UP 75 item 6: what a read CLAIMED and what it tried belong to THAT read in every lane, persistent or not (the default Collect loop reads many targets under one reason and never called start_read)
-    _CTX["tried"] = []
+    if ok:                                                                             # FOLLOW-UP 75 item 6 + 76: what an ANSWERED read CLAIMED and tried belongs to that read, in every lane; a REFUSED read keeps its claim, so an immediate retry cannot slip past the cheaper-first rule
+        _CTX["needs"] = None
+        _CTX["tried"] = []
     if not _CTX["persist"]:
         _CTX["trigger"] = None                                                         # one reason, one read                                                             # FOLLOW-UP 72 item 6: and the routes tried belong to THIS read only; the next read starts with none (a cookie ask for one brand was shown on every later read)
     return ok, line
@@ -188,6 +190,26 @@ def note_real_usd(usd):
     """FOLLOW-UP 72 item 8: the cost Apify itself reported for the read just made (None when the run record did not carry one)."""
     if CALLS and usd is not None:
         CALLS[-1]["real_usd"] = float(usd)
+
+
+def note_partial_usd(usd):
+    """FOLLOW-UP 76 item 8: the part of a FAILED read's cost that Apify did report (the real cost is at least this)."""
+    if CALLS and usd is not None:
+        CALLS[-1]["partial_usd"] = float(usd)
+
+
+def row_cost(c, day):
+    """FOLLOW-UP 76 item 8: (usd, is_real, kind) of one call for the saved ledger. Real when Apify reported it; a FAILED read keeps the part that was reported (kind 'at least') or, with none, the start fee only (kind 'start fee only'): never a silent 0. Otherwise items x the DATED listed price plus the DATED start fee for a read that really started (FOLLOW-UP 76: the saved row used the old price and no fee)."""
+    from . import apify_budget as AB
+    actor = str(c["actor"])
+    if c.get("real_usd") is not None:
+        return round(float(c["real_usd"]), 4), True, ""
+    fee = AB.start_fee(actor, day) if (c.get("allowed") and not c.get("qskip") and not (int(c.get("skipped", 0)) and not c.get("got") and not c.get("failed"))) else 0.0
+    if c.get("partial_usd") is not None:
+        return round(max(float(c["partial_usd"]), 0.0), 6), False, "at least"
+    if c.get("failed") and not c.get("got"):
+        return round(fee, 6), False, "start fee only"
+    return round(int(c["got"]) * AB.item_price(actor, day) + fee, 6), False, ""
 
 
 def note_cost_basis(text):
@@ -500,14 +522,13 @@ def persist(data_dir="data", at=""):
     from pathlib import Path
     if not CALLS:
         return 0
-    from . import apify_budget as AB
     path = Path(data_dir) / "_shared" / "apify_runs.json"
     try:
         old = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         old = []
     for c in CALLS:
-        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": (round(float(c["real_usd"]), 4) if c.get("real_usd") is not None else round(c["got"] * AB.ACTOR_COST.get(str(c["actor"]), 0.005), 4)), "usd_real": c.get("real_usd") is not None, "cost_basis": str(c.get("cost_basis") or "")})
+        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": row_cost(c, str(at)[:10])[0], "usd_real": c.get("real_usd") is not None, "usd_kind": row_cost(c, str(at)[:10])[2], "failed": int(c.get("failed") or 0), "cost_basis": str(c.get("cost_basis") or "")})
     del old[:-2000]
     try:
         path.parent.mkdir(parents=True, exist_ok=True)

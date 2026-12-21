@@ -764,7 +764,7 @@ def _speech(path, tmp, runner, env, post, loader, data_dir, language="en"):
         why = getattr(exc, "message", str(exc))
         print(f"Speech: not captured: {why}")
         return {"captured": False, "why": apify_mod.cut_at_word(why, 600)}
-    print(f"Speech route: {out['backend']} ({out['seconds']} s)" + (f" after: {'; '.join(f'{b}: {w[:60]}' for b, w in out['tried'])}" if out["tried"] else "") + f": {out['text'][:600]}")
+    print(f"Speech route: {out['backend']} ({out['seconds']} s)" + (f" [audio {out['audio_minutes']} min, {out['audio_minutes_how']}]" if out.get("audio_minutes_how") else "") + (f" after: {'; '.join(f'{b}: {w[:60]}' for b, w in out['tried'])}" if out["tried"] else "") + f": {out['text'][:600]}")
     return {"captured": True, "backend": out["backend"], "language": out["language"], "text": out["text"][:6000], "tried": out["tried"]}
 
 

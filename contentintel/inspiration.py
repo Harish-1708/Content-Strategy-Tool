@@ -8,6 +8,7 @@ import time
 import hashlib
 from collections import Counter
 import json
+import math
 import re
 from pathlib import Path
 
@@ -535,7 +536,7 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             if _mech is None:
                 continue
             _ref = {**_r0, "id": _rid, "source": (_r0.get("source") or "pending").strip() or "pending", "title": _r0.get("title") or "", "text": _r0.get("text") or "", "url": (_r0.get("url") or "").strip(),
-                    "signals": {str(_k): _v for _k, _v in (_r0.get("signals") if isinstance(_r0.get("signals"), dict) else {}).items() if isinstance(_v, (int, float, str)) and not isinstance(_v, bool) and _v == _v}}          # FOLLOW-UP 75 item 10: the signals of a resumed reference are rebuilt too (a list or a nested value would break the numbers line)
+                    "signals": {str(_k): _v for _k, _v in (_r0.get("signals") if isinstance(_r0.get("signals"), dict) else {}).items() if (isinstance(_v, str) or (isinstance(_v, (int, float)) and not isinstance(_v, bool) and math.isfinite(_v) and _v >= 0))}}          # FOLLOW-UP 75 item 10: the signals of a resumed reference are rebuilt too (a list or a nested value would break the numbers line)
         except Exception:                                                                         # noqa: BLE001 - a malformed saved entry is skipped, never a stop of the whole run
             continue
         _pend_ok.append({**q, "ref": _ref, "mech": _mech})
@@ -544,6 +545,9 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     for q in pend_all:
         if q["ref"]["id"] in _pend_seen or (q["ref"].get("url") and q["ref"]["url"] in _pend_urls):
             _pend_dup += 1
+            _pend_seen.add(q["ref"]["id"])                                                     # FOLLOW-UP 76 item 10: twins are a CLOSURE: what a removed twin was called is a twin of the next one too (A~B by address, B~C by id: C is A's twin as well)
+            if q["ref"].get("url"):
+                _pend_urls.add(q["ref"]["url"])
             continue
         _pend_seen.add(q["ref"]["id"])
         if q["ref"].get("url"):
