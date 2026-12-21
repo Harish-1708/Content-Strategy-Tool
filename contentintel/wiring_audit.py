@@ -190,7 +190,7 @@ def _all_defs():
 
 
 def _name_uses():
-    """{simple name: (production uses, test uses)} counted from the AST (a Name load or an Attribute access anywhere), never from words in comments or strings. A definition is not a use."""
+    """{simple name: (production uses, test uses)} counted from the AST (a Name load or an Attribute access anywhere), never from words in comments or strings. A definition is not a use. Used for METHODS (the type of the receiver is not known to a static read) and for the dynamic uses of any name."""
     import ast
     from collections import Counter
     prod, test = Counter(), Counter()
@@ -216,16 +216,67 @@ def _name_uses():
     return prod, test
 
 
+def _qualified_uses():
+    """FOLLOW-UP 72 item 16: QUALIFIED use of module-level functions and classes, resolved by the AST to the module that DEFINES them. Returns (prod_cross, prod_inside, test_any): the (module, name) pairs reached from ANOTHER production module (an import of that name from that module, or `module.name`), the {(module, name): count} of uses inside the defining module itself (a use inside its own body is recursion, not a caller; the count is of uses OUTSIDE that body), and the pairs tests reach. Two modules that define a function of the same name no longer cover for each other (a bare name count did)."""
+    import ast
+    mods = set(_modules())
+    cross, inside, tst = set(), {}, set()
+    for path, (tree, is_test) in _trees().items():
+        own = _dotted(path)
+        tops = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
+        for m, attr in _uses(path, tree, mods):
+            if attr and m != own:
+                (tst if is_test else cross).add((m, attr))
+        if own and not is_test:
+            in_body = {}
+            for name, fn in tops.items():
+                in_body[name] = sum(1 for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id == name)
+            total = {}
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id in tops:
+                    total[node.id] = total.get(node.id, 0) + 1
+            for name, t in total.items():
+                inside[(own, name)] = t - in_body.get(name, 0)
+    return cross, inside, tst
+
+
+_DYN = {}
+
+
+def _dynamic_names():
+    """{name: n} used by getattr/hasattr/setattr("name") in production or called by name in a workflow's inline python."""
+    import ast
+    if not _DYN:
+        _DYN["__init__"] = 0
+        for path, (tree, is_test) in _trees().items():
+            if is_test:
+                continue
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call) and getattr(node.func, "id", "") in ("getattr", "hasattr", "setattr") and len(node.args) > 1 and isinstance(node.args[1], ast.Constant) and isinstance(node.args[1].value, str):
+                    _DYN[node.args[1].value] = _DYN.get(node.args[1].value, 0) + 1
+        wf = "\n".join(re.sub(r"(^|\s)#.*$", "", l) for p in (ROOT / ".github").rglob("*.yml") for l in p.read_text(encoding="utf-8", errors="ignore").splitlines())
+        for w in re.findall(r"[A-Za-z_]\w*(?=\()", wf):
+            _DYN[w] = _DYN.get(w, 0) + 1
+    return _DYN
+
+
 def dead_functions():
-    """FOLLOW-UP 71 item 16: functions, classes and METHODS of the package that nothing in production uses, by AST use counts: [(module, qualified name, kind, 'TEST-ONLY' | 'UNUSED')]. TEST-ONLY = only tests use it (it is NOT built)."""
+    """FOLLOW-UP 72 item 16: QUALIFIED dead detection. A module-level function or class is used when production code reaches it BY ITS MODULE (an import of that name from that module, `module.name`, or a use inside the module outside its own body) or by a dynamic getattr/workflow call of its name; a bare word shared with another module's function no longer counts. A METHOD is judged by its name (the receiver's type is not known statically). [(module, qualified name, kind, 'TEST-ONLY' | 'UNUSED')]."""
     prod, test = _name_uses()
+    cross, inside, qtest = _qualified_uses()
+    dyn = _dynamic_names()
     out = []
     for mod, qual, kind, simple in _all_defs():
         if simple.startswith("__") or simple in _DEFAULT_ALLOWED_DYNAMIC or simple.startswith("test_"):
             continue
-        if prod[simple] > 0:
-            continue
-        out.append((mod, qual, kind, "TEST-ONLY" if test[simple] > 0 else "UNUSED"))
+        if kind == "METHOD":
+            used, was_test = prod[simple] > 0, test[simple] > 0
+        else:
+            q = (mod, simple)
+            used = dyn.get(simple, 0) > 0 or q in cross or inside.get(q, 0) > 0
+            was_test = q in qtest or test[simple] > 0
+        if not used:
+            out.append((mod, qual, kind, "TEST-ONLY" if was_test else "UNUSED"))
     return out
 
 
@@ -255,15 +306,56 @@ def trace(name, data_dir=None):
     return best[0], dt.datetime.fromtimestamp(best[1], dt.timezone.utc).strftime("%Y-%m-%d")
 
 
+_WRITE_ATTRS = {"write_text", "write_bytes", "dump", "write", "replace", "rename", "writelines", "append_text"}
+
+
+def _is_write_call(node):
+    """A call that WRITES: .write_text/.dump/.write/.replace(...), open(..., 'w'/'a'/'x'), or a helper whose name says save, write, dump or append."""
+    import ast
+    if not isinstance(node, ast.Call):
+        return False
+    f = node.func
+    name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
+    if name in _WRITE_ATTRS or any(w in name.lower() for w in ("save", "write", "dump", "persist")):
+        return True
+    if name == "open" and len(node.args) > 1 and isinstance(node.args[1], ast.Constant) and isinstance(node.args[1].value, str) and any(c in node.args[1].value for c in "wax"):
+        return True
+    return False
+
+
 def _derived_trace_names(name):
-    """FOLLOW-UP 71 item 18: the TRACE REGISTRATION for every module that writes a data file: the .json/.jsonl file names quoted in the module's OWN source (explicit FEATURE_TRACES entries come first). {file name}."""
+    """FOLLOW-UP 72 item 18: REAL WRITER ATTRIBUTION. A module is the writer of a .json/.jsonl file only when that file name is quoted in a function (or at module level) that also WRITES (write_text, dump, open for writing, a save/write helper). A file name quoted only where the module READS it (another module's output) no longer makes it a writer. The old rule counted every quoted name, so readers were audited as writers. {file name}."""
+    import ast
     path = PKG.joinpath(*name.split(".")).with_suffix(".py")
     try:
-        text = path.read_text(encoding="utf-8", errors="ignore")
-    except OSError:
+        tree = ast.parse(path.read_text(encoding="utf-8", errors="ignore"))
+    except (OSError, SyntaxError, ValueError):
         return set()
-    found = set(re.findall(r"[\"']([A-Za-z0-9_\-]+\.jsonl?)[\"']", text))
-    return {f for f in found if not f.startswith(("test_", "tmp"))}
+    consts = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and re.fullmatch(r"[A-Za-z0-9_\-]+\.jsonl?", node.value) and not node.value.startswith(("test_", "tmp")):
+            consts[node.value] = node.value
+    if not consts:
+        return set()
+    # module-level string constants (FILE = "x.json") are bound to a name that a writing function then uses
+    bound = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant) and node.value.value in consts:
+            for t in node.targets:
+                if isinstance(t, ast.Name):
+                    bound[t.id] = node.value.value
+    found = set()
+    scopes = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))] + [tree]
+    for sc in scopes:
+        body_nodes = list(ast.walk(sc)) if sc is not tree else [n for top in tree.body if not isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) for n in ast.walk(top)]
+        if not any(_is_write_call(n) for n in body_nodes):
+            continue
+        for n in body_nodes:
+            if isinstance(n, ast.Constant) and n.value in consts:
+                found.add(n.value)
+            elif isinstance(n, ast.Name) and n.id in bound:
+                found.add(bound[n.id])
+    return found
 
 
 def trace_content(name, data_dir=None):
@@ -294,6 +386,13 @@ def trace_content(name, data_dir=None):
     return best[0], dt.datetime.fromtimestamp(best[3], dt.timezone.utc).strftime("%Y-%m-%d %H:%MZ"), best[2]
 
 
+def trace_counts(rows, data_dir=None):
+    """FOLLOW-UP 72 item 18: (traced, untraced, measured). `measured` is False when this checkout has no data/ folder: then nothing can be said about traces (NOT MEASURED), and it is never read as 'all traced'."""
+    claimed = [r[0] for r in rows if r[0] in FEATURE_TRACES or _derived_trace_names(r[0])]
+    traced = [n for n in claimed if trace_content(n, data_dir)]
+    return traced, [n for n in claimed if n not in traced], (Path(data_dir or ROOT / "data")).is_dir()
+
+
 def trace_summary(rows, data_dir=None):
     """One line: how many modules that WRITE a data file have a real trace (content, not only a file date) in data/, and which have none yet. Read-only."""
     claimed = [r[0] for r in rows if r[0] in FEATURE_TRACES or _derived_trace_names(r[0])]
@@ -304,7 +403,7 @@ def trace_summary(rows, data_dir=None):
 
 
 def audit(data_dir=None):
-    _AST.clear(); _CACHE.clear(); del _TEXTS[:]                                                    # the files are parsed once PER AUDIT (a test may point ROOT and PKG elsewhere)
+    _AST.clear(); _CACHE.clear(); _DYN.clear(); del _TEXTS[:]                                                    # the files are parsed once PER AUDIT (a test may point ROOT and PKG elsewhere)
     rows, bad = [], []
     ok_test = allowed()
     for name in _modules():
@@ -324,12 +423,44 @@ def audit(data_dir=None):
     return rows, bad
 
 
-def allowed_functions():
-    """wiring_allow.txt lines of the form `function: module.name  # owner, reason` keep a TEST-ONLY/UNUSED definition on the list and make the verdict PARTLY (never green)."""
+def _function_entries():
+    """FOLLOW-UP 72 item 16: every `function: module.name  # ... (owner: X ...) [expires: YYYY-MM-DD]` line of wiring_allow.txt: {name: (owner or '', expiry or '')}."""
+    out = {}
     try:
-        return {l.split("#")[0].split(":", 1)[1].strip() for l in (ROOT / "wiring_allow.txt").read_text(encoding="utf-8").splitlines() if l.startswith("function:")}
+        text = (ROOT / "wiring_allow.txt").read_text(encoding="utf-8").splitlines()
     except OSError:
-        return set()
+        return out
+    for l in text:
+        if not l.startswith("function:"):
+            continue
+        head, _, note = l.partition("#")
+        o = re.search(r"owner:\s*([\w.-]+)", note)
+        e = re.search(r"expires:\s*(\d{4}-\d{2}-\d{2})", note)
+        out[head.split(":", 1)[1].strip()] = (o.group(1) if o else "", e.group(1) if e else "")
+    return out
+
+
+def allowed_functions():
+    """wiring_allow.txt lines of the form `function: module.name  # owner, reason [expires: date]` keep a TEST-ONLY/UNUSED definition on the list and make the verdict PARTLY (never green)."""
+    return set(_function_entries())
+
+
+def allow_list_problems(dead, today=None):
+    """FOLLOW-UP 72 item 16: what is wrong with the allow-list itself: an entry with no owner, no expiry or an EXPIRED one (the owner must decide again), and a STALE entry (it names a definition that is no longer dead, or no longer exists: remove the line). [str]."""
+    import datetime as dt
+    today = today or dt.date.today().isoformat()
+    names = {f"{d[0]}.{d[1]}" for d in dead}
+    probs = []
+    for name, (owner, exp) in sorted(_function_entries().items()):
+        if not owner:
+            probs.append(f"{name}: no owner on its allow-list line")
+        if not exp:
+            probs.append(f"{name}: no expiry on its allow-list line (add [expires: YYYY-MM-DD])")
+        elif exp < today:
+            probs.append(f"{name}: its allow-list entry EXPIRED on {exp}: wire it, delete it, or renew it with a new date (the owner decides)")
+        if name not in names:
+            probs.append(f"{name}: STALE allow-list entry: it is no longer an unused or test-only definition (wired, renamed or deleted): remove the line")
+    return probs
 
 
 def main(argv=None):
@@ -348,13 +479,26 @@ def main(argv=None):
         print(f"  {how} {kind}: {mod}.{qual}" + ("  (allowed by the owner)" if f"{mod}.{qual}" in okf else ""))
     for name in bad:
         print(f"  NOT WIRED: {name}: no module or workflow calls it (tests do not count). Wire it, delete it, or list it in wiring_allow.txt with a reason.")
+    probs = allow_list_problems(dead)
+    for pr in probs:
+        print(f"  ALLOW-LIST: {pr}")
     tr = trace_summary(rows)
     print(tr)
-    if bad or unlisted:
-        print(f"wiring audit RESULT: FAILED: {len(bad)} module(s) and {len(unlisted)} definition(s) that production never uses and the owner has not allowed (wire them, delete them, or list them in wiring_allow.txt with owner and reason)")
+    if bad or unlisted or probs:
+        print(f"wiring audit RESULT: FAILED: {len(bad)} module(s) and {len(unlisted)} definition(s) that production never uses and the owner has not allowed (wire them, delete them, or list them in wiring_allow.txt with owner and expiry), and {len(probs)} problem(s) with the allow-list itself (expired, stale, no owner or no expiry)")
         return 1
+    traced, untraced, measured = trace_counts(rows)
+    if measured and untraced:
+        print(f"::warning::wiring audit PARTLY: {len(untraced)} module(s) that write a data file have NO live trace (content) in data/: {', '.join(untraced[:12])}")
     if dead:
-        print(f"wiring audit RESULT: PARTLY: every module is wired, but {len(dead)} owner-allowed definition(s) are still only used by tests or by nothing: not green until they are wired or deleted")
+        print(f"::warning::wiring audit PARTLY: {len(dead)} definition(s) are NOT built ({len(to)} only tests use, {len(dead) - len(to)} nothing uses); each is owner-allowed with an unexpired date")
+        print(f"wiring audit RESULT: PARTLY: every module is wired, but {len(dead)} owner-allowed definition(s) ({len(to)} test-only, {len(dead) - len(to)} unused) are NOT built and each carries an owner and an expiry date{(f"; also {len(untraced)} module(s) that write a data file have no live trace" if measured and untraced else "")}: not green until they are wired or deleted; an expired or stale entry turns this into FAILED")
+        return 0
+    if not measured:
+        print("wiring audit RESULT: PARTLY: every module is wired and every definition is used, but this checkout has no data/ folder, so the live traces are NOT MEASURED")
+        return 0
+    if untraced:
+        print(f"wiring audit RESULT: PARTLY: every module is wired and every definition is used, but {len(untraced)} of {len(traced) + len(untraced)} module(s) that write a data file have no live trace (a wired feature that never wrote its file on GitHub is not proven): not green until each has a trace")
         return 0
     print("wiring audit RESULT: PASSED: every module is wired and every function, class and method is used by production code or a workflow")
     return 0

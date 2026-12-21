@@ -666,6 +666,8 @@ class ApifyVoice:
                 for r in raw if isinstance(r, dict) and (r.get("title") or r.get("body"))]
 
     reddit_trigger = "EMPTY_UNREADABLE"
+    gateway_from_reserve = 0                                             # FOLLOW-UP 72 item 9: what the gateway's decision for the current ask took from Voice's own reserve (the rest is a borrow)
+    gateway_allowed = 0
     cookie_first = None                                                  # FOLLOW-UP 70 item 1: a callable platform -> "" (the cookie route answered, do not ask Apify) or a classified trouble; None = no cookie reader this run (Apify as before)
 
     def run(self, topic, share=None, entity="", reddit_backup=False):

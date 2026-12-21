@@ -132,10 +132,15 @@ def classify_pairs(claude, name, pairs, *, report=None, fallback="unrelated", ma
                 report["compare_failed"] = report.get("compare_failed", 0) + 1
                 report["notes"].append(f"{len(chunk)} pair(s) could not be compared ({_why(exc)}): treated as {fallback}")
             continue
+        got = set()
         for item in answer if isinstance(answer, list) else []:
             i = item.get("i") if isinstance(item, dict) else None
             if isinstance(i, int) and 0 <= i < len(chunk) and item.get("relation") in ("same", "contradicts", "unrelated"):
                 out[start + i] = item["relation"]
+                got.add(i)
+        if report is not None and len(got) < len(chunk):                                  # FOLLOW-UP 72 item 12: an INCOMPLETE answer (pairs left out, or a malformed one) is not a finished comparison: the left-out pairs fell back to 'unrelated', which could hide a real conflict, so the caller must retry the page instead of marking it read
+            report["compare_failed"] = report.get("compare_failed", 0) + 1
+            report["notes"].append(f"the conflict check answered {len(got)} of {len(chunk)} pair(s): the others were NOT compared (treated as {fallback}); the page is retried")
     return out
 
 
@@ -220,9 +225,45 @@ def _retry_save(reg, data):
         if path is None:
             return
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data, indent=1, sort_keys=True), encoding="utf-8")
+        tmp = path.with_name(path.name + ".tmp")                                                 # FOLLOW-UP 72 item 12: written whole to a temporary file and moved into place, so a cut run leaves the old list or the new one, never half of it
+        tmp.write_text(json.dumps(data, indent=1, sort_keys=True), encoding="utf-8")
+        tmp.replace(path)
     except OSError:
         pass                                                                                     # the retry list is a help: a failed write never stops the refresh
+
+
+RETRY_MAX_ATTEMPTS = 4                                                                           # FOLLOW-UP 72 item 12: a page that failed this many times is given up (marked read, said) instead of being asked for again for ever
+RETRY_BACKOFF_HOURS = (0, 6, 24, 72)                                                             # waiting before attempt 2, 3, 4 (after the 1st, 2nd, 3rd failure)
+RETRY_EXPIRY_DAYS = 30                                                                           # an entry untouched for this long is dropped (the page can be found again by a search)
+
+
+def _ts(text):
+    import datetime as _dt
+    try:
+        return _dt.datetime.strptime(str(text)[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=_dt.timezone.utc)
+    except ValueError:
+        return None
+
+
+def retry_due(retry, now):
+    """(due urls, waiting [(url, hours left)], expired urls, exhausted urls) from the retry list at `now`: the backoff, the attempt cap and the expiry are decided HERE, in one place."""
+    due, waiting, expired, exhausted = [], [], [], []
+    t_now = _ts(now)
+    for url in sorted(retry):
+        e = retry[url]
+        last = _ts(e.get("last"))
+        n = int(e.get("attempts", 0))
+        if t_now is not None and last is not None and (t_now - last).days >= RETRY_EXPIRY_DAYS:
+            expired.append(url)
+        elif n >= RETRY_MAX_ATTEMPTS:
+            exhausted.append(url)
+        elif t_now is not None and last is not None and n >= 1:
+            wait = RETRY_BACKOFF_HOURS[min(n, len(RETRY_BACKOFF_HOURS)) - 1]
+            left = wait - (t_now - last).total_seconds() / 3600
+            (waiting if left > 0 else due).append((url, left) if left > 0 else url)
+        else:
+            due.append(url)
+    return due, waiting, expired, exhausted
 
 
 def _short(text, limit):
@@ -263,7 +304,19 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
             urls_this_run.add(url)
             candidates.append((url, r.get("title") or ""))
     retry = _retry_load(reg)
-    due = [(u, "") for u in sorted(retry) if u not in seen]
+    _due, _waiting, _expired, _exhausted = retry_due({u: e for u, e in retry.items() if u not in seen}, now)
+    for _u in _expired:                                                                          # FOLLOW-UP 72 item 12: expiry: dropped from the list (a search may find the page again)
+        retry.pop(_u, None)
+    for _u in _exhausted:                                                                        # the cap: given up, marked read so it is not asked for again, and said
+        retry.pop(_u, None)
+        reg.record_sources([_u], now)
+        report["notes"].append(f"{_u}: given up after {RETRY_MAX_ATTEMPTS} failed attempts: marked read (it is not asked for again)")
+    if _expired or _exhausted:
+        _retry_save(reg, retry)
+        print(f"story refresh: retry list: {len(_expired)} entr(y/ies) expired after {RETRY_EXPIRY_DAYS} days, {len(_exhausted)} page(s) given up after {RETRY_MAX_ATTEMPTS} failed attempts")
+    if _waiting:
+        print("story refresh: retry list: " + str(len(_waiting)) + " page(s) are waiting out their backoff: " + "; ".join(f"{u[:50]} ({h:.0f} h left)" for u, h in _waiting[:5]))
+    due = [(u, "") for u in _due]
     if due:
         candidates = due + [c for c in candidates if c[0] not in retry]                                                              # the pages that failed for a transient reason last time go first
         print(f"story refresh: retry list: {len(due)} page(s) failed last time for a transient reason (extraction or reviewer) and are tried again first: " + "; ".join(f"{u[:60]} ({retry[u]['reason'][:50]}, attempt {retry[u]['attempts'] + 1})" for u, _t in due[:4]), flush=True)
@@ -292,6 +345,12 @@ def run(reg, name, seed_titles, *, search, get, claude, now, max_queries=12, max
         report["pages"] += 1
         record = True
         try:
+            if not str(html or "").strip():                                              # FOLLOW-UP 72 item 12: an EMPTY answer is a failed fetch (a timeout, a blocked page), not a page with nothing to say: it is retried, never marked read
+                report["errors"] += 1
+                report["notes"].append(f"{url}: the fetch returned nothing; NOT marked as read: it is on the retry list for the next refresh")
+                record = False
+                _note_retry(reg, retry, url, "the fetch returned an empty page", now, report)
+                continue
             text = page_text(html)
             if len(text) < 200 or _norm(name) not in _norm(text):
                 report["rejected"].append(f"{url}: the page does not mention {name}")

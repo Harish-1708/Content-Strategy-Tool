@@ -58,7 +58,7 @@ def build_item(ref, slug, idea_id, now, min_relevance):
     wildcard = relevance < min_relevance
     note = _text(adapted.get("hook")) + (" | CTA: " + _text(adapted.get("cta")) if adapted.get("cta") else "")
     item.update({
-        "platform": "ai_scout", "kind": "AI scout angle", "score": relevance, "relevance": relevance, "fit": relevance, "idea": resonance,
+        "source_actor": "ai-scout", "platform": "ai_scout", "kind": "AI scout angle", "score": relevance, "relevance": relevance, "fit": relevance, "idea": resonance,
         "relevance_score": relevance, "resonance_score": resonance, "scored_at": now, "model": "Inspiration judge (the scores come from the Inspiration step, not re-scored here)",
         "scoring_version": IB.SCORING_VERSION, "state": "kept", "mechanism": _text(mech.get("hook"))[:200], "concept": _text(adapted.get("concept"))[:200],
         "hook_line": note[:300], "technique": _text(mech.get("structure"))[:200], "format": _text(mech.get("format"))[:100],
@@ -86,7 +86,7 @@ def _is_fresh(ref, now, hours=36):
 
 def intake(bank, refs, slug, now, *, min_resonance=50, min_relevance=50, max_new=20, wildcard_min_resonance=60, gate_cfg=None, reuse=None, judge=None):
     """Add the adapted references to `bank`. Returns (new ids, counts). Items already there (by reference id or look-alike fingerprint) are skipped, never re-added or changed."""
-    counts = {"added": 0, "wildcard": 0, "already": 0, "below_resonance": 0, "not_adapted": 0, "same_mechanism": 0, "ambiguous": 0, "reuse_capped": 0, "judged_same": 0, "judged_different": 0, "fresh": 0, "stored": 0}
+    counts = {"added": 0, "wildcard": 0, "already": 0, "below_resonance": 0, "not_adapted": 0, "same_mechanism": 0, "ambiguous": 0, "reuse_capped": 0, "judged_same": 0, "judged_different": 0, "fresh": 0, "stored": 0, "max_new_cut": 0}
     from . import dupgate as DG
     gate_cfg = gate_cfg or DG.load_config(str(Path(__file__).resolve().parent.parent / "quality.yaml"))
     gate = DG.Gate(bank, gate_cfg)                                                       # FOLLOW-UP 54: the same layered gate, mechanism layer for AI scout items
@@ -94,9 +94,12 @@ def intake(bank, refs, slug, now, *, min_resonance=50, min_relevance=50, max_new
     known = {i.get("source_item_id") for i in bank["items"].values()}
     seen = {i.get("fingerprint") for i in bank["items"].values() if i.get("fingerprint")}
     new = []
+    refs_done = 0
     for ref in sorted(refs, key=lambda r: -((r.get("marketing") or {}).get("score") or 0)):
         if len(new) >= max_new:
+            counts["max_new_cut"] = len(refs) - refs_done                                # FOLLOW-UP 72 item 5: the references the limit stopped us from examining are counted, not silent
             break
+        refs_done += 1
         if not isinstance((ref.get("adapted") or {}).get(slug), dict):
             counts["not_adapted"] += 1
             continue

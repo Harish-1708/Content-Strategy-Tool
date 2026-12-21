@@ -2241,8 +2241,22 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                 for route, n in viable:
                     try:
                         if route == "apify":
+                            from . import apify_gateway as _GWc                       # FOLLOW-UP 72 item 9: EVERY Collect read asks the gateway first (own reserve, shared surplus, what others lend), is cut to what it may read, and a blocked or unanswerable decision means NO read (fail closed), never a read on the strength of a month total alone
+                            _GWc.set_feature("collect")
+                            try:
+                                _dec = _GWc.preflight("collect", n, ledger.usage, now[:7], now[:10])
+                            except Exception as _exc:                                  # noqa: BLE001 - fail closed: a gateway that cannot decide does not let money be spent
+                                errors.append(f"Apify read for {task.source} NOT made: the gateway could not decide ({_exc.__class__.__name__}: {str(_exc)[:100]}), so nothing was spent")
+                                continue
+                            result.notes.append(f"{brand.slug}: {_dec.line}")
+                            if _dec.blocked or int(_dec.allowed) < 1:
+                                errors.append(f"Apify read for {task.source} NOT made: the gateway has no room for the collect feature ({_dec.allowed} may be read)")
+                                continue
+                            n = min(n, int(_dec.allowed))
                             raw = apify.run(settings.actors[task.source], apify_input(task, n), max_items=n,
                                             max_cost_usd=settings.apify_max_cost_per_run_usd)
+                            if len(raw) > int(_dec.from_reserve):
+                                _GWc.note_borrow("collect", len(raw) - int(_dec.from_reserve))
                             ledger.charge("apify_items", len(raw))
                             store.save_usage(ledger.usage)               # spent is spent, even if nothing was readable
                             rows, bad = normalize_items(task.source, raw)

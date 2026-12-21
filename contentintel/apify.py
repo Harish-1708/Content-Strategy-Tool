@@ -359,6 +359,10 @@ class Apify(Provider):
         """The dataset items of a finished run, at most max_items."""
         run_id = run.get("id") if isinstance(run, dict) else None
         dataset_id = run.get("defaultDatasetId") if isinstance(run, dict) else None
+        try:                                                                                 # FOLLOW-UP 72 item 8: the REAL cost of the run as Apify itself reports it (usageTotalUsd of the finished run), kept for the route table and the method's cost line; absent -> the estimate stays and says so
+            _REAL["usd"] = float(run["usageTotalUsd"]) if isinstance(run, dict) and run.get("usageTotalUsd") is not None else None
+        except (TypeError, ValueError):
+            _REAL["usd"] = None
         if dataset_id:
             url = f"{self.base}/datasets/{dataset_id}/items"
         elif run_id:
@@ -552,6 +556,9 @@ import threading as _threading
 _LADDER = _threading.local()                                                                 # FOLLOW-UP 70 item 6: set while the ladder's own read runs (a read inside it is not judged a second time)
 
 
+_REAL = {"usd": None}                                                                      # the last finished run's own reported cost (set by _fetch_dataset, taken by _ladder_run)
+
+
 def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     """FOLLOW-UP 58: the route ladder WALKED on every Apify read (called by ApifyPool.run and by CappedApify.run for a single key): judge the reason (refuse an undeclared or non-trouble one), the circuit
     breaker, the pre-fetch skip of targets the bank already holds, the yield throttle, then the read, then classify the outcome (wall / challenge / empty) for the breaker and the route table."""
@@ -559,6 +566,8 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     cfg = _GW.load_config()
     RL.require_trigger(bool(cfg.get("require_route_reason", True)) and os.environ.get("CONTENTINTEL_ROUTE_REASON", "").lower() != "off")          # the env switch is for tests of OTHER things; production never sets it
     probe = RL._CTX.get("trigger") == "ACCEPTANCE_PROBE"                                       # FOLLOW-UP 70 item 6: an owner-requested probe proves the route, so the same-search cooldown never skips it
+    if int(max_items or 0) <= 0:                                                                 # FOLLOW-UP 72 item 6: a read of nothing is never judged, never started, never paid for (max_items=0 used to mean 'no limit' further down)
+        raise ProviderConfigError(f"the read of {actor} was refused: max_items is {max_items}; nothing was run and nothing was spent")
     ok, line = RL.judge_call(_GW.active() or "unassigned", actor, max_items)
     if not ok:
         raise ProviderConfigError(line)
@@ -567,6 +576,8 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
         RL.CALLS[-1]["allowed"] = False
         raise ProviderConfigError(lineb)
     payload2, asked, skipped, line2 = RL.prefetch(actor, payload, max_items, enabled=bool(cfg.get("prefetch_skip", True)))
+    if skipped:
+        RL.CALLS[-1]["tried"] = list(RL.CALLS[-1].get("tried") or []) + (["cache"] if "cache" not in (RL.CALLS[-1].get("tried") or []) else [])      # FOLLOW-UP 72 item 6: 'cache' is shown only for a read where the bank really held a target
     if payload2 is None:
         RL.CALLS[-1]["allowed"] = False
         raise ProviderConfigError(line2)
@@ -574,6 +585,7 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     _q_skip, _q_line = RL.query_skip(actor, payload, float(cfg.get("query_cooldown_hours", 20)), _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     if _q_skip and not probe:                                                                              # FOLLOW-UP 60 item 1: the same search, read recently with nothing new, is not paid for again
         RL.CALLS[-1]["allowed"] = False
+        RL.CALLS[-1]["tried"] = list(RL.CALLS[-1].get("tried") or []) + ([] if "cache" in (RL.CALLS[-1].get("tried") or []) else ["cache"])
         RL.CALLS[-1]["qskip"] = True                                                         # FOLLOW-UP 63 item 6: counted by the A/B pre-fetch comparison
         raise ProviderConfigError(_q_line)
     if cfg.get("yield_throttle", True):
@@ -583,6 +595,7 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
             print(_yline)                                                                    # FOLLOW-UP 65 item 3b: a throttle, a lift or a suspension is SAID (it used to act silently)
     was = getattr(_LADDER, "active", False)
     _LADDER.active = True
+    _REAL["usd"] = None
     try:
         got = call(actor, payload2, max_items=asked, max_cost_usd=max_cost_usd)
     except Exception as exc:                                                                 # noqa: BLE001 - classified and re-raised unchanged
@@ -591,6 +604,7 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     finally:
         _LADDER.active = was
     RL.note_result(len(got or []))
+    RL.note_real_usd(_REAL["usd"])
     RL.note_items(actor, got)                                                               # FOLLOW-UP 71 item 8: which actor returned which item
     RL.after(got=got)
     RL.query_note(actor, payload, got, _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
@@ -905,7 +919,11 @@ class CappedApify:
         hard = max(0, int(self.cap - self._used - self._spent))
         if hard <= 0:
             raise ProviderConfigError(f"the month's shared Apify item cap is used up ({self._used + self._spent:g} of {self.cap}): no Apify read was made; the next route answers instead")
-        ask = int(max_items) if max_items else hard
+        if max_items is None or kw.get("max_cost_usd") is None:                              # FOLLOW-UP 72 item 6: no invented limit (it used to take the whole remaining cap and $1): a read states both, or it is refused here
+            raise ProviderConfigError(f"the read of {actor} was refused: it did not declare {'max_items' if max_items is None else 'max_cost_usd'}; the shared cap is not a limit a read may take by default; nothing was run and nothing was spent")
+        if int(max_items) <= 0:                                                              # max_items=0 asks for nothing: it must never reach the actor (0 was read as 'no limit' and spent the whole remaining cap)
+            raise ProviderConfigError(f"the read of {actor} was refused: max_items is {max_items}; a read of nothing is never started and nothing was spent")
+        ask = int(max_items)
         d = self._decision(ask)
         allowed = hard if d is None else min(hard, d.allowed)
         if d is not None:
@@ -917,7 +935,7 @@ class CappedApify:
             got = self._inner.run(actor, payload, max_items=min(ask, allowed), **kw)            # the pool walks the route ladder itself
         else:
             kw2 = dict(kw)
-            cost = kw2.pop("max_cost_usd", 1.0)                                                # a single key: the same ladder walk here, so one key is judged exactly like five
+            cost = kw2.pop("max_cost_usd")                                                     # a single key: the same ladder walk here, so one key is judged exactly like five (the ceiling was checked above, never invented)
             got = _ladder_run(lambda a, p, **k: self._inner.run(a, p, **k, **kw2), actor, payload, min(ask, allowed), cost)
         n = len(got or [])
         self._spent += n

@@ -245,11 +245,28 @@ class CookieReader:
             sm["read"] += 1
             sm["posts"] += posts
 
+    def begin_brand(self, brands_left):
+        """FOLLOW-UP 72 item 1: a brand starts. Its summary counts only ITS asks (the run's totals were reprinted under every brand) and its stored-session page load is bounded: the pages still free this run are shared between the brands still to
+        come, so the first brand's competitors cannot use the whole run's allowance (the competitor asks of the other brands then fell to the Apify route with a page-limit reason)."""
+        import copy
+        self._since = copy.deepcopy(self.summary)
+        self._start = dict(self.pages)
+        left = max(1, int(brands_left))
+        self._brand_cap = {p: (-(-(MAX_PAGES_PER_PLATFORM - self.pages[p]) // left) if MAX_PAGES_PER_PLATFORM > self.pages[p] else 0) for p in self.platforms}
+
+    _since = None
+    _start = None
+    _brand_cap = None
+
     def summary_lines(self):
         """One line per platform at the end of the Voice run: cookie route attempted first, how many asks read posts, the classified trouble, and the Apify decision that followed."""
         out = []
         for p in self.platforms:
             sm = self.summary[p]
+            if self._since is not None:                                                                   # this brand's asks only
+                was = self._since[p]
+                sm = {"asked": sm["asked"] - was["asked"], "read": sm["read"] - was["read"], "posts": sm["posts"] - was["posts"],
+                      "trouble": {k: v - was["trouble"].get(k, 0) for k, v in sm["trouble"].items() if v - was["trouble"].get(k, 0) > 0}}
             if not sm["asked"]:
                 continue
             trouble = ", ".join(f"{k} x{v}" for k, v in sorted(sm["trouble"].items())) or "none"
@@ -274,6 +291,8 @@ class CookieReader:
             return f"stopped for this run: {self.stopped[platform]}"
         if self.pages[platform] >= MAX_PAGES_PER_PLATFORM:
             return f"the page limit for this run ({MAX_PAGES_PER_PLATFORM} per platform) is reached"
+        if self._brand_cap is not None and self.pages[platform] - self._start[platform] >= self._brand_cap[platform]:
+            return f"the page limit for this brand ({self._brand_cap[platform]} of the run's {MAX_PAGES_PER_PLATFORM} per platform, shared with the brands still to come) is reached"
         return ""
 
     def _gate_trigger(self, platform, why):

@@ -223,6 +223,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
         known_for_handle = {r["id"] for r in R.load(store, slug).get("reviews", []) if r.get("handle") == handle}
         if chosen:
             reader, n = chosen, 1
+            first_page_ids = {r["id"] for r in got}                                                  # the default order's first page: a sort or filter route that gives the SAME first page ignored its parameter
             repeat_pages, page_sigs = 0, set()                                                       # FOLLOW-UP 71 item 20: pages that gave nothing new in a row, and the id-sets of the pages already read (a page whose set was read before means the app is LOOPING)
             while True:
                 for r in got:
@@ -272,8 +273,13 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
             if reader["app"] == "Judge.me" and "repeated reviews already read from this product" in note and first_claim and first_claim > held_now:
                 # F19 item 23(a): the review app stops giving NEW reviews at about page 100 of its default order (indoorcamo: 1014 of 2467, page 101 repeated). Other sort orders reach other reviews: each is tried, a few
                 # pages first; one that gives nothing new is dropped at once, and what each gave is said. UNPROVEN live: the sort names are Judge.me's widget options and no run has used them.
+                _held0 = len({r["id"] for r in found} | known_for_handle)
+                _per = max(1, int(getattr(args, "per_page", 0) or 10))
+                dry_limit = dry_patience(_held0, _per)                                              # FOLLOW-UP 72 item 20: NOT a flat 3 dry pages: a route that starts inside what is already held (page 1 .. page ~held/per) is all dry by design; only a run of dry pages LONGER than the held part is evidence that the route has nothing new (Reviews #23: indoorcamo 1081 of 2532 held, page 101 repeated: the unread part starts near page 100)
+                default_first_ids = first_page_ids
                 for kind, order in [("sort_by", o) for o in SORT_ORDERS] + [("rating", s) for s in RATING_FILTERS]:
                     gained, dry, page2 = 0, 0, 0
+                    route_first_ids = None
                     while page2 < MAX_SORT_PAGES and clock() <= deadline:
                         page2 += 1
                         base = reader["next"](page2, answer) if page2 > 1 else reader["first"]
@@ -287,6 +293,10 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                         more = reader["parse"](ans2)
                         if not more:
                             break
+                        if page2 == 1:
+                            route_first_ids = {r["id"] for r in more}
+                            if route_first_ids == default_first_ids:
+                                break                                                                 # the app ignored the parameter: every later page would be the default order again, so the route is dropped at once (no dry-page waiting)
                         for r in more:
                             r["handle"], r["source"] = handle, reader["source"]
                         new2 = [r for r in more if r["id"] not in seen_in_run and r["id"] not in known_for_handle]
@@ -296,13 +306,16 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
                         gained += len(new2)
                         pages += 1
                         dry = 0 if new2 else dry + 1
-                        if dry >= 3:
+                        if dry >= dry_limit:
                             break
-                    stats["notes"].append(f"{handle}: {'sort order' if kind == 'sort_by' else 'star filter'} {order!r} gave {gained} more review(s) in {page2} page(s)")
+                    _ignored = bool(route_first_ids) and route_first_ids == default_first_ids
+                    stats["notes"].append(f"{handle}: {'sort order' if kind == 'sort_by' else 'star filter'} {order!r} gave {gained} more review(s) in {page2} page(s)" + (f"; its FIRST page is the same reviews as the default order's first page: the app seems to IGNORE the parameter {kind}= (the name is UNPROVEN: no captured Judge.me request in this repository uses it)" if _ignored else "") + (f"; stopped after {dry} dry page(s) in a row (more than the {_held0} held review(s) span)" if dry >= dry_limit else ""))
                     if len({r['id'] for r in found} | known_for_handle) >= first_claim:
                         break
                 held_now = len({r["id"] for r in found} | known_for_handle)
                 note += f"; other sort orders were tried: {held_now} held now of the app's {first_claim} (star filters were tried too: unproven live)"
+            if reader["app"] == "Judge.me" and not first_claim:
+                stats["notes"].append(f"{handle}: Judge.me stated no total on the first page: UNREAD REMAINDER UNKNOWN ({len({r['id'] for r in found} | known_for_handle)} held now)")
             if reader["app"] == "Judge.me" and first_claim:                                           # FOLLOW-UP 71 item 20: the exact unread remainder of this product, said every time, never only when a ceiling was hit
                 _held = len({r["id"] for r in found} | known_for_handle)
                 stats["notes"].append(f"{handle}: Judge.me states {first_claim} review(s); {_held} held now; UNREAD REMAINDER {max(0, first_claim - _held)}" + ("" if first_claim > _held else " (all read)"))
@@ -394,6 +407,11 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
           + accounting_lines(slug, stats.get("ledger") or []))
     print(R.counter_line(slug, R.load(store, slug)))                                                                       # F23 2.2: the cleanup counters in the run log (Reviews #18 printed none)
     return 1 if stats["products"] == 0 and stats["notes"] and not stats["gone"] else 0
+
+
+def dry_patience(held, per_page):
+    """FOLLOW-UP 72 item 20: how many dry pages IN A ROW a sort or star route may give before it is dropped: never fewer than 3, and never fewer than the number of pages the already-held reviews span (+1): a route that begins inside the held part is dry for that long and still has the unread part ahead of it."""
+    return max(3, -(-int(held) // max(1, int(per_page))) + 1)
 
 
 REPEAT_PATIENCE = 5                                                      # FOLLOW-UP 71 item 20: pages past the first all-repeat page that are still tried before the default order is called finished

@@ -367,6 +367,30 @@ def _remember_gate(store, slug, counts, queued_size, max_new, now):
         pass
 
 
+def _judged_verdict(verdict, draft, gate, judge, gate_counts):
+    """FOLLOW-UP 72 item 7: ONE rule for every intake. An AMBIGUOUS match (short text, near overlap, similar meaning) and an EMBEDDING match (even at 0.93 or more) go to the duplicate judge; 'same' is a duplicate, 'different' is a genuine variation,
+    and an unanswered or missing judge leaves the pair STORED AND LABELLED for a person: a meaning match alone never rejects an item (a similarity score cannot tell a copy from a creator who made a different video on the same idea)."""
+    embedding = verdict.kind in ("exact", "near") and "embedding" in str(verdict.layer)
+    if not (verdict.kind == "ambiguous" or embedding) or verdict.original not in gate.items:
+        return verdict
+    _same = None
+    if judge is not None:
+        gate_counts["judged"] = gate_counts.get("judged", 0) + 1
+        try:
+            _same = judge(draft, gate.items[verdict.original])
+        except Exception:                                                                  # noqa: BLE001 - an unanswered judge leaves the pair stored and labelled
+            _same = None
+    if _same is True:
+        return DG.Verdict("near", "near-duplicate", verdict.original, verdict.similarity, "the duplicate judge said: same creative")
+    if _same is False:
+        gate_counts["variation"] = gate_counts.get("variation", 0) + 1
+        return DG.Verdict("new", "", verdict.original, verdict.similarity, "the duplicate judge said: a different execution, a genuine variation")
+    if embedding:                                                                          # no judge answer: not rejected on the score alone
+        gate_counts["unjudged_embedding"] = gate_counts.get("unjudged_embedding", 0) + 1
+        return DG.Verdict("ambiguous", verdict.layer, verdict.original, verdict.similarity, "same meaning by the embedding, but no judge answered: stored and labelled, not rejected")
+    return verdict
+
+
 def _gate_new(skipped):
     return skipped.setdefault("gate", DG.new_counts())
 
@@ -428,18 +452,7 @@ def intake_collected(bank, records, settings, now, request=None, since="", brand
     bank["carry_over"] = []
     new, queue = [], []
     for iid, row, draft in fresh:
-        verdict = gate.classify(draft)
-        if verdict.kind == "ambiguous" and judge is not None and verdict.original in gate.items:      # FOLLOW-UP 71 item 7: an ambiguous primary match (short text, near overlap) goes to the duplicate judge; "same" is a duplicate, "different" is a genuine variation stored as new, no answer leaves it stored and labelled for a person
-            gate_counts["judged"] = gate_counts.get("judged", 0) + 1
-            try:
-                _same = judge(draft, gate.items[verdict.original])
-            except Exception:                                                              # noqa: BLE001 - an unanswered judge leaves the pair stored and labelled
-                _same = None
-            if _same is True:
-                verdict = DG.Verdict("near", "near-duplicate", verdict.original, verdict.similarity, "the duplicate judge said: same creative")
-            elif _same is False:
-                verdict = DG.Verdict("new", "", verdict.original, verdict.similarity, "the duplicate judge said: a different execution, a genuine variation")
-                gate_counts["variation"] = gate_counts.get("variation", 0) + 1
+        verdict = _judged_verdict(gate.classify(draft), draft, gate, judge, gate_counts)           # FOLLOW-UP 72 item 7
         if verdict.kind in ("exact", "near"):
             DG.count(gate_counts, verdict)
             skipped["duplicate"] += 1
@@ -466,7 +479,7 @@ def intake_collected(bank, records, settings, now, request=None, since="", brand
     return new
 
 
-def intake_web(bank, sources, settings, now, request=None, brand=None, own_pages=(), skipped=None):
+def intake_web(bank, sources, settings, now, request=None, brand=None, own_pages=(), skipped=None, judge=None):
     """Add web results (articles, TikTok and Instagram pages found by search) that are not yet in the bank, leaving out the brand's own
     pages and copies of items already there. `sources` is the Research tab's rows:
     {source_id: {title, url, snippet, published, domain, ...}}."""
@@ -504,7 +517,7 @@ def intake_web(bank, sources, settings, now, request=None, brand=None, own_pages
             skipped["duplicate"] += 1
             gate_counts["exact_text"] += 1
             continue
-        verdict = gate.classify(item)
+        verdict = _judged_verdict(gate.classify(item), item, gate, judge, gate_counts)             # FOLLOW-UP 72 item 7: the web intake judges ambiguous and embedding matches too (it never did)
         if verdict.kind in ("exact", "near"):
             DG.count(gate_counts, verdict)
             skipped["duplicate"] += 1
@@ -1965,6 +1978,13 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
     items that scored at least `min_relevance` and remove the rest; save pictures and videos only for the kept ones; move the Drive folders
     of removed items to the trash. Missing helpers are not errors: without Drive the files are skipped, without Claude items wait unscored."""
     lines = []
+    try:                                                                                     # FOLLOW-UP 72 item 8: the Idea Bank runs apart from the Collect reads (another process): the item -> actor map they saved is loaded from THIS store's data folder (not a default path) before any item is taken in
+        from . import route_ladder as _RLp
+        _loaded = _RLp.load_provenance(getattr(store, "data_dir", "data"))
+        if _loaded:
+            lines.append(f"{brand.slug}: provenance: {_loaded} item(s) are known by the Apify actor that returned them (read from the saved map in this data folder)")
+    except Exception:                                                                        # noqa: BLE001 - provenance never stops an intake
+        pass
     ph = _Phases(brand.slug)
     paused = [0.0]
     if pace_fn is not None:
@@ -1990,7 +2010,7 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
     ids_before = set(bank["items"])                                                       # for the ledger line at the end: which items this run took in
     new = intake_collected(bank, store.read_collected(brand.slug), settings, now, request, since, brand, pages, skipped, judge=picture_judge)
     if web_sources:
-        new += intake_web(bank, web_sources, settings, now, request, brand, pages, skipped)
+        new += intake_web(bank, web_sources, settings, now, request, brand, pages, skipped, judge=picture_judge)
     left_out = [f"{skipped['own']} of the brand's own" if skipped["own"] else "", f"{skipped['duplicate']} cop(ies)" if skipped["duplicate"] else ""]
     looked_at = len(new) + skipped["own"] + skipped["duplicate"]
     lines.append(f"{brand.slug}: {len(new)} new item(s) taken in" + (f" (of {looked_at} looked at in the whole Collected store, earlier runs included; left out {' and '.join(x for x in left_out if x)}, which are counted again every run because they are never taken in)" if any(left_out) else ""))
@@ -2090,6 +2110,9 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
             lines.append(f"{brand.slug}: files not saved (no Drive folder is set up: add the IDEA_BANK_FOLDER_ID secret)")
     except DriveError as exc:
         lines.append(f"{brand.slug}: Drive stopped the saving of files: {exc}")
+    if not any(str(l).startswith("picture hash (duplicate layer 3, live)") for l in lines):          # FOLLOW-UP 72 item 7: the picture layer's counts are ALWAYS printed, zero included, with the reason when no picture was saved at all
+        _why = ("saving files is switched off" if not settings.save_assets else "no Drive folder is set up" if drive is None else "no download client in this run" if get is None else "no picture was saved this run")
+        lines.append(f"picture hash (duplicate layer 3, live): 0 picture(s) hashed as they were saved -> 0 looked like a picture already in the bank -> 0 sent to the duplicate judge -> 0 dropped as the same creative -> 0 kept and labelled for a person ({_why})")
     if drive is not None and claude is not None and budget is not None:
         try:
             looked, notes = review_visuals(bank, claude, settings, budget, load_picture_from_drive(drive))

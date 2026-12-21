@@ -113,13 +113,18 @@ def reset_run():
     KNOWN.clear()
     del QSKIPPED[:]
     del QDIRTY[:]                                  # a new run starts with nothing to persist
-    PROV.clear()                                   # FOLLOW-UP 71 item 8: and no item -> actor map from an earlier run
+    # FOLLOW-UP 72 item 8: PROV is NOT cleared here: the item -> actor map belongs to the stored data (it is persisted and loaded by the later steps, which are other processes); a run's start must not erase what the reads of the same process just noted
     BREAKER = Breaker()
     _CTX["trigger"] = None
     _CTX["persist"] = False
     _CTX["tried"] = []
     from . import apify_gateway as _GWr
     _GWr.set_brand("")
+
+
+def reset_provenance():
+    """Forget the in-memory item -> actor map (tests, and a caller that really wants a blank map). reset_run() deliberately does not."""
+    PROV.clear()
 
 
 def note_route(name):
@@ -157,10 +162,17 @@ def judge_call(feature, actor, asked):
         line = f"route ladder: Apify {'used' if ok else 'NOT used'} by {feature} ({actor}): the lane declared no reason (UNCLASSIFIED)"
     else:
         ok, line = False, f"route ladder: Apify NOT used by {feature} ({actor}): '{trigger}' is not a classified trouble; the cookie, free and browser routes answer"
-    CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0, "failed": 0, "skipped": 0, "outcome": "", "tried": (["cache"] if (KNOWN or QMEM) else []) + list(_CTX["tried"]), "final": "apify" if ok else "refused (the next route answers)"})
+    CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0, "failed": 0, "skipped": 0, "outcome": "", "tried": list(_CTX["tried"]), "final": "apify" if ok else "refused (the next route answers)"})
     if not _CTX["persist"]:
         _CTX["trigger"] = None                                                         # one reason, one read
+        _CTX["tried"] = []                                                             # FOLLOW-UP 72 item 6: and the routes tried belong to THIS read only; the next read starts with none (a cookie ask for one brand was shown on every later read)
     return ok, line
+
+
+def note_real_usd(usd):
+    """FOLLOW-UP 72 item 8: the cost Apify itself reported for the read just made (None when the run record did not carry one)."""
+    if CALLS and usd is not None:
+        CALLS[-1]["real_usd"] = float(usd)
 
 
 def note_result(got):
@@ -447,7 +459,7 @@ def persist(data_dir="data", at=""):
     except (OSError, ValueError):
         old = []
     for c in CALLS:
-        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": round(c["got"] * AB.ACTOR_COST.get(str(c["actor"]), 0.005), 4)})
+        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": (round(float(c["real_usd"]), 4) if c.get("real_usd") is not None else round(c["got"] * AB.ACTOR_COST.get(str(c["actor"]), 0.005), 4)), "usd_real": c.get("real_usd") is not None})
     del old[:-2000]
     try:
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -49,7 +49,7 @@ def histogram(scores):
     return ", ".join(cells)
 
 
-TRANSITIONS = {}                                                                 # way -> {"below": n, "removed": n, "unscored": n}: measured by rollup() on the saved items of this run
+TRANSITIONS = {}                                                                 # way -> {"rows": n, "below": n, "removed": n, "unscored": n}: measured by rollup() on the saved items of this run
 
 
 def rollup(data_dir, slugs, since):
@@ -65,7 +65,8 @@ def rollup(data_dir, slugs, since):
         parts = []
         for way, rows in by_way.items():
             kept = [r for r in rows if r.get("state") != "removed" and (_score(r) or 0) >= _line]
-            tr = TRANSITIONS.setdefault(way, {"below": 0, "removed": 0, "unscored": 0})                       # FOLLOW-UP 71 item 5: each transition is counted WHERE it happens (here, on the saved items), not assumed from taken minus kept
+            tr = TRANSITIONS.setdefault(way, {"rows": 0, "below": 0, "removed": 0, "unscored": 0})
+            tr["rows"] += len(rows)                       # FOLLOW-UP 71 item 5: each transition is counted WHERE it happens (here, on the saved items), not assumed from taken minus kept
             tr["removed"] += sum(1 for r in rows if r.get("state") == "removed")
             tr["unscored"] += sum(1 for r in rows if r.get("state") != "removed" and _score(r) is None)
             tr["below"] += sum(1 for r in rows if r.get("state") != "removed" and _score(r) is not None and _score(r) < _line)
@@ -142,6 +143,20 @@ def _read_json(path):
         return {}
 
 
+_BROWSER_WORDS = ("browser", "scrapling", "session", "cookie", "login", "challenge", "chrome", "agent_browser")
+
+
+def _browser_failures(data_dir, since):
+    """FOLLOW-UP 72 item 5: failed reads of a browser, session or cookie route since the run started (the AI way's intake can look empty because the browser step before it failed)."""
+    n = 0
+    health = _read_json(Path(data_dir) / "_shared" / "collector_health.json").get("routes", {}) if data_dir else {}
+    for key, entry in health.items():
+        for h in (entry or {}).get("history", []):
+            if str(h.get("at") or "") >= str(since or "") and not h.get("ok") and any(w in (key + " " + str(h.get("code") or "")).lower() for w in _BROWSER_WORDS):
+                n += 1
+    return n
+
+
 def reconcile_lines(way, taken, kept, outcome, data_dir, since):
     """FOLLOW-UP 70 item 5 (Collect #120: primary 1 taken / 0 kept, AI 0/0, Idea Bank +0, a green run): read -> known or duplicate -> the brand's own -> over the max-new cap -> taken in -> below the keep line -> kept, with the counts adding up and every loss
     NAMED: known/reused rows, duplicate rejection (exact, near, same picture, same mechanism), own-brand rejection, the max-new-per-run limit, score rejection, an empty source, and failed reads of the browser, cookie or any source (the collector health ledger). The AI way
@@ -150,10 +165,14 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
     keep_line = keep_from()
     tr = TRANSITIONS.get(way)
     measured = tr is not None
-    below = int(tr["below"]) if measured else max(0, int(taken) - int(kept))                       # measured on the saved items when rollup() ran; only an unmeasured call falls back to taken - kept
-    removed_n = int(tr["removed"]) if measured else 0
-    unscored_n = int(tr["unscored"]) if measured else 0
-    remainder = (int(taken) - int(kept) - below - removed_n - unscored_n) if measured else 0         # a real remainder: taken in, minus kept, below the line, removed by a person or the quality layer, and not yet scored
+    # FOLLOW-UP 72 item 5: every transition is COUNTED where it happens (rollup() on the saved items); nothing is derived as 'taken minus kept' and nothing is clamped. When rollup did not run the figures are NOT MEASURED and say so.
+    below = int(tr["below"]) if measured else None
+    removed_n = int(tr["removed"]) if measured else None
+    unscored_n = int(tr["unscored"]) if measured else None
+    rows_n = int(tr["rows"]) if measured else None
+    remainder = (int(taken) - rows_n) if measured else None                                         # taken in (the step's own count) against the rows actually found saved for this run: a REAL check, not an identity (kept + below + removed + unscored partition the saved rows)
+    _fmt = lambda v: "NOT MEASURED" if v is None else str(v)                                       # noqa: E731
+    _rem = ("NOT MEASURED (the saved items were not counted in this call)" if remainder is None else (f"{remainder} (taken in {taken} against {rows_n} saved row(s) found for this run)" + ("" if remainder == 0 else " !! MISMATCH: the step reported a different number than the saved items hold")))
     if way == PRIMARY and data_dir:
         gate = _read_json(Path(data_dir) / "_shared" / "intake_gate_last.json")
         tot = {}
@@ -166,13 +185,12 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
         if brands:
             dup = sum(tot.get(k, 0) for k in ("known_id", "canonical_url", "exact_text", "near", "media", "mechanism"))
             named = dup + tot.get("own", 0) + tot.get("queued", 0) + tot.get("new", 0)
-            gap = tot.get("read", 0) + tot.get("carried", 0) - named
+            gap = tot.get("read", 0) + tot.get("carried", 0) - named                                  # printed as it is, negative or not: no clamp
             out.append(f"  RECONCILE ({way}, {brands} brand(s)): read {tot.get('read', 0)} (+{tot.get('carried', 0)} carried in) -> already known or duplicate {dup} (known id {tot.get('known_id', 0)}, canonical address {tot.get('canonical_url', 0)}, exact text {tot.get('exact_text', 0)}, "
                        f"near {tot.get('near', 0)}, same picture {tot.get('media', 0)}, same mechanism {tot.get('mechanism', 0)}) -> the brand's own {tot.get('own', 0)} -> over the max-new-per-run limit {tot.get('queued', 0)} (carried to the next run) -> genuinely new {tot.get('new', 0)} "
-                       f"({tot.get('ambiguous', 0)} of them stored-labelled as a variation) -> taken in {taken} -> scored below the keep line ({keep_line:g}) {below} -> removed {removed_n} -> not scored {unscored_n} -> kept {kept}; taken-in remainder not in any of those: {remainder}" + ("" if measured else " (below-the-line was NOT measured on the saved items in this call: it is taken minus kept)") + f"; gate remainder: {gap if gap > 0 else 0}"
-                       + ("" if gap <= 0 else " (the rest were counted by an earlier layer of the gate, not lost)"))
+                       f"({tot.get('ambiguous', 0)} of them stored-labelled as a variation) -> taken in {taken} -> scored below the keep line ({keep_line:g}) {_fmt(below)} -> removed {_fmt(removed_n)} -> not scored {_fmt(unscored_n)} -> kept {kept}; taken-in check: {_rem}" + f"; gate: read + carried minus every named layer = {gap}" + ("" if gap == 0 else (" (the gate counted more rows into its layers than it read: a row was counted by two layers)" if gap < 0 else " (rows the gate read that no named layer took: unexplained, not lost by this line's arithmetic)")))
         else:
-            out.append(f"  RECONCILE ({way}): no brand's intake counters were recorded for this run (the Idea Bank step did not reach the duplicate gate), so the loss BEFORE the Idea Bank cannot be split: taken in {taken} -> below the keep line {below} -> removed {removed_n} -> not scored {unscored_n} -> kept {kept}; taken-in remainder not in any of those: {remainder}" + ("" if measured else " (not measured on the saved items: it is taken minus kept)"))
+            out.append(f"  RECONCILE ({way}): no brand's intake counters were recorded for this run (the Idea Bank step did not reach the duplicate gate), so the loss BEFORE the Idea Bank cannot be split: taken in {taken} -> below the keep line {_fmt(below)} -> removed {_fmt(removed_n)} -> not scored {_fmt(unscored_n)} -> kept {kept}; taken-in check: {_rem}")
     elif way == SECONDARY:
         _sec = _read_json(Path(data_dir) / "_shared" / "secondary_intake_last.json") if data_dir else {}
         _stot, _sb, _refs = {}, 0, 0
@@ -183,11 +201,21 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
                 for _k, _v in _e["counts"].items():
                     _stot[_k] = _stot.get(_k, 0) + int(_v or 0)
         if _sb:
-            out.append(f"  AI CAUSES ({way}, {_sb} brand(s), apart from the primary way): {_refs} reference(s) read -> already in the bank {_stot.get('already', 0)} -> same mechanism and angle {_stot.get('same_mechanism', 0)} -> reference reuse capped {_stot.get('reuse_capped', 0)} -> stored-labelled as a variation {_stot.get('ambiguous', 0)} -> genuinely new stored {_stot.get('added', 0)}"
+            _insp = _read_json(Path(data_dir) / "_shared" / "inspiration.json") if data_dir else {}
+            _items_i = [i for i in (_insp.get("items") or []) if isinstance(i, dict)] if isinstance(_insp, dict) else []
+            _await = sum(1 for i in _items_i if not i.get("marketing"))
+            _pend = len(_insp.get("pending") or []) if isinstance(_insp, dict) else 0
+            _never = sum(1 for a in ((_insp.get("set_aside") or []) if isinstance(_insp, dict) else []) if isinstance(a, dict) and str(a.get("reason") or "").startswith(("not judged", "cut:")))
+            _bf = _browser_failures(data_dir, since)
+            out.append(f"  AI CAUSES ({way}, {_sb} brand(s), apart from the primary way): {_refs} reference(s) read -> already in the bank {_stot.get('already', 0)} -> not adapted for the brand {_stot.get('not_adapted', 0)} -> resonance below the line {_stot.get('below_resonance', 0)} "
+                       f"-> same mechanism and angle {_stot.get('same_mechanism', 0)} -> reference reuse capped {_stot.get('reuse_capped', 0)} -> over the max-new-per-run limit {_stot.get('max_new_cut', 0)} (not examined) -> stored-labelled as a variation {_stot.get('ambiguous', 0)} "
+                       f"-> genuinely new stored {_stot.get('added', 0)}; BEFORE the intake: browser, session or cookie failures this run {_bf}; the inspiration list's cap and time reserve left {_await} item(s) awaiting judgment, {_pend} kept on mechanism but cut by the clock (carried), {_never} set aside as never judged or cut for size"
                        + (f"; EMPTY SOURCE: no reference was read for {_sb} brand(s)" if not _refs else ""))
         else:
             out.append(f"  AI CAUSES ({way}): no AI intake counters were recorded for this run (the scout step did not reach the intake), so the causes cannot be split from the primary way")
-        out.append(f"  RECONCILE ({way}, AI intake and quality, apart from the scout step): the scout step ended '{outcome or 'not given'}' (that says the step ran, NOT that ideas arrived); intake: {taken} idea(s) reached the Idea Bank; {below} scored below the keep line ({keep_line:g}); {kept} kept")
+        out.append(f"  RECONCILE ({way}, AI intake and quality, apart from the scout step): the scout step ended '{outcome or 'not given'}' (that says the step ran, NOT that ideas arrived); intake: {taken} idea(s) reached the Idea Bank; {_fmt(below)} scored below the keep line ({keep_line:g}); {kept} kept")
+    if way != PRIMARY:
+        return out                                                                                 # FOLLOW-UP 72 item 5: the collector health ledger is one run-wide fact: printed once (with the primary way), the AI way's causes line carries only its browser/cookie count
     health = _read_json(Path(data_dir) / "_shared" / "collector_health.json").get("routes", {}) if data_dir else {}
     failed, empty, browser = {}, 0, 0
     for key, entry in health.items():
@@ -197,7 +225,7 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
             if not h.get("ok"):
                 code = str(h.get("code") or "unclassified")
                 failed[code] = failed.get(code, 0) + 1
-                if any(w in (key + " " + code).lower() for w in ("browser", "scrapling", "session", "cookie", "login", "challenge", "chrome", "agent_browser")):
+                if any(w in (key + " " + code).lower() for w in _BROWSER_WORDS):
                     browser += 1
             elif int(h.get("items") or 0) == 0:
                 empty += 1
@@ -249,7 +277,7 @@ def method_accounting(data_dir, totals, since, env=None):
         items = sum(int(c.get("read") or 0) for c in paid[way])
         usd = sum(float(c.get("usd") or 0) for c in paid[way])
         per = (usd / kept) if kept else None
-        YL.record(f"method/{way}", asked=max(taken, kept), kept=kept, spent_items=items, when=since)
+        YL.record(f"method/{way}", asked=max(taken, kept, items), kept=kept, spent_items=items, when=since)           # FOLLOW-UP 72 item 8: a method that PAID for items and took in none is a whole-method zero and is recorded as one (asked = what it read), never as an empty run
         over = (f"; OVER the owner's ceiling of ${ceiling:.2f} per kept idea (apify_gateway.yaml cost_per_kept_ceiling_usd): this method is asked for fewer paid items next run, the other method keeps its own reserve" if per is not None and per > ceiling else "")
         total_read = sum(int(c.get("read") or 0) for c in paid[way])
         no_evidence = (taken == 0 and kept == 0)                                          # FOLLOW-UP 67: a method that took in NOTHING says nothing about any one source: recording 0 kept against every actor made them all look dead, and the throttle then starved them (Collect #120)
@@ -260,7 +288,10 @@ def method_accounting(data_dir, totals, since, env=None):
             got = sum(int(c.get("read") or 0) for c in paid[way] if c["actor"] == actor)
             usd_a = sum(float(c.get("usd") or 0) for c in paid[way] if c["actor"] == actor)
             m = measured.get((way, actor), {"taken": 0, "judged": 0, "kept": 0})
-            if have_measured:
+            attributable = any(v == actor for v in RL.PROV.values())                                      # FOLLOW-UP 72 item 8: this actor's items CAN carry their source: the saved map holds at least one of its items
+            if have_measured and not attributable and not m["taken"] and got:
+                out.append(f"  actor yield (NOT recorded): {actor}: read {got}, but no item in the saved provenance map names it, so a 0 here would be a false MEASURED zero (the map was not saved, or none of its rows reached the Idea Bank): the throttle is not taught from this run")
+            elif have_measured:
                 YL.record(f"{paid[way][0]['feature']}/{actor}", asked=got, kept=m["kept"], new=m["taken"], spent_items=got, when=since)
                 out.append(f"  actor yield (MEASURED on its own items): {actor}: read {got}, taken in {m['taken']}, judged {m['judged']}, kept {m['kept']}, about ${usd_a:.3f}" + ("; ZERO TAKEN: this actor's reads gave nothing the Idea Bank took in (recorded as a measured 0 for the rotation)" if got and not m["taken"] else ""))
             elif total_read:
@@ -269,7 +300,8 @@ def method_accounting(data_dir, totals, since, env=None):
         out.append(verdict(way, taken, kept, outcome))
         out += zero_cause_lines(way, taken, kept, outcome, every_call, [c for c in every_call if c.get("feature") == ("collect" if way == PRIMARY else "inspiration")], data_dir=data_dir, since=since)
         out.append(RL.intake_line(way, items, taken, kept)[0])                              # FOLLOW-UP 59: identity 2 (read = kept + rejected + already known) printed per method
-        out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f}" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
+        _real_n = sum(1 for c in paid[way] if c.get("usd_real"))
+        out.append(f"  {way}: {items} paid Apify item(s), about ${usd:.3f} ({_real_n} of {len(paid[way])} read(s) priced by Apify's own reported run cost, the rest estimated at the listed price)" + (f", ${per:.3f} per kept idea" if per is not None else ", no kept idea to divide by") + over)
     reasons = {}
     for c in calls:
         reasons[c.get("reason")] = reasons.get(c.get("reason"), 0) + int(c.get("read") or 0)
@@ -328,5 +360,5 @@ def apify_gateway_lines(usage, month, today, cap=None, serving=None, readings=No
     total = cap or GW.effective_cap(AB.shared_items(), usage, month, today, cfg)[0]                  # FOLLOW-UP 65 item 2: the LIVE cap when the keys can be read (the pacing numbers follow it), else the fallback
     return (GW.report_lines(usage, month, today, cfg, total) + GW.key_lines(cfg, today, serving, readings) + GW.cap_proof_lines(cfg, usage, month, today)
             + [GW.fallback_label_line(cfg, GW.live_total(cfg, usage, month, today) if cfg.get("enabled", True) else None)]
-            + [GW.pool_reconcile_line()]
+            + [GW.pool_reconcile_line()] + GW.step_reconcile_lines()
             + GW.live_lines(cfg, today, GW.live_readings(cfg)) + AB.pacing_lines() + _CA.effective_lines(cfg))                  # FOLLOW-UP 61 item 8: live per-key balance and cycle end, every Collect

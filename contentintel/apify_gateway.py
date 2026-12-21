@@ -53,8 +53,29 @@ def active_brand():
     return _BRAND[0]
 
 
+_STEPS = []                                                                                  # FOLLOW-UP 72 item 9: one entry per preflight of this run: (feature, 'LIVE' | 'FALLBACK', asked, may read)
+
+
 def reset_run():
     _RUN_BORROW.clear()
+    del _STEPS[:]
+
+
+def step_reconcile_lines():
+    """FOLLOW-UP 72 item 9: per STEP, which cap decided each read: the LIVE cap (read from the keys) or the FALLBACK (the configured number). Every step is counted, a mix of both in one run is printed as a MISMATCH (a read decided on a different cap than its neighbours), and a run with no read says so. [str]."""
+    if not _STEPS:
+        return ["apify step reconcile: no gateway decision was made in this run (no Apify read was asked for)"]
+    live = [x for x in _STEPS if x[1] == "LIVE"]
+    fb = [x for x in _STEPS if x[1] == "FALLBACK"]
+    per = {}
+    for f, basis, ask, allowed in _STEPS:
+        d = per.setdefault(f, [0, 0, 0, 0])
+        d[0 if basis == "LIVE" else 1] += 1
+        d[2] += int(ask)
+        d[3] += int(allowed)
+    lines = [f"apify step reconcile: {len(_STEPS)} gateway decision(s): {len(live)} on the LIVE cap, {len(fb)} on the FALLBACK cap" + (" (!! MISMATCH: the run mixes both: the reads were not decided on one cap)" if live and fb else "") + ("; FALLBACK counts as PARTLY, never Passed" if fb else "")]
+    lines += [f"  {f}: {d[0]} live + {d[1]} fallback decision(s); asked {d[2]}, allowed {d[3]}" for f, d in sorted(per.items())]
+    return lines
 
 
 def load_config(path=CONFIG):
@@ -265,6 +286,7 @@ def preflight(feature, ask, usage, month, today, cfg=None, total=None):
         why = (f"the month's whole cap is used up ({total_used(usage, month):g} of {cap_total})" if hard_left <= 0 else
                f"{feature} has used {used[feature]:g} of its {reserves[feature]} reserve and the surplus cannot cover the rest")
         line += f". {'NO READ MADE' if blocked else 'READ CUT'}: {why}; the next route answers instead (archive, cookies, browser or free route)"
+    _STEPS.append((feature, "LIVE" if live is not None else "FALLBACK", int(ask), int(allowed)))
     return Decision(feature, ask, allowed, own_left, surplus_left, from_reserve, from_surplus, released, line, blocked)
 
 

@@ -411,6 +411,9 @@ def summary_counts(record):
 
 
 
+PENDING_CAP = 1000                                                                           # FOLLOW-UP 72 item 10: the most kept-on-mechanism references one record carries to the next run; going over it is said, never silent
+
+
 KNOWN_SOURCES = ("reddit", "youtube", "web", "tiktok", "instagram", "archive", "inbox", "set-aside")          # FOLLOW-UP 67: every source name this code gathers from; a stored item with any other source name was not produced by it
 SOURCES_SHOWN = ("reddit", "youtube", "web", "tiktok", "instagram", "archive")           # a source with nothing at all is still named, with its exact reason, so a 0 is never silent
 
@@ -514,7 +517,9 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     stay = [a for a in gone if not regatherable(a, cfg, now)]                                  # F28 R3: a set-aside reference is not gathered again for `regather_days` (30); one that was never judged (no answer) is gathered again at once
     earlier = {i.get("id") for i in previous.get("items", [])} | {i.get("url") for i in previous.get("items", []) if i.get("url")} | {a.get("id") for a in stay} | {a.get("url") for a in stay if a.get("url")}
     fresh = [r for r in refs if r["id"] not in earlier and not (r.get("url") and r["url"] in earlier)]
-    pend = [q for q in (previous.get("pending") or []) if isinstance(q, dict) and isinstance(q.get("ref"), dict) and isinstance(q.get("mech"), dict) and q["ref"].get("id") and q["ref"]["id"] not in earlier]          # FOLLOW-UP 71 item 10: references an earlier run judged kept on mechanism but did not finish: resumed here WITHOUT a second mechanism call
+    _pend_raw = [q for q in (previous.get("pending") or [])]
+    _pend_ok = [q for q in _pend_raw if isinstance(q, dict) and isinstance(q.get("ref"), dict) and isinstance(q.get("mech"), dict) and q["ref"].get("id") and isinstance(q["mech"].get("fit"), (int, float))]
+    pend = [q for q in _pend_ok if q["ref"]["id"] not in earlier]          # FOLLOW-UP 71 item 10: references an earlier run judged kept on mechanism but did not finish: resumed here WITHOUT a second mechanism call
     fresh = [r for r in fresh if r["id"] not in {q["ref"]["id"] for q in pend}]
     todo = balanced(fresh, cfg["max_judged"])                                                    # FOLLOW-UP 51 (Inspiration #16: the 24 judged were all YouTube while web 10, TikTok 8 and Instagram 5 were never judged): each source gets its turn
     aside_new = []
@@ -575,6 +580,12 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
                 yield ref, m, e
 
     kept.extend((q["ref"], q["mech"]) for q in pend)
+    resumed = len(pend)
+    carry_over = []                                                                              # FOLLOW-UP 72 item 10: kept on mechanism but cut by the clock BEFORE their marketing judgment: carried to the next run (they used to be dropped from the record with the cut)
+    if len(_pend_raw) != len(_pend_ok):
+        lines.append(f"inspiration: {len(_pend_raw) - len(_pend_ok)} of the {len(_pend_raw)} pending reference(s) saved by an earlier run were not usable (no reference, or no mechanism verdict with a fit) and are ignored; they are gathered again if still on the web")
+    if len(_pend_ok) != len(pend):
+        lines.append(f"inspiration: {len(_pend_ok) - len(pend)} pending reference(s) were already kept or set aside since they were saved: skipped")
     if pend:
         lines.append(f"inspiration: {len(pend)} reference(s) judged kept on mechanism by an earlier run are resumed (not judged on mechanism again)")
     items = []
@@ -588,13 +599,24 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             lines.append(f"inspiration: checkpoint ({why}): {len(items)} kept so far and {len(aside_new)} set aside saved; {judged} judged on mechanism, {acct['time_cut']} cut by the time limit")
             _done = {i["id"] for i in items} | {a.get("id") for a in aside_new if isinstance(a, dict)}
             _progress = {"gathered": len(refs), "judged_on_mechanism": judged, "mechanism_kept": len(kept), "marketing_kept": sum(1 for r, _m in kept if r["id"] in marks and not rejection(marks.get(r["id"]), cfg)), "adapted": len(items),
-                         "pending": [{"ref": r, "mech": m} for r, m in kept if r["id"] not in _done][:200]}
+                         "pending": _pending_rows(_done)}
             try:
                 checkpoint(items, aside_new, progress=_progress)
             except TypeError:                                                                    # a checkpoint that takes no progress (an older caller or a test double) is called as it always was
                 checkpoint(items, aside_new)
         except Exception as exc:                                                                 # noqa: BLE001 - a failed checkpoint never stops the judging
             lines.append(f"inspiration: checkpoint ({why}) failed ({exc.__class__.__name__}); the full save at the end still runs")
+    def _pending_rows(_done):
+        rows = [{"ref": r, "mech": m} for r, m in carry_over + kept if r["id"] not in _done]
+        seen_ids, out = set(), []
+        for q in rows:                                                                           # the same reference may be in both lists
+            if q["ref"]["id"] not in seen_ids:
+                seen_ids.add(q["ref"]["id"])
+                out.append(q)
+        if len(out) > PENDING_CAP:
+            lines.append(f"inspiration: {len(out) - PENDING_CAP} pending reference(s) beyond the carry limit of {PENDING_CAP} are NOT carried (they are gathered and judged again): a stated limit, not a silent one")
+            out = out[:PENDING_CAP]
+        return out
     _sinceck = [0]
     for ref, mech, _err in _answers():
         if _err is not None:
@@ -620,7 +642,9 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
         if time.monotonic() > _end:
             cut_at = cut_at or "marketing judgment"
             lines.append(f"inspiration: TIME LIMIT reached before the marketing judgment of {len(_batch) - _k} reference(s): they are not saved this run and are gathered again next run")
-            kept = [(r, m) for r, m in kept if r["id"] in {b[0] for b in _batch[:_k]}]
+            _first = {b[0] for b in _batch[:_k]}
+            carry_over.extend((r, m) for r, m in kept if r["id"] not in _first)                  # FOLLOW-UP 72 item 10: NOT dropped: the next run resumes them without judging them on mechanism again
+            kept = [(r, m) for r, m in kept if r["id"] in _first]
             acct["time_cut"] += len(_batch) - _k                                                  # FOLLOW-UP 60 item 2: judged on mechanism, cut by the clock before the marketing judgment: counted, not lost
             break
         _subs = [_batch[_j:_j + BATCH] for _j in range(_k, min(len(_batch), _k + BATCH * workers), BATCH)]
@@ -633,9 +657,9 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             with ThreadPoolExecutor(max_workers=workers) as _ex:                                # FOLLOW-UP 60 item 5: up to `workers` marketing batches at a time
                 _got = list(_ex.map(_jm, _subs))
         _wall("marketing judging", _t0)
-        _ckpt("during marketing judging")                                                       # FOLLOW-UP 70 item 10: and after every group of marketing batches
         for _g in _got:
             marks.update(_g)                                                                    # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
+        _ckpt("during marketing judging")                                                       # FOLLOW-UP 70 item 10 / 72 item 10: and after every group of marketing batches, with THIS group's marks already counted (the checkpoint ran before they were stored, so marketing_kept lagged one group behind)
     _ckpt("after judging on mechanism and marketing, before adapting")
     _adapted = {}                                                                                  # FOLLOW-UP 65 item 3e (Collect #120: the 30-minute limit hit during judging/adapting): ref id -> [(got, miss) per brand], computed `workers` references at a time
     lines.append(f"inspiration: adapting {len(kept)} reference(s) for {len(brands)} brand(s), up to {workers} adaptation call(s) at a time (owner setting parallel_judges; the whole-run clock and the checkpoints still apply)")
@@ -739,8 +763,8 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     new_line, tuning, tune_lines = tune_line(previous.get("tuning"), cfg, judged_scores, watch_survived, watch_regret, len(items), len(judged_scores), now)
     tuning["watch"] = [i["id"] for i in kept_all if i.get("marketing") and i["marketing"]["score"] < new_line + 0.1][:200]
     lines += tune_lines
-    lines.append(f"inspiration: accounting: {judged} judged on mechanism = {acct['no_answer']} with no usable answer (not saved; gathered again next run) + {acct['fit_aside']} set aside on mechanism fit + {acct['market_aside']} set aside by the marketing judge + {acct['claims_aside']} set aside by the brand-name and claims check + {acct['time_cut']} cut by the time limit (not saved, gathered again next run) + {len(items)} kept; "
-                 f"the self-tuning line counts only the references the marketing judge scored ({len(judged_scores)}), and the new set-aside entries saved are {len(aside_new)} (they also include stored references set aside again this run)" + ("" if judged == sum(acct.values()) + len(items) else f"; MISMATCH: {judged - sum(acct.values()) - len(items)} reference(s) are unaccounted for"))
+    lines.append(f"inspiration: accounting: {judged} judged on mechanism{(f' + {resumed} resumed from an earlier run' + chr(39) + 's pending list') if resumed else ''} = {acct['no_answer']} with no usable answer (not saved; gathered again next run) + {acct['fit_aside']} set aside on mechanism fit + {acct['market_aside']} set aside by the marketing judge + {acct['claims_aside']} set aside by the brand-name and claims check + {acct['time_cut']} cut by the time limit (kept on mechanism and carried to the next run) + {len(items)} kept; "
+                 f"the self-tuning line counts only the references the marketing judge scored ({len(judged_scores)}), and the new set-aside entries saved are {len(aside_new)} (they also include stored references set aside again this run)" + ("" if judged + resumed == sum(acct.values()) + len(items) else f"; MISMATCH: {judged + resumed - sum(acct.values()) - len(items)} reference(s) are unaccounted for"))
     refused_adapt = sum(1 for a in aside_new if str(a.get("reason", "")).startswith("no adaptation survived"))
     refused_scored = sum(1 for a in aside_new if "score" in str(a.get("reason", "")) or "resonance" in str(a.get("reason", "")))
     refused_creative = sum(1 for a in aside_new if "not a creative mechanism" in str(a.get("reason", "")))
@@ -757,7 +781,7 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
               "marketing_judged": sum(1 for i in kept_all if i.get("marketing")), "marketing_version": MARKETING_VERSION, "reject_line": {k: cfg.get(k) for k in ("reject_below", "min_resonance", "require_creative", "min_fit")}, "tuning": tuning,
               "items": kept_all, "set_aside": _unique_aside(aside_new, stay + [a for a in gone if a not in stay and a.get("id") not in {r["id"] for r in todo}])[:SET_ASIDE_KEEP]}
     _fin = {i["id"] for i in items} | {a.get("id") for a in aside_new if isinstance(a, dict)}
-    record["pending"] = [{"ref": r, "mech": m} for r, m in kept if r["id"] not in _fin][:200]       # FOLLOW-UP 71 item 10: kept on mechanism but cut by the clock before adaptation: carried to the next run, which does NOT judge them on mechanism again
+    record["pending"] = _pending_rows(_fin)       # FOLLOW-UP 71 item 10: kept on mechanism but cut by the clock before adaptation: carried to the next run, which does NOT judge them on mechanism again
     c = summary_counts(record)                                                           # F28 R3: every figure below is counted FROM THE RECORD that is saved, never from a running tally
     lines.append(f"inspiration: {c['judged_this_run']} reference(s) judged on mechanism this run, {len(items)} new one(s) kept, {c['in_list']} in the list ({c['judged']} judged on marketing + {c['awaiting_judgment']} awaiting judgment; the list holds up to {KEEP} judged and 20 awaiting), "
                  f"{c['set_aside']} set aside in all: " + ("; ".join(f"{n} x {r}" for r, n in sorted(c["set_aside_by_reason"].items(), key=lambda kv: -kv[1])) or "none") + f"; {len(brands)} brand(s) adapted for each")

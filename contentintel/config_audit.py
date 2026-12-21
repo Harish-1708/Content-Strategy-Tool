@@ -56,24 +56,42 @@ RAW_READS = {                                                                   
 EXPECTED_UNREAD: dict[str, list[str]] = {}                                              # filled by the sweep's own result when it is reviewed; empty = every key proved
 
 
-def _isolated(modules, call):
-    """FOLLOW-UP 71 item 14: run the PRODUCTION loader of a module that REGISTERS what it reads (a global side effect) without leaving anything behind: every module-level dict, list and set of the module is copied first and put back afterwards (also when the loader raises). Returns what the loader returned."""
+_SCALARS = (dict, list, set, tuple, str, int, float, bool, type(None))
+
+
+def _snapshot(modules):
     import copy
-    saved = [(m, {k: copy.deepcopy(v) for k, v in vars(m).items() if isinstance(v, (dict, list, set, tuple)) and not k.startswith("__")}) for m in modules]
+    return [(m, {k: copy.deepcopy(v) for k, v in vars(m).items() if isinstance(v, _SCALARS) and not k.startswith("__")}) for m in modules]
+
+
+def _restore(saved):
+    for module, snap in saved:
+        for k, v in snap.items():
+            cur = getattr(module, k, None)
+            if isinstance(v, (tuple, str, int, float, bool)) or v is None or cur is None or type(cur) is not type(v):
+                setattr(module, k, v)                                                           # an immutable value (or a rebound one) is put back by name
+            elif isinstance(cur, dict):
+                cur.clear(); cur.update(v)
+            elif isinstance(cur, list):
+                cur[:] = v
+            else:
+                cur.clear(); cur.update(v)
+        for k in [k for k, v in vars(module).items() if isinstance(v, _SCALARS) and not k.startswith("__") and k not in snap]:
+            delattr(module, k)                                                                  # a module-level value the loader CREATED is removed again
+
+
+def _isolated(modules, call):
+    """FOLLOW-UP 71 item 14 / 72 item 14: run a PRODUCTION loader (or a whole sweep of one file) that REGISTERS what it reads (a global side effect) without leaving anything behind. COMPLETE restoration: every module-level value of the named
+    modules (dict, list, set, tuple AND text, numbers, flags, None) is copied first and put back exactly (a value the loader created is removed), and the process environment is restored as well."""
+    import os
+    saved = _snapshot(modules)
+    env = dict(os.environ)
     try:
         return call()
     finally:
-        for module, snap in saved:
-            for k, v in snap.items():
-                cur = getattr(module, k)
-                if isinstance(v, tuple):
-                    setattr(module, k, v)                                                           # a tuple is rebound by the loader (PURPOSES = PURPOSES + (name,)): put the old one back
-                elif isinstance(cur, dict):
-                    cur.clear(); cur.update(v)
-                elif isinstance(cur, list):
-                    cur[:] = v
-                else:
-                    cur.clear(); cur.update(v)
+        _restore(saved)
+        os.environ.clear()
+        os.environ.update(env)
 
 
 def _services_extra_view(path):
@@ -107,9 +125,15 @@ _OWN_VIEWS = {"_sheets_view": _sheets_view, "_services_extra_view": _services_ex
 
 
 def _leaves(d, path=()):
+    """Every value of the file: a text, number or flag is one leaf; a LIST is a leaf of its own (extended by one entry) AND each of its entries is a leaf (FOLLOW-UP 72 item 14: 'the list is read' did not prove that its entries are, so each entry is changed and loaded again)."""
     if isinstance(d, dict):
         for k, v in d.items():
             yield from _leaves(v, path + (k,))
+    elif isinstance(d, list):
+        yield path, d
+        picks = sorted(set(list(range(min(3, len(d)))) + ([len(d) - 1] if d else [])))          # the first three entries and the last one of a long list (every entry of a short one): the entries of a list share one reading code, and sweeping all of a 400-entry list costs minutes
+        for i in picks:
+            yield from _leaves(d[i], path + (i,))
     else:
         yield path, d
 
@@ -166,13 +190,24 @@ def sweep(root=ROOT, only=None):
             continue
         loaders = [(_OWN_VIEWS[f] if (m == __name__ and f in _OWN_VIEWS) else getattr(importlib.import_module(m), f)) for m, f in loaders_spec]
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        modules = [importlib.import_module(m) for m, _f in loaders_spec if m != __name__]
+        out[fname] = _isolated(modules, lambda: _sweep_file(fname, path, loaders, raw))                  # the whole file's sweep leaves no global behind
+    return out
+
+
+def _sweep_file(fname, path, loaders, raw):
+    if True:
         base = [_load(ld, str(path)) for ld in loaders]
         again = [_load(ld, str(path)) for ld in loaders]
-        keep = [i for i, (a, b) in enumerate(zip(base, again)) if a == b]                 # a loader whose own two loads differ (an object address in its output) cannot prove anything: it is left out and said
-        loaders, base = [loaders[i] for i in keep], [base[i] for i in keep]
+        names = [getattr(ld, "__name__", str(ld)) for ld in loaders]
+        keep = [i for i, (a, b) in enumerate(zip(base, again)) if a == b]                 # a loader whose own two loads differ (an object address in its output) cannot prove anything
+        unstable = [names[i] for i in range(len(loaders)) if i not in keep]
+        empty = [names[i] for i in keep if base[i] in ("{}", "[]", "null", "None", "\"\"") or str(base[i]).startswith("ERR:")]          # FOLLOW-UP 72 item 14: a loader that gives NOTHING (or fails) on the unchanged file proves nothing
+        problems = ([f"loader {n} is UNSTABLE: two loads of the unchanged file differ, so it cannot prove any key" for n in unstable]
+                    + [f"loader {n} returns nothing (or raises) on the unchanged file, so it cannot prove any key" for n in empty])
+        loaders, base = [loaders[i] for i in keep if names[i] not in empty], [base[i] for i in keep if names[i] not in empty]
         if not loaders:
-            out[fname] = {"keys": len(list(_leaves(raw))), "proved": [], "raw": [], "unread": [], "note": "no stable loader output to compare: not swept"}
-            continue
+            return {"keys": len(list(_leaves(raw))), "proved": [], "raw": [], "unread": [], "problems": problems or ["no loader produced output"], "note": "no stable loader output to compare: NOT swept (and this FAILS the audit)"}
         proved, rawread, unread = [], [], []
         for key_path, value in _leaves(raw):
             dotted = ".".join(map(str, key_path))
@@ -195,17 +230,49 @@ def sweep(root=ROOT, only=None):
                 rawread.append(dotted)
             else:
                 unread.append(dotted)
-        out[fname] = {"keys": len(proved) + len(rawread) + len(unread), "proved": proved, "raw": rawread, "unread": unread}
-    return out
+        return {"keys": len(proved) + len(rawread) + len(unread), "proved": proved, "raw": rawread, "unread": unread, "problems": problems}
+
+
+def _code_strings(tree):
+    """The text constants that are CODE (a call argument, a subscript, a comparison), not a docstring or a comment."""
+    import ast
+    docs = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body and isinstance(node.body[0], ast.Expr) and isinstance(getattr(node.body[0], "value", None), ast.Constant):
+            docs.add(id(node.body[0].value))
+    return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs]
+
+
+def _key_reads(tree):
+    """The text keys the code reads out of a mapping: .get("k"), ["k"], .pop("k"), "k" in mapping."""
+    import ast
+    keys = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("get", "pop", "setdefault") and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
+            keys.add(n.args[0].value)
+        elif isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):
+            keys.add(n.slice.value)
+        elif isinstance(n, ast.Compare) and isinstance(n.left, ast.Constant) and isinstance(n.left.value, str) and any(isinstance(o, (ast.In, ast.NotIn)) for o in n.ops):
+            keys.add(n.left.value)
+    return keys
 
 
 def raw_read_problems(root=ROOT):
-    """Every RAW_READS entry must name a file that really holds the key's last word and the yaml's name."""
+    """FOLLOW-UP 72 item 14: a RAW_READS claim is proved from the module's SYNTAX TREE, not by finding words in its text: the named file must (1) have the yaml's file name as a code constant (not a comment or docstring) and (2) read the key's last
+    word out of a mapping (.get, a subscript or an `in` test). A comment that mentions the key, or a docstring, no longer proves anything."""
+    import ast
     bad = []
     for (fname, dotted), source in RAW_READS.items():
-        text = (Path(root) / source).read_text(encoding="utf-8")
-        if dotted.split(".")[-1] not in text or fname not in text:
-            bad.append(f"{fname}:{dotted} is not read in {source}")
+        try:
+            tree = ast.parse((Path(root) / source).read_text(encoding="utf-8"))
+        except (OSError, SyntaxError) as exc:
+            bad.append(f"{fname}:{dotted}: {source} cannot be read as code ({exc.__class__.__name__})")
+            continue
+        last = dotted.split(".")[-1]
+        if not any(fname in c for c in _code_strings(tree)):
+            bad.append(f"{fname}:{dotted} is not read in {source}: the yaml's name is not a code constant there")
+        elif last not in _key_reads(tree):
+            bad.append(f"{fname}:{dotted} is not read in {source}: no .get('{last}'), ['{last}'] or '{last}' in ... anywhere in its code")
     return bad
 
 
@@ -246,6 +313,7 @@ def verdict_line(result, problems):
     proved = sum(len(r["proved"]) for r in result.values())
     raw = sum(len(r["raw"]) for r in result.values())
     unread = sum(len(r["unread"]) for r in result.values())
+    problems = list(problems) + [f"{f}: {p}" for f, r in sorted(result.items()) for p in r.get("problems", [])]          # an unstable or empty loader is a PROBLEM, not a skipped file
     ok = not unread and not problems
     return (f"CONFIG AUDIT RESULT: {'PASSED' if ok else 'FAILED'}: {files} yaml file(s) checked, {keys} key(s): {proved} proved read by a loader (changing it changed what the loader decided), {raw} read from the parsed file by a named module, "
             f"{unread} NOT READ by any code; {len(problems)} raw-read claim(s) that the named module does not support" + ("" if ok else " (the build must not claim these settings work until they are wired)"))
@@ -257,6 +325,7 @@ def main():
     print(verdict_line(result, problems))
     for line in summary_lines(result):
         print(line)
+    problems = problems + [f"{f}: {p}" for f, r in sorted(result.items()) for p in r.get("problems", [])]
     for line in problems:
         print(f"config sweep: !! {line}")
     return 1 if (any(r["unread"] for r in result.values()) or problems) else 0

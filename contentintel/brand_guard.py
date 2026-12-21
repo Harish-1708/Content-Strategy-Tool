@@ -331,12 +331,12 @@ def live_check_line(where, data_dir="data", brands_dir="brands"):
 
 def main(argv=None):
     a = list(argv if argv is not None else sys.argv[1:])
-    autofix = "--no-fix" not in a
+    autofix = "--fix" in a                                                                       # FOLLOW-UP 72 item 4: moving rows aside is an explicit act (--fix); the default run only scans and writes proposals, it never rewrites data (the daily schedule used to mutate by default)
     apply = "--apply-approved" in a
     readonly = "--read-only" in a
-    a = [x for x in a if x not in ("--no-fix", "--apply-approved", "--read-only")]
+    a = [x for x in a if x not in ("--fix", "--no-fix", "--apply-approved", "--read-only")]
     if a and a[0].startswith("--"):
-        print("usage: python -m contentintel.brand_guard [data_dir [brands_dir]] | --apply-approved [data_dir [brands_dir]] (also --no-fix, --read-only)")
+        print("usage: python -m contentintel.brand_guard [data_dir [brands_dir]] | --apply-approved [data_dir [brands_dir]] (also --fix to move wrong-brand rows aside, --read-only)")
         return 2
     data_dir = a[0] if a else "data"
     brands_dir = a[1] if len(a) > 1 else "brands"

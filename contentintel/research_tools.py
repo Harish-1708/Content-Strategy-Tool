@@ -263,6 +263,8 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
         trending_lane = list((kept or {}).get("trending", [])) if isinstance(kept, dict) else []          # the small capped lane of trending topics (never audience voice)
         run_entities = {}
         cookie_done = set()
+        if cookie_reader is not None:
+            cookie_reader.begin_brand(len(slugs) - n_slug)                                  # FOLLOW-UP 72 item 1: this brand's own counts and its share of the stored-session page load
         apify_lane, ledger = apify_all if args.mode in ("research", "competitors") and args.apify else (None, None)
         for topic, peers in jobs:
             discover_seeds = (_seed_keywords(args, store, slug) or VOICE.topics_for(brand, store, limit=3)) if args.mode == "discover" else []          # F27 2.2: DeFi and DudeRobe had NO seed phrase, so their Reddit discover asked nothing ('no phrase to ask'): the brand's own catalogue topics and name are the fallback
@@ -283,10 +285,21 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                 status = {**status, "reddit": f"{status['reddit']} -> {note}" if got else f"{status['reddit']} (the public archive had nothing on-topic either)"}
                 print(f"{slug}: discover: Reddit read failed ({status['reddit'].split(' ->')[0]}); {note}")
                 if not got and getattr(args, "apify", True) is not False:                          # F20 N10: the archive found nothing: the Reddit actor with the stored session is the next route
+                    from . import route_ladder as _RLd
+                    if VOICE.reddit_held():                                                        # FOLLOW-UP 72 item 1: the owner's hold on Reddit through Apify binds the discover lane too (it used to bypass it)
+                        print(f"{slug}: discover: the Reddit actor was not asked (Reddit through Apify is on hold by the owner's decision); the free public archive was the answer")
+                else:
+                    _RLd = None
+                if _RLd is not None and not got and not VOICE.reddit_held():
+                    _RLd.note_route("archive")                                                     # the free routes really tried before the actor
+                    _RLd.set_trigger(_RLd.voice_reddit_trigger({"reddit": str(status.get("reddit") or "").split(" ")[0]}, VOICE.reddit_lane()) or "EMPTY_UNREADABLE")
                     from . import apify as AP2
                     raw_pool = AP2.build_apify(environ if environ is not None else os.environ) if actor_pool is None else actor_pool
                     pool = AP2.capped(raw_pool, store, now, _collect_apify_cap(args), "voice")
-                    got2, note2 = VOICE.actor_discover(discover_seeds, pool, VOICE.reddit_session_tokens(environ if environ is not None else os.environ))
+                    try:
+                        got2, note2 = VOICE.actor_discover(discover_seeds, pool, VOICE.reddit_session_tokens(environ if environ is not None else os.environ))
+                    finally:
+                        _RLd.end_lane()
                     items = list(items) + got2
                     spent = AP2.settle_items(raw_pool, store, now, 0, "the Reddit actor in discover")
                     print(f"{slug}: discover: {note2}" + (f"; {spent}" if spent else ""))
@@ -334,21 +347,30 @@ def run_voice(args, store, now, *, get=default_get, runner=subprocess.run, envir
                     if cookie_reader is not None:                                                  # the cookie asks already ran before the gather above; Apify below runs only on the classified trouble they recorded
                         apify_lane.cookie_first = cookie_reader.apify_trigger
                     gate_blocked = False
-                    try:                                                                           # FOLLOW-UP 71 item 9: every Voice read gets its own gateway decision (own reserve, the SHARED surplus room, what other features lend); a blocked read makes no Apify call and says so
+                    try:                                                                           # FOLLOW-UP 71 item 9 / 72 item 9: every Voice read gets its own gateway decision (own reserve, the SHARED surplus room, what other features lend) and it is ENFORCED: the read is cut to what the gateway allows, the borrow is recorded, and a decision that cannot be made means NO read (fail closed)
                         from . import apify_gateway as _GWv
                         _GWv.set_feature("voice")
                         _dec = _GWv.preflight("voice", int(share or apify_lane.room() or 0), ledger.usage, now[:7], now[:10])
                         print(f"{slug}: {_dec.line}")
                         gate_blocked = bool(_dec.blocked)
-                    except Exception as _exc:                                                      # noqa: BLE001 - a status decision never fails the run
-                        print(f"{slug}: apify gateway decision for this Voice read could not be made ({type(_exc).__name__}): the lane's own per-run and monthly limits stand")
+                        if not gate_blocked:
+                            share = min(int(share or apify_lane.room() or 0), int(_dec.allowed))
+                            apify_lane.gateway_from_reserve = int(_dec.from_reserve)
+                            apify_lane.gateway_allowed = int(_dec.allowed)
+                    except Exception as _exc:                                                      # noqa: BLE001 - fail closed
+                        print(f"{slug}: apify gateway decision for this Voice read could not be made ({type(_exc).__name__}): the read is NOT made (a gateway that cannot decide does not let money be spent)")
+                        gate_blocked = True
                     if gate_blocked:
                         print(f"{slug}: Apify NOT asked for {ask!r}: the gateway has no room for the voice feature (the cookie, free and browser routes answered)")
                         continue
+                    _before = apify_lane.spent_this_run
                     try:
                         extra, notes = apify_lane.run(ask, share=share, entity=entity, reddit_backup=VOICE.reddit_wanted(status))          # Reddit's Apify actor: research.yaml apify.reddit_lane (always by default; backup = only when the public search failed)
                     finally:
                         _RL.end_lane()                                                             # FOLLOW-UP 58: Voice's per-source reasons end with the ask: nothing leaks into the next lane
+                        _read_now = apify_lane.spent_this_run - _before
+                        if _read_now > apify_lane.gateway_from_reserve:
+                            _GWv.note_borrow("voice", _read_now - apify_lane.gateway_from_reserve)       # FOLLOW-UP 72 item 9: what was read beyond Voice's own reserve is a BORROW and is counted against the per-run borrow cap
                     store.save_usage(ledger.usage)                                         # saved after every ask: spent is spent, whatever happens next
                     for note in notes:
                         print(f"{slug}: {note}")
