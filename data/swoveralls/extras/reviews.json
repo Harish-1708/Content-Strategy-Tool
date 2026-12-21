@@ -11,9 +11,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "comfyalls-bca": {
    "app": "apid.juniphq.com (found from the page)",
@@ -26,9 +26,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "comfyalls-forest-green-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -41,9 +41,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "comfyalls-midnight-black-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -56,9 +56,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "comfyalls-navy-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -71,9 +71,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "corduroy-swoveralls-bordeaux": {
    "app": "apid.juniphq.com (found from the page)",
@@ -86,9 +86,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "corduroy-swoveralls-forest-green-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -101,24 +101,24 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "corduroy-swoveralls-forest-green-sample-sale": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, app.consentmo.com, clickcontext-ingest.clickcontext.workers.dev, api-v2.getripple.ai and none of its JSON answers held a list of reviews; read on 10 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called api-v2.getripple.ai, b.applovin.com, kp-9dfa-api.klickly.com, otlp-http-production.shopifysvc.com, shop.app, d1y4yqugo2tfyu.cloudfront.net, app.consentmo.com, api.loopreturns.com and none of its JSON answers held a list of reviews; read on 11 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "grid-fleece-swoveralls-glacier-navy": {
    "app": "apid.juniphq.com (found from the page)",
@@ -131,9 +131,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "grid-fleece-swoveralls-moss": {
    "app": "apid.juniphq.com (found from the page)",
@@ -146,9 +146,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "kids-swoveralls-forest-green-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -161,9 +161,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "kids-swoveralls-gooble-search": {
    "app": "apid.juniphq.com (found from the page)",
@@ -176,9 +176,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "kids-swoveralls-kammy-kubes": {
    "app": "apid.juniphq.com (found from the page)",
@@ -191,9 +191,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "kids-swoveralls-light-heather-grey-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -206,9 +206,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "kids-swoveralls-midnight-black-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -221,9 +221,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "kids-swoveralls-navy-1": {
    "app": "apid.juniphq.com (found from the page)",
@@ -236,9 +236,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "sidekick-crew-dancing-skeletons-fog-grey": {
    "complete": true,
@@ -353,34 +353,34 @@
    "topup_at": "2026-11-27T05:20:45Z"
   },
   "supercomf-topo": {
-   "app": "Judge.me",
-   "attempts": 8,
+   "app": "apid.juniphq.com (found from the page)",
+   "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 0,
-   "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, api-v2.getripple.ai, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, app.consentmo.com, clickcontext-ingest.clickcontext.workers.dev and none of its JSON answers held a list of reviews; read on 8 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
-   "pages": 0,
+   "found": 3,
+   "id_source": "the page's own request",
+   "note": "",
+   "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "supercomf-winter-fleece": {
-   "app": "Judge.me",
-   "attempts": 8,
+   "app": "apid.juniphq.com (found from the page)",
+   "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 0,
-   "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called api-v2.getripple.ai, b.applovin.com, kp-9dfa-api.klickly.com, otlp-http-production.shopifysvc.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, app.consentmo.com and none of its JSON answers held a list of reviews; read on 8 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
-   "pages": 0,
+   "found": 3,
+   "id_source": "the page's own request",
+   "note": "",
+   "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-black-white-stripes": {
    "app": "apid.juniphq.com (found from the page)",
@@ -393,9 +393,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-blue-white-stripe": {
    "app": "apid.juniphq.com (found from the page)",
@@ -408,9 +408,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-boobies": {
    "app": "apid.juniphq.com (found from the page)",
@@ -423,9 +423,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-buffalo-plaid": {
    "app": "apid.juniphq.com (found from the page)",
@@ -438,9 +438,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-campfire": {
    "app": "apid.juniphq.com (found from the page)",
@@ -451,11 +451,11 @@
    "found": 15,
    "id_source": "the page's own request",
    "note": "",
-   "pages": 1,
+   "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-cat": {
    "app": "apid.juniphq.com (found from the page)",
@@ -468,9 +468,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-cosmic": {
    "app": "apid.juniphq.com (found from the page)",
@@ -483,9 +483,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-dancing-skeletons": {
    "app": "apid.juniphq.com (found from the page)",
@@ -498,9 +498,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-dark-athletic-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -513,9 +513,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-dino-forest-green": {
    "app": "apid.juniphq.com (found from the page)",
@@ -523,14 +523,14 @@
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 4,
+   "found": 5,
    "id_source": "the page's own request",
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-dino-print": {
    "app": "apid.juniphq.com (found from the page)",
@@ -538,14 +538,14 @@
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 3,
+   "found": 5,
    "id_source": "the page's own request",
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-dog-days": {
    "app": "apid.juniphq.com (found from the page)",
@@ -558,9 +558,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-duck-camo-2": {
    "app": "apid.juniphq.com (found from the page)",
@@ -573,9 +573,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-forest-green": {
    "app": "apid.juniphq.com (found from the page)",
@@ -588,9 +588,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-garden-party": {
    "app": "apid.juniphq.com (found from the page)",
@@ -603,9 +603,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-gift-card": {
    "app": "apid.juniphq.com (found from the page)",
@@ -618,9 +618,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-gooble-search": {
    "app": "apid.juniphq.com (found from the page)",
@@ -633,9 +633,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-heather-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -648,9 +648,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-kammy-kubes": {
    "app": "apid.juniphq.com (found from the page)",
@@ -663,9 +663,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-midnight-black": {
    "app": "apid.juniphq.com (found from the page)",
@@ -678,9 +678,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-nasa": {
    "app": "apid.juniphq.com (found from the page)",
@@ -693,9 +693,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-navy": {
    "app": "apid.juniphq.com (found from the page)",
@@ -708,9 +708,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-navy-gold-stripe": {
    "app": "apid.juniphq.com (found from the page)",
@@ -723,9 +723,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-nightshade-plum": {
    "app": "apid.juniphq.com (found from the page)",
@@ -753,24 +753,24 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-personalization": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, api-v2.getripple.ai, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, app.consentmo.com, clickcontext-ingest.clickcontext.workers.dev and none of its JSON answers held a list of reviews; read on 10 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, d1y4yqugo2tfyu.cloudfront.net, api-v2.getripple.ai, api.loopreturns.com, b.applovin.com, app.consentmo.com, otlp-http-production.shopifysvc.com and none of its JSON answers held a list of reviews; read on 11 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-red-white-stripe": {
    "app": "apid.juniphq.com (found from the page)",
@@ -783,9 +783,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-something-90s": {
    "app": "apid.juniphq.com (found from the page)",
@@ -798,9 +798,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swoveralls-trash-pandas": {
    "app": "apid.juniphq.com (found from the page)",
@@ -813,9 +813,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swovie-shorts-color-riot": {
    "app": "apid.juniphq.com (found from the page)",
@@ -828,9 +828,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swovie-shorts-dark-athletic-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -843,9 +843,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swovie-shorts-forest-green": {
    "app": "apid.juniphq.com (found from the page)",
@@ -858,9 +858,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swovie-shorts-garden-party": {
    "app": "apid.juniphq.com (found from the page)",
@@ -873,9 +873,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swovie-shorts-light-heather-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -888,9 +888,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swovie-shorts-midnight-black": {
    "app": "apid.juniphq.com (found from the page)",
@@ -903,9 +903,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "swovie-shorts-navy": {
    "app": "apid.juniphq.com (found from the page)",
@@ -918,39 +918,39 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-free-your-waistband-beanie-black": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, b.applovin.com, api.loopreturns.com, app.consentmo.com, clickcontext-ingest.clickcontext.workers.dev, otlp-http-production.shopifysvc.com and none of its JSON answers held a list of reviews; read on 10 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, api-v2.getripple.ai, b.applovin.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, otlp-http-production.shopifysvc.com, api.loopreturns.com, app.consentmo.com and none of its JSON answers held a list of reviews; read on 11 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-free-your-waistband-beanie-sunglow": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called b.applovin.com, otlp-http-production.shopifysvc.com, kp-9dfa-api.klickly.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api-v2.getripple.ai, api.loopreturns.com, app.consentmo.com and none of its JSON answers held a list of reviews; read on 10 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, api-v2.getripple.ai, shop.app, d1y4yqugo2tfyu.cloudfront.net, b.applovin.com, app.consentmo.com, api.loopreturns.com, otlp-http-production.shopifysvc.com and none of its JSON answers held a list of reviews; read on 11 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-free-your-waistband-hat": {
    "app": "apid.juniphq.com (found from the page)",
@@ -963,24 +963,24 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-good-at-naps-hat": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api.loopreturns.com, otlp-http-production.shopifysvc.com, app.consentmo.com, clickcontext-ingest.clickcontext.workers.dev and none of its JSON answers held a list of reviews; read on 10 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, api-v2.getripple.ai, b.applovin.com, app.consentmo.com, api.loopreturns.com, otlp-http-production.shopifysvc.com and none of its JSON answers held a list of reviews; read on 11 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-sidekick-tee-copy-copy": {
    "complete": true,
@@ -1008,21 +1008,21 @@
   },
   "yo-gabba-gabba-patches-by-ecostiks": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, d1y4yqugo2tfyu.cloudfront.net, shop.app, app.consentmo.com, api.loopreturns.com, b.applovin.com, clickcontext-ingest.clickcontext.workers.dev, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews; read on 10 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
+   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, api-v2.getripple.ai, otlp-http-production.shopifysvc.com, shop.app, d1y4yqugo2tfyu.cloudfront.net, api.loopreturns.com, app.consentmo.com and none of its JSON answers held a list of reviews; read on 11 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   }
  },
- "count": 307,
+ "count": 320,
  "counters_corrected": {
   "at": "2026-12-11T09:36:20Z",
   "now": {
@@ -2340,6 +2340,149 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-d64bae0d"
+  },
+  {
+   "body": "Love it!!! It fits like it feels. Just like a dream",
+   "date": "2026-12-21",
+   "handle": "swoveralls-black-white-stripes",
+   "id": "RV-cca09f62",
+   "rating": 5,
+   "reviewer": "erez",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "Love it!!! It fits...",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15346069864559/reviews?page_size=15&has_media=true&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "Legs are a little short and its too large through the torso and behind area. Fit makes me look like an amorphous blob. Material is soft tho",
+   "date": "2026-12-20",
+   "handle": "supercomf-topo",
+   "id": "RV-828f7090",
+   "rating": 2,
+   "reviewer": "Joseph",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "amorphous blob",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15347017515119/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "Soft, comfy, cozy! Perfect for lounging at home for me.",
+   "date": "2026-12-20",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-195b9b5c",
+   "rating": 5,
+   "reviewer": "Kristin",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "Soft, comfy, cozy! Perfect...",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15347005325423/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "Brilliant design and color, I now have three pair and will probably buy more in time. My wife is waiting for the Garden Party re-run. These things are super comfortable.",
+   "date": "2026-12-20",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-15ffb17b",
+   "rating": 5,
+   "reviewer": "CHRISTOPHER",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "Brilliant color and comfort.",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15607981703279/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "The most comfy item I own! The print is perfection and the sizing is good. If you really are in-between sizes size up these are snug but super comfy! Love these soo much!",
+   "date": "2026-12-19",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-ea913a05",
+   "rating": 5,
+   "reviewer": "Mary",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "Dinoriffic!!!",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15607977312367/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "I absolutely love these Corduroy Swoveralls in Bordeaux! The color is beautiful, rich, and perfect for a stylish everyday look. The corduroy fabric feels soft and comfortable, and the fit in size M is lovely. They are easy to style with different tops and perfect for casual outings. Overall, a great combination of comfort, quality, and style. Definitely a cute addition to my wardrobe! ❤️",
+   "date": "2026-12-17",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-7631d6d7",
+   "rating": 5,
+   "reviewer": "Zeel",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "Stylish, Comfortable & Super Cute!",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15347005489263/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "Best Swoveralls to date! So thick, so fluffy inside! I need the thick fleece in so many more colors! I absofigginlutely LOVE these and plan on living in them for the near future, I will wear these out so now I just need to pick up another pair so I'm never without. Thank you Swoveralls for all that you do and keep up the amazing work. Free the waistband!",
+   "date": "2026-12-16",
+   "handle": "supercomf-topo",
+   "id": "RV-c578f142",
+   "rating": 5,
+   "reviewer": "Justin",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "Sooooo Thicc, fluffy, and warmer than a full body hug.",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15347017515119/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "very comfy",
+   "date": "2026-12-15",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-ab020fe1",
+   "rating": 5,
+   "reviewer": "Kindra",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "very comfy",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15607977312367/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "Swovies are the best uniforms EVER, for both kids AND adults! Classy enough to vamp up with a cute sweater underneath, or just throw on your favorite sweatshirt instead, and \"slouch on the couch\", as our little family likes to call it!",
+   "date": "2026-12-14",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-af1469b5",
+   "rating": 5,
+   "reviewer": "Shelley",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "** !!SWOVIES FOR PRESIDENT!! **",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15607981703279/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "So comfy! They fit a little different than my overalls version I have but I still love them. My only complaint as a short girly is that the legs are really long on me. I wish they were jogger cuff. This definitely won’t stop me from wearing them though",
+   "date": "2026-12-14",
+   "handle": "comfyalls-90s",
+   "id": "RV-6be19d8f",
+   "rating": 5,
+   "reviewer": "Bailey",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "So comfy!",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15347013517423/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "My husband got me the Color Riot swoveralls and they are the truest personification of my personality. Vividly colorful and wonderfully soft. I wear them any time I'm going to be around children. I am a technicolor Miss Rachel and I've never felt better.",
+   "date": "2026-12-14",
+   "handle": "swoveralls-black-white-stripes",
+   "id": "RV-1bd8b3cb",
+   "rating": 5,
+   "reviewer": "Kyley",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "I've never felt more like myself.",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15346069864559/reviews?page_size=15&has_media=true&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "Love the design! They rock! Super comfy, as usual!",
+   "date": "2026-12-13",
+   "handle": "supercomf-topo",
+   "id": "RV-a2632c34",
+   "rating": 5,
+   "reviewer": "Kevin",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "Love the design! They...",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15347017515119/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "Love this outfit! Have gotten many compliments and super comfy. Free the waistband!",
+   "date": "2026-12-11",
+   "handle": "swoveralls-black-white-stripes",
+   "id": "RV-09400d86",
+   "rating": 5,
+   "reviewer": "Sarah",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "These are amazing",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15346069864559/reviews?page_size=15&has_media=true&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
   },
   {
    "body": "Super comfortable and they fit great!",
@@ -4629,7 +4772,7 @@
   "apid.juniphq.com (found by watching the product page's own requests)",
   "the rendered product page itself (reviews written into the page, no app request)"
  ],
- "updated": "2026-12-10T13:03:01Z",
+ "updated": "2026-12-21T03:38:42Z",
  "whitespace_only_changed": 24,
  "widget_header_dropped": 56,
  "widget_labels_stripped": 188

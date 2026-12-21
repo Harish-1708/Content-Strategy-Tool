@@ -26,18 +26,18 @@
   },
   "duderobe-personalization": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, www.affirm.com, b.applovin.com, ct.pinterest.com, features.affirm.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called www.affirm.com, features.affirm.com, kp-9dfa-api.klickly.com, shop.app, b.applovin.com, app.consentmo.com, otlp-http-production.shopifysvc.com, ct.pinterest.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "gift-card-1": {
    "app": "Judge.me",
@@ -50,22 +50,22 @@
    "note": "",
    "pages": 1,
    "product_id": "7009053737041",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "indoorcamo": {
    "app": "Judge.me",
    "attempts": 0,
    "browser_checked": true,
-   "claimed_total": 2532,
+   "claimed_total": 2542,
    "complete": false,
-   "found": 998,
+   "found": 996,
    "id_source": "the page's own product number",
-   "note": "page 101 repeated reviews already read from this product: stopped; other sort orders were tried: 1081 held now of the app's 2532; the review app says 2532 reviews, 1081 were read",
-   "pages": 110,
+   "note": "page 101 repeated reviews already read from this product: stopped; other sort orders were tried: 1089 held now of the app's 2542 (star filters were tried too: unproven live); the review app says 2542 reviews, 1089 were read",
+   "pages": 101,
    "product_id": "9916033073438",
-   "read_at": "2026-12-20T12:43:54Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
    "topup_at": "2026-12-02T19:08:30Z"
   },
@@ -104,9 +104,9 @@
    "note": "",
    "pages": 1,
    "product_id": "8927175672094",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "luxury-mens-hooded-bathrobe": {
    "app": "Judge.me",
@@ -116,12 +116,12 @@
    "complete": true,
    "found": 1,
    "id_source": "the page's own product number",
-   "note": "the app's total (2483) is the same one it gave indoorcamo: a store-wide count, not this product's own, so it is not held against this product",
+   "note": "the app's total (2542) is the same one it gave indoorcamo: a store-wide count, not this product's own, so it is not held against this product",
    "pages": 2,
    "product_id": "1363889356843",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "one-second-flannel": {
    "app": "Judge.me",
@@ -134,24 +134,24 @@
    "note": "",
    "pages": 1,
    "product_id": "9984465994014",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "pants": {
    "app": "Judge.me",
    "attempts": 0,
    "browser_checked": true,
-   "claimed_total": 344,
+   "claimed_total": 357,
    "complete": true,
-   "found": 10,
+   "found": 30,
    "id_source": "the page's own product number",
-   "note": "340 reviews with text are held of the app's 344 (the other 4 are ratings with no text, which are not kept)",
-   "pages": 1,
+   "note": "353 reviews with text are held of the app's 357 (the other 4 are ratings with no text, which are not kept)",
+   "pages": 3,
    "product_id": "711287898155",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "reversible-hoodie-f25": {
    "app": "Judge.me",
@@ -164,22 +164,22 @@
    "note": "",
    "pages": 1,
    "product_id": "9747382927646",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "shorts": {
    "app": "Judge.me",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 287,
-   "complete": true,
-   "found": 287,
+   "complete": false,
+   "found": 10,
    "id_source": "the page's own product number",
-   "note": "",
-   "pages": 29,
+   "note": "the review app says 287 reviews, 280 were read",
+   "pages": 1,
    "product_id": "711295500331",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
    "topup_at": "2026-12-10T13:03:01Z"
   },
@@ -187,35 +187,50 @@
    "app": "Judge.me",
    "attempts": 0,
    "browser_checked": true,
-   "claimed_total": 7,
+   "claimed_total": 8,
    "complete": true,
-   "found": 7,
+   "found": 8,
    "id_source": "the page's own product number",
    "note": "",
    "pages": 1,
    "product_id": "10084653662494",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-couch-setup-bundle": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, shop.app, app.consentmo.com, ct.pinterest.com, www.affirm.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, b.applovin.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, otlp-http-production.shopifysvc.com, ct.pinterest.com, www.affirm.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-couple-bundle-1": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
+   "browser_checked": true,
+   "claimed_total": 0,
+   "complete": true,
+   "found": 0,
+   "id_source": "",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called b.applovin.com, kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, ct.pinterest.com, www.affirm.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "pages": 0,
+   "product_id": "",
+   "read_at": "2026-12-21T03:38:42Z",
+   "shared_with": "",
+   "topup_at": "2026-12-21T03:38:42Z"
+  },
+  "the-dad-littledude-bundle": {
+   "app": "Judge.me",
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
@@ -224,39 +239,24 @@
    "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called b.applovin.com, kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, ct.pinterest.com, tag.tvads.ai and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
-  },
-  "the-dad-littledude-bundle": {
-   "app": "Judge.me",
-   "attempts": 10,
-   "browser_checked": true,
-   "claimed_total": 0,
-   "complete": true,
-   "found": 0,
-   "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, ct.pinterest.com, www.affirm.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
-   "pages": 0,
-   "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
-   "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-family-bundle-1": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, ct.pinterest.com, tag.tvads.ai and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, shop.app, app.consentmo.com, ct.pinterest.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, tag.tvads.ai, www.affirm.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-hef-luxury-smoking-robe-by-duderobe": {
    "app": "Judge.me",
@@ -266,42 +266,42 @@
    "complete": true,
    "found": 1,
    "id_source": "the page's own product number",
-   "note": "the app's total (2483) is the same one it gave indoorcamo: a store-wide count, not this product's own, so it is not held against this product",
+   "note": "the app's total (2542) is the same one it gave indoorcamo: a store-wide count, not this product's own, so it is not held against this product",
    "pages": 2,
    "product_id": "9904126296350",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-mom-me-bundle": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called kp-9dfa-api.klickly.com, b.applovin.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, ct.pinterest.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, tag.tvads.ai and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called www.affirm.com, kp-9dfa-api.klickly.com, features.affirm.com, b.applovin.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, ct.pinterest.com and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-sherobe": {
    "app": "Judge.me",
    "attempts": 0,
    "browser_checked": true,
-   "claimed_total": 46,
+   "claimed_total": 49,
    "complete": true,
    "found": 20,
    "id_source": "the page's own product number",
    "note": "",
    "pages": 2,
    "product_id": "10055698743582",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-ufc-duderobe-black": {
    "complete": false,
@@ -332,18 +332,18 @@
   },
   "the-whole-house-bundle": {
    "app": "Judge.me",
-   "attempts": 10,
+   "attempts": 11,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 0,
    "id_source": "",
-   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called b.applovin.com, kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws, ct.pinterest.com, tag.tvads.ai and none of its JSON answers held a list of reviews: this product has no reviews in the app",
+   "note": "Judge.me: its first page holds no reviews for this product; Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called b.applovin.com, kp-9dfa-api.klickly.com, shop.app, app.consentmo.com, otlp-http-production.shopifysvc.com, ct.pinterest.com, tag.tvads.ai, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews: this product has no reviews in the app",
    "pages": 0,
    "product_id": "",
-   "read_at": "2026-12-10T13:03:01Z",
+   "read_at": "2026-12-21T03:38:42Z",
    "shared_with": "",
-   "topup_at": "2026-12-10T13:03:01Z"
+   "topup_at": "2026-12-21T03:38:42Z"
   },
   "the-whole-outfit": {
    "complete": true,
@@ -380,9 +380,75 @@
    "topup_at": "2026-11-27T05:20:45Z"
   }
  },
- "count": 1849,
+ "count": 1872,
  "note": "customer reviews kept word for word, so a brief can quote them and be checked (never an email address or an IP address)",
  "reviews": [
+  {
+   "body": "Gifted these to my sons and daughter in-laws. They all love them",
+   "date": "2026-12-21",
+   "handle": "indoorcamo",
+   "id": "RV-de5da3ac",
+   "rating": 5,
+   "reviewer": "Christmas",
+   "source": "judge.me widget on the product page",
+   "title": "Gifted these to my sons and daughter in-laws",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Thin and the waistband is huge and hard to cinch.",
+   "date": "2026-12-21",
+   "handle": "pants",
+   "id": "RV-75730be7",
+   "rating": 1,
+   "reviewer": "Melissa",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/pants"
+  },
+  {
+   "body": "My husband likes to wear a robe after his shower. He loves this one. He says it’s really comfy and likes the banded sleeves and attached belt.",
+   "date": "2026-12-21",
+   "handle": "indoorcamo",
+   "id": "RV-5e848070",
+   "rating": 5,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget on the product page",
+   "title": "He loves it!",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "The robes are cheaply made and very short. I am sending them back! So disappointed",
+   "date": "2026-12-21",
+   "handle": "indoorcamo",
+   "id": "RV-4d5b0e9a",
+   "rating": 1,
+   "reviewer": "Melissa",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "It’s ok. A robe made of a t-shirt.",
+   "date": "2026-12-20",
+   "handle": "indoorcamo",
+   "id": "RV-df6578bd",
+   "rating": 4,
+   "reviewer": "Yaniv",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Love it, so and comfy",
+   "date": "2026-12-20",
+   "handle": "indoorcamo",
+   "id": "RV-c0c57e17",
+   "rating": 5,
+   "reviewer": "JOSE COLON",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
   {
    "body": "Son in Law is going to love it. Great quality!!",
    "date": "2026-12-20",
@@ -390,6 +456,28 @@
    "id": "RV-af8ca4ab",
    "rating": 5,
    "reviewer": "Debra",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I received the robes in a timely manner and love the quality. They are Christmas presents, so I have not gifted them yet to see the guys’ responses, but I feel certain they will love them.",
+   "date": "2026-12-20",
+   "handle": "indoorcamo",
+   "id": "RV-69f1b0db",
+   "rating": 5,
+   "reviewer": "Lana Shewmaker",
+   "source": "judge.me widget (all review pages)",
+   "title": "Love the quality!",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Love them",
+   "date": "2026-12-20",
+   "handle": "indoorcamo",
+   "id": "RV-36d62372",
+   "rating": 5,
+   "reviewer": "Byron",
    "source": "judge.me widget on the product page",
    "title": "",
    "url": "https://duderobe.com/products/indoorcamo"
@@ -404,6 +492,17 @@
    "source": "judge.me widget on the product page",
    "title": "",
    "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "My husband loves his new pants from Dude Robe! They’re so soft and comfortable, he’s always wearing them!",
+   "date": "2026-12-18",
+   "handle": "pants",
+   "id": "RV-ca91be2f",
+   "rating": 5,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget on the product page",
+   "title": "My husband loves his new pants from Dude Robe!",
+   "url": "https://duderobe.com/products/pants"
   },
   {
    "body": "the robes seem to be very nice..I’ll know better once the men for whom the robes were ordered open them on Christmas Day.",
@@ -426,6 +525,17 @@
    "source": "judge.me widget on the product page",
    "title": "",
    "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "What goes better with a duderobe than dudepants? This is my son's go to outfit for his after work shower, up north in the cold weather! Very comfy.",
+   "date": "2026-12-18",
+   "handle": "pants",
+   "id": "RV-78500a9e",
+   "rating": 5,
+   "reviewer": "Connie White",
+   "source": "judge.me widget on the product page",
+   "title": "My son loves the pants!",
+   "url": "https://duderobe.com/products/pants"
   },
   {
    "body": "Love the robe and pants combo.",
@@ -461,6 +571,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "Just okay. Wish they weren’t so baggy",
+   "date": "2026-12-18",
+   "handle": "pants",
+   "id": "RV-2e79e5af",
+   "rating": 3,
+   "reviewer": "Greg",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/pants"
+  },
+  {
    "body": "Love the robe!",
    "date": "2026-12-18",
    "handle": "indoorcamo",
@@ -472,6 +593,39 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "like these alot",
+   "date": "2026-12-17",
+   "handle": "pants",
+   "id": "RV-ee733037",
+   "rating": 5,
+   "reviewer": "Roy",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/pants"
+  },
+  {
+   "body": "A birthday gift for my husband and he loves it. It fit really good and very comfortable. Great quality and I love the belt stays attached.",
+   "date": "2026-12-17",
+   "handle": "pants",
+   "id": "RV-e00a0282",
+   "rating": 5,
+   "reviewer": "Cynthia Goffinet",
+   "source": "judge.me widget on the product page",
+   "title": "The perfect gift",
+   "url": "https://duderobe.com/products/pants"
+  },
+  {
+   "body": "Best robes! Bought several in the last couple years and this will be the last one. I’ll be a return customer as long as the quality remains. It was a present but I couldn’t wait (also bought a duderobe!) Laundered well! Love them!",
+   "date": "2026-12-17",
+   "handle": "the-sherobe",
+   "id": "RV-c7d8f655",
+   "rating": 5,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget on the product page",
+   "title": "Couldn't wait for Christmas!",
+   "url": "https://duderobe.com/products/the-sherobe"
+  },
+  {
    "body": "Excellent robe. My husband loves it!",
    "date": "2026-12-17",
    "handle": "indoorcamo",
@@ -481,6 +635,17 @@
    "source": "judge.me widget (all review pages)",
    "title": "",
    "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Quality and comfort are great",
+   "date": "2026-12-17",
+   "handle": "pants",
+   "id": "RV-9c44a9d4",
+   "rating": 4,
+   "reviewer": "Robert C Strain",
+   "source": "judge.me widget on the product page",
+   "title": "Comfortable",
+   "url": "https://duderobe.com/products/pants"
   },
   {
    "body": "Love everything!! So does he!",
@@ -626,6 +791,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "I bought my first pair because of a TV deal. Like them so much, I ordered two more.",
+   "date": "2026-12-15",
+   "handle": "pants",
+   "id": "RV-340a093d",
+   "rating": 5,
+   "reviewer": "Anonymous",
+   "source": "judge.me widget on the product page",
+   "title": "Great Sweat Pants",
+   "url": "https://duderobe.com/products/pants"
+  },
+  {
    "body": "Answering this will be easier for me after Xmas day when I deliver to grandchildren. As I said to you prior Four of them are 6’3 and over. If they don’t for them I would love to know how this will get resolved. I’m hoping they will fit as I think they are great. Please resend this survey to me again in a couple of weeks",
    "date": "2026-12-15",
    "handle": "indoorcamo",
@@ -670,6 +846,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "I’m sorry I’m giving these out his presents . I can’t answer this question at this time. I will answer them after Christmas.",
+   "date": "2026-12-14",
+   "handle": "pants",
+   "id": "RV-bd81f6ed",
+   "rating": 5,
+   "reviewer": "Christine Gigi",
+   "source": "judge.me widget on the product page",
+   "title": "Dude pants",
+   "url": "https://duderobe.com/products/pants"
+  },
+  {
    "body": "The robes and blanket are very nice, but they did not ship the pants, so only partially received",
    "date": "2026-12-14",
    "handle": "indoorcamo",
@@ -692,6 +879,39 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "The SheRobe",
+   "date": "2026-12-14",
+   "handle": "the-sherobe",
+   "id": "RV-9be714df",
+   "rating": 5,
+   "reviewer": "Tony Pignatiello",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/the-sherobe"
+  },
+  {
+   "body": "Missing from my shipment even though the packing slip reflects they should be in the package",
+   "date": "2026-12-14",
+   "handle": "pants",
+   "id": "RV-847909d7",
+   "rating": 1,
+   "reviewer": "Kevin",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/pants"
+  },
+  {
+   "body": "Nice",
+   "date": "2026-12-14",
+   "handle": "the-brothrow",
+   "id": "RV-802df33b",
+   "rating": 3,
+   "reviewer": "Kevin",
+   "source": "judge.me widget on the product page",
+   "title": "",
+   "url": "https://duderobe.com/products/the-brothrow"
+  },
+  {
    "body": "Can’t seem to navigate an exchange. There is no human customer service and the automated is lacking.",
    "date": "2026-12-14",
    "handle": "indoorcamo",
@@ -701,6 +921,17 @@
    "source": "judge.me widget (all review pages)",
    "title": "",
    "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "Good quality",
+   "date": "2026-12-14",
+   "handle": "pants",
+   "id": "RV-5cc099b2",
+   "rating": 4,
+   "reviewer": "Loren",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/pants"
   },
   {
    "body": "Sage green is a really awful color!",
@@ -758,6 +989,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "Great gifts for the dude who has it all!",
+   "date": "2026-12-13",
+   "handle": "pants",
+   "id": "RV-17276884",
+   "rating": 5,
+   "reviewer": "Jeanne",
+   "source": "judge.me widget (all review pages)",
+   "title": "",
+   "url": "https://duderobe.com/products/pants"
+  },
+  {
    "body": "Very soft and comfy.",
    "date": "2026-12-12",
    "handle": "indoorcamo",
@@ -778,6 +1020,17 @@
    "source": "judge.me widget on the product page",
    "title": "",
    "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "I gave pants to my husband and he put them on and loved them. Comfortable, warm. fit great. Look good. Dude robes have awesome, products, made with sturdy material, made to last,yet soft and comfortable. Great to lounge in.",
+   "date": "2026-12-11",
+   "handle": "pants",
+   "id": "RV-1d4cf654",
+   "rating": 5,
+   "reviewer": "Jeannette Rosenkranz",
+   "source": "judge.me widget (all review pages)",
+   "title": "Great comfortable pant",
+   "url": "https://duderobe.com/products/pants"
   },
   {
    "body": "I love the robe, the fabric is a great weight, feels awesome, and for once I have a robe that fits me",
@@ -1024,6 +1277,17 @@
    "url": "https://duderobe.com/products/indoorcamo"
   },
   {
+   "body": "Great concept. Way too small to be comfortable lounging around the house. My husband is an XL, so maybe I should’ve gotten the 2XL instead of the L/XL. But it fit like a S/M. I got it personalized so I can’t return it. And I don’t want to spend money on the next size up to see if it’s a better fit.",
+   "date": "2026-12-06",
+   "handle": "indoorcamo",
+   "id": "RV-5aed60fd",
+   "rating": 1,
+   "reviewer": "Heather",
+   "source": "judge.me widget (all review pages)",
+   "title": "Great concept but…",
+   "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
    "body": "When I ordered the robe they said they would be adding lounge pants. It wasn’t included",
    "date": "2026-12-06",
    "handle": "indoorcamo",
@@ -1232,6 +1496,17 @@
    "source": "judge.me widget on the product page",
    "title": "Itself a Dude Robe!",
    "url": "https://duderobe.com/products/indoorcamo"
+  },
+  {
+   "body": "…yeah, I don’t suggest doing that. I’m a medium in most robes but I ordered the large because reviews said to size up. The arms were a mile too long, no way I could’ve cooked with those sleeves. Just all around not proportional and way too big. I suggest ordering your usual size. I bought two more robes, I hope I picked the right sizes, they are gifts.",
+   "date": "2026-12-01",
+   "handle": "the-sherobe",
+   "id": "RV-58fddcf3",
+   "rating": 2,
+   "reviewer": "Francine Amiot",
+   "source": "judge.me widget on the product page",
+   "title": "I sized up as suggested…",
+   "url": "https://duderobe.com/products/the-sherobe"
   },
   {
    "body": "I purchased 2 of your robes as gifts for Christmas from your company and a week later the company had a sale that if you purchase a robe you get a pair of matching pants for free. I asked if they’d honor that offer to the robes I purchased and they said no because it wasn’t ordered during the free pants offer. Other companies would have honored the deal and sent me two pants no questions asked but instead they said no. I’m returning the tones out of spite for being a cheap company with no customer service appreciation. Don’t buy their stuff because if you do a week later they’ll have a better offer but won’t offer it to you. Dont do Duderobes. Go to old navy, macys air another store for your robes and matching pants",
@@ -5071,17 +5346,6 @@
    "title": "Cozy robe for dudes",
    "url": "https://duderobe.com/products/indoorcamo",
    "was": "RV-f9b9345f"
-  },
-  {
-   "body": ".",
-   "date": "2026-01-17",
-   "handle": "indoorcamo",
-   "id": "RV-ece91ac8",
-   "rating": 5,
-   "reviewer": "Margery Trodd",
-   "source": "judge.me widget (all review pages)",
-   "title": "Fantastic!!!",
-   "url": "https://duderobe.com/products/indoorcamo"
   },
   {
    "body": "My husband loved it. He just wished it was a little thicker",
@@ -12724,17 +12988,6 @@
    "id": "RV-712c21ed",
    "rating": 5,
    "reviewer": "Jason Underwood",
-   "source": "judge.me widget (all review pages)",
-   "title": "",
-   "url": "https://duderobe.com/products/indoorcamo"
-  },
-  {
-   "body": "👍",
-   "date": "2025-01-20",
-   "handle": "indoorcamo",
-   "id": "RV-6f7ac251",
-   "rating": 5,
-   "reviewer": "Judy Gullang",
    "source": "judge.me widget (all review pages)",
    "title": "",
    "url": "https://duderobe.com/products/indoorcamo"
@@ -21073,7 +21326,7 @@
   "judge.me widget on the product page",
   "the rendered product page itself (reviews written into the page, no app request)"
  ],
- "updated": "2026-12-20T12:43:54Z",
+ "updated": "2026-12-21T03:38:42Z",
  "whitespace_only_changed": 345,
- "widget_header_dropped": 28
+ "widget_header_dropped": 32
 }
