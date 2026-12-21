@@ -2376,3 +2376,60 @@ U127A = [
     ('u127-wire-valueuse', 'contentintel/wiring_audit.py', 'elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id in bind_mod:', 'elif False:', 'a module handed on as a value not a use'),
     ('u127-wire-deadkeys', 'contentintel/wiring_audit.py', '    dead_defs = _dead_keys()', '    dead_defs = set()', 'a write in dead code makes a claim'),
 ]
+
+
+U128A = [
+    # Follow-up 75 (v72): Groq caps, X scraper price, ten partly wired items
+    ('u128-groq-daycap', 'contentintel/ai/usage.py', 'd.get("by_model", {}).get(str(model), {}).get("requests", 0) + 1 > lim["model_requests_per_day"]', 'd.get("by_model", {}).get(str(model), {}).get("requests", 0) > lim["model_requests_per_day"] + 1000', 'the per-model day cap never reached'),
+    ('u128-groq-daycap-global', 'contentintel/ai/usage.py', 'd.get("by_model", {}).get(str(model), {}).get("requests", 0) + 1 > lim["model_requests_per_day"]', 'd["requests"] + 1 > lim["model_requests_per_day"]', 'the day cap counted for the whole provider, not per model'),
+    ('u128-groq-minute', 'contentintel/ai/pacing.py', 'return max(0.0, sent[len(sent) - int(cap)] + 60.0 - now) if len(sent) >= cap else 0.0', 'return 0.0', 'the per-model minute window never waits'),
+    ('u128-groq-minute-key', 'contentintel/ai/pacing.py', 'sent = self._msent.setdefault((provider.id, str(model)), deque())', 'sent = self._msent.setdefault((provider.id, ""), deque())', 'one minute window for all models of the provider'),
+    ('u128-audio-hour', 'contentintel/transcribe.py', 'if cap_h is not None and used_h + minutes > cap_h:', 'if False:', 'the hourly audio cap not checked'),
+    ('u128-audio-day', 'contentintel/transcribe.py', 'if cap_d is not None and used_d + minutes > cap_d:', 'if False:', 'the daily audio cap not checked'),
+    ('u128-audio-record', 'contentintel/transcribe.py', '                    _audio_note(shared_dir, wall(), minutes)', '                    pass', 'the minutes of a sent file not recorded'),
+    ('u128-audio-caps-hardcoded', 'contentintel/transcribe.py', '        return lim.get("audio_minutes_per_hour"), lim.get("audio_minutes_per_day")', '        return 30, 120', 'the audio caps written into the code, not read from the data'),
+    ('u128-x-price-date', 'contentintel/apify_budget.py', '"khadinakbar/x-tweet-scraper": [("2026-12-23", 0.0015)]', '"khadinakbar/x-tweet-scraper": [("2026-12-23", 0.002)]', 'the new per-tweet price not applied'),
+    ('u128-x-fee', 'contentintel/apify_budget.py', '("2026-12-23", 0.0012)]', '("2026-12-23", 0.00005)]', 'the new start fee not applied'),
+    ('u128-x-skip', 'contentintel/route_ladder.py', 'def empty_start_skip(actor, now_iso, *, data_dir=None, hours=12.0, fee_floor=0.001, calls=None):', 'def empty_start_skip(actor, now_iso, *, data_dir=None, hours=12.0, fee_floor=99.0, calls=None):', 'an empty-start probe is always started'),
+    ('u128-ctx-reset', 'contentintel/route_ladder.py', '    _CTX["needs"] = None                                                               # FOLLOW-UP 75 item 6', '    pass                                                               # FOLLOW-UP 75 item 6', 'a read inherits the claim of the one before'),
+    ('u128-persist-key', 'contentintel/apify_gateway.py', '_PERSISTED[_key] = len(_STEPS)', '_PERSISTED["x"] = len(_STEPS)', 'one shared counter for every data folder'),
+    ('u128-twin-order', 'contentintel/inspiration.py', '    pend_all = [q for q in _pend_ok if', '    pend_all = [q for q in _pend_ok[:1] if', 'the filter looks at one entry only'),
+    ('u128-guard-outcome', '.github/workflows/acceptance.yml', '                  raise ValueError("a step has no outcome")', '                  pass', 'a step record without an outcome read as fine'),
+    ('u128-nested-live', 'contentintel/wiring_audit.py', '                    live = parent_live and used', '                    live = parent_live', 'an unused closure counted as a live writer'),
+    ('u128-notes-vital', 'contentintel/reviews_cli.py', '    vital = [n for n in notes if any(k in n for k in key)]', '    vital = []', 'a ceiling note cut by the note limit'),
+    ('u128-chain-depth', 'contentintel/config_audit.py', 'return depth < 4 and any(', 'return depth < 1 and any(', 'only one helper hop followed'),
+]
+
+U128A += [
+    ('u128-gate-brands', 'contentintel/two_way.py', '            if RUN_SLUGS and str(slug) not in {str(x) for x in RUN_SLUGS}:', '            if False and str(slug) not in {str(x) for x in RUN_SLUGS}:', 'the gate totals add the counters of other brands'),
+    ('u128-gate-times', 'contentintel/two_way.py', '            if isinstance(entry, dict) and _at_or_after(entry.get("at"), since) and isinstance(entry.get("counts"), dict):', '            if isinstance(entry, dict) and str(entry.get("at") or "") >= str(since or "") and isinstance(entry.get("counts"), dict):', 'the gate stamp compared as text again'),
+    ('u128-gate-num', 'contentintel/two_way.py', '                    tot[k] = tot.get(k, 0) + _num(v)', '                    tot[k] = tot.get(k, 0) + int(v or 0)', 'a damaged counter stops the reconcile'),
+]
+
+
+def _repoint75():
+    """FOLLOW-UP 75: older mutations whose anchor text moved (same bug, new line): the bug each plants is unchanged."""
+    fix = {
+        "health-tab-hides-unknown-quota": ('            elif daily is None:', '            elif False:'),
+        "u73g-tr-hosted": ('                src = hosted_file()\n                minutes = 0.0', '                src = path\n                minutes = 0.0'),
+        "u83-apify-estimate": ('"estimate_usd": round(int(items or 0) * price + fee, 6)', '"estimate_usd": 0.0'),
+        "u125-tried-leak": ('    _CTX["tried"] = []\n    if not _CTX["persist"]:', '    if not _CTX["persist"]:'),
+        "u126-pend-dup": ('        if q["ref"]["id"] in _pend_seen or (q["ref"].get("url") and q["ref"]["url"] in _pend_urls):', '        if False:'),
+        "u127-step-persisted": ('    _PERSISTED[_key] = len(_STEPS)\n    return len(fresh)', '    return len(fresh)'),
+        "u127-step-twice": ('steps = (list(_STEPS[_PERSISTED.get(str(Path(data_dir).resolve()), 0):]) + steps_since(data_dir, since)) if data_dir else list(_STEPS)', 'steps = (list(_STEPS) + steps_since(data_dir, since)) if data_dir else list(_STEPS)'),
+        "u127-pend-url": ('        if q["ref"]["id"] in _pend_seen or (q["ref"].get("url") and q["ref"]["url"] in _pend_urls):', '        if q["ref"]["id"] in _pend_seen:'),
+        "u127-cfg-order": ('return any(tuple(parts[:j]) in passed and chain(parts[j:], 1) for j in range(1, len(parts)))', 'return any(ends(parts[:j], real) and ends(parts[j:], real) for j in range(1, len(parts)))'),
+    }
+    for lst in (U127A, U126A, U125A, U124A):
+        pass
+    import sys
+    mod = sys.modules[__name__]
+    for name in dir(mod):
+        lst = getattr(mod, name)
+        if isinstance(lst, list) and lst and isinstance(lst[0], tuple):
+            for i, m in enumerate(lst):
+                if m[0] in fix and len(m) >= 5:
+                    lst[i] = (m[0], m[1], fix[m[0]][0], fix[m[0]][1], m[4])
+
+
+_repoint75()
