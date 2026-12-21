@@ -2407,6 +2407,56 @@ U128A += [
 ]
 
 
+U129A = [
+    # Follow-up 76 (v73): Tests #1691, items 5/6/8/10/14/15/16/18/20, Groq/Whisper/X holes
+    ('u129-phash-fallback', 'contentintel/dupgate.py', '            import math\n            c = [[math.cos(math.pi * (2 * x + 1) * u / (2 * n)) for x in range(n)] for u in range(8)]', '            raise RuntimeError("no numpy")', 'no picture hash when numpy is missing'),
+    ('u129-verdict-unknown-job', '.github/scripts/needs-verdict.py', 'if deps is None or n not in deps:', 'if deps is None:', 'a job the workflow file does not name is not blamed'),
+    ('u129-bound-empty-run', 'contentintel/two_way.py', '(RUN_SLUGS if RUN_BOUND[0] else sorted(doc))', 'sorted(doc)', 'an empty run counts every brand in the file'),
+    ('u129-await-text-date', 'contentintel/two_way.py', '_await = sum(1 for i in _await_all if _at_or_after(i.get("found_at"), _since))', '_await = sum(1 for i in _await_all if str(i.get("found_at") or "") >= _since)', 'secondary dates compared as text'),
+    ('u129-damaged-counter', 'contentintel/two_way.py', 'total += _num(e["counts"].get(key))', 'total += int(e["counts"].get(key) or 0)', 'a damaged counter crashes the totals'),
+    ('u129-refusal-clears-claim', 'contentintel/route_ladder.py', '        _CTX["needs"] = None\n        _CTX["tried"] = []\n    if not _CTX["persist"]:', '        pass\n    _CTX["needs"] = None\n    _CTX["tried"] = []\n    if not _CTX["persist"]:', 'a refused read loses its claim: the retry slips past cheaper-first'),
+    ('u129-reset-keeps-claim', 'contentintel/route_ladder.py', '    _CTX["needs"] = None                                                                       # FOLLOW-UP 76 item 6', '    pass                                                                       # FOLLOW-UP 76 item 6', 'a new run inherits the claim of the one before'),
+    ('u129-failed-read-zero', 'contentintel/route_ladder.py', '        return round(fee, 6), False, "start fee only"', '        return 0.0, False, "start fee only"', 'a failed read saved as $0'),
+    ('u129-partial-dropped', 'contentintel/route_ladder.py', '        return round(max(float(c["partial_usd"]), 0.0), 6), False, "at least"', '        return 0.0, False, "at least"', 'the partly known cost of a failed read dropped'),
+    ('u129-probe-gate', 'contentintel/apify.py', 'calls=RL.CALLS[:-1]) if probe else (False, "")', 'calls=RL.CALLS[:-1]) if True else (False, "")', 'the empty-start skip also blocks a Collect read'),
+    ('u129-twin-closure', 'contentintel/inspiration.py', '            _pend_seen.add(q["ref"]["id"])                                                     # FOLLOW-UP 76 item 10', '            pass                                                     # FOLLOW-UP 76 item 10', 'a removed twin is forgotten: its own twin survives'),
+    ('u129-signal-finite', 'contentintel/inspiration.py', 'and math.isfinite(_v) and _v >= 0))}', 'and True))}', 'a NaN, infinite or negative signal is kept'),
+    ('u129-flow-last-word', 'contentintel/config_audit.py', 'if any(r == "Y" and k == want for _u, r, k in reads):', 'if any(r == "Y" and k[-1:] == want[-1:] for _u, r, k in reads):', 'a raw-read claim proved by its last word only'),
+    ('u129-flow-order', 'contentintel/config_audit.py', 'if any(r == root and k == rest for _u, r, k in reads):', 'if any(r == root and set(k) == set(rest) for _u, r, k in reads):', 'the keys of a handed-on path proved in any order'),
+    ('u129-flow-depth', 'contentintel/config_audit.py', 'if not rest or depth > 6:', 'if not rest or depth > 1:', 'only one helper hop followed'),
+    ('u129-flow-return', 'contentintel/config_audit.py', '            if isinstance(st, ast.Return) and st.value is not None:\n                returns |= chains_of(st.value, env)', '            if False:\n                returns |= chains_of(st.value, env)', 'a chain returned by a helper not understood'),
+    ('u129-guard-outcome', '.github/workflows/provider-test.yml', 'v.get("outcome") not in ("success", "failure", "cancelled", "skipped") or ', '', 'a step with a made-up outcome passes the guard'),
+    ('u129-nested-dead-sibling', 'contentintel/wiring_audit.py', 'if st is exclude or live_scope.get(id(st), True) is False:', 'if st is exclude:', 'a dead nested function still counts as a user'),
+    ('u129-nested-if-false', 'contentintel/wiring_audit.py', 'if isinstance(st, (ast.If, ast.While)) and isinstance(st.test, ast.Constant) and not st.test.value:', 'if False:', 'code under `if False` counts as use'),
+    ('u129-nested-after-return', 'contentintel/wiring_audit.py', '            if isinstance(st, (ast.Return, ast.Raise)):\n                return\n    block(scope.body)', '            if False:\n                return\n    block(scope.body)', 'code after a return counts as use'),
+    ('u129-trace-future', 'contentintel/wiring_audit.py', 'if mt > now + dt.timedelta(minutes=10):', 'if False:', 'a trace dated in the future reads as fresh'),
+    ('u129-trace-newest', 'contentintel/wiring_audit.py', 'cands.sort(key=lambda f: f.stat().st_mtime, reverse=True)', 'cands.sort(key=lambda f: (not _trace_schema(f)[0], -f.stat().st_mtime))', 'an invalid newest trace is skipped for an older good one'),
+    ('u129-trace-thin', 'contentintel/wiring_audit.py', 'and len(held) < 2:', 'and len(held) < 0:', 'a thin object counts as a record store'),
+    ('u129-scope-binding', 'contentintel/wiring_audit.py', '        for f in chain.get(id(node), ()):\n            if id(f) in by_scope:\n                return by_scope[id(f)]\n        return by_scope.get(None, ())', '        return set().union(*by_scope.values())', 'a name bound to two modules credits both'),
+    ('u129-self-family', 'contentintel/wiring_audit.py', 'if kind == "METHOD" and (m, q.split(".")[0]) in fam:', 'if kind == "METHOD":', 'self.name credits every class with such a method'),
+    ('u129-orphan-root', 'contentintel/wiring_audit.py', 'if sk[1] is None and sk[0] in ran:', 'if sk[1] is None:', 'module-level code of an orphan module is a root'),
+    ('u129-getattr-evidence', 'contentintel/wiring_audit.py', 'if _sees(site_mod, m, g["imports"]):                                     # FOLLOW-UP 76 item 16: getattr', 'if True:                                     # FOLLOW-UP 76 item 16: getattr', 'getattr marks a method with no import evidence'),
+    ('u129-cover-phantom', 'contentintel/wiring_audit.py', '(nm in g["dyn"].get(scope, ()) and _sees(m, target[0], g["imports"]))', '(nm in g["dyn"].get(scope, ()))', 'a dead scope is credited as user of an unconnected method'),
+    ('u129-cover-dyn', 'contentintel/wiring_audit.py', 'elif target in fn_of and fn_of[target] in g["dyn"].get(scope, ()) and (target[0] == m or target[0] in g["imports"].get(m, ())):', 'elif False:', 'a getattr user of a dead function is not counted'),
+    ('u129-vital-case', 'contentintel/reviews_cli.py', 'any(k in str(n).lower() for k in key)', 'any(k in str(n) for k in key)', 'an unread-remainder note in lower case is cut'),
+    ('u129-vital-cap', 'contentintel/reviews_cli.py', "for n in uniq if any(k in str(n).lower() for k in key)][:2 * limit]", "for n in uniq if any(k in str(n).lower() for k in key)]", 'vital notes flood the line'),
+    ('u129-vital-dedupe', 'contentintel/reviews_cli.py', '        if n not in seen:', '        if True:', 'identical vital notes printed again and again'),
+    ('u129-todo-gap', 'contentintel/reviews_cli.py', '        return (0, -gap)', '        return (0, 0)', 'the product with the biggest unread gap is not resumed first'),
+    ('u129-audio-unknown-zero', 'contentintel/transcribe.py', '        return None, "unknown"', '        return 0.0, "unknown"', 'an unknown audio length counted as zero minutes'),
+    ('u129-audio-fail-zero', 'contentintel/transcribe.py', '                    _audio_note(shared_dir, wall(), minutes)', '                    _audio_note(shared_dir, wall(), 0.0)', 'a send is recorded as zero minutes'),
+    ('u129-caps-silent', 'contentintel/transcribe.py', '        raise Failure(contract.UPSTREAM_BROKEN, f"the audio caps could not be read from', '        return None, None\n        raise Failure(contract.UPSTREAM_BROKEN, f"the audio caps could not be read from', 'an unreadable caps file means no caps'),
+    ('u129-probe-uncounted', 'contentintel/transcribe.py', 'runner=runner, shared_dir=shared_dir)', 'runner=runner)', 'the probe bypasses the audio count'),
+    ('u129-second-opinion-uncounted', 'contentintel/stage_cli.py', 'cloudflare=TR.env_cloudflare(environ), runner=runner, shared_dir=shared)', 'cloudflare=TR.env_cloudflare(environ), runner=runner)', 'the second opinion bypasses the audio count'),
+    ('u129-toobig-uncounted', 'contentintel/ai/router.py', 'self.learned_caps[(pid, route["model"])] = cap\n                        self.usage.record(provider, lane.name, now, ok=False, model=route["model"])', 'self.learned_caps[(pid, route["model"])] = cap', 'the refused big request is not counted'),
+    ('u129-ledger-utc', 'contentintel/ai/usage.py', '", UTC day, counted from the saved ledger', '", counted from the saved ledger', 'the printed line does not say which day'),
+    ('u129-wf-health-usage', '.github/workflows/provider-health.yml', 'data/_shared/ai_model_dead.json data/_shared/ai_usage.json ai_lanes.yaml', 'data/_shared/ai_model_dead.json ai_lanes.yaml', 'provider-health does not save the AI usage'),
+    ('u129-wf-creative-usage', '.github/workflows/creative-intel.yml', 'data/_shared/ai_reconcile.json data/_shared/ai_usage.json contentintel', 'data/_shared/ai_reconcile.json contentintel', 'creative-intel does not save the AI usage'),
+    ('u129-wf-stage-audio', '.github/workflows/stage-tools.yml', 'add_each data/_shared/ai_usage.json data/_shared/audio_minutes.json data/_shared/transcribe_rankings.json', 'add_each data/_shared/transcribe_rankings.json', 'stage-tools does not save the audio minutes'),
+    ('u129-wf-test-save', '.github/workflows/provider-test.yml', "      - name: Save the day's AI usage (this one file and nothing else)\n        if: always()", "      - name: Save the day's AI usage (this one file and nothing else)", 'provider-test skips the usage save when the test fails'),
+    ('u129-wf-skills-usage', '.github/workflows/skills.yml', 'for f in data/_shared/skills_catalogue.json data/_shared/ai_usage.json; do', 'for f in data/_shared/skills_catalogue.json; do', 'skills does not save the AI usage'),
+]
+
+
 def _repoint75():
     """FOLLOW-UP 75: older mutations whose anchor text moved (same bug, new line): the bug each plants is unchanged."""
     fix = {
@@ -2418,7 +2468,24 @@ def _repoint75():
         "u127-step-persisted": ('    _PERSISTED[_key] = len(_STEPS)\n    return len(fresh)', '    return len(fresh)'),
         "u127-step-twice": ('steps = (list(_STEPS[_PERSISTED.get(str(Path(data_dir).resolve()), 0):]) + steps_since(data_dir, since)) if data_dir else list(_STEPS)', 'steps = (list(_STEPS) + steps_since(data_dir, since)) if data_dir else list(_STEPS)'),
         "u127-pend-url": ('        if q["ref"]["id"] in _pend_seen or (q["ref"].get("url") and q["ref"]["url"] in _pend_urls):', '        if q["ref"]["id"] in _pend_seen:'),
-        "u127-cfg-order": ('return any(tuple(parts[:j]) in passed and chain(parts[j:], 1) for j in range(1, len(parts)))', 'return any(ends(parts[:j], real) and ends(parts[j:], real) for j in range(1, len(parts)))'),
+        "u127-cfg-order": ('if any(r == root and k == rest for _u, r, k in reads):', 'if any(r == root and set(k) == set(rest) for _u, r, k in reads):'),
+        # FOLLOW-UP 76: the same bugs at their new lines
+        "u70-wf-add": ('for f in data/_shared/skills_catalogue.json data/_shared/ai_usage.json; do if [ -e "$f" ]; then git add -f "$f"; fi; done', 'git add -f data'),
+        "u73k-skills-idiom": ('          for f in data/_shared/skills_catalogue.json data/_shared/ai_usage.json; do if [ -e "$f" ]; then git add -f "$f"; fi; done', '          git add -f data/_shared/skills_catalogue.json data/_shared/ai_usage.json 2>/dev/null || true; for f in data/_shared/skills_catalogue.json; do if [ -e "$f" ]; then git add -f "$f"; fi; done'),
+        "u73z-order": ('    return sorted(handles, key=key)', '    return list(handles)'),
+        "u73ag-wf-name": ("Save the generated lists and the day's AI usage (these six files and nothing else)", "Save the generated lists and the day's AI usage (these two files and nothing else)"),
+        "u126-ai-undated": ('_await = sum(1 for i in _await_all if _at_or_after(i.get("found_at"), _since))', '_await = sum(1 for i in _await_all)'),
+        "u126-config-rawpath": ('if any(r == "Y" and k == want for _u, r, k in reads):', 'if any(r == "Y" and k[-1:] == want[-1:] for _u, r, k in reads):'),
+        "u126-trace-stale": ('    if (now - mt).days > max_age:', '    if False:'),
+        "u126-trace-schema": ('    n, why = _trace_schema(f)\n    if not n:', '    n, why = 1, ""\n    if not n:'),
+        "u127-src-ambiguous": ('total += _num(e["counts"].get(key))', 'total += _num(e["counts"].get(key)) + _num(e["counts"].get("ambiguous"))'),
+        "u127-src-slugs": ('(RUN_SLUGS if RUN_BOUND[0] else sorted(doc))', 'sorted(doc)'),
+        "u127-cfg-return": ('            if isinstance(st, ast.Return) and st.value is not None:\n                returns |= chains_of(st.value, env)', '            if False:\n                returns |= chains_of(st.value, env)'),
+        "u128-audio-caps-hardcoded": ('    return lim.get("audio_minutes_per_hour"), lim.get("audio_minutes_per_day")', '    return 30, 120'),
+        "u128-ctx-reset": ('    _CTX["needs"] = None                                                                       # FOLLOW-UP 76 item 6', '    pass                                                                       # FOLLOW-UP 76 item 6'),
+        "u128-notes-vital": ("    vital = [n for n in uniq if any(k in str(n).lower() for k in key)][:2 * limit]", "    vital = []"),
+        "u128-chain-depth": ('if not rest or depth > 6:', 'if not rest or depth > 1:'),
+        "u128-gate-brands": ('            if RUN_BOUND[0] and str(slug) not in {str(x) for x in RUN_SLUGS}:', '            if False and str(slug) not in {str(x) for x in RUN_SLUGS}:'),
     }
     for lst in (U127A, U126A, U125A, U124A):
         pass

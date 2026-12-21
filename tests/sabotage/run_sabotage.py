@@ -4076,7 +4076,7 @@ MUTATIONS = [
      "attempt.update({\"result\": err[\"code\"], \"message\": err[\"message\"]})", "attempt.update({\"result\": \"ERR\", \"message\": err[\"message\"]})",
      "failures lose their code"),
     ("s2-rt-fail-usage", "contentintel/ai/router.py",
-     "            self.usage.record(provider, lane.name, now, ok=False, model=route[\"model\"])", "            pass",
+     "\n                    self.usage.record(provider, lane.name, now, ok=False, model=route[\"model\"])", "\n                    pass",
      "failed calls are not counted"),
     ("s2-rt-fail-health", "contentintel/ai/router.py",
      "            self.health.observe(source, \"gateway\", ok=False, code=err[\"code\"], message=err[\"message\"], now=now)", "            pass",

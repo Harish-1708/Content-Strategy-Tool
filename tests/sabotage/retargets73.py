@@ -30,7 +30,7 @@ RETARGET = {
     'u67-keys-monthly': ('contentintel/research_tools.py', 'apify_budget_mod.items("voice", keys), 1, 2000, int)', 'apify_budget_mod.items("voice", 1), 1, 2000, int)'),
     'u68-retry-half': ('contentintel/voice.py', 'n = n // 2 if budget >= 2 else 0', 'n = n if budget >= 2 else 0'),
     'u68-store-last': ('contentintel/store.py', '"last": last if isinstance(last, dict) else {},', '"last": last,'),
-    'u70-wf-add': ('.github/workflows/skills.yml', 'if [ -e data/_shared/skills_catalogue.json ]; then git add -f data/_shared/skills_catalogue.json; fi', 'git add -f data'),
+    'u70-wf-add': ('.github/workflows/skills.yml', 'for f in data/_shared/skills_catalogue.json data/_shared/ai_usage.json; do if [ -e "$f" ]; then git add -f "$f"; fi; done', 'git add -f data'),
     'u70-rg-kind': ('contentintel/ai/registry.py', 'if direct.get("kind", "openai") not in ("openai", "horde") or not isinstance(direct.get("keyless", False), bool)', 'if False and not isinstance(direct.get("keyless", False), bool)'),
     'u70-rg-endpoint': ('contentintel/ai/registry.py', '"https://api.anyapi.ai/v1")', '"https://api.anyapi.ai/v1", "https://evil.example/v1")'),
     'u70-sv-autostash': ('.github/scripts/push-with-retry.sh', 'git pull --rebase --autostash origin "$branch"', 'git pull --rebase origin "$branch"'),
