@@ -165,6 +165,8 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY
 
   sabotage-plan:
@@ -222,6 +224,8 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY
 
   sabotage-updated:
@@ -289,6 +293,8 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY
 
   sabotage-full-observatory:
@@ -366,6 +372,8 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY
 
   sabotage-full-main:
@@ -448,6 +456,8 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY
   sabotage-full-total:
     if: ${{ always() && inputs.sabotage_full }}
@@ -511,6 +521,8 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY
 
   verdict:
@@ -523,6 +535,7 @@ jobs:
       - name: Name every job that failed or was skipped because an earlier job failed
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
+          WORKFLOW_FILE: .github/workflows/tests.yml          # FOLLOW-UP 73 item 15: the dependencies the blame is narrowed by
         run: |
           python3 .github/scripts/needs-verdict.py 2>&1 | bash .github/scripts/result-first-tee.sh
           exit "${PIPESTATUS[0]}"
@@ -549,4 +562,6 @@ jobs:
           if msgs and os.environ.get("GITHUB_STEP_SUMMARY"):
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
                   fh.write("\n".join(msgs) + "\n")
+          # FOLLOW-UP 73 item 15: PARTLY is RED, not green: a step that failed but is allowed to continue makes this guard (and so the job) fail, after every result and the data were saved
+          raise SystemExit(1 if msgs else 0)
           PY
