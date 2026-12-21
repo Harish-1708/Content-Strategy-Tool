@@ -12203,16 +12203,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-19T16:29:43Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-19T16:30:15Z",
      "code": "",
@@ -13605,6 +13598,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-21T15:03:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 4001,
+     "ok": true
     }
    ],
    "last_error": {
@@ -13612,7 +13612,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-21T12:25:27Z",
+   "last_success": "2026-12-21T15:03:39Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
