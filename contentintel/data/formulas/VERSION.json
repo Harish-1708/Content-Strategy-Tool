@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T03:11:23Z",
+  "checked_at": "2026-12-21T16:44:38Z",
   "note": "which commit of each repository the copy in this folder came from; written by `intel --action refresh-library`",
   "files": {
     "ig_hooks": {

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T03:11:25Z",
+ "at": "2026-12-21T16:44:41Z",
  "checked": 14,
  "month": "2026-12",
  "ok": true,
@@ -10,8 +10,8 @@
    "ledger_usd": 0.0,
    "provider": "aihorde",
    "status": "ok",
-   "tokens_in": 101260,
-   "tokens_out": 33575,
+   "tokens_in": 208398,
+   "tokens_out": 56167,
    "why": ""
   },
   {
@@ -30,8 +30,8 @@
    "ledger_usd": 0.0,
    "provider": "bazaarlink",
    "status": "ok",
-   "tokens_in": 81548,
-   "tokens_out": 237252,
+   "tokens_in": 141992,
+   "tokens_out": 415442,
    "why": ""
   },
   {
@@ -50,8 +50,8 @@
    "ledger_usd": 0.0,
    "provider": "cloudflare",
    "status": "ok",
-   "tokens_in": 1002158,
-   "tokens_out": 132529,
+   "tokens_in": 1421709,
+   "tokens_out": 209636,
    "why": ""
   },
   {
@@ -60,8 +60,8 @@
    "ledger_usd": 0.0,
    "provider": "cohere",
    "status": "ok",
-   "tokens_in": 23180,
-   "tokens_out": 6008,
+   "tokens_in": 26446,
+   "tokens_out": 6313,
    "why": ""
   },
   {
@@ -80,8 +80,8 @@
    "ledger_usd": 0.0,
    "provider": "groq",
    "status": "ok",
-   "tokens_in": 493198,
-   "tokens_out": 549667,
+   "tokens_in": 683875,
+   "tokens_out": 758310,
    "why": ""
   },
   {
@@ -90,8 +90,8 @@
    "ledger_usd": 0.0,
    "provider": "kilo",
    "status": "ok",
-   "tokens_in": 88787,
-   "tokens_out": 229349,
+   "tokens_in": 297940,
+   "tokens_out": 854723,
    "why": ""
   },
   {
@@ -100,8 +100,8 @@
    "ledger_usd": 0.0,
    "provider": "openrouter",
    "status": "ok",
-   "tokens_in": 255005,
-   "tokens_out": 857399,
+   "tokens_in": 380501,
+   "tokens_out": 1116874,
    "why": ""
   },
   {
@@ -110,8 +110,8 @@
    "ledger_usd": 0.0,
    "provider": "ovh",
    "status": "ok",
-   "tokens_in": 35956,
-   "tokens_out": 48225,
+   "tokens_in": 55096,
+   "tokens_out": 62920,
    "why": ""
   },
   {
@@ -120,7 +120,7 @@
    "ledger_usd": 0.0,
    "provider": "pollinations",
    "status": "ok",
-   "tokens_in": 334336,
+   "tokens_in": 690724,
    "tokens_out": 184392,
    "why": ""
   },
@@ -130,8 +130,8 @@
    "ledger_usd": 0.0,
    "provider": "requesty",
    "status": "ok",
-   "tokens_in": 81630,
-   "tokens_out": 100065,
+   "tokens_in": 173225,
+   "tokens_out": 209227,
    "why": ""
   },
   {
@@ -140,8 +140,8 @@
    "ledger_usd": 0.0,
    "provider": "zhipu",
    "status": "ok",
-   "tokens_in": 16309,
-   "tokens_out": 49397,
+   "tokens_in": 16880,
+   "tokens_out": 50760,
    "why": ""
   }
  ],
