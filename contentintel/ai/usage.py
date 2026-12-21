@@ -169,7 +169,8 @@ def billing_lines(report, registry=None):
     lines = []
     for title, key in (("today", "today"), ("this month", "month_totals")):
         rows = report[key]
-        lines.append(f"Billing ledger, {title} ({report['day'] if key == 'today' else report['month']}): " + (f"{sum(r['requests'] for r in rows.values())} request(s), ${sum(r['cost_usd'] for r in rows.values()):.4f}" if rows else "no calls"))
+        basis = ", UTC day, counted from the saved ledger (a run in parallel does not see this run's calls until they are saved)" if key == "today" else ""      # FOLLOW-UP 76 (Groq): the day is the UTC day, and the count is the saved ledger's
+        lines.append(f"Billing ledger, {title} ({report['day'] if key == 'today' else report['month']}{basis}): " + (f"{sum(r['requests'] for r in rows.values())} request(s), ${sum(r['cost_usd'] for r in rows.values()):.4f}" if rows else "no calls"))
         for pid, r in sorted(rows.items(), key=lambda kv: -kv[1]["requests"]):
             cap = ""
             if registry is not None and key == "today" and pid in registry.providers:

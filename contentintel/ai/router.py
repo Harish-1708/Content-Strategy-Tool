@@ -230,6 +230,12 @@ class Router:
                     if err["code"] != contract.RATE_LIMITED and cap > MIN_CAP and TOO_BIG.search(str(err["message"])):
                         cap = max(MIN_CAP, cap // 2)                      # the provider refused this much output: ask for less, remember it, and ask again
                         self.learned_caps[(pid, route["model"])] = cap
+                        self.usage.record(provider, lane.name, now, ok=False, model=route["model"])          # FOLLOW-UP 76 (Groq): the refused request WAS a request at the provider: it counts toward the day and the model caps, as a failure
+                        again, why_not = self.usage.allows(provider, self.registry, now, model=route["model"], max_out=cap)
+                        if not again:                                                                       # ... and the retry is another request: if the caps leave no room for it, it is not sent
+                            attempt.update({"result": contract.RATE_LIMITED, "message": f"the smaller retry was not sent: {why_not}"})
+                            base["attempts"].append(attempt)
+                            return None
                         got, _ = self.pacer.acquire(provider, self.pacer.max_wait, route["model"])
                         if not got:
                             return PACED
