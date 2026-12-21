@@ -1,4 +1,16 @@
 {
+ "checkpoint": {
+  "at": "2026-12-21T12:37:14Z",
+  "kept_this_run": 0,
+  "progress": {
+   "adapted": 0,
+   "gathered": 125,
+   "judged_on_mechanism": 33,
+   "marketing_kept": 24,
+   "mechanism_kept": 80
+  },
+  "set_aside_this_run": 0
+ },
  "items": [
   {
    "adapted": {
@@ -7536,6 +7548,1259 @@
     "title": "Professional couch tester. 10 years experience. Still testing. #funnydog #lazydog #dogsofyoutube",
     "url": "https://www.youtube.com/watch?v=bdV84n9qxmY"
    }
+  },
+  {
+   "mech": {
+    "emotion": "Wholesome, nurturing, and low-stakes accomplishment.",
+    "fit": 0.88,
+    "format": "Vertical short-form video showing a child assisting an adult in preparing a school lunch, using quick cuts and close-ups",
+    "hook": "A cute sibling/parent-child dynamic with the promise of a 'healthy choice' lesson, visually anchored by colorful lunchbox items.",
+    "music_feel": "Light acoustic or ukulele-driven, upbeat but gentle, family-vlog energy.",
+    "occasions": [
+     "back-to-school",
+     "school-year routines",
+     "meal-prep Sunday",
+     "New Year health resolutions",
+     "parenting content",
+     "lunchbox inspiration"
+    ],
+    "structure": "Setup (morning/school context) → Collaborative prep (child helps assemble) → Reveal (packed lunch/snacks) → Gentle reminder/CTA about healthy choices.",
+    "why": "The 'child helps adult complete a daily task' mechanism is reusable for any brand because it swaps the subject while keeping the caregiving hook, process montage, and feel-good result intact."
+   },
+   "ref": {
+    "id": "youtube-c52cf0fb",
+    "scout": {
+     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
+     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own healthy snack pack"
+    },
+    "signals": {
+     "likes": 307425,
+     "views": 51358085
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Sierra helps Rhia make healthy lunch for school - always choose healthy snacks for school",
+    "url": "https://www.youtube.com/watch?v=za2OOIcJrgU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Comfort, indulgence, and craving triggered by recognizable local flavors",
+    "fit": 0.9,
+    "format": "Vertical short-form food assembly / ingredient reveal",
+    "hook": "Naming the dish and listing its signature ingredients in rapid succession (fries, kebab, sauces, cheese)",
+    "music_feel": "Upbeat, rhythmic track with crisp Foley (sizzle, sprinkle, crunch) synced to eac",
+    "occasions": [
+     "late-night snack",
+     "game day",
+     "casual hangout",
+     "comfort food craving",
+     "cultural food showcase"
+    ],
+    "structure": "Layer-by-layer build of the snack pack, ending with a close-up of the finished dish or first bite",
+    "why": "The mechanism is a simple ingredient-layering reveal of an iconic dish, which any brand can replicate for any menu item or product bundle."
+   },
+   "ref": {
+    "id": "youtube-74beb772",
+    "scout": {
+     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
+     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own healthy snack pack"
+    },
+    "signals": {
+     "comments": 4642,
+     "likes": 472836,
+     "views": 11667192
+    },
+    "source": "youtube",
+    "text": "The HSP (Halal snack pack) french fries, doner kebab meat, BBQ sauce, garlic sauce and grated cheese.",
+    "title": "The HSP (Halal snack pack)",
+    "url": "https://www.youtube.com/watch?v=PJDp3VTQFfE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Smart-shopping pride mixed with food craving satisfaction",
+    "fit": 0.9,
+    "format": "Vertical short-form food reel (under 60s) with price-anchor text overlay and rapid close-up prep shots",
+    "hook": "Bring-your-own-bag offer plus a sub-100 price tag (value + sustainability hook)",
+    "music_feel": "Fast, percussive street-food beat synced to chopping and sizzling sounds",
+    "occasions": [
+     "Lunch/dinner rush",
+     "Festive street-food seasons",
+     "Sustainability/eco campaigns",
+     "Value/promo periods",
+     "Weekend outings"
+    ],
+    "structure": "Offer text on first frame → fast montage of cooking/assembly ASMR → final packed-in-bag reveal → location/CTA",
+    "why": "The price-plus-BYOB offer paired with rapid food-porn close-ups is a template any retail or food brand can reuse for promos, eco-initiatives, or seasonal launches."
+   },
+   "ref": {
+    "id": "youtube-34b94b77",
+    "scout": {
+     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
+     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own healthy snack pack"
+    },
+    "signals": {
+     "comments": 856,
+     "likes": 215187,
+     "views": 9960387
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Viral Bring your own Bag in Just 99/-😋🥵 #food #desifoodbloggers #indianstreetfood #streetfood",
+    "url": "https://www.youtube.com/watch?v=lWzIcCvYAXA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Underdog ambition mixed with nervous excitement and vicarious triumph",
+    "fit": 0.92,
+    "format": "Vertical short-form (Shorts/TikTok/Reels) POV entrepreneurial challenge video",
+    "hook": "A bold, high-stakes premise: taking a personal product into a massive, impersonal retail space to ask for shelf space",
+    "music_feel": "Trending, rhythm-driven audio that builds tension and releases on the payoff bea",
+    "occasions": [
+     "product launch",
+     "small business milestone",
+     "grand opening",
+     "back-to-school",
+     "holiday shopping season",
+     "brand anniversary"
+    ],
+    "structure": "Intro product + location → Attempt to approach gatekeeper/manager → Rising tension/rejection or negotiation → Climactic payoff (yes/no) → Quick CTA/outro",
+    "why": "The mechanism is a repeatable underdog-versus-goliath challenge that any brand can adapt by swapping the product and location while keeping the same tension-and-release arc."
+   },
+   "ref": {
+    "id": "youtube-cbd6656b",
+    "scout": {
+     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
+     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own healthy snack pack"
+    },
+    "signals": {
+     "comments": 148,
+     "views": 16939117
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Selling my own brand chips in the biggest supermarket #shorts #trending #viral",
+    "url": "https://www.youtube.com/watch?v=p2cZGgyJnIA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Guilty pleasure, sympathetic cringe, and \"hurt-so-good\" indulgence",
+    "fit": 0.9,
+    "format": "Vertical short-form ASMR confessional (close-up candy eating with regret text overlay)",
+    "hook": "Opening text confession (\"I Got Cavities… 🦷💔\") plus a pained face, making the viewer wonder what indulgence caused the regret",
+    "music_feel": "Intimate ASMR textures (crunch, squish, saliva) underlaid with a sad or playful ",
+    "occasions": [
+     "Halloween",
+     "candy seasons",
+     "summer treats",
+     "back-to-school",
+     "cheat-day content",
+     "dental health month (ironic)",
+     "any indulgence moment"
+    ],
+    "structure": "Regret hook → ASMR montage of eating the giant sour candy → exaggerated sour/physical reaction → callback to the cavity consequence",
+    "why": "The regret-first confession paired with a sensory ASMR payoff is a subject-agnostic template any brand can reuse for food, products, or experiences."
+   },
+   "ref": {
+    "id": "youtube-02b7fc49",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "snack crunch ASMR close up"
+    },
+    "signals": {
+     "comments": 8354,
+     "likes": 1449561,
+     "views": 167135510
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "I Got Cavities… 🦷💔 (Giant Sour ASMR)",
+    "url": "https://www.youtube.com/watch?v=Wd0Nf_Y2EmY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful sensory satisfaction and oddly comforting curiosity.",
+    "fit": 0.9,
+    "format": "Vertical short-form video featuring extreme close-up POV of themed food being eaten rapidly in fast-forward with amplifi",
+    "hook": "The first exaggerated crunch or bite of an oddly shaped item, paired with \"sped up\" text that promises quick, satisfying disappearance.",
+    "music_feel": "Either pure amplified ASMR with no music, or a fast, upbeat rhythmic track synce",
+    "occasions": [
+     "late-night scroll",
+     "snack breaks",
+     "study/focus sessions",
+     "product launches",
+     "unboxings",
+     "food holidays"
+    ],
+    "structure": "Zero-intro immediate action → rapid montage of bites from multiple angles → focus on texture and sound → clean plate/empty wrapper loop point.",
+    "why": "The mechanism—fast-forwarded close-up consumption with amplified sound—transfers to any edible or tangible product because it relies on sensory speed rather than a specific topic."
+   },
+   "ref": {
+    "id": "youtube-56ad5b15",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "snack crunch ASMR close up"
+    },
+    "signals": {
+     "comments": 13341,
+     "likes": 2151987,
+     "views": 116920809
+    },
+    "source": "youtube",
+    "text": "#asmr #eating #mukbang",
+    "title": "asmr EMOJI FOOD eating sounds(sped up)",
+    "url": "https://www.youtube.com/watch?v=3ugenmDRQZA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Deep satisfaction, relaxation, sensory curiosity, and comforting indulgence.",
+    "fit": 0.92,
+    "format": "Vertical or horizontal close-up ASMR mukbang video featuring rapid-fire consumption of multiple texturally distinct item",
+    "hook": "A 'satisfying' sensory promise delivered through extreme close-ups of colorful, textured objects being bitten, crushed, or chewed, triggering immediate auditory",
+    "music_feel": "Muted or absent background music; if present, soft ambient or lo-fi that never c",
+    "occasions": [
+     "late-night wind-down",
+     "study or focus sessions",
+     "stress relief",
+     "insomnia aid",
+     "sensory break during work",
+     "mealtime companion"
+    ],
+    "structure": "Teaser shot of the most satisfying item -> quick cuts through a series of different items -> sustained focus on sound-rich textures (crunch, squish, pop) -> no voiceover, only amplified consumption au",
+    "why": "The mechanism isolates texture and sound into a repeatable sensory loop that any brand can apply to unboxings, product demos, material showcases, or service experiences without relying on a specific c"
+   },
+   "ref": {
+    "id": "youtube-bf642aaa",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "snack crunch ASMR close up"
+    },
+    "signals": {
+     "comments": 2860,
+     "likes": 669314,
+     "views": 29511046
+    },
+    "source": "youtube",
+    "text": "ASMR satisfying eating emoji food challenge. Mukbang eating many different tasty snacks!",
+    "title": "ASMR Trolli Gummy Planet 🌍 #asmr #mukbang #food",
+    "url": "https://www.youtube.com/watch?v=GOH-G5n9eqU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Calm, tingling satisfaction, focused relaxation, gentle curiosity",
+    "fit": 0.92,
+    "format": "Close-up, high-fidelity sensory video focusing on detailed sound and texture of interacting with objects, typically shot",
+    "hook": "Sensory promise (ASMR/satisfying/relaxing) paired with a visual trigger that signals a specific sound or texture before it happens",
+    "music_feel": "Near-silence or ultra-low ambient bed; crisp, isolated natural sounds dominate, ",
+    "occasions": [
+     "bedtime wind-down",
+     "study or focus sessions",
+     "stress relief breaks",
+     "sensory reset moments",
+     "late-night scrolling"
+    ],
+    "structure": "Sequential close-up interactions with different items, each isolated for its unique sound, building from soft to intense triggers with no dialogue, ending on the most satisfying payoff",
+    "why": "The mechanism is pure sensory isolation—any brand can swap food for product textures, unboxing sounds, or material interactions to trigger the same relaxing, high-retention response."
+   },
+   "ref": {
+    "id": "youtube-6fcd72d1",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "snack crunch ASMR close up"
+    },
+    "signals": {
+     "comments": 3290,
+     "likes": 272589,
+     "views": 38373329
+    },
+    "source": "youtube",
+    "text": "ASMR satisfying eating emoji food challenge. Mukbang eating many different tasty snacks!",
+    "title": "ASMR Satisfying Eating Sounds For Relaxing #asmr #eatingsounds #satisfying",
+    "url": "https://www.youtube.com/watch?v=0F1i35w5Yhk"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Sensory satisfaction and craving-driven comfort",
+    "fit": 0.88,
+    "format": "Vertical short-form cooking/process video with tight close-ups and fast cuts",
+    "hook": "First-frame money shot of the finished dish or a high-satisfaction moment (sauce pour, crispy crunch, steam) before rewinding to raw ingredients",
+    "music_feel": "Upbeat, rhythmic, syncopated with crisp percussive hits matching knife chops, si",
+    "occasions": [
+     "weeknight dinner",
+     "takeout-at-home",
+     "meal prep",
+     "date night",
+     "weekend cooking",
+     "comfort food cravings"
+    ],
+    "structure": "Teaser payoff -> ingredient flash -> prep steps -> cooking action -> sauce assembly -> final glistening close-up -> bite/texture pull",
+    "why": "The teaser-to-process-to-payoff sensory structure works for any physical product by swapping ingredients for brand elements and the final dish for the result."
+   },
+   "ref": {
+    "id": "youtube-8ee81779",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "snack crunch ASMR close up"
+    },
+    "signals": {
+     "comments": 896,
+     "likes": 239633,
+     "views": 10798562
+    },
+    "source": "youtube",
+    "text": "Crispy Sweet And Sour Pork",
+    "title": "Crispy Sweet And Sour Pork",
+    "url": "https://www.youtube.com/watch?v=CTYPUmcA3zI"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Tactile satisfaction, calm, sensory relief",
+    "fit": 0.92,
+    "format": "Macro close-up slow-motion product ASMR short",
+    "hook": "Extreme close-up of a textured edge with fingers poised to break, promising a crisp, satisfying snap",
+    "music_feel": "Near-silent or minimal ambient bed with hyper-clear, high-fidelity snap/crunch A",
+    "occasions": [
+     "product launches",
+     "unboxings",
+     "self-care campaigns",
+     "holiday gift guides",
+     "stress-relief content",
+     "treat-yourself moments"
+    ],
+    "structure": "Still product shot → hand enters and positions → slow-motion break/snap → lingering sound and crumbles, built to loop",
+    "why": "Any physical brand can swap the object for their own breakable, sealable, or textured product and keep the same slow-motion ASMR payoff."
+   },
+   "ref": {
+    "id": "youtube-5e8e62f2",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "slow motion chocolate bite sound"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 140,
+     "views": 31857
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Most Satisfying Chocolate Bar Snap Ever | Slow Motion ASMR #asmrsounds #foodasmr #satisfying #food",
+    "url": "https://www.youtube.com/watch?v=pprdjgqstGw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Tingly, cozy relaxation and sensory satisfaction",
+    "fit": 0.9,
+    "format": "Macro close-up ASMR video focused on extreme texture detail and amplified sound",
+    "hook": "The crunch-and-melt contrast: a hard shell breaking into creamy softness, delivered through soft chewing ASMR triggers",
+    "music_feel": "Soft ambient café instrumental, low-fi and unobtrusive, with binaural mouth soun",
+    "occasions": [
+     "late-night wind-down",
+     "focus or study sessions",
+     "stress relief",
+     "hot-weather cooling cues",
+     "rainy-day comfort",
+     "self-care moments"
+    ],
+    "structure": "Open on texture detail → amplified bite/crunch → slow melt close-up → repeat with slight variation, all under a quiet ambient bed with zero dialogue",
+    "why": "Texture-contrast ASMR with an ambient mood bed is a transferable sensory mechanism that works for food, beauty, packaging, or fabric content."
+   },
+   "ref": {
+    "id": "youtube-55e6c123",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "slow motion chocolate bite sound"
+    },
+    "signals": {
+     "comments": 2,
+     "likes": 142,
+     "views": 36109
+    },
+    "source": "youtube",
+    "text": "Enjoy a hyper-realistic ice cream ASMR experience featuring crunchy chocolate shell bites, creamy melting texture, and satisfying close-up eating sounds. Relax with soft chewing, gentle ambient café b",
+    "title": "🍦 Ice Cream ASMR – Crunchy Chocolate Bite & Creamy Melt",
+    "url": "https://www.youtube.com/watch?v=cMtZjr11U5E"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Sensory satisfaction, cozy indulgence, and ASMR-driven relaxation",
+    "fit": 0.92,
+    "format": "Macro slow-motion close-up of a solid object being cracked open to reveal a molten or flowing interior, paired with cris",
+    "hook": "The anticipatory moment just before the break, where the viewer waits for the shell to split and the inside to spill out",
+    "music_feel": "Mellow lo-fi or minimal ambient with pronounced crisp sound effects (crack, drip",
+    "occasions": [
+     "late-night wind-down",
+     "study or focus background",
+     "rainy-day comfort",
+     "self-care rituals",
+     "treat-yourself moments",
+     "cold-weather coziness"
+    ],
+    "structure": "Still subject → tool/hand contact → slow-motion fracture → interior reveal and flow → lingering texture shot (loopable)",
+    "why": "The break-and-reveal mechanism transfers to any product with a hidden interior, layered texture, or satisfying transformation, making it reusable across food, beauty, tech, and lifestyle brands."
+   },
+   "ref": {
+    "id": "youtube-7c3be50a",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "slow motion chocolate bite sound"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 91,
+     "views": 14166
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Lava Brownie Break in Slow Motion | Molten Chocolate ASMR #asmrsounds #relaxing #foodasmr",
+    "url": "https://www.youtube.com/watch?v=qFTJwbS_6A4"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Satisfying calm, sensory indulgence, and gentle anticipation.",
+    "fit": 0.92,
+    "format": "Vertical short-form ASMR close-up: gloved hands unwrap and bite a product against a clean studio background, emphasizing",
+    "hook": "Immediate crisp wrapper crinkle or glove snap in the first second, promising a satisfying sensory trigger before the product is fully revealed.",
+    "music_feel": "Near-silent or minimal ambient bed with dominant high-fidelity Foley: wrapper cr",
+    "occasions": [
+     "stress relief",
+     "bedtime wind-down",
+     "study focus",
+     "afternoon treat",
+     "holiday gifting",
+     "product launch",
+     "seasonal snacking"
+    ],
+    "structure": "Unwrap (visual + crinkle audio) → close-up reveal → bite/crunch (audio peak) → chew/satisfaction, designed to loop seamlessly.",
+    "why": "The mechanism isolates universal sensory triggers—unwrap, reveal, bite—so any packaged product can swap the subject while keeping the same high-retention ASMR loop."
+   },
+   "ref": {
+    "id": "youtube-49c8e9f8",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "slow motion chocolate bite sound"
+    },
+    "signals": {
+     "comments": 1,
+     "likes": 71,
+     "views": 12605
+    },
+    "source": "youtube",
+    "text": "Get ready for a satisfying ASMR experience with Snickers Almond! Watch as I unwrap this crunchy, chocolatey bar with crisp glove sounds and a clean studio setup. This is perfect for chocolate lovers a",
+    "title": "Snickers Almond ASMR 🍫 | Satisfying Chocolate Unwrap & Bite Sounds #Shorts",
+    "url": "https://www.youtube.com/watch?v=9c6U0Qcsnok"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Satisfying sensory anticipation, comfort, and relaxation",
+    "fit": 0.95,
+    "format": "Vertical short-form video with extreme close-up macro shots of a textured object being manipulated, zero dialogue, sound",
+    "hook": "Text overlay naming the sensory experience (e.g., 'ASMR', 'Gooey & Crunchy') paired with the first frame of a satisfying break, tear, or crunch",
+    "music_feel": "No traditional music; crisp, amplified organic sound design (crunch, squish, sna",
+    "occasions": [
+     "late-night wind-down",
+     "study or focus sessions",
+     "snack or break time",
+     "stress relief",
+     "cozy indoor seasons"
+    ],
+    "structure": "Single continuous or tightly cut sequence: anticipation (holding/touching) → trigger (breaking/crunching) → release (eating/using), designed to loop seamlessly",
+    "why": "The mechanism is texture-first sound and visuals, so any brand can swap the cookie for their product’s tactile moment—unboxing, pouring, applying, snapping—and keep the same ASMR hook and loopable str"
+   },
+   "ref": {
+    "id": "youtube-e099bc07",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "slow motion chocolate bite sound"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 35,
+     "views": 5256
+    },
+    "source": "youtube",
+    "text": "Close-up ASMR of a chocolate chip cookie being broken in half 🍪✨",
+    "title": "Chocolate Chip Cookie Crunch ASMR 🍪 Gooey & Crunchy Bites #shorts",
+    "url": "https://www.youtube.com/watch?v=glPjeU-wTNQ"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Satisfying, empowering, curiosity-driven",
+    "fit": 0.92,
+    "format": "Vertical screen-record tutorial with quick before/after reveal and text overlays",
+    "hook": "A plain product slide transforms into a stunning one in seconds, teased with a 'trick' promise",
+    "music_feel": "Clean, upbeat corporate-pop or lo-fi with crisp click/whoosh sound effects synce",
+    "occasions": [
+     "product launches",
+     "conference season",
+     "back-to-school",
+     "quarterly business reviews",
+     "new-year planning"
+    ],
+    "structure": "Boring default state → 3–4 rapid on-screen steps → dramatic after reveal → call to action",
+    "why": "The before/after tutorial mechanism works for any software, design, or life-hack topic regardless of industry."
+   },
+   "ref": {
+    "id": "youtube-977e8c76",
+    "scout": {
+     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
+     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
+     "lane": "transfer",
+     "parent": "",
+     "query": "dynamic product visual montage"
+    },
+    "signals": {
+     "comments": 83,
+     "likes": 23163,
+     "views": 971890
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "PowerPoint trick to make a stunning product introduction slide✨💻 #powerpoint #microsof #tutorial al",
+    "url": "https://www.youtube.com/watch?v=NYyUo3KZGL4"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity and visual satisfaction; the viewer leans in to see the transformation",
+    "fit": 0.9,
+    "format": "Vertical short-form BTS/process video (Shorts/Reels/TikTok) contrasting a bland setup with a polished final shot using q",
+    "hook": "A direct, contrarian statement naming a common pain point: “Nobody likes a boring product shot…”",
+    "music_feel": "Rhythmic, beat-driven instrumental or lo-fi track with tight sound design (click",
+    "occasions": [
+     "product launches",
+     "holiday campaigns",
+     "back-to-school",
+     "summer sales",
+     "brand awareness",
+     "evergreen behind-the-scenes content"
+    ],
+    "structure": "Hook statement → fast montage of raw/boring setup → lighting/camera tweaks → satisfying before-and-after reveal → brand tag or CTA.",
+    "why": "The mechanism uses a universal pain-point hook and a before/after visual transformation that any brand can apply to any product or service."
+   },
+   "ref": {
+    "id": "youtube-f2d38a87",
+    "scout": {
+     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
+     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
+     "lane": "transfer",
+     "parent": "",
+     "query": "dynamic product visual montage"
+    },
+    "signals": {
+     "comments": 46,
+     "likes": 10809,
+     "views": 438965
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Nobody likes a boring product shot… #cinematography #photography #filmmaking #behindthescenes",
+    "url": "https://www.youtube.com/watch?v=e0r2s9EPdlA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Hype, urgency, and dopamine-driven excitement",
+    "fit": 0.92,
+    "format": "Rapid-fire multi-clip montage compilation",
+    "hook": "First snappy cut synced to a beat drop that signals high speed and variety",
+    "music_feel": "Upbeat, driving, percussive electronic or pop track with clear downbeats for cut",
+    "occasions": [
+     "product launches",
+     "Black Friday / Cyber Monday",
+     "holiday shopping",
+     "back-to-school",
+     "new collection drops",
+     "grand openings",
+     "flash sales"
+    ],
+    "structure": "A chain of 1–3 second commercial snippets cut on the music’s beat, with quick transitions, minimal or no voiceover, and a final brand/product flash or CTA",
+    "why": "The mechanism depends on tempo, visual variety, and rhythmic editing rather than any specific category, so any brand can substitute its own clips and still trigger the same high-energy response."
+   },
+   "ref": {
+    "id": "youtube-5cdbc9af",
+    "scout": {
+     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
+     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
+     "lane": "transfer",
+     "parent": "",
+     "query": "dynamic product visual montage"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 0,
+     "views": 59
+    },
+    "source": "youtube",
+    "text": "This fast‑paced montage stitches together a wide range of different commercial clips with snappy transitions and upbeat rhythm.",
+    "title": "High‑Energy Multi‑Ad Montage Compilation ⚡ #AdMontage #PromoCompilation",
+    "url": "https://www.youtube.com/watch?v=HVVBMBUj9ak"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity and wonder; makes product creation feel magical and accessible.",
+    "fit": 0.92,
+    "format": "Vertical short-form video that animates a static product photo using AI motion tools (parallax, subtle movement, sparkle",
+    "hook": "Text overlay promising a transformation: 'AI Turned This [Product] Photo into a Video' plus a CTA asking viewers if they want to replicate it.",
+    "music_feel": "Light, magical, clean instrumental with subtle chime/sparkle SFX and a steady, u",
+    "occasions": [
+     "product launch",
+     "holiday sale",
+     "new collection drop",
+     "small business promo",
+     "back-to-school",
+     "gift season"
+    ],
+    "structure": "Static product image -> AI-animated reveal with motion and sparkle effects -> loop back to still or end on product shot -> text CTA.",
+    "why": "The mechanism is a technique (AI photo-to-video animation) rather than a subject, so any brand can swap the product and occasion while keeping the same hook and structure."
+   },
+   "ref": {
+    "id": "youtube-2be48aef",
+    "scout": {
+     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
+     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
+     "lane": "transfer",
+     "parent": "",
+     "query": "dynamic product visual montage"
+    },
+    "signals": {
+     "comments": 28,
+     "likes": 1880,
+     "views": 206342
+    },
+    "source": "youtube",
+    "text": "Want to make a product video like this?",
+    "title": "AI Turned This Bag Photo into a Video  👜✨",
+    "url": "https://www.youtube.com/watch?v=ESqMeE47m2M"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Empowerment and curiosity; the viewer feels they can immediately replicate the t",
+    "fit": 0.95,
+    "format": "Creator-led short tutorial / process breakdown (on-camera or voiceover demonstrating a technique)",
+    "hook": "Direct problem-solution question paired with a promise to explain everything ('How to make a dynamic short edit? I explain it all')",
+    "music_feel": "Rhythmic, clean, and paced to match editing cuts—upbeat instrumental with clear ",
+    "occasions": [
+     "Back-to-school",
+     "Product launch",
+     "Seasonal campaign",
+     "Brand awareness",
+     "Evergreen educational content"
+    ],
+    "structure": "Hook/problem → Quick teaser of the result → Step-by-step walkthrough → Recap → Channel CTA",
+    "why": "The teach-a-quick-skill tutorial mechanism is universally reusable because any brand can adapt it to explain something valuable in its own category."
+   },
+   "ref": {
+    "id": "youtube-4df397eb",
+    "scout": {
+     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
+     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
+     "lane": "transfer",
+     "parent": "",
+     "query": "dynamic product visual montage"
+    },
+    "signals": {
+     "comments": 28,
+     "likes": 55,
+     "views": 1043
+    },
+    "source": "youtube",
+    "text": "Rejoignez cette chaîne pour bénéficier d'avantages exclusifs :",
+    "title": "Comment faire un montage vidéo dynamique et court? Je vous explique tout! nKo",
+    "url": "https://www.youtube.com/watch?v=o_xiUMci1os"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Amusement mixed with secondhand embarrassment and relatability—everyone has zone",
+    "fit": 0.9,
+    "format": "Short-form clip cut from a longer business-pitch reality show, isolating one Q&A exchange between a founder and an inves",
+    "hook": "A high-stakes, jargon-heavy presentation is suddenly interrupted by a dead-simple, almost naive question ('What's in the food?'), creating an expectation-subver",
+    "music_feel": "Dramatic reality-TV underscore that abruptly cuts or dips for comedic timing, le",
+    "occasions": [
+     "product launches",
+     "explainer videos",
+     "B2B sales pitches",
+     "customer onboarding",
+     "team meetings",
+     "industry conferences"
+    ],
+    "structure": "Setup (founder delivers complex pitch) → Interruption (investor asks a basic question) → Beat of silence/awkward reaction → Punchline (founder/investor reactions reveal the absurdity).",
+    "why": "The mechanism of contrasting expert complexity with a childlike simplicity question is industry-agnostic and works for any brand explaining a product or service."
+   },
+   "ref": {
+    "id": "youtube-2c9512af",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 6848,
+     "likes": 327271,
+     "views": 14237071
+    },
+    "source": "youtube",
+    "text": "Click here to subscribe: https://www.youtube.com/c/sharktankindia",
+    "title": "Pitcher की Presentation के बाद Aman ने पूछा ‘Khaane Me Kya Hai?’ | Shark Tank India S3 | Full Pitch",
+    "url": "https://www.youtube.com/watch?v=feqafo-7Dok"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Awe, disbelief, and aspirational inspiration (the underdog 'if they can, I can' ",
+    "fit": 0.92,
+    "format": "Short-form underdog founder origin story / business case study (vertical video, B-roll or talking head with bold text ov",
+    "hook": "One-sentence contrast between a shockingly humble starting wage (₹90/month) and an outrageous current scale (₹5,000 crore), punctuated by disbelief emojis",
+    "music_feel": "Dramatic, rising instrumental with cinematic or motivational undertones; tension",
+    "occasions": [
+     "Entrepreneurship motivation",
+     "Founder stories",
+     "Underdog vs incumbent campaigns",
+     "New Year / fresh-start content",
+     "Independence Day or local pride moments",
+     "Business anniversary or milestone posts"
+    ],
+    "structure": "Specific humble origin → early struggle → scaling milestones → direct triumph over established incumbents, compressed into a short emotional arc",
+    "why": "The mechanism is a contrast-driven underdog arc that any brand can reuse by swapping in its own founder's modest start and current market position."
+   },
+   "ref": {
+    "id": "youtube-ea666d5f",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 1058,
+     "likes": 407450,
+     "views": 9302315
+    },
+    "source": "youtube",
+    "text": "A 15-year-old boy earning ₹90 a month at a cinema canteen went on to build a ₹5,000 crore snack empire. 😳🥔",
+    "title": "How Balaji Wafers beat Lays and Haldirams🔥",
+    "url": "https://www.youtube.com/watch?v=Xj6Ua-We71M"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Underdog inspiration and aspirational pride; the feeling that ordinary beginning",
+    "fit": 0.92,
+    "format": "Vertical short-form founder origin story: talking-head interview clips mixed with archival photos, B-roll of product/fac",
+    "hook": "A stark contrast question: \"How does someone go from earning ₹3 a day to building a ₹4,000 crore company?\"—extreme low vs. extreme high in one sentence.",
+    "music_feel": "Cinematic motivational score: soft, emotional strings/piano at the start, swelli",
+    "occasions": [
+     "Independence Day",
+     "Republic Day",
+     "New Year",
+     "Diwali",
+     "Founder's birthday",
+     "Entrepreneurship Day",
+     "Graduation season",
+     "Product anniversary"
+    ],
+    "structure": "Chronological rags-to-riches arc: humble origin → early struggle/turning point → first breakthrough → scaling milestones → present-day scale and legacy, each beat marked by a big number or date.",
+    "why": "The rags-to-riches founder arc with numeric milestones is a transferable storytelling skeleton that any brand can layer over its own origin, customer transformation, or product evolution."
+   },
+   "ref": {
+    "id": "youtube-ccc5eb7b",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 438,
+     "likes": 48170,
+     "views": 1089098
+    },
+    "source": "youtube",
+    "text": "How does someone go from earning just ₹3 a day to building a ₹4,000 crore company loved by crores of Indians? This video tells the inspiring journey of Chandubhai Virani, founder of Balaji Wafers, one",
+    "title": "From ₹3 a Day to ₹4,000 Crore | Balaji Wafers Founder Chandubhai Virani Story #business #motivation",
+    "url": "https://www.youtube.com/watch?v=BlcFKUvu4JA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, transparency-driven trust, and quiet pride in how things are built",
+    "fit": 0.92,
+    "format": "Episodic factory-tour / behind-the-scenes documentary short, titled as \"Inside [Category] Factory | Ep. #N ft. [Brand]\"",
+    "hook": "Scale claim plus access promise: \"India's Biggest [Category] Factory\" with founder cameo and episode number to signal serialized insider access",
+    "music_feel": "Clean, rhythmic, mid-tempo industrial-ambient with subtle motivational lift; per",
+    "occasions": [
+     "Product launch",
+     "Brand trust/transparency campaign",
+     "Founder story series",
+     "Health/wellness season",
+     "Gifting season",
+     "B2B wholesale pitch",
+     "Sustainability or quality messaging"
+    ],
+    "structure": "Hook with machinery/scale montage → founder origin snippet → linear walkthrough raw material → production → quality control → packaging → team/culture human moments → founder closing vision",
+    "why": "The factory-tour mechanism transfers to any physical-product brand because it swaps subject for process, using access and scale as the hook rather than category specifics."
+   },
+   "ref": {
+    "id": "youtube-c98bb1e5",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 116,
+     "likes": 8996,
+     "views": 632193
+    },
+    "source": "youtube",
+    "text": "Farmley, co-founded by Abhishek Agarwal and Akash Sharma in 2019, is revolutionizing the dry fruits and nuts market with innovative snacking solutions. Initially launched as a B2B wholesale supplier o",
+    "title": "Inside India’s Biggest Healthy Snack Factory | Ep. #20 ft. Farmley",
+    "url": "https://www.youtube.com/watch?v=nPfZwuBnKJY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Ambitious curiosity and insider FOMO",
+    "fit": 0.88,
+    "format": "Podcast-style talking-head clip with a bold numeric claim in the title/thumbnail, fast-cut B-roll, and an integrated spo",
+    "hook": "₹100 Crore blueprint + \"secrets nobody talks about\" — a big-money promise paired with insider exclusivity",
+    "music_feel": "Driving, cinematic motivational beat with rising tension and clean drops",
+    "occasions": [
+     "product launch",
+     "quarterly planning",
+     "New Year campaigns",
+     "B2B lead generation",
+     "anniversary sales"
+    ],
+    "structure": "Bold financial claim → hidden framework reveal → numbered steps → proof/result → sponsor placement → CTA",
+    "why": "The big-number secret-blueprint formula transfers to any category because it sells a result and insider access, not a specific product."
+   },
+   "ref": {
+    "id": "youtube-47192325",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "snack brand founder story interview"
+    },
+    "signals": {
+     "comments": 149,
+     "likes": 3437,
+     "views": 706882
+    },
+    "source": "youtube",
+    "text": "👉Check out Odoo: https://www.odoo.com/r/bJ0",
+    "title": "Super You's EPIC ₹100 Crore Blueprint: INSANE Marketing SECRETS Nobody Talks About! IBP 46",
+    "url": "https://www.youtube.com/watch?v=G8UK7WcdF1Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cheerful, curious, safe, and encouraging",
+    "fit": 0.88,
+    "format": "Host-led short-form tutorial where an energetic presenter makes a simple, visually appealing food item step-by-step for ",
+    "hook": "Promise of making a fun, colorful treat (healthy snacks/popsicles) with a familiar, enthusiastic character",
+    "music_feel": "Bouncy, major-key children's music with simple percussion and a light, repetitiv",
+    "occasions": [
+     "snack time",
+     "summer",
+     "back-to-school",
+     "weekend activities",
+     "healthy-habit campaigns",
+     "birthday parties"
+    ],
+    "structure": "Quick intro showing the finished treat -> ingredient reveal -> sequential simple steps -> final reveal/tasting -> call to subscribe",
+    "why": "The mechanism of an enthusiastic host guiding viewers through easy steps to a colorful, desirable result works for any brand teaching a simple process or product use."
+   },
+   "ref": {
+    "id": "youtube-a49546b5",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "how healthy snack was created documentary"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 21799,
+     "views": 19534184
+    },
+    "source": "youtube",
+    "text": "SUBSCRIBE and watch Moonbug Kids - ‘Healthy Habits’ and watch cartoons for toddlers weekly!",
+    "title": "Blippi Makes Healthy Snacks & Popsicles | Kids Cartoon Show | Toddler Songs | Healthy Habits",
+    "url": "https://www.youtube.com/watch?v=ZNBvZnsEegk"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Transparent, wholesome, trust-building; care and craftsmanship for family health",
+    "fit": 0.92,
+    "format": "Founder-led behind-the-scenes \"how it's made\" process video, likely vertical short-form, mixing macro shots of raw ingre",
+    "hook": "Curiosity gap: a familiar snack shown in raw, unprocessed form with the question of how it becomes the finished package.",
+    "music_feel": "Light, organic acoustic or soft indie folk with natural/ASMR sound layers (waves",
+    "occasions": [
+     "back-to-school",
+     "New Year health resolutions",
+     "summer snacking",
+     "holiday gifting",
+     "lunchbox season"
+    ],
+    "structure": "Founder intro/mission → raw ingredient at source → step-by-step transformation (harvest, wash, cut, roast, season) → quality check/packaging → final product shot with brand logo.",
+    "why": "The step-by-step transparency mechanism builds trust for any physical product by showing origin, care, and process, making it reusable across food, beauty, apparel, and CPG categories."
+   },
+   "ref": {
+    "id": "youtube-6acdb0a2",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "how healthy snack was created documentary"
+    },
+    "signals": {
+     "comments": 1863,
+     "likes": 19772,
+     "views": 1359728
+    },
+    "source": "youtube",
+    "text": "GimMe Seaweed's founders Annie Chun and Steve Broad created a line of organic roasted seaweed snacks that taste good and are healthy for families. We took a look at how they harvest and create their r",
+    "title": "How Roasted Seaweed Snacks Are Made",
+    "url": "https://www.youtube.com/watch?v=mF-kEJ9Bzw8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, calm fascination, and oddly satisfying ASMR-like engagement",
+    "fit": 0.93,
+    "format": "Satisfying process montage showing raw materials transforming into finished goods through rapid-fire factory clips",
+    "hook": "Curiosity gap inviting viewers to watch everyday items being made, usually with a satisfying input-to-output visual",
+    "music_feel": "Rhythmic, mechanical yet melodic electronic or lo-fi track with percussive hits ",
+    "occasions": [
+     "product launches",
+     "brand transparency campaigns",
+     "holiday gift guides",
+     "new collection drops",
+     "sustainability or ethical manufacturing "
+    ],
+    "structure": "Quick succession of short manufacturing sequences, each isolating one product's assembly line from start to finish, often looped or synced to cuts",
+    "why": "The input-to-process-to-output montage works for any physical product because it relies on visual transformation and curiosity rather than a specific category."
+   },
+   "ref": {
+    "id": "youtube-dceb318f",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "how healthy snack was created documentary"
+    },
+    "signals": {
+     "comments": 306,
+     "likes": 6662,
+     "views": 1378590
+    },
+    "source": "youtube",
+    "text": "From soft pretzels to salty chips, come see how all the best foods and snacks are made!",
+    "title": "How the Best Foods and Snacks Are Made | How It's Made | Science Channel",
+    "url": "https://www.youtube.com/watch?v=GRL6zfsFKhM"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Aspirational disbelief mixed with practical ambition",
+    "fit": 0.88,
+    "format": "Founder-exit case study (talking-head + B-roll + on-screen metrics)",
+    "hook": "Outcome-first curiosity gap: \"You Won't Believe How I Built [X] and Sold It For [Big Number]\"",
+    "music_feel": "Cinematic, rising-tension motivational track that swells at the exit reveal",
+    "occasions": [
+     "New Year career resets",
+     "product launch anniversaries",
+     "funding or exit announcements",
+     "back-to-work season",
+     "festival sales campaigns"
+    ],
+    "structure": "Origin insight → early struggle/grind → breakthrough moment → scale milestones → exit reveal → lesson + CTA",
+    "why": "The outcome-first founder-story skeleton can be swapped for any brand origin, customer transformation, or product milestone without changing the edit rhythm."
+   },
+   "ref": {
+    "id": "youtube-4ea30ec4",
+    "scout": {
+     "angle": "Founder origin story narrated over a kitchen‑lab backdrop",
+     "angle_key": "founder origin story narrated over a kitchen lab backdrop",
+     "lane": "explore",
+     "parent": "",
+     "query": "how healthy snack was created documentary"
+    },
+    "signals": {
+     "comments": 159,
+     "likes": 6132,
+     "views": 292787
+    },
+    "source": "youtube",
+    "text": "✨Join GrowthX : https://growthx.cc/growthx-member",
+    "title": "You Won't Believe How I Built a Healthy Snack Empire and Sold It For 500 Crores",
+    "url": "https://www.youtube.com/watch?v=_DU6GL0BfsE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Thoughtful warmth, affordable intimacy, and excitement of giving something perso",
+    "fit": 0.92,
+    "format": "Vertical short-form unboxing/DIY gift reveal with fast cuts, text overlays, and POV hands-on assembly",
+    "hook": "On-screen text \"Vday GIFT IDEA\" with emojis and a quick flash of the finished handmade present or mystery package",
+    "music_feel": "Light, upbeat acoustic or lo-fi pop with satisfying ASMR sounds (ripping paper, ",
+    "occasions": [
+     "Valentine's Day",
+     "Galentine's Day",
+     "Anniversaries",
+     "Birthdays",
+     "Mother's Day",
+     "Bridal showers",
+     "Holiday gifting"
+    ],
+    "structure": "Gift occasion prompt → materials/quick DIY steps → unboxing/packaging → final reveal → gifting moment or reaction",
+    "why": "The unboxing-to-reveal mechanism is product-agnostic and lets any brand showcase a giftable item through a quick, emotional DIY narrative."
+   },
+   "ref": {
+    "id": "youtube-5f6da410",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 1189,
+     "likes": 581087,
+     "views": 41300311
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Vday GIFT IDEA😍🎁 #unboxing #diy #homedecor #handmade #valentinesday #galentinesday",
+    "url": "https://www.youtube.com/watch?v=vMst1slWO-Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Relatable last-minute stress resolved by simple, thoughtful action; warm, low-st",
+    "fit": 0.92,
+    "format": "Vertical short-form tutorial (under 60 seconds) with fast-cut DIY steps, text overlays, and a final gift-reveal shot",
+    "hook": "Urgency-based problem statement: \"Last minute\" + a specific holiday, positioning the video as a quick rescue for procrastinators",
+    "music_feel": "Light, upbeat acoustic or pop instrumental with a steady build toward the reveal",
+    "occasions": [
+     "Father's Day",
+     "Mother's Day",
+     "birthdays",
+     "Christmas",
+     "anniversaries",
+     "Valentine's Day",
+     "graduation",
+     "any last-minute gift-giving occasion"
+    ],
+    "structure": "Hook (time pressure) → Problem (no gift yet) → 3–5 rapid DIY steps with on-screen text → Finished product → Gifting/reaction moment",
+    "why": "The \"last-minute DIY gift\" mechanism is occasion-agnostic and relies on urgency, speed, and a tangible payoff that any brand can adapt to any product or holiday."
+   },
+   "ref": {
+    "id": "youtube-f30de96b",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 315,
+     "likes": 32296,
+     "views": 4198995
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Last minute Father’s Day gift idea ! #fathersday #gift #ideas #DIY #momlife",
+    "url": "https://www.youtube.com/watch?v=RfED18OtG1Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Thoughtful appreciation mixed with relief from a small everyday frustration",
+    "fit": 0.92,
+    "format": "Short-form product gift recommendation / problem-solution demo",
+    "hook": "Bold claim plus replacement framing: \"The Best Gift for Father's Day\" paired with \"Say goodbye to traditional lighters\"",
+    "music_feel": "Warm, sentimental build with a modern, clean beat; acoustic or light electronic ",
+    "occasions": [
+     "Father's Day",
+     "birthdays",
+     "Christmas",
+     "anniversaries",
+     "retirement",
+     "groomsmen gifts"
+    ],
+    "structure": "Hook (claim + problem) → Pain point with old solution → Product reveal → Quick benefit demos (windproof, rechargeable, sleek) → Dad/lifestyle usage moments → CTA",
+    "why": "The mechanism is a reusable \"upgrade an old habit\" gift format that any brand can apply by swapping the product and occasion while keeping the problem-solution-emotion arc."
+   },
+   "ref": {
+    "id": "youtube-7ea020f6",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 42,
+     "likes": 3958,
+     "views": 604103
+    },
+    "source": "youtube",
+    "text": "Say goodbye to traditional lighters",
+    "title": "The Best Gift for Father's Day",
+    "url": "https://www.youtube.com/watch?v=qPvJPgEwfgA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Relatable, warm, slightly anxious about gifting, communal and conversational",
+    "fit": 0.92,
+    "format": "Vertical short-form UGC prompt / community question video where a brand asks followers to share personal stories in the ",
+    "hook": "A direct, personal question timed to a last-minute gifting moment: “What did your partner give you?”",
+    "music_feel": "Light, romantic, trending soft-pop or lo-fi background track that feels native t",
+    "occasions": [
+     "Valentine's Day",
+     "anniversaries",
+     "birthdays",
+     "Mother's Day",
+     "Christmas",
+     "any last-minute gifting season"
+    ],
+    "structure": "Seasonal urgency hook → open-ended audience question → branded hashtags/CTA → invitation for comment-based UGC",
+    "why": "The mechanism swaps a product pitch for a low-effort personal question tied to a time-bound occasion, which any brand can replicate for any gifting or seasonal moment."
+   },
+   "ref": {
+    "id": "youtube-f0344463",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 15,
+     "likes": 2945,
+     "views": 255641
+    },
+    "source": "youtube",
+    "text": "Was habt ihr von eurem Partner geschenkt bekommen? ❤️ #sparhandy #valentinstag #geschenkideen #highmobile #mobilfunktarif",
+    "title": "Last Minute Geschenkideen ❤️",
+    "url": "https://www.youtube.com/watch?v=hvNOfKQMEsg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, instant gratification, delight, and FOMO around a free surprise",
+    "fit": 0.92,
+    "format": "Vertical short-form POV unboxing/reveal (under 60s), fast cuts, text overlays, mystery box to product close-ups",
+    "hook": "Closed surprise gift box with on-screen text asking what’s inside / promising a free gift in the first 1–2 seconds",
+    "music_feel": "Upbeat, playful, fast-tempo with a percussive drop on the reveal and crisp ASMR-",
+    "occasions": [
+     "product launches",
+     "festive gifting seasons",
+     "customer appreciation",
+     "referral or new-user acquisition",
+     "flash sales",
+     "back-to-school",
+     "Valentine’s",
+     "holiday campaigns"
+    ],
+    "structure": "1) Mystery box hook + question text; 2) rapid tear-open and item pop-out montage; 3) quick close-ups of each item synced to beats; 4) final satisfied reaction + CTA to claim/redeem",
+    "why": "The mystery-box unboxing mechanism is subject-agnostic and drives curiosity plus instant gratification for any physical product or offer."
+   },
+   "ref": {
+    "id": "youtube-660bf0e8",
+    "scout": {
+     "angle": "Last‑minute gift rescue – a quick unboxing that solves the “nothing to give” panic",
+     "angle_key": "last minute gift rescue a quick unboxing that solves the nothing to give panic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "last minute gift snack unboxing"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 17,
+     "views": 2798
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Flipkart minutes surprise gift box. #flipkart #gift #free #unboxing #shortvideo #shorts",
+    "url": "https://www.youtube.com/watch?v=IrHlyTNerpA"
+   }
   }
  ],
  "reject_line": {
@@ -11660,5 +12925,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-21T03:09:14Z"
+ "updated_at": "2026-12-21T12:37:14Z"
 }
