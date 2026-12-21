@@ -1,0 +1,59 @@
+{
+ "defi_snacks": {
+  "at": "2026-12-21T03:32:01Z",
+  "counts": {
+   "added": 0,
+   "already": 70,
+   "ambiguous": 0,
+   "below_resonance": 0,
+   "fresh": 0,
+   "judged_different": 0,
+   "judged_same": 0,
+   "max_new_cut": 0,
+   "not_adapted": 10,
+   "reuse_capped": 0,
+   "same_mechanism": 0,
+   "stored": 0,
+   "wildcard": 0
+  },
+  "refs": 80
+ },
+ "duderobe": {
+  "at": "2026-12-21T03:32:01Z",
+  "counts": {
+   "added": 0,
+   "already": 46,
+   "ambiguous": 0,
+   "below_resonance": 0,
+   "fresh": 0,
+   "judged_different": 0,
+   "judged_same": 0,
+   "max_new_cut": 0,
+   "not_adapted": 34,
+   "reuse_capped": 0,
+   "same_mechanism": 0,
+   "stored": 0,
+   "wildcard": 0
+  },
+  "refs": 80
+ },
+ "swoveralls": {
+  "at": "2026-12-21T03:32:01Z",
+  "counts": {
+   "added": 0,
+   "already": 63,
+   "ambiguous": 0,
+   "below_resonance": 0,
+   "fresh": 0,
+   "judged_different": 0,
+   "judged_same": 0,
+   "max_new_cut": 0,
+   "not_adapted": 17,
+   "reuse_capped": 0,
+   "same_mechanism": 0,
+   "stored": 0,
+   "wildcard": 0
+  },
+  "refs": 80
+ }
+}

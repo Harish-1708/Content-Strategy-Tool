@@ -49,6 +49,13 @@
    "last_run": "2026-12-19",
    "runs": 1
   },
+  "customizable snack box challenge where users assemble their own defi flavor combos and sha": {
+   "angle": "Customizable snack box challenge where users assemble their own DEFI flavor combos and share the health benefits",
+   "gathered": 7,
+   "kept": 0,
+   "last_run": "2026-12-21",
+   "runs": 1
+  },
   "day in the life vlog of a fitness enthusiast fueling workouts with defi snacks": {
    "angle": "Day‑in‑the‑life vlog of a fitness enthusiast fueling workouts with DEFI snacks",
    "gathered": 0,
@@ -61,6 +68,13 @@
    "gathered": 0,
    "kept": 0,
    "last_run": "2026-12-17",
+   "runs": 1
+  },
+  "father son flashback montage dad passes down a defi snack intercut with old family photos ": {
+   "angle": "Father‑son flashback montage: dad passes down a DEFI snack, intercut with old family photos, evoking warmth and nostalgi",
+   "gathered": 5,
+   "kept": 0,
+   "last_run": "2026-12-21",
    "runs": 1
   },
   "fitness habit tracker with snack milestones": {
@@ -110,6 +124,20 @@
    "gathered": 28,
    "kept": 0,
    "last_run": "2026-12-19",
+   "runs": 1
+  },
+  "job posting for professional couch tester featuring duderobe as uniform with playful offic": {
+   "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+   "gathered": 10,
+   "kept": 0,
+   "last_run": "2026-12-21",
+   "runs": 1
+  },
+  "last minute gift reveal partner surprises loved one with duderobe highlighting the relief ": {
+   "angle": "Last‑minute gift reveal: partner surprises loved one with DudeRobe, highlighting the relief of solving the ‘nothing to w",
+   "gathered": 1,
+   "kept": 0,
+   "last_run": "2026-12-21",
    "runs": 1
   },
   "mindful snack pause 60 second meditation paired with a defi bite": {
@@ -182,6 +210,13 @@
    "last_run": "2026-12-17",
    "runs": 1
   },
+  "rapid fire visual montage of defi bites transforming with seasonal backdrops each bite pop": {
+   "angle": "Rapid‑fire visual montage of DEFI bites transforming with seasonal backdrops, each bite popping with a satisfying crunch",
+   "gathered": 5,
+   "kept": 0,
+   "last_run": "2026-12-21",
+   "runs": 1
+  },
   "satisfying melt and pour slow motion chocolate defi bite melting over fresh fruit": {
    "angle": "Satisfying melt‑and‑pour: slow‑motion chocolate DEFI bite melting over fresh fruit",
    "gathered": 40,
@@ -245,6 +280,13 @@
    "last_run": "2026-12-19",
    "runs": 1
   },
+  "stop motion timeline showing the evolution of duderobe from concept sketch to fabric set t": {
+   "angle": "Stop‑motion timeline showing the evolution of DudeRobe from concept sketch to fabric, set to a whimsical soundtrack",
+   "gathered": 10,
+   "kept": 0,
+   "last_run": "2026-12-21",
+   "runs": 1
+  },
   "virtual hangout unboxing friends open a defi snack box together over video call": {
    "angle": "Virtual hangout unboxing: friends open a DEFI snack box together over video call",
    "gathered": 0,
@@ -253,7 +295,7 @@
    "runs": 1
   }
  },
- "derived_at": "2026-12-20",
+ "derived_at": "2026-12-21",
  "refresh_days": 7,
  "runs": [
   {
@@ -321,6 +363,17 @@
     "Snack swap challenge: replace your usual treat with DEFI for a week and track mood changes"
    ],
    "at": "2026-12-20"
+  },
+  {
+   "angles": [
+    "Customizable snack box challenge where users assemble their own DEFI flavor combos and share the health benefits",
+    "Rapid‑fire visual montage of DEFI bites transforming with seasonal backdrops, each bite popping with a satisfying crunch",
+    "Father‑son flashback montage: dad passes down a DEFI snack, intercut with old family photos, evoking warmth and nostalgi",
+    "Last‑minute gift reveal: partner surprises loved one with DudeRobe, highlighting the relief of solving the ‘nothing to w",
+    "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+    "Stop‑motion timeline showing the evolution of DudeRobe from concept sketch to fabric, set to a whimsical soundtrack"
+   ],
+   "at": "2026-12-21"
   }
  ]
 }

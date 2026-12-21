@@ -1,5 +1,4 @@
 {
- "carry_over": [],
  "items": {
   "IB-0001": {
    "added_at": "2026-10-28T14:38:21Z",
@@ -114199,6 +114198,7 @@
   },
   "IB-1269": {
    "added_at": "2026-12-21T02:58:06Z",
+   "age_note": "",
    "approved": false,
    "asset_note": "",
    "asset_tries": 0,
@@ -114210,6 +114210,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "fb2adb95a80cab4a",
    "first_test": "Film a 60-second phone video of our sourcing lead; boost it to snack-interested audiences; measure views and click-through rate.",
    "fit": 70,
@@ -114221,6 +114222,7 @@
    "id": "IB-1269",
    "idea": 55,
    "kind": "social post",
+   "lane": "creator post",
    "link_refreshes": 0,
    "look": "",
    "mechanism": "team spotlight",

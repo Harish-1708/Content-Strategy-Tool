@@ -1,9 +1,4 @@
 {
- "checkpoint": {
-  "at": "2026-12-20T14:51:01Z",
-  "kept_this_run": 0,
-  "set_aside_this_run": 0
- },
  "items": [
   {
    "adapted": {
@@ -5894,6 +5889,1655 @@
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
+ "pending": [
+  {
+   "mech": {
+    "emotion": "Amused exhaustion and relatable overwhelm, delivered with a smile-through-the-ch",
+    "fit": 0.9,
+    "format": "Direct-to-camera or POV year-in-review montage with rapid, chaotic cuts",
+    "hook": "A faux-cheerful \"welcome to the most chaotic [year] recap\" that frames messiness as the main event",
+    "music_feel": "Upbeat, frantic, sing-along style with tempo shifts or dynamic drops that mirror",
+    "occasions": [
+     "New Year",
+     "year-end review",
+     "brand anniversary",
+     "season wrap-up",
+     "campaign retrospective"
+    ],
+    "structure": "Quick succession of high/low moments set to a singing track, with visual or audio peaks and valleys matching the ↕️ energy",
+    "why": "The chaotic-recap mechanism is subject-agnostic because any brand can frame its own milestones, mishaps, or moments as a fast, sing-along montage."
+   },
+   "ref": {
+    "id": "youtube-48782f81",
+    "signals": {
+     "comments": 41444,
+     "likes": 1302183,
+     "posted": "2025-12-11",
+     "views": 29774379
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "welcome to the most chaotic 2025 recap 🙂↕️ #singing",
+    "url": "https://www.youtube.com/watch?v=XPxdPCT8Q08"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful vulnerability and curious self-discovery",
+    "fit": 0.92,
+    "format": "Constraint-based creative challenge / identity-subversion vlog",
+    "hook": "Creator names their established aesthetic, then declares they will do the exact opposite today",
+    "music_feel": "Bright, upbeat creator-vlog energy, potentially shifting tone to mirror the “opp",
+    "occasions": [
+     "brand refresh",
+     "new product line in a different aestheti",
+     "seasonal reinvention",
+     "anniversary or milestone",
+     "back-to-school / new year",
+     "April Fools or opposite-day campaigns"
+    ],
+    "structure": "Establish known identity → introduce the “opposite” constraint → document the attempt/process → reveal the result → reflect on authenticity and fit",
+    "why": "Any brand can reuse the “do the opposite of our usual style” framework to showcase versatility, test new audiences, or generate contrast-driven content without depending on a specific subject."
+   },
+   "ref": {
+    "id": "youtube-5c775b74",
+    "scout": {
+     "angle": "Customizable snack box challenge where users assemble their own DEFI flavor combos and share the health benefits",
+     "angle_key": "customizable snack box challenge where users assemble their own defi flavor combos and sha",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack box challenge"
+    },
+    "signals": {
+     "comments": 8249,
+     "likes": 106831,
+     "views": 9844006
+    },
+    "source": "youtube",
+    "text": "Hey guys! Soo, you know how I am all obsessed with rainbows, sprinkles, desserts and everything cute?! Today that all changes as I ATTEMPT to make artwork in the opposite of my style. I ended up doing",
+    "title": "Can I Make Art in the OPPOSITE of My Style?!",
+    "url": "https://www.youtube.com/watch?v=phQ0Hfbnz2s"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy sensory indulgence, childlike comfort, and relaxing ASMR tingles.",
+    "fit": 0.92,
+    "format": "Close-up ASMR unboxing-and-mukbang short: a character-themed box is opened on camera, each snack is isolated and shown i",
+    "hook": "The first pop/open of a cute box followed by an extreme close-up of a textured candy being bitten, promising satisfying sound and visual payoff within the first",
+    "music_feel": "Muted lo-fi or kawaii instrumental that sits beneath crisp eating sounds so the ",
+    "occasions": [
+     "self-care Sunday",
+     "treat-yourself moments",
+     "study or work break",
+     "late-night snack",
+     "holiday candy drops",
+     "gift unboxing"
+    ],
+    "structure": "Box reveal → slow item-by-item pullout → macro shot of texture → bite/chew with isolated ASMR audio → repeat for each item → satisfied reaction/empty box.",
+    "why": "The mechanism isolates tactile sound and visual texture, so any brand can swap in their own product and packaging to trigger the same satisfying ASMR loop."
+   },
+   "ref": {
+    "id": "youtube-d9c7c851",
+    "scout": {
+     "angle": "Customizable snack box challenge where users assemble their own DEFI flavor combos and share the health benefits",
+     "angle_key": "customizable snack box challenge where users assemble their own defi flavor combos and sha",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack box challenge"
+    },
+    "signals": {
+     "comments": 757,
+     "likes": 137227,
+     "views": 13166484
+    },
+    "source": "youtube",
+    "text": "Kuromi snack box 💜 candy jelly gummy asmr food mukbang",
+    "title": "Kuromi snack box 💜 candy jelly gummy asmr food mukbang",
+    "url": "https://www.youtube.com/watch?v=vtTsD31HX84"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Nostalgic excitement",
+    "fit": 0.92,
+    "format": "Short-form vertical video with POV first‑person perspective",
+    "hook": "POV: You’re giving yourself a makeover in the 2000s",
+    "music_feel": "Upbeat early‑2000s pop/hip‑hop track",
+    "occasions": [
+     "Back to school",
+     "Fashion launch",
+     "Holiday gifting",
+     "Summer",
+     "Throwback campaigns"
+    ],
+    "structure": "Intro title → quick step‑by‑step transformation clips → final reveal with text overlay",
+    "why": "The nostalgic POV makeover format is easily adaptable to any product that can be ‘transformed’ and taps universal retro feelings."
+   },
+   "ref": {
+    "id": "youtube-4d2a5717",
+    "signals": {
+     "comments": 1088,
+     "likes": 361778,
+     "posted": "2025-10-08",
+     "views": 13691156
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "POV: You’re giving yourself a makeover in the #2000s. #nostalgia #millennials #2000sfashion",
+    "url": "https://www.youtube.com/watch?v=bpSTWn6pqzw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "playful, competitive, surprise‑filled",
+    "fit": 0.92,
+    "format": "short-form vertical video (TikTok/YouTube Shorts)",
+    "hook": "a quick \"who knows who better\" challenge where a couple guesses each other's snack picks and gets surprised",
+    "music_feel": "upbeat, catchy pop with a light build‑up",
+    "occasions": [
+     "date night",
+     "product launch",
+     "holiday gifting",
+     "back‑to‑school",
+     "summer picnics",
+     "brand awareness campaign"
+    ],
+    "structure": "intro premise → alternating guesses → snack reveal → reaction & laughter → score recap",
+    "why": "The guessing‑game format is instantly adaptable to any product, leveraging surprise and relational humor to keep viewers hooked."
+   },
+   "ref": {
+    "id": "youtube-dca14683",
+    "scout": {
+     "angle": "Customizable snack box challenge where users assemble their own DEFI flavor combos and share the health benefits",
+     "angle_key": "customizable snack box challenge where users assemble their own defi flavor combos and sha",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack box challenge"
+    },
+    "signals": {
+     "comments": 442,
+     "likes": 103920,
+     "views": 5203123
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "who knows who better: SNACK-BOX EDITION! #couple #challenge #snackbox #whoknowswhobetter",
+    "url": "https://www.youtube.com/watch?v=mF5J0caGimY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "warm nostalgia blended with light‑hearted humor",
+    "fit": 0.88,
+    "format": "short-form comedic skit (TikTok/YouTube Shorts)",
+    "hook": "POV opening that promises “childhood moments that hit different,” instantly relatable premise",
+    "music_feel": "upbeat, playful, slightly retro synth or ukulele loop that feels carefree",
+    "occasions": [
+     "back‑to‑school",
+     "holiday season",
+     "family reunions",
+     "nostalgia days",
+     "brand launches targeting Gen Z/ Millenni"
+    ],
+    "structure": "quick 3‑5 bite‑size scenes of nostalgic childhood scenarios → punchy caption or voice‑over → comedic twist or reaction ending",
+    "why": "The POV‑driven, fast‑cut nostalgic comedy format can be swapped for any product or season while keeping the relatable emotional hook."
+   },
+   "ref": {
+    "id": "youtube-429fa4fa",
+    "signals": {
+     "comments": 1922,
+     "likes": 182896,
+     "posted": "2025-09-12",
+     "views": 13452994
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Childhood moments that hit different #pov #skit #relatable #comedy",
+    "url": "https://www.youtube.com/watch?v=obWuRv-E2mo"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, playful, satisfying; miniature/cute aesthetic that triggers care-taking an",
+    "fit": 0.92,
+    "format": "Vertical short-form DIY tutorial (hands-only POV), fast-cut assembly of a miniature object with text overlays and satisf",
+    "hook": "Teaser of the finished mini snackbox (cute, tiny, complete) within the first seconds, paired with the promise \"make your own\" and a sparkle/curiosity cue.",
+    "music_feel": "Light, plinky, music-box or lo-fi instrumental with crisp ASMR sound effects (pa",
+    "occasions": [
+     "gift-giving",
+     "parties",
+     "back-to-school",
+     "holidays",
+     "wedding favors",
+     "kids' lunchboxes",
+     "travel snacks"
+    ],
+    "structure": "Finished-product teaser → materials/blank template → step-by-step folding/cutting/gluing in rapid cuts → filling with tiny snacks → final reveal and close-up \"ta-da\" moment.",
+    "why": "The mechanism is a reusable DIY reveal format: hook with the tiny finished object, show quick assembly, end with a satisfying reveal, which any brand can adapt for packaging, products, or gifts."
+   },
+   "ref": {
+    "id": "youtube-eb2349b9",
+    "scout": {
+     "angle": "Customizable snack box challenge where users assemble their own DEFI flavor combos and share the health benefits",
+     "angle_key": "customizable snack box challenge where users assemble their own defi flavor combos and sha",
+     "lane": "proven",
+     "parent": "",
+     "query": "custom snack box challenge"
+    },
+    "signals": {
+     "comments": 6456,
+     "likes": 53692,
+     "views": 2333574
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Mini Snackbox machen✨",
+    "url": "https://www.youtube.com/watch?v=URViRllECy4"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Nostalgia, generational pride, and playful debate",
+    "fit": 0.92,
+    "format": "POV chronological decade montage in vertical short-form video, with rapid cuts and era-labeled text overlays",
+    "hook": "POV: [category] through the decades: [start]-[end] — an instant generational identity trigger that invites viewers to claim their era",
+    "music_feel": "Era-specific throwback audio that shifts or medleys with each decade, cut on the",
+    "occasions": [
+     "Halloween",
+     "back-to-school",
+     "holidays",
+     "New Year's",
+     "brand anniversaries",
+     "seasonal launches",
+     "award season",
+     "retro product drops"
+    ],
+    "structure": "Open with the POV hook, then 3–5 second bursts per decade showing iconic visual signifiers and text labels, building to a final question/comment-bait frame asking viewers to pick the best era or name ",
+    "why": "The POV-decade structure is subject-agnostic and turns any category into a generational conversation with built-in comment bait."
+   },
+   "ref": {
+    "id": "youtube-925d3e53",
+    "signals": {
+     "comments": 353,
+     "likes": 67063,
+     "posted": "2026-10-27",
+     "views": 1796133
+    },
+    "source": "youtube",
+    "text": "Which decade had the BEST Halloween costumes? And what are some classics that I’m missing? 👀 #millennials",
+    "title": "POV: ICONIC Halloween costumes through the decades: (90s-2010s). #nostalgia #90s #2000s #2010s",
+    "url": "https://www.youtube.com/watch?v=jQ1oPUUqmGY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Satisfying, wholesome, and practical—low-stakes comfort with a sense of readines",
+    "fit": 0.9,
+    "format": "Vertical short-form assembly reel: top-down or POV jump-cuts of individual ingredients being dropped into one container,",
+    "hook": "The finished snack in hand or the first ingredient hitting the bowl, paired with a text promise like “portable snack” or “3 ingredients,” creating immediate uti",
+    "music_feel": "Light, upbeat acoustic or folk with crisp percussive taps matching ingredient dr",
+    "occasions": [
+     "hiking",
+     "road trips",
+     "work or school snacks",
+     "meal prep",
+     "outdoor adventures",
+     "back-to-school",
+     "travel",
+     "gift-giving"
+    ],
+    "structure": "Hook (finished result or stated need) → rapid ingredient assembly (stop-motion or jump cuts) → mixing/sealing → on-the-go usage context → CTA.",
+    "why": "The ingredient-assembly-plus-usage template is subject-agnostic, letting any brand swap in products, steps, and contexts while keeping the same satisfying short-form rhythm."
+   },
+   "ref": {
+    "id": "youtube-69afd45e",
+    "scout": {
+     "angle": "Customizable snack box challenge where users assemble their own DEFI flavor combos and share the health benefits",
+     "angle_key": "customizable snack box challenge where users assemble their own defi flavor combos and sha",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own snack pack health benefits"
+    },
+    "signals": {
+     "comments": 14,
+     "likes": 2393,
+     "views": 400720
+    },
+    "source": "youtube",
+    "text": "Trail mix is a snack mix that was originally developed as a portable and convenient snack for hikers.",
+    "title": "Trail mix! #shorts #ytshorts #youtubeshorts #recipe #youtube #trending #dryfruits #healthy #snack",
+    "url": "https://www.youtube.com/watch?v=da-jj78VDZM"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Awe, surprise, and quiet delight at discovering unexpected quality",
+    "fit": 0.92,
+    "format": "Vertical POV short-form video with an on-screen text hook and high-production cinematic B-roll",
+    "hook": "POV: You find a Cinematic Masterpiece on Shorts…🤩 — a pattern-interrupt caption that promises premium quality in a feed known for casual content",
+    "music_feel": "Cinematic, swelling orchestral or ambient score with emotional build and clean p",
+    "occasions": [
+     "product launches",
+     "holiday campaigns",
+     "brand storytelling",
+     "behind-the-scenes reveals",
+     "travel or lifestyle showcases",
+     "premium positioning moments"
+    ],
+    "structure": "Text hook appears immediately, followed by slow, visually rich footage with deliberate color grading and a satisfying payoff or seamless loop, keeping runtime under 60 seconds",
+    "why": "The POV-plus-cinematic-contrast mechanism is subject-agnostic and lets any brand signal quality and capture attention in a crowded short-form feed."
+   },
+   "ref": {
+    "id": "youtube-a5b53531",
+    "signals": {
+     "comments": 5098,
+     "likes": 562586,
+     "posted": "2025-10-20",
+     "views": 9999690
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "POV: You find a Cinematic Masterpiece on Shorts…🤩 #theboys #viral #shorts #cinema #masterpiece",
+    "url": "https://www.youtube.com/watch?v=QZpVTigt15E"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Tension-and-release satisfaction, oddly calming sensory pleasure, curiosity",
+    "fit": 0.9,
+    "format": "ASMR/satisfying short-form compilation of close-up destruction (crushing, breaking, smashing) with macro visuals and amp",
+    "hook": "Immediate visual promise of something breaking or being crushed, no intro, relying on curiosity and the “satisfying” ASMR trigger",
+    "music_feel": "Minimal or absent music; focus on crisp foley (crunching, shattering, squishing)",
+    "occasions": [
+     "stress relief",
+     "focus/study background",
+     "sleep aid",
+     "sensory break",
+     "evergreen scroll-stopping content"
+    ],
+    "structure": "Rapid-fire 2–5 second clips of different objects being destroyed, each building to a crisp pop/crunch moment, no dialogue or narrative",
+    "why": "The mechanism—macro close-ups of satisfying destruction paired with amplified ASMR sound—can be applied to any product by crushing packaging, breaking ice, or smashing old versions to reveal new ones."
+   },
+   "ref": {
+    "id": "youtube-c0322dcd",
+    "scout": {
+     "angle": "Rapid‑fire visual montage of DEFI bites transforming with seasonal backdrops, each bite popping with a satisfying crunch",
+     "angle_key": "rapid fire visual montage of defi bites transforming with seasonal backdrops each bite pop",
+     "lane": "transfer",
+     "parent": "",
+     "query": "satisfying crunch sound video"
+    },
+    "signals": {
+     "comments": 2873,
+     "likes": 2866693,
+     "views": 216258229
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "🎈Crushing Crunchy & Soft Things ! Breaking Glass Bottles🔥 #asmr #satisfying",
+    "url": "https://www.youtube.com/watch?v=Ejn0RWvqccA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Calm, satisfying anticipation and cozy \"fresh start\" comfort",
+    "fit": 0.92,
+    "format": "Vertical short-form POV/hands-only ASMR unboxing and setup ritual",
+    "hook": "The promise of a fresh start: peeling protective film off a new device with crisp tactile sounds and a \"setting up my new...\" text overlay",
+    "music_feel": "Minimal lo-fi or ambient with foregrounded crisp ASMR tactile sounds (peels, cli",
+    "occasions": [
+     "product launches",
+     "New Year fresh start",
+     "back-to-school",
+     "spring cleaning",
+     "gift unboxing",
+     "moving into a new space",
+     "seasonal refreshes"
+    ],
+    "structure": "Hook (unboxing/peel) → process montage (cleaning, applying protector, organizing, setup) → payoff (clean final screen/result), designed to loop",
+    "why": "The mechanism is a universally applicable \"new thing setup\" ASMR ritual that any brand can adapt by swapping the object while keeping the satisfying sensory payoff."
+   },
+   "ref": {
+    "id": "youtube-421978a9",
+    "signals": {
+     "comments": 16550,
+     "likes": 3990357,
+     "posted": "2024-10-06",
+     "views": 143641320
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "setting up my new phone🎀 #asmr #iPhone #unboxing #refreshing #cleaning #satisfying #relaxing #short",
+    "url": "https://www.youtube.com/watch?v=tVZepbtajCM"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Calm curiosity, sensory satisfaction, gentle anticipation",
+    "fit": 0.92,
+    "format": "Macro close-up ASMR eating video with amplified crunch/chew audio and an interactive guessing prompt",
+    "hook": "A direct challenge to the viewer (\"Can you name the character?\") paired with the promise of satisfying crunch sounds",
+    "music_feel": "Near-silent or soft ambient bed; the crunching, chewing, and wrapper sounds func",
+    "occasions": [
+     "product launches",
+     "snack and food promotions",
+     "unboxings",
+     "limited-edition drops",
+     "holiday gift guides",
+     "back-to-school",
+     "summer treats",
+     "brand anniversaries"
+    ],
+    "structure": "Introduce the object → extreme close-up bite/crunch sequence → pause for the listener to guess → continue eating or reveal, repeated in tight frames with binaural sound",
+    "why": "It swaps subject matter for sensory texture and a low-stakes guessing game, so any brand can plug in their own product and audio trigger."
+   },
+   "ref": {
+    "id": "youtube-ceadddd4",
+    "scout": {
+     "angle": "Rapid‑fire visual montage of DEFI bites transforming with seasonal backdrops, each bite popping with a satisfying crunch",
+     "angle_key": "rapid fire visual montage of defi bites transforming with seasonal backdrops each bite pop",
+     "lane": "transfer",
+     "parent": "",
+     "query": "satisfying crunch sound video"
+    },
+    "signals": {
+     "comments": 765,
+     "likes": 519533,
+     "views": 57789893
+    },
+    "source": "youtube",
+    "text": "ASMR | Satisfying Chewing & Eating Sounds 🍫🎧",
+    "title": "ASMR | Thomas & Friends Crunchy Chocolate Lollipops | Can You Name the Character? #ASMR",
+    "url": "https://www.youtube.com/watch?v=_ENFcVE-JPA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Oddly satisfying, calming, tactile curiosity, completion-driven relief",
+    "fit": 0.92,
+    "format": "Vertical close-up ASMR/satisfying short, single continuous shot of a physical action with no dialogue",
+    "hook": "The edge of a dried glue film is lifted, promising a long, intact peel from a large container",
+    "music_feel": "Muted or absent; if present, soft lo-fi/ambient with rhythmic texture matching t",
+    "occasions": [
+     "stress relief",
+     "bedtime wind-down",
+     "focus/study background",
+     "sensory break",
+     "evergreen satisfying content"
+    ],
+    "structure": "Show sealed/dried edge → start the peel → sustained close-up removal with crisp sound → clean reveal of the empty surface",
+    "why": "Any brand can swap the subject for peeling film, unwrapping packaging, or removing a protective layer to trigger the same ASMR satisfaction."
+   },
+   "ref": {
+    "id": "youtube-e2a9bd06",
+    "signals": {
+     "comments": 22101,
+     "likes": 1582866,
+     "posted": "2024-01-15",
+     "views": 137012007
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Peeling off one gallon of Elmer’s glue",
+    "url": "https://www.youtube.com/watch?v=DhL-R5qS6Zk"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, oddly satisfying relaxation, mild relatable disappointment, and calm ",
+    "fit": 0.92,
+    "format": "First-person POV ASMR compilation / sensory \"I tried\" review with macro close-ups of textures and amplified sounds",
+    "hook": "\"I tried ASMR\" plus a promise of oddly satisfying sticky/crunchy sounds, creating a curiosity gap about whether the hype matches reality",
+    "music_feel": "Minimal or absent background audio; amplified raw tactile sounds with soft ambie",
+    "occasions": [
+     "bedtime wind-down",
+     "study or focus sessions",
+     "stress relief",
+     "sensory breaks",
+     "rainy-day comfort"
+    ],
+    "structure": "Sequential stimulus trials (item A, item B, item C) with an immediate verbal reaction after each, culminating in a ranked favorite and final verdict",
+    "why": "The \"I tried [sensory trend]\" structure lets any brand showcase product textures, packaging, or usage sounds in a low-stakes, high-engagement format."
+   },
+   "ref": {
+    "id": "youtube-4af88200",
+    "scout": {
+     "angle": "Rapid‑fire visual montage of DEFI bites transforming with seasonal backdrops, each bite popping with a satisfying crunch",
+     "angle_key": "rapid fire visual montage of defi bites transforming with seasonal backdrops each bite pop",
+     "lane": "transfer",
+     "parent": "",
+     "query": "satisfying crunch sound video"
+    },
+    "signals": {
+     "comments": 103237,
+     "likes": 712062,
+     "views": 43080164
+    },
+    "source": "youtube",
+    "text": "I tried ASMR! Eating Raw honeycomb and aloe vera was oddly satisfying but wasn't as good as i thought! My favorite one was the relaxing slime crunching sounds hehe",
+    "title": "I Tried ASMR.. Eating Raw Honeycomb, Slime, Aloe Vera (Sticky Crunchy Sounds)",
+    "url": "https://www.youtube.com/watch?v=yoy38sRUpL4"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Childlike wonder, sensory anticipation, and ASMR-driven calm satisfaction",
+    "fit": 0.92,
+    "format": "Vertical short-form ASMR unboxing / product reveal",
+    "hook": "Giant + new + surprise emoji combo that promises oversized scale and satisfying tactile sounds before showing the product",
+    "music_feel": "Whimsical, low-volume magical bed with amplified foley (crinkles, pops, taps) so",
+    "occasions": [
+     "product launches",
+     "holiday gifting",
+     "back-to-school",
+     "birthday reveals",
+     "restock announcements",
+     "Q4 shopping seasons"
+    ],
+    "structure": "Tease the oversized package → macro close-ups of crinkling/tape/opening sounds → slow product reveal → magical/surprise moment → satisfying final shot",
+    "why": "The ASMR unboxing mechanism relies on physical product textures and scale reveals, which any brand with a tangible item can replicate regardless of category."
+   },
+   "ref": {
+    "id": "youtube-d2f94d2d",
+    "signals": {
+     "comments": 6503,
+     "likes": 3220970,
+     "posted": "2023-03-24",
+     "views": 100825534
+    },
+    "source": "youtube",
+    "text": "In today's #asmr #shorts video we open the BRAND NEW Magic Mixies Colour Surprise Cauldron!😱🪄🧙🏻♀️✨💜",
+    "title": "[ASMR] UNBOXING THE NEW *GIANT* MAGIC MIXIES COLOUR SURPRISE CAULDRON!!😱🪄🧙🏻♀️✨ #Shorts",
+    "url": "https://www.youtube.com/watch?v=2vfhgQLSA44"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Oddly satisfying, calm, tactile curiosity, low-stakes sensory pleasure.",
+    "fit": 0.92,
+    "format": "Vertical short-form video (under 60 seconds) built around a single repetitive sensory action captured in extreme close-u",
+    "hook": "A sensory question ('Like The Crunch?') that promises a specific tactile/auditory payoff and invites the viewer to lean in for ASMR satisfaction.",
+    "music_feel": "Natural, crisp, isolated sound effects (wood, blade, crunch) with little to no b",
+    "occasions": [
+     "product unboxing",
+     "manufacturing process",
+     "food texture showcase",
+     "packaging reveal",
+     "craftsmanship demo",
+     "relaxation/ASMR content",
+     "seasonal gift wrapping"
+    ],
+    "structure": "Open immediately on the action (no intro), loop the satisfying sound/motion for the duration, then cut to a simple text/subscribe CTA.",
+    "why": "The mechanism isolates a single satisfying sensory moment and loops it, which any brand can replicate with their own product textures, materials, or actions regardless of category."
+   },
+   "ref": {
+    "id": "youtube-d1e1753a",
+    "scout": {
+     "angle": "Rapid‑fire visual montage of DEFI bites transforming with seasonal backdrops, each bite popping with a satisfying crunch",
+     "angle_key": "rapid fire visual montage of defi bites transforming with seasonal backdrops each bite pop",
+     "lane": "transfer",
+     "parent": "",
+     "query": "satisfying crunch sound video"
+    },
+    "signals": {
+     "comments": 1119,
+     "likes": 1237709,
+     "views": 43587967
+    },
+    "source": "youtube",
+    "text": "Thankyou for watching, support me by subscribing and liking the video. Ty :^)",
+    "title": "Like The Crunch? #shorts #woodwork #asmrsounds #oddlysatisfying #satisfying #chisel #sharp",
+    "url": "https://www.youtube.com/watch?v=gzCvOvZ6IHM"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, tactile satisfaction, surprise delight, and cute overload",
+    "fit": 0.92,
+    "format": "Vertical ASMR unboxing short (under 60s) with extreme close-ups of tactile packaging and a hidden-item reveal",
+    "hook": "Mystery package + sensory promise (crinkle/squish sounds) + exaggerated surprise/cute reaction in title and thumbnail",
+    "music_feel": "Whimsical, light, high-pitched chimes or soft lo-fi, kept low enough to foregrou",
+    "occasions": [
+     "Easter",
+     "spring",
+     "gift-giving holidays",
+     "product launches",
+     "mystery box campaigns",
+     "self-care Sundays",
+     "any surprise/reveal moment"
+    ],
+    "structure": "Tease sealed mystery item → slow tactile unboxing with ASMR sounds → reveal of inner surprise (fidget inside bathbomb) → satisfied close-up/cute payoff",
+    "why": "The mystery-plus-ASMR-reveal mechanism is product-agnostic and drives watch time through sensory curiosity and a fast, satisfying payoff."
+   },
+   "ref": {
+    "id": "youtube-dd601493",
+    "signals": {
+     "comments": 2433,
+     "likes": 1566126,
+     "posted": "2024-03-30",
+     "views": 100464959
+    },
+    "source": "youtube",
+    "text": "In today's #asmr #shorts video we unbox a Mystery Easter FIDGET Bathbomb!!🫢💦🥚✨⁉️",
+    "title": "(ASMR) UNBOXING A MYSTERY EASTER *FIDGET* BATHBOMB!!🫢💦🥚⁉️ (CUTEST FIND!🥹✨) #Shorts",
+    "url": "https://www.youtube.com/watch?v=whQddzyKHEg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Comforting relief, oddly satisfying catharsis, and cozy nostalgia",
+    "fit": 0.92,
+    "format": "Vertical short-form ASMR/satisfying repair video",
+    "hook": "A broken favorite object plus exaggerated emotional reaction emojis and a promise of crunchy, satisfying restoration",
+    "music_feel": "Muted lo-fi or whisper-quiet bed with foregrounded crunchy, squishy, bubble-pop ",
+    "occasions": [
+     "stress-relief breaks",
+     "bedtime wind-down",
+     "exam or back-to-school anxiety",
+     "self-care Sunday",
+     "product care or repair content"
+    ],
+    "structure": "Break/reveal → shocked reaction → close-up fixing process with tactile sounds → whole/completed object → satisfying loop or final crunch",
+    "why": "The broken-to-fixed restoration arc with ASMR sensory hooks is product-agnostic and works for any brand that can show an object being repaired, refreshed, or made whole again."
+   },
+   "ref": {
+    "id": "youtube-9d365ac6",
+    "scout": {
+     "angle": "Rapid‑fire visual montage of DEFI bites transforming with seasonal backdrops, each bite popping with a satisfying crunch",
+     "angle_key": "rapid fire visual montage of defi bites transforming with seasonal backdrops each bite pop",
+     "lane": "transfer",
+     "parent": "",
+     "query": "satisfying crunch sound video"
+    },
+    "signals": {
+     "comments": 2694,
+     "likes": 719320,
+     "views": 50913516
+    },
+    "source": "youtube",
+    "text": "FIXING MY BROKEN STRESS BALL! 😱😳😭🫧 *satisfying crunchy asmr*",
+    "title": "FIXING MY BROKEN STRESS BALL! 😱😳😭🫧 *satisfying crunchy asmr*",
+    "url": "https://www.youtube.com/watch?v=j2TVdltvJ_k"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Childlike wonder, sensory satisfaction, relaxed anticipation",
+    "fit": 0.92,
+    "format": "Vertical ASMR unboxing short (<60s) with close-up tactile sounds and a mystery reveal payoff",
+    "hook": "Oversized \"GIANT\" package + \"Mystery Water Reveal\" promise in title/thumbnail, triggering curiosity and ASMR anticipation",
+    "music_feel": "Light, whimsical, tinkly background with dominant crisp ASMR sound effects (wate",
+    "occasions": [
+     "product launches",
+     "unboxing seasons (holidays, birthdays)",
+     "mystery box campaigns",
+     "sensory-friendly content",
+     "summer/sunshine themes"
+    ],
+    "structure": "Tease giant box → crisp unboxing sounds (tape, plastic, foam) → water activation/transformation → final product close-up",
+    "why": "The ASMR unboxing-plus-reveal mechanism is product-agnostic and drives watch time through sound-driven curiosity and a tactile payoff."
+   },
+   "ref": {
+    "id": "youtube-ac9dc6ec",
+    "signals": {
+     "comments": 6924,
+     "likes": 2796166,
+     "posted": "2023-06-30",
+     "views": 95705213
+    },
+    "source": "youtube",
+    "text": "In today's #asmr #shorts video we unbox a GIANT Sunshine and Sprinkles Mystery Water Reveal Barbie!!😍🌧️☀️💦",
+    "title": "[ASMR] UNBOXING A GIANT *SUNSHINE SPRINKLES* MYSTERY WATER REVEAL BARBIE!!😍🌧️☀️💦 #Shorts",
+    "url": "https://www.youtube.com/watch?v=yFVKcWyOlyE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Warm nostalgia mixed with playful amusement, innocent surprise, and gentle gener",
+    "fit": 0.93,
+    "format": "Cross-generational reaction/taste-test series where younger participants sample artifacts from an older generation's pas",
+    "hook": "Kids encountering their parents' childhood favorites for the first time, creating an instant curiosity gap and funny contrast between eras",
+    "music_feel": "Light, whimsical, bouncy acoustic or pizzicato instrumental that feels family-fr",
+    "occasions": [
+     "Family holidays",
+     "Back-to-school",
+     "Generational celebrations",
+     "Product heritage launches",
+     "Throwback campaigns",
+     "Brand milestone anniversaries"
+    ],
+    "structure": "Intro participants and items -> sequential tasting of each artifact with candid reactions -> side-by-side commentary comparing old vs. new -> final ranking or favorite pick",
+    "why": "The mechanism of one generation reacting to another generation's artifacts is endlessly adaptable to any product, season, or audience because it runs on curiosity and contrast rather than a specific t"
+   },
+   "ref": {
+    "id": "youtube-7435692e",
+    "scout": {
+     "angle": "Father‑son flashback montage: dad passes down a DEFI snack, intercut with old family photos, evoking warmth and nostalgi",
+     "angle_key": "father son flashback montage dad passes down a defi snack intercut with old family photos ",
+     "lane": "explore",
+     "parent": "",
+     "query": "father son snack nostalgia video"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 332628,
+     "views": 79502534
+    },
+    "source": "youtube",
+    "text": "We’re making a Kids Try Cookbook!",
+    "title": "Kids Try Their Parents' Favorite Childhood Foods | Kids Try | HiHo Kids",
+    "url": "https://www.youtube.com/watch?v=qow_n-oNEt8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Excitement, curiosity, tactile satisfaction, and FOMO around limited availabilit",
+    "fit": 0.92,
+    "format": "Vertical short-form unboxing with ASMR close-ups and a water-triggered visual reveal/transformation",
+    "hook": "Scarcity + novelty ('RARE', 'NEW') paired with a promised physical transformation (water reveal) and sensory ASMR triggers",
+    "music_feel": "Crisp, intimate ASMR audio (water, crinkling, soft speech) layered over light, u",
+    "occasions": [
+     "product launches",
+     "limited-edition drops",
+     "seasonal collections",
+     "restocks",
+     "gift guides",
+     "holiday campaigns"
+    ],
+    "structure": "Hype intro -> package opening -> product removal -> water application/reveal -> detail close-ups -> subscribe CTA",
+    "why": "The unboxing-plus-reveal-plus-ASMR mechanism is category-agnostic and drives engagement through sensory curiosity rather than the specific product."
+   },
+   "ref": {
+    "id": "youtube-ba0be264",
+    "signals": {
+     "comments": 7135,
+     "likes": 3090934,
+     "posted": "2021-07-06",
+     "views": 87556590
+    },
+    "source": "youtube",
+    "text": "Hey guys!! Today we have another asmr Water Barbie unboxing, this time it’s a RARE SUMMER SWIRL BARBIE!!😱👙✨we got lots of clothes and accessories, how cute is this Barbie?!😱make sure to subscribe to k",
+    "title": "*NEW* RARE SUMMER SWIRL WATER REVEAL BARBIE UNBOXING!!😱👙✨*asmr*  #Shorts",
+    "url": "https://www.youtube.com/watch?v=JSl8my7wvv8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia and quiet gratitude",
+    "fit": 0.92,
+    "format": "Vertical short-form montage of home-video clips and still photos with overlaid captions",
+    "hook": "A specific sensory childhood trigger (mango) paired with a POV statement about a parent's quiet, endless love",
+    "music_feel": "Slow, sentimental acoustic instrumental—soft guitar or piano with a lo-fi, warm ",
+    "occasions": [
+     "Father's Day",
+     "Mother's Day",
+     "parents' birthdays",
+     "back-to-school",
+     "summer",
+     "family milestones",
+     "customer appreciation"
+    ],
+    "structure": "Opens with the sensory hook, cuts through 6–10 quick everyday moments (peeling fruit, driving, silent gestures), layers text line-by-line, ends on a single still image or face with a short closing lin",
+    "why": "The mechanism relies on a universal sensory trigger plus a parent-child POV montage, which any brand can swap for their own product moments and audience relationship."
+   },
+   "ref": {
+    "id": "youtube-b8782f43",
+    "scout": {
+     "angle": "Father‑son flashback montage: dad passes down a DEFI snack, intercut with old family photos, evoking warmth and nostalgi",
+     "angle_key": "father son flashback montage dad passes down a defi snack intercut with old family photos ",
+     "lane": "explore",
+     "parent": "",
+     "query": "father son snack nostalgia video"
+    },
+    "signals": {
+     "comments": 2519,
+     "likes": 313656,
+     "views": 21440593
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Dads and their endless love💛#dad #father #fathersday #happyfathersday #childhood #mango #nostalgia",
+    "url": "https://www.youtube.com/watch?v=4dNXNhWK688"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Relatable, humorous, slightly chaotic but endearing student pride; \"struggle is ",
+    "fit": 0.92,
+    "format": "Vertical first-person BTS / day-in-the-life morning routine vlog with jump cuts and on-screen time/location labels",
+    "hook": "A self-deprecating \"BTS of my morning routine\" promise framed by a specific insider identity (medico/hostel/AIIMS) and a laughing emoji, signaling relatable str",
+    "music_feel": "Lo-fi chill or trending upbeat audio with comedic sound effects, low-energy morn",
+    "occasions": [
+     "back-to-school",
+     "new semester",
+     "freshers week",
+     "exam season",
+     "hostel life",
+     "morning motivation",
+     "monsoon/winter mornings"
+    ],
+    "structure": "Opens with waking up/alarm, cuts rapidly through hygiene, getting dressed in uniform/white coat, hostel mess/breakfast, and rushing out, ending with arrival at college/hospital; each beat is a short c",
+    "why": "The day-in-the-life morning routine mechanism is subject-agnostic and lets any brand show authentic, behind-the-scenes preparation through fast, relatable cuts."
+   },
+   "ref": {
+    "id": "youtube-03367699",
+    "signals": {
+     "comments": 309,
+     "likes": 109321,
+     "posted": "2024-07-29",
+     "views": 2181793
+    },
+    "source": "youtube",
+    "text": "Here’s a BTS of my morning routine.",
+    "title": "BTS of Day in my Life😂 Medico’s Morning Routine🥼 #medicalcollegelife #medicolife #hostellife #aiims",
+    "url": "https://www.youtube.com/watch?v=11UYZhBtIHU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Warm, humorous generational nostalgia with a touch of “we survived” camaraderie",
+    "fit": 0.9,
+    "format": "POV nostalgia skit / rapid-fire phrase montage with retro VHS filter and on-screen text",
+    "hook": "POV: It’s 1987 and your parent just said [iconic phrase]",
+    "music_feel": "80s synth-pop or lo-fi cassette-tape track with light hiss, upbeat but nostalgic",
+    "occasions": [
+     "Mother’s Day",
+     "Father’s Day",
+     "Back-to-school",
+     "Throwback Thursday",
+     "Holiday family gatherings",
+     "80s-themed product drops",
+     "Generational campaigns"
+    ],
+    "structure": "Hook title card → 6–10 short clips, each a different parent phrase with an era-specific visual cue → punchline or “we turned out fine” closing line → seamless loop",
+    "why": "The “things [authority figure] used to say” mechanism is category-agnostic because any brand can swap in its own era-specific cues, phrases, and audience to trigger instant recognition and nostalgia."
+   },
+   "ref": {
+    "id": "youtube-81c5a863",
+    "scout": {
+     "angle": "Father‑son flashback montage: dad passes down a DEFI snack, intercut with old family photos, evoking warmth and nostalgi",
+     "angle_key": "father son flashback montage dad passes down a defi snack intercut with old family photos ",
+     "lane": "explore",
+     "parent": "",
+     "query": "father son snack nostalgia video"
+    },
+    "signals": {
+     "comments": 628,
+     "likes": 239562,
+     "views": 8267118
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "1987:Things My Parents Used to Say #nostalgia #candy #80saesthetic #parentslife #wheniwasakid #80s",
+    "url": "https://www.youtube.com/watch?v=upP9ffwE2Ys"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, calm, aspirational slow-living comfort",
+    "fit": 0.92,
+    "format": "Vertical short-form aesthetic vlog/minivlog with chronological time-stamped micro-clips and text overlays",
+    "hook": "POV \"day in my life\" opening shot showing a cozy or aspirational first moment (e.g., morning light, coffee, outfit) with a time stamp",
+    "music_feel": "Lo-fi, mellow acoustic or chillhop instrumental with soft, low-stakes atmosphere",
+    "occasions": [
+     "morning routines",
+     "back-to-school",
+     "self-care Sunday",
+     "remote work day",
+     "seasonal transitions",
+     "brand day-in-the-life",
+     "product unboxing",
+     "evening wind-down"
+    ],
+    "structure": "Rapid 1–3 second cuts moving through the day from morning to night, each labeled with time/activity, ending on a wind-down or closing ritual",
+    "why": "The mechanism is a reusable chronological aesthetic montage that any brand can overlay with its own products, employees, or customer moments without relying on the original subject."
+   },
+   "ref": {
+    "id": "youtube-7a316f71",
+    "signals": {
+     "comments": 263,
+     "likes": 26081,
+     "posted": "2025-10-21",
+     "views": 1729033
+    },
+    "source": "youtube",
+    "text": "tags ;",
+    "title": "A day in my life 🍝/ aesthetic vlog #minivlog #shortvideo",
+    "url": "https://www.youtube.com/watch?v=ulH6K-RUT_s"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia, sensory comfort, and longing for simpler times",
+    "fit": 0.92,
+    "format": "Vertical short-form sensory montage with retro/VHS aesthetic and era-stamped text overlay",
+    "hook": "A specific decade or time-period claim (\"90s childhood memory\") paired with an immediate close-up of a tactile, satisfying object (candy/chocolate)",
+    "music_feel": "Lo-fi, muffled 90s-style instrumental with warm crackle, slow tempo, and a nosta",
+    "occasions": [
+     "Throwback campaigns",
+     "Holiday seasons",
+     "Back-to-school",
+     "Product anniversaries",
+     "Limited-edition heritage drops",
+     "Comfort/self-care moments"
+    ],
+    "structure": "0–3s: era hook + sensory close-up; 3–45s: rapid montage of small warm moments (unwrapping, texture, sharing, eating) with matching cuts; 45–60s: final satisfying beat + loop or soft fade",
+    "why": "The mechanism—era-stamped sensory montage—transfers to any brand because it sells a feeling and a memory, not a specific product."
+   },
+   "ref": {
+    "id": "youtube-fdf17dc4",
+    "scout": {
+     "angle": "Father‑son flashback montage: dad passes down a DEFI snack, intercut with old family photos, evoking warmth and nostalgi",
+     "angle_key": "father son flashback montage dad passes down a defi snack intercut with old family photos ",
+     "lane": "explore",
+     "parent": "",
+     "query": "father son snack nostalgia video"
+    },
+    "signals": {
+     "comments": 16,
+     "likes": 21664,
+     "views": 3044557
+    },
+    "source": "youtube",
+    "text": "Apple candy chocolate🍭90s childhood memory #90s #90severgreen #shorts #nostalgia #candy #chocolate",
+    "title": "Apple candy chocolate🍭90s childhood memory #90s #90severgreen #shorts #nostalgia #candy #chocolate",
+    "url": "https://www.youtube.com/watch?v=2rAv05DsxII"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Empowered curiosity; makes the viewer feel like they’re learning a creator short",
+    "fit": 0.92,
+    "format": "Short-form tutorial / behind-the-scenes \"how-to\" that demonstrates multiple camera angles for a single day-in-the-life s",
+    "hook": "Promise of a simple production hack: \"4 angles\" to make a day-in-the-life look professional, delivered with a playful insider tone (🤭)",
+    "music_feel": "Upbeat, rhythmic creator audio with beat-synced cuts that mark each angle change",
+    "occasions": [
+     "content creation tips",
+     "back-to-school",
+     "new year",
+     "product launch storytelling",
+     "brand day-in-the-life campaigns",
+     "UGC creator onboarding"
+    ],
+    "structure": "Hook (the 4-angle secret) → quick demo of each angle/setup → side-by-side or before/after comparison → CTA to try it",
+    "why": "The mechanism is a repeatable multi-angle tutorial format that teaches a visual production trick, so any brand can swap the subject while keeping the hook, structure, and beat-synced editing."
+   },
+   "ref": {
+    "id": "youtube-2e55dcb3",
+    "signals": {
+     "comments": 33,
+     "likes": 7173,
+     "posted": "2023-04-20",
+     "views": 610674
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "HOW TO FILM A DAY IN THE LIFE ft. 4 angles 🤭 #contentcreator #ugccreator",
+    "url": "https://www.youtube.com/watch?v=8UFGOIUnU7w"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet collective nostalgia—warmth mixed with longing for a simpler time.",
+    "fit": 0.92,
+    "format": "Vertical short-form nostalgia montage: rapid-cut archive-style clips or stills of era-specific items, each labeled with ",
+    "hook": "Identity-triggering POV hook ('90s kids', 'Bachpan ki yaaden') that asks viewers to recognize themselves in a shared past.",
+    "music_feel": "Mellow, melodic lo-fi or slowed-reverb instrumental with soft piano/flute, evoki",
+    "occasions": [
+     "Throwback Thursday",
+     "Childrens Day",
+     "Back-to-school",
+     "Summer vacation",
+     "Family reunions",
+     "Festive gifting seasons",
+     "Generational marketing campaigns"
+    ],
+    "structure": "Rapid-fire sequence: item appears → text label → quick cut to next item, building a cumulative memory list, ending on a lingering final frame or comment-bait CTA.",
+    "why": "The nostalgia-montage mechanism is subject-agnostic: any brand can swap 90s snacks for its own category artifacts and trigger the same recognition-and-sharing impulse."
+   },
+   "ref": {
+    "id": "youtube-01524ea3",
+    "scout": {
+     "angle": "Father‑son flashback montage: dad passes down a DEFI snack, intercut with old family photos, evoking warmth and nostalgi",
+     "angle_key": "father son flashback montage dad passes down a defi snack intercut with old family photos ",
+     "lane": "explore",
+     "parent": "",
+     "query": "father son snack nostalgia video"
+    },
+    "signals": {
+     "comments": 26,
+     "likes": 789,
+     "views": 208372
+    },
+    "source": "youtube",
+    "text": "90s Popular Snacks | Childhood Memories | The Nostalgia | Bachpan Ki Yaaden |",
+    "title": "90s Popular Snacks | Childhood Memories | The Nostalgia | Bachpan Ki Yaaden |",
+    "url": "https://www.youtube.com/watch?v=bmZGtlW-x0U"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Empowered, capable, and current—viewers feel they can quickly master a trending ",
+    "fit": 0.92,
+    "format": "Screen-recorded tutorial with talking-head bookends, demonstrating a specific short-form video format (voice-over plus m",
+    "hook": "Timely \"in 2025\" promise combined with practical \"how-to\" framing that positions the viewer as an early adopter of a trending format",
+    "music_feel": "Clean, upbeat, low-fidelity or trending instrumental that sits under voiceover w",
+    "occasions": [
+     "New Year",
+     "Back-to-school",
+     "Product launch",
+     "Seasonal campaign",
+     "Brand awareness",
+     "Tutorial series"
+    ],
+    "structure": "Hook/claim → tool or setup → capture technique → editing workflow → voiceover layering → publish/CTA, with a sponsored audio layer woven into the demonstration",
+    "why": "The mechanism is a platform-native tutorial format that any brand can adapt to teach its own product, trend, or workflow while keeping viewers engaged through step-by-step visual proof."
+   },
+   "ref": {
+    "id": "youtube-2b9df257",
+    "signals": {
+     "comments": 311,
+     "likes": 9505,
+     "posted": "2025-03-26",
+     "views": 285477
+    },
+    "source": "youtube",
+    "text": "Use code “VANESSA” for 50% OFF your first 2 paying months with Epidemic Sound (valid until April 15): https://share.epidemicsound.com/vanessaMAR25",
+    "title": "How to Make Voice Over and Mini Vlog Reels for Instagram/TikTok in 2025",
+    "url": "https://www.youtube.com/watch?v=CiwUx476Guw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Helpful urgency mixed with warm personal trust and gifting relief",
+    "fit": 0.92,
+    "format": "Short-form gift-suggestion listicle / mini-haul with direct address and product close-ups",
+    "hook": "Last-minute urgency tied to a specific holiday plus a personal, insider product endorsement",
+    "music_feel": "Light, upbeat, slightly romantic or lifestyle-oriented background track that kee",
+    "occasions": [
+     "Valentine's Day",
+     "anniversaries",
+     "birthdays",
+     "Mother's Day",
+     "holidays",
+     "any last-minute gifting occasion"
+    ],
+    "structure": "Immediate problem (need a gift now) → rapid-fire suggestions → spotlight on one featured product with purchase link → warm sign-off",
+    "why": "The last-minute gift guide mechanism—urgency hook, quick product roundup, featured item with CTA—works for any brand and any gifting season."
+   },
+   "ref": {
+    "id": "youtube-de0df03d",
+    "scout": {
+     "angle": "Last‑minute gift reveal: partner surprises loved one with DudeRobe, highlighting the relief of solving the ‘nothing to w",
+     "angle_key": "last minute gift reveal partner surprises loved one with duderobe highlighting the relief ",
+     "lane": "proven",
+     "parent": "",
+     "query": "last minute gift surprise robe"
+    },
+    "signals": {
+     "comments": 7,
+     "likes": 19,
+     "views": 376
+    },
+    "source": "youtube",
+    "text": "FEW GIFT SUGGESTIONS FOR VALENTINE’S DAY. FEATURING MY GODDAUGHTER’S NEWLY LAUNCHED ROBE . ORDER IT NOW AT JMK.COM. HOPE YOU WILL ENJOY IT AS MUCH AS I DO. AND HOPE YOU GOT SOME IDEAS FOR LAST MINUTE ",
+    "title": "LAST MINUTE VALENTINE’S DAY GIFT SUGGESTIONS ( FT. AFTER HOURS JMK ROBE)",
+    "url": "https://www.youtube.com/watch?v=CkebPA2wQ7Q"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Empowering, enthusiastic, aspirational",
+    "fit": 0.86,
+    "format": "Short-form tutorial video with POV day‑in‑the‑life montage, gear showcase, B‑roll, screen‑capture editing walkthrough, a",
+    "hook": "Learn to film and edit voiceover vlogs in minutes by following a creator’s real‑life workflow",
+    "music_feel": "Upbeat electronic with steady motivational beat",
+    "occasions": [
+     "Back-to-school",
+     "Product launch",
+     "Creator community campaigns",
+     "Holiday gifting",
+     "Online course promotion",
+     "DIY series"
+    ],
+    "structure": "Hook intro → quick gear intro → filming B‑roll with on‑camera commentary → behind‑the‑scenes snippets → screen‑share editing steps → final vlog reveal → call‑to‑action",
+    "why": "The blend of personal POV, step‑by‑step tutorial and energetic montage creates a universally reusable teaching‑and‑inspiration mechanism."
+   },
+   "ref": {
+    "id": "youtube-d074ba87",
+    "signals": {
+     "comments": 346,
+     "likes": 7604,
+     "posted": "2025-10-20",
+     "views": 183567
+    },
+    "source": "youtube",
+    "text": "FREE 30 day Epidemic Sound Trial here: https://share.epidemicsound.com/vanessaOCT25 (Use code “VANESSA” for 50% OFF your first 3 paying months after the 30 day free trial!)",
+    "title": "How to Film + Edit Voiceover Vlogs | day in the life, gear, filming bts, editing + more!",
+    "url": "https://www.youtube.com/watch?v=ZZmxSU8vriI"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Mild shock, amusement, and intellectual curiosity ('I had no idea that existed')",
+    "fit": 0.92,
+    "format": "Vertical short-form listicle video featuring rapid-fire clips of surprising occupations with on-screen text labels and v",
+    "hook": "Curiosity-gap title promising weird or unknown jobs that trigger a 'wait, that's a real job?' reaction.",
+    "music_feel": "Upbeat, quirky instrumental with fast tempo and playful sound-effect transitions",
+    "occasions": [
+     "evergreen",
+     "career content",
+     "back-to-school",
+     "graduation",
+     "New Year career resolutions",
+     "education"
+    ],
+    "structure": "Zero-intro cold open into a numbered or thematic montage of 5–8 short clips (3–5 seconds each), each job introduced with bold text, quick cuts, and a seamless loop back to the start.",
+    "why": "The rapid-fire 'unexpected list' mechanism transfers to any category by swapping jobs for product uses, customer stories, or industry secrets."
+   },
+   "ref": {
+    "id": "youtube-f5f685e3",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "unconventional job description video"
+    },
+    "signals": {
+     "comments": 7309,
+     "likes": 2479290,
+     "views": 87854483
+    },
+    "source": "youtube",
+    "text": "#factaholic #facts #facthilic #factholic #factoholic",
+    "title": "Unusual Jobs Around The World 😱",
+    "url": "https://www.youtube.com/watch?v=7_uJOHx1B5U"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity mixed with empowerment",
+    "fit": 0.92,
+    "format": "Short-form POV tutorial/vlog",
+    "hook": "Open with a striking moment from the day that teases the payoff, then promise viewers they’ll learn how to film their own day‑in‑the‑life",
+    "music_feel": "Upbeat, light instrumental that syncs with the pacing of everyday activities",
+    "occasions": [
+     "brand awareness",
+     "product launch",
+     "employee onboarding",
+     "holiday campaign",
+     "back‑to‑school",
+     "lifestyle promotion"
+    ],
+    "structure": "Hook → quick montage of daily snippets → step‑by‑step breakdown with on‑screen tips and gear reveal → behind‑the‑scenes commentary → final compiled day recap with call‑to‑action",
+    "why": "The POV day‑in‑the‑life tutorial pairs education with authentic storytelling, a universally adaptable mechanism for any brand."
+   },
+   "ref": {
+    "id": "youtube-a34141ab",
+    "signals": {
+     "comments": 51,
+     "likes": 1045,
+     "posted": "2023-08-29",
+     "views": 47726
+    },
+    "source": "youtube",
+    "text": "Share your day with a Day in the Life Video. Director Leef Parks takes you through the steps on how to film one, by taking us through a day in his own life. Get more tips, specifically for employer br",
+    "title": "How to Film a Day in the Life Video",
+    "url": "https://www.youtube.com/watch?v=SxlhGFFoAoM"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Mild shock, curiosity, amusement, and 'wow' surprise; low-stakes entertainment t",
+    "fit": 0.92,
+    "format": "Vertical short-form listicle: rapid-fire numbered or titled clips with text overlays and voiceover, presented as a numbe",
+    "hook": "Curiosity-gap title + shocked emoji ('Unusual Jobs Around The World - 2 😱') promising rare, unknown examples that trigger 'I had no idea that was a job' reactio",
+    "music_feel": "Upbeat, quirky, fast-tempo instrumental with playful sound effects (dings, whoos",
+    "occasions": [
+     "evergreen scrolling",
+     "late-night binge",
+     "back-to-school learning mood",
+     "weekend downtime",
+     "career curiosity moments"
+    ],
+    "structure": "Hook/title card -> 6-10 quick-cut segments (3-15 seconds each) showing a job title, a one-sentence weird fact, and matching B-roll -> fast outro/loop or series CTA.",
+    "why": "The mechanism is a reusable curiosity-gap listicle that any brand can adapt to 'unusual facts about [their category]' without needing the original subject matter."
+   },
+   "ref": {
+    "id": "youtube-5d2f63e5",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "unconventional job description video"
+    },
+    "signals": {
+     "comments": 4863,
+     "likes": 1351747,
+     "views": 49912050
+    },
+    "source": "youtube",
+    "text": "#factaholic #facts #facthilic #factholic #factoholic",
+    "title": "Unusual Jobs Around The World - 2 😱",
+    "url": "https://www.youtube.com/watch?v=gdhL6w3hs0I"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Excitement and empowerment",
+    "fit": 0.92,
+    "format": "Short direct‑to‑camera tutorial with on‑screen text and rapid cuts",
+    "hook": "Bold time‑bound promise (e.g., “Give me 15 mins…”) that guarantees a transformation",
+    "music_feel": "Upbeat, fast‑tempo electronic/motivational track",
+    "occasions": [
+     "product launch",
+     "brand awareness campaign",
+     "educational content series",
+     "holiday promotions",
+     "new‑year resolutions",
+     "back‑to‑school"
+    ],
+    "structure": "Hook claim → quick credibility flash → step‑by‑step demo with visual proof → strong CTA",
+    "why": "A fast, tangible promise paired with rapid visual pacing creates a universally reusable hook for any brand seeking quick‑win messaging."
+   },
+   "ref": {
+    "id": "youtube-4c439115",
+    "signals": {
+     "comments": 1448,
+     "likes": 53940,
+     "posted": "2025-07-03",
+     "views": 1303515
+    },
+    "source": "youtube",
+    "text": "Get my free guide on how to build a winning content system (1B+ views, 1M+ followers): https://shortformsystem.co",
+    "title": "Give me 15 mins, and I'll make your hooks impossible to skip",
+    "url": "https://www.youtube.com/watch?v=2byPP_9F0-Q"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Aspiration and curiosity",
+    "fit": 1.0,
+    "format": "Rapid-fire listicle",
+    "hook": "Aspirational promise of a high-value outcome",
+    "music_feel": "High-energy, rhythmic, and driving",
+    "occasions": [
+     "New Year's resolutions",
+     "Graduation/Back-to-school",
+     "Seasonal planning",
+     "Product launches",
+     "Educational series"
+    ],
+    "structure": "Bold opening claim followed by a fast-paced sequence of categorized options, each paired with a brief justification or key metric, ending with a summary or CTA.",
+    "why": "The 'Top X ways to achieve [Desired Result]' format is a universal template for any brand that offers a solution, a product, or expert advice."
+   },
+   "ref": {
+    "id": "youtube-7b6950c3",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "unconventional job description video"
+    },
+    "signals": {
+     "comments": 990,
+     "likes": 174181,
+     "views": 3435613
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Careers that can make you rich",
+    "url": "https://www.youtube.com/watch?v=SDRxm5qBvT0"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "curiosity and surprise leading to excitement",
+    "fit": 0.92,
+    "format": "short-form vertical video (15‑30 s) with rapid visual effects",
+    "hook": "instant eye‑catching visual effect (glitch, color pop, motion) that appears in the first 2 seconds",
+    "music_feel": "high‑energy, sync‑opated beat that matches the cuts",
+    "occasions": [
+     "product launch",
+     "seasonal sale",
+     "brand awareness",
+     "holiday campaign",
+     "back‑to‑school",
+     "new collection"
+    ],
+    "structure": "hook → quick montage of variations → reveal of product/message → brief CTA",
+    "why": "The visual‑effect hook is platform‑agnostic and instantly grabs attention, making it reusable across brands and contexts."
+   },
+   "ref": {
+    "id": "youtube-e0572679",
+    "signals": {
+     "comments": 384,
+     "likes": 7582,
+     "posted": "2025-08-17",
+     "views": 2373124
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "The Visual Hook: Effects That Stop the Scroll",
+    "url": "https://www.youtube.com/watch?v=KNWzNymtKkU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "curiosity",
+    "fit": 0.8,
+    "format": "series of short videos",
+    "hook": "animated sequence",
+    "music_feel": "upbeat and energetic",
+    "occasions": [
+     "gifts",
+     "summer",
+     "back-to-school"
+    ],
+    "structure": "single detail or secret per video",
+    "why": "provides a unique and engaging way to reveal information about a brand"
+   },
+   "ref": {
+    "id": "youtube-c378f5cb",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "unconventional job description video"
+    },
+    "signals": {
+     "comments": 96,
+     "likes": 1652,
+     "views": 426241
+    },
+    "source": "youtube",
+    "text": "KRS VLOGS D10 CHART - https://krschannel.thinkific.com/courses/Krs-vlogs",
+    "title": "Hidden Details & Secrets of your Career (your exact job description)",
+    "url": "https://www.youtube.com/watch?v=6ndlv-0yyCU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity mixed with urgency and empowerment—the viewer feels they are getting a",
+    "fit": 0.92,
+    "format": "Vertical talking-head educational short with fast cuts, on-screen keyword captions, and a direct-to-camera authority sta",
+    "hook": "A specific, large-number credential (\"I Studied 1,000 Hooks\") paired with a contrarian promise (\"Here's How to ACTUALLY Go Viral\") that creates an immediate cur",
+    "music_feel": "Driving, syncopated background track with rhythmic cuts and subtle rises that ma",
+    "occasions": [
+     "product launch",
+     "back-to-school",
+     "New Year / resolution season",
+     "campaign kickoff",
+     "evergreen educational content"
+    ],
+    "structure": "Problem (common hooks fail) → Authority proof (volume of study) → Reusable framework/pattern → Quick examples → Low-friction CTA (free analysis).",
+    "why": "The numbered-study hook and listicle teaching structure are subject-agnostic and let any brand position itself as an expert sharing a proven shortcut."
+   },
+   "ref": {
+    "id": "youtube-9ab94986",
+    "signals": {
+     "comments": 745,
+     "likes": 25153,
+     "posted": "2025-07-07",
+     "views": 911116
+    },
+    "source": "youtube",
+    "text": "Free Profile & Content Analysis: https://lab.heydominik.com/analyze?video=Xqy9L-88wcw",
+    "title": "I Studied 1,000 Hooks, Here’s How to ACTUALLY Go Viral",
+    "url": "https://www.youtube.com/watch?v=Xqy9L-88wcw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Urgency, FOMO, and empowerment from getting paid-level results for free",
+    "fit": 0.9,
+    "format": "Disruptor-claim tutorial: \"[Free/New X] just replaced [Established Y, Z, W] (Complete [Category] Stack)\"",
+    "hook": "A bold, money-saving replacement claim that a free tool makes established paid platforms obsolete",
+    "music_feel": "Driving, upbeat electronic/tech beat with rhythmic cuts and rise-and-drop transi",
+    "occasions": [
+     "New Year career/resolution season",
+     "Back-to-school and graduation",
+     "Post-holiday job-search spike",
+     "Product-launch or tool-discount moments",
+     "General financial-reset periods"
+    ],
+    "structure": "Bold replacement hook → quick proof/demo of the new stack → step-by-step walkthrough replacing each legacy tool → CTA to join a free community",
+    "why": "The \"new free thing replaced expensive incumbents\" claim plus a step-by-step stack and community CTA is a plug-and-play mechanism for any product category."
+   },
+   "ref": {
+    "id": "youtube-67e9afc8",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "unconventional job description video"
+    },
+    "signals": {
+     "comments": 283,
+     "likes": 12247,
+     "views": 417344
+    },
+    "source": "youtube",
+    "text": "🔗 JOIN OUR FREE AI COMMUNITY",
+    "title": "Google's FREE AI Just Replaced LinkedIn, Naukri, and Indeed (Complete Job Hunt Stack)",
+    "url": "https://www.youtube.com/watch?v=L110osBj5Kk"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity mixed with urgency and empowerment (fear of being ignored, desire for ",
+    "fit": 0.95,
+    "format": "Short-form educational tutorial (talking head with on-screen text overlays and example clips)",
+    "hook": "First-3-seconds pattern interrupt: a direct-address claim or question about why most Reels fail, delivered before any logo or intro",
+    "music_feel": "Trending, mid-tempo instrumental with clear beat drops synced to text appearance",
+    "occasions": [
+     "Product launch",
+     "Seasonal campaign",
+     "Back-to-school",
+     "Holiday promo",
+     "Brand awareness push"
+    ],
+    "structure": "Hook → Problem (low retention) → Hook taxonomy (3–5 repeatable types) → Before/after micro-examples → Save/share CTA",
+    "why": "The hook-first, example-driven tutorial structure is completely brand-agnostic and can be applied to any product or seasonal moment."
+   },
+   "ref": {
+    "id": "youtube-8e79be6e",
+    "signals": {
+     "comments": 4924,
+     "likes": 23758,
+     "posted": "2024-04-02",
+     "views": 874169
+    },
+    "source": "youtube",
+    "text": "Viral Hooks Ideas for Reels and Videos | Viral Hook Ideas | Tips to Write a Hook | Hemant Vyas",
+    "title": "Viral Hooks Ideas for Reels and Videos | Viral Hook Ideas | Tips to Write a Hook | Hemant Vyas",
+    "url": "https://www.youtube.com/watch?v=O65BfiQKj1Q"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Absurdist humor mixed with destructive satisfaction and high-energy chaos.",
+    "fit": 0.9,
+    "format": "Fake-profession absurdity short: creators adopt a ridiculous job title (Professional Couch Testers) and subject a mundan",
+    "hook": "Deadpan declaration of a fake profession followed immediately by extreme physical abuse of an ordinary object.",
+    "music_feel": "Aggressive, bass-heavy build-up with sudden drops timed to impacts; comedic unde",
+    "occasions": [
+     "Product durability demos",
+     "Furniture/home goods sales",
+     "Moving season",
+     "Back-to-school dorm essentials",
+     "April Fools' Day",
+     "Black Friday/Cyber Monday",
+     "Brand awareness stunts"
+    ],
+    "structure": "1) Title card/intro establishing the fake job; 2) Montage of escalating tests (jumping, crashing, vehicles, explosives); 3) Slow-mo destruction money shot; 4) Creator reaction/debrief.",
+    "why": "The fake-profession plus escalating destruction framework is subject-agnostic and lets any brand turn a mundane product into a spectacle."
+   },
+   "ref": {
+    "id": "youtube-cc3795c5",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "professional couch tester ad"
+    },
+    "signals": {
+     "comments": 13,
+     "likes": 1298,
+     "views": 78105
+    },
+    "source": "youtube",
+    "text": "@WestenChamplin",
+    "title": "Professional Couch Testers",
+    "url": "https://www.youtube.com/watch?v=6NvX_CZ18PE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Aspirational urgency mixed with creator empowerment",
+    "fit": 0.9,
+    "format": "Talking-head tutorial with on-screen text overlays and quick-cut B-roll of social media examples",
+    "hook": "A bold promise in the first 3 seconds about unlocking viral reach or blowing up content, often demonstrated by showing a flat vs. high-performing hook side-by-s",
+    "music_feel": "Upbeat, rhythmic, build-and-drop creator-economy track that punctuates each exam",
+    "occasions": [
+     "product launch",
+     "back-to-school",
+     "holiday sale",
+     "brand awareness push",
+     "new account kickoff"
+    ],
+    "structure": "Problem (low engagement) → Promise (hook framework) → Numbered hook types with visual examples → CTA with limited-time discount code",
+    "why": "The hook-then-framework-then-CTA skeleton is subject-agnostic and can be layered over any product or seasonal moment."
+   },
+   "ref": {
+    "id": "youtube-3277a799",
+    "signals": {
+     "comments": 368,
+     "likes": 14228,
+     "posted": "2025-10-31",
+     "views": 418838
+    },
+    "source": "youtube",
+    "text": "▶epidemic Sounds- 50% for three months (Discount code- NSB50)",
+    "title": "How to Create VIRAL VIDEO HOOKS (and blow up your Content)",
+    "url": "https://www.youtube.com/watch?v=_1FOJwqpZk8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful skepticism and amused curiosity",
+    "fit": 0.92,
+    "format": "Mock-expert POV skit",
+    "hook": "Absurd professional title applied to an ordinary object (\"professional couch testers\" for a car interior)",
+    "music_feel": "Light, quirky, mock-serious instrumental with steady vlog pacing",
+    "occasions": [
+     "product launch",
+     "seasonal campaign",
+     "DIY/how-to",
+     "brand awareness",
+     "unboxing"
+    ],
+    "structure": "Introduce fake experts → perform exaggerated testing ritual → deliver deadpan verdict",
+    "why": "The fake-professional testing frame transfers to any product by swapping the object while keeping the deadpan ritual intact."
+   },
+   "ref": {
+    "id": "youtube-4125edd1",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "professional couch tester ad"
+    },
+    "signals": {
+     "comments": 10,
+     "likes": 2080,
+     "views": 73974
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Westen and the professional couch testers #automobile #diy",
+    "url": "https://www.youtube.com/watch?v=MABUvyRQyGQ"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, urgency, and empowerment (FOMO plus insider-knowledge framing)",
+    "fit": 0.92,
+    "format": "Educational listicle short-form video: \"Steal these 5 [tactics] to go VIRAL\"",
+    "hook": "Direct imperative promise with a number and emoji (\"Steal these 5 visual hooks to go VIRAL 👀\") that signals insider secrets and immediate payoff",
+    "music_feel": "Upbeat, trending short-form audio with rhythmic cuts and beat drops timed to eac",
+    "occasions": [
+     "product launch",
+     "campaign teaser",
+     "holiday promotion",
+     "back-to-school",
+     "sale announcement",
+     "brand awareness push"
+    ],
+    "structure": "Countdown of five discrete visual-hook examples, each shown as a quick clip with on-screen numbering/labeling, fast cuts, and a clear do/don't or before/after contrast",
+    "why": "The numbered \"steal these tactics\" listicle isolates repeatable attention mechanics that any brand can layer over any subject or season."
+   },
+   "ref": {
+    "id": "youtube-371e14b8",
+    "signals": {
+     "comments": 36,
+     "likes": 8786,
+     "posted": "2024-11-02",
+     "views": 613420
+    },
+    "source": "youtube",
+    "text": "Steal these 5 visual hooks to go VIRAL 👀",
+    "title": "Steal these 5 visual hooks to go VIRAL 👀",
+    "url": "https://www.youtube.com/watch?v=nmOPBzEQ34Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "light‑hearted humor mixed with cute/relatable laziness",
+    "fit": 0.86,
+    "format": "short, punchy video with text overlay and voice‑over narration",
+    "hook": "absurd job title claim (e.g. “Professional couch tester”) applied to a cute dog",
+    "music_feel": "upbeat, playful, simple looped track",
+    "occasions": [
+     "everyday lazy moments",
+     "weekend relaxation",
+     "home comfort ads",
+     "pet product launches",
+     "seasonal holidays",
+     "back‑to‑school stress relief"
+    ],
+    "structure": "quick intro stating the “job”, montage of the dog lazily testing the couch with comedic commentary, then a punchy closing tag",
+    "why": "The absurd professional framing of a relatable lazy behavior makes the format instantly adaptable to any brand that wants to convey comfort, humor, or everyday joy."
+   },
+   "ref": {
+    "id": "youtube-7397bfea",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "professional couch tester ad"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 47,
+     "views": 1227
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Professional couch tester. 10 years experience. Still testing. #funnydog #lazydog #dogsofyoutube",
+    "url": "https://www.youtube.com/watch?v=bdV84n9qxmY"
+   }
+  }
+ ],
  "reject_line": {
   "min_fit": 0.6,
   "min_resonance": 0.5,
@@ -5901,6 +7545,14 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "youtube-05241456",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks offers a variety of snack options | duderobe",
+   "set_aside_at": "2026-12-21T03:09:14Z",
+   "source": "youtube",
+   "title": "Cloud 9 Snackle Boxes!",
+   "url": "https://www.youtube.com/watch?v=bKmFGa2qqJc"
+  },
   {
    "id": "web-61881093",
    "marketing": {
@@ -9992,6 +11644,14 @@
      "p25": 0.423,
      "p75": 0.544
     }
+   },
+   {
+    "at": "2026-12-21T03:09:14Z",
+    "judged": 0,
+    "kept": 0,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {}
    }
   ],
   "line": 0.46,
@@ -10000,5 +11660,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-20T14:51:01Z"
+ "updated_at": "2026-12-21T03:09:14Z"
 }

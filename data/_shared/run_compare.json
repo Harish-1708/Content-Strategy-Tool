@@ -16,5 +16,38 @@
     "examples": []
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-21T03:09:14Z",
+  "day": "2026-12-21",
+  "metrics": {
+   "kept": {
+    "taken": 48,
+    "kept": 0,
+    "examples": []
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-21T02:50:16Z",
+  "day": "2026-12-21",
+  "metrics": {
+   "primary": {
+    "taken": 4,
+    "kept": 1,
+    "examples": [
+     "defi_snacks: Meet our Head of Sourcing, Natasha 🌱❤️"
+    ]
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
  }
 ]
