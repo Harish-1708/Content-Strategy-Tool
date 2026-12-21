@@ -19,6 +19,11 @@
   "kept": 0,
   "last": "2026-12-21"
  },
+ "Streetwear": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-21"
+ },
  "clothing": {
   "dropped": 0,
   "kept": 0,
@@ -63,6 +68,11 @@
   "dropped": 0,
   "kept": 0,
   "last": "2026-12-18"
+ },
+ "menstyle": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-21"
  },
  "robes": {
   "dropped": 0,

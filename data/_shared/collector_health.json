@@ -1243,8 +1243,8 @@
   },
   "ai:aihorde|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-27T14:28:54Z",
@@ -2491,18 +2491,32 @@
      "items": 1,
      "ms": 63817,
      "ok": true
+    },
+    {
+     "at": "2026-12-21T12:21:58Z",
+     "code": "",
+     "items": 1,
+     "ms": 3897,
+     "ok": true
+    },
+    {
+     "at": "2026-12-21T12:22:47Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-21T03:29:19Z",
-    "code": "UPSTREAM_BROKEN",
-    "message": "unusable answer: the answer is not valid JSON"
+    "at": "2026-12-21T12:22:47Z",
+    "code": "TIMEOUT",
+    "message": "AI Horde had no worker answer within 90 seconds (the job was cancelled)"
    },
-   "last_success": "2026-12-21T03:29:54Z",
+   "last_success": "2026-12-21T12:21:58Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:aihorde",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:anyapi|gateway": {
    "acceptance": null,
@@ -3069,8 +3083,8 @@
   },
   "ai:bazaarlink|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 2,
+   "consecutive_failures": 2,
+   "consecutive_successes": 0,
    "history": [
     {
      "at": "2026-11-26T04:47:17Z",
@@ -3995,12 +4009,26 @@
      "items": 1,
      "ms": 86898,
      "ok": true
+    },
+    {
+     "at": "2026-12-21T12:21:58Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-21T12:22:47Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-21T03:19:25Z",
-    "code": "TIMEOUT",
-    "message": "the gateway could not be reached: timed out"
+    "at": "2026-12-21T12:22:47Z",
+    "code": "UPSTREAM_BROKEN",
+    "message": "unusable answer: the answer is empty"
    },
    "last_success": "2026-12-21T03:29:19Z",
    "pause": null,
@@ -10221,29 +10249,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 7,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-13T11:45:05Z",
-     "code": "",
-     "items": 1,
-     "ms": 3893,
-     "ok": true
-    },
-    {
-     "at": "2026-12-13T11:51:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 3575,
-     "ok": true
-    },
-    {
-     "at": "2026-12-13T11:53:25Z",
-     "code": "",
-     "items": 1,
-     "ms": 3811,
-     "ok": true
-    },
     {
      "at": "2026-12-13T12:17:26Z",
      "code": "",
@@ -11622,14 +11629,35 @@
      "items": 1,
      "ms": 1513,
      "ok": true
+    },
+    {
+     "at": "2026-12-21T12:21:58Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-21T12:22:47Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-21T12:25:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 878,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-21T03:25:46Z",
+    "at": "2026-12-21T12:22:47Z",
     "code": "RATE_LIMITED",
-    "message": "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys."
+    "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-21T03:30:33Z",
+   "last_success": "2026-12-21T12:25:51Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -12175,72 +12203,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 6,
+   "consecutive_failures": 2,
    "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-19T15:58:36Z",
-     "code": "",
-     "items": 1,
-     "ms": 27854,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T15:59:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 19488,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T15:59:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 23489,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T15:59:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 33819,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T16:00:21Z",
-     "code": "",
-     "items": 1,
-     "ms": 24849,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T16:00:46Z",
-     "code": "",
-     "items": 1,
-     "ms": 33871,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T16:01:20Z",
-     "code": "",
-     "items": 1,
-     "ms": 17668,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T16:27:44Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-19T16:27:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 58923,
-     "ok": true
-    },
     {
      "at": "2026-12-19T16:29:43Z",
      "code": "RATE_LIMITED",
@@ -13577,14 +13542,77 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-21T12:21:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 7042,
+     "ok": true
+    },
+    {
+     "at": "2026-12-21T12:21:42Z",
+     "code": "",
+     "items": 1,
+     "ms": 4706,
+     "ok": true
+    },
+    {
+     "at": "2026-12-21T12:21:58Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-21T12:21:58Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-21T12:22:47Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-21T12:22:47Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-21T12:25:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 3338,
+     "ok": true
+    },
+    {
+     "at": "2026-12-21T12:25:51Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-21T12:25:51Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-21T03:28:16Z",
+    "at": "2026-12-21T12:25:51Z",
     "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
+    "message": "unusable answer: the answer is not valid JSON"
    },
-   "last_success": "2026-12-21T03:25:06Z",
+   "last_success": "2026-12-21T12:25:27Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
@@ -20338,16 +20366,9 @@
   },
   "ai:zhipu|gateway": {
    "acceptance": null,
-   "consecutive_failures": 19,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-08T15:10:00Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-08T15:10:00Z",
      "code": "UPSTREAM_BROKEN",
@@ -21740,6 +21761,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-21T12:22:47Z",
+     "code": "",
+     "items": 1,
+     "ms": 35665,
+     "ok": true
     }
    ],
    "last_error": {
@@ -21747,7 +21775,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: zhipu/glm-4.5-flash key1: timeout. Last error: The operation was aborted (zhipu, chat, 60s). Failover stopped be"
    },
-   "last_success": "2026-12-14T13:28:07Z",
+   "last_success": "2026-12-21T12:22:47Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:zhipu",
