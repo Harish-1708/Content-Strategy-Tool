@@ -53,19 +53,20 @@ def active_brand():
     return _BRAND[0]
 
 
-_PERSISTED = [0]                                                                             # FOLLOW-UP 74 item 9: how many of _STEPS are already in the file (a second persist writes only the new ones, and the reconcile never counts one decision twice)
+_PERSISTED = {}      # FOLLOW-UP 75 item 9: PER DATA FOLDER (resolved path): how many of _STEPS each folder already holds, so saving to a second folder is not skipped and a folder is not written twice.                                                                             # FOLLOW-UP 74 item 9: how many of _STEPS are already in the file (a second persist writes only the new ones, and the reconcile never counts one decision twice)
 _STEPS = []                                                                                  # FOLLOW-UP 72 item 9: one entry per preflight of this run: (feature, 'LIVE' | 'FALLBACK', asked, may read)
 
 
 def reset_run():
     _RUN_BORROW.clear()
     del _STEPS[:]
-    _PERSISTED[0] = 0
+    _PERSISTED.clear()
 
 
 def persist_steps(data_dir, at):
     """FOLLOW-UP 73 item 9: the run's gateway decisions are kept in <data_dir>/_shared/apify_steps.json (newest 500), so the Collect result step, which is ANOTHER process than the reads, prints the same per-step account. Best effort: a failed write is said by the caller's silence, never a stop."""
-    fresh = _STEPS[_PERSISTED[0]:]
+    _key = str(Path(data_dir).resolve())
+    fresh = _STEPS[_PERSISTED.get(_key, 0):]
     if not fresh:
         return 0
     import json as _j
@@ -82,7 +83,7 @@ def persist_steps(data_dir, at):
         path.write_text(_j.dumps(old, indent=1), encoding="utf-8")
     except OSError:
         return 0
-    _PERSISTED[0] = len(_STEPS)
+    _PERSISTED[_key] = len(_STEPS)
     return len(fresh)
 
 
@@ -98,7 +99,7 @@ def steps_since(data_dir, since):
 
 def step_reconcile_lines(data_dir=None, since=""):
     """FOLLOW-UP 72 item 9: per STEP, which cap decided each read: the LIVE cap (read from the keys) or the FALLBACK (the configured number). Every step is counted, a mix of both in one run is printed as a MISMATCH (a read decided on a different cap than its neighbours), and a run with no read says so. [str]."""
-    steps = list(_STEPS[_PERSISTED[0]:]) + (steps_since(data_dir, since) if data_dir else [])          # FOLLOW-UP 74 item 9: decisions of this process that are already in the file come from the file only (never counted twice);                  # FOLLOW-UP 73 item 9: this process's decisions plus those the earlier processes of the run persisted
+    steps = (list(_STEPS[_PERSISTED.get(str(Path(data_dir).resolve()), 0):]) + steps_since(data_dir, since)) if data_dir else list(_STEPS)          # FOLLOW-UP 74 item 9: decisions of this process that are already in the file come from the file only (never counted twice);                  # FOLLOW-UP 73 item 9: this process's decisions plus those the earlier processes of the run persisted
     if not steps:
         return ["apify step reconcile: no gateway decision was made in this run (no Apify read was asked for)"]
     live = [x for x in steps if x[1] == "LIVE"]

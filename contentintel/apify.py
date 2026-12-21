@@ -643,6 +643,11 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
         RL.CALLS[-1]["tried"] = list(RL.CALLS[-1].get("tried") or []) + ([] if "cache" in (RL.CALLS[-1].get("tried") or []) else ["cache"])
         RL.CALLS[-1]["qskip"] = True                                                         # FOLLOW-UP 63 item 6: counted by the A/B pre-fetch comparison
         raise ProviderConfigError(_q_line)
+    _e_skip, _e_line = RL.empty_start_skip(actor, _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), calls=RL.CALLS[:-1])
+    if _e_skip:                                                                                            # FOLLOW-UP 75: an actor with an expensive START is not started again right after an empty run (the probe included: it says NOT TESTED)
+        RL.CALLS[-1]["allowed"] = False
+        RL.CALLS[-1]["qskip"] = True
+        raise ProviderConfigError(_e_line)
     if cfg.get("yield_throttle", True):
         from . import yield_ledger as _YL
         asked, _yline = _YL.throttle(_GW.active() or "unassigned", actor, asked, floor=float(cfg.get("yield_floor", 0.5)), min_runs=int(cfg.get("yield_min_runs", 3)), lift_every=int(cfg.get("yield_lift_every", 3)))
@@ -654,7 +659,10 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
     try:
         got = call(actor, payload2, max_items=asked, max_cost_usd=max_cost_usd)
     except Exception as exc:                                                                 # noqa: BLE001 - classified and re-raised unchanged
-        RL.note_real_usd(_real_usd_for([]))                                                  # FOLLOW-UP 73 item 8: a failed run that was still charged is spend too
+        _fu = _real_usd_for([])
+        RL.note_real_usd(_fu)                                                                # FOLLOW-UP 73 item 8: a failed run that was still charged is spend too
+        if _fu is None:                                                                      # FOLLOW-UP 75 item 8: a read that FAILED carries its own note: what it cost is unknown, never silently counted as zero (mixed synchronous and asynchronous reads each say their own basis)
+            RL.note_cost_basis("the read FAILED and Apify returned no run record with a cost: whatever it was charged was not seen" + ("; a synchronous attempt returns no run record at all" if int(_REAL.get("sync") or 0) else ""))
         RL.after(exc=exc)
         raise
     finally:

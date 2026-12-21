@@ -163,6 +163,14 @@ def _browser_failures(data_dir, since):
     return n
 
 
+def _num(v):
+    """FOLLOW-UP 75 item 5: a counter that is not a number (a damaged file) counts as 0 and never stops the reconcile."""
+    try:
+        return int(v or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
 def _at_or_after(at, since):
     """FOLLOW-UP 74 item 5: a stamp is this run's when it is not earlier than the run start, compared as TIMES (any ISO form, with or without Z or fractions), and as text only when one of them cannot be read."""
     from datetime import datetime, timezone
@@ -224,11 +232,14 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
         gate = _read_json(Path(data_dir) / "_shared" / "intake_gate_last.json")
         tot = {}
         brands = 0
+        gate = gate if isinstance(gate, dict) else {}
         for slug, entry in sorted(gate.items()):
-            if isinstance(entry, dict) and str(entry.get("at") or "") >= str(since or "") and isinstance(entry.get("counts"), dict):
+            if RUN_SLUGS and str(slug) not in {str(x) for x in RUN_SLUGS}:                          # FOLLOW-UP 75 item 5: a run of some brands is not totalled with the counters other brands left in the same file
+                continue
+            if isinstance(entry, dict) and _at_or_after(entry.get("at"), since) and isinstance(entry.get("counts"), dict):          # FOLLOW-UP 75 item 5: compared as TIMES, like the source count (text comparison broke on a stamp with fractions or an offset)
                 brands += 1
                 for k, v in entry["counts"].items():
-                    tot[k] = tot.get(k, 0) + int(v or 0)
+                    tot[k] = tot.get(k, 0) + _num(v)
         if brands:
             dup = sum(tot.get(k, 0) for k in ("known_id", "canonical_url", "exact_text", "near", "media", "mechanism"))
             named = dup + tot.get("own", 0) + tot.get("queued", 0) + tot.get("new", 0)
@@ -241,12 +252,15 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
     elif way == SECONDARY:
         _sec = _read_json(Path(data_dir) / "_shared" / "secondary_intake_last.json") if data_dir else {}
         _stot, _sb, _refs = {}, 0, 0
+        _sec = _sec if isinstance(_sec, dict) else {}
         for _slug, _e in sorted(_sec.items()):
-            if isinstance(_e, dict) and str(_e.get("at") or "") >= str(since or "") and isinstance(_e.get("counts"), dict):
+            if RUN_SLUGS and str(_slug) not in {str(x) for x in RUN_SLUGS}:
+                continue
+            if isinstance(_e, dict) and _at_or_after(_e.get("at"), since) and isinstance(_e.get("counts"), dict):
                 _sb += 1
-                _refs += int(_e.get("refs") or 0)
+                _refs += _num(_e.get("refs"))
                 for _k, _v in _e["counts"].items():
-                    _stot[_k] = _stot.get(_k, 0) + int(_v or 0)
+                    _stot[_k] = _stot.get(_k, 0) + _num(_v)
         if _sb:
             _insp = _read_json(Path(data_dir) / "_shared" / "inspiration.json") if data_dir else {}
             _items_i = [i for i in (_insp.get("items") or []) if isinstance(i, dict)] if isinstance(_insp, dict) else []
@@ -254,7 +268,7 @@ def reconcile_lines(way, taken, kept, outcome, data_dir, since):
             _await_all = [i for i in _items_i if not i.get("marketing")]
             _await = sum(1 for i in _await_all if str(i.get("found_at") or "") >= _since)             # FOLLOW-UP 73 item 5: only the items found THIS run explain this run's intake; older ones are named apart, never added in
             _await_old = len(_await_all) - _await
-            _pend = len(_insp.get("pending") or []) if isinstance(_insp, dict) else 0
+            _pend = len([q for q in (_insp.get("pending") or []) if isinstance(q, dict)]) if isinstance(_insp, dict) and isinstance(_insp.get("pending"), list) else 0          # FOLLOW-UP 75 item 5: only real entries are 'pending' (a damaged list is 0, not a crash)
             _aside = [a for a in ((_insp.get("set_aside") or []) if isinstance(_insp, dict) else []) if isinstance(a, dict) and str(a.get("reason") or "").startswith(("not judged", "cut:"))]
             _never = sum(1 for a in _aside if str(a.get("at") or a.get("found_at") or "") >= _since)
             _never_old = len(_aside) - _never

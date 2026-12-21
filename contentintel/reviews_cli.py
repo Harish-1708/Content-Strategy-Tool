@@ -420,7 +420,7 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
           + (f"; hosts the product pages called when watched in a browser (none held a review list): {', '.join(sniff_seen)}" if sniff_seen else "")
           + (f"; the review app stated a total for {stats['claimed']} product(s), {len(stats.get('short', []))} read short of it" + (": " + ", ".join(stats["short"][:12]) + (f" and {len(stats['short']) - 12} more" if len(stats["short"]) > 12 else "") if stats.get("short") else "") if stats.get("claimed") else "; no review app stated a total for any product (nothing to compare the reads with)")
           + (f"; {sum(1 for e in collect.values() if e.get('shared_with'))} product(s) share a store-wide set of reviews" if any(e.get("shared_with") for e in collect.values()) else "")
-          + ("".join(f"\n{slug}:   {n}" for n in stats["notes"][:10]))
+          + ("".join(f"\n{slug}:   {n}" for n in notes_to_print(stats["notes"])))
           + accounting_lines(slug, stats.get("ledger") or []))
     print(R.counter_line(slug, R.load(store, slug)))                                                                       # F23 2.2: the cleanup counters in the run log (Reviews #18 printed none)
     return 1 if stats["products"] == 0 and stats["notes"] and not stats["gone"] else 0
@@ -433,6 +433,21 @@ def dry_patience(held, per_page):
 
 REPEAT_PATIENCE = 5                                                      # FOLLOW-UP 71 item 20: pages past the first all-repeat page that are still tried before the default order is called finished
 RATING_FILTERS = (5, 4, 3, 2, 1)                                         # FOLLOW-UP 71 item 20: the star filter of Judge.me's widget, a third route after the default order and the sort orders (UNPROVEN live: no run has used it)
+NOTES_SHOWN = 10
+
+
+def notes_to_print(notes, limit=None):
+    """FOLLOW-UP 75 item 20: the run line shows the first NOTES_SHOWN notes, but a note that names a CEILING (a route stopped at its page limit), an UNREAD REMAINDER or the 'stopped at the time limit' is never cut off by that limit: it is printed first, then the others up to the limit, and the rest is COUNTED in a final line (never dropped silently)."""
+    limit = NOTES_SHOWN if limit is None else int(limit)
+    key = ("ceiling", "UNREAD REMAINDER", "time limit")
+    vital = [n for n in notes if any(k in n for k in key)]
+    rest = [n for n in notes if n not in vital]
+    shown = vital + rest[:max(0, limit - len(vital))]
+    shown = shown[:max(limit, len(vital))]
+    hidden = len(notes) - len(shown)
+    return shown + ([f"... and {hidden} more note(s) not printed here (counted, not dropped silently)"] if hidden > 0 else [])
+
+
 SORT_ORDERS = ("lowest_rating", "highest_rating", "oldest")       # Judge.me's widget sort options tried after the default order stops at its page ceiling (F19 item 23(a); unproven live)
 MAX_SORT_PAGES = 110
 

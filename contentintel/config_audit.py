@@ -321,7 +321,11 @@ def _path_read(parts, chains):
         return any(len(c) >= len(piece) and c[-len(piece):] == tuple(piece) for c in pool)
     if ends(parts, real):
         return True
-    return any(tuple(parts[:j]) in passed and ends(parts[j:], real) for j in range(1, len(parts)))          # the handed-on value is EXACTLY the first piece read from the top (not the same words read from inside another key)
+    def chain(rest, depth):                                                                          # FOLLOW-UP 75 item 14: the handed-on sub-mapping may be handed on AGAIN (several helpers in a row): each hop must be exactly the next piece from the top, the last hop reads the leaf
+        if ends(rest, real):
+            return True
+        return depth < 4 and any(tuple(rest[:j]) in passed and chain(rest[j:], depth + 1) for j in range(1, len(rest)))
+    return any(tuple(parts[:j]) in passed and chain(parts[j:], 1) for j in range(1, len(parts)))          # the handed-on value is EXACTLY the first piece read from the top (not the same words read from inside another key)
 
 
 def raw_read_problems(root=ROOT):

@@ -129,7 +129,7 @@ def run_stage(args, store, now, *, environ=None, post=None, loader=None, runner=
         print(f"stage: {args.brand}: {path} does not exist")
         return 1
     try:
-        out = TR.transcribe(path, workdir=Path(args.data_dir) / "_probe", which=(lambda name: name) if runner else None, backends=TR.order(shared), key=TR.env_key(environ), post=post, loader=loader, language=args.language or None, cloudflare=TR.env_cloudflare(environ), vibevoice=TR.env_vibevoice(environ), runner=runner)
+        out = TR.transcribe(path, workdir=Path(args.data_dir) / "_probe", which=(lambda name: name) if runner else None, backends=TR.order(shared), shared_dir=shared, key=TR.env_key(environ), post=post, loader=loader, language=args.language or None, cloudflare=TR.env_cloudflare(environ), vibevoice=TR.env_vibevoice(environ), runner=runner)
     except Exception as exc:                                                                  # noqa: BLE001
         print(f"stage: {args.brand}: transcription failed: {getattr(exc, 'message', exc)}")
         return 1

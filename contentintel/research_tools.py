@@ -759,7 +759,7 @@ def _speech(path, tmp, runner, env, post, loader, data_dir, language="en"):
     """What is said in the video: the audio is made sendable with ffmpeg and the transcription backends are tried in their measured order (Groq, Cloudflare, Faster-Whisper, VibeVoice). Printed and returned."""
     from . import transcribe as TR
     try:
-        out = TR.transcribe(path, workdir=tmp, which=(lambda name: name) if runner is not subprocess.run else None, language=language, backends=TR.order(Path(data_dir) / "_shared"), key=TR.env_key(env), post=post, loader=loader, cloudflare=TR.env_cloudflare(env), vibevoice=TR.env_vibevoice(env), runner=runner)
+        out = TR.transcribe(path, workdir=tmp, which=(lambda name: name) if runner is not subprocess.run else None, language=language, backends=TR.order(Path(data_dir) / "_shared"), shared_dir=Path(data_dir) / "_shared", key=TR.env_key(env), post=post, loader=loader, cloudflare=TR.env_cloudflare(env), vibevoice=TR.env_vibevoice(env), runner=runner)
     except Exception as exc:                                                                 # noqa: BLE001 - a transcript that cannot be made is reported, never a crash
         why = getattr(exc, "message", str(exc))
         print(f"Speech: not captured: {why}")

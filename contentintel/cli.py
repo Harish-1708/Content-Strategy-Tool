@@ -1600,6 +1600,9 @@ def _acceptance_context(args, store, registry, now):
         _d = _gw.preflight("acceptance", 1, _usage, now[:7], now[:10], None, settings.apify_monthly_items)
         if _gw.effective_cap(settings.apify_monthly_items, _usage, now[:7], now[:10])[0] - used < 1 or _d.blocked:                       # FOLLOW-UP 54: a cap block is NOT TESTED, never a failed route (it was counted as a failure in Acceptance #55)
             raise acceptance_mod.Skipped(f"skipped: NOT TESTED, cap-blocked (not a route failure): {_d.line}")
+        _skip, _sline = _RL2.empty_start_skip({"x": "khadinakbar/x-tweet-scraper"}.get(p, ""), now, data_dir=getattr(args, "data_dir", None))              # FOLLOW-UP 75: an Acceptance probe of an actor with a costly START is not run right after an empty run: NOT TESTED, never a route failure
+        if _skip:
+            raise acceptance_mod.Skipped(f"skipped: NOT TESTED (not a route failure): {_sline}")
         before = int(getattr(apify, "items_read", 0) or 0)
         try:
             return _sl.apify_rows(p, u, apify)

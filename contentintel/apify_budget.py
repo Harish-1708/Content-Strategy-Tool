@@ -7,7 +7,7 @@ feature that runs every hour cannot use its whole month in two or three days. Th
 WHAT AN ITEM COSTS, read from the actor's own Apify page (2026-11-24; the highest listed price is used where a page says "from"):
   TikTok scraper (clockworks) 5.00 dollars per 1,000 = 0.005; TikTok comments (clockworks) 1.00 per 1,000 = 0.001;
   Reddit Scraper Lite (trudax/reddit-scraper-lite) 3.40 per 1,000 = 0.0034;
-  X tweet scraper (khadinakbar/x-tweet-scraper) 0.002 a tweet (its page: 1.84 to 2.00 per 1,000; the free plan returns up to 50 tweets a run);
+  X tweet scraper (khadinakbar/x-tweet-scraper) 0.002 a tweet until 2026-12-22, 0.0015 a tweet from 2026-12-23 (Apify's email: 2.00 to 1.50 per 1,000) PLUS a start fee per run that rises from 0.00005 to 0.0012 on 2026-12-23 (PRICE_CHANGES and START_FEE below; the free plan returns up to 50 tweets a run);
   LinkedIn company posts (harvestapi/linkedin-company-posts) 2.00 per 1,000 = 0.002 (its pricing page; "from 1.50").
 STILL AN ASSUMPTION, NOT READ: Instagram and the sessions page reader (0.005 an item).
 
@@ -240,13 +240,39 @@ def pool_reconcile_lines(rows):
 # ---- F28: what one run spent (printed at the end of every run that called Apify) ----------------------------------------------------------------------------------------
 ACTOR_COST = {"clockworks/tiktok-scraper": 0.005, "clockworks/tiktok-comments-scraper": 0.001, "trudax/reddit-scraper-lite": 0.0034, "khadinakbar/x-tweet-scraper": 0.002,
               "harvestapi/linkedin-company-posts": 0.002}                     # per item, from the actor pages listed above; any other actor is priced at the 0.005 assumption and says so
+# FOLLOW-UP 75: prices that change on a DATE (Apify's email, effective 2026-12-23): the X tweet scraper's tweet price falls from 2.00 to 1.50 per 1,000 (Free and Bronze; the highest listed tier is used because the plan is not known here) and its start fee rises from 0.00005 to 0.0012 a RUN, so an empty run costs more.
+PRICE_CHANGES = {"khadinakbar/x-tweet-scraper": [("2026-12-23", 0.0015)]}                # (first day, dollars per item)
+START_FEE = {"khadinakbar/x-tweet-scraper": [("0000-00-00", 0.00005), ("2026-12-23", 0.0012)]}                # (first day, dollars per run)
+
+
+def _dated(table, actor, day, default):
+    value = default
+    for first, v in sorted(table.get(str(actor), [])):
+        if str(day) >= first:
+            value = v
+    return value
+
+
+def item_price(actor, day=None):
+    """Dollars per item for this actor on this day (the listed price, changed on its date); 0.005 for an actor with no listed price."""
+    day = day or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date().isoformat()
+    return _dated(PRICE_CHANGES, actor, day, ACTOR_COST.get(str(actor), 0.005))
+
+
+def start_fee(actor, day=None):
+    """Dollars an actor charges to START a run (0 for an actor with none listed), by day: an empty run still costs this."""
+    day = day or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date().isoformat()
+    return _dated(START_FEE, actor, day, 0.0)
+
+
 LEDGER = []
 
 
-def record_call(actor, items, max_cost_usd=None):
-    """One Apify call: its actor, the items it returned and the ceiling it was given (Apify itself stops a call at that ceiling)."""
-    price = ACTOR_COST.get(str(actor), 0.005)
-    LEDGER.append({"actor": str(actor), "items": int(items or 0), "estimate_usd": round(int(items or 0) * price, 4), "ceiling_usd": max_cost_usd, "priced": str(actor) in ACTOR_COST})
+def record_call(actor, items, max_cost_usd=None, day=None):
+    """One Apify call: its actor, the items it returned and the ceiling it was given (Apify itself stops a call at that ceiling). The estimate is items x the price of that day plus the actor's start fee."""
+    price = item_price(actor, day)
+    fee = start_fee(actor, day)
+    LEDGER.append({"actor": str(actor), "items": int(items or 0), "estimate_usd": round(int(items or 0) * price + fee, 6), "ceiling_usd": max_cost_usd, "priced": str(actor) in ACTOR_COST, "start_fee_usd": fee})
 
 
 def spend_lines(ledger=None):
@@ -263,7 +289,7 @@ def spend_lines(ledger=None):
     total = round(sum(r["estimate_usd"] for r in rows), 4)
     ceilings = round(sum(float(r["ceiling_usd"] or 0) for r in rows), 2)
     out = [f"apify spend this run: about {total:.4f} dollars for {sum(r['items'] for r in rows)} item(s) in {len(rows)} call(s) (items x the listed price; the calls' own ceilings add up to {ceilings:.2f} dollars, so this run cannot have spent more than that)"]
-    out.append("apify spend this run: this is an ESTIMATE and a FLOOR: it counts items x the listed price only; actor start fees and compute units are not in it, so the real bill can be higher (the Apify console is the truth; the ledger ran about 4 to 5 cents a call under it on measured runs). Do not read it as a ceiling")
+    out.append("apify spend this run: this is an ESTIMATE and a FLOOR: it counts items x the listed price (plus the start fee of an actor that lists one: the X tweet scraper); compute units and other actors' start fees are not in it, so the real bill can be higher (the Apify console is the truth; the ledger ran about 4 to 5 cents a call under it on measured runs). Do not read it as a ceiling")
     out += [f"apify spend this run:   {actor}: {a['calls']} call(s), {a['items']} item(s), about {a['usd']:.4f} dollars" + ("" if a["priced"] else " (price ASSUMED at 0.005 an item)") for actor, a in sorted(by.items())]
     return out
 

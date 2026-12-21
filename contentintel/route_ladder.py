@@ -177,10 +177,10 @@ def judge_call(feature, actor, asked):
     else:
         ok, line = False, f"route ladder: Apify NOT used by {feature} ({actor}): '{trigger}' is not a classified trouble; the cookie, free and browser routes answer"
     CALLS.append({"feature": feature, "actor": actor, "asked": int(asked), "trigger": trigger or "UNCLASSIFIED", "allowed": ok, "got": 0, "failed": 0, "skipped": 0, "outcome": "", "tried": list(_CTX["tried"]), "final": "apify" if ok else "refused (the next route answers)"})
+    _CTX["needs"] = None                                                               # FOLLOW-UP 75 item 6: what a read CLAIMED and what it tried belong to THAT read in every lane, persistent or not (the default Collect loop reads many targets under one reason and never called start_read)
+    _CTX["tried"] = []
     if not _CTX["persist"]:
-        _CTX["trigger"] = None                                                         # one reason, one read
-        _CTX["needs"] = None
-        _CTX["tried"] = []                                                             # FOLLOW-UP 72 item 6: and the routes tried belong to THIS read only; the next read starts with none (a cookie ask for one brand was shown on every later read)
+        _CTX["trigger"] = None                                                         # one reason, one read                                                             # FOLLOW-UP 72 item 6: and the routes tried belong to THIS read only; the next read starts with none (a cookie ask for one brand was shown on every later read)
     return ok, line
 
 
@@ -341,6 +341,33 @@ def _hours_since(iso, now_iso):
         return (b - a).total_seconds() / 3600.0
     except (TypeError, ValueError):
         return None
+
+
+def empty_start_skip(actor, now_iso, *, data_dir=None, hours=12.0, fee_floor=0.001, calls=None):
+    """FOLLOW-UP 75 (the X tweet scraper's start fee rose 24 times on 2026-12-23): (skip, line) for an actor whose START fee is at least `fee_floor` dollars TODAY and whose last run (this run, or the saved route table) read NOTHING within `hours`: another start would most likely pay the fee for nothing.
+    An actor with a cheap start, or whose last run read something, or with no history, is never skipped. A skip is SAID and is never a route failure."""
+    from . import apify_budget as AB
+    fee = AB.start_fee(actor, str(now_iso)[:10])
+    if fee < fee_floor:
+        return False, ""
+    from pathlib import Path
+    rows = [dict(c) for c in (CALLS if calls is None else calls) if c.get("actor") == actor and c.get("allowed") and "got" in c]
+    try:
+        import json as _json
+        from . import yield_ledger as _YL
+        base = Path(data_dir) if data_dir else Path(_YL._BOUND["dir"] or "data")
+        saved = _json.loads((base / "_shared" / "apify_runs.json").read_text(encoding="utf-8"))
+        rows = [r for r in saved if isinstance(r, dict) and r.get("actor") == actor and r.get("allowed") and r.get("at")] + [dict(r, at=now_iso, read=r.get("got")) for r in rows]
+    except (OSError, ValueError, ImportError):
+        rows = [dict(r, at=now_iso, read=r.get("got")) for r in rows]
+    if not rows:
+        return False, ""
+    last = rows[-1]
+    read = last.get("read", last.get("got"))
+    hrs = _hours_since(last.get("at", ""), now_iso)
+    if read is None or int(read or 0) > 0 or hrs is None or hrs >= float(hours):
+        return False, ""
+    return True, f"route ladder: the last run of {actor} read nothing {hrs:.1f} h ago and a start now costs {fee:.4f} dollars before a single item (the fee rose on 2026-12-23): not started again yet (NOT TESTED / skipped, not a route failure); it is asked again after {hours:g} hours or when something else changed"
 
 
 def query_skip(actor, payload, cooldown_hours, now_iso):

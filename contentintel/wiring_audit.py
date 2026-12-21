@@ -541,6 +541,20 @@ def _dead_keys():
     return _DEAD_KEYS[0][1]
 
 
+def _walk_live(scope, live_scope):
+    """FOLLOW-UP 75 item 18: every node of a function EXCEPT the bodies of nested functions that are dead (unused closures)."""
+    import ast
+    out, stack = [], [scope]
+    while stack:
+        n = stack.pop()
+        out.append(n)
+        for ch in ast.iter_child_nodes(n):
+            if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef)) and ch is not scope and live_scope.get(id(ch), True) is False:
+                continue
+            stack.append(ch)
+    return out
+
+
 def _derived_trace_names(name):
     """FOLLOW-UP 72 item 18 / 73 item 18: REAL WRITER ATTRIBUTION BY THE ACTUAL WRITE. A module is the writer of a .json/.jsonl file only when a call that WRITES (write_text, dump, open for writing, a save/write helper) is AIMED at that file name: the name is quoted in the write call itself, or in a module-level name or a local variable the call uses. A file name that merely sits in the same function as some write (a read of one file next to the write of another) is not attributed."""
     import ast
@@ -566,9 +580,25 @@ def _derived_trace_names(name):
             for sub_ in top.body:
                 if isinstance(sub_, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     owner[id(sub_)] = f"{top.name}.{sub_.name}"
-    scopes = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and (name, owner.get(id(n), "")) not in dead_defs] + [tree]
+    _fn = (ast.FunctionDef, ast.AsyncFunctionDef)
+    live_scope = {}                                                                           # FOLLOW-UP 75 item 18: NESTED writers (closures). A function defined inside another is live only when its enclosing function is live AND the enclosing function really uses it (calls it or hands it on); a closure nothing uses, or one inside a dead function, makes no claim of a live writer
+
+    def _mark(node, parent_live):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, _fn):
+                if id(child) in owner:
+                    live = (name, owner[id(child)]) not in dead_defs
+                else:
+                    used = any(isinstance(x, ast.Name) and x.id == child.name and isinstance(x.ctx, ast.Load) for x in ast.walk(node) if x is not child)
+                    live = parent_live and used
+                live_scope[id(child)] = live
+                _mark(child, live)
+            else:
+                _mark(child, parent_live)
+    _mark(tree, True)
+    scopes = [n for n in ast.walk(tree) if isinstance(n, _fn) and live_scope.get(id(n), True)] + [tree]
     for sc in scopes:
-        body_nodes = list(ast.walk(sc)) if sc is not tree else [n for top in tree.body if not isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) for n in ast.walk(top)]
+        body_nodes = _walk_live(sc, live_scope) if sc is not tree else [n for top in tree.body if not isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) for n in ast.walk(top)]
         locals_ = {}
         for n in body_nodes:                                                                  # local variables that hold a path containing a file name
             if isinstance(n, ast.Assign) and not any(isinstance(c, ast.Call) and (c.func.attr if isinstance(c.func, ast.Attribute) else getattr(c.func, "id", "")) in ("loads", "load", "read_text", "read_bytes", "read", "readlines", "open") for c in ast.walk(n.value)):          # a variable that holds what a file CONTAINS is not a variable that holds where to write

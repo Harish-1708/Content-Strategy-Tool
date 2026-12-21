@@ -534,17 +534,21 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             _mech = parse_mechanism(q["mech"])
             if _mech is None:
                 continue
-            _ref = {**_r0, "id": _rid, "source": (_r0.get("source") or "pending").strip() or "pending", "title": _r0.get("title") or "", "text": _r0.get("text") or "", "url": (_r0.get("url") or "").strip()}
+            _ref = {**_r0, "id": _rid, "source": (_r0.get("source") or "pending").strip() or "pending", "title": _r0.get("title") or "", "text": _r0.get("text") or "", "url": (_r0.get("url") or "").strip(),
+                    "signals": {str(_k): _v for _k, _v in (_r0.get("signals") if isinstance(_r0.get("signals"), dict) else {}).items() if isinstance(_v, (int, float, str)) and not isinstance(_v, bool) and _v == _v}}          # FOLLOW-UP 75 item 10: the signals of a resumed reference are rebuilt too (a list or a nested value would break the numbers line)
         except Exception:                                                                         # noqa: BLE001 - a malformed saved entry is skipped, never a stop of the whole run
             continue
-        if _rid in _pend_seen or (_ref["url"] and _ref["url"] in _pend_urls):
+        _pend_ok.append({**q, "ref": _ref, "mech": _mech})
+    pend_all = [q for q in _pend_ok if q["ref"]["id"] not in earlier and not (q["ref"].get("url") and q["ref"]["url"] in earlier) and float(q["mech"]["fit"]) >= cfg["min_fit"]]          # FOLLOW-UP 71 item 10 + 73: resumed WITHOUT a second mechanism call; FOLLOW-UP 75 item 10: the filter comes FIRST and twins are removed AFTER it, so a twin that fails the filter can never use up the address of the one that passes
+    pend = []
+    for q in pend_all:
+        if q["ref"]["id"] in _pend_seen or (q["ref"].get("url") and q["ref"]["url"] in _pend_urls):
             _pend_dup += 1
             continue
-        _pend_seen.add(_rid)
-        if _ref["url"]:
-            _pend_urls.add(_ref["url"])
-        _pend_ok.append({**q, "ref": _ref, "mech": _mech})
-    pend = [q for q in _pend_ok if q["ref"]["id"] not in earlier and not (q["ref"].get("url") and q["ref"]["url"] in earlier) and float(q["mech"]["fit"]) >= cfg["min_fit"]]          # FOLLOW-UP 71 item 10 + 73: resumed WITHOUT a second mechanism call, unless the reference was kept or set aside since (by id OR by address) or the owner raised the fit line above its verdict
+        _pend_seen.add(q["ref"]["id"])
+        if q["ref"].get("url"):
+            _pend_urls.add(q["ref"]["url"])
+        pend.append(q)
     _pend_ids, _pend_addr = {q["ref"]["id"] for q in pend}, {q["ref"]["url"] for q in pend if q["ref"].get("url")}
     fresh = [r for r in fresh if r["id"] not in _pend_ids and not (r.get("url") and r["url"] in _pend_addr)]                  # FOLLOW-UP 74 item 10: a fresh reference with the address of a resumed one is the same reference
     todo = balanced(fresh, cfg["max_judged"])                                                    # FOLLOW-UP 51 (Inspiration #16: the 24 judged were all YouTube while web 10, TikTok 8 and Instagram 5 were never judged): each source gets its turn
@@ -608,10 +612,10 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     kept.extend((q["ref"], q["mech"]) for q in pend)
     resumed = len(pend)
     carry_over = []                                                                              # FOLLOW-UP 72 item 10: kept on mechanism but cut by the clock BEFORE their marketing judgment: carried to the next run (they used to be dropped from the record with the cut)
-    if len(_pend_raw) != len(_pend_ok):
-        lines.append(f"inspiration: {len(_pend_raw) - len(_pend_ok)} of the {len(_pend_raw)} pending reference(s) saved by an earlier run were not usable (no reference or title, no mechanism verdict with a finite fit between 0 and 1" + (f", {_pend_dup} saved twice" if _pend_dup else "") + ") and are ignored; they are gathered again if still on the web")
-    if len(_pend_ok) != len(pend):
-        lines.append(f"inspiration: {len(_pend_ok) - len(pend)} pending reference(s) were already kept or set aside since they were saved (or fall under this run's fit line): not resumed")
+    if len(_pend_raw) != len(_pend_ok) or _pend_dup:
+        lines.append(f"inspiration: {len(_pend_raw) - len(_pend_ok) + _pend_dup} of the {len(_pend_raw)} pending reference(s) saved by an earlier run were not usable (no reference or title, no mechanism verdict with a finite fit between 0 and 1" + (f", {_pend_dup} saved twice" if _pend_dup else "") + ") and are ignored; they are gathered again if still on the web")
+    if len(_pend_ok) - len(pend_all) > 0:
+        lines.append(f"inspiration: {len(_pend_ok) - len(pend_all)} pending reference(s) were already kept or set aside since they were saved (or fall under this run's fit line): not resumed")
     if pend:
         lines.append(f"inspiration: {len(pend)} reference(s) judged kept on mechanism by an earlier run are resumed (not judged on mechanism again)")
     items = []
