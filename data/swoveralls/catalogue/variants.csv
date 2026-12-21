@@ -157,7 +157,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 3223525392484,Swoveralls - Dark Athletic Grey,26289352179812,S / Dark Athletic Grey,Size=S; Color=Dark Athletic Grey,20-S-DGRY,89.00,,true
 3223525392484,Swoveralls - Dark Athletic Grey,26289325932644,M / Dark Athletic Grey,Size=M; Color=Dark Athletic Grey,20-MED-DGRY,89.00,,true
 3223525392484,Swoveralls - Dark Athletic Grey,26289325965412,L / Dark Athletic Grey,Size=L; Color=Dark Athletic Grey,20-LRG-DGRY,89.00,,true
-3223525392484,Swoveralls - Dark Athletic Grey,26289325998180,XL / Dark Athletic Grey,Size=XL; Color=Dark Athletic Grey,20-XL-DGRY,89.00,,true
+3223525392484,Swoveralls - Dark Athletic Grey,26289325998180,XL / Dark Athletic Grey,Size=XL; Color=Dark Athletic Grey,20-XL-DGRY,89.00,,false
 3223525392484,Swoveralls - Dark Athletic Grey,26289326030948,2XL / Dark Athletic Grey,Size=2XL; Color=Dark Athletic Grey,20-2XL-DGRY,89.00,,true
 3223525392484,Swoveralls - Dark Athletic Grey,26289326063716,3XL / Dark Athletic Grey,Size=3XL; Color=Dark Athletic Grey,20-3XL-DGRY,89.00,,true
 3223525392484,Swoveralls - Dark Athletic Grey,40859029045359,4XL / Dark Athletic Grey,Size=4XL; Color=Dark Athletic Grey,20-4XL-DGRY,89.00,,true
@@ -228,7 +228,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 4429779927151,Swoveralls - Light Heather Grey,32104707358831,XXS / Light Heather Grey,Size=XXS; Color=Light Heather Grey,20-XXS-HGRY,89.00,,true
 4429779927151,Swoveralls - Light Heather Grey,31461330518127,XS / Light Heather Grey,Size=XS; Color=Light Heather Grey,20-XS-HGRY,89.00,,true
 4429779927151,Swoveralls - Light Heather Grey,31461330550895,S / Light Heather Grey,Size=S; Color=Light Heather Grey,20-S-HGRY,89.00,,true
-4429779927151,Swoveralls - Light Heather Grey,31461330583663,M / Light Heather Grey,Size=M; Color=Light Heather Grey,20-MED-HGRY,89.00,,true
+4429779927151,Swoveralls - Light Heather Grey,31461330583663,M / Light Heather Grey,Size=M; Color=Light Heather Grey,20-MED-HGRY,89.00,,false
 4429779927151,Swoveralls - Light Heather Grey,31461330616431,L / Light Heather Grey,Size=L; Color=Light Heather Grey,20-LRG-HGRY,89.00,,true
 4429779927151,Swoveralls - Light Heather Grey,31461330649199,XL / Light Heather Grey,Size=XL; Color=Light Heather Grey,20-XL-HGRY,89.00,,true
 4429779927151,Swoveralls - Light Heather Grey,31461330681967,2XL / Light Heather Grey,Size=2XL; Color=Light Heather Grey,20-2XL-HGRY,89.00,,true
@@ -252,7 +252,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15345988632687,Swoveralls - NASA,53753238978671,4XL / NASA,Size=4XL; Color=NASA,SWPANTS-WHN-4XL,110.00,,true
 3223501733988,Swoveralls - Navy,32104704999535,XXS / Navy,Size=XXS; Color=Navy,20-XXS-NVY,89.00,,true
 3223501733988,Swoveralls - Navy,26289291722852,XS / Navy,Size=XS; Color=Navy,20-XS-NVY,89.00,,false
-3223501733988,Swoveralls - Navy,26289294770276,S / Navy,Size=S; Color=Navy,20-S-NVY,89.00,,true
+3223501733988,Swoveralls - Navy,26289294770276,S / Navy,Size=S; Color=Navy,20-S-NVY,89.00,,false
 3223501733988,Swoveralls - Navy,26289273045092,M / Navy,Size=M; Color=Navy,20-MED-NVY,89.00,,true
 3223501733988,Swoveralls - Navy,26289273143396,L / Navy,Size=L; Color=Navy,20-LRG-NVY,89.00,,true
 3223501733988,Swoveralls - Navy,26289273208932,XL / Navy,Size=XL; Color=Navy,20-XL-NVY,89.00,,true

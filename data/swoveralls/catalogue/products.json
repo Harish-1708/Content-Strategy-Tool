@@ -5721,7 +5721,7 @@
      "title": "L / Dark Athletic Grey"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 26289325998180,
      "options": [
@@ -8062,7 +8062,7 @@
      "title": "S / Light Heather Grey"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 31461330583663,
      "options": [
@@ -8842,7 +8842,7 @@
      "title": "XS / Navy"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 26289294770276,
      "options": [
