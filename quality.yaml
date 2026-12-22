@@ -45,6 +45,8 @@ duplicate_gate:
 
 brief:
   hold_unverified_claims: true   # a sentence matching an unverified claim is held out of creator-facing text (scripts, hooks, notes) until the owner verifies it; listed in the brief as held_claims
+  ready_needs_reviewer_pass: true      # AUDIT-FIX C11: a brief is 'ready' only when the reviewer said PASS; 'unclear' (no usable answer) or 'unavailable' (reviewer down) keeps it 'needs review' with that reason
+  ready_needs_model_core_fields: true  # AUDIT-FIX C11: an objective, audience or key message the tool had to copy from the ask ('[written by the tool from the ask]') keeps the brief 'needs review'; the copied text stays visible
 
 # FOLLOW-UP 58: owner controls, all ON by default (set false / change the numbers to switch off or tune)
 canon:

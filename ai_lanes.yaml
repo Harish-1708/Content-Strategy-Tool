@@ -75,6 +75,7 @@ lanes:
 
   # PENDING OWNER DECISION (Follow-up 70 item 17): the three lanes strategic_reasoning, brief_generation and validation_qa are Claude-led on purpose (claude_leads: true, use_pool: false) since the owner-approved design;
   # tests/test_ai_pool.py (CLAUDE_LANES) asserts it. To route them pool-first instead the owner changes, per lane, use_pool to true and claude_leads to false (Claude stays the final fallback and overseer). Nothing was changed without that decision.
+  # AUDIT-FIX L03: no code calls this lane today (grep finds no caller); kept unchanged so the owner's pending decision above and the tests that check it still stand.
   strategic_reasoning:
     description: Weigh options and recommend a direction. Claude leads; a person reviews.
     max_data_class: restricted
@@ -103,6 +104,7 @@ lanes:
 
   # PENDING OWNER DECISION (Follow-up 70 item 17): the three lanes strategic_reasoning, brief_generation and validation_qa are Claude-led on purpose (claude_leads: true, use_pool: false) since the owner-approved design;
   # tests/test_ai_pool.py (CLAUDE_LANES) asserts it. To route them pool-first instead the owner changes, per lane, use_pool to true and claude_leads to false (Claude stays the final fallback and overseer). Nothing was changed without that decision.
+  # AUDIT-FIX L03: no code calls this lane today (grep finds no caller); kept unchanged so the owner's pending decision above and the tests that check it still stand.
   brief_generation:
     description: Write a creative brief. Claude leads; every brief waits for a person and passes the claim check.
     max_data_class: restricted
@@ -130,6 +132,7 @@ lanes:
 
   # PENDING OWNER DECISION (Follow-up 70 item 17): the three lanes strategic_reasoning, brief_generation and validation_qa are Claude-led on purpose (claude_leads: true, use_pool: false) since the owner-approved design;
   # tests/test_ai_pool.py (CLAUDE_LANES) asserts it. To route them pool-first instead the owner changes, per lane, use_pool to true and claude_leads to false (Claude stays the final fallback and overseer). Nothing was changed without that decision.
+  # AUDIT-FIX L03: no code calls this lane today (grep finds no caller); kept unchanged so the owner's pending decision above and the tests that check it still stand.
   validation_qa:
     description: Check another output against the evidence and the rules; list real problems only.
     max_data_class: restricted
@@ -611,6 +614,15 @@ lanes:
     claude_fallback: false      # the module falls back to its own Claude client, under its own spending cap, when this lane (and the shared pool after it) has no answer
     output: {format: json, schema: {type: object}}
     max_tokens: 700      # two or three search phrases are about 40 tokens: the cap is the ENFORCED size of the answer
+  # AUDIT-FIX C22: the picture review (Idea Bank: what a viewer sees in a saved picture or video frame, whether it looks AI-made) asks the free pool's vision models first, Claude last.
+  visual_review_json:
+    description: "Picture review: the saved pictures of ads (a video as one frame) with their ids; for each, what a viewer sees in the first second, the look (ugc, polished, ai-generated ...) and the quality, as JSON. Only vision-capable models are tried. RANKING NOT YET MEASURED: seeded with the two approved vision models; the next pool retest measures it (visual_review_json is a probe job, its probe sends a small picture)."
+    max_data_class: internal
+    needs: [vision]
+    chain: [{provider: google, model: gemini-3.5-flash}, {provider: zhipu, model: glm-4.6v-flash}]
+    claude_fallback: false      # the module falls back to its own Claude client (the routed client's last step), under the Claude allowance and the dollar caps, when this lane has no answer
+    output: {format: json, schema: {type: object}}
+    max_tokens: 8000
 
 pool:
   - {provider: groq, model: openai/gpt-oss-120b}

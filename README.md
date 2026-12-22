@@ -778,7 +778,7 @@ Claude is the final fallback and the reviewer (the old Claude-only lane coordina
 
 **Commands** (`python -m contentintel ai ACTION`; mock unless `--live`): `plan` (what would run and why not, no call), `providers`, `usage`, `review` (list, or `--approve ID --by NAME`), `ask --lane L --text T`, `check`, `eval`, `smoke`. **Actions > AI gateway** runs two separate jobs: *mock* (always; the real pinned gateway with a fake model, proving the plumbing) and *live* (only if you tick it; real calls, with our problems reported separately from provider problems). A mock pass never proves a live provider works.
 
-**What this does not do.** It creates no accounts and holds no keys; each provider needs a person to sign up (instructions in `docs/ai/setup-instructions.md`). Nothing in the platform calls the router yet: the lanes are ready for the next stages to use.
+**What this does not do.** It creates no accounts and holds no keys; each provider needs a person to sign up (instructions in `docs/ai/setup-instructions.md`). The platform's modules now call the router: each job asks its own ranked lane through `services.RoutedClaude` (`JOB_LANES`), with Claude as the last fallback, and the order inside each lane comes from the Pool retest and the daily Provider health run (see `docs/ai/ranked-lanes.md`). (AUDIT-FIX D05, 2026-12-21: this line used to say nothing called the router yet.)
 
 ## Telling the tool what it cannot know (`brands/<brand>/manual_facts.yaml`)
 
@@ -829,7 +829,9 @@ their content changes.
 - Optional sabotage check: Actions > Tests > Run workflow > tick sabotage. It breaks the code on
   purpose in over 500 ways and confirms the tests notice each one (several minutes).
 
-## Not verified from the build environment
+## Not verified from the build environment (written before the first live runs)
+
+AUDIT-FIX D05 (2026-12-21): since this was written, the workflows have run live on GitHub Actions many times (Collect, Acceptance, Google Sheets, Catalogue sync, Provider health, Pool retest and the rest), so the store fetches, the Sheets writes and the real GitHub runs are now proven live; Acceptance is the live proof of each collection route, and its latest result is in the Collector Health tab. The list below is kept as the original record of what was first tested only against stand-ins.
 
 The whole benchmark look-up on real Meta results (the Ad Library link format for one advertiser's page, and whether a brand's name search returns that brand's own ads often enough to find its page; a brand with few active ads can come back "not found"), and everything else that drives a real website (Meta Ad Library, Instagram, TikTok and the Gemini web app: the page names, buttons and login checks in `browser.yaml` are first guesses, tested only against a stand-in browser), every call to Tavily, Serper.dev and SerpApi (the tests use a scripted stand-in built from each
 service's documentation, so the first real run with your keys is the real test; start with a dry
@@ -839,9 +841,9 @@ anything the real library would reject, and the "no Drive storage" error was rep
 a real run's log; the first real run with your own spreadsheets is the real test. The Shared
 Drive option is untested.
 
-## Batch 2 (in progress): the external skills and the registries
+## Batch 2 (built): the external skills and the registries
 
-The 120 Aaron marketing skills are connected externally (the whole repository at a pinned commit, read as data) and each brand has a narrative canon and an offer-claims ledger that only the owner can approve. Run them from **Actions > Skills and registries**. See `docs/platform/batch2-external-skills.md`.
+AUDIT-FIX D05: all 11 Batch 2 stages are built (stage 11, the RustXNG search fallback, answers only once RUSTXNG_URL names your own host; see `docs/platform/batch2-next-steps.md`). The 120 Aaron marketing skills are connected externally (the whole repository at a pinned commit, read as data) and each brand has a narrative canon and an offer-claims ledger that only the owner can approve. Run them from **Actions > Skills and registries**. See `docs/platform/batch2-external-skills.md`.
 
 ## Update 73 v3: Apify as a fallback, Reddit, X and LinkedIn reads, and the revised 20 dollar split
 - `research.yaml` now has `apify.mode: fallback`: when a Collect browser route fails (an expired session, a security check, an account resting after a warning) the Apify scraper for that source runs, within its caps (1 dollar a run, 1,200 items a month, 30 a run).
@@ -863,3 +865,12 @@ The 120 Aaron marketing skills are connected externally (the whole repository at
 - **Snapshots**: catalogue snapshots are thinned on each sync (newest 10, 14 days of all, 12 weekly, 12 monthly; never one that `pending.json` or `baseline.json` names).
 - **Cross-brand ideas** now carry the formula, where it wins, where it is unused and how to adapt it, under `cross_brand.ideas` in `data/_shared/creative_intel.json`.
 - **Stage 1**: the one result format, the sources.yaml count and the cooldowns each have an isolating test (`tests/test_followup14.py`).
+
+## Audit fix update (2026-12-21)
+One bundled update from the end-to-end audit of 2026-12-21. Every change is marked `AUDIT-FIX <id>` in the code so it can be found. What already worked is unchanged, and every feature stays ON.
+- A1: collection fixes. A global Agent-Reach or Reddit query is stored once in `data/_shared/` instead of in every brand's data (the cause of the wrong-brand rows). Apify reads are checked against the live cap read from the keys (retried twice), and the run summary uses that reading. `reddit_fallback_actor` is a known key and an unreadable research.yaml no longer holds Reddit. The YouTube lane's daily units are saved per day (`inspiration.yaml youtube_daily_unit_cap`). The Reddit archive stops for the run after 2 timeouts. A Facebook post is stored once and its counts updated. An Instagram landing on the security-check page is reported as REJECTED with what to do.
+- A2: search and Inspiration fixes. Every Serper call is charged to the one Serper cap (Inspiration, the scout, the page and account finders, the probes, session discovery), and a retry is charged as the 2 credits it costs. A source that is out of credits or timing out is skipped for the rest of the run with one line (`inspiration.yaml source_breaker`, ON). The list handed to the judge is a fair mix of sources, top-ups do not repeat archive queries, the time budget is kept inside judging with checkpoints and live log lines, and saves are atomic.
+- B1: AI layer fixes. Every Claude fallback call meets the dollar caps and is recorded in `ai_usage.json`. Picture review asks the pool's vision models first (new lane `visual_review_json`), Claude last. The pool-retest ranking is kept in its own key and used when the health list is stale. Quota messages no longer shrink answers. The duplicate judge's probe tells judges apart and the second opinion really comes from another provider.
+- B2: brief, claims and Idea Bank fixes. A brief is ready only on a reviewer pass and real core fields (`quality.yaml`, ON). Unverified claims are held in every field creators read; a claim the tool verified from one source is marked for your tick. An unreadable Idea Bank stops the run instead of being overwritten. Sheets rows are found again by key before a delete or write, so a person sorting the tab cannot lose a row. The picture hash gives the same result with or without numpy.
+- C: workflows and monitors. Queue watch restarts at most one lost run per run, and only when nobody is already waiting in that run's queue. Stored login sessions chains its follow-up runs instead of starting several at once. A cancelled run no longer saves its data in any workflow. A save that meets an owner upload keeps the owner's file. The full sabotage run leaves runners free. The catch map runs only after a Tests run that finished. The wrong-brand monitor turns red only for a NEW finding, and shows competitor mentions as allowed. The Collector Health tab shows a route as degraded when its latest attempt failed. The Controls switches follow `ai_providers.yaml` by themselves. Out-of-date docs are corrected.
+- Round 2: Acceptance lists spent quotas and parked routes apart from real breakage; outside tools run without secrets (versions stay latest); Brief inputs say what to type; Brand fix backups are kept as a run artifact; the stage 6/7/8 proposals refresh monthly; stealth identities keep a last good copy; every carousel slide is saved; the AI Gateway Health tab shows a failure rate and 'no key'; usage counters merge without losing counts; brand review values live in `brands/<brand>/reviews.yaml`.

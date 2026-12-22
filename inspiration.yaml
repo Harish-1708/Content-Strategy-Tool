@@ -31,6 +31,8 @@ inbox:
 # FOLLOW-UP 37 item 1: YouTube is a second source of mechanism references (the official Data API's most-viewed videos for a mechanism query, same item shape as the archive). A rotating window of these queries is asked each day so the keywords are fresh; 505 quota units per run at 5 queries. Needs YOUTUBE_API_KEY (SET); without it the source says so and the archive and inbox carry on.
 youtube_queries_per_run: 5
 youtube_per_query: 6
+# AUDIT-FIX C10: the tool's own daily YouTube Data API units for this lane (Inspiration, the AI scout and Collect's YouTube collector together), kept well under YouTube's free 10,000. The count is saved per Pacific day in data/_shared/youtube_quota.json, so every run on the same day shares it (it used to start at 0 in each process).
+youtube_daily_unit_cap: 2000
 # FOLLOW-UP 38 item 1: the open web, TikTok and Instagram are asked through the public search (Serper key SERPER_API_KEY; `site:` searches, only public pages the search engine already lists; no login, no post opened). A rotating window of the same mechanism queries, a different window from YouTube's; 2 queries x 3 sites = 6 searches a run. Add or remove a site here; '' is the open web.
 web_queries_per_run: 2
 web_per_query: 5
@@ -57,3 +59,4 @@ scout_extra_judged: 24      # FOLLOW-UP 44 3.1: the judging cap (max_judged) is 
 
 topup_min_fresh: 12          # FOLLOW-UP 52 (Inspiration #17: 48 gathered, all 48 already kept or set aside, 0 judged): when fewer than this many NEW references were gathered, the next windows of the same query lists are read too (owner control, ON by default) ...
 topup_passes: 3              # ... up to this many extra passes (each pass reads the next rotating window of YouTube and web queries)
+source_breaker: true         # AUDIT-FIX C06: a source that cannot answer for the rest of a run (Serper out of credits or its key refused, the YouTube daily budget reached, 2 timeouts in a row) is asked no more in that run; one line says so and the other sources go on. false = every query is still asked

@@ -13,3 +13,7 @@ session_b64.txt
 *_cookies.json
 .stealth-profiles/
 external/
+
+# AUDIT-FIX D02: Brand fix keeps its copies of changed files here, beside data/, for the run (kept as the run's artifact "brand-fix-backups"); they are never committed
+brand-fix-backups/
+*.before-brand-fix
