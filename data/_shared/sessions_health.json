@@ -84,17 +84,17 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-22T11:50:33Z",
-    "days_left": 361,
+    "checked_at": "2026-12-22T13:29:36Z",
+    "days_left": 364,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
     },
-    "expires_on": "2027-12-19",
-    "proved_on": "",
-    "proved_via": "",
-    "reason": "no sign of being logged in was found on 3 checks in a row (any doubt counts as not logged in): the stored session was not accepted; capture a new one [session read from the secret INSTAGRAM_SESSION_B64]",
-    "state": "REJECTED",
+    "expires_on": "2027-12-22",
+    "proved_on": "2026-12-22T13:29:36Z",
+    "proved_via": "browser",
+    "reason": "the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
+    "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "linkedin": {
