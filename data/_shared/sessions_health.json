@@ -77,18 +77,18 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-19T04:40:50Z",
+    "checked_at": "2026-12-22T11:12:03Z",
     "days_left": 361,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
-      "landed": "https://www.instagram.com/auth_platform/challengepicker/?apc=Q-PTBAML600qwxV7s1YxvKmzBp2dLgKXt27oe8_yqAakWKjrXh67nQB0EuADdmYJsIsp_k8eYyG1io4-kPMVGKvwl3K2q8He21Fh_zPXkbIUg4w3zr-81tw9nqQyU6m9SNopKza6SHZ"
+      "landed": "https://www.instagram.com/"
     },
-    "expires_on": "2027-12-16",
+    "expires_on": "2027-12-19",
     "proved_on": "2026-12-18T11:45:17Z",
     "proved_via": "browser",
-    "reason": "the page gave no sign of being logged in or logged out (it may be an error or a half-drawn page), so it is not counted as a refusal and the proof is kept; it is looked at again on the next check, and after 3 such checks in a row it is treated as refused (this is check 1) [session read from the secret INSTAGRAM_SESSION_B64]",
+    "reason": "the page gave no sign of being logged in or logged out (it may be an error or a half-drawn page), so it is not counted as a refusal and the proof is kept; it is looked at again on the next check, and after 3 such checks in a row it is treated as refused (this is check 2) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
     "state": "UNCONFIRMED",
-    "unconfirmed_streak": 1
+    "unconfirmed_streak": 2
   },
   "linkedin": {
     "cannot_check_streak": 0,
