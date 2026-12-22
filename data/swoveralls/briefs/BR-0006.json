@@ -1,0 +1,396 @@
+{
+ "ask": "new audience video brief",
+ "brief": "swoveralls-new-audience",
+ "built_by": "the pool (lane brief_json)",
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "People shopping for a Father's Day gift for a dad, husband, or grandpa: they know the dad says he doesn't need anything, they have seen novelty socks and random gadgets go unused, and they want a present that gets worn. They are on social feeds, respond to relatable humor and real reactions, and need fit and colour confidence before buying.",
+  "concepts": [
+   {
+    "alt_hook": "Nobody tells you what to get the dad who says he's fine",
+    "angle": "practical gift for a dad who won't ask",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Get Swoveralls for the dad who says he's fine",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "If your dad says he's fine, this is the gift",
+    "name": "Dad's Day Off in Swoveralls",
+    "never": [
+     "never show crossed straps or a denim-style look in the first two seconds",
+     "never say the product is the comfiest or better than jeans",
+     "never use the word overalls in the first two seconds"
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "Steven M, yesterday (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-84df755a)",
+     "review_id": "RV-84df755a",
+     "text": "Grid fabric is a winner After enjoying standard Swoverall fabric so much, I couldn't pass up the new grid fabric. Good news- it does not disappointment! This style is warm but breathable, and it's just as well-constructed and fun to wear as other styles I own."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0389",
+      "url": "https://www.instagram.com/reel/De5AoLLPwlb/"
+     }
+    ],
+    "references": [
+     "IB-0389"
+    ],
+    "script": "If your dad says he's fine, this is the gift\nHe's been on his feet all day and won't admit it\nSo you get him Swoveralls in Midnight Black or Navy\nHe kicks off his boots and puts them on\n6 pockets for his phone and keys\n95% cotton, 5% spandex\nproof needed: real customer quote about all-day wear\nHe says thanks, then he says nothing else",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a gift-buyer hook built on the dad's 'I'm fine' line gets more watch time than a direct product hook",
+    "visual_direction": "Yapper-style single-take talking head, minimal editing, natural light. The speaker is the gift buyer, talking to camera in a living room. Cut to a dad kicking off boots and putting on Swoveralls, but never show crossed straps or a denim-style look in the first two seconds."
+   },
+   {
+    "alt_hook": "The replacement for the Father's Day bouquet",
+    "angle": "a gift that looks like a gesture, not a gadget",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Build the Swoveralls bouquet this Father's Day",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Stop giving the traditional Father's Day bouquet",
+    "name": "Swoveralls Bouquet for Father's Day",
+    "never": [
+     "never claim the bouquet is easy to roll without testing it",
+     "never show a real florist bouquet as if it were ours",
+     "never use the word overalls in the first two seconds"
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Seth S, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-21fecdc6)",
+     "review_id": "RV-21fecdc6",
+     "text": "Great to have a cool weather option come up with this one does seem more housebound. That being said, love the pattern, love the fabric, it cinches at the waist nicely, but not tightly at all when the zipper has no sticking issues."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0327",
+      "url": "https://www.instagram.com/reel/DZbfKHXquG4/"
+     }
+    ],
+    "references": [
+     "IB-0327"
+    ],
+    "script": "Stop giving the traditional Father's Day bouquet\nThis year you roll Swoveralls into one\nNavy, Midnight Black and Dark Athletic Grey\nTie it with a ribbon and hand it over\nHe unrolls it and sees 6 pockets\n95% cotton, 5% spandex\nproof needed: real footage that the roll holds its shape\nHe wears it the rest of the day",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a visual gift-format hook beats a plain product shot for gift buyers",
+    "visual_direction": "Yapper-style single-take talking head, minimal editing, natural light. The speaker is the gift buyer, showing the bouquet build on a table. Cut to the dad unrolling it. Check with John before commissioning new footage. Never show crossed straps or a denim-style look in the first two seconds."
+   },
+   {
+    "alt_hook": "Before and after: the wrapped box, then his face",
+    "angle": "proof that the gift lands",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Film your dad's reaction and share it with us",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "The receipt: I filmed my dad opening Swoveralls",
+    "name": "Dad's Reaction to Swoveralls",
+    "never": [
+     "never script or stage the dad's reaction",
+     "never use footage without written permission",
+     "never use the word overalls in the first two seconds"
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Naysan M, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-a13a81f8)",
+     "review_id": "RV-a13a81f8",
+     "text": "I hadn't realized that the fuzzy grids face each other, so the outer texture is dimpled, but smooth. I like it! Super comfy, very light-weight but warm. I like having the cinched ankles - when I'm running hot (hello menopause), I push the ankles to the top of my calves to make it more of a capri length. :-)"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0410",
+      "url": "https://www.tiktok.com/@why.do.i.try.555/video/7693108799103618317"
+     }
+    ],
+    "references": [
+     "IB-0410"
+    ],
+    "script": "The receipt: I filmed my dad opening Swoveralls\nHe does the three, two, one countdown\nHe opens the box and says what is that\nThen he puts them on in Dark Athletic Grey\n6 pockets, 95% cotton and 5% spandex\nproof needed: real filmed reaction with permission to reuse\nHe keeps them on for the rest of the day",
+    "size": "9:16 1080x1920",
+    "tests": "Whether real reaction footage gets more shares than a talking-head gift pitch",
+    "visual_direction": "UGC style, handheld, natural light. The gift buyer films the dad unwrapping a wrapped Swoveralls. Use only real reactions with permission. Never show crossed straps or a denim-style look in the first two seconds."
+   },
+   {
+    "alt_hook": "If this, then watch: he wears the same thing every day",
+    "angle": "a repeat gift that becomes a family joke",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Start the Swoveralls tradition this Father's Day",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "For the dad who lives in his clothes, get him this",
+    "name": "Swoveralls for the Dad Who Lives in Them",
+    "never": [
+     "never imply the dad is hard to please in a mean way",
+     "never show a formal or dressy setting",
+     "never use the word overalls in the first two seconds"
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "Naysan M, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-e0f11048)",
+     "review_id": "RV-e0f11048",
+     "text": "My third pair of swoveralls, but first in the fleece. Just as comfy, and extra warm and cozy. Big fan."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0423",
+      "url": "https://www.instagram.com/reel/DZ2iiO9h1ZS/"
+     }
+    ],
+    "references": [
+     "IB-0423"
+    ],
+    "script": "For the dad who lives in his clothes, get him this\nEvery year you get him another pair of Swoveralls in a new colour\nNavy one year, Midnight Black the next\nHe opens it and grins every time\n6 pockets, 95% cotton and 5% spandex\nproof needed: real family footage of the yearly gift\nHe says this is the good one again",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a running-gag format holds attention longer than a single-reveal gift ad",
+    "visual_direction": "Warm home footage style, natural light. The gift buyer narrates over clips of the dad opening a new colour each year. Never show crossed straps or a denim-style look in the first two seconds."
+   },
+   {
+    "alt_hook": "Wrong way, right way: novelty socks or Swoveralls",
+    "angle": "avoid the gift that gets politely shelved",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Get Swoveralls instead this Father's Day",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Gifts dads secretly hate, and what to get instead",
+    "name": "Gifts Dads Secretly Hate",
+    "never": [
+     "never mock a specific brand or store by name",
+     "never show the dad looking genuinely disappointed",
+     "never use the word overalls in the first two seconds"
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Naysan M, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-ee171307)",
+     "review_id": "RV-ee171307",
+     "text": "Very comfy, and people compliment it every time I wear it!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0428",
+      "url": "https://www.instagram.com/p/DZa9CPdjjdO/"
+     }
+    ],
+    "references": [
+     "IB-0428"
+    ],
+    "script": "Gifts dads secretly hate, and what to get instead\nNovelty socks, random gadgets, another mug\nHe smiles and puts them in a drawer\nInstead you get Swoveralls in Navy or Midnight Black\n6 pockets, 95% cotton and 5% spandex\nproof needed: real customer quote about daily wear\nHe wears them the next morning",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a problem-first list hook outperforms a positive gift hook for cold gift buyers",
+    "visual_direction": "Quick-cut static-to-video hybrid, natural light. The gift buyer holds up the unwanted gifts, then reveals Swoveralls. Keep the tone light. Never show crossed straps or a denim-style look in the first two seconds."
+   }
+  ],
+  "deliverables": [
+   "5 vertical videos at 9:16 1080x1920, each with a main hook and an alt hook version",
+   "Each video cut to 30 seconds with the hook in the first two seconds",
+   "On-screen text checked against the banned characters and words",
+   "A proof-needed list for each concept, filled only with real customer quotes or footage"
+  ],
+  "done_when": [
+   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [
+   "Never use an em dash or an exclamation point",
+   "Never use the word overalls",
+   "Never state a claim, offer, discount, code, free shipping or guarantee",
+   "Never invent a price, result, quote or endorsement",
+   "Never copy a reference's wording or footage",
+   "Never show crossed straps or a denim-style look in the first two seconds"
+  ],
+  "dos": [
+   "Speak to the gift buyer in every hook and script",
+   "Use only the product names, catalogue facts and price given",
+   "Write 'proof needed: <what>' where a proof would belong",
+   "Keep the tone conversational, warm and direct",
+   "Use natural speech with normal apostrophes in contractions",
+   "Show the product only after the first two seconds and never in a classic crossed-strap or denim-style look"
+  ],
+  "framing": {
+   "alternatives": [
+    "recipient"
+   ],
+   "confidence": 0.8,
+   "decision": "buyer",
+   "who": "People shopping for a Father's Day gift for a dad, husband or grandpa",
+   "why": "The ask is a new audience video brief for Father's Day gift buyers, and the approved references IB-0327, IB-0410, IB-0423, IB-0428 and IB-0429 all frame the gift from the buyer's side, while the brand's own SEO title names 'Father's Day Gift'."
+  },
+  "held_back": [],
+  "held_claims": [],
+  "key_message": "For the dad who says he's fine or doesn't need anything, Swoveralls is a Father's Day gift he will actually wear, in Midnight Black, Navy or Dark Athletic Grey, with 6 pockets and a 95% cotton, 5% spandex blend.",
+  "kind": "video",
+  "notes_for_creators": "Every concept speaks to the gift buyer, not the dad. Keep the first two seconds free of the word overalls and of any crossed-strap or denim-style visual. Concepts 1 and 2 are yapper-style single-take talking heads with minimal editing and natural light. Check with John before commissioning new footage for Concept 2. Where a proof would belong, write 'proof needed: <what>' and do not invent it. Use only the product names, the 6 pockets, the 95% cotton and 5% spandex blend, and the price if needed. No offers, no claims.",
+  "objective": "Create a new audience video brief for people who buy Father's Day gifts for dads, using approved reference ideas and real product facts, to test hooks and angles that confirm the gift-buyer's search for a present a dad will actually wear.",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-22T14:03:28Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "comfy overalls",
+    "warm overalls",
+    "soft overalls",
+    "bib overalls",
+    "dark athletic grey",
+    "midnight black",
+    "navy overalls",
+    "father's day gift",
+    "dad gift",
+    "day off"
+   ],
+   "title": "Father's Day Gift: Comfy Bib Overalls for Dad"
+  },
+  "title": "Framing Father's Day with Swoveralls",
+  "tone": "Conversational, warm and direct, plain-spoken, light humor, no hype, no exclamation points, no em dashes."
+ },
+ "created": "2026-12-22T14:03:28Z",
+ "drive_link": "https://drive.google.com/file/d/1dFqCKrj5Wkfi5Skg3rb_AwRaESoFnWhM/view",
+ "framing": {
+  "alternatives": [
+   "recipient"
+  ],
+  "confidence": 0.8,
+  "decision": "buyer",
+  "who": "People shopping for a Father's Day gift for a dad, husband or grandpa",
+  "why": "The ask is a new audience video brief for Father's Day gift buyers, and the approved references IB-0327, IB-0410, IB-0423, IB-0428 and IB-0429 all frame the gift from the buyer's side, while the brand's own SEO title names 'Father's Day Gift'."
+ },
+ "framing_gaps": [],
+ "id": "BR-0006",
+ "items": [
+  "IB-0053",
+  "IB-0148",
+  "IB-0327",
+  "IB-0389",
+  "IB-0410",
+  "IB-0423",
+  "IB-0428",
+  "IB-0429"
+ ],
+ "models": [
+  "the pool (lane brief_json)"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "claims to spot-check (19; verified by the tool from ONE source, allowed in this brief; the owner ticks Decision = verified in the Claims tab after opening the source): cl-d897f9fe33 'First-year sales: Starter Story (founder) and Side Hustle School say ~$65,000; W'; cl-61ff0adfb8 'Kickstarter totals: $75,000 (Kickstarter) + $33,000 (Indiegogo) = ~$108,000 per '; cl-7a66919148 'Giveback org list on the About page'; cl-8a91e09cee 'Founder interviews beyond the above'; cl-d6fc8bfc22 'Customer interviews beyond Elizabeth and Lance'; cl-fb4c652379 'Swoveralls began because the founders wanted sweatpant overalls and they did not'; cl-1df9537de9 'Swoveralls have 6 pockets, including a hidden zipper pocket, adjustable shoulder'; cl-081b6b4883 'The Something 90s Swoveralls are made of 95% organic cotton and 5% spandex.' ...",
+  "missing field(s) objective, audience, key_message: one short field-level call was tried and failed (this brief's time budget ended while the writer call was still running (it was given up after 90 sec); they stay empty and stay rule errors",
+  "missing field(s) objective, audience, key_message: one short field-level call was tried and failed (this brief's time budget ended while the writer call was still running (it was given up after 90 sec); they stay empty and stay rule errors",
+  "field(s) key_message, objective were still empty after two short field calls: written from the brief's own concepts and labelled (nothing invented)",
+  "field(s) audience were still empty after the short field call: filled from the ask's own words and labelled 'written by the tool' (no model line, nothing invented)",
+  "variety: no customer quote is repeated inside this brief or against 0 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-84df755a",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-21fecdc6",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-a13a81f8",
+  "gap filled: concept 4 had no customer quote: given one word for word from stored review RV-e0f11048",
+  "gap filled: concept 5 had no customer quote: given one word for word from stored review RV-ee171307",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json)",
+  "framing record was missing: written from the concepts' own framing labels",
+  "SEO terms: refreshed (10 term(s), title written) by kilo/nvidia/nemotron-3.5-super-vl:free",
+  "hook repair: 6 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c5.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c3.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c2.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c3.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c2.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c1.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it )",
+  "validator bank: 0 error(s) and 8 warning(s) (hook_no_formula)",
+  "reviewer problem(s) set aside because the tool's own exact checks contradict them: Checklist: The brief does not meet some of the checklist items, such as 'hook_confirms_the_ask', 'one_idea_per_concept', 'no_unverifiable_claim', 'specific_not_vague', and 'creator_can_shoot_it' (no text a creator is sho",
+  "independent review: revise; Concept 1, Hook and Script: The hook and script do not confirm the ask, which is about a new audience video brief for people who buy gifts for dads, but the hook and script focus on the dad's needs; Concept 2, Hook and Script: The hook and script do not confirm the ask, which is about a new audience video brief for people who buy gifts for dads, but the hook and script focus on a unique gift idea; Concept 3, Hook and Script: The hook and script do not confirm the ask, which is about a new audience video brief for people who buy gifts for dads, but the hook and script focus on the dad's reaction; Concept 4, Hook and Script: The hook and script do not confirm the ask, which is about a new audience video brief for people who buy gifts for dads, but the hook and script focus on the dad who lives in Swoveralls",
+  "variety: no customer quote is repeated inside this brief or against 0 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-84df755a",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-21fecdc6",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-a13a81f8",
+  "gap filled: concept 4 had no customer quote: given one word for word from stored review RV-e0f11048",
+  "gap filled: concept 5 had no customer quote: given one word for word from stored review RV-ee171307",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "hook repair: 5 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c2.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c3.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c5.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c5.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it ); c4.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it )",
+  "validator bank: 0 error(s) and 5 warning(s) (hook_no_formula)",
+  "independent review: revise; Concept 2 Hook and Script, Concept 3 Hook and Script, Concept 4 Hook and Script, Concept 5 Hook and Script: Hooks do not match any known hook formulas, so there is no evidence about how these shapes perform",
+  "automatic revision 1: 0 error(s) and a revise verdict left (was 0 and a revise verdict)",
+  "variety: no customer quote is repeated inside this brief or against 0 quote(s) in the brand's saved briefs (0 replaced)",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "automatic revision 2 made the brief worse (0 error(s) against 0) and was not used",
+  "time spent: writer 107s, hook repair 240s, reviewer 174s, checks and reviewer 414s, hook repair 240s, reviewer 92s, automatic revision 1 495s, hook repair 240s, reviewer 84s, automatic revision 2 495s; budget 35 minute(s)",
+  "references used: 5 of 8 approved item(s): IB-0327 (https://www.instagram.com/reel/DZbfKHXquG4/); IB-0389 (https://www.instagram.com/reel/De5AoLLPwlb/); IB-0410 (https://www.tiktok.com/@why.do.i.try.555/video/7693108799103618317); IB-0423 (https://www.instagram.com/reel/DZ2iiO9h1ZS/); IB-0428 (https://www.instagram.com/p/DZa9CPdjjdO/)",
+  "images placed in the Word file: 1 (from 1 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {},
+  "problems": [
+   {
+    "issue": "Hooks do not match any known hook formulas, so there is no evidence about how these shapes perform",
+    "where": "Concept 2 Hook and Script, Concept 3 Hook and Script, Concept 4 Hook and Script, Concept 5 Hook and Script"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  ]
+ },
+ "rules_digest": "83ac74b2f988",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "Framing Father's Day with Swoveralls",
+ "used_items": [
+  "IB-0327",
+  "IB-0389",
+  "IB-0410",
+  "IB-0423",
+  "IB-0428"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Swoveralls Bouquet for Father's Day) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (Dad's Reaction to Swoveralls) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 4 (Swoveralls for the Dad Who Lives in Them) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 5 (Gifts Dads Secretly Hate) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 5 (Gifts Dads Secretly Hate) alt hook"
+  }
+ ],
+ "violations": [
+  {
+   "message": "NEEDS_REVIEW: \"He's been on his feet all day and won't admit it\": a statement that can be checked, and no verified claim or approved canon covers it",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 1 (Dad's Day Off in Swoveralls) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"practical gift for a dad who won't ask\": a statement that can be checked, and no verified claim or approved canon covers it",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 1 (Dad's Day Off in Swoveralls) angle"
+  }
+ ]
+}

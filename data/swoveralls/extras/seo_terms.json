@@ -1,0 +1,20 @@
+{
+ "made_at": "2026-12-22T14:03:28Z",
+ "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
+ "note": "written by the SEO port; to change them put your own terms in seo_terms_edit.json (terms: [...], title: \"...\"), which always wins",
+ "source": "seo port (auto-approved)",
+ "terms": [
+  "comfy overalls",
+  "warm overalls",
+  "soft overalls",
+  "bib overalls",
+  "dark athletic grey",
+  "midnight black",
+  "navy overalls",
+  "father's day gift",
+  "dad gift",
+  "day off"
+ ],
+ "title": "Father's Day Gift: Comfy Bib Overalls for Dad",
+ "why": "These terms use only customer words, product colors, and approved campaign ideas to match social search intent without overstating the product."
+}

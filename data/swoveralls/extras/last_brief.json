@@ -1,97 +1,28 @@
 {
  "brief": {
-  "audience": "Comfort‑seekers, functional‑fashion fans, and gift shoppers looking for practical Father’s Day ideas.",
+  "audience": "People shopping for a Father's Day gift for a dad, husband, or grandpa: they know the dad says he doesn't need anything, they have seen novelty socks and random gadgets go unused, and they want a present that gets worn. They are on social feeds, respond to relatable humor and real reactions, and need fit and colour confidence before buying.",
   "concepts": [
    {
-    "alt_hook": "Stuck choosing the perfect shade?",
-    "angle": "Help shoppers overcome color indecision",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Find your fit",
-    "format": "carousel 4:5",
-    "hook": "Can't decide between Forest Green, Navy or Midnight Black?",
-    "name": "Color Dilemma Solved",
-    "never": [],
-    "product": "swoveralls-navy",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0053",
-      "url": "https://www.facebook.com/ads/library/?id=1549823193850928"
-     }
-    ],
-    "references": [
-     "IB-0053"
-    ],
-    "script": "Slide 1: Can't decide between Forest Green, Navy or Midnight Black?\nSlide 2: Three colors side by side, each with a quick size‑chart callout.\nSlide 3: All three are made from 95% cotton, 5% spandex and have six handy pockets.\nSlide 4: Swipe up to see the full fit guide and find your confidence.",
-    "size": "4:5 1080x1350",
-    "tests": "Whether a color‑choice hook increases swipe‑through.",
-    "visual_direction": "Clean product shots on neutral background, size‑chart overlay, minimal text, brand colors."
-   },
-   {
-    "alt_hook": "Your new go‑to for every day.",
-    "angle": "Position Swoveralls as the ultimate daily wear",
-    "awareness": "Unaware",
-    "clips": [],
-    "cta": "See the details",
-    "format": "carousel 4:5",
-    "hook": "A piece you can actually live in.",
-    "name": "Live‑In Comfort",
-    "never": [],
-    "product": "swoveralls-dark-athletic-grey",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0148",
-      "url": "https://www.facebook.com/ads/library/?id=2295672337557508"
-     }
-    ],
-    "references": [
-     "IB-0148"
-    ],
-    "script": "Slide 1: A piece you can actually live in.\nSlide 2: Soft 95% cotton blend feels like sweatpants.\nSlide 3: Six pockets keep essentials close, no extra bulk.\nSlide 4: Swipe to see why people call it their everyday uniform.",
-    "size": "4:5 1080x1350",
-    "tests": "Impact of lifestyle language on interest.",
-    "visual_direction": "Single‑take talking‑head style, natural light, creator holding the product, minimal cuts."
-   },
-   {
-    "alt_hook": "Wrap comfort into a dad‑approved gift.",
-    "angle": "Creative gifting idea for dads",
+    "alt_hook": "Nobody tells you what to get the dad who says he's fine",
+    "angle": "practical gift for a dad who won't ask",
     "awareness": "Warm",
     "clips": [],
-    "cta": "Shop the bouquet",
-    "format": "carousel 4:5",
-    "hook": "This Father's Day, give a bouquet that fits.",
-    "name": "Father’s Day Bouquet",
-    "never": [],
+    "cta": "Get Swoveralls for the dad who says he's fine",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "If your dad says he's fine, this is the gift",
+    "name": "Dad's Day Off in Swoveralls",
+    "never": [
+     "never show crossed straps or a denim-style look in the first two seconds",
+     "never say the product is the comfiest or better than jeans",
+     "never use the word overalls in the first two seconds"
+    ],
     "product": "swoveralls-midnight-black",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0327",
-      "url": "https://www.instagram.com/reel/DZbfKHXquG4/"
-     }
-    ],
-    "references": [
-     "IB-0327"
-    ],
-    "script": "Slide 1: This Father's Day, give a bouquet that fits.\nSlide 2: Rolled Swoveralls in Navy, Midnight Black and Dark Grey tied with a ribbon.\nSlide 3: Six pockets for tools, snacks, and love notes.\nSlide 4: Swipe to see the unboxing surprise.",
-    "size": "4:5 1080x1350",
-    "tests": "Visual novelty of rolled gift vs standard product shot.",
-    "visual_direction": "Stop‑motion of garments being rolled, bright ribbon, close‑up of fabric texture."
-   },
-   {
-    "alt_hook": "After a long day, he reaches for comfort.",
-    "angle": "Emotional post‑work comfort moment",
-    "awareness": "Warm",
-    "clips": [],
-    "cta": "Discover comfort",
-    "format": "carousel 4:5",
-    "hook": "12 hours on his feet and he’s still saying I’m fine.",
-    "name": "After‑Work Relief",
-    "never": [],
-    "product": "swoveralls-navy",
-    "quote": {},
+    "quote": {
+     "attribution": "Steven M, yesterday (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-84df755a)",
+     "review_id": "RV-84df755a",
+     "text": "Grid fabric is a winner After enjoying standard Swoverall fabric so much, I couldn't pass up the new grid fabric. Good news- it does not disappointment! This style is warm but breathable, and it's just as well-constructed and fun to wear as other styles I own."
+    },
     "reference_links": [
      {
       "id": "IB-0389",
@@ -101,23 +32,67 @@
     "references": [
      "IB-0389"
     ],
-    "script": "Slide 1: 12 hours on his feet and he’s still saying I’m fine.\nSlide 2: He kicks off his shoes, grabs a coffee, and slides into Swoveralls.\nSlide 3: Soft cotton, stretch, and six pockets make the unwind effortless.\nSlide 4: Swipe to see why dads choose this after work.",
-    "size": "4:5 1080x1350",
-    "tests": "Emotional hook effectiveness.",
-    "visual_direction": "Lifestyle scene: dad at kitchen table, relaxed, product visible, warm lighting."
+    "script": "If your dad says he's fine, this is the gift\nHe's been on his feet all day and won't admit it\nSo you get him Swoveralls in Midnight Black or Navy\nHe kicks off his boots and puts them on\n6 pockets for his phone and keys\n95% cotton, 5% spandex\nproof needed: real customer quote about all-day wear\nHe says thanks, then he says nothing else",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a gift-buyer hook built on the dad's 'I'm fine' line gets more watch time than a direct product hook",
+    "visual_direction": "Yapper-style single-take talking head, minimal editing, natural light. The speaker is the gift buyer, talking to camera in a living room. Cut to a dad kicking off boots and putting on Swoveralls, but never show crossed straps or a denim-style look in the first two seconds."
    },
    {
-    "alt_hook": "Dad’s puzzled look says it all.",
-    "angle": "Authentic surprise reaction for gifting",
+    "alt_hook": "The replacement for the Father's Day bouquet",
+    "angle": "a gift that looks like a gesture, not a gadget",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Watch the reveal",
-    "format": "carousel 4:5",
-    "hook": "Three, two, one… what’s inside?",
-    "name": "Surprise Unwrap",
-    "never": [],
+    "cta": "Build the Swoveralls bouquet this Father's Day",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Stop giving the traditional Father's Day bouquet",
+    "name": "Swoveralls Bouquet for Father's Day",
+    "never": [
+     "never claim the bouquet is easy to roll without testing it",
+     "never show a real florist bouquet as if it were ours",
+     "never use the word overalls in the first two seconds"
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Seth S, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-21fecdc6)",
+     "review_id": "RV-21fecdc6",
+     "text": "Great to have a cool weather option come up with this one does seem more housebound. That being said, love the pattern, love the fabric, it cinches at the waist nicely, but not tightly at all when the zipper has no sticking issues."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0327",
+      "url": "https://www.instagram.com/reel/DZbfKHXquG4/"
+     }
+    ],
+    "references": [
+     "IB-0327"
+    ],
+    "script": "Stop giving the traditional Father's Day bouquet\nThis year you roll Swoveralls into one\nNavy, Midnight Black and Dark Athletic Grey\nTie it with a ribbon and hand it over\nHe unrolls it and sees 6 pockets\n95% cotton, 5% spandex\nproof needed: real footage that the roll holds its shape\nHe wears it the rest of the day",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a visual gift-format hook beats a plain product shot for gift buyers",
+    "visual_direction": "Yapper-style single-take talking head, minimal editing, natural light. The speaker is the gift buyer, showing the bouquet build on a table. Cut to the dad unrolling it. Check with John before commissioning new footage. Never show crossed straps or a denim-style look in the first two seconds."
+   },
+   {
+    "alt_hook": "Before and after: the wrapped box, then his face",
+    "angle": "proof that the gift lands",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Film your dad's reaction and share it with us",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "The receipt: I filmed my dad opening Swoveralls",
+    "name": "Dad's Reaction to Swoveralls",
+    "never": [
+     "never script or stage the dad's reaction",
+     "never use footage without written permission",
+     "never use the word overalls in the first two seconds"
+    ],
     "product": "swoveralls-dark-athletic-grey",
-    "quote": {},
+    "quote": {
+     "attribution": "Naysan M, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-a13a81f8)",
+     "review_id": "RV-a13a81f8",
+     "text": "I hadn't realized that the fuzzy grids face each other, so the outer texture is dimpled, but smooth. I like it! Super comfy, very light-weight but warm. I like having the cinched ankles - when I'm running hot (hello menopause), I push the ankles to the top of my calves to make it more of a capri length. :-)"
+    },
     "reference_links": [
      {
       "id": "IB-0410",
@@ -127,23 +102,32 @@
     "references": [
      "IB-0410"
     ],
-    "script": "Slide 1: Three, two, one… what’s inside?\nSlide 2: Dad pulls the wrapping, eyes widen at the sleek Swoveralls.\nSlide 3: Close‑up of fabric, pockets, and stretch.\nSlide 4: Swipe to watch the full reaction video.",
-    "size": "4:5 1080x1350",
-    "tests": "UGC authenticity vs polished footage.",
-    "visual_direction": "UGC‑style clip of dad unwrapping, authentic reaction, no staged lines."
+    "script": "The receipt: I filmed my dad opening Swoveralls\nHe does the three, two, one countdown\nHe opens the box and says what is that\nThen he puts them on in Dark Athletic Grey\n6 pockets, 95% cotton and 5% spandex\nproof needed: real filmed reaction with permission to reuse\nHe keeps them on for the rest of the day",
+    "size": "9:16 1080x1920",
+    "tests": "Whether real reaction footage gets more shares than a talking-head gift pitch",
+    "visual_direction": "UGC style, handheld, natural light. The gift buyer films the dad unwrapping a wrapped Swoveralls. Use only real reactions with permission. Never show crossed straps or a denim-style look in the first two seconds."
    },
    {
-    "alt_hook": "He’s thrilled every time the color changes.",
-    "angle": "Repeatable gifting tradition",
+    "alt_hook": "If this, then watch: he wears the same thing every day",
+    "angle": "a repeat gift that becomes a family joke",
     "awareness": "Warm",
     "clips": [],
-    "cta": "Add to your calendar",
-    "format": "carousel 4:5",
-    "hook": "Another year, another Swoveralls surprise.",
-    "name": "Annual Tradition",
-    "never": [],
+    "cta": "Start the Swoveralls tradition this Father's Day",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "For the dad who lives in his clothes, get him this",
+    "name": "Swoveralls for the Dad Who Lives in Them",
+    "never": [
+     "never imply the dad is hard to please in a mean way",
+     "never show a formal or dressy setting",
+     "never use the word overalls in the first two seconds"
+    ],
     "product": "swoveralls-midnight-black",
-    "quote": {},
+    "quote": {
+     "attribution": "Naysan M, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-e0f11048)",
+     "review_id": "RV-e0f11048",
+     "text": "My third pair of swoveralls, but first in the fleece. Just as comfy, and extra warm and cozy. Big fan."
+    },
     "reference_links": [
      {
       "id": "IB-0423",
@@ -153,23 +137,32 @@
     "references": [
      "IB-0423"
     ],
-    "script": "Slide 1: Another year, another Swoveralls surprise.\nSlide 2: Dad opens a box, finds a new colour – Midnight Black.\nSlide 3: Quick flash of past years’ colours, each with a smile.\nSlide 4: Swipe to add this year’s colour to your list.",
-    "size": "4:5 1080x1350",
-    "tests": "Whether recurring gift narrative drives repeat purchase intent.",
-    "visual_direction": "Series of short clips showing dad’s reaction over multiple years, consistent branding."
+    "script": "For the dad who lives in his clothes, get him this\nEvery year you get him another pair of Swoveralls in a new colour\nNavy one year, Midnight Black the next\nHe opens it and grins every time\n6 pockets, 95% cotton and 5% spandex\nproof needed: real family footage of the yearly gift\nHe says this is the good one again",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a running-gag format holds attention longer than a single-reveal gift ad",
+    "visual_direction": "Warm home footage style, natural light. The gift buyer narrates over clips of the dad opening a new colour each year. Never show crossed straps or a denim-style look in the first two seconds."
    },
    {
-    "alt_hook": "Skip the novelty, give him something useful.",
-    "angle": "Contrast humor to highlight usefulness",
+    "alt_hook": "Wrong way, right way: novelty socks or Swoveralls",
+    "angle": "avoid the gift that gets politely shelved",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Shop practical",
-    "format": "carousel 4:5",
-    "hook": "Socks, gadgets… none of the stuff dads actually want.",
-    "name": "Gifts Dads Actually Want",
-    "never": [],
-    "product": "swoveralls-dark-athletic-grey",
-    "quote": {},
+    "cta": "Get Swoveralls instead this Father's Day",
+    "format": "30 second vertical video",
+    "framing": "buyer",
+    "hook": "Gifts dads secretly hate, and what to get instead",
+    "name": "Gifts Dads Secretly Hate",
+    "never": [
+     "never mock a specific brand or store by name",
+     "never show the dad looking genuinely disappointed",
+     "never use the word overalls in the first two seconds"
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Naysan M, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-ee171307)",
+     "review_id": "RV-ee171307",
+     "text": "Very comfy, and people compliment it every time I wear it!"
+    },
     "reference_links": [
      {
       "id": "IB-0428",
@@ -179,74 +172,95 @@
     "references": [
      "IB-0428"
     ],
-    "script": "Slide 1: Socks, gadgets… none of the stuff dads actually want.\nSlide 2: Instead, a sleek Swoveralls in Dark Athletic Grey.\nSlide 3: Six pockets, soft cotton, stretch – ready for any task.\nSlide 4: Swipe to shop the practical gift.",
-    "size": "4:5 1080x1350",
-    "tests": "Humorous contrast impact on click‑through.",
-    "visual_direction": "Split screen: left side shows unwanted gifts, right side shows Swoveralls, bright contrast."
-   },
-   {
-    "alt_hook": "He’ll say no, but you know he’ll love this.",
-    "angle": "Play on dad’s denial to reveal true desire",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "See why he loves it",
-    "format": "carousel 4:5",
-    "hook": "Dad says he doesn’t need anything for Father’s Day.",
-    "name": "Dad Says No",
-    "never": [],
-    "product": "swoveralls-navy",
-    "quote": {},
-    "reference_links": [
-     {
-      "id": "IB-0429",
-      "url": "https://www.instagram.com/reel/DZt09TSzoC2/"
-     }
-    ],
-    "references": [
-     "IB-0429"
-    ],
-    "script": "Slide 1: Dad says he doesn’t need anything for Father’s Day.\nSlide 2: He opens a box, finds a Swoveralls, smiles.\nSlide 3: Close‑up of fabric, pockets, and relaxed fit.\nSlide 4: Swipe to see why he’s secretly thrilled.",
-    "size": "4:5 1080x1350",
-    "tests": "Effectiveness of denial‑hook on engagement.",
-    "visual_direction": "POV style, natural lighting, authentic reaction, no scripted lines."
+    "script": "Gifts dads secretly hate, and what to get instead\nNovelty socks, random gadgets, another mug\nHe smiles and puts them in a drawer\nInstead you get Swoveralls in Navy or Midnight Black\n6 pockets, 95% cotton and 5% spandex\nproof needed: real customer quote about daily wear\nHe wears them the next morning",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a problem-first list hook outperforms a positive gift hook for cold gift buyers",
+    "visual_direction": "Quick-cut static-to-video hybrid, natural light. The gift buyer holds up the unwanted gifts, then reveals Swoveralls. Keep the tone light. Never show crossed straps or a denim-style look in the first two seconds."
    }
   ],
   "deliverables": [
-   "8 carousel ads, each 4 slides, 4:5 ratio, 1080x1350 PNG or JPG.",
-   "Copy files in plain text.",
-   "Optional short video snippets for concepts 1 and 2 (yapper‑style)."
+   "5 vertical videos at 9:16 1080x1920, each with a main hook and an alt hook version",
+   "Each video cut to 30 seconds with the hook in the first two seconds",
+   "On-screen text checked against the banned characters and words",
+   "A proof-needed list for each concept, filled only with real customer quotes or footage"
   ],
   "done_when": [
-   "All 8 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
-   "Every concept is delivered at its own size: 4:5 1080x1350",
+   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
-   "Each carousel has its cards in order, the hook on the first card and the call to action on the last"
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
   "donts": [
-   "Mention price, discounts, or shipping offers.",
-   "Show denim‑style straps or classic overalls silhouette.",
-   "Use exclamation points or em dashes."
+   "Never use an em dash or an exclamation point",
+   "Never use the word overalls",
+   "Never state a claim, offer, discount, code, free shipping or guarantee",
+   "Never invent a price, result, quote or endorsement",
+   "Never copy a reference's wording or footage",
+   "Never show crossed straps or a denim-style look in the first two seconds"
   ],
   "dos": [
-   "Use authentic product photos and real‑life settings.",
-   "Highlight the six pockets and cotton‑spandex blend.",
-   "Keep copy concise and friendly."
+   "Speak to the gift buyer in every hook and script",
+   "Use only the product names, catalogue facts and price given",
+   "Write 'proof needed: <what>' where a proof would belong",
+   "Keep the tone conversational, warm and direct",
+   "Use natural speech with normal apostrophes in contractions",
+   "Show the product only after the first two seconds and never in a classic crossed-strap or denim-style look"
   ],
-  "for": "Sam",
+  "framing": {
+   "alternatives": [
+    "recipient"
+   ],
+   "confidence": 0.8,
+   "decision": "buyer",
+   "who": "People shopping for a Father's Day gift for a dad, husband or grandpa",
+   "why": "The ask is a new audience video brief for Father's Day gift buyers, and the approved references IB-0327, IB-0410, IB-0423, IB-0428 and IB-0429 all frame the gift from the buyer's side, while the brand's own SEO title names 'Father's Day Gift'."
+  },
   "held_back": [],
-  "key_message": "Swoveralls blend the feel of sweatpants with smart pockets and sustainable cotton, making them the go‑to piece for everyday comfort and thoughtful gifting.",
-  "kind": "carousel",
-  "notes_for_creators": "Concept 2 requires John’s sign‑off before any new footage is shot. Avoid any denim‑strap visuals in the first two seconds of any video. Use the brand name Swoveralls, not the word overalls alone. No price or discount language. Follow the size and never guidelines for each carousel.",
-  "objective": "Drive awareness and consideration for Swoveralls by highlighting comfort, functionality, color options and gifting moments on Meta platforms.",
+  "held_claims": [],
+  "key_message": "For the dad who says he's fine or doesn't need anything, Swoveralls is a Father's Day gift he will actually wear, in Midnight Black, Navy or Dark Athletic Grey, with 6 pockets and a 95% cotton, 5% spandex blend.",
+  "kind": "video",
+  "notes_for_creators": "Every concept speaks to the gift buyer, not the dad. Keep the first two seconds free of the word overalls and of any crossed-strap or denim-style visual. Concepts 1 and 2 are yapper-style single-take talking heads with minimal editing and natural light. Check with John before commissioning new footage for Concept 2. Where a proof would belong, write 'proof needed: <what>' and do not invent it. Use only the product names, the 6 pockets, the 95% cotton and 5% spandex blend, and the price if needed. No offers, no claims.",
+  "objective": "Create a new audience video brief for people who buy Father's Day gifts for dads, using approved reference ideas and real product facts, to test hooks and angles that confirm the gift-buyer's search for a present a dad will actually wear.",
   "offer": "",
   "offer_placement": "",
-  "title": "Swoveralls Carousel Ad Concepts for Meta",
-  "tone": "Friendly, authentic, and lightly humorous."
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-22T14:03:28Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "comfy overalls",
+    "warm overalls",
+    "soft overalls",
+    "bib overalls",
+    "dark athletic grey",
+    "midnight black",
+    "navy overalls",
+    "father's day gift",
+    "dad gift",
+    "day off"
+   ],
+   "title": "Father's Day Gift: Comfy Bib Overalls for Dad"
+  },
+  "title": "Framing Father's Day with Swoveralls",
+  "tone": "Conversational, warm and direct, plain-spoken, light humor, no hype, no exclamation points, no em dashes."
  },
- "created": "2026-11-27T15:03:09Z",
- "id": "BR-0005",
- "status": "ready",
- "title": "Swoveralls Carousel Ad Concepts for Meta",
- "violations": []
+ "created": "2026-12-22T14:03:28Z",
+ "id": "BR-0006",
+ "status": "needs review",
+ "title": "Framing Father's Day with Swoveralls",
+ "violations": [
+  {
+   "message": "NEEDS_REVIEW: \"He's been on his feet all day and won't admit it\": a statement that can be checked, and no verified claim or approved canon covers it",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 1 (Dad's Day Off in Swoveralls) script"
+  },
+  {
+   "message": "NEEDS_REVIEW: \"practical gift for a dad who won't ask\": a statement that can be checked, and no verified claim or approved canon covers it",
+   "rule": "claims-gate",
+   "severity": "warning",
+   "where": "concept 1 (Dad's Day Off in Swoveralls) angle"
+  }
+ ]
 }

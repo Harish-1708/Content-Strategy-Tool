@@ -133,5 +133,22 @@
     "examples": []
    }
   }
+ },
+ {
+  "workflow": "brief",
+  "scope": "swoveralls",
+  "key": "BR-0006",
+  "day": "2026-12-22",
+  "metrics": {
+   "concepts": {
+    "taken": 8,
+    "kept": 5,
+    "examples": [
+     "Dad's Day Off in Swoveralls",
+     "Swoveralls Bouquet for Father's Day",
+     "Dad's Reaction to Swoveralls"
+    ]
+   }
+  }
  }
 ]
