@@ -1,0 +1,5 @@
+# AUDIT-FIX L12: this brand's review values, moved out of the code (contentintel/review_sniff.py and contentintel/reviews.py) with the very same values; read at run time.
+# review_boxes: the box on this brand's own product page that holds the reviews written into the page; it is tried first, before the generic review boxes.
+review_boxes: ["#defi-reviews"]
+# counter_correction (F24 2.5): the stored cleanup counter held the SUM of label blocks and spacing-only changes; the true split read from the stored reviews. Applied only by `reviews --action correct-counters --confirm-rewrite`.
+counter_correction: {was: {widget_labels_stripped: 4}, now: {widget_labels_stripped: 0, whitespace_only_changed: 4}}
