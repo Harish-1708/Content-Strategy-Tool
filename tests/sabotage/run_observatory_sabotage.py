@@ -143,7 +143,7 @@ MUTATIONS = [
     ('hub-search-purpose-ignored', 'contentintel/services.py', '    ok, _ = allowed(settings, "search", purpose)\n    if not ok:\n        return {}', '    ok = True\n    if not ok:\n        return {}', 'search runs for a purpose it is switched off for'),
     ('hub-ai-route-ignored', 'contentintel/services.py', '    if not ok or route_for(settings, "ai_gateway", purpose) != "gateway_first":', '    if not ok:', 'every purpose goes through the gateway whatever the owner chose'),
     ('hub-ai-switch-ignored', 'contentintel/services.py', '    if not ok or route_for(settings, "ai_gateway", purpose) != "gateway_first":', '    if route_for(settings, "ai_gateway", purpose) != "gateway_first":', 'the gateway is used though its switch is off'),
-    ('hub-ai-no-fallback', 'contentintel/services.py', '        self.last_route = f"claude/{getattr(self.inner, \'model\', \'\')}".rstrip("/")\n        return self.inner.json_task(system, user, max_tokens)', '        return {}', 'a module gets nothing when the gateway has no answer'),
+    ('hub-ai-no-fallback', 'contentintel/services.py', '        result = self._claude(lane, system, user, max_tokens, lambda: self.inner.json_task(system, user, max_tokens))', '        return {}', 'a module gets nothing when the gateway has no answer'),
     ('hub-ai-wrong-data-class', 'contentintel/services.py', 'data_class="internal", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,), **extra)', 'data_class="restricted", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,), **extra)', 'module data is sent at the wrong data class'),
     ('hub-ai-gateway-error-escapes', 'contentintel/services.py', '            except Exception as exc:                # noqa: BLE001  (the gateway is an extra; the module must go on without it)', '            except KeyError as exc:', 'a gateway that cannot start stops the module'),
     ('hub-ai-no-question-rule-lost', 'contentintel/services.py', '            return "" if res["text"].strip().upper().startswith(NO_QUESTION) else res["text"]', '            return res["text"]', 'a reply to Gemini is sent when nothing was asked'),
@@ -159,7 +159,7 @@ MUTATIONS = [
     ('providers-agent-reach-rank-gap', 'contentintel/providers.py', 'out.append(Result(rank=len(out) + 1,', 'out.append(Result(rank=len(out) + 2,', 'results are numbered with gaps'),
     ('providers-agent-reach-login-misclassified', 'contentintel/providers.py', '            cls = AuthError if exc.code == K.NEED_LOGIN else ProviderError', '            cls = ProviderError', 'a login wall is reported as a generic failure'),
     ('cli-search-ignores-controls', 'contentintel/cli.py', '    return services.search_providers(hub, purpose, os.environ)', '    return providers_mod.build_providers(os.environ)', "research search ignores the owner's switches"),
-    ('cli-routed-ignores-controls', 'contentintel/cli.py', '    return services.ai_client(hub, purpose, claude, stack_factory=stack, now_fn=sync_mod.utc_now)', '    return claude', 'no module can use the gateway'),
+    ('cli-routed-ignores-controls', 'contentintel/cli.py', '    return services.ai_client(hub, purpose, claude, stack_factory=stack, now_fn=sync_mod.utc_now, ledger_factory=ledger)', '    return claude', 'no module can use the gateway'),
     ('cli-brief-not-routed', 'contentintel/cli.py', 'claude_for=lambda model: _routed(_claude(csettings, model), "brief", args, store)', 'claude_for=lambda model: _claude(csettings, model)', 'brief generation bypasses the shared interface'),
     ('cli-ideabank-not-routed', 'contentintel/cli.py', '    claude = _routed(_claude(csettings), "idea_bank", args, store)', '    claude = _claude(csettings)', 'the idea bank bypasses the shared interface'),
     ('cli-planning-wrong-purpose', 'contentintel/cli.py', '    claude = _routed(_claude(csettings), "planning", args, store)', '    claude = _routed(_claude(csettings), "brief", args, store)', 'planning is governed by the brief switch'),
@@ -1059,7 +1059,7 @@ from update70_mutations import U124A as _U124A
 from update70_mutations import U125A as _U125A
 from update70_mutations import U126A as _U126A
 from update70_mutations import U127A as _U127A
-from update70_mutations import U128A as _U128A, U129A as _U129A
+from update70_mutations import U128A as _U128A, U129A as _U129A, U130A as _U130A
 from update70_mutations import U111A as _U111A        # Update 108 v55, follow-up 56
 MUTATIONS.extend(_U99A)
 MUTATIONS.extend(_U100A)
@@ -1092,9 +1092,10 @@ MUTATIONS.extend(_U126A)
 MUTATIONS.extend(_U127A)
 MUTATIONS.extend(_U128A)
 MUTATIONS.extend(_U129A)
+MUTATIONS.extend(_U130A)
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A, *_U106A, *_U107A, *_U108A, *_U109A, *_U110A, *_U111A, *_U112A, *_U113A, *_U114A, *_U115A, *_U116A, *_U117A, *_U118A, *_U119A, *_U120A, *_U121A, *_U122A, *_U123A, *_U124A, *_U125A, *_U126A, *_U127A, *_U128A, *_U129A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A, *_U106A, *_U107A, *_U108A, *_U109A, *_U110A, *_U111A, *_U112A, *_U113A, *_U114A, *_U115A, *_U116A, *_U117A, *_U118A, *_U119A, *_U120A, *_U121A, *_U122A, *_U123A, *_U124A, *_U125A, *_U126A, *_U127A, *_U128A, *_U129A, *_U130A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}
@@ -1131,7 +1132,9 @@ def load_catch_map(path=None):
 
 def caught_by(tail):
     """The first test file named in a failing pytest run's output ('FAILED tests/test_x.py::name'), or ''."""
-    m = re.search(r"FAILED (tests/[\w./-]+?\.py)::", str(tail or ""))
+    text = str(tail or "")
+    hits = list(re.finditer(r"FAILED (tests/[\w./-]+?\.py)::", text))
+    m = next((h for h in hits if h.start() == 0 or text[h.start() - 1] == "\n"), hits[0] if hits else None)          # AUDIT-FIX D06: pytest's own summary line (FAILED at the start of a line) first: a test whose assertion text quotes a made-up "FAILED tests/test_x.py::..." (test_followup56) was recorded as caught by tests/test_x.py, a file that does not exist
     return m.group(1) if m else ""
 
 

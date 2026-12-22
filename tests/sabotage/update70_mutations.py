@@ -456,7 +456,7 @@ U73K = [
     ('u73k-ledger-waiting', 'contentintel/ideabank.py', '    intake_waiting = {i for i in intake if state_of(items[i]) == "new"}', '    intake_waiting = set()', 'items waiting to be scored are not counted'),
     ('u73k-apify-why', 'contentintel/apify.py', '            said = str(data.get("statusMessage") or "").strip()', '            said = ""', 'a failed run does not say why'),
     ('u73k-hold-default', 'contentintel/apify.py', 'return bool(_apify_section(data).get("reddit_hold", False))', 'return bool(_apify_section(data).get("reddit_hold", True))', 'Reddit is not on hold when the file says nothing'),
-    ('u73k-hold-unreadable', 'contentintel/apify.py', 'no readable file: the hold stays on\n        return True', 'no readable file: the hold stays on\n        return False', 'Reddit is off hold when the file cannot be read'),
+    ('u73k-hold-unreadable', 'contentintel/apify.py', 'Reddit through Apify stays ON)")\n        return False', 'Reddit through Apify stays ON)")\n        return True', 'AUDIT-FIX C30: an unreadable file holds Reddit (fails closed) instead of the documented default'),
     ('u73k-hold-read', 'contentintel/session_live.py', '    if platform == "reddit" and reddit_held():', '    if False:', 'the sessions read asks Apify about Reddit while it is on hold'),
     ('u73k-hold-voice', 'contentintel/voice.py', '            if source == "reddit" and reddit_held():', '            if False:', 'the voice lane asks Apify about Reddit while it is on hold'),
     ('u73k-login-cookies', 'contentintel/session_password.py', '            return br.export_cookies()', '            return "[]"', 'the backup login returns no cookies'),
@@ -577,7 +577,7 @@ U73V = [
     ('u73v-wer-rank', 'contentintel/transcribe.py', 'key=lambda r: ((r.get("wer") or 0.0), r["seconds"]))', 'key=lambda r: r["seconds"])', 'the fastest backend ranks first even if it mishears'),
     ('u73v-agree-flag', 'contentintel/transcribe.py', '"flag": share < CHECK_AGREEMENT}', '"flag": False}', 'two backends that disagree raise no flag'),
     ('u73v-reclassify-line', 'contentintel/batch2_cli.py', '            if start_conflicted:\n                moved =', '            if False:\n                moved =', 'the reclassify run has no combined result line'),
-    ('u73v-spotcheck', 'contentintel/batch2_cli.py', 'if c["status"] == "verified" and "VERIFIED FROM ONE SOURCE" in str(c.get("reason", ""))]', 'if c["status"] == "verified"]', 'the spot-check lists every verified claim'),
+    ('u73v-spotcheck', 'contentintel/batch2_cli.py', 'if c["status"] in CANON.TRUSTED and "VERIFIED FROM ONE SOURCE" in str(c.get("reason", ""))]', 'if c["status"] in CANON.TRUSTED]', 'the spot-check lists every verified claim'),          # AUDIT-FIX C16: the status of a one-source verification is canon.TOOL_VERIFIED
     ('u73v-title-field', 'contentintel/formulas.py', '("title", item.get("title")),', '("title", None),', 'a title that matches a formula is ignored'),
     ('u73v-coverage-note', 'contentintel/formulas.py', '    if kept and cov["rate"] < 0.5:', '    if False:', 'a thin coverage says nothing'),
     ('u73v-guard-event', '.github/workflows/collect.yml', 'if [ "$EVENT" != "schedule" ]; then echo "run=true"', 'if [ "$EVENT" = "schedule" ]; then echo "run=true"', 'a person\'s own Collect is held back and a scheduled one never is'),
@@ -1271,7 +1271,7 @@ U79A = [
     ('u79-rev-confirm', 'contentintel/reviews.py', '    if not confirm:\n        return f"{slug}: WOULD change', '    if False:\n        return f"{slug}: WOULD change', 'the counter correction rewrites without the owner\'s order'),
     ('u79-rev-guard', 'contentintel/reviews.py', "    if any(data.get(k) != v for k, v in fix[\"was\"].items()):", '    if False:', 'a counter that moved is overwritten'),
     ('u79-rev-once', 'contentintel/reviews.py', '    if data.get("counters_corrected"):', '    if False:', 'the correction can be applied twice'),
-    ('u79-rev-values', 'contentintel/reviews.py', '"swoveralls": {"was": {"widget_labels_stripped": 212}, "now": {"widget_labels_stripped": 188, "whitespace_only_changed": 24}}', '"swoveralls": {"was": {"widget_labels_stripped": 212}, "now": {"widget_labels_stripped": 212, "whitespace_only_changed": 0}}', 'the Swoveralls values are wrong'),
+    ('u79-rev-values', 'brands/swoveralls/reviews.yaml', 'now: {widget_labels_stripped: 188, whitespace_only_changed: 24}', 'now: {widget_labels_stripped: 212, whitespace_only_changed: 0}', 'the Swoveralls values are wrong'),          # AUDIT-FIX L12: the values moved from reviews.py to the brand's own reviews.yaml
     ('u79-rev-wf', '.github/workflows/reviews.yml', '        type: boolean\n        default: false\n\npermissions:', '        type: boolean\n        default: true\n\npermissions:', 'the counter rewrite is ON by default in the workflow'),
     ('u79-apify-clamp', 'contentintel/apify.py', 'min(d, monthrange(y, m)[1])', 'd', 'a cycle start on the 31st breaks'),
     ('u79-apify-over', 'contentintel/apify.py', 'if billed <= items_ceiling + 0.005 * keys_read', 'if True', 'a billed total over the ceiling is called consistent'),
@@ -1611,7 +1611,7 @@ U92A = [
     ('u92-map-rest', 'tests/sabotage/run_observatory_sabotage.py', '*TESTS, "tests/test_*.py"]                # the listed files FIRST', '*TESTS]                # the listed files FIRST', 'a bug the mapped file misses is not walked against the other files'),
     ('u92-stage6-ib', 'contentintel/learning.py', 'str(i.get("source_item_id", "")).startswith("observatory:")]', 'str(i.get("source_item_id", "")).startswith("observatoryX:")]', 'Observatory items are never counted in the Idea Bank line'),
     ('u92-stage6-ib-wired', 'contentintel/learning.py', '+ [observatory_ideabank_line(store, args.brand)]:', '+ []:', 'the Collect run prints no Observatory to Idea Bank line'),
-    ('u92-map-parse', 'tests/sabotage/run_observatory_sabotage.py', 'm = re.search(r"FAILED (tests/', 'm = re.search(r"PASSED (tests/', 'the catching file is never recorded'),
+    ('u92-map-parse', 'tests/sabotage/run_observatory_sabotage.py', 'hits = list(re.finditer(r"FAILED (tests/', 'hits = list(re.finditer(r"PASSED (tests/', 'the catching file is never recorded'),          # AUDIT-FIX D06: the parser now prefers pytest's summary line; the anchor follows it
 ]
 
 
@@ -1765,7 +1765,7 @@ U101A = [
     ('u101-checked', 'contentintel/acceptance.py', 'asked = r["status"] in ("passed", "failed")', 'asked = True', 'a skipped route is called checked in this run'),
     ('u101-bg-pending', 'contentintel/brand_guard.py', '            if r.get("decision") != "apply":\n                continue', '            if False:\n                continue', 'a pending wrong-brand flag is rewritten'),
     ('u101-bg-keep', 'contentintel/brand_guard.py', '                if r.get("decision") == "keep":\n                    out.add', '                if r.get("decision") == "zzz":\n                    out.add', 'a kept competitor mention is flagged again'),
-    ('u101-bg-backup', 'contentintel/brand_guard.py', '            Path(str(f) + ".before-brand-fix").write_text(text, encoding="utf-8")\n', '            pass\n', 'a rewritten file keeps no copy of the original'),
+    ('u101-bg-backup', 'contentintel/brand_guard.py', '            _backup_path(f, data_dir).write_text(text, encoding="utf-8")\n', '            pass\n', 'a rewritten file keeps no copy of the original'),          # AUDIT-FIX D02: the copy is kept outside data/
     ('u101-hk-head', 'contentintel/brief.py', '    if kind in VALIDATORS.HEADLINE_KINDS or library is None:\n        return ""\n    shapes', '    if library is None:\n        return ""\n    shapes', 'a headline kind is shown spoken-hook shapes'),
     ('u101-parked', 'contentintel/acceptance.py', '            if source in PARKED:                                                                   # FOLLOW-UP 46', '            if False:                                                                   # FOLLOW-UP 46', 'a parked source is called a gap with no second route'),
     ('u101-shapes-wire', 'contentintel/brief.py', 'extras) + ("\\n\\n" + shapes if shapes else "")', 'extras) + ""', 'the writer prompt never carries the hook shapes'),
@@ -2139,7 +2139,7 @@ U120A = [                                                                       
     ('u120-roster-sheet-warning', 'contentintel/brands.py', '        if sheets and b not in sheets:', '        if False and b not in sheets:', 'a brand with no sheet is not warned about'),
     ('u120-roster-stray', 'contentintel/brands.py', '    if stray:', '    if False:', 'a data folder that is no brand is not named'),
     ('u120-roster-printed', 'contentintel/intel_cli.py', '    for line in _roster(args.brands_dir, "sheets.yaml", store.data_dir):', '    for line in []:', 'the Collect result does not print the roster'),
-    ('u120-adapt-parallel', 'contentintel/inspiration.py', '        if workers == 1 or len(_tasks) == 1:\n            _out = [_ad(t) for t in _tasks]', '        if True:\n            _out = [_ad(t) for t in _tasks]', 'the adaptation goes one call at a time again'),
+    ('u120-adapt-parallel', 'contentintel/inspiration.py', '        _out, _late_n = bounded_map(_ad, _tasks, workers if len(_tasks) > 1 else 1, _hard)', '        _out, _late_n = bounded_map(_ad, _tasks, 1, _hard)', 'the adaptation goes one call at a time again'),
     ('u120-sheets-methods-always', 'contentintel/sheets.py', '        return [MR.sheet_tab(store.data_dir, brand.slug, bank)]  ', '        return [MR.sheet_tab(store.data_dir, brand.slug, bank)] if bank["items"] else []  ', 'the Methods tab waits for the first Idea Bank item'),
     ('u120-sheets-priority-proof', 'contentintel/sheets.py', 'new = ["priority"] + list(_ib.IDEABANK_COLUMNS[-5:])', 'new = list(_ib.IDEABANK_COLUMNS[-5:])', 'the header proof does not look for priority'),
     ('u120-sheets-methods-proof', 'contentintel/sheets.py', '    report.notes.append(_methods_proof(spreadsheet, brand.slug, dry_run))', '    pass', 'the Methods tab is never proved from the sheet'),
@@ -2454,6 +2454,47 @@ U129A = [
     ('u129-wf-stage-audio', '.github/workflows/stage-tools.yml', 'add_each data/_shared/ai_usage.json data/_shared/audio_minutes.json data/_shared/transcribe_rankings.json', 'add_each data/_shared/transcribe_rankings.json', 'stage-tools does not save the audio minutes'),
     ('u129-wf-test-save', '.github/workflows/provider-test.yml', "      - name: Save the day's AI usage (this one file and nothing else)\n        if: always()", "      - name: Save the day's AI usage (this one file and nothing else)", 'provider-test skips the usage save when the test fails'),
     ('u129-wf-skills-usage', '.github/workflows/skills.yml', 'for f in data/_shared/skills_catalogue.json data/_shared/ai_usage.json; do', 'for f in data/_shared/skills_catalogue.json; do', 'skills does not save the AI usage'),
+]
+
+
+U130A = [
+    # Update 127 (v74): the fixes of the 21 December audit fix package (critical and high ones first) and the Reviews RESULT block, each reverted on its own (one tuple per fix; the proving tests are in tests/test_audit_fix_*.py and tests/test_update127.py)
+    ('u130-c01-unscoped', 'contentintel/observatory/commands.py', 'return bool(getattr(args, "all", False)) or (hasattr(args, "brand") and not args.brand)', 'return False', 'a global query is stored in every brand again'),
+    ('u130-c03-caps-checked', 'contentintel/services.py', 'ok, why = usage.allows(claude, registry, now, model=model, est_in=est_in, max_out=max_out)', 'ok, why = True, ""', 'Claude is asked past the dollar caps'),
+    ('u130-c03-recorded', 'contentintel/services.py', 'usage.record(claude, lane, now, ok=True, tokens_in=tin, tokens_out=tout, latency_ms=int((_time.monotonic() - t0) * 1000), model=model)', 'pass', 'a Claude call is not in the spending ledger'),
+    ('u130-c03-allowance', 'contentintel/services.py', "        if not self.allow_claude:                                                              # AUDIT-FIX C03: the month's Claude allowance is honoured here too, as json_task always did\n", '        if False:\n', "Claude answers past the month's allowance"),
+    ('u130-c04-live-cap', 'contentintel/collectors.py', 'if _cap - ledger.month_used("apify_items") < items:', 'if int(settings.apify_monthly_items) - ledger.month_used("apify_items") < items:', 'the Acceptance check refuses at the configured cap while the keys hold credit'),
+    ('u130-c06-breaker', 'contentintel/inspiration.py', '        if source in self.opened:', '        if False:', 'a source out of credits is asked again and again'),
+    ('u130-c07-fair-cut', 'contentintel/inspiration.py', 'handed = fair_cut(out, cfg["max_judged"] * 2)', 'handed = list(out)[:cfg["max_judged"] * 2]', 'the archive rows crowd the other sources out of judging'),
+    ('u130-c08-topup-skip', 'contentintel/inspiration.py', 'left = [q for q in queries if q not in asked]', 'left = list(queries)', 'a top-up pass repeats the archive queries'),
+    ('u130-c11-needs-pass', 'contentintel/brief.py', 'if need_pass and verdict != "pass" and verdict != "revise":', 'if False:', 'a brief is ready without a reviewer pass'),
+    ('u130-c11-core-fields', 'contentintel/brief.py', 'if need_model_fields and copied:', 'if False:', 'a brief is ready with core fields copied from the ask'),
+    ('u130-c13-challenge', 'contentintel/session_live.py', 'if account_check_landing(getattr(browser, "url", "")):', 'if False:', 'an Instagram security check is read as unconfirmed'),
+    ('u130-c14-retest-kept', 'contentintel/ai/ranking.py', '        data["jobs_retest"] = retest ', '        pass ', 'the health run erases the retest lists'),
+    ('u130-c15-doomed', 'contentintel/sheets.py', 'doomed, moved, kept_now = _recheck_doomed(ws, values, doomed, key_col, protect)', 'moved, kept_now = [], []', 'a Sheets row is deleted by a stale row number'),
+    ('u130-c15-writes', 'contentintel/sheets.py', 'writes = _recheck_rows(ws, writes, {row_no: key for key, (row_no, _row) in existing.items()}, key_col, new_header, tab, report)', 'pass', 'a Sheets cell is written by a stale row number'),
+    ('u130-c16-trusted', 'contentintel/foundation.py', 'for c in reg.state()["claims"].values() if c["status"] in TRUSTED]', 'for c in reg.state()["claims"].values() if c["status"] == "verified"]', 'the model may not rely on a tool-verified claim'),
+    ('u130-c20-corrupt-bank', 'contentintel/store.py', '        except ValueError as exc:                                                       # AUDIT-FIX C20', '        except ZeroDivisionError as exc:                                                       # AUDIT-FIX C20', 'an unreadable Idea Bank is read as empty'),
+    ('u130-c21-quota', 'contentintel/ai/router.py', ' and not QUOTA.search(str(err["message"])):', ':', 'a quota message shrinks the answer'),
+    ('u130-c26-archive-breaker', 'contentintel/reddit_archive.py', 'BREAKER_AFTER = 2 ', 'BREAKER_AFTER = 999 ', 'the Reddit archive is never skipped after timeouts'),
+    ('u130-w04-one-restart', '.github/workflows/queue-watch.yml', 'if [ "$n" -ge 1 ]; then echo "NOT STARTED AGAIN', 'if [ "$n" -ge 99 ]; then echo "NOT STARTED AGAIN', 'Queue watch restarts many runs into one queue'),
+    ('u130-w06-competitor', 'contentintel/brand_guard.py', 'if folder in COMPETITOR_FOLDERS:', 'if False:', 'a competitor mention is a wrong-brand finding again'),
+    ('u130-w11-cap', '.github/workflows/tests.yml', '      max-parallel: 4 ', '      max-parallel: 20 ', 'the sabotage slices run without a cap'),
+    ('u130-c05-serper-counted', 'contentintel/cli.py', 'serper = _counted_serper(_search_providers(args, "discovery").get("serper_dev"), args, store, "account finder")', 'serper = _search_providers(args, "discovery").get("serper_dev")', 'an account-finder Serper search is not charged to the Serper cap'),
+    ('u130-c10-quota-saved', 'contentintel/youtube_collect.py', '        try:\n            self.save()\n        except OSError as exc:                                                            # a count that cannot be saved', '        try:\n            pass\n        except OSError as exc:                                                            # a count that cannot be saved', 'the YouTube daily units are not saved'),
+    ('u130-c12-probe-pair', 'contentintel/dup_judge.py', 'return round((probe_score(outs[0]) + (1.0 if _same(outs[1]) is False else 0.0)) / 2, 3)', 'return round(probe_score(outs[0]), 3)', 'the duplicate-judge probe rewards a judge that always says same'),
+    ('u130-c17-hold-fields', 'contentintel/brief.py', 'HOLD_FIELDS = ("title", "objective", "audience", "key_message", "tone", "notes_for_creators")', 'HOLD_FIELDS = ("notes_for_creators",)', 'an unverified claim stays in the title, audience or tone of a brief'),
+    ('u130-c23-second-opinion', 'contentintel/services.py', '        return getattr(self._local, "exclude", ())', '        return getattr(self, "_x_all", ())', 'a second opinion can come from the provider that gave the first'),
+    ('u130-c28-live-retry', 'contentintel/apify_gateway.py', '        sleep(wait)\n        again = live_readings({**cfg, "keys": failed}, environ, client_factory)\n        rd.update(again)', '        sleep(wait)', 'one failed Apify key read leaves the whole run on the configured cap'),
+    ('u130-d01-fb-counts', 'contentintel/facebook_posts.py', 'refreshed = _refresh_known_counts(stored, [r for _p, r in got if r["item_id"] in known], now)', 'refreshed = 0', 'a stored Facebook post is stored again instead of its counts updated'),
+    ('u130-w13-cancel-saves-nothing', '.github/workflows/brand-fix.yml', "CANCELLED: ${{ job.status == 'cancelled' }}", "CANCELLED: ''", 'a cancelled Brand fix run saves'),
+    ('u130-w15-secrets-scrubbed', '.github/scripts/install-engines.sh', 'if bash "$scrub" npm install -g agent-browser >/dev/null 2>&1', 'if npm install -g agent-browser >/dev/null 2>&1', "an outside tool is installed with the run's secrets"),
+    ('u130-u127-rollup-kept', 'contentintel/reviews_cli.py', '    ROLLUP.append(roll) ', '    pass ', 'Reviews prints no all-brands line (the per-brand figures are lost)'),
+    ('u130-u127-all-brands-line', 'contentintel/reviews_cli.py', '    if len(ROLLUP) > 1:\n        print(combined_rollup_line(ROLLUP))', '    if False:\n        print(combined_rollup_line(ROLLUP))', 'a run of all brands ends without its one total line'),
+    ('u130-u127-unread-figure', 'contentintel/reviews_cli.py', '    return sum(max(0, int(e["claimed"]) - int(e["held"])) for e in ledger if e.get("claimed"))', '    return sum(int(e["claimed"]) - int(e["held"]) for e in ledger if e.get("claimed"))', 'the unread figure of a Reviews line counts a surplus as negative'),
+    ('u130-u127-result-first', '.github/scripts/result-first-tee.sh', '{ { grep -aE \'^RESULT reviews \' "$log" 2>/dev/null; ', '{ { true; ', "the RESULT block does not put each brand's Reviews line first"),
+    ('u130-u127-accounting-excluded', '.github/scripts/result-first-tee.sh', "| grep -avE '^RESULT reviews |claimed_total=[0-9]+, browser_checked='; }", "| grep -avE '^RESULT reviews '; }", 'the per-product accounting lines fill the RESULT block again'),
+    ('u130-conftest-engine-breaker', 'tests/conftest.py', "    _en.STATS.clear()\n    yield", "    yield", 'a test that made an engine fail leaks its failure counts into the next test again'),
 ]
 
 
