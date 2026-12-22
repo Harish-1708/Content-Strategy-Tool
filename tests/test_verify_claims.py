@@ -84,9 +84,13 @@ def test_one_source_of_any_kind_in_any_medium_verifies_a_claim_flagged_as_single
         cid = claim_id(reg, "Awards")
         done, report = run(reg, Judge({"Probe Design Award": supports(QUOTE_A, True, risk, medium)}), [url], {url: page(QUOTE_A)})
         claim = reg.state()["claims"][cid]
-        assert done == [cid] and claim["status"] == "verified" and claim["single_source"] is True and report["outcomes"][cid] == "verified", medium
-        assert claim["reason"].startswith(f"VERIFIED FROM ONE SOURCE (spot-check it): {medium} at ") and claim["evidence"]["supports"][0]["medium"] == medium
-        assert ("may have a reason to exaggerate this claim" in claim["reason"]) == (risk == "high") and claim["source"] == url                # a risky source is flagged too
+        if risk == "high":                                                                                                       # AUDIT-FIX C16: a single source that may exaggerate (own site, a social post) clears nothing: the owner verifies it
+            assert done == [cid] and claim["status"] == "unverified" and claim["needs_owner"] is True and report["outcomes"][cid] == "unverified", medium
+            assert "may have a reason to exaggerate this claim" in claim["reason"] and "only the owner can verify it" in claim["reason"] and claim["evidence"]["supports"][0]["medium"] == medium
+        else:                                                                                                                    # AUDIT-FIX C16: one low-risk source: 'verified (tool, single source)', allowed, listed for the owner's spot-check
+            assert done == [cid] and claim["status"] == C.TOOL_VERIFIED and claim["single_source"] is True and report["outcomes"][cid] == "verified", medium
+            assert claim["reason"].startswith(f"VERIFIED FROM ONE SOURCE (spot-check it): {medium} at ") and claim["evidence"]["supports"][0]["medium"] == medium
+            assert "may have a reason to exaggerate this claim" not in claim["reason"] and claim["source"] == url
         assert reg.gate("Swoveralls won several awards for its design.")["verdict"] != "BLOCKED"
 
 
@@ -173,9 +177,9 @@ def test_the_rule_is_enforced_where_the_ledger_is_read_so_an_event_written_any_o
     assert reg.state()["claims"][cid]["status"] == "blocked"
     reg.record_evidence(cid, close, [], "verified", AT)
     claim = reg.state()["claims"][cid]
-    assert claim["status"] == "verified" and claim["single_source"] is True and claim["reason"].startswith("VERIFIED FROM ONE SOURCE (spot-check it): interview at body.org") and "exaggerate" not in claim["reason"]
+    assert claim["status"] == C.TOOL_VERIFIED and claim["single_source"] is True and claim["reason"].startswith("VERIFIED FROM ONE SOURCE (spot-check it): interview at body.org") and "exaggerate" not in claim["reason"]          # AUDIT-FIX C16
     reg.record_evidence(cid, [ev("body.org", QUOTE_B, risk="high", medium="social post")], [], "verified", AT)
-    assert "may have a reason to exaggerate this claim" in reg.state()["claims"][cid]["reason"]
+    assert "may have a reason to exaggerate this claim" in reg.state()["claims"][cid]["reason"] and reg.state()["claims"][cid]["status"] == "unverified"          # AUDIT-FIX C16: the newest check found only a source that may exaggerate: back to the owner
     reg.record_evidence(cid, two, contra, "conflicted", AT)                                                               # later sources disagree: it is disputed again, the owner decides
     assert reg.state()["claims"][cid]["status"] == "conflicted"
     reg.record_evidence(cid, two, [], True, AT)                                                                           # True still means verified
@@ -348,7 +352,7 @@ def test_a_source_the_reviewer_gave_no_closeness_for_does_not_count_and_a_missin
     c = claim_id(r, "Awards")
     run(r, Judge({"Probe Design Award": {"verdict": "supports", "quote": QUOTE_A, "about_brand": True, "close_to_fact": True, "medium": "carrier pigeon"}}), [url], {url: page(QUOTE_A)})
     claim = r.state()["claims"][c]
-    assert claim["status"] == "verified" and claim["evidence"]["supports"][0]["risk"] == "high" and claim["evidence"]["supports"][0]["medium"] == "other" and "exaggerate" in claim["reason"]
+    assert claim["status"] == "unverified" and claim["needs_owner"] is True and claim["evidence"]["supports"][0]["risk"] == "high" and claim["evidence"]["supports"][0]["medium"] == "other" and "exaggerate" in claim["reason"]          # AUDIT-FIX C16: a high-risk source alone leaves it to the owner
 
 
 def test_the_verify_claims_log_shows_every_checked_claim_with_its_verdict_queries_and_sources(tmp_path, capsys, trusted):
@@ -442,9 +446,9 @@ def test_a_claim_conflicted_by_a_source_is_re_checked_by_reclassify_conflicts_an
     out = capsys.readouterr().out
     assert "claim(s) conflicted by a source were re-checked from public sources" in out and "1 now VERIFIED" in out and "0 still CONFLICTED" in out or "now VERIFIED" in out
     assert "reclassify result, both kinds of conflict together: 4 claim(s) were CONFLICTED at the start; now 1 VERIFIED, 0 taken back to UNVERIFIED, 3 still CONFLICTED (" in out        # one line that adds up (4 = this claim and the 3 the seed leaves in conflict), whatever kind of conflict it was
-    assert reg.state()["claims"][cid]["status"] in ("verified", "unverified", "conflicted")
+    assert reg.state()["claims"][cid]["status"] in ("verified", C.TOOL_VERIFIED, "unverified", "conflicted")
     fresh = C.Registry(tmp_path / "data", "swoveralls")
-    assert fresh.state()["claims"][cid]["status"] == "verified"                                                                        # the contradiction is gone and a close source stands: the claim is no longer blocked
+    assert fresh.state()["claims"][cid]["status"] == C.TOOL_VERIFIED                                                                        # the contradiction is gone and a close source stands: the claim is no longer blocked
 
 
 def test_a_source_conflicted_claim_with_no_source_and_no_contradiction_on_the_re_check_is_lowered_to_unverified_and_the_tally_says_so(tmp_path, capsys, trusted):

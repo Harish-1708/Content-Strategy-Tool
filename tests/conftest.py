@@ -48,6 +48,15 @@ def tests_never_write_the_real_ledgers(monkeypatch, tmp_path):
 
 
 @pytest.fixture(autouse=True)
+def each_test_starts_with_a_fresh_engine_breaker():
+    """AUDIT-FIX (sabotage runner clean copy): the engine breaker counts failed reads per engine for the whole process, so a test that made lightpanda fail twice (test_observatory_worker)
+    made a LATER test see 'not asked' and fall past it. Every test starts with empty counts; a test that checks the counts sets them up itself."""
+    from contentintel import engines as _en
+    _en.STATS.clear()
+    yield
+
+
+@pytest.fixture(autouse=True)
 def tests_never_touch_the_real_tools(monkeypatch):
     """GitHub has yt-dlp, a network and, in the repository, your real sheet id. A test that did not set up its own stand-in must never reach any of
     them: not the real yt-dlp (it would ask Instagram), not a real browser, not real Google, and not the repository's own sheets.yaml."""

@@ -698,6 +698,11 @@ def test_a_damaged_bank_file_reads_as_empty(store, tmp_path, content):
     path = tmp_path / "data" / "swoveralls" / "ideabank" / "items.json"
     path.parent.mkdir(parents=True)
     path.write_text(content)
+    if content == "{ broken":                                                                     # AUDIT-FIX C20: a file that is not JSON at all is never read as empty (the next write would wipe the bank): the run stops with the reason
+        from contentintel.store import StoreError
+        with pytest.raises(StoreError, match="NOT treated as empty"):
+            store.read_ideabank("swoveralls")
+        return
     assert store.read_ideabank("swoveralls") == {"next": 1, "items": {}}
 
 

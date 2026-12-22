@@ -99,7 +99,7 @@ def test_reddit_through_apify_is_on_with_a_lane_setting_and_a_quality_line(monke
     held.write_text("collectors:\n  apify:\n    reddit_hold: true\n", encoding="utf-8")
     silent = tmp_path / "silent.yaml"
     silent.write_text("collectors:\n  apify:\n    mode: fallback\n", encoding="utf-8")
-    assert AP.reddit_held(str(silent)) is False and AP.reddit_held(str(tmp_path / "missing.yaml")) is True                                       # on by default when the file says nothing (every feature is ON unless the owner holds it); an unreadable file stays on hold
+    assert AP.reddit_held(str(silent)) is False and AP.reddit_held(str(tmp_path / "missing.yaml")) is False                                      # on by default when the file says nothing (every feature is ON unless the owner holds it); AUDIT-FIX C30: an unreadable file takes the same default (said in a warning line)
     assert AP.reddit_held(str(top)) is False and AP.reddit_held(str(held)) is True                                                           # the setting is read where it sits: before this fix the file was never consulted
     assert AP.reddit_lane(str(tmp_path / "missing.yaml")) == "backup"
     ok, failed = {"reddit": "ok"}, {"reddit": "unreachable"}

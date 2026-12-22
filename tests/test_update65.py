@@ -274,7 +274,7 @@ def test_lanes_default_to_text_validate_what_they_need_and_the_shipped_lanes_and
     from contentintel.ai import registry as R
     reg = R.load_registry("ai_providers.yaml")
     shipped = L.load_lanes("ai_lanes.yaml", reg)
-    assert all(lane.needs == ("text",) for lane in shipped.values())
+    assert all(lane.needs == ("text",) for name, lane in shipped.items() if name != "visual_review_json") and shipped["visual_review_json"].needs == ("vision",)          # AUDIT-FIX C22: the picture review is the one lane that needs vision
     pool = L.load_pool("ai_lanes.yaml", reg)
     assert len(pool) == 35 - sum(1 for e in json.loads(Path("ai_removed_models.json").read_text(encoding="utf-8")) if "pool" in (e.get("lanes") or [])) and all("text" in (reg.providers[r["provider"]].model(r["model"]).capabilities or ("text",)) for r in pool)          # every pool model can do a text job: nothing was shrunk
     bad = tmp_path / "lanes.yaml"

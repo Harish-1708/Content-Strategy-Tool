@@ -364,7 +364,7 @@ def test_what_the_watcher_did_not_start_again_is_said_in_the_summary_and_is_not_
     (tmp_path / "c").mkdir(exist_ok=True)
     env3 = _fake_gh73(tmp_path / "c", {})
     r3 = _qw_run(tmp_path / "c", "Start a lost SCHEDULED", env3, pre={"requeue.txt": "A\nB\nC\n", "count.txt": "3\n", "since.txt": "x\n"})
-    assert (tmp_path / "c" / "requests.log").read_text().count("workflow run ") == 2 and "NOT STARTED AGAIN: C: the daily cap of 2" in (tmp_path / "c" / "summary.md").read_text() and r3.returncode == 0
+    assert (tmp_path / "c" / "requests.log").read_text().count("workflow run ") == 1 and "NOT STARTED AGAIN: C: the cap of 1 restart per Queue watch run" in (tmp_path / "c" / "summary.md").read_text() and "NOT STARTED AGAIN: B: the cap of 1 restart" in (tmp_path / "c" / "summary.md").read_text() and r3.returncode == 0          # AUDIT-FIX W04: at most ONE restart per Queue watch run (was 2: two restarts into one queue cancelled each other)
 
 
 # ---- item 14: the config audit: every entry, nothing left behind, an ORDERED key chain ------------------------------------------------------------------------------------------------------------------

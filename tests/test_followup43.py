@@ -842,7 +842,7 @@ def test_a_wrong_brand_flag_is_corrected_only_after_a_person_sets_apply_and_a_ke
     (data / "alpha" / BG.PROPOSALS).write_text(_j.dumps(doc), encoding="utf-8")
     out = BG.apply_approved(str(data), str(brands))
     assert len(out) == 1 and "1 mention(s) of 'Bravo Bakes' replaced by 'Alpha Goods'" in out[0]
-    assert wrong.read_text() == '{"idea": "Alpha Goods loves this"}' and (data / "alpha" / "ideabank" / "wrong.json.before-brand-fix").read_text() == '{"idea": "Bravo Bakes loves this"}'
+    assert wrong.read_text() == '{"idea": "Alpha Goods loves this"}' and (tmp_path / "brand-fix-backups" / "alpha" / "ideabank" / "wrong.json.before-brand-fix").read_text() == '{"idea": "Bravo Bakes loves this"}' and not (data / "alpha" / "ideabank" / "wrong.json.before-brand-fix").exists()          # AUDIT-FIX D02: the copy is kept beside data/, never inside it
     assert rival.read_text() == '{"idea": "a rival, Bravo Bakes, did this"}'                          # a keep is never rewritten
     capsys.readouterr()
     assert BG.main([str(data), str(brands)]) == 0                                                    # wrong.json is clean now and rival.json is kept: nothing is raised again
@@ -1058,7 +1058,9 @@ def test_the_brand_fix_moves_the_other_brands_voice_and_clears_people_say_keeps_
     assert bank["IB-1"]["people_say"] == "" and bank["IB-2"]["people_say"].startswith("so crunchy")
     side = json.loads((d / "defi_snacks" / "extras" / "wrong_brand_removed.json").read_text())
     assert [i["url"] for i in side["voice_items"]] == ["u1"] and side["people_say"][0]["id"] == "IB-1" and "DudeRobe" in side["people_say"][0]["people_say"]
-    assert (d / "defi_snacks" / "extras" / "voice.json.before-brand-fix").is_file() and (d / "defi_snacks" / "ideabank" / "items.json.before-brand-fix").is_file()
+    bk = tmp_path / "brand-fix-backups"                                                     # AUDIT-FIX D02: the copies are kept beside data/, never inside it (they were committed, 3-4 MB each)
+    assert (bk / "defi_snacks" / "extras" / "voice.json.before-brand-fix").is_file() and (bk / "defi_snacks" / "ideabank" / "items.json.before-brand-fix").is_file()
+    assert not list(d.rglob("*.before-brand-fix"))
     assert BG.fix(str(d), str(brands)) == ["brand-fix: nothing to fix: no brand's audience voice or idea bank carries another brand's topic or words"]
     assert BG.main([str(d), str(brands), "--no-fix"]) == 0
 

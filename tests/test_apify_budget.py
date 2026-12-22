@@ -69,7 +69,7 @@ def lane(apify, **kw):
 def test_reddit_through_apify_can_be_put_back_on_hold_and_then_no_call_is_made(monkeypatch):
     from contentintel import apify as AP
     monkeypatch.setattr(V, "reddit_held", lambda *a, **k: True)                                            # the owner's switch (research.yaml apify.reddit_hold: true) puts Reddit back on hold
-    assert AP.reddit_held("research.yaml") is False and AP.reddit_held("no-such-file.yaml") is True       # ON in the file since 2026-11-27 (owner decision); the safe default when the file cannot be read stays on hold;       # the owner's hold (the residential proxy costs about 8 dollars a GB): on in the file, and on when the file cannot be read
+    assert AP.reddit_held("research.yaml") is False and AP.reddit_held("no-such-file.yaml") is False      # ON in the file since 2026-11-27 (owner decision); AUDIT-FIX C30: an unreadable file takes the documented default (not held), with a warning line;       # the owner's hold (the residential proxy costs about 8 dollars a GB): on in the file, and on when the file cannot be read
     a = Apify()
     items, notes = lane(a).run("overalls", reddit_backup=True)
     assert not [c for c in a.calls if c[0] == "trudax/reddit-scraper-lite"] and any("apify reddit for 'overalls': not asked (Reddit through Apify is on hold" in n for n in notes)

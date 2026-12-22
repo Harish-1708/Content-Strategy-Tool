@@ -464,7 +464,7 @@ def ready(env, monkeypatch):
 def test_a_brief_is_written_from_the_rows_marked_use_and_saved(ready, capsys):
     state, run, store, client, tmp_path = ready
     decide(client, **{"IB-0001": "Use", "IB-0002": "Skip"})
-    state["claude"].json_answers = [SEO_ANSWER, good_brief()]
+    state["claude"].json_answers = [SEO_ANSWER, good_brief(), {"verdict": "pass", "problems": [], "checklist": {}}]          # AUDIT-FIX C11: 'ready' needs the reviewer's pass
     assert run(*brief_args("--ask", "Father's Day gifting")) == 0
     out = capsys.readouterr().out
     assert "Brief BR-0001 (ready): Father's Day comfort" in out and "built from 1 approved item(s), 1 of them used by the 1 concept(s); 0 rule error(s) and 0 warning(s) left" in out

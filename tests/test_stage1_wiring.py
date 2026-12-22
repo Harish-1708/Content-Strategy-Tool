@@ -473,9 +473,9 @@ def test_a_passing_youtube_acceptance_run_earns_trust_and_is_remembered(run_cli,
 def test_a_refused_youtube_acceptance_run_fails_loudly_with_the_real_code(run_cli, capsys, monkeypatch, tmp_path):
     monkeypatch.setenv("YOUTUBE_API_KEY", "AIzaFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE0")
     monkeypatch.setattr(cli, "_YT_API_GET", lambda url, **kw: YT(403, {"error": {"message": "quota", "errors": [{"reason": "quotaExceeded"}]}}))
-    assert run_cli("acceptance", "--only", "youtube_public") == 1
+    assert run_cli("acceptance", "--only", "youtube_public") == 0          # AUDIT-FIX W16: a spent daily quota is listed under its own heading and does not turn the run red by itself (a real breakage still does: tests/test_audit_fix_r1.py)
     out = capsys.readouterr().out
-    assert "FAILED" in out and "RATE_LIMITED" in out and "::error::youtube_public / data_api failed acceptance (RATE_LIMITED)" in out and "AIzaFAKE" not in out
+    assert "FAILED" in out and "RATE_LIMITED" in out and "::warning::youtube_public / data_api failed acceptance (RATE_LIMITED)" in out and "SPENT QUOTA OR CAP (1;" in out and "AIzaFAKE" not in out
     [rec] = Store(tmp_path / "data").read_acceptance()
     assert rec["passed"] is False and rec["code"] == K.RATE_LIMITED
     assert run_cli("health", "--json") == 0

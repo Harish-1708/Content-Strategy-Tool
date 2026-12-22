@@ -747,7 +747,7 @@ def test_every_continue_on_error_step_has_an_id_so_the_guard_can_see_it():
 
 
 def _verdict(needs):
-    r = subprocess.run(["python3", str(ROOT / ".github" / "scripts" / "needs-verdict.py")], capture_output=True, text=True, env={**os.environ, "GITHUB_WORKFLOW_REF": "", "WORKFLOW_FILE": "", "NEEDS_JSON": json.dumps({k: {"result": v} for k, v in needs.items()})})          # FOLLOW-UP 76: on GitHub the runner sets GITHUB_WORKFLOW_REF to the Tests workflow, whose jobs are not these made-up ones
+    r = subprocess.run(["python3", str(ROOT / ".github" / "scripts" / "needs-verdict.py")], capture_output=True, text=True, env={**{k: v for k, v in os.environ.items() if not k.startswith("GITHUB_")}, "WORKFLOW_FILE": str(ROOT / ".github" / "workflows" / "ai-gateway.yml"), "NEEDS_JSON": json.dumps({k: {"result": v} for k, v in needs.items()})})          # FOLLOW-UP 76: on GitHub the runner sets GITHUB_WORKFLOW_REF to the Tests workflow, whose jobs are not these made-up ones. AUDIT-FIX W02: no GITHUB_* value of the runner reaches the script, and the job graph is read from ai-gateway.yml (live needs mock), so the blame is really narrowed, on GitHub and locally alike
     return r.returncode, r.stdout
 
 

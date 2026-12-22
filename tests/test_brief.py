@@ -499,7 +499,7 @@ def test_a_brief_needs_at_least_one_allowed_product(store, swov, usable, tmp_pat
 
 
 def test_a_brief_is_written_checked_and_saved_as_a_record_and_a_word_file(store, swov, ruleset, usable, tmp_path):
-    record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief())})
+    record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief(), {"verdict": "pass", "problems": [], "checklist": {}})})          # AUDIT-FIX C11: 'ready' needs the reviewer's pass
     assert record["id"] == "BR-0001" and record["status"] == "ready" and record["violations"] == [] and record["items"] == ["IB-0001", "IB-0002"]
     assert record["used_items"] == ["IB-0001", "IB-0002"] and record["models"] == ["claude-sonnet-5-5"] and record["title"] == "Father's Day comfort"
     assert (record["brief"], record["ask"], record["created"], record["drive_link"], record["rules_digest"]) == ("swoveralls-new-audience", "Father's Day gifting", NOW, "", ruleset.digest)
@@ -620,7 +620,7 @@ def _ledger(store):
 
 
 def test_a_brand_with_no_canon_and_no_claims_gets_its_brief_with_a_note_that_it_was_not_read_against_approved_canon(store, swov, ruleset, usable):
-    record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief())})
+    record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief(), {"verdict": "pass", "problems": [], "checklist": {}})})          # AUDIT-FIX C11: 'ready' needs the reviewer's pass
     assert record["status"] == "ready" and any(n.startswith("no narrative canon and no claims ledger exist for this brand yet: the brief was NOT read against approved canon") for n in record["notes"])
     assert not any(v["rule"] == "claims-gate" for v in record["violations"])
 
@@ -668,7 +668,12 @@ def test_a_validator_error_or_a_reviewer_that_says_revise_stops_a_brief_being_re
     assert revise["violations"] == [] and not [f for f in revise["validator_findings"] if f["severity"] == "error"] and revise["status"] == "needs review" and revise["review"]["verdict"] == "revise"
     assert any(n.startswith("independent review: revise") for n in revise["notes"]) and any(n.startswith("validator bank:") for n in bad["notes"])
     down = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief())})
-    assert down["status"] == "ready" and down["review"]["verdict"] == "unavailable"                                                       # a reviewer that cannot answer never blocks a brief
+    assert down["status"] == "needs review" and down["review"]["verdict"] == "unavailable" and any(n.startswith("not ready: reviewer did not answer") for n in down["notes"])          # AUDIT-FIX C11: a reviewer that did not answer is not a pass (owner switch brief.ready_needs_reviewer_pass, ON)
+    import pytest as _pt
+    with _pt.MonkeyPatch.context() as mp:
+        mp.setattr(BR, "_ready_switches", lambda: (False, True))
+        old_way = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(good_brief())})
+    assert old_way["status"] == "ready" and old_way["review"]["verdict"] == "unavailable"                                                    # with the switch off, a reviewer that cannot answer never blocks a brief (the old behaviour)
 
 
 def test_a_script_given_as_a_list_of_lines_stays_lines_and_is_never_shown_as_a_python_list():
