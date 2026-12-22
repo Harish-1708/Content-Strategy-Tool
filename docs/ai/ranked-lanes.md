@@ -10,13 +10,13 @@
 
 | Job | Lane | Ranking status |
 |---|---|---|
-| The foundation chain (one section of positioning and messaging) | `foundation_json` | NOT YET MEASURED: seeded with `general_json`'s chain |
-| The story-bank refresh: extract facts from a page | `story_extract_json` | NOT YET MEASURED |
-| The story-bank refresh: review each fact | `story_review_json` | NOT YET MEASURED |
-| Conflict check (refresh and `reclassify-conflicts`, many pairs per call) | `conflict_check_json` | NOT YET MEASURED |
+| The foundation chain (one section of positioning and messaging) | `foundation_json` | measured: Pool retest and Provider health (see below) |
+| The story-bank refresh: extract facts from a page | `story_extract_json` | measured: Pool retest and Provider health |
+| The story-bank refresh: review each fact | `story_review_json` | measured: Pool retest and Provider health |
+| Conflict check (refresh and `reclassify-conflicts`, many pairs per call) | `conflict_check_json` | measured: Pool retest and Provider health |
 | Every older module (ideas, planning, briefs, deep checks, collectors) | the general lanes and the ten task lanes | designed order, not measured live |
 
-The honest state: until the pool retest has run, the order inside each of these lists is the order the project already used (Groq, Zhipu, Mistral, OpenRouter, Cloudflare), copied, not measured. Each lane's description says "RANKING NOT YET MEASURED" until someone replaces it.
+The state now (AUDIT-FIX D05, 2026-12-21): the rankings ARE measured. Actions > Pool retest measures every job's real prompts against the providers (last full measurement 2026-12-19), and the daily Provider health run re-ranks them from live answers (last 2026-12-20); both write the measured order to `data/_shared/ai_rankings.json` (24 jobs), and every run reorders each job's list from it. The seeded order in `ai_lanes.yaml` (Groq, Zhipu, Mistral, OpenRouter, Cloudflare, copied from what the project used before) is only the starting point for a job that has measured nothing yet; a lane description in `ai_lanes.yaml` that still says "RANKING NOT YET MEASURED" describes that seeded chain, not the order the runs actually use.
 
 ## How a list is built from live results (the pool retest)
 
@@ -35,4 +35,4 @@ Every workflow job that runs `python -m contentintel` sets up the pool with `.gi
 
 ## Not done yet
 
-No provider has been measured per job yet: run the pool retest once the keys are in.
+AUDIT-FIX D05: the providers have been measured per job (Pool retest 2026-12-19; Provider health daily). Only providers that are enabled in `ai_providers.yaml` and have a key are measured: Mistral, Cerebras and SiliconFlow are switched off there (and their keys are empty in the run logs), so they are not ranked; turn one on and add its key, and the next Pool retest ranks it.
