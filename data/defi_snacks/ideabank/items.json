@@ -1,5 +1,4 @@
 {
- "carry_over": [],
  "items": {
   "IB-0001": {
    "added_at": "2026-10-28T14:38:21Z",
@@ -114288,6 +114287,7 @@
   },
   "IB-1270": {
    "added_at": "2026-12-22T08:56:15Z",
+   "age_note": "",
    "approved": false,
    "asset_note": "",
    "asset_tries": 0,
@@ -114299,6 +114299,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "5990c306ff06a77e",
    "first_test": "7s video of variety pack on IG Stories with a poll",
    "fit": 85,
@@ -114310,6 +114311,7 @@
    "id": "IB-1270",
    "idea": 45,
    "kind": "social post",
+   "lane": "creator post",
    "link_refreshes": 0,
    "look": "",
    "mechanism": "priority reframe",

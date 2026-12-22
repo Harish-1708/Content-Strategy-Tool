@@ -98,5 +98,40 @@
     "examples": []
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-22T09:19:12Z",
+  "day": "2026-12-22",
+  "metrics": {
+   "kept": {
+    "taken": 36,
+    "kept": 0,
+    "examples": []
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-22T08:21:52Z",
+  "day": "2026-12-22",
+  "metrics": {
+   "primary": {
+    "taken": 48,
+    "kept": 15,
+    "examples": [
+     "swoveralls: Your comfy clothes deserve a cute outfit formul…",
+     "swoveralls: been religiously wearing overalls since I was 1…",
+     "swoveralls: Laying my beloved overalls with an oversized bl…"
+    ]
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
  }
 ]
