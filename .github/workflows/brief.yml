@@ -8,13 +8,13 @@ on:
   workflow_dispatch:
     inputs:
       brand:
-        description: "Brand folder name (for example swoveralls)"
+        description: "Brand folder name under brands/, typed exactly (defi_snacks, duderobe or swoveralls). Before a new brief, at least one Idea Bank row of this brand needs Decision = Use in its sheet"          # AUDIT-FIX W18
         required: true
       brief:
-        description: "The brief's rules folder under briefs/ (for example swoveralls-new-audience)"
+        description: "The brief's rules folder: a folder name under briefs/ in the repository, typed exactly (each holds a rules.yaml whose brand line names the brand). Today: defi-snacks-baseline (defi_snacks), duderobe-swipe-to-robe (duderobe), swoveralls-new-audience (swoveralls). A name that does not exist stops the run before anything is spent and lists the folders"          # AUDIT-FIX W18
         required: true
       ask:
-        description: "What the brief is for, in your own words (blank when you revise a brief: its own ask is used)"
+        description: "REQUIRED for a new brief: what the brief is for, in your own words (for example: a Christmas gifting push for first-time buyers). Leave it blank ONLY with revise or framing_only; a new brief with a blank ask stops before anything is spent"          # AUDIT-FIX W18
         required: false
         default: ""
       kind:
@@ -160,7 +160,7 @@ jobs:
           python -m contentintel brief --brand "$BRAND" --brief "${{ inputs.brief }}" --preflight 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          if [ "$code" != "0" ]; then echo "::error title=Nothing approved::No Idea Bank row is approved (Use) for $BRAND. Nothing else was run. The run summary lists the best-scored rows as PROPOSALS and the exact steps."; fi
+          if [ "$code" != "0" ]; then echo "::error title=Nothing approved::No Idea Bank row is approved (Use) for $BRAND. Nothing else was run. The run summary lists the best-scored rows as PROPOSALS and the exact steps."; echo "::notice title=What to do in the sheet::Open the $BRAND sheet > Idea Bank tab, type Use in the Decision column of AT LEAST ONE row (Maybe counts only with include_maybe ticked), wait for the next Google Sheets update (or run Actions > Google Sheets), then run Brief again with the same inputs."; fi          # AUDIT-FIX W18: the exact sheet action
           exit "$code"
 
       - name: Refresh the story bank first
@@ -191,10 +191,14 @@ jobs:
         run: |
           # FOLLOW-UP 34 §2.2: Brief #41's offer read tried the engine chain and got 'agent-browser: exit 127 (not found)'. The same engines engine-proof uses are installed here, in the same order the chain tries them.
           mkdir -p "$HOME/bin"
-          npm install -g agent-browser && agent-browser install --with-deps && echo "engine installed: agent-browser" || echo "engine NOT installed: agent-browser (the chain goes on to the next engine)"
-          curl -fL -o "$HOME/bin/lightpanda" https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86_64-linux && chmod a+x "$HOME/bin/lightpanda" && echo "engine installed: lightpanda" || echo "engine NOT installed: lightpanda (the chain goes on to the next engine)"
+          # AUDIT-FIX W15: this job holds the pool's API keys at job level; the outside engines (agent-browser latest, Lightpanda nightly) are installed WITHOUT them (scrub-env.sh), and the versions are printed
+          scrub=".github/scripts/scrub-env.sh"
+          bash "$scrub" npm install -g agent-browser && bash "$scrub" agent-browser install --with-deps && echo "engine installed: agent-browser" || echo "engine NOT installed: agent-browser (the chain goes on to the next engine)"
+          bash "$scrub" curl -fL -o "$HOME/bin/lightpanda" https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86_64-linux && chmod a+x "$HOME/bin/lightpanda" && echo "engine installed: lightpanda" || echo "engine NOT installed: lightpanda (the chain goes on to the next engine)"
           echo "$HOME/bin" >> "$GITHUB_PATH"
-          python -m pip install playwright && python -m playwright install --with-deps chromium && echo "engine installed: chrome (playwright)" || echo "engine NOT installed: chrome (playwright)"
+          bash "$scrub" python -m pip install playwright && bash "$scrub" python -m playwright install --with-deps chromium && echo "engine installed: chrome (playwright)" || echo "engine NOT installed: chrome (playwright)"
+          echo "engine version: agent-browser $(npm ls -g agent-browser --depth=0 2>/dev/null | sed -n 's/.*agent-browser@\([^ ]*\).*/\1/p' | head -1) (npm, newest release at install time)"
+          [ -x "$HOME/bin/lightpanda" ] && echo "engine version: lightpanda nightly, sha256 $(sha256sum "$HOME/bin/lightpanda" | cut -c1-16)" || true
 
       - name: Write the brief
         id: brief
@@ -257,6 +261,8 @@ jobs:
 
       - name: Save the data
         if: always() && steps.checkout.outcome == 'success'          # FOLLOW-UP 59 (Brief #64: an empty 'ask' stopped the run BEFORE the checkout and this step then failed with git exit 128): no checkout, nothing to save
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         shell: bash
         run: |
           git config user.name "catalogue-brief"

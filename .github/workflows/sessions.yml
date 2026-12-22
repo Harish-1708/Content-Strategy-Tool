@@ -127,6 +127,8 @@ jobs:
 
       - name: Save what was found (states, dates, counts and the first words of public reads only, never a secret value)
         if: ${{ always() && (inputs.what == 'check' || inputs.what == 'read' || inputs.what == 'compare') }}
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         shell: bash
         run: |
           git config user.name "stored-sessions"
@@ -151,19 +153,26 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Password backup hand-off (which platforms have earned it; starts it only when auto_backup is on)
+        id: handoff
         if: ${{ inputs.what == 'check' }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           AUTO_BACKUP: ${{ inputs.auto_backup }}
+          SHEETS_AFTER: ${{ inputs.sheets }}
         run: |
           set +e
+          # AUDIT-FIX W04: every follow-up run goes into the same queue (group catalogue-data) while this run still holds it, and the queue keeps ONE waiting run: a second dispatch cancels the first. So this run starts at
+          # most ONE follow-up. When a password backup is started, the Sheets update is CHAINED to it (the backup run starts the Sheets update at its own end, then_sheets), instead of being dispatched here and cancelling it.
+          started=""
           out="$(python -m contentintel observatory sessions --all --what password-eligible 2>&1)"
           echo "$out" | bash .github/scripts/result-first-tee.sh
           for p in $(echo "$out" | sed -n 's/^sessions: \([a-z]*\): password backup ELIGIBLE.*/\1/p'); do
-            if [ "$AUTO_BACKUP" = "true" ]; then
+            if [ "$AUTO_BACKUP" = "true" ] && [ -n "$started" ]; then
+              echo "::notice title=Password backup eligible::$p is eligible but was NOT started in this run: the backup for $started was started first and only one follow-up run goes into the shared queue at a time (AUDIT-FIX W04). Run Actions > Sessions password backup (platform $p) after it ends; the next check run starts it too"
+            elif [ "$AUTO_BACKUP" = "true" ]; then
               echo "starting the password backup for $p"
-              gh workflow run sessions-password-backup.yml -f platform="$p" || echo "::warning title=Password backup::could not start it for $p"
+              if gh workflow run sessions-password-backup.yml -f platform="$p" -f then_sheets="${SHEETS_AFTER:-false}"; then started="$p"; echo "started=true" >> "$GITHUB_OUTPUT"; else echo "::warning title=Password backup::could not start it for $p"; fi
             else
               echo "::notice title=Password backup eligible::$p is eligible: run Actions > Sessions password backup (platform $p), or set auto_backup"
             fi
@@ -173,7 +182,11 @@ jobs:
         if: ${{ (inputs.what == 'check' || inputs.what == 'read' || inputs.what == 'compare') && inputs.sheets }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run sheets.yml --ref "$GITHUB_REF_NAME" -f brand=all -f dry_run=false
+          BACKUP_STARTED: ${{ steps.handoff.outputs.started }}
+        run: |
+          # AUDIT-FIX W04: when the hand-off above started a password backup, that backup run starts this Sheets update at its own end (then_sheets), so a second dispatch here does not cancel it in the shared queue
+          if [ "$BACKUP_STARTED" = "true" ]; then echo "Sheets update: CHAINED to the password backup started above (it starts the Sheets workflow when it ends), so it is not dispatched here"; exit 0; fi
+          gh workflow run sheets.yml --ref "$GITHUB_REF_NAME" -f brand=all -f dry_run=false
 
       - name: Show the run as red when a stored session needs a new capture
         if: steps.run.outcome == 'failure'

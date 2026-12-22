@@ -65,6 +65,7 @@ jobs:
         shell: bash
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CONTENTINTEL_STEP_MINUTES: "27"          # AUDIT-FIX C09: the step's own limit (keep it equal to timeout-minutes above): the run keeps 5 minutes of it free for the save and the report
         run: |
           set +e
           { echo "### Inspiration"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -75,11 +76,13 @@ jobs:
 
       - name: Save the data
         if: always()
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         run: |
           git config user.name "inspiration"
           git config user.email "inspiration@users.noreply.github.com"
           add_each() { for f in "$@"; do if [ -e "$f" ]; then git add -f "$f"; else echo "not written by this run (skipped): $f"; fi; done; }
-          add_each data/_shared/inspiration.json data/_shared/ai_usage.json data/_shared/audio_minutes.json data/_shared/ai_review.json
+          add_each data/_shared/inspiration.json data/_shared/ai_usage.json data/_shared/audio_minutes.json data/_shared/ai_review.json data/_shared/research_usage.json data/_shared/inspiration.json.bak          # AUDIT-FIX C05: the Serper credits this run spent are counted in research_usage.json and must be saved; AUDIT-FIX C25: the copy of an unreadable record, only when there was one
           if git diff --cached --quiet; then
             echo "NOTHING TO SAVE: the inspiration lane wrote nothing new"
           else

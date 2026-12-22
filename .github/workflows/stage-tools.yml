@@ -75,10 +75,12 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p "$HOME/bin"
-          curl -fL -o "$HOME/bin/lightpanda" https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86_64-linux
+          bash .github/scripts/scrub-env.sh curl -fL -o "$HOME/bin/lightpanda" https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86_64-linux          # AUDIT-FIX W15: the newest (nightly) build, as the owner chose; downloaded and run without any secret
           chmod a+x "$HOME/bin/lightpanda"
           echo "$HOME/bin" >> "$GITHUB_PATH"
           LIGHTPANDA_DISABLE_TELEMETRY=true "$HOME/bin/lightpanda" version
+          v="engine version: lightpanda nightly, sha256 $(sha256sum "$HOME/bin/lightpanda" | cut -c1-16) ($(LIGHTPANDA_DISABLE_TELEMETRY=true bash .github/scripts/scrub-env.sh "$HOME/bin/lightpanda" version 2>&1 | head -1))"          # AUDIT-FIX W15: the build that really ran is on record
+          echo "$v"; echo "$v" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install Obscura (bake-off engine)
         id: coe_install_obscura_bake_off_engine
@@ -86,18 +88,23 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p "$HOME/bin"
-          curl -fL -o /tmp/obscura.tar.gz https://github.com/h4ckf0r0day/obscura/releases/latest/download/obscura-x86_64-linux.tar.gz
+          tag="$(bash .github/scripts/scrub-env.sh curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/h4ckf0r0day/obscura/releases/latest | sed 's#.*/tag/##')"          # AUDIT-FIX W15: which release 'latest' resolved to today
+          bash .github/scripts/scrub-env.sh curl -fL -o /tmp/obscura.tar.gz https://github.com/h4ckf0r0day/obscura/releases/latest/download/obscura-x86_64-linux.tar.gz
           tar xzf /tmp/obscura.tar.gz -C "$HOME/bin"          # the archive holds obscura and obscura-worker: they stay in one folder
           echo "$HOME/bin" >> "$GITHUB_PATH"
-          "$HOME/bin/obscura" --help | head -5
+          bash .github/scripts/scrub-env.sh "$HOME/bin/obscura" --help | head -5
+          v="engine version: obscura ${tag:-unknown release} (latest), archive sha256 $(sha256sum /tmp/obscura.tar.gz | cut -c1-16)"          # AUDIT-FIX W15: the release that really ran is on record
+          echo "$v"; echo "$v" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install agent-browser (bake-off engine, public pages only)
         id: coe_install_agent_browser_bake_off_engine_pu
         if: inputs.action == 'bakeoff' || inputs.action == 'agent-browser-trial' || inputs.action == 'engine-proof'
         continue-on-error: true
         run: |
-          npm install -g agent-browser
-          agent-browser install --with-deps
+          bash .github/scripts/scrub-env.sh npm install -g agent-browser          # AUDIT-FIX W15: the newest npm release, as the owner chose; its install scripts run without any secret
+          bash .github/scripts/scrub-env.sh agent-browser install --with-deps
+          v="engine version: agent-browser $(npm ls -g agent-browser --depth=0 2>/dev/null | sed -n 's/.*agent-browser@\([^ ]*\).*/\1/p' | head -1) (npm, newest release at install time)"
+          echo "$v"; echo "$v" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install Chromium for Playwright (the engine-proof fall-back engine)
         if: inputs.action == 'engine-proof'
@@ -175,6 +182,14 @@ jobs:
           LIGHTPANDA_DISABLE_TELEMETRY: "true"
         run: |
           set -o pipefail
+          # AUDIT-FIX W15: each secret stays only with the action that uses it. The bake-off and engine-proof read public pages with the outside engines (Obscura latest, Lightpanda nightly, agent-browser latest)
+          # and keep none; the agent-browser trial keeps only the ONE stored session of the site it opens; transcription keeps only the transcriber keys. The engine processes themselves never get a secret
+          # (contentintel/bakeoff.py outside_tool_env). Every action that needs a secret has it exactly as before.
+          if [ "$ACTION" != "agent-browser-trial" ]; then unset INSTAGRAM_SESSION_B64 TIKTOK_SESSION_B64 FACEBOOK_SESSION_B64; fi
+          if [ "$ACTION" = "agent-browser-trial" ]; then for s in INSTAGRAM TIKTOK FACEBOOK; do [ "${TRIAL_SITE^^}" = "$s" ] || unset "${s}_SESSION_B64"; done; fi
+          if [ "$ACTION" != "transcribe" ] && [ "$ACTION" != "probe-transcribe" ]; then unset GROQ_API_KEY CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN; fi
+          kept=""; for n in INSTAGRAM TIKTOK FACEBOOK; do n="${n}_SESSION_B64"; [ -n "${!n:-}" ] && kept="$kept $n"; done; for n in GROQ_API_KEY CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN; do [ -n "${!n:-}" ] && kept="$kept $n"; done
+          echo "secrets kept for $ACTION (names only):${kept:- none}"
           case "$ACTION" in
             probe-transcribe) python -m contentintel stage --action probe-transcribe 2>&1 | bash .github/scripts/result-first-tee.sh ;;
             transcribe) python -m contentintel stage --action transcribe --brand "$BRAND" --url "$URL" --source "$SOURCE" --language "$LANGUAGE" 2>&1 | bash .github/scripts/result-first-tee.sh ;;
@@ -194,6 +209,8 @@ jobs:
 
       - name: Save the data
         if: always()          # every action that writes data (the step saves only what exists and changed): one failing step never loses a run's data
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         run: |
           git config user.name "stage-tools"
           git config user.email "stage-tools@users.noreply.github.com"

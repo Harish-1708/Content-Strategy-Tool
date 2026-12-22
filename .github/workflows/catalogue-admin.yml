@@ -22,7 +22,7 @@ on:
         description: "Brand folder name, for example swoveralls"
         required: true
       count:
-        description: "confirm-baseline only: the product count you checked on the store"
+        description: "confirm-baseline only (REQUIRED for it): the product count you checked on the store, digits only. A brand whose baseline is already confirmed needs reset-baseline first"          # AUDIT-FIX W23
         required: false
       product_id:
         description: "confirm-removed only: the product id shown in the sync report"
@@ -60,6 +60,10 @@ jobs:
           WHO: ${{ github.actor }}
         run: |
           set +e
+          # AUDIT-FIX W23: the last red runs (Oct 19-20) were input slips: confirm-baseline with an empty count ("invalid int value: ''"), a count that did not match the snapshot, and a second confirm while a
+          # baseline was already confirmed. The command's own checks stay as they are; an EMPTY required box is now said in plain words before the command runs.
+          if [ "$ACTION" = "confirm-baseline" ] && ! [[ "$COUNT" =~ ^[0-9]+$ ]]; then echo "::error title=Input missing::confirm-baseline needs 'count': the number of products you counted on the store (digits only, for example 31). Nothing was changed."; exit 1; fi
+          if [ "$ACTION" = "confirm-removed" ] && [ -z "${PRODUCT_ID// }" ]; then echo "::error title=Input missing::confirm-removed needs 'product_id': the product id shown in the sync report. Nothing was changed."; exit 1; fi
           case "$ACTION" in
             confirm-baseline) cmd=(confirm-baseline --brand "$BRAND" --count "$COUNT" --by "$WHO") ;;
             confirm-removed)  cmd=(confirm-removed --brand "$BRAND" --product-id "$PRODUCT_ID" --by "$WHO") ;;
@@ -77,6 +81,7 @@ jobs:
         if: always()
         shell: bash
         env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
           ACTION: ${{ inputs.action }}
           BRAND: ${{ inputs.brand }}
           WHO: ${{ github.actor }}

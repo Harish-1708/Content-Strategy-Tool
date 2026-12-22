@@ -29,6 +29,7 @@ jobs:
         run: |
           set -o pipefail
           code=0
+          # AUDIT-FIX W06: brand_guard --read-only prints every finding but exits 1 only for a NEW one (not yet recorded by Brand fix's write_proposals); known ones print a warning, competitor-context mentions print as allowed
           python -m contentintel.inuse_audit 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           python -m contentintel.premove 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?
           python -m contentintel.brand_guard --read-only 2>&1 | bash .github/scripts/result-first-tee.sh || code=$?

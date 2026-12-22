@@ -43,6 +43,8 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Fix the wrong-brand data and print the monitor
+        env:
+          BRAND_GUARD_NEW_ONLY: "true"          # AUDIT-FIX W06: every finding is still printed, but the run turns red only for a NEW finding (one not yet recorded in data/<brand>/wrong_brand_proposals.json or wrong_brand_flags.json); known ones print a warning. Mentions in competitor context in research/extras files print as "competitor mention (allowed)".
         run: |
           set -o pipefail
           { echo "### Brand fix"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -56,6 +58,8 @@ jobs:
 
       - name: Save the data
         if: always()
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         shell: bash
         run: |
           git config user.name "brand-fix"
@@ -67,6 +71,15 @@ jobs:
             git commit -m "Brand fix $(date -u +%Y-%m-%dT%H:%MZ)"
             bash .github/scripts/push-with-retry.sh
           fi
+
+      - name: Keep the copies of the files this run changed (brand-fix-backups, 90 days)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: brand-fix-backups          # AUDIT-FIX D02: the .before-brand-fix copies are written beside data/ (never committed); restore one by downloading this artifact from the run page
+          path: brand-fix-backups/
+          if-no-files-found: ignore
+          retention-days: 90
 
       - name: Keep the unsaved data (only when the save failed)
         if: failure()

@@ -100,11 +100,13 @@ jobs:
 
       - name: Save the data
         if: always()
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         run: |
           git config user.name "footage"
           git config user.email "footage@users.noreply.github.com"
           add_each() { for f in "$@"; do if [ -e "$f" ]; then git add -f "$f"; else echo "not written by this run (skipped): $f"; fi; done; }          # one path at a time: a single add of several is refused whole when one is missing
-          add_each data/*/extras/footage.json data/*/extras/footage_fetch.json data/_shared/page_log.json          # the page log: a read of Instagram by this run counts for the 12 hour gap Collect and Acceptance keep
+          add_each data/*/extras/footage.json data/*/extras/footage_fetch.json data/_shared/page_log.json data/_shared/research_usage.json          # AUDIT-FIX C05: the account finder's Serper credits are counted in research_usage.json; the page log: a read of Instagram by this run counts for the 12 hour gap Collect and Acceptance keep
           if git diff --cached --quiet; then
             echo "NOTHING TO SAVE: no footage.json was written or changed by this run"
           else

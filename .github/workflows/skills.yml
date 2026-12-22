@@ -107,7 +107,7 @@ jobs:
 
 
       - name: Check out the skills repository at the pinned commit
-        if: inputs.action == 'status' || inputs.action == 'verify' || inputs.action == 'update-report' || inputs.action == 'catalogue' || inputs.action == 'foundation' || inputs.action == 'stage'
+        if: inputs.action == 'status' || inputs.action == 'verify' || inputs.action == 'update-report' || inputs.action == 'catalogue' || inputs.action == 'foundation' || inputs.action == 'stage' || github.event_name == 'schedule'          # AUDIT-FIX D04: the monthly run also refreshes stage proposals, which read the skills checkout
         shell: bash
         run: |
           url=$(python -c "import yaml; print(yaml.safe_load(open('external_skills.yaml'))['repo']['url'])")
@@ -133,6 +133,7 @@ jobs:
           MAX_CALLS: ${{ inputs.max_calls || '6' }}
           STAGE: ${{ inputs.stage }}
           MAX_CLAIMS: ${{ inputs.max_claims || '0' }}
+          MONTHLY_STAGES: ${{ vars.SKILLS_MONTHLY_STAGES || 'creator_chain listen_learn voice_creative' }}          # AUDIT-FIX D04: ON by default; set the repository variable SKILLS_MONTHLY_STAGES to none to switch it off, or to other stage names
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
         run: |
@@ -153,17 +154,30 @@ jobs:
               verify-claims) python -m contentintel canon --action verify-claims --max-claims "$MAX_CLAIMS" --max-minutes 75 "${brand_args[@]}" ;;
               stage) python -m contentintel canon --action stage --stage "$STAGE" --max-calls "$MAX_CALLS" "${brand_args[@]}" ;;
             esac || rc=$?
+            # AUDIT-FIX D04: Batch 2 stage proposals 6, 7 and 8 (creator chain, listen and learn, voice to creative) were last refreshed on 19 Nov and had no schedule. The monthly run now refreshes them
+            # after the story bank, ONE AFTER THE OTHER inside this job (no extra runs in the shared queue). A failed stage is said and the next one still runs; the run is red if one failed.
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ -n "$MONTHLY_STAGES" ] && [ "$MONTHLY_STAGES" != "none" ]; then
+              for st in $MONTHLY_STAGES; do
+                echo "monthly stage refresh: $st (one after the other in this run)"
+                s=0
+                python -m contentintel canon --action stage --stage "$st" --max-calls "$MAX_CALLS" "${brand_args[@]}" || s=$?          # `|| s=$?`: the step shell runs with -e, so a failed stage must not end the loop
+                if [ "$s" != "0" ]; then echo "monthly stage refresh: $st FAILED (exit $s); the next stage still runs"; [ "$rc" = "0" ] && rc=$s; fi
+              done
+            fi
             if [ "$rc" = "0" ]; then echo "RESULT: skills action $ACTION finished, expected result"; else echo "RESULT: skills action $ACTION FAILED, NOT the expected result (exit code $rc)"; fi
             exit "$rc"
           } 2>&1 | bash .github/scripts/result-first-tee.sh
 
       - name: Save the data
         if: always()          # every action that writes data (the step saves only what exists and changed): one failing step never loses a run's data
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         shell: bash
         run: |
           git config user.name "skills"
           git config user.email "skills@users.noreply.github.com"
           for f in data/_shared/skills_catalogue.json data/_shared/ai_usage.json; do if [ -e "$f" ]; then git add -f "$f"; fi; done          # the catalogue, and the day's AI usage so the daily provider caps count this run's calls          # only the files this tool writes, not the whole data tree; a missing file is skipped in the open, never hidden by a swallowed error
+          if [ -e data/_shared/research_usage.json ]; then git add -f data/_shared/research_usage.json; fi          # AUDIT-FIX C05: the Serper credits the canon refresh and foundation searches spent are counted here
           for d in data/*/registry; do
             if [ -d "$d" ]; then git add -f "$d"; fi
           done

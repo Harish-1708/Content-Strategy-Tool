@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   merge:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion != 'cancelled') }}          # FOLLOW-UP 65 item 6: a cancelled push run (the older push of a package pushed in parts) never starts a merge
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion != 'cancelled' && contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion)) }}          # FOLLOW-UP 65 item 6: a cancelled push run (the older push of a package pushed in parts) never starts a merge. AUDIT-FIX W22: only a Tests run that ENDED success or failure starts one (not cancelled, skipped, neutral or stale)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -178,6 +178,8 @@ jobs:
 
       - name: Save the data and give the verdict
         if: always()
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         shell: bash
         run: |
           # FOLLOW-UP 71 item 19: PASSED is printed only AFTER the save commit is verified on the remote; a no-op, a partial slice set or a failed download ends the run PARTLY or FAILED (exit status and summary agree)

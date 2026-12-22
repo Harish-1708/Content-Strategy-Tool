@@ -58,6 +58,8 @@ jobs:
 
       - name: Save the data
         if: always()
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         run: |
           git config user.name "ai-review-admin"
           git config user.email "ai-review-admin@users.noreply.github.com"

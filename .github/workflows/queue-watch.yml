@@ -126,11 +126,14 @@ jobs:
           lost="$(cat "$RUNNER_TEMP/qw/count.txt" 2>/dev/null || echo 0)"
           since="$(cat "$RUNNER_TEMP/qw/since.txt" 2>/dev/null || echo unknown)"
           again=""
-          # FOLLOW-UP 55 (Queue #6 lost 11 runs): a lost SCHEDULED run has no inputs, so it can be started again safely: once per workflow, at most 2 a day, only when no run of that workflow is waiting or running now.
+          # FOLLOW-UP 55 (Queue #6 lost 11 runs): a lost SCHEDULED run has no inputs, so it can be started again safely: once per workflow, only when no run of that workflow is waiting or running now.
+          # AUDIT-FIX W04 (Queue watch #18, 2026-12-21: two restarts 5 s apart into catalogue-data cancelled the waiting Provider health #32, then each other): at most ONE restart per Queue watch run, and only when NO run of the
+          # target's concurrency group (any workflow of that group, e.g. catalogue-data) is waiting (queued, waiting, pending, requested); a RUNNING holder is fine, because the group keeps one running and one waiting run.
+          . .github/scripts/group-of.sh
           n=0; : > "$RUNNER_TEMP/qw/restartfail.txt"; : > "$RUNNER_TEMP/qw/restartnote.txt"          # FOLLOW-UP 74 item 13: restartnote.txt says what was NOT started and why (the daily cap, a busy workflow), so a skipped restart is never silent
           while read -r wf; do
             [ -z "$wf" ] && continue
-            if [ "$n" -ge 2 ]; then echo "NOT STARTED AGAIN: $wf: the daily cap of 2 restarts was reached by earlier workflows in this list (start it by hand, one at a time)" >> "$RUNNER_TEMP/qw/restartnote.txt"; continue; fi
+            if [ "$n" -ge 1 ]; then echo "NOT STARTED AGAIN: $wf: the cap of 1 restart per Queue watch run was reached by an earlier workflow in this list (AUDIT-FIX W04: a second restart into the same shared queue cancels the first one while it waits; the next Queue watch run starts it, or start it by hand, one at a time)" >> "$RUNNER_TEMP/qw/restartnote.txt"; continue; fi
             # FOLLOW-UP 73 item 13: busy is read from EVERY waiting or running status, all pages (the old read looked at the newest 30 runs of any kind, so a busy workflow older than that was started a second time)
             busy=0; f0="$(api_failures)"
             for st in queued in_progress waiting pending requested; do
@@ -140,13 +143,26 @@ jobs:
             if [ "$(api_failures)" != "$f0" ]; then echo "NOT STARTED AGAIN: $wf: whether a run of it is waiting or running could not be read (a GitHub API call failed), so it was not started a second time blind" >> "$RUNNER_TEMP/qw/restartfail.txt"; continue; fi
             if [ "$busy" != "0" ]; then echo "NOT STARTED AGAIN: $wf: $busy run(s) of it are already waiting or running, so a second one was not started" >> "$RUNNER_TEMP/qw/restartnote.txt"; fi
             if [ "$busy" = "0" ]; then
-              if err="$(gh workflow run "$wf" 2>&1)"; then again="$again $wf;"; n=$((n + 1)); else echo "RESTART FAILED: $wf: gh workflow run said: $(printf '%s' "$err" | head -c 160 | tr '\n' ' ')" >> "$RUNNER_TEMP/qw/restartfail.txt"; fi
+              tg="$(group_of "$(grep -lx "name: $wf" .github/workflows/*.yml 2>/dev/null | head -1)" schedule)"; gwait=""          # AUDIT-FIX W04: the target's own concurrency group (a lost run here is always a scheduled one)
+              if [ "$tg" != "none" ]; then
+                f1="$(api_failures)"
+                for st in queued waiting requested pending; do          # AUDIT-FIX W04: every status a run waits in
+                  while IFS=$'\t' read -r qn qnum qev qbr; do
+                    [ -z "${qn:-}" ] && continue
+                    [ "$(group_of "$(grep -lx "name: $qn" .github/workflows/*.yml 2>/dev/null | head -1)" "${qev:-event}" "${qbr:-main}")" = "$tg" ] && gwait="$qn #$qnum ($qev, $st)"
+                  done < <(qapi "repos/$REPO/actions/runs?status=$st&per_page=100" --paginate --jq '.workflow_runs[] | [.name, .run_number, .event, .head_branch] | @tsv')
+                done
+                if [ "$(api_failures)" != "$f1" ]; then echo "NOT STARTED AGAIN: $wf: whether its queue (group $tg) already holds a waiting run could not be read (a GitHub API call failed), so it was not started blind (AUDIT-FIX W04)" >> "$RUNNER_TEMP/qw/restartfail.txt"; continue; fi
+              fi
+              if [ -n "$gwait" ]; then
+                echo "NOT STARTED AGAIN: $wf: its queue (group $tg) already holds a waiting run, $gwait; starting another now would cancel that waiting run (AUDIT-FIX W04). The next Queue watch run tries again." >> "$RUNNER_TEMP/qw/restartnote.txt"
+              elif err="$(gh workflow run "$wf" 2>&1)"; then again="$again $wf;"; n=$((n + 1)); else echo "RESTART FAILED: $wf: gh workflow run said: $(printf '%s' "$err" | head -c 160 | tr '\n' ' ')" >> "$RUNNER_TEMP/qw/restartfail.txt"; fi
             fi
           done < <(sort -u "$RUNNER_TEMP/qw/requeue.txt" 2>/dev/null)
           {
             echo "### Queue watch (last 48 hours, since $since)"
             if [ "$(list_fail)" != "0" ]; then echo "RESULT: PARTLY, NOT the expected result: the list of lost runs could not be read in full ($(list_fail) GitHub API call(s) failed): this is NOT 'no run was lost'."; QW_FAIL="$list_fail_file" api_partly_line; elif [ "$lost" = "0" ]; then echo "RESULT: no run was lost in the queue."; else echo "RESULT: $lost run(s) were lost in the queue (cancelled while waiting, nothing done, nothing saved)."; fi
-            if [ -n "$again" ]; then echo "STARTED AGAIN by this watcher (scheduled runs only, one per workflow):$again"; else echo "Started again by this watcher: none (a scheduled run is started again only when no run of that workflow is waiting or running)."; fi
+            if [ -n "$again" ]; then echo "STARTED AGAIN by this watcher (scheduled runs only, one per workflow):$again"; else echo "Started again by this watcher: none (a scheduled run is started again only when no run of that workflow is waiting or running, and no run of its queue group is waiting; at most one per Queue watch run)."; fi
             echo "Why runs are lost: workflows that write data share ONE queue (group catalogue-data) that holds one running and ONE waiting run; every further dispatch cancels the waiting one. Dispatch ONE workflow at a time; a person's dispatch cannot be restarted by this watcher because GitHub does not keep its inputs."
             if [ -s "$RUNNER_TEMP/qw/restartfail.txt" ]; then echo "RESULT PARTLY: a lost scheduled run could NOT be started again:"; cat "$RUNNER_TEMP/qw/restartfail.txt"; fi
             if [ -s "$RUNNER_TEMP/qw/restartnote.txt" ]; then echo "Not started again (said, not a failure):"; cat "$RUNNER_TEMP/qw/restartnote.txt"; fi

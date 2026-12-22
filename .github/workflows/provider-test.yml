@@ -66,6 +66,8 @@ jobs:
           exit "$code"
       - name: Save the day's AI usage (this one file and nothing else)
         if: always()
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         shell: bash
         run: |
           git config user.name "provider-test"

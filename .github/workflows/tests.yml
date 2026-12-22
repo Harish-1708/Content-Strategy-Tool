@@ -17,11 +17,11 @@ on:
         type: boolean
         default: false
       sabotage_full:
-        description: "Run EVERY sabotage check, split into 18 parallel slices (the first script has 1,884 entries, 1,879 of them run (5 retired), and needs hours)"
+        description: "Run EVERY sabotage check, split into 20 parallel slices (12 main + 8 observatory; at most 8 main and 4 observatory slices run at once) (the first script has 1,884 entries, 1,879 of them run (5 retired), and needs hours)"
         type: boolean
         default: false
       slices_at_once:
-        description: "Full sabotage only: how many slices of the 12-slice 'main' set run at the same time (default 8). The account runs about 20 jobs at once; the full run used to start 21 at the peak (1 test + 8 observatory + 12 main), so Collect, Catalogue and every other run waited for a runner for hours (Tests #1656 / Collect #120 / Tests #1661). 8 leaves about 3 runners free; 12 is the old, fastest and blocking setting"
+        description: "Full sabotage only: how many slices of the 12-slice 'main' set run at the same time (default 8). The account runs about 20 jobs at once; the full run used to start 21 at the peak (1 test + 8 observatory + 12 main), so Collect, Catalogue and every other run waited for a runner for hours (Tests #1656 / Collect #120 / Tests #1661). 8 leaves about 7 runners free now that the 8 observatory slices run at most 4 at once (AUDIT-FIX W11); 12 is the old, fastest and blocking setting"
         type: number
         default: 8
       chunks:
@@ -324,6 +324,7 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
+      max-parallel: 4          # AUDIT-FIX W11: the 8 observatory slices had no cap, so a full run held about 17 of the account's ~20 runners for hours (Collect's 5-second guard waited up to 147 min); 4 at once keeps the same 8 slices and coverage, with 1 test + 4 + 8 main = 13 runners at the peak
       matrix:
         chunk: ["1/8", "2/8", "3/8", "4/8", "5/8", "6/8", "7/8", "8/8"]          # FOLLOW-UP 58: 8 slices (it was 6 and slice 5 of Tests #1638 ran into the 330-minute limit); each bug is also tried against the test file that caught it first (tests/sabotage/catch_map.json)
     steps:
@@ -420,7 +421,7 @@ jobs:
           AT_ONCE: ${{ inputs.slices_at_once || 8 }}
         shell: bash
         run: |
-          echo "SLICES AT ONCE: $AT_ONCE of the 12 main slices run side by side (default 8; the Tests input slices_at_once raises or lowers it). TRADE-OFF: each running slice holds one runner for hours; the account runs about 20 jobs at once, and the full run also holds 1 test job and 8 observatory slices, so 8 leaves about 3 runners free for Collect, Catalogue and the other workflows; 12 finishes sooner but made those wait for hours (Tests #1656 / Collect #120). Raise it only when nothing else needs to run." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "SLICES AT ONCE: $AT_ONCE of the 12 main slices run side by side (default 8; the Tests input slices_at_once raises or lowers it). TRADE-OFF: each running slice holds one runner for hours; the account runs about 20 jobs at once, and the full run also holds 1 test job and up to 4 observatory slices at once (AUDIT-FIX W11: 8 slices, at most 4 at a time), so 8 leaves about 7 runners free for Collect, Catalogue and the other workflows; 12 finishes sooner but made those wait for hours (Tests #1656 / Collect #120). Raise it only when nothing else needs to run." | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:

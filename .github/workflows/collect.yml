@@ -575,6 +575,8 @@ jobs:
       - name: Save the PRIMARY result (before the secondary loop starts)
         id: saveprimary
         if: always()
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         continue-on-error: true          # FOLLOW-UP 53 gap 1: the primary result is committed on its own BEFORE the AI loop starts, so a hang, a job timeout or a cancel of the secondary loop can never lose it
         shell: bash
         run: |
@@ -601,6 +603,7 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}          # FOLLOW-UP 55 (Collect #110: 'YouTube source: not used', 'web source: not used'): the scout's fresh sources were never given their keys in this step, so it found 0 new
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           BRAND: ${{ inputs.brand }}
+          CONTENTINTEL_STEP_MINUTES: "25"          # AUDIT-FIX C09: this step's own limit (keep it equal to timeout-minutes above): the run keeps 5 minutes of it free for the save and the report
         run: |
           set +e
           args=(--brand all)
@@ -686,6 +689,8 @@ jobs:
 
       - name: Save the data
         if: always()
+        env:
+          CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
         shell: bash
         run: |
           git config user.name "catalogue-collect"
