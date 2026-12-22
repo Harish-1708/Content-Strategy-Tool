@@ -1,11 +1,11 @@
 {
- "ads": 1500,
- "at": "2026-12-21T15:06:39Z",
+ "ads": 1560,
+ "at": "2026-12-22T08:53:05Z",
  "by_basis": {},
  "lines": [
-  "Public engagement matched to 0 of 1500 ad(s) (0% coverage); a proxy only.",
-  "Why: 627 of the 1500 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; lululemon: 6 posts, median 1498 reactions / 1286.5 comments / 143 shares, 61 ad(s); swoveralls: 57 posts, median 108 reactions / 4 comments / 2 shares, 285 ad(s); gymshark: 6 posts, median 44 reactions / 3 comments / 1 shares, 120 ad(s); madepants: 3 posts, median 23 reactions / 15 comments / 0 shares, 139 ad(s); dollarshaveclub: 12 posts, median 2.5 reactions / 13 comments / 0 shares, 9 ad(s)",
+  "Public engagement matched to 0 of 1560 ad(s) (0% coverage); a proxy only.",
+  "Why: 650 of the 1560 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
+  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; lululemon: 6 posts, median 1498 reactions / 1286.5 comments / 143 shares, 65 ad(s); swoveralls: 57 posts, median 108 reactions / 4 comments / 2 shares, 296 ad(s); gymshark: 6 posts, median 44 reactions / 3 comments / 1 shares, 124 ad(s); madepants: 3 posts, median 23 reactions / 15 comments / 0 shares, 143 ad(s); dollarshaveclub: 12 posts, median 2.5 reactions / 13 comments / 0 shares, 9 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
@@ -15,7 +15,7 @@
  ],
  "page_level": [
   {
-   "ads": 61,
+   "ads": 65,
    "median_comments": 1286.5,
    "median_engagement": 4579.0,
    "median_reactions": 1498.0,
@@ -25,7 +25,7 @@
    "posts": 6
   },
   {
-   "ads": 285,
+   "ads": 296,
    "median_comments": 4,
    "median_engagement": 109,
    "median_reactions": 108,
@@ -35,7 +35,7 @@
    "posts": 57
   },
   {
-   "ads": 120,
+   "ads": 124,
    "median_comments": 3.0,
    "median_engagement": 61.0,
    "median_reactions": 44.0,
@@ -45,7 +45,7 @@
    "posts": 6
   },
   {
-   "ads": 139,
+   "ads": 143,
    "median_comments": 15,
    "median_engagement": 72,
    "median_reactions": 23,

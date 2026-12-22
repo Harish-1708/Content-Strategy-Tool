@@ -2,22 +2,22 @@
  "fashion": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-21"
+  "last": "2026-12-22"
  },
  "femalefashionadvice": {
-  "dropped": 28,
+  "dropped": 35,
   "kept": 0,
-  "last": "2026-12-21"
+  "last": "2026-12-22"
  },
  "malefashionadvice": {
-  "dropped": 30,
+  "dropped": 40,
   "kept": 0,
-  "last": "2026-12-21"
+  "last": "2026-12-22"
  },
  "streetwear": {
-  "dropped": 14,
+  "dropped": 21,
   "kept": 0,
-  "last": "2026-12-21"
+  "last": "2026-12-22"
  },
  "sustainablefashion": {
   "dropped": 0,

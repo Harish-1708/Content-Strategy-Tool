@@ -3,11 +3,11 @@
   "direction": "speeding up",
   "enough": true,
   "events": 513,
-  "momentum": 7.309,
-  "note": "speeding up: 401 event(s) in the last 2 weeks against 54 in the 2 before, over 6 week(s) of history",
-  "score": 0.96,
+  "momentum": 5.186,
+  "note": "speeding up: 362 event(s) in the last 2 weeks against 69 in the 2 before, over 6 week(s) of history",
+  "score": 0.933,
   "sites": 14,
-  "velocity": 46.943,
+  "velocity": 20.943,
   "weeks": 6
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
@@ -16,128 +16,128 @@
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "Carpe": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "Chubbies": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "Cozy Earth": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "Cuddle Clones": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "Dude Wipes": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "Savvyy": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "Sexy Little Robe": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "SnoozeBand": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "The Mitten State": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "The Oodie": {
-   "direction": "steady",
+   "direction": "slowing down",
    "enough": true,
-   "momentum": 1.036,
-   "note": "steady: 56 event(s) in the last 2 weeks against 54 in the 2 before, over 6 week(s) of history",
-   "score": 0.514,
-   "velocity": -1.829,
+   "momentum": 0.443,
+   "note": "slowing down: 26 event(s) in the last 2 weeks against 60 in the 2 before, over 6 week(s) of history",
+   "score": 0.214,
+   "velocity": -8.114,
    "weeks": 6
   },
   "X Suit": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "cava_athleisure": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   },
   "ogl_move": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 1
+   "weeks": 2
   }
  },
- "updated": "2026-12-21T15:10:54Z"
+ "updated": "2026-12-22T08:56:14Z"
 }
