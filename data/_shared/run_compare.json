@@ -150,5 +150,48 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-22T22:07:10Z",
+  "day": "2026-12-22",
+  "metrics": {
+   "kept": {
+    "taken": 0,
+    "kept": 11,
+    "examples": [
+     "Tom Holland cuddling puppies 🐶🐶🐶",
+     "Don’t listen to the box! Credit to theotherkendric on TikTo…",
+     "PowerPoint trick to make a stunning product introduction sl…"
+    ]
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-22T20:38:19Z",
+  "day": "2026-12-22",
+  "metrics": {
+   "primary": {
+    "taken": 123,
+    "kept": 41,
+    "examples": [
+     "defi_snacks: Cinderella's personality is so vivid and charm…",
+     "duderobe: So proud to partner with HDEX Sports Honoured to …",
+     "defi_snacks: How to buy the best protein powder!"
+    ]
+   },
+   "ai": {
+    "taken": 3,
+    "kept": 3,
+    "examples": [
+     "swoveralls: \"Persona 5: The Phantom X\" Version 4.7.2 \"Inter…",
+     "duderobe: The OneBagging Rotorhead: 15+ years of onebagging…",
+     "duderobe: Destiny 2 Update 9.7.0"
+    ]
+   }
+  }
  }
 ]

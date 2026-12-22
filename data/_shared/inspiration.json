@@ -194,6 +194,67 @@
    "adapted": {
     "swoveralls": {
      "claims_needed": [],
+     "concept": "Swoveralls Exhale Interview",
+     "cta": "Stay for the quiet; follow Swoveralls for more low-stakes, cozy moments.",
+     "hook": "The most relaxing Swoveralls slow-living break ever—watch a familiar face do one unexpectedly gentle thing while we ask the quietest questions.",
+     "moments": [
+      "Familiar face settles into a soft chair; close-up of hands slowly smoothing a folded blanket.",
+      "Whispered Q&A: What's one small thing that feels like an exhale? — cut to pouring warm water from a kettle into a cerami",
+      "Close-up of a cat being slowly petted; the cat leans in; breath and purr ASMR.",
+      "Familiar face sips through a straw, sets the mug down, and answers softly: Nothing urgent.",
+      "Final loop: hands rest on the blanket, mug steams, face relaxes; fade-out with a whispered That's the whole interview."
+     ],
+     "music_feel": "Lo-fi/ambient bed with soft acoustic guitar, minimal percussion, and gentle ASMR",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T22:07:10Z",
+   "id": "youtube-17a1d660",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.9,
+    "score": 0.81,
+    "trend": 0.7,
+    "trend_basis": "11,701,939 views",
+    "v": 2,
+    "verdict": "strong",
+    "why": "Perfectly mirrors the comfort and relaxation value proposition of DudeRobe and Swoveralls."
+   },
+   "mechanism": {
+    "emotion": "Cozy, soothing, low-arousal comfort and intimacy.",
+    "fit": 0.92,
+    "format": "Vertical short-form 'most relaxing interview ever' featuring a recognizable person doing slow, tactile, low-stakes actio",
+    "hook": "A bold calm promise—'most relaxing [category] ever'—paired with a familiar face doing something unexpectedly gentle.",
+    "music_feel": "Lo-fi or ambient bed with soft acoustic elements, minimal percussion, and ASMR t",
+    "occasions": [
+     "wind-down evenings",
+     "winter/hygge seasons",
+     "self-care Sundays",
+     "back-to-school stress relief",
+     "holiday cozy gifting",
+     "product launch unwind moments"
+    ],
+    "structure": "Hook/claim → montage of close-up sensory B-roll (touching, pouring, petting, sipping) → soft-spoken or whispered Q&A intercut with those actions → loopable, fade-out ending.",
+    "why": "The mechanism relies on a sensory framing and soft-spoken structure that any brand can replicate with its own spokesperson and tactile product moments instead of a celebrity and animals."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks is associated with snacks or snack breaks.; Defi Snacks offers a product that can be handled and turned in the hand.; The Defi Snacks product is suitable for a small, unhurried bite or taste.; The Defi Snacks product can produce a tiny crumb.",
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is associated with a cozy wind-down/slow-exhale experience"
+   ],
+   "signals": {
+    "comments": 3158,
+    "likes": 862293,
+    "views": 11701939
+   },
+   "source": "youtube",
+   "title": "Tom Holland cuddling puppies 🐶🐶🐶",
+   "url": "https://www.youtube.com/watch?v=CaRKq5vSOAw"
+  },
+  {
+   "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
      "concept": "Box Rebel",
      "cta": "Style it your way. Swoveralls.",
      "hook": "Don't listen to the box!",
@@ -5754,74 +5815,6 @@
    "source": "web",
    "title": "Nostalgia in Holiday Marketing: Is It Enough or Just a Trend?",
    "url": "https://www.facebook.com/WalkWest/videos/is-nostalgia-the-secret-ingredient-to-holiday-marketing-from-pradas-hand-drawn-c/1148178844612488/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Munchies",
-     "cta": "Gather your favorite Defi Snacks and relive the good times",
-     "hook": "Get cozy with the snacks that bring back memories",
-     "moments": [
-      "Laughing with friends over a bag of Defi Snacks at a backyard barbecue",
-      "Family road trips with Defi Snacks as the perfect companion",
-      "Late-night study sessions fueled by Defi Snacks",
-      "Defi Snacks as the star of a movie night",
-      "Childhood memories of Defi Snacks at the beach"
-     ],
-     "music_feel": "Cozy and upbeat",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Cozy Moments",
-     "cta": "Wrap yourself in comfort with Swoveralls",
-     "hook": "Get cozy with the moments that make life special",
-     "moments": [
-      "Lazy Sunday mornings in Swoveralls",
-      "Family game nights with Swoveralls on",
-      "Cozy nights by the fireplace in Swoveralls",
-      "Swoveralls for a relaxing day at home",
-      "Swoveralls for a fun movie night"
-     ],
-     "music_feel": "Cozy and uplifting",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "web-4e5f9032",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This nostalgic marathon/video montage format could work well for our audiences who value comfort and coziness, like those who buy DudeRobe and Swoveralls, by evoking a sense of warmth and nostalgia du"
-   },
-   "mechanism": {
-    "emotion": "Warmth and nostalgia",
-    "fit": 0.8,
-    "format": "Nostalgic marathon/video montage",
-    "hook": "Nostalgia and cozy atmosphere",
-    "music_feel": "Cozy and festive",
-    "occasions": [
-     "Christmas",
-     "Holidays",
-     "Winter"
-    ],
-    "structure": "Continuous 2-hour video with various nostalgic and decorating ideas",
-    "why": "The mechanism of using nostalgia and cozy atmosphere can be reused by any brand during holidays or winter seasons to create a warm and inviting atmosphere."
-   },
-   "not_adapted": [
-    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
-   ],
-   "signals": {},
-   "source": "web",
-   "title": "The MOST Nostalgic Christmas MARATHON",
-   "url": "https://www.youtube.com/watch?v=0ecLqQjQNIE"
   }
  ],
  "judged_this_run": 0,
@@ -5829,276 +5822,6 @@
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "pending": [
-  {
-   "mech": {
-    "emotion": "Wonder, playful empowerment, childlike imagination",
-    "fit": 0.92,
-    "format": "Kid-led POV transformation adventure where an everyday product acts as a magic trigger for quick costume/identity change",
-    "hook": "An ordinary snack (or product) unlocks a superhero transformation",
-    "music_feel": "Upbeat heroic cinematic with transformation whooshes and a triumphant beat drop",
-    "occasions": [
-     "back-to-school",
-     "snack time",
-     "birthday parties",
-     "movie premieres",
-     "holidays",
-     "summer",
-     "any 'power-up' moment"
-    ],
-    "structure": "Ordinary moment → product trigger → rapid montage of multiple transformations → hero solves a problem → return to normal with product in hand",
-    "why": "The mechanism swaps the specific hero and snack for any brand and any desired identity, making the 'ordinary object becomes extraordinary' template reusable across categories."
-   },
-   "ref": {
-    "id": "youtube-56bcdd4e",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "snack transformation video"
-    },
-    "signals": {
-     "likes": 67170,
-     "views": 119292054
-    },
-    "source": "youtube",
-    "text": "Andrea discovers a special way to become a superhero—by eating chips from a magical Pringles can! She transforms into Spider-Man, Hulk, and even Captain America, helping to stop Thanos from causing ch",
-    "title": "Andrea’s Superhero Snack Adventure! 🍏💪",
-    "url": "https://www.youtube.com/watch?v=0RmxJmUgm4Y"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful, whimsical, low-stakes spooky; safe-scary humor that feels cozy rather t",
-    "fit": 0.9,
-    "format": "Vertical short-form skit: cute kids in zombie makeup/costumes in a quick-cut, loopable video with on-screen text or voic",
-    "hook": "Absurd juxtaposition in the title/first frame: something scary (zombie babies) paired with something universally innocent and desirable (snacks), creating an im",
-    "music_feel": "Quirky upbeat track with light spooky flourishes (pizzicato strings, toy piano, ",
-    "occasions": [
-     "Halloween",
-     "spooky season",
-     "fall",
-     "snack/food promotions",
-     "costume events",
-     "trick-or-treat",
-     "back-to-school lunchboxes",
-     "birthday parties"
-    ],
-    "structure": "Setup (zombie babies appear menacingly) → beat of tension → reveal they only want snacks → cute/punchy resolution that invites a loop.",
-    "why": "The mechanism—cute/innocent subjects in an unexpected edgy aesthetic with a simple, universal desire—transfers to any product or season by swapping the costume and the object of desire."
-   },
-   "ref": {
-    "id": "youtube-6bf3fbe5",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "snack transformation video"
-    },
-    "signals": {
-     "comments": 4653,
-     "likes": 929844,
-     "views": 118760438
-    },
-    "source": "youtube",
-    "text": "#halloween #halloween2022 #spirithalloween #thatnateguyonyoutube #spooky #scary #zombiebabies",
-    "title": "ZOMBIE BABIES LOVE SNACKS!!",
-    "url": "https://www.youtube.com/watch?v=Yl_fUX_TliY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful nostalgia mixed with making-process satisfaction and indulgent reward.",
-    "fit": 0.9,
-    "format": "Short-form transformation DIY tutorial: a familiar character or object is remade into an unexpected edible/tangible vers",
-    "hook": "Visual promise of turning a well-known digital/iconic figure into a real-world snack, using an \"ultimate\" or \"epic\" claim to trigger curiosity and fandom recogn",
-    "music_feel": "Upbeat, whimsical, build-up-heavy track with a satisfying drop at the final reve",
-    "occasions": [
-     "gaming sessions",
-     "themed birthday parties",
-     "holiday treats",
-     "streamer watch parties",
-     "back-to-school snacks",
-     "fan tribute content"
-    ],
-    "structure": "Hook/reveal teaser → ingredients/tools → sequential transformation steps (molding, coloring, assembling) → final product close-up → tasting/usage moment.",
-    "why": "The \"transform a beloved icon into an unexpected physical product\" mechanism is brand-agnostic and works for any category that can show a making process and a payoff reveal."
-   },
-   "ref": {
-    "id": "youtube-576369dd",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "snack transformation video"
-    },
-    "signals": {
-     "comments": 3022,
-     "likes": 1146605,
-     "views": 85389772
-    },
-    "source": "youtube",
-    "text": "Welcome to our sweetest DIY adventure! In this video, we’re transforming the beloved world of Minecraft into delicious candy treats that every gamer will love. Join us as we guide you step-by-step thr",
-    "title": "Transforming Steve Minecraft into Epic Candy! The Ultimate Gamer Snack Recipe!",
-    "url": "https://www.youtube.com/watch?v=er4ccmi_c5k"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Frugal satisfaction, cozy curiosity, and guilt-free indulgence.",
-    "fit": 0.9,
-    "format": "Vertical short-form life-hack/recipe video under 60 seconds, text-overlay driven with satisfying close-ups and fast cuts",
-    "hook": "Counter-intuitive command (\"Stop Throwing Away Orange Peel!\") that reframes trash as treasure, plus a low-barrier promise (\"Only 2 Ingredients\").",
-    "music_feel": "Warm, whimsical acoustic or lo-fi beat with crisp ASMR-style crinkle/crunch soun",
-    "occasions": [
-     "sustainability/zero-waste moments",
-     "afternoon snack time",
-     "winter citrus season",
-     "budget-friendly cooking",
-     "homemade gift ideas",
-     "back-to-school lunchbox hacks"
-    ],
-    "structure": "Waste problem → unexpected solution → rapid ingredient/demo steps → satisfying payoff close-up → save/try CTA.",
-    "why": "The \"stop wasting X, make Y with two ingredients\" mechanism is subject-agnostic and works for any product or category that can be reframed as a hidden value or simple hack."
-   },
-   "ref": {
-    "id": "youtube-e2d41ae2",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "snack transformation video"
-    },
-    "signals": {
-     "comments": 32344,
-     "likes": 3768716,
-     "views": 76334566
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Stop Throwing Away Orange Peel! Make the Fondest Snack (Only 2 Ingredients)",
-    "url": "https://www.youtube.com/watch?v=L-mOHcyOkhE"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Mischievous anticipation mixed with vicarious discomfort and satisfaction—viewer",
-    "fit": 0.9,
-    "format": "Vertical short-form challenge video: a color-wheel grid of snack items presented as a progressive spice-level dare.",
-    "hook": "Title-card promise of \"Extreme Spicy Snacks\" arranged in a \"Color Wheel,\" with a fire emoji signaling pain/reward; a visually arresting rainbow of products invi",
-    "music_feel": "Tense, playful build-up with sharp stings or beat drops timed to each reaction; ",
-    "occasions": [
-     "Snack challenges",
-     "Party games",
-     "Late-night content",
-     "Spicy food trends",
-     "Holiday gatherings",
-     "Dare videos"
-    ],
-    "structure": "1) Reveal the full color-wheel layout; 2) Host moves clockwise (or by spice level) tasting each item; 3) Cut to immediate facial reaction after each bite; 4) Escalating intensity builds to the hottest",
-    "why": "The color-wheel-plus-progressive-reaction mechanism is subject-agnostic and can be reskinned for any brand by swapping products for shades, flavors, or price points while keeping the same escalating d"
-   },
-   "ref": {
-    "id": "youtube-dcccea6b",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "snack transformation video"
-    },
-    "signals": {
-     "comments": 4460,
-     "likes": 1119727,
-     "views": 60241359
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Extreme Spicy Snacks Color Wheel!? 🥵",
-    "url": "https://www.youtube.com/watch?v=xCm6unSeu6s"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Wonder and cozy delight—magic in the mundane, sensory anticipation",
-    "fit": 0.92,
-    "format": "Vertical short-form food/ritual video with magical VFX overlays (glowing trails, shimmer) and close-up ASMR-style visual",
-    "hook": "A familiar classic gets a “magic” upgrade—one stir of the spoon ignites glowing energy and shimmering flavor bursts",
-    "music_feel": "Whimsical, sparkling chimes and light percussion that swell with the stir, warm ",
-    "occasions": [
-     "holidays",
-     "seasonal transitions",
-     "festive gatherings",
-     "weekend cooking",
-     "date night",
-     "Ramadan/iftar",
-     "Diwali",
-     "Thanksgiving"
-    ],
-    "structure": "Establish the everyday ritual → introduce the magical trigger (stir/spice) → sensory explosion (glow, shimmer, burst) → reveal the transformed result",
-    "why": "Any brand can swap in a familiar product or routine, add a “magic” visual trigger and sparkling audio, and reuse the same wonder-driven structure across seasons."
-   },
-   "ref": {
-    "id": "youtube-3b8f15ab",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "seasonal snack visual effects"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 1,
-     "views": 241
-    },
-    "source": "youtube",
-    "text": "Experience a fresh take on a classic seasonal favorite as vibrant flavor bursts come to life in this reimagined culinary scene. Every stir of the spoon ignites a trail of glowing energy and shimmering",
-    "title": "🥗 Magic Spices Infuse This Guava Chaat",
-    "url": "https://www.youtube.com/watch?v=fVLkh8veLd8"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Cozy, soothing, low-arousal comfort and intimacy.",
-    "fit": 0.92,
-    "format": "Vertical short-form 'most relaxing interview ever' featuring a recognizable person doing slow, tactile, low-stakes actio",
-    "hook": "A bold calm promise—'most relaxing [category] ever'—paired with a familiar face doing something unexpectedly gentle.",
-    "music_feel": "Lo-fi or ambient bed with soft acoustic elements, minimal percussion, and ASMR t",
-    "occasions": [
-     "wind-down evenings",
-     "winter/hygge seasons",
-     "self-care Sundays",
-     "back-to-school stress relief",
-     "holiday cozy gifting",
-     "product launch unwind moments"
-    ],
-    "structure": "Hook/claim → montage of close-up sensory B-roll (touching, pouring, petting, sipping) → soft-spoken or whispered Q&A intercut with those actions → loopable, fade-out ending.",
-    "why": "The mechanism relies on a sensory framing and soft-spoken structure that any brand can replicate with its own spokesperson and tactile product moments instead of a celebrity and animals."
-   },
-   "ref": {
-    "id": "youtube-17a1d660",
-    "scout": {
-     "angle": "ASMR fabric rustle during a creepy office job interview",
-     "angle_key": "asmr fabric rustle during a creepy office job interview",
-     "lane": "transfer",
-     "parent": "",
-     "query": "ASMR robe interview"
-    },
-    "signals": {
-     "comments": 3158,
-     "likes": 862293,
-     "views": 11701939
-    },
-    "source": "youtube",
-    "text": "Tom Holland pets bunnies, drinks beer and tries ASMR in his Most Relaxing Interview Ever.",
-    "title": "Tom Holland cuddling puppies 🐶🐶🐶",
-    "url": "https://www.youtube.com/watch?v=CaRKq5vSOAw"
-   }
-  },
   {
    "mech": {
     "emotion": "Cozy intimacy, safety, low-stakes curiosity, and comfort—viewers feel cared for ",
@@ -11534,6 +11257,104 @@
  },
  "set_aside": [
   {
+   "id": "youtube-56bcdd4e",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks has a product that can be depicted as an eve",
+   "set_aside_at": "2026-12-22T22:07:10Z",
+   "source": "youtube",
+   "title": "Andrea’s Superhero Snack Adventure! 🍏💪",
+   "url": "https://www.youtube.com/watch?v=0RmxJmUgm4Y"
+  },
+  {
+   "id": "youtube-576369dd",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.3,
+    "score": 0.405,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-22T22:07:10Z",
+   "source": "youtube",
+   "title": "Transforming Steve Minecraft into Epic Candy! The Ultimate Gamer Snack Recipe!",
+   "url": "https://www.youtube.com/watch?v=er4ccmi_c5k"
+  },
+  {
+   "id": "youtube-dcccea6b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.4,
+    "score": 0.4,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-22T22:07:10Z",
+   "source": "youtube",
+   "title": "Extreme Spicy Snacks Color Wheel!? 🥵",
+   "url": "https://www.youtube.com/watch?v=xCm6unSeu6s"
+  },
+  {
+   "id": "youtube-3b8f15ab",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.4,
+    "score": 0.385,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-22T22:07:10Z",
+   "source": "youtube",
+   "title": "🥗 Magic Spices Infuse This Guava Chaat",
+   "url": "https://www.youtube.com/watch?v=fVLkh8veLd8"
+  },
+  {
+   "id": "web-4e5f9032",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T22:07:10Z",
+   "source": "web",
+   "title": "The MOST Nostalgic Christmas MARATHON",
+   "url": "https://www.youtube.com/watch?v=0ecLqQjQNIE"
+  },
+  {
+   "id": "youtube-e2d41ae2",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.7,
+    "score": 0.67,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T22:07:10Z",
+   "source": "youtube",
+   "title": "Stop Throwing Away Orange Peel! Make the Fondest Snack (Only 2 Ingredients)",
+   "url": "https://www.youtube.com/watch?v=L-mOHcyOkhE"
+  },
+  {
+   "id": "youtube-6bf3fbe5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.5,
+    "score": 0.59,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 83 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T22:07:10Z",
+   "source": "youtube",
+   "title": "ZOMBIE BABIES LOVE SNACKS!!",
+   "url": "https://www.youtube.com/watch?v=Yl_fUX_TliY"
+  },
+  {
    "id": "youtube-8ee81779",
    "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are crispy; Defi Snacks have a fluffy core; ",
    "set_aside_at": "2026-12-22T12:44:41Z",
@@ -15703,21 +15524,6 @@
    "source": "archive",
    "title": "AudGram Review: I Used it for 7 Days (My Results)",
    "url": "https://www.reddit.com/r/ShareAiPrompts/comments/1tyd4wd/audgram_review_i_used_it_for_7_days_my_results/"
-  },
-  {
-   "id": "archive-15",
-   "marketing": {
-    "creative": true,
-    "originality": 0.55,
-    "resonance": 0.35,
-    "score": 0.421,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.35 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Sideshow Quiz: Which Iconic Summer Blockbuster Are You?",
-   "url": "https://www.reddit.com/r/LetYourGeekSideshow/comments/1ufh99n/sideshow_quiz_which_iconic_summer_blockbuster_are/"
   }
  ],
  "tuning": {
@@ -16037,6 +15843,21 @@
      "p25": 0.65,
      "p75": 0.725
     }
+   },
+   {
+    "at": "2026-12-22T22:07:10Z",
+    "judged": 3,
+    "kept": 3,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {
+     "max": 0.81,
+     "median": 0.67,
+     "min": 0.59,
+     "n": 3,
+     "p25": 0.59,
+     "p75": 0.81
+    }
    }
   ],
   "line": 0.46,
@@ -16045,5 +15866,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-22T12:44:41Z"
+ "updated_at": "2026-12-22T22:07:10Z"
 }

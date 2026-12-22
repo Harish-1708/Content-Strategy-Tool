@@ -6,6 +6,13 @@
    "new": 13,
    "spent": 33,
    "when": "2026-12-19T13:34:08Z"
+  },
+  {
+   "asked": 60,
+   "kept": 18,
+   "new": 46,
+   "spent": 60,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "collect/clockworks/tiktok-scraper": [
@@ -15,6 +22,22 @@
    "new": 22,
    "spent": 54,
    "when": "2026-12-19T13:34:08Z"
+  },
+  {
+   "asked": 60,
+   "kept": 6,
+   "new": 23,
+   "spent": 60,
+   "when": "2026-12-22T20:38:19Z"
+  }
+ ],
+ "collect/trudax/reddit-scraper-lite": [
+  {
+   "asked": 50,
+   "kept": 0,
+   "new": 0,
+   "spent": 50,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "method/PRIMARY (collectors and fixed methods)": [
@@ -94,6 +117,13 @@
    "new": 15,
    "spent": 57,
    "when": "2026-12-22T08:21:52Z"
+  },
+  {
+   "asked": 170,
+   "kept": 41,
+   "new": 41,
+   "spent": 170,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "method/SECONDARY (AI loop)": [
@@ -173,6 +203,13 @@
    "new": 0,
    "spent": 0,
    "when": "2026-12-22T08:21:52Z"
+  },
+  {
+   "asked": 3,
+   "kept": 3,
+   "new": 3,
+   "spent": 0,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "route/defi_snacks/collector: facebook via browser": [
@@ -205,6 +242,13 @@
    "new": 1,
    "spent": 1,
    "when": "2026-12-19T15:07:41Z"
+  },
+  {
+   "asked": 23,
+   "kept": 10,
+   "new": 10,
+   "spent": 23,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "route/defi_snacks/collector: meta_ads via browser": [
@@ -214,6 +258,13 @@
    "new": 3,
    "spent": 15,
    "when": "2026-12-19T13:34:08Z"
+  },
+  {
+   "asked": 4,
+   "kept": 2,
+   "new": 2,
+   "spent": 4,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "route/defi_snacks/collector: reddit via archive": [
@@ -248,6 +299,15 @@
    "when": "2026-12-19T13:34:08Z"
   }
  ],
+ "route/defi_snacks/collector: tiktok via browser": [
+  {
+   "asked": 14,
+   "kept": 3,
+   "new": 3,
+   "spent": 14,
+   "when": "2026-12-22T20:38:19Z"
+  }
+ ],
  "route/duderobe/collector: facebook via browser": [
   {
    "asked": 1,
@@ -269,6 +329,13 @@
    "new": 0,
    "spent": 2,
    "when": "2026-12-22T08:21:52Z"
+  },
+  {
+   "asked": 1,
+   "kept": 0,
+   "new": 0,
+   "spent": 1,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "route/duderobe/collector: instagram via apify": [
@@ -280,6 +347,15 @@
    "when": "2026-12-19T13:34:08Z"
   }
  ],
+ "route/duderobe/collector: instagram via browser": [
+  {
+   "asked": 30,
+   "kept": 11,
+   "new": 11,
+   "spent": 30,
+   "when": "2026-12-22T20:38:19Z"
+  }
+ ],
  "route/duderobe/collector: meta_ads via browser": [
   {
    "asked": 2,
@@ -287,6 +363,13 @@
    "new": 1,
    "spent": 2,
    "when": "2026-12-19T13:34:08Z"
+  },
+  {
+   "asked": 3,
+   "kept": 2,
+   "new": 2,
+   "spent": 3,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "route/duderobe/collector: tiktok via apify": [
@@ -296,6 +379,13 @@
    "new": 3,
    "spent": 11,
    "when": "2026-12-19T13:34:08Z"
+  },
+  {
+   "asked": 12,
+   "kept": 5,
+   "new": 5,
+   "spent": 12,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "route/swoveralls/collector: facebook via browser": [
@@ -333,6 +423,22 @@
    "new": 0,
    "spent": 1,
    "when": "2026-12-22T08:21:52Z"
+  },
+  {
+   "asked": 4,
+   "kept": 1,
+   "new": 1,
+   "spent": 4,
+   "when": "2026-12-22T20:38:19Z"
+  }
+ ],
+ "route/swoveralls/collector: instagram via apify": [
+  {
+   "asked": 21,
+   "kept": 6,
+   "new": 6,
+   "spent": 21,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "route/swoveralls/collector: instagram via browser": [
@@ -351,6 +457,15 @@
    "new": 1,
    "spent": 3,
    "when": "2026-12-22T08:21:52Z"
+  }
+ ],
+ "route/swoveralls/collector: tiktok via apify": [
+  {
+   "asked": 11,
+   "kept": 1,
+   "new": 1,
+   "spent": 11,
+   "when": "2026-12-22T20:38:19Z"
   }
  ],
  "route/swoveralls/collector: tiktok via browser": [
