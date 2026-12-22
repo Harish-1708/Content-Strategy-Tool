@@ -1,11 +1,11 @@
 {
- "ads": 1031,
- "at": "2026-12-22T08:53:05Z",
+ "ads": 1091,
+ "at": "2026-12-22T21:18:58Z",
  "by_basis": {},
  "lines": [
-  "Public engagement matched to 0 of 1031 ad(s) (0% coverage); a proxy only.",
-  "Why: 299 of the 1031 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 4 Page(s) have both ads and 3+ collected posts; barefootdreams: 15 posts, median 11 reactions / 1 comments / 1 shares, 87 ad(s); cozyearth: 9 posts, median 8 reactions / 9 comments / 2 shares, 79 ad(s); chubbies: 18 posts, median 6 reactions / 0 comments / 0 shares, 73 ad(s); duderobe: 16 posts, median 2.5 reactions / 1 comments / 0 shares, 44 ad(s)",
+  "Public engagement matched to 0 of 1091 ad(s) (0% coverage); a proxy only.",
+  "Why: 322 of the 1091 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
+  "Page-level signal (not a per-ad match): 4 Page(s) have both ads and 3+ collected posts; barefootdreams: 15 posts, median 11 reactions / 1 comments / 1 shares, 92 ad(s); cozyearth: 9 posts, median 8 reactions / 9 comments / 2 shares, 85 ad(s); chubbies: 18 posts, median 6 reactions / 0 comments / 0 shares, 79 ad(s); duderobe: 16 posts, median 2.5 reactions / 1 comments / 0 shares, 50 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
  ],
@@ -15,7 +15,7 @@
  ],
  "page_level": [
   {
-   "ads": 87,
+   "ads": 92,
    "median_comments": 1,
    "median_engagement": 16,
    "median_reactions": 11,
@@ -25,7 +25,7 @@
    "posts": 15
   },
   {
-   "ads": 79,
+   "ads": 85,
    "median_comments": 9,
    "median_engagement": 34,
    "median_reactions": 8,
@@ -35,7 +35,7 @@
    "posts": 9
   },
   {
-   "ads": 73,
+   "ads": 79,
    "median_comments": 0.0,
    "median_engagement": 7.0,
    "median_reactions": 6.0,
@@ -45,7 +45,7 @@
    "posts": 18
   },
   {
-   "ads": 44,
+   "ads": 50,
    "median_comments": 1.0,
    "median_engagement": 6.5,
    "median_reactions": 2.5,

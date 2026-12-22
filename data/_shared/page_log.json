@@ -1,8 +1,8 @@
 {
  "cursor": {
-  "instagram": 75,
-  "meta_ads": 842,
-  "tiktok": 123
+  "instagram": 77,
+  "meta_ads": 872,
+  "tiktok": 125
  },
  "days": {
   "2026-12-07": {
@@ -64,20 +64,13 @@
    "tiktok": 2
   },
   "2026-12-22": {
-   "instagram": 2,
-   "meta_ads": 15,
-   "tiktok": 2
+   "instagram": 4,
+   "meta_ads": 45,
+   "tiktok": 4
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-12T07:02:45Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 55/100: sassisammi68 Who’s that girl 🧒—⁉️in overalls —-well—surprised I…",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-13T06:59:13Z",
     "by": "collect",
@@ -140,37 +133,16 @@
     "detail": "Collect read 2 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-22T20:38:22Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ],
   "meta_ads": [
-   {
-    "at": "2026-12-16T10:52:42Z",
-    "by": "collect",
-    "detail": "Collect read 6 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-16T10:52:42Z",
-    "by": "collect",
-    "detail": "Collect read 10 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-19T02:39:53Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-19T02:39:53Z",
-    "by": "collect",
-    "detail": "Collect read 8 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
    {
     "at": "2026-12-19T13:34:09Z",
     "by": "collect",
@@ -212,16 +184,37 @@
     "detail": "Collect read 8 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-22T20:38:22Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-22T20:38:22Z",
+    "by": "collect",
+    "detail": "Collect read 9 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-22T20:38:22Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-22T20:38:22Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ],
   "tiktok": [
-   {
-    "at": "2026-12-12T07:02:45Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 64/100: yami_rgz1 querían niña sin celular 🤣@Cristina.Rodríguez",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-13T06:59:13Z",
     "by": "collect",
@@ -284,31 +277,38 @@
     "detail": "Collect read 2 page(s)",
     "pages": 0,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-22T20:38:22Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ]
  },
  "last": {
-  "instagram": "2026-12-22T08:21:55Z",
-  "meta_ads": "2026-12-22T08:21:55Z",
-  "tiktok": "2026-12-22T08:21:55Z"
+  "instagram": "2026-12-22T20:38:22Z",
+  "meta_ads": "2026-12-22T20:38:22Z",
+  "tiktok": "2026-12-22T20:38:22Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-22T08:21:55Z",
+   "at": "2026-12-22T20:38:22Z",
    "by": "collect",
    "detail": "Collect read 2 page(s)",
    "pages": 0,
    "state": "ok"
   },
   "meta_ads": {
-   "at": "2026-12-22T08:21:55Z",
+   "at": "2026-12-22T20:38:22Z",
    "by": "collect",
-   "detail": "Collect read 8 page(s)",
+   "detail": "Collect read 7 page(s)",
    "pages": 0,
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-22T08:21:55Z",
+   "at": "2026-12-22T20:38:22Z",
    "by": "collect",
    "detail": "Collect read 2 page(s)",
    "pages": 0,

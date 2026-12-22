@@ -1,8 +1,8 @@
 {
- "at": "2026-12-22T08:53:05Z",
+ "at": "2026-12-22T21:18:58Z",
  "label": "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed",
  "lines": [
-  "Per-ad matching is too thin to learn from (7 of 1275 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Per-ad matching is too thin to learn from (9 of 1335 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
   "Own Page (defisnacks, 53 posts): median 12 reactions / 2 comments / 1 shares; the strongest compared Page (chobani, 5 posts) has a median of 99 reactions, so the own Page sits below it.",
   "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 65 against 403 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts."
@@ -19,7 +19,7 @@
    "posts": 5
   },
   {
-   "ads": 17,
+   "ads": 21,
    "median_comments": 0.0,
    "median_engagement": 33.0,
    "median_reactions": 30.5,
@@ -40,9 +40,9 @@
   "posts": 53
  },
  "per_ad": {
-  "ads": 1275,
-  "matched": 7,
-  "share": 0.0055,
+  "ads": 1335,
+  "matched": 9,
+  "share": 0.0067,
   "thin": true
  },
  "retention": {}
