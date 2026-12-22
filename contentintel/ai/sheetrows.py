@@ -1,8 +1,11 @@
 """The AI Gateway Health tab: one row per provider that is switched on or has been used, showing free quota used, failures, last success, any rest period,
 and (for Claude) spending against the caps. It is the same on every brand's sheet, like Collector Health."""
+import os
+
 TAB = "AI Gateway Health"
+# AUDIT-FIX S08: failure_rate_this_month (failures / requests this month, a percent) stands beside the two counts it is made of.
 COLUMNS = ["provider", "label", "status", "cost", "data_classes", "approved_models", "requests_today", "daily_limit", "left_today", "requests_this_month", "failures_this_month",
-           "tokens_today", "spend_this_month_usd", "last_success", "last_error", "resting_until", "terms", "note"]
+           "failure_rate_this_month", "tokens_today", "spend_this_month_usd", "last_success", "last_error", "resting_until", "terms", "note"]
 
 
 def _month(usage, pid, now):
@@ -15,10 +18,29 @@ def _month(usage, pid, now):
     return req, fail, round(spend, 4)
 
 
-def rows(registry, usage, health_state, now):
+def failure_rate(requests, failures):
+    """AUDIT-FIX S08: failures_this_month / requests_this_month as a percent with one decimal ("12.5%"), or "" when nothing was asked this month."""
+    return f"{100.0 * failures / requests:.1f}%" if requests else ""
+
+
+def key_missing(provider, environ):
+    """AUDIT-FIX S08: True when the provider needs a key (credentials.env in ai_providers.yaml) and this run's environment holds none it can use: every name for a gateway provider (as gateway._credential
+    reads them), any one of them for a direct provider (as the client set-up reads them), never for a keyless one. Only read, never changes routing."""
+    names = tuple(provider.credential_env or ())
+    if not names or (provider.direct or {}).get("keyless"):
+        return False
+    have = [bool(str(environ.get(n, "") or "").strip()) for n in names]
+    return not (any(have) if provider.direct else all(have))
+
+
+def rows(registry, usage, health_state, now, environ=None):
     """{provider id: row}. Order: Claude first, then the rest by name."""
     state = (health_state or {}).get("routes", {})
     out = {}
+    environ = os.environ if environ is None else environ
+    # AUDIT-FIX S08: a provider whose key secret is empty is shown as "no key", not "ready". That can only be judged in a run that was given the AI secrets (at least one provider's key is set): a run
+    # given none of them (the Sheets-only workflow) cannot tell a missing secret from one it was not passed, so the status is left as it was and the note says the key was not checked.
+    keys_given = any(str(environ.get(n, "") or "").strip() for p in registry.providers.values() for n in (p.credential_env or ()))
     for pid, p in sorted(registry.providers.items(), key=lambda kv: (kv[0] != "claude", kv[0])):
         req_m, fail_m, spend_m = _month(usage, pid, now)
         if not p.enabled and not req_m:
@@ -45,19 +67,26 @@ def rows(registry, usage, health_state, now):
             note.append("called directly, not through the gateway")
         if resting:
             note.append("resting: " + str(pause.get("message", ""))[:120])
+        no_key = bool(p.enabled and not p.retired and keys_given and key_missing(p, environ))
+        if no_key:
+            note.append("no key: the secret " + " / ".join(p.credential_env) + " is empty in this run, so the router cannot call it until it is added")
+        elif p.enabled and not p.retired and not keys_given and p.credential_env and not (p.direct or {}).get("keyless"):
+            note.append("key not checked: this run was given no AI secrets")
         out[pid] = {"provider": pid, "label": p.label, "status": "retired" if p.retired else ("resting" if resting else ("ready" if p.enabled else "off")), "cost": "paid, capped" if p.paid else "free",
                     "data_classes": ", ".join(p.approved_classes) or "none", "approved_models": sum(1 for m in p.models if m.approved), "requests_today": today["requests"],
                     "daily_limit": daily, "left_today": (max(0, daily - today["requests"]) if daily is not None else None), "requests_this_month": req_m, "failures_this_month": fail_m,
-                    "tokens_today": today["tokens_in"] + today["tokens_out"], "spend_this_month_usd": spend_m, "last_success": entry.get("last_success") or "",
+                    "failure_rate_this_month": failure_rate(req_m, fail_m), "tokens_today": today["tokens_in"] + today["tokens_out"], "spend_this_month_usd": spend_m, "last_success": entry.get("last_success") or "",
                     "last_error": ((entry.get("last_error") or {}).get("code", "") + (" at " + (entry.get("last_error") or {}).get("at", "")[:16] if entry.get("last_error") else "")).strip(),
                     "resting_until": resting, "terms": p.terms.get("status", ""), "note": "; ".join(note)}
+        if no_key and out[pid]["status"] == "ready":                                          # AUDIT-FIX S08: switched on, but its key secret is empty: it cannot be called, so it is not "ready"
+            out[pid]["status"] = "no key"
     return out
 
 
-def tab(registry, usage, health_state, now):
+def tab(registry, usage, health_state, now, environ=None):
     """The tab appears once the AI layer has actually been used (a call recorded, or a provider's health seen), like Collector Health: no activity, no tab."""
     ever_used = bool(usage.data["days"]) or any(k.startswith("ai:") for k in (health_state or {}).get("routes", {}))
     if not ever_used:
         return None
-    data = rows(registry, usage, health_state, now)
+    data = rows(registry, usage, health_state, now, environ)
     return {"title": TAB, "columns": COLUMNS, "rows_by_key": data, "key_col": "provider", "starter_manual": []} if data else None

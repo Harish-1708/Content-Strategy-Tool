@@ -398,6 +398,7 @@ def run_health(router, lanes, registry, *, probes, discovered, now, cfg, health_
     if new_lists:
         rankings = json.loads(json.dumps(prev_rank)) if prev_rank else {"jobs": {}}
         rankings.setdefault("jobs", {})
+        rankings["jobs_retest"] = rk.retest_jobs(prev_rank, {}, now)                    # AUDIT-FIX C14: the pool retest's own lists are kept (in their own key) before the health run replaces `jobs` entries
         by = {n: {(r["provider"], r["model"]): (s, pr) for s, r, pr in rows} for n, rows in scored.items()}
         for n, keys in new_lists.items():
             rankings["jobs"][n] = {"ranking": [{"provider": k[0], "model": k[1], "passes": 1, "runs": 1, "mean_score": round(by[n][k][0], 3), "median_ms": by[n][k][1]["ms"]} for k in keys if k in by[n]],

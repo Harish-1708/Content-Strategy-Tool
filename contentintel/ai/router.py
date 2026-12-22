@@ -24,7 +24,9 @@ from .pacing import Pacer
 
 CLAUDE = "claude"
 PACED = object()                         # a route that would have to wait for its provider's own limit: passed over, tried again only if nothing else answers
-TOO_BIG = re.compile(r"max[_ ]?(output[_ ]?)?tokens|maximum|too (large|long|many)|exceed|context length|out of range", re.I)
+# AUDIT-FIX C21: "answer too long" needs words about tokens, output or context length TOGETHER with exceed/maximum/too large; a bare "exceeded" or "maximum" is also what a quota or plan refusal says
+TOO_BIG = re.compile(r"max[_ ]?(output[_ ]?|completion[_ ]?|new[_ ]?)?tokens|context[_ ](length|window)|(tokens?|output|context|completion)\b[^.;]{0,40}?(too (large|long|many)|exceed|maximum|out of range)|(too (large|long|many)|exceed\w*|maximum)\b[^.;]{0,40}?\b(tokens?|output|context|completion)", re.I)
+QUOTA = re.compile(r"quota|current plan|your plan|billing|insufficient|credits?\b|rate[ _-]?limit|requests? per|per (day|minute|hour|month)|\b(tpd|rpd|tpm|rpm)\b|daily limit|monthly limit", re.I)      # AUDIT-FIX C21: a quota or plan message is never read as "answer too long"
 GONE = re.compile(r"model_not_found|not found or removed upstream|end of life|was retired|has been retired|no longer available|decommission|has been deprecated|Function '[^']*': Not found for account", re.I)
 CREDITS = re.compile(r"out_of_credits|add usage credits|usage credits|insufficient[_ ](credits|funds|balance)|payment required|credit balance", re.I)
 CREDITS_REST = 86400                     # a model that answers 'out of credits' is not asked again for a day. ONLY that model: a 402 on one model does not prove the provider's other models are out of credits, and only trying them tells us (owner, 14 Nov 2026)
@@ -46,6 +48,15 @@ def _stable_bucket(lane, item_ids, text, n):
     """Which of n buckets this output falls in. Stable across runs (Python's hash() is not), so sampling for review is reproducible."""
     digest = hashlib.sha256(json.dumps([lane, list(item_ids), text], ensure_ascii=False).encode("utf-8")).hexdigest()
     return int(digest[:8], 16) % n
+
+
+IMAGE_TOKENS = 1600                      # AUDIT-FIX C22: a picture counted as this many input tokens in the allowance estimate (a typical size for one image)
+
+
+def vision_content(prompt, images):
+    """AUDIT-FIX C22: the OpenAI-style content of one user message carrying text and pictures; `images` is a list of (media_type, bytes)."""
+    import base64
+    return [{"type": "text", "text": prompt}] + [{"type": "image_url", "image_url": {"url": f"data:{mt};base64,{base64.b64encode(raw).decode('ascii')}"}} for mt, raw in images]
 
 
 def build_prompt(instructions, context=()):
@@ -157,19 +168,22 @@ class Router:
 
     # ---- running --------------------------------------------------------------------------------------------------------------------
 
-    def run(self, lane_name, *, data_class, instructions, context=(), now, system="", item_ids=(), exclude_providers=()):
+    def run(self, lane_name, *, data_class, instructions, context=(), now, system="", item_ids=(), exclude_providers=(), images=()):
         lane = self.lanes[lane_name]
         dc.validate(data_class)
         base = {"lane": lane_name, "data_class": data_class, "attempts": [], "skipped": [], "route": None, "output": None, "text": "", "review_id": ""}
         if not dc.within(lane.max_data_class, data_class):
             return {**base, "status": "refused", "reason": f"the {lane_name} lane may carry {lane.max_data_class} data at most; this is {data_class}"}
         prompt = build_prompt(instructions, context)
+        est_in = max(1, (len(prompt) + len(system or "")) // 3) + IMAGE_TOKENS * len(images)      # AUDIT-FIX L09: the system prompt is part of what is sent, so it is part of the estimate
+        if images:
+            prompt = vision_content(prompt, images)                                              # AUDIT-FIX C22: text and pictures in one user message (only vision-capable routes are ever tried for such a lane)
         paced = []
         for route in self._routes(lane, now):
             if route["provider"] in exclude_providers:                  # a second opinion is never asked of the provider that gave the first one
                 base["skipped"].append({"provider": route["provider"], "reason": "not asked: it gave the first opinion"})
                 continue
-            ok, why = self._eligible(lane, route, data_class, now, est_in=max(1, len(prompt) // 3))
+            ok, why = self._eligible(lane, route, data_class, now, est_in=est_in)
             if not ok:
                 base["skipped"].append({"provider": route["provider"], "reason": why})
                 continue
@@ -191,14 +205,14 @@ class Router:
             return {**base, "status": "deferred", "reason": f"no provider that can do this job ({', '.join(lane.needs)}) was available: {len(incapable)} route(s) were skipped because they cannot do it and the others were unavailable; nothing was tried and nothing was guessed"}
         return {**base, "status": "deferred", "reason": "no route produced a usable answer; the task is deferred, nothing was guessed"}
 
-    def run_route(self, lane_name, route, *, instructions, context=(), now, system="", ignore_rests=False):
+    def run_route(self, lane_name, route, *, instructions, context=(), now, system="", ignore_rests=False, images=()):
         """One specific route, for evaluation and for the live check. The same eligibility, checks and recording apply (a live check passes ignore_rests so that every route is tried). Public data only."""
         lane = self.lanes[lane_name]
         base = {"lane": lane_name, "data_class": dc.PUBLIC, "attempts": [], "skipped": [], "route": None, "output": None, "text": "", "review_id": ""}
         ok, why = self._eligible(lane, route, dc.PUBLIC, now, ignore_rests=ignore_rests)
         if not ok:
             return {**base, "status": "skipped", "reason": why}
-        result = self._try(lane, route, system, build_prompt(instructions, context), now, base, patient=True)
+        result = self._try(lane, route, system, vision_content(build_prompt(instructions, context), images) if images else build_prompt(instructions, context), now, base, patient=True)        # AUDIT-FIX C22: a vision probe sends its picture
         if result is PACED:
             return {**base, "status": "skipped", "reason": "paced: no free slot at this provider within the longest wait"}
         if result is None:
@@ -227,7 +241,7 @@ class Router:
                     break
                 except Exception as exc:       # every failure of every client is classified; none can end the run
                     err = contract.classify_exception(exc)
-                    if err["code"] != contract.RATE_LIMITED and cap > MIN_CAP and TOO_BIG.search(str(err["message"])):
+                    if err["code"] != contract.RATE_LIMITED and cap > MIN_CAP and TOO_BIG.search(str(err["message"])) and not QUOTA.search(str(err["message"])):
                         cap = max(MIN_CAP, cap // 2)                      # the provider refused this much output: ask for less, remember it, and ask again
                         self.learned_caps[(pid, route["model"])] = cap
                         self.usage.record(provider, lane.name, now, ok=False, model=route["model"])          # FOLLOW-UP 76 (Groq): the refused request WAS a request at the provider: it counts toward the day and the model caps, as a failure

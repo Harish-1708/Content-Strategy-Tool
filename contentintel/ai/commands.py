@@ -422,7 +422,7 @@ def _rank(args, lanes, router, usage, review, health, store, now, mode, notes):
         path = Path(store.data_dir) / "_shared" / rk.RANKINGS_FILE
         previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"jobs": {}}
         merged = {**(previous.get("jobs") or {}), **{k: v for k, v in report.items() if v["ranking"]}}          # a job that measured nothing keeps its earlier measured order
-        rk.save(path, merged, now)
+        rk.save(path, merged, now, retest=rk.retest_jobs(previous, report, now))                       # AUDIT-FIX C14: the retest's own lists are kept apart, so the health run can no longer erase them
         print(f"AI rank: the measured order was written to {path} for: {', '.join(k for k, v in report.items() if v['ranking']) or 'no job'}")
     elif args.apply:
         print("AI rank: nothing could be measured (no provider answered), so no order was written and the seeded orders stay")

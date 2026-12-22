@@ -12,6 +12,12 @@ def _read(path):
         return {}
 
 
+def route_name(rank):
+    """AUDIT-FIX L10: one entry of a measured order as provider/model (the provider alone when the entry names no model)."""
+    provider, model = str(rank.get("provider") or ""), str(rank.get("model") or "")
+    return f"{provider}/{model}" if model else provider
+
+
 def job_lines(shared_dir, now):
     """['AI job <lane>: answered by <provider> (N of M calls) ...'] for every lane that was called today, best-used provider first."""
     usage = (_read(Path(shared_dir) / "ai_usage.json").get("days") or {}).get(str(now)[:10]) or {}
@@ -27,7 +33,8 @@ def job_lines(shared_dir, now):
         top = rows[0]
         job = (ranks.get("jobs") or {}).get(lane) or {}
         order = [r.get("provider") for r in job.get("ranking") or []]
-        why = (f"first in the order measured {str(job.get('generated_at') or ranks.get('measured_at') or '')[:10]} (" + " > ".join(order[:3]) + ")") if order and order[0] == top[0] \
+        shown = [route_name(r) for r in job.get("ranking") or []]                           # AUDIT-FIX L10: provider/model, so two models of one provider no longer read as a duplicate ("kilo > cloudflare > kilo")
+        why = (f"first in the order measured {str(job.get('generated_at') or ranks.get('measured_at') or '')[:10]} (" + " > ".join(shown[:3]) + ")") if order and order[0] == top[0] \
             else ("the measured order puts " + str(order[0]) + " first, but it did not answer most calls (a fallback took over)" if order else "no measured order for this job: the seeded order is used")
         fell = [f"{p} {v[0]}" for p, v in rows[1:]]
         claude = per[lane].get("claude")

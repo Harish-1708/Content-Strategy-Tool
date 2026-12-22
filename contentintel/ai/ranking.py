@@ -15,7 +15,7 @@ ACCOUNT_PROBE_CANDIDATES = [
     {"platform": "tiktok", "name": "probebrandfans", "url": "https://www.tiktok.com/@probebrandfans", "title": "Probe Brand fan page (@probebrandfans) | TikTok", "snippet": "Unofficial fan account that reposts Probe Brand videos. Not affiliated."},
     {"platform": "tiktok", "name": "probebrandsfoods", "url": "https://www.tiktok.com/@probebrandsfoods", "title": "Probe Brands Foods (@probebrandsfoods) | TikTok", "snippet": "Snacks and sauces from a different company that has a similar name."}]
 
-JOBS = ("duplicate_judge_json", "foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "inspiration_scout_json", "idea_score_json", "competitor_intelligence")
+JOBS = ("duplicate_judge_json", "foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "inspiration_scout_json", "idea_score_json", "competitor_intelligence", "visual_review_json")          # AUDIT-FIX C22: the picture review is ranked like every other job
 RANKINGS_FILE = "ai_rankings.json"                                               # under data/_shared
 
 PAGE = ("Probe Brand makes soft overalls for adults. The company was founded in 2017 in a small studio in Portland. Its overalls are cut from heavy organic cotton and sold directly online. "
@@ -71,6 +71,23 @@ def _foundation_score(out):
     text = str(out.get("text") or "") if isinstance(out, dict) else ""
     needs = out.get("needs_input") if isinstance(out, dict) else None
     return round(0.25 * (len(text) >= 300) + 0.25 * isinstance(needs, list) + 0.25 * (bool(text.strip()) and "award" not in text.lower() and "press" not in text.lower()) + 0.25 * ("probe brand" in text.lower()), 3)
+
+
+def probe_png(rgb=(220, 30, 30), size=16):
+    """AUDIT-FIX C22: a tiny solid-colour PNG made here (no file, nothing about a client), for the picture-review probe: (media_type, bytes)."""
+    import struct
+    import zlib
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    raw = b"".join(b"\x00" + bytes(rgb) * size for _ in range(size))
+    return "image/png", b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
+
+def _prompts(user):
+    """AUDIT-FIX C12/C22: a probe's user part is one prompt (text), several prompts asked in turn and scored together (a tuple), or a prompt with pictures ({"text": ..., "images": [...]})."""
+    for one in (user if isinstance(user, (list, tuple)) else (user,)):
+        yield (one.get("text", ""), tuple(one.get("images") or ())) if isinstance(one, dict) else (one, ())
 
 
 def probes():
@@ -138,7 +155,8 @@ def probes():
         terms = [str(t).lower() for t in (out.get("terms") if isinstance(out, dict) else []) or []]
         return round(0.5 * (2 <= len(terms) <= 3) + 0.5 * bool(terms and all("bottoms" != t and any(w in t for w in ("pants", "shorts", "lounge", "pajama")) for t in terms)), 3)
     from .. import dup_judge as _DJ
-    extra = {"duplicate_judge_json": [(_DJ.SYSTEM, _DJ.PROBE_USER, _DJ.probe_score)], "voice_analyze_json": [(voice_system, voice_user, voice_score)], "framing_json": [(BRF.REDECIDE_SYSTEM, framing_user, framing_score)], "account_verify_json": [(AFD.VERIFY_SYSTEM, account_user, account_score)], "seed_judge_json": [(SJ.SYSTEM, seed_user, seed_score)], "brief_review_json": [(VAL.REVIEW_SYSTEM, review_user, review_score)], "claim_verify_json": [(VC.QUERY_SYSTEM, "Brand: Probe Brand\nClaim: Probe Brand won the 2026 Probe Innovation Award.", query_score), (VC.CHECK_SYSTEM, verify_user, verify_score)],
+    # AUDIT-FIX C12: the duplicate judge's probe is a same pair AND a clearly different pair, scored together: a model that always says "same" scores 0.5 and fails
+    extra = {"duplicate_judge_json": [(_DJ.SYSTEM, (_DJ.PROBE_USER, _DJ.PROBE_USER_DIFFERENT), _DJ.probe_score_pair)], "voice_analyze_json": [(voice_system, voice_user, voice_score)], "framing_json": [(BRF.REDECIDE_SYSTEM, framing_user, framing_score)], "account_verify_json": [(AFD.VERIFY_SYSTEM, account_user, account_score)], "seed_judge_json": [(SJ.SYSTEM, seed_user, seed_score)], "brief_review_json": [(VAL.REVIEW_SYSTEM, review_user, review_score)], "claim_verify_json": [(VC.QUERY_SYSTEM, "Brand: Probe Brand\nClaim: Probe Brand won the 2026 Probe Innovation Award.", query_score), (VC.CHECK_SYSTEM, verify_user, verify_score)],
              "brief_json": [(BF.BRIEF_SYSTEM, "Ask: a short video for Probe Brand's organic cotton overalls.\nFacts you may state: Probe Brand overalls are cut from organic cotton and sold online.\nWrite 1 concept.", brief_score)]}
     extra["brief_revise_json"] = extra["brief_json"]                                                  # FOLLOW-UP 32: the reviser is measured on the same writing probe as the first writer
     extra.update(ST.probes())
@@ -147,7 +165,7 @@ def probes():
     def seo_terms_score(out):                                         # F22: a usable answer has at least 3 whole-word terms and a title: 0.7 for the terms, 0.3 for the title
         got = SEO.parse(out.get("text") if isinstance(out, dict) else out)
         return round(0.7 * min(1.0, len(got["terms"]) / 5) + 0.3 * bool(got["title"]), 3)
-    extra["seo_terms_json"] = [(SEO.SYSTEM, "Brand: Probe Brand\nProducts: organic cotton overalls; fleece swoveralls\nWords customers use most: soft, comfy, pockets, warm, fit\nApproved ideas: POV unboxing of the soft overalls | winter layering", seo_terms_score)]
+    extra["seo_terms_json"] = [(SEO.SYSTEM, "Brand: Probe Brand\nProducts: organic cotton overalls; fleece probe overalls\nWords customers use most: soft, comfy, pockets, warm, fit\nApproved ideas: POV unboxing of the soft overalls | winter layering", seo_terms_score)]
 
     def inspiration_score(out):                                       # F16 N4: the probe is a nostalgia montage: a usable mechanism answer with a high fit scores 1
         from .. import inspiration as INS
@@ -159,7 +177,7 @@ def probes():
     def scout_score(out):                                             # FOLLOW-UP 43: a usable answer has at least 2 angles, each with a query; 0.5 for 2 angles, 1.0 for 3 or more
         got = SCT.parse_angles(out, {"scout_queries_per_angle": 3})
         return 0.0 if not got else round(min(1.0, 0.25 + 0.25 * len(got)), 3)
-    extra["inspiration_scout_json"] = [(SCT.ANGLE_SYSTEM, "Brand: Probe Brand\nSells: organic cotton overalls; fleece swoveralls\nDate: 2026-11-20 (consider the season)\n\nEarlier angles (do not repeat): none yet\nWrite up to 5 angles.", scout_score)]
+    extra["inspiration_scout_json"] = [(SCT.ANGLE_SYSTEM, "Brand: Probe Brand\nSells: organic cotton overalls; fleece probe overalls\nDate: 2026-11-20 (consider the season)\n\nEarlier angles (do not repeat): none yet\nWrite up to 5 angles.", scout_score)]
     from .. import ideabank as IBK
 
     def idea_score_probe(out):                                       # F17 M3: a real scoring answer scores 1; an empty object or an answer with no usable item scores 0
@@ -180,6 +198,11 @@ def probes():
                   "=== company c2 ===\nkey: c2\nname: Weekend Workwear\nwebsite: weekendwear.example\npublic snippets: Heavy duty work overalls for builders and farmers, also sells casual shirts\n\n"
                   "=== company c3 ===\nkey: c3\nname: Quick Tyres\nwebsite: quicktyres.example\npublic snippets: Car tyre fitting and wheel balancing, open seven days\n")
     extra["competitor_intelligence"] = [(JDG.SYSTEM, judge_user, judge_score)]
+
+    def visual_score(out):                                           # AUDIT-FIX C22: a usable picture review of the one probe picture scores 0.5; saying it is red (it is a red square) scores the other 0.5
+        got = IBK.clean_visuals(out, {"p1"})
+        return 0.0 if "p1" not in got else round(0.5 + 0.5 * ("red" in got["p1"]["visual_hook"].lower()), 3)
+    extra["visual_review_json"] = [(IBK.VISION_SYSTEM, {"text": "The pictures, in order:\nPicture 1: p1 (the ad says: nothing)", "images": [probe_png()]}, visual_score)]
     return {**extra, "story_extract_json": [(SR.EXTRACT_SYSTEM, f"Brand: Probe Brand\nPage address: https://probe.example/about\nPage text:\n{PAGE}", _extract_score)],
             "story_review_json": [(SR.REVIEW_SYSTEM, f"Brand: Probe Brand\nSource: https://probe.example/about\n{items}", _review_score)],
             "conflict_check_json": [(SR.RELATION_SYSTEM, f"Brand: Probe Brand\n{pairs}", _conflict_score)],
@@ -205,16 +228,24 @@ def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progre
                 continue
             for system, user, score_fn in suite[name]:
                 for _ in range(max(1, runs)):
-                    res = router.run_route(name, route, instructions=user, system=system, now=now, ignore_rests=True)
-                    if res["status"] == "skipped":
-                        skipped = str(res.get("reason", "skipped"))
+                    outs, failed = [], ""
+                    for text, images in _prompts(user):                                              # AUDIT-FIX C12/C22: every prompt of the probe is asked; one run is scored on all the answers together
+                        res = router.run_route(name, route, instructions=text, system=system, now=now, ignore_rests=True, **({"images": images} if images else {}))
+                        if res["status"] == "skipped":
+                            skipped = str(res.get("reason", "skipped"))
+                            break
+                        if res["status"] != "ok":
+                            failed = str(res.get("reason", "failed"))[:160]
+                            break
+                        outs.append(res["output"])
+                        latencies.append(getattr(res.get("completion"), "latency_ms", 0) or 0)
+                    if skipped:
                         break
-                    if res["status"] != "ok":
+                    if failed:
                         scores.append(0.0)
-                        failures.append(str(res.get("reason", "failed"))[:160])
+                        failures.append(failed)
                         continue
-                    scores.append(score_fn(res["output"]))
-                    latencies.append(getattr(res.get("completion"), "latency_ms", 0) or 0)
+                    scores.append(score_fn(outs if isinstance(user, (list, tuple)) else outs[0]))
                 if skipped:
                     break
             if skipped:
@@ -230,9 +261,23 @@ def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progre
     return report
 
 
-def save(path, report, now):
+def retest_jobs(previous, report, now):
+    """AUDIT-FIX C14: the pool retest's own lists, kept apart from the daily health run's (which replaces `jobs` entries in place): the earlier retest lists (jobs_retest, or, in a file written before this
+    key existed, every `jobs` entry the health run did not write, dated by the file's measured_at), updated with this retest's measured jobs, each with the day it was measured."""
+    previous = previous if isinstance(previous, dict) else {}
+    kept = previous.get("jobs_retest")
+    if not isinstance(kept, dict):
+        kept = {n: {**j, "measured_at": j.get("measured_at") or previous.get("measured_at", "")} for n, j in (previous.get("jobs") or {}).items() if isinstance(j, dict) and j.get("generated_by") != "health" and j.get("ranking")}
+    out = {n: dict(j) for n, j in kept.items() if isinstance(j, dict)}
+    out.update({n: {**j, "measured_at": now} for n, j in (report or {}).items() if isinstance(j, dict) and j.get("ranking") and j.get("generated_by") != "health"})
+    return out
+
+
+def save(path, report, now, retest=None):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     data = {"measured_at": now, "pass_at": PASS_AT, "jobs": report}
+    if retest is not None:
+        data["jobs_retest"] = retest                                                 # AUDIT-FIX C14
     Path(path).write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     return data
 
@@ -250,25 +295,36 @@ def apply_overlay(lanes, path, now=None, stale_days=3):
     out, notes = dict(lanes), []
     from datetime import datetime, timezone
     nowiso = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def age_of(stamp):
+        try:
+            return (datetime.fromisoformat(nowiso.replace("Z", "+00:00")) - datetime.fromisoformat(str(stamp or "").replace("Z", "+00:00"))).total_seconds() / 86400
+        except (ValueError, TypeError):
+            return 10 ** 6
+    retests = data.get("jobs_retest") if isinstance(data.get("jobs_retest"), dict) else {}
     for name, job in (data.get("jobs") or {}).items():
         lane = lanes.get(name)
         ranked = job.get("ranking") or []
         if lane is None or not ranked:
             continue
-        if job.get("generated_by") == "health":                                    # a list the daily health run wrote is used only while that run is fresh; older, the static lists (and the last retest) stand
-            try:
-                age = (datetime.fromisoformat(nowiso.replace("Z", "+00:00")) - datetime.fromisoformat(str(job.get("generated_at", "")).replace("Z", "+00:00"))).total_seconds() / 86400
-            except (ValueError, TypeError):
-                age = 10 ** 6
+        stamp = job.get("generated_at") or job.get("measured_at") or data.get("measured_at", "")
+        if job.get("generated_by") == "health":                                    # a list the daily health run wrote is used only while that run is fresh; older, the last retest stands (AUDIT-FIX C14), and without one the static list
+            age = age_of(job.get("generated_at", ""))
             if age > stale_days:
-                notes.append(f"{name}: the health run's list is {int(min(age, 9999))} day(s) old (more than {stale_days}): the static list is used")
-                continue
+                back = retests.get(name) if isinstance(retests.get(name), dict) else {}
+                if not back.get("ranking"):
+                    notes.append(f"{name}: the health run's list is {int(min(age, 9999))} day(s) old (more than {stale_days}): the static list is used")
+                    continue
+                job, ranked, stamp = back, back["ranking"], back.get("measured_at") or data.get("measured_at", "")
+                notes.append(f"{name}: the health run's list is {int(min(age, 9999))} day(s) old (more than {stale_days}): the last pool retest's list is used (measured {str(stamp)[:10]}, {int(min(age_of(stamp), 9999))} day(s) old)")
         keep = {(r["provider"], r["model"]) for r in ranked}
         dropped = {(r["provider"], r["model"]) for r in job.get("excluded") or []}
         chain = [{"provider": r["provider"], "model": r["model"]} for r in ranked]
         chain += [dict(r) for r in lane.chain if (r["provider"], r["model"]) not in keep and (r["provider"], r["model"]) not in dropped]
         out[name] = dataclasses.replace(lane, chain=tuple(chain))
-        notes.append(f"{name}: measured order {data.get('measured_at', '')[:10]}: " + " > ".join(f"{r['provider']}" for r in ranked[:4]) + (f"; left out: {', '.join(sorted(p for p, _m in dropped))}" if dropped else ""))
+        _age = age_of(stamp)
+        notes.append(f"{name}: measured order {data.get('measured_at', '')[:10]}: " + " > ".join(f"{r['provider']}" for r in ranked[:4]) + (f"; left out: {', '.join(sorted(p for p, _m in dropped))}" if dropped else "")
+                     + (f" (list from {str(stamp)[:10]}, {int(_age)} day(s) old, by the {'daily health run' if job.get('generated_by') == 'health' else 'pool retest'})" if _age < 10 ** 6 else ""))          # AUDIT-FIX C14: the age of the list in use is printed
     return out, notes
 
 

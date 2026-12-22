@@ -139,6 +139,9 @@ def clean(probes, router, cfg, now, *, lanes_path, dead_path, removed_path, prob
         result["removed"].append(key)
         result["lines"].append(f"  removed {key} from {len(places)} chain(s): dead on {streaks[key]['streak']} daily runs in a row ({streaks[key]['reason'][:100]})")
         streaks.pop(key, None)
+    flagged = still_approved(getattr(router, "registry", None), keep)                   # AUDIT-FIX L02: a removed model the registry still approves is said every run, never kept silently
+    result["still_approved"] = flagged
+    result["lines"] += flagged_lines(flagged)
     if result["removed"] or result["restored"]:
         lanes_path.write_text(text, encoding="utf-8")
         removed_path.write_text(json.dumps(keep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -149,6 +152,31 @@ def clean(probes, router, cfg, now, *, lanes_path, dead_path, removed_path, prob
         dead_path.write_text(json.dumps(streaks, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         result["written"].append(str(dead_path))
     return result
+
+
+def still_approved(registry, removed_list):
+    """AUDIT-FIX L02: the entries of the removed list (ai_removed_models.json) whose model is still `approved: true` in ai_providers.yaml. The lane clean-up removes a dead model from the lane chains only and
+    never touches the registry's approved flags (the owner's file), so such a model can come back through any path that reads the approved flags (discovery, the shared pool listing): it is FLAGGED here, and the flag is
+    left for the owner to change."""
+    out = []
+    if registry is None or not hasattr(registry, "providers"):
+        return out
+    for e in removed_list or []:
+        p = registry.providers.get(e.get("provider")) if isinstance(registry.providers, dict) else None
+        m = p.model(e.get("model")) if p is not None and hasattr(p, "model") else None
+        if m is not None and getattr(m, "approved", False):
+            out.append(e)
+    return out
+
+
+def flagged_lines(flagged):
+    """AUDIT-FIX L02: one line per removed model that is still approved, plus a warning line naming them all; nothing when there is none."""
+    if not flagged:
+        return []
+    names = [f"{e['provider']}/{e['model']}" for e in flagged]
+    return ([f"  FLAG: {e['provider']}/{e['model']} was removed from the lane chains on {e.get('date', '?')} ({str(e.get('reason', ''))[:100]}) but is still approved: true in ai_providers.yaml; "
+             "the approved flag is the owner's to change (this run does not touch it)" for e in flagged]
+            + [f"::warning title=Removed models still approved::{len(flagged)} model(s) in ai_removed_models.json are still approved in ai_providers.yaml: {', '.join(names)}"])
 
 
 def message_part(result):
