@@ -17,7 +17,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722650398,Desert Camo / L-XL,Color=Desert Camo; Size=L-XL,ROBE1-341-L/XL,134.00,,true
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722715934,Desert Camo / 2XL-3XL,Color=Desert Camo; Size=2XL-3XL,ROBE1-341-2XL/3XL,134.00,,false
 8927175672094,Kids DudeRobe,47471190147358,Navy / Youth (5-9 Year Old),Color=Navy; Size=Youth (5-9 Year Old),ROBEYOUTH-NAVY-OS,68.00,,true
-8927175672094,Kids DudeRobe,47532988760350,Navy / XS (10-15 Year Old),Color=Navy; Size=XS (10-15 Year Old),ROBE1-NAVY-XS,68.00,,false
+8927175672094,Kids DudeRobe,47532988760350,Navy / XS (10-15 Year Old),Color=Navy; Size=XS (10-15 Year Old),ROBE1-NAVY-XS,68.00,,true
 8927175672094,Kids DudeRobe,47471189983518,Grey / Youth (5-9 Year Old),Color=Grey; Size=Youth (5-9 Year Old),ROBEYOUTH-GRAY-OS,68.00,,true
 8927175672094,Kids DudeRobe,47532988727582,Grey / XS (10-15 Year Old),Color=Grey; Size=XS (10-15 Year Old),ROBE1-GRAY-XS,68.00,,false
 8927175672094,Kids DudeRobe,47471190311198,Black / Youth (5-9 Year Old),Color=Black; Size=Youth (5-9 Year Old),ROBEYOUTH-BLACK-OS,68.00,,true
@@ -59,7 +59,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 10084653662494,The BroThrow,51787292049694,Default Title,Title=Default Title,BROTHROW-BLX-OS,98.00,,true
 15979792367902,The Couch Setup,60282238337310,Default Title,Title=Default Title,,199.00,226.00,true
 10114039054622,The Couple Bundle,51888822059294,Default Title,Title=Default Title,,229.00,256.00,true
-1363889356843,The DudeRobe,47315787940126,Navy / XS,Color=Navy; Size=XS,ROBE1-NAVY-XS,128.00,,false
+1363889356843,The DudeRobe,47315787940126,Navy / XS,Color=Navy; Size=XS,ROBE1-NAVY-XS,128.00,,true
 1363889356843,The DudeRobe,31947168907345,Navy / S-M,Color=Navy; Size=S-M,ROBE1-NAVY-S/M,128.00,,true
 1363889356843,The DudeRobe,31947175198801,Navy / L-XL,Color=Navy; Size=L-XL,ROBE1-NAVY-L/XL,128.00,,true
 1363889356843,The DudeRobe,31947197907025,Navy / 2XL-3XL,Color=Navy; Size=2XL-3XL,ROBE1-NAVY-2XL/3XL,128.00,,true
@@ -74,7 +74,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 1363889356843,The DudeRobe,59869788635422,Sage Green / XS,Color=Sage Green; Size=XS,ROBE1-100-XS,128.00,,false
 1363889356843,The DudeRobe,59869788668190,Sage Green / S-M,Color=Sage Green; Size=S-M,ROBE1-SGE-S/M,128.00,,false
 1363889356843,The DudeRobe,59869788700958,Sage Green / L-XL,Color=Sage Green; Size=L-XL,ROBE1-SGE-L/XL,128.00,,false
-1363889356843,The DudeRobe,59869788733726,Sage Green / 2XL-3XL,Color=Sage Green; Size=2XL-3XL,ROBE1-SGE-2XL/3XL,128.00,,false
+1363889356843,The DudeRobe,59869788733726,Sage Green / 2XL-3XL,Color=Sage Green; Size=2XL-3XL,ROBE1-SGE-2XL/3XL,128.00,,true
 15972926488862,The Family Bundle,60245613117726,Default Title,Title=Default Title,,269.00,324.00,true
 9904126296350,The Hef — A “Smoking Jacket” Robe,50310736380190,XS / Burgundy,Size=XS; Color=Burgundy,ROBE1-701-XS,134.00,,false
 9904126296350,The Hef — A “Smoking Jacket” Robe,50283802722590,S-M / Burgundy,Size=S-M; Color=Burgundy,ROBE1-BUR-S/M,134.00,,true
@@ -88,7 +88,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 711287898155,The Pants,31947263901777,Grey / 2XL-3XL,Color=Grey; Size=2XL-3XL,PANT1-GRAY-2XL/3XL,72.00,,true
 711287898155,The Pants,39369896460369,Black / S-M,Color=Black; Size=S-M,PANT1-BLACK-S/M,72.00,,true
 711287898155,The Pants,39369896656977,Black / L-XL,Color=Black; Size=L-XL,PANT1-BLACK-L/XL,72.00,,true
-711287898155,The Pants,39369897508945,Black / 2XL-3XL,Color=Black; Size=2XL-3XL,PANT1-BLACK-2XL/3XL,72.00,,false
+711287898155,The Pants,39369897508945,Black / 2XL-3XL,Color=Black; Size=2XL-3XL,PANT1-BLACK-2XL/3XL,72.00,,true
 10055698743582,The SheRobe,50751974015262,Grey / Extra Small,Color=Grey; Size=Extra Small,SHEROBE-073-XS,128.00,,true
 10055698743582,The SheRobe,50751974048030,Grey / Small/Medium,Color=Grey; Size=Small/Medium,SHEROBE-073-S/M,128.00,,false
 10055698743582,The SheRobe,50751974080798,Grey / Large/Extra Large,Color=Grey; Size=Large/Extra Large,SHEROBE-073-L/XL,128.00,,false

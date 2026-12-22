@@ -5703,7 +5703,7 @@
      "title": "M / Dark Athletic Grey"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 26289325965412,
      "options": [
@@ -6765,7 +6765,7 @@
      "title": "L / Duck Camo"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53753418743919,
      "options": [
