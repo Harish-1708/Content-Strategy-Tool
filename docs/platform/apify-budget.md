@@ -1,6 +1,22 @@
 # The Apify money plan (the math)
 
-**Budget used: 20 dollars a month = 4 working keys at 5 dollars each.** The plan lives in `contentintel/apify_budget.py` (`WORKING_KEYS = 4`); every cap in the tool comes from it. The 20 dollars are shared by every feature that uses Apify. Items a month = dollars divided by what one item costs. A feature may use at most four days' worth of its month in one day (daily number = items / 30 x 4, rounded up), so none can use its month in a week. The guardrails stay: the per-run dollar caps (1 dollar for Collect, 3 for the voice lane) and the 0.25 dollar ceiling Apify enforces on every page read.
+**Budget used now: 25 dollars a month = 5 working keys at 5 dollars each** (owner decision 2026-12-18; `apify_gateway.yaml` lists the five keys, `APIFY_TOKEN` to `APIFY_TOKEN_5`, and the shared monthly cap is 3,625 items = 725 a key x 5 in `apify_gateway.yaml` `total` and `research.yaml` `collectors.apify.monthly_items`). AUDIT-FIX D05 (2026-12-21): this page used to say 20 dollars and 4 keys. The key count and the dollars are read live from the keys on every run; `WORKING_KEYS = 5` in `contentintel/apify_budget.py` is only the fallback when no key can be read. The 25 dollars split is in the next table; the 20 dollar tables further down are the earlier 4-key plan, kept as the worked example the code's docstring also uses. The plan lives in `contentintel/apify_budget.py`; every cap in the tool comes from it. The dollars are shared by every feature that uses Apify.
+
+## The split now (25 dollars, 5 keys)
+The same shares as below, computed by `apify_budget.plan(5)`:
+
+| Feature | Share | Dollars | Items a month | Items a day (at most) |
+|---|---|---|---|---|
+| Collect | 30% | 7.50 | 1500 | 200 |
+| voice | 25% | 6.25 | 1250 | 167 |
+| sessions read | 10% | 2.50 | 500 | 67 |
+| Reddit (voice backup and Reddit page reads) | 7% | 1.75 | 514 | 69 |
+| analyze comments | 5% | 1.25 | 1250 | 167 |
+| x read | 2.5% | 0.62 | 310 | 42 |
+| linkedin read | 2.5% | 0.62 | 310 | 42 |
+| reserve (future) | 18% | 4.50 | - | - |
+| **Total** | 100% | **25.00** (24.99 after rounding each share) | | |
+ Items a month = dollars divided by what one item costs. A feature may use at most four days' worth of its month in one day (daily number = items / 30 x 4, rounded up), so none can use its month in a week. The guardrails stay: the per-run dollar caps (1 dollar for Collect, 3 for the voice lane) and the 0.25 dollar ceiling Apify enforces on every page read.
 
 ## What one item costs: read from the actor's own Apify page (2026-11-24)
 | Feature | Actor | Price on its page | Used here |
@@ -12,7 +28,7 @@
 | LinkedIn | harvestapi/linkedin-company-posts | 2.00 dollars per 1,000 posts ("from 1.50") | 0.002 |
 Still an ASSUMPTION, not read from a page: Instagram and the generic page reader (0.005 an item). Where a page says "from", the highest listed price is used.
 
-## The split (20 dollars): what changed from the first plan
+## The split at 20 dollars (the earlier 4-key plan): what changed from the first plan
 Before: Collect 6.00, voice 5.00, sessions read 3.00, Reddit backup 1.40, analyze comments 1.00, reserve 3.60 = 20.00. Now: **sessions read goes from 3.00 to 2.00 (minus 1.00)**, and that 1.00 is split into **X read 0.50 and LinkedIn read 0.50** (new). Reddit's cost was an assumed 0.004 and is now the read 0.0034, so its 1.40 buys 411 items instead of 349. Everything else is unchanged and the reserve stays 3.60.
 
 | Feature | Share | Dollars | Cost per item | Items a month | Items a day (at most) |
