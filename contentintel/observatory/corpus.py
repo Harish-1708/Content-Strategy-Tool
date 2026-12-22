@@ -174,8 +174,8 @@ def pacific_day(now):
 
 
 class Quota:
-    def __init__(self, data_dir, cap, now):
-        self.path = Path(data_dir) / "_observatory" / "youtube_quota.json"
+    def __init__(self, data_dir, cap, now, path=None):
+        self.path = Path(path) if path is not None else Path(data_dir) / "_observatory" / "youtube_quota.json"          # AUDIT-FIX C10: another counter file may be named (the shared YouTube lane's)
         self.cap, self.day = cap, pacific_day(now)
         try:
             data = json.loads(self.path.read_text(encoding="utf-8")) if self.path.is_file() else {}

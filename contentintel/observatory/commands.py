@@ -89,6 +89,51 @@ def _brands(args):
     return [load_brand(s, args.brands_dir) for s in slugs]
 
 
+SHARED_SCOPE = "shared (no brand chosen)"
+
+
+def _unscoped(args):
+    """AUDIT-FIX C01/C24: True when no brand was chosen (--all, or --brand left empty). A free-text --query/--subreddit given then belongs to no brand: its rows are kept once in data/_shared/<area>/ and
+    never appended to every brand's research store (the source of the wrong-brand rows Brand fix found). Arguments without the brand switches (direct calls) keep the brand list they were given."""
+    return bool(getattr(args, "all", False)) or (hasattr(args, "brand") and not args.brand)
+
+
+class _SharedScope:
+    """AUDIT-FIX C01/C24: stands in for a brand when rows belong to no brand; they go to data/_shared/<area>/collected.jsonl, tagged scope: unscoped."""
+    slug = None
+    name = SHARED_SCOPE
+
+    def __init__(self, area):
+        self.shared_area = area
+
+
+def _shared_collected_path(args, brand):
+    return Path(args.data_dir) / "_shared" / brand.shared_area / "collected.jsonl"
+
+
+def _read_collected_for(store, args, brand):
+    """AUDIT-FIX C01/C24: a brand's collected batches, or the shared area's when the rows belong to no brand."""
+    if getattr(brand, "shared_area", None) is None:
+        return store.read_collected(brand.slug)
+    path = _shared_collected_path(args, brand)
+    if not path.is_file():
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def _append_collected_for(store, args, brand, record):
+    """AUDIT-FIX C01/C24: append to the brand's research store, or once to the shared area (never to every brand) when no brand was chosen."""
+    if getattr(brand, "shared_area", None) is None:
+        store.append_collected(brand.slug, record)
+        return
+    path = _shared_collected_path(args, brand)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({**record, "scope": "unscoped"}, ensure_ascii=False, sort_keys=True) + "\n")
+    print(f"  kept once in data/_shared/{brand.shared_area}/collected.jsonl (scope: unscoped), not in any brand's research store: no brand was chosen. Choose a brand to file these rows under that brand.")
+
+
 def _plan(args, store, settings, brands):
     discovered = {b.slug: report.discovered_competitors(store, b.slug) for b in brands}
     sites = monitor.plan_sites(brands, settings, root=args.brands_dir, data_dir=args.data_dir, discovered=discovered)
@@ -800,8 +845,14 @@ def _reddit(args, store, ledger, settings, brands, now):
             worst = worst or (0 if ok else 1)
         return worst
     worst = 0
-    for brand in brands:
-        batches = store.read_collected(brand.slug)
+    unscoped = _unscoped(args)                                             # AUDIT-FIX C24: a global --query/--subreddit is read once for the shared area, not added to every brand's own list
+    extra_subs = [s.strip().removeprefix("r/") for s in args.subreddit.split(",") if s.strip()]
+    extra_queries = [q.strip() for q in args.query.split(",") if q.strip()]
+    scopes = list(brands) + ([_SharedScope("reddit")] if unscoped and what == "collect" and (extra_subs or extra_queries) else [])
+    if unscoped and what == "collect" and (extra_subs or extra_queries):
+        print(f"note: no brand was chosen, so --subreddit/--query ({', '.join(extra_subs + extra_queries)}) are read once and kept in data/_shared/reddit/, not added to every brand's own Reddit list; choose a brand to file them under it")
+    for brand in scopes:
+        batches = _read_collected_for(store, args, brand)
         if what == "compare":
             health_row = next((r for r in ledger.rows(now) if r["source"] == "reddit" and r["route"] == "agent_reach"), None)
             result = AR.compare(batches, health_row, source="reddit", newcomer="agent_reach")
@@ -809,9 +860,10 @@ def _reddit(args, store, ledger, settings, brands, now):
             store.write_export(brand.slug, "reddit-routes.md", text)
             print(text)
             continue
-        file = OC.load_brand_file(brand.slug, args.brands_dir)["reddit"]
-        subs = list(dict.fromkeys(file["subreddits"] + [s.strip().removeprefix("r/") for s in args.subreddit.split(",") if s.strip()]))
-        queries = list(dict.fromkeys(file["queries"] + [q.strip() for q in args.query.split(",") if q.strip()]))
+        file = OC.load_brand_file(brand.slug, args.brands_dir)["reddit"] if brand.slug is not None else {"subreddits": [], "queries": []}
+        own_extra = not unscoped or brand.slug is None                     # AUDIT-FIX C24: the brand's own list always; the global extras only for the brand that was chosen (or the shared area)
+        subs = list(dict.fromkeys(file["subreddits"] + (extra_subs if own_extra else [])))
+        queries = list(dict.fromkeys(file["queries"] + (extra_queries if own_extra else [])))
         targets = ([("r", s) for s in subs] + [("q", q) for q in queries])[:cfg["max_targets"]]
         if not targets:
             print(f"{brand.name}: no Reddit communities or searches to read. Add reddit: subreddits / queries in brands/{brand.slug}/observatory.yaml, or use --subreddit / --query.")
@@ -837,9 +889,9 @@ def _reddit(args, store, ledger, settings, brands, now):
                 failed.append(route)
                 print(f"{brand.name}: Reddit via {route}: {env['error']['code']}: {env['error']['message']}")
                 continue
-            rows, stats = (env["items"], None) if route == "api" else AR.merge_with_existing(store.read_collected(brand.slug), env["items"], source="reddit", newcomer="agent_reach")
+            rows, stats = (env["items"], None) if route == "api" else AR.merge_with_existing(_read_collected_for(store, args, brand), env["items"], source="reddit", newcomer="agent_reach")
             run_id = "obs-" + now
-            store.append_collected(brand.slug, {"at": now, "run": run_id, "source": "reddit", "key": f"{route}:" + ",".join(label for _, label in targets), "seeds": [label for _, label in targets], "via": route,
+            _append_collected_for(store, args, brand, {"at": now, "run": run_id, "source": "reddit", "key": f"{route}:" + ",".join(label for _, label in targets), "seeds": [label for _, label in targets], "via": route,
                                                 "from_site_data": 0, "from_links": 0, "items": rows, "provenance": evidence_mod.provenance(registry, "reddit", route, now, run_id, ledger.status("reddit", route, now))})
             succeeded += 1
             extra = "" if stats is None else f": {stats['new']} new, {stats['overlap']} already held by another route ({stats['filled']} gaps filled, {stats['conflicts']} count disagreement(s) noted)"
@@ -1089,7 +1141,8 @@ def _agentreach(args, store, ledger, settings, brands, now):
         return 1
     registry = sources_mod.load_sources(args.sources_config)
     worst = 0
-    for brand in brands:
+    scopes = [_SharedScope("agent_reach")] if _unscoped(args) else brands   # AUDIT-FIX C01: one global query is fetched ONCE and kept in data/_shared/agent_reach/, never appended to every brand's store
+    for brand in scopes:
         def fetch():
             rows = []
             for raw in AR.rows_from((cli.call_action(args.ar_channel, what, clean, argv, [what, target] + (["--limit", clean["limit"]] if what == "search" else [])) if hasattr(cli, "call_action")
@@ -1114,7 +1167,7 @@ def _agentreach(args, store, ledger, settings, brands, now):
             print(f"=== {brand.name}: Agent-Reach {args.ar_channel} {what} for {target!r}: 0 results ===\n  The {args.ar_channel} channel answered normally and found nothing that matches. Nothing was recorded. Try a broader query (GitHub's search matches repository names and descriptions).")
             continue
         run_id = "obs-" + now
-        store.append_collected(brand.slug, {"at": now, "run": run_id, "source": "agent_reach_research", "key": f"{args.ar_channel}:{what}:{target}", "seeds": [target], "via": args.ar_channel, "from_site_data": 0,
+        _append_collected_for(store, args, brand, {"at": now, "run": run_id, "source": "agent_reach_research", "key": f"{args.ar_channel}:{what}:{target}", "seeds": [target], "via": args.ar_channel, "from_site_data": 0,
                                             "from_links": 0, "items": env["items"], "provenance": evidence_mod.provenance(registry, "agent_reach_research", args.ar_channel, now, run_id, ledger.status("agent_reach_research", args.ar_channel, now))})
         print(f"=== {brand.name}: Agent-Reach {args.ar_channel} {what} for {target!r}: {len(env['items'])} result(s) ===")
         for r in env["items"][:10]:

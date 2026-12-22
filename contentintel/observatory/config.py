@@ -78,6 +78,23 @@ register_service("scrapling", label="Scrapling (page reading, browser, request c
 register_service("agent_reach", label="Agent-Reach (social and research channels through OpenCLI)", channels=AR_CHANNELS)
 register_service("search", label="Web search (Google-backed providers)", channels=SEARCH_PROVIDERS)
 GATEWAY_PROVIDERS = ("cloudflare", "cohere", "google", "groq", "kilo", "nvidia", "openrouter", "pollinations", "xkiro", "zhipu", "bazaarlink", "ovh", "aihorde", "requesty", "anyapi")          # the external free providers enabled in ai_providers.yaml (a test keeps this equal); Claude is the fallback and has no switch here
+
+
+def gateway_providers(path=None, known=GATEWAY_PROVIDERS):
+    """AUDIT-FIX S09: the providers that get an owner switch (Controls: services.ai_gateway.channels.<p> and services.ai_internal_data.channels.<p>), READ from ai_providers.yaml so a provider the owner enables there gets its
+    two Controls rows by itself (the hand-kept list had fallen behind: the live Controls tab showed 8 providers). Every ENABLED, not retired provider except Claude (the fallback has no switch); a provider that is off in
+    ai_providers.yaml gets no switch, because a switch can only take an enabled provider away and never turns one on. The known order is kept (rows do not move), new ones follow in the file's order. Unreadable file: the known list."""
+    try:
+        doc = yaml.safe_load(Path(path or Path(__file__).resolve().parents[2] / "ai_providers.yaml").read_text(encoding="utf-8")) or {}
+        on = [p for p, v in (doc.get("providers") or {}).items() if isinstance(v, dict) and v.get("enabled") and not v.get("retired") and p != "claude"]
+    except (OSError, yaml.YAMLError, AttributeError):
+        return tuple(known)
+    if not on:
+        return tuple(known)
+    return tuple([p for p in known if p in on] + [p for p in on if p not in known])
+
+
+GATEWAY_PROVIDERS = gateway_providers()
 register_service("ai_gateway", label="AI Gateway (free-provider routing with Claude as fallback)", channels=GATEWAY_PROVIDERS, routes={"purposes": "ai", "choices": ("claude", "gateway_first"), "default": "gateway_first"})
 register_service("ai_internal_data", label="AI Gateway: Internal data to each provider (ON everywhere; OFF takes Internal data away from that provider and leaves Public as it is)", channels=GATEWAY_PROVIDERS, purposes=())
 from .. import connections as _CONN
