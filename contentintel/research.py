@@ -9,6 +9,8 @@ snippet, date); nothing is interpreted here.
 import copy
 import hashlib
 import secrets
+import threading
+import weakref
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -18,7 +20,7 @@ import yaml
 
 from .collectors import CollectError, parse_collect_config
 from . import contract
-from .providers import PROVIDER_NAMES, RECENCY, AuthError, ProviderError, QuotaError
+from .providers import PROVIDER_NAMES, RECENCY, AuthError, ProviderError, QuotaError, spent_credits
 
 KINDS = ("web", "news")
 DEPTHS = ("basic", "advanced")
@@ -301,6 +303,9 @@ def plan_queries(brand, config, settings):
 # credits
 # ---------------------------------------------------------------------------------------
 
+_LIVE_LEDGERS = weakref.WeakSet()                                                  # AUDIT-FIX C05: the ledgers this process holds in memory
+
+
 class Ledger:
     """Credits spent, per provider, this month and over the key's lifetime."""
 
@@ -309,6 +314,7 @@ class Ledger:
         self.month = month
         self.usage.setdefault("months", {})
         self.usage.setdefault("lifetime", {})
+        _LIVE_LEDGERS.add(self)                                                         # AUDIT-FIX C05: a counted search made while this ledger is held (Collect's page finder) is added to it too, so its later save keeps that charge
 
     def month_used(self, name):
         return self.usage["months"].get(self.month, {}).get(name, 0)
@@ -344,6 +350,86 @@ def _allowance(name, caps, ledger, reported):
     if reported.get(name) is not None:
         room = min(room, reported[name] - cap.keep_free)
     return room
+
+
+class CapReached(QuotaError):
+    """AUDIT-FIX C05: the shared credit cap (research.yaml providers.<name>) has no room for this search, so it was NOT made. A QuotaError, so every caller that already handles 'out of credits' handles it too."""
+
+
+_COUNTED_LOCK = threading.Lock()
+
+
+def _caps_from(config_path):
+    """The caps of research.yaml (the same loader run_research uses); the built-in defaults when the file cannot be read, so a counted search is never left without a cap."""
+    try:
+        return load_settings(config_path).caps
+    except Exception as exc:                                                                  # noqa: BLE001 - a broken file still keeps the default caps on
+        print(f"research credits: {config_path} could not be read ({exc.__class__.__name__}); the default caps are used for the counted searches")
+        return {n: Caps(**DEFAULTS["providers"][n]) for n in PROVIDER_NAMES}
+
+
+class CountedSearch:
+    """AUDIT-FIX C05: one search provider whose every search goes through the shared credit ledger (data/_shared/research_usage.json), exactly as run_research's own loop does it: the room under the monthly and lifetime
+    caps is checked BEFORE the search (no room: CapReached, nothing is asked), and what the search really spent is charged right after it and saved at once, so the Inspiration lane, the AI scout, the page and account finders
+    and the public-search probes all count against the same caps. Everything else (name, label, cost, last_note...) is the wrapped provider's own."""
+
+    def __init__(self, provider, store, feature, *, config_path="research.yaml", month=None):
+        self.provider, self.store, self.feature = provider, store, feature
+        self.caps = _caps_from(config_path)
+        self._month = month
+        self.used = 0
+
+    def __getattr__(self, name):
+        return getattr(self.provider, name)
+
+    def _ledger(self):
+        return Ledger(self.store.load_usage(), self._month or datetime.now(timezone.utc).strftime("%Y-%m"))
+
+    def _charge(self, credits):
+        if not credits:
+            return
+        with _COUNTED_LOCK:
+            ledger = self._ledger()
+            ledger.charge(self.provider.name, credits)
+            self.store.save_usage(ledger.usage)
+            try:
+                held = [lg for lg in list(_LIVE_LEDGERS) if lg is not ledger and lg.usage is not ledger.usage]
+            except RuntimeError:                                                          # the set changed while it was read (another thread made a ledger): read it once more
+                held = [lg for lg in list(_LIVE_LEDGERS) if lg is not ledger and lg.usage is not ledger.usage]
+            for lg in held:                                                               # a ledger another part of this process loaded earlier and saves later (Collect's own) would otherwise write its older figure over this charge
+                lg.charge(self.provider.name, credits)
+        self.used += credits
+
+    def search(self, query, *, kind="web", num=10, country=None, recency=None, depth="basic"):
+        name = self.provider.name
+        cost = self.provider.cost(kind, depth)
+        with _COUNTED_LOCK:
+            ledger = self._ledger()
+            room = _allowance(name, self.caps, ledger, {})
+        if room < cost:
+            cap = self.caps[name]
+            raise CapReached(f"{self.provider.label}: no credits left under the cap (this month {ledger.month_used(name):g} of {cap.monthly_cap:g}"
+                             + (f", lifetime {ledger.life_used(name):g} of {cap.lifetime_cap:g}" if cap.lifetime_cap is not None else "")
+                             + f"; research.yaml providers.{name}): the {self.feature} search was not made")
+        try:
+            results = self.provider.search(query, kind=kind, num=num, country=country, recency=recency, depth=depth)
+        except ProviderError:
+            real = getattr(self.provider, "last_spent", None)
+            self._charge(real if isinstance(real, (int, float)) and not isinstance(real, bool) and real > 0 else 0)      # a first answer that was paid for before a later ask failed is still counted
+            raise
+        self._charge(spent_credits(self.provider, cost))
+        return results
+
+
+def counted(provider, store, feature, *, config_path="research.yaml"):
+    """AUDIT-FIX C05: the provider wrapped in CountedSearch when it is the real Serper.dev (the provider whose free credits the caps protect); anything else (None, another service, a test double) is returned as it is."""
+    from .providers import SerperDev
+    if provider is None or isinstance(provider, CountedSearch) or not isinstance(provider, SerperDev):
+        return provider
+    if store is None:
+        from .store import Store
+        store = Store("data")
+    return CountedSearch(provider, store, feature, config_path=config_path)
 
 
 # ---------------------------------------------------------------------------------------
@@ -515,6 +601,7 @@ def run_research(brands, store, *, providers, settings, now, configs=None, dry_r
                         _seen(health, name, now, exc=exc)
                         reasons.append(("error", name, str(exc)))
                         continue
+                    cost = spent_credits(provider, cost)                                              # AUDIT-FIX L15: a search that cost two credits (Serper's retry) is charged two
                     _seen(health, name, now, items=len(results))
                 ledger.charge(name, cost)
                 if reported.get(name) is not None:
@@ -596,6 +683,7 @@ def _compare_one(q, key, providers, disabled, exhausted, settings, ledger, repor
                 _seen(health, name, now, exc=exc)
                 failures[name] = str(exc)
                 continue
+            cost = spent_credits(provider, cost)                                                      # AUDIT-FIX L15
             _seen(health, name, now, items=len(results))
         ledger.charge(name, cost)
         if reported.get(name) is not None:
@@ -719,6 +807,7 @@ def check_providers(providers, store, settings, now):
                 row["problem"] = str(exc)
                 row["code"] = contract.code_for(exc)
                 continue
+            cost = spent_credits(provider, cost)                                                      # AUDIT-FIX L15
             ledger.charge(name, cost)
             store.save_usage(ledger.usage)
             row.update(ok=True, credits=cost, count=len(results), note=provider.last_note,

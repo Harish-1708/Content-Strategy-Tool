@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from . import bakeoff as bakeoff_mod
 from . import browser as browser_mod
 from . import read_gate as RG
 
@@ -62,7 +63,8 @@ def run_trial(store, now, site, url, cookie_text, site_cfg, *, pages=1, runner=s
 
         def run(*args, timeout=90):
             try:
-                done = runner(["agent-browser", *args], capture_output=True, text=True, timeout=timeout)
+                extra = {"env": bakeoff_mod.outside_tool_env()} if runner is subprocess.run else {}          # AUDIT-FIX W15: agent-browser (npm, newest release) gets no secret in its environment; the session reaches it only as the state file above
+                done = runner(["agent-browser", *args], capture_output=True, text=True, timeout=timeout, **extra)
                 out = ((done.stdout or "") + (done.stderr or "")).strip()
                 entry["steps"].append({"cmd": "agent-browser " + " ".join(a if a != tmp.name else "<state file>" for a in args), "code": done.returncode, "out_chars": len(out)})
                 return done.returncode, out

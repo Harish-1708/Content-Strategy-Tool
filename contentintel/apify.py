@@ -157,7 +157,7 @@ def _apify_section(data):
 
 
 def reddit_lane(path="research.yaml"):
-    """How the voice engine uses Apify's Reddit actor: 'always' (every ask, so its quality can be seen), 'backup' (only after the public Reddit search failed; the DEFAULT since 2026-12-18) or 'off'. research.yaml apify.reddit_lane, default 'always'."""
+    """How the voice engine uses Apify's Reddit actor: 'always' (every ask, so its quality can be seen), 'backup' (only after the public Reddit search failed; the DEFAULT since 2026-12-18) or 'off'. research.yaml apify.reddit_lane, default 'backup'."""
     try:
         import yaml
         raw = _apify_section(yaml.safe_load(open(path, encoding="utf-8"))).get("reddit_lane", "backup")
@@ -212,13 +212,15 @@ def _asks_for_residential_proxy(node):
 
 
 def reddit_held(path="research.yaml"):
-    """True while the owner has Reddit on hold (research.yaml apify.reddit_hold, default TRUE). Reddit refuses Apify's datacenter addresses and its residential proxy costs about 8 dollars a GB, which would use the 20 dollar month up too fast, so no Apify Reddit call is made until the owner lifts the hold."""
+    """True while the owner has Reddit on hold (research.yaml apify.reddit_hold, default FALSE: Reddit through Apify is ON, owner 2026-11-27). Reddit refuses Apify's datacenter addresses and its residential proxy costs about 8 dollars a GB; true puts the hold back.
+    AUDIT-FIX C30: an unreadable file falls back to the documented default (not held) with a warning line; it used to fail CLOSED and hold Reddit silently."""
     try:
         import yaml
         data = yaml.safe_load(open(path, encoding="utf-8")) or {}
         return bool(_apify_section(data).get("reddit_hold", False))
-    except Exception:                                                                    # noqa: BLE001 - no readable file: the hold stays on
-        return True
+    except Exception as exc:                                                             # noqa: BLE001 - no readable file: the documented default (Reddit ON), said
+        print(f"::warning::apify: {path} could not be read ({exc.__class__.__name__}), so apify.reddit_hold takes its default (false: Reddit through Apify stays ON)")
+        return False
 
 
 class Apify(Provider):
@@ -963,9 +965,11 @@ class CappedApify:
     """F20 M16: the month's shared Apify item cap held in front of a pool that has no cap of its own. FOLLOW-UP 54: every read now names its FEATURE (apify_gateway): the feature
     spends its own monthly reserve first and borrows only from the shared surplus, so Collect cannot take Voice's or Acceptance's items. The hard total is still checked first."""
 
-    def __init__(self, inner, used, cap, feature=None, usage=None, month="", today=""):
+    def __init__(self, inner, used, cap, feature=None, usage=None, month="", today="", cap_source=None, configured_cap=None):
         from . import apify_gateway as GW
         self._inner, self._used, self.cap, self._spent = inner, float(used), int(cap), 0
+        self.cap_source = cap_source                                                      # AUDIT-FIX C04: "live" (the cap the keys hold) or "configured" (no key could be read); None when built directly
+        self._configured_cap = int(cap if configured_cap is None else configured_cap)     # AUDIT-FIX C04: the gateway still gets the CONFIGURED number (it labels it as the fallback and substitutes the live cap itself)
         self.feature = GW.canonical(feature)                                              # an unknown or missing feature is refused here, before any read can be asked
         self._usage, self._month, self._today, self.lines = usage, month, today, []
         GW.set_feature(self.feature)
@@ -985,7 +989,7 @@ class CappedApify:
         usage["months"][self._month]["apify_items"] = self._used + self._spent
         usage["months"][self._month][f"apify_feat_{self.feature}_items"] = GW.feature_used(self._usage, self._month, self.feature) + self._spent
         extra = {} if record else {"record": False}                                        # a recording decision keeps the long-standing call shape; only a room query says it is not a read
-        return GW.preflight(self.feature, ask, usage, self._month, self._today or f"{self._month}-01", None, self.cap, **extra)
+        return GW.preflight(self.feature, ask, usage, self._month, self._today or f"{self._month}-01", None, self._configured_cap, **extra)
 
     def room(self):
         hard = max(0, int(self.cap - self._used - self._spent))
@@ -996,7 +1000,7 @@ class CappedApify:
         from . import apify_gateway as GW
         hard = max(0, int(self.cap - self._used - self._spent))
         if hard <= 0:
-            raise ProviderConfigError(f"the month's shared Apify item cap is used up ({self._used + self._spent:g} of {self.cap}): no Apify read was made; the next route answers instead")
+            raise ProviderConfigError(f"the month's shared Apify item cap is used up ({self._used + self._spent:g} of {self.cap}){cap_source_label(self.cap_source)}: no Apify read was made; the next route answers instead")
         if max_items is None or kw.get("max_cost_usd") is None:                              # FOLLOW-UP 72 item 6: no invented limit (it used to take the whole remaining cap and $1): a read states both, or it is refused here
             raise ProviderConfigError(f"the read of {actor} was refused: it did not declare {'max_items' if max_items is None else 'max_cost_usd'}; the shared cap is not a limit a read may take by default; nothing was run and nothing was spent")
         try:
@@ -1028,13 +1032,32 @@ class CappedApify:
         return got
 
 
+def cap_source_label(source):
+    """AUDIT-FIX C04: which cap a hard check used, said in its line."""
+    if source == "live":
+        return " (the LIVE cap the keys hold)"
+    if source == "configured":
+        return " (the CONFIGURED cap: no Apify key could be read, so it is only the fallback)"
+    return ""
+
+
 def capped(apify, store, now, cap, feature):
-    """The pool wrapped in the shared monthly cap and the feature's own reserve, or None when there is no pool. `feature` is mandatory (apify_gateway.FEATURES)."""
+    """The pool wrapped in the shared monthly cap and the feature's own reserve, or None when there is no pool. `feature` is mandatory (apify_gateway.FEATURES).
+    AUDIT-FIX C04: `cap` is the CONFIGURED number; the hard check uses the LIVE cap the keys hold when they could be read (the configured one only as the fallback), like Collect's main loop already did.
+    Reddit, Facebook Pages, footage and Voice reads were refused at the configured 3625 while the live keys held 5916."""
     if apify is None:
         return None
     from .research import Ledger
+    from . import apify_gateway as GW
     usage = store.load_usage()
-    return CappedApify(apify, Ledger(usage, now[:7]).month_used("apify_items"), cap, feature, usage, now[:7], now[:10])
+    try:
+        cfg = GW.load_config()
+        eff, src = GW.effective_cap(cap, usage, now[:7], now[:10], cfg) if cfg.get("enabled", True) else (int(cap), "configured")
+    except Exception as exc:                                                               # noqa: BLE001 - an unreadable gateway file keeps the configured cap, said
+        eff, src = int(cap), "configured"
+        print(f"apify cap for {feature}: the gateway settings could not be read ({exc.__class__.__name__}); the configured cap stands")
+    print(f"apify cap for {feature}: {eff} item(s){cap_source_label(src)}" + (f"; the configured {int(cap)} is only the fallback" if src == "live" else ""))
+    return CappedApify(apify, Ledger(usage, now[:7]).month_used("apify_items"), eff, feature, usage, now[:7], now[:10], cap_source=src, configured_cap=cap)
 
 
 def settle_items(apify, store, now, already=0, label="this step", feature=None):

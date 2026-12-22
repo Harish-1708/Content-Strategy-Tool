@@ -15,6 +15,9 @@ from pathlib import Path
 
 CANON_STATUSES = ("proposed", "approved", "rejected", "superseded")
 CLAIM_STATUSES = ("verified", "unverified", "blocked", "conflicted")
+TOOL_VERIFIED = "verified (tool, single source)"      # AUDIT-FIX C16: what the research check's ONE supporting source makes of a claim. Not in CLAIM_STATUSES on purpose: nobody can add or set it (only the evidence fold writes it); the gate allows it like
+                                                      # 'verified', the brief lists it under 'claims to spot-check', and the Claims tab shows it so the owner ticks 'verified' once he has opened the source (only the owner verifies)
+TRUSTED = ("verified", TOOL_VERIFIED)                 # AUDIT-FIX C16: the statuses a creator text may state as fact
 CATEGORIES = ("award", "press", "ranking", "health", "figure", "customer", "origin", "other")
 OWNER, TOOL = "owner", "tool"
 MEDIA = ("page", "press", "social post", "interview", "podcast", "video", "newsletter", "community post", "other")      # what a source was published as: recorded for the owner, never a reason to count it or not
@@ -265,7 +268,13 @@ class Registry:
                     best = supports[0]
                     single = len(domains) == 1
                     risky = [s for s in supports if s.get("risk") == "high"]
-                    claim.update(status="verified", verified_by="evidence", single_source=single, decided_at=e["at"], source=best.get("url", claim["source"]),
+                    by_owner = claim["status"] == "verified" and claim.get("verified_by") != "evidence"          # AUDIT-FIX C16: a claim the owner ADDED as verified stays verified whatever the tool finds
+                    if len(risky) == len(supports) and not by_owner:                           # AUDIT-FIX C16: every source that supports it may have a reason to exaggerate (the brand's own site naming its awards, press or revenue): the tool does not clear it, the owner verifies it
+                        claim.pop("verified_by", None)
+                        claim.update(single_source=single, needs_owner=True, status="unverified" if claim["status"] in ("blocked",) + TRUSTED else claim["status"],
+                                     reason=f"a source supports it ({best.get('medium', 'other')} at {best['domain']}" + (f" and {len(domains) - 1} more" if len(domains) > 1 else "") + "), but every supporting source may have a reason to exaggerate this claim: only the owner can verify it (open the source, then Decision = verified)")
+                        continue
+                    claim.update(status=TOOL_VERIFIED if single and not by_owner else "verified", verified_by="owner" if by_owner else "evidence", single_source=single, decided_at=e["at"], source=best.get("url", claim["source"]),
                                  reason=(f"VERIFIED FROM ONE SOURCE (spot-check it): {best.get('medium', 'other')} at {best['domain']}" + ("; the source may have a reason to exaggerate this claim" if risky else "")
                                          if single else f"verified from {len(domains)} independent sources by the research check: " + ", ".join(sorted(domains))[:200]
                                          + ("; one source may have a reason to exaggerate this claim" if risky else "")))
@@ -317,7 +326,7 @@ class Registry:
             elif "NEEDS_REVIEW" in str(entry.get("gate_note", "")) or "relied on things it was not given" in str(entry.get("gate_note", "")):
                 why = "the gate left statements nothing verifies, or it relied on things it was not given"
             else:
-                bad = [c for c in (entry.get("claims_used") or []) if c in claims and claims[c]["status"] != "verified"]
+                bad = [c for c in (entry.get("claims_used") or []) if c in claims and claims[c]["status"] not in TRUSTED]          # AUDIT-FIX C16
                 if bad:
                     why = f"it relies on {len(bad)} claim(s) that are not verified"
             if not why:
@@ -410,7 +419,7 @@ class Registry:
         The wording is lexical (words, not meaning): a claim worded very differently can reach NEEDS_REVIEW instead of BLOCKED, and the ledger is the only authority on what is true."""
         gate = self.gate_settings
         state = self.state()
-        claims, canon_texts = list(state["claims"].values()), [e["text"] for e in state["canon"].values() if e["status"] == "approved"]
+        claims, canon_texts = [dict(c, status="verified") if c["status"] == TOOL_VERIFIED else c for c in state["claims"].values()], [e["text"] for e in state["canon"].values() if e["status"] == "approved"]          # AUDIT-FIX C16: a claim the tool verified from one source is allowed like a verified one (it is listed for the owner's spot-check elsewhere)
         patterns = dict(SENSITIVE)
         for cat, extra in gate["extra_sensitive"].items():
             patterns[cat] = patterns.get(cat, "(?!)") + "|" + extra

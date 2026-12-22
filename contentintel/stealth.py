@@ -172,6 +172,21 @@ def _draw_identity(site, cfg, rng):
     }
 
 
+def _read_identities_file(path):
+    """The identities map in one file, or None when the file is missing, unreadable or not a map."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+# AUDIT-FIX C31: the identities files that could not be read in this process (path -> where the map came from instead: "backup" or "none").
+# Add-on safety only: the identities, fingerprints, pacing and caps are unchanged; a damaged file is kept and said, never silently replaced.
+_DAMAGED_IDENTITIES = {}
+
+
 def _load_identities(path):
     """Read the identities file, or an empty map when there is none yet."""
     try:
@@ -181,8 +196,57 @@ def _load_identities(path):
         return {}
     except (OSError, ValueError):
         # A damaged file must not stop a run; the identities are re-drawn.
-        return {}
-    return data if isinstance(data, dict) else {}
+        # AUDIT-FIX C31: ...but first the last good copy (<file>.bak, refreshed whenever the file reads cleanly) is tried, so a logged-in account keeps
+        # its pinned identity, and the damage is said in a warning line instead of passing silently.
+        data = None
+    if isinstance(data, dict):
+        _keep_last_good(path)
+        return data
+    backup = _read_identities_file(path + ".bak")
+    _DAMAGED_IDENTITIES[path] = "backup" if backup is not None else "none"
+    if backup is not None:
+        print(f"::warning title=Stealth identities unreadable::{path} could not be read; its last good copy {path}.bak was used instead, "
+              f"so the accounts in it ({', '.join(sorted(backup)) or 'none'}) keep their pinned identities. The damaged file is kept as {path}.damaged before anything overwrites it")
+        return backup
+    print(f"::warning title=Stealth identities unreadable::{path} could not be read and there is no readable last good copy ({path}.bak): "
+          f"an account read in this run is given a NEW identity, and each one is named in its own warning line")
+    return {}
+
+
+def _keep_last_good(path):
+    """AUDIT-FIX C31: keep <file>.bak equal to the last identities file that read cleanly (written only when it is missing or differs). Never stops a run."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        try:
+            with open(path + ".bak", encoding="utf-8") as handle:
+                if handle.read() == text:
+                    return
+        except OSError:
+            pass
+        tmp = path + ".bak.tmp"
+        with open(tmp, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        os.replace(tmp, path + ".bak")
+    except OSError:
+        pass
+
+
+def _keep_damaged(path, site):
+    """AUDIT-FIX C31: before a damaged identities file is overwritten, copy it to <file>.damaged and say which account the overwrite is for."""
+    kept = path + ".damaged"
+    try:
+        if os.path.isfile(path) and not os.path.isfile(kept):
+            shutil.copyfile(path, kept)
+    except OSError:
+        kept = "(the copy could not be written)"
+    source = _DAMAGED_IDENTITIES.get(path)
+    if source == "backup":
+        print(f"::warning title=Stealth identity drawn::{site}: {path} could not be read and its last good copy holds no identity for {site}, "
+              f"so {site} was given a NEW identity; the damaged file was kept as {kept}")
+    else:
+        print(f"::warning title=Stealth identity re-drawn::{site}: {path} could not be read and no last good copy was readable, so {site} was given a NEW identity "
+              f"(user agent, screen size, timezone): a logged-in {site} account may now look like a different device. The damaged file was kept as {kept}")
 
 
 def _save_identities(path, data):
@@ -198,6 +262,8 @@ def _save_identities(path, data):
         os.replace(tmp, path)
     except OSError:
         return False
+    _DAMAGED_IDENTITIES.pop(path, None)                       # AUDIT-FIX C31: the file is whole again
+    _keep_last_good(path)
     return True
 
 
@@ -219,6 +285,8 @@ def resolve_identity(site, cfg, env=None, identities_path=None, rng=None):
     if not isinstance(pinned, dict) or "user_agent" not in pinned:
         pinned = _draw_identity(site, cfg, rng)
         stored[site] = pinned
+        if path in _DAMAGED_IDENTITIES:                       # AUDIT-FIX C31: the damaged file is kept, and the new identity is named, before the overwrite
+            _keep_damaged(path, site)
         _save_identities(path, stored)
     identity = dict(pinned)
     identity.setdefault("profile_dir", os.path.join(cfg["profiles_root"], site))

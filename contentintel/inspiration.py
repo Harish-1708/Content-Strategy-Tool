@@ -20,7 +20,7 @@ KEEP = 80
 DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25, "min_judged": 8}, "youtube_queries_per_run": 5, "youtube_per_query": 6, "web_queries_per_run": 2, "web_per_query": 5, "web_sites": ["", "tiktok.com", "instagram.com"],
             "max_minutes": 22, "find_minutes": 8, "scout_reserve_minutes": 3, "parallel_judges": 4, "scout_enabled": True, "scout_angles": 6, "scout_queries_per_angle": 2, "scout_max_queries": 24, "scout_max_rounds": 2, "scout_follow_per_round": 4, "scout_per_query": 5, "scout_deadline_seconds": 240,
             "scout_refresh_days": 7, "scout_drop_after": 3, "scout_recent_runs": 5, "scout_max_tokens": 1800, "scout_extra_judged": 24,
-            "topup_min_fresh": 12, "topup_passes": 3}
+            "topup_min_fresh": 12, "topup_passes": 3, "youtube_daily_unit_cap": 2000, "source_breaker": True}       # AUDIT-FIX C10: the YouTube lane's daily units (Inspiration, the scout, the YouTube collector), saved per Pacific day in data/_shared/youtube_quota.json; AUDIT-FIX C06: source_breaker
 MARKETING_VERSION = 2                                                                # F27 2.3: a judgment made by an older prompt is made again (the first one gave 0.8 resonance to 77 of 80 references)
 BATCH = 8                                                                            # references judged side by side in ONE call, so the model has to rank them against each other
 
@@ -186,10 +186,21 @@ def web_queries(cfg, day_number):
     return [(q, site, _SOURCE_OF_SITE.get(site, "web")) for q in qs for site in sites], f"{k} of {n} queries x {len(sites)} site(s), window starting at {start}"
 
 
-def gather(cfg, data_dir, brand_slugs, archive_search, now_year="", youtube_search=None, day_number=0, web_search=None):
+def gather(cfg, data_dir, brand_slugs, archive_search, now_year="", youtube_search=None, day_number=0, web_search=None, breaker=None, deadline=None, asked=None, clock=time.monotonic):
     """[{id, source, title, text, url}] the references to judge, freshest sources first: the owner's inbox, then archive posts for each configured mechanism query (and each occasion), then posts any brand's filter set aside.
-    Read on every run: nothing is cached, so the lane follows what is current."""
+    Read on every run: nothing is cached, so the lane follows what is current.
+    AUDIT-FIX C06: `breaker` (a SourceBreaker shared by the whole run) stops asking a source that cannot answer for the rest of the run. AUDIT-FIX C08: `asked` (a set kept by the caller for the whole run) holds the archive
+    queries already asked; a top-up pass asks only the ones not asked yet, from a rotating start. AUDIT-FIX C09: no new query is started after `deadline` (a time.monotonic() value). AUDIT-FIX C07: the list handed on is a
+    fair mix of the sources (fair_cut), not the archive rows first."""
     out, seen = [], set()
+    asked = asked if asked is not None else set()
+    _late = Counter()
+
+    def _past():
+        return deadline is not None and clock() > deadline
+
+    def _shut(source):
+        return breaker is not None and breaker.is_open(source)
 
     def add(source, title, text, url="", signals=None):
         k = _key(title or text)
@@ -203,10 +214,28 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year="", youtube_sear
         add("inbox", ref.get("title") or ref.get("note") or ref.get("url"), ref.get("note", "") + " " + ref.get("text", ""), ref.get("url", ""))
     queries = list(cfg["queries"]) + [f"{o} nostalgia montage" for o in cfg["occasions"]] + [f"{o} POV" for o in cfg["occasions"]]
     notes, retries, retry_ok = [], 0, 0
-    for q in queries:
+    if not asked:
+        to_ask = list(queries)                                                                   # the first pass of a run asks every query, as before
+    else:                                                                                        # AUDIT-FIX C08: a top-up pass asks only what this run has not asked yet, from a start that rotates with the pass
+        left = [q for q in queries if q not in asked]
+        start = int(day_number) % len(left) if left else 0
+        to_ask = left[start:] + left[:start]
+        notes.append(f"inspiration: archive: {len(queries) - len(left)} of {len(queries)} quer{'y was' if len(queries) - len(left) == 1 else 'ies were'} already asked in this run and {'are' if len(queries) - len(left) != 1 else 'is'} not asked again; this pass asks {len(left)}"
+                     + ("" if left else " (the next YouTube and web windows still are)"))
+    for q in to_ask:
+        if _past():
+            _late["archive"] += 1
+            continue
+        if _shut("archive"):
+            continue
+        asked.add(q)
         rows, said = archive_search(q, cfg["per_query"])
-        if not rows and any(w in str(said).lower() for w in ("timed out", "timeout", "unavailable", "503", "502", "504")):   # F29: a query that timed out is asked once more before it is given up, and what it cost is said
+        if breaker is not None:
+            breaker.answered("archive") if rows else breaker.failed("archive", said=said)
+        if not rows and any(w in str(said).lower() for w in ("timed out", "timeout", "unavailable", "503", "502", "504")) and not (breaker is not None and "archive" in breaker.opened):   # F29: a query that timed out is asked once more before it is given up, and what it cost is said
             rows2, said2 = archive_search(q, cfg["per_query"])
+            if breaker is not None:
+                breaker.answered("archive") if rows2 else breaker.failed("archive", said=said2)
             retries += 1
             retry_ok += 1 if rows2 else 0
             notes.append(f"inspiration: the archive query {q!r} failed ({said}); asked once more: " + (f"{len(rows2)} row(s) came back" if rows2 else f"still nothing ({said2}); it is skipped this run and the other queries' references are kept"))
@@ -220,10 +249,17 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year="", youtube_sear
         yt_said.append("inspiration: YouTube source: not used this run (no YouTube API key or search given)")
     else:
         for q in yq:
+            if _past():
+                _late["youtube"] += 1
+                continue
+            if _shut("youtube"):
+                continue
             try:
                 rows, said = youtube_search(q, cfg.get("youtube_per_query", 6))
+                breaker.answered("youtube") if breaker is not None else None
             except Exception as exc:                                                       # noqa: BLE001 - a failed query is said and the others go on
                 rows, said = [], f"failed: {exc.__class__.__name__}: {str(exc)[:80]}"
+                breaker.failed("youtube", exc) if breaker is not None else None
             yt_said.append(f"inspiration: YouTube query {q!r}: {len(rows)} row(s)" + (f" ({said})" if said else ""))
             for r in rows:
                 add("youtube", r.get("title"), r.get("description_line") or r.get("text"), r.get("url", ""), {"views": r.get("views"), "likes": r.get("likes"), "comments": r.get("comments"), "posted": str(r.get("published_at") or "")[:10]})
@@ -235,10 +271,17 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year="", youtube_sear
     else:
         got_by = Counter()
         for q, site, source in wq:
+            if _past():
+                _late["web"] += 1
+                continue
+            if _shut("web"):
+                continue
             try:
                 rows, said = web_search(q, site, cfg.get("web_per_query", 5))
+                breaker.answered("web") if breaker is not None else None
             except Exception as exc:                                                       # noqa: BLE001 - a failed search is said and the others go on
                 rows, said = [], f"failed: {exc.__class__.__name__}: {str(exc)[:80]}"
+                breaker.failed("web", exc) if breaker is not None else None
             got_by[source] += len(rows)
             web_said.append(f"inspiration: web query {q!r} on {site or 'the open web'}: {len(rows)} row(s)" + (f" ({said})" if said else ""))
             for r in rows:
@@ -259,7 +302,12 @@ def gather(cfg, data_dir, brand_slugs, archive_search, now_year="", youtube_sear
     notes.extend(web_said)
     by_source = Counter(r["source"] for r in out)
     notes.append("inspiration: where the candidates came from: " + (", ".join(f"{n} from {src}" for src, n in sorted(by_source.items())) or "nowhere (0 gathered)") + f"; {len(queries)} cross-industry mechanism/occasion quer{'y' if len(queries) == 1 else 'ies'} asked, {len(cfg['inbox'])} owner-inbox reference(s), {len(brand_slugs)} brand(s) checked for set-aside posts")
-    return out[:cfg["max_judged"] * 2], notes
+    if _late:
+        notes.append("inspiration: finding-stage time limit: no new query was started after the gathering's minutes (find_minutes less scout_reserve_minutes): " + ", ".join(f"{n} {src} quer{'y' if n == 1 else 'ies'} not asked" for src, n in sorted(_late.items())) + "; the scout and the judging keep their time")
+    handed = fair_cut(out, cfg["max_judged"] * 2)                                                # AUDIT-FIX C07: a fair mix of the sources, not the archive rows first
+    if len(handed) < len(out):
+        notes.append(f"inspiration: handed on after the fair cut: {len(handed)} of {len(out)} (one from each source in turn, the newest first in each): " + ", ".join(f"{n} from {src}" for src, n in sorted(Counter(r["source"] for r in handed).items())) + "; the rest is gathered again at a later run")
+    return handed, notes
 
 
 def parse_mechanism(raw):
@@ -492,6 +540,181 @@ def tune_line(previous, cfg, scores, watch_survived, watch_regret, kept_n, judge
     return new, rec, [f"inspiration: keep line (self-tuning, bounds {lo:.2f} to {hi:.2f}, starting line {rec['start']:.2f}): old {old:.2f}, new {new:.2f}, why: {why}; {sp}"]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# AUDIT-FIX C06 / C07 / C09: the run-level helpers (source breaker, fair cut, live progress lines, bounded parallel calls, the time budget)
+# ---------------------------------------------------------------------------------------------------------------
+
+_BREAKER_LABEL = {"web": "serper (open web, TikTok, Instagram)", "youtube": "youtube", "archive": "reddit archive"}
+_HARD_WORDS = ("out of credits", "quota", "daily limit", "rejected the api key", "no credits left")
+_TIMEOUT_WORDS = ("timed out", "timeout", "could not be reached (timeouterror)")
+
+
+class SourceBreaker:
+    """AUDIT-FIX C06: one per run, shared by the first gather, the top-up passes and the AI scout. A source that cannot answer for the rest of the run (Serper out of credits or its key refused, the YouTube daily budget
+    reached, or `timeouts` timeouts in a row from the same source) is asked no more in this run: one line says so once, and the other sources go on. Owner switch: source_breaker in inspiration.yaml (ON by default;
+    false = every query is still asked, as before)."""
+
+    def __init__(self, enabled=True, say=print, timeouts=2):
+        self.enabled, self.say, self.limit = enabled is not False, say, max(1, int(timeouts))
+        self.opened, self.skipped, self._streak = {}, Counter(), Counter()
+
+    def is_open(self, source):
+        """True when `source` is switched off for the rest of this run (and the skip is counted)."""
+        if source in self.opened:
+            self.skipped[source] += 1
+            return True
+        return False
+
+    def answered(self, source):
+        self._streak[source] = 0
+
+    def failed(self, source, exc=None, said=""):
+        """Count one failure of `source`: an exception, or a source's own failure note. True when the source is now switched off for the rest of the run."""
+        text = (f"{exc.__class__.__name__}: {exc}" if exc is not None else str(said or "")).strip()
+        low = text.lower()
+        hard = exc is not None and (exc.__class__.__name__ in ("QuotaError", "AuthError", "CapReached") or getattr(exc, "budget", False) is True or any(w in low for w in _HARD_WORDS))
+        timeout = isinstance(exc, TimeoutError) or any(w in low for w in _TIMEOUT_WORDS)
+        if hard:
+            return self._open(source, text)
+        if timeout:
+            self._streak[source] += 1
+            if self._streak[source] >= self.limit:
+                return self._open(source, f"{self._streak[source]} timeouts in a row ({text[:100]})")
+            return False
+        self._streak[source] = 0
+        return False
+
+    def _open(self, source, why):
+        if not self.enabled or source in self.opened:
+            return source in self.opened
+        self.opened[source] = why[:160]
+        self.say(f"{_BREAKER_LABEL.get(source, source)}: {why[:160]} - skipped for the rest of this run (the other sources go on; owner switch source_breaker in inspiration.yaml)")
+        return True
+
+    def summary(self):
+        """One line for the run log: which sources were switched off and how many asks that saved (empty when none was)."""
+        if not self.opened:
+            return ""
+        return "inspiration: source breaker: " + "; ".join(f"{_BREAKER_LABEL.get(s, s)} switched off ({why[:80]}), {self.skipped[s]} later ask(s) not made" for s, why in self.opened.items())
+
+
+def _posted_key(ref):
+    """The reference's posted day when it is a real ISO date (YYYY-MM-DD), else '' (an unknown date sorts after the dated ones)."""
+    d = str((ref.get("signals") or {}).get("posted") or "")[:10]
+    return d if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else ""
+
+
+def fair_cut(refs, limit):
+    """AUDIT-FIX C07: at most `limit` references, one from each source in turn (round-robin, sources in the order they first appear), the newest first inside each source (an undated one keeps its place after the dated
+    ones), so the archive's hundred rows can no longer crowd out YouTube, the web, TikTok, Instagram and the set-aside posts before judging. Under the limit nothing is cut."""
+    if len(refs) <= limit:
+        return list(refs)
+    groups = {}
+    for r in refs:
+        groups.setdefault(str(r.get("source") or ""), []).append(r)
+    for g in groups.values():
+        g.sort(key=_posted_key, reverse=True)                                                   # stable: the same day (or no date) keeps the gathered order
+    return balanced([r for g in groups.values() for r in g], limit)
+
+
+class SayLines(list):
+    """AUDIT-FIX C09: the run's progress lines, each printed (through `say`) the moment it is added, so a step killed by the job limit still shows how far the judging got; the list itself is returned as before."""
+
+    def __init__(self, say=None):
+        super().__init__()
+        self.say = say
+
+    def append(self, line):
+        super().append(line)
+        if self.say is not None:
+            self.say(line)
+
+    def insert(self, index, line):
+        super().insert(index, line)
+        if self.say is not None:
+            self.say(line)
+
+    def extend(self, more):
+        for line in more:
+            self.append(line)
+
+    def __iadd__(self, more):
+        self.extend(more)
+        return self
+
+
+CALL_GRACE_SECONDS = 60                                                                            # AUDIT-FIX C09: what a model call already running at the time limit may still use before it is abandoned
+STEP_MARGIN_MINUTES = 5                                                                             # AUDIT-FIX C09: kept free below the workflow step's own limit (the save and the report run in it)
+_LATE = object()
+
+
+def bounded_map(fn, items, workers, deadline, clock=time.monotonic):
+    """AUDIT-FIX C09: fn over items, at most `workers` at a time, in the items' order, waiting no later than `deadline` (a time.monotonic() value). Returns (results, late): a call still running at the deadline is
+    abandoned (its daemon thread can no longer hold the save or the end of the process) and its result is the marker _LATE; a call not yet started then is not started. An exception from fn is raised as map() would.
+    It takes the place of the ThreadPoolExecutor used here before: an executor waits for every call it started (and joins its threads at exit), so ONE hung model call held the whole run past its limit."""
+    import queue
+    import threading
+    items = list(items)
+    if not items:
+        return [], 0
+    results, todo, lock, done = [_LATE] * len(items), queue.Queue(), threading.Lock(), threading.Event()
+    left, stop = [len(items)], [False]
+    for i in range(len(items)):
+        todo.put(i)
+
+    def worker():
+        while not stop[0]:
+            try:
+                i = todo.get_nowait()
+            except queue.Empty:
+                return
+            try:
+                got = fn(items[i])
+            except BaseException as exc:                                                       # noqa: BLE001 - raised again in the caller's thread
+                got = _Raised(exc)
+            with lock:
+                results[i] = got
+                left[0] -= 1
+                if left[0] == 0:
+                    done.set()
+    for _ in range(max(1, min(int(workers or 1), len(items)))):
+        threading.Thread(target=worker, daemon=True).start()
+    done.wait(timeout=max(0.0, float(deadline) - clock()))
+    with lock:
+        stop[0] = True
+        out = list(results)
+    for r in out:
+        if isinstance(r, _Raised):
+            raise r.exc
+    return out, sum(1 for r in out if r is _LATE)
+
+
+class _Raised:
+    def __init__(self, exc):
+        self.exc = exc
+
+
+def budget_minutes(cfg, environ):
+    """AUDIT-FIX C09: (minutes, line): the whole-run limit actually used. It is max_minutes from inspiration.yaml, lowered when the workflow step that runs it says its own limit (CONTENTINTEL_STEP_MINUTES) and that limit
+    minus STEP_MARGIN_MINUTES is smaller, so the save and the report always have their minutes before the step is killed. Never raised above max_minutes."""
+    configured = max(1.0, float(cfg.get("max_minutes", 22) or 22))
+    raw = str((environ or {}).get("CONTENTINTEL_STEP_MINUTES") or "").strip()
+    try:
+        step = float(raw) if raw else None
+    except ValueError:
+        step = None
+    if step is None or step <= 0:
+        return configured, f"inspiration: time budget {configured:g} minute(s) (max_minutes in inspiration.yaml; the workflow step's own limit is not given here)"
+    used = max(1.0, min(configured, step - STEP_MARGIN_MINUTES))
+    return used, (f"inspiration: time budget {used:g} minute(s): the workflow step's limit is {step:g}, {STEP_MARGIN_MINUTES} kept free for the save and the report, max_minutes {configured:g}"
+                  + (" (lowered to keep that margin)" if used < configured else ""))
+
+
+def find_deadline(cfg, t0):
+    """AUDIT-FIX C09: the time.monotonic() moment after which the gathering (first pass and top-ups) starts no new query: the finding stage's minutes less the scout's reserved ones."""
+    return t0 + max(1.0, float(cfg.get("find_minutes", 8) or 8) - float(cfg.get("scout_reserve_minutes", 3) or 0)) * 60
+
+
 def balanced(refs, limit):
     """The first `limit` references taking one from each source in turn (sources in the order they first appear, each source's own order kept), so a source gathered first cannot use the whole judging allowance. With one source it is simply the first `limit`."""
     groups = {}
@@ -506,10 +729,11 @@ def balanced(refs, limit):
     return out
 
 
-def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
+def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None, say=None):
     """The saved record: each reference judged on mechanism (kept at `min_fit` or more), then on marketing (resonance, originality, trend with real numbers or not at all), and only then adapted for EVERY brand.
-    A reference below the reject line is SET ASIDE with its reason recorded (never silently kept, never silently lost). Returns (record, lines)."""
-    lines, kept, judged = [], [], 0
+    A reference below the reject line is SET ASIDE with its reason recorded (never silently kept, never silently lost). Returns (record, lines).
+    AUDIT-FIX C09: with `say` (print, from the command) every line is printed the moment it is written; a model call still running CALL_GRACE_SECONDS after the time limit is abandoned, so the save always runs."""
+    lines, kept, judged = SayLines(say), [], 0
     previous = previous or {}
     cfg = dict(cfg)
     if (cfg.get("tune") or {}).get("enabled", True) is not False and (previous.get("tuning") or {}).get("line") is not None:
@@ -561,6 +785,14 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     lines.append(f"inspiration: {len(refs)} reference(s) gathered; {len(refs) - len(fresh)} already kept" + (" or set aside" if gone else "") + f" in an earlier run (skipped); {len(fresh) - len(todo)} over this run's limit of {cfg['max_judged']} (not judged now, gathered again next run); {len(todo)} judged now")
     acct = {"no_answer": 0, "fit_aside": 0, "market_aside": 0, "claims_aside": 0, "time_cut": 0}                  # FOLLOW-UP 50 D7: every reference judged this run ends in exactly one of these, so the three counts printed below always add up
     _end = time.monotonic() + max(1.0, float(cfg.get("max_minutes", 22) or 22)) * 60                  # FOLLOW-UP 55 (Inspiration #20 ran past its 30-minute job cap and was cancelled with nothing saved): the run stops STARTING new work after max_minutes, keeps what it has and says what is left
+    _hard = _end + CALL_GRACE_SECONDS                                                             # AUDIT-FIX C09: and no call already running is waited for past this moment
+    _late_said = [0]
+
+    def _said_late(stage, n):
+        """AUDIT-FIX C09: one line per stage for calls abandoned at the hard limit."""
+        if n:
+            _late_said[0] += n
+            lines.append(f"inspiration: TIME LIMIT: {n} {stage} call(s) were still running {CALL_GRACE_SECONDS} s after the {cfg.get('max_minutes', 22)}-minute limit and were abandoned; what they were judging is gathered again next run, everything finished is saved")
     cut_at = None
     import threading as _th
     _par, _plock = {}, _th.Lock()
@@ -597,21 +829,21 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
     def _answers():
         """(ref, mech, error) in the original order; the clock is checked before every group of `workers` calls, so a run still stops starting new work on time."""
         nonlocal cut_at
-        from concurrent.futures import ThreadPoolExecutor
         for g in range(0, len(todo), workers):
             if time.monotonic() > _end:
                 cut_at = todo[g]["id"]
                 return
             group = todo[g:g + workers]
             _t0 = time.monotonic()
-            if workers == 1:
-                got = [_T("mechanism judging", _mech_of)(group[0])]
-            else:
-                with ThreadPoolExecutor(max_workers=workers) as ex:
-                    got = list(ex.map(_T("mechanism judging", _mech_of), group))
+            got, late = bounded_map(_T("mechanism judging", _mech_of), group, workers, _hard)        # AUDIT-FIX C09: the group is waited for until the hard limit at most (one by one when workers is 1)
             _wall("mechanism judging", _t0)
-            for ref, (m, e) in zip(group, got):
+            for ref, r in zip(group, got):
+                m, e = (None, TimeoutError("still running at the time limit")) if r is _LATE else r
                 yield ref, m, e
+            if late:
+                cut_at = cut_at or group[0]["id"]
+                _said_late("mechanism judging", late)
+                return
 
     kept.extend((q["ref"], q["mech"]) for q in pend)
     resumed = len(pend)
@@ -662,7 +894,7 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             continue
         judged += 1
         _sinceck[0] += 1
-        if _sinceck[0] >= max(6, workers * 3):                                                   # FOLLOW-UP 70 item 10: a checkpoint DURING mechanism judging (everything judged so far is saved), not only after it
+        if _sinceck[0] >= workers:                                                                # FOLLOW-UP 70 item 10: a checkpoint DURING mechanism judging (everything judged so far is saved), not only after it; AUDIT-FIX C09: after every group of `workers` verdicts (it was every max(6, 3 x workers): a run killed early saved nothing)
             _sinceck[0] = 0
             _ckpt("during mechanism judging")
         if not mech:
@@ -688,19 +920,17 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
         _subs = [_batch[_j:_j + BATCH] for _j in range(_k, min(len(_batch), _k + BATCH * workers), BATCH)]
         _t0 = time.monotonic()
         _jm = _T("marketing judging", lambda _s: judge_many(client, _s, audiences))
-        if workers == 1 or len(_subs) == 1:
-            _got = [_jm(_s) for _s in _subs]
-        else:
-            from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(max_workers=workers) as _ex:                                # FOLLOW-UP 60 item 5: up to `workers` marketing batches at a time
-                _got = list(_ex.map(_jm, _subs))
+        _got, _late_n = bounded_map(_jm, _subs, workers if len(_subs) > 1 else 1, _hard)          # FOLLOW-UP 60 item 5: up to `workers` marketing batches at a time; AUDIT-FIX C09: waited for until the hard limit at most
         _wall("marketing judging", _t0)
+        _said_late("marketing judging", _late_n)
         for _g in _got:
-            marks.update(_g)                                                                    # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
+            marks.update(_g if _g is not _LATE else {})                                         # the marketing judgment comes BEFORE the adaptation: a reference that is set aside is never adapted (no pool spend on it)
         _ckpt("during marketing judging")                                                       # FOLLOW-UP 70 item 10 / 72 item 10: and after every group of marketing batches, with THIS group's marks already counted (the checkpoint ran before they were stored, so marketing_kept lagged one group behind)
     _ckpt("after judging on mechanism and marketing, before adapting")
     _adapted = {}                                                                                  # FOLLOW-UP 65 item 3e (Collect #120: the 30-minute limit hit during judging/adapting): ref id -> [(got, miss) per brand], computed `workers` references at a time
     lines.append(f"inspiration: adapting {len(kept)} reference(s) for {len(brands)} brand(s), up to {workers} adaptation call(s) at a time (owner setting parallel_judges; the whole-run clock and the checkpoints still apply)")
+
+    _late_refs = set()                                                                            # AUDIT-FIX C09: references whose adaptation was still running at the hard limit
 
     def _adapt_ahead(_from):
         _group = [(r, m) for r, m in kept[_from:_from + workers] if r["id"] not in _adapted and not rejection(marks.get(r["id"]), cfg)]
@@ -709,14 +939,12 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
             return
         _t0 = time.monotonic()
         _ad = _T("adaptation", lambda t: adapt(client, t[1], t[0], t[2]))
-        if workers == 1 or len(_tasks) == 1:
-            _out = [_ad(t) for t in _tasks]
-        else:
-            from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(max_workers=workers) as _ex:
-                _out = list(_ex.map(_ad, _tasks))
+        _out, _late_n = bounded_map(_ad, _tasks, workers if len(_tasks) > 1 else 1, _hard)         # AUDIT-FIX C09: waited for until the hard limit at most
         _wall("adaptation", _t0)
+        _said_late("adaptation", _late_n)
         for (r, _m, _b), res in zip(_tasks, _out):
+            if res is _LATE:
+                _late_refs.add(r["id"])
             _adapted.setdefault(r["id"], []).append(res)
     for _pos, (ref, mech) in enumerate(kept):
         if time.monotonic() > _end:                                                              # FOLLOW-UP 58: the adaptation (one call per brand per reference) is the slow part: it stops starting new work at the limit, everything adapted so far is kept and saved
@@ -735,6 +963,12 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
         per_brand, why = {}, []
         if ref["id"] not in _adapted:
             _adapt_ahead(_pos)                                                                      # the next `workers` references are adapted side by side (the clock was checked just above)
+        if ref["id"] in _late_refs:                                                                 # AUDIT-FIX C09: its adaptation did not finish by the hard limit: a time cut, like the one above (kept on mechanism, carried to the next run)
+            cut_at = cut_at or ref["id"]
+            lines.append(f"inspiration: TIME LIMIT reached during adaptation at {ref['id']}: the rest are not saved this run and are gathered again next run")
+            acct["time_cut"] += len(kept) - _pos
+            _ckpt("time limit, a call still running")
+            break
         for b, (got, miss) in zip(brands, _adapted.get(ref["id"]) or [adapt(client, mech, ref, b) for b in brands]):
             if got:
                 per_brand[b["slug"]] = got
@@ -761,7 +995,13 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None):
                 cut_at = cut_at or "stored marketing judgment"
                 need = need[:_k]
                 break
-            again.update(judge_many(client, [(i["id"], i["mechanism"], {"title": i.get("title", ""), "signals": i.get("signals") or {}}) for i in need[_k:_k + BATCH]], audiences))
+            _part, _late_n = bounded_map(lambda _chunk: judge_many(client, _chunk, audiences), [[(i["id"], i["mechanism"], {"title": i.get("title", ""), "signals": i.get("signals") or {}}) for i in need[_k:_k + BATCH]]], 1, _hard)          # AUDIT-FIX C09: waited for until the hard limit at most
+            if _late_n:
+                _said_late("stored marketing judgment", _late_n)
+                cut_at = cut_at or "stored marketing judgment"
+                need = need[:_k]
+                break
+            again.update(_part[0])
         for it in need:
             got = again.get(it["id"])
             if got:

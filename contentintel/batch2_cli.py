@@ -434,13 +434,13 @@ def run_canon(args, store, now, *, clients=None):
             if by_evidence and verifier is None:
                 print(f"canon: {slug}: {len(by_evidence)} source-conflicted claim(s) were NOT re-checked: no verifier could be set up in this run ({', '.join(by_evidence[:10])}); they keep their old status, which is not a result")
             if not start_conflicted:
-                print(f"canon: {slug}: reclassify result: no claim was CONFLICTED at the start, so there was nothing to re-check ({sum(1 for c in end_states.values() if c['status'] == 'verified')} verified, {sum(1 for c in end_states.values() if c['status'] == 'unverified')} unverified, {len(end_states)} claims in all)")
+                print(f"canon: {slug}: reclassify result: no claim was CONFLICTED at the start, so there was nothing to re-check ({sum(1 for c in end_states.values() if c['status'] in CANON.TRUSTED)} verified, {sum(1 for c in end_states.values() if c['status'] == 'unverified')} unverified, {len(end_states)} claims in all)")
             if start_conflicted:
-                moved = {s: sorted(c for c in start_conflicted if end_states[c]["status"] == s) for s in ("verified", "unverified", "conflicted")}
+                moved = {s: sorted(c for c in start_conflicted if ("verified" if end_states[c]["status"] == CANON.TOOL_VERIFIED else end_states[c]["status"]) == s) for s in ("verified", "unverified", "conflicted")}          # AUDIT-FIX C16: verified from one source counts as verified here
                 print(f"canon: {slug}: reclassify result, both kinds of conflict together: {len(start_conflicted)} claim(s) were CONFLICTED at the start; now {len(moved['verified'])} VERIFIED, {len(moved['unverified'])} taken back to UNVERIFIED"
                       + (f" ({', '.join(moved['unverified'])})" if moved["unverified"] else "") + f", {len(moved['conflicted'])} still CONFLICTED" + (f" ({', '.join(moved['conflicted'])})" if moved["conflicted"] else ""))
         elif args.action == "spot-check":
-            one = [(cid, c) for cid, c in reg.state()["claims"].items() if c["status"] == "verified" and "VERIFIED FROM ONE SOURCE" in str(c.get("reason", ""))]
+            one = [(cid, c) for cid, c in reg.state()["claims"].items() if c["status"] in CANON.TRUSTED and "VERIFIED FROM ONE SOURCE" in str(c.get("reason", ""))]          # AUDIT-FIX C16: status 'verified (tool, single source)'; the owner ticks 'verified' in the Claims tab once he has opened the source
             print(f"canon: {slug}: {len(one)} claim(s) are VERIFIED FROM ONE SOURCE: the check found a single page, post or interview that states the fact word for word and nothing contradicting it. They stay verified, but a person should open the source once.")
             for cid, c in one:
                 best = ((c.get("evidence") or {}).get("supports") or [{}])[0]

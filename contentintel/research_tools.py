@@ -527,7 +527,8 @@ def run_analytics(args, store, now, *, environ=None, search=None, fetch=None):
     environ = dict(os.environ if environ is None else environ)
     slugs = list_brand_slugs(args.brands_dir) if args.brand in ("", "all") else [args.brand]
     if search is None:
-        serper = providers_mod.build_providers(environ).get("serper_dev")
+        from . import research as _R
+        serper = _R.counted(providers_mod.build_providers(environ).get("serper_dev"), store, "analytics rank check", config_path=getattr(args, "research_config", None) or "research.yaml")          # AUDIT-FIX C05: charged to the shared Serper cap
         search = (lambda query: [{"url": r.url, "title": r.title} for r in serper.search(query, num=10)]) if serper is not None else None
     for slug in slugs:
         report = AN.build_report(args.brands_dir, slug, environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", ""), search=search, fetch=fetch)
@@ -605,7 +606,9 @@ def run_pageid(args, *, get=default_get, search=None, environ=None):
         found = found or page_id
     if not found or getattr(args, "cross_check", False):                           # --cross-check also lists the search's candidates when an id WAS read, to compare them
         if search is None:
-            serper = providers_mod.build_providers(dict(os.environ if environ is None else environ)).get("serper_dev")
+            from . import research as _R
+            serper = _R.counted(providers_mod.build_providers(dict(os.environ if environ is None else environ)).get("serper_dev"), Store(getattr(args, "data_dir", None) or "data"), "page id search",
+                                config_path=getattr(args, "research_config", None) or "research.yaml")          # AUDIT-FIX C05: charged to the shared Serper cap
             search = (lambda query: [{"url": r.url, "title": r.title, "snippet": r.snippet} for r in serper.search(query, num=10)]) if serper is not None else None
         if search is None:
             print("Search for the numeric id: not tried (SERPER_API_KEY is not set in this run)")

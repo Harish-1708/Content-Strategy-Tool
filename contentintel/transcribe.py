@@ -110,7 +110,9 @@ def vibevoice_asr(path, *, command, runner=None):
                       + (f"; the workflow's own install of it FAILED: {broke[:160]}" if broke else ""))
     argv = [part.replace("{audio}", str(path)) for part in command.split()]
     try:
-        done = (runner or subprocess.run)(argv, capture_output=True, text=True, timeout=900)
+        from .bakeoff import outside_tool_env
+        extra = {"env": outside_tool_env()} if runner is None else {}                                  # AUDIT-FIX W15: VibeASR.cpp is built from the project's newest commit: it runs without the run's secrets (GROQ, Cloudflare)
+        done = (runner or subprocess.run)(argv, capture_output=True, text=True, timeout=900, **extra)
     except Exception as exc:                                                                # noqa: BLE001
         raise Failure(contract.UPSTREAM_BROKEN, f"VibeVoice could not run: {type(exc).__name__}: {str(exc)[:120]}") from None
     text = (getattr(done, "stdout", "") or "").strip()

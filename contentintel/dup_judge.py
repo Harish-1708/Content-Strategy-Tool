@@ -8,6 +8,8 @@ SYSTEM = ("You compare two short marketing ideas that use the same creative mech
           "Answer JSON only: {\"same\": true or false, \"why\": \"one short sentence\"}.")
 PROBE_USER = ("Idea A: A parent reads the child's old drawing aloud at the dinner table and everyone laughs at how it matches today.\n"
               "Idea B: A parent reads the child's old drawing aloud at the dinner table and everyone laughs at how it matches today.\n")
+PROBE_USER_DIFFERENT = ("Idea A: A parent reads the child's old drawing aloud at the dinner table and everyone laughs at how it matches today.\n"       # AUDIT-FIX C12: the same mechanism in a clearly different execution (expected: not the same)
+                        "Idea B: A retired coach finds his first team's handwritten playbook in the attic and calls each former player to read them their old position.\n")
 
 
 def _text(item):
@@ -31,11 +33,19 @@ def probe_score(out):
     return 1.0 if _same(out) is True else 0.0
 
 
+def probe_score_pair(outs):
+    """AUDIT-FIX C12: the ranking probe scored over BOTH pairs: [answer to the identical pair, answer to the clearly different pair]. The mean of the two, so a model that always answers the same way
+    (always "same", or always "different") scores 0.5, under the pass mark, and only a model that tells them apart scores 1."""
+    if not isinstance(outs, (list, tuple)) or len(outs) != 2:
+        return 0.0
+    return round((probe_score(outs[0]) + (1.0 if _same(outs[1]) is False else 0.0)) / 2, 3)
+
+
 def make_judge(client, max_pairs=15, report=None):
     """judge(item, other) -> True (same angle) / False (different execution) / None (not decided). `client` is the routed client for the duplicate_judge job; a client without a pool returns None always."""
     state = {"calls": 0}
     rep = report if report is not None else {}
-    rep.update({"cap_pairs": int(max_pairs), "asked": 0, "agreed": 0, "disagreed": 0, "unanswered": 0, "capped": 0})
+    rep.update({"cap_pairs": int(max_pairs), "asked": 0, "agreed": 0, "disagreed": 0, "unanswered": 0, "capped": 0, "not_independent": 0})
 
     def ask(item, other, exclude=()):
         if hasattr(client, "exclude_providers"):
@@ -60,6 +70,9 @@ def make_judge(client, max_pairs=15, report=None):
         if first is None:
             rep["unanswered"] += 1
             return None
+        if provider == "claude":                                                            # AUDIT-FIX C23: the first answer came from Claude (the last resort); Claude must not also give the second opinion, so the pair is left for a person
+            rep["not_independent"] += 1
+            return None
         second, _p2 = ask(item, other, exclude=(provider,) if provider else ())
         if second is None:
             rep["unanswered"] += 1
@@ -76,7 +89,7 @@ def report_line(rep):
     if not rep or not rep.get("asked") and not rep.get("capped"):
         return "duplicate judge: no ambiguous pair needed a judge this run"
     return (f"duplicate judge: {rep['asked']} ambiguous pair(s) asked of two different providers: {rep['agreed']} decided by two agreeing answers, {rep['disagreed']} disagreed (left for a person), "
-            f"{rep['unanswered']} not answered (left for a person)" + (f"; {rep['capped']} not asked (the cap of {rep.get('cap_pairs', 15)} pairs = {2 * rep.get('cap_pairs', 15)} calls)" if rep["capped"] else ""))
+            f"{rep['unanswered']} not answered (left for a person)" + (f"; {rep['not_independent']} answered first by Claude, so no independent second opinion (left for a person)" if rep.get("not_independent") else "") + (f"; {rep['capped']} not asked (the cap of {rep.get('cap_pairs', 15)} pairs = {2 * rep.get('cap_pairs', 15)} calls)" if rep["capped"] else ""))
 
 
 def dump(rep):

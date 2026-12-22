@@ -423,6 +423,11 @@ def collect_brand(slug, args, store, now, get, sleep, clock, sniff=None):
           + ("".join(f"\n{slug}:   {n}" for n in notes_to_print(stats["notes"])))
           + accounting_lines(slug, stats.get("ledger") or []))
     print(R.counter_line(slug, R.load(store, slug)))                                                                       # F23 2.2: the cleanup counters in the run log (Reviews #18 printed none)
+    unread = unread_total(stats.get("ledger") or [])
+    roll = {"slug": slug, "products": stats["products"], "of": len(todo), "pages": stats["pages"], "found": stats["found"], "new": stats["new"], "held": total_now, "full": stats["complete"],
+            "short": len(stats.get("short", [])), "unread": unread}
+    ROLLUP.append(roll)                                                                                                        # UPDATE 127 (v74): the one-line RESULT of this brand and, at the end of the run, of all brands together
+    print(rollup_line(roll))
     return 1 if stats["products"] == 0 and stats["notes"] and not stats["gone"] else 0
 
 
@@ -487,6 +492,28 @@ def accounting_lines(slug, ledger, limit=200):
     return "".join(lines)
 
 
+ROLLUP = []                                                          # UPDATE 127 (v74): one dict per brand read in this run (reset by run_reviews)
+
+
+def unread_total(ledger):
+    """UPDATE 127 (v74): the reviews the review apps say a brand has and the run does not hold: per product the app's stated total minus what is held, never below zero; a product with no stated total adds nothing."""
+    return sum(max(0, int(e["claimed"]) - int(e["held"])) for e in ledger if e.get("claimed"))
+
+
+def rollup_line(r):
+    """UPDATE 127 (v74, Reviews #26: the RESULT block showed only DeFi Snacks' product lines because every per-product line ends in 'tolerance=0', which the RESULT filter reads as a count, so DudeRobe's and Swoveralls' results never reached it):
+    ONE line per brand that starts with the word RESULT, so the block always shows it, with the same figures for every brand: products read of all, pages, reviews found, new, held in the store, products read in full, products short of the review app's own total, and the reviews still unread."""
+    return (f"RESULT reviews {r['slug']}: {r['products']} of {r['of']} product(s) read, {r['pages']} page(s), {r['found']} review(s) found, {r['new']} new, the store holds {r['held']}; "
+            f"{r['full']} of {r['products']} product(s) read in full; {r['short']} product(s) short of the review app's own total; {r['unread']} review(s) still unread (the apps' stated totals minus what is held)")
+
+
+def combined_rollup_line(rolls):
+    """UPDATE 127 (v74): the same figures added up over every brand read in the run, naming the brands, so a run of all brands ends with one line that covers them all."""
+    tot = {k: sum(r[k] for r in rolls) for k in ("products", "of", "pages", "found", "new", "held", "full", "short", "unread")}
+    return (f"RESULT reviews all brands ({len(rolls)}: {', '.join(r['slug'] for r in rolls)}): {tot['products']} of {tot['of']} product(s) read, {tot['pages']} page(s), {tot['found']} review(s) found, {tot['new']} new, the stores hold {tot['held']}; "
+            f"{tot['full']} of {tot['products']} product(s) read in full; {tot['short']} product(s) short of the review app's own total; {tot['unread']} review(s) still unread")
+
+
 def run_reviews(args, store, now, get=None, sleep=time.sleep, clock=time.monotonic, sniff=None):
     if get is None:
         from .research_tools import default_get
@@ -496,6 +523,7 @@ def run_reviews(args, store, now, get=None, sleep=time.sleep, clock=time.monoton
         if sniff is None and not getattr(args, "no_sniff", False):
             print("reviews: no browser is installed in this run, so a product page whose review app no reader fits cannot be watched for its own review requests")
     worst = 0
+    ROLLUP.clear()
     for slug in _slugs(args):
         if args.action == "status":
             data = R.load(store, slug)
@@ -523,4 +551,6 @@ def run_reviews(args, store, now, get=None, sleep=time.sleep, clock=time.monoton
                 worst = 1
         else:
             worst = max(worst, collect_brand(slug, args, store, now, get, sleep, clock, sniff))
+    if len(ROLLUP) > 1:
+        print(combined_rollup_line(ROLLUP))                                                                                    # UPDATE 127 (v74): only when more than one brand was read: one brand's own line is already its total
     return worst

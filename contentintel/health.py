@@ -224,11 +224,19 @@ class HealthLedger:
                 rate = self.success_rate(src.id, rt.name, now)
                 acc = entry["acceptance"] or {}
                 pause = self.is_paused(src.id, rt.name, now)
+                status = self.status(src.id, rt.name, now)
+                latest = max((h for h in entry["history"] if h.get("ok") is not None), key=lambda h: str(h["at"]), default=None)
+                if status == "healthy" and latest is not None and latest["ok"] is False:
+                    status = "degraded"                    # AUDIT-FIX S04: the tab shows what the LATEST attempt did: a healthy route whose newest attempt failed (below the run of failures that degrades the ledger) shows degraded, last_success is kept; the ledger state, rests and scoring are not changed
+                err = entry["last_error"] or {}
+                err_text = err.get("message", "")
+                if err_text and err.get("at") and entry["last_success"] and str(err["at"]) < str(entry["last_success"]):
+                    err_text += f" (at {str(err['at'])[:10]}; an OLDER error: the route has succeeded since)"          # AUDIT-FIX S04: an old error beside 'healthy' (tiktok|apify's 401 of 2026-11-12) says it is old, so it does not read as today's failure
                 out.append({
                     "route_key": f"{src.id}|{rt.name}", "source": src.id, "route": rt.name,
-                    "status": self.status(src.id, rt.name, now), "verified": "yes" if self.verified(src.id, rt.name, now) else "no",
+                    "status": status, "verified": "yes" if self.verified(src.id, rt.name, now) else "no",
                     "tier": rt.tier, "access_type": rt.access_type, "last_success": entry["last_success"],
-                    "last_error": (entry["last_error"] or {}).get("message", ""), "error_code": (entry["last_error"] or {}).get("code", ""),
+                    "last_error": err_text, "error_code": err.get("code", ""),
                     "pause_until": pause["until"] if pause else "",
                     "success_rate_7d": "" if rate is None else round(rate * 100),
                     "attempts_7d": len(counted),

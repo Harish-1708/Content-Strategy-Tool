@@ -348,8 +348,8 @@ def persist_query_memory(data_dir="data"):
     cut = (__import__("datetime").datetime.now(__import__("datetime").timezone.utc) - __import__("datetime").timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
     keep = {k: v for k, v in QMEM.items() if str(v.get("at", "")) >= cut}
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(keep, indent=1, sort_keys=True), encoding="utf-8")
+        from .store import _write_text
+        _write_text(path, json.dumps(keep, indent=1, sort_keys=True))                         # AUDIT-FIX L13: atomic (temporary file, then moved into place)
     except OSError:
         return 0
     return len(keep)
@@ -531,8 +531,8 @@ def persist(data_dir="data", at=""):
         old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": row_cost(c, str(at)[:10])[0], "usd_real": c.get("real_usd") is not None, "usd_kind": row_cost(c, str(at)[:10])[2], "failed": int(c.get("failed") or 0), "cost_basis": str(c.get("cost_basis") or "")})
     del old[:-2000]
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(old, indent=1), encoding="utf-8")
+        from .store import _write_text
+        _write_text(path, json.dumps(old, indent=1))                                           # AUDIT-FIX L13: atomic (temporary file, then moved into place)
     except OSError:
         return 0
     try:                                                                                          # FOLLOW-UP 71 item 8: the item -> actor map is kept for the later steps (Collect result by method runs in another process); newest 20000 entries
@@ -545,7 +545,8 @@ def persist(data_dir="data", at=""):
         prov.update(PROV)
         if len(prov) > 20000:
             prov = dict(list(prov.items())[-20000:])
-        ppath.write_text(json.dumps(prov), encoding="utf-8")
+        from .store import _write_text as _wt
+        _wt(ppath, json.dumps(prov))                                                           # AUDIT-FIX L13: atomic (temporary file, then moved into place)
     except OSError:
         pass
     return len(CALLS)

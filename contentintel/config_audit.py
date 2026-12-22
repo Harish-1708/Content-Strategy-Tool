@@ -48,6 +48,8 @@ LOADERS = {                                                                     
 RAW_READS = {                                                                            # (yaml, dotted key) -> the file that reads it from the parsed yaml itself
     ("bakeoff.yaml", "speed_abs_seconds"): "contentintel/bakeoff.py",
     ("quality.yaml", "brief.hold_unverified_claims"): "contentintel/brief.py",
+    ("quality.yaml", "brief.ready_needs_reviewer_pass"): "contentintel/brief.py",            # AUDIT-FIX C11
+    ("quality.yaml", "brief.ready_needs_model_core_fields"): "contentintel/brief.py",        # AUDIT-FIX C11
     ("quality.yaml", "duplicate_gate.rotation"): "contentintel/rotation.py",
     ("quality.yaml", "canon.auto_approve"): "contentintel/batch2_cli.py",
         ("research.yaml", "collectors.apify.reddit_hold"): "contentintel/apify.py",

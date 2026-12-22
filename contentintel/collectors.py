@@ -61,8 +61,9 @@ DEFAULT_APIFY_ACTORS = {"meta_ads": "apify/facebook-ads-scraper", "tiktok": "clo
 DEFAULT_COLLECTORS = {
     "browser": {"monthly_items": 0, "items_per_run": 30, "cache_days": 3},          # 0 = no monthly limit
     "gemini": {"monthly_tasks": 2, "tasks_per_run": 1, "cache_days": 14},
-    "apify": {"mode": "fallback", "reddit_hold": False, "reddit_lane": "backup", "monthly_items": AB.shared_items(AB.WORKING_KEYS), "items_per_run": 30, "max_cost_per_run_usd": 1.0, "check_max_cost_usd": 0.5,
+    "apify": {"mode": "fallback", "reddit_hold": False, "reddit_lane": "backup", "reddit_fallback_actor": "hyperbach/apify-reddit-api", "monthly_items": AB.shared_items(AB.WORKING_KEYS), "items_per_run": 30, "max_cost_per_run_usd": 1.0, "check_max_cost_usd": 0.5,
               "actors": DEFAULT_APIFY_ACTORS},
+    # AUDIT-FIX C30: reddit_fallback_actor is a known key (apify.reddit_fallback_actor reads it; its default there is the same actor): writing it in research.yaml no longer stops Collect as 'unknown'
     "claude": {"model": "claude-sonnet-5-5", "monthly_calls": 60, "max_rounds": 3, "max_tokens": 700, "prompt_max_tokens": 2000, "review_rounds": 1,
                "prepare_prompt": True},
     "auto_seeds": {"enabled": True, "refresh_days": 30, "max_keywords": 8, "max_hashtags": 5, "max_questions": 2,
@@ -630,6 +631,28 @@ def normalize_meta_ad(d):
                 details=_meta_details(d, snap, first), **_meta_signals(d))
 
 
+_SLIDE_KEYS = ("videoHdUrl", "video_hd_url", "videoSdUrl", "video_sd_url", "originalImageUrl", "original_image_url", "resizedImageUrl", "resized_image_url",
+               "videoUrl", "displayUrl", "display_url")
+
+
+def _slide_urls(pool):
+    """AUDIT-FIX S03: the picture or video address of each slide of a carousel, in order (a slide given as a plain address, a Meta card, an Instagram carousel item or an Apify child post), at most 20."""
+    out = []
+    for slide in pool or []:
+        if isinstance(slide, str):
+            url = slide
+        elif isinstance(slide, dict):
+            cands = (slide.get("image_versions2") or {}).get("candidates") or []
+            videos = slide.get("video_versions") or []
+            url = (videos[0].get("url") if videos and isinstance(videos[0], dict) else None) or _get(slide, *_SLIDE_KEYS) \
+                or (cands[0].get("url") if cands and isinstance(cands[0], dict) else None) or ""
+        else:
+            url = ""
+        if isinstance(url, str) and url.startswith("https://") and url not in out:
+            out.append(url)
+    return out[:20]
+
+
 def normalize_tiktok(d):
     ident = _get(d, "id")
     author = d.get("author")
@@ -679,7 +702,37 @@ def normalize_instagram(d):
                 media_url=media)
 
 
-NORMALIZERS = {"meta_ads": normalize_meta_ad, "tiktok": normalize_tiktok, "instagram": normalize_instagram}
+def _meta_slides(d):
+    """AUDIT-FIX S03: every slide of a Meta carousel (its cards) or multi-image ad (its images), in order."""
+    snap = d.get("snapshot") if isinstance(d.get("snapshot"), dict) else {}
+    cards = snap.get("cards") or []
+    return _slide_urls(cards if len(cards) >= 2 else (snap.get("images") or []))
+
+
+def _ig_slides(d):
+    """AUDIT-FIX S03: every slide of an Instagram carousel (the API's carousel_media, Apify's childPosts or its images list), in order."""
+    for pool in (d.get("carousel_media"), d.get("childPosts"), d.get("images")):
+        slides = _slide_urls(pool if isinstance(pool, list) else [])
+        if len(slides) >= 2:
+            return slides
+    return []
+
+
+def with_slides(normalize, slides_of):
+    """AUDIT-FIX S03: the normalizer as it is (the primary Collect functions stay identical to the pinned pre-AI code), with `media_urls` added to a row only when the item is a carousel of two or more slides;
+    every other row keeps exactly its old fields."""
+    def run(d):
+        row = normalize(d)
+        if row:
+            slides = slides_of(d)
+            if len(slides) >= 2:
+                row["media_urls"] = slides
+        return row
+    run.__name__ = getattr(normalize, "__name__", "normalize")
+    return run
+
+
+NORMALIZERS = {"meta_ads": with_slides(normalize_meta_ad, _meta_slides), "tiktok": normalize_tiktok, "instagram": with_slides(normalize_instagram, _ig_slides)}          # AUDIT-FIX S03
 PREDICATES = {
     "meta_ads": lambda d: bool(_get(d, "adArchiveID", "adArchiveId", "ad_archive_id")) and isinstance(d.get("snapshot"), dict),
     "tiktok": lambda d: isinstance(d.get("stats"), dict) and "desc" in d and bool(d.get("id")),
@@ -2486,6 +2539,18 @@ TEST_QUESTION = ("In a short report, how are comfortable loungewear overalls mar
                  "and Instagram? Keep the report brief.")
 
 
+def _check_apify_cap(settings, ledger, now):
+    """AUDIT-FIX C04/C11: (cap, 'live'|'configured') for the Acceptance/check path: the live cap from the keys, else the configured collectors.apify.monthly_items."""
+    try:
+        from . import apify_gateway as GW
+        cfg = GW.load_config()
+        if not cfg.get("enabled", True):
+            return int(settings.apify_monthly_items), "configured"
+        return GW.effective_cap(settings.apify_monthly_items, getattr(ledger, "usage", {}) or {}, now[:7], now[:10], cfg)
+    except Exception:                                                                      # noqa: BLE001 - an unreadable gateway file keeps the configured cap
+        return int(settings.apify_monthly_items), "configured"
+
+
 def check_collectors(browser_factory, creds, settings, browser_cfg, store, ledger_cls, now, sources, items=3,
                      apify=None, claude=None, backend="browser"):
     """Prove each collector works: open the site, confirm the login, and collect a handful of items.
@@ -2504,8 +2569,9 @@ def check_collectors(browser_factory, creds, settings, browser_cfg, store, ledge
             if apify is None:
                 row["detail"] = "no key: set APIFY_TOKEN"
                 continue
-            if settings.apify_monthly_items - ledger.month_used("apify_items") < items:
-                row["detail"] = "skipped: no Apify items left under your monthly cap"
+            _cap, _src = _check_apify_cap(settings, ledger, now)                             # AUDIT-FIX C04/C11: the LIVE cap the keys hold, the configured one only when no key could be read
+            if _cap - ledger.month_used("apify_items") < items:
+                row["detail"] = f"skipped: no Apify items left under your monthly cap ({ledger.month_used('apify_items'):g} of {_cap}, " + ("the LIVE cap the keys hold)" if _src == "live" else "the CONFIGURED cap: no Apify key could be read)")
                 continue
             try:
                 from . import route_ladder as _RLx
@@ -2784,6 +2850,8 @@ def collected_rows(records):
             for k in _ROW_FIELDS[2:5] + _ROW_FIELDS[7:15] + ("media_url", "details"):
                 if item.get(k) not in (None, ""):
                     row[k] = item[k]
+            if item.get("media_urls"):                                         # AUDIT-FIX S03: every slide of a carousel travels to the Idea Bank (only when the collector found them; no new sheet column)
+                row["media_urls"] = list(item["media_urls"])
             for label in str(item.get("found_via") or rec["seeds"]).split(" | "):
                 if label.strip() and label.strip() not in row["queries"]:
                     row["queries"].append(label.strip())

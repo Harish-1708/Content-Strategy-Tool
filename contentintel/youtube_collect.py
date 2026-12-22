@@ -8,6 +8,7 @@ Nothing here publishes, asks for a login, or reads anything but public pages and
 import json
 import re
 from datetime import datetime, timezone
+from pathlib import Path
 
 from . import collectors as C
 from .observatory import corpus as CORPUS
@@ -193,11 +194,38 @@ def default_page_reader(env):
     return read
 
 
+YOUTUBE_LANE_DAILY_UNITS = 2000          # AUDIT-FIX C10: the default when inspiration.yaml youtube_daily_unit_cap cannot be read
+
+
+class SharedQuota(CORPUS.Quota):
+    """AUDIT-FIX C10: the YouTube lane's daily units (Inspiration, the scout, the YouTube collector), kept per Pacific day in data/_shared/youtube_quota.json and saved (atomically) after every spend,
+    so a later process on the same day starts from what was already used instead of 0, and a killed step keeps its count."""
+
+    def __init__(self, data_dir, cap, now):
+        super().__init__(data_dir, cap, now, path=Path(data_dir) / "_shared" / "youtube_quota.json")
+
+    def spend(self, units):
+        super().spend(units)
+        try:
+            self.save()
+        except OSError as exc:                                                            # a count that cannot be saved never stops a read; it is said
+            print(f"::warning::youtube quota: the day's count could not be saved ({exc.__class__.__name__}); the next process may start lower than {self.used}")
+
+
+def lane_daily_units(path="inspiration.yaml"):
+    """AUDIT-FIX C10: inspiration.yaml youtube_daily_unit_cap (default 2000)."""
+    try:
+        from . import inspiration as INS
+        return max(0, int(INS.load_config(path).get("youtube_daily_unit_cap", YOUTUBE_LANE_DAILY_UNITS)))
+    except (OSError, TypeError, ValueError):
+        return YOUTUBE_LANE_DAILY_UNITS
+
+
 def default_api(env, data_dir, now):
     key = str(env.get("YOUTUBE_API_KEY") or "").strip()
     if not key:
         return None
-    return CORPUS.YouTubeAPI(key, CORPUS.Quota(data_dir, 2000, now))
+    return CORPUS.YouTubeAPI(key, SharedQuota(data_dir, lane_daily_units(), now))
 
 
 def utc_now():

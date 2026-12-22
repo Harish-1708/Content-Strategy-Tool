@@ -236,19 +236,40 @@ def _youtube_mechanism_search(api, now):
     return search
 
 
-def _web_mechanism_search(env):
-    """(query, site, n) -> (rows, said) from the public web search (Serper), or None with no SERPER_API_KEY. `site` '' is the open web; 'tiktok.com' and 'instagram.com' ask the search engine for the public pages it lists on that site."""
+def _web_mechanism_search(env, store=None, config_path="research.yaml"):
+    """(query, site, n) -> (rows, said) from the public web search (Serper), or None with no SERPER_API_KEY. `site` '' is the open web; 'tiktok.com' and 'instagram.com' ask the search engine for the public pages it lists on that site.
+    AUDIT-FIX C05: every search is checked against and charged to the shared Serper credit cap (research.yaml providers.serper_dev), like Research's own searches."""
     key = str(env.get("SERPER_API_KEY") or "").strip()
     if not key:
         return None
     from .providers import SerperDev
-    provider = SerperDev(key)
+    from . import research as _R
+    provider = _R.counted(SerperDev(key), store, "Inspiration / AI scout web", config_path=config_path)
 
     def search(q, site, n):
         query = f"site:{site} {q}" if site else f"{q} creative idea examples"
         hits = provider.search(query, num=n)
         return [{"title": h.title, "snippet": h.snippet, "url": h.url, "date": h.date} for h in hits], "public search, no login, no post opened"
     return search
+
+
+def _load_shared_record(path, warn=True):
+    """AUDIT-FIX C25: the saved Inspiration record, or {} when there is none yet. A record that exists but cannot be read (cut off, not JSON) is NOT silently taken as empty: it is copied to <name>.bak untouched (the
+    owner can restore it), and a warning line says so; the run then carries on from an empty record, as it did before, so the lane keeps working."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as exc:
+        if warn:
+            bak = path.with_name(path.name + ".bak")
+            try:
+                bak.write_bytes(path.read_bytes())
+                kept = f"its bytes are kept untouched as {bak.name}"
+            except OSError as exc2:
+                kept = f"it could not be copied ({exc2.__class__.__name__})"
+            print(f"::warning title=Inspiration record unreadable::{path} could not be read ({exc.__class__.__name__}: {str(exc)[:100]}); {kept}; this run starts from an empty record and its save replaces the unreadable file")
+        return {}
 
 
 def _job_client_for(client, job):
@@ -282,13 +303,17 @@ def run_inspiration(args, store, now, client=None, archive=None):
     yt_api = YT.default_api(os.environ, args.data_dir, now)
     yt_search = None if yt_api is None else _youtube_mechanism_search(yt_api, now)                      # FOLLOW-UP 37 item 1: YouTube is a source of mechanism references (official API, same item shape); no key means the line says so
     day = int(now[8:10]) + 31 * int(now[5:7]) if len(str(now)) >= 10 else 0
-    web_search = _web_mechanism_search(os.environ)                                                       # FOLLOW-UP 38 item 1: the open web, TikTok and Instagram through the public search (Serper), same item shape
-    refs, notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day, web_search=web_search)
+    from .store import Store as _Store
+    _budget, _budget_line = INS.budget_minutes(cfg, os.environ)                                         # AUDIT-FIX C09: the whole-run limit, kept STEP_MARGIN_MINUTES under the workflow step's own limit when the step says it
+    print(_budget_line)
+    cfg = {**cfg, "max_minutes": _budget}                                                                # AUDIT-FIX C09: every later use of max_minutes (the judging limit, its TIME LIMIT lines) is the budget actually used
+    _brk = INS.SourceBreaker(cfg.get("source_breaker", True))                                            # AUDIT-FIX C06: one breaker for the whole run (first gather, top-ups, scout)
+    _asked = set()                                                                                       # AUDIT-FIX C08: the archive queries asked in this run
+    _find_end = INS.find_deadline(cfg, _t0)                                                              # AUDIT-FIX C09: the gathering starts no new query after this
+    web_search = _web_mechanism_search(os.environ, store if store is not None else _Store(args.data_dir), getattr(args, "research_config", "research.yaml"))                                                       # FOLLOW-UP 38 item 1: the open web, TikTok and Instagram through the public search (Serper), same item shape
+    refs, notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day, web_search=web_search, breaker=_brk, deadline=_find_end, asked=_asked)
     # FOLLOW-UP 52 (Inspiration #17: the fixed queries returned 48 references, ALL already kept or set aside, so nothing was judged): when too few are NEW, the next rotating windows of the same query lists are read as well (owner control: topup_min_fresh / topup_passes in inspiration.yaml, ON by default)
-    try:
-        _prev = json.loads((Path(args.data_dir) / INS.SHARED).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        _prev = {}
+    _prev = _load_shared_record(Path(args.data_dir) / INS.SHARED)                                         # AUDIT-FIX C25: an unreadable record is said and kept as .bak, never silently taken as empty
     _known = {i.get("id") for i in _prev.get("items", [])} | {i.get("url") for i in _prev.get("items", []) if i.get("url")} | {a.get("id") for a in _prev.get("set_aside", []) if isinstance(a, dict)} | {a.get("url") for a in _prev.get("set_aside", []) if isinstance(a, dict) and a.get("url")}
     _fresh = lambda rows: [r for r in rows if r["id"] not in _known and not (r.get("url") and r["url"] in _known)]          # noqa: E731
     _n_fresh = len(_fresh(refs))
@@ -299,7 +324,8 @@ def run_inspiration(args, store, now, client=None, archive=None):
         if _over(float(cfg.get("find_minutes", 8)) - float(cfg.get("scout_reserve_minutes", 3))):                    # FOLLOW-UP 59 (Inspiration #24: the top-up passes used the whole finding budget and the scout was skipped: 0 usable angles): the scout's minutes are RESERVED, the top-ups stop before them
             print(f"inspiration: TIME LIMIT: the finding stage keeps its last {cfg.get('scout_reserve_minutes', 3)} minute(s) of {cfg.get('find_minutes', 8)} for the AI scout; the next top-up passes are skipped so the scout and the judging still have their time")
             break
-        _more, _more_notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day + _pass, web_search=web_search)
+        _more, _more_notes = INS.gather(cfg, args.data_dir, slugs, archive or (lambda q, n: RA.search(q, n)), youtube_search=yt_search, day_number=day + _pass, web_search=web_search, breaker=_brk, deadline=_find_end, asked=_asked)
+        notes.extend(n for n in _more_notes if str(n).startswith(("inspiration: archive:", "inspiration: finding-stage time limit")))          # AUDIT-FIX C08/C09: what a top-up pass skipped is said too
         _have = {r["id"] for r in refs}
         _added = [r for r in _more if r["id"] not in _have]
         refs = refs + _added
@@ -307,9 +333,10 @@ def run_inspiration(args, store, now, client=None, archive=None):
         print(f"inspiration top-up pass {_pass}: the next query windows gave {len(_added)} more reference(s); {_n_fresh} new in all")
     print(f"inspiration: {len(refs)} reference(s) to judge from {len({r['source'] for r in refs})} source kind(s); {len(brands)} brand(s) to adapt for")
     for n in notes[:6]:
-        print(f"inspiration: {n}")
+        print(n if str(n).startswith("inspiration:") else f"inspiration: {n}")                                    # AUDIT-FIX L16: a note that already starts with "inspiration:" is not prefixed twice
     for n in notes[6:]:
-        if n.startswith(("inspiration: YouTube", "inspiration: web", "inspiration: where the candidates came from")):                 # the YouTube source and the per-source counts are always shown, never cut by the six-line cap
+        if n.startswith(("inspiration: YouTube", "inspiration: web", "inspiration: where the candidates came from",
+                         "inspiration: handed on", "inspiration: archive:", "inspiration: finding-stage time limit")):                 # the YouTube source and the per-source counts are always shown, never cut by the six-line cap; AUDIT-FIX C07/C08/C09: and the fair cut, the archive's top-up line and the finding-stage limit
             print(n)
     if client is None:
         from . import cli as CLI
@@ -331,28 +358,29 @@ def run_inspiration(args, store, now, client=None, archive=None):
             evidence = [SCOUT.brand_evidence(b["slug"], args.data_dir, args.brands_dir, now, b, angles=sc["scout_angles"]) for b in brands]
             from . import gap_matrix as _GM
             _stored = [" ".join(str(i.get(k) or "") for k in ("mechanism", "concept", "hook_line", "angle", "title")) for _its in _GM.load_banks(args.data_dir).values() for i in _its]
-            scout_angles, sl = SCOUT.derive(scout_client, evidence, now, scout_state, sc, stored=_stored)
+            _derived, _dlate = INS.bounded_map(lambda _x: SCOUT.derive(scout_client, evidence, now, scout_state, sc, stored=_stored), [0], 1,
+                                               _t0 + (float(cfg.get("find_minutes", 8) or 8) + 1.0) * 60 + INS.CALL_GRACE_SECONDS)      # AUDIT-FIX C09: the angle call is waited for until the finding stage's end (+1 minute, + the call grace) at most
+            if _dlate:
+                raise TimeoutError("the angle derivation was still running at the end of the finding stage")
+            scout_angles, sl = _derived[0]
             for line in sl:
                 print(line)
             print(SCOUT.chosen_line(str(Path(args.data_dir) / "_shared"), str(getattr(scout_client, "last_route", "") or "")))
             if scout_angles:
                 print("inspiration scout angles this run: " + " | ".join(a["angle"] for a in scout_angles))
                 scout_refs, fl = SCOUT.follow_threads(scout_client, scout_angles, cfg, sc, {INS._key(r["title"] or r["text"]) for r in refs},
-                                                      archive or (lambda q, n: RA.search(q, n)), yt_search, web_search)
-                for line in fl:
-                    print(line)
+                                                      archive or (lambda q, n: RA.search(q, n)), yt_search, web_search, breaker=_brk, say=print)          # AUDIT-FIX C06 + C09: the run's breaker, and each line printed as it happens
                 refs = SCOUT.merge(refs, scout_refs)
         except Exception as exc:                                                                           # noqa: BLE001 - the scout never fails the run
             print(f"inspiration scout: failed ({exc.__class__.__name__}: {str(exc)[:100]}); the fixed-query route carries on alone this run")
             scout_refs, scout_angles = [], []
     else:
         print("inspiration scout: switched off in inspiration.yaml (scout_enabled: false); the fixed-query route runs alone")
+    if _brk.summary():
+        print(_brk.summary())
     path = Path(args.data_dir) / INS.SHARED
-    try:
-        previous = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        previous = {}
-    run_cfg = {**cfg, "max_minutes": max(1.0, float(cfg.get("max_minutes", 22) or 22) - (time.monotonic() - _t0) / 60)}          # what is left of the whole limit goes to judging
+    previous = _load_shared_record(path, warn=False)                                                     # AUDIT-FIX C25: an unreadable record was already said (and kept as .bak) at the first read above
+    run_cfg = {**cfg, "max_minutes": max(1.0, float(cfg.get("max_minutes", 22) or 22) - (time.monotonic() - _t0) / 60)}          # what is left of the whole limit goes to judging (AUDIT-FIX C09: cfg max_minutes is the step-aware budget, set above)
     if scout_refs:
         extra = min(len(scout_refs), sc["scout_extra_judged"])
         run_cfg = {**run_cfg, "max_judged": cfg["max_judged"] + extra}
@@ -370,9 +398,7 @@ def run_inspiration(args, store, now, client=None, archive=None):
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(part, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
         tmp.replace(path)
-    record, lines = INS.run(run_cfg, client, refs, brands, now, previous=previous, checkpoint=_checkpoint)
-    for line in lines:
-        print(line)
+    record, lines = INS.run(run_cfg, client, refs, brands, now, previous=previous, say=print, checkpoint=_checkpoint)          # AUDIT-FIX C09: each line is printed the moment it is written (say=print), not all at the end
     gathered = {}
     for r in refs:
         gathered[r["source"]] = gathered.get(r["source"], 0) + 1
@@ -400,8 +426,8 @@ def run_inspiration(args, store, now, client=None, archive=None):
         print(_line)
     if _warn:
         print(f"::warning title=Inspiration breadth::{_warn}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+    from .store import _write_text as _atomic_text
+    _atomic_text(path, json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False))                   # AUDIT-FIX C25: written to a temporary file and moved into place, so a kill during the write can never leave a cut-off record
     judged_now = int(record.get("judged_this_run", 0) or 0)
     _new_items = [i for i in record.get("items", []) if str(i.get("found_at") or "") >= now[:10]]
     print("inspiration per brand (kept this run, adapted for that brand; the names are the brands of brands/): " + ", ".join(f"{b['slug']} {sum(1 for i in _new_items if b['slug'] in (i.get('adapted') or {}))}/{len(_new_items)}" for b in brands))          # FOLLOW-UP 65 item 3a: per-brand counts under the real brand names
@@ -439,6 +465,10 @@ def run_collect_methods(args, store, now):
         print(line)
     from . import brand_guard as _BG                                                          # FOLLOW-UP 71 item 4: the READ-ONLY wrong-brand guard inside this live run (Collect, Brief, Sheets and Sync call it the same way)
     print(_BG.live_check_line("Collect", store.data_dir, args.brands_dir))
+    from . import apify_gateway as _GWs                                                       # AUDIT-FIX C29: the summary has no Apify keys: it reports the live cap the Collect step recorded, not "FALLBACK ... cap is reached"
+    _src_line = _GWs.adopt_recorded_live(now[:10])
+    if _src_line:
+        print(_src_line)
     for line in lines + TW.method_accounting(store.data_dir, _totals, since) + AB.finish(store.data_dir, _totals, since, now[:10]) + _cmp + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7], today=now[:10])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
         print(line)
     return 0

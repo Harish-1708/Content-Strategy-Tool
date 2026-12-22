@@ -26,7 +26,20 @@ TOTAL_KEYS = ("total", "total_count", "totalcount", "total_entries", "total_resu
 MORE_BUTTON = re.compile(r"^\s*(see|show|load|view|read)\s+(more|all)(\s+(customer\s+)?reviews?)?\s*$|^\s*more\s+reviews\s*$", re.I)    # "SEE MORE REVIEWS" (Junip), "Load more", "Show more reviews", "Read all reviews", whatever the case
 MAX_CLICKS = 60                      # a product with 600 reviews at 10 a click; the loop stops earlier when the button goes or a click brings nothing new
 DOM_ADDRESS = "dom://the-rendered-page/"
-REVIEW_BOXES = ("#defi-reviews", "[id*='review' i]", "[class*='reviews' i]", "[data-reviews]", "[itemtype*='Review' i]")
+GENERIC_REVIEW_BOXES = ("[id*='review' i]", "[class*='reviews' i]", "[data-reviews]", "[itemtype*='Review' i]")
+
+
+def brand_review_boxes(root=None):
+    """AUDIT-FIX L12: the review boxes a brand's own page uses (brands/<brand>/reviews.yaml `review_boxes:`), read at run time, in brand order and without repeats: a brand's own selector is tried first, exactly as before."""
+    out = []
+    for _slug, data in R.brand_review_settings(root).items():
+        for sel in data.get("review_boxes") or []:
+            if isinstance(sel, str) and sel.strip() and sel not in out:
+                out.append(sel)
+    return out
+
+
+REVIEW_BOXES = tuple(brand_review_boxes()) + GENERIC_REVIEW_BOXES          # AUDIT-FIX L12: the brand selector came out of the code; the list the page is asked with is the same
 MIN_BODY = 3
 
 
@@ -292,7 +305,7 @@ def sniff_with_playwright(url, wait_seconds=6, scrolls=4, headless=True):
                         continue
                 click_more(page, answers)
                 try:                                                                     # reviews written into the page itself: read the rendered markup, as JSON rows the same parser reads
-                    dom = page.evaluate(DOM_SCRIPT, list(REVIEW_BOXES))
+                    dom = page.evaluate(DOM_SCRIPT, list(tuple(brand_review_boxes()) + GENERIC_REVIEW_BOXES))          # AUDIT-FIX L12: the brand boxes read from brands/<brand>/reviews.yaml at run time, first
                     if dom and json.loads(dom).get("reviews"):
                         answers.append((DOM_ADDRESS + "#reviews", dom))
                 except Exception:                                                        # noqa: BLE001

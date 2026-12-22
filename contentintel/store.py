@@ -300,7 +300,8 @@ class Store:
         """Evidence kept next to a brand's data (audience voice, licence-safe assets...): data/<brand>/extras/<name>.json, or None. Reading creates nothing."""
         try:
             data = _read(self._brand_file(slug, "extras", f"{name}.json"), None)
-        except ValueError:
+        except ValueError as exc:
+            print(f"warning: data/{slug}/extras/{name}.json cannot be read as JSON ({str(exc)[:120]}); it is treated as missing for this run", flush=True)          # AUDIT-FIX C20: said, never silent
             return None
         return data if isinstance(data, dict) else None
 
@@ -309,10 +310,11 @@ class Store:
 
     def read_ideabank(self, slug):
         """{"next": n, "items": {"IB-0001": {...}}}: the brand's Idea Bank. Reading creates nothing."""
+        path = self._brand_file(slug, "ideabank", "items.json")
         try:
-            data = _read(self._brand_file(slug, "ideabank", "items.json"), {})
-        except ValueError:
-            data = {}
+            data = _read(path, {})
+        except ValueError as exc:                                                       # AUDIT-FIX C20: an unreadable bank was read as EMPTY and the next write_ideabank overwrote it with only this run's items; it now stops the run with the reason, so nothing is ever written over it
+            raise StoreError(f"the Idea Bank file {path} cannot be read as JSON ({str(exc)[:160]}): it is NOT treated as empty, so this run stops before anything overwrites it; restore it from the repository history (or fix the damaged line, e.g. a merge conflict) and run again") from exc
         data = data if isinstance(data, dict) else {}
         items = data.get("items") if isinstance(data.get("items"), dict) else {}
         nxt = data.get("next") if isinstance(data.get("next"), int) and data["next"] >= 1 else len(items) + 1
@@ -355,7 +357,8 @@ class Store:
         for path in sorted(folder.glob("BR-*.json")) if folder.is_dir() else []:
             try:
                 data = _read(path, None)
-            except ValueError:
+            except ValueError as exc:
+                print(f"warning: brief file {path.name} of {slug} cannot be read as JSON ({str(exc)[:120]}); it is skipped in this list", flush=True)          # AUDIT-FIX C20: said, never silent
                 continue
             if isinstance(data, dict) and data.get("id") == path.stem:
                 out.append(data)

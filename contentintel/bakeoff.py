@@ -34,6 +34,19 @@ def load_config(path=CONFIG_FILE):
             "speed_abs_seconds": float(data.get("speed_abs_seconds", SPEED_ABS_S))}          # FOLLOW-UP 76 item 14: the stricter proof found this key was NEVER handed on (the yaml value was ignored, the default always used)
 
 
+# AUDIT-FIX W15: the page engines are outside programs installed at their newest release (Obscura from its 'latest' release, Lightpanda nightly, agent-browser from npm; the owner's choice is to keep "latest").
+# They read PUBLIC pages and need no secret, so the process each engine runs in gets the run's environment WITHOUT anything that looks like a secret (keys, tokens, passwords, cookies and stored sessions).
+# PATH, HOME, the browser caches and switches such as LIGHTPANDA_DISABLE_TELEMETRY are kept, so an engine behaves exactly as before.
+_SECRET_NAME = re.compile(r"(_KEY|_KEYS|_TOKEN|_TOKENS|_SECRET|_PASSWORD|_B64|_COOKIES|_JSON|_CREDENTIALS)(_?[0-9]+)?$|SECRET|PASSWORD|SESSION|COOKIE|CREDENTIAL|^GITHUB_TOKEN$|^ACTIONS_(RUNTIME|ID_TOKEN_REQUEST)_", re.I)
+
+
+def outside_tool_env(environ=None):
+    """A copy of the environment for an outside program, with every secret-looking variable left out (names only are tested; no value is read or printed)."""
+    import os
+    env = os.environ if environ is None else environ
+    return {k: v for k, v in env.items() if not _SECRET_NAME.search(k)}
+
+
 def words(html):
     text = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", html or "")
     text = re.sub(r"(?s)<[^>]+>", " ", text)
@@ -50,7 +63,8 @@ def run_engine(engine, url, *, runner=subprocess.run, clock=time.monotonic):
         return None, 0.0, f"{argv[0]} is not installed on this machine"
     t0 = clock()
     try:
-        done = runner(argv, capture_output=True, text=True, timeout=int(engine.get("timeout", 60)))
+        extra = {"env": outside_tool_env()} if runner is subprocess.run else {}                     # AUDIT-FIX W15: a real engine process gets no secret (a test's fake runner is called as before)
+        done = runner(argv, capture_output=True, text=True, timeout=int(engine.get("timeout", 60)), **extra)
     except Exception as exc:                                                                # noqa: BLE001
         return None, round(clock() - t0, 2), f"{type(exc).__name__}: {str(exc)[:120]}"
     out = getattr(done, "stdout", "") or ""

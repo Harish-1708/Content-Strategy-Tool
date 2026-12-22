@@ -605,8 +605,45 @@ def _prune_rows(spreadsheet, ws, key_col, remove_keys, protect=("Decision", "Not
                 kept += 1
             else:
                 doomed.append(row_no)
+    if doomed:
+        doomed, moved, kept_now = _recheck_doomed(ws, values, doomed, key_col, protect)        # AUDIT-FIX C15
+        kept += kept_now
+        if moved or kept_now:
+            print(f"sheet tidy ({ws.title}): {kept_now} row(s) a person wrote on since the read were kept; {moved} row(s) that moved or changed were left for the next run (rows are matched by key, never by an old row number)", flush=True)
     _delete_rows(spreadsheet, ws, doomed)
     return len(doomed), kept
+
+
+def _recheck_doomed(ws, values, doomed, key_col, protect):
+    """AUDIT-FIX C15: the rows to delete were chosen from a read made earlier, and a delete goes by ROW NUMBER: a person who sorts, filters, inserts a row or types a Decision in between would lose the wrong row.
+    So, after waiting for the write slot (the pacer's wait is the long part of the window), the tab is read ONCE more and each doomed row is found again BY ITS KEY in that fresh read (at the same row number
+    when its key is still there, else at the one row that now holds the key); a key that is gone or now appears twice elsewhere is left for the next run, and a row that now carries a Decision/Notes (protect)
+    text is kept. Returns (fresh row numbers to delete, rows left because they moved, rows kept for new text)."""
+    old_header = [str(h) for h in (values[0] if values else [])]
+    old_key_at = old_header.index(key_col)
+    _PACER.wait()                                                                       # take the write slot now, so the read below is the last look before the delete
+    fresh = _call(ws.get_all_values)
+    head = [str(h) for h in (fresh[0] if fresh else [])]
+    if key_col not in head:
+        return [], len(doomed), 0
+    at = head.index(key_col)
+    guard = [head.index(c) for c in protect if c in head]
+    key_in = lambda rows, r: (str(rows[r - 1][at]).strip() if 0 < r - 1 < len(rows) and at < len(rows[r - 1]) else None)          # noqa: E731
+    rows_of = {}
+    for row_no in range(2, len(fresh) + 1):
+        rows_of.setdefault(key_in(fresh, row_no), []).append(row_no)
+    out, moved, kept = [], 0, 0
+    for r in doomed:
+        k = str(values[r - 1][old_key_at]).strip() if old_key_at < len(values[r - 1]) else ""
+        hits = rows_of.get(k) or []
+        target = r if key_in(fresh, r) == k else (hits[0] if len(hits) == 1 and hits[0] not in out else None)
+        if target is None:
+            moved += 1
+        elif any(i < len(fresh[target - 1]) and str(fresh[target - 1][i]).strip() for i in guard):
+            kept += 1
+        elif target not in out:
+            out.append(target)
+    return sorted(out), moved, kept
 
 
 def _delete_rows(spreadsheet, ws, row_numbers):
@@ -844,12 +881,49 @@ def _sync_table(ws, *, tab, columns, rows_by_key, key_col, report, dry_run,
     if new_header != header:
         _call(ws.update, values=[new_header], range_name=f"A1:{_a1(1, len(new_header))}")
     writes = cell_updates + stamp_cells
+    if writes:
+        writes = _recheck_rows(ws, writes, {row_no: key for key, (row_no, _row) in existing.items()}, key_col, new_header, tab, report)          # AUDIT-FIX C15
     for i in range(0, len(writes), _CHUNK):
         chunk = [{"range": _a1(r, c), "values": [[v]]} for r, c, v in writes[i:i + _CHUNK]]
         _call(ws.batch_update, chunk)
     for i in range(0, len(to_append), _CHUNK):
         _call(ws.append_rows, to_append[i:i + _CHUNK],
               value_input_option=ValueInputOption.raw, table_range="A1")
+
+
+def _recheck_rows(ws, writes, key_of_row, key_col, header, tab, report):
+    """AUDIT-FIX C15: the cell writes of _sync_table go by row numbers from the read at its start; a person who sorted, filtered or inserted rows since then would get tool columns written beside ANOTHER idea
+    (and its human Decision). One more read, after waiting for the write slot, checks the key cell of every target row: a row whose key is still there is written as planned; a row that moved is written where
+    its key now is (only when exactly one row holds it); a key that is gone or ambiguous is left for the next run; when the header itself changed (columns moved), no cell is written this time.
+    Returns the writes to make, with fresh row numbers."""
+    _PACER.wait()                                                                       # take the write slot now, so the read below is the last look before the writes
+    render = ValueRenderOption.unformatted                                              # the same render as the read at the start of _sync_table
+    fresh = _call(ws.get_all_values, value_render_option=render)
+    head = [str(h) if h is not None else "" for h in (fresh[0] if fresh else [])]
+    while head and head[-1] == "":
+        head.pop()
+    if head != list(header):
+        report.notes.append(f"{tab}: the header changed while the sheet update ran, so {len(writes)} cell write(s) were left for the next run (columns are never written by an old position)")
+        return []
+    at = head.index(key_col)
+    key_at = lambda r: ("" if not (0 < r - 1 < len(fresh)) or at >= len(fresh[r - 1]) or fresh[r - 1][at] is None else str(fresh[r - 1][at]))          # noqa: E731
+    rows_of = {}
+    for row_no in range(2, len(fresh) + 1):
+        if key_at(row_no):
+            rows_of.setdefault(key_at(row_no), []).append(row_no)
+    out, left = [], 0
+    for r, c, v in writes:
+        k = key_of_row.get(r, "")
+        hits = rows_of.get(k, [])
+        if k and key_at(r) == k:
+            out.append((r, c, v))
+        elif k and len(hits) == 1:
+            out.append((hits[0], c, v))
+        else:
+            left += 1
+    if left:
+        report.notes.append(f"{tab}: {left} cell write(s) were left for the next run: their row moved, was removed or now appears twice since the read (rows are matched by key, never by an old row number)")
+    return out
 
 
 def _status_rows(brand, store, latest, registry, now):

@@ -274,19 +274,48 @@ def collect_brand(brand, cfg, state, store, now, run_id, *, state_dict=None, api
         else:
             got, more = read_pages_with_apify(apify, pages, per_page)
             notes += more
-    known = {i.get("item_id") for rec in store.read_collected(brand.slug) for i in rec.get("items", [])}
+    stored = store.read_collected(brand.slug)
+    known = {i.get("item_id") for rec in stored for i in rec.get("items", [])}
     by_page, new = {}, 0
     for page, row in got:
         by_page.setdefault(page["url"], (page, []))[1].append(row)
+    refreshed = _refresh_known_counts(stored, [r for _p, r in got if r["item_id"] in known], now)     # AUDIT-FIX D01: a post already stored gets its counts updated where it is, never stored again
+    if refreshed:
+        store.rewrite_collected(brand.slug, stored)
     for url, (page, rows) in by_page.items():
         fresh = [r for r in rows if r["item_id"] not in known]
         new += len(fresh)
         known.update(r["item_id"] for r in rows)
         store.append_collected(brand.slug, {"at": now, "run": run_id, "source": SOURCE, "key": C._key(SOURCE, [url]), "seeds": {"pages": [url]},
                                             "via": "apify" if any("Apify" in n for n in notes) and not state_dict else "browser",
-                                            "from_site_data": len(rows), "from_links": 0, "items": rows})
-    notes.append(f"{brand.slug}: {len(got)} Facebook post(s) read from {len(by_page)} Page(s), {new} new")
+                                            "from_site_data": len(rows), "from_links": 0, "items": fresh, "already_stored": len(rows) - len(fresh)})     # AUDIT-FIX D01: only the NEW posts are stored (the record is still the visit)
+    notes.append(f"{brand.slug}: {len(got)} Facebook post(s) read from {len(by_page)} Page(s), {new} new" + (f"; {refreshed} already-stored post(s) had their counts updated in place (not stored again)" if refreshed else ""))
     return new, notes
+
+
+COUNT_FIELDS = ("likes", "comments", "shares", "views")
+
+
+def _refresh_known_counts(stored, rows, now):
+    """AUDIT-FIX D01: the same Page posts were stored again on every Collect (about 312 copies of a post per Page). Each re-read post now updates the reactions, comments, shares and views of the
+    record that already holds it (the newest copy when older runs left several), and that copy says when its counts were last read. Returns how many stored posts changed."""
+    latest = {r["item_id"]: r for r in rows}
+    where = {}
+    for rec in stored:
+        if rec.get("source") != SOURCE:
+            continue
+        for item in rec.get("items", []):
+            if item.get("item_id") in latest:
+                where[item["item_id"]] = item                                              # the newest copy wins (records are in the order they were written)
+    changed = 0
+    for item_id, item in where.items():
+        row = latest[item_id]
+        diff = {k: row[k] for k in COUNT_FIELDS if row.get(k) is not None and row.get(k) != item.get(k)}
+        if diff:
+            item.update(diff)
+            item["counts_read_at"] = now
+            changed += 1
+    return changed
 
 
 def add_parsers(sub, common):

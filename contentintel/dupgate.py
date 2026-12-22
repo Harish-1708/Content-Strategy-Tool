@@ -127,14 +127,26 @@ def phash(path):
             c = [[math.cos(math.pi * (2 * x + 1) * u / (2 * n)) for x in range(n)] for u in range(8)]
             rows = [[sum(c[v][y] * px[y * n + x] for y in range(n)) for x in range(n)] for v in range(8)]
             low = [[sum(rows[v][x] * c[u][x] for x in range(n)) for u in range(8)] for v in range(8)]
-        flat = [x for row in low for x in row]
+        flat = [round(x, 6) for row in low for x in row]                                # AUDIT-FIX C02: the two paths add the same products in a different order (BLAS vs plain sums), so a coefficient that is mathematically 0 or tied (gradients, flat colour, symmetric shapes) came out as +-1e-10 noise and its bit differed between numpy and plain Python; rounding to 6 decimals (coefficients are sums of 0-255 pixels, real differences are far larger) makes both paths give the SAME hash
         rest = sorted(flat[1:])
         m = len(rest)
         med = rest[m // 2] if m % 2 else (rest[m // 2 - 1] + rest[m // 2]) / 2.0
         bits = [x > med for x in flat]
         return f"{int(''.join('1' if b else '0' for b in bits), 2):016x}"
-    except Exception:                                                                    # noqa: BLE001 - a picture that cannot be read simply has no hash
+    except Exception as e:                                                               # noqa: BLE001 - a picture that cannot be read simply has no hash
+        _note_no_hash(e)
         return ""
+
+
+_NO_HASH_SAID = set()
+
+
+def _note_no_hash(err):
+    """AUDIT-FIX C02: an empty hash was silent, so the picture layer was dead in production for weeks with no line in any run (0 of 3,787 items hashed). Say WHY once per run and reason."""
+    why = f"{type(err).__name__}: {err}"[:160]
+    if why not in _NO_HASH_SAID:
+        _NO_HASH_SAID.add(why)
+        print(f"picture hash: no hash for a picture ({why}); the picture duplicate layer skips it", flush=True)
 
 
 def phash_bytes(data):

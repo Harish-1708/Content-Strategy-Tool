@@ -26,6 +26,13 @@ def _default_http(url, timeout=25):
         return exc.code, ""
 
 
+def _connection_failure(exc):
+    """AUDIT-FIX C26: a timeout or a connection failure (what the breaker counts); a bad answer is not one."""
+    import socket
+    from urllib.error import URLError
+    return isinstance(exc, (TimeoutError, socket.timeout, ConnectionError, URLError))
+
+
 def _iso(epoch):
     try:
         return datetime.fromtimestamp(int(epoch), tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -62,22 +69,42 @@ def _url(query, n, subreddit, after, full=True):
     return url
 
 
+BREAKER_AFTER = 2                 # AUDIT-FIX C26: consecutive timeouts / connection failures after which the archive is skipped for the rest of this process (the run)
+_RUN = {"fails": 0, "open": False, "full_refused": False}
+
+
 def search(query, n=10, *, subreddit="", since_days=365, http=None, now=None):
     """(rows, note): up to n archive posts matching query, best-scored first. Never raises: a refusal, a timeout or an unreadable answer is the note and rows is [].
     FOLLOW-UP 65 item 3c (Collect #120: the archive answered HTTP 422 / 403 for every brand): HTTP 422 means the archive rejected a PARAMETER of the query, so the same question is asked ONCE more with only the search words, the size and the subreddit (no sort or date window), and the note says both answers.
     HTTP 403 is a refusal: it is reported as it is and never worked around (nothing here hides who is asking)."""
+    guarded = http is None                                                         # AUDIT-FIX C26: the run-level breaker guards the real network client (an injected client is the caller's own)
+    if guarded and _RUN["open"]:
+        return [], f"the Reddit archive is skipped for the rest of this run: {BREAKER_AFTER} timeouts or connection failures in a row (not asked for {query!r})"
     http = http or _default_http
     now = now or datetime.now(timezone.utc)
     after = int(now.timestamp()) - int(since_days) * 86400
     note_prefix = ""
     try:
-        status, text = http(_url(query, n, subreddit, after))
-        if status == 422:
-            first = status
+        if guarded and _RUN["full_refused"]:                                       # AUDIT-FIX C26: the archive already answered 422 to the full form in this run: ask the short form straight away (one call, not two)
             status, text = http(_url(query, n, subreddit, after, full=False))
-            note_prefix = f"the Reddit archive answered HTTP {first} to the full query (sorted, date window); asked again with only the search words and size: HTTP {status}; "
+            note_prefix = "the Reddit archive refused the full query form earlier in this run (HTTP 422), so only the search words and size were asked; "
+        else:
+            status, text = http(_url(query, n, subreddit, after))
+            if status == 422:
+                first = status
+                if guarded:
+                    _RUN["full_refused"] = True
+                status, text = http(_url(query, n, subreddit, after, full=False))
+                note_prefix = f"the Reddit archive answered HTTP {first} to the full query (sorted, date window); asked again with only the search words and size: HTTP {status}; "
     except Exception as exc:                                                       # noqa: BLE001 - a diagnostic, never a new failure
+        if guarded and _connection_failure(exc):
+            _RUN["fails"] += 1
+            if _RUN["fails"] >= BREAKER_AFTER and not _RUN["open"]:
+                _RUN["open"] = True
+                print(f"reddit archive: {BREAKER_AFTER} timeouts or connection failures in a row ({exc.__class__.__name__}): the archive is skipped for the rest of this run; the other Reddit routes and sources carry on")
         return [], f"{note_prefix}the Reddit archive could not be reached ({exc.__class__.__name__})"
+    if guarded:
+        _RUN["fails"] = 0                                                          # any answer from the archive closes the count
     if status != 200:
         return [], f"{note_prefix}the Reddit archive answered HTTP {status}" + (" (a refusal: not worked around; the Apify actor and the browser routes are the other ways to Reddit)" if status == 403 else "")
     try:

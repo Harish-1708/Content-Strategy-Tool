@@ -45,6 +45,19 @@ def _parse(text):
 
 REASON_LIMIT = 1500
 AMBIGUOUS = ("no sign of being logged in", "the page came back empty")
+ACCOUNT_CHECK_LANDING = re.compile(r"^https?://(?:[a-z0-9-]+\.)*(?:instagram\.com/(?:auth_platform/challengepicker|challenge(?:[/?#]|$)|accounts/suspended|(?:auth_platform/)?checkpoint)|facebook\.com/checkpoint)", re.I)
+
+
+def account_check_landing(url):
+    """AUDIT-FIX C13: True when the page the stored session landed on is the platform's own security check on the ACCOUNT (Instagram's challenge picker, /challenge/, /accounts/suspended, a checkpoint):
+    only the owner can clear it. It was judged as a half-drawn page (UNCONFIRMED, 'check 1 of 3'). A page with no sign either way on the normal address is still judged as before."""
+    return bool(ACCOUNT_CHECK_LANDING.match(str(url or "").strip()))
+
+
+def account_check_reason(label, url):
+    """AUDIT-FIX C13: what the owner has to do, in plain words."""
+    return (f"{label} sent the stored session to its own security check on the account ({S._landed(url) or url}): the dummy account is held at a challenge only the owner can clear. "
+            f"Sign in to the dummy account in an ordinary browser, clear the security check, then capture a new session with the Sessions workflow; the session was not judged further and the page is not asked again")
 UNCONFIRMED_LIMIT = 3                                                                    # checks in a row with no sign either way before the session counts as refused
 EVIDENCE_KEEP = ("fetched_with", "status", "landed", "title", "html_chars", "html_truncated", "text_chars", "visible_text_available", "logged_in_found", "logged_in_missing", "logged_in_text_found",
                  "logged_in_text_missing", "logged_out_in_text", "logged_out_only_in_code", "password_field", "login_word_in_address", "scripts", "body_ids", "noscript", "cookies_sent", "cookies_back",
@@ -298,6 +311,8 @@ def browser_proof(platform, spec, session, *, cfg_path="browser.yaml", opener=No
             sleep(wait)
             ev["polls"] = attempt + 1
             ev["landed"] = str(getattr(browser, "url", "") or "")[:200]
+            if account_check_landing(getattr(browser, "url", "")):                        # AUDIT-FIX C13: the account's own security check needs the owner, it is not a half-drawn page
+                return {"state": REJECTED, "reason": account_check_reason(spec["label"], getattr(browser, "url", "")), "evidence": ev}
             warning = C.warning_seen(browser, site_cfg)
             if warning:
                 return {"state": BLOCKED, "reason": f"{spec['label']} is showing a warning to the account ({warning}); the session was not judged and the page is not asked again", "evidence": ev}
@@ -395,6 +410,8 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
     why_plain = f"the browser could not be used here ({res.get('browser_error') or 'no reason was given'})"
     err = res.get("error") or {}
     row["evidence"] = {**_evidence(platform, res, session, plain), **({"browser_proof": "did not run: " + unavailable} if platform in BROWSER_PROOF and unavailable else {})}
+    if account_check_landing(res.get("final_url") or ""):                                    # AUDIT-FIX C13: landed on the account's own security check: the owner clears it and captures a new session
+        return done(REJECTED, account_check_reason(spec["label"], res.get("final_url")))
     refused = "err_http_response_code_failure" in str(err.get("message", "")).lower()                  # the browser's own words for a platform that answers an automated visit with an error status
     if err and err.get("code") != "PLATFORM_BLOCKED" and not refused and not WALL.search(str(err.get("message", ""))) and int(status or 0) not in (401, 403) and not looks_like_challenge(status, html, row["evidence"]["title"]):
         return _with_debug(done(CANNOT_CHECK, f"the Scrapling worker could not read the page cleanly ({humanise_error(err.get('code'), err.get('message', ''), platform)}), so nothing was judged; this is not the platform's answer"))
@@ -804,13 +821,20 @@ def _other_account(target, found):
     return f"@{f_account}" if t_account and f_account and f_host == t_host and f_account != t_account else ""
 
 
-def discovery_rows(url, environ, providers=None):
+def discovery_rows(url, environ, providers=None, store=None):
     """The discovery fallback: ONE search about the address through the first search provider that has a key. These are titles and snippets from the search layer, not the page itself, and no login is used."""
     from . import providers as P
     found = providers if providers is not None else discovery_providers(environ)
     if not found:
         raise K.Failure(K.NEED_SETUP, "no search key is passed to this run (EXA_API_KEY, SERPER_API_KEY or TAVILY_API_KEY), so the discovery fallback has nothing to ask")
     name, provider = found[0]
+    # AUDIT-FIX C05 (round 2): a Serper search here (the sessions read chain's discovery step and the social-profile search) is checked against and charged to the shared Serper cap
+    # (research.yaml providers.serper_dev, data/_shared/research_usage.json) like every other Serper search; no room under the cap is a QuotaError, said below as RATE_LIMITED. Other services are unchanged.
+    from . import research as research_mod
+    if store is None and isinstance(provider, P.SerperDev):
+        from .store import Store
+        store = Store((environ or {}).get("CONTENTINTEL_DATA_DIR") or "data")
+    provider = research_mod.counted(provider, store, "sessions discovery fallback")
     try:
         results = provider.search(_query_for(url), kind="web", num=5)
     except P.AuthError as exc:

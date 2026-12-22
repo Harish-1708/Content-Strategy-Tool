@@ -643,6 +643,9 @@ JOB_LANES = {"duplicate_judge": "duplicate_judge_json", "foundation": "foundatio
              "voice_creative": "voice_creative_json", "seo_lens": "seo_lens_json", "seo_terms": "seo_terms_json", "inspiration": "inspiration_json", "inspiration_scout": "inspiration_scout_json", "idea_score": "idea_score_json", "storyboard": "storyboard_json"}
 
 
+VISION_LANE = "visual_review_json"                  # AUDIT-FIX C22: the picture review's own ranked lane (vision-capable pool models first, Claude last through the routed client)
+
+
 class GatewayUnavailable(Exception):
     """The free pool could not be used in this run; the message says why (no secrets, no build, no provider with a credential). The routed client records it as a note and Claude answers."""
 
@@ -655,6 +658,14 @@ class _JobClient:
 
     def json_task(self, system, user, max_tokens=None):
         return self._routed.json_task(system, user, max_tokens, lane=self._lane)
+
+    @property
+    def exclude_providers(self):                     # AUDIT-FIX C23: the exclusion belongs to the routed client (per thread there); set on a job client it used to stay on the job client and never reached the router
+        return self._routed.exclude_providers
+
+    @exclude_providers.setter
+    def exclude_providers(self, value):
+        self._routed.exclude_providers = value
 
     def __getattr__(self, name):
         return getattr(self._routed, name)
@@ -684,15 +695,16 @@ class _Sync:
 
 class RoutedClaude:
     """A Claude-compatible client (complete, json_task, json_task_with_images and everything else the wrapped client has) that, for a purpose the owner routed gateway_first, asks the AI Gateway first and
-    falls back to the wrapped client when the gateway has no usable answer. Modules keep calling the same three methods and need no change. Pictures always go to the wrapped client: the free providers
-    here have no vision. Nothing the gateway does is a failure of the module: no answer means the wrapped client is asked, exactly as it would have been."""
+    falls back to the wrapped client when the gateway has no usable answer. Modules keep calling the same three methods and need no change. Pictures go to the pool's vision models first (AUDIT-FIX C22: lane
+    visual_review_json), the wrapped client last. Nothing the gateway does is a failure of the module: no answer means the wrapped client is asked, exactly as it would have been."""
 
-    def __init__(self, inner, purpose, stack_factory, now_fn):
+    def __init__(self, inner, purpose, stack_factory, now_fn, ledger_factory=None):
         self.inner, self.purpose, self._factory, self._now = inner, purpose, stack_factory, now_fn
         self._stack, self.calls, self.notes = None, [], []
         import threading
         self._init_lock, self._local = threading.RLock(), threading.local()                 # FOLLOW-UP 60 item 5: the lazy start is done once however many workers ask, and each worker keeps its own "who answered last"
         self.allow_claude = True                      # F20 N12: False when the month's Claude allowance is used up: the free pool may still answer, Claude is not asked
+        self._ledger_factory, self._own_ledger = ledger_factory, None                       # AUDIT-FIX C03: the spending ledger and registry used for Claude's own calls when the gateway did not start
         self.exclude_providers = ()                   # FOLLOW-UP 51: providers the next call must NOT use (a second opinion is asked of a different provider than the first answer)
 
     @property
@@ -702,6 +714,14 @@ class RoutedClaude:
     @last_route.setter
     def last_route(self, value):
         self._local.route = value
+
+    @property
+    def exclude_providers(self):                     # AUDIT-FIX C23: per thread, as last_route is: parallel workers (FOLLOW-UP 60) no longer clear or overwrite each other's second-opinion exclusion
+        return getattr(self._local, "exclude", ())
+
+    @exclude_providers.setter
+    def exclude_providers(self, value):
+        self._local.exclude = tuple(value or ())
 
     def __getattr__(self, name):                    # model, check, answer, prepare_prompt and anything else Claude offers
         return getattr(self.inner, name)
@@ -737,24 +757,88 @@ class RoutedClaude:
         if stack and len(stack) > 1 and callable(stack[1]):
             stack[1]()
 
-    def _ask(self, lane, system, user):
+    def _ask(self, lane, system, user, images=()):
         stack = self._router()
         if stack is None:
             return None
         extra = {"exclude_providers": tuple(self.exclude_providers)} if self.exclude_providers else {}                 # passed only when a second opinion needs it
+        if images:
+            extra["images"] = tuple(images)                                                                             # AUDIT-FIX C22: pictures go to the lane's vision-capable pool models
         res = stack[0].run(lane, data_class="internal", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,), **extra)
         if res["status"] in ("ok", "needs_review"):
             return res
         self.notes.append(f"AI Gateway had no answer for {self.purpose} ({res.get('reason', res['status'])}); Claude was used")
         return None
 
+    def _claude_ledger(self):
+        """AUDIT-FIX C03: (usage ledger, registry) for Claude's own calls: the router's (the same ledger and dollar caps the lanes use) or, when the gateway did not start, the one the caller's ledger_factory
+        opens. (None, None) when neither is there: the call is then made as before and a note says the dollar caps could not be checked in this run."""
+        stack = self._router()
+        if stack is not None and getattr(stack[0], "usage", None) is not None and getattr(stack[0], "registry", None) is not None:
+            return stack[0].usage, stack[0].registry, False
+        with self._init_lock:
+            if self._own_ledger is None:
+                try:
+                    self._own_ledger = (self._ledger_factory() if self._ledger_factory is not None else None) or False
+                except Exception as exc:                                                                               # noqa: BLE001 - no ledger: said in a note, the module still gets its answer
+                    self.notes.append(f"Claude's spending ledger could not be opened ({exc.__class__.__name__}: {str(exc)[:200]})")
+                    self._own_ledger = False
+        return (self._own_ledger[0], self._own_ledger[1], True) if self._own_ledger else (None, None, False)
+
+    def _claude(self, lane, system, user, max_tokens, call, *, text_of=None):
+        """AUDIT-FIX C03: one call to the wrapped Claude client under the same dollar caps the router applies (ai_providers.yaml budgets, data/_shared/ai_usage.json): the worst case of the call is checked
+        first, and the tokens Claude reports are recorded after it, so the ledger shows every Claude call. A call the caps refuse is not made: ProviderError, as for any refused answer, so the module defers."""
+        usage, registry, own = self._claude_ledger()
+        providers = getattr(registry, "providers", None) or {}
+        claude = providers.get("claude")
+        model = str(getattr(self.inner, "model", "") or "")
+        from .claude_client import Claude as _RealClaude
+        if usage is None or claude is None or not (isinstance(self.inner, _RealClaude) or claude.model(model) is not None):
+            if usage is None and isinstance(self.inner, _RealClaude) and "no ledger" not in " ".join(self.notes):
+                self.notes.append(f"Claude answered {self.purpose} without the dollar caps being checked: no ledger in this run (the monthly call count still applies)")
+            return call()
+        if claude.model(model) is None:                                                        # a model the price list does not name is counted at the dearest approved Claude price (never cheaper than it may really be)
+            dearest = max((m for m in claude.models if m.approved and m.price), key=lambda m: m.price.get("output", 0), default=None)
+            model = dearest.id if dearest is not None else model
+        now = self._now()
+        est_in = max(1, (len(system or "") + len(user or "")) // 3)
+        max_out = int(max_tokens or getattr(self.inner, "prompt_max_tokens", 0) or getattr(self.inner, "max_tokens", 0) or 2000)
+        ok, why = usage.allows(claude, registry, now, model=model, est_in=est_in, max_out=max_out)
+        if not ok:
+            from .providers import ProviderError
+            self.notes.append(f"Claude was not asked for {self.purpose} ({lane}): {why} (the Claude dollar caps in ai_providers.yaml)")
+            raise ProviderError(f"Claude was not asked: {why} (the Claude dollar caps in ai_providers.yaml)")
+        take = getattr(self.inner, "take_usage", None)
+        if callable(take):
+            take()                                                                             # start this thread's count at zero
+        import time as _time
+        t0 = _time.monotonic()
+        try:
+            result = call()
+        except Exception:
+            tin, tout, _seen = take() if callable(take) else (0, 0, False)
+            usage.record(claude, lane, now, ok=False, tokens_in=tin, tokens_out=tout, latency_ms=int((_time.monotonic() - t0) * 1000), model=model)
+            if own:
+                usage.save()
+            raise
+        tin, tout, seen = take() if callable(take) else (0, 0, False)
+        if not seen:                                                                           # no usage field came back: an estimate, so the call is never counted as free
+            tin, tout = est_in, max(1, len(text_of(result) if text_of else json.dumps(result, ensure_ascii=False, default=str)) // 3)
+        usage.record(claude, lane, now, ok=True, tokens_in=tin, tokens_out=tout, latency_ms=int((_time.monotonic() - t0) * 1000), model=model)
+        if own:
+            usage.save()                                                                       # the gateway's finish() saves the router's ledger; a ledger opened here is saved here
+        return result
+
     def complete(self, system, user, max_tokens=None):
         res = self._ask("general_text", system, user)
         if res and isinstance(res.get("text"), str) and res["text"].strip():
             self.calls.append("gateway")
             return res["text"]
+        if not self.allow_claude:                                                              # AUDIT-FIX C03: the month's Claude allowance is honoured here too, as json_task always did
+            from .providers import ProviderError
+            raise ProviderError("the free pool had no usable answer and Claude is not asked: the monthly Claude limit is reached")
         self.calls.append("claude")
-        return self.inner.complete(system, user, max_tokens)
+        return self._claude("general_text", system, user, max_tokens, lambda: self.inner.complete(system, user, max_tokens), text_of=str)
 
     def for_job(self, job):
         """The same routed client, asking the lane that is ranked for ONE job (foundation, story_extract, story_review, conflict_check ...); a job with no lane of its own uses general_json."""
@@ -776,12 +860,29 @@ class RoutedClaude:
             from .providers import ProviderError
             raise ProviderError("the free pool had no usable answer and Claude is not asked: the monthly Claude limit is reached")
         self.calls.append("claude")
-        self.last_route = f"claude/{getattr(self.inner, 'model', '')}".rstrip("/")
-        return self.inner.json_task(system, user, max_tokens)
+        result = self._claude(lane, system, user, max_tokens, lambda: self.inner.json_task(system, user, max_tokens))
+        self.last_route = f"claude/{getattr(self.inner, 'model', '')}".rstrip("/")                    # AUDIT-FIX C03: set once Claude was really asked (a call the dollar caps refused is not a Claude call)
+        return result
 
     def json_task_with_images(self, system, user, images, max_tokens=None):
+        """AUDIT-FIX C22: pictures go to the free pool's vision models first (their own ranked lane, visual_review_json), Claude last, under the same allowance and dollar caps as every other Claude call."""
+        stack = self._router()
+        if stack is not None and VISION_LANE in (getattr(stack[0], "lanes", None) or {}):
+            res = self._ask(VISION_LANE, system, user, images=images)
+            if res and isinstance(res.get("output"), (dict, list)) and res["output"]:
+                self.calls.append("gateway")
+                route = res.get("route") or {}
+                self.last_route = f"{route.get('provider', '?')}/{route.get('model', '?')}"
+                return res["output"]
+            if res:
+                self.notes.append(f"AI Gateway's answer for {self.purpose} on lane {VISION_LANE} was not a usable JSON object; Claude was used")
+        if not self.allow_claude:                                                              # the month's Claude allowance, as for json_task
+            from .providers import ProviderError
+            raise ProviderError("the free pool had no usable answer for the pictures and Claude is not asked: the monthly Claude limit is reached")
         self.calls.append("claude")
-        return self.inner.json_task_with_images(system, user, images, max_tokens)
+        result = self._claude(VISION_LANE, system, user, max_tokens, lambda: self.inner.json_task_with_images(system, user, images, max_tokens))
+        self.last_route = f"claude/{getattr(self.inner, 'model', '')}".rstrip("/")
+        return result
 
     def prepare_prompt(self, question, context):
         """The research prompt for Gemini (collectors), through the gateway when routed, else Claude's own."""
@@ -791,7 +892,7 @@ class RoutedClaude:
             self.calls.append("gateway")
             return res["text"]
         self.calls.append("claude")
-        return self.inner.prepare_prompt(question, context)
+        return self._claude("general_text", PREPARE_SYSTEM, f"{context or ''}\n{question}", None, lambda: self.inner.prepare_prompt(question, context), text_of=str)        # AUDIT-FIX C03: counted in the ledger
 
     def answer(self, original_prompt, context, gemini_message):
         """The reply to Gemini (collectors): '' when its message was not asking anything. Same rule as Claude's own method."""
@@ -801,10 +902,10 @@ class RoutedClaude:
             self.calls.append("gateway")
             return "" if res["text"].strip().upper().startswith(NO_QUESTION) else res["text"]
         self.calls.append("claude")
-        return self.inner.answer(original_prompt, context, gemini_message)
+        return self._claude("general_text", ANSWER_SYSTEM, f"{context or ''}\n{original_prompt}\n{gemini_message}", None, lambda: self.inner.answer(original_prompt, context, gemini_message), text_of=str)        # AUDIT-FIX C03: counted in the ledger
 
 
-def ai_client(settings, purpose, claude, *, stack_factory, now_fn):
+def ai_client(settings, purpose, claude, *, stack_factory, now_fn, ledger_factory=None):
     """The client a module should use for a purpose: the wrapped Claude (unchanged behaviour, the default) unless the owner set services.ai_gateway.routes.<purpose> to gateway_first and the AI Gateway is
     switched on for it. None stays None (no Claude key: the module reports that as it always did)."""
     if claude is None:
@@ -812,7 +913,7 @@ def ai_client(settings, purpose, claude, *, stack_factory, now_fn):
     ok, _ = allowed(settings, "ai_gateway", purpose)
     if not ok or route_for(settings, "ai_gateway", purpose) != "gateway_first":
         return claude
-    return RoutedClaude(claude, purpose, stack_factory, now_fn)
+    return RoutedClaude(claude, purpose, stack_factory, now_fn, ledger_factory=ledger_factory)
 
 
 # ---- shared interface: page readers ----------------------------------------------------------------------------------------------------------------

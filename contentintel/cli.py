@@ -433,7 +433,11 @@ def _routed(claude, purpose, args, store):
             why = "; ".join(str(n) for n in stack_notes if str(n).startswith(("APPLICATION", "SKIPPED"))) or "no free provider has a credential in this run"
             raise services.GatewayUnavailable(why)                                            # said out loud: a run never silently falls back to Claude
         return router, finish
-    return services.ai_client(hub, purpose, claude, stack_factory=stack, now_fn=sync_mod.utc_now)
+
+    def ledger():                                                                             # AUDIT-FIX C03: when the gateway does not start, Claude's own calls still meet the dollar caps and are recorded in the same ledger
+        from .ai import registry as _reg, usage as _usage
+        return _usage.UsageLedger(Path(store.data_dir) / "_shared" / "ai_usage.json"), _reg.load_registry("ai_providers.yaml")
+    return services.ai_client(hub, purpose, claude, stack_factory=stack, now_fn=sync_mod.utc_now, ledger_factory=ledger)
 
 
 class _NoClaude:
@@ -474,7 +478,7 @@ def _account_finder(args, store):
     account_verify_json first, Claude last) confirms each candidate is the brand's real official account (account_find.py). None, with the reason, when there is no Serper search or no AI client: the run then says so."""
     from . import account_find as AF
     try:
-        serper = _search_providers(args, "discovery").get("serper_dev")
+        serper = _counted_serper(_search_providers(args, "discovery").get("serper_dev"), args, store, "account finder")          # AUDIT-FIX C05: charged to the shared Serper cap
         if serper is None:
             return None, "no Serper search is available to this run (SERPER_API_KEY is not set in this workflow, or search is switched off for discovery)"
         csettings = collectors_mod.load_collector_settings(getattr(args, "research_config", "research.yaml"))
@@ -488,6 +492,15 @@ def _account_finder(args, store):
         return [{"url": r.url, "title": r.title, "snippet": r.snippet} for r in serper.search(query, num=10)]
     review = AF.make_review(claude)
     return (lambda brand: AF.find_accounts(brand, search, review)), ""
+
+
+def _counted_serper(serper, args, store, feature):
+    """AUDIT-FIX C05: a Serper provider that one of the commands below uses directly (outside Research's own loop), wrapped so each of its searches is checked against and charged to the shared Serper cap
+    (research.yaml providers.serper_dev, data/_shared/research_usage.json). None stays None; a provider that is not the real Serper.dev is returned as it is."""
+    if store is None:
+        from .store import Store
+        store = Store(getattr(args, "data_dir", None) or "data")
+    return research_mod.counted(serper, store, feature, config_path=getattr(args, "research_config", None) or "research.yaml")
 
 
 def _search_providers(args, purpose):
@@ -533,7 +546,7 @@ def _page_finder(claude, args):
 def _page_finder_status(claude, args):
     """(finder, why not). The finder for a benchmark brand the Ad Library could not settle: Serper to search, the routed AI client to confirm the main official Facebook page, a plain page read for its id. None, with the
     reason, when there is no Serper search (no key, or switched off for discovery) or no AI client: the benchmark is then left for a person, as before, and the run SAYS so."""
-    serper = _search_providers(args, "discovery").get("serper_dev")          # under the owner's search switches, like every other search
+    serper = _counted_serper(_search_providers(args, "discovery").get("serper_dev"), args, None, "benchmark page finder")          # under the owner's search switches, like every other search; AUDIT-FIX C05: charged to the shared Serper cap
     if serper is None:
         return None, "no Serper search is available to this run (SERPER_API_KEY is not set in this workflow, or search is switched off for discovery)"
     if claude is None or not hasattr(claude, "json_task"):
@@ -828,6 +841,7 @@ def _brief_preflight(args, store, brand, key, config):
     open_rows = [i for k, i in bank["items"].items() if ib_mod.state_of(i) == "kept" and not brief_mod.normalise_decision((decisions.get(k) or {}).get("decision"))]
     open_rows.sort(key=lambda i: -float(i.get("score") or 0))
     print(f"{brand.slug}: brief pre-flight: STOPPED before anything was spent: no Idea Bank item is approved. Open the Idea Bank tab, set the Decision column to Use on the rows you want the brief built from, run the Update Google Sheets workflow (or wait for it), then run Brief again.")
+    print(f"{brand.slug}: WHAT TO DO IN THE SHEET: in the {brand.slug} sheet's Idea Bank tab, set Decision = Use on AT LEAST ONE row (Maybe counts only when the run asks for include_maybe); a proposal below is never an approval")          # AUDIT-FIX W18: the one sheet action, in plain words
     print(f"{brand.slug}: PROPOSALS (labelled; none of them is approved, the tool never approves for you): the {min(len(open_rows), max(1, args.propose))} best-scored undecided kept row(s) to start from:")
     for i in open_rows[:max(1, args.propose)]:
         print(f"  PROPOSED {i['id']}  score {i.get('score')}  {i.get('platform', '')}  {str(i.get('title') or i.get('text') or '')[:70]}  {i.get('url', '')}")
@@ -1618,7 +1632,7 @@ def _acceptance_context(args, store, registry, now):
             ctx.observatory_checks[(src, "apify")] = (lambda p=platform, u=url: (lambda rows: (len(rows), f"{p}: Apify read {len(rows)} item(s) of {u} ({rows[0]['actor']})" + (f"; {rows[0]['note']}" if rows[0].get("note") else "")) if rows else (0, "the actor ran but returned nothing"))(_acc_apify_read(p, u)))
     try:                                                         # FOLLOW-UP 45 item 11: the second honest route for X and LinkedIn, the public web search (snippets only)
         from . import public_search_route as _ps
-        _serper = _search_providers(args, "discovery").get("serper_dev")
+        _serper = _counted_serper(_search_providers(args, "discovery").get("serper_dev"), args, store, "public-search probe")          # AUDIT-FIX C05: charged to the shared Serper cap
         for src, (platform, url) in {"x_posts": ("x", "https://x.com/NASA"), "linkedin_posts": ("linkedin", "https://www.linkedin.com/company/nasa/")}.items():
             if _serper is None:
                 ctx.missing[(src, "public_search")] = "no key: set SERPER_API_KEY (or search is switched off for discovery)"
@@ -1687,8 +1701,11 @@ def _acceptance_cmd(args, store):
     print(acceptance_mod.format_results(results))
     print(_official_route_line())                                                                    # FOLLOW-UP 61 item 6: contentintel/routes.py now has a live caller (it was only called by tests)
     failed = [r for r in results if r["status"] == "failed"]
+    split = acceptance_mod.verdict(results)                                                          # AUDIT-FIX W16: only a real breakage turns the run red; a spent quota or cap and a parked route are warnings with their own heading
     for r in failed:
-        print(f"::error::{r['source']} / {r['route']} failed acceptance ({r['code']}): {r['detail']}")
+        red = r in split["broken"]
+        print(f"::{'error' if red else 'warning'}::{r['source']} / {r['route']} failed acceptance ({r['code']}): {r['detail']}" + ("" if red else " (" + ("a spent quota or cap" if r in split["spent"] else "parked by the owner") + ": listed on its own, it does not turn the run red)"))
+    failed = split["broken"]
     return 1 if failed else 0
 
 
@@ -1698,7 +1715,7 @@ def _registry_clients(args, store):
     csettings = collectors_mod.load_collector_settings(getattr(args, "research_config", "research.yaml"))
     claude = _routed(_claude(csettings), "foundation", args, store)
     try:
-        serper = _search_providers(args, "discovery").get("serper_dev")
+        serper = _counted_serper(_search_providers(args, "discovery").get("serper_dev"), args, store, "canon / foundation search")          # AUDIT-FIX C05: charged to the shared Serper cap
     except Exception:                                                                  # noqa: BLE001 - no search settings: no search
         serper = None
     search = (lambda query: [{"url": r.url, "title": r.title} for r in serper.search(query, num=10)]) if serper is not None else None

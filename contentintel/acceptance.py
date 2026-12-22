@@ -13,6 +13,7 @@ A route that cannot run because a secret is missing is reported as skipped, not 
 unverified. A route that is resting after a block is not asked again.
 """
 import os
+import re
 import time
 from dataclasses import dataclass, field
 
@@ -204,6 +205,7 @@ def format_results(results, environ=None):
     capped_out = [r for r in results if r["status"] == "skipped" and "cap-blocked" in str(r.get("detail"))]
     if capped_out:                                                                        # FOLLOW-UP 54: a cap skip is never a fail and never hidden inside a green
         lines.append(f"  Apify routes NOT TESTED this month: cap ({len(capped_out)}: " + ", ".join(f"{r['source']}/{r['route']}" for r in capped_out) + "); these are not failures, the route is simply unproven until the cap allows a read")
+    lines += verdict_lines(results)                                                         # AUDIT-FIX W16: a spent quota or cap and a route the owner parked are listed under their own headings and do not turn the run red by themselves
     lines += denominator_lines(results)
     lines += checked_lines(results)
     lines += fallback_lines(results)
@@ -257,3 +259,35 @@ def denominator_lines(results):
         out.append(f"    {status} ({len(names)}): " + (", ".join(names) if names else "none (explicit zero)"))
     out.append("  a skipped route is NOT a pass and not proof of a fallback: it was not asked in this run, so its health is whatever an earlier run proved (see the last-proved time on its own line)")
     return out
+
+
+# AUDIT-FIX W16 (Acceptance was red in 16 of 25 runs, mostly for an Apify month cap that was spent): a FAILED route is sorted into one of three groups. Only a real breakage turns the run red; a quota or cap that
+# is spent (it resets by itself or needs credits) and a route the owner parked (switched off, or a channel the owner chose not to set up) are listed under their own headings. Every line printed before is still printed.
+_SPENT_WORDS = re.compile(r"quota|credits|\bcap\b|cap-blocked|over the cap|over cap|402|budget", re.I)
+_PARKED_WORDS = re.compile(r"\bparked\b|switched off|owner switch|turned off by|off by the owner|off by (?:harish's |the owner's )?decision|chose not to set", re.I)
+
+
+def verdict(results):
+    """{'broken': [...], 'spent': [...], 'parked': [...]}: the FAILED routes, sorted. 'spent' = RATE_LIMITED whose message names a quota, a cap, credits or a budget (QuotaError lands here too);
+    'parked' = a source in PARKED, or a failure whose message says the owner switched or parked it; everything else is 'broken' and turns the run red."""
+    out = {"broken": [], "spent": [], "parked": []}
+    for r in results:
+        if r.get("status") != "failed":
+            continue
+        detail = str(r.get("detail") or "")
+        if r.get("source") in PARKED or _PARKED_WORDS.search(detail):
+            out["parked"].append(r)
+        elif r.get("code") == contract.RATE_LIMITED and _SPENT_WORDS.search(f"{detail} {r.get('code', '')}"):
+            out["spent"].append(r)
+        else:
+            out["broken"].append(r)
+    return out
+
+
+def verdict_lines(results):
+    """The three headings of the run's verdict (AUDIT-FIX W16), each with an explicit zero."""
+    v = verdict(results)
+    names = lambda rows: ", ".join(f"{r['source']}/{r['route']} ({r.get('code') or 'no code'})" for r in rows) or "none (explicit zero)"          # noqa: E731
+    return [f"  verdict: {len(v['broken'])} real breakage(s) turn this run red: {names(v['broken'])}",
+            f"  SPENT QUOTA OR CAP ({len(v['spent'])}; listed on their own, they do not turn the run red by themselves: each resets by itself or needs credits, and the route is tried again next run): {names(v['spent'])}",
+            f"  PARKED BY THE OWNER ({len(v['parked'])}; switched off or not set up by the owner's choice, not a failure of the route): {names(v['parked'])}"]

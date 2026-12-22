@@ -132,6 +132,10 @@ def verify_claim(reg, name, claim, *, search, get, claude, now, report, max_page
     report.setdefault("log", []).append({"id": cid, "text": claim["text"][:120], "queries": queries, "found": len(urls), "read": read_urls, "outcome": outcome,
                                          "supports": [(s["url"], s["medium"], "close" if s["close"] else "far", s["risk"]) for s in supports], "contradicts": [(c["url"], c["medium"]) for c in contradicts]})
     reg.record_evidence(cid, supports, contradicts, outcome, now, recheck=recheck)                       # always recorded, so a claim that was checked is not checked again and the owner can see what was found
+    if outcome == "verified" and reg.state()["claims"][cid]["status"] not in C.TRUSTED:                   # AUDIT-FIX C16: every supporting source may exaggerate it (the brand's own site...): recorded, but only the owner verifies it
+        report["notes"].append(f"{cid}: supported only by a source that may have a reason to exaggerate it: left for the owner to verify (Claims tab, Decision = verified)")
+        outcome = "unverified"
+        report["log"][-1]["outcome"] = "unverified (needs the owner: every source may exaggerate)"
     if outcome == "conflicted" and contradicts and not (max_calls and report["calls"] >= max_calls):
         propose_correction(reg, claim, contradicts, judge=judge, now=now, report=report)               # THE CORRECTION LOOP: a wrong claim was caught, so look for the right version and offer it
     return outcome
@@ -242,7 +246,7 @@ def verify_ids(reg, name, ids, *, search, get, claude, now, max_calls=None, max_
     total = len(ids)
     for position, cid in enumerate(ids, 1):
         claim = reg.state()["claims"].get(cid)
-        if not claim or cid in tried or claim["status"] == "verified":
+        if not claim or cid in tried or claim["status"] in C.TRUSTED:                       # AUDIT-FIX C16: a claim the tool already verified from one source is not checked again
             continue
         if deadline is not None and clock() > deadline:
             left = len([i for i in ids[position - 1:] if i not in tried])
@@ -265,6 +269,7 @@ def verify_ids(reg, name, ids, *, search, get, claude, now, max_calls=None, max_
         if progress:
             progress("done", cid, outcome, position, total)
         after = reg.state()["claims"][cid]["status"]
+        after = "verified" if after == C.TOOL_VERIFIED else after                         # AUDIT-FIX C16: verified from one source by the tool lets a section through like verified (the owner spot-checks it)
         if after != before and after in ("verified", "unverified"):
             out.append(cid)
     return out

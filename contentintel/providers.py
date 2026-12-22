@@ -86,6 +86,7 @@ class Provider:
         self.http = http or default_http
         self.sleep = sleep or time.sleep
         self.last_note = ""          # what the most recent answer contained (never the key)
+        self.last_spent = None       # AUDIT-FIX L15: credits the most recent search really spent, when the provider knows it (None: its cost() is the truth)
 
     # -- shared plumbing ---------------------------------------------------------------
     def _clean(self, text):
@@ -134,6 +135,12 @@ class Provider:
         return None
 
 
+def spent_credits(provider, cost):
+    """AUDIT-FIX L15: the credits one finished search really spent: what the provider counted (Serper's retry without the region and date filters is a second credit), never less than its listed cost."""
+    real = getattr(provider, "last_spent", None)
+    return max(cost, real) if isinstance(real, (int, float)) and not isinstance(real, bool) else cost
+
+
 class SerperDev(Provider):
     name = "serper_dev"
     label = "Serper.dev"
@@ -148,12 +155,15 @@ class SerperDev(Provider):
             body["tbs"] = _TBS[recency]
         path = "/news" if kind == "news" else "/search"
         headers = {"X-API-KEY": self.api_key, "Content-Type": "application/json"}
+        self.last_spent = 0                                                                         # AUDIT-FIX L15: every answered POST costs one Serper credit, so the count is kept here and the ledger is charged what was really spent
         data = self._call("POST", self.base + path, json_body=body, headers=headers)
+        self.last_spent = 1
         key = "news" if kind == "news" else "organic"
         items = [i for i in (data.get(key, []) if isinstance(data, dict) else []) if isinstance(i, dict) and i.get("link")]
         if not items and kind != "news" and (body.get("gl") or body.get("tbs")):                 # Acceptance #16: the web search answered with nothing usable while the news search with the same key worked: ask again without the region and date filters
             plain = {"q": query, "num": min(num, 10)}
             data = self._call("POST", self.base + path, json_body=plain, headers=headers)
+            self.last_spent = 2                                                                     # AUDIT-FIX L15: the second ask is a second credit
             items = [i for i in (data.get(key, []) if isinstance(data, dict) else []) if isinstance(i, dict) and i.get("link")]
         if not items and kind != "news" and isinstance(data, dict):                                 # still no organic results: the other blocks of the answer that carry a link
             extra = []

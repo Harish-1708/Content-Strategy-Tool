@@ -212,7 +212,7 @@ def live_total(cfg, usage, month, today, environ=None, client_factory=None):
         return None
     if not _LIVE["done"]:
         _LIVE["done"] = True
-        rd = live_readings(cfg, environ, client_factory)
+        rd = _live_readings_with_retry(cfg, environ, client_factory)
         got = [r for r in rd.values() if isinstance(r, dict)]
         if got:
             day = str(today)[:10]
@@ -221,9 +221,75 @@ def live_total(cfg, usage, month, today, environ=None, client_factory=None):
             from . import apify_budget as _AB                                              # FOLLOW-UP 65 item 2: the pacing numbers (key count, dollars) follow what was just read, never a fixed 4 or 5 keys x 5 dollars
             _AB.set_live_pool(*_AB.live_pool_from(got, day))
             _LIVE["rows"] = [(r.get("limit"), r.get("used"), r.get("ends") or "", bool(r.get("ends") and r["ends"] < day)) for r in got]
+            _record_live(cfg, month, day, _AB.live_pool_from(got, day))                         # AUDIT-FIX C29: kept for a later step of the same run (the summary has no keys)
     if _LIVE["left_usd"] is None:
         return None
     return int(_LIVE["used0"]) + int(_LIVE["left_usd"] * float(cfg.get("items_per_usd", 145)))
+
+
+def _live_record_file():
+    """AUDIT-FIX C29: the live reading of this run, beside the last-known pool file (data/_shared/ in a run; per test under the tests' pool file)."""
+    from . import apify_budget as _AB
+    return _AB._pool_file().with_name("apify_live_cap.json")
+
+
+def _record_live(cfg, month, day, pool):
+    """AUDIT-FIX C29: save what the keys held when the Collect step read them, so the summary step (which has no APIFY_TOKEN* and must not get them) reports the same live cap instead of the fallback."""
+    import json
+    from datetime import datetime, timezone
+    rec = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "day": day, "month": month, "left_usd": _LIVE["left_usd"], "keys": _LIVE["keys"], "ended": _LIVE["ended"], "used0": _LIVE["used0"],
+           "rows": [list(r) for r in _LIVE.get("rows") or []], "pool": list(pool), "items_per_usd": cfg.get("items_per_usd", 145)}
+    try:
+        path = _live_record_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(rec, sort_keys=True), encoding="utf-8")
+        tmp.replace(path)
+    except OSError:
+        pass
+
+
+def adopt_recorded_live(today):
+    """AUDIT-FIX C29: in a step that read no key itself (the Collect summary), use the live reading an earlier step of the same day recorded, and say so. Returns the line to print ('' when nothing to say).
+    Never reads a key and never replaces a reading this process made itself."""
+    import json
+    if _LIVE["left_usd"] is not None:
+        return ""
+    try:
+        rec = json.loads(_live_record_file().read_text(encoding="utf-8"))
+        left = float(rec["left_usd"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return "apify cap source: this summary step reads no Apify key and no live reading was recorded by an earlier step today, so the configured cap is the fallback below"
+    if str(rec.get("day") or "") != str(today)[:10]:
+        return f"apify cap source: the last recorded live reading is from {rec.get('day') or 'an unknown day'}, not today, so it is not used; the configured cap is the fallback below"
+    _LIVE.update({"done": True, "left_usd": left, "keys": int(rec.get("keys") or 0), "ended": int(rec.get("ended") or 0), "used0": int(rec.get("used0") or 0), "rows": [tuple(r) for r in rec.get("rows") or []]})
+    pool = rec.get("pool") or []
+    if len(pool) == 2 and int(pool[0] or 0) > 0 and float(pool[1] or 0) > 0:
+        from . import apify_budget as _AB
+        _AB._LIVE_POOL.update({"keys": int(pool[0]), "usd": float(pool[1])})
+    return (f"apify cap source: this summary step reads no Apify key; it uses the LIVE reading the Collect step recorded at {rec.get('at')} "
+            f"({_LIVE['keys']} key(s) read, ${left:.2f} left, {_LIVE['used0']} used before the read)")
+
+
+LIVE_RETRY_WAITS = (2, 5)          # AUDIT-FIX C28: seconds before the 1st and 2nd retry of a key whose account read failed (bounded: 2 retries)
+_LIVE_SLEEP = None                 # tests replace this; None means time.sleep
+
+
+def _live_readings_with_retry(cfg, environ=None, client_factory=None):
+    """AUDIT-FIX C28: live_readings, with the keys whose read FAILED (a secret is set but the account read raised) asked again up to len(LIVE_RETRY_WAITS) times with a short wait. A key with no secret
+    is never retried. One network blip no longer leaves the whole run on the configured (fallback) cap."""
+    import time
+    rd = live_readings(cfg, environ, client_factory)
+    sleep = _LIVE_SLEEP or time.sleep
+    for n, wait in enumerate(LIVE_RETRY_WAITS, 1):
+        failed = [k for k in cfg.get("keys") or [] if isinstance(rd.get(k["name"]), str) and rd[k["name"]].startswith("could not be read")]
+        if not failed:
+            break
+        print(f"apify live cap: {len(failed)} key(s) could not be read ({', '.join(k['name'] for k in failed)}); retry {n} of {len(LIVE_RETRY_WAITS)} in {wait:g}s")
+        sleep(wait)
+        again = live_readings({**cfg, "keys": failed}, environ, client_factory)
+        rd.update(again)
+    return rd
 
 
 def effective_cap(configured, usage, month, today, cfg=None):

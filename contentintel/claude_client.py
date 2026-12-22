@@ -68,6 +68,7 @@ class Claude(Provider):
                                                       "content-type": "application/json"},
                           json_body={"model": self.model, "max_tokens": limit, "system": system,
                                      "messages": [{"role": "user", "content": content}]})
+        self._note_usage(body)                                                    # AUDIT-FIX C03: the tokens Anthropic reports are kept (per thread) so the routed client records them in the spending ledger
         parts = body.get("content") if isinstance(body, dict) else None
         text = "".join(p.get("text", "") for p in (parts or []) if isinstance(p, dict) and p.get("type") == "text").strip()
         if not text:
@@ -75,6 +76,30 @@ class Claude(Provider):
         if isinstance(body, dict) and body.get("stop_reason") == "max_tokens":
             raise TruncatedError(f"{self.label}: the answer was cut off after {limit} tokens")
         return text
+
+    def _usage_local(self):
+        tl = self.__dict__.get("_usage_tl")
+        if tl is None:
+            import threading
+            tl = self.__dict__.setdefault("_usage_tl", threading.local())
+        return tl
+
+    def _note_usage(self, body):
+        """AUDIT-FIX C03: add the input and output tokens of one answer to this thread's running count (Anthropic's own `usage` field; nothing when the answer carries none)."""
+        usage = body.get("usage") if isinstance(body, dict) else None
+        if not isinstance(usage, dict):
+            return
+        tl = self._usage_local()
+        tl.tokens_in = getattr(tl, "tokens_in", 0) + int(usage.get("input_tokens") or 0)
+        tl.tokens_out = getattr(tl, "tokens_out", 0) + int(usage.get("output_tokens") or 0)
+        tl.seen = True
+
+    def take_usage(self):
+        """AUDIT-FIX C03: (tokens_in, tokens_out, reported) counted on this thread since the last call, and the count starts again at zero. `reported` is False when no answer carried a usage field."""
+        tl = self._usage_local()
+        got = (getattr(tl, "tokens_in", 0), getattr(tl, "tokens_out", 0), bool(getattr(tl, "seen", False)))
+        tl.tokens_in, tl.tokens_out, tl.seen = 0, 0, False
+        return got
 
     def complete(self, system, user, max_tokens=None):
         return self._ask(system, user, max_tokens or self.max_tokens)

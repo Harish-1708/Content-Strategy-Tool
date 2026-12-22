@@ -15,6 +15,7 @@ import io
 import json
 import re
 from html.parser import HTMLParser
+from pathlib import Path
 
 MIN_QUOTE_WORDS = 4
 MIN_QUOTE_CHARS = 12
@@ -93,16 +94,44 @@ def clean(reviews):
     return unique, c["headers"] + c["duplicates"], c["labels"] + c["whitespace"]
 
 
-# F24 2.5: the stored counters of three brands were filled before the label blocks and the spacing-only changes were counted apart, so each printed the SUM as "label blocks removed" (DudeRobe 345, Swoveralls 212). The true split was read from the stored
-# reviews (labels / spacing only): DudeRobe 0 / 345, Swoveralls 188 / 24, DeFi Snacks 0 / 4. Correcting the stored file is a rewrite only the owner orders: `reviews --action correct-counters` only SHOWS the change; `--confirm-rewrite` makes it.
-COUNTER_CORRECTIONS = {"duderobe": {"was": {"widget_labels_stripped": 345}, "now": {"widget_labels_stripped": 0, "whitespace_only_changed": 345}},
-                       "swoveralls": {"was": {"widget_labels_stripped": 212}, "now": {"widget_labels_stripped": 188, "whitespace_only_changed": 24}},
-                       "defi_snacks": {"was": {"widget_labels_stripped": 4}, "now": {"widget_labels_stripped": 0, "whitespace_only_changed": 4}}}
+# F24 2.5: the stored counters of three brands were filled before the label blocks and the spacing-only changes were counted apart, so each printed the SUM as "label blocks removed". The true split was read from the stored
+# reviews (labels / spacing only). Correcting the stored file is a rewrite only the owner orders: `reviews --action correct-counters` only SHOWS the change; `--confirm-rewrite` makes it.
+# AUDIT-FIX L12: the per-brand values live in each brand's own folder now (brands/<brand>/reviews.yaml, `counter_correction:`), with the very same numbers; they are read at run time, so no brand is named in this code.
+BRANDS_ROOT = Path(__file__).resolve().parent.parent / "brands"
+
+
+def brand_review_settings(root=None):
+    """AUDIT-FIX L12: {brand slug: the brand's reviews.yaml as a mapping} for every brand folder that has one (brands/<brand>/reviews.yaml). A file that cannot be read is said and left out."""
+    import yaml
+    base = Path(root) if root else BRANDS_ROOT
+    out = {}
+    for path in sorted(base.glob("*/reviews.yaml")) if base.is_dir() else []:
+        try:
+            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError) as exc:
+            print(f"reviews: {path} could not be read ({exc.__class__.__name__}); its brand's review settings are not used")
+            continue
+        if isinstance(data, dict):
+            out[path.parent.name] = data
+    return out
+
+
+def counter_corrections(root=None):
+    """AUDIT-FIX L12: {brand slug: {"was": {...}, "now": {...}}} from each brand's reviews.yaml `counter_correction:`."""
+    out = {}
+    for slug, data in brand_review_settings(root).items():
+        fix = data.get("counter_correction")
+        if isinstance(fix, dict) and isinstance(fix.get("was"), dict) and isinstance(fix.get("now"), dict):
+            out[slug] = {"was": dict(fix["was"]), "now": dict(fix["now"])}
+    return out
+
+
+COUNTER_CORRECTIONS = counter_corrections()
 
 
 def correct_counters(store, slug, now, confirm=False):
     """(line, changed). Only a counter that still holds exactly the wrong value is changed (so a counter that moved since is never overwritten), once (the stored file keeps `counters_corrected`), and only with confirm=True."""
-    fix = COUNTER_CORRECTIONS.get(slug)
+    fix = counter_corrections().get(slug)                                                   # AUDIT-FIX L12: read from brands/<brand>/reviews.yaml when the command runs
     data = store.read_extra(slug, "reviews")
     if fix is None or not data:
         return f"{slug}: no counter correction is defined for this brand (nothing to do)", False
@@ -345,7 +374,7 @@ def check_quotes(brief, reviews):
             r = by_id.get(q.get("review_id"))
             if r is None:
                 findings.append({"where": f"{label} quote", "rule": "quote_unknown_review", "severity": "error", "message": f"the quote names {q.get('review_id') or 'no review'}, which is not a stored review: a quote must come from a real review"})
-            elif squash(q["text"]).strip(' .,"') not in squash(r["body"]) and squash(q["text"]).strip(' .,"') not in r.get("title", ""):
+            elif not squash(q["text"]).strip(' .,"') or (squash(q["text"]).strip(' .,"') not in squash(r["body"]) and squash(q["text"]).strip(' .,"') not in squash(r.get("title", ""))):          # AUDIT-FIX L01: the title is compared squashed like the body, and a quote that strips to nothing is never 'word for word' (an empty string is inside every text)
                 findings.append({"where": f"{label} quote", "rule": "quote_not_verbatim", "severity": "error", "message": f"the quote is not word for word in review {r['id']} (never edited, shortened inside a sentence or combined): \"{squash(q['text'])[:100]}\""})
         for field in QUOTE_FIELDS:
             for passage in quoted_passages(c.get(field)):

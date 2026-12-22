@@ -9,6 +9,7 @@ import re
 
 from . import skills as SK
 from .story_refresh import for_job, redact
+from .canon import TRUSTED
 
 CHAIN = (
     ("positioning", "launch/research/positioning-mapper"),
@@ -32,7 +33,7 @@ def ledger_summary(reg):
     state = list(reg.state()["claims"].values())
     stop = [f"- {c['text'][:160]} ({c['status']})" for c in state if c["status"] in ("blocked", "conflicted")]
     unconfirmed = [f"- {c['text'][:160]}" for c in state if c["status"] == "unverified"]
-    ok = [f"- {c['text'][:160]}" for c in state if c["status"] == "verified"]
+    ok = [f"- {c['text'][:160]}" + (" (verified by the tool from one source: the owner spot-checks it)" if c["status"] != "verified" else "") for c in state if c["status"] in TRUSTED]          # AUDIT-FIX C16
     return ("DO NOT STATE (the ledger blocks or disputes these):\n" + ("\n".join(stop) or "- (none)")
             + "\n\nUNCONFIRMED (not verified: never state them as fact; if one is useful, write it as unconfirmed and list it in needs_input):\n" + ("\n".join(unconfirmed) or "- (none)")
             + "\n\nMAY STATE (verified by the owner):\n" + ("\n".join(ok) or "- (none yet)"))
@@ -88,7 +89,7 @@ def _ask(claude, user, budget, retry_wait=0.0):
 def _claims_unmatched(used, reg, story_text):
     """The `claims_used` items the model names that are in neither the owner's verified claims nor the story bank (it must not rely on something it was not given)."""
     story = re.sub(r"\s+", " ", (story_text or "").lower())
-    verified = [re.sub(r"\s+", " ", c["text"].lower()) for c in reg.state()["claims"].values() if c["status"] == "verified"]
+    verified = [re.sub(r"\s+", " ", c["text"].lower()) for c in reg.state()["claims"].values() if c["status"] in TRUSTED]          # AUDIT-FIX C16
     out = []
     for item in used:
         key = re.sub(r"\s+", " ", str(item).lower()).strip(" .")

@@ -1341,6 +1341,7 @@ def checks_text(record):
         why.append("a validator-bank error")
     if review.get("verdict") == "revise":
         why.append("the reviewer asked for a revision")
+    why += [n[len("not ready: "):].split(" (")[0] for n in record.get("notes") or [] if isinstance(n, str) and n.startswith("not ready: ")]          # AUDIT-FIX C11: the reason a clean brief is still not ready (no reviewer pass, core fields copied from the ask)
     return (f"{_left_text(record.get('violations') or [])} (rules and claims); validator bank: {b_err} error(s) and {len(bank) - b_err} warning(s)" + (f" ({', '.join(b_rules)})" if b_rules else "")
             + f"; reviewer: {review.get('verdict', 'none')}" + (f" ({problems} problem(s), the same finding as the validator bank when they name the same text)" if problems else "")
             + (f"; status {record['status']}" + (f" because of {', '.join(why)}" if why else "") if record.get("status") else ""))
@@ -1567,10 +1568,12 @@ def canon_layer(store, slug):
         raise BriefError("this brand's narrative canon has proposals but none is approved: approve the foundation sections in the Canon tab (Decision = approve), run the sheet update, then this again")
     claims = list(state["claims"].values())
     stop = [f"- {c['text'][:160]} ({c['status']})" for c in claims if c["status"] in ("blocked", "conflicted")]
-    ok = [f"- {c['text'][:160]}" for c in claims if c["status"] == "verified"]
+    ok = [f"- {c['text'][:160]}" for c in claims if c["status"] in canon_mod.TRUSTED]          # AUDIT-FIX C16: verified by the owner, or by the tool from one source (listed below for the owner's spot-check)
     block = ("APPROVED CANON (the brand's narrative, approved by the owner; stay inside it):\n" + "\n\n".join(f"[{e['section']}] {e['text'][:1500]}" for e in approved)[:6000]
              + "\n\nDO NOT STATE (the claims ledger blocks or disputes these):\n" + ("\n".join(stop) or "- (none)") + "\n\nMAY STATE AS FACT (verified):\n" + ("\n".join(ok) or "- (none yet)")) if approved or claims else ""
-    return reg, block, []
+    spot = [c for c in claims if c["status"] == canon_mod.TOOL_VERIFIED]
+    notes = ([f"claims to spot-check ({len(spot)}; verified by the tool from ONE source, allowed in this brief; the owner ticks Decision = verified in the Claims tab after opening the source): " + "; ".join(f"{c['id']} '{c['text'][:80]}'" for c in spot[:8]) + (" ..." if len(spot) > 8 else "")] if spot else [])          # AUDIT-FIX C16
+    return reg, block, notes
 
 
 def _hold_enabled():
@@ -1580,26 +1583,84 @@ def _hold_enabled():
         return True
 
 
-def hold_unverified_claims(brief, reg, enabled=True):
+def _ready_switches():
+    """AUDIT-FIX C11: the two owner switches in quality.yaml's brief section, (need a reviewer pass, need model-written core fields); each is ON when the file or the key is missing."""
+    try:
+        section = (yaml.safe_load(Path(__file__).resolve().parent.parent.joinpath("quality.yaml").read_text(encoding="utf-8")) or {}).get("brief") or {}
+        return bool(section.get("ready_needs_reviewer_pass", True)), bool(section.get("ready_needs_model_core_fields", True))
+    except (OSError, yaml.YAMLError, AttributeError):
+        return True, True
+
+
+ASK_COPY_TAG = "[written by the tool from the ask]"
+
+
+def ready_blockers(review, brief, need_pass=True, need_model_fields=True):
+    """AUDIT-FIX C11 (BR-0002 was 'ready' with all three core fields copied back from the ask and the reviewer verdict 'unclear'): what stops an otherwise clean brief from being READY.
+    validators.parse_review says 'unclear' is never a pass, and 'unavailable' means nobody reviewed it; a core field that label_empty_fields filled from the ask's own words is not a written objective, audience or key message.
+    The filled text stays in the brief so a person sees it; only the status changes. Both checks are owner switches (quality.yaml brief.ready_needs_reviewer_pass / brief.ready_needs_model_core_fields), ON by default."""
+    why = []
+    verdict = (review or {}).get("verdict")
+    if need_pass and verdict != "pass" and verdict != "revise":
+        why.append(f"reviewer did not answer (verdict '{verdict or 'none'}'; only 'pass' makes a brief ready)")
+    copied = [f for f in ("objective", "audience", "key_message") if str((brief or {}).get(f) or "").lstrip().startswith(ASK_COPY_TAG)]
+    if need_model_fields and copied:
+        why.append(f"core fields written by the tool from the ask ({', '.join(copied)}): a person or a revision must write them")
+    return why
+
+
+HOLD_FIELDS = ("title", "objective", "audience", "key_message", "tone", "notes_for_creators")                     # AUDIT-FIX C17: the same top-level fields gate_violations reads
+HOLD_CONCEPT_FIELDS = ("name", "hook", "alt_hook", "script", "visual_direction", "cta", "angle", "tests")          # AUDIT-FIX C17: the same concept fields gate_violations reads ('never' lines forbid, so they are not held; the offer is checked against the site on its own)
+_SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def licence_pending_claims(claims):
+    """AUDIT-FIX C17 (BR-0025 kept 'As seen on Shark Tank' in its scripts: the licence is held but the usage guidelines were never received): the texts of the brand's claims that claimcheck warns about as
+    'licensed but its usage guidelines have not been received' (the same test: guidelines pending, missing, none or blank on a licensed, approved or active claim). Such a claim is HELD out of creator text until
+    the owner records the guidelines in brands/<brand>/claims.yaml."""
+    out = []
+    for c in claims or []:
+        if isinstance(c, dict) and str(c.get("text") or "").strip() and str(c.get("status", "")).lower() in ("licensed", "approved", "active") and str(c.get("guidelines", "")).lower() in ("pending", "missing", "none", ""):
+            out.append(str(c["text"]).strip())
+    return out
+
+
+def hold_unverified_claims(brief, reg, enabled=True, pending=()):
     """FOLLOW-UP 54 (Brief #55: 'As seen on Shark Tank' stood in two scripts and the notes while the ledger said unverified): a sentence the gate matches to a claim that is NOT verified is taken out of the
     text creators receive (scripts, hooks, call to action, notes) and listed in brief['held_claims'] with the reason, until the owner verifies the claim or a source quotation is on its page. Nothing is deleted from
-    the ledger or the bank; the held sentence is kept in the record. Returns the notes to print."""
-    if not enabled or reg is None:
+    the ledger or the bank; the held sentence is kept in the record. Returns the notes to print.
+    AUDIT-FIX C17: every field the claims gate reads is covered (title, objective, audience, key message, tone, visual direction, angle, tests...), not only scripts, hooks, call to action and notes; and a sentence
+    naming a claim whose licence guidelines have not been received (`pending`, from licence_pending_claims) is held the same way, with or without a canon ledger. A field the hold would leave empty says so."""
+    if not enabled or (reg is None and not pending):
         return []
     notes, held = [], brief.setdefault("held_claims", [])
-    targets = [("notes_for_creators", brief)] + [(f, c) for c in brief.get("concepts", []) for f in ("script", "hook", "alt_hook", "cta")]
+    targets = [(f, brief) for f in HOLD_FIELDS] + [(f, c) for c in brief.get("concepts", []) if isinstance(c, dict) for f in HOLD_CONCEPT_FIELDS]
+    pending_norm = [(t, " ".join(t.lower().split())) for t in pending or () if str(t).strip()]
+
+    def take_out(holder, field, sentence, claim, why):
+        holder[field] = " ".join(holder[field].replace(sentence, " ").split())
+        if not holder[field] and field in HOLD_FIELDS:
+            holder[field] = "[claim held for the owner: this line named a claim that is not cleared yet]"
+        held.append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": sentence[:200], "claim": claim, "why": why[:200]})
+
     for field, holder in targets:
         text = str(holder.get(field) or "")
         if not text.strip():
             continue
-        for f in reg.gate(text)["findings"]:
-            if f["result"] != "NEEDS_REVIEW" or not f.get("claim") or "unverified" not in str(f.get("why", "")).lower():
-                continue
-            sentence = f["sentence"]
-            if sentence and sentence in holder.get(field, ""):
-                holder[field] = " ".join(holder[field].replace(sentence, " ").split())
-                held.append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": sentence[:200], "claim": f["claim"], "why": f["why"][:200]})
-                notes.append(f"claim held out of creator text: \"{sentence[:80]}\" ({f['why'][:100]}); it comes back when the owner verifies the claim")
+        if reg is not None:
+            for f in reg.gate(text)["findings"]:
+                if f["result"] != "NEEDS_REVIEW" or not f.get("claim") or "unverified" not in str(f.get("why", "")).lower():
+                    continue
+                sentence = f["sentence"]
+                if sentence and sentence in holder.get(field, ""):
+                    take_out(holder, field, sentence, f["claim"], f["why"])
+                    notes.append(f"claim held out of creator text: \"{sentence[:80]}\" ({f['why'][:100]}); it comes back when the owner verifies the claim")
+        for claim_text, low in pending_norm:
+            for sentence in [x.strip() for x in _SENTENCES.split(str(holder.get(field) or "")) if x.strip()]:
+                if low and low in " ".join(sentence.lower().split()) and sentence in holder.get(field, ""):
+                    why = f"the claim '{claim_text}' is licensed but its usage guidelines have not been received"
+                    take_out(holder, field, sentence, claim_text, why)
+                    notes.append(f"claim held out of creator text: \"{sentence[:80]}\" ({why}); it comes back when the owner records the guidelines in the brand's claims file")
     return notes
 
 
@@ -1952,8 +2013,10 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         """The checks that run on the brief that won, and again on every automatic revision of it: the SEO stamp, the claims gate, the typography swap, the validator bank and the independent reviewer. Returns (violations, bank findings, review)."""
         SEO.stamp_brief(brief_obj, seo_info)
         if canon_reg is not None:
-            notes.extend(hold_unverified_claims(brief_obj, canon_reg, _hold_enabled()))
+            notes.extend(hold_unverified_claims(brief_obj, canon_reg, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None))))
             found = list(found) + gate_violations(brief_obj, canon_reg)                                       # every claim in the brief goes through the gate
+        else:
+            notes.extend(hold_unverified_claims(brief_obj, None, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None))))     # AUDIT-FIX C17: a licence whose guidelines are not received is held even before the brand has a canon ledger
         swapped = normalise_typography(brief_obj)
         if swapped:
             found = refresh_after_swap(found, brief_obj, ruleset, products, brand.claims)                                  # FOLLOW-UP 55: the findings were counted BEFORE the swap (Brief #56 reported 15 errors, 11 of them dashes already replaced); the character findings are re-checked on the swapped text
@@ -2042,13 +2105,13 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     if record["status"] == "ready" and any(f.get("severity") == "error" for f in framing_findings(won["brief"])):               # F29 5.5: a brief that does not record which framing was chosen, and why, is not ready
         record["status"] = "needs review"
         notes.append("the brief records no framing decision (who the hooks speak to, in what role, and the evidence): it cannot be ready until it does")
+    for why in ready_blockers(review, won["brief"], *_ready_switches()):        # AUDIT-FIX C11: 'ready' only on a reviewer PASS and with core fields the model wrote
+        if record["status"] == "ready":
+            record["status"] = "needs review"
+        notes.append(f"not ready: {why}")
     reconcile_used_items(record)
     last_repair = max([i for i, n in enumerate(record["notes"]) if re.match(r"(one repair pass|repair pass \d+): \d+ rule error", n)] or [-1])
     record["notes"] = [(re.sub(r"^(one repair pass|repair pass \d+):.*", lambda m: f"{m.group(1)}: {checks_text(record)} (the same sentence the summary line gives, after the validator bank and the reviewer ran)", n) if i == last_repair else n) for i, n in enumerate(record["notes"])]          # F15 item 6: the LAST repair note carries the final counts
-    try:
-        store.write_extra(brand.slug, "last_brief", {"id": record["id"], "title": record["title"], "status": record["status"], "created": now, "violations": record["violations"], "brief": won["brief"]})     # the storyboard stage and the draft-video step read the latest brief from here
-    except OSError:
-        pass
     meta = {"id": record["id"], "brief": brief_name, "ask": record["ask"], "created": now}
     docx = build_docx(won["brief"], brand, meta, items, images, list(won["violations"]) + bank_findings, ruleset, notes)
     if drive is not None:
@@ -2059,4 +2122,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         except DriveError as exc:
             record["notes"].append(f"the file was not saved in Drive ({exc}); the copy in the repository is the only one")
     store.write_brief(brand.slug, record, docx)
+    try:                                                                                                            # AUDIT-FIX L05: written AFTER the brief record is saved, so Batch 3 never points at a BR id that a failed write left missing
+        store.write_extra(brand.slug, "last_brief", {"id": record["id"], "title": record["title"], "status": record["status"], "created": now, "violations": record["violations"], "brief": won["brief"]})     # the storyboard stage and the draft-video step read the latest brief from here
+    except OSError:
+        pass
     return record

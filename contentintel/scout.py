@@ -226,43 +226,62 @@ def _ref(source, title, text, url, angle, query, parent="", signals=None):
             "scout": {"angle": angle["angle"], "angle_key": angle["key"], "lane": angle.get("lane", ""), "query": query, "parent": parent}}
 
 
-def search_once(query, sites, archive_search, youtube_search, web_search, per_query, angle, parent=""):
-    """[(ref)] and notes for ONE query across every available source (archive, YouTube, and the web sites configured). A source that is not available or fails is said, never fatal."""
+def _why(exc):
+    """AUDIT-FIX C06: the class AND the message of a failure (it was the class alone: 'youtube Failure' did not say the daily budget was reached)."""
+    msg = " ".join(str(exc).split())[:120]
+    return f"{exc.__class__.__name__}: {msg}" if msg else exc.__class__.__name__
+
+
+def search_once(query, sites, archive_search, youtube_search, web_search, per_query, angle, parent="", breaker=None):
+    """[(ref)] and notes for ONE query across every available source (archive, YouTube, and the web sites configured). A source that is not available or fails is said, never fatal.
+    AUDIT-FIX C06: with the run's `breaker`, a source switched off for the rest of the run (Serper out of credits, the YouTube budget reached, the archive timing out again and again) is not asked."""
     out, notes = [], []
-    if archive_search is not None:
+    _shut = (lambda src: breaker.is_open(src)) if breaker is not None else (lambda src: False)          # noqa: E731
+    if archive_search is not None and not _shut("archive"):
         try:
             rows, _said = archive_search(query, per_query)
+            if breaker is not None:
+                breaker.answered("archive") if rows else breaker.failed("archive", said=_said)
             for r in rows or []:
                 x = _ref("archive", r.get("title"), r.get("body"), r.get("url", ""), angle, query, parent, {"upvotes": r.get("score") or r.get("upVotes"), "comments": r.get("numComments") or r.get("num_comments")})
                 out.append(x) if x else None
         except Exception as exc:                                                                 # noqa: BLE001
-            notes.append(f"archive {exc.__class__.__name__}")
-    if youtube_search is not None:
+            notes.append(f"archive {_why(exc)}")
+            breaker.failed("archive", exc) if breaker is not None else None
+    if youtube_search is not None and not _shut("youtube"):
         try:
             rows, _said = youtube_search(query, per_query)
+            breaker.answered("youtube") if breaker is not None else None
             for r in rows or []:
                 x = _ref("youtube", r.get("title"), r.get("description_line") or r.get("text"), r.get("url", ""), angle, query, parent, {"views": r.get("views"), "likes": r.get("likes"), "comments": r.get("comments")})
                 out.append(x) if x else None
         except Exception as exc:                                                                 # noqa: BLE001
-            notes.append(f"youtube {exc.__class__.__name__}")
+            notes.append(f"youtube {_why(exc)}")
+            breaker.failed("youtube", exc) if breaker is not None else None
     if web_search is not None:
         for site in sites:
             source = {"": "web", "tiktok.com": "tiktok", "instagram.com": "instagram"}.get(site, "web")
+            if _shut("web"):                                                                     # one Serper key behind the open web, TikTok and Instagram: one switch for the three
+                continue
             try:
                 rows, _said = web_search(query, site, per_query)
+                breaker.answered("web") if breaker is not None else None
                 for r in rows or []:
                     x = _ref(source, r.get("title"), r.get("snippet"), r.get("url", ""), angle, query, parent, {"posted": str(r.get("date") or "")[:10]})
                     out.append(x) if x else None
             except Exception as exc:                                                             # noqa: BLE001
-                notes.append(f"{source} {exc.__class__.__name__}")
+                notes.append(f"{source} {_why(exc)}")
+                breaker.failed("web", exc) if breaker is not None else None
     return out, notes
 
 
-def follow_threads(client, angles, cfg, c, existing_keys, archive_search=None, youtube_search=None, web_search=None, clock=time.monotonic):
+def follow_threads(client, angles, cfg, c, existing_keys, archive_search=None, youtube_search=None, web_search=None, clock=time.monotonic, breaker=None, say=None):
     """([refs], lines). Round 1 asks each angle's queries; each further round (up to `scout_max_rounds` in all) asks the model which results look most promising and searches its follow-up queries. Hard bounds: total queries, rounds, follow-ups per round, a time cap,
     and a stop when a round finds nothing new. Duplicates (against what the other sources found and against earlier rounds) are dropped before judging. Every ref keeps its provenance: source, query, angle and parent result."""
     sites = list(cfg.get("web_sites") or [""])
-    start, queries_used, seen, refs, lines = clock(), 0, set(existing_keys), [], []
+    from .inspiration import SayLines
+    start, queries_used, seen, refs, lines = clock(), 0, set(existing_keys), [], SayLines(say)          # AUDIT-FIX C09: with say=print each line is printed as it happens
+    _live = [n for n, f in (("archive", archive_search), ("youtube", youtube_search), ("web", web_search)) if f is not None]
     stop = "no further round was needed"
     by_angle = {a["key"]: a for a in angles}
     pending = [(q, a, "") for a in angles for q in a["queries"]]
@@ -277,10 +296,14 @@ def follow_threads(client, angles, cfg, c, existing_keys, archive_search=None, y
             if c["scout_deadline_seconds"] and clock() - start > c["scout_deadline_seconds"]:
                 stop = f"the time cap ({c['scout_deadline_seconds']} s) was reached"
                 break
+            if breaker is not None and _live and all(n in breaker.opened for n in _live):          # AUDIT-FIX C06: nothing left to ask
+                stop = "every source is switched off for the rest of this run (see the source breaker lines)"
+                break
             queries_used += 1
-            got, notes = search_once(q, sites, archive_search, youtube_search, web_search, c["scout_per_query"], a, parent)
+            got, notes = search_once(q, sites, archive_search, youtube_search, web_search, c["scout_per_query"], a, parent, breaker=breaker)
             for note in notes:
-                lines.append(f"inspiration scout: query {q!r}: {note} (said, the others go on)")
+                head, _sep, why = note.partition(": ")
+                lines.append(f"inspiration scout: query {q!r}: {head} (said, the others go on)" + (f": {why}" if why else ""))
             for r in got:
                 k = _key(r["title"] or r["text"])
                 if k in seen:
@@ -333,7 +356,8 @@ def chosen_line(shared_dir, route, lane=LANE):
     if not order:
         return f"inspiration scout model: {route}; no measured order for {lane} yet, so the seeded order in ai_lanes.yaml chose it (the next retest measures it)"
     if provider == order[0]:
-        return f"inspiration scout model: {route}, first in the order measured {measured} ({' > '.join(order[:3])})"
+        from .ai.job_report import route_name                                                 # AUDIT-FIX L10: the order shown as provider/model
+        return f"inspiration scout model: {route}, first in the order measured {measured} ({' > '.join(route_name(r) for r in (job.get('ranking') or [])[:3])})"
     pos = order.index(provider) + 1 if provider in order else 0
     return f"inspiration scout model: {route}; the measured order {measured} puts {order[0]} first, so a FALLBACK answered" + (f" (rank {pos} of {len(order)})" if pos else " (not in the measured order)")
 
@@ -370,8 +394,8 @@ def save_state(data_dir, now, state, angles, results, c):
     runs = (state.get("runs") or []) + [{"at": str(now)[:10], "angles": [a["angle"] for a in angles]}]
     new = {"derived_at": str(now)[:10], "refresh_days": c["scout_refresh_days"], "runs": runs[-KEEP_RUNS:], "angle_stats": stats}
     p = Path(data_dir) / STATE
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(new, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+    from .store import _write_text
+    _write_text(p, json.dumps(new, indent=1, sort_keys=True, ensure_ascii=False))                  # AUDIT-FIX L13: atomic (a temporary file moved into place), so a kill mid-write never leaves a cut-off state file
     return new
 
 

@@ -249,7 +249,13 @@ def _new_item(idea_id, source, source_item_id, row, now, request):
             "fit": None, "idea": None, "mechanism": "", "concept": "", "generic": False, "category": "", "scoring_version": 0,
             "format": "", "media_format": _media_format(row.get("details")), "video_tries": 0, "video_note": "", "video_status": "", "technique": "", "hook_line": "", "first_test": "", "audience": "", "channel": "",
             "visual_hook": "", "look": "", "visual_quality": "", "visual_tries": 0, "media_role": "", "rescued": False, "approved": False, "link_refreshes": 0,
-            "source_actor": _source_actor(row, source_item_id)}
+            "source_actor": _source_actor(row, source_item_id)} | _slides_field(row)          # AUDIT-FIX S03: the carousel's slides, only when the collector found them
+
+
+def _slides_field(row):
+    """AUDIT-FIX S03: {"media_urls": [...]} when the collector found every slide of a carousel (two or more), else {} (an item without slides keeps exactly its old fields)."""
+    urls = [u for u in (row.get("media_urls") or []) if isinstance(u, str) and u.startswith("https://")] if isinstance(row, dict) else []
+    return {"media_urls": urls[:MAX_SLIDES]} if len(urls) >= 2 else {}
 
 
 def _source_actor(row, source_item_id):
@@ -412,6 +418,8 @@ def intake_collected(bank, records, settings, now, request=None, since="", brand
         if item and item["state"] != "removed" and not item["assets"] and row.get("media_url") and row["media_url"] != item["media_url"]:
             item.update({"media_url": row["media_url"], "asset_tries": 0, "asset_note": ""})
             skipped["refreshed"] += 1
+        if item and item["state"] != "removed" and _slides_field(row) and _slides_field(row)["media_urls"] != item.get("media_urls") and missing_slides(item, _slides_field(row)["media_urls"]):
+            item.update({"media_urls": _slides_field(row)["media_urls"], "slide_tries": 0})          # AUDIT-FIX S03: a carousel collected again brings fresh links for the slides not saved yet
     gate_counts = _gate_new(skipped)
     gate_cfg = _gate_cfg()
     gate = DG.Gate(bank, gate_cfg)
@@ -629,6 +637,61 @@ def needs_assets(item):
 
 
 COVER_PLATFORMS = ("tiktok", "instagram")
+MAX_SLIDES = 20             # AUDIT-FIX S03: at most this many slides of one carousel are saved (Instagram's own limit)
+
+
+def _slide_name_prefix(idea_id, n):
+    return f"{idea_id}-slide{n:02d}-"
+
+
+def missing_slides(item, urls=None):
+    """AUDIT-FIX S03: [(slide number, address)] of the carousel's slides after the first that have no saved file yet (the first slide is the item's own media_url file)."""
+    urls = list(urls if urls is not None else item.get("media_urls") or [])[:MAX_SLIDES]
+    names = [a.get("name", "") for a in item.get("assets") or []]
+    return [(n, u) for n, u in enumerate(urls, 1) if n > 1 and not any(x.startswith(_slide_name_prefix(item.get("id", ""), n)) for x in names)]
+
+
+def needs_slides(item):
+    """AUDIT-FIX S03: a kept carousel whose first file is saved but some other slides are not, and not given up on (the same tries as a first file)."""
+    return (state_of(item) == "kept" and bool(item.get("assets")) and len(item.get("media_urls") or []) >= 2 and bool(missing_slides(item))
+            and item.get("slide_tries", 0) < ASSET_TRIES)
+
+
+def save_slides(item, idea_id, brand_name, drive, get, settings, cache, clock, lines):
+    """AUDIT-FIX S03: save every other slide of a carousel in the item's own Drive folder, numbered (<id>-slide02-image.jpg ...), each checked before and after the upload exactly like the first file.
+    A slide whose link expired or could not be fetched is said, never a crash; Drive trouble stops the run as it does for the first file. Returns how many slides were saved now."""
+    todo = missing_slides(item)
+    if not todo:
+        return 0
+    item["slide_tries"] = item.get("slide_tries", 0) + 1
+    have = {a.get("sha256") for a in item["assets"] if a.get("sha256")}
+    got, why = 0, []
+    for n, url in todo:
+        ends = link_expiry(url)
+        if ends is not None and ends <= clock:
+            why.append(f"slide {n}: the link expired on {ends:%Y-%m-%d}")
+            continue
+        try:
+            data, check = fetch_media_checked(get, url, settings)
+        except AssetSkip as exc:
+            why.append(f"slide {n}: {exc}")
+            continue
+        digest = hashlib.sha256(data).hexdigest()
+        if digest in have:                                                                   # the same file as a slide already saved (a resized copy of the cover): nothing new to keep
+            why.append(f"slide {n}: the very same file as a slide already saved")
+            continue
+        folder = _ensure_item_folder(item, brand_name, drive, cache)
+        name = f"{_slide_name_prefix(idea_id, n)}{check.kind}.{check.ext}"
+        file_id, md5 = _upload_verified(drive, folder, name, data, check.mime)
+        item.update({"drive_folder_id": folder, "drive_folder_url": folder_url(folder)})
+        _record(item, name, file_id, md5, data, check, "slide")
+        have.add(digest)
+        got += 1
+    total = len((item.get("media_urls") or [])[:MAX_SLIDES])
+    done = total - len(missing_slides(item))
+    item["asset_note"] = f"carousel: {done} of {total} slides saved" + (f" ({'; '.join(why)[:300]})" if why else "")
+    lines.append(f"{idea_id}: carousel: {got} more slide(s) saved, {done} of {total} in its folder" + (f"; not saved: {'; '.join(why)[:300]}" if why else ""))
+    return got
 
 
 def _ensure_item_folder(item, brand_name, drive, cache):
@@ -676,6 +739,8 @@ def save_assets(bank, ids, brand_name, drive, get, settings, brand_folder=None, 
     for idea_id in ids:
         item = bank["items"][idea_id]
         if not needs_assets(item):
+            if needs_slides(item):                                                           # AUDIT-FIX S03: the first slide is saved, the others are not yet
+                save_slides(item, idea_id, brand_name, drive, get, settings, cache, clock, lines)
             continue
         ends = link_expiry(item["media_url"])
         if ends and ends <= clock:               # not tried and not counted as a try: a fresh link from a new collection starts again
@@ -710,6 +775,8 @@ def save_assets(bank, ids, brand_name, drive, get, settings, brand_folder=None, 
         _record(item, name, file_id, md5, data, check, "cover" if cover else "media")
         hashes[digest] = idea_id
         saved += 1
+        if needs_slides(item):                                                               # AUDIT-FIX S03: then every other slide of a carousel, in the same folder
+            save_slides(item, idea_id, brand_name, drive, get, settings, cache, clock, lines)
     if expired:
         lines.append(f"{expired} item(s): the picture or video link has expired (Meta's links last only hours or days), so no file was saved; "
                      "it is saved if the ad is collected again")
@@ -809,6 +876,15 @@ def post_is_carousel(item):
     return item.get("media_format") == "CAROUSEL" or item.get("format") == "carousel"
 
 
+def _slides_label(item, assets):
+    """AUDIT-FIX S03: 'carousel: all N slides saved' or 'carousel: K of N slides saved, the other slides were not', counted from the slide files really saved (the first slide is the item's own file); '' when no slide was saved."""
+    slides = sum(1 for a in assets if a.get("source") == "slide")
+    total = len((item.get("media_urls") or [])[:MAX_SLIDES])
+    if not slides or total < 2:
+        return ""
+    return f"carousel: all {total} slides saved" if slides + 1 >= total else f"carousel: {slides + 1} of {total} slides saved, the other slides were not"
+
+
 def preview_label(item):
     """What a person looking at the sheet will really find in Drive, in plain words, worked out from the files that are there (not from the
     last download attempt):
@@ -840,6 +916,7 @@ def preview_label(item):
         if note:
             return "no saved media: the original link is unavailable"
         return "no saved media: original link only"
+    label = _slides_label(item, assets) or label                                             # AUDIT-FIX S03: a carousel whose other slides were saved says how many are in Drive
     if first.get("kind") == "image" and first.get("width") and min(first["width"], first.get("height") or first["width"]) < mediacheck.LOW_RES_SIDE:
         label += " - low resolution"
     if any(not a.get("verified") for a in assets):
@@ -1088,8 +1165,8 @@ def _voice_of(store, brand):
     try:                                                                         # FOLLOW-UP 48: an item asked for ANOTHER brand is never this brand's audience voice (it fed `people_say` and the scoring prompt)
         from . import brand_guard as BG
         data, _gone = BG.quarantine_voice(brand.slug, data)
-    except Exception:                                                            # noqa: BLE001 - the guard never stops the bank
-        pass
+    except Exception as exc:                                                     # noqa: BLE001 - the guard never stops the bank
+        print(f"{brand.slug}: note: the wrong-brand voice guard could not run ({type(exc).__name__}: {str(exc)[:120]}); the audience voice was used unchecked this run", flush=True)          # AUDIT-FIX L06: said, never swallowed
     return data if data.get("items") else None
 
 
@@ -1630,16 +1707,28 @@ def review_visuals(bank, claude, settings, budget, load_picture):
                 pictures.append(loaded)
         if not batch:
             continue
-        if not budget.take():
+        claude_ok = budget.take()
+        pooled = hasattr(claude, "allow_claude")                                            # AUDIT-FIX C22: a routed client asks the free pool's vision models first, so the month's Claude count is no reason to stop
+        if not claude_ok and not pooled:
             lines.append(f"{len(todo) - start} item(s) wait for a look at their picture: the monthly Claude limit ({budget.cap} calls) is reached")
             break
+        if pooled:
+            claude.allow_claude = claude_ok                                                 # Claude only while its allowance lasts; the pool either way
+            claude.last_route = ""
         calls += 1
         listing = "\n".join(f"Picture {n}: {i} (the ad says: {_clip(bank['items'][i]['title'] or bank['items'][i]['text'], 120) or 'nothing'})" for n, i in enumerate(batch, 1))
         try:
             got = clean_visuals(claude.json_task_with_images(VISION_SYSTEM, f"The pictures, in order:\n{listing}", pictures, max_tokens=1800), set(batch))
         except ProviderError as exc:
+            if claude_ok and pooled and not str(getattr(claude, "last_route", "")).startswith("claude"):
+                budget.give_back()                                                          # Claude was never reached: not a Claude call
             lines.append(f"{len(batch)} picture(s) not reviewed: {exc}")
+            if not claude_ok:
+                lines.append(f"{len(todo) - start - len(batch)} more item(s) wait for a look at their picture: the free pool had no usable answer and the monthly Claude limit ({budget.cap} calls) is reached")
+                break
             continue
+        if claude_ok and pooled and not str(getattr(claude, "last_route", "")).startswith("claude"):
+            budget.give_back()                                                              # the free pool answered: not a Claude call
         for idea_id, v in got.items():
             item = bank["items"][idea_id]
             item.update(v)
@@ -1693,7 +1782,19 @@ def resolve_covers(bank, get, settings):
     """A kept TikTok video page with no picture (a web search result has none from the collectors); ask TikTok for its thumbnail so there is something to save.
     Returns (found, lines)."""
     found, asked = 0, 0
+    refreshed, stale = 0, 0
     for item in bank["items"].values():
+        if cover_link_stale(item):                                                           # AUDIT-FIX S03: an expired or refused TikTok picture link is queued for a fresh one, not given up
+            if asked >= settings.cover_lookups_per_run:
+                stale += 1
+                continue
+            asked += 1
+            item["link_refreshes"] = item.get("link_refreshes", 0) + 1
+            thumb = tiktok_cover(item["url"], get)
+            if thumb and thumb != item["media_url"]:
+                item.update({"media_url": thumb, "media_role": "cover", "asset_tries": 0, "asset_note": ""})
+                refreshed += 1
+            continue
         if (state_of(item) != "kept" or item["media_url"] or item["assets"] or "tiktok.com" not in item["url"]
                 or not video_page(item) or item.get("asset_tries", 0) >= ASSET_TRIES):
             continue
@@ -1704,7 +1805,20 @@ def resolve_covers(bank, get, settings):
         if thumb:
             item.update({"media_url": thumb, "media_role": "cover"})
             found += 1
-    return found, ([f"{found} TikTok thumbnail(s) found for web results that had no picture"] if found else [])
+    lines = [f"{found} TikTok thumbnail(s) found for web results that had no picture"] if found else []
+    if refreshed:
+        lines.append(f"{refreshed} TikTok picture link(s) that had expired or been refused were refreshed from TikTok, so their files can be saved")
+    if stale:
+        lines.append(f"{stale} more expired TikTok picture link(s) wait for the next run (limit {settings.cover_lookups_per_run} lookups a run)")
+    return found + refreshed, lines
+
+
+def cover_link_stale(item):
+    """AUDIT-FIX S03: a kept TikTok video item with no saved file whose picture link expired or was refused (TikTok's picture links stop working after a while, the post's own thumbnail is fresh): asked again
+    through TikTok's oEmbed thumbnail, at most twice per item (the same limit as the Meta link refresh)."""
+    note = str(item.get("asset_note") or "")
+    return (state_of(item) == "kept" and bool(item.get("media_url")) and not item.get("assets") and "tiktok.com" in str(item.get("url") or "") and video_page(item)
+            and item.get("link_refreshes", 0) < 2 and any(word in note for word in ("expired", "the site answered 4")))
 
 
 REJECTED_COLUMNS = ["idea_id", "platform", "title", "handle", "url", "score", "fit", "idea", "format", "mechanism", "concept", "removed_reason", "duplicate_of",
@@ -1875,9 +1989,10 @@ def read_decisions(worksheet, call=None):
     if not values:
         return {}
     header = [str(h).strip().lower() for h in values[0]]
-    if "idea_id" not in header or "decision" not in header:
+    dec_cols = [n for n, h in enumerate(header) if h.startswith("decision")]                # AUDIT-FIX S02: a header renamed 'Decision (Use/Maybe/Skip)' is still the Decision column, as everywhere else in sheets.py (an exact match failed every Brief)
+    if "idea_id" not in header or not dec_cols:
         raise IdeaBankError("the Idea Bank tab has no idea_id and Decision columns; run the Sheets update first")
-    i_id, i_dec = header.index("idea_id"), header.index("decision")
+    i_id, i_dec = header.index("idea_id"), (header.index("decision") if "decision" in header else dec_cols[0])
     i_notes = header.index("notes") if "notes" in header else None
     out = {}
     for row in values[1:]:
@@ -2090,6 +2205,7 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
         lines += [f"{brand.slug}: {n}" for n in notes]
     ph.mark("picture and video link refresh")
     retry = [i for i, it in bank["items"].items() if needs_assets(it)]
+    retry += [i for i, it in bank["items"].items() if needs_slides(it) and i not in retry]          # AUDIT-FIX S03: carousels whose other slides are not saved yet
     try:
         if settings.save_assets and drive is not None and get is not None:
             ph.out(f"{brand.slug}: saving pictures for {len(retry)} item(s) ...")
