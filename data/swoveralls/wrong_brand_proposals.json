@@ -1,0 +1,13 @@
+{
+  "note": "set decision to apply (wrong brand: the file is rewritten, a copy of the original is kept next to it) or keep (a real competitor or inspiration mention: the file is left alone and no longer flagged)",
+  "proposals": [
+    {
+      "file": "swoveralls/research/searches.jsonl",
+      "names_brand": "duderobe",
+      "term": "DudeRobe",
+      "replace_with": "Swoveralls",
+      "snippet": "8, \"snippet\": \"Swoveralls and DudeRobe spent more than $2 to generat",
+      "decision": "pending"
+    }
+  ]
+}

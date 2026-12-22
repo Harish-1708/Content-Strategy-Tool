@@ -1,0 +1,16 @@
+{
+  "flagged": [
+    {
+      "file": "defi_snacks/extras/observatory_aged_out.json",
+      "names_brand": "swoveralls",
+      "term": "Swoveralls",
+      "snippet": "\"youtube search: IINDIEGOGO - Swoveralls 2.0 = Sweatpants + Overalls,"
+    },
+    {
+      "file": "defi_snacks/research/collected.jsonl",
+      "names_brand": "swoveralls",
+      "term": "Swoveralls",
+      "snippet": "a\": \"agent_reach\", \"handle\": \"Swoveralls\", \"item_id\": \"agent_reach_res"
+    }
+  ]
+}

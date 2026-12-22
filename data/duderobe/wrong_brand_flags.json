@@ -1,0 +1,22 @@
+{
+  "flagged": [
+    {
+      "file": "duderobe/extras/observatory_aged_out.json",
+      "names_brand": "swoveralls",
+      "term": "Swoveralls",
+      "snippet": "\"youtube search: IINDIEGOGO - Swoveralls 2.0 = Sweatpants + Overalls,"
+    },
+    {
+      "file": "duderobe/research/collected.jsonl",
+      "names_brand": "swoveralls",
+      "term": "Swoveralls",
+      "snippet": "a\": \"agent_reach\", \"handle\": \"Swoveralls\", \"item_id\": \"agent_reach_res"
+    },
+    {
+      "file": "duderobe/research/searches.jsonl",
+      "names_brand": "swoveralls",
+      "term": "Swoveralls",
+      "snippet": "ull, \"rank\": 2, \"snippet\": \"# Swoveralls, DudeRobe Spent More Than $2"
+    }
+  ]
+}

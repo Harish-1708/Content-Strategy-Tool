@@ -1,0 +1,29 @@
+{
+  "note": "set decision to apply (wrong brand: the file is rewritten, a copy of the original is kept next to it) or keep (a real competitor or inspiration mention: the file is left alone and no longer flagged)",
+  "proposals": [
+    {
+      "file": "duderobe/extras/observatory_aged_out.json",
+      "names_brand": "swoveralls",
+      "term": "Swoveralls",
+      "replace_with": "DudeRobe",
+      "snippet": "\"youtube search: IINDIEGOGO - Swoveralls 2.0 = Sweatpants + Overalls,",
+      "decision": "pending"
+    },
+    {
+      "file": "duderobe/research/collected.jsonl",
+      "names_brand": "swoveralls",
+      "term": "Swoveralls",
+      "replace_with": "DudeRobe",
+      "snippet": "a\": \"agent_reach\", \"handle\": \"Swoveralls\", \"item_id\": \"agent_reach_res",
+      "decision": "pending"
+    },
+    {
+      "file": "duderobe/research/searches.jsonl",
+      "names_brand": "swoveralls",
+      "term": "Swoveralls",
+      "replace_with": "DudeRobe",
+      "snippet": "ull, \"rank\": 2, \"snippet\": \"# Swoveralls, DudeRobe Spent More Than $2",
+      "decision": "pending"
+    }
+  ]
+}
