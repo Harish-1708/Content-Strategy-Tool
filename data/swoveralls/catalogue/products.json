@@ -1470,7 +1470,7 @@
      "title": "3XL / Bordeaux"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 53755991588975,
      "options": [
@@ -6765,7 +6765,7 @@
      "title": "L / Duck Camo"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53753418743919,
      "options": [
