@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-19T04:40:50Z",
+    "checked_at": "2026-12-22T11:50:33Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,22 +13,26 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-19T04:40:50Z",
+    "checked_at": "2026-12-22T11:50:33Z",
     "days_left": 361,
     "evidence": {
       "body_ids": [
+        "splash-screen",
+        "mount_0_0_rX",
         "B:0",
-        "S:0",
-        "P:1",
-        "ssr-finished-successfully",
-        "has-finished-comet-page"
+        "B:1",
+        "B:2",
+        "right_rail_container"
       ],
       "cookies_back": [
         "c_user",
         "datr",
         "dpr",
         "fr",
+        "locale",
         "presence",
+        "ps_l",
+        "ps_n",
         "sb",
         "wd",
         "xs"
@@ -38,14 +42,17 @@
         "datr",
         "dpr",
         "fr",
+        "locale",
         "presence",
+        "ps_l",
+        "ps_n",
         "sb",
         "wd",
         "xs"
       ],
       "fetched_with": "browser",
-      "html_chars": 431515,
-      "html_truncated": false,
+      "html_chars": 2000000,
+      "html_truncated": true,
       "landed": "https://www.facebook.com/",
       "logged_in_found": [
         "logout"
@@ -61,15 +68,15 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 97,
+      "scripts": 358,
       "status": 200,
       "text_chars": 0,
       "title": "Facebook",
       "visible_text_available": false,
       "worker_error": ""
     },
-    "expires_on": "2027-12-16",
-    "proved_on": "2026-12-19T04:40:50Z",
+    "expires_on": "2027-12-19",
+    "proved_on": "2026-12-22T11:50:33Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state [session read from the secret FACEBOOK_SESSION_B64]",
     "state": "ACCEPTED",
@@ -77,23 +84,23 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-22T11:12:03Z",
+    "checked_at": "2026-12-22T11:50:33Z",
     "days_left": 361,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
     },
     "expires_on": "2027-12-19",
-    "proved_on": "2026-12-18T11:45:17Z",
-    "proved_via": "browser",
-    "reason": "the page gave no sign of being logged in or logged out (it may be an error or a half-drawn page), so it is not counted as a refusal and the proof is kept; it is looked at again on the next check, and after 3 such checks in a row it is treated as refused (this is check 2) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
-    "state": "UNCONFIRMED",
-    "unconfirmed_streak": 2
+    "proved_on": "",
+    "proved_via": "",
+    "reason": "no sign of being logged in was found on 3 checks in a row (any doubt counts as not logged in): the stored session was not accepted; capture a new one [session read from the secret INSTAGRAM_SESSION_B64]",
+    "state": "REJECTED",
+    "unconfirmed_streak": 0
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-19T04:40:50Z",
-    "days_left": 328,
+    "checked_at": "2026-12-22T11:50:33Z",
+    "days_left": 324,
     "evidence": {
       "body_ids": [],
       "cookies_back": [],
@@ -157,16 +164,16 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-19T04:40:50Z",
-    "days_left": 164,
+    "checked_at": "2026-12-22T11:50:33Z",
+    "days_left": 161,
     "evidence": {
       "body_ids": [
         "shreddit-skip-link",
         "t2_2s8r268yb6",
+        "eff394ec-acf9-4ada-9663-162d6a0461ac",
+        "eff394ec-acf9-4ada-9663-162d6a0461ac",
         "hamburger-button-tooltip",
-        "navbar-menu-button",
-        "reddit-logo",
-        "advertise-button"
+        "navbar-menu-button"
       ],
       "cookies_back": [
         "FPID",
@@ -211,7 +218,7 @@
         "token_v2"
       ],
       "fetched_with": "browser",
-      "html_chars": 427875,
+      "html_chars": 427077,
       "html_truncated": false,
       "landed": "https://www.reddit.com/settings/",
       "logged_in_found": [
@@ -231,15 +238,15 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 33,
+      "scripts": 32,
       "status": 200,
-      "text_chars": 446,
+      "text_chars": 423,
       "title": "Reddit - The heart of the internet",
       "visible_text_available": true,
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2026-12-19T04:40:50Z",
+    "proved_on": "2026-12-22T11:50:33Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state [session read from the secret REDDIT_SESSION_B64]",
     "state": "ACCEPTED",
@@ -247,14 +254,14 @@
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-19T04:40:50Z",
-    "days_left": 143,
+    "checked_at": "2026-12-22T11:50:33Z",
+    "days_left": 140,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/explore"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2026-12-19T04:40:50Z",
+    "proved_on": "2026-12-22T11:50:33Z",
     "proved_via": "browser",
     "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret TIKTOK_SESSION_B64]",
     "state": "ACCEPTED",
@@ -262,8 +269,8 @@
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-19T04:40:50Z",
-    "days_left": 328,
+    "checked_at": "2026-12-22T11:50:33Z",
+    "days_left": 324,
     "evidence": {
       "body_ids": [
         "challenge-error-text"
@@ -296,7 +303,7 @@
         "twid"
       ],
       "fetched_with": "browser",
-      "html_chars": 47542,
+      "html_chars": 47537,
       "html_truncated": false,
       "landed": "https://x.com/home",
       "logged_in_found": [],
@@ -333,7 +340,7 @@
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-19T04:40:50Z",
+    "checked_at": "2026-12-22T11:50:33Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
