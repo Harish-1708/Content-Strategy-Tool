@@ -1,0 +1,1 @@
+{"days": {"2026-12-20": {"kilo": {"requests": 10, "failures": 1, "tokens_in": 1000, "tokens_out": 200, "cost_usd": 0.0, "latency_ms": 5000, "by_lane": {"brief_json": {"requests": 10, "tokens": 1200, "cost_usd": 0.0}}}}}}
