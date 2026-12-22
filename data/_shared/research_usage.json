@@ -48,9 +48,9 @@
   "exa_mcp": 100,
   "observatory_judge_calls": 80,
   "seed_judge_calls": 80,
-  "serpapi": 114,
+  "serpapi": 119,
   "serper_dev": 386,
-  "tavily": 147,
+  "tavily": 156,
   "voice_apify_items": 1644
  },
  "months": {
@@ -91,9 +91,9 @@
    "exa_mcp": 65,
    "observatory_judge_calls": 80,
    "seed_judge_calls": 79,
-   "serpapi": 68,
+   "serpapi": 73,
    "serper_dev": 250,
-   "tavily": 101,
+   "tavily": 110,
    "voice_apify_items": 1136
   }
  }
