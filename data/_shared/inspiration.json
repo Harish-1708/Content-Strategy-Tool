@@ -192,6 +192,66 @@
   },
   {
    "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Box Rebel",
+     "cta": "Style it your way. Swoveralls.",
+     "hook": "Don't listen to the box!",
+     "moments": [
+      "Hands point to the 'intended use' diagram on the Swoveralls box",
+      "Creator styles them backwards with straps crossed, ignoring the diagram",
+      "Sharp beat drop as the alternative look is shown from every angle",
+      "Close-up on fabric and fit while the creator moves confidently",
+      "Mirror reveal with a smug smile and a shrug"
+     ],
+     "music_feel": "Playful, mischievous upbeat track with a sharp beat drop timed to the first cros",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "youtube-9094e94b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.785,
+    "trend": 0.9,
+    "trend_basis": "24 million views, 1.3 million likes, 9 thousand comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This contrarian tutorial format sparks curiosity and rebelliousness, making it a compelling and reusable creative mechanism for our Defi Snacks, DudeRobe, and Swoveralls audiences."
+   },
+   "mechanism": {
+    "emotion": "Rebellious cleverness and smug satisfaction; the viewer feels let in on a secret",
+    "fit": 0.9,
+    "format": "Vertical short-form contrarian tutorial / product hack",
+    "hook": "On-screen text or spoken command “Don’t listen to the box!” that directly contradicts package instructions and creates an immediate curiosity gap",
+    "music_feel": "Playful, mischievous upbeat track with a sharp beat drop timed to the moment the",
+    "occasions": [
+     "birthdays",
+     "holiday gatherings",
+     "treat-yourself moments",
+     "back-to-school snacks",
+     "weekend baking"
+    ],
+    "structure": "Show the standard boxed instructions (the expected way) → creator deliberately ignores them and demonstrates an alternative method → close-up reveal of the finished cake → satisfying payoff (slice or ",
+    "why": "The “ignore the instructions” framework is category-agnostic, letting any brand position its product as a smarter workaround to default expectations."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: suitable for freezing; crispy texture when frozen; packaged serving instructions shown",
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe packaging includes an instruction insert; DudeRobe can be used without following the included directions"
+   ],
+   "signals": {
+    "comments": 8927,
+    "likes": 1295627,
+    "views": 24009000
+   },
+   "source": "youtube",
+   "title": "Don’t listen to the box! Credit to theotherkendric on TikTok #cake",
+   "url": "https://www.youtube.com/watch?v=SYxj_YuStDA"
+  },
+  {
+   "adapted": {
     "defi_snacks": {
      "claims_needed": [],
      "concept": "Fascinating Bites",
@@ -619,6 +679,153 @@
    "source": "archive",
    "title": "📈 Trend Pulse Daily Report — December 11, 2025",
    "url": "https://www.reddit.com/r/TrendPulseInsider/comments/1pke0af/trend_pulse_daily_report_december_11_2025/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Snack Glow Up",
+     "cta": "Try the trick on your next Defi Snacks post",
+     "hook": "Plain Defi Snacks photo? Here's the 3-click trick.",
+     "moments": [
+      "Start with a flat product shot on a plain background",
+      "Tap to add a soft grid overlay and adjust exposure",
+      "Drop in a bold text sticker and a crisp shadow layer",
+      "Reveal the scroll-stopping Defi Snacks flatlay"
+     ],
+     "music_feel": "Clean, upbeat lo-fi with synced click and whoosh sound effects",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "youtube-977e8c76",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.755,
+    "trend": 0.9,
+    "trend_basis": "971890 views, 23163 likes, 83 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This vertical screen-record tutorial format with a quick before/after reveal and text overlays has a clear, satisfying, and empowering structure that can be reapplied to showcase Defi Snacks, DudeRobe"
+   },
+   "mechanism": {
+    "emotion": "Satisfying, empowering, curiosity-driven",
+    "fit": 0.92,
+    "format": "Vertical screen-record tutorial with quick before/after reveal and text overlays",
+    "hook": "A plain product slide transforms into a stunning one in seconds, teased with a 'trick' promise",
+    "music_feel": "Clean, upbeat corporate-pop or lo-fi with crisp click/whoosh sound effects synce",
+    "occasions": [
+     "product launches",
+     "conference season",
+     "back-to-school",
+     "quarterly business reviews",
+     "new-year planning"
+    ],
+    "structure": "Boring default state → 3–4 rapid on-screen steps → dramatic after reveal → call to action",
+    "why": "The before/after tutorial mechanism works for any software, design, or life-hack topic regardless of industry."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe provides comfort; DudeRobe has a hood",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls can be styled in multiple ways; Swoveralls outfits can be elevated with simple tricks; Swoveralls accessories can completely change the look of an outfit"
+   ],
+   "signals": {
+    "comments": 83,
+    "likes": 23163,
+    "views": 971890
+   },
+   "source": "youtube",
+   "title": "PowerPoint trick to make a stunning product introduction slide✨💻 #powerpoint #microsof #tutorial al",
+   "url": "https://www.youtube.com/watch?v=NYyUo3KZGL4"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Cardboard Snack Corner",
+     "cta": "Create your own Defi Snacks scene.",
+     "hook": "From plain cardboard to a cozy snack corner—watch it come together.",
+     "moments": [
+      "Raw cardboard sheets and a craft knife on a table.",
+      "Cutting, scoring, and folding a miniature snack stand.",
+      "Painting tiny details and adding handmade accessories.",
+      "Placing Defi Snacks on the miniature counter.",
+      "A hand enters the frame, picks up a snack, and the cozy scene is complete."
+     ],
+     "music_feel": "Whimsical plucky acoustic, lo-fi beat, soft percussive taps, tactile and calm.",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "Cardboard DudeRobe Nook",
+     "cta": "Discover DudeRobe",
+     "hook": "A full lounge scene, built from plain cardboard—until the DudeRobe product appears.",
+     "moments": [
+      "Cardboard sheets cut and folded into tiny furniture frames",
+      "Walls, shelves, and a rug assembled into a cozy corner",
+      "Miniature details painted: wood grain, soft textures, warm tones",
+      "A DudeRobe product placed in the finished scene",
+      "Hand enters frame for scale as the lights dim on the cardboard world"
+     ],
+     "music_feel": "Light, whimsical, plucky acoustic with soft percussive taps and a lo-fi beat",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Miniature World",
+     "cta": "Discover Swoveralls",
+     "hook": "A whole cozy world built from plain cardboard—until Swoveralls arrives.",
+     "moments": [
+      "Cardboard sheets cut into tiny walls and furniture",
+      "Pieces assembled and painted into a warm miniature room",
+      "A hand places Swoveralls into the tiny scene",
+      "Close-up of Swoveralls resting among the handmade details",
+      "Final reveal of the finished miniature world"
+     ],
+     "music_feel": "Light, whimsical, plucky acoustic with soft percussive taps matching each cut an",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "youtube-8d171412",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.755,
+    "trend": 0.9,
+    "trend_basis": "public numbers given (likes 11084, views 990054)",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This vertical short-form DIY video mechanism taps into the cozy satisfaction and childlike wonder of our audiences, who appreciate handmade crafts and are likely to engage with content that showcases "
+   },
+   "mechanism": {
+    "emotion": "Cozy satisfaction, childlike wonder, tactile calm, and pride in handmade craftsm",
+    "fit": 0.92,
+    "format": "Vertical short-form DIY/making video showing step-by-step assembly of a miniature scene from humble materials, ending wi",
+    "hook": "Unexpected material transformation — a familiar, desirable place built from plain cardboard, creating immediate curiosity about how it will look finished.",
+    "music_feel": "Light, whimsical, plucky acoustic or lo-fi beat with soft percussive taps matchi",
+    "occasions": [
+     "Back-to-school",
+     "Holiday gift guides",
+     "Earth Day / sustainability campaigns",
+     "Product launches",
+     "Unboxing or packaging reveals",
+     "Rainy-day activity content",
+     "Brand anniversary or behind-the-scenes"
+    ],
+    "structure": "Raw materials → cutting/shaping → assembly → detailing/painting → miniature product placement → final aesthetic reveal (often with a hand entering frame for scale).",
+    "why": "The mechanism relies on universal visual satisfaction—transforming ordinary materials into a detailed miniature world—which any brand can adapt to showcase products, packaging, or processes without de"
+   },
+   "not_adapted": [],
+   "signals": {
+    "likes": 11084,
+    "views": 990054
+   },
+   "source": "youtube",
+   "title": "cardboard bakery #shorts #fyp #cardboardcraft",
+   "url": "https://www.youtube.com/watch?v=SAruBEcAIHE"
   },
   {
    "adapted": {
@@ -1895,6 +2102,324 @@
   },
   {
    "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "RobeChronicles",
+     "cta": "Wrap yourself in the story—discover DudeRobe today",
+     "hook": "20+ years of robe‑wearing as a midnight DJ, squeezed into a 25L travel bag",
+     "moments": [
+      "Started in a cramped dorm room, swapping a thrifted tee for my first DudeRobe after a late‑night set",
+      "During the grind, the robe was my only escape—lightweight, breathable, fitting into a single 25L bag for every gig",
+      "Now with a studio, a partner, and a home garden, the same robe evolves with me—layered, styled, and still the go‑to comf",
+      "I’ve learned that true comfort isn’t about restriction; it’s about intentional ownership of pieces that move with your l"
+     ],
+     "music_feel": "Warm acoustic fingerpicking with soft electric piano, steady mid‑tempo, reflecti",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "archive-a256d009",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.5,
+    "trend_basis": "81 comments, 672 upvotes",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This long-form personal archive post effectively combines a unique hook with a relatable structure, evoking a strong sense of nostalgic freedom and quiet pride that will resonate with audiences who va"
+   },
+   "mechanism": {
+    "emotion": "Nostalgic freedom mixed with quiet, mature pride—longing for past lightness but ",
+    "fit": 0.92,
+    "format": "Long-form personal archive post: a dated \"X years of [lifestyle]\" reflection that contrasts a past constrained era with ",
+    "hook": "A high-specificity time claim (\"15+ years\") paired with an unexpected role (\"helicopter pilot\") and an extreme constraint (\"21L / 35L backpack\") that creates in",
+    "music_feel": "Warm acoustic fingerpicking or soft electric piano, steady mid-tempo, reflective",
+    "occasions": [
+     "brand anniversary",
+     "New Year resolutions",
+     "moving or relocation seasons",
+     "back-to-work or back-to-school",
+     "sustainability or Earth Day",
+     "gift guides",
+     "product longevity campaigns"
+    ],
+    "structure": "Origin story (how it started) → peak constraint era (what life was like) → present-day evolution (how it changed with marriage, house, hobbies) → philosophy (intentional ownership, not deprivation) → ",
+    "why": "The mechanism is a timeline-plus-constraint framework that any brand can adapt to show heritage, evolving customer needs, and proof of durability or intentionality without being tied to travel or mini"
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: 20+ years of trail running powered by Defi Snacks; single Defi Snacks pack provides 250 calories; Defi Snacks offers portable snack packs",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls 20L utility coverall; Swoveralls prototype"
+   ],
+   "signals": {
+    "comments": 81,
+    "upvotes": 672
+   },
+   "source": "archive",
+   "title": "The OneBagging Rotorhead: 15+ years of onebagging as a helicopter pilot (21L, full list)",
+   "url": "https://www.reddit.com/r/onebag/comments/1vf7cyy/the_onebagging_rotorhead_15_years_of_onebagging/"
+  },
+  {
+   "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Dare",
+     "cta": "Get your own DudeRobe and dare to be different!",
+     "hook": "Wear this robe in public right now 😳",
+     "moments": [
+      "Approaching a stranger on a busy street",
+      "Asking them to put on a DudeRobe",
+      "Capturing their initial hesitation",
+      "Watching them confidently walk around in the robe",
+      "Revealing a fun, unexpected reaction from bystanders"
+     ],
+     "music_feel": "Light, quirky, fast-paced comedy track with a sudden stop or record-scratch beat",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "youtube-b4488cb3",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.7,
+    "trend_basis": "public numbers given (views: 7651244, likes: 378661, comments: 349)",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This vertical street-interview format has a bold and absurd ask that creates awkward amusement, social tension, and surprise, making it a creative and engaging mechanism for our target audiences who b"
+   },
+   "mechanism": {
+    "emotion": "Awkward amusement, social tension, and surprise.",
+    "fit": 0.9,
+    "format": "Vertical street-interview short: creator approaches strangers in a public place with an unusual request or challenge, ca",
+    "hook": "A bold, slightly absurd ask made directly to a stranger on camera (e.g., \"Bring Your Own Bag\"), framed with a shocked emoji to promise an unexpected reaction.",
+    "music_feel": "Light, quirky, fast-paced comedy track with a sudden stop or record-scratch beat",
+    "occasions": [
+     "Earth Day / sustainability launches",
+     "Back-to-school",
+     "Holiday shopping",
+     "Plastic-ban announcements",
+     "Community clean-up events",
+     "Any brand challenge or dare campaign"
+    ],
+    "structure": "Approach → Pose the challenge → Capture the stranger's real-time confusion/refusal/compliance → Punchline or twist → Loop-friendly CTA.",
+    "why": "The street-reaction challenge format is subject-agnostic and can be adapted to any product, cause, or seasonal prompt by simply changing the ask."
+   },
+   "not_adapted": [
+    "defi_snacks: the adaptation wrote the brand as 'Defi Snack' instead of 'Defi Snacks'",
+    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are comfortable enough to wear all day"
+   ],
+   "signals": {
+    "comments": 349,
+    "likes": 378661,
+    "views": 7651244
+   },
+   "source": "youtube",
+   "title": "US Viral's Bring Your Own Bag 😳 In Street's Of Indore ! #shorts",
+   "url": "https://www.youtube.com/watch?v=bQOOHb9GEI0"
+  },
+  {
+   "adapted": {
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "Final Stitch",
+     "cta": "Stay tuned for the full technical rundown and discover how every stitch was made just for you.",
+     "hook": "Hey DudeRobe family, we’ve got the ‘final patch notes’ for our latest collection—well, maybe not quite final!",
+     "moments": [
+      "A quick look at the late‑night design sprints, coffee‑stained sketches, and the endless debate over pocket placement.",
+      "The funny typo that slipped onto a tag and the team’s scramble to fix it before sunrise.",
+      "Our snack stash that powered the midnight fabric tests and the laughter that followed each breakthrough.",
+      "All of it, stitched together for you, our community of comfort‑seekers."
+     ],
+     "music_feel": "Warm, reflective acoustic guitar with soft piano undertones, a hint of melanchol",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "archive-3b94a57a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.5,
+    "trend_basis": "621 comments, 2721 upvotes",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This format's self-aware humor, bittersweet gratitude, and behind-the-scenes sharing could resonate strongly with our audiences, who value authenticity and community, making it worth testing in our ad"
+   },
+   "mechanism": {
+    "emotion": "Bittersweet gratitude, humble nostalgia, and community appreciation",
+    "fit": 0.92,
+    "format": "Developer blog / patch notes article opened with a personal, conversational letter from the team before the technical de",
+    "hook": "A direct address that announces a major ending ('final patch notes') then immediately walks it back with self-aware humor ('Well, that's a bit of a fib')",
+    "music_feel": "Warm, reflective, slightly melancholic acoustic or soft piano with a hopeful, un",
+    "occasions": [
+     "product finales",
+     "last major updates",
+     "year-in-review",
+     "anniversaries",
+     "feature retirements",
+     "brand farewells",
+     "season endings"
+    ],
+    "structure": "Human opener → behind-the-scenes stats and shared memories (bugs, typos, overnight shifts, studio snacks) → 'All for you' player dedication → transition to dense technical notes",
+    "why": "The mechanism of framing dry technical updates with a human, self-deprecating 'from the team' letter makes any announcement feel like a shared milestone rather than a changelog."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks products are packaged in bags; Defi Snacks is produced in a kitchen; Defi Snacks has multiple flavors; Defi Snacks products are made in batches",
+    "swoveralls: the adaptation wrote the brand as 'overalls' instead of 'Swoveralls'"
+   ],
+   "signals": {
+    "comments": 621,
+    "upvotes": 2721
+   },
+   "source": "archive",
+   "title": "Destiny 2 Update 9.7.0",
+   "url": "https://www.reddit.com/r/DestinyTheGame/comments/1u14dbj/destiny_2_update_970/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Snack Hype Test",
+     "cta": "Tap follow for more snack experiments and tell us which flavor to try next!",
+     "hook": "I Bought The Viral Internet Defi Snacks Mystery Box🤯",
+     "moments": [
+      "Excited click ‘Buy Now’ on the hype‑filled Defi Snacks mystery box",
+      "Unboxing the colorful pack, revealing each snack’s bold packaging",
+      "First bite – crunch test with a playful ‘crackle’ sound effect",
+      "Stress‑test the flavor by pairing it with a spicy dip challenge",
+      "Laughing verdict: does the hype match the taste?",
+      "Call to action: follow for more snack experiments"
+     ],
+     "music_feel": "Trending build‑and‑drop beat with comedic pauses, light and curious",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "Viral DudeRobe Test",
+     "cta": "Get your own DudeRobe",
+     "hook": "I Bought The Viral Internet DudeRobe🤯",
+     "moments": [
+      "POV of the package arriving on the doorstep with a skeptical 'Is this actually a thing?' caption",
+      "Fast-cut unboxing revealing the DudeRobe and a quick feel-test of the fabric",
+      "A 'transformation' jump-cut from everyday clothes into the full DudeRobe",
+      "Stress test: Attempting to do 'manly' household chores while fully lounged out",
+      "The realization moment: leaning back into a couch with a look of pure comfort"
+     ],
+     "music_feel": "Trending, build-and-drop audio with comedic timing; light, curious, slightly mis",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "youtube-d521f2e2",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.9,
+    "trend_basis": "1236690 views, 19899 likes, 437 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This format leverages the curiosity gap and social proof to create an engaging, entertaining, and informative content piece that resonates with audiences interested in trying new, trendy products like"
+   },
+   "mechanism": {
+    "emotion": "Playful skepticism mixed with curiosity and amusement, centered on \"will it actu",
+    "fit": 0.95,
+    "format": "First-person POV unboxing/review short-form video titled \"I Bought The Viral Internet [Product]🤯\"",
+    "hook": "Curiosity-gap title combining a personal purchase with a viral/trending product and a shock emoji, promising to test if internet hype is real",
+    "music_feel": "Trending, build-and-drop audio with comedic timing; light, curious, slightly mis",
+    "occasions": [
+     "Viral product moments",
+     "Holiday shopping",
+     "Prime Day / sales events",
+     "Back-to-school",
+     "Gift guides",
+     "New product launches"
+    ],
+    "structure": "Anticipation/purchase → unboxing → setup/assembly → real-world stress test or \"does it actually work?\" demo → humorous payoff or verdict → call to action",
+    "why": "The \"I bought the viral thing so you don't have to\" mechanism is product-agnostic and works for any brand that can frame an offer as trending, questionable, or worth testing."
+   },
+   "not_adapted": [
+    "swoveralls: the adaptation wrote the brand as 'Overalls' instead of 'Swoveralls'"
+   ],
+   "signals": {
+    "comments": 437,
+    "likes": 19899,
+    "views": 1236690
+   },
+   "source": "youtube",
+   "title": "I Bought The Viral Internet Boneless Couch🤯",
+   "url": "https://www.youtube.com/watch?v=uwb_a692YAE"
+  },
+  {
+   "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Turn of the Season Downtime",
+     "cta": "Mark your calendar and return when the doors reopen.",
+     "hook": "Honorable Members of the Swoveralls Community, the Turn of the Season brings scheduled maintenance from 02:00 to 04:00 EST.",
+     "moments": [
+      "Swoveralls pauses for the Turn of the Season maintenance window",
+      "Regional clocks align: 02:00 EST, 07:00 GMT, 15:00 JST",
+      "A seasonal credit arrives in your member inbox by mail",
+      "Enter code fragment SWO-TURN for a regional welcome reward",
+      "Thank you for your patience as the doors reopen"
+     ],
+     "music_feel": "Ceremonial and warm with a ticking countdown undercurrent—formal strings or pian",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "archive-c6f6664e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.9,
+    "resonance": 0.8,
+    "score": 0.725,
+    "trend": 0.1,
+    "trend_basis": "numbers used (comments 14, upvotes 19)",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This formal, ceremonial announcement format with a seasonal twist and generous compensation could be reused to create a sense of respectful anticipation and soften the blow of scheduled downtime for o"
+   },
+   "mechanism": {
+    "emotion": "Respectful anticipation softened by generosity; the inconvenience of downtime is",
+    "fit": 0.93,
+    "format": "Scheduled downtime/update announcement framed as a formal notice to a titled community, bundling maintenance windows, go",
+    "hook": "A formal salutation (\"Honorable Leaders\") paired with a seasonally named version (\"Turn of the Year\") and a precise maintenance window that creates immediate ti",
+    "music_feel": "Ceremonial and warm with a ticking countdown undercurrent—formal strings or pian",
+    "occasions": [
+     "New Year",
+     "holiday season",
+     "end-of-year update",
+     "scheduled maintenance",
+     "product version launch",
+     "seasonal sale",
+     "server downtime"
+    ],
+    "structure": "Version/event title and maintenance window → regional time breakdown → compensation (currency delivered by mail) → gift code with reward, code fragment, and regional restriction → closing thank-you.",
+    "why": "The mechanism separates the service interruption from the reward, turning any downtime into a branded, time-limited goodwill moment that works across industries."
+   },
+   "not_adapted": [
+    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: gift code provides a free snack pack; snack‑credit vouchers will be mailed to members",
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe account credit delivered by mail; Gift code reward and regional restriction; Scheduled maintenance window dates and times"
+   ],
+   "signals": {
+    "comments": 14,
+    "upvotes": 19
+   },
+   "source": "archive",
+   "title": "\"Persona 5: The Phantom X\" Version 4.7.2 \"Interwoven Encounters at the Turn of the Year\" Update Announcement",
+   "url": "https://www.reddit.com/r/personaphantomx/comments/1putfd4/persona_5_the_phantom_x_version_472_interwoven/"
+  },
+  {
+   "adapted": {
     "defi_snacks": {
      "claims_needed": [],
      "concept": "['Defi Delights']",
@@ -2891,6 +3416,97 @@
   {
    "adapted": {
     "defi_snacks": {
+     "claims_needed": [],
+     "concept": "Filling Delights",
+     "cta": "Get your Defi Snacks box filled and ready for a delicious treat",
+     "hook": "Let's fill this empty Defi Snacks box together",
+     "moments": [
+      "Placing crunchy Defi Snacks chips into the box with a soft clink",
+      "Adding a handful of crispy Defi Snacks sticks with a rustling sound",
+      "Gently pouring Defi Snacks puffs into the box with a soothing whoosh",
+      "Organizing Defi Snacks bites into neat rows with a tapping sound",
+      "Sealing the box with a satisfying click"
+     ],
+     "music_feel": "Muted lo-fi beats with amplified crinkle and clink textures",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "Make With DudeRobe",
+     "cta": "Tap to shop the pieces and restock your comfort with DudeRobe",
+     "hook": "An empty drawer, waiting for the perfect DudeRobe fill‑up…",
+     "moments": [
+      "Empty drawer shot, soft ambient light",
+      "Pull a DudeRobe piece from the bag, close‑up fabric rustle",
+      "Fold and place the item methodically, crisp button click",
+      "Add another DudeRobe item, gentle zipper sound",
+      "Final reveal: drawer neatly stocked, brand tag in view",
+      "Close with a satisfying snap of the drawer closing"
+     ],
+     "music_feel": "Muted lo‑fi ambient bed with amplified crisp ASMR textures—fabric swish, zipper ",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Gear Restock",
+     "cta": "Get your Swoveralls gear",
+     "hook": "Let's fill my Swoveralls bag.",
+     "moments": [
+      "Empty utility bag open on a wooden table",
+      "Folding a Swoveralls item with a crisp fabric rustle",
+      "Placing a Swoveralls accessory with a metallic clink",
+      "Tucking in a Swoveralls essential with a soft thud",
+      "Zipping the bag closed for the final reveal"
+     ],
+     "music_feel": "Muted lo-fi bed with amplified fabric rustles and sharp zip textures",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "youtube-4afe5c38",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.71,
+    "trend": 0.4,
+    "trend_basis": "15 comments, 1214 likes, 32238 views",
+    "v": 2,
+    "verdict": "strong",
+    "why": "This 'make with me' ASMR restock format has a clear structure and hook that can evoke calm satisfaction and tactile comfort, making it a compelling mechanism for audiences who enjoy organizing and pre"
+   },
+   "mechanism": {
+    "emotion": "Calm satisfaction, tactile comfort, and orderly anticipation",
+    "fit": 0.92,
+    "format": "POV \"make with me\" / restock ASMR short-form video",
+    "hook": "Empty container plus the promise of filling it, paired with crisp ASMR trigger sounds and satisfying visual organization",
+    "music_feel": "Muted lo-fi or ambient bed with amplified crisp ASMR textures (crinkles, clinks,",
+    "occasions": [
+     "back-to-school",
+     "holiday gifting",
+     "party prep",
+     "self-care Sunday",
+     "New Year organization",
+     "picnic season",
+     "movie night",
+     "Ramadan prep"
+    ],
+    "structure": "Start with empty vessel → show items one by one → place each item methodically with close-up sound focus → final sealed or reveal shot",
+    "why": "The empty-vessel-to-full-reveal ASMR restock mechanism works for any physical product category because it sells the feeling of preparation and order, not the specific items."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 15,
+    "likes": 1214,
+    "views": 32238
+   },
+   "source": "youtube",
+   "title": "make a snackle box with me #snacks #snacklebox #asmr #asmrsounds #snackrestock #restock #satisfying",
+   "url": "https://www.youtube.com/watch?v=A2v2ij31Fcs"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
      "claims_needed": [
       "Defi Snacks' product range and features"
      ],
@@ -2974,6 +3590,81 @@
    "source": "archive",
    "title": "Scream 7 MY VERSION",
    "url": "https://www.reddit.com/r/Scream/comments/1rs7zvs/scream_7_my_version/"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
+     "concept": "DeliTransform",
+     "cta": "Elevate your snack game with Defi Snacks",
+     "hook": "Nobody likes a bland snack...",
+     "moments": [
+      "Raw ingredients scattered on a table",
+      "Quick cuts of Defi Snacks products being prepared",
+      "A satisfying snap of a fresh pack being sealed",
+      "A before-and-after reveal of a delicious Defi Snacks serving",
+      "A close-up of a happy customer taking a bite"
+     ],
+     "music_feel": "Upbeat, rhythmic lo-fi hip-hop with snappy sound effects",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "SwoverallsReveal",
+     "cta": "Elevate your style with Swoveralls",
+     "hook": "Nobody likes a dull outfit...",
+     "moments": [
+      "Plain background",
+      "Model putting on Swoveralls",
+      "Accessories added",
+      "Lighting adjusted",
+      "Final stylish pose"
+     ],
+     "music_feel": "Upbeat lo-fi hip-hop",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-22T12:44:41Z",
+   "id": "youtube-f2d38a87",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "trend": 0.7,
+    "trend_basis": "public numbers given (views 438965, likes 10809, comments 46)",
+    "v": 2,
+    "verdict": "worth testing",
+    "why": "This mechanism's contrasting setup and polished final shot, combined with a hook that names a common pain point, creates curiosity and visual satisfaction that would resonate with our target audiences"
+   },
+   "mechanism": {
+    "emotion": "Curiosity and visual satisfaction; the viewer leans in to see the transformation",
+    "fit": 0.9,
+    "format": "Vertical short-form BTS/process video (Shorts/Reels/TikTok) contrasting a bland setup with a polished final shot using q",
+    "hook": "A direct, contrarian statement naming a common pain point: “Nobody likes a boring product shot…”",
+    "music_feel": "Rhythmic, beat-driven instrumental or lo-fi track with tight sound design (click",
+    "occasions": [
+     "product launches",
+     "holiday campaigns",
+     "back-to-school",
+     "summer sales",
+     "brand awareness",
+     "evergreen behind-the-scenes content"
+    ],
+    "structure": "Hook statement → fast montage of raw/boring setup → lighting/camera tweaks → satisfying before-and-after reveal → brand tag or CTA.",
+    "why": "The mechanism uses a universal pain-point hook and a before/after visual transformation that any brand can apply to any product or service."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe provides comfort; DudeRobe can elevate morning routines"
+   ],
+   "signals": {
+    "comments": 46,
+    "likes": 10809,
+    "views": 438965
+   },
+   "source": "youtube",
+   "title": "Nobody likes a boring product shot… #cinematography #photography #filmmaking #behindthescenes",
+   "url": "https://www.youtube.com/watch?v=e0r2s9EPdlA"
   },
   {
    "adapted": {
@@ -5131,1856 +5822,13 @@
    "source": "web",
    "title": "The MOST Nostalgic Christmas MARATHON",
    "url": "https://www.youtube.com/watch?v=0ecLqQjQNIE"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Indulge in the nostalgic taste of Defi Snacks",
-     "hook": "Remember the taste of childhood?",
-     "moments": [
-      "Laughing with friends over a bag of Defi Snacks at a backyard picnic",
-      "Riding home from school with a Defi Snacks treat in hand",
-      "Family road trips with Defi Snacks as the perfect companion",
-      "Cozy nights in with a favorite book and a Defi Snacks snack"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Wrap yourself in the comfort of DudeRobe",
-     "hook": "Lazy Sundays in my favorite robe",
-     "moments": [
-      "Waking up to a warm cup of coffee",
-      "Lounging by the fireplace on a cold winter night",
-      "Having a movie marathon with friends",
-      "Reading a book on a rainy afternoon",
-      "Sharing laughs with family on a holiday morning"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Nostalgic Comfort",
-     "cta": "Wrap yourself in comfort with Swoveralls",
-     "hook": "Lazy Sunday mornings in Swoveralls",
-     "moments": [
-      "Sipping coffee on the couch",
-      "Reading a book in a cozy corner",
-      "Taking a relaxing walk in the park",
-      "Having a picnic with loved ones",
-      "Enjoying a quiet evening at home"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "tiktok-beb8d813",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgic montage format with relatable daily life scenes and mellow music could evoke a strong sense of wistfulness and sentimentality in audiences, making them more receptive to our brands like "
-   },
-   "mechanism": {
-    "emotion": "Wistful and sentimental",
-    "fit": 0.9,
-    "format": "Nostalgic montage",
-    "hook": "Relatable daily life scenes",
-    "music_feel": "Mellow and acoustic",
-    "occasions": [
-     "Summer",
-     "Back-to-school",
-     "Holiday seasons"
-    ],
-    "structure": "Quick cuts of mundane yet nostalgic moments",
-    "why": "The mechanism works because it evokes a universal feeling of nostalgia, making it easily adaptable to various brands and occasions."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "tiktok",
-   "title": "Summer Nostalgia: A Girl's Daily Life Montage",
-   "url": "https://www.tiktok.com/@luciespam8476/photo/7716753223935184148"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Indulge in the taste of nostalgia with Defi Snacks",
-     "hook": "Do you remember the snacks that made your childhood unforgettable?",
-     "moments": [
-      "Laughing with friends over a bag of Defi Snacks at a backyard picnic",
-      "Family road trips with Defi Snacks as the perfect companion",
-      "Defi Snacks being the star of a homemade lunchbox",
-      "Defi Snacks bringing people together at a summer BBQ",
-      "Defi Snacks as a comforting treat after a long day at school"
-     ],
-     "music_feel": "Upbeat yet sentimental, with a hint of playfulness",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Get your DudeRobe and start making new memories",
-     "hook": "Remember the good old days of cozy nights in?",
-     "moments": [
-      "Laughing with friends in a DudeRobe after a long day",
-      "Snuggling up by the fireplace in a DudeRobe on a cold winter night",
-      "Having a movie marathon in a DudeRobe on a lazy Sunday",
-      "Sharing stories with family in a DudeRobe during the holidays",
-      "Lounging around in a DudeRobe on a summer morning"
-     ],
-     "music_feel": "Upbeat yet sentimental acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Memories",
-     "cta": "Revisit the joy with Swoveralls",
-     "hook": "Do you remember the good old days?",
-     "moments": [
-      "Lazy Sundays in Swoveralls",
-      "Family picnics with Swoveralls outfits",
-      "Swoveralls-clad road trips",
-      "Cozy nights in by the fireplace wearing Swoveralls",
-      "Summer camps and Swoveralls adventures"
-     ],
-     "music_feel": "Upbeat yet sentimental",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "web-42830ed5",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgic compilation video format could work well for our audiences who buy unique, laid-back products like Defi Snacks, DudeRobe, and Swoveralls, as it evokes a sense of warmth and nostalgia tha"
-   },
-   "mechanism": {
-    "emotion": "Warmth and nostalgia",
-    "fit": 0.8,
-    "format": "Nostalgic compilation video",
-    "hook": "Nostalgic introduction to a retro theme",
-    "music_feel": "Upbeat yet sentimental",
-    "occasions": [
-     "Holidays",
-     "Christmas",
-     "Winter"
-    ],
-    "structure": "Montage of vintage-inspired content",
-    "why": "The mechanism of using nostalgia to evoke warmth and sentimentality can be reused by any brand to create a sense of comfort and familiarity during various occasions."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "web",
-   "title": "Retro Christmas DIYs | Nostalgic Vintage Holiday Decor MEGA ...",
-   "url": "https://www.youtube.com/watch?v=JljWRJMPiRw"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Indulge in the warmth of Defi Snacks",
-     "hook": "Remember the taste of comfort",
-     "moments": [
-      "Laughing with friends over a bag of Defi Snacks",
-      "Family movie nights with Defi Snacks as the perfect snack",
-      "Road trips with Defi Snacks as the go-to companion",
-      "Cozy nights in with a favorite book and Defi Snacks",
-      "Summer picnics with Defi Snacks as the star of the show"
-     ],
-     "music_feel": "Mellow and Acoustic",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Wrap yourself in the warmth of DudeRobe",
-     "hook": "Snuggling up in my favorite DudeRobe on a lazy Sunday morning",
-     "moments": [
-      "Laughing with friends while wearing DudeRobe at a backyard BBQ",
-      "Lounging by the fireplace in DudeRobe on a cold winter night",
-      "Wearing DudeRobe after a long surf session on a warm summer day",
-      "Sharing a cozy movie night with loved ones all wearing DudeRobe"
-     ],
-     "music_feel": "Mellow Acoustic Guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Nostalgic Swoveralls",
-     "cta": "Get your coziest Swoveralls for unforgettable moments",
-     "hook": "Snuggling up in my favorite Swoveralls on a lazy Sunday morning",
-     "moments": [
-      "Laughing with friends on a camping trip while wearing Swoveralls",
-      "Having a family game night with everyone wearing their coziest Swoveralls",
-      "Lounging around the house in Swoveralls on a rainy day",
-      "Sharing a warm moment with loved ones while all wearing Swoveralls"
-     ],
-     "music_feel": "Mellow and Acoustic",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "instagram-d3358560",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This nostalgic montage format evokes warmth and nostalgia, which could resonate strongly with our target audience who value comfort and coziness, as seen in their purchases of Defi Snacks, DudeRobe, a"
-   },
-   "mechanism": {
-    "emotion": "Warmth and Nostalgia",
-    "fit": 0.9,
-    "format": "Nostalgic montage",
-    "hook": "POV cozy moments",
-    "music_feel": "Mellow and Acoustic",
-    "occasions": [
-     "Holidays",
-     "Winter",
-     "Christmas"
-    ],
-    "structure": "Sequential warm scenes",
-    "why": "The mechanism works because it evokes a universal feeling of warmth and nostalgia, making it easily reusable for various brands during the holiday season."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "instagram",
-   "title": "Cozy Christmas Montage",
-   "url": "https://www.instagram.com/popular/cozy-christmas-montage/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "['Defi Snacks Holiday Cheer']",
-     "cta": "Make Defi Snacks a part of your holiday fun!",
-     "hook": "When snack attacks hit during the holidays",
-     "moments": [
-      "Defi Snacks boxes being used as makeshift sleds",
-      "a person trying to sneak a Defi Snacks packet without being noticed",
-      "a Defi Snacks packet being shared among friends",
-      "a person happily munching on Defi Snacks while watching holiday movies"
-     ],
-     "music_feel": "upbeat and festive",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Holiday Cheer",
-     "cta": "Get your Swoveralls for a cozy holiday season",
-     "hook": "'Tis the season to get cozy",
-     "moments": [
-      "Wearing Swoveralls while decorating the Christmas tree",
-      "Spilling hot cocoa on Swoveralls and laughing it off",
-      "Having a snowball fight in Swoveralls",
-      "Building a snowman while wearing Swoveralls",
-      "Making holiday cookies in Swoveralls"
-     ],
-     "music_feel": "upbeat and festive",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "instagram-fd2fdf69",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The combination of a relatable and funny scene, upbeat music, and a memorable structure could create an engaging ad that resonates with audiences looking for holiday cheer, making it a worthwhile test"
-   },
-   "mechanism": {
-    "emotion": "'amusement' and 'holiday cheer'",
-    "fit": 0.8,
-    "format": "A short-form video reel",
-    "hook": "'relatable' and 'funny' scene",
-    "music_feel": "'upbeat' and 'festive'",
-    "occasions": [
-     "Christmas",
-     "holidays",
-     "winter"
-    ],
-    "structure": "'a single, memorable scene' with music",
-    "why": "The mechanism works because it combines a universally relatable and humorous scene with catchy music, making it easily adaptable to various brands and occasions during the holiday season."
-   },
-   "not_adapted": [
-    "duderobe: the adaptation wrote the brand as 'DudeRobes' instead of 'DudeRobe'"
-   ],
-   "signals": {},
-   "source": "instagram",
-   "title": "This has to be one of the best Christmas Scenes of all time! Song",
-   "url": "https://www.instagram.com/reel/DgyPoNuB-kF/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "['Defi Delights']",
-     "cta": "Indulge in the delight of Defi Snacks",
-     "hook": "Remember the joy of simple pleasures?",
-     "moments": [
-      "Laughing with friends over a tasty snack",
-      "Savoring the crunch of a fresh treat on a sunny day",
-      "Sharing a bag of goodies on a road trip",
-      "Enjoying a quiet moment with a favorite munchie",
-      "Creating memories with loved ones over a delicious spread"
-     ],
-     "music_feel": "Upbeat and carefree",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Summer Vibes",
-     "cta": "Get your DudeRobe and make this summer unforgettable",
-     "hook": "Remember the best days spent lounging with friends?",
-     "moments": [
-      "Waking up to a warm morning in a cozy DudeRobe",
-      "Laughing and sharing stories with friends while wearing DudeRobe",
-      "Having a backyard barbecue with everyone dressed in DudeRobe",
-      "Lounging by the pool, feeling comfortable in DudeRobe",
-      "Enjoying a sunny day at the beach with DudeRobe as a stylish cover-up"
-     ],
-     "music_feel": "Upbeat and carefree",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Nostalgic Comfort",
-     "cta": "Get your Swoveralls and relive the joy",
-     "hook": "Remember the joy of lazy Sundays",
-     "moments": [
-      "Playing backyard games in Swoveralls",
-      "Having a picnic with friends while wearing Swoveralls",
-      "Lounging in Swoveralls on a warm afternoon",
-      "Laughing and having water balloon fights in Swoveralls",
-      "Dancing in Swoveralls at an outdoor music festival"
-     ],
-     "music_feel": "Upbeat and carefree",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "tiktok-6c52c7c9",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This mechanism effectively evokes feelings of happiness and nostalgia, which can create a strong emotional connection with the target audience, particularly during summer and holiday seasons when they"
-   },
-   "mechanism": {
-    "emotion": "Happiness and nostalgia",
-    "fit": 0.9,
-    "format": "Aesthetic visuals with upbeat background music",
-    "hook": "Nostalgic summer memories",
-    "music_feel": "Upbeat and carefree",
-    "occasions": [
-     "Summer",
-     "Vacation",
-     "Back-to-school",
-     "Holiday seasons"
-    ],
-    "structure": "Montage of short clips",
-    "why": "The mechanism works by evoking a universal feeling of nostalgia and happiness, making it easily reusable for various brands and occasions."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "tiktok",
-   "title": "Sunny days in summer nostalgia",
-   "url": "https://www.tiktok.com/@qreachunz/video/7716449539154119950"
-  },
-  {
-   "adapted": {
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Wrap yourself in the warmth of DudeRobe",
-     "hook": "Do you remember the coziest moments with your crew?",
-     "moments": [
-      "Laughing with friends by the campfire wearing DudeRobe",
-      "Having a movie marathon in DudeRobe on a rainy day",
-      "Lounging around the house in DudeRobe on a Sunday morning",
-      "Sharing stories and making memories with friends while wearing DudeRobe"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "web-f3d8f948",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This nostalgia-driven montage mechanism could work well for our audiences who buy comfort-focused products like Defi Snacks, DudeRobe, and Swoveralls, as it evokes a sense of warmth and sentimentality"
-   },
-   "mechanism": {
-    "emotion": "Warmth and sentimentality",
-    "fit": 0.9,
-    "format": "Nostalgia-driven montage",
-    "hook": "Nostalgic memories and vintage items",
-    "music_feel": "Mellow and heartwarming",
-    "occasions": [
-     "Holidays",
-     "Special events",
-     "Anniversaries"
-    ],
-    "structure": "Mix of visuals and storytelling",
-    "why": "The mechanism of nostalgia and vintage decor can be reused by any brand to evoke warmth and sentimentality during various occasions."
-   },
-   "not_adapted": [
-    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are a popular childhood snack; Defi Snacks are available in various flavors; Defi Snacks are a comfort food",
-    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are comfortable; Swoveralls are suitable for various activities and occasions"
-   ],
-   "signals": {},
-   "source": "web",
-   "title": "Nostalgic Christmas Decorating Ideas and Memories",
-   "url": "https://www.facebook.com/groups/1985543391817716/posts/2080512532320801/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Indulge in the taste of nostalgia with Defi Snacks",
-     "hook": "Do you remember the taste of comfort?",
-     "moments": [
-      "Laughing with friends over a bag of Defi Snacks at a backyard barbecue",
-      "Family road trips with Defi Snacks as the perfect companion",
-      "Cozy nights in with a favorite Defi Snacks treat",
-      "Summer picnics with Defi Snacks as a sweet surprise",
-      "Holiday gatherings where Defi Snacks brought everyone together"
-     ],
-     "music_feel": "Mellow acoustic guitar with a hint of warmth",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Wrap yourself in the warmth of DudeRobe",
-     "hook": "Missing the cozy nights",
-     "moments": [
-      "Laughing with friends by the fireplace",
-      "Lounging around on a Sunday morning",
-      "Having a movie marathon in comfy robes",
-      "Sharing stories on a cold winter night",
-      "Enjoying a warm cup of coffee on a chilly day"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Nostalgic Comfort",
-     "cta": "Get your Swoveralls and relive the comfort",
-     "hook": "Remember when weekends felt endless?",
-     "moments": [
-      "Lazy Sundays in Swoveralls, watching cartoons",
-      "Family game nights, with Swoveralls as the coziest choice",
-      "Summer camp adventures, where Swoveralls were the favorite to pack",
-      "Rainy days spent reading, snug in Swoveralls"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "tiktok-69528b63",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgic montage format with a relatable theme and wistful music could evoke a strong emotional response from audiences, making them more likely to engage with our brand, such as Defi Snacks, Dud"
-   },
-   "mechanism": {
-    "emotion": "Wistful and warm",
-    "fit": 0.9,
-    "format": "Nostalgic montage",
-    "hook": "Relatable theme of missing a season",
-    "music_feel": "Mellow and acoustic",
-    "occasions": [
-     "Summer",
-     "End of summer",
-     "Back to school",
-     "Holiday seasons"
-    ],
-    "structure": "Series of short, nostalgic clips",
-    "why": "The mechanism of using nostalgia to evoke a sense of longing can be applied to various brands and products, especially those related to seasonal experiences or memories."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "tiktok",
-   "title": "Missing Summer: relatable summer nostalgia video",
-   "url": "https://www.tiktok.com/@digiibelle/video/7714338319957626134"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Savor the taste of nostalgia with Defi Snacks",
-     "hook": "Remember the taste of summer fun",
-     "moments": [
-      "Laughing with friends at a backyard barbecue with Defi Snacks",
-      "Road trips with Defi Snacks as the perfect companion",
-      "Family picnics where Defi Snacks bring everyone together",
-      "Late-night gatherings where Defi Snacks satisfy cravings"
-     ],
-     "music_feel": "Upbeat and carefree",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Wrap yourself in the warmth of DudeRobe",
-     "hook": "Remember those epic summer days with friends?",
-     "moments": [
-      "Laughing with buddies by the pool",
-      "Having a backyard BBQ",
-      "Road tripping to the beach",
-      "Playing outdoor games on a sunny day",
-      "Lounging in comfort after a long day"
-     ],
-     "music_feel": "Upbeat and carefree",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Nostalgic Swoveralls",
-     "cta": "Get your Swoveralls and relive the comfort",
-     "hook": "Remember the carefree days of lounging around in comfort?",
-     "moments": [
-      "Lazy Sundays in Swoveralls",
-      "Family game nights with Swoveralls on",
-      "Cozy movie nights in Swoveralls",
-      "Swoveralls at outdoor festivals",
-      "Lounging in Swoveralls by the pool"
-     ],
-     "music_feel": "Upbeat and carefree",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "web-a72ae4fd",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgic montage format with relatable summer moments and upbeat music could evoke warmth and happiness in audiences, making them more receptive to Defi Snacks, DudeRobe, and Swoveralls brands."
-   },
-   "mechanism": {
-    "emotion": "Warmth and happiness",
-    "fit": 0.9,
-    "format": "Nostalgic montage",
-    "hook": "Relatable summer moments",
-    "music_feel": "Upbeat and carefree",
-    "occasions": [
-     "Summer",
-     "Vacation",
-     "Holiday",
-     "Back-to-school"
-    ],
-    "structure": "Short clips with upbeat music",
-    "why": "The mechanism of nostalgic summer content is highly reusable as it evokes universal feelings of warmth and happiness, making it applicable to various brands and occasions."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "web",
-   "title": "Summer Nostalgia Content Ideas",
-   "url": "https://www.instagram.com/popular/summer-nostalgia-content-ideas/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Indulge in the taste of nostalgia with Defi Snacks",
-     "hook": "Remember the taste of summer",
-     "moments": [
-      "Laughing with friends at a backyard barbecue with Defi Snacks",
-      "Family road trips with Defi Snacks as a trusted companion",
-      "Summer campfires with Defi Snacks as a sweet treat",
-      "Defi Snacks at a summer festival",
-      "Defi Snacks on a picnic blanket"
-     ],
-     "music_feel": "Mellow and acoustic",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Wrap yourself in the comfort of DudeRobe",
-     "hook": "Sunkissed days and cozy nights",
-     "moments": [
-      "Lazy mornings wrapped in a DudeRobe",
-      "Summer campfires with friends",
-      "Beach trips with a DudeRobe as a quick cover-up",
-      "Lounging by the pool on a warm afternoon",
-      "Stargazing on a clear summer night"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Nostalgic Swoveralls",
-     "cta": "Revisit the joy of simple summers with Swoveralls",
-     "hook": "Lazy Sundays in Swoveralls",
-     "moments": [
-      "Childhood backyard campouts in Swoveralls",
-      "Family road trips with Swoveralls as the trusty companion",
-      "Summer nights spent gazing at the stars in cozy Swoveralls",
-      "Swoveralls-clad memories of picking wildflowers on sunny afternoons",
-      "Afternoons spent playing board games with friends all wearing Swoveralls"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T11:48:46Z",
-   "id": "web-36d44d41",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgic visual montage format with retro summer aesthetics could evoke a strong sense of wistfulness and sentimentality in audiences, making them more likely to engage with our brands like Defi "
-   },
-   "mechanism": {
-    "emotion": "Wistful and sentimental",
-    "fit": 0.9,
-    "format": "Nostalgic visual montage",
-    "hook": "Retro summer aesthetics",
-    "music_feel": "None",
-    "occasions": [
-     "Summer",
-     "Back-to-school",
-     "Holiday seasons"
-    ],
-    "structure": "Collection of nostalgic images and scenes",
-    "why": "The mechanism of evoking nostalgia through visuals can be applied to various brands and products, especially those related to summer, leisure, or retro-themed items."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "web",
-   "title": "65 Summer nostalgia ideas",
-   "url": "https://www.pinterest.com/virtualaliengirl/summer-nostalgia/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Funny Munchies",
-     "cta": "Try Defi Snacks and make your day a little brighter",
-     "hook": "I was having a crazy day, and all I wanted was a snack to turn it around",
-     "moments": [
-      "I stumbled upon Defi Snacks in my pantry",
-      "I tried one and it was love at first bite",
-      "My family and friends were all curious about the delicious smell",
-      "We ended up having an impromptu snack party"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Moments",
-     "cta": "Wrap yourself in awesome, every day",
-     "hook": "I was having the worst morning ever, until I put it on",
-     "moments": [
-      "spilling coffee all over my shirt",
-      "tripping on my cat",
-      "getting a surprise visit from my in-laws",
-      "putting on my DudeRobe and suddenly feeling like a boss",
-      "laughing at my own ridiculousness"
-     ],
-     "music_feel": "None",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-17T03:22:14Z",
-   "id": "set-aside-46932651",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This conversational tone and relatable everyday situation with an unexpected twist could work well in ads for Defi Snacks, DudeRobe, and Swoveralls, especially during winter and holiday seasons, to cr"
-   },
-   "mechanism": {
-    "emotion": "Warmth and humor",
-    "fit": 0.8,
-    "format": "A personal anecdote told in a conversational tone",
-    "hook": "A relatable everyday situation with an unexpected twist",
-    "music_feel": "None",
-    "occasions": [
-     "winter",
-     "holiday season",
-     "community-focused events"
-    ],
-    "structure": "A narrative with a clear setup, buildup, and payoff",
-    "why": "The mechanism of sharing a heartwarming, humorous story about an everyday encounter can be reused by any brand to create a sense of community and connection with their audience."
-   },
-   "not_adapted": [
-    "swoveralls: claim(s) not verifiable from the brand's catalogue or approved claims: Swoveralls are the most comfortable thing to wear"
-   ],
-   "signals": {},
-   "source": "set-aside",
-   "title": "Meeting a neighbor",
-   "url": "https://www.reddit.com/r/jobudstories/comments/1py58d7/meeting_a_neighbor/"
   }
  ],
- "judged_this_run": 36,
+ "judged_this_run": 0,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "pending": [
-  {
-   "mech": {
-    "emotion": "Sensory satisfaction and craving-driven comfort",
-    "fit": 0.88,
-    "format": "Vertical short-form cooking/process video with tight close-ups and fast cuts",
-    "hook": "First-frame money shot of the finished dish or a high-satisfaction moment (sauce pour, crispy crunch, steam) before rewinding to raw ingredients",
-    "music_feel": "Upbeat, rhythmic, syncopated with crisp percussive hits matching knife chops, si",
-    "occasions": [
-     "weeknight dinner",
-     "takeout-at-home",
-     "meal prep",
-     "date night",
-     "weekend cooking",
-     "comfort food cravings"
-    ],
-    "structure": "Teaser payoff -> ingredient flash -> prep steps -> cooking action -> sauce assembly -> final glistening close-up -> bite/texture pull",
-    "why": "The teaser-to-process-to-payoff sensory structure works for any physical product by swapping ingredients for brand elements and the final dish for the result."
-   },
-   "ref": {
-    "id": "youtube-8ee81779",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack crunch ASMR close up"
-    },
-    "signals": {
-     "comments": 896,
-     "likes": 239633,
-     "views": 10798562
-    },
-    "source": "youtube",
-    "text": "Crispy Sweet And Sour Pork",
-    "title": "Crispy Sweet And Sour Pork",
-    "url": "https://www.youtube.com/watch?v=CTYPUmcA3zI"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Tactile satisfaction, calm, sensory relief",
-    "fit": 0.92,
-    "format": "Macro close-up slow-motion product ASMR short",
-    "hook": "Extreme close-up of a textured edge with fingers poised to break, promising a crisp, satisfying snap",
-    "music_feel": "Near-silent or minimal ambient bed with hyper-clear, high-fidelity snap/crunch A",
-    "occasions": [
-     "product launches",
-     "unboxings",
-     "self-care campaigns",
-     "holiday gift guides",
-     "stress-relief content",
-     "treat-yourself moments"
-    ],
-    "structure": "Still product shot → hand enters and positions → slow-motion break/snap → lingering sound and crumbles, built to loop",
-    "why": "Any physical brand can swap the object for their own breakable, sealable, or textured product and keep the same slow-motion ASMR payoff."
-   },
-   "ref": {
-    "id": "youtube-5e8e62f2",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "slow motion chocolate bite sound"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 140,
-     "views": 31857
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Most Satisfying Chocolate Bar Snap Ever | Slow Motion ASMR #asmrsounds #foodasmr #satisfying #food",
-    "url": "https://www.youtube.com/watch?v=pprdjgqstGw"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Tingly, cozy relaxation and sensory satisfaction",
-    "fit": 0.9,
-    "format": "Macro close-up ASMR video focused on extreme texture detail and amplified sound",
-    "hook": "The crunch-and-melt contrast: a hard shell breaking into creamy softness, delivered through soft chewing ASMR triggers",
-    "music_feel": "Soft ambient café instrumental, low-fi and unobtrusive, with binaural mouth soun",
-    "occasions": [
-     "late-night wind-down",
-     "focus or study sessions",
-     "stress relief",
-     "hot-weather cooling cues",
-     "rainy-day comfort",
-     "self-care moments"
-    ],
-    "structure": "Open on texture detail → amplified bite/crunch → slow melt close-up → repeat with slight variation, all under a quiet ambient bed with zero dialogue",
-    "why": "Texture-contrast ASMR with an ambient mood bed is a transferable sensory mechanism that works for food, beauty, packaging, or fabric content."
-   },
-   "ref": {
-    "id": "youtube-55e6c123",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "slow motion chocolate bite sound"
-    },
-    "signals": {
-     "comments": 2,
-     "likes": 142,
-     "views": 36109
-    },
-    "source": "youtube",
-    "text": "Enjoy a hyper-realistic ice cream ASMR experience featuring crunchy chocolate shell bites, creamy melting texture, and satisfying close-up eating sounds. Relax with soft chewing, gentle ambient café b",
-    "title": "🍦 Ice Cream ASMR – Crunchy Chocolate Bite & Creamy Melt",
-    "url": "https://www.youtube.com/watch?v=cMtZjr11U5E"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Sensory satisfaction, cozy indulgence, and ASMR-driven relaxation",
-    "fit": 0.92,
-    "format": "Macro slow-motion close-up of a solid object being cracked open to reveal a molten or flowing interior, paired with cris",
-    "hook": "The anticipatory moment just before the break, where the viewer waits for the shell to split and the inside to spill out",
-    "music_feel": "Mellow lo-fi or minimal ambient with pronounced crisp sound effects (crack, drip",
-    "occasions": [
-     "late-night wind-down",
-     "study or focus background",
-     "rainy-day comfort",
-     "self-care rituals",
-     "treat-yourself moments",
-     "cold-weather coziness"
-    ],
-    "structure": "Still subject → tool/hand contact → slow-motion fracture → interior reveal and flow → lingering texture shot (loopable)",
-    "why": "The break-and-reveal mechanism transfers to any product with a hidden interior, layered texture, or satisfying transformation, making it reusable across food, beauty, tech, and lifestyle brands."
-   },
-   "ref": {
-    "id": "youtube-7c3be50a",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "slow motion chocolate bite sound"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 91,
-     "views": 14166
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Lava Brownie Break in Slow Motion | Molten Chocolate ASMR #asmrsounds #relaxing #foodasmr",
-    "url": "https://www.youtube.com/watch?v=qFTJwbS_6A4"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Satisfying calm, sensory indulgence, and gentle anticipation.",
-    "fit": 0.92,
-    "format": "Vertical short-form ASMR close-up: gloved hands unwrap and bite a product against a clean studio background, emphasizing",
-    "hook": "Immediate crisp wrapper crinkle or glove snap in the first second, promising a satisfying sensory trigger before the product is fully revealed.",
-    "music_feel": "Near-silent or minimal ambient bed with dominant high-fidelity Foley: wrapper cr",
-    "occasions": [
-     "stress relief",
-     "bedtime wind-down",
-     "study focus",
-     "afternoon treat",
-     "holiday gifting",
-     "product launch",
-     "seasonal snacking"
-    ],
-    "structure": "Unwrap (visual + crinkle audio) → close-up reveal → bite/crunch (audio peak) → chew/satisfaction, designed to loop seamlessly.",
-    "why": "The mechanism isolates universal sensory triggers—unwrap, reveal, bite—so any packaged product can swap the subject while keeping the same high-retention ASMR loop."
-   },
-   "ref": {
-    "id": "youtube-49c8e9f8",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "slow motion chocolate bite sound"
-    },
-    "signals": {
-     "comments": 1,
-     "likes": 71,
-     "views": 12605
-    },
-    "source": "youtube",
-    "text": "Get ready for a satisfying ASMR experience with Snickers Almond! Watch as I unwrap this crunchy, chocolatey bar with crisp glove sounds and a clean studio setup. This is perfect for chocolate lovers a",
-    "title": "Snickers Almond ASMR 🍫 | Satisfying Chocolate Unwrap & Bite Sounds #Shorts",
-    "url": "https://www.youtube.com/watch?v=9c6U0Qcsnok"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Satisfying sensory anticipation, comfort, and relaxation",
-    "fit": 0.95,
-    "format": "Vertical short-form video with extreme close-up macro shots of a textured object being manipulated, zero dialogue, sound",
-    "hook": "Text overlay naming the sensory experience (e.g., 'ASMR', 'Gooey & Crunchy') paired with the first frame of a satisfying break, tear, or crunch",
-    "music_feel": "No traditional music; crisp, amplified organic sound design (crunch, squish, sna",
-    "occasions": [
-     "late-night wind-down",
-     "study or focus sessions",
-     "snack or break time",
-     "stress relief",
-     "cozy indoor seasons"
-    ],
-    "structure": "Single continuous or tightly cut sequence: anticipation (holding/touching) → trigger (breaking/crunching) → release (eating/using), designed to loop seamlessly",
-    "why": "The mechanism is texture-first sound and visuals, so any brand can swap the cookie for their product’s tactile moment—unboxing, pouring, applying, snapping—and keep the same ASMR hook and loopable str"
-   },
-   "ref": {
-    "id": "youtube-e099bc07",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "slow motion chocolate bite sound"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 35,
-     "views": 5256
-    },
-    "source": "youtube",
-    "text": "Close-up ASMR of a chocolate chip cookie being broken in half 🍪✨",
-    "title": "Chocolate Chip Cookie Crunch ASMR 🍪 Gooey & Crunchy Bites #shorts",
-    "url": "https://www.youtube.com/watch?v=glPjeU-wTNQ"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Satisfying, empowering, curiosity-driven",
-    "fit": 0.92,
-    "format": "Vertical screen-record tutorial with quick before/after reveal and text overlays",
-    "hook": "A plain product slide transforms into a stunning one in seconds, teased with a 'trick' promise",
-    "music_feel": "Clean, upbeat corporate-pop or lo-fi with crisp click/whoosh sound effects synce",
-    "occasions": [
-     "product launches",
-     "conference season",
-     "back-to-school",
-     "quarterly business reviews",
-     "new-year planning"
-    ],
-    "structure": "Boring default state → 3–4 rapid on-screen steps → dramatic after reveal → call to action",
-    "why": "The before/after tutorial mechanism works for any software, design, or life-hack topic regardless of industry."
-   },
-   "ref": {
-    "id": "youtube-977e8c76",
-    "scout": {
-     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
-     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
-     "lane": "transfer",
-     "parent": "",
-     "query": "dynamic product visual montage"
-    },
-    "signals": {
-     "comments": 83,
-     "likes": 23163,
-     "views": 971890
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "PowerPoint trick to make a stunning product introduction slide✨💻 #powerpoint #microsof #tutorial al",
-    "url": "https://www.youtube.com/watch?v=NYyUo3KZGL4"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity and visual satisfaction; the viewer leans in to see the transformation",
-    "fit": 0.9,
-    "format": "Vertical short-form BTS/process video (Shorts/Reels/TikTok) contrasting a bland setup with a polished final shot using q",
-    "hook": "A direct, contrarian statement naming a common pain point: “Nobody likes a boring product shot…”",
-    "music_feel": "Rhythmic, beat-driven instrumental or lo-fi track with tight sound design (click",
-    "occasions": [
-     "product launches",
-     "holiday campaigns",
-     "back-to-school",
-     "summer sales",
-     "brand awareness",
-     "evergreen behind-the-scenes content"
-    ],
-    "structure": "Hook statement → fast montage of raw/boring setup → lighting/camera tweaks → satisfying before-and-after reveal → brand tag or CTA.",
-    "why": "The mechanism uses a universal pain-point hook and a before/after visual transformation that any brand can apply to any product or service."
-   },
-   "ref": {
-    "id": "youtube-f2d38a87",
-    "scout": {
-     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
-     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
-     "lane": "transfer",
-     "parent": "",
-     "query": "dynamic product visual montage"
-    },
-    "signals": {
-     "comments": 46,
-     "likes": 10809,
-     "views": 438965
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Nobody likes a boring product shot… #cinematography #photography #filmmaking #behindthescenes",
-    "url": "https://www.youtube.com/watch?v=e0r2s9EPdlA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Hype, urgency, and dopamine-driven excitement",
-    "fit": 0.92,
-    "format": "Rapid-fire multi-clip montage compilation",
-    "hook": "First snappy cut synced to a beat drop that signals high speed and variety",
-    "music_feel": "Upbeat, driving, percussive electronic or pop track with clear downbeats for cut",
-    "occasions": [
-     "product launches",
-     "Black Friday / Cyber Monday",
-     "holiday shopping",
-     "back-to-school",
-     "new collection drops",
-     "grand openings",
-     "flash sales"
-    ],
-    "structure": "A chain of 1–3 second commercial snippets cut on the music’s beat, with quick transitions, minimal or no voiceover, and a final brand/product flash or CTA",
-    "why": "The mechanism depends on tempo, visual variety, and rhythmic editing rather than any specific category, so any brand can substitute its own clips and still trigger the same high-energy response."
-   },
-   "ref": {
-    "id": "youtube-5cdbc9af",
-    "scout": {
-     "angle": "Rapid‑changing visual montage – flash cuts of flavors, textures and colors like Swoveralls’ dynamic ads",
-     "angle_key": "rapid changing visual montage flash cuts of flavors textures and colors like swoveralls dy",
-     "lane": "transfer",
-     "parent": "",
-     "query": "dynamic product visual montage"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 0,
-     "views": 59
-    },
-    "source": "youtube",
-    "text": "This fast‑paced montage stitches together a wide range of different commercial clips with snappy transitions and upbeat rhythm.",
-    "title": "High‑Energy Multi‑Ad Montage Compilation ⚡ #AdMontage #PromoCompilation",
-    "url": "https://www.youtube.com/watch?v=HVVBMBUj9ak"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Nostalgic freedom mixed with quiet, mature pride—longing for past lightness but ",
-    "fit": 0.92,
-    "format": "Long-form personal archive post: a dated \"X years of [lifestyle]\" reflection that contrasts a past constrained era with ",
-    "hook": "A high-specificity time claim (\"15+ years\") paired with an unexpected role (\"helicopter pilot\") and an extreme constraint (\"21L / 35L backpack\") that creates in",
-    "music_feel": "Warm acoustic fingerpicking or soft electric piano, steady mid-tempo, reflective",
-    "occasions": [
-     "brand anniversary",
-     "New Year resolutions",
-     "moving or relocation seasons",
-     "back-to-work or back-to-school",
-     "sustainability or Earth Day",
-     "gift guides",
-     "product longevity campaigns"
-    ],
-    "structure": "Origin story (how it started) → peak constraint era (what life was like) → present-day evolution (how it changed with marriage, house, hobbies) → philosophy (intentional ownership, not deprivation) → ",
-    "why": "The mechanism is a timeline-plus-constraint framework that any brand can adapt to show heritage, evolving customer needs, and proof of durability or intentionality without being tied to travel or mini"
-   },
-   "ref": {
-    "id": "archive-a256d009",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack pack challenge"
-    },
-    "signals": {
-     "comments": 81,
-     "upvotes": 672
-    },
-    "source": "archive",
-    "text": "Over 15 years ago, I got rid of everything I owned that wouldn't fit into a 35L backpack and my old issued 80L seabag. It was an outstanding way to live—it presented minor challenges, but it freed up funds, since I didn't have room for more stuff. I was single, traveling for work as a helicopter pilot, and it was great. I guess I was now a \"minimalist.\" To be fair, I didn't come up with the idea myself: it came from an article by Andrew Hyde, a traveling tech consultant who at the time claimed to own only 15 things. In that traveling-pilot life, it was genuinely nice to know I had all of my belongings with me. I was free. Home truly was where I made it.\n\nI still believe in the concept, but now—married, with a house, and with hobbies that require some tools and gear—I have more stuff. I don't have anything in storage or boxed up in a basement; if I own it, I use it. In fact, I can fit eve",
-    "title": "The OneBagging Rotorhead: 15+ years of onebagging as a helicopter pilot (21L, full list)",
-    "url": "https://www.reddit.com/r/onebag/comments/1vf7cyy/the_onebagging_rotorhead_15_years_of_onebagging/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful urgency and indulgent decision-making; taps into nostalgia and the satis",
-    "fit": 0.95,
-    "format": "Interactive combo-builder short: a scenario-driven \"pick one from each row\" menu where viewers assemble their ideal bund",
-    "hook": "Immersive first-person scenario with urgency (\"You just walked in with ONE mission\") plus alert emoji, turning a routine errand into a high-stakes challenge.",
-    "music_feel": "Fast, upbeat, rhythmic track with quick cuts synced to the beat; energetic but n",
-    "occasions": [
-     "late-night cravings",
-     "road trips",
-     "game day",
-     "movie nights",
-     "study sessions",
-     "post-workout refuel",
-     "party prep",
-     "summer travel"
-    ],
-    "structure": "Set the scene and mission -> display categorized rows/options -> instruct viewer to select one per category -> end with comment-bait question asking for their combo.",
-    "why": "The \"build your perfect run\" mechanic is category-agnostic, letting any brand swap in their own product rows to drive comments and personalization."
-   },
-   "ref": {
-    "id": "youtube-1ce55f88",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack pack challenge"
-    },
-    "signals": {
-     "comments": 8,
-     "likes": 21,
-     "views": 2929
-    },
-    "source": "youtube",
-    "text": "You just walked into a gas station with ONE mission… build the perfect snack run! 🚨🍫 Pick ONE from each row and create your ultimate combo. Chips, candy, drinks and hot food — what are you grabbing? 👀",
-    "title": "BUILD YOUR PERFECT GAS STATION SNACK RUN! 🚨🍫 #snacks #food #foodchallenge #gasstation #shorts",
-    "url": "https://www.youtube.com/watch?v=ZWvLMBNzjmI"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Whimsical celebration mixed with FOMO and community inclusivity",
-    "fit": 0.92,
-    "format": "Limited-time seasonal event announcement / content drop shared to a community forum",
-    "hook": "Invitation to a cute-character “party” with exclusive, temporary content",
-    "music_feel": "Bright, bouncy, major-key festival or party music with playful, whimsical instru",
-    "occasions": [
-     "product launches",
-     "seasonal events",
-     "limited-time modes",
-     "creator tool updates",
-     "accessibility announcements",
-     "brand anniversary celebrations"
-    ],
-    "structure": "Headline hook → emotional premise (adorable mascots) → bullet list of new tangible goods (cars, track, accessibility, creator props, horns) → teaser for deeper breakdown",
-    "why": "The cute-character party plus exclusive temporary content plus community tools formula is subject-agnostic and works for any brand with collectibles, seasonal drops, or user-generated content."
-   },
-   "ref": {
-    "id": "archive-ead53eef",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack pack challenge"
-    },
-    "signals": {
-     "comments": 71,
-     "upvotes": 141
-    },
-    "source": "archive",
-    "text": "# Join the Horizon Mascot Party in Forza Horizon 6\n\n10 August 2026**- Playground Games**\n\nGet ready to appreciate those adorable little mascots found all over Forza Horizon 6 with the latest series update, Horizon Mascot Party!\n\nExperience this fun-filled celebration while behind the wheel of **3 new-to-Horizon cars**, including the 1970 Honda N600, at the new temporary **Evolving World Edamame Time Attack Circuit** that's available just for Horizon Mascot Party. This update also introduces support for **American and British Sign Language** in cinematics, and creators can include their favorite mascots in their races and garage layouts with new props in **EventLab**.\n\nWhat's more, for those of you who need a new **Car Horn**, two more have been added, including a **Mascot Car Horn and Fus-Roh-Dah**, inspired by a game we all know and love.\n\nBefore we jump into the update breakdown, we've",
-    "title": "Join the Horizon Mascot Party in Forza Horizon 6",
-    "url": "https://www.reddit.com/r/forza/comments/1vkqpyw/join_the_horizon_mascot_party_in_forza_horizon_6/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful, satisfying, and nostalgic; the tactile act of choosing and filling crea",
-    "fit": 0.9,
-    "format": "Vertical short-form video showing a hands-on DIY/customization station at a physical retail location, with close-ups of ",
-    "hook": "A participatory 'build your own' offer tied to a specific place, using an exclamation and emojis to signal immediacy and fun.",
-    "music_feel": "Bright, bouncy, upbeat instrumental with crisp percussive sounds (pizzicato, pop",
-    "occasions": [
-     "weekend mall trips",
-     "holiday gifting",
-     "back-to-school treats",
-     "family outings",
-     "date ideas",
-     "last-minute gift stations"
-    ],
-    "structure": "Hook (location + activity) → quick montage of choosing and adding items → sealing the container → reveal of the finished personalized product → location and call to action.",
-    "why": "The 'build your own branded container' mechanism is product-agnostic and turns any in-store activation into tactile, shareable short-form content."
-   },
-   "ref": {
-    "id": "youtube-c6b503dc",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack pack challenge"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 2,
-     "views": 150
-    },
-    "source": "youtube",
-    "text": "BUILD YOUR OWN APOLLO SNACK CANISTER AT MID VALLEY MEGAMALL! 🍫📦✨",
-    "title": "Apollo now in Mid Valley",
-    "url": "https://www.youtube.com/watch?v=QImmHJKNIao"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Rambling, unpolished vulnerability; proud but still struggling, which feels more",
-    "fit": 0.9,
-    "format": "Long-form personal testimony repurposed as short-form storytime, justified by a platform-native \"I tried to reply but co",
-    "hook": "Meta frustration about being blocked from posting a long comment, paired with an extreme transformation metric",
-    "music_feel": "Lo-fi, mellow, conversational vlog track—steady and intimate, not motivational o",
-    "occasions": [
-     "January resolutions",
-     "post-holiday reset",
-     "back-to-routine season",
-     "summer prep",
-     "maintenance or plateau content"
-    ],
-    "structure": "Reason for posting → identity stats and proof → current daily routine → diet philosophy → the unsolved maintenance struggle → one specific product example",
-    "why": "The mechanism is a permission structure for long, specific, slightly disorganized storytelling that builds trust through a relatable \"I had to share this anyway\" frame, reusable for any transformation"
-   },
-   "ref": {
-    "id": "archive-95ef930e",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack pack challenge"
-    },
-    "signals": {
-     "comments": 16,
-     "upvotes": 41
-    },
-    "source": "archive",
-    "text": "I tried to reply to another post with this information - they were asking about calorie count and stuff. It wouldn’t let me post it even after resetting the app and I’d written so much I had to share lol. It’s long, somewhat rambling, and kinda disorganized, fyi. \n\n——————————————————————————————\n\n5’3”, 41F, 116lbs, 15.3% body fat, I’ve lost 185lbs\n\nI am extremely active so my TDEE is 2600. I weigh lift/functional strength train 6x a week and do 45min of cardio 6x a week. My job is very active so I get around 35k steps 5 days a week and aim for 7k steps for the days I’m off. \n\nI’ve been eating a whole food diet for 2 years now and I try to avoid simple carbs and added sugar. It can be difficult to eat enough to maintain because healthy whole foods are lower in calories but higher in fiber so I fill up fast. For breakfast, I have Greek yogurt with 30g NuTrail granola (no added sugar, low c",
-    "title": "My experience in weight loss - I’ve lost 185lbs",
-    "url": "https://www.reddit.com/r/PetiteFitness/comments/1rjt8qg/my_experience_in_weight_loss_ive_lost_185lbs/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Awkward amusement, social tension, and surprise.",
-    "fit": 0.9,
-    "format": "Vertical street-interview short: creator approaches strangers in a public place with an unusual request or challenge, ca",
-    "hook": "A bold, slightly absurd ask made directly to a stranger on camera (e.g., \"Bring Your Own Bag\"), framed with a shocked emoji to promise an unexpected reaction.",
-    "music_feel": "Light, quirky, fast-paced comedy track with a sudden stop or record-scratch beat",
-    "occasions": [
-     "Earth Day / sustainability launches",
-     "Back-to-school",
-     "Holiday shopping",
-     "Plastic-ban announcements",
-     "Community clean-up events",
-     "Any brand challenge or dare campaign"
-    ],
-    "structure": "Approach → Pose the challenge → Capture the stranger's real-time confusion/refusal/compliance → Punchline or twist → Loop-friendly CTA.",
-    "why": "The street-reaction challenge format is subject-agnostic and can be adapted to any product, cause, or seasonal prompt by simply changing the ask."
-   },
-   "ref": {
-    "id": "youtube-b4488cb3",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack pack challenge"
-    },
-    "signals": {
-     "comments": 349,
-     "likes": 378661,
-     "views": 7651244
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "US Viral's Bring Your Own Bag 😳 In Street's Of Indore ! #shorts",
-    "url": "https://www.youtube.com/watch?v=bQOOHb9GEI0"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Solidarity, relief, and vulnerability—turning anxiety into shared experience",
-    "fit": 0.92,
-    "format": "First-person \"what I wish I knew\" long-form advice post with photo documentation, personal context, and explicit disclai",
-    "hook": "I found threads like this insanely helpful during panicked Google searches, so I’m sharing my 1-month update to help someone else feel less alone",
-    "music_feel": "Intimate, lo-fi acoustic or soft piano; steady, confessional, low-energy backgro",
-    "occasions": [
-     "Post-purchase onboarding",
-     "Aftercare or recovery education",
-     "New-user anxiety moments",
-     "Milestone anniversaries",
-     "Seasonal transitions",
-     "Crisis or \"what to expect\" searches"
-    ],
-    "structure": "Helpful-intent hook → personal context and disclaimers → numbered tips/observations → photo proof → community call-to-action",
-    "why": "The mechanism is a relatable insider’s honest guide with caveats and visual proof, which any brand can adapt to educate and build trust without sounding like an ad."
-   },
-   "ref": {
-    "id": "archive-0275163e",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack pack challenge"
-    },
-    "signals": {
-     "comments": 3,
-     "upvotes": 23
-    },
-    "source": "archive",
-    "text": "Hey y'all! I found these kinds of threads to be insanely helpful in preparation for and during my recovery, so I wanted to throw some of my experiences in with some photos to help, and add a little content to the panicked google searches. Hopefully someone sees this and finds some solidarity or a good tip!! Sorry this is insanely long but it's all fresh so I wanted to be thorough.\n\n*CAVEAT: I am 30 y/o, able-bodied, pretty active, financially okay, and had small titties to start. I understand that the advice and experiences below will not be universal nor is it from a medical professional, and I implore that you understand that too. Our stories and experiences are some of the most valuable things we can offer, especially in a community that does not have enough specified medical attention on the whole (though there is a lot of public attention!). Feel free to comment your personal experi",
-    "title": "Too Many Pieces of Advice and Observations at 1 month post DI w/ grafts (later photos sometimes icky/gorey, proceed with caution)",
-    "url": "https://www.reddit.com/r/TopSurgery/comments/1r1fxc1/too_many_pieces_of_advice_and_observations_at_1/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Rebellious cleverness and smug satisfaction; the viewer feels let in on a secret",
-    "fit": 0.9,
-    "format": "Vertical short-form contrarian tutorial / product hack",
-    "hook": "On-screen text or spoken command “Don’t listen to the box!” that directly contradicts package instructions and creates an immediate curiosity gap",
-    "music_feel": "Playful, mischievous upbeat track with a sharp beat drop timed to the moment the",
-    "occasions": [
-     "birthdays",
-     "holiday gatherings",
-     "treat-yourself moments",
-     "back-to-school snacks",
-     "weekend baking"
-    ],
-    "structure": "Show the standard boxed instructions (the expected way) → creator deliberately ignores them and demonstrates an alternative method → close-up reveal of the finished cake → satisfying payoff (slice or ",
-    "why": "The “ignore the instructions” framework is category-agnostic, letting any brand position its product as a smarter workaround to default expectations."
-   },
-   "ref": {
-    "id": "youtube-9094e94b",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "custom snack box DIY TikTok"
-    },
-    "signals": {
-     "comments": 8927,
-     "likes": 1295627,
-     "views": 24009000
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Don’t listen to the box! Credit to theotherkendric on TikTok #cake",
-    "url": "https://www.youtube.com/watch?v=SYxj_YuStDA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Guilt-free aspiration: wanderlust made practical, inclusive, and purposeful",
-    "fit": 0.9,
-    "format": "Curated top-N listicle with an accessible-alternative hook and segmented audience framing",
-    "hook": "Names a desirable but out-of-reach experience (safari/Jane Goodall), then positions the list as the ethical, affordable, local alternative",
-    "music_feel": "Warm, light, cinematic acoustic/indie-pop with a gentle sense of discovery and o",
-    "occasions": [
-     "Travel planning",
-     "Gift guides",
-     "Sustainability/Earth moments",
-     "Family weekend content",
-     "Back-to-school/education",
-     "Holiday wishlists"
-    ],
-    "structure": "Barrier/aspiration gap → purpose-driven justification (conservation/ethics) → \"for everyone\" audience segmentation → curated recommendations",
-    "why": "The barrier-to-accessible-alternative listicle structure transfers to any category where desire outpaces budget, access, or expertise."
-   },
-   "ref": {
-    "id": "archive-9cf85dac",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own snack pack challenge"
-    },
-    "signals": {
-     "upvotes": 8
-    },
-    "source": "archive",
-    "text": "Not all of us can jet off on safaris or pretend to be Jane Goodall on a gorilla adventure. If that’s you but you still dream of animal encounters, then one of these top-ranked zoos in the world needs to be on your travel itinerary. \n\nThere are few better ways to see exotic creatures ethically and safely than to visit a zoo. Your visit often also supports conservation efforts, whether that’s breeding programs to repopulate endangered species, revitalizing habitats that have been damaged by natural disasters or human interference, or fighting animal trafficking.  \n\nThere’s a zoo for everyone, too. While this is hardly a complete list of the best zoos in the world, it does include some of our favorites, whether you’re looking for educational programs for the kids, a chance to come face-to-face with your favorite critter, or you simply can’t say no to getting up close and personal with the a",
-    "title": "15 Best Zoos Around the World You Need to Visit",
-    "url": "https://www.reddit.com/r/zoophotos/comments/1s821ao/15_best_zoos_around_the_world_you_need_to_visit/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Cozy satisfaction, childlike wonder, tactile calm, and pride in handmade craftsm",
-    "fit": 0.92,
-    "format": "Vertical short-form DIY/making video showing step-by-step assembly of a miniature scene from humble materials, ending wi",
-    "hook": "Unexpected material transformation — a familiar, desirable place built from plain cardboard, creating immediate curiosity about how it will look finished.",
-    "music_feel": "Light, whimsical, plucky acoustic or lo-fi beat with soft percussive taps matchi",
-    "occasions": [
-     "Back-to-school",
-     "Holiday gift guides",
-     "Earth Day / sustainability campaigns",
-     "Product launches",
-     "Unboxing or packaging reveals",
-     "Rainy-day activity content",
-     "Brand anniversary or behind-the-scenes"
-    ],
-    "structure": "Raw materials → cutting/shaping → assembly → detailing/painting → miniature product placement → final aesthetic reveal (often with a hand entering frame for scale).",
-    "why": "The mechanism relies on universal visual satisfaction—transforming ordinary materials into a detailed miniature world—which any brand can adapt to showcase products, packaging, or processes without de"
-   },
-   "ref": {
-    "id": "youtube-8d171412",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "custom snack box DIY TikTok"
-    },
-    "signals": {
-     "likes": 11084,
-     "views": 990054
-    },
-    "source": "youtube",
-    "text": "#shorts #viral #diy #diycardboardcraft #cardboard #bakery #diybakery #fyp #diydonutshop #donuts #shop #preppy #aesthetic #craft #tiktok",
-    "title": "cardboard bakery #shorts #fyp #cardboardcraft",
-    "url": "https://www.youtube.com/watch?v=SAruBEcAIHE"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Bittersweet gratitude, humble nostalgia, and community appreciation",
-    "fit": 0.92,
-    "format": "Developer blog / patch notes article opened with a personal, conversational letter from the team before the technical de",
-    "hook": "A direct address that announces a major ending ('final patch notes') then immediately walks it back with self-aware humor ('Well, that's a bit of a fib')",
-    "music_feel": "Warm, reflective, slightly melancholic acoustic or soft piano with a hopeful, un",
-    "occasions": [
-     "product finales",
-     "last major updates",
-     "year-in-review",
-     "anniversaries",
-     "feature retirements",
-     "brand farewells",
-     "season endings"
-    ],
-    "structure": "Human opener → behind-the-scenes stats and shared memories (bugs, typos, overnight shifts, studio snacks) → 'All for you' player dedication → transition to dense technical notes",
-    "why": "The mechanism of framing dry technical updates with a human, self-deprecating 'from the team' letter makes any announcement feel like a shared milestone rather than a changelog."
-   },
-   "ref": {
-    "id": "archive-3b94a57a",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "seasonal snack visual effects"
-    },
-    "signals": {
-     "comments": 621,
-     "upvotes": 2721
-    },
-    "source": "archive",
-    "text": "Source: https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0\n\n---\n\nBefore we dig into our final slate of patch notes (which is over 17,000 words...), a message from the Destiny 2 Dev Team:\n\nHey, all. Welcome to our final patch notes article for Destiny 2. Well, that's a bit of a fib. We'll still have a few maintenance patches and smaller hotfixes after today... but this is our final *major* patch for Destiny 2.\n\nIt's been an incredible ride. Thousands of patch notes shipped. A ridiculous amount of bugs squashed (released AND unreleased). Hundreds of typos fixed after publish (our bad...). Countless hours in triage meetings looking to do what's best by our players. Years of overnight shifts in the BNOC (formerly DOC). All for you.\n\nThere were a few things that were unrelated... like emails about snacks missing from the studio kitchen or messages to our IT team apologizing for for",
-    "title": "Destiny 2 Update 9.7.0",
-    "url": "https://www.reddit.com/r/DestinyTheGame/comments/1u14dbj/destiny_2_update_970/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Calm satisfaction, tactile comfort, and orderly anticipation",
-    "fit": 0.92,
-    "format": "POV \"make with me\" / restock ASMR short-form video",
-    "hook": "Empty container plus the promise of filling it, paired with crisp ASMR trigger sounds and satisfying visual organization",
-    "music_feel": "Muted lo-fi or ambient bed with amplified crisp ASMR textures (crinkles, clinks,",
-    "occasions": [
-     "back-to-school",
-     "holiday gifting",
-     "party prep",
-     "self-care Sunday",
-     "New Year organization",
-     "picnic season",
-     "movie night",
-     "Ramadan prep"
-    ],
-    "structure": "Start with empty vessel → show items one by one → place each item methodically with close-up sound focus → final sealed or reveal shot",
-    "why": "The empty-vessel-to-full-reveal ASMR restock mechanism works for any physical product category because it sells the feeling of preparation and order, not the specific items."
-   },
-   "ref": {
-    "id": "youtube-4afe5c38",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "custom snack box DIY TikTok"
-    },
-    "signals": {
-     "comments": 15,
-     "likes": 1214,
-     "views": 32238
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "make a snackle box with me #snacks #snacklebox #asmr #asmrsounds #snackrestock #restock #satisfying",
-    "url": "https://www.youtube.com/watch?v=A2v2ij31Fcs"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Anticipatory FOMO mixed with neighborly helpfulness and local pride.",
-    "fit": 0.92,
-    "format": "Weekly curated local events roundup presented as a scannable text list with date headers, bolded event titles, one-line ",
-    "hook": "Find your Fun in [Place] this week [date range] — positioned as a local insider tip from a named curator.",
-    "music_feel": "Upbeat, eclectic, community-radio energy — indie, jam-band, or lively acoustic s",
-    "occasions": [
-     "Weekly weekend guide",
-     "Event promotion",
-     "Local discovery series",
-     "Seasonal activity roundup",
-     "Community engagement post"
-    ],
-    "structure": "Intro line with curator identity and radius → emoji category key → chronological date blocks → bold event name + venue + 1-2 sentence sensory description → closing question asking for missing events.",
-    "why": "The mechanism is a reusable curation format where a trusted local voice distills a week of happenings into a scannable list that drives comments and repeat engagement."
-   },
-   "ref": {
-    "id": "archive-cb0a25e9",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "seasonal snack visual effects"
-    },
-    "signals": {
-     "upvotes": 8
-    },
-    "source": "archive",
-    "text": "Dallas from FunScout with this weeks happenings roughly 5 miles from downtown Albany. 🎶🍻🎤🖼️\n\nOf course there is a lot more happening around the capital region outside of downtown which you can check on FunScout if you don't mind traveling a bit further. Did I miss something? Please share in the comments!\n\n📍 Thu, Jul 16\n\n**Benson Boone: Wanted Man Tour 2026 — MVP Arena**\nExpect a high-energy concert as Benson Boone brings his chart-topping hits and powerful stage presence to fans for a memorable arena show.\n\n**Alive at Five: Pigeons Playing Ping Pong — Albany**\nClosing out a six-week free summer series, Pigeons Playing Ping Pong deliver an energetic, improvisational jam-band set full of dancing, singalongs, and lively fan interaction.\n\n**Alive at Five: THE NOLANAUTS, PIGEONS PLAYING PING PONG — Albany**\nThe Nolanauts kick off Funk & Jam Night with punchy horns, deep grooves, and lively Ne",
-    "title": "Find your Fun in Albany this week (7/16-7/19)",
-    "url": "https://www.reddit.com/r/Albany/comments/1uy8amg/find_your_fun_in_albany_this_week_716719/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Thoughtful, personal, affordable luxury — the feeling of sending a curated, cust",
-    "fit": 0.92,
-    "format": "Vertical short-form product unboxing / pack-with-me reveal (hands-only or POV), fast-cut, satisfying packaging assembly ",
-    "hook": "Direct question combining price + bonus: \"murah\" (affordable) + \"bonus kartu ucapan aesthetic dan custom foto\" — a value-first curiosity gap before showing the ",
-    "music_feel": "Lo-fi / chill acoustic or trending aesthetic TikTok audio — soft, cozy, slightly",
-    "occasions": [
-     "birthdays",
-     "anniversaries",
-     "Valentine's Day",
-     "graduation",
-     "thank-you gifts",
-     "long-distance care packages",
-     "holidays",
-     "any gifting season"
-    ],
-    "structure": "Tease the offer → open the box → close-up of snacks + aesthetic card + custom photo insert → satisfying close/seal → CTA overlay/voiceover to visit TikTok shop.",
-    "why": "The mechanism is a value-first hook plus an aesthetic unboxing reveal with a customizable insert, which any brand can layer over physical products to make shipping feel like a gift."
-   },
-   "ref": {
-    "id": "youtube-439039a5",
-    "scout": {
-     "angle": "Build‑Your‑Own flavor pack challenge",
-     "angle_key": "build your own flavor pack challenge",
-     "lane": "proven",
-     "parent": "",
-     "query": "custom snack box DIY TikTok"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 127,
-     "views": 204
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Snack box murah bonus kartu ucapan aesthetic dan custom foto? cek tiktok @ojolalisnack",
-    "url": "https://www.youtube.com/watch?v=xiUuJjGOknw"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Quiet anxiety met with calm, non-judgmental empathy and gentle authority.",
-    "fit": 0.92,
-    "format": "First-person, scene-setting social caption or long-form post that opens with a cinematic moment of vulnerability, then p",
-    "hook": "It usually begins with a small pause in conversation — a consultation room, a distracted patient, a doctor’s mention of elevated sugar, and everything else fadi",
-    "music_feel": "Sparse, warm ambient piano or acoustic texture with slow tempo and space between",
-    "occasions": [
-     "health diagnosis moments",
-     "maternal health awareness",
-     "new parent or pregnancy content",
-     "seasonal wellness campaigns",
-     "lifestyle-change or new-beginning moment"
-    ],
-    "structure": "Atmospheric scene → emotional identification (confusion, worry, self-blame) → direct address to the reader’s search intent → gentle normalization/reassurance → educational transition.",
-    "why": "The mechanism works because it witnesses the customer’s anxiety, normalizes the problem without shame, and earns trust before teaching, so any brand can swap the subject while keeping the emotional ar"
-   },
-   "ref": {
-    "id": "archive-ee9fa04b",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "seasonal snack visual effects"
-    },
-    "signals": {
-     "upvotes": 1
-    },
-    "source": "archive",
-    "text": "It usually begins with a small pause in conversation.\n\nYou are sitting inside the consultation room, listening half-attentively, already thinking about your next meal or whether the baby has moved enough today. Then your doctor mentions your report shows slightly elevated sugar levels. And suddenly, everything else fades into the background.\n\nI have seen that expression many times — the mix of confusion, worry, and quiet self-blame. If you are here searching for answers about **how to reduce blood sugar level during pregnancy, you are probably standing at that same emotional crossroads.**\n\nLet me reassure you gently. Elevated sugar during pregnancy is common. It does not mean you have failed. It simply means your body is asking for a little more support during a very demanding phase of life.\n\n# Why Sugar Levels Change During Pregnancy\n\nPregnancy transforms metabolism in ways most people ",
-    "title": "How to Reduce Blood Sugar Level During Pregnancy",
-    "url": "https://www.reddit.com/r/u_Apollo_ayurVAID/comments/1rg22lg/how_to_reduce_blood_sugar_level_during_pregnancy/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful skepticism mixed with curiosity and amusement, centered on \"will it actu",
-    "fit": 0.95,
-    "format": "First-person POV unboxing/review short-form video titled \"I Bought The Viral Internet [Product]🤯\"",
-    "hook": "Curiosity-gap title combining a personal purchase with a viral/trending product and a shock emoji, promising to test if internet hype is real",
-    "music_feel": "Trending, build-and-drop audio with comedic timing; light, curious, slightly mis",
-    "occasions": [
-     "Viral product moments",
-     "Holiday shopping",
-     "Prime Day / sales events",
-     "Back-to-school",
-     "Gift guides",
-     "New product launches"
-    ],
-    "structure": "Anticipation/purchase → unboxing → setup/assembly → real-world stress test or \"does it actually work?\" demo → humorous payoff or verdict → call to action",
-    "why": "The \"I bought the viral thing so you don't have to\" mechanism is product-agnostic and works for any brand that can frame an offer as trending, questionable, or worth testing."
-   },
-   "ref": {
-    "id": "youtube-d521f2e2",
-    "scout": {
-     "angle": "Weekend reset routine with DudeRobe",
-     "angle_key": "weekend reset routine with duderobe",
-     "lane": "proven",
-     "parent": "",
-     "query": "couch lounge outfit vlog"
-    },
-    "signals": {
-     "comments": 437,
-     "likes": 19899,
-     "views": 1236690
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "I Bought The Viral Internet Boneless Couch🤯",
-    "url": "https://www.youtube.com/watch?v=uwb_a692YAE"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Operational relief and curiosity; the sense that a smart, modern shortcut is now",
-    "fit": 0.85,
-    "format": "Short-form educational explainer: \"Why [industry shift] is trending for [specific audience]\" with voiceover and text ove",
-    "hook": "Why are [X] becoming popular among [Y]? — a direct, audience-named question that signals insider relevance",
-    "music_feel": "Clean, upbeat corporate-modern: light kick, plucky synth or muted guitar, mid-te",
-    "occasions": [
-     "Product launch",
-     "Packaging or brand refresh",
-     "Seasonal SKU expansion",
-     "Marketplace onboarding",
-     "Q4 planning"
-    ],
-    "structure": "Macro context (audience growth, channel shift) → Role redefinition (X is now experience, not just utility) → Core advantage (speed + flexibility) → Contrast with legacy (large runs vs small batches) →",
-    "why": "It is a reusable audience-targeted explainer that frames a service as the answer to a specific growth pain point, so any brand can swap in their own trend, audience, and legacy contrast."
-   },
-   "ref": {
-    "id": "archive-214a3b70",
-    "scout": {
-     "angle": "Rapid‑cut visual metamorphosis of DEFI bites into seasonal scenes",
-     "angle_key": "rapid cut visual metamorphosis of defi bites into seasonal scenes",
-     "lane": "transfer",
-     "parent": "",
-     "query": "seasonal snack visual effects"
-    },
-    "signals": {
-     "upvotes": 1
-    },
-    "source": "archive",
-    "text": "D2C brands in India are growing rapidly, especially in categories like snacks, health products, cosmetics, and personal care. With most of their sales happening online or through marketplaces, packaging has become much more than just a protective layer it’s a key part of branding, customer experience, and logistics. That’s one of the main reasons why [flexible Packaging and printing solutions in India](https://kanodiaindia.com/) are becoming increasingly popular among modern D2C companies.\n\nOne of the biggest advantages is speed and flexibility in production. Many D2C brands launch new products frequently or experiment with multiple SKUs. Traditional packaging methods often require large production runs, which can create unnecessary inventory. Flexible packaging supported by digital printing allows companies to produce smaller batches quickly and switch designs easily. This makes it easi",
-    "title": "Why are flexible Packaging and printing solutions in India becoming popular among D2C brands?",
-    "url": "https://www.reddit.com/r/KnaodiaIndia/comments/1rrpy7v/why_are_flexible_packaging_and_printing_solutions/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Aspirational coziness and affordable desire—the satisfaction of finding a beauti",
-    "fit": 0.9,
-    "format": "Vertical short-form minivlog / product reveal (under 60 seconds), showing a home textile in situ with quick cuts and on-",
-    "hook": "A desire-first line (\"Ye rug dekh ke dil kiya\" / \"Seeing this, my heart wanted it\") paired with a shock emoji and a color-matching promise, triggering instant \"",
-    "music_feel": "Light aesthetic lo-fi or trending soft-pop with a beat drop timed to the rug rev",
-    "occasions": [
-     "New home / moving",
-     "Festive home refresh (Diwali, Eid, Chris",
-     "Weekend redecorating",
-     "Budget makeover season",
-     "Housewarming gifting"
-    ],
-    "structure": "Sofa or space alone → rug reveal → close-up texture and color match → budget price flash → styled final shot, often ending on the emotional reaction line.",
-    "why": "The mechanism is a desire-hook plus visual color-match reveal, which any brand can reuse for any product by swapping the item and keeping the \"seeing it made me want it\" emotional arc."
-   },
-   "ref": {
-    "id": "youtube-56f89a8f",
-    "scout": {
-     "angle": "Weekend reset routine with DudeRobe",
-     "angle_key": "weekend reset routine with duderobe",
-     "lane": "proven",
-     "parent": "",
-     "query": "couch lounge outfit vlog"
-    },
-    "signals": {
-     "comments": 16,
-     "likes": 7296,
-     "views": 594502
-    },
-    "source": "youtube",
-    "text": "Ye rug dekh ke dil kiya —",
-    "title": "😱 Best Rug For Living Room Sofa Color Matching Carpet | Budget Home Decor #minivlog #shorts",
-    "url": "https://www.youtube.com/watch?v=oxq64py1r8k"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Respectful anticipation softened by generosity; the inconvenience of downtime is",
-    "fit": 0.93,
-    "format": "Scheduled downtime/update announcement framed as a formal notice to a titled community, bundling maintenance windows, go",
-    "hook": "A formal salutation (\"Honorable Leaders\") paired with a seasonally named version (\"Turn of the Year\") and a precise maintenance window that creates immediate ti",
-    "music_feel": "Ceremonial and warm with a ticking countdown undercurrent—formal strings or pian",
-    "occasions": [
-     "New Year",
-     "holiday season",
-     "end-of-year update",
-     "scheduled maintenance",
-     "product version launch",
-     "seasonal sale",
-     "server downtime"
-    ],
-    "structure": "Version/event title and maintenance window → regional time breakdown → compensation (currency delivered by mail) → gift code with reward, code fragment, and regional restriction → closing thank-you.",
-    "why": "The mechanism separates the service interruption from the reward, turning any downtime into a branded, time-limited goodwill moment that works across industries."
-   },
-   "ref": {
-    "id": "archive-c6f6664e",
-    "scout": {
-     "angle": "Animated origin‑story timeline set in a nostalgic home kitchen",
-     "angle_key": "animated origin story timeline set in a nostalgic home kitchen",
-     "lane": "explore",
-     "parent": "",
-     "query": "snack brand origin story animation"
-    },
-    "signals": {
-     "comments": 14,
-     "upvotes": 19
-    },
-    "source": "archive",
-    "text": "https://preview.redd.it/npcp6maqv69g1.png?width=1416&format=png&auto=webp&s=a505accd261acbfcc11b04716ec405bc5115fb29\n\nHonorable Leaders:\n\n\"Persona 5: The Phantom X\" Version 4.7.2 \"Interwoven Encounters at the Turn of the Year\" will undergo maintenance and updates from 06:20 to 14:00 on December 25, 2025. The specific maintenance schedule and the latest content of the version are summarized below. Thank you for your continued support of \"Persona 5: The Phantom X\":\n\n\n\n**【Update Time】**\n\nCN/TW: December 25, 2025, 06:20 - 14:00  \nKR: December 25, 2025, 07:20 - 15:00\n\n\n\n**【Maintenance Compensation】**\n\nMeta Jewels \\* 600, issued via mail after the update concludes.\n\nhttps://preview.redd.it/u89fqprrv69g1.png?width=1192&format=png&auto=webp&s=b1458c09df4a36026fbee46f8ccadb4257e9e285\n\n**【Version Update Gift Code】**\n\nReward Content: Meta Jewels \\* 300\n\nCN only(?)\\[as of now\\]  \nRedemption Code: Bl",
-    "title": "\"Persona 5: The Phantom X\" Version 4.7.2 \"Interwoven Encounters at the Turn of the Year\" Update Announcement",
-    "url": "https://www.reddit.com/r/personaphantomx/comments/1putfd4/persona_5_the_phantom_x_version_472_interwoven/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Satisfying cleverness and aspirational home upgrade",
-    "fit": 0.92,
-    "format": "Vertical short-form product showcase using a rapid-cut montage to demonstrate one item in multiple configurations, rooms",
-    "hook": "Bold text claim (\"most versatile couch ever\") paired with an immediate visual of the item transformed into an unexpected setup",
-    "music_feel": "Clean, rhythmic upbeat track with beat-synced cuts, likely trending audio or lig",
-    "occasions": [
-     "new home or moving",
-     "seasonal refresh",
-     "small-space living",
-     "holiday hosting",
-     "back-to-school",
-     "gift guides"
-    ],
-    "structure": "Teaser/claim → quick succession of 4–6 use cases (different layouts, rooms, or modes) → final hero shot with CTA or price",
-    "why": "The \"one product, many configurations\" montage is category-agnostic and works for any physical good with adaptable uses."
-   },
-   "ref": {
-    "id": "youtube-c002d9d0",
-    "scout": {
-     "angle": "Weekend reset routine with DudeRobe",
-     "angle_key": "weekend reset routine with duderobe",
-     "lane": "proven",
-     "parent": "",
-     "query": "couch lounge outfit vlog"
-    },
-    "signals": {
-     "comments": 37,
-     "likes": 1565,
-     "views": 46269
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "the most versatile couch ever #newcouch #homedecor #greencouch",
-    "url": "https://www.youtube.com/watch?v=t9_VC5BZPRY"
-   }
-  },
   {
    "mech": {
     "emotion": "Wonder, playful empowerment, childlike imagination",
@@ -12686,6 +11534,364 @@
  },
  "set_aside": [
   {
+   "id": "youtube-8ee81779",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are crispy; Defi Snacks have a fluffy core; ",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "Crispy Sweet And Sour Pork",
+   "url": "https://www.youtube.com/watch?v=CTYPUmcA3zI"
+  },
+  {
+   "id": "youtube-55e6c123",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks have a crunchy exterior; Defi Snacks have a ",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "🍦 Ice Cream ASMR – Crunchy Chocolate Bite & Creamy Melt",
+   "url": "https://www.youtube.com/watch?v=cMtZjr11U5E"
+  },
+  {
+   "id": "youtube-7c3be50a",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks products have a crunchy surface; Defi Snacks",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "Lava Brownie Break in Slow Motion | Molten Chocolate ASMR #asmrsounds #relaxing #foodasmr",
+   "url": "https://www.youtube.com/watch?v=qFTJwbS_6A4"
+  },
+  {
+   "id": "youtube-49c8e9f8",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: individually wrapped packaging; crunchy texture | dudero",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "Snickers Almond ASMR 🍫 | Satisfying Chocolate Unwrap & Bite Sounds #Shorts",
+   "url": "https://www.youtube.com/watch?v=9c6U0Qcsnok"
+  },
+  {
+   "id": "youtube-e099bc07",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks is firm enough to be pressed by fingertips; ",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "Chocolate Chip Cookie Crunch ASMR 🍪 Gooey & Crunchy Bites #shorts",
+   "url": "https://www.youtube.com/watch?v=glPjeU-wTNQ"
+  },
+  {
+   "id": "archive-95ef930e",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Stopped 3 PM sugar crashes for 6 months | duderobe: clai",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "archive",
+   "title": "My experience in weight loss - I’ve lost 185lbs",
+   "url": "https://www.reddit.com/r/PetiteFitness/comments/1rjt8qg/my_experience_in_weight_loss_ive_lost_185lbs/"
+  },
+  {
+   "id": "archive-9cf85dac",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: ethical; affordable; local alternative | duderobe: claim",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "archive",
+   "title": "15 Best Zoos Around the World You Need to Visit",
+   "url": "https://www.reddit.com/r/zoophotos/comments/1s821ao/15_best_zoos_around_the_world_you_need_to_visit/"
+  },
+  {
+   "id": "youtube-439039a5",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: harga terjangkau; kartu ucapan aesthetic; insert foto ku",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "Snack box murah bonus kartu ucapan aesthetic dan custom foto? cek tiktok @ojolalisnack",
+   "url": "https://www.youtube.com/watch?v=xiUuJjGOknw"
+  },
+  {
+   "id": "archive-214a3b70",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: nutrient-dense ingredients; provides sustained focus | d",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "archive",
+   "title": "Why are flexible Packaging and printing solutions in India becoming popular among D2C brands?",
+   "url": "https://www.reddit.com/r/KnaodiaIndia/comments/1rrpy7v/why_are_flexible_packaging_and_printing_solutions/"
+  },
+  {
+   "id": "youtube-56f89a8f",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: flavor/color appeal; budget-friendly pricing; instant cr",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "😱 Best Rug For Living Room Sofa Color Matching Carpet | Budget Home Decor #minivlog #shorts",
+   "url": "https://www.youtube.com/watch?v=oxq64py1r8k"
+  },
+  {
+   "id": "youtube-c002d9d0",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: most versatile snack ever | duderobe: claim(s) not verif",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "the most versatile couch ever #newcouch #homedecor #greencouch",
+   "url": "https://www.youtube.com/watch?v=t9_VC5BZPRY"
+  },
+  {
+   "id": "tiktok-beb8d813",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "tiktok",
+   "title": "Summer Nostalgia: A Girl's Daily Life Montage",
+   "url": "https://www.tiktok.com/@luciespam8476/photo/7716753223935184148"
+  },
+  {
+   "id": "web-42830ed5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "web",
+   "title": "Retro Christmas DIYs | Nostalgic Vintage Holiday Decor MEGA ...",
+   "url": "https://www.youtube.com/watch?v=JljWRJMPiRw"
+  },
+  {
+   "id": "instagram-d3358560",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 83 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "instagram",
+   "title": "Cozy Christmas Montage",
+   "url": "https://www.instagram.com/popular/cozy-christmas-montage/"
+  },
+  {
+   "id": "instagram-fd2fdf69",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 84 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "instagram",
+   "title": "This has to be one of the best Christmas Scenes of all time! Song",
+   "url": "https://www.instagram.com/reel/DgyPoNuB-kF/"
+  },
+  {
+   "id": "tiktok-6c52c7c9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 85 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "tiktok",
+   "title": "Sunny days in summer nostalgia",
+   "url": "https://www.tiktok.com/@qreachunz/video/7716449539154119950"
+  },
+  {
+   "id": "web-f3d8f948",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 86 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "web",
+   "title": "Nostalgic Christmas Decorating Ideas and Memories",
+   "url": "https://www.facebook.com/groups/1985543391817716/posts/2080512532320801/"
+  },
+  {
+   "id": "tiktok-69528b63",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 87 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "tiktok",
+   "title": "Missing Summer: relatable summer nostalgia video",
+   "url": "https://www.tiktok.com/@digiibelle/video/7714338319957626134"
+  },
+  {
+   "id": "web-a72ae4fd",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 88 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "web",
+   "title": "Summer Nostalgia Content Ideas",
+   "url": "https://www.instagram.com/popular/summer-nostalgia-content-ideas/"
+  },
+  {
+   "id": "web-36d44d41",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 89 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "web",
+   "title": "65 Summer nostalgia ideas",
+   "url": "https://www.pinterest.com/virtualaliengirl/summer-nostalgia/"
+  },
+  {
+   "id": "set-aside-46932651",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 90 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "set-aside",
+   "title": "Meeting a neighbor",
+   "url": "https://www.reddit.com/r/jobudstories/comments/1py58d7/meeting_a_neighbor/"
+  },
+  {
+   "id": "youtube-5e8e62f2",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.68,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 91 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "Most Satisfying Chocolate Bar Snap Ever | Slow Motion ASMR #asmrsounds #foodasmr #satisfying #food",
+   "url": "https://www.youtube.com/watch?v=pprdjgqstGw"
+  },
+  {
+   "id": "youtube-1ce55f88",
+   "marketing": {
+    "creative": true,
+    "originality": 0.7,
+    "resonance": 0.8,
+    "score": 0.665,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 92 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "BUILD YOUR PERFECT GAS STATION SNACK RUN! 🚨🍫 #snacks #food #foodchallenge #gasstation #shorts",
+   "url": "https://www.youtube.com/watch?v=ZWvLMBNzjmI"
+  },
+  {
+   "id": "archive-ead53eef",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 93 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "archive",
+   "title": "Join the Horizon Mascot Party in Forza Horizon 6",
+   "url": "https://www.reddit.com/r/forza/comments/1vkqpyw/join_the_horizon_mascot_party_in_forza_horizon_6/"
+  },
+  {
+   "id": "archive-0275163e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 94 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "archive",
+   "title": "Too Many Pieces of Advice and Observations at 1 month post DI w/ grafts (later photos sometimes icky/gorey, proceed with caution)",
+   "url": "https://www.reddit.com/r/TopSurgery/comments/1r1fxc1/too_many_pieces_of_advice_and_observations_at_1/"
+  },
+  {
+   "id": "youtube-c6b503dc",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.635,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 95 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "Apollo now in Mid Valley",
+   "url": "https://www.youtube.com/watch?v=QImmHJKNIao"
+  },
+  {
+   "id": "archive-cb0a25e9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.635,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 96 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "archive",
+   "title": "Find your Fun in Albany this week (7/16-7/19)",
+   "url": "https://www.reddit.com/r/Albany/comments/1uy8amg/find_your_fun_in_albany_this_week_716719/"
+  },
+  {
+   "id": "archive-ee9fa04b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.8,
+    "score": 0.62,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 97 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "archive",
+   "title": "How to Reduce Blood Sugar Level During Pregnancy",
+   "url": "https://www.reddit.com/r/u_Apollo_ayurVAID/comments/1rg22lg/how_to_reduce_blood_sugar_level_during_pregnancy/"
+  },
+  {
+   "id": "youtube-5cdbc9af",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.605,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 98 of 98, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-22T12:44:41Z",
+   "source": "youtube",
+   "title": "High‑Energy Multi‑Ad Montage Compilation ⚡ #AdMontage #PromoCompilation",
+   "url": "https://www.youtube.com/watch?v=HVVBMBUj9ak"
+  },
+  {
    "id": "youtube-05241456",
    "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks offers a variety of snack options | duderobe",
    "set_aside_at": "2026-12-21T03:09:14Z",
@@ -16816,6 +16022,21 @@
     "line": 0.46,
     "old": 0.46,
     "spread": {}
+   },
+   {
+    "at": "2026-12-22T12:44:41Z",
+    "judged": 18,
+    "kept": 18,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {
+     "max": 0.785,
+     "median": 0.695,
+     "min": 0.605,
+     "n": 18,
+     "p25": 0.65,
+     "p75": 0.725
+    }
    }
   ],
   "line": 0.46,
@@ -16824,5 +16045,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-22T09:19:12Z"
+ "updated_at": "2026-12-22T12:44:41Z"
 }
