@@ -193,5 +193,40 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-23T13:46:24Z",
+  "day": "2026-12-23",
+  "metrics": {
+   "kept": {
+    "taken": 48,
+    "kept": 0,
+    "examples": []
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-23T11:01:03Z",
+  "day": "2026-12-23",
+  "metrics": {
+   "primary": {
+    "taken": 129,
+    "kept": 39,
+    "examples": [
+     "swoveralls: a whole closet of clothes and i still reach for…",
+     "swoveralls: Carver Canvas Overalls",
+     "defi_snacks: What are you actually paying for? Real chocola…"
+    ]
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
  }
 ]

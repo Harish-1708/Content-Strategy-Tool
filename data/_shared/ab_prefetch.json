@@ -64,5 +64,16 @@
   "read": 170,
   "skipped_targets": 0,
   "skipped_searches": 0
+ },
+ {
+  "since": "2026-12-23T11:01:03Z",
+  "day": "2026-12-23",
+  "arm": "on",
+  "primary_taken": 129,
+  "primary_kept": 39,
+  "asked": 240,
+  "read": 200,
+  "skipped_targets": 0,
+  "skipped_searches": 0
  }
 ]

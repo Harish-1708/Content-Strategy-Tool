@@ -5817,11 +5817,2362 @@
    "url": "https://www.facebook.com/WalkWest/videos/is-nostalgia-the-secret-ingredient-to-holiday-marketing-from-pradas-hand-drawn-c/1148178844612488/"
   }
  ],
- "judged_this_run": 0,
+ "judged_this_run": 48,
  "marketing_judged": 80,
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "pending": [
+  {
+   "mech": {
+    "emotion": "Mild shock, curiosity, amusement, and 'wow' surprise; low-stakes entertainment t",
+    "fit": 0.92,
+    "format": "Vertical short-form listicle: rapid-fire numbered or titled clips with text overlays and voiceover, presented as a numbe",
+    "hook": "Curiosity-gap title + shocked emoji ('Unusual Jobs Around The World - 2 😱') promising rare, unknown examples that trigger 'I had no idea that was a job' reactio",
+    "music_feel": "Upbeat, quirky, fast-tempo instrumental with playful sound effects (dings, whoos",
+    "occasions": [
+     "evergreen scrolling",
+     "late-night binge",
+     "back-to-school learning mood",
+     "weekend downtime",
+     "career curiosity moments"
+    ],
+    "structure": "Hook/title card -> 6-10 quick-cut segments (3-15 seconds each) showing a job title, a one-sentence weird fact, and matching B-roll -> fast outro/loop or series CTA.",
+    "why": "The mechanism is a reusable curiosity-gap listicle that any brand can adapt to 'unusual facts about [their category]' without needing the original subject matter."
+   },
+   "ref": {
+    "id": "youtube-5d2f63e5",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "unconventional job description video"
+    },
+    "signals": {
+     "comments": 4863,
+     "likes": 1351747,
+     "views": 49912050
+    },
+    "source": "youtube",
+    "text": "#factaholic #facts #facthilic #factholic #factoholic",
+    "title": "Unusual Jobs Around The World - 2 😱",
+    "url": "https://www.youtube.com/watch?v=gdhL6w3hs0I"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Excitement and empowerment",
+    "fit": 0.92,
+    "format": "Short direct‑to‑camera tutorial with on‑screen text and rapid cuts",
+    "hook": "Bold time‑bound promise (e.g., “Give me 15 mins…”) that guarantees a transformation",
+    "music_feel": "Upbeat, fast‑tempo electronic/motivational track",
+    "occasions": [
+     "product launch",
+     "brand awareness campaign",
+     "educational content series",
+     "holiday promotions",
+     "new‑year resolutions",
+     "back‑to‑school"
+    ],
+    "structure": "Hook claim → quick credibility flash → step‑by‑step demo with visual proof → strong CTA",
+    "why": "A fast, tangible promise paired with rapid visual pacing creates a universally reusable hook for any brand seeking quick‑win messaging."
+   },
+   "ref": {
+    "id": "youtube-4c439115",
+    "signals": {
+     "comments": 1448,
+     "likes": 53940,
+     "posted": "2025-07-03",
+     "views": 1303515
+    },
+    "source": "youtube",
+    "text": "Get my free guide on how to build a winning content system (1B+ views, 1M+ followers): https://shortformsystem.co",
+    "title": "Give me 15 mins, and I'll make your hooks impossible to skip",
+    "url": "https://www.youtube.com/watch?v=2byPP_9F0-Q"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Aspiration and curiosity",
+    "fit": 1.0,
+    "format": "Rapid-fire listicle",
+    "hook": "Aspirational promise of a high-value outcome",
+    "music_feel": "High-energy, rhythmic, and driving",
+    "occasions": [
+     "New Year's resolutions",
+     "Graduation/Back-to-school",
+     "Seasonal planning",
+     "Product launches",
+     "Educational series"
+    ],
+    "structure": "Bold opening claim followed by a fast-paced sequence of categorized options, each paired with a brief justification or key metric, ending with a summary or CTA.",
+    "why": "The 'Top X ways to achieve [Desired Result]' format is a universal template for any brand that offers a solution, a product, or expert advice."
+   },
+   "ref": {
+    "id": "youtube-7b6950c3",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "unconventional job description video"
+    },
+    "signals": {
+     "comments": 990,
+     "likes": 174181,
+     "views": 3435613
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Careers that can make you rich",
+    "url": "https://www.youtube.com/watch?v=SDRxm5qBvT0"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "curiosity and surprise leading to excitement",
+    "fit": 0.92,
+    "format": "short-form vertical video (15‑30 s) with rapid visual effects",
+    "hook": "instant eye‑catching visual effect (glitch, color pop, motion) that appears in the first 2 seconds",
+    "music_feel": "high‑energy, sync‑opated beat that matches the cuts",
+    "occasions": [
+     "product launch",
+     "seasonal sale",
+     "brand awareness",
+     "holiday campaign",
+     "back‑to‑school",
+     "new collection"
+    ],
+    "structure": "hook → quick montage of variations → reveal of product/message → brief CTA",
+    "why": "The visual‑effect hook is platform‑agnostic and instantly grabs attention, making it reusable across brands and contexts."
+   },
+   "ref": {
+    "id": "youtube-e0572679",
+    "signals": {
+     "comments": 384,
+     "likes": 7582,
+     "posted": "2025-08-17",
+     "views": 2373124
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "The Visual Hook: Effects That Stop the Scroll",
+    "url": "https://www.youtube.com/watch?v=KNWzNymtKkU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "curiosity",
+    "fit": 0.8,
+    "format": "series of short videos",
+    "hook": "animated sequence",
+    "music_feel": "upbeat and energetic",
+    "occasions": [
+     "gifts",
+     "summer",
+     "back-to-school"
+    ],
+    "structure": "single detail or secret per video",
+    "why": "provides a unique and engaging way to reveal information about a brand"
+   },
+   "ref": {
+    "id": "youtube-c378f5cb",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "unconventional job description video"
+    },
+    "signals": {
+     "comments": 96,
+     "likes": 1652,
+     "views": 426241
+    },
+    "source": "youtube",
+    "text": "KRS VLOGS D10 CHART - https://krschannel.thinkific.com/courses/Krs-vlogs",
+    "title": "Hidden Details & Secrets of your Career (your exact job description)",
+    "url": "https://www.youtube.com/watch?v=6ndlv-0yyCU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity mixed with urgency and empowerment—the viewer feels they are getting a",
+    "fit": 0.92,
+    "format": "Vertical talking-head educational short with fast cuts, on-screen keyword captions, and a direct-to-camera authority sta",
+    "hook": "A specific, large-number credential (\"I Studied 1,000 Hooks\") paired with a contrarian promise (\"Here's How to ACTUALLY Go Viral\") that creates an immediate cur",
+    "music_feel": "Driving, syncopated background track with rhythmic cuts and subtle rises that ma",
+    "occasions": [
+     "product launch",
+     "back-to-school",
+     "New Year / resolution season",
+     "campaign kickoff",
+     "evergreen educational content"
+    ],
+    "structure": "Problem (common hooks fail) → Authority proof (volume of study) → Reusable framework/pattern → Quick examples → Low-friction CTA (free analysis).",
+    "why": "The numbered-study hook and listicle teaching structure are subject-agnostic and let any brand position itself as an expert sharing a proven shortcut."
+   },
+   "ref": {
+    "id": "youtube-9ab94986",
+    "signals": {
+     "comments": 745,
+     "likes": 25153,
+     "posted": "2025-07-07",
+     "views": 911116
+    },
+    "source": "youtube",
+    "text": "Free Profile & Content Analysis: https://lab.heydominik.com/analyze?video=Xqy9L-88wcw",
+    "title": "I Studied 1,000 Hooks, Here’s How to ACTUALLY Go Viral",
+    "url": "https://www.youtube.com/watch?v=Xqy9L-88wcw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Urgency, FOMO, and empowerment from getting paid-level results for free",
+    "fit": 0.9,
+    "format": "Disruptor-claim tutorial: \"[Free/New X] just replaced [Established Y, Z, W] (Complete [Category] Stack)\"",
+    "hook": "A bold, money-saving replacement claim that a free tool makes established paid platforms obsolete",
+    "music_feel": "Driving, upbeat electronic/tech beat with rhythmic cuts and rise-and-drop transi",
+    "occasions": [
+     "New Year career/resolution season",
+     "Back-to-school and graduation",
+     "Post-holiday job-search spike",
+     "Product-launch or tool-discount moments",
+     "General financial-reset periods"
+    ],
+    "structure": "Bold replacement hook → quick proof/demo of the new stack → step-by-step walkthrough replacing each legacy tool → CTA to join a free community",
+    "why": "The \"new free thing replaced expensive incumbents\" claim plus a step-by-step stack and community CTA is a plug-and-play mechanism for any product category."
+   },
+   "ref": {
+    "id": "youtube-67e9afc8",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "unconventional job description video"
+    },
+    "signals": {
+     "comments": 283,
+     "likes": 12247,
+     "views": 417344
+    },
+    "source": "youtube",
+    "text": "🔗 JOIN OUR FREE AI COMMUNITY",
+    "title": "Google's FREE AI Just Replaced LinkedIn, Naukri, and Indeed (Complete Job Hunt Stack)",
+    "url": "https://www.youtube.com/watch?v=L110osBj5Kk"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity mixed with urgency and empowerment (fear of being ignored, desire for ",
+    "fit": 0.95,
+    "format": "Short-form educational tutorial (talking head with on-screen text overlays and example clips)",
+    "hook": "First-3-seconds pattern interrupt: a direct-address claim or question about why most Reels fail, delivered before any logo or intro",
+    "music_feel": "Trending, mid-tempo instrumental with clear beat drops synced to text appearance",
+    "occasions": [
+     "Product launch",
+     "Seasonal campaign",
+     "Back-to-school",
+     "Holiday promo",
+     "Brand awareness push"
+    ],
+    "structure": "Hook → Problem (low retention) → Hook taxonomy (3–5 repeatable types) → Before/after micro-examples → Save/share CTA",
+    "why": "The hook-first, example-driven tutorial structure is completely brand-agnostic and can be applied to any product or seasonal moment."
+   },
+   "ref": {
+    "id": "youtube-8e79be6e",
+    "signals": {
+     "comments": 4924,
+     "likes": 23758,
+     "posted": "2024-04-02",
+     "views": 874169
+    },
+    "source": "youtube",
+    "text": "Viral Hooks Ideas for Reels and Videos | Viral Hook Ideas | Tips to Write a Hook | Hemant Vyas",
+    "title": "Viral Hooks Ideas for Reels and Videos | Viral Hook Ideas | Tips to Write a Hook | Hemant Vyas",
+    "url": "https://www.youtube.com/watch?v=O65BfiQKj1Q"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Absurdist humor mixed with destructive satisfaction and high-energy chaos.",
+    "fit": 0.9,
+    "format": "Fake-profession absurdity short: creators adopt a ridiculous job title (Professional Couch Testers) and subject a mundan",
+    "hook": "Deadpan declaration of a fake profession followed immediately by extreme physical abuse of an ordinary object.",
+    "music_feel": "Aggressive, bass-heavy build-up with sudden drops timed to impacts; comedic unde",
+    "occasions": [
+     "Product durability demos",
+     "Furniture/home goods sales",
+     "Moving season",
+     "Back-to-school dorm essentials",
+     "April Fools' Day",
+     "Black Friday/Cyber Monday",
+     "Brand awareness stunts"
+    ],
+    "structure": "1) Title card/intro establishing the fake job; 2) Montage of escalating tests (jumping, crashing, vehicles, explosives); 3) Slow-mo destruction money shot; 4) Creator reaction/debrief.",
+    "why": "The fake-profession plus escalating destruction framework is subject-agnostic and lets any brand turn a mundane product into a spectacle."
+   },
+   "ref": {
+    "id": "youtube-cc3795c5",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "professional couch tester ad"
+    },
+    "signals": {
+     "comments": 13,
+     "likes": 1298,
+     "views": 78105
+    },
+    "source": "youtube",
+    "text": "@WestenChamplin",
+    "title": "Professional Couch Testers",
+    "url": "https://www.youtube.com/watch?v=6NvX_CZ18PE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Aspirational urgency mixed with creator empowerment",
+    "fit": 0.9,
+    "format": "Talking-head tutorial with on-screen text overlays and quick-cut B-roll of social media examples",
+    "hook": "A bold promise in the first 3 seconds about unlocking viral reach or blowing up content, often demonstrated by showing a flat vs. high-performing hook side-by-s",
+    "music_feel": "Upbeat, rhythmic, build-and-drop creator-economy track that punctuates each exam",
+    "occasions": [
+     "product launch",
+     "back-to-school",
+     "holiday sale",
+     "brand awareness push",
+     "new account kickoff"
+    ],
+    "structure": "Problem (low engagement) → Promise (hook framework) → Numbered hook types with visual examples → CTA with limited-time discount code",
+    "why": "The hook-then-framework-then-CTA skeleton is subject-agnostic and can be layered over any product or seasonal moment."
+   },
+   "ref": {
+    "id": "youtube-3277a799",
+    "signals": {
+     "comments": 368,
+     "likes": 14228,
+     "posted": "2025-10-31",
+     "views": 418838
+    },
+    "source": "youtube",
+    "text": "▶epidemic Sounds- 50% for three months (Discount code- NSB50)",
+    "title": "How to Create VIRAL VIDEO HOOKS (and blow up your Content)",
+    "url": "https://www.youtube.com/watch?v=_1FOJwqpZk8"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful skepticism and amused curiosity",
+    "fit": 0.92,
+    "format": "Mock-expert POV skit",
+    "hook": "Absurd professional title applied to an ordinary object (\"professional couch testers\" for a car interior)",
+    "music_feel": "Light, quirky, mock-serious instrumental with steady vlog pacing",
+    "occasions": [
+     "product launch",
+     "seasonal campaign",
+     "DIY/how-to",
+     "brand awareness",
+     "unboxing"
+    ],
+    "structure": "Introduce fake experts → perform exaggerated testing ritual → deliver deadpan verdict",
+    "why": "The fake-professional testing frame transfers to any product by swapping the object while keeping the deadpan ritual intact."
+   },
+   "ref": {
+    "id": "youtube-4125edd1",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "professional couch tester ad"
+    },
+    "signals": {
+     "comments": 10,
+     "likes": 2080,
+     "views": 73974
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Westen and the professional couch testers #automobile #diy",
+    "url": "https://www.youtube.com/watch?v=MABUvyRQyGQ"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity, urgency, and empowerment (FOMO plus insider-knowledge framing)",
+    "fit": 0.92,
+    "format": "Educational listicle short-form video: \"Steal these 5 [tactics] to go VIRAL\"",
+    "hook": "Direct imperative promise with a number and emoji (\"Steal these 5 visual hooks to go VIRAL 👀\") that signals insider secrets and immediate payoff",
+    "music_feel": "Upbeat, trending short-form audio with rhythmic cuts and beat drops timed to eac",
+    "occasions": [
+     "product launch",
+     "campaign teaser",
+     "holiday promotion",
+     "back-to-school",
+     "sale announcement",
+     "brand awareness push"
+    ],
+    "structure": "Countdown of five discrete visual-hook examples, each shown as a quick clip with on-screen numbering/labeling, fast cuts, and a clear do/don't or before/after contrast",
+    "why": "The numbered \"steal these tactics\" listicle isolates repeatable attention mechanics that any brand can layer over any subject or season."
+   },
+   "ref": {
+    "id": "youtube-371e14b8",
+    "signals": {
+     "comments": 36,
+     "likes": 8786,
+     "posted": "2024-11-02",
+     "views": 613420
+    },
+    "source": "youtube",
+    "text": "Steal these 5 visual hooks to go VIRAL 👀",
+    "title": "Steal these 5 visual hooks to go VIRAL 👀",
+    "url": "https://www.youtube.com/watch?v=nmOPBzEQ34Y"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "light‑hearted humor mixed with cute/relatable laziness",
+    "fit": 0.86,
+    "format": "short, punchy video with text overlay and voice‑over narration",
+    "hook": "absurd job title claim (e.g. “Professional couch tester”) applied to a cute dog",
+    "music_feel": "upbeat, playful, simple looped track",
+    "occasions": [
+     "everyday lazy moments",
+     "weekend relaxation",
+     "home comfort ads",
+     "pet product launches",
+     "seasonal holidays",
+     "back‑to‑school stress relief"
+    ],
+    "structure": "quick intro stating the “job”, montage of the dog lazily testing the couch with comedic commentary, then a punchy closing tag",
+    "why": "The absurd professional framing of a relatable lazy behavior makes the format instantly adaptable to any brand that wants to convey comfort, humor, or everyday joy."
+   },
+   "ref": {
+    "id": "youtube-7397bfea",
+    "scout": {
+     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
+     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
+     "lane": "transfer",
+     "parent": "",
+     "query": "professional couch tester ad"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 47,
+     "views": 1227
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Professional couch tester. 10 years experience. Still testing. #funnydog #lazydog #dogsofyoutube",
+    "url": "https://www.youtube.com/watch?v=bdV84n9qxmY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Wholesome, nurturing, and low-stakes accomplishment.",
+    "fit": 0.88,
+    "format": "Vertical short-form video showing a child assisting an adult in preparing a school lunch, using quick cuts and close-ups",
+    "hook": "A cute sibling/parent-child dynamic with the promise of a 'healthy choice' lesson, visually anchored by colorful lunchbox items.",
+    "music_feel": "Light acoustic or ukulele-driven, upbeat but gentle, family-vlog energy.",
+    "occasions": [
+     "back-to-school",
+     "school-year routines",
+     "meal-prep Sunday",
+     "New Year health resolutions",
+     "parenting content",
+     "lunchbox inspiration"
+    ],
+    "structure": "Setup (morning/school context) → Collaborative prep (child helps assemble) → Reveal (packed lunch/snacks) → Gentle reminder/CTA about healthy choices.",
+    "why": "The 'child helps adult complete a daily task' mechanism is reusable for any brand because it swaps the subject while keeping the caregiving hook, process montage, and feel-good result intact."
+   },
+   "ref": {
+    "id": "youtube-c52cf0fb",
+    "scout": {
+     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
+     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own healthy snack pack"
+    },
+    "signals": {
+     "likes": 307425,
+     "views": 51358085
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Sierra helps Rhia make healthy lunch for school - always choose healthy snacks for school",
+    "url": "https://www.youtube.com/watch?v=za2OOIcJrgU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Comfort, indulgence, and craving triggered by recognizable local flavors",
+    "fit": 0.9,
+    "format": "Vertical short-form food assembly / ingredient reveal",
+    "hook": "Naming the dish and listing its signature ingredients in rapid succession (fries, kebab, sauces, cheese)",
+    "music_feel": "Upbeat, rhythmic track with crisp Foley (sizzle, sprinkle, crunch) synced to eac",
+    "occasions": [
+     "late-night snack",
+     "game day",
+     "casual hangout",
+     "comfort food craving",
+     "cultural food showcase"
+    ],
+    "structure": "Layer-by-layer build of the snack pack, ending with a close-up of the finished dish or first bite",
+    "why": "The mechanism is a simple ingredient-layering reveal of an iconic dish, which any brand can replicate for any menu item or product bundle."
+   },
+   "ref": {
+    "id": "youtube-74beb772",
+    "scout": {
+     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
+     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own healthy snack pack"
+    },
+    "signals": {
+     "comments": 4642,
+     "likes": 472836,
+     "views": 11667192
+    },
+    "source": "youtube",
+    "text": "The HSP (Halal snack pack) french fries, doner kebab meat, BBQ sauce, garlic sauce and grated cheese.",
+    "title": "The HSP (Halal snack pack)",
+    "url": "https://www.youtube.com/watch?v=PJDp3VTQFfE"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Smart-shopping pride mixed with food craving satisfaction",
+    "fit": 0.9,
+    "format": "Vertical short-form food reel (under 60s) with price-anchor text overlay and rapid close-up prep shots",
+    "hook": "Bring-your-own-bag offer plus a sub-100 price tag (value + sustainability hook)",
+    "music_feel": "Fast, percussive street-food beat synced to chopping and sizzling sounds",
+    "occasions": [
+     "Lunch/dinner rush",
+     "Festive street-food seasons",
+     "Sustainability/eco campaigns",
+     "Value/promo periods",
+     "Weekend outings"
+    ],
+    "structure": "Offer text on first frame → fast montage of cooking/assembly ASMR → final packed-in-bag reveal → location/CTA",
+    "why": "The price-plus-BYOB offer paired with rapid food-porn close-ups is a template any retail or food brand can reuse for promos, eco-initiatives, or seasonal launches."
+   },
+   "ref": {
+    "id": "youtube-34b94b77",
+    "scout": {
+     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
+     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own healthy snack pack"
+    },
+    "signals": {
+     "comments": 856,
+     "likes": 215187,
+     "views": 9960387
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Viral Bring your own Bag in Just 99/-😋🥵 #food #desifoodbloggers #indianstreetfood #streetfood",
+    "url": "https://www.youtube.com/watch?v=lWzIcCvYAXA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Underdog ambition mixed with nervous excitement and vicarious triumph",
+    "fit": 0.92,
+    "format": "Vertical short-form (Shorts/TikTok/Reels) POV entrepreneurial challenge video",
+    "hook": "A bold, high-stakes premise: taking a personal product into a massive, impersonal retail space to ask for shelf space",
+    "music_feel": "Trending, rhythm-driven audio that builds tension and releases on the payoff bea",
+    "occasions": [
+     "product launch",
+     "small business milestone",
+     "grand opening",
+     "back-to-school",
+     "holiday shopping season",
+     "brand anniversary"
+    ],
+    "structure": "Intro product + location → Attempt to approach gatekeeper/manager → Rising tension/rejection or negotiation → Climactic payoff (yes/no) → Quick CTA/outro",
+    "why": "The mechanism is a repeatable underdog-versus-goliath challenge that any brand can adapt by swapping the product and location while keeping the same tension-and-release arc."
+   },
+   "ref": {
+    "id": "youtube-cbd6656b",
+    "scout": {
+     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
+     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
+     "lane": "proven",
+     "parent": "",
+     "query": "build your own healthy snack pack"
+    },
+    "signals": {
+     "comments": 148,
+     "views": 16939117
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Selling my own brand chips in the biggest supermarket #shorts #trending #viral",
+    "url": "https://www.youtube.com/watch?v=p2cZGgyJnIA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Guilty pleasure, sympathetic cringe, and \"hurt-so-good\" indulgence",
+    "fit": 0.9,
+    "format": "Vertical short-form ASMR confessional (close-up candy eating with regret text overlay)",
+    "hook": "Opening text confession (\"I Got Cavities… 🦷💔\") plus a pained face, making the viewer wonder what indulgence caused the regret",
+    "music_feel": "Intimate ASMR textures (crunch, squish, saliva) underlaid with a sad or playful ",
+    "occasions": [
+     "Halloween",
+     "candy seasons",
+     "summer treats",
+     "back-to-school",
+     "cheat-day content",
+     "dental health month (ironic)",
+     "any indulgence moment"
+    ],
+    "structure": "Regret hook → ASMR montage of eating the giant sour candy → exaggerated sour/physical reaction → callback to the cavity consequence",
+    "why": "The regret-first confession paired with a sensory ASMR payoff is a subject-agnostic template any brand can reuse for food, products, or experiences."
+   },
+   "ref": {
+    "id": "youtube-02b7fc49",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "snack crunch ASMR close up"
+    },
+    "signals": {
+     "comments": 8354,
+     "likes": 1449561,
+     "views": 167135510
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "I Got Cavities… 🦷💔 (Giant Sour ASMR)",
+    "url": "https://www.youtube.com/watch?v=Wd0Nf_Y2EmY"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful sensory satisfaction and oddly comforting curiosity.",
+    "fit": 0.9,
+    "format": "Vertical short-form video featuring extreme close-up POV of themed food being eaten rapidly in fast-forward with amplifi",
+    "hook": "The first exaggerated crunch or bite of an oddly shaped item, paired with \"sped up\" text that promises quick, satisfying disappearance.",
+    "music_feel": "Either pure amplified ASMR with no music, or a fast, upbeat rhythmic track synce",
+    "occasions": [
+     "late-night scroll",
+     "snack breaks",
+     "study/focus sessions",
+     "product launches",
+     "unboxings",
+     "food holidays"
+    ],
+    "structure": "Zero-intro immediate action → rapid montage of bites from multiple angles → focus on texture and sound → clean plate/empty wrapper loop point.",
+    "why": "The mechanism—fast-forwarded close-up consumption with amplified sound—transfers to any edible or tangible product because it relies on sensory speed rather than a specific topic."
+   },
+   "ref": {
+    "id": "youtube-56ad5b15",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "snack crunch ASMR close up"
+    },
+    "signals": {
+     "comments": 13341,
+     "likes": 2151987,
+     "views": 116920809
+    },
+    "source": "youtube",
+    "text": "#asmr #eating #mukbang",
+    "title": "asmr EMOJI FOOD eating sounds(sped up)",
+    "url": "https://www.youtube.com/watch?v=3ugenmDRQZA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Deep satisfaction, relaxation, sensory curiosity, and comforting indulgence.",
+    "fit": 0.92,
+    "format": "Vertical or horizontal close-up ASMR mukbang video featuring rapid-fire consumption of multiple texturally distinct item",
+    "hook": "A 'satisfying' sensory promise delivered through extreme close-ups of colorful, textured objects being bitten, crushed, or chewed, triggering immediate auditory",
+    "music_feel": "Muted or absent background music; if present, soft ambient or lo-fi that never c",
+    "occasions": [
+     "late-night wind-down",
+     "study or focus sessions",
+     "stress relief",
+     "insomnia aid",
+     "sensory break during work",
+     "mealtime companion"
+    ],
+    "structure": "Teaser shot of the most satisfying item -> quick cuts through a series of different items -> sustained focus on sound-rich textures (crunch, squish, pop) -> no voiceover, only amplified consumption au",
+    "why": "The mechanism isolates texture and sound into a repeatable sensory loop that any brand can apply to unboxings, product demos, material showcases, or service experiences without relying on a specific c"
+   },
+   "ref": {
+    "id": "youtube-bf642aaa",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "snack crunch ASMR close up"
+    },
+    "signals": {
+     "comments": 2860,
+     "likes": 669314,
+     "views": 29511046
+    },
+    "source": "youtube",
+    "text": "ASMR satisfying eating emoji food challenge. Mukbang eating many different tasty snacks!",
+    "title": "ASMR Trolli Gummy Planet 🌍 #asmr #mukbang #food",
+    "url": "https://www.youtube.com/watch?v=GOH-G5n9eqU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Calm, tingling satisfaction, focused relaxation, gentle curiosity",
+    "fit": 0.92,
+    "format": "Close-up, high-fidelity sensory video focusing on detailed sound and texture of interacting with objects, typically shot",
+    "hook": "Sensory promise (ASMR/satisfying/relaxing) paired with a visual trigger that signals a specific sound or texture before it happens",
+    "music_feel": "Near-silence or ultra-low ambient bed; crisp, isolated natural sounds dominate, ",
+    "occasions": [
+     "bedtime wind-down",
+     "study or focus sessions",
+     "stress relief breaks",
+     "sensory reset moments",
+     "late-night scrolling"
+    ],
+    "structure": "Sequential close-up interactions with different items, each isolated for its unique sound, building from soft to intense triggers with no dialogue, ending on the most satisfying payoff",
+    "why": "The mechanism is pure sensory isolation—any brand can swap food for product textures, unboxing sounds, or material interactions to trigger the same relaxing, high-retention response."
+   },
+   "ref": {
+    "id": "youtube-6fcd72d1",
+    "scout": {
+     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
+     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
+     "lane": "proven",
+     "parent": "",
+     "query": "snack crunch ASMR close up"
+    },
+    "signals": {
+     "comments": 3290,
+     "likes": 272589,
+     "views": 38373329
+    },
+    "source": "youtube",
+    "text": "ASMR satisfying eating emoji food challenge. Mukbang eating many different tasty snacks!",
+    "title": "ASMR Satisfying Eating Sounds For Relaxing #asmr #eatingsounds #satisfying",
+    "url": "https://www.youtube.com/watch?v=0F1i35w5Yhk"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "sensory delight and craving",
+    "fit": 0.85,
+    "format": "short-form video ad",
+    "hook": "equates the product with universally satisfying sensory micro-actions like popping bubble wrap",
+    "music_feel": "light, crisp, rhythmic with ASMR-like sound design",
+    "occasions": [
+     "snack breaks",
+     "afternoon slump",
+     "stress relief",
+     "self-care",
+     "back-to-school"
+    ],
+    "structure": "open on a recognizable tactile pleasure, build through a quick montage of satisfying moments, then land on the product bite as the final payoff",
+    "why": "The mechanism of borrowing universal micro-pleasures to frame a product as a satisfying payoff can transfer across many categories and moments."
+   },
+   "ref": {
+    "id": "web-deb1aa9c",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "Aug 14, 20"
+    },
+    "source": "web",
+    "text": "The campaign draws parallels between the satisfaction of eating an ALOHA bar and universally pleasing experiences like popping bubble wrap.",
+    "title": "Tasty Nutritious Snack Campaigns: ALOHA Launches the Deliciously Satisfying Campaign",
+    "url": "https://www.trendhunter.com/trends/deliciously-satisfying"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, contemplative, nostalgic, immersive",
+    "fit": 0.92,
+    "format": "First-person POV atmospheric vignette",
+    "hook": "POV: [specific sensory setting or moment] that drops the viewer directly into the scene",
+    "music_feel": "Muted, low-BPM ambient or lo-fi with soft piano/jazz elements, rhythmic like rai",
+    "occasions": [
+     "rainy days",
+     "autumn",
+     "winter",
+     "cozy season",
+     "mood-based brand awareness",
+     "product launches focused on atmosphere"
+    ],
+    "structure": "Wide establishing shot of the environment → sequence of close-up sensory details (texture, weather, small movements) → slow, immersive pacing with minimal or no dialogue → loopable or fade-out ending",
+    "why": "The POV sensory vignette is fully transferable because any brand can swap the location and details while keeping the immersive, mood-first structure that makes viewers feel present."
+   },
+   "ref": {
+    "id": "tiktok-7ebe0696",
+    "signals": {
+     "posted": "1 week ago"
+    },
+    "source": "tiktok",
+    "text": "The POV format invites the viewer to feel present — sheltered beneath an umbrella or walking between puddles — making familiar urban cues feel ...",
+    "title": "POV: A Rainy Day in New York City",
+    "url": "https://www.google.com/goto?url=CAESggEBxCJF17P2N8LSR0lIoQHSDmo3BFmqXL-tqWPDYTr2nMvq7gNPkjD2jORAA6KTnE0d31tif5MwV9Zdnh7eUI_K-JGuBeRV4jRG13AKHxuA2-2IFVVxNMccabVAykKmnzb9sQbHniMmDl7PJ-3nMhEMgJ4ss3ZLksTa_28QDWgLwIsD&gsessionid=dhRLbEbSKn6AedfZe4emF5ccutp4ampYiAZk8CRY9zFypAbsZ50RRw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, nostalgic, introspective, warm, and comforting",
+    "fit": 0.95,
+    "format": "Vertical POV lifestyle Reel/TikTok with atmospheric text overlay and caption-driven mood setting",
+    "hook": "Pov: rainy days feel like this ☕️🤎 — a first-person point-of-view hook that frames the weather as an intimate, shared experience",
+    "music_feel": "Lo-fi, soft piano, acoustic indie, or chillhop — muted, slow-tempo, and rain-amb",
+    "occasions": [
+     "rainy days",
+     "autumn/winter",
+     "self-care Sundays",
+     "reading season",
+     "cozy product launches",
+     "weather-triggered mood moments"
+    ],
+    "structure": "POV text hook → sensory caption elaboration (cozy windows, reading) → open-ended engagement question (What's your perfect rainy day activity?) → hashtags",
+    "why": "The POV-plus-mood-plus-question template is subject-agnostic and lets any brand insert its own seasonal vibe, product, or feeling while driving comments."
+   },
+   "ref": {
+    "id": "instagram-bbd7e8b4",
+    "signals": {
+     "posted": "1 month ag"
+    },
+    "source": "instagram",
+    "text": "☔ Some days are made for cozy moments, rainy windows and getting lost in a good story. ✨ What's your perfect rainy day activity? # ...",
+    "title": "Pov: rainy days feel like this ☕️🤎",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXX6djoaEJNlK54GOIOwPvTpYnMRSZ_GvknSkHTA3semx3hgmIl_ABeUZ4-KvfSGLWJTqUg3reG0FalMngyniK0j3zM4DFZZRAGvtICAylO_Mfxasd_1TVtqj-mw0zIkQIO4y1n1g&gsessionid=CzJpHvyDqjuYVneEPGPyAj4PhAMScB1mQ9VLf0csDjSAqPAX7q-wKg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful, high-energy belonging; the FOMO of being inside an inside joke with fri",
+    "fit": 0.9,
+    "format": "Celebrity-led casual hangout session (Part 2 of a series) shot in short-form vertical video, blending behind-the-scenes ",
+    "hook": "PART 2 continuation curiosity plus \"barkada mode\" chaos and kulitan (teasing/joking), promising unscripted friend-group energy and an affordable price point.",
+    "music_feel": "Upbeat, fast-paced youth pop or OPM/P-pop instrumental with a bouncy, chaotic rh",
+    "occasions": [
+     "friend hangouts",
+     "merienda/snack breaks",
+     "study sessions",
+     "weekend barkada gatherings",
+     "back-to-school",
+     "summer",
+     "casual parties"
+    ],
+    "structure": "Open with chaotic group banter -> intercut snack moments -> celebrity interaction -> direct-to-camera CTA with price -> \"try it too\" invitation and link to watch more.",
+    "why": "The mechanism—serialized chaotic friend-group content with a low-price combo CTA—transfers to any brand targeting young social groups regardless of product category."
+   },
+   "ref": {
+    "id": "youtube-574b43f8",
+    "scout": {
+     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
+     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
+     "lane": "explore",
+     "parent": "",
+     "query": "family matching snack moment"
+    },
+    "signals": {
+     "comments": 958,
+     "likes": 12850,
+     "views": 189566
+    },
+    "source": "youtube",
+    "text": "Sarap ng meriendang inextrahan sa chaos at kulitan. Watch more SB19 on barkada mode with McSavers Snack and Match! Try niyo rin at just P79 per combo.",
+    "title": "McDo Snack and Match Inextrahan Sessions with SB19: PART 2",
+    "url": "https://www.youtube.com/watch?v=kMy0W4U06ro"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Unapologetic validation and empowered indulgence.",
+    "fit": 0.92,
+    "format": "Vertical short-form video (TikTok/Reels/Shorts) using bold on-screen text, tight product close-ups, and a direct-to-came",
+    "hook": "A declarative reframe that tells the viewer to stop apologizing for wanting something, turning a guilty pleasure into a justified act of self-respect.",
+    "music_feel": "Confident, bass-forward, assertive track with a strong beat—something that feels",
+    "occasions": [
+     "late-night cravings",
+     "self-care moments",
+     "treat-yourself days",
+     "stress relief",
+     "weekend indulgence"
+    ],
+    "structure": "1) Hook: name the hidden or 'boring' behavior. 2) Reframe: declare the desire valid and worthy. 3) Montage: product as the object of respect with sensory details. 4) CTA: own it unapologetically.",
+    "why": "The mechanism is a universal emotional reframe—taking a hidden or mundane desire and declaring it respectable—which any brand can apply to any product category."
+   },
+   "ref": {
+    "id": "web-64436842",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "Craveable snack branding turned a “boring snacks” concept into a bold, emotionally driven brand with standout packaging and voice.",
+    "title": "Craveable Snack Branding That Makes Cravings Respected",
+    "url": "https://voodoobrands.co/case-studies/boring-snacks-show-your-cravings-some-respect/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful, opinionated, and trustworthy; mixes lighthearted debate with the satisf",
+    "fit": 0.92,
+    "format": "Short-form ranking/review video where items are presented one by one and scored on a numeric scale (e.g., 4/10 to 10/10)",
+    "hook": "Promise of an honest, low-to-high ranking of everyday items in a specific setting, creating curiosity about which scored worst and best.",
+    "music_feel": "Upbeat, rhythmic background track with clear beats or drops timed to each score ",
+    "occasions": [
+     "product launches",
+     "menu or collection drops",
+     "seasonal gift guides",
+     "back-to-school",
+     "office or team culture content",
+     "holiday favorites"
+    ],
+    "structure": "Intro stating the ranking premise → rapid-fire item reveals with individual scores and commentary → final top pick reveal → CTA asking viewers which they’d try.",
+    "why": "The numeric ranking format is subject-agnostic and drives engagement through curiosity, debate, and a clear payoff."
+   },
+   "ref": {
+    "id": "tiktok-21bf1b55",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "2 years ag"
+    },
+    "source": "tiktok",
+    "text": "Discover the best and worst athlete snacks as they get rated from 4/10 to 10/10. Find out which ones are worth trying! #trackandfield #d1athlete ...",
+    "title": "Ranking Snacks in the Team Room - Honest Reviews",
+    "url": "https://www.google.com/goto?url=CAESfgHEIkXXARFWvyIINUVWETueUtCjmpgrTdQjU35wfsN0xl_DK7kTr8F0fZYn0MZu9yzNuurkpxXAXloGeQPZwdh8XqezLOO6wG9g7JWmWD0UP3szPE0Xv4UI6ZXHuXa94eLxN6YOcPVUQwG_2egdSWnqLs5FHweVEbr_HhThfQ&gsessionid=613vGsgMO1M88EHtRZp4gC0oUKKZ7-5MvI3uRdvGviKwHoVIBIcbJA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, safe, intimate, hygge, peaceful sanctuary.",
+    "fit": 0.92,
+    "format": "Vertical POV aesthetic Reel using a first-person point-of-view hook to frame a weather scenario as an invitation to a co",
+    "hook": "POV: you love rainy days at home — a big storm arrives, then the reveal of the coziest place to wait it out.",
+    "music_feel": "Low-fi or soft acoustic instrumental, gentle piano or indie folk, low BPM, warm ",
+    "occasions": [
+     "rainy days",
+     "autumn/winter",
+     "storm season",
+     "self-care Sunday",
+     "cozy evenings",
+     "home product launches",
+     "candle/blanket/tea promotions"
+    ],
+    "structure": "Setup (impending storm outside) → transition/cut → payoff (sensory close-ups of shelter: lanterns, flowers, warm light, rain sounds), slow atmospheric pacing with no dialogue.",
+    "why": "The POV-plus-atmospheric-montage mechanism transfers to any brand by swapping the setting and sensory details while keeping the same relatable scenario, slow reveal, and mood-driven payoff."
+   },
+   "ref": {
+    "id": "instagram-2ce357f3",
+    "signals": {
+     "posted": "1 year ago"
+    },
+    "source": "instagram",
+    "text": "POV: you found the coziest place to wait out the storm. 🌧️🕯️ Heavy rain beyond the covered porch, glowing lanterns, blue hydrangeas, and a ...",
+    "title": "POV: you love rainy days at home.🤎 It came a big storm ...",
+    "url": "https://www.instagram.com/reel/DKniYCvsUmk/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Competitive anticipation, reward-driven excitement, and lighthearted social conn",
+    "fit": 0.92,
+    "format": "Interactive pair-matching challenge with cash stakes, presented as a live or recorded game show segment",
+    "hook": "Immediate stakes and game premise: match pairs correctly to win cash, framed as a challenge",
+    "music_feel": "Upbeat game-show energy with tense countdown builds, rhythmic ticking, and celeb",
+    "occasions": [
+     "game nights",
+     "parties",
+     "holidays",
+     "weekends",
+     "brand engagement campaigns",
+     "social gatherings"
+    ],
+    "structure": "Explain the matching rule → show items/pairs → contestant makes choices → tension/reveal of correct or incorrect → cash reward or playful penalty → reaction",
+    "why": "The match-and-win mechanic is subject-agnostic, so any brand can swap snacks for products, outfits, or flavors while keeping the same stakes, tension, and payoff structure."
+   },
+   "ref": {
+    "id": "youtube-69ded487",
+    "scout": {
+     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
+     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
+     "lane": "explore",
+     "parent": "",
+     "query": "family matching snack moment"
+    },
+    "signals": {
+     "comments": 3,
+     "likes": 445,
+     "views": 149254
+    },
+    "source": "youtube",
+    "text": "Welcome to our Match the Snacks Challenge Live 🎉",
+    "title": "Match the Snacks Challenge 🔥 | Correct Pair Win Cash 💰 | Family Fun Live Game",
+    "url": "https://www.youtube.com/watch?v=w3-ugyDvrec"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Comfort, safety, warmth, intimacy, and hygge—low-stakes emotional coziness that ",
+    "fit": 0.92,
+    "format": "Vertical POV lifestyle montage with close-up detail shots (hands, textures, weather) and text overlay inviting the viewe",
+    "hook": "Atmospheric POV text (e.g., 'POV: it's raining outside') paired with an immediate sensory shot—rain on glass, steam from a mug, or a blanket being pulled up",
+    "music_feel": "Lo-fi, acoustic, or soft piano at low BPM with warm timbre, often layered with a",
+    "occasions": [
+     "rainy or cold weather",
+     "autumn/winter seasons",
+     "self-care or 'slow living' moments",
+     "date nights or evenings in",
+     "product drops for home, apparel, or well"
+    ],
+    "structure": "3–5 quick, slow-paced cuts of small warm moments (pouring tea, fairy lights, shared blanket, pet curling up) using soft transitions or match cuts, ending on a single satisfying settled shot",
+    "why": "The mechanism is a mood-first POV montage of sensory small moments, which any brand can reskin for any season or product category by swapping the weather and textures while keeping the same emotional "
+   },
+   "ref": {
+    "id": "web-1df8fc57",
+    "signals": {},
+    "source": "web",
+    "text": "Ideas include blanket forts with fairy lights, tea or hot cocoa by a window, and sharing soft blankets while watching storms. chamomile tea, books, and a dog ...",
+    "title": "Rainy Day Cuddles • 25K reels on Instagram",
+    "url": "https://www.instagram.com/popular/rainy-day-cuddles/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity and appetite-driven anticipation, with trust from an honest reviewer p",
+    "fit": 0.9,
+    "format": "Short-form product review / POV taste test with close-up food shots",
+    "hook": "Bold flavor claim + specific retailer availability + 'you won't want to miss' curiosity gap",
+    "music_feel": "Upbeat, snackable, rhythmic background track that matches crunch/bite pacing",
+    "occasions": [
+     "game day",
+     "after-school snack",
+     "party appetizer",
+     "lunchbox upgrade",
+     "quick bite"
+    ],
+    "structure": "Product reveal → first bite/reaction → flavor breakdown → purchase location/verdict",
+    "why": "The mechanism is a transferable product-review funnel—hook with flavor and availability, show the bite, give a verdict, and point to purchase—that works for any packaged good."
+   },
+   "ref": {
+    "id": "tiktok-0c7afe38",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "1 year ago"
+    },
+    "source": "tiktok",
+    "text": "Discover the bold flavors of Dave's Killer Bread's Buffalo Snack Bites, available at Sprouts! A tasty review you won't want to miss!",
+    "title": "Dave's Killer Bread Bold Buffalo Snack Bites Review",
+    "url": "https://www.tiktok.com/@martnreviews/video/7554147678570007839"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Confident, ambitious, disruptive, empowering",
+    "fit": 0.88,
+    "format": "Vertical brand-manifesto Reel: rapid product/lifestyle cuts with bold centered typography and anaphoric copy",
+    "hook": "Rule-of-three anaphora (\"Bold thinking. Bold execution. Bold flavors.\") followed by a brand-name reveal that reframes the repetition",
+    "music_feel": "Driving bass-heavy beat with rhythmic percussion, steady build, and a confident ",
+    "occasions": [
+     "new product launch",
+     "brand repositioning",
+     "limited-edition flavor drop",
+     "game-day / Super Bowl",
+     "back-to-school",
+     "summer snacking",
+     "corporate announcement"
+    ],
+    "structure": "Three-part escalation (attribute ×3) → brand reveal → purpose statement (\"spark conversations, challenge expectations, raise the bar\") → brand lockup",
+    "why": "The anaphoric hook plus three-act brand-purpose structure is subject-agnostic, letting any category swap in its own values and product while keeping the same confident rhythm."
+   },
+   "ref": {
+    "id": "instagram-afcacb7b",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "10 months "
+    },
+    "source": "instagram",
+    "text": "That's Lay's Maxx. At PepsiCo Foods, bold flavors don't just fill shelves - they spark conversations, challenge expectations, and raise the bar.",
+    "title": "Bold thinking. Bold execution. Bold flavors. That's Lay's ...",
+    "url": "https://www.instagram.com/reel/DU0Spz_CA2P/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Wholesome, cozy, nurturing 'aww' feeling; familial warmth without dialogue",
+    "fit": 0.9,
+    "format": "Short-form vertical video featuring non-human or unexpected subjects in matching human outfits performing a mundane dail",
+    "hook": "Visual cuteness mismatch: animals dressed in coordinated family outfits doing a relatable human activity like snack time",
+    "music_feel": "Light, playful acoustic or gentle piano—warm, bouncy, and soft, never loud or ja",
+    "occasions": [
+     "matching outfit launches",
+     "family holidays",
+     "Valentine's Day",
+     "Mother's Day",
+     "Father's Day",
+     "back-to-school",
+     "sibling or twin campaigns",
+     "snack or food brand moments"
+    ],
+    "structure": "Reveal matching outfits → show parallel/shared snack behavior → moment of interaction or sharing → soft closing beat",
+    "why": "The mechanism of unexpected subjects in matching outfits doing a shared everyday ritual is category-agnostic and drives emotional engagement for any brand selling togetherness, coordination, or daily "
+   },
+   "ref": {
+    "id": "youtube-c8498d60",
+    "scout": {
+     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
+     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
+     "lane": "explore",
+     "parent": "",
+     "query": "family matching snack moment"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 18,
+     "views": 6550
+    },
+    "source": "youtube",
+    "text": "Matching Outfit Monkeys Share Snack Time 🐒❤️ | Cutest Family Moment",
+    "title": "Matching Outfit Monkeys Share Snack Time 🐒❤️ | Cutest Family Moment",
+    "url": "https://www.youtube.com/watch?v=A-QrCl5MJ00"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Comfort, trust, and gentle anticipation from familiarity; the feeling of returni",
+    "fit": 0.92,
+    "format": "Recurring serialized short-form series built around one repeatable template or \"chapter\" concept, where each installment",
+    "hook": "A pattern-recognition cue in the first second—a recurring phrase, visual frame, or audio signature—that signals \"you know this already\" and frames the video as ",
+    "music_feel": "A steady, recurring sonic motif or track family with subtle variations per episo",
+    "occasions": [
+     "evergreen brand awareness",
+     "recurring seasonal campaigns",
+     "product or campaign chapters",
+     "brand anniversaries and milestones",
+     "weekly educational or behind-the-scenes "
+    ],
+    "structure": "Modular episodes: consistent open → one variation on the core idea → consistent close/bookend; each video works alone but gains meaning when watched in sequence.",
+    "why": "The mechanism is category-agnostic because any brand can repeat one recognizable format to build long-term memory, familiarity, and trust."
+   },
+   "ref": {
+    "id": "web-9b014ef2",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "May 20, 20"
+    },
+    "source": "web",
+    "text": "Consistency wins. Build on one strong idea and run it long-term to create lasting value, familiarity, and brand recognition with your ...",
+    "title": "Great Ideas Accrue Value Over Time",
+    "url": "https://stickybranding.com/blog/great-ideas-accrue-value-over-time"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Anticipatory excitement, caretaking, and belonging to a niche in-group",
+    "fit": 0.9,
+    "format": "POV seasonal ritual video: assembling a compartmentalized \"snacklebox\" for a specific event in quick satisfying cuts, wi",
+    "hook": "First [event] snacklebox of the year — a time-bound, community-specific ritual that signals the season has officially started",
+    "music_feel": "Upbeat, clean, rhythmic indie-pop or hyperpop with crisp ASMR-style snack sounds",
+    "occasions": [
+     "season opener",
+     "tryouts",
+     "game day",
+     "back-to-school",
+     "tournament weekend",
+     "race day",
+     "first practice"
+    ],
+    "structure": "Text hook → quick cuts of filling compartments → finished box reveal → packed and ready-to-go shot, ending on the full spread",
+    "why": "The mechanism separates the reusable ritual (first-of-season curated kit assembly) from the track subject, letting any brand frame a product bundle as a seasonal rite of passage."
+   },
+   "ref": {
+    "id": "tiktok-f7aa02f0",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {},
+    "source": "tiktok",
+    "text": "Watch the latest videos about #tracksnack on TikTok. New Snacks for track athletes created by kelsey.poulter. First track meet snacklebox of the year.",
+    "title": "tracksnack",
+    "url": "https://www.google.com/goto?url=CAESYwHEIkXXHDjGEeVm4RiotdP1kJfaV9nAN2L0Btl_FKdWWHa-lJ5yUcim5ySjVg-ORlSC9c5nWEcSGaxvTVZCgn86Eb3NsjvIsI2GsXmDNWT-6-k3k5qhkpDGg5hH2KR4R7P-vA&gsessionid=613vGsgMO1M88EHtRZp4gC0oUKKZ7-5MvI3uRdvGviKwHoVIBIcbJA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Casual, neighborly trust and satisfied approval",
+    "fit": 0.92,
+    "format": "Vertical Reel product review / taste test with voiceover or on-camera verdict",
+    "hook": "Curiosity opener (\"Who makes these?\") paired with a hyper-local personal detail (\"I live off a main street named Race Track\")",
+    "music_feel": "Light, unobtrusive background track; voiceover-led, conversational audio",
+    "occasions": [
+     "snack time",
+     "game day",
+     "BBQ season",
+     "road trips",
+     "convenience-store runs",
+     "late-night cravings",
+     "summer cookouts"
+    ],
+    "structure": "Product reveal → local/personal connection → tasting moment → numeric rating and repurchase intent",
+    "why": "The mechanism is a local-discovery review format that any brand can replicate by swapping the product, neighborhood tie-in, and rating scale."
+   },
+   "ref": {
+    "id": "instagram-1ad4a754",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "6 months a"
+    },
+    "source": "instagram",
+    "text": "I live off of a main street named Race Track. ... A very solid chip and one I would have again 9.5/10 Overall #snack #review #bbq #chips #reels.",
+    "title": "Who makes these? RaceTrac Crinkle Cut Baby Back Ribs ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXKlyoDY14zlwd-G2osOMkSriligjViOOlpeeBBX58EZtJOqVbLwooLNyLBtmBuvj4AGeVHM0th9-xfaMiYPMZb5fnXSuiNIZCc-Mw-JRjvgj3H5KUWloFukr4DbFQEzrOHwzvcQ&gsessionid=8Zwsev0uYAcWHQC9_9PgU2x8KGx3Kq2uWEn-gsLJoe6bUV5AoZO0EQ"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful rivalry, lighthearted camaraderie, and feel-good unity through food.",
+    "fit": 0.92,
+    "format": "Short-form vertical video (Shorts/Reels/TikTok) using a rivalry setup that pivots from competition to shared consumption",
+    "hook": "A high-stakes sports rivalry (India vs Pakistan) is reframed as a 'snack battle,' creating immediate curiosity through subverted expectations.",
+    "music_feel": "Upbeat, fast-tempo track with a competitive build that drops into a friendly, ce",
+    "occasions": [
+     "cricket season",
+     "India-Pakistan matches",
+     "game-day watch parties",
+     "friendship day",
+     "festive gatherings",
+     "any rivalry-based event"
+    ],
+    "structure": "Setup: opposing teams/match tension → Escalation: competitive snacking between sides → Resolution: both sides unite over food, declaring friendship/snacks the real winner.",
+    "why": "The rivalry-to-sharing arc is subject-agnostic, letting any brand insert its product as the peacemaker between competing groups."
+   },
+   "ref": {
+    "id": "youtube-34e9c3cf",
+    "scout": {
+     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
+     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
+     "lane": "explore",
+     "parent": "",
+     "query": "family matching snack moment"
+    },
+    "signals": {
+     "comments": 4,
+     "likes": 28,
+     "views": 1714
+    },
+    "source": "youtube",
+    "text": "“Match jeet koi bhi jaye… snacks aur dosti jeet jati hai 😂🏏”",
+    "title": "“When Pakistan vs India Match Turns into a Snack Battle 😂🏏” #indiavspakistan #teampakistan",
+    "url": "https://www.youtube.com/watch?v=sgoOafAEX0A"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Comfort, indulgent relief, and playful satisfaction.",
+    "fit": 0.9,
+    "format": "Vertical short-form video (9:16) built from macro close-ups, rapid cuts, and hands opening packaging, with bold text ove",
+    "hook": "First-frame close-up of a crunch or break paired with text like \"snack time\" or \"3 PM crunch\" that promises an immediate sensory payoff.",
+    "music_feel": "Crisp, percussive, upbeat track with sharp transients that mirror the crunch, or",
+    "occasions": [
+     "afternoon slump",
+     "movie night",
+     "study break",
+     "post-workout",
+     "party snacking",
+     "back-to-school lunch"
+    ],
+    "structure": "Hook (crunch visual/sound) → tension (package opening/anticipation) → release (extreme close-up bite and chew) → satisfaction (happy reaction or empty pack) → seamless loop.",
+    "why": "The mechanism isolates a universal sensory moment—anticipation followed by a crisp payoff—so any brand can swap the product while keeping the same rhythm and emotional arc."
+   },
+   "ref": {
+    "id": "web-4d742a16",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "Behance is the world's largest creative network for showcasing and discovering creative snack time crunchy snacks work.",
+    "title": "Snack Time Crunchy Snacks Projects :: Photos, videos, logos, illustrations and branding",
+    "url": "https://www.behance.net/search/projects/snack%20time%20crunchy%20snacks"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Lighthearted, self-aware humor that turns a gloomy constraint into a cozy, share",
+    "fit": 0.92,
+    "format": "POV short-form skit with on-screen text caption establishing a relatable scenario",
+    "hook": "POV: Your Turn to Make It Rain on a Rainy Day — a role-inviting text hook that frames a gloomy situation as a playful challenge",
+    "music_feel": "Upbeat, whimsical, or ironically cheerful audio that contrasts with the rainy vi",
+    "occasions": [
+     "rainy days",
+     "spring showers",
+     "autumn gloom",
+     "stuck-indoors moments",
+     "cozy season",
+     "bad-weather weekends"
+    ],
+    "structure": "Setup (rainy day confinement) → Absurd/comedic punchline (literal or figurative “making it rain”) → Shared laugh/reaction that reframes the mood",
+    "why": "The POV-plus-relatable-weather-plus-comedic-reframe mechanism is season-agnostic and lets any brand insert its own product as the punchline to a common mood."
+   },
+   "ref": {
+    "id": "tiktok-60f3c14f",
+    "signals": {
+     "posted": "2 months a"
+    },
+    "source": "tiktok",
+    "text": "It's a lighthearted and comedic take on being stuck on a rainy day, turning a potentially gloomy situation into a moment of shared humor.",
+    "title": "POV: Your Turn to Make It Rain on a Rainy Day 🤣",
+    "url": "https://www.tiktok.com/@mscourtneyjohnson/video/7692624338469588254"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Confident pride and professional momentum.",
+    "fit": 0.85,
+    "format": "Text-based partnership/client-welcome announcement (caption or static post)",
+    "hook": "Two-part benefit statement: 'Better snacking. Greater buying power.' — frames value for the audience before mentioning the brand.",
+    "music_feel": "N/A (text/static); if adapted to video, upbeat and polished corporate-pop.",
+    "occasions": [
+     "new client welcome",
+     "returning partner announcement",
+     "agency milestone",
+     "B2B partnership launch",
+     "service re-engagement"
+    ],
+    "structure": "Benefit-led opener → proud welcome → partner name → category superlative/social proof.",
+    "why": "The benefit-first hook followed by a credentialed partner intro is a modular announcement framework any brand can adapt for hires, partnerships, or launches."
+   },
+   "ref": {
+    "id": "instagram-8de28ba9",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "2 days ago"
+    },
+    "source": "instagram",
+    "text": "We're proud to welcome PROPER SNACKS back to R4 Advertising. Home to @proper and Eat Real, the UK's fastest-growing major snacks company has ...",
+    "title": "Better snacking. Greater buying power. We're proud to ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXqtUPfmhz2WmkFGow1bMZ7eeUod-P8did1BdcjdMmnPOFul-qXANb91SYrWg1hVJ75GAjBBVZ7Hs1dcRzTQ9Kibq5gJvuvQy6W3OQP18LEAAGuIdLQc3r51sSWgplv1Fa6ySGfw&gsessionid=8Zwsev0uYAcWHQC9_9PgU2x8KGx3Kq2uWEn-gsLJoe6bUV5AoZO0EQ"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Wholesome warmth, nurturing \"aww\" factor, and low-stakes comfort from watching c",
+    "fit": 0.92,
+    "format": "Vertical short-form video (under 60 seconds), close-up/static-camera \"cute subject + food\" content designed for silent-f",
+    "hook": "Immediate visual of adorable subjects gathered around a snack with a bold text overlay like \"Snack Time\" or \"Sharing Moments\" within the first second.",
+    "music_feel": "Light, playful acoustic or pizzicato instrumental with gentle percussion, possib",
+    "occasions": [
+     "snack or treat moments",
+     "family or togetherness campaigns",
+     "holiday gifting",
+     "back-to-school lunch",
+     "cozy seasonal content",
+     "any \"shareable\" product moment"
+    ],
+    "structure": "Anticipation (subjects waiting) → treat revealed/distributed → sharing or passing between subjects → close-up reactions/eating → loop-friendly fade or reset.",
+    "why": "The mechanism is a universal cute-sharing template that swaps subjects and products while keeping the same emotional payoff and loopable structure."
+   },
+   "ref": {
+    "id": "youtube-298a11d7",
+    "scout": {
+     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
+     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
+     "lane": "explore",
+     "parent": "",
+     "query": "family matching snack moment"
+    },
+    "signals": {
+     "comments": 1,
+     "likes": 1,
+     "views": 263
+    },
+    "source": "youtube",
+    "text": "Cute Monkey Family Snack Time – Adorable Peanut Sharing Moments! 🐵💖",
+    "title": "Cute Monkey Family Snack Time – Adorable Peanut Sharing Moments! 🐵💖",
+    "url": "https://www.youtube.com/watch?v=xLrSaK1Mvh4"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful, self-aware, confident, lightly ironic, with a wink of nostalgia.",
+    "fit": 0.9,
+    "format": "Vertical short-form video/reel where a recognizable audio track drives the edit and the caption makes a meta, self-aware",
+    "hook": "A caption/audio callout that turns the music choice into the joke ('this audio is a little too on brand…'), making the sound itself the reason to stop scrolling",
+    "music_feel": "Catchy, personality-driven audio that feels deliberately chosen to match the bra",
+    "occasions": [
+     "brand launch or rebrand",
+     "product drop",
+     "founder story or behind-the-scenes",
+     "anniversary or milestone",
+     "seasonal campaign with a strong brand vo"
+    ],
+    "structure": "Audio-first edit synced to beat or lyrics, with product or brand visuals as B-roll, capped by a short tagline or punchline in the caption ('criminally good, remember?').",
+    "why": "The mechanism is audio-led meta-commentary, which any brand can reuse by pairing a fitting track with a self-aware caption about how on-brand it feels."
+   },
+   "ref": {
+    "id": "web-1f6fc09c",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "",
+    "title": "this audio is a little too on brand… criminally good, remember?  #entrepreneurlife #brandstory #genzmarketing #foodreels",
+    "url": "https://www.facebook.com/comebacksnacks/posts/this-audio-is-a-little-too-on-brand-criminally-good-remember-entrepreneurlife-br/1254357133563403/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Authentic hype, honest critique, and playful one-upmanship",
+    "fit": 0.94,
+    "format": "Product taste-test review using an \"over 10\" rating scale to crown standout items",
+    "hook": "A rating that exceeds 10, signaling the item is too good for a normal scale",
+    "music_feel": "Energetic, percussive, culture-specific or trending track with crisp bite/chew A",
+    "occasions": [
+     "snacking",
+     "food launches",
+     "cultural holidays",
+     "weekend treats",
+     "lunch breaks",
+     "gift guides"
+    ],
+    "structure": "Introduce item → taste/react → assign score (possibly >10) → compare against previous items → declare winner",
+    "why": "The \"over 10\" scoring gimmick converts any product category into a competitive tasting game that works for food, beauty, tech, or fashion."
+   },
+   "ref": {
+    "id": "tiktok-fc6d6057",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "7 months a"
+    },
+    "source": "tiktok",
+    "text": "This review rates Nigerian snacks using a score that goes above 10 to highlight standout flavors and memorable bites.",
+    "title": "Rating Nigerian Snacks Over 10: Honest Taste Review",
+    "url": "https://www.google.com/goto?url=CAESfgHEIkXX7Wp7fzCGJm4aicOUzHzQ_5x13lPQV7txTvt-WU7b-SF2zIXyoHLh2WDbrshv68bHew7pz80mK_0Fop417aB9-02F2rlVlJQuYcYmtjrm-lT87a6LUTc-Jrf-oXzkwcpJSlYDCIVIn9oC-9fXMa1JzCyTQWHyelOFhg&gsessionid=613vGsgMO1M88EHtRZp4gC0oUKKZ7-5MvI3uRdvGviKwHoVIBIcbJA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Adrenaline, daring exclusivity, and playful FOMO",
+    "fit": 0.92,
+    "format": "Short-form vertical video (Reel/TikTok) pairing a snack product with an extreme physical stunt and a UGC comment prompt",
+    "hook": "A bold superlative question ('The boldest thing at F1?') paired with a vertigo-inducing height (15 metres above the track) and product close-up",
+    "music_feel": "High-tempo, bass-heavy electronic or hype music with building tension and a moto",
+    "occasions": [
+     "product launches",
+     "extreme sports events",
+     "music festivals",
+     "summer campaigns",
+     "major sporting moments",
+     "dare/challenge content"
+    ],
+    "structure": "Hook question → product reveal → impossible/extreme placement context → clear CTA asking viewers to customize the product in comments",
+    "why": "The 'product in an impossible place + comment customization' mechanism is category-agnostic and works for any physical good."
+   },
+   "ref": {
+    "id": "instagram-0dac5f52",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "9 months a"
+    },
+    "source": "instagram",
+    "text": "Load it up. Take it 15 metres above the track on the Doritos Altitude tower Comment what you would add to your Doritos Loaded Nachos",
+    "title": "The boldest thing at F1? 👀🏎 Doritos Loaded Nachos 🌮🔥 ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXZQPn_cHSW7Z1drNSGcQcHOH_XOkZMuIxgbZfy8PT4kel1d3lbolSdswrbcEiprC7uOujmHuUDe75ubBtFBhXDQc2xeGP7q069nimLfeIZDI8LPWXzezbedMvkcwO8mgKxbwRzQ&gsessionid=8Zwsev0uYAcWHQC9_9PgU2x8KGx3Kq2uWEn-gsLJoe6bUV5AoZO0EQ"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Nostalgic humor and relatable parental chaos that resolves into warmth.",
+    "fit": 0.92,
+    "format": "Vertical short-form skit/POV under 60 seconds with on-screen text captions and a quick cut from problem to solution.",
+    "hook": "Text overlay or spoken line promising a \"last minute hack\" paired with a relatable rushed morning/school visual in the first 1–2 seconds.",
+    "music_feel": "Upbeat, playful, slightly mischievous instrumental with comedic timing cues.",
+    "occasions": [
+     "back-to-school",
+     "morning routines",
+     "parenting content",
+     "seasonal transitions",
+     "holiday rush",
+     "any last-minute save-the-day scenario"
+    ],
+    "structure": "Setup (chaotic or forgotten item) → quick hack demonstration → funny or warm payoff → seamless loop back to the start.",
+    "why": "The \"last minute hack\" problem-to-payoff loop is a universal template any brand can adapt for products, services, or seasonal moments without relying on the original subject."
+   },
+   "ref": {
+    "id": "youtube-5bb18682",
+    "scout": {
+     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
+     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
+     "lane": "explore",
+     "parent": "",
+     "query": "parent child snack nostalgia video"
+    },
+    "signals": {
+     "comments": 1582,
+     "likes": 1405907,
+     "views": 155872736
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Mom’s Last Minute Hack #shorts #school #childhood #funny #explore #nostalgia #memories #fun",
+    "url": "https://www.youtube.com/watch?v=JjCXR-aLuYo"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, introspective, calm, slightly melancholic comfort",
+    "fit": 0.92,
+    "format": "Vertical story/carousel sequence of atmospheric close-ups (rain, water droplets, garden scenes) with text overlays and c",
+    "hook": "A weather- or mood-based POV that turns a mundane condition into an aesthetic, relatable moment",
+    "music_feel": "Lo-fi, soft piano, ambient textures, gentle acoustic, or layered rain sounds",
+    "occasions": [
+     "rainy days",
+     "autumn",
+     "winter",
+     "slow seasons",
+     "introspective brand moments",
+     "wellness or self-care campaigns"
+    ],
+    "structure": "Opening mood-setting shot → detail montage (droplets, leaves, puddles) → caption/CTA slide inviting audience engagement or reflection",
+    "why": "The mechanism relies on universal weather and mood rather than a specific product, so any brand can swap the visuals and captions to fit their aesthetic."
+   },
+   "ref": {
+    "id": "web-d6a4c6d5",
+    "signals": {
+     "posted": "Nov 23, 20"
+    },
+    "source": "web",
+    "text": "See examples of how to use photos of rain, garden scenes, and water droplets, along with creative caption suggestions and carousel post concepts ...",
+    "title": "Rainy Day Instagram Story Ideas",
+    "url": "https://www.tiktok.com/topic/rainy-day-instagram-story-ideas?lang=sl"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity paired with sensory satisfaction and honest validation",
+    "fit": 0.9,
+    "format": "Vertical short-form food review / taste-test",
+    "hook": "POV first-bite anticipation with an extreme close-up of texture (crunch, pull, or steam)",
+    "music_feel": "Upbeat, rhythmic foodie track with crisp beats that sync to the crunch or bite m",
+    "occasions": [
+     "new menu launch",
+     "limited-time offer",
+     "lunch or snack time",
+     "viral food trend reaction",
+     "value meal promotion"
+    ],
+    "structure": "Hook (curiosity/hype) → product reveal → first bite and immediate reaction → sensory detail close-up → quick verdict or rating",
+    "why": "The mechanism isolates one sensory moment and builds trust through a fast, opinionated verdict that any product category can copy."
+   },
+   "ref": {
+    "id": "tiktok-6388840c",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "track by track snack review bold stance"
+    },
+    "signals": {
+     "posted": "1 year ago"
+    },
+    "source": "tiktok",
+    "text": "The wrap delivers a quick, flavorful fast‑food snack that stands out for its crunch and bold spice. If you're curious about the McDonald's Snack ...",
+    "title": "McDonald's Snack Wrap Review: Crispy, Spicy, Fresh ...",
+    "url": "https://www.google.com/goto?url=CAEShAEBxCJF18g1wbUEo_WxXlYQbCl9UXnjA7sgtHhKLUE-45O2hWbngNN5t59-esp1Dxp5vPenrOKLlw-Jh1JqI8vNio_FAWPmIfviv7Bg4EL3h3QpbxeakB1bXjQRl8gkNdkAcQzydIiarVlDrmBtN94Tu7EgRUD8fCbKV0RZy2pWtN67BVo&gsessionid=613vGsgMO1M88EHtRZp4gC0oUKKZ7-5MvI3uRdvGviKwHoVIBIcbJA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy comfort, soft melancholy turned warm, introspective relief",
+    "fit": 0.92,
+    "format": "Vertical POV mood film with on-screen text/voiceover and slow sensory B-roll",
+    "hook": "POV: a rainy autumn day was about to ruin your mood ... (relatable threat + ellipsis pivot)",
+    "music_feel": "Lo-fi or acoustic, slow tempo, mellow piano or guitar, ambient rain texture, war",
+    "occasions": [
+     "autumn",
+     "rainy days",
+     "winter",
+     "self-care Sunday",
+     "back-to-school",
+     "product launch for cozy goods",
+     "any 'bad weather turned good' moment"
+    ],
+    "structure": "Setup a negative mood trigger → pivot to intimate sensory details (rain, blur, warm cup) → brand/product enters as the cozy resolution",
+    "why": "The mechanism relies on a universal mood flip from dreary to cozy, so any brand can slot in their product as the comforting resolution without changing the format."
+   },
+   "ref": {
+    "id": "instagram-dfaa2a02",
+    "signals": {
+     "posted": "6 months a"
+    },
+    "source": "instagram",
+    "text": "Rain draws the room a little closer. On the sill, a window of small rivers blurs the greens outside while a warm cup steadies both hands. With ...",
+    "title": "POV: a rainy autumn day was about to ruin your mood ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXRS9YdpUyLjYQ90W34ciZj4jc7vR4x-fIgixLFe4ew7kp0BAglDdi01rmOxzATBJzjCqJchpsfktwxh7F3IMyV32cdSZPCVjkF6ZUE-gqKL8loLXyo-zDkBtlStR2b6u7g4fvsw&gsessionid=CzJpHvyDqjuYVneEPGPyAj4PhAMScB1mQ9VLf0csDjSAqPAX7q-wKg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful whimsy and satisfying order; low-stakes absurdity that feels like a game",
+    "fit": 0.92,
+    "format": "Vertical short-form constraint challenge: a POV \"pack with me\" video governed by a single arbitrary rule (only one color",
+    "hook": "On-screen text stating the impossible constraint (\"ONLY BLUE FOOD\") plus the first shot of scanning a fridge or pantry for matching items, creating an immediate",
+    "music_feel": "Light, quirky, fast-paced instrumental (pizzicato strings or playful synth) with",
+    "occasions": [
+     "back-to-school",
+     "lunchbox content",
+     "color-themed events",
+     "food challenge series",
+     "picky-eater engagement",
+     "any \"only one color/ingredient\" constrai"
+    ],
+    "structure": "1) State the rule; 2) Quick-cut search/montage of qualifying items; 3) Assembly into the container; 4) Final reveal/zip-close with optional reaction.",
+    "why": "The arbitrary-constraint format is completely category-agnostic, so any brand can swap the color or rule to showcase products, ingredients, or routines in the same short, satisfying loop."
+   },
+   "ref": {
+    "id": "youtube-41e0ac53",
+    "scout": {
+     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
+     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
+     "lane": "explore",
+     "parent": "",
+     "query": "parent child snack nostalgia video"
+    },
+    "signals": {
+     "comments": 4903,
+     "likes": 211309,
+     "views": 23112871
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Packing School Lunch *ONLY BLUE FOOD* #shorts",
+    "url": "https://www.youtube.com/watch?v=uOlAbSGk7hw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, domestic comfort and gentle productivity; the relief of turning a limitati",
+    "fit": 0.88,
+    "format": "Aesthetic carousel/listicle post presenting a personal \"rotation\" of indoor comfort activities, with categorized idea bl",
+    "hook": "A problem-constraint setup (being stuck inside) paired with a personal curation promise (\"a mix of ideas I rotate through\"), making it feel like a trusted frien",
+    "music_feel": "Lo-fi or acoustic chill: soft piano, muted beats, rain ambience, mellow and inti",
+    "occasions": [
+     "rainy days",
+     "winter weekends",
+     "sick days",
+     "staycations",
+     "self-care Sundays",
+     "cold seasons",
+     "school holidays"
+    ],
+    "structure": "Constraint/context → categorized activity buckets (creative, cozy, playful) → visual examples for each → soft CTA to save or pick one.",
+    "why": "The \"personal rotation listicle around a constraint\" mechanism is category-agnostic and drives saves/shares for any brand offering repeatable indoor or at-home experiences."
+   },
+   "ref": {
+    "id": "web-e17d40a6",
+    "signals": {
+     "posted": "May 11, 20"
+    },
+    "source": "web",
+    "text": "So here's a mix of ideas I rotate through: creative hobbies (painting, pottery, crochet), cozy movie setups, kid-friendly games (forts, ...",
+    "title": "Rainy Day Indoor Activities: Fun Ideas for Kids & Adults at Home",
+    "url": "https://www.lemon8-app.com/experience/funindooractivities?region=us"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Melancholy, cozy introspection; comfortable solitude and 'main character' contem",
+    "fit": 0.9,
+    "format": "Vertical POV atmospheric video: a static or slow-moving first-person shot from inside a parked car looking out at rain o",
+    "hook": "Text overlay using the 'POV: [specific relatable scenario]' formula that invites viewers to project themselves into a quiet, mood-driven moment.",
+    "music_feel": "Lo-fi, ambient, or soft indie instrumental with slow tempo, reverb, rain sounds,",
+    "occasions": [
+     "rainy days",
+     "autumn",
+     "winter",
+     "cozy season",
+     "late-night or early-morning reflection",
+     "self-care moments",
+     "study or focus sessions"
+    ],
+    "structure": "Open with the POV text over the rainy car interior; sustain a long, ambient shot of rain, wipers, or dashboard light with almost no cuts; end on a fade or loop, letting the mood carry the message.",
+    "why": "The POV-plus-ambient-scene mechanism is subject-agnostic, letting any brand overlay its own product or mood onto a universally relatable, emotion-first moment."
+   },
+   "ref": {
+    "id": "tiktok-282f9c03",
+    "signals": {
+     "posted": "3 months a"
+    },
+    "source": "tiktok",
+    "text": "It's a relatable scene: you're in the car, the rain is falling, and you just might sit there for a while, lost in your own thoughts. This ...",
+    "title": "POV: It's a Rainy Day & You Sit in the Car to Contemplate",
+    "url": "https://www.google.com/goto?url=CAESfQHEIkXXvPRAtOhQX-Bxwy-IgKVq9lfn5XGyZu4tXT9IPoHsWH8pWTDgklyxfFrAx97vI36kbN19jJ_gODUpY7HCqdh2VslEDup_DUeT7GE4MiDvua0zvS7NfGn1rCkScKZEFJ6y7mzGkracOFn9Ejx8o7ILGCRiMvRIMIsk&gsessionid=dhRLbEbSKn6AedfZe4emF5ccutp4ampYiAZk8CRY9zFypAbsZ50RRw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia with self-deprecating humor and warm relatability",
+    "fit": 0.9,
+    "format": "Vertical short-form skit / POV contrast video with text-overlay hook",
+    "hook": "A nostalgic, self-deprecating line in the local language about waking up on your own as a kid, paired with a laughing emoji to signal comedy",
+    "music_feel": "Light, playful, slightly sentimental lo-fi or trending nostalgic audio with come",
+    "occasions": [
+     "back-to-school",
+     "end-of-summer",
+     "New Year resolutions",
+     "friendship day",
+     "general throwback/nostalgia moments"
+    ],
+    "structure": "Past vs. present comparison: quick cuts of childhood eagerness (waking early for school/picnic) contrasted with adult struggle (alarms, snooze, grogginess), ending on a relatable punchline",
+    "why": "The past-versus-present contrast hook is subject-agnostic and lets any brand compare 'then' and 'now' to highlight a product, habit, or feeling."
+   },
+   "ref": {
+    "id": "youtube-fd02f9fd",
+    "scout": {
+     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
+     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
+     "lane": "explore",
+     "parent": "",
+     "query": "parent child snack nostalgia video"
+    },
+    "signals": {
+     "comments": 2690,
+     "likes": 670208,
+     "views": 19879034
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Ussdin khudse uth jaate the😂 #school #nostalgia #memories #childhood #comedy #picnic #relatable",
+    "url": "https://www.youtube.com/watch?v=3Dqc608Id9k"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Quiet curiosity and authoritative optimism; the thrill of seeing the invisible m",
+    "fit": 0.85,
+    "format": "Educational category explainer (talking-head with B-roll or carousel) that reframes a familiar topic as an ongoing, invi",
+    "hook": "Presumptive POV hook: \"You already know this—you just don’t know it’s changing\"",
+    "music_feel": "Minimalist, clean ambient with a light rhythmic pulse—intellectual but accessibl",
+    "occasions": [
+     "Category launches",
+     "Sustainability moments",
+     "New Year trend content",
+     "Ingredient transparency campaigns",
+     "Back-to-school or education pushes"
+    ],
+    "structure": "Three-act arc: established tradition → scientific inflection point → near-future possibilities, each beat backed by one concrete example",
+    "why": "Reframing an everyday behavior as part of an invisible, accelerating shift is category-agnostic and builds authority while making the familiar feel new."
+   },
+   "ref": {
+    "id": "web-30f4b1ce",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "micro review food motif"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "by AE Graham · 2023 · Cited by 362 — This review aims to give an overview of the different applications of microorganisms in food ranging from traditional fermentation techniques to ...",
+    "title": "The microbial food revolution",
+    "url": "https://www.nature.com/articles/s41467-023-37891-1"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy introspection, gentle melancholy, and quiet reassurance",
+    "fit": 0.92,
+    "format": "Vertical cinematic POV short-form video with atmospheric B-roll and overlaid reflective text",
+    "hook": "First-person perspective paired with a reassuring phrase (\"It's Not So Bad\") set against a moody weather scene",
+    "music_feel": "Lo-fi or ambient instrumental with soft piano/strings, slow tempo, rain or natur",
+    "occasions": [
+     "rainy days",
+     "autumn/winter",
+     "slow-living campaigns",
+     "mental-health or unwinding content",
+     "cozy product launches"
+    ],
+    "structure": "Atmosphere-establishing shot → slow montage of small sensory moments → internal-monologue text overlay → quiet resolution",
+    "why": "The POV-plus-weather-plus-reassuring-text mechanism is subject-agnostic and can wrap any brand message in a relatable, mood-driven moment."
+   },
+   "ref": {
+    "id": "tiktok-6b148efe",
+    "signals": {
+     "posted": "4 months a"
+    },
+    "source": "tiktok",
+    "text": "This cinematic view offers a perspective, a moment of reflection that suggests \"it's not so bad.\" Embrace the atmosphere of a rainy day and find ...",
+    "title": "Cinematic Rainy Day POV: \"It's Not So Bad\"",
+    "url": "https://www.google.com/goto?url=CAESeQHEIkXXnRKolcIjt6C33c5KWpKKyPEfZDWYqqeJpzmuMJ1LDzDO5ZfJpEuXs0I1H8frS9a9Fa_EepPEBDcdUJatOqydL46lnylskMAT6bnfrwPVL5ez9p5rNEIdbWWVIomb_0DgDxyGb3BaQwVE5DY_gUTf7ZWenx8&gsessionid=dhRLbEbSKn6AedfZe4emF5ccutp4ampYiAZk8CRY9zFypAbsZ50RRw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy, romantic, contemplative nostalgia",
+    "fit": 0.92,
+    "format": "Vertical POV Reel/Story with atmospheric B-roll and text overlay",
+    "hook": "POV: it's a rainy day in Paris 🙈 Yay or Nay? Vote below!!",
+    "music_feel": "Lo-fi, soft piano, ambient, slow-tempo rainy-day chill",
+    "occasions": [
+     "rainy days",
+     "autumn",
+     "winter",
+     "date nights",
+     "travel/wanderlust",
+     "cozy/hygge season"
+    ],
+    "structure": "POV scenario → sensory/atmospheric elaboration (colder, quieter, romantic) → binary either/or question → poll/comment CTA",
+    "why": "The POV-plus-weather-mood-plus-binary-poll mechanism is subject-agnostic and can be adapted to any city, season, product, or aesthetic."
+   },
+   "ref": {
+    "id": "instagram-9c56788d",
+    "signals": {
+     "posted": "2 months a"
+    },
+    "source": "instagram",
+    "text": "Paris looks different in the rain… ☔️ A little colder. A little quieter. Somehow even more romantic. Do you love rainy days, or are you ...",
+    "title": "POV: it's a rainy day in Paris 🙈 Yay or Nay? Vote below!!",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXqvKtNk1dM9cHtIkOmJ6bnUoiUlXqT8om4ObhPQcR6v2QpdIshQvnqRbBXe1mqW3uvTMV6bozJyOg-_IX7iat0DjEWSAjHNnHxbBko5Fmuztg9FuxFm1vYsz8EKHYr6kG6q0_-Q&gsessionid=CzJpHvyDqjuYVneEPGPyAj4PhAMScB1mQ9VLf0csDjSAqPAX7q-wKg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Warm nostalgia and shared recognition, the comfort of collective childhood memor",
+    "fit": 0.93,
+    "format": "Vertical short-form \"Guess the location\" POV clue montage with text overlay and a final reveal",
+    "hook": "On-screen question \"Guess location?\" paired with the first ambiguous but iconic visual clue, creating an immediate curiosity gap that invites comments",
+    "music_feel": "Lo-fi or 90s throwback instrumental, warm and slightly muffled with vinyl crackl",
+    "occasions": [
+     "Back-to-school",
+     "End-of-school-year",
+     "Summer vacation",
+     "Holidays",
+     "Alumni reunions",
+     "Throwback Thursday",
+     "Children's Day",
+     "New Year reflection"
+    ],
+    "structure": "Hook (question + clue 1) → escalating clue montage (2–4 quick cuts of increasingly specific sensory details) → reveal of the place → CTA to comment guesses or tag someone who remembers",
+    "why": "The \"guess the [X]\" clue-to-reveal loop is subject-agnostic and drives comments, making it reusable for any brand with recognizable visual or sensory cues."
+   },
+   "ref": {
+    "id": "youtube-62400467",
+    "scout": {
+     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
+     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
+     "lane": "explore",
+     "parent": "",
+     "query": "parent child snack nostalgia video"
+    },
+    "signals": {
+     "comments": 1825,
+     "likes": 366324,
+     "views": 22621179
+    },
+    "source": "youtube",
+    "text": "",
+    "title": "Guess location? #nostalgia #schoolpicnic #childhoodmemories #relatable #90skids #goodolddays #fyp",
+    "url": "https://www.youtube.com/watch?v=M3i33WJsVgA"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Tender, quiet reassurance—care that feels both intentional and intimate, blendin",
+    "fit": 0.88,
+    "format": "Aesthetic-to-care transition: a styled, artful close-up of a product or dish that cuts or dissolves into a real-life car",
+    "hook": "Text or voiceover posing the contrast: something like “It looks like art, but it’s care” or “From aesthetic plate to healing table,” making the viewer pause bet",
+    "music_feel": "Soft ambient or acoustic bed with organic textures (gentle piano, light strings,",
+    "occasions": [
+     "sick-day recovery",
+     "postpartum or new-parent care",
+     "self-care Sunday",
+     "seasonal transitions (fall/winter)",
+     "meal-prep or nourishment routines",
+     "caregiver appreciation moments"
+    ],
+    "structure": "Two beats: (1) slow, high-contrast beauty shot with deliberate composition and negative space; (2) warm, handheld or static shot of the same item in use within a nurturing context, often with a face o",
+    "why": "The aesthetic-to-functional contrast is a universal device that lets any brand move from aspirational beauty to relatable care without changing the core edit."
+   },
+   "ref": {
+    "id": "web-1832626b",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "micro review food motif"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "by G Damaskinidis · 2026 · Cited by 1 — The present article explores how food images constitute a cultural imaginary of nourishment, care and health. We have performed a multimodal discourse analysis ...",
+    "title": "From aesthetic plate to healing table: A multimodal discourse analysis of medicine, motherhood, and food-as-art in contemporary visual culture",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2949824426003575"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful, ironic, chaotic, self-aware Gen Z humor",
+    "fit": 0.92,
+    "format": "Vertical short-form video parodying a product review using chaotic \"brain rot\" internet slang, meme captions, and hyper-",
+    "hook": "An absurdist, over-the-top reaction to an ordinary snack that signals \"this is not a normal ad\" within the first second",
+    "music_feel": "Fast, distorted, meme-core or sped-up phonk with glitchy transitions",
+    "occasions": [
+     "snack launches",
+     "limited-time offers",
+     "back-to-school",
+     "game day",
+     "late-night cravings",
+     "product drops",
+     "brand awareness campaigns"
+    ],
+    "structure": "1) Loud/chaotic hook with exaggerated facial expression or text, 2) Rapid-fire taste and texture breakdown using meme sound bites and captions, 3) Hyperbolic verdict or nonsense rating, 4) Quick loop ",
+    "why": "The mechanism is a chaotic review style and editing language, so any brand can apply it to any product without relying on the snack subject."
+   },
+   "ref": {
+    "id": "tiktok-97d7f08f",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "micro review food motif"
+    },
+    "signals": {
+     "posted": "2 weeks ag"
+    },
+    "source": "tiktok",
+    "text": "This short clip is a playful “Brain rot snack review” — a quick, humorous take on a snack's taste and texture meant for fast social viewing. a ...",
+    "title": "Brain rot snack review",
+    "url": "https://www.tiktok.com/@honestj/video/7715603885620088078"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy melancholy, hygge, peaceful solitude, comfort",
+    "fit": 0.92,
+    "format": "POV atmospheric aesthetic montage (vertical Reel)",
+    "hook": "pov: you love rainy, cosy days — a self-identifying point-of-view caption that casts the viewer as the protagonist of a mood",
+    "music_feel": "Lo-fi / ambient / soft piano with rain foley, slow tempo, mellow and immersive",
+    "occasions": [
+     "rainy days",
+     "autumn",
+     "winter",
+     "self-care Sunday",
+     "sweater weather",
+     "reading season",
+     "remote work focus",
+     "holiday cozy season"
+    ],
+    "structure": "Three slow, lingering atmospheric establishing shots (rain on water, low clouds over fells, smoke from a chimney) with no people, text overlay at open, loopable ambient pacing",
+    "why": "The POV hook plus slow atmospheric montage is a mood-first template any brand can reskin with their own environments, products, or seasonal palette."
+   },
+   "ref": {
+    "id": "instagram-fa7f33e1",
+    "signals": {
+     "posted": "9 months a"
+    },
+    "source": "instagram",
+    "text": "Rain ripples across a still lake, low clouds drift over the fells, and smoke rises from a lonely stone farmhouse. Perfect for relaxing, ...",
+    "title": "pov: you love rainy, cosy days. 🫶🏻✨️ // in The ... - Instagram",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXeI2optzrysWZ0czpdrBgj445Q9GTU0WOPeoANcMWJFq5xWtCEKfOoMevU_KYdJK7RwHLfF5ZkWi0dclIoabZj7R44_eIeohC5ckGyAOIt_9UmzBoCD3AKmR5Yt8y3bb2lBExfw&gsessionid=CzJpHvyDqjuYVneEPGPyAj4PhAMScB1mQ9VLf0csDjSAqPAX7q-wKg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Patriotic curiosity and reverence; makes the viewer feel they are uncovering a f",
+    "fit": 0.9,
+    "format": "Short-form educational explainer / micro-documentary (vertical or square social video, 60–90 seconds, fast cuts, on-scre",
+    "hook": "Direct counterintuitive question posed immediately: “Did pastors help build America?” — challenges a common assumption in the first few seconds",
+    "music_feel": "Cinematic, steady-build orchestral with light percussion; solemn but forward-mov",
+    "occasions": [
+     "Independence Day",
+     "Election season",
+     "Back-to-school",
+     "Heritage or history months",
+     "Brand anniversary or founding story"
+    ],
+    "structure": "1) Provocative question hook; 2) Rapid historical montage with named examples and dates; 3) Narrator connects past events to present relevance; 4) One-sentence thesis restated; 5) Soft CTA to follow o",
+    "why": "The question-first educational mechanism positions any brand as an authority revealing overlooked context, making it reusable across products, seasons, and audiences."
+   },
+   "ref": {
+    "id": "youtube-66b2c70d",
+    "scout": {
+     "angle": "Founder story mini-doc: how the robe idea started from a post-shower problem",
+     "angle_key": "founder story mini doc how the robe idea started from a post shower problem",
+     "lane": "proven",
+     "parent": "",
+     "query": "founder story robe origin"
+    },
+    "signals": {
+     "comments": 2,
+     "likes": 7,
+     "views": 397
+    },
+    "source": "youtube",
+    "text": "Did pastors help build America?",
+    "title": "The Black Robe Regiment: The Pastors Who Helped Build America",
+    "url": "https://www.youtube.com/watch?v=eWr8DuPmklc"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Cozy productivity—resourceful, playful, and comfortingly indoor",
+    "fit": 0.92,
+    "format": "Constraint-based listicle: \"5 [creative tasks] for [limiting condition]\"",
+    "hook": "Reframing a frustrating constraint (rainy day / stuck indoors) as a creative invitation",
+    "music_feel": "Lo-fi beats, soft piano, or ambient rain sounds; chill, intimate, low-energy",
+    "occasions": [
+     "rainy days",
+     "bad weather",
+     "winter",
+     "stay-at-home weekends",
+     "seasonal transitions",
+     "any \"stuck inside\" moment"
+    ],
+    "structure": "Numbered menu of modular mini-projects, each with example subjects or locations, designed to be browsed and picked from",
+    "why": "The mechanism turns any limitation into a branded activity menu, so any category can offer customers things to do indoors with their products."
+   },
+   "ref": {
+    "id": "web-ce77f79e",
+    "signals": {},
+    "source": "web",
+    "text": "Random Objects Toys, fruit, flowers, musical instruments, books, clocks… Indoor Portraits ・ make some portraits. go shoot at a museum, school or any other ...",
+    "title": "5 Photo Projects for a Rainy Day",
+    "url": "https://digital-photography-school.com/5-photo-projects-for-a-rainy-day/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful, whimsical, lighthearted",
+    "fit": 0.9,
+    "format": "POV character micro-performance: a named persona consumes a product bite-by-bite while a repeating visual motif overlays",
+    "hook": "A specific character (e.g., 'Co-Pilot') takes over a mundane activity in a themed, episodic way",
+    "music_feel": "Bouncy, cartoonish, upbeat with playful accents",
+    "occasions": [
+     "snack time",
+     "product tastings",
+     "themed campaigns",
+     "seasonal drops",
+     "unboxings",
+     "break-time content"
+    ],
+    "structure": "Sequential close-up bites, each punctuated by a motif graphic that reacts or labels the moment, creating a short ritual",
+    "why": "It swaps the subject and motif freely, letting any brand turn any routine action into a branded mini-performance with a consistent character and visual cue."
+   },
+   "ref": {
+    "id": "tiktok-dd37349b",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "micro review food motif"
+    },
+    "signals": {
+     "posted": "6 months a"
+    },
+    "source": "tiktok",
+    "text": "The emoticon motif adds a playful layer, turning ordinary snacking into a themed micro-performance.",
+    "title": "Eat Emoticons Snack Review: Co-Pilot Eats Snacks Bite by ...",
+    "url": "https://www.google.com/goto?url=CAESfAHEIkXXbLzTir7EdQck8j04o-jDK00YgZuPQmZ_BaQj6BEX03maBuVl6LzIgD0kcjXjmXk8tLAMbDlRKwVcEsdCgB1h1Q_vef7ON6YDtLsyzh6TR7qr_wgR4kTdhDQqm9pfCnDPoG_BzPwOCA3fi9EAUU_UvPaKJ4_pD3I&gsessionid=sUvXVpucKru3Jo3bNjXxwMFrGRCOPfRQ9nC9h1xb1XTLN8XTnWwHRw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Culinary confidence and reassurance; removes skepticism by showing familiar, ver",
+    "fit": 0.9,
+    "format": "Short-form product demo pairing a sensory benefit claim with numbered cooking-method examples",
+    "hook": "Bold sensory promise ('authentically meatier taste, look and smell') followed by an imperative call to action ('COOK LIKE MEAT!')",
+    "music_feel": "Sizzling kitchen ASMR layered with upbeat, rhythmic cooking-content audio",
+    "occasions": [
+     "weeknight dinner",
+     "BBQ season",
+     "meal prep",
+     "holiday hosting",
+     "back-to-school lunches"
+    ],
+    "structure": "Benefit claim → numbered list of preparations (grilled, skillet, broiled, etc.) → visual proof of each method",
+    "why": "The claim-plus-numbered-use-cases mechanism transfers to any product that needs to prove it performs like a familiar conventional alternative."
+   },
+   "ref": {
+    "id": "instagram-a526b38d",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "micro review food motif"
+    },
+    "signals": {},
+    "source": "instagram",
+    "text": "Our products provide the authentically meatier taste, look and smell customers want. 2. COOK LIKE MEAT! Look for grilled, skillet, broiled and more preparations",
+    "title": "Motif FoodWorks (@motif_foodworks)",
+    "url": "https://www.instagram.com/motif_foodworks/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Awe and surprise at sudden destiny, mixed with the drama of unexpected elevation",
+    "fit": 0.9,
+    "format": "60-second vertical historical micro-documentary with fast cuts, on-screen text captions, and voiceover narration",
+    "hook": "An ordinary object triggers an instant, impossible status change (\"a robe made him emperor overnight\"), creating a curiosity gap about how something so small co",
+    "music_feel": "Cinematic, tense buildup with traditional or orchestral instrumentation and a dr",
+    "occasions": [
+     "brand origin stories",
+     "leadership or promotion announcements",
+     "anniversary or milestone posts",
+     "New Year / fresh start campaigns",
+     "graduation or career leap content",
+     "historical throwback (#TBT) series"
+    ],
+    "structure": "Context (who he was before) → Catalyst (troops drape the robe) → Immediate result (proclaimed emperor) → Legacy (founding a dynasty), all compressed into a linear cause-and-effect arc",
+    "why": "The mechanism is a universal \"small object, instant transformation\" narrative that any brand can swap in for a product, award, or moment that changes a customer's status."
+   },
+   "ref": {
+    "id": "youtube-f358b318",
+    "scout": {
+     "angle": "Founder story mini-doc: how the robe idea started from a post-shower problem",
+     "angle_key": "founder story mini doc how the robe idea started from a post shower problem",
+     "lane": "proven",
+     "parent": "",
+     "query": "founder story robe origin"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 4,
+     "views": 102
+    },
+    "source": "youtube",
+    "text": "In 960 his own troops draped a yellow robe on him at Chenqiao and proclaimed him emperor, founding the Song dynasty.",
+    "title": "A yellow robe made him emperor overnight: Zhao Kuangyin #Shorts",
+    "url": "https://www.youtube.com/watch?v=vElxW7MOcNU"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Quiet awe and validation—unseen work is the real engine.",
+    "fit": 0.92,
+    "format": "Split-reveal creative: visible surface result first, then cut to the hidden system/network that powers it, with text ove",
+    "hook": "You see the result. You don’t see what makes it possible.",
+    "music_feel": "Earthy, ascending ambient with pizzicato plucks and a subtle, building pulse.",
+    "occasions": [
+     "brand foundation stories",
+     "product or ingredient launches",
+     "sustainability / purpose campaigns",
+     "New Year or back-to-basics moments",
+     "spring / growth seasons"
+    ],
+    "structure": "1) Show the above-ground outcome. 2) Reveal the below-ground connections. 3) Demonstrate optimizing those connections. 4) Return to the stronger outcome.",
+    "why": "The invisible-to-visible cause-and-effect structure is category-agnostic and lets any brand claim credit for its hidden process, team, tech, or ingredients."
+   },
+   "ref": {
+    "id": "web-a7fadda3",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "micro review food motif"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "by FT de Vries · 2017 · Cited by 314 — Healthy soils that contain an active microbiome and food web are critical to sustainably produce food for a growing global human population.",
+    "title": "Below‐ground connections underlying above‐ground food production: a framework for optimising ecological connections in the rhizosphere",
+    "url": "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2745.12783"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Quiet alarm mixed with curiosity; the feeling of discovering something invisible",
+    "fit": 0.85,
+    "format": "Educational short-form explainer using an invisible-threat hook: a familiar everyday system (plastic in food) is reframe",
+    "hook": "Title plus opening line that connects a known concern (plastic already in our food journey) to an overlooked location (soil where food grows), promising a hidde",
+    "music_feel": "Low-tempo, slightly tense ambient or investigative underscore with a subtle puls",
+    "occasions": [
+     "Earth Day",
+     "sustainability product launch",
+     "health/wellness awareness month",
+     "eco-packaging announcement",
+     "World Soil Day",
+     "Plastic-Free July"
+    ],
+    "structure": "1) Relatable premise (plastic is part of our food journey) 2) Pivot to unseen location (soil) 3) Process reveal (breakdown into microplastics) 4) Implication (food chain threat) — delivered with text ",
+    "why": "The mechanism—taking a common object and revealing its hidden journey through an overlooked environment—transfers to any brand by swapping the subject while keeping the invisible-threat narrative arc."
+   },
+   "ref": {
+    "id": "tiktok-f16de840",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "micro review food motif"
+    },
+    "signals": {
+     "posted": "2 weeks ag"
+    },
+    "source": "tiktok",
+    "text": "Plastic is part of our food journey, but what happens once it reaches the soil where our food grows? Over time, it can break down into micro ...",
+    "title": "Microplastics in Soil: The Hidden Food Chain Threat",
+    "url": "https://www.google.com/goto?url=CAEScwHEIkXXARvNwM_NzEilx9Mn1Q_4GLrZ6jLifF0VB1mRqVLkH6R5fjqaNV1rgUa3rxtorhZnQsFXISAI6T_mfndpVYadlHMsJbz05Xo8dHbmKBGG5d5WdMJJWnMM91YcQogJ4f2ZV2oDQDC3Bn9r49V2g8c&gsessionid=sUvXVpucKru3Jo3bNjXxwMFrGRCOPfRQ9nC9h1xb1XTLN8XTnWwHRw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Trustworthy curiosity and appetite-driven FOMO",
+    "fit": 0.92,
+    "format": "Ranked roundup / complete list video",
+    "hook": "Complete list of ALL [category] I tried, ranked from meh to best in [city]",
+    "music_feel": "Upbeat, rhythmic food-vlog track with clean cuts synced to each reveal",
+    "occasions": [
+     "local guides",
+     "product launches",
+     "seasonal roundups",
+     "weekend planning",
+     "best-of lists"
+    ],
+    "structure": "Ascending countdown of options with quick verdicts/rating per item, ending with the top pick",
+    "why": "The ranked complete-list mechanism transfers to any category because it promises exhaustive research and a clear winner, which builds authority and drives saves."
+   },
+   "ref": {
+    "id": "instagram-28c945e3",
+    "scout": {
+     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
+     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
+     "lane": "proven",
+     "parent": "",
+     "query": "micro review food motif"
+    },
+    "signals": {},
+    "source": "instagram",
+    "text": "COMPLETE LIST of ALL the tavern-style burgers I tried. Boston honestly rated 🍔 from meh to BEST … classic burger with exceptional ingredients and execution. ...",
+    "title": "the.food.review",
+    "url": "https://www.google.com/goto?url=CAESaAHEIkXXdgcSAMVfqC3INYOlc8Oo1YGVQ2NR8r22cD2nFIxU5HMsEpKtFMWzThzX1xMmEs9LMgnhKAzbYyH0X2ZWObCFbgsWc6Ets5qncRjvOnAjm0g4Z1r6KIe2KnrzBN0AYd5dX0rZ&gsessionid=9CdjXik7HpG0E-cdtr9-H5SELhvONwGdVILWCe2fuQFSpdpjPIFATg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curious surprise mixed with light cultural appreciation and low-stakes debate.",
+    "fit": 0.92,
+    "format": "Vertical short-form educational explainer (under 60 seconds) that presents a counterintuitive origin fact about a cultur",
+    "hook": "A myth-busting opener that contradicts the present-day image (\"figure-hugging started as a loose robe\") or a terminology choice question (\"Qipao or cheongsam?\")",
+    "music_feel": "Elegant, understated traditional instrumentation (e.g., guzheng or pipa) layered",
+    "occasions": [
+     "Lunar New Year",
+     "Asian Pacific Heritage Month",
+     "fashion history moments",
+     "wardrobe/seasonal transition content",
+     "cultural education days"
+    ],
+    "structure": "Open with the modern perception or naming dilemma → reveal the surprising historical origin → briefly show the evolution/transition → close with an engagement prompt asking viewers to pick a side or s",
+    "why": "The \"X started as Y\" myth-bust plus \"A or B: which do you say?\" engagement template is subject-agnostic and works for any product, tradition, or category with a visible evolution or naming debate."
+   },
+   "ref": {
+    "id": "youtube-1ad022ba",
+    "scout": {
+     "angle": "Founder story mini-doc: how the robe idea started from a post-shower problem",
+     "angle_key": "founder story mini doc how the robe idea started from a post shower problem",
+     "lane": "proven",
+     "parent": "",
+     "query": "founder story robe origin"
+    },
+    "signals": {
+     "comments": 0,
+     "likes": 0,
+     "views": 72
+    },
+    "source": "youtube",
+    "text": "Qipao or cheongsam: which name do you say?",
+    "title": "The figure-hugging qipao started as a loose robe #shorts",
+    "url": "https://www.youtube.com/watch?v=0dYhrtYo8Q4"
+   }
+  },
   {
    "mech": {
     "emotion": "Cozy intimacy, safety, low-stakes curiosity, and comfort—viewers feel cared for ",
@@ -10498,755 +12849,6 @@
     "title": "How to Film a Day in the Life Video",
     "url": "https://www.youtube.com/watch?v=SxlhGFFoAoM"
    }
-  },
-  {
-   "mech": {
-    "emotion": "Mild shock, curiosity, amusement, and 'wow' surprise; low-stakes entertainment t",
-    "fit": 0.92,
-    "format": "Vertical short-form listicle: rapid-fire numbered or titled clips with text overlays and voiceover, presented as a numbe",
-    "hook": "Curiosity-gap title + shocked emoji ('Unusual Jobs Around The World - 2 😱') promising rare, unknown examples that trigger 'I had no idea that was a job' reactio",
-    "music_feel": "Upbeat, quirky, fast-tempo instrumental with playful sound effects (dings, whoos",
-    "occasions": [
-     "evergreen scrolling",
-     "late-night binge",
-     "back-to-school learning mood",
-     "weekend downtime",
-     "career curiosity moments"
-    ],
-    "structure": "Hook/title card -> 6-10 quick-cut segments (3-15 seconds each) showing a job title, a one-sentence weird fact, and matching B-roll -> fast outro/loop or series CTA.",
-    "why": "The mechanism is a reusable curiosity-gap listicle that any brand can adapt to 'unusual facts about [their category]' without needing the original subject matter."
-   },
-   "ref": {
-    "id": "youtube-5d2f63e5",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "unconventional job description video"
-    },
-    "signals": {
-     "comments": 4863,
-     "likes": 1351747,
-     "views": 49912050
-    },
-    "source": "youtube",
-    "text": "#factaholic #facts #facthilic #factholic #factoholic",
-    "title": "Unusual Jobs Around The World - 2 😱",
-    "url": "https://www.youtube.com/watch?v=gdhL6w3hs0I"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Excitement and empowerment",
-    "fit": 0.92,
-    "format": "Short direct‑to‑camera tutorial with on‑screen text and rapid cuts",
-    "hook": "Bold time‑bound promise (e.g., “Give me 15 mins…”) that guarantees a transformation",
-    "music_feel": "Upbeat, fast‑tempo electronic/motivational track",
-    "occasions": [
-     "product launch",
-     "brand awareness campaign",
-     "educational content series",
-     "holiday promotions",
-     "new‑year resolutions",
-     "back‑to‑school"
-    ],
-    "structure": "Hook claim → quick credibility flash → step‑by‑step demo with visual proof → strong CTA",
-    "why": "A fast, tangible promise paired with rapid visual pacing creates a universally reusable hook for any brand seeking quick‑win messaging."
-   },
-   "ref": {
-    "id": "youtube-4c439115",
-    "signals": {
-     "comments": 1448,
-     "likes": 53940,
-     "posted": "2025-07-03",
-     "views": 1303515
-    },
-    "source": "youtube",
-    "text": "Get my free guide on how to build a winning content system (1B+ views, 1M+ followers): https://shortformsystem.co",
-    "title": "Give me 15 mins, and I'll make your hooks impossible to skip",
-    "url": "https://www.youtube.com/watch?v=2byPP_9F0-Q"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Aspiration and curiosity",
-    "fit": 1.0,
-    "format": "Rapid-fire listicle",
-    "hook": "Aspirational promise of a high-value outcome",
-    "music_feel": "High-energy, rhythmic, and driving",
-    "occasions": [
-     "New Year's resolutions",
-     "Graduation/Back-to-school",
-     "Seasonal planning",
-     "Product launches",
-     "Educational series"
-    ],
-    "structure": "Bold opening claim followed by a fast-paced sequence of categorized options, each paired with a brief justification or key metric, ending with a summary or CTA.",
-    "why": "The 'Top X ways to achieve [Desired Result]' format is a universal template for any brand that offers a solution, a product, or expert advice."
-   },
-   "ref": {
-    "id": "youtube-7b6950c3",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "unconventional job description video"
-    },
-    "signals": {
-     "comments": 990,
-     "likes": 174181,
-     "views": 3435613
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Careers that can make you rich",
-    "url": "https://www.youtube.com/watch?v=SDRxm5qBvT0"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "curiosity and surprise leading to excitement",
-    "fit": 0.92,
-    "format": "short-form vertical video (15‑30 s) with rapid visual effects",
-    "hook": "instant eye‑catching visual effect (glitch, color pop, motion) that appears in the first 2 seconds",
-    "music_feel": "high‑energy, sync‑opated beat that matches the cuts",
-    "occasions": [
-     "product launch",
-     "seasonal sale",
-     "brand awareness",
-     "holiday campaign",
-     "back‑to‑school",
-     "new collection"
-    ],
-    "structure": "hook → quick montage of variations → reveal of product/message → brief CTA",
-    "why": "The visual‑effect hook is platform‑agnostic and instantly grabs attention, making it reusable across brands and contexts."
-   },
-   "ref": {
-    "id": "youtube-e0572679",
-    "signals": {
-     "comments": 384,
-     "likes": 7582,
-     "posted": "2025-08-17",
-     "views": 2373124
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "The Visual Hook: Effects That Stop the Scroll",
-    "url": "https://www.youtube.com/watch?v=KNWzNymtKkU"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "curiosity",
-    "fit": 0.8,
-    "format": "series of short videos",
-    "hook": "animated sequence",
-    "music_feel": "upbeat and energetic",
-    "occasions": [
-     "gifts",
-     "summer",
-     "back-to-school"
-    ],
-    "structure": "single detail or secret per video",
-    "why": "provides a unique and engaging way to reveal information about a brand"
-   },
-   "ref": {
-    "id": "youtube-c378f5cb",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "unconventional job description video"
-    },
-    "signals": {
-     "comments": 96,
-     "likes": 1652,
-     "views": 426241
-    },
-    "source": "youtube",
-    "text": "KRS VLOGS D10 CHART - https://krschannel.thinkific.com/courses/Krs-vlogs",
-    "title": "Hidden Details & Secrets of your Career (your exact job description)",
-    "url": "https://www.youtube.com/watch?v=6ndlv-0yyCU"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity mixed with urgency and empowerment—the viewer feels they are getting a",
-    "fit": 0.92,
-    "format": "Vertical talking-head educational short with fast cuts, on-screen keyword captions, and a direct-to-camera authority sta",
-    "hook": "A specific, large-number credential (\"I Studied 1,000 Hooks\") paired with a contrarian promise (\"Here's How to ACTUALLY Go Viral\") that creates an immediate cur",
-    "music_feel": "Driving, syncopated background track with rhythmic cuts and subtle rises that ma",
-    "occasions": [
-     "product launch",
-     "back-to-school",
-     "New Year / resolution season",
-     "campaign kickoff",
-     "evergreen educational content"
-    ],
-    "structure": "Problem (common hooks fail) → Authority proof (volume of study) → Reusable framework/pattern → Quick examples → Low-friction CTA (free analysis).",
-    "why": "The numbered-study hook and listicle teaching structure are subject-agnostic and let any brand position itself as an expert sharing a proven shortcut."
-   },
-   "ref": {
-    "id": "youtube-9ab94986",
-    "signals": {
-     "comments": 745,
-     "likes": 25153,
-     "posted": "2025-07-07",
-     "views": 911116
-    },
-    "source": "youtube",
-    "text": "Free Profile & Content Analysis: https://lab.heydominik.com/analyze?video=Xqy9L-88wcw",
-    "title": "I Studied 1,000 Hooks, Here’s How to ACTUALLY Go Viral",
-    "url": "https://www.youtube.com/watch?v=Xqy9L-88wcw"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Urgency, FOMO, and empowerment from getting paid-level results for free",
-    "fit": 0.9,
-    "format": "Disruptor-claim tutorial: \"[Free/New X] just replaced [Established Y, Z, W] (Complete [Category] Stack)\"",
-    "hook": "A bold, money-saving replacement claim that a free tool makes established paid platforms obsolete",
-    "music_feel": "Driving, upbeat electronic/tech beat with rhythmic cuts and rise-and-drop transi",
-    "occasions": [
-     "New Year career/resolution season",
-     "Back-to-school and graduation",
-     "Post-holiday job-search spike",
-     "Product-launch or tool-discount moments",
-     "General financial-reset periods"
-    ],
-    "structure": "Bold replacement hook → quick proof/demo of the new stack → step-by-step walkthrough replacing each legacy tool → CTA to join a free community",
-    "why": "The \"new free thing replaced expensive incumbents\" claim plus a step-by-step stack and community CTA is a plug-and-play mechanism for any product category."
-   },
-   "ref": {
-    "id": "youtube-67e9afc8",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "unconventional job description video"
-    },
-    "signals": {
-     "comments": 283,
-     "likes": 12247,
-     "views": 417344
-    },
-    "source": "youtube",
-    "text": "🔗 JOIN OUR FREE AI COMMUNITY",
-    "title": "Google's FREE AI Just Replaced LinkedIn, Naukri, and Indeed (Complete Job Hunt Stack)",
-    "url": "https://www.youtube.com/watch?v=L110osBj5Kk"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity mixed with urgency and empowerment (fear of being ignored, desire for ",
-    "fit": 0.95,
-    "format": "Short-form educational tutorial (talking head with on-screen text overlays and example clips)",
-    "hook": "First-3-seconds pattern interrupt: a direct-address claim or question about why most Reels fail, delivered before any logo or intro",
-    "music_feel": "Trending, mid-tempo instrumental with clear beat drops synced to text appearance",
-    "occasions": [
-     "Product launch",
-     "Seasonal campaign",
-     "Back-to-school",
-     "Holiday promo",
-     "Brand awareness push"
-    ],
-    "structure": "Hook → Problem (low retention) → Hook taxonomy (3–5 repeatable types) → Before/after micro-examples → Save/share CTA",
-    "why": "The hook-first, example-driven tutorial structure is completely brand-agnostic and can be applied to any product or seasonal moment."
-   },
-   "ref": {
-    "id": "youtube-8e79be6e",
-    "signals": {
-     "comments": 4924,
-     "likes": 23758,
-     "posted": "2024-04-02",
-     "views": 874169
-    },
-    "source": "youtube",
-    "text": "Viral Hooks Ideas for Reels and Videos | Viral Hook Ideas | Tips to Write a Hook | Hemant Vyas",
-    "title": "Viral Hooks Ideas for Reels and Videos | Viral Hook Ideas | Tips to Write a Hook | Hemant Vyas",
-    "url": "https://www.youtube.com/watch?v=O65BfiQKj1Q"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Absurdist humor mixed with destructive satisfaction and high-energy chaos.",
-    "fit": 0.9,
-    "format": "Fake-profession absurdity short: creators adopt a ridiculous job title (Professional Couch Testers) and subject a mundan",
-    "hook": "Deadpan declaration of a fake profession followed immediately by extreme physical abuse of an ordinary object.",
-    "music_feel": "Aggressive, bass-heavy build-up with sudden drops timed to impacts; comedic unde",
-    "occasions": [
-     "Product durability demos",
-     "Furniture/home goods sales",
-     "Moving season",
-     "Back-to-school dorm essentials",
-     "April Fools' Day",
-     "Black Friday/Cyber Monday",
-     "Brand awareness stunts"
-    ],
-    "structure": "1) Title card/intro establishing the fake job; 2) Montage of escalating tests (jumping, crashing, vehicles, explosives); 3) Slow-mo destruction money shot; 4) Creator reaction/debrief.",
-    "why": "The fake-profession plus escalating destruction framework is subject-agnostic and lets any brand turn a mundane product into a spectacle."
-   },
-   "ref": {
-    "id": "youtube-cc3795c5",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "professional couch tester ad"
-    },
-    "signals": {
-     "comments": 13,
-     "likes": 1298,
-     "views": 78105
-    },
-    "source": "youtube",
-    "text": "@WestenChamplin",
-    "title": "Professional Couch Testers",
-    "url": "https://www.youtube.com/watch?v=6NvX_CZ18PE"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Aspirational urgency mixed with creator empowerment",
-    "fit": 0.9,
-    "format": "Talking-head tutorial with on-screen text overlays and quick-cut B-roll of social media examples",
-    "hook": "A bold promise in the first 3 seconds about unlocking viral reach or blowing up content, often demonstrated by showing a flat vs. high-performing hook side-by-s",
-    "music_feel": "Upbeat, rhythmic, build-and-drop creator-economy track that punctuates each exam",
-    "occasions": [
-     "product launch",
-     "back-to-school",
-     "holiday sale",
-     "brand awareness push",
-     "new account kickoff"
-    ],
-    "structure": "Problem (low engagement) → Promise (hook framework) → Numbered hook types with visual examples → CTA with limited-time discount code",
-    "why": "The hook-then-framework-then-CTA skeleton is subject-agnostic and can be layered over any product or seasonal moment."
-   },
-   "ref": {
-    "id": "youtube-3277a799",
-    "signals": {
-     "comments": 368,
-     "likes": 14228,
-     "posted": "2025-10-31",
-     "views": 418838
-    },
-    "source": "youtube",
-    "text": "▶epidemic Sounds- 50% for three months (Discount code- NSB50)",
-    "title": "How to Create VIRAL VIDEO HOOKS (and blow up your Content)",
-    "url": "https://www.youtube.com/watch?v=_1FOJwqpZk8"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful skepticism and amused curiosity",
-    "fit": 0.92,
-    "format": "Mock-expert POV skit",
-    "hook": "Absurd professional title applied to an ordinary object (\"professional couch testers\" for a car interior)",
-    "music_feel": "Light, quirky, mock-serious instrumental with steady vlog pacing",
-    "occasions": [
-     "product launch",
-     "seasonal campaign",
-     "DIY/how-to",
-     "brand awareness",
-     "unboxing"
-    ],
-    "structure": "Introduce fake experts → perform exaggerated testing ritual → deliver deadpan verdict",
-    "why": "The fake-professional testing frame transfers to any product by swapping the object while keeping the deadpan ritual intact."
-   },
-   "ref": {
-    "id": "youtube-4125edd1",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "professional couch tester ad"
-    },
-    "signals": {
-     "comments": 10,
-     "likes": 2080,
-     "views": 73974
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Westen and the professional couch testers #automobile #diy",
-    "url": "https://www.youtube.com/watch?v=MABUvyRQyGQ"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity, urgency, and empowerment (FOMO plus insider-knowledge framing)",
-    "fit": 0.92,
-    "format": "Educational listicle short-form video: \"Steal these 5 [tactics] to go VIRAL\"",
-    "hook": "Direct imperative promise with a number and emoji (\"Steal these 5 visual hooks to go VIRAL 👀\") that signals insider secrets and immediate payoff",
-    "music_feel": "Upbeat, trending short-form audio with rhythmic cuts and beat drops timed to eac",
-    "occasions": [
-     "product launch",
-     "campaign teaser",
-     "holiday promotion",
-     "back-to-school",
-     "sale announcement",
-     "brand awareness push"
-    ],
-    "structure": "Countdown of five discrete visual-hook examples, each shown as a quick clip with on-screen numbering/labeling, fast cuts, and a clear do/don't or before/after contrast",
-    "why": "The numbered \"steal these tactics\" listicle isolates repeatable attention mechanics that any brand can layer over any subject or season."
-   },
-   "ref": {
-    "id": "youtube-371e14b8",
-    "signals": {
-     "comments": 36,
-     "likes": 8786,
-     "posted": "2024-11-02",
-     "views": 613420
-    },
-    "source": "youtube",
-    "text": "Steal these 5 visual hooks to go VIRAL 👀",
-    "title": "Steal these 5 visual hooks to go VIRAL 👀",
-    "url": "https://www.youtube.com/watch?v=nmOPBzEQ34Y"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "light‑hearted humor mixed with cute/relatable laziness",
-    "fit": 0.86,
-    "format": "short, punchy video with text overlay and voice‑over narration",
-    "hook": "absurd job title claim (e.g. “Professional couch tester”) applied to a cute dog",
-    "music_feel": "upbeat, playful, simple looped track",
-    "occasions": [
-     "everyday lazy moments",
-     "weekend relaxation",
-     "home comfort ads",
-     "pet product launches",
-     "seasonal holidays",
-     "back‑to‑school stress relief"
-    ],
-    "structure": "quick intro stating the “job”, montage of the dog lazily testing the couch with comedic commentary, then a punchy closing tag",
-    "why": "The absurd professional framing of a relatable lazy behavior makes the format instantly adaptable to any brand that wants to convey comfort, humor, or everyday joy."
-   },
-   "ref": {
-    "id": "youtube-7397bfea",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "professional couch tester ad"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 47,
-     "views": 1227
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Professional couch tester. 10 years experience. Still testing. #funnydog #lazydog #dogsofyoutube",
-    "url": "https://www.youtube.com/watch?v=bdV84n9qxmY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Wholesome, nurturing, and low-stakes accomplishment.",
-    "fit": 0.88,
-    "format": "Vertical short-form video showing a child assisting an adult in preparing a school lunch, using quick cuts and close-ups",
-    "hook": "A cute sibling/parent-child dynamic with the promise of a 'healthy choice' lesson, visually anchored by colorful lunchbox items.",
-    "music_feel": "Light acoustic or ukulele-driven, upbeat but gentle, family-vlog energy.",
-    "occasions": [
-     "back-to-school",
-     "school-year routines",
-     "meal-prep Sunday",
-     "New Year health resolutions",
-     "parenting content",
-     "lunchbox inspiration"
-    ],
-    "structure": "Setup (morning/school context) → Collaborative prep (child helps assemble) → Reveal (packed lunch/snacks) → Gentle reminder/CTA about healthy choices.",
-    "why": "The 'child helps adult complete a daily task' mechanism is reusable for any brand because it swaps the subject while keeping the caregiving hook, process montage, and feel-good result intact."
-   },
-   "ref": {
-    "id": "youtube-c52cf0fb",
-    "scout": {
-     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
-     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own healthy snack pack"
-    },
-    "signals": {
-     "likes": 307425,
-     "views": 51358085
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Sierra helps Rhia make healthy lunch for school - always choose healthy snacks for school",
-    "url": "https://www.youtube.com/watch?v=za2OOIcJrgU"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Comfort, indulgence, and craving triggered by recognizable local flavors",
-    "fit": 0.9,
-    "format": "Vertical short-form food assembly / ingredient reveal",
-    "hook": "Naming the dish and listing its signature ingredients in rapid succession (fries, kebab, sauces, cheese)",
-    "music_feel": "Upbeat, rhythmic track with crisp Foley (sizzle, sprinkle, crunch) synced to eac",
-    "occasions": [
-     "late-night snack",
-     "game day",
-     "casual hangout",
-     "comfort food craving",
-     "cultural food showcase"
-    ],
-    "structure": "Layer-by-layer build of the snack pack, ending with a close-up of the finished dish or first bite",
-    "why": "The mechanism is a simple ingredient-layering reveal of an iconic dish, which any brand can replicate for any menu item or product bundle."
-   },
-   "ref": {
-    "id": "youtube-74beb772",
-    "scout": {
-     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
-     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own healthy snack pack"
-    },
-    "signals": {
-     "comments": 4642,
-     "likes": 472836,
-     "views": 11667192
-    },
-    "source": "youtube",
-    "text": "The HSP (Halal snack pack) french fries, doner kebab meat, BBQ sauce, garlic sauce and grated cheese.",
-    "title": "The HSP (Halal snack pack)",
-    "url": "https://www.youtube.com/watch?v=PJDp3VTQFfE"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Smart-shopping pride mixed with food craving satisfaction",
-    "fit": 0.9,
-    "format": "Vertical short-form food reel (under 60s) with price-anchor text overlay and rapid close-up prep shots",
-    "hook": "Bring-your-own-bag offer plus a sub-100 price tag (value + sustainability hook)",
-    "music_feel": "Fast, percussive street-food beat synced to chopping and sizzling sounds",
-    "occasions": [
-     "Lunch/dinner rush",
-     "Festive street-food seasons",
-     "Sustainability/eco campaigns",
-     "Value/promo periods",
-     "Weekend outings"
-    ],
-    "structure": "Offer text on first frame → fast montage of cooking/assembly ASMR → final packed-in-bag reveal → location/CTA",
-    "why": "The price-plus-BYOB offer paired with rapid food-porn close-ups is a template any retail or food brand can reuse for promos, eco-initiatives, or seasonal launches."
-   },
-   "ref": {
-    "id": "youtube-34b94b77",
-    "scout": {
-     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
-     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own healthy snack pack"
-    },
-    "signals": {
-     "comments": 856,
-     "likes": 215187,
-     "views": 9960387
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Viral Bring your own Bag in Just 99/-😋🥵 #food #desifoodbloggers #indianstreetfood #streetfood",
-    "url": "https://www.youtube.com/watch?v=lWzIcCvYAXA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Underdog ambition mixed with nervous excitement and vicarious triumph",
-    "fit": 0.92,
-    "format": "Vertical short-form (Shorts/TikTok/Reels) POV entrepreneurial challenge video",
-    "hook": "A bold, high-stakes premise: taking a personal product into a massive, impersonal retail space to ask for shelf space",
-    "music_feel": "Trending, rhythm-driven audio that builds tension and releases on the payoff bea",
-    "occasions": [
-     "product launch",
-     "small business milestone",
-     "grand opening",
-     "back-to-school",
-     "holiday shopping season",
-     "brand anniversary"
-    ],
-    "structure": "Intro product + location → Attempt to approach gatekeeper/manager → Rising tension/rejection or negotiation → Climactic payoff (yes/no) → Quick CTA/outro",
-    "why": "The mechanism is a repeatable underdog-versus-goliath challenge that any brand can adapt by swapping the product and location while keeping the same tension-and-release arc."
-   },
-   "ref": {
-    "id": "youtube-cbd6656b",
-    "scout": {
-     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
-     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own healthy snack pack"
-    },
-    "signals": {
-     "comments": 148,
-     "views": 16939117
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Selling my own brand chips in the biggest supermarket #shorts #trending #viral",
-    "url": "https://www.youtube.com/watch?v=p2cZGgyJnIA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Guilty pleasure, sympathetic cringe, and \"hurt-so-good\" indulgence",
-    "fit": 0.9,
-    "format": "Vertical short-form ASMR confessional (close-up candy eating with regret text overlay)",
-    "hook": "Opening text confession (\"I Got Cavities… 🦷💔\") plus a pained face, making the viewer wonder what indulgence caused the regret",
-    "music_feel": "Intimate ASMR textures (crunch, squish, saliva) underlaid with a sad or playful ",
-    "occasions": [
-     "Halloween",
-     "candy seasons",
-     "summer treats",
-     "back-to-school",
-     "cheat-day content",
-     "dental health month (ironic)",
-     "any indulgence moment"
-    ],
-    "structure": "Regret hook → ASMR montage of eating the giant sour candy → exaggerated sour/physical reaction → callback to the cavity consequence",
-    "why": "The regret-first confession paired with a sensory ASMR payoff is a subject-agnostic template any brand can reuse for food, products, or experiences."
-   },
-   "ref": {
-    "id": "youtube-02b7fc49",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack crunch ASMR close up"
-    },
-    "signals": {
-     "comments": 8354,
-     "likes": 1449561,
-     "views": 167135510
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "I Got Cavities… 🦷💔 (Giant Sour ASMR)",
-    "url": "https://www.youtube.com/watch?v=Wd0Nf_Y2EmY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful sensory satisfaction and oddly comforting curiosity.",
-    "fit": 0.9,
-    "format": "Vertical short-form video featuring extreme close-up POV of themed food being eaten rapidly in fast-forward with amplifi",
-    "hook": "The first exaggerated crunch or bite of an oddly shaped item, paired with \"sped up\" text that promises quick, satisfying disappearance.",
-    "music_feel": "Either pure amplified ASMR with no music, or a fast, upbeat rhythmic track synce",
-    "occasions": [
-     "late-night scroll",
-     "snack breaks",
-     "study/focus sessions",
-     "product launches",
-     "unboxings",
-     "food holidays"
-    ],
-    "structure": "Zero-intro immediate action → rapid montage of bites from multiple angles → focus on texture and sound → clean plate/empty wrapper loop point.",
-    "why": "The mechanism—fast-forwarded close-up consumption with amplified sound—transfers to any edible or tangible product because it relies on sensory speed rather than a specific topic."
-   },
-   "ref": {
-    "id": "youtube-56ad5b15",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack crunch ASMR close up"
-    },
-    "signals": {
-     "comments": 13341,
-     "likes": 2151987,
-     "views": 116920809
-    },
-    "source": "youtube",
-    "text": "#asmr #eating #mukbang",
-    "title": "asmr EMOJI FOOD eating sounds(sped up)",
-    "url": "https://www.youtube.com/watch?v=3ugenmDRQZA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Deep satisfaction, relaxation, sensory curiosity, and comforting indulgence.",
-    "fit": 0.92,
-    "format": "Vertical or horizontal close-up ASMR mukbang video featuring rapid-fire consumption of multiple texturally distinct item",
-    "hook": "A 'satisfying' sensory promise delivered through extreme close-ups of colorful, textured objects being bitten, crushed, or chewed, triggering immediate auditory",
-    "music_feel": "Muted or absent background music; if present, soft ambient or lo-fi that never c",
-    "occasions": [
-     "late-night wind-down",
-     "study or focus sessions",
-     "stress relief",
-     "insomnia aid",
-     "sensory break during work",
-     "mealtime companion"
-    ],
-    "structure": "Teaser shot of the most satisfying item -> quick cuts through a series of different items -> sustained focus on sound-rich textures (crunch, squish, pop) -> no voiceover, only amplified consumption au",
-    "why": "The mechanism isolates texture and sound into a repeatable sensory loop that any brand can apply to unboxings, product demos, material showcases, or service experiences without relying on a specific c"
-   },
-   "ref": {
-    "id": "youtube-bf642aaa",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack crunch ASMR close up"
-    },
-    "signals": {
-     "comments": 2860,
-     "likes": 669314,
-     "views": 29511046
-    },
-    "source": "youtube",
-    "text": "ASMR satisfying eating emoji food challenge. Mukbang eating many different tasty snacks!",
-    "title": "ASMR Trolli Gummy Planet 🌍 #asmr #mukbang #food",
-    "url": "https://www.youtube.com/watch?v=GOH-G5n9eqU"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Calm, tingling satisfaction, focused relaxation, gentle curiosity",
-    "fit": 0.92,
-    "format": "Close-up, high-fidelity sensory video focusing on detailed sound and texture of interacting with objects, typically shot",
-    "hook": "Sensory promise (ASMR/satisfying/relaxing) paired with a visual trigger that signals a specific sound or texture before it happens",
-    "music_feel": "Near-silence or ultra-low ambient bed; crisp, isolated natural sounds dominate, ",
-    "occasions": [
-     "bedtime wind-down",
-     "study or focus sessions",
-     "stress relief breaks",
-     "sensory reset moments",
-     "late-night scrolling"
-    ],
-    "structure": "Sequential close-up interactions with different items, each isolated for its unique sound, building from soft to intense triggers with no dialogue, ending on the most satisfying payoff",
-    "why": "The mechanism is pure sensory isolation—any brand can swap food for product textures, unboxing sounds, or material interactions to trigger the same relaxing, high-retention response."
-   },
-   "ref": {
-    "id": "youtube-6fcd72d1",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack crunch ASMR close up"
-    },
-    "signals": {
-     "comments": 3290,
-     "likes": 272589,
-     "views": 38373329
-    },
-    "source": "youtube",
-    "text": "ASMR satisfying eating emoji food challenge. Mukbang eating many different tasty snacks!",
-    "title": "ASMR Satisfying Eating Sounds For Relaxing #asmr #eatingsounds #satisfying",
-    "url": "https://www.youtube.com/watch?v=0F1i35w5Yhk"
-   }
   }
  ],
  "reject_line": {
@@ -11256,6 +12858,14 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "instagram-30e52e0a",
+   "reason": "mechanism fit 0.00 is below the 0.60 line",
+   "set_aside_at": "2026-12-23T13:46:24Z",
+   "source": "instagram",
+   "title": "Snack & Track (@snackntrack) • Instagram photos and videos",
+   "url": "https://www.google.com/goto?url=CAESZAHEIkXX1R_rPKnwPqcDy7a7ziKbNhXp8ObKnlSvjLOZP_3eqJgAuadAes5MdcNtf_EoKfJs4EC3rfbMg6MCYcAVSSnYZBor1oGjExXOO0FwxMrJkXIfGqMTzSJ4lJ_XIvj9diI&gsessionid=8Zwsev0uYAcWHQC9_9PgU2x8KGx3Kq2uWEn-gsLJoe6bUV5AoZO0EQ"
+  },
   {
    "id": "youtube-56bcdd4e",
    "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks has a product that can be depicted as an eve",
@@ -15509,21 +17119,6 @@
    "source": "archive",
    "title": "Cuckolded by my Flatmate [M35] [F37/M50s] [Voyeurism] [Cuckolding, No Humiliation] [BJ] [PIV] [Contest Image 16]",
    "url": "https://www.reddit.com/r/eroticliterature/comments/1u9gqzm/cuckolded_by_my_flatmate_m35_f37m50s_voyeurism/"
-  },
-  {
-   "id": "archive-14",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.4,
-    "score": 0.435,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "AudGram Review: I Used it for 7 Days (My Results)",
-   "url": "https://www.reddit.com/r/ShareAiPrompts/comments/1tyd4wd/audgram_review_i_used_it_for_7_days_my_results/"
   }
  ],
  "tuning": {
@@ -15858,6 +17453,14 @@
      "p25": 0.59,
      "p75": 0.81
     }
+   },
+   {
+    "at": "2026-12-23T13:46:24Z",
+    "judged": 0,
+    "kept": 0,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {}
    }
   ],
   "line": 0.46,
@@ -15866,5 +17469,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-22T22:07:10Z"
+ "updated_at": "2026-12-23T13:46:24Z"
 }
