@@ -1,6 +1,6 @@
 name: AI pool
 description: >
-  Sets up the free provider pool for a job: Node 22, the pinned FreeLLMAPI gateway (built from source at the recorded commit) and the pinned OmniRoute (installed from npm, cached). The job's own env must
+  Sets up the free provider pool for a job: Node 22, the FreeLLMAPI gateway (the newest release that passes its probe, else the last known good build; ANSWERS-15) and the pinned OmniRoute (installed from npm, cached). The job's own env must
   carry the secrets (FREEAPI_ENCRYPTION_KEY, FREEAPI_ADMIN_PASSWORD and the providers' keys). Every step is allowed to fail: a pool that cannot be set up never fails the job, and the tool says in its own
   output why the pool was not used and that Claude answered instead.
 runs:
@@ -11,25 +11,34 @@ runs:
       with:
         node-version: "24"
 
-    - name: Build the pinned gateway (FreeLLMAPI)
+    - name: Build the gateway (FreeLLMAPI) - the newest release that passes its probe, else the last known good build
       if: env.FREEAPI_ENCRYPTION_KEY != '' && hashFiles('gateway-src/server/dist/index.js') == ''
       continue-on-error: true
       shell: bash
       run: |
+        # ANSWERS-15 (owner decision 2026-12-22: auto-update to the latest build THAT WORKS): the newest release is built and PROBED the way a run starts it (start, log in, read its key, list its models; no
+        # provider is called). Passed: it is used and remembered as the last known good build (data/_shared/freellmapi_last_good.json, saved by the jobs that save data/). Failed (build or probe): the last
+        # known good build is built instead, else the pin in ai/gateway.lock.json. The version actually used is printed either way. The owner's switch stays services.connection_versions.routes.freellmapi (latest / pinned).
         export CONTENTINTEL_GATEWAY_DIR=gateway-src
-        if ! python -m contentintel observatory connections --all --what install --key freellmapi; then
-          echo "::warning::The newest gateway could not be built here; using the recorded one"
+        if python -m contentintel observatory connections --all --what install --key freellmapi && python -m contentintel ai gateway --gateway-step probe --gateway-source latest; then
+          echo "FreeLLMAPI: the newest build passed its probe and is used in this run"
+        else
+          echo "::warning::The newest gateway could not be built here or failed its probe; using the last known good build"
           rm -rf gateway-src
-          commit=$(python -c "import json;print(json.load(open('ai/gateway.lock.json'))['gateway']['commit'])")
+          commit=$(python -m contentintel ai gateway --gateway-step fallback-ref | sed -n 's/^GATEWAY_REF=//p' | head -n 1)
+          if ! printf '%s' "$commit" | grep -Eq '^[0-9a-f]{40}$'; then
+            commit=$(python -c "import json;print(json.load(open('ai/gateway.lock.json'))['gateway']['commit'])")
+          fi
           mkdir gateway-src && cd gateway-src
           git init --quiet
           git remote add origin https://github.com/tashfeenahmed/freellmapi
           git fetch --quiet --depth 1 origin "$commit"
           git checkout --quiet FETCH_HEAD
-          test "$(git rev-parse HEAD)" = "$commit" || { echo "::error::The fetched gateway is not the pinned commit"; exit 1; }
+          test "$(git rev-parse HEAD)" = "$commit" || { echo "::error::The fetched gateway is not the recorded commit"; exit 1; }
           npm ci --workspace=shared --workspace=server --include-workspace-root --no-audit --no-fund
           npm run build -w server
           cd ..
+          python -m contentintel ai gateway --gateway-step probe --gateway-source fallback || echo "::warning::The fallback gateway failed its probe too: the pool may not start in this run, and Claude answers what it cannot (said in the run's own notes)"
         fi
         echo "CONTENTINTEL_GATEWAY_DIR=$PWD/gateway-src" >> "$GITHUB_ENV"
 
