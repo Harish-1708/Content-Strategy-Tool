@@ -1,0 +1,33 @@
+{
+ "slug": "defi_snacks",
+ "checked_at": "2026-12-23T15:35:03Z",
+ "source": "pixabay",
+ "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+ "count": 2,
+ "clips": [
+  {
+   "id": 26815,
+   "url": "https://cdn.pixabay.com/video/2019/09/12/26815-361092066_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-26815/",
+   "user": "RoyBuri",
+   "duration": 24,
+   "tags": "meerkat, pack, group, cute, furry, sweet, family, africa, desert",
+   "term": "pack",
+   "concept": 1,
+   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+   "credit": "RoyBuri on Pixabay (https://pixabay.com/videos/id-26815/)"
+  },
+  {
+   "id": 110218,
+   "url": "https://cdn.pixabay.com/video/2022/03/09/110218-688187361_tiny.mp4",
+   "page": "https://pixabay.com/videos/id-110218/",
+   "user": "adege",
+   "duration": 21,
+   "tags": "chamois, pack of chamois, wild animals, wildlife, wolf down",
+   "term": "pack",
+   "concept": 1,
+   "licence": "Pixabay Content Licence (free to use, no attribution required; the credit line is kept anyway)",
+   "credit": "adege on Pixabay (https://pixabay.com/videos/id-110218/)"
+  }
+ ]
+}
