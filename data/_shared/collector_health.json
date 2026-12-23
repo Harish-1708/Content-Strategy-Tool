@@ -33653,6 +33653,54 @@
    "source": "meta_ads",
    "state": "healthy"
   },
+  "reddit|agent_reach": {
+   "acceptance": null,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
+   "history": [
+    {
+     "at": "2026-12-23T23:39:49Z",
+     "code": "NEED_SETUP",
+     "items": 0,
+     "ms": 12,
+     "ok": false
+    }
+   ],
+   "last_error": {
+    "at": "2026-12-23T23:39:49Z",
+    "code": "NEED_SETUP",
+    "message": "opencli is not installed on this machine. This route needs the OpenCLI program and a browser logged in to Reddit, which a hosted runner does not have"
+   },
+   "last_success": "",
+   "pause": null,
+   "route": "agent_reach",
+   "source": "reddit",
+   "state": "healthy"
+  },
+  "reddit|api": {
+   "acceptance": null,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
+   "history": [
+    {
+     "at": "2026-12-23T23:39:49Z",
+     "code": "NEED_SETUP",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    }
+   ],
+   "last_error": {
+    "at": "2026-12-23T23:39:49Z",
+    "code": "NEED_SETUP",
+    "message": "the Reddit API route needs the secrets REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET (an app made at reddit.com/prefs/apps once Reddit has approved your access)"
+   },
+   "last_success": "",
+   "pause": null,
+   "route": "api",
+   "source": "reddit",
+   "state": "healthy"
+  },
   "reddit|apify": {
    "acceptance": {
     "at": "2026-12-23T14:11:47Z",
