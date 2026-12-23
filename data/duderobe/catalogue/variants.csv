@@ -17,7 +17,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722650398,Desert Camo / L-XL,Color=Desert Camo; Size=L-XL,ROBE1-341-L/XL,134.00,,true
 9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722715934,Desert Camo / 2XL-3XL,Color=Desert Camo; Size=2XL-3XL,ROBE1-341-2XL/3XL,134.00,,false
 8927175672094,Kids DudeRobe,47471190147358,Navy / Youth (5-9 Year Old),Color=Navy; Size=Youth (5-9 Year Old),ROBEYOUTH-NAVY-OS,68.00,,true
-8927175672094,Kids DudeRobe,47532988760350,Navy / XS (10-15 Year Old),Color=Navy; Size=XS (10-15 Year Old),ROBE1-NAVY-XS,68.00,,true
+8927175672094,Kids DudeRobe,47532988760350,Navy / XS (10-15 Year Old),Color=Navy; Size=XS (10-15 Year Old),ROBE1-NAVY-XS,68.00,,false
 8927175672094,Kids DudeRobe,47471189983518,Grey / Youth (5-9 Year Old),Color=Grey; Size=Youth (5-9 Year Old),ROBEYOUTH-GRAY-OS,68.00,,true
 8927175672094,Kids DudeRobe,47532988727582,Grey / XS (10-15 Year Old),Color=Grey; Size=XS (10-15 Year Old),ROBE1-GRAY-XS,68.00,,false
 8927175672094,Kids DudeRobe,47471190311198,Black / Youth (5-9 Year Old),Color=Black; Size=Youth (5-9 Year Old),ROBEYOUTH-BLACK-OS,68.00,,true
@@ -59,7 +59,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 10084653662494,The BroThrow,51787292049694,Default Title,Title=Default Title,BROTHROW-BLX-OS,98.00,,true
 15979792367902,The Couch Setup,60282238337310,Default Title,Title=Default Title,,199.00,226.00,true
 10114039054622,The Couple Bundle,51888822059294,Default Title,Title=Default Title,,229.00,256.00,true
-1363889356843,The DudeRobe,47315787940126,Navy / XS,Color=Navy; Size=XS,ROBE1-NAVY-XS,128.00,,true
+1363889356843,The DudeRobe,47315787940126,Navy / XS,Color=Navy; Size=XS,ROBE1-NAVY-XS,128.00,,false
 1363889356843,The DudeRobe,31947168907345,Navy / S-M,Color=Navy; Size=S-M,ROBE1-NAVY-S/M,128.00,,true
 1363889356843,The DudeRobe,31947175198801,Navy / L-XL,Color=Navy; Size=L-XL,ROBE1-NAVY-L/XL,128.00,,true
 1363889356843,The DudeRobe,31947197907025,Navy / 2XL-3XL,Color=Navy; Size=2XL-3XL,ROBE1-NAVY-2XL/3XL,128.00,,true
@@ -96,7 +96,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 10055698743582,The SheRobe,50751974146334,Rose / Extra Small,Color=Rose; Size=Extra Small,SHEROBE-816-XS,128.00,,false
 10055698743582,The SheRobe,50751974179102,Rose / Small/Medium,Color=Rose; Size=Small/Medium,SHEROBE-816-S/M,128.00,,false
 10055698743582,The SheRobe,50751974211870,Rose / Large/Extra Large,Color=Rose; Size=Large/Extra Large,SHEROBE-816-L/XL,128.00,,false
-10055698743582,The SheRobe,50751974244638,Rose / XXL/3XL,Color=Rose; Size=XXL/3XL,SHEROBE-816-2XL/3XL,128.00,,true
+10055698743582,The SheRobe,50751974244638,Rose / XXL/3XL,Color=Rose; Size=XXL/3XL,SHEROBE-816-2XL/3XL,128.00,,false
 10055698743582,The SheRobe,50751974277406,Mauve / Extra Small,Color=Mauve; Size=Extra Small,SHEROBE-MVE-XS,128.00,,true
 10055698743582,The SheRobe,50751974310174,Mauve / Small/Medium,Color=Mauve; Size=Small/Medium,SHEROBE-MVE-S/M,128.00,,false
 10055698743582,The SheRobe,50751974342942,Mauve / Large/Extra Large,Color=Mauve; Size=Large/Extra Large,SHEROBE-MVE-L/XL,128.00,,false
