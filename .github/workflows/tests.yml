@@ -503,6 +503,9 @@ jobs:
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"          # FOLLOW-UP 31 RF8: actions/download-artifact@v6 still ran on Node 20 (a deprecation warning on every full run): GitHub's own switch runs it on Node 24
     steps:
+      - uses: actions/checkout@v6          # ANSWERS N2 (Tests #1700, 22 Dec 2026): the GRAND TOTAL step pipes into .github/scripts/result-first-tee.sh, which this job never checked out ("No such file or directory", exit 127), so no total was ever printed
+        with:
+          sparse-checkout: .github/scripts
       - uses: actions/download-artifact@v6
         with:
           pattern: sabotage-slice-*

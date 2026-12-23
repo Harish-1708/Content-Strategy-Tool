@@ -43,6 +43,7 @@ jobs:
         shell: bash
         env:
           BRAND: ${{ inputs.brand }}
+          CATALOGUE_STATUS: ${{ vars.CATALOGUE_STATUS || 'on' }}          # ANSWERS-10: owner switch for the catalogue status (available / out of stock / dormant); ON unless the repository variable says off
         run: |
           set +e
           args=(--all)

@@ -1,6 +1,6 @@
 # FOLLOW-UP 59: the FULL catch map. After a Tests run that included the full sabotage check, this merges every observatory slice's catch map (which test file caught each deliberate bug)
 # into ONE tests/sabotage/catch_map.json and commits it, so the next run tries each bug against its own catching file first. It never changes a test or the code, never fails a Tests run, and
-# does nothing when the Tests run had no slice maps. Actions > Sabotage catch map (it also starts by itself when a Tests run finishes on main).
+# does nothing when the Tests run had no slice maps (ANSWERS-N1, 22 Dec 2026: that case is a green NOTICE, not red). Actions > Sabotage catch map (it also starts by itself when a Tests run finishes on main).
 name: Sabotage catch map
 
 on:
@@ -72,29 +72,54 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
         shell: bash
         run: |
-          # FOLLOW-UP 65 item 6 (catch-map #22 to #25 were Success and merged 0 slice files: they ran on every push part, before any full sabotage run had produced slice maps): the merge reads the Tests run it was started for, and when that run has NO slice maps it
-          # looks back for the newest FINISHED Tests run on main that has them (for example the full sabotage run), says which run it used, and never presents a merge with no slice files as proof.
+          # FOLLOW-UP 65 item 6 (catch-map #22 to #25 were Success and merged 0 slice files): the merge reads the Tests run it was started for, says which run it used, and never presents a merge with no slice files as proof.
+          # ANSWERS-N1 (owner decision 22 Dec 2026, replaces the FOLLOW-UP 71 rule that a no-op is red): an ORDINARY Tests run (no sabotage job ran) has no slice maps by design, so this run is then a NOTICE (green, and it
+          # says so), never red; the merge runs only when the Tests run included sabotage jobs (its slice-map artifacts, which only the sabotage jobs upload, or else a job named sabotage-* that did not end skipped,
+          # read from the run's own jobs); red is kept for a REAL failure: the jobs or the
+          # slice maps could not be read or downloaded, or the full sabotage slices ran and left no slice map. The look-back to an older run is kept only for a person's button with no run named.
           set +e
           mkdir -p obs-slices
-          if [ -z "$RUN_ID" ]; then RUN_ID="$(gh run list --workflow Tests --branch main --status completed --limit 1 --json databaseId --jq '.[0].databaseId')"; fi
           slices_of() { gh api "repos/$REPO/actions/runs/$1/artifacts?per_page=100" --jq '[.artifacts[] | select((.name | startswith("sabotage-obs-slice-")) and (.expired | not))] | length' 2>/dev/null; }
-          n="$(slices_of "$RUN_ID")"
+          sab_jobs() {          # ANSWERS-N1: the jobs of run $1 whose name starts with $2 and that did not end skipped (every page); prints nothing and fails when the jobs could not be read
+            local out
+            out="$(gh api "repos/$REPO/actions/runs/$1/jobs?per_page=100" --paginate --jq "[.jobs[] | select((.name | startswith(\"$2\")) and .conclusion != \"skipped\")] | length")" || return 1
+            printf '%s\n' "$out" | awk '{n += $1} END {print n + 0}'
+          }
+          notice() {          # ANSWERS-N1: nothing to merge by design: green, and said plainly
+            { echo "CATCH MAP RESULT: NOTICE: $1"
+              echo "CATCH MAP VERDICT: NOTICE (nothing to merge; this is information, not a failure: the catch map is merged only after a Tests run that included the sabotage jobs)"
+              echo "::notice title=Catch map: nothing to merge::$1"; } | bash .github/scripts/result-first-tee.sh
+            echo "notice" > catchmap-state.txt
+            exit 0
+          }
           note="the Tests run this merge was started for"
-          if [ "${n:-0}" = "0" ]; then
-            echo "catch map: Tests run id $RUN_ID has NO slice maps (it was not a full sabotage run, or it was cancelled); looking back for the newest finished Tests run on main that has them"
+          if [ -z "$RUN_ID" ]; then          # a person's button with no Tests run named: the newest finished Tests run on main that has slice maps
+            echo "catch map: no Tests run was named; looking back for the newest finished Tests run on main that has slice maps"
             for id in $(gh run list --workflow Tests --branch main --status completed --limit 40 --json databaseId --jq '.[].databaseId' 2>/dev/null); do
               c="$(slices_of "$id")"
-              if [ "${c:-0}" != "0" ]; then RUN_ID="$id"; n="$c"; note="the newest finished Tests run on main that has slice maps (the run this merge was started for had none)"; break; fi
+              if [ "${c:-0}" != "0" ]; then RUN_ID="$id"; n="$c"; note="the newest finished Tests run on main that has slice maps (no Tests run was named)"; break; fi
             done
+            [ -z "$RUN_ID" ] && notice "CATCH MAP SOURCE: none: no finished Tests run on main with slice maps was found in the last 40 runs; nothing to merge (run the full sabotage Tests, then this workflow)"
           fi
           num="$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '.run_number' 2>/dev/null)"
-          if [ "${n:-0}" = "0" ]; then
-            { echo "CATCH MAP SOURCE: none: no finished Tests run on main with slice maps was found in the last 40 runs"
-              echo "CATCH MAP RESULT: NO-OP, PARTLY: nothing was merged; this is NOT proof that the catch map is complete (run the full sabotage Tests, then this workflow)"
+          [ -z "${n:-}" ] && n="$(slices_of "$RUN_ID")"
+          if [ "${n:-0}" = "0" ]; then          # ANSWERS-N1: no slice maps: did this Tests run include sabotage jobs at all? (slice maps come only from the sabotage-full-observatory jobs, so a run that has them is merged directly)
+            if ! sab="$(sab_jobs "$RUN_ID" "sabotage-")"; then
+              { echo "CATCH MAP RESULT: FAILED: the jobs of Tests #${num:-?} (run id $RUN_ID) could not be read, so whether it ran sabotage jobs is unknown; nothing was merged"
+                echo "CATCH MAP VERDICT: FAILED (the Tests run's jobs could not be read; save commit: NO)"
+                echo "::error title=Catch map: jobs unreadable::the jobs of run $RUN_ID could not be read"; } | bash .github/scripts/result-first-tee.sh
+              echo "jobs_unreadable" > catchmap-state.txt
+              exit 0
+            fi
+            if [ "${sab:-0}" = "0" ]; then notice "Tests #${num:-?} (run id $RUN_ID) ran no sabotage jobs (an ordinary Tests run), so it has NO slice maps to merge: nothing was merged and nothing needed merging"; fi
+            obs="$(sab_jobs "$RUN_ID" "sabotage-full-observatory")"
+            if [ "${obs:-0}" = "0" ]; then notice "Tests #${num:-?} (run id $RUN_ID) ran $sab sabotage job(s), but not the full sabotage (sabotage-full-observatory) that makes slice maps: it has NO slice maps to merge"; fi
+            { echo "CATCH MAP SOURCE: Tests #${num:-?} (run id $RUN_ID): its full sabotage slices ran ($obs job(s)) but no slice map artifact was found"
+              echo "CATCH MAP RESULT: NO-OP, PARTLY: nothing was merged; this is NOT proof that the catch map is complete (the full sabotage slices ran and left no slice map: read that Tests run's sabotage-full-observatory logs)"
               echo "CATCH MAP VERDICT: PARTLY (slice files found: 0; entries before/after: unchanged; save commit: NO, nothing merged to save)"
-              echo "::warning title=Catch map not merged::no slice maps found: nothing merged (verdict PARTLY)"; } | bash .github/scripts/result-first-tee.sh
+              echo "::warning title=Catch map not merged::the full sabotage slices ran but no slice map was found (verdict PARTLY)"; } | bash .github/scripts/result-first-tee.sh
             echo "noop" > catchmap-state.txt
-            exit 0                    # the verdict is turned into the run's exit status by the last step (FOLLOW-UP 71 item 19): a no-op ends the run PARTLY (failed), never green
+            exit 0                    # the verdict is turned into the run's exit status by the last step (FOLLOW-UP 71 item 19): this no-op ends the run PARTLY (failed), never green
           fi
           echo "catch map: reading the slice maps of Tests #$num (run id $RUN_ID): $n slice artifact(s)"
           gh run download "$RUN_ID" -p 'sabotage-obs-slice-*' -D obs-slices > catchmap-download.log 2>&1
@@ -205,6 +230,8 @@ jobs:
             identical:*) if [ "$remote_ok" = "yes" ]; then verdict="CATCH MAP VERDICT: PASSED (identical merge, and the saved files equal the remote head: verified, no save commit needed)"; else verdict="CATCH MAP VERDICT: FAILED (identical merge, but the saved files do not match the remote head, so it cannot be called saved)"; rc=1; fi ;;
             partial:*) verdict="CATCH MAP VERDICT: PARTLY (an incomplete slice set was merged; save commit: $saved; run the full sabotage Tests again for the missing slices)"; rc=1 ;;
             noop:*) verdict="CATCH MAP VERDICT: PARTLY (no-op, nothing merged; this run ends red on purpose so it is never read as a pass)"; rc=1 ;;
+            notice:*) verdict="CATCH MAP VERDICT: NOTICE (the Tests run had no sabotage slice maps to merge, by design: information, not a failure; ANSWERS-N1)" ;;          # ANSWERS-N1: green
+            jobs_unreadable:*) verdict="CATCH MAP VERDICT: FAILED (the Tests run's jobs could not be read, so whether it ran sabotage jobs is unknown)"; rc=1 ;;          # ANSWERS-N1: a real failure stays red
             download_failed:*) verdict="CATCH MAP VERDICT: FAILED (the slice maps could not be downloaded)"; rc=1 ;;
             *) verdict="CATCH MAP VERDICT: FAILED (the merge step did not finish: state '$state')"; rc=1 ;;
           esac

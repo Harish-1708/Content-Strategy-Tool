@@ -13,8 +13,12 @@ on:
 permissions:
   contents: write
 
+# ANSWERS-17 (owner approval 22 Dec 2026, answers.md item 17, replaces the one-shared-queue rule for THIS workflow): Provider health has its OWN queue, so a Collect/Brief/Sync dispatch can no longer cancel a waiting
+# Provider health run (Provider health #32 / #33 / #36 were cancelled while waiting in catalogue-data). Its save stays safe without the shared lock: it writes only the six files below, every json one is merged by
+# push-with-retry.sh (merge-json-conflict.py: key by key, and the ai_usage.json counters three-way, AUDIT-FIX L08), and ai_lanes.yaml is written by no other workflow (a newer owner upload is kept, AUDIT-FIX W14).
+# Within this group GitHub keeps one running and one waiting run; only a NEWER Provider health run can replace a waiting one (it does the same job), and Queue watch lists and restarts any lost scheduled run.
 concurrency:
-  group: catalogue-data
+  group: provider-health
   cancel-in-progress: false
 
 jobs:

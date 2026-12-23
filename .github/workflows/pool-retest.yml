@@ -74,6 +74,7 @@ jobs:
         uses: ./.github/actions/ai-pool
 
       - name: Measure each job's providers
+        timeout-minutes: 325          # ANSWERS-E2 (Pool retest #10 hit the job's 340-minute limit and was CANCELLED, so the save step saved nothing): the step stops first, the job is not cancelled, and the save step below runs
         shell: bash
         env:
           JOBS: ${{ inputs.jobs }}
@@ -82,7 +83,7 @@ jobs:
           APPLY: ${{ inputs.apply }}
         run: |
           set +e
-          args=(--live --jobs "${JOBS:-all}" --runs "${RUNS:-2}")
+          args=(--live --jobs "${JOBS:-all}" --runs "${RUNS:-2}" --budget-minutes 290)          # ANSWERS-E2: no new job after 290 minutes; each measured job is written the moment it is done
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ "$APPLY" = "true" ]; then args+=(--apply); fi
           { echo "### Pool retest"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

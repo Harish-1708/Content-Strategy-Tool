@@ -329,7 +329,11 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 34 §2.1: wired so the route that uses it can say SET (name only)
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}          # FOLLOW-UP 34 §2.1: wired so the route that uses it can say SET (name only)
+          APIFY_HIDE_ACCOUNT_EMAIL: ${{ vars.APIFY_HIDE_ACCOUNT_EMAIL || 'true' }}          # ANSWERS-E3: owner switch; the Apify account e-mail is not printed in this public log unless set to false
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SERPER_API_KEY_2: ${{ secrets.SERPER_API_KEY_2 }}       # ANSWERS-4: the Serper keys the owner added (rotated like the Apify keys)
+          SERPER_API_KEY_3: ${{ secrets.SERPER_API_KEY_3 }}
+          SERPER_API_KEY_4: ${{ secrets.SERPER_API_KEY_4 }}
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
           APIFY_TOKEN_4: ${{ secrets.APIFY_TOKEN_4 }}
@@ -377,6 +381,7 @@ jobs:
         env:
           BRAND: ${{ inputs.brand }}
           FACEBOOK_SESSION_B64: ${{ secrets.FACEBOOK_SESSION_B64 }}          # the stored session capture of the dummy account (no new secret: the Sessions workflow already keeps it); without it Apify is the only reader
+          APIFY_HIDE_ACCOUNT_EMAIL: ${{ vars.APIFY_HIDE_ACCOUNT_EMAIL || 'true' }}          # ANSWERS-E3: owner switch; the Apify account e-mail is not printed in this public log unless set to false
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
@@ -400,6 +405,7 @@ jobs:
         env:
           BRAND: ${{ inputs.brand }}
           REDDIT_SESSION_B64: ${{ secrets.REDDIT_SESSION_B64 }}              # the stored session (no new secret: the Sessions workflow keeps it); an expired one is named in the output and the public archive is used
+          APIFY_HIDE_ACCOUNT_EMAIL: ${{ vars.APIFY_HIDE_ACCOUNT_EMAIL || 'true' }}          # ANSWERS-E3: owner switch; the Apify account e-mail is not printed in this public log unless set to false
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
@@ -428,6 +434,25 @@ jobs:
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
+
+      - name: Scrub the pictures and page samples before upload (cookies, tokens, session values, e-mails)
+        if: always()
+        env:          # ANSWERS-14: the stored-session and login secrets are handed to the scrub so their VALUES are removed from every page sample (names only are printed)
+          INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
+          INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}
+          INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
+          INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
+          INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
+          TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}
+          TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
+          TIKTOK_USERNAME: ${{ secrets.TIKTOK_USERNAME }}
+          TIKTOK_PASSWORD: ${{ secrets.TIKTOK_PASSWORD }}
+          FACEBOOK_SESSION_B64: ${{ secrets.FACEBOOK_SESSION_B64 }}
+          REDDIT_SESSION_B64: ${{ secrets.REDDIT_SESSION_B64 }}
+          X_SESSION_B64: ${{ secrets.X_SESSION_B64 }}
+          LINKEDIN_SESSION_B64: ${{ secrets.LINKEDIN_SESSION_B64 }}
+          GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
+        run: python -m contentintel.debug_scrub debug 2>&1 | bash .github/scripts/result-first-tee.sh          # ANSWERS-14: the repository is public, so nothing secret leaves in an artifact
 
       - name: Keep the pictures and page samples
         if: always()
@@ -602,6 +627,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}          # FOLLOW-UP 55 (Collect #110: 'YouTube source: not used', 'web source: not used'): the scout's fresh sources were never given their keys in this step, so it found 0 new
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          SERPER_API_KEY_2: ${{ secrets.SERPER_API_KEY_2 }}       # ANSWERS-4: the Serper keys the owner added (rotated like the Apify keys)
+          SERPER_API_KEY_3: ${{ secrets.SERPER_API_KEY_3 }}
+          SERPER_API_KEY_4: ${{ secrets.SERPER_API_KEY_4 }}
           BRAND: ${{ inputs.brand }}
           CONTENTINTEL_STEP_MINUTES: "25"          # AUDIT-FIX C09: this step's own limit (keep it equal to timeout-minutes above): the run keeps 5 minutes of it free for the save and the report
         run: |

@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       apply_approved:
-        description: "also apply the proposals you set to apply in data/<brand>/wrong_brand_proposals (default: yes; pending and keep are never touched)"
+        description: "also carry out the proposals you decided in data/<brand>/wrong_brand_proposals: remove takes out only the flagged rows, count-checked (default: yes; pending and keep are never touched; whole-file apply is refused)"          # ANSWERS-3
         type: boolean
         default: true
       write_proposals:
@@ -44,6 +44,8 @@ jobs:
 
       - name: Fix the wrong-brand data and print the monitor
         env:
+          BRAND_FIX_ALLOW_WHOLE_FILE_APPLY: ${{ vars.BRAND_FIX_ALLOW_WHOLE_FILE_APPLY || 'false' }}          # ANSWERS-3: owner switch (repository variable); whole-file `apply` stays refused unless the owner sets it true (decision 2026-12-22: no apply-all route)
+          BRAND_FIX_COMMIT_NOTE: ${{ runner.temp }}/brand-fix-commit-note.txt          # ANSWERS-3: names the save commit when approved rows were removed
           BRAND_GUARD_NEW_ONLY: "true"          # AUDIT-FIX W06: every finding is still printed, but the run turns red only for a NEW finding (one not yet recorded in data/<brand>/wrong_brand_proposals.json or wrong_brand_flags.json); known ones print a warning. Mentions in competitor context in research/extras files print as "competitor mention (allowed)".
         run: |
           set -o pipefail
@@ -68,7 +70,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes to save."
           else
-            git commit -m "Brand fix $(date -u +%Y-%m-%dT%H:%MZ)"
+            note="$RUNNER_TEMP/brand-fix-commit-note.txt"          # ANSWERS-3: the commit says which wrong-brand rows were removed
+            if [ -s "$note" ]; then git commit -m "Brand fix $(date -u +%Y-%m-%dT%H:%MZ): $(cat "$note")"; else git commit -m "Brand fix $(date -u +%Y-%m-%dT%H:%MZ)"; fi
             bash .github/scripts/push-with-retry.sh
           fi
 

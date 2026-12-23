@@ -194,6 +194,7 @@ jobs:
           USE_APIFY: ${{ inputs.apify }}
           USE_COOKIE_READER: ${{ inputs.cookie_reader }}
           OBSERVATORY_CONTACT: ${{ secrets.OBSERVATORY_CONTACT }}          # FOLLOW-UP 68: the browser worker is not started without a contact address (the same secret the Observatory and Acceptance use)
+          APIFY_HIDE_ACCOUNT_EMAIL: ${{ vars.APIFY_HIDE_ACCOUNT_EMAIL || 'true' }}          # ANSWERS-E3: owner switch; the Apify account e-mail is not printed in this public log unless set to false
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
@@ -201,6 +202,9 @@ jobs:
           APIFY_TOKEN_5: ${{ secrets.APIFY_TOKEN_5 }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          SERPER_API_KEY_2: ${{ secrets.SERPER_API_KEY_2 }}       # ANSWERS-4: the Serper keys the owner added (rotated like the Apify keys)
+          SERPER_API_KEY_3: ${{ secrets.SERPER_API_KEY_3 }}
+          SERPER_API_KEY_4: ${{ secrets.SERPER_API_KEY_4 }}
           SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}          # FOLLOW-UP 52 (owner decision 2026-12-16): not used; the run script below unsets it unless use_scrapecreators is ticked, so the spent-credits 402 noise never appears
           USE_SCRAPECREATORS: ${{ inputs.use_scrapecreators }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}          # optional: a youtube.com cookie export (JSON list or cookies.txt); the retention tool uses it so YouTube does not bot-check the runner

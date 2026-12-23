@@ -136,6 +136,9 @@ jobs:
           MONTHLY_STAGES: ${{ vars.SKILLS_MONTHLY_STAGES || 'creator_chain listen_learn voice_creative' }}          # AUDIT-FIX D04: ON by default; set the repository variable SKILLS_MONTHLY_STAGES to none to switch it off, or to other stage names
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          SERPER_API_KEY_2: ${{ secrets.SERPER_API_KEY_2 }}       # ANSWERS-4: the Serper keys the owner added (rotated like the Apify keys)
+          SERPER_API_KEY_3: ${{ secrets.SERPER_API_KEY_3 }}
+          SERPER_API_KEY_4: ${{ secrets.SERPER_API_KEY_4 }}
         run: |
           set -o pipefail
           brand_args=()

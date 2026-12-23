@@ -44,8 +44,12 @@ on:
 permissions:
   contents: write
 
+# ANSWERS-17 (owner approval 22 Dec 2026, answers.md item 17, replaces the one-shared-queue rule for THIS workflow): Acceptance has its OWN queue, so a data writer's dispatch can no longer cancel a waiting
+# Acceptance run. Its saves stay safe without the shared lock: push-with-retry.sh rebases onto the newest data and merges every json file (counters three-way, AUDIT-FIX L08) and every jsonl history (both sides' lines).
+# Because another workflow may now save while this run works, the Google Sheets update runs AFTER the results are saved (the save rebased this checkout onto the newest data), so the Sheet is never rewritten from an
+# older copy of the data than the one a parallel run just put there; what the Sheets update itself writes is saved by a second save step.
 concurrency:
-  group: catalogue-data
+  group: acceptance
   cancel-in-progress: false
 
 jobs:
@@ -150,6 +154,7 @@ jobs:
           TIKTOK_PASSWORD: ${{ secrets.TIKTOK_PASSWORD }}
           GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APIFY_HIDE_ACCOUNT_EMAIL: ${{ vars.APIFY_HIDE_ACCOUNT_EMAIL || 'true' }}          # ANSWERS-E3: owner switch; the Apify account e-mail is not printed in this public log unless set to false
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           APIFY_TOKEN_2: ${{ secrets.APIFY_TOKEN_2 }}
           APIFY_TOKEN_3: ${{ secrets.APIFY_TOKEN_3 }}
@@ -157,6 +162,9 @@ jobs:
           APIFY_TOKEN_5: ${{ secrets.APIFY_TOKEN_5 }}
           REDDIT_SESSION_B64: ${{ secrets.REDDIT_SESSION_B64 }}                 # F24 2.3: the stored Reddit session's own token is what the Reddit actor's sessionToken asks for (Acceptance #37 sent none and got HTTP 400); never printed
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          SERPER_API_KEY_2: ${{ secrets.SERPER_API_KEY_2 }}       # ANSWERS-4: the Serper keys the owner added (rotated like the Apify keys)
+          SERPER_API_KEY_3: ${{ secrets.SERPER_API_KEY_3 }}
+          SERPER_API_KEY_4: ${{ secrets.SERPER_API_KEY_4 }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
@@ -221,6 +229,25 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
+      - name: Scrub the pictures and page samples before upload (cookies, tokens, session values, e-mails)
+        if: always()
+        env:          # ANSWERS-14: the stored-session and login secrets are handed to the scrub so their VALUES are removed from every page sample (names only are printed)
+          INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
+          INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}
+          INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
+          INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
+          INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
+          TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}
+          TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
+          TIKTOK_USERNAME: ${{ secrets.TIKTOK_USERNAME }}
+          TIKTOK_PASSWORD: ${{ secrets.TIKTOK_PASSWORD }}
+          FACEBOOK_SESSION_B64: ${{ secrets.FACEBOOK_SESSION_B64 }}
+          REDDIT_SESSION_B64: ${{ secrets.REDDIT_SESSION_B64 }}
+          X_SESSION_B64: ${{ secrets.X_SESSION_B64 }}
+          LINKEDIN_SESSION_B64: ${{ secrets.LINKEDIN_SESSION_B64 }}
+          GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
+        run: python -m contentintel.debug_scrub debug 2>&1 | bash .github/scripts/result-first-tee.sh          # ANSWERS-14: the repository is public, so nothing secret leaves in an artifact
+
       - name: Keep the pictures and page samples
         if: always()
         uses: actions/upload-artifact@v6
@@ -238,29 +265,13 @@ jobs:
           python -m contentintel health 2>&1 | bash .github/scripts/result-first-tee.sh
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Update Google Sheets
-        id: sheets
-        if: inputs.plan != true
-        continue-on-error: true
-        shell: bash
-        env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          SHEET_SHARE_EMAIL: ${{ secrets.SHEET_SHARE_EMAIL }}
-          SHEET_FOLDER_ID: ${{ secrets.SHEET_FOLDER_ID }}
-        run: |
-          set +e
-          { echo "### Google Sheets"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel sheets --all 2>&1 | bash .github/scripts/result-first-tee.sh
-          code=${PIPESTATUS[0]}
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          exit "$code"
-
       - name: Was this run cancelled?
         id: cancelcheck
         if: cancelled()
         run: echo "cancelled=true" >> "$GITHUB_OUTPUT"
 
       - name: Save the results
+        id: save
         if: always() && inputs.plan != true
         env:
           CANCELLED: ${{ steps.cancelcheck.outputs.cancelled }}
@@ -273,6 +284,38 @@ jobs:
             echo "No changes to save."
           else
             git commit -m "Acceptance $(date -u +%Y-%m-%dT%H:%MZ)"
+            bash .github/scripts/push-with-retry.sh
+          fi
+
+      - name: Update Google Sheets
+        id: sheets
+        if: ${{ !cancelled() && inputs.plan != true && (success() || steps.save.outcome == 'failure') }}          # ANSWERS-17: after the save (newest data); a failed save does not skip the Sheets update (it ran before the save until 22 Dec)
+        continue-on-error: true
+        shell: bash
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_SHARE_EMAIL: ${{ secrets.SHEET_SHARE_EMAIL }}
+          SHEET_FOLDER_ID: ${{ secrets.SHEET_FOLDER_ID }}
+        run: |
+          set +e
+          { echo "### Google Sheets"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git pull --quiet --rebase --autostash origin "$(git rev-parse --abbrev-ref HEAD)" >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1; echo "Sheets update: the newest data could not be fetched first, so the Sheet is written from this run's copy"; }          # ANSWERS-17: own queue: another run may have saved meanwhile (also when this run had nothing to save)
+          python -m contentintel sheets --all 2>&1 | bash .github/scripts/result-first-tee.sh
+          code=${PIPESTATUS[0]}
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Save what the Sheets update wrote
+        if: ${{ always() && !cancelled() && inputs.plan != true && steps.sheets.outcome != 'skipped' }}          # ANSWERS-17: the Sheets update moved after the first save; its own writes (the Decisions cache) are saved here; a cancelled run saves nothing (FOLLOW-UP 54 rule)
+        env:
+          CANCELLED: ${{ steps.cancelcheck.outputs.cancelled }}
+        shell: bash
+        run: |
+          git add -f data
+          if git diff --cached --quiet; then
+            echo "No changes to save after the Sheets update."
+          else
+            git commit -m "Acceptance Sheets update $(date -u +%Y-%m-%dT%H:%MZ)"
             bash .github/scripts/push-with-retry.sh
           fi
 

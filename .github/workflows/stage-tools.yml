@@ -198,6 +198,25 @@ jobs:
             bakeoff) python -m contentintel stage --action bakeoff --bakeoff-urls "$BAKEOFF_URLS" 2>&1 | bash .github/scripts/result-first-tee.sh ;;
           esac
 
+      - name: Scrub the engine-proof page samples before upload (cookies, tokens, session values, e-mails)
+        if: always() && inputs.action == 'engine-proof'
+        env:          # ANSWERS-14: the stored-session and login secrets are handed to the scrub so their VALUES are removed from every page sample (names only are printed)
+          INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
+          INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}
+          INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
+          INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
+          INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
+          TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}
+          TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
+          TIKTOK_USERNAME: ${{ secrets.TIKTOK_USERNAME }}
+          TIKTOK_PASSWORD: ${{ secrets.TIKTOK_PASSWORD }}
+          FACEBOOK_SESSION_B64: ${{ secrets.FACEBOOK_SESSION_B64 }}
+          REDDIT_SESSION_B64: ${{ secrets.REDDIT_SESSION_B64 }}
+          X_SESSION_B64: ${{ secrets.X_SESSION_B64 }}
+          LINKEDIN_SESSION_B64: ${{ secrets.LINKEDIN_SESSION_B64 }}
+          GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
+        run: python -m contentintel.debug_scrub debug/engine-proof 2>&1 | bash .github/scripts/result-first-tee.sh          # ANSWERS-14: the repository is public, so nothing secret leaves in an artifact
+
       - name: Keep the engine-proof debug (per engine - words, check-word context, start of the visible text)
         if: always() && inputs.action == 'engine-proof'
         uses: actions/upload-artifact@v6

@@ -47,6 +47,9 @@ jobs:
       BAZAARLINK_API_KEY: ${{ secrets.BAZAARLINK_API_KEY }}
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}       # FOLLOW-UP 44 3.1: the YouTube source of Inspiration and the scout needs it; the run said 'not set' (#12) because this line was missing
       SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}         # the open web, TikTok and Instagram sources (public search) and the scout
+      SERPER_API_KEY_2: ${{ secrets.SERPER_API_KEY_2 }}       # ANSWERS-4: the Serper keys the owner added (rotated like the Apify keys)
+      SERPER_API_KEY_3: ${{ secrets.SERPER_API_KEY_3 }}
+      SERPER_API_KEY_4: ${{ secrets.SERPER_API_KEY_4 }}
     steps:
       - uses: actions/checkout@v6
 
