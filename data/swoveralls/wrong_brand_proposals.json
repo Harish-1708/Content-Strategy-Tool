@@ -1,5 +1,5 @@
 {
-  "note": "set decision to apply (wrong brand: the file is rewritten, a copy of the original is kept next to it) or keep (a real competitor or inspiration mention: the file is left alone and no longer flagged)",
+  "note": "set decision to remove (wrong brand: ONLY the rows listed in row_ids/locations are taken out of the file, count-checked, a copy of the original is kept as the run's artifact) or keep (a real competitor or inspiration mention: the file is left alone and no longer flagged). apply (replace the other brand's name across the whole file) is refused by owner decision 2026-12-22 unless BRAND_FIX_ALLOW_WHOLE_FILE_APPLY is true",
   "proposals": [
     {
       "file": "swoveralls/research/searches.jsonl",
@@ -7,7 +7,22 @@
       "term": "DudeRobe",
       "replace_with": "Swoveralls",
       "snippet": "8, \"snippet\": \"Swoveralls and DudeRobe spent more than $2 to generat",
-      "decision": "pending"
+      "decision": "keep",
+      "rows": 5,
+      "locations": [
+        "line 89",
+        "line 123",
+        "line 124",
+        "line 126",
+        "line 127"
+      ],
+      "row_ids": [
+        "b37585eb9923d728",
+        "0ab16700d3e3dc9b",
+        "8c8b2d1161711eca",
+        "10697481afc19016",
+        "9de4f22edf081956"
+      ]
     }
   ]
 }
