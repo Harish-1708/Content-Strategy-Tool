@@ -1,0 +1,126 @@
+{
+ "items": {
+  "barefootdreams": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "adjacent",
+   "name": "Barefoot Dreams",
+   "page_id": "180580075286145",
+   "page_name": "Barefoot Dreams",
+   "reason": "Barefoot Dreams is a comfort loungewear/blanket brand whose cozy positioning overlaps DudeRobe's.",
+   "verdict": "keep"
+  },
+  "carpe": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.6,
+   "kind": "cross_industry",
+   "name": "Carpe",
+   "page_id": "315614678610514",
+   "page_name": "Carpe",
+   "reason": "Carpe is a consumer brand with distinctive problem-solving ads worth studying as craft.",
+   "verdict": "keep"
+  },
+  "chubbies": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.85,
+   "kind": "adjacent",
+   "name": "Chubbies",
+   "page_id": "212377122105873",
+   "page_name": "Chubbies",
+   "reason": "Chubbies is a playful men's apparel brand with strong ad craft in a neighbouring category.",
+   "verdict": "keep"
+  },
+  "cozyearth": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "adjacent",
+   "name": "Cozy Earth",
+   "page_id": "123039741087725",
+   "page_name": "Cozy Earth",
+   "reason": "Cozy Earth sells loungewear and comfort apparel directly adjacent to DudeRobe.",
+   "verdict": "keep"
+  },
+  "dudewipes": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.7,
+   "kind": "cross_industry",
+   "name": "Dude Wipes",
+   "page_id": "100064866812951",
+   "page_name": "DUDE Wipes (@dudewipes)",
+   "reason": "DUDE Wipes is a consumer brand with bold, humorous ads relevant as craft benchmark.",
+   "verdict": "keep"
+  },
+  "gymshark": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.8,
+   "kind": "adjacent",
+   "name": "Gymshark",
+   "page_id": "129669023798560",
+   "page_name": "Gymshark",
+   "reason": "Gymshark is an apparel brand with strong performance creative in a neighbouring category.",
+   "verdict": "keep"
+  },
+  "liquiddeath": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.85,
+   "kind": "cross_industry",
+   "name": "Liquid Death",
+   "page_id": "2012750189007245",
+   "page_name": "Liquid Death",
+   "reason": "Liquid Death is a widely cited benchmark for distinctive consumer advertising craft.",
+   "verdict": "keep"
+  },
+  "oodie": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.95,
+   "kind": "direct",
+   "name": "Oodie",
+   "page_id": "601495866852901",
+   "page_name": "The Oodie",
+   "reason": "The Oodie is a direct rival in oversized cozy loungewear and robes.",
+   "verdict": "keep"
+  },
+  "sandcloud": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.7,
+   "kind": "adjacent",
+   "name": "Sand Cloud",
+   "page_id": "431180057018014",
+   "page_name": "Sand Cloud",
+   "reason": "Sand Cloud is a lifestyle comfort brand with comparable DTC ad approach.",
+   "verdict": "keep"
+  },
+  "shein": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.6,
+   "kind": "adjacent",
+   "name": "SHEIN",
+   "page_id": "100064280965738",
+   "page_name": "SHEIN (@SHEINOFFICIAL)",
+   "reason": "SHEIN is a consumer apparel brand whose fast-fashion creative is worth scanning, though less craft-focused.",
+   "verdict": "keep"
+  },
+  "snuggie": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "direct",
+   "name": "Snuggie",
+   "page_id": "100064696240642",
+   "page_name": "Snuggie Blanket",
+   "reason": "Snuggie is a direct blanket-robe competitor with iconic comfort-apparel advertising.",
+   "verdict": "keep"
+  }
+ },
+ "version": 1
+}

@@ -1,16 +1,17 @@
 {
- "ads": 1335,
- "at": "2026-12-22T21:18:58Z",
+ "ads": 1395,
+ "at": "2026-12-23T11:42:29Z",
  "by_basis": {
-  "words": 9
+  "words": 10
  },
  "lines": [
-  "Public engagement matched to 9 of 1335 ad(s) (1% coverage); a proxy only.",
-  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 5 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 8 posts, median 30.5 reactions / 0 comments / 0 shares, 21 ad(s)",
+  "Public engagement matched to 10 of 1395 ad(s) (1% coverage); a proxy only.",
+  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 5 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 8 posts, median 30.5 reactions / 0 comments / 0 shares, 26 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
-  "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be."
+  "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
+  "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results."
  ],
- "matched": 9,
+ "matched": 10,
  "own_keys": [
   "defisnacks"
  ],
@@ -26,7 +27,7 @@
    "posts": 5
   },
   {
-   "ads": 21,
+   "ads": 26,
    "median_comments": 0.0,
    "median_engagement": 33.0,
    "median_reactions": 30.5,
@@ -46,5 +47,127 @@
    "posts": 53
   }
  ],
+ "run_duration": {
+  "ads": 1395,
+  "long_days": 30,
+  "long_runners": 1178,
+  "long_share": 0.8444,
+  "longest": [
+   {
+    "days": 1282,
+    "page": "Nexpak Packaging - Your Container Packaging Solution",
+    "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
+   },
+   {
+    "days": 1282,
+    "page": "Nexpak Packaging - Your Container Packaging Solution",
+    "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
+   },
+   {
+    "days": 1282,
+    "page": "Nexpak Packaging - Your Container Packaging Solution",
+    "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
+   },
+   {
+    "days": 1282,
+    "page": "Nexpak Packaging - Your Container Packaging Solution",
+    "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
+   },
+   {
+    "days": 1282,
+    "page": "Nexpak Packaging - Your Container Packaging Solution",
+    "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
+   }
+  ],
+  "median_days": 99.0,
+  "own": {},
+  "pages": [
+   {
+    "ads": 161,
+    "long_runners": 161,
+    "median_days": 112.0,
+    "own": false,
+    "page": "Liquid Death"
+   },
+   {
+    "ads": 140,
+    "long_runners": 140,
+    "median_days": 71.0,
+    "own": false,
+    "page": "Graza"
+   },
+   {
+    "ads": 83,
+    "long_runners": 80,
+    "median_days": 254.0,
+    "own": false,
+    "page": "SnackCrate"
+   },
+   {
+    "ads": 75,
+    "long_runners": 75,
+    "median_days": 285.0,
+    "own": false,
+    "page": "Troovy Foods"
+   },
+   {
+    "ads": 70,
+    "long_runners": 70,
+    "median_days": 347.0,
+    "own": false,
+    "page": "Hungryroot"
+   },
+   {
+    "ads": 69,
+    "long_runners": 67,
+    "median_days": 68.0,
+    "own": false,
+    "page": "The Whole Truth Foods"
+   },
+   {
+    "ads": 42,
+    "long_runners": 32,
+    "median_days": 108.0,
+    "own": false,
+    "page": "Nike"
+   },
+   {
+    "ads": 42,
+    "long_runners": 23,
+    "median_days": 31.0,
+    "own": false,
+    "page": "Tropical Smoothie Cafe"
+   },
+   {
+    "ads": 26,
+    "long_runners": 26,
+    "median_days": 125.0,
+    "own": false,
+    "page": "The Conscious Bar"
+   },
+   {
+    "ads": 25,
+    "long_runners": 20,
+    "median_days": 45.0,
+    "own": false,
+    "page": "Whirlpool"
+   },
+   {
+    "ads": 24,
+    "long_runners": 6,
+    "median_days": 17.0,
+    "own": false,
+    "page": "Meta for Business"
+   },
+   {
+    "ads": 23,
+    "long_runners": 23,
+    "median_days": 169.0,
+    "own": false,
+    "page": "Howdysnax"
+   }
+  ],
+  "with_days": 1395
+ },
  "share": 0.01
 }

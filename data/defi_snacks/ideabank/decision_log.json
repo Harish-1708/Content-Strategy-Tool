@@ -1,5 +1,140 @@
 {
  "rows": {
+  "IB-0315": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Shows a clear healthy‑snack message that aligns with Defi Snacks' positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Shows a clear healthy‑snack message that aligns with Defi Snacks' positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0869": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Uses authenticity claims to challenge chocolate myths, a useful angle for Defi.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Uses authenticity claims to challenge chocolate myths, a useful angle for Defi.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0952": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.92,
+    "decision": "use",
+    "reason": "Competitor ad insights and founder story give actionable ideas for snack positioning",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.92,
+     "decision": "use",
+     "reason": "Competitor ad insights and founder story give actionable ideas for snack positioning",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0963": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "Highlights protein-rich, low-sugar chocolate drinks that align with Defi's health positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "Highlights protein-rich, low-sugar chocolate drinks that align with Defi's health positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1016": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Shows how to frame chocolate as a superfood, matching Defi's messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Shows how to frame chocolate as a superfood, matching Defi's messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1017": {
    "ai_decided": false,
    "current": {
@@ -22,7 +157,250 @@
     }
    ],
    "human": true
+  },
+  "IB-1071": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Cultural trope about endless plates lacks relevance to Defi snacks.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Cultural trope about endless plates lacks relevance to Defi snacks.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1084": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.87,
+    "decision": "use",
+    "reason": "Problem‑first hook about quick, filling snacks fits Defi's quick‑energy narrative.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.87,
+     "decision": "use",
+     "reason": "Problem‑first hook about quick, filling snacks fits Defi's quick‑energy narrative.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1139": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Whimsical visual twist (e.g., googly eyes) can be applied to snack packaging for humor",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Whimsical visual twist (e.g., googly eyes) can be applied to snack packaging for humor",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1141": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.95,
+    "decision": "skip",
+    "reason": "Niche product review of a sex doll has no relevance to snacks",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.95,
+     "decision": "skip",
+     "reason": "Niche product review of a sex doll has no relevance to snacks",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1145": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Content about a YA novel is unrelated to snack marketing.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Content about a YA novel is unrelated to snack marketing.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1171": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.96,
+    "decision": "skip",
+    "reason": "Music‑debate format is unrelated to a snack brand",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.96,
+     "decision": "skip",
+     "reason": "Music‑debate format is unrelated to a snack brand",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1177": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Stop‑motion cooking with satisfying sounds directly showcases snack textures and is highly reusable.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Stop‑motion cooking with satisfying sounds directly showcases snack textures and is highly reusable.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1179": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Intricate stop‑motion food prep highlights snack appeal and can be repurposed for product demos.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Intricate stop‑motion food prep highlights snack appeal and can be repurposed for product demos.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1292": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Focuses on Cinderella humor, not relevant to snack branding.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Focuses on Cinderella humor, not relevant to snack branding.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-23T07:56:26Z"
+ "updated": "2026-12-23T11:45:26Z"
 }

@@ -919,7 +919,628 @@
     }
    ],
    "human": true
+  },
+  "IB-0682": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Styling guide showcases multiple ways to wear overalls, useful for Swoveralls content",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Styling guide showcases multiple ways to wear overalls, useful for Swoveralls content",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1033": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Outfit inspiration featuring denim overalls offers styling cues for the brand",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Outfit inspiration featuring denim overalls offers styling cues for the brand",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1064": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Collectible overalls angle aligns with Swoveralls product narrative",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Collectible overalls angle aligns with Swoveralls product narrative",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1307": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Co‑branding magical theme could inspire a limited‑edition Swoveralls collaboration",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Co‑branding magical theme could inspire a limited‑edition Swoveralls collaboration",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1313": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Uniform framing and color choice prompt could inspire seasonal campaigns",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Uniform framing and color choice prompt could inspire seasonal campaigns",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1317": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Limited‑edition framing can be repurposed for exclusive Swoveralls drops",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Limited‑edition framing can be repurposed for exclusive Swoveralls drops",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1352": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Contains explicit, off‑brand content unsuitable for Swoveralls",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Contains explicit, off‑brand content unsuitable for Swoveralls",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1354": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Whimsical googly‑eyes twist adds humor to everyday scenes.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Whimsical googly‑eyes twist adds humor to everyday scenes.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1355": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Seasonal urgency video‑shop sequence is a reusable commerce format.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Seasonal urgency video‑shop sequence is a reusable commerce format.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1356": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Deep‑dive lore about a fictional character is unrelated to fashion",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Deep‑dive lore about a fictional character is unrelated to fashion",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1357": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Transparent niche review style builds trust and could be adapted.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Transparent niche review style builds trust and could be adapted.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1360": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Ironic brand‑statement humor can be repurposed for playful messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Ironic brand‑statement humor can be repurposed for playful messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1361": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "Music‑listening anecdote lacks clear fashion relevance",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "Music‑listening anecdote lacks clear fashion relevance",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1362": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Wonder Woman pitch is unrelated to Swoveralls’ product focus",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Wonder Woman pitch is unrelated to Swoveralls’ product focus",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1363": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 1.0,
+    "decision": "skip",
+    "reason": "Content directly references Swoveralls, thus it is the brand's own material",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 1.0,
+     "decision": "skip",
+     "reason": "Content directly references Swoveralls, thus it is the brand's own material",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1364": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Research framework for viral formats offers a systematic content source.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Research framework for viral formats offers a systematic content source.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1369": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Lost‑story checklist format encourages community participation.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Lost‑story checklist format encourages community participation.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1373": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Nostalgic movie montage technique can be applied to seasonal campaigns.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Nostalgic movie montage technique can be applied to seasonal campaigns.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1374": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Generic nostalgia montage can be adapted for Swoveralls branding",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Generic nostalgia montage can be adapted for Swoveralls branding",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1444": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "maybe",
+    "reason": "User post showcasing cute fleece overalls offers relatable style inspiration.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "maybe",
+     "reason": "User post showcasing cute fleece overalls offers relatable style inspiration.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1485": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Family‑matching concept could translate to coordinated Swoveralls sets",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Family‑matching concept could translate to coordinated Swoveralls sets",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1511": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Casual‑chic outfit formulas can be adapted to promote Swoveralls comfort",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Casual‑chic outfit formulas can be adapted to promote Swoveralls comfort",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1576": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-23T11:45:26Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Creative downtime‑to‑goodwill framing could translate to Swoveralls promotions.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T11:45:26Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Creative downtime‑to‑goodwill framing could translate to Swoveralls promotions.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-23T08:02:40Z"
+ "updated": "2026-12-23T11:45:26Z"
 }

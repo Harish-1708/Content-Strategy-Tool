@@ -1,0 +1,190 @@
+{
+ "items": {
+  "apple": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.95,
+   "kind": "cross_industry",
+   "name": "Apple",
+   "page_id": "100064606995009",
+   "page_name": "Apple",
+   "reason": "renowned for high‑impact ads",
+   "verdict": "keep"
+  },
+  "chobani": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.97,
+   "kind": "adjacent",
+   "name": "Chobani",
+   "page_id": "100064549155148",
+   "page_name": "Chobani",
+   "reason": "healthy dairy snack competitor",
+   "verdict": "keep"
+  },
+  "consciousbar": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.96,
+   "kind": "direct",
+   "name": "The Conscious Bar",
+   "page_id": "101255102109707",
+   "page_name": "The Conscious Bar",
+   "reason": "similar health‑bar product line",
+   "verdict": "keep"
+  },
+  "graza": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.4,
+   "kind": "unknown",
+   "name": "Graza",
+   "page_id": "102637398978655",
+   "page_name": "Graza",
+   "reason": "brand purpose unclear",
+   "verdict": "review"
+  },
+  "hukitchen": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.98,
+   "kind": "direct",
+   "name": "Hu Kitchen",
+   "page_id": "100064252197325",
+   "page_name": "Hu Kitchen (@HuKitchen)",
+   "reason": "plant‑based snack brand",
+   "verdict": "keep"
+  },
+  "hungryroot": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "adjacent",
+   "name": "Hungryroot",
+   "page_id": "780375105369159",
+   "page_name": "Hungryroot",
+   "reason": "food‑delivery/meal kit relevant to snack audience",
+   "verdict": "keep"
+  },
+  "kindsnacks": {
+   "by": "rules",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "kind": "direct",
+   "name": "KIND Snacks",
+   "page_id": "100064818367636",
+   "page_name": "KIND Snacks | New York NY",
+   "reason": "the page name carries the brand's own catalogue word 'snack'",
+   "verdict": "keep"
+  },
+  "lilyssweets": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.94,
+   "kind": "adjacent",
+   "name": "Lily's Sweets",
+   "page_id": "100064742224394",
+   "page_name": "Lily's Sweets (@LilysSweets)",
+   "reason": "sugar‑free candy aligns with health snack market",
+   "verdict": "keep"
+  },
+  "liquiddeath": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.95,
+   "kind": "adjacent",
+   "name": "Liquid Death",
+   "page_id": "2012750189007245",
+   "page_name": "Liquid Death",
+   "reason": "beverage brand with strong edgy creative",
+   "verdict": "keep"
+  },
+  "magicspoon": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.97,
+   "kind": "direct",
+   "name": "Magic Spoon",
+   "page_id": "100069341254071",
+   "page_name": "Magic Spoon Cereal (@magicspooncereal)",
+   "reason": "high‑protein cereal competitor",
+   "verdict": "keep"
+  },
+  "metaforbusiness": {
+   "by": "rules",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "kind": "agency_or_service",
+   "name": "Meta for Business",
+   "page_id": "74100576336",
+   "page_name": "Meta for Business",
+   "reason": "the page name says 'for Business': an agency, a marketing service or an ad platform's business page, not a brand whose ads are worth following",
+   "verdict": "skip"
+  },
+  "rxbar": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.95,
+   "kind": "direct",
+   "name": "RXBAR",
+   "page_id": "100064790050100",
+   "page_name": "RXBAR (@RXBAR) - Photos",
+   "reason": "RXBAR is a protein/snack bar brand directly competing in the better-for-you snack space.",
+   "verdict": "keep"
+  },
+  "snackcrate": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.85,
+   "kind": "adjacent",
+   "name": "SnackCrate",
+   "page_id": "678502425587704",
+   "page_name": "SnackCrate",
+   "reason": "SnackCrate is a snack subscription brand, a neighbouring category worth studying for snack marketing.",
+   "verdict": "keep"
+  },
+  "troovyfoods": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.4,
+   "kind": "unknown",
+   "name": "Troovy Foods",
+   "page_id": "106457868854572",
+   "page_name": "Troovy Foods",
+   "reason": "Troovy Foods appears to be a food brand but its exact category and consumer status are unclear from the name.",
+   "verdict": "review"
+  },
+  "tropicalsmoothiecafe": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.8,
+   "kind": "adjacent",
+   "name": "Tropical Smoothie Cafe",
+   "page_id": "57311312825",
+   "page_name": "Tropical Smoothie Cafe",
+   "reason": "Tropical Smoothie Cafe is a consumer food/smoothie brand adjacent to shakes and snacks.",
+   "verdict": "keep"
+  },
+  "whirlpool": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.7,
+   "kind": "cross_industry",
+   "name": "Whirlpool",
+   "page_id": "152290218141343",
+   "page_name": "Whirlpool",
+   "reason": "Whirlpool is a major consumer appliance brand whose advertising craft can serve as a cross-industry benchmark.",
+   "verdict": "keep"
+  },
+  "wholetruthfoods": {
+   "by": "ai:bazaarlink/bazaarlink/auto:free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "direct",
+   "name": "The Whole Truth Foods",
+   "page_id": "108531977179455",
+   "page_name": "The Whole Truth Foods",
+   "reason": "The Whole Truth Foods is a clean-label snack/protein brand directly comparable to Defi Snacks.",
+   "verdict": "keep"
+  }
+ },
+ "version": 1
+}

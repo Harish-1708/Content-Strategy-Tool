@@ -1,0 +1,71 @@
+{
+ "items": {
+  "gymshark": {
+   "by": "ai:kilo/kilo-auto/free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "adjacent",
+   "name": "Gymshark",
+   "page_id": "129669023798560",
+   "page_name": "Gymshark",
+   "reason": "Gymshark is a consumer apparel brand whose advertising is a useful benchmark.",
+   "verdict": "keep"
+  },
+  "lululemon": {
+   "by": "ai:kilo/kilo-auto/free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "adjacent",
+   "name": "Lululemon",
+   "page_id": "33693527731",
+   "page_name": "lululemon",
+   "reason": "Lululemon is a consumer apparel brand whose advertising is a useful benchmark.",
+   "verdict": "keep"
+  },
+  "madepants": {
+   "by": "ai:kilo/kilo-auto/free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.8,
+   "kind": "adjacent",
+   "name": "Madepants",
+   "page_id": "108271304233408",
+   "page_name": "Madepants",
+   "reason": "Madepants appears to be a consumer apparel brand worth studying.",
+   "verdict": "keep"
+  },
+  "oodie": {
+   "by": "ai:kilo/kilo-auto/free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "adjacent",
+   "name": "The Oodie",
+   "page_id": "601495866852901",
+   "page_name": "The Oodie",
+   "reason": "The Oodie is a consumer apparel brand whose advertising is a useful benchmark.",
+   "verdict": "keep"
+  },
+  "shein": {
+   "by": "ai:kilo/kilo-auto/free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "adjacent",
+   "name": "Shein",
+   "page_id": "380039845369159",
+   "page_name": "SHEIN",
+   "reason": "SHEIN is a consumer fashion brand whose advertising is a useful benchmark.",
+   "verdict": "keep"
+  },
+  "skims": {
+   "by": "ai:kilo/kilo-auto/free",
+   "checked_at": "2026-12-23T11:01:04Z",
+   "confidence": 0.9,
+   "kind": "adjacent",
+   "name": "Skims",
+   "page_id": "2054164264892387",
+   "page_name": "SKIMS",
+   "reason": "SKIMS is a consumer apparel brand whose advertising is a useful benchmark.",
+   "verdict": "keep"
+  }
+ },
+ "version": 1
+}

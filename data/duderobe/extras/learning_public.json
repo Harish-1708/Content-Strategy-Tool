@@ -1,15 +1,18 @@
 {
- "at": "2026-12-22T21:18:58Z",
- "label": "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed",
+ "at": "2026-12-23T11:42:29Z",
+ "label": "PUBLIC-ENGAGEMENT PROXY, a RESONANCE PROXY, NOT PERFORMANCE (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score, not adjusted for how big a Page's audience is; and how long ads have run in the public Ad Library): it says what people react to and what advertisers keep running, NOT what sold; no spend, conversion or sales figure is used or made up. A real Meta Ads Manager export is read when the owner uploads one to imports/<brand>-ad-results.csv",
  "lines": [
-  "Per-ad matching is too thin to learn from (0 of 1091 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
-  "Own Page (duderobe, 16 posts): median 2.5 reactions / 1 comments / 0 shares; the strongest compared Page (barefootdreams, 15 posts) has a median of 11 reactions, so the own Page sits below it.",
-  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 6.5 against 16 for the strongest compared Page.",
-  "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts."
+  "Per-ad matching is too thin to learn from (0 of 1151 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Own Page (duderobe, 17 posts): median 3 reactions / 1 comments / 0 shares; the strongest compared Page (barefootdreams, 15 posts) has a median of 11 reactions, so the own Page sits below it.",
+  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 9 against 16 for the strongest compared Page.",
+  "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts.",
+  "Ad run duration (public Ad Library; a resonance proxy, not performance): 1151 of 1151 ads carry a run length; median 73 days; 915 (80%) have run 30+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library).",
+  "Own ads (DudeRobe, 57 with a run length): median 28 days, 26 long runner(s); compared Pages: The Oodie median 39.5 days (104 ads); Barefoot Dreams median 203 days (96 ads); Gymshark median 86 days (96 ads); Liquid Death median 125.5 days (90 ads); Cozy Earth median 36 days (89 ads); Chubbies median 77 days (83 ads); Amazon India median 48 days (52 ads); Pocket FM Stories median 47 days (35 ads); Mattel Creations median 144 days (21 ads); Lee Anne Benjamin median 60.5 days (20 ads); Temu m",
+  "Longest-running compared ads (study the format, never copy): Faribault Vacuum & Sewing Center 955 days: Industrial Strength For Home Use Multi-Needle Embroidery Machine; Faribault Vacuum & Sewing Center 954 days: Industrial Strength For Home Use Multi-Needle Embroidery Machine; Faribault Vacuum & Sewing Center 951 days: Industrial Strength For Home Use Multi-Needle Embroidery Machine"
  ],
  "others": [
   {
-   "ads": 92,
+   "ads": 96,
    "median_comments": 1,
    "median_engagement": 16,
    "median_reactions": 11,
@@ -19,7 +22,7 @@
    "posts": 15
   },
   {
-   "ads": 85,
+   "ads": 89,
    "median_comments": 9,
    "median_engagement": 34,
    "median_reactions": 8,
@@ -29,7 +32,7 @@
    "posts": 9
   },
   {
-   "ads": 79,
+   "ads": 83,
    "median_comments": 0.0,
    "median_engagement": 7.0,
    "median_reactions": 6.0,
@@ -40,20 +43,148 @@
   }
  ],
  "own": {
-  "ads": 50,
-  "median_comments": 1.0,
-  "median_engagement": 6.5,
-  "median_reactions": 2.5,
-  "median_shares": 0.0,
+  "ads": 57,
+  "median_comments": 1,
+  "median_engagement": 9,
+  "median_reactions": 3,
+  "median_shares": 0,
   "own": true,
   "page": "duderobe",
-  "posts": 16
+  "posts": 17
  },
  "per_ad": {
-  "ads": 1091,
+  "ads": 1151,
   "matched": 0,
   "share": 0.0,
   "thin": true
  },
- "retention": {}
+ "retention": {},
+ "run_duration": {
+  "ads": 1151,
+  "long_days": 30,
+  "long_runners": 915,
+  "long_share": 0.795,
+  "longest": [
+   {
+    "days": 955,
+    "page": "Faribault Vacuum & Sewing Center",
+    "title": "Industrial Strength For Home Use Multi-Needle Embroidery Machine"
+   },
+   {
+    "days": 954,
+    "page": "Faribault Vacuum & Sewing Center",
+    "title": "Industrial Strength For Home Use Multi-Needle Embroidery Machine"
+   },
+   {
+    "days": 951,
+    "page": "Faribault Vacuum & Sewing Center",
+    "title": "Industrial Strength For Home Use Multi-Needle Embroidery Machine"
+   },
+   {
+    "days": 948,
+    "page": "Faribault Vacuum & Sewing Center",
+    "title": "Industrial Strength For Home Use Multi-Needle Embroidery Machine"
+   },
+   {
+    "days": 944,
+    "page": "Faribault Vacuum & Sewing Center",
+    "title": "Industrial Strength For Home Use Multi-Needle Embroidery Machine"
+   }
+  ],
+  "median_days": 73.0,
+  "own": {
+   "ads": 57,
+   "long_runners": 26,
+   "median_days": 28.0,
+   "own": true,
+   "page": "DudeRobe"
+  },
+  "pages": [
+   {
+    "ads": 104,
+    "long_runners": 65,
+    "median_days": 39.5,
+    "own": false,
+    "page": "The Oodie"
+   },
+   {
+    "ads": 96,
+    "long_runners": 96,
+    "median_days": 203.0,
+    "own": false,
+    "page": "Barefoot Dreams"
+   },
+   {
+    "ads": 96,
+    "long_runners": 60,
+    "median_days": 86.0,
+    "own": false,
+    "page": "Gymshark"
+   },
+   {
+    "ads": 90,
+    "long_runners": 90,
+    "median_days": 125.5,
+    "own": false,
+    "page": "Liquid Death"
+   },
+   {
+    "ads": 89,
+    "long_runners": 60,
+    "median_days": 36.0,
+    "own": false,
+    "page": "Cozy Earth"
+   },
+   {
+    "ads": 83,
+    "long_runners": 83,
+    "median_days": 77.0,
+    "own": false,
+    "page": "Chubbies"
+   },
+   {
+    "ads": 57,
+    "long_runners": 26,
+    "median_days": 28.0,
+    "own": true,
+    "page": "DudeRobe"
+   },
+   {
+    "ads": 52,
+    "long_runners": 43,
+    "median_days": 48.0,
+    "own": false,
+    "page": "Amazon India"
+   },
+   {
+    "ads": 35,
+    "long_runners": 29,
+    "median_days": 47.0,
+    "own": false,
+    "page": "Pocket FM Stories"
+   },
+   {
+    "ads": 21,
+    "long_runners": 21,
+    "median_days": 144.0,
+    "own": false,
+    "page": "Mattel Creations"
+   },
+   {
+    "ads": 20,
+    "long_runners": 20,
+    "median_days": 60.5,
+    "own": false,
+    "page": "Lee Anne Benjamin"
+   },
+   {
+    "ads": 18,
+    "long_runners": 10,
+    "median_days": 41.0,
+    "own": false,
+    "page": "Temu"
+   }
+  ],
+  "with_days": 1151
+ }
 }
