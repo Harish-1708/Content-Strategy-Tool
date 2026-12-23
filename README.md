@@ -203,6 +203,7 @@ names marked set or not set, so you can see what the run can see (the values are
 | Secret | What it is for | Needed? | What to paste |
 |---|---|---|---|
 | `SERPER_API_KEY` | Serper.dev searches | at least one of the three; all three for Compare mode | the key from serper.dev |
+| `SERPER_API_KEY_2`, `SERPER_API_KEY_3`, `SERPER_API_KEY_4` | more Serper.dev keys (ANSWERS-4, added by the owner on 2026-12-22), rotated like the Apify keys: research.yaml's Serper caps are PER KEY and summed (4 keys = 1000 a month, 9600 lifetime); a key past its own share borrows from the others; a key that answers "out of credits" is skipped for the rest of the run and the next key answers; searching stops only at the combined cap or when every key is spent. Every credit is charged to the one shared count and recorded on the key that spent it; the per-key lines (names only) are printed when a run that searched ends | optional | more keys from serper.dev |
 | `TAVILY_API_KEY` | Tavily searches | as above | the key from tavily.com |
 | `SERPAPI_API_KEY` | SerpApi searches | as above | the key from serpapi.com |
 

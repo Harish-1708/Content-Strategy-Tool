@@ -60,3 +60,11 @@ lanes:                        # the Inspiration scout's angle mix and its idea b
   min_novelty: 0.35           # an angle that repeats a stored idea more than this is dropped
   thin_at_most: 1
   trend_top: 6
+
+# ANSWERS-5 (Harish, 22 Dec 2026): many people (and sometimes AI agents) mark Use / Maybe / Skip. The AI decides a row ONLY when nobody has decided it, only at this confidence or more,
+# never a row about the brand itself, never Notes; it writes Decided by = AI: provider/model and its reason in the AI reason column. A person's later change always wins and is never undone.
+idea_auto_decide:
+  enabled: true               # owner switch, ON by default; false = the AI never writes a Decision
+  min_confidence: 0.85        # 0.5 to 1.0: below this the row is left for a person
+  max_rows_per_run: 40        # per brand per Idea Bank run (the best-scored open rows first)
+  batch_size: 10              # rows per AI call

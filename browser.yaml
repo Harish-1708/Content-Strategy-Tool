@@ -59,6 +59,13 @@ stealth:
   log_reads: true               # write one line per read to the run's debug directory (read-log.jsonl) and add one line to the run report
   shuffle_reads: true           # read the planned pages in a shuffled order (careful mode keeps its own rotation and is never shuffled)
 
+# ANSWERS-14 (debug artifacts; the repository is public, so anyone signed in to GitHub can download a run's debug folder). The scrub step before each upload removes cookie, token and session values
+# and e-mail addresses from the page samples (always). These three switches cover the dummy account itself, and are all ON; set one to false to turn it off:
+debug_scrub:
+  redact_account_names: true                 # the account's name (as the signed-in or saved account the page offers, and this run's *_USERNAME secrets) is replaced in the page samples
+  mask_account_in_pictures: true             # the browser blurs the account's name and picture on the page just for the debug picture, then puts the page back
+  leave_out_unmasked_account_pictures: true  # a picture of a page that showed the account and was not masked is left out of the artifact (named in the run's output)
+
 limits:
   max_scrolls_per_page: 8       # how far down a results page it will scroll
 
@@ -98,7 +105,9 @@ sites:
     logged_in_any: ['a[href="/direct/inbox/"]', 'svg[aria-label="Home"]', 'a[href="/explore/"]']
     login_wall_any: ['input[name="username"]', 'a[href="/accounts/login/"]']
     # Instagram's login page can sit in front of a hashtag while its header links still look signed in, so these win over the signed-in markers (found in the debug capture of Collect #59: a 'Log into Instagram' page and a 12-item read that looked normal)
-    signed_out_any: ['text=Log into Instagram', 'input[name="email"]']
+    signed_out_any: ['text=Log into Instagram', 'input[name="email"]', 'text=Use another profile']
+    # ANSWERS-E1 (Collect #125 and #126, 22-23 Dec): Instagram's newer saved-account page ('Continue' under the account's name, 'Use another profile', 'Create new account') is a LOGGED-OUT page; it was read as
+    # 'a page it could not recognise', so the saved-profile click never ran and the sessions check said UNCONFIRMED. 'Use another profile' only shows on that page, so it now counts as the login page.
     challenge_any: ['text=Suspicious Login Attempt', 'text=We detected an unusual login attempt', 'input[name="verificationCode"]', 'text=Confirm it']
     # An ACCOUNT warning (as opposed to a login check): the tool stops using the account at once and rests it
     # (collectors.safety.cooldown_days in research.yaml). The phrases are deliberately strict so an ordinary caption cannot

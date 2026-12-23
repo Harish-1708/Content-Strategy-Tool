@@ -1,5 +1,5 @@
 # AI providers: every platform in the pinned FreeLLMAPI v0.16.17 (84 ids), GitHub Models (called directly), and Claude, plus OVH and AI Horde called directly (they carry their own platform entries too): 87 in all.
-# Switched on at present: aihorde, anyapi, bazaarlink, cloudflare, cohere, google, groq, kilo, nvidia, openrouter, ovh, pollinations, requesty, xkiro, zhipu and claude. A test keeps this line equal to the enabled flags below. GitHub Models is retired (see its retired: record): kept, never enabled or called.
+# Switched on at present: aihorde, anyapi, bazaarlink, cloudflare, cohere, google, groq, kilo, mistral, nvidia, openrouter, ovh, pollinations, requesty, siliconflow, xkiro, zhipu and claude. A test keeps this line equal to the enabled flags below. GitHub Models is retired (see its retired: record): kept, never enabled or called.
 #
 # NOTHING is on unless it says enabled: true. A provider carries the terms found when it was checked (terms.status says
 # how well: verified = the provider's own page; verified_secondary = quoted by other sites; upstream_documented = the gateway
@@ -254,6 +254,9 @@ providers:
   cerebras:
     label: Cerebras
     enabled: false
+    owner_skip:                   # ANSWERS-12: reported as "skipped by owner (paid)", never as "no key" or broken; CEREBRAS_API_KEY is not asked for
+      date: '2026-12-22'
+      reason: 'owner decision: Cerebras is paid (a card is needed since the free tier ended), so it is not used and its key is deliberately not set'
     experimental: false
     ceiling: public
     approved_classes: []
@@ -784,10 +787,10 @@ providers:
       requests_per_minute: 20          # shared by all seven free models: one job cannot use the day for the others (the router's per-job share)
     models:
     - id: "dots-studio/dots-3-note-preview:free"
-      approved: true
+      approved: false
       capabilities:
       - text
-      note: "free (:free id) per the planner check of 2026-11-19, verified free November 2026; general text"
+      note: "ANSWERS-22: taken OFF the approved list 2026-12-22 (owner rule): AnyAPI answers Not Found (removed from the lanes by the health run of 2026-12-02, ai_removed_models.json). Same-provider replacement: AnyAPI's three other approved models are already in the shared pool, so nothing new was added. Was: free (:free id) per the planner check of 2026-11-19"
     - id: "google/gemma-4-26b-a4b-it:free"
       approved: true
       capabilities:
@@ -891,10 +894,10 @@ providers:
       - tools
       note: 'switched off 2026-11-14: the live check of that day got HTTP 410: end of life on 2026-08-26. Add it back only after a live check answers'
     - id: google/gemma-4-31b-it
-      approved: true
+      approved: false
       capabilities:
       - text
-      note: 'approved into the shared pool 2026-11-14 (owner decision: personal use); which models the free tier really serves is shown by the live check'
+      note: 'ANSWERS-22: taken OFF the approved list 2026-12-22 (owner rule): NVIDIA reports it as not available (removed from the lanes by the health run of 2026-12-02, ai_removed_models.json). Same-provider replacement: none, because no other NVIDIA model is approved AND measured working (pool retest / health run); NVIDIA stays enabled. Was: approved into the shared pool 2026-11-14 (owner decision: personal use)'
     - id: nvidia/nemotron-3-super-120b-a12b
       approved: false
       capabilities:
@@ -926,7 +929,7 @@ providers:
       note: 'switched off 2026-11-14: the live check of that day got HTTP 410: end of life on 2026-07-02. Add it back only after a live check answers'
   mistral:
     label: Mistral
-    enabled: false
+    enabled: true                 # ANSWERS-12/19: switched ON 2026-12-22: the owner added MISTRAL_API_KEY (free Experiment plan, no card); its two approved models already stand in the lanes and are added to the shared pool, so the health run and the pool retest probe and rank them
     experimental: false
     ceiling: public
     approved_classes:
@@ -994,7 +997,7 @@ providers:
       - text
       - tools
       note: present in the gateway baseline; not approved
-    # switched OFF 2026-11-18, record kept: key creation is blocked behind upgrade or payment validation (owner decision 2026-11-18)
+    # switched OFF 2026-11-18 (key creation was blocked behind upgrade or payment validation); switched ON again 2026-12-22: the owner created the key (ANSWERS-12)
 
   sambanova:
     label: "SambaNova"
@@ -1916,19 +1919,45 @@ providers:
       note: declared by the upstream project only; not checked against the provider
   siliconflow:
     label: SiliconFlow
-    enabled: false
+    enabled: true                 # ANSWERS-12: switched ON 2026-12-22: the owner created the account and added SILICONFLOW_API_KEY and asked for it to be wired and ranked like the other providers
     experimental: false
     ceiling: public
-    approved_classes: []
+    approved_classes:
+    - public
+    - internal
+    owner_override:
+      ceiling: internal
+      approved_by: Harish
+      date: '2026-12-22'
+      reason: 'Owner decision (2026-11-03, applied to SiliconFlow when its key was added on 2026-12-22): Internal project and business data may be sent to every enabled provider, including free plans whose terms may allow training on prompts. The material is not secret and the aim is the best research results. Restricted data, credentials, keys, passwords and tokens are never sent.'
     credentials:
       env:
       - SILICONFLOW_API_KEY
     gateway_platform: siliconflow
     terms:
-      status: unverified
-      date: '2026-11-03'
-      note: declared by the upstream project only; not checked against the provider
-    # 2026-11-17: not in OmniRoute's catalogue (checked), so it cannot be mapped through OmniRoute; it needs real-name verification with Chinese-issued documents: it stays off
+      status: owner_decision
+      date: '2026-12-22'
+      trains_on_data: 'not verified by us'
+      retention: 'not verified by us'
+      business_use: 'personal project; free models only (a model that is not free fails on an account with no paid balance; nothing is topped up)'
+      note: 'ANSWERS-12: the owner added the key on 2026-12-22 and asked for SiliconFlow to be wired; its terms were NOT re-read in this sandbox (no network): the owner accepted them at signup. The gateway ships no SiliconFlow chat model, so the approved ones below are added through its add-model call'
+    models:
+    - id: Qwen/Qwen3-8B
+      approved: true
+      capabilities:
+      - text
+      note: 'ANSWERS-12: listed as a FREE model on SiliconFlow (secondary knowledge, not re-checked live here); not in the pinned gateway catalogue: the gateway''s add-model call adds it; the daily health probe and the pool retest prove or drop it'
+    - id: THUDM/GLM-4-9B-0414
+      approved: true
+      capabilities:
+      - text
+      note: 'ANSWERS-12: listed as a FREE model on SiliconFlow (secondary knowledge, not re-checked live here); not in the pinned gateway catalogue: the gateway''s add-model call adds it; the daily health probe and the pool retest prove or drop it'
+    - id: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+      approved: true
+      capabilities:
+      - text
+      note: 'ANSWERS-12: listed as a FREE model on SiliconFlow (secondary knowledge, not re-checked live here); not in the pinned gateway catalogue: the gateway''s add-model call adds it; the daily health probe and the pool retest prove or drop it'
+    # 2026-11-17: not in OmniRoute's catalogue (checked), so it cannot be mapped through OmniRoute; it goes through FreeLLMAPI (gateway_platform siliconflow). 2026-12-22: ON (ANSWERS-12)
 
   routeway:
     label: Routeway
@@ -2204,10 +2233,10 @@ providers:
       - text
       note: "listed free by OmniRoute catalogue (2026-11-17); routed through OmniRoute as xkiro/minimax/minimax-m3:free"
     - id: "xkiro/mistralai/mistral-large-2512"
-      approved: true
+      approved: false
       capabilities:
       - text
-      note: "listed free by OmniRoute catalogue (2026-11-17); routed through OmniRoute as xkiro/mistralai/mistral-large-2512"
+      note: "ANSWERS-22: taken OFF the approved list 2026-12-22 (owner rule): xKiro answers 404 'does not exist' (removed from the lanes by the health run of 2026-12-03, ai_removed_models.json). Same-provider replacement: none, because xKiro's only other model (minimax-m3:free) answered 404 'retired and no longer free'. Was: listed free by OmniRoute catalogue (2026-11-17)"
     # 2026-11-19: minimax-m3:free returned 404 'retired and no longer free'; its replacement minimax/minimax-m3 is NOT wired: nothing here shows it is free (provider test must show it first)
 
   modelscope:

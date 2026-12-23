@@ -624,6 +624,48 @@ lanes:
     output: {format: json, schema: {type: object}}
     max_tokens: 8000
 
+  # ANSWERS-5 (Harish, 22 Dec 2026): Idea Bank AI auto-decide: rows nobody decided get Use / Maybe / Skip only at high confidence, with a reason; the free pool first, Claude last.
+  idea_decide_json:
+    description: "Idea Bank auto-decide: for each open Idea Bank row (a reference ad or post from another brand), use / maybe / skip with a confidence and one short reason; only answers at or above the owner's confidence line (quality.yaml idea_auto_decide.min_confidence) are written, with Decided by = AI: provider/model. RANKING NOT YET MEASURED: seeded from duplicate_judge_json (OpenRouter's free router is reached through the shared pool after this chain); the next pool retest measures it (idea_decide_json is a probe job)."
+    max_data_class: internal
+    chain:
+      - {provider: zhipu, model: glm-4.7-flash}
+      - {provider: kilo, model: kilo-auto/free}
+      - {provider: ovh, model: Mistral-Small-3.2-24B-Instruct-2506}
+      - {provider: anyapi, model: "nvidia/nemotron-3.5-lightning:free"}
+      - {provider: requesty, model: "requesty/google/gemma-4-31b-it"}
+      - {provider: pollinations, model: pollinations/openai-fast}
+      - {provider: bazaarlink, model: bazaarlink/auto:free}
+      - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+      - {provider: aihorde, model: aihorde/any}
+      - {provider: groq, model: openai/gpt-oss-120b}
+      - {provider: cohere, model: command-a-reasoning-08-2025}
+      - {provider: google, model: gemini-3.5-flash}
+    claude_fallback: true      # Claude is the LAST route of this lane (after every ranked pool route), counted against the monthly Claude allowance and the dollar cap
+    output: {format: json, schema: {type: object, required: [decisions], properties: {decisions: {type: array, minItems: 1, items: {type: object, required: [id, decision, confidence, reason]}}}}}
+    max_tokens: 1500      # ten rows, one short reason each: the cap is the ENFORCED size of the answer (a short-verdict job, like the duplicate judge)
+
+  # ANSWERS-11 (owner 2026-12-22): the benchmark / competitor page checker (contentintel/benchmark_check.py): is a followed Page a brand worth following, or an agency / an ad platform's own page?
+  benchmark_check_json:
+    description: "Benchmark check: for each advertiser Page followed for one brand, keep / skip / uncertain with its kind; skip only for an agency or marketing service, an ad platform's own page or a page that is no brand, never for another industry. One batched call per brand, at most 12 pages. RANKING NOT YET MEASURED: seeded from seed_judge_json; the next pool retest measures it (benchmark_check_json is a probe job)."
+    max_data_class: internal
+    chain:
+      - {provider: openrouter, model: openrouter/free}
+      - {provider: zhipu, model: glm-4.7-flash}
+      - {provider: kilo, model: kilo-auto/free}
+      - {provider: ovh, model: Mistral-Small-3.2-24B-Instruct-2506}
+      - {provider: anyapi, model: "nvidia/nemotron-3.5-lightning:free"}
+      - {provider: pollinations, model: pollinations/openai-fast}
+      - {provider: bazaarlink, model: bazaarlink/auto:free}
+      - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+      - {provider: aihorde, model: aihorde/any}
+      - {provider: groq, model: openai/gpt-oss-120b}
+      - {provider: cohere, model: command-a-reasoning-08-2025}
+      - {provider: google, model: gemini-3.5-flash}
+    claude_fallback: false      # the routed client's own last step is Claude (under the Claude allowance and the dollar caps) when this lane and the shared pool have no answer
+    output: {format: json, schema: {type: object}}
+    max_tokens: 900      # 12 short verdicts are about 600 tokens: the cap is the ENFORCED size of the answer
+
 pool:
   - {provider: groq, model: openai/gpt-oss-120b}
   - {provider: groq, model: openai/gpt-oss-20b}
@@ -659,3 +701,9 @@ pool:
   - {provider: anyapi, model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"}
   - {provider: anyapi, model: "nvidia/nemotron-3.5-lightning:free"}
   - {provider: requesty, model: "requesty/google/gemma-4-31b-it"}
+  # ANSWERS-12/19 (2026-12-22): the owner added MISTRAL_API_KEY and SILICONFLOW_API_KEY: their approved free models join the shared pool, so the daily health run and the pool retest probe and RANK them by measured strength like every other provider
+  - {provider: mistral, model: mistral-small-latest}
+  - {provider: mistral, model: mistral-large-latest}
+  - {provider: siliconflow, model: Qwen/Qwen3-8B}
+  - {provider: siliconflow, model: THUDM/GLM-4-9B-0414}
+  - {provider: siliconflow, model: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B}

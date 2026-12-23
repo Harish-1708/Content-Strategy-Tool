@@ -9,9 +9,10 @@
 # The tool counts every credit it spends (data/_shared/research_usage.json), and for Tavily and
 # SerpApi it also asks the provider how many are really left, so it never overspends.
 providers:
-  serper_dev:
+  serper_dev:               # ANSWERS-4: these two caps are PER KEY and are summed over the Serper keys set (SERPER_API_KEY, _2, _3, _4: 4 keys = 1000 a month, 9600 lifetime).
+                            # A key past its own monthly share borrows from the others; searching stops only at the combined cap or when every key answers 'out of credits'.
     monthly_cap: 250        # at this pace the free pool lasts about ten months
-    lifetime_cap: 2400      # keeps a little back
+    lifetime_cap: 2400      # keeps a little back (on every key)
   tavily:
     monthly_cap: 600
     keep_free: 50           # never go below 50 left on Tavily's own count
@@ -122,6 +123,7 @@ collectors:
     items_per_name: 10            # ads read while looking one brand up
     items_per_page: 8             # ads read from each followed page
     retry_days: 30                # a brand with no match is tried again after this many days
+    check_fit: true               # ANSWERS-11 (owner 2026-12-22): every benchmark / competitor page is checked for fit before it is followed (an agency, a marketing service or an ad platform's own page such as Meta for Business is auto-skipped with its reason; uncertain ones are flagged for you; another industry is never a reason). false switches the checker and its auto-skips off
 
 # The Idea Bank: everything sourced, scored by Claude, with its files saved in Drive, waiting for your decision.
 ideabank:
@@ -140,7 +142,7 @@ ideabank:
   save_videos: true
   image_max_mb: 15
   video_max_mb: 80
-  claude_monthly_calls: 300                # all Claude calls by the Idea Bank, request mode and briefs, per month
+  claude_monthly_calls: 600                # all Claude calls by the Idea Bank, request mode and briefs, per month (ANSWERS-13b: owner approved 600 on 2026-12-22, was 300; the $10 monthly dollar cap in ai_providers.yaml still applies: whichever runs out first stops Claude)
   min_relevance: 50                        # an item is kept only if Claude scores it at least this (0 to 100); the rest are removed
                                            # (lower it and run tidy to bring back items removed for a low score; raise it to be stricter)
   skip_own_brand: true                     # the brand's own content (its account, Meta page, site, or posts naming it) is never an idea
