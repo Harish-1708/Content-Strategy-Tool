@@ -1,0 +1,85 @@
+{
+ "allowed": [
+  "meta_ads",
+  "instagram",
+  "tiktok",
+  "web_search",
+  "deep_research"
+ ],
+ "apify_extra": false,
+ "brand": "swoveralls",
+ "changes": [],
+ "created": "2026-12-23T15:41:57Z",
+ "formats": [],
+ "id": "RQ-0004",
+ "occasion": "New Year",
+ "plan": {
+  "audience": "Adults and families seeking cozy loungewear for the start of 2027, including kids and fans of casual style",
+  "creator_angles": [
+   "my cozy New Year morning routine with Swoveralls",
+   "unboxing Swoveralls for a comfy 2027 start",
+   "NYE lounge outfit haul featuring overalls",
+   "family matching comfort looks for New Year's brunch"
+  ],
+  "dropped": [],
+  "formats": [],
+  "goal": "Generate concepts and research angles to showcase Swoveralls as the go‑to comfortable outfit for New Year celebrations and resolutions",
+  "interpretation": "The brand wants content ideas for a New Year‑focused comfort campaign",
+  "notes": "New Year is less than 90 days away, so plan content for the week leading up to Jan 1 and early January. Also consider tying in post‑Christmas sales and “fresh start” comfort themes.",
+  "occasion": "New Year",
+  "tools": {
+   "deep_research": {
+    "questions": [
+     "What motivates consumers to prioritize comfort clothing in their New Year resolutions and post‑holiday shopping?"
+    ],
+    "why": "Understand the psychological drivers behind comfort purchases at the start of the year"
+   },
+   "instagram": {
+    "hashtags": [
+     "newyearcomfort",
+     "cozyvibes",
+     "loungewearstyle",
+     "comfortlook",
+     "staycozy2027"
+    ],
+    "why": "Find popular comfort‑related hashtags and community posts that can be leveraged for UGC and influencer outreach"
+   },
+   "meta_ads": {
+    "keywords": [
+     "new year loungewear ads",
+     "cozy holiday apparel ads",
+     "comfort clothing campaign december",
+     "post‑holiday sales ads"
+    ],
+    "pages": [],
+    "why": "Identify how competing comfort and loungewear brands market New Year/holiday comfort to inspire ad angles"
+   },
+   "tiktok": {
+    "hashtags": [
+     "newyearcozy",
+     "loungewearhaul",
+     "comfortchallenge",
+     "cozy2027"
+    ],
+    "why": "Discover trending short‑form videos on comfort and New Year outfits to guide creator briefs"
+   },
+   "web_search": {
+    "queries": [
+     "my cozy New Year morning routine with Swoveralls site:tiktok.com",
+     "my cozy New Year morning routine with Swoveralls site:instagram.com",
+     "unboxing Swoveralls for a comfy 2027 start site:tiktok.com",
+     "unboxing Swoveralls for a comfy 2027 start site:instagram.com",
+     "2027 new year comfort fashion trends",
+     "post‑holiday loungewear sales data",
+     "consumer mindset comfort after holidays"
+    ],
+    "why": "Gather broader trend data on comfort fashion and New Year consumer behavior"
+   }
+  }
+ },
+ "region": "worldwide",
+ "run": {},
+ "status": "planned",
+ "text": "New Year comfort",
+ "tools_mode": "auto"
+}

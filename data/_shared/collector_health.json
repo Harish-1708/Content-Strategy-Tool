@@ -11182,16 +11182,9 @@
   },
   "ai:groq|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-18T09:55:06Z",
-     "code": "",
-     "items": 1,
-     "ms": 980,
-     "ok": true
-    },
     {
      "at": "2026-12-18T10:03:27Z",
      "code": "",
@@ -12584,6 +12577,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-23T15:42:07Z",
+     "code": "",
+     "items": 1,
+     "ms": 1557,
+     "ok": true
     }
    ],
    "last_error": {
@@ -12591,7 +12591,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "This request is too large for your available models. Shorten the conversation or add keys from more providers in Keys."
    },
-   "last_success": "2026-12-23T14:43:18Z",
+   "last_success": "2026-12-23T15:42:07Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
