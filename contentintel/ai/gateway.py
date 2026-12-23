@@ -205,3 +205,109 @@ def free_port():
 def env_ready(environ=None):
     environ = environ if environ is not None else os.environ
     return bool(environ.get("FREEAPI_ENCRYPTION_KEY") and environ.get("FREEAPI_ADMIN_PASSWORD"))
+
+
+# ---- ANSWERS-15: the newest FreeLLMAPI build that WORKS, with the last known good build as the automatic fallback ------------------------------------------------
+LAST_GOOD_FILE = "freellmapi_last_good.json"                                              # data/_shared/: written at run time by the build step's probe (never shipped in the repository)
+VERSION_MARK = ".contentintel-gateway.json"                                               # inside the built gateway folder: which build this run uses, read by the AI notes
+
+
+def read_last_good(shared_dir):
+    """ANSWERS-15: {tag, commit, since} of the last FreeLLMAPI build that passed its probe here, or None (no record, unreadable, or not a full commit hash)."""
+    try:
+        d = json.loads((Path(shared_dir) / LAST_GOOD_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict) or not re.fullmatch(r"[0-9a-f]{40}", str(d.get("commit", ""))):
+        return None
+    return {"tag": str(d.get("tag") or ""), "commit": d["commit"], "since": str(d.get("since") or "")}
+
+
+def record_last_good(shared_dir, tag, commit, now):
+    """ANSWERS-15: remember a build that passed its probe. The file changes only when the build changes (so runs side by side do not fight over a date). Returns True when it was written."""
+    if not re.fullmatch(r"[0-9a-f]{40}", str(commit or "")):
+        return False
+    old = read_last_good(shared_dir)
+    if old and old["commit"] == commit:
+        return False
+    p = Path(shared_dir) / LAST_GOOD_FILE
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"tag": tag or "", "commit": commit, "since": str(now)[:10]}, indent=1) + "\n", encoding="utf-8")
+    return True
+
+
+def fallback_ref(shared_dir, lock):
+    """ANSWERS-15: (commit, why) of the build to fall back to when the newest one fails: the last build that passed its probe here, else the pin in ai/gateway.lock.json (never a guess)."""
+    good = read_last_good(shared_dir)
+    if good:
+        return good["commit"], f"the last known good build {good['tag'] or good['commit'][:10]} (passed its probe here since {good['since'] or '?'}; data/_shared/{LAST_GOOD_FILE})"
+    pin = lock["gateway"]
+    return pin["commit"], f"the pinned build {pin.get('tag') or pin['commit'][:10]} (ai/gateway.lock.json: no build has passed its probe here yet)"
+
+
+def built_version(gateway_dir, lock=None, runner=subprocess.run):
+    """ANSWERS-15: {tag, commit, pinned} of the built gateway folder: its commit (git), the release tag that points at it (read from the repository's tags; '' when none does) and whether it is the lock's pin."""
+    def git(*a):
+        done = runner(["git", "-C", str(gateway_dir), *a], capture_output=True, text=True, timeout=60)
+        return done.stdout if done.returncode == 0 else ""
+    commit = git("rev-parse", "HEAD").strip()
+    tag = ""
+    for line in git("ls-remote", "--tags", "origin").splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[0] == commit and "refs/tags/" in parts[1]:
+            tag = parts[1].split("refs/tags/")[-1].replace("^{}", "")
+            break
+    pin = ((lock or {}).get("gateway") or {}).get("commit", "")
+    return {"tag": tag, "commit": commit, "pinned": bool(commit) and commit == pin}
+
+
+def version_text(v, source=""):
+    """ANSWERS-15: 'v0.16.20 (commit 88b1b3744d, newest release)' for the log."""
+    if not v or not v.get("commit"):
+        return "unknown (the built folder has no readable commit)"
+    what = {"latest": "the newest release", "fallback": "the fallback build"}.get(source, source)
+    return f"{v.get('tag') or 'no release tag'} (commit {v['commit'][:10]}" + (", the pin in ai/gateway.lock.json" if v.get("pinned") else "") + (f", {what}" if what else "") + ")"
+
+
+def probe_build(gateway_dir, lock, environ, registry, workdir, *, sidecar=None, baseline=None):
+    """ANSWERS-15: start the BUILT gateway exactly as a run does (the real configuration, only enabled providers with their keys), wait until it answers, log in, read its key and list its models through
+    that key: the calls this tool makes on every run. No provider is called and nothing is spent. Returns (ok, detail); the gateway is always stopped."""
+    if not Path(gateway_dir, "server/dist/index.js").is_file():
+        return False, f"nothing is built at {gateway_dir}"
+    side = None
+    try:
+        config, _report = build_config(registry, environ, baseline if baseline is not None else baseline_from_inventory())
+        port = free_port()
+        side = sidecar or Sidecar(gateway_dir, lock)
+        Path(workdir).mkdir(parents=True, exist_ok=True)
+        side.start(gateway_env(lock, environ, port=port, db_path=Path(workdir) / "gateway-probe.db", config=config), port, Path(workdir) / "gateway-probe.log")
+        side.wait_ready(timeout=60)
+        key = side.bootstrap(environ["FREEAPI_ADMIN_PASSWORD"])
+        status, body, _ = side.http("GET", side.base_url + "/v1/models", headers={"Authorization": "Bearer " + key}, body=None, timeout=20)
+        if status != 200:
+            return False, f"its model list did not answer through its own key (HTTP {status})"
+        n = len(body.get("data") or []) if isinstance(body, dict) else 0
+        return True, f"started, logged in, gave its key and listed {n} model(s)"
+    except GatewayError as exc:
+        return False, redact_log(str(exc))[:300]
+    except Exception as exc:                                                              # noqa: BLE001 - a probe never stops the job; it only decides which build is used
+        return False, f"{exc.__class__.__name__}: {redact_log(str(exc))[:200]}"
+    finally:
+        if side is not None:
+            side.stop()
+
+
+def write_mark(gateway_dir, version, source, probe_ok, detail):
+    """ANSWERS-15: which build this run uses, kept in the built folder for the AI notes of the same job."""
+    try:
+        Path(gateway_dir, VERSION_MARK).write_text(json.dumps({**(version or {}), "source": source, "probe": "passed" if probe_ok else "FAILED", "detail": detail}) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
+def read_mark(gateway_dir):
+    try:
+        d = json.loads(Path(gateway_dir, VERSION_MARK).read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else None
+    except (OSError, ValueError, TypeError):
+        return None

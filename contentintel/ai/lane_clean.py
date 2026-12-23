@@ -67,6 +67,79 @@ def remove_entries(text, provider, model):
     return "\n".join(lines), [{"label": label, "position": pos, "line": line} for _i, label, pos, line in gone]
 
 
+def _quoted(model):
+    return model if not (" " in model or ":" in model or model.startswith("@")) else f'"{model}"'
+
+
+def measured_strength(rankings, label, provider, model):
+    """ANSWERS-19/22: (score, where) of one route from the measured orders (data/_shared/ai_rankings.json: the pool retest and the daily health run): its mean score in THIS job's list when it was measured there,
+    else its best mean score in any job; (None, '') when it was never measured passing. Never a guess."""
+    jobs = (rankings or {}).get("jobs") or {}
+
+    def score(job):
+        for r in (job or {}).get("ranking") or []:
+            if isinstance(r, dict) and r.get("provider") == provider and str(r.get("model")) == model and (r.get("passes") or 0) > 0:
+                try:
+                    return float(r.get("mean_score") or 0)
+                except (TypeError, ValueError):
+                    return None
+        return None
+    own = score(jobs.get(label)) if isinstance(jobs.get(label), dict) else None
+    if own is not None:
+        return own, f"measured for {label}"
+    others = [v for v in (score(j) for j in jobs.values() if isinstance(j, dict)) if v is not None]
+    return (max(others), "best measured score across the jobs") if others else (None, "")
+
+
+def same_provider_replacement(registry, probes, rankings, label, provider, dead_model, present):
+    """ANSWERS-19/22: the working model of the SAME provider that replaces a dead one in one lane (or the pool): approved and routable, not already in that chain, not failing today's probe, and MEASURED passing
+    (ai_rankings.json); the strongest measured one wins (never random, never the first listed). (model, score, where) or None."""
+    prov = (getattr(registry, "providers", None) or {}).get(provider) if registry is not None else None
+    if prov is None:
+        return None
+    best = None
+    for m in prov.models:
+        if m.id == dead_model or m.id in present:
+            continue
+        ok = registry.model_ok(provider, m.id) if hasattr(registry, "model_ok") else bool(getattr(m, "approved", False))
+        if not ok or getattr(m, "auto_removed", ""):
+            continue
+        rec = (probes or {}).get((provider, m.id))
+        if rec is not None and not rec.get("ok"):
+            continue                                                                      # probed today and did not answer: not a working model
+        sc, where = measured_strength(rankings, label, provider, m.id)
+        if sc is None:
+            continue                                                                      # nothing measured proves it works: never chosen blind
+        if best is None or sc > best[1]:
+            best = (m.id, sc, where)
+    return best
+
+
+def replace_or_remove(text, provider, model, choose):
+    """ANSWERS-19/22: every chain and pool line naming exactly provider and model is REPLACED by `choose(label, present)`'s model of the same provider (same place) or, with none, removed (a model proven dead is not a
+    working model, so removing it never takes a job's last WORKING model; the job keeps the shared pool and its Claude fallback). Returns (new text, places, switched, kept); kept is always empty (kept for callers)."""
+    lines = text.split("\n")
+    walk = _walk(lines)
+    gone, switched, kept, drop = [], [], [], []
+    for i, label, pos, p, m in walk:
+        if p != provider or m != model:
+            continue
+        present = {mm for _i, lb, _pp, pp, mm in walk if lb == label and pp == provider}
+        pick = choose(label, present) if choose else None
+        if pick:
+            indent = ENTRY.match(lines[i]).group(1)
+            new_line = f"{indent}- {{provider: {provider}, model: {_quoted(pick[0])}}}"
+            gone.append({"label": label, "position": pos, "line": lines[i], "replaced_by": pick[0]})
+            switched.append({"label": label, "to": pick[0], "score": round(pick[1], 3), "where": pick[2]})
+            lines[i] = new_line
+            continue
+        gone.append({"label": label, "position": pos, "line": lines[i]})
+        drop.append(i)
+    for i in sorted(drop, reverse=True):
+        del lines[i]
+    return "\n".join(lines), gone, switched, kept
+
+
 def restore_entries(text, provider, model, places, template='{provider: %s, model: %s}'):
     """Put the model back where it stood (the same lane or pool, the same position; at the end of that chain when the chain is shorter now). A place whose lane no longer exists is skipped."""
     lines = text.split("\n")
@@ -92,12 +165,29 @@ def route_for(router, provider, model):
     return {**(base or {"provider": provider}), "model": model, "gateway_model": model}
 
 
+def _probe_registry(registry):
+    """ANSWERS-19/22: the registry with the health run's own removals lifted (only the auto_removed mark; the owner's approved flags stay), so a removed model can still be PROBED and come back when it answers."""
+    import dataclasses
+    try:
+        provs = {pid: dataclasses.replace(p, models=tuple(dataclasses.replace(m, auto_removed="") if getattr(m, "auto_removed", "") else m for m in p.models)) for pid, p in registry.providers.items()}
+        return dataclasses.replace(registry, providers=provs)
+    except Exception:                                                                    # noqa: BLE001 - a stand-in registry (tests) is used as it is
+        return registry
+
+
 def probe_removed(router, entries, cfg, now):
     """{'provider/model': rec} for every model on the removed list: one tiny call each, the way the daily probes are made."""
     out = {}
-    for e in entries:
-        res = router.run_route("canary", route_for(router, e["provider"], e["model"]), instructions=cfg["probe_prompt"], now=now, ignore_rests=True)
-        out[f"{e['provider']}/{e['model']}"] = {"ok": res.get("status") == "ok", "error": str(res.get("reason", res.get("status")))[:160], "status": res.get("status")}
+    held = getattr(router, "registry", None)
+    if held is not None:
+        router.registry = _probe_registry(held)                                         # ANSWERS-19/22: for these probes only
+    try:
+        for e in entries:
+            res = router.run_route("canary", route_for(router, e["provider"], e["model"]), instructions=cfg["probe_prompt"], now=now, ignore_rests=True)
+            out[f"{e['provider']}/{e['model']}"] = {"ok": res.get("status") == "ok", "error": str(res.get("reason", res.get("status")))[:160], "status": res.get("status")}
+    finally:
+        if held is not None:
+            router.registry = held
     return out
 
 
@@ -109,9 +199,16 @@ def _load(path, default):
         return default
 
 
-def clean(probes, router, cfg, now, *, lanes_path, dead_path, removed_path, probe=probe_removed):
-    """Apply one health run to the lane chains. Returns {'removed': [...], 'restored': [...], 'lines': [...], 'written': [...]}; writes only the three files named above."""
+def clean(probes, router, cfg, now, *, lanes_path, dead_path, removed_path, probe=probe_removed, rankings_path=None):
+    """Apply one health run to the lane chains. Returns {'removed': [...], 'restored': [...], 'lines': [...], 'written': [...]}; writes only the three files named above.
+    ANSWERS-19/22 (owner rule 2026-12-22, both switches ON by default in ai_health.yaml): a proven-dead model is also taken OFF the approved list (auto_unapprove_dead: its removed-list entry says "unapproved": true, which
+    the registry reads, so no route uses it until it answers again) and each place it stood is given the strongest MEASURED working model of the SAME provider (switch_within_provider); every removal and switch is logged."""
     lanes_path, dead_path, removed_path = Path(lanes_path), Path(dead_path), Path(removed_path)
+    cfg = cfg or {}
+    unapprove = cfg.get("auto_unapprove_dead", True) is not False                     # ANSWERS-19/22: owner switch, ON by default
+    switch = cfg.get("switch_within_provider", True) is not False                     # ANSWERS-19/22: owner switch, ON by default
+    rankings = _load(Path(rankings_path) if rankings_path else dead_path.parent / "ai_rankings.json", {})
+    registry = getattr(router, "registry", None)
     today = str(now)[:10]
     streaks = update_streaks(_load(dead_path, {}), probes, now)
     removed_list = _load(removed_path, [])
@@ -127,17 +224,36 @@ def clean(probes, router, cfg, now, *, lanes_path, dead_path, removed_path, prob
             result["restored"].append(f"{e['provider']}/{e['model']}")
             result["lines"].append(f"  restored {e['provider']}/{e['model']}: it answers again (removed {e['date']} as: {e['reason']})")
     keep = [e for e in removed_list if f"{e['provider']}/{e['model']}" not in back]
+    result["switched"] = []
     for key in due(streaks):
         pid, mid = key.split("/", 1)
-        new_text, places = remove_entries(text, pid, mid)
+        if switch:
+            choose = (lambda label, present, _p=pid, _m=mid: same_provider_replacement(registry, probes, rankings, label, _p, _m, present))
+            new_text, places, switched, kept = replace_or_remove(text, pid, mid, choose)
+        else:
+            (new_text, places), switched, kept = remove_entries(text, pid, mid), [], []              # the owner switched the in-provider switch off: removed exactly as before
         if not places:
             streaks.pop(key, None)                                                       # it stands in no chain any more: nothing to clean
+            for label in kept:
+                result["lines"].append(f"  kept {key} in {label}: it is that lane's last route and no measured working model of {pid} can replace it (never remove a job's last route; the router refuses it once it is off the approved list)")
             continue
         text = new_text
-        keep.append({"provider": pid, "model": mid, "date": today, "reason": streaks[key]["reason"] or "not found", "runs_dead": streaks[key]["streak"], "places": places,
-                     "lanes": sorted({p["label"] for p in places})})
+        reason = streaks[key]["reason"] or "not found"
+        keep.append({"provider": pid, "model": mid, "date": today, "reason": reason, "runs_dead": streaks[key]["streak"], "places": places,
+                     "lanes": sorted({p["label"] for p in places}), "unapproved": unapprove, "switched": switched})                    # ANSWERS-19/22: "unapproved": the registry routes it no more; "switched": what replaced it
         result["removed"].append(key)
-        result["lines"].append(f"  removed {key} from {len(places)} chain(s): dead on {streaks[key]['streak']} daily runs in a row ({streaks[key]['reason'][:100]})")
+        result["switched"] += [f"{key} -> {pid}/{s_['to']} in {s_['label']}" for s_ in switched]
+        result["lines"].append(f"  removed {key} from {len(places)} chain(s): dead on {streaks[key]['streak']} daily runs in a row ({reason[:100]})")
+        if unapprove:
+            result["lines"].append(f"  AUTO-REMOVED from the approved list: {key} (reason: {reason[:100]}); owner rule 2026-12-22: a model its provider reports dead is taken off the approved list and comes back by itself when it answers again (switch auto_unapprove_dead in ai_health.yaml)")
+            result["lines"].append(f"::notice title=Model auto-removed::{key} was taken off the approved list: dead on {streaks[key]['streak']} daily runs in a row ({reason[:100]})")
+        for s_ in switched:
+            result["lines"].append(f"  switched {s_['label']}: {key} -> {pid}/{s_['to']} (same provider, {s_['where']}: score {s_['score']:.3f}; reason: {key} is dead)")
+        for p_ in places:
+            if not p_.get("replaced_by") and switch:
+                result["lines"].append(f"  no switch in {p_['label']}: no other approved, measured working model of {pid} (the lane keeps its other routes)")
+        for label in kept:
+            result["lines"].append(f"  kept {key} in {label}: it is that lane's last route and no measured working model of {pid} can replace it (never remove a job's last route; the router refuses it once it is off the approved list)")
         streaks.pop(key, None)
     flagged = still_approved(getattr(router, "registry", None), keep)                   # AUDIT-FIX L02: a removed model the registry still approves is said every run, never kept silently
     result["still_approved"] = flagged
@@ -162,9 +278,11 @@ def still_approved(registry, removed_list):
     if registry is None or not hasattr(registry, "providers"):
         return out
     for e in removed_list or []:
+        if e.get("unapproved") is True:
+            continue                                                                      # ANSWERS-19/22: taken off the approved list by the health run itself (the registry reads it): nothing for the owner to change
         p = registry.providers.get(e.get("provider")) if isinstance(registry.providers, dict) else None
         m = p.model(e.get("model")) if p is not None and hasattr(p, "model") else None
-        if m is not None and getattr(m, "approved", False):
+        if m is not None and getattr(m, "approved", False) and not getattr(m, "auto_removed", ""):
             out.append(e)
     return out
 
@@ -185,4 +303,6 @@ def message_part(result):
         parts.append("removed dead model(s): " + ", ".join(result["removed"][:4]))
     if result["restored"]:
         parts.append("restored: " + ", ".join(result["restored"][:4]))
+    if result.get("switched"):
+        parts.append("switched within provider: " + ", ".join(result["switched"][:3]))          # ANSWERS-19/22
     return "; ".join(parts)

@@ -16,6 +16,8 @@ ACCOUNT_PROBE_CANDIDATES = [
     {"platform": "tiktok", "name": "probebrandsfoods", "url": "https://www.tiktok.com/@probebrandsfoods", "title": "Probe Brands Foods (@probebrandsfoods) | TikTok", "snippet": "Snacks and sauces from a different company that has a similar name."}]
 
 JOBS = ("duplicate_judge_json", "foundation_json", "story_extract_json", "story_review_json", "conflict_check_json", "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "inspiration_scout_json", "idea_score_json", "competitor_intelligence", "visual_review_json")          # AUDIT-FIX C22: the picture review is ranked like every other job
+JOBS = JOBS + ("idea_decide_json",)          # ANSWERS-5: the Idea Bank AI auto-decide is ranked from the pool retest like every other job
+JOBS = JOBS + ("benchmark_check_json",)                                                        # ANSWERS-11: the benchmark / competitor page checker is ranked like every other job
 RANKINGS_FILE = "ai_rankings.json"                                               # under data/_shared
 
 PAGE = ("Probe Brand makes soft overalls for adults. The company was founded in 2017 in a small studio in Portland. Its overalls are cut from heavy organic cotton and sold directly online. "
@@ -198,22 +200,34 @@ def probes():
                   "=== company c2 ===\nkey: c2\nname: Weekend Workwear\nwebsite: weekendwear.example\npublic snippets: Heavy duty work overalls for builders and farmers, also sells casual shirts\n\n"
                   "=== company c3 ===\nkey: c3\nname: Quick Tyres\nwebsite: quicktyres.example\npublic snippets: Car tyre fitting and wheel balancing, open seven days\n")
     extra["competitor_intelligence"] = [(JDG.SYSTEM, judge_user, judge_score)]
+    from .. import idea_decisions as _IDS
+    extra["idea_decide_json"] = [(_IDS.SYSTEM, _IDS.PROBE_USER, _IDS.probe_score)]          # ANSWERS-5: the clear fit is use with high confidence, the unrelated tyre shop is skip
 
     def visual_score(out):                                           # AUDIT-FIX C22: a usable picture review of the one probe picture scores 0.5; saying it is red (it is a red square) scores the other 0.5
         got = IBK.clean_visuals(out, {"p1"})
         return 0.0 if "p1" not in got else round(0.5 + 0.5 * ("red" in got["p1"]["visual_hook"].lower()), 3)
     extra["visual_review_json"] = [(IBK.VISION_SYSTEM, {"text": "The pictures, in order:\nPicture 1: p1 (the ad says: nothing)", "images": [probe_png()]}, visual_score)]
+    from .. import benchmark_check as _BC
+    extra["benchmark_check_json"] = [(_BC.SYSTEM, _BC.PROBE_USER, _BC.probe_score)]                    # ANSWERS-11: a snack rival kept, an agency and Meta's own page skipped, Nike (another industry) never skipped
     return {**extra, "story_extract_json": [(SR.EXTRACT_SYSTEM, f"Brand: Probe Brand\nPage address: https://probe.example/about\nPage text:\n{PAGE}", _extract_score)],
             "story_review_json": [(SR.REVIEW_SYSTEM, f"Brand: Probe Brand\nSource: https://probe.example/about\n{items}", _review_score)],
             "conflict_check_json": [(SR.RELATION_SYSTEM, f"Brand: Probe Brand\n{pairs}", _conflict_score)],
             "foundation_json": [(FD.SYSTEM, foundation_user, _foundation_score)]}
 
 
-def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progress=None, min_headroom=0.15):
+def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progress=None, min_headroom=0.15, deadline=None, clock=None, on_job=None):
     """Measure every eligible route of each job. Returns {lane: {"ranking": [...], "excluded": [...], "routes_tried": n}}. Each probe is run `runs` times per route; every call goes through the router's own
-    single-route call, so the pacing, the spending ledger and the provider rests apply exactly as they do in a real run."""
+    single-route call, so the pacing, the spending ledger and the provider rests apply exactly as they do in a real run.
+    ANSWERS-E2 (Pool retest #10, 22 Dec 2026: it ran into its 5 h 40 min limit, was stopped, and everything it had measured was lost): `deadline` (a clock reading) stops it from STARTING a new job once
+    passed (the jobs not started are named), and `on_job(name, entry)` is called the moment each job is measured, so the caller can write it at once."""
+    import time as _time
+    clock = clock or _time.monotonic
     suite, report = probes(), {}
-    for name in jobs:
+    for i, name in enumerate(jobs):
+        if deadline is not None and clock() >= deadline:
+            if progress:
+                progress(f"rank: time budget reached: {len(jobs) - i} job(s) not started this run ({', '.join(jobs[i:])}); every job measured so far is kept; run the retest again with jobs = these to measure them")
+            break
         lane = lanes[name]
         rows = []
         for route in router._routes(lane):
@@ -258,6 +272,8 @@ def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progre
         measured = [r for r in rows if r["status"] == "measured"]
         ranking = sorted((r for r in measured if r["passes"] > 0), key=lambda r: (-r["passes"] / r["runs"], -r["mean_score"], r["median_ms"]))
         report[name] = {"ranking": ranking, "excluded": [r for r in measured if r["passes"] == 0], "not_measured": [r for r in rows if r["status"] != "measured"], "routes_tried": len(measured)}
+        if on_job is not None:
+            on_job(name, report[name])                                                     # ANSWERS-E2: written at once, so a stop later in the run loses nothing measured
     return report
 
 

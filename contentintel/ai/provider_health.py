@@ -24,7 +24,8 @@ from .. import openmontage as OM
 CONFIG = "ai_health.yaml"
 HEALTH_FILE = "provider_health.json"
 DEFAULTS = {"auto_update": True, "max_swaps": 6, "cost_guard_share": 0.10, "stale_days": 3, "probe_prompt": "Reply with the single word OK.", "max_discovered_per_provider": 6,
-            "tie_margin": 0.01, "judge": True, "judge_max_lanes": 6}
+            "tie_margin": 0.01, "judge": True, "judge_max_lanes": 6,
+            "auto_unapprove_dead": True, "switch_within_provider": True}                     # ANSWERS-19/22: owner rule 2026-12-22, both ON by default (lane_clean.clean reads them)
 PERMANENT = ("dead", "credits")                              # a model that is gone or whose free credit is out stays out until a later probe passes
 SKIP_ASSUMED_TOKENS_IN = 1500                                 # a typical prompt of a job, for the cost guard
 
@@ -48,6 +49,8 @@ def load_config(path=CONFIG):
         raise ValueError(f"{path}: unknown setting(s): {', '.join(sorted(unknown))}")
     cfg = {**DEFAULTS, **raw}
     cfg["auto_update"] = cfg["auto_update"] is not False
+    cfg["auto_unapprove_dead"] = cfg["auto_unapprove_dead"] is not False               # ANSWERS-19/22
+    cfg["switch_within_provider"] = cfg["switch_within_provider"] is not False         # ANSWERS-19/22
     cfg["max_swaps"] = max(0, min(20, int(cfg["max_swaps"])))
     cfg["cost_guard_share"] = min(1.0, max(0.001, float(cfg["cost_guard_share"])))
     cfg["stale_days"] = max(1, int(cfg["stale_days"]))

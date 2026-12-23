@@ -33,6 +33,7 @@ class Model:
     price: dict
     note: str = ""
     internal: bool = True                     # the owner's per-route switch: false takes Internal data off this one model (Public is unaffected)
+    auto_removed: str = ""                    # ANSWERS-19/22: why the daily health run took this model OFF the approved list (ai_removed_models.json, "unapproved": true); "" = not removed. It comes back by itself when it answers again
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,7 @@ class Provider:
     omniroute: dict = field(default_factory=dict)   # {provider}: held by OmniRoute (the second gateway) under that provider id; its model ids are `provider/model`
     timeout_seconds: int = 0                        # 0 = the client's own default (90 s); a provider whose free endpoint queues (NVIDIA's) can ask for more
     retired: dict = field(default_factory=dict)     # {date, source, reason}: withdrawn by its provider for good. The record is kept; it is never enabled, routed to or called
+    owner_skip: dict = field(default_factory=dict)  # ANSWERS-12: {date, reason}: the owner decided NOT to use this provider (Cerebras: paid). Reported as "skipped by owner", never as "no key" or broken; never switched on
 
     @property
     def effective_ceiling(self):
@@ -88,6 +90,12 @@ class Registry:
         m = self.provider(pid).model(model_id)
         return bool(m and m.approved)
 
+    def auto_removed(self, pid, model_id):
+        """ANSWERS-19/22: why the daily health run took this model OFF the approved list ('' when it did not). The model stays listed (lane files load, the gateway keeps it on so its daily probe can bring it
+        back), but eligibility refuses to ROUTE to it."""
+        m = self.provider(pid).model(model_id)
+        return str(getattr(m, "auto_removed", "") or "") if m else ""
+
     def eligibility(self, pid, data_class, *, experimental_ok=False, model=None):
         """(ok, reason): may this provider and model be used for data of this class, by configuration alone."""
         p = self.provider(pid)
@@ -97,6 +105,8 @@ class Registry:
             return False, "disabled (a person has not approved it)"
         if model is not None and not self.model_ok(pid, model):
             return False, f"model {model!r} is not in the approved-model allowlist"
+        if model is not None and self.auto_removed(pid, model):                             # ANSWERS-19/22: owner rule 2026-12-22
+            return False, f"model {model!r} was taken off the approved list by the daily health run ({self.auto_removed(pid, model)}); it comes back by itself when it answers again"
         if model is not None and data_class == dc.INTERNAL and not p.model(model).internal:
             return False, f"Internal data is switched off for model {model!r} by the owner (internal: false in ai_providers.yaml)"
         if not p.can_receive(data_class):
@@ -123,7 +133,35 @@ def _prices(price, where):
     return dict(price)
 
 
-def load_registry(path=DEFAULT_PATH):
+REMOVED_FILE = "ai_removed_models.json"                                                 # ANSWERS-19/22: the daily health run's removed list, beside ai_providers.yaml
+
+
+def removed_overlay(path):
+    """ANSWERS-19/22: {(provider, model): reason} of every entry of ai_removed_models.json that the health run took OFF the approved list ("unapproved": true). A missing or unreadable file gives {}."""
+    import json
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for e in data if isinstance(data, list) else []:
+        if isinstance(e, dict) and e.get("unapproved") is True and e.get("provider") and e.get("model"):
+            out[(str(e["provider"]), str(e["model"]))] = f"auto-removed {e.get('date', '?')}: {str(e.get('reason', 'dead'))[:120]}"
+    return out
+
+
+def _mark_auto_removed(providers, removed_file):
+    """ANSWERS-19/22: mark (in memory only; nothing is written) every approved model the removed list says the health run took off the approved list."""
+    marks = removed_overlay(removed_file)
+    if not marks:
+        return
+    import dataclasses as _dc
+    for pid, prov in list(providers.items()):
+        if any((pid, m.id) in marks for m in prov.models):
+            providers[pid] = _dc.replace(prov, models=tuple(_dc.replace(m, auto_removed=marks[(pid, m.id)]) if (pid, m.id) in marks and m.approved else m for m in prov.models))
+
+
+def load_registry(path=DEFAULT_PATH, removed_path=None):
     p = Path(path)
     if not p.is_file():
         raise RegistryError(f"{path} is missing. It lists the AI providers, which are on, and what each may receive.")
@@ -151,7 +189,14 @@ def load_registry(path=DEFAULT_PATH):
         if not isinstance(d, dict):
             raise RegistryError(f"{where} must be a list of settings")
         _only(d, ("label", "enabled", "experimental", "paid", "ceiling", "owner_override", "approved_classes", "credentials", "gateway_platform",
-                  "terms", "limits", "price_per_million", "models", "direct", "retired", "omniroute", "timeout_seconds"), where)
+                  "terms", "limits", "price_per_million", "models", "direct", "retired", "omniroute", "timeout_seconds", "owner_skip"), where)
+        owner_skip = d.get("owner_skip") or {}                                                                 # ANSWERS-12: the owner's recorded decision not to use this provider
+        if owner_skip:
+            _only(owner_skip, ("date", "reason"), f"{where}.owner_skip")
+            if not all(str(owner_skip.get(k, "")).strip() for k in ("date", "reason")):
+                raise RegistryError(f"{where}.owner_skip needs date and reason: it is a recorded owner decision")
+            if d.get("enabled"):
+                raise RegistryError(f"{where}: a provider the owner decided to skip cannot be enabled (remove owner_skip first)")
         retired = d.get("retired") or {}
         if retired:
             _only(retired, ("date", "source", "reason"), f"{where}.retired")
@@ -233,7 +278,9 @@ def load_registry(path=DEFAULT_PATH):
         out[pid] = Provider(id=pid, label=str(d.get("label") or pid), enabled=bool(d.get("enabled", False)), experimental=bool(d.get("experimental", False)),
                             paid=paid, ceiling=ceiling, override=override, approved_classes=approved,
                             credential_env=tuple((d.get("credentials") or {}).get("env", [])), gateway_platform=str(d.get("gateway_platform") or pid),
-                            terms=terms, limits=limits, price_per_million=price, models=tuple(models), direct=dict(direct), omniroute=dict(omni), retired=dict(retired), timeout_seconds=int(d.get("timeout_seconds") or 0))
+                            terms=terms, limits=limits, price_per_million=price, models=tuple(models), direct=dict(direct), omniroute=dict(omni), retired=dict(retired), timeout_seconds=int(d.get("timeout_seconds") or 0),
+                            owner_skip=dict(owner_skip))
     if not out:
         raise RegistryError(f"{path}: providers must name at least one provider")
+    _mark_auto_removed(out, Path(removed_path) if removed_path else p.parent / REMOVED_FILE)                    # ANSWERS-19/22: what the health run took off the approved list is not routed (it stays listed, and comes back when it answers)
     return Registry(providers=out, daily_usd=_num(budgets.get("daily_usd", 0), "budgets.daily_usd"), monthly_usd=_num(budgets.get("monthly_usd", 0), "budgets.monthly_usd"), pacing=pacing)

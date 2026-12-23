@@ -27,10 +27,37 @@ def key_missing(provider, environ):
     """AUDIT-FIX S08: True when the provider needs a key (credentials.env in ai_providers.yaml) and this run's environment holds none it can use: every name for a gateway provider (as gateway._credential
     reads them), any one of them for a direct provider (as the client set-up reads them), never for a keyless one. Only read, never changes routing."""
     names = tuple(provider.credential_env or ())
-    if not names or (provider.direct or {}).get("keyless"):
+    if not names or (provider.direct or {}).get("keyless") or getattr(provider, "owner_skip", None):          # ANSWERS-12: a provider the owner decided to skip (Cerebras: paid) is never "no key"
         return False
     have = [bool(str(environ.get(n, "") or "").strip()) for n in names]
     return not (any(have) if provider.direct else all(have))
+
+
+def owner_skip_status(provider):
+    """ANSWERS-12: 'skipped by owner (paid)' for a paid provider the owner decided not to use (Cerebras), else 'skipped by owner'."""
+    why = str((getattr(provider, "owner_skip", None) or {}).get("reason", "")).lower()
+    return "skipped by owner (paid)" if "paid" in why else "skipped by owner"
+
+
+def secret_lines(registry, environ=None):
+    """ANSWERS-12: the Provider health summary's secrets block, NAMES only (never a value): every EMPTY key secret of an enabled provider by its exact name, and every provider the owner decided to skip, said as
+    'skipped by owner (paid)' (never 'no key' or broken). A run given no AI secret at all cannot tell an empty secret from one it was not passed, and says so instead."""
+    environ = os.environ if environ is None else environ
+    given = any(str(environ.get(n, "") or "").strip() for p in registry.providers.values() for n in (p.credential_env or ()))
+    out = []
+    skipped = [p for p in registry.providers.values() if getattr(p, "owner_skip", None)]
+    for p in sorted(skipped, key=lambda p: p.id):
+        out.append(f"provider secrets: {' / '.join(p.credential_env) or p.id}: {owner_skip_status(p)} on {p.owner_skip.get('date', '?')} ({p.owner_skip.get('reason', '')[:120]}); not a missing key and not broken")
+    if not given:
+        out.append("provider secrets: not checked: this run was given no AI provider secret")
+        return out
+    empty = []
+    for p in sorted(registry.providers.values(), key=lambda p: p.id):
+        if p.enabled and not p.retired and p.id != "claude" and key_missing(p, environ):
+            empty += [f"{n} ({p.id})" for n in p.credential_env if not str(environ.get(n, "") or "").strip()]
+    out.append("provider secrets EMPTY in this run (names only; the provider is skipped until its secret is added): " + ", ".join(empty) if empty
+               else "provider secrets: every enabled provider's key secret is set in this run")
+    return out
 
 
 def rows(registry, usage, health_state, now, environ=None):
@@ -43,7 +70,8 @@ def rows(registry, usage, health_state, now, environ=None):
     keys_given = any(str(environ.get(n, "") or "").strip() for p in registry.providers.values() for n in (p.credential_env or ()))
     for pid, p in sorted(registry.providers.items(), key=lambda kv: (kv[0] != "claude", kv[0])):
         req_m, fail_m, spend_m = _month(usage, pid, now)
-        if not p.enabled and not req_m:
+        skip = getattr(p, "owner_skip", None) or {}
+        if not p.enabled and not req_m and not skip:                                          # ANSWERS-12: an owner-skipped provider keeps its row, so it reads "skipped by owner", not missing or broken
             continue
         today = usage.day(pid, now)
         entry = state.get(f"ai:{pid}|gateway") or state.get(f"{pid}|api") or {}
@@ -80,6 +108,9 @@ def rows(registry, usage, health_state, now, environ=None):
                     "resting_until": resting, "terms": p.terms.get("status", ""), "note": "; ".join(note)}
         if no_key and out[pid]["status"] == "ready":                                          # AUDIT-FIX S08: switched on, but its key secret is empty: it cannot be called, so it is not "ready"
             out[pid]["status"] = "no key"
+        if skip:                                                                              # ANSWERS-12: the owner's decision, said as such (never "no key", "off" or broken)
+            out[pid]["status"] = owner_skip_status(p)
+            out[pid]["note"] = f"skipped by owner on {skip.get('date', '?')}: {skip.get('reason', '')}; its key ({' / '.join(p.credential_env) or 'none'}) is deliberately not set and is not asked for"
     return out
 
 

@@ -135,6 +135,8 @@ def live_clients(registry, environ, gateway_dir, workdir, notes):
             notes.append("APPLICATION: the gateway is not built at " + str(gateway_dir))
         else:
             lock = gw.load_lock()
+            _mark = gw.read_mark(gateway_dir)                                                 # ANSWERS-15: the build this job's AI pool step chose, said in every run's notes
+            notes.append("NOTE: FreeLLMAPI version used in this run: " + (gw.version_text(_mark, _mark.get("source", "")) + f" (its probe {_mark.get('probe', '?')})" if _mark else "not recorded (the AI pool build step did not run its version probe in this job)"))
             config, report = gw.build_config(registry, environ, gw.baseline_from_inventory())
             notes.extend("SKIPPED: " + s["provider"] + ": no credential in the environment (" + s["reason"].split(": ", 1)[-1] + "), so it is not tried; add the secret or switch the provider off to remove this line" for s in report["skipped"])
             if report["keys"]:
@@ -226,8 +228,41 @@ def _fmt_rows(rows, keys):
     return "\n".join("  " + "  ".join(str(r[k]) for k in keys) for r in rows)
 
 
+def _gateway_step(args, store, now):
+    """ANSWERS-15: the AI pool's build step. probe: start the built FreeLLMAPI the way a run does; print the version actually used; remember it as the last known good build when it passes (exit 0) or say it failed
+    (exit 1, the build step then builds the fallback). fallback-ref: print GATEWAY_REF=<commit> of the build to fall back to (the last known good one, else the lock's pin)."""
+    shared = Path(store.data_dir) / "_shared"
+    try:
+        lock = gw.load_lock()
+    except (OSError, ValueError, gw.GatewayError) as exc:
+        print(f"FreeLLMAPI: ai/gateway.lock.json could not be read ({exc.__class__.__name__}); no fallback build can be named")
+        return 1
+    if getattr(args, "gateway_step", "probe") == "fallback-ref":
+        commit, why = gw.fallback_ref(shared, lock)
+        print(f"FreeLLMAPI fallback: {why}")
+        print(f"GATEWAY_REF={commit}")
+        return 0
+    source = getattr(args, "gateway_source", "latest") or "latest"
+    version = gw.built_version(args.gateway_dir, lock)
+    if not gw.env_ready(os.environ):
+        print(f"FreeLLMAPI version built in this run: {gw.version_text(version, source)}; NOT probed: FREEAPI_ENCRYPTION_KEY and FREEAPI_ADMIN_PASSWORD are not set in this job")
+        gw.write_mark(args.gateway_dir, version, source, False, "not probed (no gateway secrets)")
+        return 0
+    registry = reg_mod.load_registry(args.providers_config)
+    ok, detail = gw.probe_build(args.gateway_dir, lock, os.environ, registry, Path(args.workdir))
+    gw.write_mark(args.gateway_dir, version, source, ok, detail)
+    if ok:
+        wrote = gw.record_last_good(shared, version.get("tag", ""), version.get("commit", ""), now)
+        print(f"FreeLLMAPI version used in this run: {gw.version_text(version, source)}; probe PASSED ({detail})" + (f"; recorded as the last known good build (data/_shared/{gw.LAST_GOOD_FILE})" if wrote else ""))
+        return 0
+    print(f"FreeLLMAPI {gw.version_text(version, source)}: probe FAILED ({detail})" + ("; the last known good build is built instead" if source == "latest" else "; the pool may not start: Claude answers what the pool cannot (said in the run's own notes)"))
+    return 1
+
+
 def run_ai(args, store, health, now):
     action = args.action
+    if action == "gateway":
+        return _gateway_step(args, store, now)                                               # ANSWERS-15
     if action == "catalog":
         from . import catalog as cat
         registry, _ = load_all(args)
@@ -382,6 +417,8 @@ def all_providers_on(registry):
     """The same registry with every provider except Claude switched on, for the connection test only (nothing is written back): a provider the owner has not enabled yet can still be tried with its key."""
     import dataclasses
     for pid, p in list(registry.providers.items()):
+        if getattr(p, "owner_skip", None):
+            continue                                                                          # ANSWERS-12: an owner-skipped provider (Cerebras, paid) is never switched on, not even for the connection test
         if pid != "claude" and not p.enabled and p.terms.get("status") not in ("unverified", "declared_only") and not p.retired:
             registry.providers[pid] = dataclasses.replace(p, enabled=True)
     return registry
@@ -414,15 +451,31 @@ def _rank(args, lanes, router, usage, review, health, store, now, mode, notes):
     for n in notes:
         print("  " + n)
     only = {x.strip() for x in args.only.split(",") if x.strip()} or None
-    report = rk.run_ranking(router, lanes, jobs, now=now, runs=args.runs, only_providers=only, progress=lambda s: print(s, flush=True))
+    path = Path(store.data_dir) / "_shared" / rk.RANKINGS_FILE
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"jobs": {}}
+
+    def write(report):
+        merged = {**(previous.get("jobs") or {}), **{k: v for k, v in report.items() if v["ranking"]}}          # a job that measured nothing keeps its earlier measured order
+        rk.save(path, merged, now, retest=rk.retest_jobs(previous, report, now))                       # AUDIT-FIX C14: the retest's own lists are kept apart, so the health run can no longer erase them
+    so_far = {}
+
+    def on_job(name, entry):                                                                # ANSWERS-E2: each job is written (and the spending ledger saved) the moment it is measured
+        so_far[name] = entry
+        save_state(usage, review, health, store, mode)
+        if args.apply and entry.get("ranking"):
+            write(so_far)
+            print(f"AI rank: {name}: measured order written now ({len(so_far)} of {len(jobs)} job(s) done)", flush=True)
+    import time as _time
+    budget = float(getattr(args, "budget_minutes", 0) or 0)
+    deadline = _time.monotonic() + budget * 60 if budget > 0 else None
+    if deadline is not None:
+        print(f"AI rank: time budget {budget:g} minute(s): no new job is started after that; every job measured is written as soon as it is done")
+    report = rk.run_ranking(router, lanes, jobs, now=now, runs=args.runs, only_providers=only, progress=lambda s: print(s, flush=True), deadline=deadline, on_job=on_job)
     print(rk.format_report(report))
     save_state(usage, review, health, store, mode)
     measured = sum(job["routes_tried"] for job in report.values())
     if args.apply and measured:
-        path = Path(store.data_dir) / "_shared" / rk.RANKINGS_FILE
-        previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"jobs": {}}
-        merged = {**(previous.get("jobs") or {}), **{k: v for k, v in report.items() if v["ranking"]}}          # a job that measured nothing keeps its earlier measured order
-        rk.save(path, merged, now, retest=rk.retest_jobs(previous, report, now))                       # AUDIT-FIX C14: the retest's own lists are kept apart, so the health run can no longer erase them
+        write(report)
         print(f"AI rank: the measured order was written to {path} for: {', '.join(k for k, v in report.items() if v['ranking']) or 'no job'}")
     elif args.apply:
         print("AI rank: nothing could be measured (no provider answered), so no order was written and the seeded orders stay")
@@ -466,6 +519,9 @@ def _health(args, lanes, router, usage, review, health, store, now, mode, client
             result["message"] = (result["message"] + "; " + extra)[:240]
     for line in result["lines"]:
         print(line)
+    from . import sheetrows as _sr
+    for line in _sr.secret_lines(router.registry, os.environ):                                # ANSWERS-12: empty provider secrets by NAME, and Cerebras as skipped by owner (paid)
+        print("  " + line)
     print("AI health: wrote " + (", ".join(written) if written else "nothing"))
     if args.message_file:
         Path(args.message_file).write_text(result["message"] + "\n", encoding="utf-8")
