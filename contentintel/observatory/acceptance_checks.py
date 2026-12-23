@@ -12,6 +12,9 @@ from . import monitor, polite, readers
 from . import shopify as S
 from . import sitemaps as M
 
+import re as _re
+_PRODUCTS_FIRST = _re.compile(r"sitemap[_-]?products", _re.I)                                     # ANSWERS-20
+
 NEEDS = {("competitor_stores", "public_json"): "catalogue_walk", ("competitor_stores", "sitemap"): "read_sitemap", ("competitor_pages", "static_fetch"): "read_page",
          ("competitor_pages", "feed"): "read_feed", ("competitor_pages", "reader"): "read_via_reader", ("competitor_pages", "social_profile"): "read_social_profile"}
 
@@ -38,7 +41,7 @@ def make_checks(domain, settings, contact, now, *, client=None, reader_http=None
 
     def sitemap():
         c = get_client()
-        got = M.walk_sitemaps(c, M.default_candidates(base, c.sitemaps_from_robots(base + "/")), cfg)
+        got = M.walk_sitemaps(c, M.default_candidates(base, c.sitemaps_from_robots(base + "/")), cfg, prefer=_PRODUCTS_FIRST)          # ANSWERS-20: the product sitemap is read first (it read Shopify's 1-address agentic file: "read 1 address(es) from 2 sitemap file(s)")
         return len(got["urls"]), f"read {len(got['urls'])} address(es) from {len(got['files'])} sitemap file(s) of {domain}"
 
     def page():

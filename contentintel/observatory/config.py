@@ -71,13 +71,20 @@ def register_service(name, *, label="", channels=(), purposes=None, routes=None,
     Registering the same name again replaces it (so a repository can refine its entry)."""
     if not re.fullmatch(r"[a-z][a-z0-9_]{1,40}", name):
         raise ValueError(f"a service name is lowercase letters, digits and underscores: {name!r}")
-    SERVICE_REGISTRY[name] = {"label": label or name, "channels": tuple(channels), "purposes": tuple(purposes) if purposes is not None else (), "all_purposes": purposes is None, "routes": routes, "options": bool(options), "channel_default": bool(channel_default)}
+    SERVICE_REGISTRY[name] = {"label": label or name, "channels": tuple(channels), "purposes": tuple(purposes) if purposes is not None else (), "all_purposes": purposes is None, "routes": routes, "options": bool(options),
+                              "channel_default": bool(channel_default) if not isinstance(channel_default, dict) else True,
+                              "channel_defaults": {c: bool(channel_default.get(c, True)) for c in channels} if isinstance(channel_default, dict) else {}}          # ANSWERS-21: a default per channel (the guards: by class)
+
+
+def channel_default_for(spec, channel):
+    """ANSWERS-21: the default of one channel of a service: its own default when the service gives one per channel, else the service's single default."""
+    return (spec.get("channel_defaults") or {}).get(channel, spec.get("channel_default", True))
 
 
 register_service("scrapling", label="Scrapling (page reading, browser, request controls)", options=True)
 register_service("agent_reach", label="Agent-Reach (social and research channels through OpenCLI)", channels=AR_CHANNELS)
 register_service("search", label="Web search (Google-backed providers)", channels=SEARCH_PROVIDERS)
-GATEWAY_PROVIDERS = ("cloudflare", "cohere", "google", "groq", "kilo", "nvidia", "openrouter", "pollinations", "xkiro", "zhipu", "bazaarlink", "ovh", "aihorde", "requesty", "anyapi")          # the external free providers enabled in ai_providers.yaml (a test keeps this equal); Claude is the fallback and has no switch here
+GATEWAY_PROVIDERS = ("cloudflare", "cohere", "google", "groq", "kilo", "nvidia", "openrouter", "pollinations", "xkiro", "zhipu", "bazaarlink", "ovh", "aihorde", "requesty", "anyapi", "mistral", "siliconflow")          # the external free providers enabled in ai_providers.yaml (a test keeps this equal); Claude is the fallback and has no switch here. ANSWERS-12: + mistral, siliconflow (switched on 2026-12-22)
 
 
 def gateway_providers(path=None, known=GATEWAY_PROVIDERS):
@@ -100,7 +107,7 @@ register_service("ai_internal_data", label="AI Gateway: Internal data to each pr
 from .. import connections as _CONN
 from .. import guards as _GUARDS
 register_service("openverse", label="Openverse (licence-safe pictures and audio for briefs and drafts; the platform's own backup is Wikimedia Commons)")
-register_service("guards", label="Guards (each protection that could stop a request; OFF never blocks)", channels=tuple(_GUARDS.GUARDS), purposes=(), channel_default=_GUARDS.legacy())
+register_service("guards", label="Guards (each protection that could stop a request; OFF never blocks)", channels=tuple(_GUARDS.GUARDS), purposes=(), channel_default=_GUARDS.defaults())          # ANSWERS-21: destructive-protection ON, owner-decision OFF
 _CONN.load_declared()                                  # connections declared in connections_extra.yaml join the registry before the controls are generated
 register_service("connections", label="External connections (the repositories themselves)", channels=tuple(_CONN.CONNECTIONS))
 register_service("connection_routes", label="External connections: which route first", purposes=(), routes={"purposes": tuple(_CONN.CONNECTIONS), "choices": _CONN.ROUTES, "default": "external_first"})
@@ -122,7 +129,7 @@ def service_defaults():
     for name, spec in SERVICE_REGISTRY.items():
         entry = {"enabled": True, "use_for": {p: True for p in spec_purposes(spec)}}
         if spec["channels"]:
-            entry["channels"] = {c: spec.get("channel_default", True) for c in spec["channels"]}
+            entry["channels"] = {c: channel_default_for(spec, c) for c in spec["channels"]}          # ANSWERS-21
         if spec["routes"]:
             entry["routes"] = {p: route_default_for(spec, p) for p in route_purposes(spec)}
         if spec["options"]:

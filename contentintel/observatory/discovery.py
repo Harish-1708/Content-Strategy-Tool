@@ -161,7 +161,10 @@ def extract_entities(store, brand, now):
                     e["tiktok"] = e["tiktok"] or handle.lstrip("@")
             e["texts"].append(f"{rec.get('title', '')} {rec.get('text', '')}"[:300])
             e["last_seen"] = max(e["last_seen"], str(rec.get("last_seen") or batch.get("at") or ""))
-    for b in BM.clean_state(store.read_benchmarks(brand.slug) or {})["items"].values():
+    _not_rivals = _benchmark_not_rivals(store, brand)                                     # ANSWERS-11: a page set to skip (owner or checker) or checked as a cross-industry benchmark is not a competitor signal ("right competitors, not random stuff")
+    for _bkey, b in BM.clean_state(store.read_benchmarks(brand.slug) or {})["items"].items():
+        if _bkey in _not_rivals:
+            continue
         for nm in {b.get("name"), b.get("page_name")}:
             e = get(nm) if nm else None
             if e:
@@ -185,6 +188,22 @@ def extract_entities(store, brand, now):
 
 
 # ---- scoring ----------------------------------------------------------------------------------------------------------------------------------
+
+def _benchmark_not_rivals(store, brand, brands_dir="brands"):
+    """ANSWERS-11: the benchmark keys that must not count as a competitor signal: the owner's `skip` in research.yaml, the checker's auto-skips (while its switch is on) and pages it judged cross-industry benchmarks."""
+    from .. import benchmark_check as BC
+    try:
+        from ..research import load_brand_research
+        manual = load_brand_research(brand, root=brands_dir)["collect"]["ads"]["benchmark_pages"]
+    except Exception:                                                                    # noqa: BLE001 - no readable research file: no owner skips
+        manual = {}
+    checks = BC.load_checks(store.data_dir, brand.slug)
+    on = BC.check_fit_on()
+    out = BC.skip_keys(manual, checks, on)
+    if on:
+        out |= {k for k, e in checks.get("items", {}).items() if isinstance(e, dict) and e.get("kind") == "cross_industry"}
+    return out
+
 
 def score_entity(e, keywords):
     """(score 0-100, reasons) from the evidence, by a fixed rubric."""

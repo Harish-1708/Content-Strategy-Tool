@@ -1078,6 +1078,9 @@ def _controls(args, store, settings, brands, now):
     for n, item in enumerate(settings["services"]["scrapling"]["overrides"], start=1):
         print(f"  override {n}: {item['match']} -> " + (report.controls_summary({k: v for k, v in item.items() if k != 'match'}) or "no options"))
     print("Owner switches (observatory.yaml, access_controls): " + ", ".join(f"{k} {'on' if v else 'OFF'}" for k, v in on.items()))
+    from .. import guards as _G                                                                       # ANSWERS-21: every guard with its class and default
+    _G.configure(settings)
+    print(_G.summary_line())
     print(f"Pages are read by: {settings['engine']['pages']}. Politeness minimum pause {settings['politeness']['min_delay_seconds']}s; a challenge, 401/403 or 429 always rests the host, whatever is set.")
     for brand in brands:
         print(f"=== {brand.name} ===")

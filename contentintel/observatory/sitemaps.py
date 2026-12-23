@@ -82,8 +82,9 @@ def parse_sitemap(body, site_host, max_urls=50000):
     return {"kind": "urlset", "children": [], "urls": urls, "truncated": truncated}
 
 
-def walk_sitemaps(client, start_urls, settings):
-    """Read sitemaps and their children politely. Returns {'urls': {loc: {lastmod, cat}}, 'files': [...], 'truncated': bool, 'errors': [...]}."""
+def walk_sitemaps(client, start_urls, settings, prefer=None):
+    """Read sitemaps and their children politely. Returns {'urls': {loc: {lastmod, cat}}, 'files': [...], 'truncated': bool, 'errors': [...]}.
+    ANSWERS-20: `prefer` (a compiled pattern) reads the children it matches first (the weekly proof reads only 2 files, and Shopify now lists sitemap_agentic_discovery.xml, one address, first)."""
     cfg = settings["sitemaps"]
     host = (urlsplit(start_urls[0]).hostname or "").lower()
     queue, seen, files, errors, urls, truncated = list(start_urls), set(), [], [], {}, False
@@ -105,7 +106,10 @@ def walk_sitemaps(client, start_urls, settings):
             continue
         files.append({"url": url, "kind": parsed["kind"], "urls": len(parsed["urls"]), "children": len(parsed["children"])})
         truncated = truncated or parsed.get("truncated", False)
-        queue.extend(c for c in parsed["children"] if c not in seen)
+        kids = [c for c in parsed["children"] if c not in seen]
+        if prefer is not None:
+            kids = [c for c in kids if prefer.search(c)] + [c for c in kids if not prefer.search(c)]      # ANSWERS-20
+        queue.extend(kids)
         for entry in parsed["urls"]:
             if len(urls) >= cfg["max_urls"]:
                 truncated = True
