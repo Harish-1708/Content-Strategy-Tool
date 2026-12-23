@@ -7,7 +7,7 @@
       "term": "Swoveralls",
       "replace_with": "Defi Snacks",
       "snippet": "\"youtube search: IINDIEGOGO - Swoveralls 2.0 = Sweatpants + Overalls,",
-      "decision": "remove",
+      "decision": "removed",
       "rows": 16,
       "locations": [
         "items[0]",
@@ -44,7 +44,9 @@
         "ff5f5bbb0d68e62f",
         "06db6b7983b078b1",
         "5a43e89d20886a74"
-      ]
+      ],
+      "removed_rows": 16,
+      "removed_at": "2026-12-23T07:17Z"
     },
     {
       "file": "defi_snacks/research/collected.jsonl",
@@ -52,7 +54,7 @@
       "term": "Swoveralls",
       "replace_with": "Defi Snacks",
       "snippet": "a\": \"agent_reach\", \"handle\": \"Swoveralls\", \"item_id\": \"agent_reach_res",
-      "decision": "remove",
+      "decision": "removed",
       "rows": 2,
       "locations": [
         "line 12",
@@ -61,7 +63,9 @@
       "row_ids": [
         "068210ddbe601556",
         "27f635d9176cc363"
-      ]
+      ],
+      "removed_rows": 2,
+      "removed_at": "2026-12-23T07:17Z"
     }
   ]
 }

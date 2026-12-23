@@ -7,7 +7,7 @@
       "term": "Swoveralls",
       "replace_with": "DudeRobe",
       "snippet": "\"youtube search: IINDIEGOGO - Swoveralls 2.0 = Sweatpants + Overalls,",
-      "decision": "remove",
+      "decision": "removed",
       "rows": 16,
       "locations": [
         "items[3]",
@@ -44,7 +44,9 @@
         "28098de43f5ff457",
         "ff5f5bbb0d68e62f",
         "5a43e89d20886a74"
-      ]
+      ],
+      "removed_rows": 16,
+      "removed_at": "2026-12-23T07:17Z"
     },
     {
       "file": "duderobe/research/collected.jsonl",
@@ -52,7 +54,7 @@
       "term": "Swoveralls",
       "replace_with": "DudeRobe",
       "snippet": "a\": \"agent_reach\", \"handle\": \"Swoveralls\", \"item_id\": \"agent_reach_res",
-      "decision": "remove",
+      "decision": "removed",
       "rows": 2,
       "locations": [
         "line 11",
@@ -61,7 +63,9 @@
       "row_ids": [
         "0612b21b3334283f",
         "03a65ece07b7ac0b"
-      ]
+      ],
+      "removed_rows": 2,
+      "removed_at": "2026-12-23T07:17Z"
     },
     {
       "file": "duderobe/research/searches.jsonl",
