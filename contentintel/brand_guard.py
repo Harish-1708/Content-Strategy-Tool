@@ -47,7 +47,7 @@ def _pattern(term):
     return re.compile(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])", re.I)
 
 
-COUNTS = {"quarantined": 0, "applied": 0}                                                         # FOLLOW-UP 71 item 4: STRUCTURED counts set where each change happens (nothing is parsed back out of printed text)
+COUNTS = {"quarantined": 0, "applied": 0, "removed": 0, "refused": 0}          # ANSWERS-3: rows taken out by an approved `remove`, and `apply`/`remove` decisions refused (nothing changed)                                                         # FOLLOW-UP 71 item 4: STRUCTURED counts set where each change happens (nothing is parsed back out of printed text)
 SCANNED = {"files": 0}                                                                                  # FOLLOW-UP 70 item 4: how many files the last scan read (the summary line says it)
 
 
@@ -255,6 +255,77 @@ def correct(findings, data_dir="data"):
 
 
 PROPOSALS = "wrong_brand_proposals.json"
+DECISIONS = ("pending", "apply", "keep", "applied", "remove", "removed")                                # ANSWERS-3: `remove` (take out only the exact flagged rows) and its done state `removed`
+PROPOSALS_NOTE = ("set decision to remove (wrong brand: ONLY the rows listed in row_ids/locations are taken out of the file, count-checked, a copy of the original is kept as the run's artifact) "
+                  "or keep (a real competitor or inspiration mention: the file is left alone and no longer flagged). "
+                  "apply (replace the other brand's name across the whole file) is refused by owner decision 2026-12-22 unless BRAND_FIX_ALLOW_WHOLE_FILE_APPLY is true")          # ANSWERS-3
+ALLOW_APPLY_ENV = "BRAND_FIX_ALLOW_WHOLE_FILE_APPLY"                                                    # ANSWERS-3: owner switch; whole-file `apply` is refused unless it is true (Harish 2026-12-22: no apply-all route is wanted)
+
+
+def whole_file_apply_allowed():
+    """ANSWERS-3: the owner's switch for the old whole-file `apply`. Off unless the owner sets BRAND_FIX_ALLOW_WHOLE_FILE_APPLY=true (repository variable read by brand-fix.yml): his decision of 2026-12-22."""
+    return os.environ.get(ALLOW_APPLY_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _fingerprint(row_text):
+    import hashlib
+    return hashlib.sha256(row_text.encode("utf-8")).hexdigest()[:16]
+
+
+def _rows(path, text=None):
+    """ANSWERS-3: the rows of a data file, as (kind, rows, container): kind "jsonl" (rows = [(line_no from 1, line text)]), "json" (rows = [(index, canonical entry text)] of the ONE list that holds rows:
+    a top-level list, or the only list value of a top-level object that holds matches), or None when the file has no rows this code can take out one by one."""
+    p = Path(path)
+    text = p.read_text(encoding="utf-8") if text is None else text
+    if p.suffix == ".jsonl":
+        return "jsonl", [(i + 1, line) for i, line in enumerate(text.split("\n")) if line.strip()], None
+    if p.suffix == ".json":
+        try:
+            doc = json.loads(text)
+        except ValueError:
+            return None, [], None
+        if isinstance(doc, list):
+            return "json", [(i, json.dumps(e, ensure_ascii=False, sort_keys=True)) for i, e in enumerate(doc)], None
+        if isinstance(doc, dict):
+            lists = [k for k, v in doc.items() if isinstance(v, list)]
+            return "json", lists, doc
+    return None, [], None
+
+
+def _matches(path, term, text=None):
+    """ANSWERS-3: (kind, key, [(location, fingerprint)], problem) for the rows of `path` that name `term`. key is the json list's name (None for a jsonl file or a top-level list).
+    problem is a sentence when the term is ALSO named outside every row (or in more than one list), so removing rows could not clean the file: then nothing may be removed."""
+    p = Path(path)
+    text = p.read_text(encoding="utf-8") if text is None else text
+    pat = _pattern(term)
+    kind, rows, doc = _rows(p, text)
+    if kind == "jsonl":
+        return kind, None, [(n, _fingerprint(line)) for n, line in rows if pat.search(line)], None
+    if kind == "json" and doc is None:
+        return kind, None, [(i, _fingerprint(t)) for i, t in rows if pat.search(t)], None
+    if kind == "json":
+        holding = [k for k in rows if any(pat.search(json.dumps(e, ensure_ascii=False)) for e in doc[k])]
+        rest = {k: v for k, v in doc.items() if k not in holding}
+        if len(holding) > 1:
+            return kind, None, [], f"{term!r} is named in more than one list ({', '.join(holding)}): ambiguous"
+        if pat.search(json.dumps(rest, ensure_ascii=False)):
+            return kind, None, [], f"{term!r} is also named outside the list entries"
+        if not holding:
+            return kind, None, [], None
+        key = holding[0]
+        return kind, key, [(i, _fingerprint(json.dumps(e, ensure_ascii=False, sort_keys=True))) for i, e in enumerate(doc[key]) if pat.search(json.dumps(e, ensure_ascii=False))], None
+    return None, None, [], "this file has no rows that can be taken out one by one (only .jsonl lines and .json list entries can)"
+
+
+def _row_record(path, term):
+    """ANSWERS-3: what a proposal records about the flagged rows: rows (count), locations (jsonl line numbers from 1, or "<list>[index]" for json entries) and row_ids (fingerprints)."""
+    try:
+        kind, key, found, problem = _matches(path, term)
+    except OSError:
+        return {}
+    if problem:
+        return {"rows": 0, "locations": [], "row_ids": [], "rows_note": problem}
+    return {"rows": len(found), "locations": [(f"line {n}" if kind == "jsonl" else (f"{key}[{n}]" if key else f"[{n}]")) for n, _fp in found], "row_ids": [fp for _n, fp in found]}
 
 
 def _own_name(brands_dir, slug):
@@ -277,12 +348,17 @@ def propose(findings, data_dir="data", brands_dir="brands"):
         rows = []
         for f, other, t, snip in by.get(slug, []):
             prev = old.get((f, t), {})
-            rows.append({"file": f, "names_brand": other, "term": t, "replace_with": _own_name(brands_dir, slug), "snippet": snip, "decision": prev.get("decision", "pending") if prev.get("decision") in ("pending", "apply", "keep", "applied") else "pending"})
-        for (f, t), r in old.items():                                                                       # a decided file that no longer shows up as a finding stays on record (applied / keep)
-            if r.get("decision") in ("keep", "applied") and not any(x["file"] == f and x["term"] == t for x in rows):
+            row = {"file": f, "names_brand": other, "term": t, "replace_with": _own_name(brands_dir, slug), "snippet": snip, "decision": prev.get("decision", "pending") if prev.get("decision") in DECISIONS else "pending"}
+            if row["decision"] == "remove" and prev.get("row_ids"):                                       # ANSWERS-3: the rows the owner approved for removal are never refreshed under that approval (a new row needs a new look)
+                row.update({k: prev[k] for k in ("rows", "row_ids", "locations") if k in prev})
+            else:
+                row.update(_row_record(Path(data_dir) / f, t))                                            # ANSWERS-3: how many rows (jsonl lines / json list entries) name the term, where, and a fingerprint of each, so `remove` takes out exactly these and is count-checked
+            rows.append(row)
+        for (f, t), r in old.items():                                                                       # a decided file that no longer shows up as a finding stays on record (applied / keep / removed)
+            if r.get("decision") in ("keep", "applied", "removed", "remove") and not any(x["file"] == f and x["term"] == t for x in rows):          # ANSWERS-3: a removed (or approved-for-removal) row stays on record too
                 rows.append(r)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"note": "set decision to apply (wrong brand: the file is rewritten, a copy of the original is kept next to it) or keep (a real competitor or inspiration mention: the file is left alone and no longer flagged)", "proposals": rows}, indent=2), encoding="utf-8")
+        path.write_text(json.dumps({"note": PROPOSALS_NOTE, "proposals": rows}, indent=2), encoding="utf-8")
         written.append(str(path))
     return written
 
@@ -303,6 +379,11 @@ def apply_approved(data_dir="data", brands_dir="brands"):
             if r.get("decision") != "apply":
                 continue
             f = Path(data_dir) / r["file"]
+            if not whole_file_apply_allowed():                                                       # ANSWERS-3: owner decision 2026-12-22: `apply` (whole-file name replacement) is refused; the decision is treated as pending and nothing is changed
+                COUNTS["refused"] += 1
+                out.append(f"brand-fix REFUSED: {slug}: {r['file']}: decision `apply` would replace {r['term']!r} with {r.get('replace_with')!r} across the WHOLE file, which can make the data say false things; "
+                           f"whole-file apply is off by owner decision ({ALLOW_APPLY_ENV} is not true). Treated as pending; nothing changed. Set decision to remove (takes out only the flagged rows) or keep.")
+                continue
             if not r.get("replace_with"):
                 out.append(f"brand-fix: {slug}: {r['file']}: no own brand name to put in place of {r['term']!r}; skipped")
                 continue
@@ -329,6 +410,103 @@ def apply_approved(data_dir="data", brands_dir="brands"):
     return out or ["brand-fix: no proposal is set to apply (pending and keep are never touched)"]
 
 
+def remove_approved(data_dir="data", brands_dir="brands"):
+    """ANSWERS-3 (owner decision 2026-12-22, C01/C24): take out ONLY the rows a person approved with decision "remove": the exact jsonl lines / json list entries recorded in the proposal (row_ids), nothing else.
+    Count-checked: when the rows that name the term now are not exactly the recorded ones (another count, a changed row, a match outside the rows, an ambiguous list) it is REFUSED and the file is not touched.
+    A copy of the original goes to brand-fix-backups/ (the run's artifact) first; after writing, the file is read back and every other row is checked unchanged. The proposal becomes "removed" with the count and time. Returns the report lines."""
+    import datetime as _dt
+    from collections import Counter
+    out = []
+    for path in sorted(Path(data_dir).glob(f"*/{PROPOSALS}")):
+        slug = path.parent.name
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        changed = False
+        for r in doc.get("proposals", []):
+            if r.get("decision") != "remove":
+                continue
+            f = Path(data_dir) / r["file"]
+            where = f"brand-fix: {slug}: {r['file']}"
+            want = list(r.get("row_ids") or [])
+            if not want or not isinstance(r.get("rows"), int) or r["rows"] != len(want):
+                COUNTS["refused"] += 1
+                out.append(f"{where}: REFUSED remove: the proposal records no exact rows (rows/row_ids); run Brand fix once with write_proposals ticked to record them (the decision stays remove); nothing changed")
+                continue
+            try:
+                text = f.read_text(encoding="utf-8")
+                kind, key, found, problem = _matches(f, r["term"], text)
+            except OSError:
+                COUNTS["refused"] += 1
+                out.append(f"{where}: REFUSED remove: the file could not be read; nothing changed")
+                continue
+            if problem or Counter(fp for _n, fp in found) != Counter(want):
+                COUNTS["refused"] += 1
+                why = problem or f"{len(found)} row(s) name {r['term']!r} now, the proposal recorded {len(want)} (or a recorded row changed)"
+                out.append(f"{where}: REFUSED remove: {why}; this does not match what was approved, so nothing changed")
+                continue
+            drop = {n for n, _fp in found}
+            if kind == "jsonl":
+                lines_in = text.split("\n")
+                kept_lines = [line for i, line in enumerate(lines_in) if (i + 1) not in drop]
+                new_text = "\n".join(kept_lines)
+                before_other = [line for i, line in enumerate(lines_in) if (i + 1) not in drop and line.strip()]
+            else:
+                obj = json.loads(text)
+                lst = obj if key is None else obj[key]
+                before_other = [json.dumps(e, ensure_ascii=False, sort_keys=True) for i, e in enumerate(lst) if i not in drop]
+                kept_list = [e for i, e in enumerate(lst) if i not in drop]
+                if key is None:
+                    obj = kept_list
+                else:
+                    obj[key] = kept_list
+                indent = 1 if text.startswith(("{\n \"", "[\n {", "[\n \"")) else 2
+                new_text = json.dumps(obj, ensure_ascii=False, indent=indent)
+            backup = _backup_path(f, data_dir)
+            backup.write_text(text, encoding="utf-8")
+            f.write_text(new_text, encoding="utf-8")
+            _k, _key, after_found, _p = _matches(f, r["term"])
+            after_kind, after_rows, after_doc = _rows(f)
+            if after_kind == "jsonl":
+                after_other = [t for _n, t in after_rows]
+            elif after_doc is None:
+                after_other = [t for _n, t in after_rows]
+            else:
+                after_other = [json.dumps(e, ensure_ascii=False, sort_keys=True) for e in after_doc[key]]
+            if after_found or after_other != before_other:                                             # read back: the flagged rows are gone and every other row is exactly as it was; otherwise the original is put back
+                f.write_text(text, encoding="utf-8")
+                COUNTS["refused"] += 1
+                out.append(f"{where}: REFUSED remove: the read-back did not match (other rows would change); the original was put back; nothing changed")
+                continue
+            r.update({"decision": "removed", "removed_rows": len(drop), "removed_at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")})
+            COUNTS["removed"] += len(drop)
+            changed = True
+            out.append(f"brand-fix REMOVED: {slug}: {r['file']}: {len(drop)} row(s) naming {r['term']!r} removed ({', '.join(r.get('locations') or [])}); {len(before_other)} other row(s) kept unchanged (0 touched); "
+                       f"the original is kept as {backup} (outside data/, kept as this run's artifact)")
+        if changed:
+            path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+    return out or ["brand-fix: no proposal is set to remove (pending and keep are never touched)"]
+
+
+def pending_lines(data_dir="data"):
+    """ANSWERS-3 (W06): one line per proposal still waiting for a decision (pending, or an `apply` that is refused and so treated as pending), with the file, the rows and where they are, so every run Summary names them until they are decided."""
+    out = []
+    for path in sorted(Path(data_dir).glob(f"*/{PROPOSALS}")):
+        try:
+            props = json.loads(path.read_text(encoding="utf-8")).get("proposals", [])
+        except (OSError, ValueError, AttributeError):
+            continue
+        for r in props:
+            dec = r.get("decision")
+            if dec == "pending" or (dec == "apply" and not whole_file_apply_allowed()):
+                rec = _row_record(Path(data_dir) / r.get("file", ""), r.get("term", "")) if r.get("file") and r.get("term") else {}
+                locs = ", ".join(rec.get("locations") or []) or "no row names it now"
+                out.append(f"wrong-brand PENDING: {path.parent.name}: data/{r.get('file')}: {rec.get('rows', 0)} row(s) naming {r.get('term')!r} at {locs}; decision {dec}"
+                           + (" (refused: whole-file apply is off)" if dec == "apply" else "") + " -> set remove (take out exactly these rows) or keep")
+    return out
+
+
 def kept(data_dir="data"):
     """{(slug, file, term)} the person decided to keep: those findings are not raised again."""
     out = set()
@@ -350,17 +528,18 @@ def lines(findings, brands_dir="brands"):
     return out
 
 
-def summary_line(brands, scanned, found, quarantined, applied, pending):
+def summary_line(brands, scanned, found, quarantined, applied, pending, removed=0, refused=0):
     """FOLLOW-UP 70 item 4: the one line a scheduled run is read by."""
     return (f"wrong-brand monitor SUMMARY: {brands} brand(s) scanned over {scanned} file(s); {found} foreign or wrong-brand row(s) found" + (" (proposals written, nothing deleted)" if found else " (none)")
-            + f"; {quarantined} quarantined by the fix this run; approved proposals: {applied} applied, {pending} still waiting for your decision")
+            + f"; {quarantined} quarantined by the fix this run; approved proposals: {applied} applied, {pending} still waiting for your decision"
+            + (f"; {removed} exact row(s) removed by approved remove" if removed else "") + (f"; {refused} decision(s) refused (nothing changed)" if refused else ""))          # ANSWERS-3
 
 
 def _pending(data_dir):
     n = 0
     for path in Path(data_dir).glob(f"*/{PROPOSALS}"):
         try:
-            n += sum(1 for r in json.loads(path.read_text(encoding="utf-8")).get("proposals", []) if r.get("decision") == "pending")
+            n += sum(1 for r in json.loads(path.read_text(encoding="utf-8")).get("proposals", []) if r.get("decision") == "pending" or (r.get("decision") == "apply" and not whole_file_apply_allowed()))          # ANSWERS-3: a refused apply is waiting too
         except (OSError, ValueError):
             continue
     return n
@@ -369,10 +548,11 @@ def _pending(data_dir):
 def run(data_dir="data", brands_dir="brands", fix_it=False, apply=False, write=False):
     """FOLLOW-UP 71 item 4: the whole monitor as ONE call that returns STRUCTURED counts (a dict), never text to parse: {'brands', 'files', 'found', 'quarantined', 'applied', 'pending', 'lines', 'findings'}.
     FOLLOW-UP 73 item 4: the DEFAULT call is READ-ONLY (fix_it=False, apply=False, write=False): it scans and counts and changes nothing. Rows move only with fix_it, the owner's approved proposals apply only with apply, and the flags and proposal files are written only with write: each an explicit act. What the live workflows (Collect, Brief, Sheets, Sync) and the audit use."""
-    COUNTS["quarantined"] = COUNTS["applied"] = 0
+    COUNTS["quarantined"] = COUNTS["applied"] = COUNTS["removed"] = COUNTS["refused"] = 0
     lines_out = []
     if apply:
         lines_out += apply_approved(data_dir, brands_dir)                                           # the owner's own approval is the act; nothing else writes here
+        lines_out += remove_approved(data_dir, brands_dir)                                          # ANSWERS-3: an approved `remove` takes out only the exact recorded rows (same apply_approved path of Brand fix)
     if fix_it:
         lines_out += fix(data_dir, brands_dir)
     fnd = scan(data_dir, brands_dir)
@@ -386,7 +566,9 @@ def run(data_dir="data", brands_dir="brands", fix_it=False, apply=False, write=F
         propose(fnd, data_dir, brands_dir)
     lines_out += lines(fnd, brands_dir)
     lines_out += new_lines(fnd, new, allowed)
+    lines_out += pending_lines(data_dir)                                                            # ANSWERS-3 (W06): every waiting row is named with its file and location in the run Summary until it is decided
     return {"brands": len(brand_terms(brands_dir)), "files": SCANNED["files"], "found": len(fnd), "quarantined": COUNTS["quarantined"], "applied": COUNTS["applied"], "pending": _pending(data_dir),
+            "removed": COUNTS["removed"], "refused": COUNTS["refused"],
             "lines": lines_out, "findings": fnd, "new": len(new), "new_findings": new, "allowed": allowed}
 
 
@@ -411,7 +593,7 @@ def new_lines(findings, new, allowed):
     for slug, f, other, t, _snip in new:
         out.append(f"wrong-brand NEW: {slug}: {f} names {other} ({t!r})")
     if len(findings) > len(new):
-        out.append(f"::warning::wrong-brand monitor: {len(findings) - len(new)} finding(s) already recorded and waiting for your apply/keep decision in data/<brand>/{PROPOSALS} (known, so they do not turn the read-only monitor red)")
+        out.append(f"::warning::wrong-brand monitor: {len(findings) - len(new)} finding(s) already recorded and waiting for your remove/keep decision in data/<brand>/{PROPOSALS} (known, so they do not turn the read-only monitor red)")
     for slug, f, other, t, snip in allowed:
         out.append(f"competitor mention (allowed): {slug}: {f} names {other} ({t!r}) in competitor context: ...{snip}...")
     return out
@@ -443,11 +625,15 @@ def main(argv=None):
     r = run(data_dir, brands_dir, fix_it=autofix and not readonly, apply=apply and not readonly, write=(autofix or propose_flag) and not readonly)          # FOLLOW-UP 73 item 4: the flags and proposals are written only with --fix; a scheduled run (--apply-approved alone) never creates or empties one
     for line in r["lines"]:
         print(line)
-    print(summary_line(r["brands"], r["files"], r["found"], r["quarantined"], r["applied"], r["pending"]))
+    print(summary_line(r["brands"], r["files"], r["found"], r["quarantined"], r["applied"], r["pending"], r["removed"], r["refused"]))
+    note_file = os.environ.get("BRAND_FIX_COMMIT_NOTE", "").strip()
+    if note_file and r["removed"]:                                                                  # ANSWERS-3: the save commit is named by what it removed (the Brand fix workflow reads this file)
+        files = [ln.split(": ", 3)[2] for ln in r["lines"] if ln.startswith("brand-fix REMOVED: ")]
+        Path(note_file).write_text(f"removed {r['removed']} wrong-brand row(s) (count-checked, 0 other rows touched) from {len(files)} file(s): {', '.join(files)}", encoding="utf-8")
     if r["found"] and not readonly and not (autofix or propose_flag):
         print(f"brand-fix: {r['found']} finding(s) counted; NO proposal or flag was written (a default run changes nothing): run it by hand with write_proposals ticked (--propose) to write the proposals, or move_rows (--fix) to also move the rows")
     elif r["found"] and not readonly:
-        print(f"brand-fix: {r['found']} proposal(s) written to data/<brand>/{PROPOSALS} as pending: set decision to apply or keep in GitHub's editor, then run the monitor with --apply-approved (nothing is rewritten until then)")
+        print(f"brand-fix: {r['found']} proposal(s) written to data/<brand>/{PROPOSALS} as pending: set decision to remove (only the flagged rows go) or keep in GitHub's editor, then run the monitor with --apply-approved (nothing is changed until then)")          # ANSWERS-3
     if new_only:
         print(f"wrong-brand monitor: exit is red only for a NEW finding (read-only or BRAND_GUARD_NEW_ONLY): {r['new']} new, {r['found'] - r['new']} already recorded")
         return 1 if r["new"] else 0

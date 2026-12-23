@@ -344,6 +344,42 @@ class Registry:
         """{section: text} of what the owner has approved: the only thing a downstream skill may treat as canon."""
         return {e["section"]: e["text"] for e in self.state()["canon"].values() if e["status"] == "approved"}
 
+    # ANSWERS-8 (Harish, 22 Dec 2026: canon has to be dynamic, decisions can change and the tool must follow): the canon's VERSION and HISTORY, read from the append-only log on every call (never frozen).
+    CANON_EVENTS = ("canon_proposed", "canon_superseded", "canon_auto", "canon_decided")
+
+    def canon_history(self, section=None):
+        """ANSWERS-8: every canon event in log order, [{n, at, event, id, section, by, status_after}]: proposed, approved automatically, approved or rejected by the owner, superseded. Nothing is ever removed;
+        an owner's later flip is a new line. `section` keeps one section's history."""
+        sections, out = {}, []
+        for e in self._events:
+            if e.get("kind") not in self.CANON_EVENTS or (e["kind"] == "canon_decided" and e.get("actor") != OWNER) or (e["kind"] in ("canon_auto", "canon_superseded") and e.get("actor") != TOOL):
+                continue                                                                        # an event the replay ignores (a decision that is not the owner's) is not part of the canon's history either
+            if e["kind"] == "canon_proposed":
+                sections[e.get("id")] = e.get("section", "")
+            sec = sections.get(e.get("id"), "")
+            if section is not None and sec != section:
+                continue
+            what = {"canon_proposed": "proposed", "canon_superseded": "superseded", "canon_auto": "approved automatically", "canon_decided": str(e.get("decision") or "") + " by the owner"}[e["kind"]]
+            out.append({"n": e.get("n"), "at": e.get("at", ""), "event": what, "id": e.get("id", ""), "section": sec, "by": "owner" if e.get("actor") == OWNER else "tool"})
+        return out
+
+    def canon_version(self):
+        """ANSWERS-8: {version, digest, decisions, approved: {section: id}, waiting: [sections], history: n}. version counts every canon event in the log, so ANY change (a new proposal, an automatic
+        approval, an owner's approval, rejection or later flip) makes a new version; digest is a short hash of the approved texts, so two runs that used the same canon show the same digest."""
+        state = self.state()["canon"]
+        hist = self.canon_history()
+        approved = dict((e["section"], e["id"]) for e in state.values() if e["status"] == "approved")
+        texts = json.dumps(sorted((e["section"], " ".join(e["text"].split())) for e in state.values() if e["status"] == "approved"), ensure_ascii=False)
+        waiting = sorted({e["section"] for e in state.values() if e["status"] == "proposed"})          # a section with a proposal the owner has not decided (also one that would replace an approved text)
+        return {"version": len(hist), "digest": hashlib.sha256(texts.encode("utf-8")).hexdigest()[:12], "decisions": sum(1 for h in hist if h["event"] != "proposed" and h["event"] != "superseded"),
+                "approved": approved, "waiting": waiting, "history": len(hist)}
+
+    def version_line(self, slug=None):
+        """ANSWERS-8: one plain line for a run summary: the canon version this run reads, what is approved and which sections still wait for the owner."""
+        v = self.canon_version()
+        return (f"{slug or self.brand}: CANON VERSION v{v['version']} (approved texts {v['digest']}): {len(v['approved'])} section(s) approved, {len(v['waiting'])} waiting for the owner"
+                + (f" ({', '.join(v['waiting'])})" if v["waiting"] else "") + f"; {v['decisions']} decision(s) in its history; read live from data/{self.brand}/registry/events.ndjson on this run, so a decision made since the last run counts now")
+
     # ---- the claims ledger ----------------------------------------------------------------------------------
     def add_claim(self, text, category, status, source, reason, actor, at):
         if category not in CATEGORIES or status not in CLAIM_STATUSES:

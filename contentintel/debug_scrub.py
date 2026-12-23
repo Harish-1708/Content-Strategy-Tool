@@ -1,0 +1,297 @@
+"""ANSWERS-14 (owner decision 22 Dec 2026, answers.md item 14: the repository stays PUBLIC, so its run artifacts can be downloaded by anyone signed in to GitHub): every page sample, log and JSON file that a run
+keeps in its `debug` folder is scrubbed BEFORE it is uploaded as an artifact. Cookie and Set-Cookie values, session ids, CSRF/auth/access/refresh tokens, bearer tokens, JWTs, password fields, API keys,
+e-mail addresses and the VALUES of this run's own secrets (and of the cookies inside a stored login session secret) are replaced by [REDACTED...] markers; names stay, so a sample is still diagnosable.
+
+ANSWERS-14 follow-up (22 Dec 2026 night, after the real Collect #125 and Acceptance #62 debug artifacts were checked): a logged-out Instagram "Continue as" page carried the dummy account's
+name and profile picture, and a one-tap login form value (form fields written as {"name": ..., "value": ...}), none of which the first scrub caught. Now: form name/value pairs with a secret-looking
+name, one-tap login values (crypted_string, ucid, nonce), profile-picture addresses, and every ACCOUNT NAME the page itself shows as the signed-in or saved account (the account chooser's
+"Continue as", the viewer's user name) or this run's own *_USERNAME secrets are replaced too. Owner switches (browser.yaml `debug_scrub:`, all ON): redact_account_names,
+mask_account_in_pictures (the browser blurs the account's name and picture on the page just for the debug picture, then puts the page back) and leave_out_unmasked_account_pictures (a picture of a page
+that shows the account, which was not masked, is LEFT OUT of the artifact and named).
+
+Pictures and videos (.png, .jpg, ...) cannot be scrubbed as text: they are kept and COUNTED, and the line says so (except the account pictures above). A file that is neither a picture nor readable text cannot be checked, so it is LEFT OUT of the
+artifact (deleted from the folder) and named: nothing goes out unchecked. The scrub never changes the stealth layer and never stops a run.
+
+Used by the workflows right before each debug upload: `python -m contentintel.debug_scrub debug` (Collect, Acceptance, Request; Stage tools for debug/engine-proof), and by the debug writers in code
+(browser.Browser.screenshot, session_live.debug_evidence) through scrub_text()."""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+MEDIA = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".mp4", ".webm", ".mov", ".mp3", ".wav", ".m4a", ".ogg", ".pdf"}
+# key names whose VALUE is a secret wherever they appear as a JSON key, a key=value pair, a header or a form field
+SECRET_KEYS = (r"csrf[_-]?token|csrftoken|csrfmiddlewaretoken|x-csrftoken|xsrf[_-]?token|_xsrf|fb_dtsg|jazoest|lsd|access[_-]?token|refresh[_-]?token|id[_-]?token|auth[_-]?token|authenticity_token|"
+               r"authorization|session[_-]?id|sessionid|session[_-]?token|sessid|phpsessid|jsessionid|ds_user_id|ig_did|x-ig-www-claim|datr|c_user|li_at|ct0|twid|auth_token|"
+               r"password|passwd|pwd|pass|secret|client[_-]?secret|api[_-]?key|apikey|x-api-key|private[_-]?key|token|"
+               r"crypted_string|ucid|login_nonce|nonce|enc_password|encrypted_password")          # ANSWERS-14 follow-up: the one-tap login values of a saved-account page
+_JSON_KV = re.compile(r'(?P<k>["\'](?:' + SECRET_KEYS + r')["\']\s*:\s*)(?P<q>["\'])(?P<v>[^"\']{1,4000})(?P=q)', re.I)
+_QS_KV = re.compile(r'(?P<k>(?<![A-Za-z0-9_-])(?:' + SECRET_KEYS + r')=)(?P<v>[^&\s"\'<>;]{3,})', re.I)
+_HEADER = re.compile(r'(?P<k>(?:^|\n)\s*(?:set-cookie|cookie|authorization|x-csrftoken|x-ig-www-claim)\s*:\s*)(?P<v>[^\n]+)', re.I)
+_INPUT = re.compile(r'(?P<k><input[^>]*?name=["\'](?:' + SECRET_KEYS + r')["\'][^>]*?value=)(?P<q>["\'])(?P<v>[^"\']*)(?P=q)', re.I)
+_INPUT_REV = re.compile(r'(?P<k><input[^>]*?value=)(?P<q>["\'])(?P<v>[^"\']*)(?P=q)(?P<t>[^>]*?name=["\'](?:' + SECRET_KEYS + r')["\'])', re.I)
+_NV_PAIR = re.compile(r'(?P<k>\{\s*["\'](?:name|key)["\']\s*:\s*["\'](?:' + SECRET_KEYS + r')["\']\s*,\s*["\']value["\']\s*:\s*)(?P<q>["\'])(?P<v>[^"\']*)(?P=q)', re.I)          # ANSWERS-14 follow-up: {"name": "lsd", "value": "..."}
+_PROFILE_PIC_KV = re.compile(r'(?P<k>["\'](?:profile_pic(?:ture)?(?:_url(?:_hd)?)?|profilePic(?:ture|Url)?|avatar(?:_?url|Thumb|Medium|Larger)?)["\']\s*:\s*(?:\{\s*["\'](?:uri|url)["\']\s*:\s*)?)(?P<q>["\'])(?P<v>https?:[^"\']{6,4000})(?P=q)', re.I)
+_AVATAR_URL = re.compile(r'https?:(?:\\?/){2}[^\s"\'<>]*?(?:-19(?:\\?/)|/t1\.30497-1/|/t39\.30808-1/|tiktokcdn[^\s"\'<>]*?avt-)[^\s"\'<>]*', re.I)          # profile pictures (Instagram -19, Facebook profile, TikTok avt-)
+# ANSWERS-14 follow-up: where a page names the account it is signed in as, or the saved account it offers ("Continue as"), as seen in the real Collect #125 page sample
+_ACCOUNT_NAME = (
+    re.compile(r'"aymh_user_fields"\s*:\s*\{[^{}]{0,3000}?"(?:name|username)"\s*:\s*"(?P<n>[^"\\]{2,80})"'),
+    re.compile(r'aria-label="Continue as (?P<n>[^"<>]{2,80})"'),
+    re.compile(r'aria-label="Continue (?P<n>[A-Za-z0-9._]{2,40})"'),
+    re.compile(r'>\s*Continue as (?P<n>[^<>]{2,80}?)\s*<'),
+    re.compile(r'"viewer"\s*:\s*\{[^{}]{0,2000}?"username"\s*:\s*"(?P<n>[^"\\]{2,80})"'),
+    re.compile(r'"(?:logged_in_user|current_user|viewer_user)"\s*:\s*\{[^{}]{0,2000}?"(?:username|full_name)"\s*:\s*"(?P<n>[^"\\]{2,80})"'),
+)
+_NOT_A_NAME = {"with", "to", "using", "reading", "as", "guest", "anyway", "null", "undefined", "false", "true", "instagram", "facebook", "tiktok", "google"}
+PICTURE_DEFAULTS = {"redact_account_names": True, "mask_account_in_pictures": True, "leave_out_unmasked_account_pictures": True}          # ANSWERS-14 follow-up: owner switches, all ON (browser.yaml debug_scrub:)
+_BEARER = re.compile(r'(?i)\b(bearer|basic)\s+[A-Za-z0-9._~+/=-]{12,}')
+_JWT = re.compile(r'\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{6,}')
+_EMAIL = re.compile(r'(?<![\w.%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b')
+_NOT_SECRET_FIELDS = {"name", "domain", "path", "samesite", "expires", "expiry", "httponly", "secure", "hostonly", "session", "storeid", "id", "platform", "captured_at", "origin", "url"}
+_SECRET_ENV = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|SESSION|COOKIE|CREDENTIAL|_B64|_JSON|AUTH|_USERNAME)", re.I)
+
+
+def _session_values(raw):
+    """The cookie/token VALUES inside a stored login session secret (base64 JSON, or a Netscape/Header cookie text)."""
+    out = set()
+    for text in (raw, _b64(raw)):
+        if not text:
+            continue
+        try:
+            doc = json.loads(text)
+        except ValueError:
+            doc = None
+        if doc is not None:
+            stack = [doc]
+            while stack:
+                cur = stack.pop()
+                if isinstance(cur, dict):
+                    stack.extend(v for k, v in cur.items() if str(k).lower() not in _NOT_SECRET_FIELDS)          # a cookie's name, domain or path is not secret (redacting it would hide the name too)
+                elif isinstance(cur, list):
+                    stack.extend(cur)
+                elif isinstance(cur, str) and len(cur) >= 8:
+                    out.add(cur)
+        else:
+            for part in re.split(r"[;\n\t]", text):
+                if "=" in part:
+                    v = part.split("=", 1)[1].strip()
+                    if len(v) >= 8:
+                        out.add(v)
+    return out
+
+
+def _b64(raw):
+    try:
+        return base64.b64decode(str(raw).strip() + "===", validate=False).decode("utf-8")
+    except Exception:                                                                             # noqa: BLE001 - not base64: nothing to add
+        return ""
+
+
+def secret_values(environ=None):
+    """{value: secret NAME} for every secret-looking environment variable of this run (8 characters or more), and the cookie values inside the stored session secrets. Names only are ever printed."""
+    env = os.environ if environ is None else environ
+    out = {}
+    for name, value in env.items():
+        if not value or not _SECRET_ENV.search(name) or name in ("GITHUB_TOKEN_SCOPES",):
+            continue
+        if len(value) >= 8 or (name.endswith("_USERNAME") and len(value) >= 5):                  # the dummy account's user name is redacted too
+            out[value] = name
+        if name.endswith(("_SESSION_B64", "_SESSION", "_COOKIES", "_LOGIN_SESSION")):
+            for v in _session_values(value):
+                out.setdefault(v, f"{name} cookie")
+    return out
+
+
+def scrub_settings(path="browser.yaml"):
+    """ANSWERS-14 follow-up: the owner switches of browser.yaml `debug_scrub:`. Missing or unreadable: every switch ON (the safe default)."""
+    try:
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    except Exception:                                                                             # noqa: BLE001 - no settings file: the defaults
+        data = {}
+    sec = data.get("debug_scrub") if isinstance(data, dict) else None
+    sec = sec if isinstance(sec, dict) else {}
+    return {k: bool(sec.get(k, v)) for k, v in PICTURE_DEFAULTS.items()}
+
+
+def account_names(text, environ=None):
+    """ANSWERS-14 follow-up: the account names this page shows as its own (signed-in viewer, saved-account chooser) plus this run's *_USERNAME secret values, ONLY those that appear in the text. Never printed."""
+    text = str(text or "")
+    env = os.environ if environ is None else environ
+    found = set()
+    for rx in _ACCOUNT_NAME:
+        for m in rx.finditer(text):
+            n = m.group("n").strip()
+            if len(n) >= 3 and n.lower() not in _NOT_A_NAME:
+                found.add(n)
+    for name, value in env.items():
+        v = str(value or "").strip().lstrip("@")
+        if name.endswith("_USERNAME") and len(v) >= 3 and v.lower() in text.lower():
+            found.add(v)
+    return sorted(found, key=len, reverse=True)
+
+
+def _name_rx(name):
+    return re.compile(r'(?<![A-Za-z0-9_])@?' + re.escape(name) + r'(?![A-Za-z0-9_])', re.I)
+
+
+def scrub_text(text, environ=None, counts=None, values=None, settings=None):
+    """The text with every secret value replaced; counts (a dict) is increased per kind: secret_values, cookies_headers, tokens, bearer_jwt, emails."""
+    counts = counts if counts is not None else {}
+    out = str(text or "")
+
+    def bump(kind, n):
+        if n:
+            counts[kind] = counts.get(kind, 0) + n
+    vals = secret_values(environ) if values is None else values
+    sets = PICTURE_DEFAULTS if settings is None else settings
+    names = account_names(out, environ) if sets.get("redact_account_names", True) else []          # ANSWERS-14 follow-up: read before anything is replaced (an env user name is also a secret value)
+    for v in sorted(vals, key=len, reverse=True):
+        if v in out:
+            bump("secret_values", out.count(v))
+            out = out.replace(v, f"[REDACTED:{vals[v]}]")
+    out, n = _HEADER.subn(lambda m: m.group("k") + "[REDACTED]", out)
+    bump("cookies_headers", n)
+    for rx in (_INPUT, _JSON_KV):
+        out, n = rx.subn(lambda m: m.group("k") + m.group("q") + "[REDACTED]" + m.group("q"), out)
+        bump("tokens", n)
+    out, n = _INPUT_REV.subn(lambda m: m.group("k") + m.group("q") + "[REDACTED]" + m.group("q") + m.group("t"), out)
+    bump("tokens", n)
+    out, n = _NV_PAIR.subn(lambda m: m.group("k") + m.group("q") + "[REDACTED]" + m.group("q"), out)
+    bump("tokens", n)
+    out, n = _QS_KV.subn(lambda m: m.group("k") + "[REDACTED]", out)
+    bump("tokens", n)
+    for name in names:                                                                             # ANSWERS-14 follow-up: the account's own name, wherever the page shows it
+        out, n = _name_rx(name).subn("[ACCOUNT NAME REDACTED]", out)
+        bump("account_names", n)
+    out, n = _PROFILE_PIC_KV.subn(lambda m: m.group("k") + m.group("q") + "[PROFILE PICTURE REDACTED]" + m.group("q"), out)
+    bump("profile_pictures", n)
+    out, n = _AVATAR_URL.subn("[PROFILE PICTURE REDACTED]", out)
+    bump("profile_pictures", n)
+    out, n = _BEARER.subn(lambda m: m.group(1) + " [REDACTED]", out)
+    bump("bearer_jwt", n)
+    out, n = _JWT.subn("[REDACTED JWT]", out)
+    bump("bearer_jwt", n)
+    out, n = _EMAIL.subn("[EMAIL REDACTED]", out)
+    bump("emails", n)
+    return out
+
+
+def _mask_report(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
+    """Scrub every file under root in place. Returns the counts. Never raises: a file that cannot be checked is removed from the folder (left out of the artifact) and named.
+    ANSWERS-14 follow-up: a picture whose own page sample (same name, .html) shows the account and that was not masked when it was taken (its .mask.json) is left out too, and named."""
+    root = Path(root)
+    counts = {"files": 0, "changed": 0, "pictures_kept": 0, "left_out": 0, "pictures_masked": 0, "account_pictures_left_out": 0}
+    if not root.exists():
+        out(f"debug scrub (ANSWERS-14): {root}: no such folder, nothing to scrub (nothing is uploaded)")
+        return counts
+    sets = scrub_settings(settings_path)
+    vals = secret_values(environ)
+    left, left_pics = [], []
+    files = sorted(p for p in root.rglob("*") if p.is_file())
+    shows_account = set()                                                                        # pages (path without suffix) that show the account, read BEFORE they are scrubbed
+    texts = {}
+    for path in files:
+        if path.suffix.lower() in MEDIA:
+            continue
+        try:
+            texts[path] = path.read_bytes().decode("utf-8")
+        except (OSError, UnicodeDecodeError):
+            texts[path] = None
+            continue
+        if path.suffix.lower() in (".html", ".htm") and account_names(texts[path], environ):
+            shows_account.add(path.with_suffix(""))
+    for path in files:
+        if path.suffix.lower() in MEDIA:
+            stem = path.with_suffix("")
+            if stem in shows_account and path.suffix.lower() not in (".mp3", ".wav", ".m4a", ".ogg"):
+                rep = _mask_report(stem.parent / (stem.name + ".mask.json"))
+                if rep.get("masking") == "on" and int(rep.get("masked_elements") or 0) > 0:
+                    counts["pictures_masked"] += 1
+                    counts["pictures_kept"] += 1
+                    continue
+                if sets["leave_out_unmasked_account_pictures"]:
+                    try:
+                        path.unlink()
+                    except OSError:
+                        pass
+                    counts["account_pictures_left_out"] += 1
+                    left_pics.append(str(path.relative_to(root)))
+                    continue
+            counts["pictures_kept"] += 1
+            continue
+        counts["files"] += 1
+        text = texts.get(path)
+        if text is None:
+            try:
+                path.unlink()
+            except OSError:
+                pass
+            counts["left_out"] += 1
+            left.append(str(path.relative_to(root)))
+            continue
+        clean = scrub_text(text, environ=environ, counts=counts, values=vals, settings=sets)
+        if clean != text:
+            counts["changed"] += 1
+            path.write_text(clean, encoding="utf-8")
+    out(f"debug scrub (ANSWERS-14): {root}: {counts['files']} text file(s) checked, {counts['changed']} changed: {counts.get('cookies_headers', 0)} cookie/auth header value(s), {counts.get('tokens', 0)} token/session/password value(s), "
+        f"{counts.get('bearer_jwt', 0)} bearer/JWT value(s), {counts.get('emails', 0)} e-mail address(es), {counts.get('account_names', 0)} account name(s), {counts.get('profile_pictures', 0)} profile picture address(es), "
+        f"{counts.get('secret_values', 0)} value(s) of this run's own secrets ({len(vals)} secret value(s) known, by name only) replaced; "
+        f"{counts['pictures_kept']} picture/video file(s) kept ({counts['pictures_masked']} of a page that showed the account, with its name and picture blurred before it was taken; a picture cannot be scrubbed as text)"
+        + (f"; {counts['account_pictures_left_out']} picture(s) of a page that showed the account and were NOT masked, LEFT OUT (browser.yaml debug_scrub.leave_out_unmasked_account_pictures): {', '.join(left_pics[:10])}" if left_pics else "")
+        + (f"; LEFT OUT of the artifact (not readable as text, so not checkable): {', '.join(left[:10])}" if left else ""))
+    return counts
+
+
+# ANSWERS-14 follow-up: blur the account's own name and picture on the page JUST for the debug picture; UNMASK_JS puts every touched element back. Nothing is clicked, typed or sent.
+MASK_JS = """(names) => {
+  const low = names.map(n => String(n).toLowerCase()).filter(n => n.length >= 3);
+  const hit = s => { s = String(s || '').toLowerCase(); return low.some(n => s.includes(n)); };
+  const els = new Set();
+  const walk = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
+  let t;
+  while ((t = walk.nextNode())) { const p = t.parentElement; if (p && !/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(p.tagName) && hit(t.nodeValue)) els.add(p); }
+  document.querySelectorAll('[aria-label],[alt],[title]').forEach(e => { if (hit(e.getAttribute('aria-label')) || hit(e.getAttribute('alt')) || hit(e.getAttribute('title'))) els.add(e); });
+  document.querySelectorAll('img,image,picture,canvas,video,[style*="background-image"]').forEach(e => {
+    const src = [e.getAttribute('src'), e.getAttribute('href'), e.getAttribute('xlink:href'), e.getAttribute('style'), e.getAttribute('alt')].join(' ');
+    if (/-19\\/|t1\\.30497-1|t39\\.30808-1|avt-|avatar|profile/i.test(src)) els.add(e.closest('svg') || e);
+  });
+  let n = 0;
+  els.forEach(e => { if (!e.style) return; e.setAttribute('data-ci-debug-mask', e.style.filter || '-'); e.style.filter = 'blur(18px)'; n++; });
+  return n;
+}"""
+UNMASK_JS = """() => { document.querySelectorAll('[data-ci-debug-mask]').forEach(e => { const v = e.getAttribute('data-ci-debug-mask'); e.style.filter = (v === '-' ? '' : v); e.removeAttribute('data-ci-debug-mask'); }); return true; }"""
+
+
+def mask_plan(html, environ=None, settings_path="browser.yaml"):
+    """(names to blur, masking on?) for a debug picture of this page. Names stay in memory only; the caller records just how many were found and how many elements were blurred."""
+    sets = scrub_settings(settings_path)
+    return account_names(html, environ), sets["mask_account_in_pictures"]
+
+
+def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv) or ["debug"]
+    for folder in args:
+        try:
+            scrub_tree(folder)
+        except Exception as exc:                                                                  # noqa: BLE001 - fail closed: the folder is emptied rather than uploaded unchecked
+            import shutil
+            shutil.rmtree(folder, ignore_errors=True)
+            print(f"debug scrub (ANSWERS-14): {folder}: the scrub failed ({exc.__class__.__name__}), so the folder was REMOVED and nothing from it is uploaded")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

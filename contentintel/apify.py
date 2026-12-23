@@ -782,12 +782,24 @@ def build_apify(environ):
 ALLOWANCE_TOLERANCE_USD = 0.05      # FOLLOW-UP 62 item 2: no fixed dollar allowance or key count is written here any more: the expected allowance is what the keys themselves report (their median), the total is the sum of what they report; nothing carried forward; a reading that differs is SAID, never acted on
 
 
-def identity_text(who):
-    """The account part of a bounds line: 'account <username>, <email>' or the plain reason it could not be read (never the key)."""
+HIDE_EMAIL_ENV = "APIFY_HIDE_ACCOUNT_EMAIL"          # ANSWERS-E3: owner switch (repository variable), ON unless set to false
+
+
+def hide_email(environ=None):
+    """ANSWERS-E3 (Collect #126, 23 Dec 2026): the run logs of a public repository can be read by anyone signed in to GitHub, and the bounds lines printed each Apify account's e-mail address. It is hidden
+    unless the owner sets APIFY_HIDE_ACCOUNT_EMAIL to false; the account's Apify user name still names it."""
+    env = os.environ if environ is None else environ
+    return str(env.get(HIDE_EMAIL_ENV, "true")).strip().lower() not in ("false", "0", "no", "off")
+
+
+def identity_text(who, environ=None):
+    """The account part of a bounds line: 'account <username>' (ANSWERS-E3: the e-mail address only when the owner turned hiding off) or the plain reason it could not be read (never the key)."""
     if not who:
         return "account: not asked"
     if who.get("error"):
         return f"account: could not be read ({who['error']})"
+    if hide_email(environ):
+        return f"account {who['username']}" if who.get("username") else "account: its user name is not set (its e-mail address is not printed)"
     return "account " + ", ".join(x for x in (who.get("username"), who.get("email")) if x)
 
 

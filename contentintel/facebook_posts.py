@@ -52,10 +52,18 @@ def pages_for(cfg, state=None, limit=MAX_PAGES):
     for item in ((cfg.get("ads") or {}).get("pages") or []):
         add(page_url(item), str(item)[:80], "own or followed")
     items = (state or {}).get("items") or {}
-    for entry in items.values():
+    from .benchmarks import SKIP_WORDS, norm_name
+    skip = {norm_name(n) for n, v in (((cfg.get("ads") or {}).get("benchmark_pages")) or {}).items() if str(v).strip().lower() in SKIP_WORDS}          # ANSWERS-11 (N7): a page set to skip (by the owner, or auto-skipped by the benchmark checker) is never read here either; Collect #125 read Cotopaxi, Dollar Shave Club and Liquid Death for Swoveralls though they were set to skip
+    for key, entry in items.items():
         if isinstance(entry, dict) and entry.get("status") == "resolved" and entry.get("page_id"):
+            if skip and ({norm_name(key), norm_name(entry.get("name")), norm_name(entry.get("page_name"))} & skip):
+                SKIPPED.append(str(entry.get("name") or key))
+                continue
             add(page_url(str(entry["page_id"])), str(entry.get("name") or entry["page_id"]), "competitor")
     return out
+
+
+SKIPPED = []                                                                                      # ANSWERS-11 (N7): the pages the last pages_for() left out because they are set to skip (said in the run's notes)
 
 
 def _count(value):
@@ -259,10 +267,14 @@ def collect_brand(brand, cfg, state, store, now, run_id, *, state_dict=None, api
     """Read the brand's Pages and save the posts. Returns (saved_new, notes). Nothing configured or resolved: a plain line saying what to add."""
     from . import apify_gateway as _GWb
     _GWb.set_brand(getattr(brand, "slug", "") or "")                                       # FOLLOW-UP 71 item 6: the breaker is scoped by site + this brand's session
+    del SKIPPED[:]
     pages = pages_for(cfg, state)
+    skipped_now = list(SKIPPED)
     if not pages:
         return 0, [f"{brand.slug}: no Facebook Pages to read: add pages under social.facebook.pages in its research.yaml (or run Collect with the Ad Library, which resolves the competitor Pages)"]
     notes, got = [], []
+    if skipped_now:
+        notes.append(f"{brand.slug}: skipped (set to skip in research.yaml or by the benchmark checker): {', '.join(skipped_now)}")          # ANSWERS-11 (N7)
     if backend in ("auto", "browser") and (state_dict is not None or launcher is not None):
         got, more = read_pages_with_browser(pages, state_dict, per_page, launcher=launcher)
         notes += more
@@ -358,6 +370,8 @@ def run_facebook(args, store, now, environ=None, launcher=None, apify=None):
         brand = load_brand(slug, args.brands_dir)
         cfg = research_mod.load_brand_research(brand, root=args.brands_dir)["collect"]
         state = bench.clean_state(store.read_benchmarks(slug))
+        from . import benchmark_check as _BC
+        cfg = _BC.with_auto_skips(cfg, _BC.load_checks(store.data_dir, slug), _BC.check_fit_on(getattr(args, "research_config", "research.yaml")))          # ANSWERS-11: the checker's auto-skips are honoured here too (owner switch collectors.benchmarks.check_fit)
         new, notes = collect_brand(brand, cfg, state, store, now, run_id, state_dict=state_dict, apify=apify, backend=args.backend, launcher=launcher, per_page=args.per_page)
         for line in notes:
             print(f"facebook: {line}")

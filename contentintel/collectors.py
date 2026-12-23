@@ -69,7 +69,7 @@ DEFAULT_COLLECTORS = {
     "auto_seeds": {"enabled": True, "refresh_days": 30, "max_keywords": 8, "max_hashtags": 5, "max_questions": 2,
                    "max_benchmarks": 8, "scopes": ["direct", "adjacent", "cross_industry"]},
     "benchmarks": {"enabled": True, "max_pages": 6, "discovery_per_run": 3, "items_per_name": 10,
-                   "items_per_page": 8, "retry_days": 30},
+                   "items_per_page": 8, "retry_days": 30, "check_fit": True},          # ANSWERS-11: check_fit = the benchmark/competitor page checker (ON by default)
     # days an account rests after a warning (0: only the rest of that run). Other settings keep the defaults.
     "safety": {"cooldown_days": {"instagram": 7, "tiktok": 7}},
 }
@@ -111,6 +111,7 @@ class CollectorSettings:
     benchmark_items_per_name: int = 10
     benchmark_items_per_page: int = 8
     benchmark_retry_days: int = 30
+    benchmark_check_fit: bool = True                                                     # ANSWERS-11: the owner switch collectors.benchmarks.check_fit
     claude_prompt_max_tokens: int = 2000
     claude_review_rounds: int = 1
     cooldown_days: dict = field(default_factory=dict)
@@ -205,6 +206,7 @@ def load_collector_settings(path="research.yaml"):
         benchmark_items_per_name=_count(bm["items_per_name"], "collectors.benchmarks.items_per_name", 1),
         benchmark_items_per_page=_count(bm["items_per_page"], "collectors.benchmarks.items_per_page", 1),
         benchmark_retry_days=_count(bm["retry_days"], "collectors.benchmarks.retry_days", 1),
+        benchmark_check_fit=bm["check_fit"] is not False,                                  # ANSWERS-11
         cooldown_days=cooldown_days)
 
 
@@ -1784,6 +1786,11 @@ def check_followed(task, rows):
             for p in task.payload.get("pages", []) if not got.get(str(p["page_id"]))]
 
 
+def _BC_judge(claude):
+    """ANSWERS-11: the benchmark checker's client: the routed client's own ranked job lane (benchmark_check_json: free pool first, Claude last), or the plain client as it is."""
+    return claude.for_job("benchmark_check") if callable(getattr(claude, "for_job", None)) else claude
+
+
 def _follow_plan(brand, cfg, auto, state, settings, now):
     names = (auto or {}).get("benchmarks", []) if cfg.get("auto_seeds", True) else []
     own = brand.name if cfg.get("track_own_brand", True) else ""        # not tracking the brand means no page look-up either
@@ -2169,6 +2176,14 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                 if healed:
                     store.write_benchmarks(brand.slug, state)
                     result.notes.extend(f"{brand.slug}: {line}" for line in healed)
+            if settings.benchmarks_enabled and settings.benchmark_check_fit:                  # ANSWERS-11: every benchmark / competitor page is checked for fit before it is followed; an auto-skip is honoured like the owner's own skip
+                from . import benchmark_check as _BC
+                try:
+                    _checks, _bc_lines = _BC.run_check(brand, store, state, cfg["ads"].get("benchmark_pages"), _BC_judge(claude), now, profile=str((auto or {}).get("context") or ""), dry_run=dry_run)
+                    result.notes.extend(f"{brand.slug}: {line}" for line in _bc_lines)
+                    cfg = _BC.with_auto_skips(cfg, _checks)
+                except Exception as _exc:                                                     # noqa: BLE001 - a check that cannot run never stops Collect; it says so
+                    result.notes.append(f"{brand.slug}: benchmark check: NOT RUN ({_exc.__class__.__name__}: {str(_exc)[:120]}); the owner's own skips still apply")
             follow = _follow_plan(brand, cfg, auto, state, settings, now) if settings.benchmarks_enabled else None
             tasks = plan_collections(cfg, auto, settings, follow)
             tasks, retried = include_deferred_tasks(tasks, queue, brand.slug, sources)   # missed items first
@@ -2414,6 +2429,14 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                     state, lines = apply_discovery(state, task, rows, stats, now)
                     store.write_benchmarks(brand.slug, state)
                     extra += lines
+                    if settings.benchmark_check_fit:                                           # ANSWERS-11: a page found by this look-up is checked BEFORE it is followed in the same run
+                        from . import benchmark_check as _BC
+                        try:
+                            _checks, _bc_lines = _BC.run_check(brand, store, state, cfg["ads"].get("benchmark_pages"), _BC_judge(claude), now, profile=str((auto or {}).get("context") or ""), dry_run=dry_run)
+                            extra += [ln for ln in _bc_lines if ln.startswith("  AUTO-SKIPPED") or "could not answer" in ln]
+                            cfg = _BC.with_auto_skips(cfg, _checks)
+                        except Exception as _exc:                                             # noqa: BLE001 - never stops Collect
+                            extra.append(f"benchmark check: NOT RUN for the pages found now ({_exc.__class__.__name__})")
                     fresh = [p for p in _follow_plan(brand, cfg, auto, state, settings, now).pages
                              if str(p["page_id"]) not in planned_pages]
                     if fresh:

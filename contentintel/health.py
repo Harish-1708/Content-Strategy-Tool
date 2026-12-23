@@ -216,6 +216,10 @@ class HealthLedger:
     def rows(self, now):
         """One row per declared route, for the Collector Health tab and the printed report."""
         out = []
+        try:
+            from .acceptance import PARKED as _owner_off                                   # ANSWERS-7: sources the owner switched OFF (Gemini Deep Research), recorded in one place
+        except ImportError:
+            _owner_off = {}
         for src in self.registry.sources.values():
             for rt in src.routes.values():
                 entry = self.state["routes"].get(f"{src.id}|{rt.name}") or _blank(src.id, rt.name)
@@ -228,6 +232,10 @@ class HealthLedger:
                 latest = max((h for h in entry["history"] if h.get("ok") is not None), key=lambda h: str(h["at"]), default=None)
                 if status == "healthy" and latest is not None and latest["ok"] is False:
                     status = "degraded"                    # AUDIT-FIX S04: the tab shows what the LATEST attempt did: a healthy route whose newest attempt failed (below the run of failures that degrades the ledger) shows degraded, last_success is kept; the ledger state, rests and scoring are not changed
+                off_note = ""
+                if src.id in _owner_off and status != "healthy":
+                    status = OWNER_OFF_STATUS                                                 # ANSWERS-7: built and kept, switched OFF by the owner's decision: never shown as unverified, degraded or broken
+                    off_note = f"{OWNER_OFF_STATUS}: {_owner_off[src.id][:160]} | "
                 err = entry["last_error"] or {}
                 err_text = err.get("message", "")
                 if err_text and err.get("at") and entry["last_success"] and str(err["at"]) < str(entry["last_success"]):
@@ -246,9 +254,12 @@ class HealthLedger:
                     "acceptance_items": acc.get("items", "") if acc else "",
                     "version": acc.get("version", "") if acc else "",
                     "route_hash": self._hash_for(src.id, rt.name),
-                    "limits": "; ".join(src.limitations[:2]) + (f" | {rt.note}" if rt.note else "") + (f" | {NEEDS_YOUR_MACHINE_NOTE}" if cannot_run_here(src.id, rt.name) else ""),
+                    "limits": off_note + "; ".join(src.limitations[:2]) + (f" | {rt.note}" if rt.note else "") + (f" | {NEEDS_YOUR_MACHINE_NOTE}" if cannot_run_here(src.id, rt.name) else ""),
                 })
         return out
+
+
+OWNER_OFF_STATUS = "OFF by owner decision"                                               # ANSWERS-7: Gemini Deep Research stays built, its switch (Collect input use_deep_research) defaults OFF by Harish's decision
 
 
 # Routes that run only through OpenCLI and a browser logged in to the site: on a machine without OpenCLI (a GitHub-hosted runner) they cannot be run or verified at all.

@@ -29,6 +29,7 @@ def _auto_canon(reg, slug, now):
           + (f" ({', '.join(res['approved'])})" if res["approved"] else "") + f"; left for the owner {len(res['left'])}"
           + (": " + "; ".join(f"{i}: {w}" for i, w in res["left"][:4]) if res["left"] else "")
           + f". CANON STATE: {auto} approved automatically, {by_owner} approved by the owner, {len(waiting)} waiting for the owner. The owner can flip any automatic approval in the Canon tab and that decision stands.")
+    print(f"canon: {reg.version_line(slug)}")                                              # ANSWERS-8: the canon version and history this run reads, never a frozen copy
 
 
 def add_parsers(sub, common):

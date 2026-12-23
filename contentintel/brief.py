@@ -879,7 +879,7 @@ def counted_json(claude, budget, system, user, max_tokens, per_call=None):
     pool = hasattr(routed, "allow_claude")
     claude_ok = budget.take()
     if not claude_ok and not pool:
-        raise BriefError(f"the monthly Claude limit ({budget.cap} calls) is reached")
+        raise BriefError(getattr(budget, "stop_reason", lambda: "")() or f"the monthly Claude limit ({budget.cap} calls) is reached")          # ANSWERS-13: whichever limit hit first, said plainly
     if pool:
         routed.allow_claude = claude_ok
         routed.last_route = ""
@@ -1572,7 +1572,10 @@ def canon_layer(store, slug):
     block = ("APPROVED CANON (the brand's narrative, approved by the owner; stay inside it):\n" + "\n\n".join(f"[{e['section']}] {e['text'][:1500]}" for e in approved)[:6000]
              + "\n\nDO NOT STATE (the claims ledger blocks or disputes these):\n" + ("\n".join(stop) or "- (none)") + "\n\nMAY STATE AS FACT (verified):\n" + ("\n".join(ok) or "- (none yet)")) if approved or claims else ""
     spot = [c for c in claims if c["status"] == canon_mod.TOOL_VERIFIED]
-    notes = ([f"claims to spot-check ({len(spot)}; verified by the tool from ONE source, allowed in this brief; the owner ticks Decision = verified in the Claims tab after opening the source): " + "; ".join(f"{c['id']} '{c['text'][:80]}'" for c in spot[:8]) + (" ..." if len(spot) > 8 else "")] if spot else [])          # AUDIT-FIX C16
+    version = reg.canon_version()                                                              # ANSWERS-8: which canon this brief read (version + digest of the approved texts) and which sections still wait
+    waiting_notes = [f"canon version v{version['version']} ({version['digest']}) read live for this brief: {len(version['approved'])} approved section(s) used"
+                     + (f"; {len(version['waiting'])} section(s) still wait for the owner's decision ({', '.join(version['waiting'])}): the brief does not use them, and a statement only they would cover stays NEEDS_REVIEW (held or flagged) until the owner decides" if version["waiting"] else "")]
+    notes = waiting_notes + ([f"claims to spot-check ({len(spot)}; verified by the tool from ONE source, allowed in this brief; the owner ticks Decision = verified in the Claims tab after opening the source): " + "; ".join(f"{c['id']} '{c['text'][:80]}'" for c in spot[:8]) + (" ..." if len(spot) > 8 else "")] if spot else [])          # AUDIT-FIX C16
     return reg, block, notes
 
 
@@ -2102,6 +2105,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
               + [c.get("built_by", c["model"]) for c in candidates if c is not won], "offer_check": offer_check or {}, "claude_models_configured": [c["model"] for c in candidates], "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).", "notes": notes, "drive_link": "", "title": won["brief"]["title"],
               "roles": _roles(), "request_id": request_id, "rules_digest": ruleset.digest, "rules_version": rules_version, "review": review, "validator_findings": bank_findings, "content": won["brief"], "framing": won["brief"].get("framing"), "framing_gaps": framing_findings(won["brief"]),
               "built_by": won.get("built_by", won["model"]), "revision": ((revise_of or {}).get("revision") or 0) + 1 if revise_of else 0, "revision_of": (revise_of or {}).get("id", "")}
+    record["canon_version"] = (lambda v: {k: v[k] for k in ("version", "digest", "approved", "waiting")})(canon_reg.canon_version()) if canon_reg is not None else None          # ANSWERS-8: the canon this brief was written from, kept with the brief
     if record["status"] == "ready" and any(f.get("severity") == "error" for f in framing_findings(won["brief"])):               # F29 5.5: a brief that does not record which framing was chosen, and why, is not ready
         record["status"] = "needs review"
         notes.append("the brief records no framing decision (who the hooks speak to, in what role, and the evidence): it cannot be ready until it does")

@@ -11,11 +11,31 @@ from pathlib import Path
 CONFIG = "browser_accounts.yaml"
 FOUR = ("agent-browser", "lightpanda", "obscura", "chrome")
 # AUDIT-FIX C27: the code that really reads a page WITH a stored cookie session, per browser (file, function). The yaml records the owner's decision (all four ON); this map records what is BUILT, so the audit says the
-# truth: a browser that is ON in the yaml but has no reader here is "ON but not wired yet". Lightpanda and Obscura are read only through engines.py, which reads public pages and never loads a cookie session.
+# truth: a browser that is ON in the yaml but has no reader here is "ON but not wired yet". ANSWERS-18 (22 Dec 2026): Lightpanda and Obscura now have a stored-session reader (logged_in_lanes.py), and each lane's live evidence is printed.
 SESSION_READERS = {
     "agent-browser": ("contentintel/agent_browser_trial.py", "run_trial"),          # the logged-in trial: the stored session handed over as a storage-state file
     "chrome": ("contentintel/browser.py", "open_browser"),                         # the Collect browser step: Playwright Chromium with the stored cookies
+    "lightpanda": ("contentintel/logged_in_lanes.py", "open_lane_browser"),         # ANSWERS-18: the Collect browser step's backup lane (lightpanda serve + CDP, the same stored session and identity)
+    "obscura": ("contentintel/logged_in_lanes.py", "open_lane_browser"),            # ANSWERS-18: the second backup lane (obscura serve + CDP, never its stealth flag)
 }
+LANE_IDS = {"lightpanda": "lightpanda", "obscura": "obscura", "chrome": "chrome"}    # ANSWERS-18: the browsers whose live evidence the Collect lanes write (data/_shared/logged_in_lanes.json)
+
+
+def evidence_line(browser_id, evidence=None):
+    """ANSWERS-18: what live runs have shown for a logged-in lane: attempted / answered / failed with the last reason, or that no run has asked it yet (never a pass from the code alone)."""
+    lane = LANE_IDS.get(browser_id)
+    if not lane:
+        return ""
+    if evidence is None:
+        from . import logged_in_lanes as LL
+        evidence = LL.read_evidence()
+    rec = (evidence or {}).get(lane)
+    if not rec:
+        return (f"browser accounts evidence: {browser_id}: no live run has asked this lane yet (Chrome read every logged-in page, or no Collect run since it was wired): built, NOT proven live"
+                if lane != "chrome" else f"browser accounts evidence: {browser_id}: no lane counts recorded yet")
+    proven = int(rec.get("answered", 0)) > 0
+    return (f"browser accounts evidence: {browser_id}: attempted {rec.get('attempted', 0)}, answered {rec.get('answered', 0)}, failed {rec.get('failed', 0)}" + (f" (last reason: {str(rec.get('last_reason'))[:120]})" if rec.get("failed") else "")
+            + f"; last {rec.get('last_at', '?')}: " + ("PROVEN live (it read at least one logged-in page)" if proven else "NOT proven live (it was asked but has not read a page)"))
 
 
 def load(path=CONFIG):
@@ -103,6 +123,10 @@ def main(argv=None):
         print(ln)
     for ln in wiring_lines(cfg):
         print(ln)
+    for x in cfg.get("browsers") or []:                                                    # ANSWERS-18: honest per-lane evidence from live runs
+        ev = evidence_line(x.get("id"))
+        if ev:
+            print(ev)
     res = check(cfg, text)
     for ok, what in res:
         print(f"browser accounts check: {'PASS' if ok else 'FAIL'}: {what}")

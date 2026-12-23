@@ -191,9 +191,13 @@ def load_browser_settings(path="browser.yaml"):
     if not path.is_file():
         raise BrowserError(f"{path} is missing; it holds the page addresses and button names the browser uses")
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    extra = set(data) - {"pacing", "limits", "sites", "human", "stealth"}
+    extra = set(data) - {"pacing", "limits", "sites", "human", "stealth", "debug_scrub"}          # ANSWERS-14 follow-up: debug_scrub holds the owner switches of the debug picture/text scrub
     if extra:
         raise BrowserError(f"browser.yaml: unknown {sorted(extra)}")
+    from .debug_scrub import PICTURE_DEFAULTS
+    dbg = data.get("debug_scrub") or {}
+    if not isinstance(dbg, dict) or set(dbg) - set(PICTURE_DEFAULTS) or any(not isinstance(v, bool) for v in dbg.values()):
+        raise BrowserError(f"browser.yaml debug_scrub: only true/false for {', '.join(PICTURE_DEFAULTS)}")
     pacing, limits = data.get("pacing") or {}, data.get("limits") or {}
     if set(pacing) != {"min_delay_seconds", "max_delay_seconds", "scroll_pause_seconds"}:
         raise BrowserError("browser.yaml pacing needs min_delay_seconds, max_delay_seconds, scroll_pause_seconds")
@@ -237,7 +241,8 @@ def load_browser_settings(path="browser.yaml"):
     # changing. The block itself is also returned at the top level.
     for cfg in sites.values():
         cfg["stealth"] = stealth
-    return {"pacing": pacing, "limits": limits, "sites": sites, "human": resolve_human(data.get("human")), "stealth": stealth}
+    return {"pacing": pacing, "limits": limits, "sites": sites, "human": resolve_human(data.get("human")), "stealth": stealth,
+            "debug_scrub": {k: dbg.get(k, v) for k, v in PICTURE_DEFAULTS.items()}}          # ANSWERS-14 follow-up: the switches as read (debug_scrub.scrub_settings reads the same block for the workflow's scrub step)
 
 
 def site_pacing(cfg, site):
@@ -388,11 +393,19 @@ class PlaywrightBrowser:
     """The only code that talks to Playwright. Written from its documentation, not yet run live."""
 
     def click_saved_profile(self, handle):
-        """On the login chooser ('Log into Instagram' with the saved profiles), click the row whose visible name is EXACTLY `handle`, and nothing else: no other saved profile, no 'Use another profile', no password. True only when exactly one such row was found and clicked."""
+        """On the login chooser ('Log into Instagram' with the saved profiles, or the newer 'Continue' page with 'Use another profile'), click the row whose visible name is EXACTLY `handle`, and nothing else: no other saved profile, no 'Use another profile', no password. True only when exactly one such row was found and clicked."""
         try:
             rows = self.page.get_by_text(handle, exact=True)
             if rows.count() != 1:
                 return False
+            # ANSWERS-E1 (Collect #126, 23 Dec 2026): Instagram's newer saved-account page shows the name as a heading and a separate "Continue" button whose label is "Continue <name>"; the heading
+            # itself does nothing when clicked. When exactly one such button carries EXACTLY this name, that button is the row to click (still the one saved profile, no password, nothing else).
+            locate = getattr(self.page, "locator", None)
+            if callable(locate):
+                button = locate(f'[role="button"][aria-label="Continue {handle}"]')
+                if button.count() == 1:
+                    button.first.click(timeout=8000)
+                    return True
             rows.first.click(timeout=8000)
             return True
         except Exception:                                                                    # noqa: BLE001 - not clickable: the caller says so
@@ -695,11 +708,34 @@ class PlaywrightBrowser:
             return ""
 
     def screenshot(self, name):
-        """Save a picture and the page's HTML, for working out why something was not found."""
+        """Save a picture and the page's HTML, for working out why something was not found.
+        ANSWERS-14 follow-up: when the page shows the account (its name as the signed-in or saved account, or this run's *_USERNAME), the account's name and picture are BLURRED on the page just for the
+        picture and put back straight after (browser.yaml debug_scrub.mask_account_in_pictures, ON); <name>.mask.json says how many elements were blurred (never the names). A picture that should have
+        been masked and was not is left out of the artifact by the workflow's scrub step."""
         try:
             self.debug_dir.mkdir(parents=True, exist_ok=True)
-            self.page.screenshot(path=str(self.debug_dir / f"{name}.png"), full_page=True)
-            (self.debug_dir / f"{name}.html").write_text(self.html(), encoding="utf-8")
+            from .debug_scrub import mask_plan, scrub_text, MASK_JS, UNMASK_JS          # ANSWERS-14: the page sample is scrubbed (cookie/token/session values, e-mails, account names) before it is written for the debug artifact
+            raw = self.html()
+            names, mask_on = mask_plan(raw)
+            report = None
+            if names:
+                report = {"masking": "off by owner (browser.yaml debug_scrub.mask_account_in_pictures)", "account_names_found": len(names), "masked_elements": 0}
+                if mask_on:
+                    try:
+                        report = {"masking": "on", "account_names_found": len(names), "masked_elements": int(self.page.evaluate(MASK_JS, names) or 0)}
+                    except Exception as exc:                                                 # noqa: BLE001 - not masked: the scrub step leaves the picture out
+                        report = {"masking": "failed", "account_names_found": len(names), "masked_elements": 0, "why": exc.__class__.__name__}
+            try:
+                self.page.screenshot(path=str(self.debug_dir / f"{name}.png"), full_page=True)
+            finally:
+                if report and report["masking"] == "on":
+                    try:
+                        self.page.evaluate(UNMASK_JS)                                        # the page is put back exactly as it was
+                    except Exception:                                                        # noqa: BLE001
+                        pass
+            (self.debug_dir / f"{name}.html").write_text(scrub_text(raw), encoding="utf-8")
+            if report:
+                (self.debug_dir / f"{name}.mask.json").write_text(json.dumps(report), encoding="utf-8")
             return str(self.debug_dir / f"{name}.png")
         except Exception:
             return ""

@@ -335,6 +335,16 @@ def _why_not_ready(last):
     return f"brief {last.get('id', '?')} has status '{last.get('status', '?')}'" + (f" and {len(errors)} error violation(s): " + " | ".join(errors[:3]) if errors else "") + ("; revise it (Brief with 'revise' set) until it is ready" if last.get("status") != "ready" or errors else "")
 
 
+def _which_brief(slug, last):
+    """ANSWERS-16: the red of a missing or not-ready brief names the brand AND the brief (its id, title and status, or the file that does not exist yet), so the owner knows exactly what to make or fix."""
+    if not last:
+        return f"{slug}: no brief exists yet (data/{slug}/extras/last_brief.json is absent): run Brief for {slug}"
+    errors = len([v for v in (last.get("violations") or []) if isinstance(v, dict) and v.get("severity") == "error"])
+    title = str(last.get("title") or "").strip()
+    return (f"{slug}: brief {last.get('id', '?')}" + (f" '{title[:60]}'" if title else "") + f" is not ready (status '{last.get('status', '?')}'" + (f", {errors} error violation(s)" if errors else "")
+            + f"): revise it with Brief (revise set) for {slug}")
+
+
 def run_openmontage(args, store, now, *, environ=None, **kw):
     """OPENMONTAGE AS A PIPELINE: script check -> stock corpus -> a SCORED choice of renderer -> render -> the quality gate, every step in one manifest (data/<brand>/extras/openmontage_run.json). It uses the pieces already built
     (openmontage.choose/score, StockCorpus, Manifest, quality_gate) and renders through MoneyPrinterTurbo: on a host (MPT_URL) or inside the job (workflows/mpt-job.yml). With no renderer reachable it stops after the scored choice and says so.
@@ -350,6 +360,7 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
         reachable, why = False, str(exc)
     code = 0
     _excluded = {x.strip() for x in str(getattr(args, "skip_brands", "") or "").split(",") if x.strip()}
+    _named = {}                                                                                         # ANSWERS-16: brand -> which brief is missing or not ready
     outcomes = {}                                                                                       # F28 R5: one outcome per brand: rendered / skipped (not an error) / FAILED (an error)
     for slug in _slugs(args):
         last = store.read_extra(slug, "last_brief")
@@ -393,6 +404,9 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
             else:
                 outcomes[slug] = ("BRIEF NOT READY", _why_not_ready(last))
             print(f"openmontage: {slug}: stopped before rendering: " + outcomes[slug][1])
+            if slug not in _excluded:
+                _named[slug] = _which_brief(slug, last)                                                  # ANSWERS-16: which brand and which brief
+                print(f"openmontage: {slug}: stopped, which brief: {_named[slug]}")
             run.close(now)
             continue
         if best is None:
@@ -429,9 +443,9 @@ def run_openmontage(args, store, now, *, environ=None, **kw):
             verdict = "SUCCESS" if what == "rendered" else ("EXCLUDED" if what == "skipped" else ("FAILED" if what == "FAILED" else "PARTIAL" if _done else "FAILED"))
             print(f"openmontage: brand RESULT {verdict}: {slug}: {what}: {detail[:200]}")
             if what in ("NO BRIEF", "BRIEF NOT READY"):
-                print(f"::{'error' if _strict else 'warning'}::Batch 3 {slug}: {what.lower()}: {detail[:200]}")
+                print(f"::{'error' if _strict else 'warning'}::Batch 3 {slug}: {what.lower()}: {detail[:200]}" + (f" (which brief: {_named[slug]})" if slug in _named else ""))          # ANSWERS-16
         _overall = "SUCCESS" if _done and not _stopped else ("PARTIAL" if _done else "FAILED")
-        print(f"openmontage: RESULT {_overall}: {len(_done)} of {len(outcomes)} brand(s) rendered ({', '.join(_done) or 'none'}); " + (f"{len(_stopped)} STOPPED and NOT a success: {', '.join(f'{s} ({outcomes[s][0]}: {outcomes[s][1][:80]})' for s in _stopped)}" if _stopped else "none stopped") + ("" if _overall == "SUCCESS" else ("; the run is marked FAILED because a brand has a missing, broken or not-ready brief (strict_briefs is ON)" if _red and _strict else "")))
+        print(f"openmontage: RESULT {_overall}: {len(_done)} of {len(outcomes)} brand(s) rendered ({', '.join(_done) or 'none'}); " + (f"{len(_stopped)} STOPPED and NOT a success: {', '.join(f'{s} ({outcomes[s][0]}: {outcomes[s][1][:80]})' for s in _stopped)}" if _stopped else "none stopped") + ("" if _overall == "SUCCESS" else ("; the run is marked FAILED because a brand has a missing, broken or not-ready brief (strict_briefs is ON): " + "; ".join(_named.get(s, s) for s in _red) if _red and _strict else "")))          # ANSWERS-16: the red names each brand and brief
         if _red and _strict:
             code = code or 1
     if outcomes and all(w == "skipped" for w, _d in outcomes.values()):

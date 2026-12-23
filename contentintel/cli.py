@@ -259,7 +259,9 @@ def build_parser():
 
     p = sub.add_parser("ai", help="the AI layer: plan, providers, usage, review, ask, check, eval, smoke, catalog (mock unless --live; catalog reads each provider's own model list and changes nothing)")
     _common(p)
-    p.add_argument("action", choices=["plan", "providers", "usage", "review", "ask", "check", "eval", "smoke", "catalog", "rank", "connect", "health"])
+    p.add_argument("action", choices=["plan", "providers", "usage", "review", "ask", "check", "eval", "smoke", "catalog", "rank", "connect", "health", "gateway"])          # ANSWERS-15: gateway = the build step's probe and fallback choice
+    p.add_argument("--gateway-step", default="probe", choices=["probe", "fallback-ref"], help="gateway: probe the built FreeLLMAPI (and remember it as last known good when it passes), or print the build to fall back to")
+    p.add_argument("--gateway-source", default="latest", help="gateway probe: which build this is (latest or fallback), for the version line")
     p.add_argument("--providers-config", default="ai_providers.yaml")
     p.add_argument("--health-config", default="ai_health.yaml", help="health: the owner's settings of the daily provider health run")
     p.add_argument("--message-file", default="", help="health: write a one-line summary here (the workflow uses it as the commit message)")
@@ -275,6 +277,7 @@ def build_parser():
     p.add_argument("--include-claude", action="store_true", help="eval: also run the Claude routes (they cost money)")
     p.add_argument("--jobs", default="all", help="rank: comma-separated jobs (foundation_json, story_extract_json, story_review_json, conflict_check_json) or all")
     p.add_argument("--runs", type=int, default=2, help="rank: runs of each probe per route")
+    p.add_argument("--budget-minutes", type=float, default=0, help="rank: stop starting new jobs after this many minutes (0 = no budget); every job measured so far is written as soon as it is done (ANSWERS-E2)")
     p.add_argument("--apply", action="store_true", help="rank: write the measured order to data/_shared/ai_rankings.json (the order every later run uses)")
     p.add_argument("--strict", action="store_true", help="check: exit 1 on an external provider problem too")
     p.add_argument("--approve", default="", help="review: approve this item id")
@@ -291,6 +294,17 @@ def build_parser():
     _common(p)
     p.add_argument("--brand", required=True)
     return parser
+
+
+def _sitemap_line(slug, domain, handles):
+    """ANSWERS-20 (L04): one line on what the store's sitemap gave the cross-check. An EMPTY sitemap is said with its cause and is never evidence: the gate only warns (sitemap_empty), it never accepts a product-count drop from it and never marks a product removed from it."""
+    from .shopify_fetch import LAST_SITEMAP as _LS
+    info = _LS if _LS.get("domain") == domain else {}
+    files = f" from {info['product_files']} product sitemap file(s)" if info.get("product_files") else ""
+    if handles:
+        return f"Sitemap cross-check: {slug}: {len(handles)} product address(es) read{files} of {domain}; compared with the feed by the gate"
+    return (f"Sitemap cross-check: {slug}: EMPTY: {domain}'s sitemap listed no product" + (f" ({info['empty_why']})" if info.get("empty_why") else "")
+            + "; NOT used as evidence: no drop is accepted and no product is marked removed because of it (the feed and the store's own product pages decide)")
 
 
 def _sync_one(args, slug, store):
@@ -311,6 +325,8 @@ def _sync_one(args, slug, store):
             handles = fetch_sitemap_handles(brand.domain)
         except FetchError as exc:
             print(f"Sitemap cross-check skipped: {exc}")
+        else:
+            print(_sitemap_line(slug, brand.domain, handles))                                       # ANSWERS-20: the sitemap's own result is printed every sync (it was silent when it worked)
     registry, ledger = _health(args, store)
     result = sync_mod.run_sync(brand, store, raw_products=raw, sitemap_handles=handles, health=ledger)
     _save_health(ledger, store, args)
@@ -318,7 +334,9 @@ def _sync_one(args, slug, store):
     if result.pending_removals:                                                                    # ask the store itself which of the suspected removals are real (Sync #118 listed 18 and 14 that read like variants)
         from .research_tools import default_get
         probes = sync_mod.probe_pending(brand.domain, result.pending_removals, lambda u: default_get(u, headers={"Accept": "application/json"}, timeout=20))
-    print(sync_mod.format_report(result, probes, sync_mod.utc_now()))
+    for _line in sync_mod.record_catalogue_status(store, slug, result, probes, sync_mod.utc_now()):          # ANSWERS-10: available / out of stock / dormant / missing from feed, with history; never deletes a product
+        print(_line)
+    print(sync_mod.format_report(result, probes, sync_mod.utc_now(), store.load_registry(slug)))
     if result.state == "warn":
         print(f"::warning::{slug}: sync finished with warnings")
     return EXIT[result.state]
@@ -649,9 +667,18 @@ def _cookie_secrets():
 
 
 def _skipped_brands(brand, brands_dir):
-    """The brand names the owner marked `skip` under ads.benchmark_pages in the brand's research.yaml."""
+    """The brand names the owner marked `skip` under ads.benchmark_pages in the brand's research.yaml, plus (ANSWERS-11) the pages the benchmark checker auto-skipped while its owner switch is on."""
     pages = research_mod.load_brand_research(brand, root=brands_dir)["collect"]["ads"]["benchmark_pages"]
-    return [name for name, value in pages.items() if value == "skip"]
+    return [name for name, value in pages.items() if value == "skip"] + _auto_skipped(brand, pages)
+
+
+def _auto_skipped(brand, pages):
+    """ANSWERS-11: the benchmark checker's auto-skips for this brand (data/<brand>/research/benchmark_checks.json of this command's data folder), while research.yaml collectors.benchmarks.check_fit is on."""
+    from . import benchmark_check as _BC
+    if not _BC.check_fit_on(_RUN.get("research_config") or "research.yaml"):
+        return []
+    have = {n for n, v in pages.items() if v == "skip"}
+    return [name for name, _why in _BC.auto_skips(_BC.load_checks(_RUN.get("data_dir") or "data", brand.slug)).values() if name not in have]
 
 
 def _ideabank(args, store):
@@ -682,6 +709,7 @@ def _ideabank(args, store):
     now = sync_mod.utc_now()
     claude = _routed(_claude(csettings), "idea_bank", args, store)
     budget = ib_mod.ClaudeBudget(store, now, settings.claude_monthly_calls) if claude else None
+    _RUN["claude_budget"] = budget or ib_mod.ClaudeBudget(store, now, settings.claude_monthly_calls)          # ANSWERS-13: the allowance lines are printed when the run ends
     registry, ledger = _health(args, store)
     video_facts, pace_fn, motion_entries = tools_mod.ideabank_hooks(args, store)
     for slug in list_brand_slugs(args.brands_dir) if args.all else [args.brand]:
@@ -692,9 +720,21 @@ def _ideabank(args, store):
                                        dry_run=args.dry_run, budget=budget, skip_brands=_skipped_brands(brand, args.brands_dir),
                                        audit=args.audit, video_runner=_video_runner(args), cookies=_cookie_secrets(), rescues=rescues, protected=protected,
                                        browser_factory=_ad_browser_factory(args), health=ledger, video_facts=video_facts, pace_fn=pace_fn, motion_entries=motion_entries, picture_judge=_picture_judge(args, store))
+        if not args.dry_run:
+            lines = list(lines) + _auto_decide(brand, store, args, claude, budget, now)               # ANSWERS-5: the AI decides open rows only at high confidence; printed in the Idea Bank summary
         print("\n".join([n for n in (note, note2) if n] + lines))
     _save_health(ledger, store, args)
     return 0
+
+
+def _auto_decide(brand, store, args, claude, budget, now):
+    """ANSWERS-5: the Idea Bank tab's owner columns (Decided by, AI reason) and the AI auto-decide (quality.yaml idea_auto_decide, ON by default). The free pool first (its own ranked lane,
+    idea_decide_json, through the Idea Bank's routed client), Claude last under the monthly allowance. Returns the lines for the Idea Bank summary; a sheet that cannot be reached is said, never an
+    error that stops the run."""
+    if not os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip():
+        return [f"{brand.slug}: AI auto-decide: skipped: the GOOGLE_SERVICE_ACCOUNT_JSON secret is not set, so the Idea Bank tab cannot be read"]
+    got, note = _read_sheet("the Idea Bank tab (AI auto-decide)", lambda b, s, **kw: sheets_mod.auto_decide_ideas(b, s, client=claude, budget=budget, now=now, **kw), brand, store, args)
+    return list(got or []) + ([note] if note else [])
 
 
 def _request(args, store):
@@ -704,6 +744,7 @@ def _request(args, store):
     now = sync_mod.utc_now()
     claude = _routed(_claude(csettings), "planning", args, store)
     budget = ib_mod.ClaudeBudget(store, now, settings.claude_monthly_calls)
+    _RUN["claude_budget"] = budget                                                                   # ANSWERS-13
     context = ib_mod.brand_context(brand, store)
     try:
         if args.action == "plan":
@@ -835,6 +876,8 @@ def _brief_preflight(args, store, brand, key, config):
     approved = brief_mod.approved_items(bank, decisions, bool(getattr(args, "include_maybe", False)), getattr(args, "request", "") or "")
     marked = sum(1 for d in decisions.values() if brief_mod.normalise_decision((d or {}).get("decision")))
     print(f"{brand.slug}: brief pre-flight: {len(approved)} approved (Use) Idea Bank item(s); {marked} of {len(bank['items'])} row(s) carry any decision")
+    from . import idea_decisions as _IDS
+    print(_IDS.approved_by_line(brand.slug, decisions, [i["id"] for i in approved]))          # ANSWERS-5: an AI's Use is labelled as the AI's, never passed off as a person's
     if approved:
         print(f"{brand.slug}: brief pre-flight: OK, the brief can be written from {len(approved)} item(s): " + ", ".join(i["id"] for i in approved[:8]) + (" ..." if len(approved) > 8 else ""))
         return 0
@@ -902,6 +945,14 @@ def _brief(args, store):
     config = sheets_mod.load_sheet_config(args.sheets_config, set(list_brand_slugs(args.brands_dir)))
     if getattr(args, "preflight", False):
         return _brief_preflight(args, store, brand, key, config)
+    try:                                                                                    # ANSWERS-8: canon decisions made in the sheet since the last Sheets update count in THIS brief
+        for line in sheets_mod.read_canon_live(brand, store, key_json=key, config=config, share_emails=sheets_mod.parse_emails(os.environ.get("SHEET_SHARE_EMAIL", "")),
+                                               folder_id=sheets_mod.parse_folder_id(os.environ.get("SHEET_FOLDER_ID", "")), connect_fn=_SHEETS_CONNECT or sheets_mod.connect, now=now):
+            print(line)
+        from . import canon as _canon_live
+        print(_canon_live.Registry(store.data_dir, brand.slug).version_line(brand.slug))
+    except Exception as exc:                                                                # noqa: BLE001 - the registry as last saved is used, and that is said
+        print(f"{brand.slug}: canon NOT read live from the sheet ({exc.__class__.__name__}: {str(exc)[:100]}); the canon as last saved in data/{brand.slug}/registry is used")
     try:
         decisions = sheets_mod.fetch_decisions(
             brand, store, key_json=key, config=config, share_emails=sheets_mod.parse_emails(os.environ.get("SHEET_SHARE_EMAIL", "")),
@@ -920,6 +971,7 @@ def _brief(args, store):
                 return 1
             args.ask = args.ask or previous["ask"]
         budget = ib_mod.ClaudeBudget(store, now, settings.claude_monthly_calls)
+        _RUN["claude_budget"] = budget                                                               # ANSWERS-13
         record = None
         for round_no in range(1, (max(1, args.rounds) if previous else 1) + 1):
             record = brief_mod.make_brief(
@@ -1150,13 +1202,15 @@ def _site_creds(browser_cfg, env):
 
 
 def _real_factory(browser_cfg, creds, debug_dir):
+    from . import logged_in_lanes as LANES                                                  # ANSWERS-18: a logged-in site gets the lane ladder (Chrome first as before, Lightpanda and Obscura as backup lanes); a logged-out one is exactly the Chrome lane
+
     def factory(site):
-        return browser_mod.open_browser(site, browser_cfg["sites"][site], browser_mod.site_pacing(browser_cfg, site),
+        return LANES.open_logged_in(site, browser_cfg["sites"][site], browser_mod.site_pacing(browser_cfg, site),
                                         creds[site].get("cookies") or "", debug_dir, human=browser_cfg.get("human"))
     return factory
 
 
-EXTRA_SECRETS = (LOGIN_SESSION_SECRET, "ANTHROPIC_API_KEY", "APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4", "APIFY_TOKEN_5", "SERPER_API_KEY")
+EXTRA_SECRETS = (LOGIN_SESSION_SECRET, "ANTHROPIC_API_KEY", "APIFY_TOKEN", "APIFY_TOKEN_2", "APIFY_TOKEN_3", "APIFY_TOKEN_4", "APIFY_TOKEN_5", "SERPER_API_KEY") + ("SERPER_API_KEY_2", "SERPER_API_KEY_3", "SERPER_API_KEY_4")          # ANSWERS-4: the 3 Serper keys the owner added (names only; set / not set)
 
 
 def _secrets_status(browser_cfg, env):
@@ -1748,12 +1802,24 @@ def main(argv=None):
     from . import apify_budget as _apify_budget
     _RUN.clear()
     del _apify_budget.LEDGER[:]                                                              # F28: this run's Apify spend starts at zero and is printed when the run ends
+    del providers_mod._SERPER_POOLS[:]                                                       # ANSWERS-4: this run's Serper key lines start empty too
     from . import route_ladder as _RL
     _RL.reset_run()
     try:
         return _main(argv)
     finally:
         _apify_budget.print_spend()
+        try:
+            _cb = _RUN.get("claude_budget")
+            if _cb is not None:                                                              # ANSWERS-13: Idea Bank, Request and Brief print the Claude allowance used and left (calls and dollars) and which limit, if any, stopped Claude
+                for _line in _cb.lines():
+                    print(_line)
+        except Exception:                                                                    # noqa: BLE001 - a report line never fails a run
+            pass
+        try:
+            providers_mod.print_serper_keys(Store(_RUN.get("data_dir") or "data"))                         # ANSWERS-4: per-Serper-key usage and dates, printed when a key pool searched in this run
+        except Exception:                                                                    # noqa: BLE001 - a report line never fails a run
+            pass
         try:
             from . import dupgate as _DG
             for _line in _DG.finish_embeddings():                                            # FOLLOW-UP 58: the embedding provider, cache use and token balance of this run
@@ -1790,6 +1856,7 @@ def main(argv=None):
 def _main(argv=None):
     args = build_parser().parse_args(argv)
     _RUN["data_dir"] = args.data_dir
+    _RUN["research_config"] = getattr(args, "research_config", "research.yaml")                  # ANSWERS-11: the owner switch collectors.benchmarks.check_fit is read from this command's research file
     from . import yield_ledger as _YLbind
     _YLbind.bind(args.data_dir)                                                                 # FOLLOW-UP 74 item 8: the throttle (apify._ladder_run), the CLI's ledger report and the method accounting all read ONE ledger: the one in THIS command's data folder
     store = Store(args.data_dir)
