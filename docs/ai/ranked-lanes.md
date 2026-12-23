@@ -35,4 +35,4 @@ Every workflow job that runs `python -m contentintel` sets up the pool with `.gi
 
 ## Not done yet
 
-AUDIT-FIX D05: the providers have been measured per job (Pool retest 2026-12-19; Provider health daily). Only providers that are enabled in `ai_providers.yaml` and have a key are measured: Mistral, Cerebras and SiliconFlow are switched off there (and their keys are empty in the run logs), so they are not ranked; turn one on and add its key, and the next Pool retest ranks it.
+AUDIT-FIX D05: the providers have been measured per job (Pool retest 2026-12-19; Provider health daily). Only providers that are enabled in `ai_providers.yaml` and have a key are measured. ANSWERS-12 (2026-12-22): the owner added `MISTRAL_API_KEY` and `SILICONFLOW_API_KEY`, so Mistral and SiliconFlow are switched on and their approved models sit in the shared pool: the next Provider health run and Pool retest probe and rank them like every other provider. Cerebras is skipped by the owner (paid): it is reported as "skipped by owner (paid)", never as a missing key.
