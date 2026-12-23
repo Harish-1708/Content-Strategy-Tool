@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic, shaped after the Shopify sitemap index the Observatory read from competitor stores in December 2026 (data/_observatory/sites/*/sitemap):
+     the agentic discovery file (1 address) is now the FIRST child, then products, pages, collections, blogs. Not copied from a real store. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://shop.test/sitemap_agentic_discovery.xml</loc></sitemap>
+  <sitemap><loc>https://shop.test/sitemap_products_1.xml?from=1001&amp;to=9009</loc></sitemap>
+  <sitemap><loc>https://shop.test/sitemap_pages_1.xml?from=1&amp;to=9</loc></sitemap>
+  <sitemap><loc>https://shop.test/sitemap_collections_1.xml?from=1&amp;to=9</loc></sitemap>
+  <sitemap><loc>https://shop.test/sitemap_blogs_1.xml</loc></sitemap>
+</sitemapindex>
