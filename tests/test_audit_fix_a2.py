@@ -133,7 +133,7 @@ def test_every_direct_serper_use_in_the_audited_places_goes_through_the_counted_
         assert len(direct) == n, rel
         assert all("counted" in ln for ln in direct), [ln.strip()[:120] for ln in direct if "counted" not in ln]
     text = (ROOT / "contentintel/intel_cli.py").read_text()
-    assert "provider = SerperDev(key)" not in text and "_R.counted(SerperDev(key)" in text
+    assert "provider = SerperDev(key)" not in text and "provider = _R.counted(pool, store" in text and "pool = build_serper(env)" in text          # ANSWERS-4 (2026-12-22): the Serper key pool (every key set), still through the counted path
 
 
 # --- L15: what a Serper search really spent is charged --------------------------------------------------------------------------------------

@@ -29,7 +29,7 @@ def test_every_secret_the_checks_read_is_passed_to_the_step_that_runs_them():
 
 
 def test_it_shares_the_data_lock_saves_results_and_turns_red_on_a_failure_without_slack():
-    assert FLOW["concurrency"]["group"] == "catalogue-data" and FLOW["permissions"] == {"contents": "write"}
+    assert FLOW["concurrency"]["group"] == "acceptance" and FLOW["concurrency"]["cancel-in-progress"] is False and FLOW["permissions"] == {"contents": "write"}          # ANSWERS-17: its own queue (owner approval 22 Dec 2026)
     steps = [s for s in FLOW["jobs"]["acceptance"]["steps"] if "Result guard" not in str(s.get("name"))]          # FOLLOW-UP 71 item 15: the result guard (if: always()) is appended after the red step
     assert next(s for s in steps if s.get("id") == "acceptance")["continue-on-error"] is True
     assert "git add -f data" in next(s for s in steps if s.get("name") == "Save the results")["run"]

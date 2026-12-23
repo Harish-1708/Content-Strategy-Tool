@@ -249,6 +249,7 @@ def test_d02_an_applied_proposal_keeps_its_copy_beside_data_never_inside_it(tmp_
     import json
     from contentintel import brand_guard as BG
     monkeypatch.delenv("BRAND_FIX_BACKUP_DIR", raising=False)
+    monkeypatch.setenv("BRAND_FIX_ALLOW_WHOLE_FILE_APPLY", "true")          # ANSWERS-3: whole-file apply now runs only with the owner's switch on (owner decision 2026-12-22); this test still proves where its copy goes
     brands, data = _two_brands(tmp_path)
     (data / "alpha" / "ideabank").mkdir(parents=True)
     f = data / "alpha" / "ideabank" / "wrong.json"

@@ -195,18 +195,28 @@ def test_a_healthy_file_prints_no_warning_and_the_identity_is_unchanged(tmp_path
 
 # --- C27 + L14: the browser-accounts audit tells a wired lane from a yaml switch; the decision date comes from the yaml ------------------------------------------------
 
-def test_a_lane_that_is_on_but_has_no_stored_session_reader_is_reported_as_not_wired_not_as_built(capsys):
+def test_a_lane_that_is_on_but_has_no_stored_session_reader_is_reported_as_not_wired_not_as_built(capsys, tmp_path):
+    # ANSWERS-18 (owner decision 22 Dec 2026): Lightpanda and Obscura now HAVE a stored-session reader (contentintel/logged_in_lanes.py), so all four lanes are wired; the rule itself (a lane with no reader is
+    # "ON but not wired yet", never "built") is still proven below with a browser whose reader is taken away
     cfg = BA.load(str(ROOT / "browser_accounts.yaml"))
     ls = {ln.split(":")[0]: ln for ln in BA.lines(cfg)[1:5]}
-    assert "status: ON but not wired yet (no stored-session reader for lightpanda)" in ls["browser account lightpanda"]
-    assert "status: ON but not wired yet (no stored-session reader for obscura)" in ls["browser account obscura"]
-    assert "status: built route" in ls["browser account agent-browser"] and "status: built route" in ls["browser account chrome"]
+    assert all("status: built route" in ls[f"browser account {b}"] for b in ("agent-browser", "lightpanda", "obscura", "chrome"))
     assert all("dummy accounts ON" in ln for ln in ls.values())                                # the owner's switches stay ON
     wl = BA.wiring_lines(cfg, root=ROOT)
-    assert any(ln.startswith("::warning title=Browser accounts: lanes not wired::lightpanda, obscura") for ln in wl) and wl[-1].endswith("2 of 4 logged-in lanes that are ON are wired; ON but not wired yet: lightpanda, obscura")
+    assert not any(ln.startswith("::warning title=Browser accounts: lanes not wired") for ln in wl) and wl[-1] == "browser accounts wiring: 4 of 4 logged-in lanes that are ON are wired"
     assert BA.main([str(ROOT / "browser_accounts.yaml")]) == 0
     out = capsys.readouterr().out
-    assert "6 of 6 checks pass (on the yaml record; logged-in lanes ON but not wired yet: lightpanda, obscura)" in out
+    assert "6 of 6 checks pass" in out and "ON but not wired yet" not in out and "browser accounts evidence: obscura:" in out
+    saved = dict(BA.SESSION_READERS)
+    try:
+        BA.SESSION_READERS.pop("obscura")
+        ls2 = {ln.split(":")[0]: ln for ln in BA.lines(cfg)[1:5]}
+        assert "status: ON but not wired yet (no stored-session reader for obscura)" in ls2["browser account obscura"]
+        wl2 = BA.wiring_lines(cfg, root=ROOT)
+        assert any(ln.startswith("::warning title=Browser accounts: lanes not wired::obscura") for ln in wl2) and wl2[-1].endswith("3 of 4 logged-in lanes that are ON are wired; ON but not wired yet: obscura")
+    finally:
+        BA.SESSION_READERS.clear()
+        BA.SESSION_READERS.update(saved)
     assert BA.wiring("chrome", root=Path("/nonexistent"))[0] is False                         # a reader that is not in the code is not wired, whatever the yaml says
 
 
@@ -388,10 +398,14 @@ def test_removed_models_still_approved_in_the_registry_are_flagged_every_run_not
     rpath = tmp_path / "ai_removed_models.json"
     rpath.write_text(json.dumps(removed), encoding="utf-8")
     res = LC.clean({}, SimpleNamespace(registry=reg), {}, NOW, lanes_path=lanes, dead_path=tmp_path / "dead.json", removed_path=rpath, probe=lambda *a: {})
-    flagged = sorted(f"{e['provider']}/{e['model']}" for e in res["still_approved"])
-    assert flagged == sorted(["nvidia/google/gemma-4-31b-it", "anyapi/dots-studio/dots-3-note-preview:free", "xkiro/xkiro/mistralai/mistral-large-2512"])
-    assert sum(ln.startswith("  FLAG: ") for ln in res["lines"]) == 3 and any(ln.startswith("::warning title=Removed models still approved::3 model(s)") for ln in res["lines"])
-    assert "approved: true" in (ROOT / "ai_providers.yaml").read_text(encoding="utf-8") and res["written"] == []          # nothing is flipped or rewritten
+    # ANSWERS-22 (owner decision 2026-12-22): the three flagged models were taken OFF the approved list in ai_providers.yaml, so Provider health stops flagging them
+    assert res["still_approved"] == [] and not any(ln.startswith("  FLAG: ") or "Removed models still approved" in ln for ln in res["lines"]) and res["written"] == []
+    # the flag itself still works: a removed model that the owner's file still approves (and that the health run did not take off itself) is flagged every run
+    import dataclasses
+    nv = reg.providers["nvidia"]
+    back = dataclasses.replace(reg, providers={**reg.providers, "nvidia": dataclasses.replace(nv, models=tuple(dataclasses.replace(m, approved=True) if m.id == "google/gemma-4-31b-it" else m for m in nv.models))})
+    res2 = LC.clean({}, SimpleNamespace(registry=back), {}, NOW, lanes_path=lanes, dead_path=tmp_path / "dead.json", removed_path=rpath, probe=lambda *a: {})
+    assert [f"{e['provider']}/{e['model']}" for e in res2["still_approved"]] == ["nvidia/google/gemma-4-31b-it"] and any(ln.startswith("::warning title=Removed models still approved::1 model(s)") for ln in res2["lines"])
 
 
 # --- L08: the three-way counter merge ---------------------------------------------------------------------------------------------------------------------------------

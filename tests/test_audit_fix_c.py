@@ -148,10 +148,10 @@ def test_w04_queue_watch_starts_at_most_one_lost_run(tmp_path):
 
 def test_w04_queue_watch_does_not_restart_into_a_group_that_already_has_a_waiting_run(tmp_path):
     from tests.test_followup73 import _fake_gh73, _qw_run
-    env = _fake_gh73(tmp_path, {"status=queued@.head_branch": "Provider health\t32\tschedule\tmain"})          # a waiting run of ANOTHER catalogue-data workflow
+    env = _fake_gh73(tmp_path, {"status=queued@.head_branch": "Observatory\t32\tschedule\tmain"})          # a waiting run of ANOTHER catalogue-data workflow (ANSWERS-17: Provider health has its own queue since 22 Dec 2026)
     r = _qw_run(tmp_path, "Start a lost SCHEDULED", env, pre={"requeue.txt": "Catalogue sync\n", "count.txt": "1\n", "since.txt": "x\n"})
     assert r.returncode == 0 and "workflow run" not in (tmp_path / "requests.log").read_text()
-    assert "its queue (group catalogue-data) already holds a waiting run, Provider health #32" in (tmp_path / "summary.md").read_text()
+    assert "its queue (group catalogue-data) already holds a waiting run, Observatory #32" in (tmp_path / "summary.md").read_text()
     (tmp_path / "b").mkdir()
     env2 = _fake_gh73(tmp_path / "b", {"status=queued@.head_branch": "Tests\t9\tpush\tmain"})                 # a waiting run of a DIFFERENT group is no reason to wait
     r2 = _qw_run(tmp_path / "b", "Start a lost SCHEDULED", env2, pre={"requeue.txt": "Catalogue sync\n", "count.txt": "1\n", "since.txt": "x\n"})

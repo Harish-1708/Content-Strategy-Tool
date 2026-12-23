@@ -479,12 +479,15 @@ def test_the_real_factory_gives_each_site_its_own_pauses(monkeypatch, cfg):
     humans = {}
 
     def fake_open(site_name, site_cfg, pacing, cookies, debug, human=None):
+        import contextlib
         humans[site_name] = human
-        return seen.setdefault(site_name, pacing)
+        return contextlib.nullcontext(seen.setdefault(site_name, pacing))
     monkeypatch.setattr(B, "open_browser", fake_open)
     factory = cli._real_factory(cfg, {"instagram": {"cookies": "c"}, "tiktok": {"cookies": "c"}}, "dbg")
-    factory("instagram")
-    factory("tiktok")
+    with factory("instagram"):                                                                  # ANSWERS-18: the factory now gives the logged-in lane ladder, which opens the Chrome lane (open_browser) when entered
+        pass
+    with factory("tiktok"):
+        pass
     assert seen["instagram"]["max_delay_seconds"] == 60 and seen["tiktok"] == cfg["pacing"]
     assert humans["instagram"] is cfg["human"] and humans["tiktok"] is cfg["human"]                       # the human: settings of browser.yaml reach every site's browser
 

@@ -216,7 +216,8 @@ def test_every_shipped_brand_file_loads_and_hand_writes_only_what_it_must(brands
         assert cfg["auto_seeds"] is True and cfg["track_own_brand"] is True, slug
         assert cfg["deep_research"] == {"questions": [], "context": ""}, slug            # nothing is hard-coded per brand
         # no advertiser is chosen for you; the only decisions in a shipped file are the owner's own "skip" choices (Swoveralls: four off-topic brands)
-        owner_skips = {"swoveralls": {"Allbirds": "skip", "Liquid Death": "skip", "Cotopaxi": "skip", "Dollar Shave Club": "skip"}}
+        owner_skips = {"swoveralls": {"Allbirds": "skip", "Liquid Death": "skip", "Cotopaxi": "skip", "Dollar Shave Club": "skip"},
+                       "defi_snacks": {"Bitsmith Agency, LLC": "skip"}}          # ANSWERS-11: owner decision 2026-12-22 (a marketing agency's page, not a snack brand)
         assert cfg["ads"]["pages"] == [] and cfg["ads"]["benchmark_pages"] == owner_skips.get(slug, {}), slug
         assert cfg["tiktok"] == {"hashtags": [], "profiles": [], "searches": []} and cfg["instagram"] == {"hashtags": []}, slug
     plans = {slug: [t.seeds for t in C.plan_collections(R.load_brand_research(b, "brands")["collect"])] for slug, b in brands.items()}

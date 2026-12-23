@@ -168,7 +168,7 @@ def test_missing_lanes_file_is_refused(tmp_path):
 
 # ---- the shipped files -----------------------------------------------------------------------------------------------------------
 
-ROLLED_OUT = ["aihorde", "anyapi", "bazaarlink", "cloudflare", "cohere", "google", "groq", "kilo", "nvidia", "openrouter", "ovh", "pollinations", "requesty", "xkiro", "zhipu"]        # the providers the owner has approved (Update 57 added cohere, kilo, nvidia, ollama and zhipu)
+ROLLED_OUT = ["aihorde", "anyapi", "bazaarlink", "cloudflare", "cohere", "google", "groq", "kilo", "mistral", "nvidia", "openrouter", "ovh", "pollinations", "requesty", "siliconflow", "xkiro", "zhipu"]          # ANSWERS-12 (2026-12-22): + mistral and siliconflow, switched on with the owner's keys        # the providers the owner has approved (Update 57 added cohere, kilo, nvidia, ollama and zhipu)
 
 
 def test_the_shipped_registry_enables_only_checked_providers_and_claude():
@@ -178,7 +178,7 @@ def test_the_shipped_registry_enables_only_checked_providers_and_claude():
     for p in reg.providers.values():
         if p.retired:
             assert p.id == "github" and not p.enabled and not p.direct and not p.credential_env, p.id                 # the record keeps its history (approved classes, owner decision); nothing is switched on
-        elif p.id in ("mistral", "ollama", "sambanova", "nara", "airforce", "bluesminds", "llm7", "navy"):          # switched off on 2026-11-18 and 2026-11-19, records kept with their approved classes and decisions
+        elif p.id in ("ollama", "sambanova", "nara", "airforce", "bluesminds", "llm7", "navy"):          # (mistral was switched on again on 2026-12-22, ANSWERS-12)          # switched off on 2026-11-18 and 2026-11-19, records kept with their approved classes and decisions
             assert not p.enabled, p.id
         elif p.id not in ROLLED_OUT + ["claude"]:
             assert not p.enabled and p.approved_classes == () and p.effective_ceiling == "public" and not p.override and not p.paid, p.id
@@ -193,7 +193,7 @@ def test_each_rolled_out_provider_carries_a_dated_named_owner_decision_for_inter
     for pid in [x for x in ROLLED_OUT if x != "kilo"]:                                                     # Kilo trains on prompts: Public data only, no override (see the next test)
         p = reg.provider(pid)
         assert p.approved_classes == ("public", "internal") and p.effective_ceiling == "internal", pid
-        assert p.override["approved_by"] == "Harish" and p.override["date"] in ("2026-11-03", "2026-11-14") and p.override["ceiling"] == "internal", pid
+        assert p.override["approved_by"] == "Harish" and p.override["date"] in ("2026-11-03", "2026-11-14", "2026-12-22") and p.override["ceiling"] == "internal", pid
         assert "Restricted data" in p.override["reason"] and "never sent" in p.override["reason"] and "credentials" in p.override["reason"], pid
         assert "restricted" not in p.approved_classes
 
@@ -204,7 +204,7 @@ def test_free_providers_can_only_route_to_models_the_owner_listed_as_free_to_use
         p = reg.provider(pid)
         assert not p.paid and not getattr(p, "price_per_million", None)
         approved = [m.id for m in p.models if m.approved]
-        assert approved, pid
+        assert approved or any(m.note.startswith("ANSWERS-22") for m in p.models), pid                     # ANSWERS-22 (2026-12-22): NVIDIA and xKiro lost their only approved model (dead) and no other model of theirs is measured working
         if pid == "openrouter":
             assert all(m.endswith(":free") or m == "openrouter/free" for m in approved), approved                  # OpenRouter charges for models without the :free suffix (its free router is the one exception)
     assert [m.id for m in reg.provider("claude").models if m.approved] == ["claude-haiku-5-5", "claude-sonnet-5-5"]
@@ -234,7 +234,7 @@ def test_every_platform_in_the_pinned_gateway_is_in_the_registry_and_nowhere_els
         assert reg.provider(pid).gateway_platform == pid
 
 
-ADDED = {"kilo": {"kilo-auto/free", "nvidia/nemotron-3.5-super-vl:free"}}
+ADDED = {"kilo": {"kilo-auto/free", "nvidia/nemotron-3.5-super-vl:free"}, "siliconflow": {"Qwen/Qwen3-8B", "THUDM/GLM-4-9B-0414", "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"}}          # ANSWERS-12: the gateway ships no SiliconFlow chat model
 
 
 def test_the_registry_allowlist_is_a_subset_of_the_models_the_pinned_gateway_ships_except_the_two_added_through_the_gateway():
@@ -246,7 +246,7 @@ def test_the_registry_allowlist_is_a_subset_of_the_models_the_pinned_gateway_shi
         extra = {m.id for m in p.models} - shipped[p.id]
         assert extra == ADDED.get(p.id, set()), p.id                                           # only Kilo's two free routes are not in the pinned catalogue; the gateway's add-model call adds them
         assert all("add-model call adds it" in m.note for m in p.models if m.id in extra), p.id
-    assert sum(len(p.models) for p in reg.providers.values() if p.id != "claude" and not p.direct and not p.retired and not p.omniroute) == 85
+    assert sum(len(p.models) for p in reg.providers.values() if p.id != "claude" and not p.direct and not p.retired and not p.omniroute) == 88          # ANSWERS-12: + SiliconFlow's 3
 
 
 def test_the_shipped_lanes_load_against_the_allowlist_and_cover_the_ten_kinds_of_work_and_the_two_platform_lanes():
@@ -254,7 +254,7 @@ def test_the_shipped_lanes_load_against_the_allowlist_and_cover_the_ten_kinds_of
     got = L.load_lanes(SHIPPED_L, reg)
     assert list(got) == ["research_extraction", "competitor_intelligence", "audience_voice", "formula_analysis", "trend_opportunity", "strategic_reasoning",
                          "content_ideation", "brief_generation", "production_support", "validation_qa", "general_text", "general_json", "foundation_json", "story_extract_json", "story_review_json", "conflict_check_json",
-                         "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "inspiration_scout_json", "idea_score_json", "duplicate_judge_json", "visual_review_json"]       # AUDIT-FIX C22: the picture review lane added last; the ten kinds of work, the two platform lanes, then one ranked lane per job of the refresh and the foundation chain
+                         "claim_verify_json", "brief_json", "competitor_ideas_json", "brief_review_json", "seed_judge_json", "account_verify_json", "framing_json", "brief_revise_json", "voice_analyze_json", "creator_chain_json", "listen_learn_json", "voice_creative_json", "seo_lens_json", "seo_terms_json", "storyboard_json", "inspiration_json", "inspiration_scout_json", "idea_score_json", "duplicate_judge_json", "visual_review_json", "idea_decide_json", "benchmark_check_json"]       # ANSWERS-5 and ANSWERS-11: the Idea Bank auto-decide lane, then the benchmark checker lane, added last; AUDIT-FIX C22: the picture review lane added last; the ten kinds of work, the two platform lanes, then one ranked lane per job of the refresh and the foundation chain
     assert got["general_text"].max_data_class == "internal" and got["general_json"].max_data_class == "internal" and not got["general_text"].claude_fallback and not got["general_json"].claude_fallback
     assert got["general_text"].review == "none" and got["general_json"].review == "none" and all(r["provider"] != "claude" for r in got["general_text"].chain + got["general_json"].chain)
     for lane in got.values():
@@ -332,7 +332,7 @@ def test_no_retired_model_is_approved_and_every_lane_route_uses_an_approved_mode
     used = {(r["provider"], r["model"]) for lane in lanes.values() for r in lane.get("chain", [])}
     assert not RETIRED & used and used <= approved                                          # and no lane routes to a model nobody approved
     assert {("groq", "openai/gpt-oss-120b"), ("groq", "openai/gpt-oss-20b"), ("google", "gemini-3.5-flash"), ("openrouter", "openrouter/free")} <= approved
-    assert [r["model"] for lane in lanes.values() for r in lane.get("chain", []) if r["provider"] == "openrouter"] == ["openrouter/free"] * 26     # OpenRouter free models rotate every few days: the lane asks for the free router and the client picks today's free models
+    assert [r["model"] for lane in lanes.values() for r in lane.get("chain", []) if r["provider"] == "openrouter"] == ["openrouter/free"] * 27     # ANSWERS-11: + benchmark_check_json; OpenRouter free models rotate every few days: the lane asks for the free router and the client picks today's free models
 
 
 # ---- Update 57: the five providers added, and what is recorded for each ------------------------------------------------------------------------------
@@ -355,7 +355,7 @@ def test_nvidia_ollama_cohere_and_zhipu_carry_the_personal_use_decision_dated_wi
         assert "personal" in p.terms["business_use"] and "personal" in p.terms["note"].lower() or pid == "zhipu", pid
         assert "if one is, the owner stops" in p.terms["note"] or "owner stops" in p.terms["note"], pid
         assert p.approved_classes == ("public", "internal") and p.override["date"] == "2026-11-14" and p.override["approved_by"] == "Harish", pid
-        assert sum(1 for m in p.models if m.approved) == {"nvidia": 1, "ollama": 7, "cohere": 4, "zhipu": 3}[pid] and len(p.models) == {"nvidia": 13, "ollama": 11, "cohere": 4, "zhipu": 3}[pid], pid      # the rest were switched off after the live check of 2026-11-14 (see test_stale_models)
+        assert sum(1 for m in p.models if m.approved) == {"nvidia": 0, "ollama": 7, "cohere": 4, "zhipu": 3}[pid] and len(p.models) == {"nvidia": 13, "ollama": 11, "cohere": 4, "zhipu": 3}[pid], pid      # the rest were switched off after the live check of 2026-11-14 (see test_stale_models)
         assert p.credential_env == ({"nvidia": "NVIDIA_API_KEY", "ollama": "OLLAMA_API_KEY", "cohere": "COHERE_API_KEY", "zhipu": "ZHIPU_API_KEY"}[pid],), pid
     z = reg.provider("zhipu").terms
     assert z["note"].startswith("DATA RESIDENCY IS IN CHINA") and "before any client data goes to it" in z["note"] and "z.ai" in z["note"]
