@@ -439,8 +439,8 @@ def test_the_omniroute_research_is_recorded_without_wiring_anything_and_the_forb
     assert "disputed" in recurring["llm7"]["limit"].lower()
     providers = yaml.safe_load(Path("ai_providers.yaml").read_text(encoding="utf-8"))["providers"]
     for key in ("nara", "xkiro", "sambanova", "llm7", "pollinations"):                                      # mapped through OmniRoute on 2026-11-17 with recorded terms and approved models (see tests/test_connect.py)
-        assert providers[key]["omniroute"]["provider"] == key and providers[key]["terms"]["status"] == "upstream_documented" and any(m.get("approved") for m in providers[key]["models"])
-    assert providers["siliconflow"]["enabled"] is False and providers["siliconflow"]["terms"]["status"] == "unverified"        # not in OmniRoute's catalogue: it stays off
+        assert providers[key]["omniroute"]["provider"] == key and providers[key]["terms"]["status"] == "upstream_documented" and (any(m.get("approved") for m in providers[key]["models"]) or any(str(m.get("note", "")).startswith("ANSWERS-22") for m in providers[key]["models"]))          # ANSWERS-22: xKiro's only approved model died and was taken off the list
+    assert "omniroute" not in providers["siliconflow"] and providers["siliconflow"]["enabled"] is True and providers["siliconflow"]["terms"]["status"] == "owner_decision"        # not in OmniRoute's catalogue; ANSWERS-12 (2026-12-22): on with the owner's key, through FreeLLMAPI
     assert "opencode-zen" not in providers
     assert Path("docs/ai/omniroute-free-providers.md").read_text(encoding="utf-8").count("Kiro, DuckDuckGo AI Chat, Blackbox, Coze, Muse Spark web") == 1
 
@@ -625,7 +625,7 @@ def test_every_job_has_a_ranked_lane_of_its_own_whose_chain_names_only_approved_
     from contentintel import services as SV
     from contentintel.ai import lanes as L, registry as R
     lanes = L.load_lanes("ai_lanes.yaml", R.load_registry("ai_providers.yaml"))                             # the loader refuses a route to a model nobody approved
-    assert set(SV.JOB_LANES) == {"foundation", "story_extract", "story_review", "conflict_check", "claim_verify", "brief", "competitor_ideas", "brief_review", "seed_judge", "account_verify", "framing", "brief_revise", "voice_analyze", "creator_chain", "listen_learn", "voice_creative", "seo_lens", "seo_terms", "storyboard", "inspiration", "inspiration_scout", "idea_score", "duplicate_judge"}
+    assert set(SV.JOB_LANES) == {"foundation", "story_extract", "story_review", "conflict_check", "claim_verify", "brief", "competitor_ideas", "brief_review", "seed_judge", "account_verify", "framing", "brief_revise", "voice_analyze", "creator_chain", "listen_learn", "voice_creative", "seo_lens", "seo_terms", "storyboard", "inspiration", "inspiration_scout", "idea_score", "duplicate_judge", "idea_decide", "benchmark_check"}          # ANSWERS-5: + idea_decide; ANSWERS-11: + benchmark_check
     for job, lane in SV.JOB_LANES.items():
         assert lane in lanes and len(lanes[lane].chain) >= 3 and len({(r["provider"], r["model"]) for r in lanes[lane].chain}) == len(lanes[lane].chain), job          # ranked backups, no repeats
         assert "RANKING NOT YET MEASURED" in lanes[lane].description, lane                                   # honest: the order is seeded, not measured, until the pool retest
@@ -636,11 +636,14 @@ def test_every_job_has_a_ranked_lane_of_its_own_whose_chain_names_only_approved_
     from contentintel import stages as ST
     _brief_py = Path("contentintel/brief.py").read_text(encoding="utf-8")
     assert 'review_client = claude_for(settings.brief_models[0])' in _brief_py and 'SR.for_job(review_client, "brief_review")' in _brief_py          # the reviewer is routed in brief.py
-    used |= {s["job"] for s in ST.STAGES.values()} | {"brief", "brief_review", "seed_judge", "account_verify", "framing", "brief_revise", "voice_analyze", "inspiration", "inspiration_scout", "idea_score", "seo_terms", "duplicate_judge"}
+    used |= {s["job"] for s in ST.STAGES.values()} | {"brief", "brief_review", "seed_judge", "account_verify", "framing", "brief_revise", "voice_analyze", "inspiration", "inspiration_scout", "idea_score", "seo_terms", "duplicate_judge", "idea_decide"}
     assert '"brief", args, store), "framing")' in Path("contentintel/cli.py").read_text(encoding="utf-8")                                   # FOLLOW-UP 31: the framing re-decide is routed on its own lane in cli.py
     assert 'claude.for_job("seo_terms")' in Path("contentintel/brief.py").read_text(encoding="utf-8")                                     # F22: the SEO port is routed in brief.py
     assert '"planning", args, store), "inspiration")' in Path("contentintel/intel_cli.py").read_text(encoding="utf-8")          # the inspiration lane is routed in intel_cli.py
     assert 'client.for_job("seed_judge")' in Path("contentintel/cli.py").read_text(encoding="utf-8")                                      # the seed judge is routed in cli.py                                           # the stages name their job in their own table; the brief is routed in cli.py
+    assert 'client.for_job(LANE_JOB)' in Path("contentintel/idea_decisions.py").read_text(encoding="utf-8") and 'LANE_JOB = "idea_decide"' in Path("contentintel/idea_decisions.py").read_text(encoding="utf-8")          # ANSWERS-5: the auto-decide is routed on its own lane
+    assert 'claude.for_job("benchmark_check")' in Path("contentintel/collectors.py").read_text(encoding="utf-8")                  # ANSWERS-11: the benchmark checker is routed in collectors.py (_BC_judge)
+    used |= {"benchmark_check"}
     assert used == set(SV.JOB_LANES)                                                                       # every job the code asks for has a lane, and no lane is unused
 
 

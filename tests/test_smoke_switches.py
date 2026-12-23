@@ -31,9 +31,10 @@ def test_with_every_key_the_approved_models_of_every_gateway_provider_are_meant_
     per = {}
     for platform, _ in want:
         per[platform] = per.get(platform, 0) + 1
-    assert len(want) == 16 and per == {"groq": 2, "cloudflare": 1, "google": 3, "nvidia": 1, "cohere": 4, "zhipu": 3, "kilo": 2}          # mistral, ollama, sambanova and nara were switched off on 2026-11-18
+    assert len(want) == 20 and per == {"groq": 2, "cloudflare": 1, "google": 3, "cohere": 4, "zhipu": 3, "kilo": 2, "mistral": 2, "siliconflow": 3}          # ollama, sambanova and nara were switched off on 2026-11-18; ANSWERS-12/22 (2026-12-22): Mistral and SiliconFlow are on with the owner's keys, NVIDIA's gemma-4-31b-it is off the approved list
     assert not any(p in ("claude", "openrouter") for p, _ in want)                                              # Claude has its own client; OpenRouter is called directly
-    assert SM.expected_enabled(SHIPPED, {"NVIDIA_API_KEY": "k"}) == KILO3 | {p for p in want if p[0] == "nvidia"}      # a key switches on only its own provider's approved models
+    assert SM.expected_enabled(SHIPPED, {"MISTRAL_API_KEY": "k"}) == KILO3 | {p for p in want if p[0] == "mistral"}      # a key switches on only its own provider's approved models
+    assert SM.expected_enabled(SHIPPED, {"NVIDIA_API_KEY": "k"}) == KILO3                                         # ANSWERS-22: NVIDIA has no approved model left (its only one was taken off the list)
     assert SM.expected_enabled(SHIPPED, {"NVIDIA_API_KEY": "  "}) == KILO3                                       # an empty key is no key
     assert ("cloudflare", "@cf/meta/llama-3.3-70b-instruct-fp8-fast") not in SM.expected_enabled(SHIPPED, {"CLOUDFLARE_API_TOKEN": "k"})      # a provider needing two credentials needs both
 
@@ -48,8 +49,10 @@ def test_the_check_passes_when_exactly_the_meant_models_are_on_and_names_what_is
     assert not ok and "wrongly enabled: nvidia/google/gemma-4-31b-it" in detail                                  # an approved model whose provider has no key must be off
     ok, detail = SM.switch_check([row("kilo", KILO_IDS[0], True), row("kilo", KILO_IDS[1], False)], SHIPPED, {})
     assert not ok and "1 approved but off: kilo/" + KILO_IDS[1] in detail                                        # an approved model that is off is named too
+    ok, detail = SM.switch_check([row("mistral", "mistral-small-latest", True), row("mistral", "mistral-large-latest", True)] + kilo_rows(), SHIPPED, {"MISTRAL_API_KEY": "k"})
+    assert ok and detail.endswith("4 approved and on")                                                            # with the key, the same rows are right (ANSWERS-12: Mistral, now that its key exists)
     ok, detail = SM.switch_check([row("nvidia", GEMMA[1], True)] + kilo_rows(), SHIPPED, {"NVIDIA_API_KEY": "k"})
-    assert ok and detail.endswith("3 approved and on")                                                            # with the key, the same row is right
+    assert not ok and "wrongly enabled: nvidia/google/gemma-4-31b-it" in detail                                  # ANSWERS-22: taken off the approved list, so it must be off even with the key
     assert SM.switch_check([row("custom", "smoke-model", True)], SHIPPED, {})[0] is False                           # no gateway rows at all is a failure, not a pass
     assert SM.switch_check([row("kilo", m, True, key="model_id") for m in KILO_IDS], SHIPPED, {})[0] is True        # the gateway may spell the id either way
 

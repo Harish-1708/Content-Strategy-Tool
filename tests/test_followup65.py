@@ -377,17 +377,17 @@ def _merge_script():
     return next(s for s in wf["jobs"]["merge"]["steps"] if s.get("name") == "Merge the slice maps into one catch map")["run"]
 
 
-def _run_merge(tmp, run_id, artifact_counts, listing, numbers, expect_files):
+def _run_merge(tmp, run_id, artifact_counts, listing, numbers, expect_files, jobs=None):          # ANSWERS-N1: jobs = {run id: count of sabotage jobs that did not end skipped}
     (tmp / ".github/scripts").mkdir(parents=True)
     (tmp / ".github/scripts/result-first-tee.sh").write_text((ROOT / ".github/scripts/result-first-tee.sh").read_text())
     (tmp / "tests/sabotage").mkdir(parents=True)
     (tmp / "tests/sabotage/catch_map.json").write_text(json.dumps({"old-bug": "tests/test_a.py"}))
-    cases = "\n".join(f'  *"runs/{i}/artifacts"*) echo {n};;' for i, n in artifact_counts.items())
+    cases = "\n".join(f'  *"runs/{i}/jobs"*) echo {n};;' for i, n in (jobs or {}).items()) + "\n" + "\n".join(f'  *"runs/{i}/artifacts"*) echo {n};;' for i, n in artifact_counts.items())
     nums = "\n".join(f'  *"actions/runs/{i} "*|*"actions/runs/{i}") echo {n};;' for i, n in numbers.items())
     _fake_gh(tmp / "bin", f'''case "$1 $2" in
   "run list") echo "{listing}";;
   "run download") mkdir -p obs-slices/sabotage-obs-slice-1; echo '{json.dumps(expect_files)}' > obs-slices/sabotage-obs-slice-1/catch_map.json;;
-  "api repos/r/actions/runs/{run_id}") echo {numbers[run_id]};;
+  "api repos/r/actions/runs/{run_id}") echo {numbers.get(run_id, "")};;
   *) case "$*" in
 {cases}
 {nums}
@@ -400,21 +400,31 @@ esac
 
 
 def test_the_catch_map_merge_looks_back_to_the_full_sabotage_run_and_names_it(tmp_path):
-    out, summ = _run_merge(tmp_path, 300, {300: 0, 200: 0, 100: 18}, "300\n200\n100", {300: 1680, 200: 1675, 100: 1656}, {"new-bug": "tests/test_b.py"})
+    # ANSWERS-N1 (owner decision 22 Dec 2026): the look-back is kept for a person's button with NO Tests run named; a Tests run that triggered the merge is read on its own
+    out, summ = _run_merge(tmp_path, "", {300: 0, 200: 0, 100: 18}, "300\n200\n100", {100: 1656}, {"new-bug": "tests/test_b.py"}, jobs={100: 9})
     text = out + summ
-    assert "Tests run id 300 has NO slice maps" in text
-    assert "CATCH MAP SOURCE: Tests #1656 (run id 100), the newest finished Tests run on main that has slice maps (the run this merge was started for had none)" in text
+    assert "no Tests run was named; looking back for the newest finished Tests run on main that has slice maps" in text
+    assert "CATCH MAP SOURCE: Tests #1656 (run id 100), the newest finished Tests run on main that has slice maps (no Tests run was named)" in text
     assert "CATCH MAP RESULT: MERGED 1 slice file(s) from Tests #1656: 2 bug(s) mapped to the test file that catches each (1 before)" in text
     assert json.loads((tmp_path / "tests/sabotage/catch_map.json").read_text()) == {"new-bug": "tests/test_b.py", "old-bug": "tests/test_a.py"}
     assert json.loads((tmp_path / "tests/sabotage/catch_map_source.json").read_text())["run_number"] == "1656"
 
 
-def test_the_catch_map_merge_with_no_slice_maps_anywhere_is_a_loud_no_op_never_a_proof(tmp_path):
-    out, summ = _run_merge(tmp_path, 300, {300: 0, 200: 0}, "300\n200", {300: 1680}, {})
+def test_the_catch_map_merge_with_no_slice_maps_anywhere_is_a_notice_never_a_proof(tmp_path):
+    # ANSWERS-N1: no slice maps by design is a green NOTICE that says so (it was a red no-op until 22 Dec 2026); it is still never presented as a merge or a proof
+    out, summ = _run_merge(tmp_path, "", {300: 0, 200: 0}, "300\n200", {300: 1680}, {})
     text = out + summ
     assert "CATCH MAP SOURCE: none: no finished Tests run on main with slice maps was found in the last 40 runs" in text
-    assert "CATCH MAP RESULT: NO-OP, PARTLY: nothing was merged; this is NOT proof that the catch map is complete" in text and "::warning title=Catch map not merged" in text
+    assert "CATCH MAP RESULT: NOTICE:" in text and "::notice title=Catch map: nothing to merge" in text and "MERGED" not in text
+    assert (tmp_path / "catchmap-state.txt").read_text().strip() == "notice"
     assert not (tmp_path / "tests/sabotage/catch_map_source.json").exists()
+
+
+def test_a_full_sabotage_run_that_left_no_slice_map_is_still_a_loud_no_op_never_a_proof(tmp_path):
+    out, summ = _run_merge(tmp_path, 300, {300: 0}, "300", {300: 1680}, {}, jobs={300: 20})          # sabotage jobs ran, including the full observatory slices (the fake answers 20 for both job reads)
+    text = out + summ
+    assert "CATCH MAP RESULT: NO-OP, PARTLY: nothing was merged; this is NOT proof that the catch map is complete" in text and "::warning title=Catch map not merged" in text
+    assert (tmp_path / "catchmap-state.txt").read_text().strip() == "noop"
 
 
 def test_a_cancelled_push_run_never_starts_a_catch_map_merge_and_the_stale_push_check_exists():

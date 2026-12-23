@@ -57,8 +57,8 @@ def test_the_report_says_who_connected_who_failed_and_why_and_who_was_not_tried_
 def test_a_provider_the_owner_has_not_switched_on_is_tried_in_the_test_but_never_claude_and_never_one_with_unchecked_terms():
     import dataclasses
     reg = R.load_registry("ai_providers.yaml")
-    off = next(p for p in reg.providers.values() if p.id != "claude" and not p.enabled and p.terms.get("status") not in ("unverified", "declared_only") and not p.retired) if any(
-        (not p.enabled and p.id != "claude" and p.terms.get("status") not in ("unverified", "declared_only") and not p.retired) for p in reg.providers.values()) else None
+    off = next(p for p in reg.providers.values() if p.id != "claude" and not p.enabled and p.terms.get("status") not in ("unverified", "declared_only") and not p.retired and not p.owner_skip) if any(
+        (not p.enabled and p.id != "claude" and p.terms.get("status") not in ("unverified", "declared_only") and not p.retired and not p.owner_skip) for p in reg.providers.values()) else None          # ANSWERS-12: an owner-skipped provider (Cerebras, paid) is never tried
     reg.providers["claude"] = dataclasses.replace(reg.providers["claude"], enabled=False)
     unchecked = next(p for p in reg.providers.values() if p.terms.get("status") == "unverified" and not p.enabled)
     aic.all_providers_on(reg)
@@ -66,6 +66,7 @@ def test_a_provider_the_owner_has_not_switched_on_is_tried_in_the_test_but_never
     assert reg.providers[unchecked.id].enabled is False                                                       # terms nobody has checked: not even tried
     if off is not None:
         assert reg.providers[off.id].enabled is True
+    assert reg.providers["cerebras"].enabled is False                                                         # ANSWERS-12: skipped by the owner (paid): not even the connection test switches it on
 
 
 def test_the_connect_command_removes_the_repositorys_claude_key_before_anything_starts(tmp_path, monkeypatch):
@@ -107,7 +108,7 @@ def test_the_eight_omniroute_providers_are_mapped_with_the_providers_own_ids_rec
     for pid, omni_id in {k: v for k, v in OMNI.items() if k not in ("sambanova", "nara", "airforce", "bluesminds", "llm7", "navy")}.items():
         p = reg.providers[pid]
         removed = {r["model"] for r in json.load(open("ai_removed_models.json", encoding="utf-8"))}                  # a model the daily provider-health clean-up took out of the lanes (dead twice in a row) is not expected in the pool any more
-        gone = [m.id for m in p.models if m.approved and m.id in removed]
+        gone = [m.id for m in p.models if m.id in removed]                                                 # ANSWERS-22 (2026-12-22): a removed model is also taken off the approved list now
         approved = [m.id for m in p.models if m.approved and m.id not in removed]
         if gone and not approved:                                                                          # xkiro, 2026-12-03: its only approved model died twice and was removed; the provider stays registered, idle, with the removal on record
             assert p.omniroute == {"provider": omni_id} and not [r for r in pool if r["provider"] == pid], pid
@@ -116,7 +117,7 @@ def test_the_eight_omniroute_providers_are_mapped_with_the_providers_own_ids_rec
         assert approved and all(m.startswith(omni_id + "/") for m in approved) and p.credential_env and set(approved) <= {r["model"] for r in pool if r["provider"] == pid}, pid
         assert set(p.approved_classes) == {"public", "internal"} and p.override["approved_by"] == "Harish"                                 # under the owner's standing decision of 2026-11-03
     sf = reg.providers["siliconflow"]
-    assert sf.omniroute == {} and sf.enabled is False                                                          # not in OmniRoute's catalogue: it stays off
+    assert sf.omniroute == {} and sf.enabled is True and sf.gateway_platform == "siliconflow"                    # not in OmniRoute's catalogue; ANSWERS-12 (2026-12-22): switched on with the owner's key, through FreeLLMAPI (its own platform), not OmniRoute
     assert not any(p.omniroute for pid, p in reg.providers.items() if pid not in OMNI)                           # nothing else was mapped
 
 

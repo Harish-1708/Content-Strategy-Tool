@@ -331,7 +331,14 @@ def test_the_ai_health_command_discovers_probes_decides_writes_two_files_and_the
     fakes["openrouter"] = Fake(models=["vendor/live-model:free", "vendor/paid-model"])
     monkeypatch.setattr(CM, "live_clients", lambda registry, environ, gateway_dir, workdir, notes: (fakes, None))
     msg = tmp_path / "msg.txt"
-    argv = ["ai", "health", "--live", "--data-dir", str(tmp_path / "data"), "--workdir", str(tmp_path / "work"), "--providers-config", str(ROOT / "ai_providers.yaml"), "--lanes-config", str(ROOT / "tests" / "fixtures" / "ai_lanes_pre_cleanup.yaml"),
+    # ANSWERS-22: the lane fixture is the file as it stood BEFORE the clean-up, when the three models later taken off the approved list were still approved: the registry of that time is used with it
+    pre = yaml.safe_load((ROOT / "ai_providers.yaml").read_text(encoding="utf-8"))
+    for pid, mid in (("nvidia", "google/gemma-4-31b-it"), ("anyapi", "dots-studio/dots-3-note-preview:free"), ("xkiro", "xkiro/mistralai/mistral-large-2512")):
+        next(m for m in pre["providers"][pid]["models"] if m["id"] == mid)["approved"] = True
+    (tmp_path / "pre").mkdir()
+    pre_path = tmp_path / "pre" / "ai_providers.yaml"
+    pre_path.write_text(yaml.safe_dump(pre, sort_keys=False), encoding="utf-8")
+    argv = ["ai", "health", "--live", "--data-dir", str(tmp_path / "data"), "--workdir", str(tmp_path / "work"), "--providers-config", str(pre_path), "--lanes-config", str(ROOT / "tests" / "fixtures" / "ai_lanes_pre_cleanup.yaml"),
             "--sources-config", str(ROOT / "sources.yaml"), "--browser-config", str(ROOT / "browser.yaml"), "--tasks-config", str(ROOT / "ai_eval_tasks.yaml"), "--health-config", str(ROOT / "ai_health.yaml"), "--message-file", str(msg)]
     code = cli.main(argv)
     out = capsys.readouterr().out

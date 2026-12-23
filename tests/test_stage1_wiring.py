@@ -610,7 +610,7 @@ def test_the_sheets_command_puts_the_health_tab_on_the_sheet(tmp_path, monkeypat
     monkeypatch.setenv("SHEET_SHARE_EMAIL", EMAIL)
     assert cli.main(["sheets", "--brand", "swoveralls", "--data-dir", str(data), "--sheets-config", str(tmp_path / "none.yaml")]) == 0
     header, rows = read(client.created[0].worksheet("Collector Health"))
-    assert header[:len(H.SHEET_COLUMNS)] == H.SHEET_COLUMNS and len(rows) == 47 and {r["status"] for r in rows} == {"unverified", "disabled", "planned"}
+    assert header[:len(H.SHEET_COLUMNS)] == H.SHEET_COLUMNS and len(rows) == 47 and {r["status"] for r in rows} == {"unverified", "disabled", "planned", "OFF by owner decision"}          # ANSWERS-7: Gemini Deep Research reads OFF by the owner's decision
 
 
 def test_without_sources_yaml_the_sheets_command_still_works_and_adds_no_health_tab(tmp_path, monkeypatch, swov):

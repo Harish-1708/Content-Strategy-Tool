@@ -152,12 +152,20 @@ def test_tests_workflow_puts_the_exact_count_line_and_skip_reasons_in_the_summar
 
 
 def test_every_workflow_that_commits_data_waits_in_the_one_catalogue_data_queue():
-    outside = {"generation.yml": "generation", "photo-trial.yml": "photo-trial", "video-trial.yml": "video-trial", "agent-reach-cloudrun.yml": "cloudrun-agent-reach", "sabotage-catch-map.yml": "sabotage-catch-map"}
+    # ANSWERS-17 (owner approval 22 Dec 2026): Provider health and Acceptance have their OWN queue (read-mostly; their saves are merged by push-with-retry.sh). Every OTHER data writer stays in catalogue-data.
+    outside = {"generation.yml": "generation", "photo-trial.yml": "photo-trial", "video-trial.yml": "video-trial", "agent-reach-cloudrun.yml": "cloudrun-agent-reach", "sabotage-catch-map.yml": "sabotage-catch-map",
+               "provider-health.yml": "provider-health", "acceptance.yml": "acceptance"}
+    inside = 0
     for p in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
         text = p.read_text(encoding="utf-8")
-        if ("git commit" not in text and "git push" not in text) or p.name in outside:
+        if p.name in outside:
+            assert re.search(rf"^concurrency:\n  group: {re.escape(outside[p.name])}\n  cancel-in-progress: false", text, re.M), p.name          # its own queue, never cancelled by a newer run
             continue
+        if "git commit" not in text and "git push" not in text:
+            continue
+        inside += 1
         assert re.search(r"^concurrency:\n  group: catalogue-data\n  cancel-in-progress: false", text, re.M), p.name
+    assert inside >= 20
 
 
 def test_a_failed_decisions_read_uses_the_last_good_read_and_says_so(tmp_path, monkeypatch, capsys):

@@ -276,7 +276,7 @@ def test_lanes_default_to_text_validate_what_they_need_and_the_shipped_lanes_and
     shipped = L.load_lanes("ai_lanes.yaml", reg)
     assert all(lane.needs == ("text",) for name, lane in shipped.items() if name != "visual_review_json") and shipped["visual_review_json"].needs == ("vision",)          # AUDIT-FIX C22: the picture review is the one lane that needs vision
     pool = L.load_pool("ai_lanes.yaml", reg)
-    assert len(pool) == 35 - sum(1 for e in json.loads(Path("ai_removed_models.json").read_text(encoding="utf-8")) if "pool" in (e.get("lanes") or [])) and all("text" in (reg.providers[r["provider"]].model(r["model"]).capabilities or ("text",)) for r in pool)          # every pool model can do a text job: nothing was shrunk
+    assert len(pool) == 35 + 5 - sum(1 for e in json.loads(Path("ai_removed_models.json").read_text(encoding="utf-8")) if "pool" in (e.get("lanes") or [])) and all("text" in (reg.providers[r["provider"]].model(r["model"]).capabilities or ("text",)) for r in pool)          # every pool model can do a text job: nothing was shrunk (+ 5: ANSWERS-12/19, Mistral's 2 and SiliconFlow's 3 models joined the pool on 2026-12-22)
     bad = tmp_path / "lanes.yaml"
     bad.write_text(yaml.safe_dump(edited(LANES, lambda d: d["lanes"]["pub"].update(needs=["telepathy"]))), encoding="utf-8")
     with pytest.raises(L.LaneError, match="needs must be a list of text, vision, tools"):
@@ -310,7 +310,8 @@ def test_instagrams_login_page_counts_as_a_login_wall_even_when_signed_in_marker
     from contentintel import browser as B
     from contentintel import collectors as C
     ig = B.load_browser_settings("browser.yaml")["sites"]["instagram"]
-    assert ig["signed_out_any"] == ["text=Log into Instagram", 'input[name="email"]']
+    assert ig["signed_out_any"] == ["text=Log into Instagram", 'input[name="email"]', "text=Use another profile"]       # ANSWERS-E1: Instagram's newer saved-account page counts too
+    assert C.session_state(browser_with([ig["logged_in_any"][0], "text=Use another profile"]), ig) == "login_wall"
     assert C.session_state(browser_with([ig["logged_in_any"][0], "text=Log into Instagram"]), ig) == "login_wall"
     assert C.session_state(browser_with([ig["logged_in_any"][0], 'input[name="email"]']), ig) == "login_wall"
     assert C.session_state(browser_with([ig["logged_in_any"][0]]), ig) == "ok" and site is not None

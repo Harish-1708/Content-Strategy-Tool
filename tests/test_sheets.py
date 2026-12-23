@@ -92,7 +92,7 @@ def test_first_run_creates_the_spreadsheet_tabs_headers_and_rows(swov, store):
                     "shared_with": [EMAIL]}
 
     header, rows = read(tabs(sp)["Products"])
-    assert header == PRODUCT_COLUMNS + ["last_updated", "Notes"] and len(rows) == 72
+    assert header == PRODUCT_COLUMNS + ["catalogue_status", "status_since", "last_updated", "Notes"] and len(rows) == 72          # ANSWERS-10: the catalogue status columns (owner decision 2026-12-22)
     assert {r["last_updated"] for r in rows} == {NOW}
     row = next(r for r in rows if r["handle"] == "swoveralls-midnight-black")
     assert row["price_min"] == 99.0 and row["in_stock"] is True and row["variant_count"] == 9

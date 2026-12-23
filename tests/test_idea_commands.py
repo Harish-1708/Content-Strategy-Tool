@@ -267,7 +267,10 @@ def test_the_ideabank_command_scores_and_saves_files_for_new_items(env, capsys):
     state, run, secrets, store, _ = env
     secrets("ANTHROPIC_API_KEY", "GOOGLE_SERVICE_ACCOUNT_JSON", "IDEA_BANK_FOLDER_ID")
     seed_bank(store, scored=False)
+    from contentintel import guards as _G                                                       # ANSWERS-21: this test empties the bank on purpose, so it turns the owner switch ideabank_no_shrink OFF for that one write
+    _G.configure({**_G.snapshot(), "ideabank_no_shrink": False})
     store.write_ideabank("swoveralls", {"next": 1, "items": {}})
+    _G.configure(None)
     state["claude"].json_answers = [{"items": [{"id": "IB-0001", "relevance": 88, "topic": "comfort", "summary": "s", "how_to_use": "h", "risk": "none"},
                                                {"id": "IB-0002", "relevance": 65, "topic": "gift", "summary": "s2", "how_to_use": "h2", "risk": "none"}]}]
     assert run("ideabank", "--brand", "swoveralls") == 0
@@ -828,7 +831,10 @@ def test_an_ideabank_run_from_the_command_line_keeps_what_it_learned_about_video
     state, run, secrets, store, tmp = env
     secrets("ANTHROPIC_API_KEY", "GOOGLE_SERVICE_ACCOUNT_JSON", "IDEA_BANK_FOLDER_ID")
     seed_bank(store, scored=False)
+    from contentintel import guards as _G                                                       # ANSWERS-21: this test empties the bank on purpose, so it turns the owner switch ideabank_no_shrink OFF for that one write
+    _G.configure({**_G.snapshot(), "ideabank_no_shrink": False})
     store.write_ideabank("swoveralls", {"next": 1, "items": {}})
+    _G.configure(None)
     state["claude"].json_answers = [{"items": [{"id": "IB-0001", "relevance": 88, "topic": "comfort", "summary": "s", "how_to_use": "h", "risk": "none"},
                                                {"id": "IB-0002", "relevance": 65, "topic": "gift", "summary": "s2", "how_to_use": "h2", "risk": "none"}]}]
     assert run("ideabank", "--brand", "swoveralls") == 0

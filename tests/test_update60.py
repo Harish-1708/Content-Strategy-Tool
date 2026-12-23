@@ -56,9 +56,9 @@ def test_every_model_the_live_check_proved_gone_is_switched_off_with_the_reason_
 
 
 def test_the_providers_other_models_are_untouched_by_that_cleanup():
-    assert [m.id for m in REG.provider("nvidia").models if m.approved] == ["google/gemma-4-31b-it"]
+    assert [m.id for m in REG.provider("nvidia").models if m.approved] == []                                   # ANSWERS-22 (2026-12-22): its one approved model, gemma-4-31b-it (dead), was taken off the approved list by the owner's rule
     assert sorted(m.id for m in REG.provider("ollama").models if m.approved) == sorted(["gpt-oss:120b", "glm-4.7", "devstral-2:123b", "qwen3-coder-next", "qwen3-coder:480b", "gpt-oss:20b", "gemma4:31b"])
-    assert sorted(m.id for m in REG.provider("google").models if m.approved) == ["gemini-3.5-flash", "gemma-4-26b-a4b-it", "gemma-4-31b-it"] and len(POOL) == 35 - sum(1 for e in json.loads(Path("ai_removed_models.json").read_text(encoding="utf-8")) if "pool" in (e.get("lanes") or []))                 # 35 less every model the daily health clean-up has removed from the shared pool (ai_removed_models.json): the count follows the list, so the next clean-up does not turn this red
+    assert sorted(m.id for m in REG.provider("google").models if m.approved) == ["gemini-3.5-flash", "gemma-4-26b-a4b-it", "gemma-4-31b-it"] and len(POOL) == 35 + 5 - sum(1 for e in json.loads(Path("ai_removed_models.json").read_text(encoding="utf-8")) if "pool" in (e.get("lanes") or []))                 # 35 less every model the daily health clean-up has removed from the shared pool (ai_removed_models.json): the count follows the list, so the next clean-up does not turn this red; + 5: ANSWERS-12/19 added Mistral's 2 and SiliconFlow's 3 approved models (2026-12-22)
     assert REG.provider("zhipu").model("glm-4.7-flash").approved is True                                       # one 429 (a passing limit), not a broken model
 
 

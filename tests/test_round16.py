@@ -78,7 +78,7 @@ def test_the_provider_records_follow_provider_test_5_requesty_one_free_model_nav
     for pid in ("navy", "llm7"):
         assert reg.providers[pid].enabled is False
     xk = {m.id: m.approved for m in reg.providers["xkiro"].models}
-    assert "xkiro/deepseek/deepseek-v3.2" not in xk and "xkiro/qwen/qwen3.6-plus:free" not in xk and xk["xkiro/mistralai/mistral-large-2512"] is True                       # removed, not demoted
+    assert "xkiro/deepseek/deepseek-v3.2" not in xk and "xkiro/qwen/qwen3.6-plus:free" not in xk and xk["xkiro/mistralai/mistral-large-2512"] is False                       # removed, not demoted; ANSWERS-22 (2026-12-22): this last one answered 404 and was then taken off the approved list
     lanes_text = Path("ai_lanes.yaml").read_text(encoding="utf-8")
     assert "deepseek-v3.2" not in lanes_text and "gpt-oss-120b\"" not in "".join(l for l in lanes_text.splitlines() if "requesty" in l) and "shared-pool" not in lanes_text.split("pool:")[1]
 
@@ -461,7 +461,8 @@ def test_no_seeded_chain_lists_a_dead_provider_and_the_removed_models_are_gone_f
     for gone in ("glm-5.3-flash", "navy/shared-pool", "deepseek-v3.2", "qwen3.6-plus", "qwen3.8-27b", "ling-3.0-flash-fin", "ling-3.0-flash-sante"):
         assert gone not in text, gone
     anyapi = [m.id for m in reg.providers["anyapi"].models if m.approved]
-    assert anyapi == ["dots-studio/dots-3-note-preview:free", "google/gemma-4-26b-a4b-it:free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "nvidia/nemotron-3.5-lightning:free"]
+    assert anyapi == ["google/gemma-4-26b-a4b-it:free",                                                                   # ANSWERS-22 (2026-12-22): dots-3-note-preview (Not Found) taken off the approved list
+                       "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "nvidia/nemotron-3.5-lightning:free"]
     assert "removed" and not [m for m in reg.providers["xkiro"].models if "deepseek" in m.id or "qwen3.6" in m.id]
 
 
@@ -484,6 +485,9 @@ def test_nvidia_alone_gets_a_longer_timeout_and_a_route_without_a_gateway_model_
 
         def observe(self, *a, **k):
             pass
+    import dataclasses as _dc                                                                                  # ANSWERS-22: gemma-4-31b-it is off the approved list now; the timeout rule is tested on the same route approved again
+    _nv = reg.providers["nvidia"]
+    reg = _dc.replace(reg, providers={**reg.providers, "nvidia": _dc.replace(_nv, models=tuple(_dc.replace(m, approved=True) if m.id == "google/gemma-4-31b-it" else m for m in _nv.models))})
     r = RT2.Router(reg, {"canary": lane, **{}}, U2.UsageLedger(Path("/tmp/u_nv.json")), H(), {"nvidia": Fake(), "groq": Fake()}, None)
     res = r.run_route("canary", {"provider": "nvidia", "model": "google/gemma-4-31b-it"}, instructions="x", now=NOW, ignore_rests=True)
     assert got["timeout"] == 240 or res["status"] != "ok"

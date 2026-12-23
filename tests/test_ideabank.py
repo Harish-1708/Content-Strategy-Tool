@@ -714,7 +714,12 @@ def test_the_next_id_never_goes_backwards_even_if_the_counter_was_lost(store):
 def test_a_counter_lower_than_the_items_already_there_never_reuses_an_id(store):
     store.write_ideabank("swoveralls", {"next": 1, "items": {"IB-0001": {}, "IB-0002": {}}})
     assert store.read_ideabank("swoveralls")["next"] == 3
-    store.write_ideabank("swoveralls", {"next": 9, "items": {"IB-0001": {}}})
+    from contentintel import guards as _G                                                       # ANSWERS-21: dropping IB-0002 on purpose needs the owner switch ideabank_no_shrink OFF
+    _G.configure({**_G.snapshot(), "ideabank_no_shrink": False})
+    try:
+        store.write_ideabank("swoveralls", {"next": 9, "items": {"IB-0001": {}}})
+    finally:
+        _G.configure(None)
     assert store.read_ideabank("swoveralls")["next"] == 9
 
 

@@ -34,12 +34,15 @@ def _fresh(env_value):
     return json.loads(out.stdout)
 
 
-def test_as_shipped_every_guard_is_off_so_nothing_blocks_and_the_controls_say_so():
+def test_as_shipped_owner_decision_guards_are_off_and_destructive_protection_guards_are_on_and_the_controls_say_so():
+    # ANSWERS-21 (owner decision 22 Dec 2026): it was "every guard OFF"; now a guard that protects data from being overwritten or destroyed (or blocks private addresses) is ON, one that would block the owner's call is OFF
     got = _fresh(False)
-    assert set(got["channels"]) == set(guards.GUARDS) and not any(got["channels"].values()) and not any(got["on"].values())
-    assert set(got["controls"]) == {f"services.guards.channels.{g}" for g in guards.GUARDS} and not any(got["controls"].values())
+    want = {g: guards.GUARD_CLASS[g] == "destructive-protection" for g in guards.GUARDS}
+    assert set(guards.GUARD_CLASS) == set(guards.GUARDS) and want["private_address_block"] and want["ideabank_no_shrink"] and not want["robots_txt"] and not want["rest_after_refusal"]
+    assert got["channels"] == want and got["on"] == want
+    assert got["controls"] == {f"services.guards.channels.{g}": v for g, v in want.items()}
     assert got["retry"] == {"attempts": 3, "backoff_seconds": 2}
-    assert got["plain"] == {g: g == "robots_txt" for g in guards.GUARDS}                      # a plain dict that names one guard leaves every other guard at its default: OFF
+    assert got["plain"] == {g: g == "robots_txt" or want[g] for g in guards.GUARDS}            # a plain dict that names one guard leaves every other guard at its class default
 
 
 def test_the_legacy_setting_starts_every_guard_on_as_updates_1_to_40_behaved():

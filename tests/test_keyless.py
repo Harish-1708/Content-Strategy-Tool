@@ -113,7 +113,7 @@ def test_ovh_and_ai_horde_are_switched_on_with_recorded_terms_approved_models_in
     data = yaml.safe_load(Path("ai/omniroute_free_providers.yaml").read_text(encoding="utf-8"))["provider_test_2026_11_18"]
     assert data["keyless_probed_live_2026_11_18"]["uncloseai"].startswith("CLOSED") and set(data["switched_off_records_kept"]) == {"sambanova", "ollama", "nara", "mistral"}
     for pid in data["switched_off_records_kept"]:
-        assert reg.providers[pid].enabled is False
+        assert reg.providers[pid].enabled is (pid == "mistral")                                                   # ANSWERS-12 (2026-12-22): the owner created the Mistral key, so Mistral is ON again; the other three stay off
 
 
 def test_a_keyless_provider_is_never_sent_a_key_even_when_one_is_lying_in_the_environment(tmp_path):

@@ -131,7 +131,8 @@ def test_every_enabled_provider_leads_some_job_so_all_of_them_carry_real_work(tm
         for pid in providers_in_order(router, lane)[:4]:
             if pid in enabled:
                 led.setdefault(pid, set()).add(name)
-    assert set(led) == enabled, sorted(enabled - set(led))                                                                       # no provider is left out of every job's leading four
+    unmeasured = {"siliconflow"}                                                                                                 # ANSWERS-12 (2026-12-22): switched on with the owner's key and placed in the shared pool only; it leads a job once the pool retest has MEASURED it (never put first blind)
+    assert set(led) == enabled - unmeasured, sorted((enabled - unmeasured) - set(led))                                           # no provider is left out of every job's leading four
     first = {providers_in_order(router, lane)[0] for lane in lanes.values() if providers_in_order(router, lane)}
     assert len(first) >= 8                                                                                                       # and the leaders differ across the jobs
     for name in ("claim_verify_json", "storyboard_json"):

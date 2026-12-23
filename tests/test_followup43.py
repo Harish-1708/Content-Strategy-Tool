@@ -819,9 +819,10 @@ def test_the_slideshow_writes_credits_for_the_stock_clips_it_cut_in_and_says_zer
     assert "no stock clip was cut in, so there are no credits to write (explicit zero)" in capsys.readouterr().out
 
 
-def test_a_wrong_brand_flag_is_corrected_only_after_a_person_sets_apply_and_a_keep_is_never_raised_again(tmp_path, capsys):
+def test_a_wrong_brand_flag_is_corrected_only_after_a_person_sets_apply_and_a_keep_is_never_raised_again(tmp_path, capsys, monkeypatch):
     import json as _j
     from contentintel import brand_guard as BG
+    monkeypatch.setenv("BRAND_FIX_ALLOW_WHOLE_FILE_APPLY", "true")          # ANSWERS-3: whole-file apply now runs only with the owner's switch on (owner decision 2026-12-22); the refusal without it is proven in tests/test_answers_a.py
     brands, data = tmp_path / "brands", tmp_path / "data"
     for slug, name, dom in (("alpha", "Alpha Goods", "alphagoods.example"), ("bravo", "Bravo Bakes", "bravobakes.example")):
         (brands / slug).mkdir(parents=True)
