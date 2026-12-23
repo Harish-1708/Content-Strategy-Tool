@@ -1,244 +1,244 @@
 {
  "collect": {
   "comfyalls-90s": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
+   "found": 20,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "comfyalls-bca": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
+   "found": 20,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "comfyalls-forest-green-1": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
+   "found": 20,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "comfyalls-midnight-black-1": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
+   "found": 20,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "comfyalls-navy-1": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
+   "found": 20,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "corduroy-swoveralls-bordeaux": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
+   "found": 17,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "corduroy-swoveralls-forest-green-1": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
+   "found": 14,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "corduroy-swoveralls-forest-green-sample-sale": {
-   "app": "Judge.me",
-   "attempts": 14,
+   "app": "apid.juniphq.com (found from the page)",
+   "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 0,
-   "id_source": "",
-   "note": "Judge.me: not asked (it refused 3 products in a row in this run); Okendo is named but its subscriber id is not in the page's HTML; Yotpo is named but its app key is not in the page's HTML; watched in a browser, the page called api-v2.getripple.ai, kp-9dfa-api.klickly.com, shop.app, d1y4yqugo2tfyu.cloudfront.net, app.consentmo.com, otlp-http-production.shopifysvc.com, api.loopreturns.com, wekre6r5lsxxzzbnlltsbyfm6i0dcqrs.lambda-url.eu-central-1.on.aws and none of its JSON answers held a list of reviews; read on 14 runs and no review was found by any reader or in the browser: recorded as holding no reviews yet (looked at again at the next top-up)",
-   "pages": 0,
+   "found": 1,
+   "id_source": "the page's own request",
+   "note": "",
+   "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "grid-fleece-swoveralls-glacier-navy": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
+   "found": 20,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "grid-fleece-swoveralls-moss": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
+   "found": 20,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "kids-swoveralls-forest-green-1": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 4,
-   "id_source": "the page's own request",
-   "note": "",
-   "pages": 2,
-   "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
-   "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
-  },
-  "kids-swoveralls-gooble-search": {
-   "app": "apid.juniphq.com (found from the page)",
-   "attempts": 0,
-   "browser_checked": true,
-   "claimed_total": 0,
-   "complete": true,
-   "found": 4,
-   "id_source": "the page's own request",
+   "found": 22,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
+  },
+  "kids-swoveralls-gooble-search": {
+   "app": "the rendered page (embedded reviews)",
+   "attempts": 0,
+   "browser_checked": true,
+   "claimed_total": 0,
+   "complete": true,
+   "found": 22,
+   "id_source": "the page's own markup",
+   "note": "",
+   "pages": 2,
+   "product_id": "",
+   "read_at": "2026-12-23T20:44:18Z",
+   "shared_with": "",
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "kids-swoveralls-kammy-kubes": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 4,
-   "id_source": "the page's own request",
+   "found": 22,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "kids-swoveralls-light-heather-grey-1": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 4,
-   "id_source": "the page's own request",
+   "found": 22,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "kids-swoveralls-midnight-black-1": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 4,
-   "id_source": "the page's own request",
+   "found": 22,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "kids-swoveralls-navy-1": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
-   "found": 4,
-   "id_source": "the page's own request",
+   "found": 22,
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "sidekick-crew-dancing-skeletons-fog-grey": {
    "complete": true,
@@ -363,9 +363,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "supercomf-winter-fleece": {
    "app": "apid.juniphq.com (found from the page)",
@@ -378,9 +378,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-black-white-stripes": {
    "app": "apid.juniphq.com (found from the page)",
@@ -393,9 +393,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-blue-white-stripe": {
    "app": "apid.juniphq.com (found from the page)",
@@ -408,9 +408,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-boobies": {
    "app": "apid.juniphq.com (found from the page)",
@@ -423,9 +423,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-buffalo-plaid": {
    "app": "apid.juniphq.com (found from the page)",
@@ -438,9 +438,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-campfire": {
    "app": "apid.juniphq.com (found from the page)",
@@ -453,9 +453,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-cat": {
    "app": "apid.juniphq.com (found from the page)",
@@ -468,9 +468,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-cosmic": {
    "app": "apid.juniphq.com (found from the page)",
@@ -483,9 +483,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-dancing-skeletons": {
    "app": "apid.juniphq.com (found from the page)",
@@ -498,9 +498,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-dark-athletic-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -513,54 +513,54 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-dino-forest-green": {
-   "app": "apid.juniphq.com (found from the page)",
-   "attempts": 0,
-   "browser_checked": true,
-   "claimed_total": 0,
-   "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
-   "note": "",
-   "pages": 1,
-   "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
-   "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
-  },
-  "swoveralls-dino-print": {
-   "app": "apid.juniphq.com (found from the page)",
-   "attempts": 0,
-   "browser_checked": true,
-   "claimed_total": 0,
-   "complete": true,
-   "found": 5,
-   "id_source": "the page's own request",
-   "note": "",
-   "pages": 1,
-   "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
-   "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
-  },
-  "swoveralls-dog-days": {
-   "app": "apid.juniphq.com (found from the page)",
+   "app": "the rendered page (embedded reviews)",
    "attempts": 0,
    "browser_checked": true,
    "claimed_total": 0,
    "complete": true,
    "found": 6,
-   "id_source": "the page's own request",
+   "id_source": "the page's own markup",
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
+  },
+  "swoveralls-dino-print": {
+   "app": "the rendered page (embedded reviews)",
+   "attempts": 0,
+   "browser_checked": true,
+   "claimed_total": 0,
+   "complete": true,
+   "found": 7,
+   "id_source": "the page's own markup",
+   "note": "",
+   "pages": 1,
+   "product_id": "",
+   "read_at": "2026-12-23T20:44:18Z",
+   "shared_with": "",
+   "topup_at": "2026-12-23T20:44:18Z"
+  },
+  "swoveralls-dog-days": {
+   "app": "the rendered page (embedded reviews)",
+   "attempts": 0,
+   "browser_checked": true,
+   "claimed_total": 0,
+   "complete": true,
+   "found": 10,
+   "id_source": "the page's own markup",
+   "note": "",
+   "pages": 1,
+   "product_id": "",
+   "read_at": "2026-12-23T20:44:18Z",
+   "shared_with": "",
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-duck-camo-2": {
    "app": "apid.juniphq.com (found from the page)",
@@ -573,9 +573,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-forest-green": {
    "app": "apid.juniphq.com (found from the page)",
@@ -588,9 +588,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-garden-party": {
    "app": "apid.juniphq.com (found from the page)",
@@ -603,9 +603,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-gift-card": {
    "app": "apid.juniphq.com (found from the page)",
@@ -618,9 +618,9 @@
    "note": "",
    "pages": 1,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-gooble-search": {
    "app": "apid.juniphq.com (found from the page)",
@@ -633,9 +633,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-heather-grey": {
    "app": "apid.juniphq.com (found from the page)",
@@ -648,9 +648,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-kammy-kubes": {
    "app": "apid.juniphq.com (found from the page)",
@@ -663,9 +663,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-midnight-black": {
    "app": "apid.juniphq.com (found from the page)",
@@ -678,9 +678,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-nasa": {
    "app": "apid.juniphq.com (found from the page)",
@@ -693,9 +693,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-navy": {
    "app": "apid.juniphq.com (found from the page)",
@@ -708,9 +708,9 @@
    "note": "",
    "pages": 2,
    "product_id": "",
-   "read_at": "2026-12-22T09:44:01Z",
+   "read_at": "2026-12-23T20:44:18Z",
    "shared_with": "",
-   "topup_at": "2026-12-22T09:44:01Z"
+   "topup_at": "2026-12-23T20:44:18Z"
   },
   "swoveralls-navy-gold-stripe": {
    "app": "apid.juniphq.com (found from the page)",
@@ -1022,7 +1022,7 @@
    "topup_at": "2026-12-22T09:44:01Z"
   }
  },
- "count": 327,
+ "count": 447,
  "counters_corrected": {
   "at": "2026-12-11T09:36:20Z",
   "now": {
@@ -1058,6 +1058,193 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-d250094e"
+  },
+  {
+   "body": "My New Favorite for Winter! These sweaters are so cozyN I put them on and didn't want to take them off.",
+   "date": "last month",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-fcad8e50",
+   "rating": 5,
+   "reviewer": "Danielle D",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Nice and warm… Nice and warm with all the comforts of the normal pair!",
+   "date": "last month",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-f3ff79cb",
+   "rating": 5,
+   "reviewer": "Anthony M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Wonderful winter standard! Love the Bordeaux corduroy Swoveralls! Comfy, warm and a great color for winter!",
+   "date": "last month",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-e7334605",
+   "rating": 5,
+   "reviewer": "Dani M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Love them This fabric is so soft and comfortable. I wore the overalls to work (business casual office), with a sweater over them. It was my most comfortable day at work ever. I want these overalls in every single color.",
+   "date": "last month",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-e6191048",
+   "rating": 5,
+   "reviewer": "Lindsey H",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "SO HAPPY for this Restock! 🐶 LOVE this pattern so much! Anything with lil animals, but dog momma here and 🤩. The color scheme is fantastic (I really prefer darker Swovies). Keep em coming, please!",
+   "date": "last month",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-d939957f",
+   "rating": 5,
+   "reviewer": "Maya G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "My granddaughters love them... My granddaughters love them !",
+   "date": "last month",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-c2d995ee",
+   "rating": 5,
+   "reviewer": "Dylan L",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Love It! I like the feel of it a lot. It's also nice and warm. It's a great fall/winter vibe.",
+   "date": "last month",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-b2e4dcaa",
+   "rating": 5,
+   "reviewer": "Shann S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "The color is great.... The color is great. I love corduroy. Comfy.",
+   "date": "last month",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-80297374",
+   "rating": 5,
+   "reviewer": "Kevin N",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Cute and comfy! The cords are cute and extremely comfortable. If they wash well, I may prefer them to the regular material.",
+   "date": "last month",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-71837a22",
+   "rating": 5,
+   "reviewer": "Joni M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "New uniform for guy that no longer works As an old retired guy, these are awesome. Comfortable, roomy (not easy to fit a 6'5\" 285 guy) - and the pockets come in handy when doing fix up work around the house",
+   "date": "last month",
+   "handle": "comfyalls-90s",
+   "id": "RV-692064b4",
+   "rating": 5,
+   "reviewer": "Steve G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "These are even better than promised! I wear overalls every day. I have several types by different manufacturers. I admit to being a sucker for corduroy. I bought these not expecting to LOVE THEM like I do. The material is even softer than promised. The fit is so freaking comfortable. I think Swoveralls are my new favorite brand!",
+   "date": "last month",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-6712a5a9",
+   "rating": 5,
+   "reviewer": "Jill K",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Very soft and comfortable. Very soft and comfortable. A great fit. Well tailored for something so casual.",
+   "date": "last month",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-4d7dc400",
+   "rating": 5,
+   "reviewer": "Ramon M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "So comfy Pajamas, but make them socially appropriate to wear in public!",
+   "date": "last month",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-3a349e79",
+   "rating": 5,
+   "reviewer": "Meagan S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "I AM IN LOVE! They got here SUPER fast! I couldn’t wait to rip the bag open and try them on-and WOOHOO they didn’t disappoint! Oh my gosh they are so CUUUUUUTE and comfy-even long enough for me! I ordered up a size because they didn’t have my size and I’m so pleased with them! Too cute, too comfy, got here so fast and LOOOOVE the cool texts and emails I received; made me feel special. :)))THANKS, Swoveralls!! I am so happy I found you!",
+   "date": "last month",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-1eccb813",
+   "rating": 5,
+   "reviewer": "Maya G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "I get compliments every... I get compliments every time I wear these! They are super comfy and they easily became one of my favorite outfits!",
+   "date": "last month",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-14a614b5",
+   "rating": 5,
+   "reviewer": "Lindsay P",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfy, lighter than you think, warm and wonderful I hadn't realized that the fuzzy grids face each other, so the outer texture is dimpled, but smooth. I like it! Super comfy, very light-weight but warm. I like having the cinched ankles - when I'm running hot (hello menopause), I push the ankles to the top of my calves to make it more of a capri length. :-)",
+   "date": "last month",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-0dcd9a4d",
+   "rating": 5,
+   "reviewer": "Wendy F W",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "There are dog people... There are dog people and then there are dog people like us. These were my first pair of swoveralls and mannnn they’re my favorite. They get so many compliments. So comfortable. They’re just the best.",
+   "date": "last month",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-0b349fbf",
+   "rating": 5,
+   "reviewer": "Jenn M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "So cool",
@@ -1216,6 +1403,17 @@
    "was": "RV-7b093904"
   },
   {
+   "body": "** !!SWOVIES FOR PRESIDENT!! ** Swovies are the best uniforms EVER, for both kids AND adults! Classy enough to vamp up with a cute sweater underneath, or just throw on your favorite sweatshirt instead, and \"slouch on the couch\", as our little family likes to call it!",
+   "date": "9 days ago",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-1a2eb5c4",
+   "rating": 5,
+   "reviewer": "Shelley C",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Color! Cozy! Comfy!",
    "date": "9 days ago",
    "handle": "corduroy-swoveralls-bordeaux",
@@ -1226,6 +1424,17 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-da1d613b"
+  },
+  {
+   "body": "very comfy very comfy",
+   "date": "8 days ago",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-faeac4ad",
+   "rating": 5,
+   "reviewer": "Kindra W",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "Comfy and warm. Not “old fashioned, dumpy”. Nicely finished and fit well",
@@ -1480,12 +1689,56 @@
    "was": "RV-44052e03"
   },
   {
+   "body": "Kiddo loves it My 6 year old daughter is skinny and tall for her age and we have a hard time finding the perfect fit clothes wise for her. And she fit the youth 6 amazingly! And it‚Äôll last as she grows. She loved it so much that she wanted another pair and wear them now at least once a week.",
+   "date": "6 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-f5060520",
+   "rating": 5,
+   "reviewer": "Marisa T",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "great deal on a gift card Purchased a discounted swovie gift card during a xmas special they were offering, can't wait to use it!",
    "date": "6 years ag",
    "handle": "swoveralls-gift-card",
    "id": "RV-4de644e6",
    "rating": 5,
    "reviewer": "Angela B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Fun! I love mine so much got a pair for the kids - they love them :) they do run a bit small - my 8 yr old is tall and they are a little short on her but still cute",
+   "date": "6 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-392f0693",
+   "rating": 5,
+   "reviewer": "Amber H",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Great purchase So soft and comfortable.",
+   "date": "6 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-12fd2ad5",
+   "rating": 5,
+   "reviewer": "Carol T",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Family Outfits! We bought 3 pairs. One for me, my husband & my son. Then this second pair for my son. He loves the red ones! But for our Christmas card we wanted grey & pink! They are so comfortable and adorable !",
+   "date": "6 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-000c93c2",
+   "rating": 5,
+   "reviewer": "Stacie G",
    "source": "the rendered product page itself (reviews written into the page, no app request)",
    "title": "",
    "url": "dom://the-rendered-page/#reviews"
@@ -1575,6 +1828,17 @@
    "was": "RV-cff2f6c4"
   },
   {
+   "body": "Stylish, Comfortable & Super Cute! I absolutely love these Corduroy Swoveralls in Bordeaux! The color is beautiful, rich, and perfect for a stylish everyday look. The corduroy fabric feels soft and comfortable, and the fit in size M is lovely. They are easy to style with different tops and perfect for casual outings. Overall, a great combination of comfort, quality, and style. Definitely a cute addition to my wardrobe! ❤️",
+   "date": "6 days ago",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-85df28dc",
+   "rating": 5,
+   "reviewer": "Zeel D",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Recommend! Very comfy, and people compliment it every time I wear it!",
    "date": "6 days ago",
    "handle": "comfyalls-90s",
@@ -1658,6 +1922,28 @@
    "url": "dom://the-rendered-page/#reviews"
   },
   {
+   "body": "Cute and cozy Super cute and comfy, not too short either which is rare for my height. I usually have a 36” inseam but the way they fit, having them sag a bit to reach just above my ankles is fine",
+   "date": "5 months a",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-fe3ef87f",
+   "rating": 5,
+   "reviewer": "Mallory S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "I love them, so... I love them, so comfy, only problem is it's been 100 degrees since I purchased them. Definitely going to buy the cat ones. I am a pet sitter so it's very fitting.",
+   "date": "5 months a",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-df282c40",
+   "rating": 5,
+   "reviewer": "Annie S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Comfiest overalls ever!",
    "date": "5 months a",
    "handle": "swoveralls-gift-card",
@@ -1668,6 +1954,61 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-dc85ecca"
+  },
+  {
+   "body": "Cute and comfy! Cute and comfy!",
+   "date": "5 months a",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-9dc8068c",
+   "rating": 5,
+   "reviewer": "Annette S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Adulting in style Soft, comfy, true to size",
+   "date": "5 months a",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-919e4111",
+   "rating": 5,
+   "reviewer": "Crystal C",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Love um, they look... Love um, they look great and fit awesome",
+   "date": "5 months a",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-90149374",
+   "rating": 5,
+   "reviewer": "Darren B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Amazing! It’s so amazing it’s comfy and fits perfectly!",
+   "date": "5 months a",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-46e3f0db",
+   "rating": 5,
+   "reviewer": "Katrina D",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Fantastic print and awesome... Fantastic print and awesome fit so comfy",
+   "date": "5 months a",
+   "handle": "swoveralls-dog-days",
+   "id": "RV-2f462384",
+   "rating": 5,
+   "reviewer": "BRIAN T",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "Very comfy, and people compliment it every time I wear it!",
@@ -1716,6 +2057,17 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-0fb7de91"
+  },
+  {
+   "body": "Very comfy! These are extremely comfy and soft, and have lots of pockets! My only complaint, is that the inseam is short. I have a 34\" inseam, and these are kind of like high waters on me (size large corduroy). I might find a coordinating fabric and lengthen the hem for myself. My husband also loves how comfy they are, and I might need to get him his own pair.",
+   "date": "5 days ago",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-7e856a84",
+   "rating": 4,
+   "reviewer": "Kristin S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "I have many pairs of Swoveralls, so when they came out with corduroy, I was so excited. I love corduroy. I was crushed when they came and I tried them on. I ordered the same size I always do, but these are uncomfortably tight. They are tight around my thighs, tight around my waist, and the straps are shorter. I hate the way they swish around my ankles. Will be returning the unopened pair, and don... Read more",
@@ -1802,6 +2154,105 @@
    "was": "RV-b2284c3c"
   },
   {
+   "body": "Love them! Wish they had a kid option that was one more size larger, if they did they would be perfect fit. We love everything else about them!",
+   "date": "4 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-d9a2fc98",
+   "rating": 5,
+   "reviewer": "MEGAN C",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Polartec®️ Swoveralls - Pine Looks brown in the pictures, but they're kind of an olive green. Still love them though, so comfyyy",
+   "date": "4 years ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-ab3a16b5",
+   "rating": 4,
+   "reviewer": "T",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "So cute! Love these overalls on my girls and they love them too! Next pair I will probably get a darker color as they love to wear them and get them dirty.",
+   "date": "4 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-a0d2617f",
+   "rating": 5,
+   "reviewer": "Mariah D",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Now my kiddo and I Now my kiddo and I can match! They look so darn cute on him. He's almost 4 and got the 4Y size. They will probably only last one colder weather season, but they will make a great hand-me-down!",
+   "date": "4 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-9e663444",
+   "rating": 5,
+   "reviewer": "Joanna Q",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Very comfortable and easy to Very comfortable and easy to wear. I am very happy with them.",
+   "date": "4 years ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-61b140bf",
+   "rating": 5,
+   "reviewer": "Charles F",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Swoveralls was very soft Swoveralls was very soft and comfy! Customer service is also good. Comfort Not comfortable Comfiest Thing Ever Quality Poor Quality Highest Quality",
+   "date": "4 months a",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-94b9e9e0",
+   "rating": 4,
+   "reviewer": "Kristine J",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Perfect for active toddler I love these! My toddler is adorable in these (especially without a shirt underneath when it’s warm outside). I’m going to buy a pair so I can match. These fit pretty true to size, maybe a little small. My toddler is typically in 3T or 4T, and these 4T fit perfectly (but not a ton of room to grow waist-wise.",
+   "date": "4 months a",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-0f38e2db",
+   "rating": 5,
+   "reviewer": "Ashley B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Great choice Great choice",
+   "date": "4 hours ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-c6894542",
+   "rating": 5,
+   "reviewer": "Travis B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Was trying to find more adult XXS options... I need an XXS in the adult sizes, and unfortunately, there are only a few [solid] colors in that size. :( I contacted the AWESOME Swovies folks, and they advised me to order the 12/13Y size, as it was equivalent to the adult XXS. Turns out, that wasn't exactly the case, and the sizing/proportions were just way off. I will say though: I contacted the Swovies Team with this info, and they were more than helpful with getting this pair returned, and appreciative of the feedback on the sizing info.",
+   "date": "4 hours ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-7c92b2c1",
+   "rating": 5,
+   "reviewer": "Travis B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "I found these green chords really comfortable to wear around the house. I wish the inseam was longer on the 2XL (I'm 5'11\"). I bought a size larger than usual to explore a wider bib (for some gals overalls means no bra if the bib is wide enough). While I noticed what other reviewers said about the inside not being as soft as the outside fabric - it wasn't scratchy or bothersome and I can be sensit... Read more",
    "date": "4 days ago",
    "handle": "corduroy-swoveralls-forest-green-1",
@@ -1860,6 +2311,17 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-780da56a"
+  },
+  {
+   "body": "Dinoriffic!!! The most comfy item I own! The print is perfection and the sizing is good. If you really are in-between sizes size up these are snug but super comfy! Love these soo much!",
+   "date": "4 days ago",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-7563d23a",
+   "rating": 5,
+   "reviewer": "Mary R",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "Just got mine and I absolutely love them! Very comfy, and fits well! Will definitely be buying more soon!",
@@ -1946,6 +2408,72 @@
    "was": "RV-8dd9e274"
   },
   {
+   "body": "Got these for my... Got these for my wife and fit her perfectly!",
+   "date": "3 years ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-ff2d7391",
+   "rating": 5,
+   "reviewer": "Wade K",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "10/10 Super awesome product and even better customer service, would buy again.",
+   "date": "3 years ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-f27589fb",
+   "rating": 5,
+   "reviewer": "59 w 5th st. N Cottonwood, MN 56229 M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "So comfy - just order the right size! I initially ordered these in an M per the size chart, but they ended being far, far too big. Exchanged for an S, and debated just returning them because they are pretty pricy. But I am so glad I didn't! I received the exchanged size quickly, and as soon as I tried them on I didn't want to take them off. They fit me perfectly (right length, not tight, not too baggy - I'm 5'5 and 160lb), and I immed... Read more",
+   "date": "3 years ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-e1f627fa",
+   "rating": 5,
+   "reviewer": "Madeleine Z",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Comfortable Comfy, lightweight, warm",
+   "date": "3 years ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-dc91ba23",
+   "rating": 5,
+   "reviewer": "Christopher B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Original and FUN! They're unique, Comfortable and FUN! my partner and I have a matching set and we love to wear them out together. They are also great to fly in!",
+   "date": "3 years ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-db3054c1",
+   "rating": 5,
+   "reviewer": "charles v",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Winter excellence! I love swoveralls— and these are my absolute favorite. The fleece is soft and warm - and I love the grid! So fantastic … and it doesn’t attract every bit of lint and dog hair the way some fleece can! I wear them napping, hiking, and biking! They are amazing!",
+   "date": "3 years ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-cc1c894d",
+   "rating": 5,
+   "reviewer": "Candice M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Fast and easy to get a gift for a friend. Only thing I would say is a better layout for when you print it off.",
    "date": "3 years ag",
    "handle": "swoveralls-gift-card",
@@ -1956,6 +2484,116 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-b683db77"
+  },
+  {
+   "body": "10 out of 10 would recommend They're amazing!!",
+   "date": "3 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-a0d6dd80",
+   "rating": 5,
+   "reviewer": "Griffin P",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Very comfortable! This Comfyall is a very comfortable and great for lounging. I appreciate that it has 2 front pockets and 2 back pockets.",
+   "date": "3 years ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-87124474",
+   "rating": 5,
+   "reviewer": "STEVEN B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Great! These fit my kids amazing! I have 3 autistic children who prefer leggings and track pants. They won’t do denim and these are so comfortable for them. They look adorable and they all love them.",
+   "date": "3 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-79aec37f",
+   "rating": 5,
+   "reviewer": "Theresa S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "High quality, well constructed, cute outfit. Love the quality, fabric and little details. Looks great on my 2 year old grandson. The fit is perfect right now but doesn’t offer any room for growth, wish a size 5 was available.",
+   "date": "3 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-731c65ff",
+   "rating": 5,
+   "reviewer": "Anne S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Overalls are always cute on kids Very cozy and comfortable for my little.",
+   "date": "3 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-1b81dec1",
+   "rating": 5,
+   "reviewer": "Melissa D",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Little girl loves her Swovies My daughter LOVES her corduroy Swovies. They are comfy and cute and she wants me to immediately wash them so she can wear them again. I hope you make them in more colors!",
+   "date": "3 years ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-14cd83de",
+   "rating": 5,
+   "reviewer": "Dani F",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "My 6 year old... My 6 year old absolutly loves these.",
+   "date": "3 months a",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-c2461f17",
+   "rating": 5,
+   "reviewer": "Dayna R",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "So soft and so... So soft and so comfy",
+   "date": "3 months a",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-0ad4c65f",
+   "rating": 5,
+   "reviewer": "Lisa B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Brilliant color and comfort. Brilliant design and color, I now have three pair and will probably buy more in time. My wife is waiting for the Garden Party re-run. These things are super comfortable.",
+   "date": "3 days ago",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-fc1476cc",
+   "rating": 5,
+   "reviewer": "CHRISTOPHER W",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Dark Green chords comfy but short on me I found these green chords really comfortable to wear around the house. I wish the inseam was longer on the 2XL (I'm 5'11\"). I bought a size larger than usual to explore a wider bib (for some gals overalls means no bra if the bib is wide enough). While I noticed what other reviewers said about the inside not being as soft as the outside fabric - it wasn't scratchy or bothersome and I can be sensitive. I will say the color is darker green than in the photos which made me sad.",
+   "date": "3 days ago",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-d8db6994",
+   "rating": 5,
+   "reviewer": "Kristin S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "Simply Awesome My second pair of Swoveralls. I thought my first pair (Athletic Gray) was the most comfortable garment I’d ever owned. Nope. These corduroy ones are THE BOMB. Well worth the price, which can’t be said for much anymore.",
@@ -2016,6 +2654,28 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-aaa60dc6"
+  },
+  {
+   "body": "Soft, comfy, cozy! Perfect... Soft, comfy, cozy! Perfect for lounging at home for me.",
+   "date": "3 days ago",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-b7ad7438",
+   "rating": 5,
+   "reviewer": "Kristin S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Looks so good, feels even better! These are not only so, so, so, so comfortable but look even better than I imagined! Wore them to work and even lounged in them at home. I get so many compliments, and many friends and coworkers ask for the link. Heck, my work even joked about us buying some in grey to put our organization logo on to wear on our days we are closed to the public. Can't recommend them enough and can't wait to order my next pair!",
+   "date": "3 days ago",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-b1bd6bc9",
+   "rating": 5,
+   "reviewer": "CHRISTOPHER W",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "Fitting. Material. Fitting. Material.",
@@ -2114,6 +2774,50 @@
    "was": "RV-1b3d3f2f"
   },
   {
+   "body": "Color! Cozy! Comfy! Color! Cozy! Comfy!",
+   "date": "29 days ag",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-72cd662b",
+   "rating": 5,
+   "reviewer": "Holly I",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "The comfort of these!!!... The comfort of these!!! It’s like a hug that’s warm but not hot! I’m tall and constantly on the search for pants that are long enough… and overalls are iffy with a long torso too. Followed the sizing guide and they don’t bind, ride up, or give me a wedgie. ❤️",
+   "date": "28 days ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-f477be7d",
+   "rating": 5,
+   "reviewer": "Amanda A",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Love ‘em Comfy and warm. Not “old fashioned, dumpy”. Nicely finished and fit well",
+   "date": "28 days ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-95c170bb",
+   "rating": 5,
+   "reviewer": "Caroline J",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "AMAZING I love my Swoveralls!! They are extremely soft and very comfortable!!",
+   "date": "28 days ag",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-6f7a1363",
+   "rating": 5,
+   "reviewer": "Fogell L",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Way too big!! I even emailed the rep and got them to send me a small and the small fits my husband. Super bummed! I'm not the smallest woman either. I'm 5'4\" 130 lbs",
    "date": "27 days ag",
    "handle": "comfyalls-90s",
@@ -2126,6 +2830,28 @@
    "was": "RV-6e33db7f"
   },
   {
+   "body": "I LOVE MY SWOVERALLS!!!... I LOVE MY SWOVERALLS!!! I currently have the green corduroy and a pair of black swovie shorts. I also picked up the yo gabba gabba pair for my oldest for Christmas and I cannot wait to gift them to her. She thinks mine are so cool so now she will have her own pair!",
+   "date": "27 days ag",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-85809735",
+   "rating": 5,
+   "reviewer": "Ian W",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Best EVER!!! Wow... Best EVER!!! Wow these are amazing 🤩",
+   "date": "27 days ag",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-47c22adf",
+   "rating": 5,
+   "reviewer": "Camille H",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "So fun and so comfy!",
    "date": "27 days ag",
    "handle": "comfyalls-90s",
@@ -2136,6 +2862,17 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-2c80b799"
+  },
+  {
+   "body": "I love love these overalls I LOVE LOVE these overalls. I wore them one time and immediately ordered the burgundy pair also. If the corduroy came in more colors, I’d buy those too. They’re super soft, warm, stretchy, comfy and cute. Seriously - worth every penny",
+   "date": "26 days ag",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-edc63e41",
+   "rating": 5,
+   "reviewer": "Michele S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "Nice and warm… Nice and warm with all the comforts of the normal pair!",
@@ -2162,6 +2899,17 @@
    "was": "RV-ea9219ee"
   },
   {
+   "body": "Love them! Just got mine and I absolutely love them! Very comfy, and fits well! Will definitely be buying more soon!",
+   "date": "25 days ag",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-48ce50ab",
+   "rating": 5,
+   "reviewer": "Dylan O",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "So fun and so comfy!",
    "date": "25 days ag",
    "handle": "comfyalls-90s",
@@ -2172,6 +2920,17 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-c1dbbcd4"
+  },
+  {
+   "body": "So Many Pairs I Love, But Not the Corduroy, The Fit is Awful I have many pairs of Swoveralls, so when they came out with corduroy, I was so excited. I love corduroy. I was crushed when they came and I tried them on. I ordered the same size I always do, but these are uncomfortably tight. They are tight around my thighs, tight around my waist, and the straps are shorter. I hate the way they swish around my ankles. Will be returning the unopened pair, and don... Read more",
+   "date": "25 days ag",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-2966e47f",
+   "rating": 1,
+   "reviewer": "MONA S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "Nice and warm… Nice and warm with all the comforts of the normal pair!",
@@ -2258,6 +3017,28 @@
    "was": "RV-ba18fd0b"
   },
   {
+   "body": "Recommend! Very comfy, and people compliment it every time I wear it!",
+   "date": "23 days ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-3bd3421d",
+   "rating": 5,
+   "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Warm and Comfy! My third pair of swoveralls, but first in the fleece. Just as comfy, and extra warm and cozy. Big fan.",
+   "date": "23 days ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-15ed3f3e",
+   "rating": 5,
+   "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Very soft and comfortable. Very soft and comfortable. A great fit. Well tailored for something so casual.",
    "date": "23 days ag",
    "handle": "corduroy-swoveralls-bordeaux",
@@ -2318,6 +3099,17 @@
    "was": "RV-a1a5579e"
   },
   {
+   "body": "Great purchase! Fits great, and is super comfortable",
+   "date": "21 days ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-de0fa409",
+   "rating": 5,
+   "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Nice and warm with all the comforts of the normal pair!",
    "date": "21 days ag",
    "handle": "grid-fleece-swoveralls-glacier-navy",
@@ -2330,6 +3122,17 @@
    "was": "RV-c0a2ad83"
   },
   {
+   "body": "Love it! Comfy, with room to grow",
+   "date": "21 days ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-0919d35c",
+   "rating": 5,
+   "reviewer": "Naysan M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "My New Favorite for Winter! These sweaters are so cozyN I put them on and didn't want to take them off.",
    "date": "21 days ag",
    "handle": "corduroy-swoveralls-bordeaux",
@@ -2340,6 +3143,50 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-d64bae0d"
+  },
+  {
+   "body": "OMGEEEE! I LOVE these! So soft and comfy and stretchy, and all the pockets are great! The print is so special to me....the TV show, \"Yo Gabba Gabba\" was an absolute favorite in our home, back when my 2 boys were little. I'm a K-12th grade art teacher. These are PERFECT for me to wear at the schools. They have character and quality and the comfort I need! Just AWESOMENESS!!!",
+   "date": "2026-12-23",
+   "handle": "swoveralls-black-white-stripes",
+   "id": "RV-6f21c812",
+   "rating": 5,
+   "reviewer": "Amy",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "OMGEEEE! I LOVE these!...",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15346069864559/reviews?page_size=15&has_media=true&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "I grabbed the plum color, and have been wearing them so much. They are so functional and comfy. As a woman who is 5’9” and plus-sized, I’m very pleased with the leg and strap lengths. It’s flattering to my round shape without looking goofy. I’ve been using crutches for months, and having these has been a lifesaver. They’re also great while I’m on chemo—there’s enough space to access my port with them on. I will definitely order more!",
+   "date": "2026-12-23",
+   "handle": "swoveralls-black-white-stripes",
+   "id": "RV-00013ce3",
+   "rating": 5,
+   "reviewer": "Ashley",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "Looooove",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15346069864559/reviews?page_size=15&has_media=true&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "As comfy as they promised. Swovie shorts are XS, Swoveralls are Small. 5’7”, 137 lbs",
+   "date": "2026-12-22",
+   "handle": "swoveralls-black-white-stripes",
+   "id": "RV-f6c43b58",
+   "rating": 5,
+   "reviewer": "Ebony",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "As comfy as they...",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15346069864559/reviews?page_size=15&has_media=true&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
+  },
+  {
+   "body": "I ordered this product on December 7, it is now December 22 and I just received a tracking number. So the post office does not even have it yet. Two weeks to ship? That is not a way to run a business, I paid $9.99 for shipping, and had a $3.29 checkout fee on top of that, and it takes two weeks to get it ready to ship? I wanted to give them a chance, but it turns out this is not for me or anyone who would be willing to put up with this. I would not order from them again and would not suggest them to anyone. Probably won't wear them now.",
+   "date": "2026-12-22",
+   "handle": "corduroy-swoveralls-forest-green-sample-sale",
+   "id": "RV-b8352f1e",
+   "rating": 1,
+   "reviewer": "Roger",
+   "source": "apid.juniphq.com (found by watching the product page's own requests)",
+   "title": "Shipping to waaaaay too slow...",
+   "url": "https://apid.juniphq.com/en/v2/products/remote/15606113009775/reviews?page_size=5&sort_field=rating&sort_order=desc&v=DcsXXKozHgMjYijArpAag5DH"
   },
   {
    "body": "The print on these caught my eye as I love dinosaurs. I had to have them. The fit, style, comfort and look are all awesome. Comfortable for home our out and about.",
@@ -3921,6 +4768,83 @@
    "was": "RV-be93dd90"
   },
   {
+   "body": "sooooo comfy sooooo comfy",
+   "date": "20 days ag",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-6eb97d29",
+   "rating": 5,
+   "reviewer": "kelley c",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "LOVE IT! This fit is so soft and comfy! I'm so glad I purchased. I have another coverall that's super soft but the waist is so uncomfortable. This is not the case with the comfyall. The adjustable waist pulls make this so comfortable. You can adjust the waist to fit versus a straight elastic waist. The material as always is soft, stretchy, and feels so good. I'm going to be living in this all winter!",
+   "date": "2 years ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-9c74ce69",
+   "rating": 5,
+   "reviewer": "Angie A",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Love them, very comfy Love them, very comfy",
+   "date": "2 years ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-95bda9f4",
+   "rating": 5,
+   "reviewer": "Carly C",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "MUST BUY! These are AMAZING and SO COMFORTABLE! Soft and stylish!",
+   "date": "2 years ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-00ed9ae3",
+   "rating": 5,
+   "reviewer": "Kimberly M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Super cute! These are super cute and going to be great for some Special Olympics Penguin Plunge events this winter!",
+   "date": "2 months a",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-f9f5dec6",
+   "rating": 5,
+   "reviewer": "Taryn P",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "COZY! So cozy! these are my corduroy pair, my 2nd pair Swoveralls total. Perfect green for everyday but also the holidays!! I'm excited to look great & cozier than everyone else at the holiday parties",
+   "date": "2 months a",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-f809c475",
+   "rating": 5,
+   "reviewer": "Elizabeth A",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Got my package Ultimate comfort",
+   "date": "2 months a",
+   "handle": "comfyalls-90s",
+   "id": "RV-daa017fb",
+   "rating": 5,
+   "reviewer": "Royce H",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "So cool So cool",
    "date": "2 months a",
    "handle": "the-free-your-waistband-hat",
@@ -3931,6 +4855,237 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-cc4371f3"
+  },
+  {
+   "body": "My new favorites So fun and so comfy!",
+   "date": "2 months a",
+   "handle": "comfyalls-90s",
+   "id": "RV-c19f3a6b",
+   "rating": 5,
+   "reviewer": "Stephanie C",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Another home run!!! My first pair of the “grid” material and I love them too!!!!",
+   "date": "2 months a",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-c12d0630",
+   "rating": 5,
+   "reviewer": "Susan R",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Sized down I had originally got a Large, but they were big. I returned them and sized down to a medium. They are perfect. So comfy and warm and the pattern is amazing!",
+   "date": "2 months a",
+   "handle": "comfyalls-90s",
+   "id": "RV-a7bd7cb5",
+   "rating": 5,
+   "reviewer": "Zeb P",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "** !!SWOVIES FOR PRESIDENT!! ** Swovies are the best uniforms EVER, for both kids AND adults! Classy enough to vamp up with a cute sweater underneath, or just throw on your favorite sweatshirt instead, and \"slouch on the couch\", as our little family likes to call it! ** !!SWOVIES FOR PRESIDENT!! **",
+   "date": "2 months a",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-a59f931a",
+   "rating": 5,
+   "reviewer": "Shelley C",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Great to have a... Great to have a cool weather option come up with this one does seem more housebound. That being said, love the pattern, love the fabric, it cinches at the waist nicely, but not tightly at all when the zipper has no sticking issues.",
+   "date": "2 months a",
+   "handle": "comfyalls-90s",
+   "id": "RV-a443fead",
+   "rating": 5,
+   "reviewer": "Katherine B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "I love em so much I love these so much. I think I keep ordering the wrong size they seem big but I don’t mind.",
+   "date": "2 months a",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-a22e8ed4",
+   "rating": 4,
+   "reviewer": "Ethan F",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "New faves! Beautiful color and SO soft and cozy. Corduroy for the win!",
+   "date": "2 months a",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-99354d51",
+   "rating": 5,
+   "reviewer": "Brian O",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "CORDS!!!! I have all the cords, and I love them. Wearing my orange today, but the burgundy are gorgeous, too.",
+   "date": "2 months a",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-94260987",
+   "rating": 5,
+   "reviewer": "Christopher B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "I Will Live in These. These are so cozy and cute. And I also felt extremely chic. I have a broken foot currently and even with my boot I felt like I looked good. Everything about them, from the zipper cover at the neck to the hidden pocket feels so intentional. I am absolutely getting another pair in a different color.",
+   "date": "2 months a",
+   "handle": "comfyalls-90s",
+   "id": "RV-931d296a",
+   "rating": 5,
+   "reviewer": "Rose G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Be ready to fall in love By far the most comfy pair of swoveralls yet! I don't want to take them off. Buying the red next!",
+   "date": "2 months a",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-8f0c92de",
+   "rating": 5,
+   "reviewer": "Amy C",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "CORDtastic!!! These are my first pair of Swoveralls...and they are AWESOME right out of the bag! I got the green cords in size small. The size is PERFECT, I LOVE the color and they are SOOOO comfortable!!! Great customer service communication and quick shipping. Thank you Swoveralls! I'll be back for more cords with the boot cuff.",
+   "date": "2 months a",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-7e0e8916",
+   "rating": 5,
+   "reviewer": "Renee M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Softest pair yet! Softest most comfortable pair yet! (And this is my 3rd). Love the open leg and the length of the small is perfect for me at 5’2”!",
+   "date": "2 months a",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-69a47934",
+   "rating": 5,
+   "reviewer": "Alison P",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "I’ll never take them off! Most comfortable, soft swoveralls yet. I don’t think I’ll ever take them off!",
+   "date": "2 months a",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-63b99bc0",
+   "rating": 5,
+   "reviewer": "Bob J",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Perfect cold-weather fit Fabric feels perfect, I can't wait for it to get cold enough to wear them!",
+   "date": "2 months a",
+   "handle": "comfyalls-90s",
+   "id": "RV-62855b9e",
+   "rating": 5,
+   "reviewer": "ERIN W",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Amazing! These are great! So soft and perfectly warm.",
+   "date": "2 months a",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-5dc60582",
+   "rating": 5,
+   "reviewer": "Andrea S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Too long, I’m not tall enough for them Swoveralls are not unisex sized, despite what the manufacturer says. I wear 2X but I’m only 5’2”. Because of this the torso is way too long on me, as is the inseam. The straps at their shortest barely bring the crotch up high enough. Luckily I sew, so I will be able to alter these to fit me. They really needca petite or short length option. Also, the grid fabric is warm, but very baggy, not as com... Read more",
+   "date": "2 months a",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-3e7c8202",
+   "rating": 3,
+   "reviewer": "Elaine M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Super cute! Super cute!",
+   "date": "2 months a",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-3c84bcf5",
+   "rating": 5,
+   "reviewer": "Andrew I",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Not My Favorite While the velvet exterior is soft, the interior isn’t. Now that I’ve tried these and the coveralls I can attest that I’m not a bootcut fan, as they’re too long and don’t fit me as well as the standard jogger. I wish they were more like the AWESOME Polar Vortex pairs that feel good inside and outside!",
+   "date": "2 months a",
+   "handle": "corduroy-swoveralls-bordeaux",
+   "id": "RV-2792f2c0",
+   "rating": 3,
+   "reviewer": "Maya G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Perfect for a Rainy Day So soft and cozy!",
+   "date": "2 months a",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-1c7af42c",
+   "rating": 5,
+   "reviewer": "Maya G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Win fashion... Love these as much as my other 15!",
+   "date": "2 months a",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-1c2e436e",
+   "rating": 5,
+   "reviewer": "Christopher B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "I have moved in! Well, my comfyalls arrived a couple of days ago and I’ve hardly been out of them. The fabric has some weight to it which I love as they feel quality. The inside fabric is soft and comfy. Lots of fun pockets. And a synch bungee. They are just great!!",
+   "date": "2 days ago",
+   "handle": "comfyalls-90s",
+   "id": "RV-e3115b81",
+   "rating": 5,
+   "reviewer": "Mariah R",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "Comfy, lighter than you think, warm and wonderful I hadn't realized that the fuzzy grids face each other, so the outer texture is dimpled, but smooth. I like it! Super comfy, very light-weight but warm. I like having the cinched ankles - when I'm running hot (hello menopause), I push the ankles to the top of my calves to make it more of a capri length. :-)",
@@ -3969,6 +5124,17 @@
    "was": "RV-c3300488"
   },
   {
+   "body": "** !!SWOVIES FOR PRESIDENT!! ** Swovies are the best uniforms EVER, for both kids AND adults! Classy enough to vamp up with a cute sweater underneath, or just throw on your favorite sweatshirt instead, and \"slouch on the couch\", as our little family likes to call it!",
+   "date": "2 days ago",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-b38183a1",
+   "rating": 5,
+   "reviewer": "JEFFREY M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Fitting. Material. Fitting. Material.",
    "date": "2 days ago",
    "handle": "corduroy-swoveralls-forest-green-1",
@@ -3991,6 +5157,17 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-6bf9f47d"
+  },
+  {
+   "body": "The dino print is awesome! The print on these caught my eye as I love dinosaurs. I had to have them. The fit, style, comfort and look are all awesome. Comfortable for home our out and about.",
+   "date": "2 days ago",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-84f44feb",
+   "rating": 5,
+   "reviewer": "JEFFREY M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "My third pair of swoveralls, but first in the fleece. Just as comfy, and extra warm and cozy. Big fan.",
@@ -4053,6 +5230,17 @@
    "was": "RV-0435c1c2"
   },
   {
+   "body": "Best product EVER The most comfortable garment I have ever worn, extremely well made with incredible attention to detail (POCKETS! ZIPPERED CELL PHONE POCKET! Waist clinchers that are actually functional!). Plus, the best customer service I have ever received from any company online or otherwise! I had a question about fit of the garment that I sent after business hours- to my surprise I received IMMEDIATE responses which were very helpful and answered all of my questions. A really remarkable company.",
+   "date": "2 days ago",
+   "handle": "comfyalls-90s",
+   "id": "RV-4260aea6",
+   "rating": 5,
+   "reviewer": "Mariah R",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Grid fabric is a winner After enjoying standard Swoverall fabric so much, I couldn't pass up the new grid fabric. Good news- it does not disappointment! This style is warm but breathable, and it's just as well-constructed and fun to wear as other styles I own.",
    "date": "2 days ago",
    "handle": "grid-fleece-swoveralls-glacier-navy",
@@ -4113,6 +5301,17 @@
    "was": "RV-bf2cbdcb"
   },
   {
+   "body": "Fitting. Material. Fitting. Material.",
+   "date": "19 days ag",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-d3f039b6",
+   "rating": 5,
+   "reviewer": "Albert G",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Very soft and comfortable. A great fit. Well tailored for something so casual.",
    "date": "19 days ag",
    "handle": "corduroy-swoveralls-bordeaux",
@@ -4123,6 +5322,28 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-20ae2ffb"
+  },
+  {
+   "body": "Yup! I ordered more!",
+   "date": "19 days ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-a26e351a",
+   "rating": 5,
+   "reviewer": "Seth S",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "Simply Awesome My second pair of Swoveralls. I thought my first pair (Athletic Gray) was the most comfortable garment I’d ever owned. Nope. These corduroy ones are THE BOMB. Well worth the price, which can’t be said for much anymore.",
+   "date": "19 days ag",
+   "handle": "corduroy-swoveralls-forest-green-1",
+   "id": "RV-555bab14",
+   "rating": 5,
+   "reviewer": "Michael D",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "New uniform for guy that no longer works As an old retired guy, these are awesome. Comfortable, roomy (not easy to fit a 6'5\" 285 guy) - and the pockets come in handy when doing fix up work around the house",
@@ -4257,6 +5478,17 @@
    "was": "RV-e9e74303"
   },
   {
+   "body": "Grid fabric is a winner After enjoying standard Swoverall fabric so much, I couldn't pass up the new grid fabric. Good news- it does not disappointment! This style is warm but breathable, and it's just as well-constructed and fun to wear as other styles I own.",
+   "date": "16 days ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-f5b08b26",
+   "rating": 5,
+   "reviewer": "Steven M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "As an old retired guy, these are awesome. Comfortable, roomy (not easy to fit a 6'5\" 285 guy) - and the pockets come in handy when doing fix up work around the house",
    "date": "16 days ag",
    "handle": "comfyalls-90s",
@@ -4267,6 +5499,17 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-6d1778d7"
+  },
+  {
+   "body": "The fit as always was great but... The fit was amazing and oh so comfy. But alas no teal and pink and blue dinos like in the pics. There's orange, green, yellow and white dinos. I was hoping for the same print on the green. I returned mine and will snag another of the ore colorful blue pair.",
+   "date": "16 days ag",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-ba0d3193",
+   "rating": 5,
+   "reviewer": "Amy C",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "I get compliments every... I get compliments every time I wear these! They are super comfy and they easily became one of my favorite outfits!",
@@ -4291,6 +5534,17 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-a4ba4e00"
+  },
+  {
+   "body": "3rd pair, don't fit as well as others This is my third pair of swoveralls, and while I like them overall, I will say that the grid fleece pair does fit slightly larger than my other cotton pairs. Even with tightening the straps all the way, they sag a bit in the crotch and are a tad long in the legs (I'm 5'4\" for reference, and wearing a size medium). I am also a bit afraid of pulling, as they appear to be headed that way after 2 wears. All that being said, they have been great for cold weather hikes and I'm generally happy with them",
+   "date": "16 days ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-2ad44c64",
+   "rating": 4,
+   "reviewer": "Steven M",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "These sweaters are so cozyN I put them on and didn't want to take them off.",
@@ -4365,6 +5619,28 @@
    "was": "RV-4bb1cc83"
   },
   {
+   "body": "Texture is deceiving The texture is deceiving. The texture on the outside of the clothing isn’t what’s pictured on the website. The texture pictured is what’s on the inside of the clothing. I was expecting the soft grid pattern fleece on the outside. I don’t love the texture of the outside.",
+   "date": "14 days ag",
+   "handle": "grid-fleece-swoveralls-glacier-navy",
+   "id": "RV-e9c97f18",
+   "rating": 2,
+   "reviewer": "Elizabeth H",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "I hope she loves them!!! I cannot wait to find the perfect shirt to go with this for my granddaughter for her Christmas gift. And I might get the adult ones because ….yeah ….why not? I loved Yo Gabba Gabba several years ago so I think I deserve to wear these groovy Swoveralls.",
+   "date": "14 days ag",
+   "handle": "kids-swoveralls-forest-green-1",
+   "id": "RV-ceb93230",
+   "rating": 5,
+   "reviewer": "Denise B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Love ‘em Comfy and warm. Not “old fashioned, dumpy”. Nicely finished and fit well",
    "date": "14 days ag",
    "handle": "grid-fleece-swoveralls-glacier-navy",
@@ -4377,6 +5653,28 @@
    "was": "RV-ebe978f1"
   },
   {
+   "body": "Best overalls ever Super comfortable and they fit great!",
+   "date": "14 days ag",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-8df8d3c7",
+   "rating": 5,
+   "reviewer": "Andrew B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
+   "body": "So cozy High quality and soft material",
+   "date": "14 days ag",
+   "handle": "swoveralls-dino-forest-green",
+   "id": "RV-7fdde5e3",
+   "rating": 5,
+   "reviewer": "Carolyn B",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "Color! Cozy! Comfy! Color! Cozy! Comfy!",
    "date": "14 days ag",
    "handle": "corduroy-swoveralls-bordeaux",
@@ -4387,6 +5685,17 @@
    "title": "",
    "url": "dom://the-rendered-page/#reviews",
    "was": "RV-7516144a"
+  },
+  {
+   "body": "THESE MAKE ME SO... THESE MAKE ME SO HAPPY",
+   "date": "14 days ag",
+   "handle": "swoveralls-dino-print",
+   "id": "RV-78c68e17",
+   "rating": 5,
+   "reviewer": "Stacy W",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
   },
   {
    "body": "As an old retired guy, these are awesome. Comfortable, roomy (not easy to fit a 6'5\" 285 guy) - and the pockets come in handy when doing fix up work around the house",
@@ -4809,6 +6118,17 @@
    "was": "RV-061646a4"
   },
   {
+   "body": "So comfy! So comfy! They fit a little different than my overalls version I have but I still love them. My only complaint as a short girly is that the legs are really long on me. I wish they were jogger cuff. This definitely won’t stop me from wearing them though",
+   "date": "10 days ag",
+   "handle": "comfyalls-90s",
+   "id": "RV-92598c25",
+   "rating": 5,
+   "reviewer": "Bailey Q",
+   "source": "the rendered product page itself (reviews written into the page, no app request)",
+   "title": "",
+   "url": "dom://the-rendered-page/#reviews"
+  },
+  {
    "body": "I love my Swoveralls!! They are extremely soft and very comfortable!!",
    "date": "10 days ag",
    "handle": "corduroy-swoveralls-bordeaux",
@@ -4849,7 +6169,7 @@
   "apid.juniphq.com (found by watching the product page's own requests)",
   "the rendered product page itself (reviews written into the page, no app request)"
  ],
- "updated": "2026-12-22T09:44:01Z",
+ "updated": "2026-12-23T20:44:18Z",
  "whitespace_only_changed": 24,
  "widget_header_dropped": 56,
  "widget_labels_stripped": 188
