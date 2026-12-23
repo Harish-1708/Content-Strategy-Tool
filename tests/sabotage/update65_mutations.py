@@ -25,7 +25,7 @@ U65 = [
     ('u65-lanes-needs-valid', 'contentintel/ai/lanes.py', ' or any(n not in CAPABILITIES for n in needs):', ':', 'an impossible need is accepted'),
     ('u65-ro-reason', 'contentintel/ai/router.py', 'f"no provider that can do this job ({\', \'.join(lane.needs)}) was available:', 'f"no route produced a usable answer ({\', \'.join(lane.needs)}):', 'the run does not say that no capable provider existed'),
     ('u65-voice-root-resolve', 'contentintel/voice.py', ').resolve()          # absolute: the engine', ')          # absolute: the engine', "the engine's script path is relative again (the live bug)"),
-    ('u65-ig-signed-out', 'browser.yaml', '    signed_out_any: [\'text=Log into Instagram\', \'input[name="email"]\']\n', '', "Instagram's login page is not recognised"),
+    ('u65-ig-signed-out', 'browser.yaml', '    signed_out_any: [\'text=Log into Instagram\', \'input[name="email"]\', \'text=Use another profile\']\n', '', "Instagram's login page is not recognised"),          # ANSWERS-E1: retargeted (the line now also names the newer saved-account page)
     ('u65-apify-shared-cap', 'contentintel/voice.py', ', self._cap() - self.ledger.month_used("apify_items")))', '))', "the lane goes past the Collect step's Apify allowance"),
     ('u65-apify-charge-shared', 'contentintel/voice.py', '            self.ledger.charge("apify_items", len(raw))\n', '', 'Apify spending is not added to the shared counter'),
     ('u65-apify-charge-voice', 'contentintel/voice.py', '            self.ledger.charge("voice_apify_items", len(raw))\n', '', "the lane's own allowance never fills"),

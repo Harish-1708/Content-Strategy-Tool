@@ -2498,6 +2498,38 @@ U130A = [
 ]
 
 
+U131A = [
+    # REVIEW OF THE ANSWERS UPDATE (23 Dec 2026): deliberate breaks of the Answers update (items 3, 4, 5, 9, 10, 11, 14, 17, 20, 21, N2, E1 to E3); the exact once-occurring text is changed and the tests of the Answers update must catch it.
+    ('u131-a3-apply-refused', 'contentintel/brand_guard.py', 'return os.environ.get(ALLOW_APPLY_ENV, "").strip().lower() in ("1", "true", "yes", "on")', 'return True', 'whole-file apply is allowed without the owner switch'),
+    ('u131-a3-remove-count-check', 'contentintel/brand_guard.py', 'if problem or Counter(fp for _n, fp in found) != Counter(want):', 'if problem:', 'remove no longer refuses when the rows differ from the approved ones'),
+    ('u131-a3-readback', 'contentintel/brand_guard.py', 'if after_found or after_other != before_other:', 'if False:', 'remove no longer checks the file read back'),
+    ('u131-a3-pending-line', 'contentintel/brand_guard.py', 'if dec == "pending" or (dec == "apply" and not whole_file_apply_allowed()):', 'if dec == "pending":', 'a refused apply is no longer listed as pending'),
+    ('u131-a4-skip-key', 'contentintel/providers.py', 'live = [(n, k) for n, k in self.keys if n not in self.skipped]', 'live = list(self.keys)', 'a key that said out of credits is asked again in the same run'),
+    ('u131-a4-lifetime-room', 'contentintel/providers.py', 'if life_room < 1:', 'if False:', 'a key past its lifetime cap is still asked'),
+    ('u131-a4-borrow', 'contentintel/providers.py', '(own if caps.monthly_cap - mu >= 1 else lend).append((life_room, n, k))', 'own.append((life_room, n, k))', 'no borrowing: every key is treated as having its own monthly room'),
+    ('u131-a4-single-key', 'contentintel/providers.py', 'if len(keys) == 1:', 'if len(keys) == 0:', 'one key no longer uses the plain provider'),
+    ('u131-a5-confidence-default', 'contentintel/idea_decisions.py', '"enabled": True, "min_confidence": 0.85', '"enabled": True, "min_confidence": 0.5', 'the AI decides at a low confidence'),
+    ('u131-a5-default-off', 'contentintel/idea_decisions.py', '"enabled": True, "min_confidence": 0.85', '"enabled": False, "min_confidence": 0.85', 'AI auto-decide ships OFF'),
+    ('u131-a10-status-default', 'contentintel/sync.py', 'os.environ.get(CATALOGUE_STATUS_ENV, "on")', 'os.environ.get(CATALOGUE_STATUS_ENV, "off")', 'the catalogue status ships OFF'),
+    ('u131-a10-dormant-410', 'contentintel/sync.py', 'if code in (404, 410):', 'if code in (404,):', 'a 410 no longer counts as gone from the store'),
+    ('u131-a11-skip-confidence', 'contentintel/benchmark_check.py', 'v["confidence"] < 0.8', 'v["confidence"] < 0.0', 'the AI may skip a page at any confidence'),
+    ('u131-a20-prefer', 'contentintel/observatory/sitemaps.py', 'kids = [c for c in kids if prefer.search(c)] + [c for c in kids if not prefer.search(c)]', 'kids = list(kids)', 'the weekly proof reads the one-address agentic sitemap first again'),
+    ('u131-a21-private-default', 'contentintel/guards.py', '"private_address_block": DESTRUCTIVE', '"private_address_block": OWNER', 'private-address block ships OFF'),
+    ('u131-a21-class-default', 'contentintel/guards.py', 'return legacy() or GUARD_CLASS.get(name) == DESTRUCTIVE', 'return legacy()', 'every guard ships OFF again'),
+    ('u131-a14-defaults', 'contentintel/debug_scrub.py', 'PICTURE_DEFAULTS = {"redact_account_names": True, "mask_account_in_pictures": True, "leave_out_unmasked_account_pictures": True}', 'PICTURE_DEFAULTS = {"redact_account_names": False, "mask_account_in_pictures": False, "leave_out_unmasked_account_pictures": False}', 'the debug-scrub switches ship OFF'),
+    ('u131-e1-marker', 'browser.yaml', '\'input[name="email"]\', \'text=Use another profile\']', '\'input[name="email"]\']', 'the saved-account page is no longer read as the login page'),
+    ('u131-e2-deadline', 'contentintel/ai/ranking.py', 'if deadline is not None and clock() >= deadline:', 'if False:', 'Pool retest starts new jobs after its budget'),
+    ('u131-e3-hide-email', 'contentintel/apify.py', '    if hide_email(environ):\n        return f"account {who[\'username\']}"', '    if False:\n        return f"account {who[\'username\']}"', 'the Apify account e-mail is printed in the public log again'),
+    ('u131-a9-indicator', 'contentintel/learning.py', 'if "_indicator" in pick and not _PURCHASE_INDICATOR.search(str(raw.get(pick["_indicator"]) or "")):', 'if False:', 'a Results column of link clicks is counted as purchases'),
+    ('u131-a9-missing', 'contentintel/learning.py', 'row[k] = _num(row[k]) if k in pick else None', 'row[k] = _num(row[k]) if k in pick else 0.0', 'a missing column reads as 0 instead of missing'),
+    ('u131-n2-baseline', 'tests/sabotage/run_observatory_sabotage.py', 'ok, tail = run_tests(work, timeout=BASELINE_TIMEOUT)', 'ok, tail = run_tests(work)', 'the clean copy gets the short limit again'),
+    ('u131-q17-acceptance-group', '.github/workflows/acceptance.yml', 'group: acceptance', 'group: catalogue-data', 'Acceptance goes back into the shared queue'),
+    ('u131-e2-step-limit', '.github/workflows/pool-retest.yml', 'timeout-minutes: 325', 'timeout-minutes: 345', 'the measuring step outlasts the job limit'),
+    ('u131-e2-budget', '.github/workflows/pool-retest.yml', '--budget-minutes 290', '--budget-minutes 0', 'no measuring budget'),
+    ('u131-n2-total-checkout', '.github/workflows/tests.yml', 'sparse-checkout: .github/scripts', 'sparse-checkout: docs', 'the grand-total job loses its script checkout'),
+]
+
+
 def _repoint75():
     """FOLLOW-UP 75: older mutations whose anchor text moved (same bug, new line): the bug each plants is unchanged."""
     fix = {

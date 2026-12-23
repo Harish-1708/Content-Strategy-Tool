@@ -336,12 +336,13 @@ U40D = [   # update 40, final: every per-request Scrapling option on by default,
 MUTATIONS.extend(U40D)
 
 U41 = [   # update 41: guards as owner switches, the connections layer, the external Agent-Reach client
-    ('g-master-ignored', 'contentintel/guards.py', '_state = {g: bool(master and channels.get(g, legacy())) for g in GUARDS}', '_state = {g: bool(channels.get(g, legacy())) for g in GUARDS}', 'the master guard switch does nothing'),
+    # ANSWERS-21 (22 Dec 2026): the next three guard checks are retargeted to the class defaults (destructive-protection ON, owner-decision OFF); what each breaks is unchanged
+    ('g-master-ignored', 'contentintel/guards.py', '_state = {g: bool(master and channels.get(g, default(g))) for g in GUARDS}', '_state = {g: bool(channels.get(g, default(g))) for g in GUARDS}', 'the master guard switch does nothing'),
     ('g-unknown-guard-on', 'contentintel/guards.py', '    if name not in GUARDS:\n        return False', '    if name not in GUARDS:\n        return True', 'an unknown guard name blocks'),
     ('g-default-flipped', 'contentintel/guards.py', 'os.environ.get("CONTENTINTEL_LEGACY_GUARDS", "") == "1"', 'os.environ.get("CONTENTINTEL_LEGACY_GUARDS", "") != "1"', 'guards start ON when they should start OFF'),
-    ('g-dict-default-on', 'contentintel/guards.py', '_state = {g: bool(source.get(g, legacy())) for g in GUARDS}', '_state = {g: bool(source.get(g, True)) for g in GUARDS}', 'a guard the worker was not told about is ON'),
+    ('g-dict-default-on', 'contentintel/guards.py', '_state = {g: bool(source.get(g, default(g))) for g in GUARDS}', '_state = {g: bool(source.get(g, True)) for g in GUARDS}', 'a guard the worker was not told about is ON'),
     ('g-snapshot-all-off', 'contentintel/guards.py', 'return {g: on(g) for g in GUARDS}', 'return {g: False for g in GUARDS}', "the worker is never told the owner's guards"),
-    ('cfg-guard-default-on', 'contentintel/observatory/config.py', 'channel_default=_GUARDS.legacy())', 'channel_default=True)', 'the Controls tab shows every guard ON by default'),
+    ('cfg-guard-default-on', 'contentintel/observatory/config.py', 'channel_default=_GUARDS.defaults())', 'channel_default=True)', 'the Controls tab shows every guard ON by default'),
     ('pause-read-guard', 'contentintel/observatory/pauses.py', '        if not guards.on("rest_after_refusal"):                  # the owner has not asked sites to rest: never blocks\n            return None', '        if False:                  # the owner has not asked sites to rest: never blocks\n            return None', 'a site written down as resting blocks even with the guard off'),
     ('pause-write-guard', 'contentintel/observatory/pauses.py', '        if not guards.on("rest_after_refusal"):\n            return\n', '        if False:\n            return\n', 'a site is rested with the guard off'),
     ('health-pause-set-guard', 'contentintel/health.py', 'if seconds > 0 and guards.on("rest_after_refusal"):', 'if seconds > 0:', 'a route is paused after failures with the guard off'),
@@ -1059,7 +1060,7 @@ from update70_mutations import U124A as _U124A
 from update70_mutations import U125A as _U125A
 from update70_mutations import U126A as _U126A
 from update70_mutations import U127A as _U127A
-from update70_mutations import U128A as _U128A, U129A as _U129A, U130A as _U130A
+from update70_mutations import U128A as _U128A, U129A as _U129A, U130A as _U130A, U131A as _U131A
 from update70_mutations import U111A as _U111A        # Update 108 v55, follow-up 56
 MUTATIONS.extend(_U99A)
 MUTATIONS.extend(_U100A)
@@ -1093,9 +1094,10 @@ MUTATIONS.extend(_U127A)
 MUTATIONS.extend(_U128A)
 MUTATIONS.extend(_U129A)
 MUTATIONS.extend(_U130A)
+MUTATIONS.extend(_U131A)
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A, *_U106A, *_U107A, *_U108A, *_U109A, *_U110A, *_U111A, *_U112A, *_U113A, *_U114A, *_U115A, *_U116A, *_U117A, *_U118A, *_U119A, *_U120A, *_U121A, *_U122A, *_U123A, *_U124A, *_U125A, *_U126A, *_U127A, *_U128A, *_U129A, *_U130A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A, *_U106A, *_U107A, *_U108A, *_U109A, *_U110A, *_U111A, *_U112A, *_U113A, *_U114A, *_U115A, *_U116A, *_U117A, *_U118A, *_U119A, *_U120A, *_U121A, *_U122A, *_U123A, *_U124A, *_U125A, *_U126A, *_U127A, *_U128A, *_U129A, *_U130A, *_U131A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}
@@ -1144,16 +1146,21 @@ def test_order(rel, mid, catch_map, related):
     return list(dict.fromkeys(first + list(related)))
 
 
-def run_tests(workdir, rel="", mid=""):
+MUTATION_TIMEOUT = int(os.environ.get("SABOTAGE_TIMEOUT", "1800"))                   # one broken copy: a hang past this counts as caught (as before)
+BASELINE_TIMEOUT = int(os.environ.get("SABOTAGE_BASELINE_TIMEOUT", "3600"))         # ANSWERS N2 (Tests #1700, 22 Dec 2026: slice 1's clean copy ran the whole suite for 30 minutes and was stopped, so none of its checks ran): the clean copy gets its own, longer limit
+
+
+def run_tests(workdir, rel="", mid="", timeout=None):
+    limit = int(timeout or MUTATION_TIMEOUT)
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
     patterns = os.environ.get("SABOTAGE_TESTS", "").split() or [*test_order(rel, mid, CATCH_MAP, related_tests(workdir, rel) if rel else []), *TESTS, "tests/test_*.py"]                # the listed files FIRST (a break is usually caught there, quickly), then every other test file; SABOTAGE_TESTS narrows the run, for a slow machine
     if patterns == ["all"]:
         patterns = ["tests/test_*.py"]                                              # SABOTAGE_TESTS=all: every test file (slow: a check that nothing catches runs the whole suite)
     files = list(dict.fromkeys(str(p.relative_to(workdir)) for pat in patterns for p in sorted(workdir.glob(pat))))          # each file once, in order
     try:
-        done = subprocess.run([sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *files], cwd=workdir, env=env, capture_output=True, text=True, timeout=1800)
+        done = subprocess.run([sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *files], cwd=workdir, env=env, capture_output=True, text=True, timeout=limit)
     except subprocess.TimeoutExpired:
-        return False, "the tests did not finish in 15 minutes"      # a hang is noticed, which counts as caught
+        return False, f"the tests did not finish in {limit // 60} minutes"      # a hang is noticed, which counts as caught (the clean copy says it is a time limit, see main)
     return done.returncode == 0, (done.stdout + done.stderr)[-600:]
 
 
@@ -1233,10 +1240,14 @@ def main():
     CATCH_MAP.update(load_catch_map())
     tmp, work = copy_project()
     try:
-        ok, tail = run_tests(work)
+        ok, tail = run_tests(work, timeout=BASELINE_TIMEOUT)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if not ok:
+        if tail.startswith("the tests did not finish in"):                          # ANSWERS N2: a time limit on this runner, not a failing test: said plainly, with the setting that raises it
+            print(f"The clean copy did not finish its own tests in {BASELINE_TIMEOUT // 60} minutes (a time limit on this runner, not a failing test), so the check cannot start. "
+                  "SABOTAGE_BASELINE_TIMEOUT (seconds) raises the limit.")
+            return 2
         print("The clean copy fails its own tests, so the check cannot start:\n" + tail)
         return 2
     print(f"clean copy passes; breaking the code {len(MUTATIONS)} ways ...")

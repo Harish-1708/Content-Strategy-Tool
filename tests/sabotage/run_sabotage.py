@@ -4423,11 +4423,14 @@ def related_tests(workdir, rel):
     return [f"tests/{name}" for _n, name in hits[:12]]
 
 
-def run_tests(workdir, rel=""):
+BASELINE_TIMEOUT = int(os.environ.get("SABOTAGE_BASELINE_TIMEOUT", "3600"))         # ANSWERS N2 (Tests #1700, 22 Dec 2026): the clean copy runs the whole suite and gets its own, longer limit; one broken copy keeps SABOTAGE_TIMEOUT
+
+
+def run_tests(workdir, rel="", timeout=None):
     first = [] if os.environ.get("SABOTAGE_TESTS") else related_tests(workdir, rel) if rel else []
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *first, *(os.environ.get("SABOTAGE_TESTS", "").split() or ["tests"])],
-        cwd=workdir, capture_output=True, text=True, timeout=int(os.environ.get("SABOTAGE_TIMEOUT", "1800")))
+        cwd=workdir, capture_output=True, text=True, timeout=int(timeout or os.environ.get("SABOTAGE_TIMEOUT", "1800")))
     tail = (proc.stdout.strip().splitlines() or [""])[-1]
     return proc.returncode, tail
 
@@ -4502,7 +4505,10 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "p"
         prepare_copy(work)
-        code, tail = run_tests(work)
+        try:
+            code, tail = run_tests(work, timeout=BASELINE_TIMEOUT)
+        except subprocess.TimeoutExpired:                                          # ANSWERS N2: said plainly (it used to stop the runner with a traceback)
+            code, tail = 1, f"did not finish in {BASELINE_TIMEOUT // 60} minutes (a time limit on this runner, not a failing test; SABOTAGE_BASELINE_TIMEOUT raises it)"
     print(f"Clean copy: {'PASS' if code == 0 else 'FAIL'}  ({tail})")
     if code != 0:
         print("The unmodified project fails its own tests; fix that before sabotage testing.")
