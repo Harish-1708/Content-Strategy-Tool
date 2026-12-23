@@ -1,0 +1,28 @@
+{
+ "rows": {
+  "IB-1017": {
+   "ai_decided": false,
+   "current": {
+    "by": "not named (Decided by is blank)",
+    "decision": "use",
+    "source": "sheet"
+   },
+   "first": {
+    "at": "2026-12-23T07:56:26Z",
+    "by": "not named (Decided by is blank)",
+    "decision": "use",
+    "source": "sheet"
+   },
+   "history": [
+    {
+     "at": "2026-12-23T07:56:26Z",
+     "by": "not named (Decided by is blank)",
+     "decision": "use",
+     "source": "sheet"
+    }
+   ],
+   "human": true
+  }
+ },
+ "updated": "2026-12-23T07:56:26Z"
+}
