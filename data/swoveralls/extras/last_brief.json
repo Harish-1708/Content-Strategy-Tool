@@ -1,62 +1,94 @@
 {
  "brief": {
-  "audience": "People shopping for a Father's Day gift for a dad, husband, or grandpa: they know the dad says he doesn't need anything, they have seen novelty socks and random gadgets go unused, and they want a present that gets worn. They are on social feeds, respond to relatable humor and real reactions, and need fit and colour confidence before buying.",
+  "audience": "First-time buyers considering their first pair of Swoveralls for everyday January wear.",
   "concepts": [
    {
-    "alt_hook": "Nobody tells you what to get the dad who says he's fine",
-    "angle": "practical gift for a dad who won't ask",
-    "awareness": "Warm",
+    "alt_hook": "If you are stuck between three colors, watch this.",
+    "angle": "first-time buyer color indecision",
+    "awareness": "Cold",
     "clips": [],
-    "cta": "Get Swoveralls for the dad who says he's fine",
+    "cta": "Pick your color and shop your first pair.",
     "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "If your dad says he's fine, this is the gift",
-    "name": "Dad's Day Off in Swoveralls",
+    "framing": "self",
+    "hook": "Nobody tells you your first pair starts with color.",
+    "name": "First Pair Color Debate",
     "never": [
-     "never show crossed straps or a denim-style look in the first two seconds",
-     "never say the product is the comfiest or better than jeans",
-     "never use the word overalls in the first two seconds"
+     "Do not claim fit or comfort.",
+     "Do not show crossed-strap styling in the first two seconds."
     ],
     "product": "swoveralls-midnight-black",
     "quote": {
-     "attribution": "Steven M, yesterday (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-84df755a)",
-     "review_id": "RV-84df755a",
-     "text": "Grid fabric is a winner After enjoying standard Swoverall fabric so much, I couldn't pass up the new grid fabric. Good news- it does not disappointment! This style is warm but breathable, and it's just as well-constructed and fun to wear as other styles I own."
+     "attribution": "LINDA H, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-1e2f4298)",
+     "review_id": "RV-1e2f4298",
+     "text": "Probably going to live in these... They are super soft, feel great, fit great, no complaints. Ran smaller than expected but still works. Looking forward to no waistband! Exceptional speed in delivery, excellent tracking & communication"
     },
     "reference_links": [
      {
-      "id": "IB-0389",
-      "url": "https://www.instagram.com/reel/De5AoLLPwlb/"
+      "id": "IB-0053",
+      "url": "https://www.facebook.com/ads/library/?id=1549823193850928"
      }
     ],
     "references": [
-     "IB-0389"
+     "IB-0053"
     ],
-    "script": "If your dad says he's fine, this is the gift\nHe's been on his feet all day and won't admit it\nSo you get him Swoveralls in Midnight Black or Navy\nHe kicks off his boots and puts them on\n6 pockets for his phone and keys\n95% cotton, 5% spandex\nproof needed: real customer quote about all-day wear\nHe says thanks, then he says nothing else",
+    "script": "First-time buyer holds three Swoveralls colors.\nShe cannot choose between Dark Athletic Grey, Navy, Midnight Black.\nSize chart appears on screen.\nMaterials on screen: 95% cotton, 5% spandex; 6 pockets.\nproof needed: real customer quote about color choice.",
     "size": "9:16 1080x1920",
-    "tests": "Whether a gift-buyer hook built on the dad's 'I'm fine' line gets more watch time than a direct product hook",
-    "visual_direction": "Yapper-style single-take talking head, minimal editing, natural light. The speaker is the gift buyer, talking to camera in a living room. Cut to a dad kicking off boots and putting on Swoveralls, but never show crossed straps or a denim-style look in the first two seconds."
+    "tests": "Tests whether color choice plus a size chart reduces first-purchase hesitation.",
+    "visual_direction": "Single-take talking head in natural light, minimal editing, product colors laid out, size chart overlay."
    },
    {
-    "alt_hook": "The replacement for the Father's Day bouquet",
-    "angle": "a gift that looks like a gesture, not a gadget",
+    "alt_hook": "If your January outfit is still undecided, watch this.",
+    "angle": "no-trend everyday wear",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Build the Swoveralls bouquet this Father's Day",
+    "cta": "Start with Navy.",
     "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "Stop giving the traditional Father's Day bouquet",
-    "name": "Swoveralls Bouquet for Father's Day",
+    "framing": "self",
+    "hook": "Nobody tells you January needs one pair.",
+    "name": "January One Pair",
     "never": [
-     "never claim the bouquet is easy to roll without testing it",
-     "never show a real florist bouquet as if it were ours",
-     "never use the word overalls in the first two seconds"
+     "Do not claim comfort or quality.",
+     "Do not use trend language as a product claim."
     ],
     "product": "swoveralls-navy",
     "quote": {
-     "attribution": "Seth S, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-21fecdc6)",
-     "review_id": "RV-21fecdc6",
-     "text": "Great to have a cool weather option come up with this one does seem more housebound. That being said, love the pattern, love the fabric, it cinches at the waist nicely, but not tightly at all when the zipper has no sticking issues."
+     "attribution": "Lori D, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-207c3c97)",
+     "review_id": "RV-207c3c97",
+     "text": "First rate dopamine dressing! Dopamine dressing at it's finest! Adorable print that makes me smile every time I see it pair with unmatched comfort. It just doesn't get any better than this! (My third pair and I'm always watching to see \"what's next\".)"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0148",
+      "url": "https://www.facebook.com/ads/library/?id=2295672337557508"
+     }
+    ],
+    "references": [
+     "IB-0148"
+    ],
+    "script": "First-time buyer talks to camera in natural light.\nShows Navy Swoveralls on a hanger.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.\nproof needed: real customer quote about wearing them often.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests a no-trend, fabric-first message for first-time buyers.",
+    "visual_direction": "Yapper-style single take, minimal editing, natural light, no trend styling."
+   },
+   {
+    "alt_hook": "If your January closet needs one change, watch this.",
+    "angle": "visual reset for a first pair",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Build your first pair.",
+    "format": "15 second vertical video",
+    "framing": "self",
+    "hook": "This was my closet in December. This is it now.",
+    "name": "New Year Color Roll",
+    "never": [
+     "Do not claim the garments roll neatly without testing.",
+     "Do not show crossed-strap styling in the first two seconds."
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Dylan O, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-22b89610)",
+     "review_id": "RV-22b89610",
+     "text": "Love them! Just got mine and I absolutely love them! Very comfy, and fits well! Will definitely be buying more soon!"
     },
     "reference_links": [
      {
@@ -67,31 +99,64 @@
     "references": [
      "IB-0327"
     ],
-    "script": "Stop giving the traditional Father's Day bouquet\nThis year you roll Swoveralls into one\nNavy, Midnight Black and Dark Athletic Grey\nTie it with a ribbon and hand it over\nHe unrolls it and sees 6 pockets\n95% cotton, 5% spandex\nproof needed: real footage that the roll holds its shape\nHe wears it the rest of the day",
+    "script": "Three Swoveralls colors rolled and tied with ribbon.\nUnroll to show Dark Athletic Grey.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.\nproof needed: whether garments roll neatly.",
     "size": "9:16 1080x1920",
-    "tests": "Whether a visual gift-format hook beats a plain product shot for gift buyers",
-    "visual_direction": "Yapper-style single-take talking head, minimal editing, natural light. The speaker is the gift buyer, showing the bouquet build on a table. Cut to the dad unrolling it. Check with John before commissioning new footage. Never show crossed straps or a denim-style look in the first two seconds."
+    "tests": "Tests a visual, shareable hook for first-time buyers.",
+    "visual_direction": "Close-up build and reveal, natural light, no denim style visual in first two seconds."
    },
    {
-    "alt_hook": "Before and after: the wrapped box, then his face",
-    "angle": "proof that the gift lands",
-    "awareness": "Unaware",
+    "alt_hook": "If you say you are fine after work, watch this.",
+    "angle": "after-work routine",
+    "awareness": "Cold",
     "clips": [],
-    "cta": "Film your dad's reaction and share it with us",
+    "cta": "Try your first pair after work.",
     "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "The receipt: I filmed my dad opening Swoveralls",
-    "name": "Dad's Reaction to Swoveralls",
+    "framing": "self",
+    "hook": "Nobody tells you the first pair is for after work.",
+    "name": "After Work First Pair",
     "never": [
-     "never script or stage the dad's reaction",
-     "never use footage without written permission",
-     "never use the word overalls in the first two seconds"
+     "Do not copy wellness or soothing claims.",
+     "Do not claim comfort or relief."
     ],
-    "product": "swoveralls-dark-athletic-grey",
+    "product": "swoveralls-midnight-black",
     "quote": {
-     "attribution": "Naysan M, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-a13a81f8)",
-     "review_id": "RV-a13a81f8",
-     "text": "I hadn't realized that the fuzzy grids face each other, so the outer texture is dimpled, but smooth. I like it! Super comfy, very light-weight but warm. I like having the cinched ankles - when I'm running hot (hello menopause), I push the ankles to the top of my calves to make it more of a capri length. :-)"
+     "attribution": "LINDA H, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-c003be68)",
+     "review_id": "RV-c003be68",
+     "text": "Can't wait to wear! They are super soft, feel great, fit great, no complaints. Darker, less purple-ish than expected but still nice. Looking forward to no waistband! Exceptional speed in delivery, excellent tracking & communication"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0389",
+      "url": "https://www.instagram.com/reel/De5AoLLPwlb/"
+     }
+    ],
+    "references": [
+     "IB-0389"
+    ],
+    "script": "Boots come off by the door.\nCoffee in hand.\nPerson settles into Midnight Black Swoveralls.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.\nproof needed: real customer quote about after-work wear.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests an after-work routine hook for first-time buyers.",
+    "visual_direction": "Documentary-style, natural light, no crossed-strap look in first two seconds."
+   },
+   {
+    "alt_hook": "Nobody tells you the first unboxing matters.",
+    "angle": "first unboxing",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Unwrap your first pair.",
+    "format": "20 second vertical video",
+    "framing": "self",
+    "hook": "If your first pair is still unopened, watch this.",
+    "name": "First Unboxing",
+    "never": [
+     "Do not use scripted reactions.",
+     "Do not claim a reaction is typical."
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Michele S, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-0e07ebed)",
+     "review_id": "RV-0e07ebed",
+     "text": "I LOVE LOVE these overalls. I wore them one time and immediately ordered the burgundy pair also. If the corduroy came in more colors, I'd buy those too. They're super soft, warm, stretchy, comfy and cute. Seriously - worth every penny"
     },
     "reference_links": [
      {
@@ -102,31 +167,30 @@
     "references": [
      "IB-0410"
     ],
-    "script": "The receipt: I filmed my dad opening Swoveralls\nHe does the three, two, one countdown\nHe opens the box and says what is that\nThen he puts them on in Dark Athletic Grey\n6 pockets, 95% cotton and 5% spandex\nproof needed: real filmed reaction with permission to reuse\nHe keeps them on for the rest of the day",
+    "script": "Wrapped box on table.\nCountdown: three, two, one.\nFirst reaction: what is that?\nFinal shot: wearing Navy Swoveralls.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
     "size": "9:16 1080x1920",
-    "tests": "Whether real reaction footage gets more shares than a talking-head gift pitch",
-    "visual_direction": "UGC style, handheld, natural light. The gift buyer films the dad unwrapping a wrapped Swoveralls. Use only real reactions with permission. Never show crossed straps or a denim-style look in the first two seconds."
+    "tests": "Tests a UGC-style reveal for first-time buyers.",
+    "visual_direction": "UGC, real reaction, permission to reuse, no staged reaction."
    },
    {
-    "alt_hook": "If this, then watch: he wears the same thing every day",
-    "angle": "a repeat gift that becomes a family joke",
+    "alt_hook": "If you buy one pair a year, watch this.",
+    "angle": "color range over time",
     "awareness": "Warm",
     "clips": [],
-    "cta": "Start the Swoveralls tradition this Father's Day",
+    "cta": "Start your color rotation.",
     "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "For the dad who lives in his clothes, get him this",
-    "name": "Swoveralls for the Dad Who Lives in Them",
+    "framing": "self",
+    "hook": "Steal this January color rotation.",
+    "name": "January Color Rotation",
     "never": [
-     "never imply the dad is hard to please in a mean way",
-     "never show a formal or dressy setting",
-     "never use the word overalls in the first two seconds"
+     "Do not imply a purchase schedule is required.",
+     "Do not claim the reaction is guaranteed."
     ],
-    "product": "swoveralls-midnight-black",
+    "product": "swoveralls-dark-athletic-grey",
     "quote": {
-     "attribution": "Naysan M, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-e0f11048)",
-     "review_id": "RV-e0f11048",
-     "text": "My third pair of swoveralls, but first in the fleece. Just as comfy, and extra warm and cozy. Big fan."
+     "attribution": "Fogell L, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-1297a1ec)",
+     "review_id": "RV-1297a1ec",
+     "text": "I wear overalls every day. I have several types by different manufacturers. I admit to being a sucker for corduroy. I bought these not expecting to LOVE THEM like I do. The material is even softer than promised. The fit is so freaking comfortable. I think Swoveralls are my new favorite brand!"
     },
     "reference_links": [
      {
@@ -137,31 +201,30 @@
     "references": [
      "IB-0423"
     ],
-    "script": "For the dad who lives in his clothes, get him this\nEvery year you get him another pair of Swoveralls in a new colour\nNavy one year, Midnight Black the next\nHe opens it and grins every time\n6 pockets, 95% cotton and 5% spandex\nproof needed: real family footage of the yearly gift\nHe says this is the good one again",
+    "script": "Same person opens a new color each January.\nThrilled reaction each time.\nColors shown: Dark Athletic Grey, Navy, Midnight Black.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
     "size": "9:16 1080x1920",
-    "tests": "Whether a running-gag format holds attention longer than a single-reveal gift ad",
-    "visual_direction": "Warm home footage style, natural light. The gift buyer narrates over clips of the dad opening a new colour each year. Never show crossed straps or a denim-style look in the first two seconds."
+    "tests": "Tests a repeat-purchase color angle for first-time buyers.",
+    "visual_direction": "Light humor, natural reactions, no crossed-strap look in first two seconds."
    },
    {
-    "alt_hook": "Wrong way, right way: novelty socks or Swoveralls",
-    "angle": "avoid the gift that gets politely shelved",
+    "alt_hook": "If your January clothes are still unworn, watch this.",
+    "angle": "contrast with unwanted gifts",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Get Swoveralls instead this Father's Day",
-    "format": "30 second vertical video",
-    "framing": "buyer",
-    "hook": "Gifts dads secretly hate, and what to get instead",
-    "name": "Gifts Dads Secretly Hate",
+    "cta": "Choose the pair you'll wear.",
+    "format": "carousel",
+    "framing": "self",
+    "hook": "Stop buying January clothes you hate.",
+    "name": "January Clothes You Hate",
     "never": [
-     "never mock a specific brand or store by name",
-     "never show the dad looking genuinely disappointed",
-     "never use the word overalls in the first two seconds"
+     "Do not mock shoppers.",
+     "Do not claim comfort."
     ],
-    "product": "swoveralls-navy",
+    "product": "swoveralls-midnight-black",
     "quote": {
-     "attribution": "Naysan M, a day ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-ee171307)",
-     "review_id": "RV-ee171307",
-     "text": "Very comfy, and people compliment it every time I wear it!"
+     "attribution": "Ember B, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-254808a5)",
+     "review_id": "RV-254808a5",
+     "text": "soft and nice quality soft and nice quality"
     },
     "reference_links": [
      {
@@ -172,56 +235,83 @@
     "references": [
      "IB-0428"
     ],
-    "script": "Gifts dads secretly hate, and what to get instead\nNovelty socks, random gadgets, another mug\nHe smiles and puts them in a drawer\nInstead you get Swoveralls in Navy or Midnight Black\n6 pockets, 95% cotton and 5% spandex\nproof needed: real customer quote about daily wear\nHe wears them the next morning",
+    "script": "Slide 1: Novelty socks and random gadgets.\nSlide 2: Midnight Black Swoveralls.\nSlide 3: Navy Swoveralls.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
+    "size": "4:5 1080x1350",
+    "tests": "Tests a problem-first carousel for first-time buyers.",
+    "visual_direction": "Static or carousel, light tone, no crossed-strap look in first two seconds."
+   },
+   {
+    "alt_hook": "If dad says he needs nothing, watch this.",
+    "angle": "POV reaction payoff",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Try your first pair.",
+    "format": "15 second vertical video",
+    "framing": "self",
+    "hook": "Nobody tells you you need nothing.",
+    "name": "POV You Need Nothing",
+    "never": [
+     "Do not use staged reactions.",
+     "Do not claim a reaction is typical."
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Naysan M, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-4d3bf606)",
+     "review_id": "RV-4d3bf606",
+     "text": "Recommend! Very comfy, and people compliment it every time I wear it!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0429",
+      "url": "https://www.instagram.com/reel/DZt09TSzoC2/"
+     }
+    ],
+    "references": [
+     "IB-0429"
+    ],
+    "script": "POV: I don't need anything.\nTries on Swoveralls.\nKeeps wearing them.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
     "size": "9:16 1080x1920",
-    "tests": "Whether a problem-first list hook outperforms a positive gift hook for cold gift buyers",
-    "visual_direction": "Quick-cut static-to-video hybrid, natural light. The gift buyer holds up the unwanted gifts, then reveals Swoveralls. Keep the tone light. Never show crossed straps or a denim-style look in the first two seconds."
+    "tests": "Tests a POV hook for first-time buyers.",
+    "visual_direction": "UGC, real reaction, natural light, no crossed-strap look in first two seconds."
    }
   ],
   "deliverables": [
-   "5 vertical videos at 9:16 1080x1920, each with a main hook and an alt hook version",
-   "Each video cut to 30 seconds with the hook in the first two seconds",
-   "On-screen text checked against the banned characters and words",
-   "A proof-needed list for each concept, filled only with real customer quotes or footage"
+   "30 second vertical videos",
+   "15 second vertical videos",
+   "carousel post"
   ],
   "done_when": [
-   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
-   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "All 8 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
   "donts": [
-   "Never use an em dash or an exclamation point",
-   "Never use the word overalls",
-   "Never state a claim, offer, discount, code, free shipping or guarantee",
-   "Never invent a price, result, quote or endorsement",
-   "Never copy a reference's wording or footage",
-   "Never show crossed straps or a denim-style look in the first two seconds"
+   "Do not state prices, offers, claims, results or quotes that are not approved.",
+   "Do not use em dashes or exclamation points.",
+   "Do not use the word overalls as a standalone word."
   ],
   "dos": [
-   "Speak to the gift buyer in every hook and script",
-   "Use only the product names, catalogue facts and price given",
-   "Write 'proof needed: <what>' where a proof would belong",
-   "Keep the tone conversational, warm and direct",
-   "Use natural speech with normal apostrophes in contractions",
-   "Show the product only after the first two seconds and never in a classic crossed-strap or denim-style look"
+   "Use only the approved product handles and catalogue facts.",
+   "Keep hooks to one of the approved hook shapes.",
+   "Use real customer quotes only when copied exactly."
   ],
   "framing": {
    "alternatives": [
-    "recipient"
+    "buyer"
    ],
    "confidence": 0.8,
-   "decision": "buyer",
-   "who": "People shopping for a Father's Day gift for a dad, husband or grandpa",
-   "why": "The ask is a new audience video brief for Father's Day gift buyers, and the approved references IB-0327, IB-0410, IB-0423, IB-0428 and IB-0429 all frame the gift from the buyer's side, while the brand's own SEO title names 'Father's Day Gift'."
+   "decision": "self",
+   "who": "first-time buyers choosing their own first pair",
+   "why": "The ask targets first-time buyers and the concepts speak in the buyer's own voice."
   },
   "held_back": [],
   "held_claims": [],
-  "key_message": "For the dad who says he's fine or doesn't need anything, Swoveralls is a Father's Day gift he will actually wear, in Midnight Black, Navy or Dark Athletic Grey, with 6 pockets and a 95% cotton, 5% spandex blend.",
+  "key_message": "A first pair of Swoveralls in Dark Athletic Grey, Navy or Midnight Black comes in 95% cotton, 5% spandex with 6 pockets.",
   "kind": "video",
-  "notes_for_creators": "Every concept speaks to the gift buyer, not the dad. Keep the first two seconds free of the word overalls and of any crossed-strap or denim-style visual. Concepts 1 and 2 are yapper-style single-take talking heads with minimal editing and natural light. Check with John before commissioning new footage for Concept 2. Where a proof would belong, write 'proof needed: <what>' and do not invent it. Use only the product names, the 6 pockets, the 95% cotton and 5% spandex blend, and the price if needed. No offers, no claims.",
-  "objective": "Create a new audience video brief for people who buy Father's Day gifts for dads, using approved reference ideas and real product facts, to test hooks and angles that confirm the gift-buyer's search for a present a dad will actually wear.",
+  "notes_for_creators": "Check with John before commissioning new footage for Concept 2.",
+  "objective": "Introduce first-time buyers to Swoveralls for a New Year reset, using color choice, routine and reveal hooks without making unverified product claims.",
   "offer": "",
   "offer_placement": "",
   "seo": {
@@ -242,25 +332,12 @@
    ],
    "title": "Father's Day Gift: Comfy Bib Overalls for Dad"
   },
-  "title": "Framing Father's Day with Swoveralls",
-  "tone": "Conversational, warm and direct, plain-spoken, light humor, no hype, no exclamation points, no em dashes."
+  "title": "New Year Comfort Push for First-Time Buyers",
+  "tone": "Conversational, warm, direct and light."
  },
- "created": "2026-12-22T14:03:28Z",
- "id": "BR-0006",
+ "created": "2026-12-23T14:44:30Z",
+ "id": "BR-0007",
  "status": "needs review",
- "title": "Framing Father's Day with Swoveralls",
- "violations": [
-  {
-   "message": "NEEDS_REVIEW: \"He's been on his feet all day and won't admit it\": a statement that can be checked, and no verified claim or approved canon covers it",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 1 (Dad's Day Off in Swoveralls) script"
-  },
-  {
-   "message": "NEEDS_REVIEW: \"practical gift for a dad who won't ask\": a statement that can be checked, and no verified claim or approved canon covers it",
-   "rule": "claims-gate",
-   "severity": "warning",
-   "where": "concept 1 (Dad's Day Off in Swoveralls) angle"
-  }
- ]
+ "title": "New Year Comfort Push for First-Time Buyers",
+ "violations": []
 }

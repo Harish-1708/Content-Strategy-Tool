@@ -1,0 +1,480 @@
+{
+ "ask": "A New Year comfort push for first-time buyers",
+ "brief": "swoveralls-new-audience",
+ "built_by": "the pool (lane brief_json)",
+ "canon_version": {
+  "approved": {
+   "audience_beliefs": "canon-0011",
+   "category_narrative": "canon-0001",
+   "language": "canon-0007",
+   "message_house": "canon-0013",
+   "message_system": "canon-0014",
+   "positioning": "canon-0010",
+   "proof_points": "canon-0016",
+   "story_bank": "canon-0015",
+   "strategic_narrative": "canon-0012"
+  },
+  "digest": "00832bb36a4b",
+  "version": 32,
+  "waiting": []
+ },
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "First-time buyers considering their first pair of Swoveralls for everyday January wear.",
+  "concepts": [
+   {
+    "alt_hook": "If you are stuck between three colors, watch this.",
+    "angle": "first-time buyer color indecision",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Pick your color and shop your first pair.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "Nobody tells you your first pair starts with color.",
+    "name": "First Pair Color Debate",
+    "never": [
+     "Do not claim fit or comfort.",
+     "Do not show crossed-strap styling in the first two seconds."
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "LINDA H, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-1e2f4298)",
+     "review_id": "RV-1e2f4298",
+     "text": "Probably going to live in these... They are super soft, feel great, fit great, no complaints. Ran smaller than expected but still works. Looking forward to no waistband! Exceptional speed in delivery, excellent tracking & communication"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0053",
+      "url": "https://www.facebook.com/ads/library/?id=1549823193850928"
+     }
+    ],
+    "references": [
+     "IB-0053"
+    ],
+    "script": "First-time buyer holds three Swoveralls colors.\nShe cannot choose between Dark Athletic Grey, Navy, Midnight Black.\nSize chart appears on screen.\nMaterials on screen: 95% cotton, 5% spandex; 6 pockets.\nproof needed: real customer quote about color choice.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests whether color choice plus a size chart reduces first-purchase hesitation.",
+    "visual_direction": "Single-take talking head in natural light, minimal editing, product colors laid out, size chart overlay."
+   },
+   {
+    "alt_hook": "If your January outfit is still undecided, watch this.",
+    "angle": "no-trend everyday wear",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Start with Navy.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "Nobody tells you January needs one pair.",
+    "name": "January One Pair",
+    "never": [
+     "Do not claim comfort or quality.",
+     "Do not use trend language as a product claim."
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Lori D, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-207c3c97)",
+     "review_id": "RV-207c3c97",
+     "text": "First rate dopamine dressing! Dopamine dressing at it's finest! Adorable print that makes me smile every time I see it pair with unmatched comfort. It just doesn't get any better than this! (My third pair and I'm always watching to see \"what's next\".)"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0148",
+      "url": "https://www.facebook.com/ads/library/?id=2295672337557508"
+     }
+    ],
+    "references": [
+     "IB-0148"
+    ],
+    "script": "First-time buyer talks to camera in natural light.\nShows Navy Swoveralls on a hanger.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.\nproof needed: real customer quote about wearing them often.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests a no-trend, fabric-first message for first-time buyers.",
+    "visual_direction": "Yapper-style single take, minimal editing, natural light, no trend styling."
+   },
+   {
+    "alt_hook": "If your January closet needs one change, watch this.",
+    "angle": "visual reset for a first pair",
+    "awareness": "Unaware",
+    "clips": [],
+    "cta": "Build your first pair.",
+    "format": "15 second vertical video",
+    "framing": "self",
+    "hook": "This was my closet in December. This is it now.",
+    "name": "New Year Color Roll",
+    "never": [
+     "Do not claim the garments roll neatly without testing.",
+     "Do not show crossed-strap styling in the first two seconds."
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Dylan O, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-22b89610)",
+     "review_id": "RV-22b89610",
+     "text": "Love them! Just got mine and I absolutely love them! Very comfy, and fits well! Will definitely be buying more soon!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0327",
+      "url": "https://www.instagram.com/reel/DZbfKHXquG4/"
+     }
+    ],
+    "references": [
+     "IB-0327"
+    ],
+    "script": "Three Swoveralls colors rolled and tied with ribbon.\nUnroll to show Dark Athletic Grey.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.\nproof needed: whether garments roll neatly.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests a visual, shareable hook for first-time buyers.",
+    "visual_direction": "Close-up build and reveal, natural light, no denim style visual in first two seconds."
+   },
+   {
+    "alt_hook": "If you say you are fine after work, watch this.",
+    "angle": "after-work routine",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Try your first pair after work.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "Nobody tells you the first pair is for after work.",
+    "name": "After Work First Pair",
+    "never": [
+     "Do not copy wellness or soothing claims.",
+     "Do not claim comfort or relief."
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "LINDA H, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-c003be68)",
+     "review_id": "RV-c003be68",
+     "text": "Can't wait to wear! They are super soft, feel great, fit great, no complaints. Darker, less purple-ish than expected but still nice. Looking forward to no waistband! Exceptional speed in delivery, excellent tracking & communication"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0389",
+      "url": "https://www.instagram.com/reel/De5AoLLPwlb/"
+     }
+    ],
+    "references": [
+     "IB-0389"
+    ],
+    "script": "Boots come off by the door.\nCoffee in hand.\nPerson settles into Midnight Black Swoveralls.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.\nproof needed: real customer quote about after-work wear.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests an after-work routine hook for first-time buyers.",
+    "visual_direction": "Documentary-style, natural light, no crossed-strap look in first two seconds."
+   },
+   {
+    "alt_hook": "Nobody tells you the first unboxing matters.",
+    "angle": "first unboxing",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Unwrap your first pair.",
+    "format": "20 second vertical video",
+    "framing": "self",
+    "hook": "If your first pair is still unopened, watch this.",
+    "name": "First Unboxing",
+    "never": [
+     "Do not use scripted reactions.",
+     "Do not claim a reaction is typical."
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Michele S, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-0e07ebed)",
+     "review_id": "RV-0e07ebed",
+     "text": "I LOVE LOVE these overalls. I wore them one time and immediately ordered the burgundy pair also. If the corduroy came in more colors, I'd buy those too. They're super soft, warm, stretchy, comfy and cute. Seriously - worth every penny"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0410",
+      "url": "https://www.tiktok.com/@why.do.i.try.555/video/7693108799103618317"
+     }
+    ],
+    "references": [
+     "IB-0410"
+    ],
+    "script": "Wrapped box on table.\nCountdown: three, two, one.\nFirst reaction: what is that?\nFinal shot: wearing Navy Swoveralls.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests a UGC-style reveal for first-time buyers.",
+    "visual_direction": "UGC, real reaction, permission to reuse, no staged reaction."
+   },
+   {
+    "alt_hook": "If you buy one pair a year, watch this.",
+    "angle": "color range over time",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Start your color rotation.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "Steal this January color rotation.",
+    "name": "January Color Rotation",
+    "never": [
+     "Do not imply a purchase schedule is required.",
+     "Do not claim the reaction is guaranteed."
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Fogell L, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-1297a1ec)",
+     "review_id": "RV-1297a1ec",
+     "text": "I wear overalls every day. I have several types by different manufacturers. I admit to being a sucker for corduroy. I bought these not expecting to LOVE THEM like I do. The material is even softer than promised. The fit is so freaking comfortable. I think Swoveralls are my new favorite brand!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0423",
+      "url": "https://www.instagram.com/reel/DZ2iiO9h1ZS/"
+     }
+    ],
+    "references": [
+     "IB-0423"
+    ],
+    "script": "Same person opens a new color each January.\nThrilled reaction each time.\nColors shown: Dark Athletic Grey, Navy, Midnight Black.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests a repeat-purchase color angle for first-time buyers.",
+    "visual_direction": "Light humor, natural reactions, no crossed-strap look in first two seconds."
+   },
+   {
+    "alt_hook": "If your January clothes are still unworn, watch this.",
+    "angle": "contrast with unwanted gifts",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Choose the pair you'll wear.",
+    "format": "carousel",
+    "framing": "self",
+    "hook": "Stop buying January clothes you hate.",
+    "name": "January Clothes You Hate",
+    "never": [
+     "Do not mock shoppers.",
+     "Do not claim comfort."
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "Ember B, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-254808a5)",
+     "review_id": "RV-254808a5",
+     "text": "soft and nice quality soft and nice quality"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0428",
+      "url": "https://www.instagram.com/p/DZa9CPdjjdO/"
+     }
+    ],
+    "references": [
+     "IB-0428"
+    ],
+    "script": "Slide 1: Novelty socks and random gadgets.\nSlide 2: Midnight Black Swoveralls.\nSlide 3: Navy Swoveralls.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
+    "size": "4:5 1080x1350",
+    "tests": "Tests a problem-first carousel for first-time buyers.",
+    "visual_direction": "Static or carousel, light tone, no crossed-strap look in first two seconds."
+   },
+   {
+    "alt_hook": "If dad says he needs nothing, watch this.",
+    "angle": "POV reaction payoff",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Try your first pair.",
+    "format": "15 second vertical video",
+    "framing": "self",
+    "hook": "Nobody tells you you need nothing.",
+    "name": "POV You Need Nothing",
+    "never": [
+     "Do not use staged reactions.",
+     "Do not claim a reaction is typical."
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Naysan M, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-4d3bf606)",
+     "review_id": "RV-4d3bf606",
+     "text": "Recommend! Very comfy, and people compliment it every time I wear it!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0429",
+      "url": "https://www.instagram.com/reel/DZt09TSzoC2/"
+     }
+    ],
+    "references": [
+     "IB-0429"
+    ],
+    "script": "POV: I don't need anything.\nTries on Swoveralls.\nKeeps wearing them.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests a POV hook for first-time buyers.",
+    "visual_direction": "UGC, real reaction, natural light, no crossed-strap look in first two seconds."
+   }
+  ],
+  "deliverables": [
+   "30 second vertical videos",
+   "15 second vertical videos",
+   "carousel post"
+  ],
+  "done_when": [
+   "All 8 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [
+   "Do not state prices, offers, claims, results or quotes that are not approved.",
+   "Do not use em dashes or exclamation points.",
+   "Do not use the word overalls as a standalone word."
+  ],
+  "dos": [
+   "Use only the approved product handles and catalogue facts.",
+   "Keep hooks to one of the approved hook shapes.",
+   "Use real customer quotes only when copied exactly."
+  ],
+  "framing": {
+   "alternatives": [
+    "buyer"
+   ],
+   "confidence": 0.8,
+   "decision": "self",
+   "who": "first-time buyers choosing their own first pair",
+   "why": "The ask targets first-time buyers and the concepts speak in the buyer's own voice."
+  },
+  "held_back": [],
+  "held_claims": [],
+  "key_message": "A first pair of Swoveralls in Dark Athletic Grey, Navy or Midnight Black comes in 95% cotton, 5% spandex with 6 pockets.",
+  "kind": "video",
+  "notes_for_creators": "Check with John before commissioning new footage for Concept 2.",
+  "objective": "Introduce first-time buyers to Swoveralls for a New Year reset, using color choice, routine and reveal hooks without making unverified product claims.",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-22T14:03:28Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "comfy overalls",
+    "warm overalls",
+    "soft overalls",
+    "bib overalls",
+    "dark athletic grey",
+    "midnight black",
+    "navy overalls",
+    "father's day gift",
+    "dad gift",
+    "day off"
+   ],
+   "title": "Father's Day Gift: Comfy Bib Overalls for Dad"
+  },
+  "title": "New Year Comfort Push for First-Time Buyers",
+  "tone": "Conversational, warm, direct and light."
+ },
+ "created": "2026-12-23T14:44:30Z",
+ "drive_link": "https://drive.google.com/file/d/1i26_sAn0FJZ6oeLxeGnTtktaJgoXZp4i/view",
+ "framing": {
+  "alternatives": [
+   "buyer"
+  ],
+  "confidence": 0.8,
+  "decision": "self",
+  "who": "first-time buyers choosing their own first pair",
+  "why": "The ask targets first-time buyers and the concepts speak in the buyer's own voice."
+ },
+ "framing_gaps": [],
+ "id": "BR-0007",
+ "items": [
+  "IB-0053",
+  "IB-0148",
+  "IB-0327",
+  "IB-0389",
+  "IB-0410",
+  "IB-0423",
+  "IB-0428",
+  "IB-0429"
+ ],
+ "models": [
+  "the pool (lane brief_json)"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "canon version v32 (00832bb36a4b) read live for this brief: 9 approved section(s) used",
+  "claims to spot-check (19; verified by the tool from ONE source, allowed in this brief; the owner ticks Decision = verified in the Claims tab after opening the source): cl-d897f9fe33 'First-year sales: Starter Story (founder) and Side Hustle School say ~$65,000; W'; cl-61ff0adfb8 'Kickstarter totals: $75,000 (Kickstarter) + $33,000 (Indiegogo) = ~$108,000 per '; cl-7a66919148 'Giveback org list on the About page'; cl-8a91e09cee 'Founder interviews beyond the above'; cl-d6fc8bfc22 'Customer interviews beyond Elizabeth and Lance'; cl-fb4c652379 'Swoveralls began because the founders wanted sweatpant overalls and they did not'; cl-1df9537de9 'Swoveralls have 6 pockets, including a hidden zipper pocket, adjustable shoulder'; cl-081b6b4883 'The Something 90s Swoveralls are made of 95% organic cotton and 5% spandex.' ...",
+  "variety: no customer quote is repeated inside this brief or against 5 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-1e2f4298",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-207c3c97",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-22b89610",
+  "gap filled: concept 4 had no customer quote: given one word for word from stored review RV-c003be68",
+  "gap filled: concept 5 had no customer quote: given one word for word from stored review RV-0e07ebed",
+  "gap filled: concept 6 had no customer quote: given one word for word from stored review RV-1297a1ec",
+  "gap filled: concept 7 had no customer quote: given one word for word from stored review RV-254808a5",
+  "gap filled: concept 8 had no customer quote: given one word for word from stored review RV-4d3bf606",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json)",
+  "SEO terms: fresh (1 day(s) old, cadence 14); 10 term(s) from kilo/nvidia/nemotron-3.5-super-vl:free",
+  "hook repair: 1 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c5.hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it )",
+  "validator bank: 0 error(s) and 2 warning(s) (carousel_slides, hook_no_formula)",
+  "independent review: revise; Concept 7 (carousel): script lacks the required three numbered slides for a carousel; Concept 7 (hook): makes an unverifiable claim about the buyer's behavior; Concept 5 (hook): hook does not match any known hook formula, reducing confidence in performance",
+  "variety: concept 7's quote was already used in saved brief BR-0006: replaced by a different one, word for word from stored review RV-254808a5",
+  "variety: concept 8's quote was already used in saved brief BR-0006: replaced by a different one, word for word from stored review RV-4d3bf606",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "hook repair: 1 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c8.alt_hook: the rewrite could not be asked (BriefError: this brief's time budget ended while the hook repair call was still running (it )",
+  "validator bank: 0 error(s) and 1 warning(s) (hook_no_formula)",
+  "independent review: revise; Concept 1 hook: Hook does not reference New Year or comfort, so it does not confirm the ask; Overall brief: The brief repeatedly uses the prohibited word 'overalls', violating the rules and making it unshootable",
+  "automatic revision 1: 0 error(s) and a revise verdict left (was 8 and a revise verdict)",
+  "variety: no customer quote is repeated inside this brief or against 5 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-1e2f4298",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-207c3c97",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-22b89610",
+  "gap filled: concept 4 had no customer quote: given one word for word from stored review RV-c003be68",
+  "gap filled: concept 5 had no customer quote: given one word for word from stored review RV-0e07ebed",
+  "gap filled: concept 6 had no customer quote: given one word for word from stored review RV-1297a1ec",
+  "gap filled: concept 7 had no customer quote: given one word for word from stored review RV-254808a5",
+  "gap filled: concept 8 had no customer quote: given one word for word from stored review RV-4d3bf606",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "automatic revision 2 made the brief worse (0 error(s) against 0) and was not used",
+  "time spent: writer 132s, hook repair 240s, reviewer 64s, checks and reviewer 304s, hook repair 240s, reviewer 68s, automatic revision 1 343s, hook repair 0s, reviewer 64s, automatic revision 2 95s; budget 35 minute(s)",
+  "references used: 8 of 8 approved item(s): IB-0053 (https://www.facebook.com/ads/library/?id=1549823193850928); IB-0148 (https://www.facebook.com/ads/library/?id=2295672337557508); IB-0327 (https://www.instagram.com/reel/DZbfKHXquG4/); IB-0389 (https://www.instagram.com/reel/De5AoLLPwlb/); IB-0410 (https://www.tiktok.com/@why.do.i.try.555/video/7693108799103618317); IB-0423 (https://www.instagram.com/reel/DZ2iiO9h1ZS/); IB-0428 (https://www.instagram.com/p/DZa9CPdjjdO/); IB-0429 (https://www.instagram.com/reel/DZt09TSzoC2/)",
+  "images placed in the Word file: 2 (from 2 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": false,
+   "hook_confirms_the_ask": false,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [
+   {
+    "issue": "Hook does not reference New Year or comfort, so it does not confirm the ask",
+    "where": "Concept 1 hook"
+   },
+   {
+    "issue": "The brief repeatedly uses the prohibited word 'overalls', violating the rules and making it unshootable",
+    "where": "Overall brief"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "groq/openai/gpt-oss-120b"
+  ]
+ },
+ "rules_digest": "83ac74b2f988",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "New Year Comfort Push for First-Time Buyers",
+ "used_items": [
+  "IB-0053",
+  "IB-0148",
+  "IB-0327",
+  "IB-0389",
+  "IB-0410",
+  "IB-0423",
+  "IB-0428",
+  "IB-0429"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 8 (POV You Need Nothing) alt hook"
+  }
+ ],
+ "violations": []
+}

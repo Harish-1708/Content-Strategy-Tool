@@ -228,5 +228,22 @@
     "examples": []
    }
   }
+ },
+ {
+  "workflow": "brief",
+  "scope": "swoveralls",
+  "key": "BR-0007",
+  "day": "2026-12-23",
+  "metrics": {
+   "concepts": {
+    "taken": 8,
+    "kept": 8,
+    "examples": [
+     "First Pair Color Debate",
+     "January One Pair",
+     "New Year Color Roll"
+    ]
+   }
+  }
  }
 ]

@@ -13101,10 +13101,20 @@
       "requests": 1,
       "tokens": 824
      },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 8012
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 483
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 811
      },
      "idea_decide_json": {
       "cost_usd": 0.0,
@@ -13125,17 +13135,17 @@
     "by_model": {
      "aihorde/any": {
       "cost_usd": 0.0,
-      "requests": 20,
-      "tokens_in": 24043,
-      "tokens_out": 7269
+      "requests": 22,
+      "tokens_in": 32105,
+      "tokens_out": 8030
      }
     },
     "cost_usd": 0.0,
-    "failures": 17,
-    "latency_ms": 498055,
-    "requests": 20,
-    "tokens_in": 24043,
-    "tokens_out": 7269
+    "failures": 19,
+    "latency_ms": 592258,
+    "requests": 22,
+    "tokens_in": 32105,
+    "tokens_out": 8030
    },
    "anyapi": {
     "by_lane": {
@@ -13401,10 +13411,20 @@
       "requests": 1,
       "tokens": 1495
      },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 0
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 452
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 1266
      },
      "general_json": {
       "cost_usd": 0.0,
@@ -13441,17 +13461,17 @@
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens_in": 156,
-      "tokens_out": 62
+      "requests": 6,
+      "tokens_in": 903,
+      "tokens_out": 581
      }
     },
     "cost_usd": 0.0,
-    "failures": 12,
-    "latency_ms": 50254,
-    "requests": 37,
-    "tokens_in": 34275,
-    "tokens_out": 32612
+    "failures": 13,
+    "latency_ms": 50996,
+    "requests": 39,
+    "tokens_in": 35022,
+    "tokens_out": 33131
    },
    "kilo": {
     "by_lane": {
@@ -13460,10 +13480,20 @@
       "requests": 4,
       "tokens": 2752
      },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 14338
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 282
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 6183
      },
      "general_json": {
       "cost_usd": 0.0,
@@ -13490,6 +13520,16 @@
       "requests": 2,
       "tokens": 9269
      },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens": 39034
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens": 8806
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 4,
@@ -13499,23 +13539,23 @@
     "by_model": {
      "kilo-auto/free": {
       "cost_usd": 0.0,
-      "requests": 43,
-      "tokens_in": 53558,
-      "tokens_out": 65369
+      "requests": 46,
+      "tokens_in": 67890,
+      "tokens_out": 81695
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 79,
-      "tokens_in": 16379,
-      "tokens_out": 48443
+      "requests": 91,
+      "tokens_in": 35632,
+      "tokens_out": 66893
      }
     },
     "cost_usd": 0.0,
-    "failures": 46,
-    "latency_ms": 1419330,
-    "requests": 122,
-    "tokens_in": 69937,
-    "tokens_out": 113812
+    "failures": 50,
+    "latency_ms": 1808196,
+    "requests": 137,
+    "tokens_in": 103522,
+    "tokens_out": 148588
    },
    "mistral": {
     "by_lane": {
@@ -13813,10 +13853,20 @@
       "requests": 3,
       "tokens": 2179
      },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 19891
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 196
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1769
      },
      "idea_decide_json": {
       "cost_usd": 0.0,
@@ -13837,22 +13887,22 @@
     "by_model": {
      "pollinations/mistral": {
       "cost_usd": 0.0,
-      "requests": 9,
-      "tokens_in": 20584,
+      "requests": 11,
+      "tokens_in": 31411,
       "tokens_out": 0
      },
      "pollinations/openai-fast": {
       "cost_usd": 0.0,
-      "requests": 23,
-      "tokens_in": 39103,
+      "requests": 25,
+      "tokens_in": 49936,
       "tokens_out": 20
      }
     },
     "cost_usd": 0.0,
-    "failures": 28,
-    "latency_ms": 12524,
-    "requests": 32,
-    "tokens_in": 59687,
+    "failures": 32,
+    "latency_ms": 15831,
+    "requests": 36,
+    "tokens_in": 81347,
     "tokens_out": 20
    },
    "requesty": {
