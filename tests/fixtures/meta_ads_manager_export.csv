@@ -1,0 +1,6 @@
+﻿Reporting starts,Reporting ends,Campaign name,Ad set name,Ad name,Delivery status,Delivery level,Results,Result indicator,Reach,Impressions,Cost per result,Amount spent (USD),Link clicks,CTR (link click-through rate),Purchases,Purchases conversion value,Purchase ROAS (return on ad spend),Ends
+2026-11-01,2026-11-30,Prospecting | Winter,Broad 25-54,Cozy POV unboxing v1,active,ad,48,actions:offsite_conversion.fb_pixel_purchase,61234,98210,25.10,1204.80,1532,1.56,48,4310.40,3.58,Ongoing
+2026-11-01,2026-11-30,Prospecting | Winter,Broad 25-54,Gift guide carousel,active,ad,9,actions:offsite_conversion.fb_pixel_purchase,22011,31877,35.56,320.00,301,0.94,9,520.00,1.63,Ongoing
+2026-11-01,2026-11-30,Traffic | Blog,Interests outdoors,Winter layering blog,inactive,ad,1210,actions:link_click,40122,52110,0.17,210.50,1210,2.32,,,,2026-11-20
+2026-11-01,2026-11-30,Retargeting,Site visitors 30d,Founder story 15s,active,ad,3,actions:offsite_conversion.fb_pixel_purchase,1800,2400,13.33,40.00,22,0.92,3,210.00,5.25,Ongoing
+2026-11-01,2026-11-30,Prospecting | Winter,Broad 25-54,,active,ad,0,,0,0,,0,0,,,,,
