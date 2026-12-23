@@ -1,5 +1,7 @@
 {
  "10012139094302": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "u-michigan-duderobe",
   "last_record": {
@@ -316,6 +318,14 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "University of Michigan DudeRobe"
  },
@@ -380,6 +390,8 @@
   "title": "The Couch Setup"
  },
  "15979805180190": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "the-full-kit-bundle",
   "last_record": {
@@ -460,10 +472,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-11-23T23:53:06Z",
   "title": "The Full Kit"
  },
  "15987017416990": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "best-seat-in-the-house-tee-oxford-blue",
   "last_record": {
@@ -615,10 +637,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "DudeRobe Tee - Best Seat In The House - Oxford Blue"
  },
  "15987017482526": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "best-seat-in-the-house-tee-olive-branch",
   "last_record": {
@@ -761,10 +793,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "DudeRobe Tee - Best Seat In The House - Olive Branch"
  },
  "15987017548062": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "best-seat-in-the-house-tee-ash-black",
   "last_record": {
@@ -929,10 +971,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "DudeRobe Tee - Best Seat In The House - Ash Black"
  },
  "15987017646366": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "just-chillin-tee-oxford-blue",
   "last_record": {
@@ -1084,10 +1136,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "DudeRobe Tee - Just Chillin' - Oxford Blue"
  },
  "15987017679134": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "just-chillin-tee-olive-branch",
   "last_record": {
@@ -1239,10 +1301,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "DudeRobe Tee - Just Chillin' - Olive Branch"
  },
  "15987017744670": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "just-chillin-tee-ash-black",
   "last_record": {
@@ -1407,10 +1479,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "DudeRobe Tee - Just Chillin' - Ash Black"
  },
  "15987538559262": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "welcome-home-tee-hazy-days",
   "last_record": {
@@ -1571,10 +1653,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "DudeRobe Tee - Welcome Home - Hazy Days"
  },
  "16084160708894": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-11-24T22:26:13Z",
   "handle": "the-whole-outfit",
   "last_record": {
@@ -1655,6 +1747,14 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "The Whole Outfit"
  },
@@ -1683,6 +1783,8 @@
   "title": "Kids DudeRobe"
  },
  "9503606833438": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "the-ufc-duderobe-navy",
   "last_record": {
@@ -1971,10 +2073,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "UFC DudeRobe - Navy"
  },
  "9503607030046": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "the-ufc-duderobe-grey",
   "last_record": {
@@ -2254,10 +2366,20 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "UFC DudeRobe - Grey"
  },
  "9503608013086": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "the-ufc-duderobe-black",
   "last_record": {
@@ -2537,6 +2659,14 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "UFC DudeRobe - Black"
  },
@@ -2547,6 +2677,8 @@
   "title": "Reversible DudeHoodie"
  },
  "9885198549278": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "usa-duderobe",
   "last_record": {
@@ -2887,6 +3019,14 @@
    "vendor": "DudeRobe"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:20Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:20Z",
   "suspected_since": "2026-12-01T07:20:26Z",
   "title": "The All-American (Dude)Robe"
  },

@@ -18,6 +18,8 @@
   "title": "Swovie Shorts - Color Riot"
  },
  "14987685986415": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "the-sidekick-tee-read-the-room-mable",
   "last_record": {
@@ -232,10 +234,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "The Sidekick Tee in Marble Heather - READ THE ROOM"
  },
  "15022560804975": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "swoveralls-nightshade-plum",
   "last_record": {
@@ -491,6 +503,14 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-12-18T21:58:50Z",
   "title": "Swoveralls - Nightshade Plum"
  },
@@ -705,6 +725,8 @@
   "title": "Thick Fleece Swoveralls - Topo"
  },
  "15462440829039": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-swoveralls-cloud-cream",
   "last_record": {
@@ -878,10 +900,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Swoveralls - Cloud Cream"
  },
  "15462440861807": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-swoveralls-olive-branch",
   "last_record": {
@@ -1055,10 +1087,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Swoveralls - Olive Branch"
  },
  "15462440927343": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-dancing-skeletons-salt-navy",
   "last_record": {
@@ -1232,10 +1274,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Dancing Skeletons - Salt Navy"
  },
  "15462440960111": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-trash-panda-salt-navy",
   "last_record": {
@@ -1409,10 +1461,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Trash Panda - Salt Navy"
  },
  "15462440992879": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-free-the-waistband-fog-grey",
   "last_record": {
@@ -1599,10 +1661,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Free The Waistband - Fog Grey"
  },
  "15462441025647": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-dancing-skeletons-fog-grey",
   "last_record": {
@@ -1789,10 +1861,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Dancing Skeletons - Fog Grey"
  },
  "15462441058415": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-trash-panda-fog-grey",
   "last_record": {
@@ -1979,10 +2061,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Crew - Trash Panda - Fog Grey"
  },
  "15462441091183": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-good-at-naps-salt-navy",
   "last_record": {
@@ -2158,10 +2250,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Good at Naps - Salt Navy"
  },
  "15462441123951": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-dancing-skeletons-salt-navy",
   "last_record": {
@@ -2337,10 +2439,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Dancing Skeletons - Salt Navy"
  },
  "15462441156719": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-jimothy-salt-navy",
   "last_record": {
@@ -2516,10 +2628,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Jimothy - Salt Navy"
  },
  "15462441189487": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-swoveralls-crystal-blue",
   "last_record": {
@@ -2695,10 +2817,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Swoveralls - Crystal Blue"
  },
  "15462441287791": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-swoveralls-ash-black",
   "last_record": {
@@ -2887,10 +3019,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Swoveralls - Ash Black"
  },
  "15462441320559": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-dancing-skeletons-ash-black",
   "last_record": {
@@ -3079,10 +3221,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Dancing Skeletons - Ash Black"
  },
  "15462441353327": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-trash-panda-ash-black",
   "last_record": {
@@ -3271,6 +3423,14 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "Sidekick Tee - Trash Panda - Ash Black"
  },
@@ -3383,6 +3543,7 @@
   "title": "Swovie Shorts - Forest Green"
  },
  "7215056781423": {
+  "catalogue_status": "missing from feed",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "swoveralls-dino-print",
   "last_record": {
@@ -3694,10 +3855,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "missing from feed",
+    "why": "gone from the store's feed but the store's own page still opens (200): not dormant"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-20T07:14:35Z",
   "title": "Swoveralls - Dino Navy - Coming Soon!"
  },
  "7934710153327": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "the-sidekick-tee-copy-copy",
   "last_record": {
@@ -3929,10 +4100,20 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-29T07:26:39Z",
   "title": "The Sidekick Tee - Fog Grey"
  },
  "7934710644847": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "the-sidekick-tee-copy-copy-copy",
   "last_record": {
@@ -4164,6 +4345,14 @@
    "vendor": "Swoveralls"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:26Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:26Z",
   "suspected_since": "2026-11-27T21:16:20Z",
   "title": "The Sidekick Tee - Salt Navy"
  },

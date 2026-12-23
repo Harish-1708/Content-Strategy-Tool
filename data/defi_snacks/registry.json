@@ -60,6 +60,8 @@
   "title": "Build Your Own: Variety Pack"
  },
  "9386378559726": {
+  "catalogue_status": "dormant",
+  "dormant_since": "2026-12-23T08:10:14Z",
   "first_seen": "2026-10-19T17:10:36Z",
   "handle": "4-flavor-variety-pack",
   "last_record": {
@@ -299,6 +301,14 @@
    "vendor": "DEFI Snacks Store"
   },
   "presence": "suspected_removed",
+  "status_history": [
+   {
+    "at": "2026-12-23T08:10:14Z",
+    "status": "dormant",
+    "why": "gone from the store's feed and the store's own page answers 404"
+   }
+  ],
+  "status_since": "2026-12-23T08:10:14Z",
   "suspected_since": "2026-12-08T18:24:56Z",
   "title": "4-Flavor Variety Pack"
  },
