@@ -33,6 +33,7 @@ from .export import PRODUCT_COLUMNS, VARIANT_COLUMNS, product_rows, variant_rows
 from . import benchmarks as bench
 from . import health as health_mod
 from . import ideabank as ib
+from . import idea_decisions as IDS          # ANSWERS-5: who decided each Idea Bank row, the decision history, the AI auto-decide
 from .collectors import collected_rows
 from .research import research_sources
 from .sync import catalogue_state, describe_event
@@ -47,7 +48,7 @@ REQUEST_COLUMNS = ["request_id", "created", "status", "text", "region", "formats
 BRIEF_COLUMNS = ["brief_id", "created", "brief", "ask", "status", "items", "violations", "models", "drive_link"]
 DECISIONS = ("Use", "Maybe", "Skip")
 BENCHMARK_COLUMNS = ["name", "kind", "status", "page_id", "page_name", "page_followers", "reason", "candidates",
-                     "checked_at", "source"]
+                     "checked_at", "source", "fit_check"]          # ANSWERS-11: fit_check = the benchmark checker's verdict and reason (kept / AUTO-SKIPPED / NEEDS YOU), or "decided by you"
 CHANGE_COLUMNS = ["event_id", "at", "type", "product_id", "title", "handle", "summary"]
 RESEARCH_COLUMNS = ["source_id", "title", "url", "domain", "published", "first_seen", "last_seen",
                     "times_seen", "providers", "purposes", "queries", "best_rank", "snippet"]
@@ -290,7 +291,7 @@ def _method_tabs(brand, store, now, report):
         return []
 
 
-def _read_canon_decisions(spreadsheet, brand, store, now, report, dry_run):
+def _read_canon_decisions(spreadsheet, brand, store, now, report, dry_run, clear=True):
     """Read the owner's Decision column in the Canon and Claims tabs (approve / reject, verified / blocked ...) and record it, before the tabs are rewritten. Only the owner can approve canon or verify a
     claim: this is the one place those decisions enter. Never stops the sheet update."""
     if spreadsheet is None:                                                                  # a dry run before the sheet exists: nothing to read
@@ -311,7 +312,7 @@ def _read_canon_decisions(spreadsheet, brand, store, now, report, dry_run):
         report.pending_canon_text = done.get("pending_text") or {}                                 # kept for the rewrite of the Canon tab that follows
         cleared, clear_note = 0, ""
         try:
-            for title, key in ((canon.CANON_TAB, "canon"), (canon.CLAIMS_TAB, "claims")):                # a decision that is now reflected in the Status column is cleared from the Decision cell
+            for title, key in ((canon.CANON_TAB, "canon"), (canon.CLAIMS_TAB, "claims")) if clear else ():          # ANSWERS-8: the Brief's live read applies decisions but leaves the cells for the Sheets update (which also rewrites the Status column)                # a decision that is now reflected in the Status column is cleared from the Decision cell
                 if title in titles and done["settled"][key]:
                     cleared += _clear_settled_decisions(_call(spreadsheet.worksheet, title), set(done["settled"][key]))
         except Exception as exc:                                                                         # noqa: BLE001 - the decisions are applied and recorded; only the tidy-up failed
@@ -841,18 +842,23 @@ def _sync_table(ws, *, tab, columns, rows_by_key, key_col, report, dry_run,
                               for n in new_header])
 
     marked = 0
+    marked_cells = 0                                                                              # ANSWERS-10: label cells written (a removed row can have more than one), kept apart from the row count
     marked_rows = set()
     if removed and update_existing:
-        col_name, label_for = removed
-        ci = index[col_name]
-        for key, (row_no, row) in existing.items():
-            if key not in rows_by_key:
-                label = label_for(key)
-                old = row[ci] if ci < len(row) else ""
-                if not _same(old, label):
-                    cell_updates.append((row_no, ci + 1, label))
-                    marked_rows.add(row_no)
-                    marked += 1
+        marked_keys = set()
+        for col_name, label_for in (removed if isinstance(removed, list) else [removed]):          # ANSWERS-10: one or more columns are labelled on a row whose item left (the Products tab also shows its catalogue status)
+            ci = index[col_name]
+            for key, (row_no, row) in existing.items():
+                if key not in rows_by_key:
+                    label = label_for(key)
+                    old = row[ci] if ci < len(row) else ""
+                    if not _same(old, label):
+                        cell_updates.append((row_no, ci + 1, label))
+                        marked_rows.add(row_no)
+                        marked_cells += 1
+                        if key not in marked_keys:
+                            marked_keys.add(key)
+                            marked += 1
 
     # Stamp every row the tool changed, and any row whose stamp is blank (older rows get the
     # time of the first run after the column appeared).
@@ -865,7 +871,7 @@ def _sync_table(ws, *, tab, columns, rows_by_key, key_col, report, dry_run,
                 stamp_cells.append((row_no, si + 1, stamp_value))
 
     report.rows_updated += len(touched_rows)
-    report.cells_updated += len(cell_updates) - marked
+    report.cells_updated += len(cell_updates) - marked_cells
     report.rows_added += len(to_append)
     if to_append:
         report.rows_by_tab[tab] = report.rows_by_tab.get(tab, 0) + len(to_append)
@@ -926,11 +932,21 @@ def _recheck_rows(ws, writes, key_of_row, key_col, header, tab, report):
     return out
 
 
+CATALOGUE_STATUS_COLUMNS = ["catalogue_status", "status_since"]                                # ANSWERS-10
+
+
+def _catalogue_status_cells(entry, record):
+    """ANSWERS-10: the Products tab's catalogue_status and status_since cells for one product: the status the sync recorded in the registry; a product in the feed with no recorded status yet reads from the feed (available / out of stock)."""
+    from .sync import catalogue_status_of
+    return {"catalogue_status": catalogue_status_of(entry, record), "status_since": (entry or {}).get("status_since") or ""}
+
+
 def _status_rows(brand, store, latest, registry, now):
     state = catalogue_state(brand.slug, store, now)
     records = (latest or {}).get("products", {})
     needs = sorted(r["title"] for r in records.values() if r["readiness"]["state"] == "needs_facts")
-    gone = sorted(e["title"] for e in registry.values() if e["presence"] == "suspected_removed")
+    dormant = [e for e in registry.values() if e.get("catalogue_status") == "dormant"]              # ANSWERS-10: once a product's status is recorded as dormant it is counted, not listed again every update
+    gone = sorted(e["title"] for e in registry.values() if e["presence"] == "suspected_removed" and e.get("catalogue_status") != "dormant")
     notes = "; ".join(state["reasons"]) or "None"
     return [
         ["Brand", brand.name],
@@ -940,6 +956,7 @@ def _status_rows(brand, store, latest, registry, now):
         ["Products in catalogue", len(records) if latest else ""],
         ["Products needing facts", f"{len(needs)}: {', '.join(needs)}" if needs else 0],
         ["Suspected removals", f"{len(gone)}: {', '.join(gone)}" if gone else 0],
+        ["Dormant products", f"{len(dormant)} (gone from the store; status recorded in the Products tab's catalogue_status column; kept, never deleted)" if dormant else 0],          # ANSWERS-10
         ["This sheet updated (UTC)", now],
         ["Source of truth", "The data folder in the GitHub repository. This sheet is a copy: "
                             "use only the extra columns you added."],
@@ -964,6 +981,7 @@ def _refresh_idea_decisions(spreadsheet, brand, store, report):
         got = ib.read_decisions(ws, call=_call)
         _save_decisions_cache(store, brand.slug, got)
         report.notes.append(f"Idea Bank decisions read live: {len(got)} decision(s) from the sheet just now; cache used: no; the Methods tab, the priority column and the shown order use them; the Decision and Notes columns are never written by this step")
+        report.notes.append(_history_note(store, brand.slug, got))                                   # ANSWERS-5: who decided, and when a decision first appeared, kept as history
     except Exception as exc:                                                                    # noqa: BLE001 - a failed read never stops the sheet; the older copy is used and its date is said
         report.notes.append(f"Idea Bank decisions NOT read live ({str(exc)[:100]}); " + _cache_label(store, brand.slug))
 
@@ -987,13 +1005,16 @@ def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=Non
     ws = _ensure_tab(spreadsheet, PRODUCTS, report, dry_run, created)
     rows = {r["product_id"]: {c: _typed(c, r[c]) for c in PRODUCT_COLUMNS}
             for r in product_rows(records)}
+    for key, row in rows.items():                                                             # ANSWERS-10: the catalogue status (available / out of stock / dormant / missing from feed) and since when, from the registry
+        row.update(_catalogue_status_cells(registry.get(key), records.get(key)))
 
     def product_label(key):
         presence = (registry.get(key) or {}).get("presence")
         return presence if presence in ("suspected_removed", "confirmed_removed") else "not_in_feed"
-    _sync_table(ws, tab=PRODUCTS, columns=PRODUCT_COLUMNS, rows_by_key=rows, key_col="product_id",
+    _sync_table(ws, tab=PRODUCTS, columns=PRODUCT_COLUMNS + CATALOGUE_STATUS_COLUMNS, rows_by_key=rows, key_col="product_id",
                 report=report, dry_run=dry_run, starter_manual=STARTER_MANUAL[PRODUCTS],
-                removed=("status", product_label), stamp=(STAMP, now))
+                removed=[("status", product_label), ("catalogue_status", lambda key: _catalogue_status_cells(registry.get(key), None)["catalogue_status"]),
+                         ("status_since", lambda key: _catalogue_status_cells(registry.get(key), None)["status_since"])], stamp=(STAMP, now))          # ANSWERS-10: a product no longer in the feed keeps its row and shows dormant / missing from feed
 
     ws = _ensure_tab(spreadsheet, VARIANTS, report, dry_run, created)
     rows = {str(r["variant_id"]): {c: _typed(c, r[c]) for c in VARIANT_COLUMNS}
@@ -1037,8 +1058,15 @@ def update_brand_sheet(brand, store, spreadsheet, now, dry_run=False, report=Non
     benchmark_state = bench.clean_state(store.read_benchmarks(brand.slug))
     if benchmark_state["items"]:                 # which advertiser page each benchmark brand means, and what needs a decision
         ws = _ensure_tab(spreadsheet, BENCHMARKS, report, dry_run, created)
+        from . import benchmark_check as _BC
+        _checks = _BC.load_checks(store.data_dir, brand.slug)
+        try:
+            from .research import load_brand_research as _lbr
+            _manual = _lbr(brand)["collect"]["ads"]["benchmark_pages"]
+        except Exception:                                                                    # noqa: BLE001 - no readable research file: only the checker's verdicts are shown
+            _manual = {}
         rows = {row["name"]: {c: _typed(c, row[c]) for c in BENCHMARK_COLUMNS}
-                for row in bench.sheet_rows(benchmark_state).values()}
+                for row in _BC.with_fit_cells(bench.sheet_rows(benchmark_state), _checks, _manual).values()}          # ANSWERS-11: fit_check shows the checker's verdict (an uncertain page reads NEEDS YOU); the Review column stays yours
         _sync_table(ws, tab=BENCHMARKS, columns=BENCHMARK_COLUMNS, rows_by_key=rows, key_col="name",
                     report=report, dry_run=dry_run, starter_manual=STARTER_MANUAL[BENCHMARKS])
 
@@ -1186,6 +1214,7 @@ def fetch_decisions(brand, store, *, key_json, share_emails, config, folder_id=N
     try:
         got = ib.read_decisions(ws, call=_call)                                           # a refused read (429) is waited out and retried: 20s, 65s, 65s, 65s, 65s
         _save_decisions_cache(store, brand.slug, got)
+        print(_history_note(store, brand.slug, got))                                     # ANSWERS-5: the decision history (who, when) is kept on every live read, the Brief's included
         print(f"{brand.slug}: Idea Bank decisions read live ({len(got)} decision(s)); cache used: no; the last-good copy was refreshed (a refused read is retried 20s, 65s, 65s, 65s, 65s, and only then is the last-good copy used)")        # FOLLOW-UP 36: said every run, so the 429 path is read without waiting for an event
         return got
     except ib.IdeaBankError as exc:
@@ -1196,6 +1225,62 @@ def fetch_decisions(brand, store, *, key_json, share_emails, config, folder_id=N
             raise
         print(f"{brand.slug}: the Idea Bank read failed after every retry ({str(exc)[:100]}); the last good read of {cached['saved_at']} ({len(cached['decisions'])} decisions) is used and the run says so; cache used: YES")
         return cached["decisions"]
+
+
+def read_canon_live(brand, store, *, key_json, share_emails, config, folder_id=None, connect_fn=connect, now=None):
+    """ANSWERS-8 (canon is dynamic): the owner's Decision column in the Canon and Claims tabs read LIVE at brief time, with the same reader the Sheets update uses, so a canon decision made in the sheet
+    since the last Sheets update counts in THIS brief. Decisions are applied to the append-only log (history kept); the Decision cells are left for the Sheets update to clear. Returns the notes."""
+    if not has_spreadsheet(brand, store, config):                                               # reading must never make a spreadsheet
+        return [f"{brand.slug}: canon read live: no sheet yet, so the canon in data/{brand.slug}/registry is used as it is"]
+    client, bot_email = connect_fn(key_json)
+    report = SheetReport(brand=brand.slug, dry_run=False)
+    sp = resolve_spreadsheet(client, brand, store, config, share_emails, report, False, bot_email, folder_id=folder_id)
+    _read_canon_decisions(sp, brand, store, now or _dt_now(), report, False, clear=False)
+    return [f"{brand.slug}: canon read live at brief time: " + "; ".join(n for n in report.notes if n.startswith("Canon")) if any(n.startswith("Canon") for n in report.notes)
+            else f"{brand.slug}: canon read live at brief time: no Canon or Claims tab in the sheet, the registry is used as it is"]
+
+
+def _dt_now():
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _history_note(store, slug, decisions):
+    """ANSWERS-5: record who decided what and when (data/<slug>/ideabank/decision_log.json, history kept) from a live read. Never stops a run."""
+    try:
+        got = IDS.record_history(store.data_dir, slug, decisions)
+        return (f"{slug}: Idea Bank decision history: {got['first']} new decision(s), {got['changed']} change(s), {got['human_flips']} AI decision(s) changed by a person this read; " + IDS.history_line(store.data_dir, slug).split(": ", 2)[-1])
+    except Exception as exc:                                                                    # noqa: BLE001
+        return f"{slug}: Idea Bank decision history not recorded ({exc.__class__.__name__}: {str(exc)[:100]})"
+
+
+def auto_decide_ideas(brand, store, *, key_json, share_emails, config, folder_id=None, connect_fn=connect, client=None, budget=None, now=None):
+    """ANSWERS-5: the owner columns 'Decided by' and 'AI reason' at the END of the brand's Idea Bank tab (header cells only, added whatever the switch says, so a person always has a place to type their
+    name), then the AI auto-decide (quality.yaml idea_auto_decide, ON by default): only rows nobody decided, only at high confidence, Decided by = 'AI: <model>'. Returns its report lines."""
+    cfg = IDS.load_config()
+    client_, bot_email = connect_fn(key_json)
+    report = SheetReport(brand=brand.slug, dry_run=False)
+    sp = resolve_spreadsheet(client_, brand, store, config, share_emails, report, False, bot_email, folder_id=folder_id)
+    try:
+        ws = _call(sp.worksheet, IDEABANK)
+    except gspread.exceptions.WorksheetNotFound:
+        return [f"{brand.slug}: AI auto-decide: the sheet has no Idea Bank tab yet: 0 rows decided"]
+    values = _call(ws.get_all_values)
+    head = [str(h) if h is not None else "" for h in (values[0] if values else [])]
+    while head and head[-1] == "":
+        head.pop()
+    missing = [c for c in IDS.MANUAL_COLUMNS if c not in head]
+    added = []
+    if head and missing:                                                                         # the two owner columns go at the END (header cell only), so the AI's reason has a place that is not Notes
+        if ws.col_count < len(head) + len(missing):
+            _call(ws.resize, cols=len(head) + len(missing) + 2)
+        _call(ws.update, values=[head + missing], range_name=f"A1:{_a1(1, len(head) + len(missing))}")
+        added = missing
+    lines = [f"{brand.slug}: Idea Bank owner columns: " + (f"added at the end of the tab: {', '.join(added)} (header only; type your name in Decided by when you decide a row)" if added else
+                                                         f"{', '.join(IDS.MANUAL_COLUMNS)} present (found by name)")]
+    bank = ib.normalise_bank(store.read_ideabank(brand.slug))
+    rep = IDS.auto_decide(brand, bank, ws, client, data_dir=store.data_dir, cfg=cfg, call=_call, budget=budget, now=now)
+    return lines + rep["lines"] + [IDS.history_line(store.data_dir, brand.slug)]
 
 
 def fetch_rescues(brand, store, *, key_json, share_emails, config, folder_id=None, connect_fn=connect):

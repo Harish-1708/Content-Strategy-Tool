@@ -206,6 +206,11 @@ def _redact(text, session):
         values = []
     for v in values:
         out = out.replace(v, "[REDACTED]")
+    try:                                                                                   # ANSWERS-14: also every other cookie/token/session value, auth header and e-mail address in the sample
+        from .debug_scrub import scrub_text
+        out = scrub_text(out)
+    except Exception:                                                                      # noqa: BLE001 - the workflow's scrub step runs again before the upload
+        pass
     return out
 
 
@@ -230,7 +235,8 @@ def debug_evidence(platform, spec, res, session, streak, second=None):
         DEBUG_DIR.mkdir(parents=True, exist_ok=True)
         sample = _redact(html, session)[:4000]
         (DEBUG_DIR / f"{platform}.html").write_text(sample, encoding="utf-8")
-        (DEBUG_DIR / f"{platform}.json").write_text(json.dumps(ev, indent=2, default=str), encoding="utf-8")
+        from .debug_scrub import scrub_text                                                  # ANSWERS-14: the evidence file too (a final URL can carry a token)
+        (DEBUG_DIR / f"{platform}.json").write_text(scrub_text(json.dumps(ev, indent=2, default=str)), encoding="utf-8")
         ev["artifact"] = f"{DEBUG_DIR}/{platform}.json and .html (the 'debug' artifact of this run; cookie values removed)"
     except OSError as exc:
         ev["artifact"] = f"could not be written ({exc.__class__.__name__})"
@@ -938,10 +944,11 @@ def apify_rows(platform, url, client, usage=None, now="", keys=None, environ=Non
                 refreshed_note = " (and a token refreshed from the stored session was refused too)"
         else:
             refreshed_note = f" (a refresh from the stored session was tried: {why or 'it gave back the same token'})"
+    no_login = []                                                                                      # ANSWERS-E4: what each no-login actor answered, said FIRST in a failure (see below)
     if last is not None and platform == "reddit":                                                      # v25 (F26 2.1): the token actor refused every token: the documented no-login actors read the same public page without any login
         from . import reddit_posts as RP
         sub_m = __import__("re").search(r"reddit\.com/r/([A-Za-z0-9_]+)", str(url))
-        tried = []
+        tried = no_login
         for alt in RP.NO_LOGIN_ACTORS:
             try:
                 items = client.run(alt, RP.no_login_payload((sub_m.group(1) if sub_m else "reddit"), sub_m.group(1) if sub_m else "", count), max_items=count, max_cost_usd=APIFY_PAGE_CEILING)
@@ -960,7 +967,14 @@ def apify_rows(platform, url, client, usage=None, now="", keys=None, environ=Non
     if last is not None:
         from . import voice as VOICE2
         claims = VOICE2.reddit_token_report(os.environ if environ is None else environ) if platform == "reddit" else []
-        raise K.Failure(K.UPSTREAM_BROKEN, f"Apify could not read the page ({actor}): {last[0]}: {last[1][:400]}" + (f" (tried {len(tokens)} stored session token(s))" if tokens else "") + refreshed_note + (f"; the stored cookies say: {'; '.join(claims)}" if claims else "")) from None
+        lead = ""
+        if platform == "reddit":                                                                        # ANSWERS-E4 (Acceptance #62, 22 Dec 2026): the record keeps about 700 characters, and the token actor's long error used them all, so whether
+            import re as _re                                                                            # the no-login actors were tried, and what they said, was cut off. The verdict of every route now comes first, each in a few words.
+            said = _re.search(r"the actor said: ([^)]{0,120})", last[1])
+            lead = (f"every Reddit route through Apify failed: the token actor ({actor}) said '{(said.group(1) if said else last[1][:120]).strip()}'"
+                    + (f" for {len(tokens)} stored session token(s)" if tokens else "")
+                    + ("; the no-login actors: " + "; ".join(t[:140] for t in no_login) if no_login else "; no no-login actor was tried") + ". Details: ")
+        raise K.Failure(K.UPSTREAM_BROKEN, lead + f"Apify could not read the page ({actor}): {last[0]}: {last[1][:400]}" + (f" (tried {len(tokens)} stored session token(s))" if tokens else "") + refreshed_note + (f"; the stored cookies say: {'; '.join(claims)}" if claims else "")) from None
     if usage is not None:
         AB.charge(feature, usage, day, max(1, len(items or [])))
     if platform == "reddit" and not session_state:

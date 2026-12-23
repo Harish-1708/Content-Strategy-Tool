@@ -52,7 +52,7 @@ def _build():
             add(f"services.{name}.use_for.{p}", "bool", True, f"{p.replace('_', ' ')} may use {label}", label)
         for c in spec["channels"]:
             if name == "guards":
-                add(f"services.{name}.channels.{c}", "bool", spec.get("channel_default", True), f"guard {c}: {_GUARDS.GUARDS[c]}", label)
+                add(f"services.{name}.channels.{c}", "bool", OC.channel_default_for(spec, c), f"guard {c} [{_GUARDS.GUARD_CLASS[c]}, default {'ON' if _GUARDS.default(c) else 'OFF'}]: {_GUARDS.GUARDS[c]}", label)          # ANSWERS-21: class and default in the Controls tab
             elif name == "connection_secrets":
                 add(f"services.{name}.channels.{c}", "bool", True, f"the secrets the {c} repository declares it needs are handed to it (every other secret is withheld)", label)
             elif name == "connections":
@@ -62,7 +62,7 @@ def _build():
             elif name == "stored_sessions":
                 add(f"services.{name}.channels.{c}", "bool", True, f"the stored {c} session may be loaded and used (OFF: it is never loaded; only the account's own pages are ever read with it)", label)
             else:
-                add(f"services.{name}.channels.{c}", "bool", spec.get("channel_default", True), f"the {c} {'channel' if name == 'agent_reach' else 'provider'} may be used", label)
+                add(f"services.{name}.channels.{c}", "bool", OC.channel_default_for(spec, c), f"the {c} {'channel' if name == 'agent_reach' else 'provider'} may be used", label)
         if spec["routes"]:
             for p in OC.route_purposes(spec):
                 add(f"services.{name}.routes.{p}", "choice", OC.route_default_for(spec, p), _ROUTE_TEXT.get(name, "route for {p}").format(p=p.replace("_", " ")), label, spec["routes"]["choices"])
@@ -641,6 +641,8 @@ def ai_stack(store, ledger, environ, *, providers_config="ai_providers.yaml", la
 # The jobs that have a ranked lane of their own (ai_lanes.yaml): each is ranked from what works live for that exact job; a new feature that uses AI adds its job here AND its lane there.
 JOB_LANES = {"duplicate_judge": "duplicate_judge_json", "foundation": "foundation_json", "story_extract": "story_extract_json", "story_review": "story_review_json", "conflict_check": "conflict_check_json", "claim_verify": "claim_verify_json", "brief": "brief_json", "competitor_ideas": "competitor_ideas_json", "brief_review": "brief_review_json", "seed_judge": "seed_judge_json", "account_verify": "account_verify_json", "framing": "framing_json", "brief_revise": "brief_revise_json", "voice_analyze": "voice_analyze_json", "creator_chain": "creator_chain_json", "listen_learn": "listen_learn_json",
              "voice_creative": "voice_creative_json", "seo_lens": "seo_lens_json", "seo_terms": "seo_terms_json", "inspiration": "inspiration_json", "inspiration_scout": "inspiration_scout_json", "idea_score": "idea_score_json", "storyboard": "storyboard_json"}
+JOB_LANES["idea_decide"] = "idea_decide_json"          # ANSWERS-5: the Idea Bank AI auto-decide has its own ranked lane (free pool first, Claude last)
+JOB_LANES["benchmark_check"] = "benchmark_check_json"                                     # ANSWERS-11: the benchmark / competitor page checker has its own ranked lane (free pool first, Claude last)
 
 
 VISION_LANE = "visual_review_json"                  # AUDIT-FIX C22: the picture review's own ranked lane (vision-capable pool models first, Claude last through the routed client)

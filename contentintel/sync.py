@@ -325,6 +325,95 @@ def probe_pending(domain, pending, get):
     return out
 
 
+# ANSWERS-10 (owner decision 2026-12-22, S12): a product is NEVER hard-deleted. Each product in the registry carries a catalogue status, with history:
+#   available       in the store's feed with at least one variant for sale
+#   out of stock    in the store's feed, nothing for sale
+#   dormant         gone from the feed AND the store's own /products/<handle>.json answers 404/410 (or a person confirmed the removal in Catalogue admin)
+#   missing from feed  gone from the feed but the store's own page still answers 200 (or could not be read): kept as a suspected removal, never dormant
+# A product that comes back in the feed is restored to available / out of stock automatically; every change is kept in status_history.
+STATUS_AVAILABLE, STATUS_OOS, STATUS_DORMANT, STATUS_MISSING = "available", "out of stock", "dormant", "missing from feed"
+CATALOGUE_STATUS_ENV = "CATALOGUE_STATUS"                                                    # ANSWERS-10: owner switch, ON unless set to off/false
+HISTORY_KEEP = 50
+
+
+def catalogue_status_on():
+    """ANSWERS-10: the owner's switch for recording the catalogue status (ON by default; CATALOGUE_STATUS=off turns it off: the registry is then left exactly as before)."""
+    import os
+    return os.environ.get(CATALOGUE_STATUS_ENV, "on").strip().lower() not in ("0", "off", "false", "no")
+
+
+def update_catalogue_status(registry, records, probes, now):
+    """ANSWERS-10: set each registry entry's catalogue_status (available / out of stock / dormant / missing from feed), status_since and status_history. Returns {product_id: (old, new, why)} for what changed.
+    `records` are the products of the accepted feed ({id: record}), `probes` what the store's own pages said ({id: (word, http status)}, from probe_pending). Nothing is ever removed from the registry."""
+    changed = {}
+    probes = probes or {}
+    for pid, e in (registry or {}).items():
+        old = e.get("catalogue_status")
+        rec = records.get(pid) if records else None
+        if rec is not None:
+            if old is None:
+                continue                                                                        # a product that never left the feed is read as available / out of stock from the feed itself (catalogue_status_of): nothing is written, so a quiet sync still writes nothing
+            new = STATUS_AVAILABLE if rec.get("in_stock") else STATUS_OOS
+            why = "back in the store's feed (restored automatically)" if old in (STATUS_DORMANT, STATUS_MISSING) else "in the store's feed"
+            if old in (STATUS_DORMANT, STATUS_MISSING):
+                e["restored_at"] = now
+        elif e.get("presence") == "confirmed_removed":
+            new, why = STATUS_DORMANT, f"removal confirmed by {e.get('confirmed_by') or 'a person'} (Catalogue admin)"
+        elif e.get("presence") == "suspected_removed":
+            _word, code = probes.get(pid, ("", None))
+            if code in (404, 410):
+                new, why = STATUS_DORMANT, f"gone from the store's feed and the store's own page answers {code}"
+            elif code == 200:
+                new, why = STATUS_MISSING, "gone from the store's feed but the store's own page still opens (200): not dormant"
+            elif old == STATUS_DORMANT:
+                continue                                                                        # the page could not be read this time: a dormant product stays dormant (never flipped by a failed check)
+            else:
+                new, why = STATUS_MISSING, "gone from the store's feed; the store's own page could not be read" + (f" ({code})" if code else "")
+        else:
+            continue
+        if new != old:
+            e["catalogue_status"] = new
+            e["status_since"] = now
+            if new == STATUS_DORMANT:
+                e["dormant_since"] = now
+            e["status_history"] = (list(e.get("status_history") or []) + [{"status": new, "at": now, "why": why}])[-HISTORY_KEEP:]
+            changed[pid] = (old, new, why)
+    return changed
+
+
+def catalogue_status_of(entry, record=None):
+    """ANSWERS-10: a product's catalogue status: the one recorded in the registry, else (a product that never left the feed) available / out of stock from its feed record."""
+    st = (entry or {}).get("catalogue_status")
+    if st:
+        return st
+    if record is not None:
+        return STATUS_AVAILABLE if record.get("in_stock") else STATUS_OOS
+    presence = (entry or {}).get("presence")
+    return STATUS_MISSING if presence == "suspected_removed" else STATUS_DORMANT if presence == "confirmed_removed" else ""
+
+
+def record_catalogue_status(store, slug, result, probes, now):
+    """ANSWERS-10: after an ACCEPTED sync (ok / warn), save each product's catalogue status in data/<brand>/registry.json and return the lines the run prints. A blocked or unbaselined sync changes nothing (a bad fetch never marks a product dormant)."""
+    if not catalogue_status_on():
+        return [f"catalogue status: {slug}: OFF by the owner (CATALOGUE_STATUS=off): not recorded"]
+    if result.state not in ("ok", "warn"):
+        return [f"catalogue status: {slug}: not updated: this sync was {result.state} (only an accepted sync changes a product's status)"]
+    registry = store.load_registry(slug)
+    records = (store.load_latest(slug) or {}).get("products", {})
+    changed = update_catalogue_status(registry, records, probes, now)
+    if changed:
+        store.save_registry(slug, registry)
+    tally = collections.Counter(catalogue_status_of(e, records.get(pid)) or "unset" for pid, e in registry.items())
+    out = [f"catalogue status: {slug}: " + ", ".join(f"{tally.get(k, 0)} {k}" for k in (STATUS_AVAILABLE, STATUS_OOS, STATUS_DORMANT, STATUS_MISSING))
+           + f"; {len(changed)} changed this sync; nothing is ever deleted (a product that returns is restored automatically)"]
+    told = sorted(changed.items())
+    for pid, (old, new, why) in told[:40]:
+        out.append(f"  status: {registry[pid].get('title', pid)} (id {pid}): {old or 'unset'} -> {new}: {why}")
+    if len(told) > 40:
+        out.append(f"  ... and {len(told) - 40} more status change(s)")
+    return out
+
+
 def _days_since(stamp, now):
     try:
         a = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
@@ -334,7 +423,7 @@ def _days_since(stamp, now):
         return None
 
 
-def format_report(result, probes=None, now=""):
+def format_report(result, probes=None, now="", registry=None):
     g = result.gate
     lines = [f"Brand: {result.brand}", f"Catalogue sync: {result.state.upper()}",
              f"Products: {result.count} | Gate: {g.status}"]
@@ -358,16 +447,19 @@ def format_report(result, probes=None, now=""):
             lines.append(f"  ... and {len(result.events) - 25} more")
     if getattr(result, "archive", None) is not None and result.state in ("ok", "warn"):
         lines.append(archive_mod.line(result.brand, result.archive) or "catalogue archive: nothing archived or restored this sync")
-    if result.pending_removals:
+    dormant = [p for p in result.pending_removals if ((registry or {}).get(p["product_id"]) or {}).get("catalogue_status") == STATUS_DORMANT]          # ANSWERS-10: a product already recorded as dormant is not listed again every sync
+    if dormant:
+        lines.append(f"Dormant products: {len(dormant)} (gone from the store's feed and the store's own page; status recorded as dormant in the registry and the sheet's Products tab; kept, never deleted; restored automatically if they return)")
+    if any(p not in dormant for p in result.pending_removals):
         lines.append("Suspected removals awaiting confirmation:")
-        for p in result.pending_removals:
+        for p in [p for p in result.pending_removals if p not in dormant]:
             said = (probes or {}).get(p["product_id"])
             age = _days_since(p["suspected_since"], now)
             lines.append(f"  - {p['title']} (id {p['product_id']}, since {p['suspected_since']}" + (f", waiting {age} day(s)" if age is not None else "") + ")" + (f": the store's own page says {said[0]}" + (f" ({said[1]})" if said[1] else "") if said else ""))
         if probes:
-            tally = collections.Counter(w for w, _s in probes.values())
+            tally = collections.Counter(w for _pid, (w, _s) in probes.items() if _pid not in {p["product_id"] for p in dormant})          # ANSWERS-10: dormant ones are counted in their own line above
             lines.append("  The store's own pages say: " + ", ".join(f"{n} {w}" for w, n in sorted(tally.items())) + ". Only a person confirms a removal (Catalogue admin > confirm-removed).")
-        oldest = max((_days_since(p["suspected_since"], now) or 0 for p in result.pending_removals), default=0)
+        oldest = max((_days_since(p["suspected_since"], now) or 0 for p in result.pending_removals if p not in dormant), default=0)
         lines.append(f"  Oldest suspected removal has waited {oldest} day(s). If nobody confirms, NOTHING is deleted: the product stays in the catalogue history, marked as suspected, and this list repeats every sync until a person confirms or restores it.")
     if result.readiness:
         lines.append("Product readiness: " + ", ".join(

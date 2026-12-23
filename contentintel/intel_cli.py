@@ -239,12 +239,12 @@ def _youtube_mechanism_search(api, now):
 def _web_mechanism_search(env, store=None, config_path="research.yaml"):
     """(query, site, n) -> (rows, said) from the public web search (Serper), or None with no SERPER_API_KEY. `site` '' is the open web; 'tiktok.com' and 'instagram.com' ask the search engine for the public pages it lists on that site.
     AUDIT-FIX C05: every search is checked against and charged to the shared Serper credit cap (research.yaml providers.serper_dev), like Research's own searches."""
-    key = str(env.get("SERPER_API_KEY") or "").strip()
-    if not key:
-        return None
-    from .providers import SerperDev
+    from .providers import build_serper
     from . import research as _R
-    provider = _R.counted(SerperDev(key), store, "Inspiration / AI scout web", config_path=config_path)
+    pool = build_serper(env)                                                                          # ANSWERS-4: every Serper key set (SERPER_API_KEY .. _4), rotated; out-of-credit keys are skipped inside
+    if pool is None:
+        return None
+    provider = _R.counted(pool, store, "Inspiration / AI scout web", config_path=config_path)
 
     def search(q, site, n):
         query = f"site:{site} {q}" if site else f"{q} creative idea examples"

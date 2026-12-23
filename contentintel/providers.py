@@ -154,6 +154,8 @@ class SerperDev(Provider):
         if recency:
             body["tbs"] = _TBS[recency]
         path = "/news" if kind == "news" else "/search"
+        if getattr(self, "key_name", None) and not isinstance(self, SerperPool):
+            _SERPER_ACTIVE.split, _SERPER_ACTIVE.last_key = {}, self.key_name                          # ANSWERS-4: a single key's credits are recorded under its own secret name
         headers = {"X-API-KEY": self.api_key, "Content-Type": "application/json"}
         self.last_spent = 0                                                                         # AUDIT-FIX L15: every answered POST costs one Serper credit, so the count is kept here and the ledger is charged what was really spent
         data = self._call("POST", self.base + path, json_body=body, headers=headers)
@@ -182,6 +184,209 @@ class SerperDev(Provider):
         return [Result(rank=int(i.get("position") or n), title=i.get("title", ""),
                        url=i.get("link", ""), snippet=i.get("snippet", ""), date=i.get("date"))
                 for n, i in enumerate(items, start=1)]
+
+
+# ---- ANSWERS-4: several Serper.dev keys (SERPER_API_KEY, _2, _3, _4), rotated like the Apify keys --------------------------------------
+SERPER_KEY_NAMES = ("SERPER_API_KEY", "SERPER_API_KEY_2", "SERPER_API_KEY_3", "SERPER_API_KEY_4")      # ANSWERS-4: owner added keys 2-4 on 2026-12-22 (4 keys in all)
+import threading as _threading
+_SERPER_ACTIVE = _threading.local()                                                                    # ANSWERS-4: which key(s) the LAST Serper search of this thread spent its credits on, read by the ledger's charge
+
+
+def serper_keys(env):
+    """ANSWERS-4: [(secret name, key)] for every Serper.dev key set in `env`, in name order; the same key under two names counts once. Values are never printed."""
+    out, seen = [], set()
+    for n in SERPER_KEY_NAMES:
+        k = str(env.get(n) or "").strip()
+        if k and k not in seen:
+            seen.add(k)
+            out.append((n, k))
+    return out
+
+
+def serper_key_used(usage, month, names, name):
+    """ANSWERS-4: (credits this month, credits over the key's lifetime) of ONE key. The shared count (serper_dev) is the truth; a key's own record is kept in usage['serper_keys']. The FIRST key is the remainder
+    (shared count minus what the other keys recorded), so the credits counted before rotation existed stay on SERPER_API_KEY, where they were spent."""
+    rec = (usage.get("serper_keys") or {}) if isinstance(usage, dict) else {}
+
+    def own(n):
+        r = rec.get(n) or {}
+        return float((r.get("months") or {}).get(month, 0) or 0), float(r.get("lifetime", 0) or 0)
+    first = SERPER_KEY_NAMES[0]
+    if name != first:
+        return own(name)
+    tot_m = float(((usage.get("months") or {}).get(month) or {}).get("serper_dev", 0) or 0)
+    tot_l = float((usage.get("lifetime") or {}).get("serper_dev", 0) or 0)
+    others = [own(n) for n in set(SERPER_KEY_NAMES) | set(names or ()) | set(rec) if n != first]
+    return max(0.0, tot_m - sum(o[0] for o in others)), max(0.0, tot_l - sum(o[1] for o in others))
+
+
+def charge_serper_keys(usage, month, credits, day=None):
+    """ANSWERS-4: put `credits` (already charged to the ONE shared serper_dev count) on the key(s) that really spent them in this thread's last search, with the day as first/last used. Never raises."""
+    try:
+        split = dict(getattr(_SERPER_ACTIVE, "split", None) or {})
+        if not split or abs(sum(split.values()) - credits) > 1e-9:
+            split = {getattr(_SERPER_ACTIVE, "last_key", None) or SERPER_KEY_NAMES[0]: credits}
+        from datetime import datetime, timezone
+        day = day or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        keys = usage.setdefault("serper_keys", {})
+        for n, c in split.items():
+            if not c:
+                continue
+            r = keys.setdefault(n, {})
+            m = r.setdefault("months", {})
+            m[month] = round(float(m.get(month, 0) or 0) + c, 4)
+            r["lifetime"] = round(float(r.get("lifetime", 0) or 0) + c, 4)
+            r.setdefault("first", day)
+            r["last"] = day
+    except Exception:                                                                                  # noqa: BLE001 - a per-key record never stops a search being counted on the shared total
+        pass
+
+
+def serper_key_lines(usage, month, caps, names, skipped=None, served=None):
+    """ANSWERS-4: one line per Serper.dev key (NAME only): its credits this month against its own share, over its lifetime against its own cap, first/last day used, and whether this run skipped it;
+    then the combined line (the cap that really stops searching). `caps` is research.yaml providers.serper_dev (PER KEY)."""
+    names = list(names or ())
+    if not names:
+        return ["serper keys: no Serper.dev key is set in this run (SERPER_API_KEY .. SERPER_API_KEY_4)"]
+    rec = (usage.get("serper_keys") or {}) if isinstance(usage, dict) else {}
+    out = []
+    for n in names:
+        mu, lu = serper_key_used(usage, month, names, n)
+        r = rec.get(n) or {}
+        dates = f"first used {r['first']}, last used {r['last']}" if r.get("first") else ("counted before per-key records began" if n == SERPER_KEY_NAMES[0] and lu else "not used yet")
+        life = "" if caps.lifetime_cap is None else f", lifetime {lu:g} of {caps.lifetime_cap:g}"
+        state = f"; SKIPPED for the rest of this run ({(skipped or {})[n]})" if n in (skipped or {}) else ""
+        this = f"; this run {served[n]:g}" if served and served.get(n) else ""
+        out.append(f"serper key {n}: this month ({month}) {mu:g} of its {caps.monthly_cap:g} share{life}; {dates}{this}{state}")
+    k = len(names)
+    tot_m = float(((usage.get("months") or {}).get(month) or {}).get("serper_dev", 0) or 0)
+    tot_l = float((usage.get("lifetime") or {}).get("serper_dev", 0) or 0)
+    life = "" if caps.lifetime_cap is None else f", lifetime {tot_l:g} of {caps.lifetime_cap * k:g}"
+    out.append(f"serper keys combined: {k} key(s); this month {tot_m:g} of {caps.monthly_cap * k:g}{life} (research.yaml providers.serper_dev is PER KEY and summed; a key past its own share borrows from the others, searching stops only at the combined cap or when every key is spent)")
+    return out
+
+
+_SERPER_POOLS = []                                                                                    # ANSWERS-4: the pools this process built, for the end-of-run per-key lines
+
+
+class SerperPool(SerperDev):
+    """ANSWERS-4: several Serper.dev keys behind ONE provider (name serper_dev, so every cap, ledger line and route is unchanged). Each search goes to a key with room under its OWN monthly share and lifetime cap (key order);
+    when none has, a key with lifetime room left lends (borrowing: searching never pauses while the combined credit remains). A key that answers 'out of credits' or rejects the key is SKIPPED for the rest of the run and
+    the next key answers the same search; only when every key is spent is a QuotaError raised (so a source breaker trips only then). Every credit is charged to the one shared count (a retry counts 2, AUDIT-FIX L15) and
+    recorded on the key that spent it. Key NAMES only are ever printed."""
+
+    def __init__(self, keys, http=None, sleep=None, say=print):
+        self.keys = list(keys)                                                                         # [(name, key)]
+        super().__init__(self.keys[0][1], http=http, sleep=sleep)
+        self.say = say
+        self.key_count = len(self.keys)
+        self.skipped = {}                                                                              # name -> why, for the rest of this run
+        self.served = {}                                                                               # name -> credits this run
+        self.lent = set()
+        self.usage_fn = None                                                                           # set by research (the live ledger's usage) so a key is chosen by its own room
+        self.month = None
+        self.key_caps = None                                                                           # research.yaml providers.serper_dev (per key)
+        _SERPER_POOLS.append(self)
+
+    def _clean(self, text):
+        text = str(text)
+        for _n, k in self.keys:
+            text = text.replace(k, "***")
+        return text
+
+    def _order(self):
+        live = [(n, k) for n, k in self.keys if n not in self.skipped]
+        usage = self.usage_fn() if callable(self.usage_fn) else None
+        caps = self.key_caps
+        if not usage or caps is None:
+            return live
+        from datetime import datetime, timezone
+        month = self.month or datetime.now(timezone.utc).strftime("%Y-%m")
+        names = [n for n, _ in self.keys]
+        own, lend = [], []
+        for n, k in live:
+            mu, lu = serper_key_used(usage, month, names, n)
+            life_room = float("inf") if caps.lifetime_cap is None else caps.lifetime_cap - lu
+            if life_room < 1:
+                continue                                                                               # its own lifetime cap is reached: never asked (research.yaml keeps a little back on every key)
+            (own if caps.monthly_cap - mu >= 1 else lend).append((life_room, n, k))
+        lend.sort(key=lambda t: -t[0])
+        for _room, n, _k in lend[:1]:
+            if not own and n not in self.lent:
+                self.lent.add(n)
+                self.say(f"serper: every key has used its monthly share of {caps.monthly_cap:g}; {n} lends from its lifetime room (borrowing across keys; the combined cap still decides)")
+        return [(n, k) for _r, n, k in own] + [(n, k) for _r, n, k in lend]
+
+    def search(self, query, **kw):
+        order = self._order()
+        split = {}
+        _SERPER_ACTIVE.split = split
+        for n, k in order:
+            self.api_key = k
+            try:
+                got = SerperDev.search(self, query, **kw)
+            except (AuthError, QuotaError) as exc:
+                spent = self.last_spent if isinstance(self.last_spent, (int, float)) and self.last_spent else 0
+                if spent:
+                    split[n] = split.get(n, 0) + spent
+                self.skipped[n] = "out of credits" if isinstance(exc, QuotaError) else "key refused"
+                rest = [m for m, _ in order if m not in self.skipped]
+                self.say(f"serper: key {n} {self.skipped[n]} - skipped for the rest of this run; " + (f"the next key ({rest[0]}) answers" if rest else "no other key is left"))
+                continue
+            except ProviderError:
+                spent = self.last_spent if isinstance(self.last_spent, (int, float)) and self.last_spent else 0
+                if spent:
+                    split[n] = split.get(n, 0) + spent
+                self.last_spent = sum(split.values())
+                _SERPER_ACTIVE.last_key = n
+                raise
+            split[n] = split.get(n, 0) + (self.last_spent or 0)
+            self.served[n] = self.served.get(n, 0) + (self.last_spent or 0)
+            self.last_spent = sum(split.values())
+            _SERPER_ACTIVE.last_key = n
+            return got
+        self.last_spent = sum(split.values())
+        why = "; ".join(f"{n}: {w}" for n, w in self.skipped.items()) or "no key has room under its own lifetime cap"
+        raise QuotaError(f"{self.label}: every key is spent ({why})")
+
+
+def build_serper(env, http=None, sleep=None):
+    """ANSWERS-4: None with no key; the plain Serper.dev provider with one key; a SerperPool with more (the same key twice counts once)."""
+    keys = serper_keys(env)
+    if not keys:
+        return None
+    if len(keys) == 1:
+        p = SerperDev(keys[0][1], http=http, sleep=sleep)
+        p.key_name = keys[0][0]
+        return p
+    return SerperPool(keys, http=http, sleep=sleep)
+
+
+def print_serper_keys(store=None, caps=None, month=None):
+    """ANSWERS-4: the per-key lines, printed when the run ends, only when a Serper key pool was built in this process (a run that never searched prints nothing)."""
+    if not any(p.served or p.skipped for p in _SERPER_POOLS):
+        return []                                                                                      # a pool that never searched in this run prints nothing
+    try:
+        from datetime import datetime, timezone
+        month = month or datetime.now(timezone.utc).strftime("%Y-%m")
+        if store is None:
+            from .store import Store
+            store = Store("data")
+        if caps is None:
+            from . import research as _R
+            caps = _R._caps_from("research.yaml")["serper_dev"]
+        pool = _SERPER_POOLS[-1]
+        skipped, served = {}, {}
+        for p in _SERPER_POOLS:
+            skipped.update(p.skipped)
+            for n, c in p.served.items():
+                served[n] = served.get(n, 0) + c
+        lines = serper_key_lines(store.load_usage(), month, caps, [n for n, _ in pool.keys], skipped, served)
+    except Exception as exc:                                                                           # noqa: BLE001 - a report line never fails a run
+        lines = [f"serper keys: could not be read ({exc.__class__.__name__})"]
+    for ln in lines:
+        print(ln)
+    return lines
 
 
 class Tavily(Provider):
@@ -454,6 +659,11 @@ def build_providers(env, http=None, sleep=None, which=None):
     found = {}
     for cls in PROVIDER_CLASSES:
         key = (env.get(cls.env_var) or "").strip()
+        if cls is SerperDev:
+            pool = build_serper(env, http=http, sleep=sleep)                                          # ANSWERS-4: every Serper key set (SERPER_API_KEY .. _4) behind the one serper_dev provider
+            if pool is not None:
+                found[cls.name] = pool
+            continue
         if issubclass(cls, AgentReachSearch):
             if key.lower() in ("on", "1", "true", "yes") and not cls.unavailable_reason(env, which):
                 found[cls.name] = cls(key, http=http, sleep=sleep)

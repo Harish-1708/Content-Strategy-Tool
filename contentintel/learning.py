@@ -1,9 +1,12 @@
 """Stage 6 learning machinery: results in, brand memory out, experiments judged, public engagement matched to ads.
 
-Stage 6 learns from PUBLIC ENGAGEMENT (reactions, comments and shares on public posts, plus the public retention curve of a video), labelled a proxy everywhere it is shown. That is the live path, run by Collect and the Research tools. Nothing here names a brand, an angle or a product: every group name comes from the rows.
+Stage 6 learns from PUBLIC ENGAGEMENT (reactions, comments and shares on public posts, plus the public retention curve of a video) and from AD RUN DURATION (how long an ad has run in the public Ad Library),
+labelled a RESONANCE PROXY, NOT PERFORMANCE, everywhere it is shown. That is the live path, run by Collect and the Research tools. Nothing here names a brand, an angle or a product: every group name comes from the rows.
 
- 1. Results intake (DORMANT PLUMBING, F27 2.11): the intake takes rows {ad, concept, angle, format, spend, impressions, clicks, purchases, revenue, date} from a CSV, kept per brand and never added twice. NO workflow runs it, no document asks for it and nobody is asked for an export: the owner decided Stage 6 learns from public engagement only.
-    It is kept so that results from any source, if they ever exist, plug into the same brand memory and experiment judging below without a rebuild; the name of the action says so.
+ 1. Results intake (ANSWERS-9, Harish 22 Dec 2026: "proxy now, CSV later"): it was DORMANT PLUMBING (F27 2.11) and is now a READY route for the day a real Meta Ads Manager export exists. The owner uploads the CSV
+    to imports/<brand>-ad-results.csv in GitHub; the next Collect (its engagement step) reads it by itself, and `learn --action import` reads it on demand; rows {ad, campaign, adset, concept, angle, format, spend, impressions, clicks, purchases, revenue, date, currency} are kept per
+    brand and never added twice. Nobody is asked for an export until the owner has one. A column the export does not have stays MISSING (None): no spend, purchase or sales figure is ever made up, and the
+    'Results' column counts as purchases only when its result indicator says purchase.
  2. Brand memory: rows grouped by angle / format / concept; a group is called a WINNER or a LOSER only when it has enough spend and impressions to say so, otherwise it is "too early" and says how much more is needed.
  3. Experiments: a plan (hypothesis, metric, variants, the sample each arm needs) and a verdict from a two-proportion test; never a winner declared on a small sample.
  4. Public engagement: each ad is matched to the organic post it came from where one exists (same Page, same words), own organic posts are listed with their reactions, comments and shares, and the COVERAGE (how many ads had a post) is stated.
@@ -17,7 +20,9 @@ import math
 import re
 
 LIMITS = ("Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
-          "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.")
+          "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
+          "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results.")          # ANSWERS-9
+LONG_RUN_DAYS = 30           # ANSWERS-9: an ad running this long is counted as a long runner (a resonance proxy, never a performance figure)
 MIN_SPEND = 100.0            # a group with less spend than this (in the export's currency) is "too early"
 MIN_IMPRESSIONS = 5000
 WIN_RATIO = 1.2              # a winner earns at least this much per unit of spend relative to the brand's overall
@@ -25,14 +30,16 @@ LOSE_RATIO = 0.8
 MATCH_SIMILARITY = 0.8
 
 _ALIASES = {"ad": ("ad name", "ad", "name", "creative", "ad_name"),
+            "campaign": ("campaign name", "campaign"),                                     # ANSWERS-9: the columns a real Meta Ads Manager export has, so its rows group without a naming convention
+            "adset": ("ad set name", "ad set", "adset name"),
             "concept": ("concept", "creative concept", "idea"),
             "angle": ("angle", "messaging angle", "theme"),
             "format": ("format", "creative type", "ad format", "type"),
             "spend": ("amount spent (usd)", "amount spent", "spend", "cost"),
             "impressions": ("impressions",),
             "clicks": ("link clicks", "clicks", "clicks (all)"),
-            "purchases": ("purchases", "results", "conversions"),
-            "revenue": ("purchase conversion value", "purchases conversion value", "revenue", "conversion value"),
+            "purchases": ("purchases", "website purchases", "conversions"),                    # ANSWERS-9: 'Results' is NOT here: in Meta's export it is the campaign's own objective (link clicks, leads ...), counted as purchases only when its indicator says so
+            "revenue": ("purchase conversion value", "purchases conversion value", "website purchases conversion value", "revenue", "conversion value"),
             "date": ("day", "date", "reporting starts"),
             "post_url": ("post url", "post link", "effective object story id", "post id")}
 
@@ -45,22 +52,50 @@ def _num(value):
         return 0.0
 
 
-def parse_results_csv(text):
-    """(rows, skipped): an ads-manager export. A row needs an ad name and some spend or impressions; anything else is counted as skipped, never guessed."""
-    reader = csv.DictReader(io.StringIO(text or ""))
-    low = {name: name.strip().lower() for name in (reader.fieldnames or [])}
+METRICS = ("spend", "impressions", "clicks", "purchases", "revenue")
+_PURCHASE_INDICATOR = re.compile(r"purchase", re.I)
+
+
+def _columns(fieldnames):
+    """{key: column} picked by ALIAS PRIORITY (the first alias that the export has wins, whatever the column order), the spend column in any currency ('Amount spent (GBP)'), and the currency it names."""
+    low = {name: name.strip().lower() for name in (fieldnames or [])}
     pick = {}
     for key, names in _ALIASES.items():
-        for original, lowered in low.items():
-            if lowered in names:
-                pick[key] = original
+        for alias in names:                                                                       # ANSWERS-9: alias order decides ('Purchases' before 'Conversions'), not the order of the columns in the file
+            got = next((o for o, lw in low.items() if lw == alias), None)
+            if got is not None:
+                pick[key] = got
                 break
+    currency = ""
+    spent = next((o for o, lw in low.items() if re.fullmatch(r"amount spent \(([a-z]{3})\)", lw)), None)
+    if spent is not None:
+        currency = re.fullmatch(r"amount spent \(([a-z]{3})\)", low[spent]).group(1).upper()
+        pick.setdefault("spend", spent)
+    if "purchases" not in pick:                                                                   # 'Results' only when its indicator column says the result IS a purchase
+        res = next((o for o, lw in low.items() if lw == "results"), None)
+        ind = next((o for o, lw in low.items() if lw in ("result indicator", "result type")), None)
+        if res is not None and ind is not None:
+            pick["purchases"], pick["_indicator"] = res, ind
+    return pick, currency
+
+
+def parse_results_csv(text, info=None):
+    """(rows, skipped): an ads-manager export. A row needs an ad name and some spend or impressions; anything else is counted as skipped, never guessed.
+    ANSWERS-9: a metric whose column the export lacks is None (missing), never 0: nothing is invented. `info` (a dict, optional) receives {columns, missing, currency} so the run can say what was read."""
+    reader = csv.DictReader(io.StringIO(text or ""))
+    pick, currency = _columns(reader.fieldnames)
+    if info is not None:
+        info.update(columns={k: v for k, v in pick.items() if not k.startswith("_")}, missing=[k for k in METRICS if k not in pick], currency=currency)
     rows, skipped = [], 0
     for raw in reader:
         row = {k: (raw.get(pick[k]) or "").strip() if k in pick else "" for k in _ALIASES}
-        for k in ("spend", "impressions", "clicks", "purchases", "revenue"):
-            row[k] = _num(row[k])
-        if not row["ad"] or (row["spend"] <= 0 and row["impressions"] <= 0):
+        for k in METRICS:
+            row[k] = _num(row[k]) if k in pick else None                                          # ANSWERS-9: a column the export does not have stays missing
+        if "_indicator" in pick and not _PURCHASE_INDICATOR.search(str(raw.get(pick["_indicator"]) or "")):
+            row["purchases"] = None                                                               # this row's Results are clicks or leads, not purchases
+        if currency:
+            row["currency"] = currency
+        if not row["ad"] or ((row["spend"] or 0) <= 0 and (row["impressions"] or 0) <= 0):
             skipped += 1
             continue
         rows.append(row)
@@ -89,7 +124,7 @@ def save(store, slug, data, now):
 
 
 def _totals(rows):
-    t = {k: sum(r.get(k, 0.0) for r in rows) for k in ("spend", "impressions", "clicks", "purchases", "revenue")}
+    t = {k: sum((r.get(k) or 0.0) for r in rows) for k in ("spend", "impressions", "clicks", "purchases", "revenue")}          # ANSWERS-9: a missing figure adds nothing (it is not counted as a real zero below)
     t["roas"] = t["revenue"] / t["spend"] if t["spend"] > 0 else 0.0
     t["ctr"] = t["clicks"] / t["impressions"] if t["impressions"] > 0 else 0.0
     t["cpa"] = t["spend"] / t["purchases"] if t["purchases"] > 0 else None
@@ -99,8 +134,9 @@ def _totals(rows):
 def brand_memory(results, min_spend=MIN_SPEND, min_impressions=MIN_IMPRESSIONS):
     """What the results say, by dimension: [{dimension, name, ads, spend, roas, ctr, cpa, verdict, note}]. A verdict needs enough spend AND impressions; otherwise it is 'too early' with what is missing."""
     overall = _totals(results)
+    has_value = any(r.get("revenue") is not None for r in results)                               # ANSWERS-9: no purchase value column = no return on spend to judge (never a made-up zero)
     out = []
-    for dim in ("angle", "format", "concept"):
+    for dim in DIMENSIONS:
         groups = {}
         for r in results:
             name = (r.get(dim) or "").strip()
@@ -122,14 +158,21 @@ def brand_memory(results, min_spend=MIN_SPEND, min_impressions=MIN_IMPRESSIONS):
             else:
                 entry["verdict"] = "in line"
                 entry["note"] = f"returns {t['roas']:.2f} against {overall['roas']:.2f} overall: no clear difference"
+            if not has_value:                                                                     # ANSWERS-9: no purchase value column: no winner or loser is made up from a missing figure
+                entry["verdict"] = "no conversion data"
+                entry["roas"] = None
+                entry["note"] = f"the export has no purchase value column, so return on spend cannot be judged; click-through {t['ctr']:.2%} is shown as a click signal only"
             out.append(entry)
     return out
 
 
+DIMENSIONS = ("angle", "concept", "format", "campaign", "adset", "ad")          # ANSWERS-9: a real Meta export groups by campaign, ad set and ad (angle/format/concept come only from a naming convention)
+
+
 def memory_lines(memory):
     """The memory as plain lines a brief can read: winners and losers first, then what is still too early."""
-    order = {"winner": 0, "loser": 1, "in line": 2, "too early": 3}
-    return [f"{m['dimension']} '{m['name']}': {m['verdict']} ({m['ads']} ad(s), spend {m['spend']}): {m['note']}" for m in sorted(memory, key=lambda m: (order[m["verdict"]], m["dimension"], m["name"]))]
+    order = {"winner": 0, "loser": 1, "in line": 2, "too early": 3, "no conversion data": 4}
+    return [f"{m['dimension']} '{m['name']}': {m['verdict']} ({m['ads']} ad(s), spend {m['spend']}): {m['note']}" for m in sorted(memory, key=lambda m: (order[m["verdict"]], DIMENSIONS.index(m["dimension"]) if m["dimension"] in DIMENSIONS else 99, m["name"]))]
 
 
 # ---------------------------------------------------------------------------------------
@@ -308,7 +351,48 @@ def engagement_report(ads, posts, own_handles=()):
 # command
 # ---------------------------------------------------------------------------------------
 
-PROXY_LABEL = "PUBLIC-ENGAGEMENT PROXY (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score; not adjusted for how big a Page's audience is): it says what people react to, NOT what sold; no Ads Manager export is used or needed"
+PROXY_LABEL = ("PUBLIC-ENGAGEMENT PROXY, a RESONANCE PROXY, NOT PERFORMANCE (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score, not adjusted for how big a Page's audience is; "
+               "and how long ads have run in the public Ad Library): it says what people react to and what advertisers keep running, NOT what sold; no spend, conversion or sales figure is used or made up. "
+               "A real Meta Ads Manager export is read when the owner uploads one to imports/<brand>-ad-results.csv")          # ANSWERS-9: Harish 22 Dec 2026, proxy now, CSV later
+
+
+def run_duration(ads, own_keys=(), long_days=LONG_RUN_DAYS):
+    """ANSWERS-9: what the public Ad Library says about how long ads have run, labelled a resonance proxy, not performance. Only ads that carry a run length are counted (never guessed).
+    Returns {ads, with_days, median_days, long_days, long_runners, long_share, own: {page, ads, median_days, long_runners} or {}, pages: [{page, ads, median_days, long_runners}], longest: [{page, days, title}]}."""
+    import statistics
+    timed = [a for a in ads if isinstance(a.get("days_running"), (int, float)) and not isinstance(a.get("days_running"), bool) and a["days_running"] >= 0]
+    out = {"ads": len(ads), "with_days": len(timed), "median_days": None, "long_days": long_days, "long_runners": 0, "long_share": 0.0, "own": {}, "pages": [], "longest": []}
+    if not timed:
+        return out
+    days = [float(a["days_running"]) for a in timed]
+    out.update(median_days=statistics.median(days), long_runners=sum(1 for d in days if d >= long_days), long_share=round(sum(1 for d in days if d >= long_days) / len(days), 4))
+    own = {str(k) for k in own_keys if k}
+    by = {}
+    for a in timed:
+        name = str(a.get("handle") or a.get("page_name") or a.get("advertiser") or "").strip() or "unnamed page"
+        by.setdefault(name, []).append(float(a["days_running"]))
+    rows = [{"page": p, "ads": len(v), "median_days": statistics.median(v), "long_runners": sum(1 for d in v if d >= long_days),
+             "own": bool(re.sub(r"[^a-z0-9]+", "", p.lower()) in own)} for p, v in by.items()]
+    out["pages"] = sorted(rows, key=lambda r: (-r["ads"], r["page"]))[:12]
+    out["own"] = next((r for r in rows if r["own"]), {})
+    out["longest"] = [{"page": str(a.get("handle") or "").strip(), "days": a["days_running"], "title": " ".join(str(a.get("title") or a.get("text") or "").split())[:80]}
+                      for a in sorted(timed, key=lambda a: -a["days_running"]) if not re.sub(r"[^a-z0-9]+", "", str(a.get("handle") or "").lower()) in own][:5]
+    return out
+
+
+def run_duration_lines(rd):
+    """ANSWERS-9: the plain lines for a run summary and a brief: every line says it is a resonance proxy, not performance."""
+    if not rd or not rd.get("with_days"):
+        return [f"Ad run duration (a resonance proxy, not performance): none of the {rd.get('ads', 0) if rd else 0} collected ads carries a run length yet (explicit zero)"]
+    lines = [f"Ad run duration (public Ad Library; a resonance proxy, not performance): {rd['with_days']} of {rd['ads']} ads carry a run length; median {rd['median_days']:g} days; "
+             f"{rd['long_runners']} ({rd['long_share']:.0%}) have run {rd['long_days']}+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library)."]
+    if rd.get("own"):
+        o = rd["own"]
+        lines.append(f"Own ads ({o['page']}, {o['ads']} with a run length): median {o['median_days']:g} days, {o['long_runners']} long runner(s); compared Pages: "
+                     + ("; ".join(f"{p['page']} median {p['median_days']:g} days ({p['ads']} ads)" for p in rd["pages"] if not p.get("own"))[:400] or "none"))
+    if rd.get("longest"):
+        lines.append("Longest-running compared ads (study the format, never copy): " + "; ".join(f"{x['page']} {x['days']:g} days: {x['title'] or 'no text'}" for x in rd["longest"][:3]))
+    return lines
 
 
 def public_learning(store, slug):
@@ -337,20 +421,39 @@ def public_learning(store, slug):
         lines.append(f"Own Page ({own['page']}, {own['posts']} posts): median {own.get('median_reactions') or 0:g} reactions / {own.get('median_comments') or 0:g} comments; no other Page has 3+ posts to compare against yet.")
     elif others:
         lines.append("No own-Page baseline yet (the brand's Page has fewer than 3 collected posts with counts); compared Pages: " + "; ".join(f"{p['page']} median {p.get('median_reactions') or 0:g} reactions" for p in others[:3]))
+    rd = eng.get("run_duration") if isinstance(eng.get("run_duration"), dict) else {}
+    if rd.get("with_days"):
+        lines += run_duration_lines(rd)                                                          # ANSWERS-9: the second public signal, labelled the same way
     retention = {}
     if ret.get("first_third") is not None and ret.get("last_third") is not None:
         retention = {"first_third": ret["first_third"], "mid_third": ret.get("mid_third"), "last_third": ret["last_third"], "peak_at": ret.get("peak_at"), "kind": ret.get("kind", "")}
         weakest = min(("opening", ret["first_third"]), ("middle", ret.get("mid_third") if ret.get("mid_third") is not None else 1.0), ("end", ret["last_third"]), key=lambda x: x[1])
         lines.append(f"Retention read (one public video, 'Most replayed' graph, relative replay interest): opening {ret['first_third']:.0%}, middle {ret.get('mid_third') or 0:.0%}, end {ret['last_third']:.0%} of the peak; the weakest stretch is the {weakest[0]}" + ("; the hook is where to work." if weakest[0] == "opening" else "."))
-    return {"label": PROXY_LABEL, "per_ad": per_ad, "own": own or {}, "others": others, "retention": retention, "lines": lines}
+    return {"label": PROXY_LABEL, "per_ad": per_ad, "own": own or {}, "others": others, "retention": retention, "run_duration": rd, "lines": lines}
 
 
 def public_learning_block(store, slug):
     """The few lines a brief writer is given ('' when there is no signal): direction only, labelled as a proxy, with no number to be stated in copy."""
     got = public_learning(store, slug)
+    real = imported_block(store, slug)                                                           # ANSWERS-9: a real Ads Manager export, when the owner has imported one, is shown apart and named as real results
     if not got["lines"]:
+        return real
+    return ("What the brand's own public engagement says (" + PROXY_LABEL.split(" (")[0] + "; use as direction only, state no number from it in the brief):\n" + "\n".join("- " + x for x in got["lines"])
+            + (("\n\n" + real) if real else ""))
+
+
+def imported_block(store, slug):
+    """ANSWERS-9: '' until the owner imports a Meta Ads Manager export; then the brand memory from those REAL rows (spend and results as the export states them), labelled as such."""
+    try:
+        results = (load(store, slug) or {}).get("results") or []
+    except Exception:                                                                            # noqa: BLE001
         return ""
-    return "What the brand's own public engagement says (" + PROXY_LABEL.split(" (")[0] + "; use as direction only, state no number from it in the brief):\n" + "\n".join("- " + x for x in got["lines"])
+    if not results:
+        return ""
+    dates = sorted(str(r.get("date") or "") for r in results if r.get("date"))
+    lines = memory_lines(brand_memory(results))[:8]
+    return (f"From the Meta Ads Manager export the owner imported (REAL results as the export states them, {len(results)} row(s)" + (f", {dates[0]} to {dates[-1]}" if dates else "") + "; use as direction, state no number from it in creator copy):\n"
+            + "\n".join("- " + x for x in lines))
 
 
 def sample_rows():
@@ -365,13 +468,35 @@ def sample_rows():
 
 
 def add_parsers(sub, common):
-    p = sub.add_parser("learn", help="Stage 6 learning from PUBLIC engagement (engagement, retention, public); memory shows winners and losers when results rows exist; 'sample' runs it on invented figures; 'import' is dormant plumbing that no workflow runs")
+    p = sub.add_parser("learn", help="Stage 6 learning from PUBLIC engagement and ad run duration (engagement, retention, public; a resonance proxy, not performance); 'import' reads a real Meta Ads Manager CSV export (imports/<brand>-ad-results.csv; Collect also reads it by itself); memory shows winners and losers from imported rows; 'sample' runs it on invented figures")          # ANSWERS-9
     common(p)
     p.add_argument("--action", choices=["import", "memory", "engagement", "retention", "public", "sample"], default="memory")
     p.add_argument("--brand", default="")
     p.add_argument("--file", default="", help="retention: YouTube Studio's audience-retention CSV (import, dormant: a results CSV from any source)")
     p.add_argument("--url", default="", help="retention: a public YouTube video URL; reads yt-dlp's open-source 'Most replayed' graph instead of a Studio CSV")
     p.add_argument("--seconds", type=float, default=0.0, help="retention: the video's length in seconds (so the hook is read at 5 s)")
+
+
+def import_path(slug):
+    """ANSWERS-9: where the owner uploads a brand's Meta Ads Manager export (GitHub UI: imports > Add file > Upload files)."""
+    return f"imports/{slug}-ad-results.csv"
+
+
+def import_results(store, slug, path, now, say=print):
+    """ANSWERS-9: read a real Meta Ads Manager CSV export into the brand's Stage 6 store (never added twice) and say which columns were read, which are missing (left missing, never made up) and what the
+    memory now says. Returns how many rows were read."""
+    data = load(store, slug)
+    info = {}
+    rows, skipped = parse_results_csv(Path(path).read_text(encoding="utf-8-sig", errors="replace"), info)          # utf-8-sig: Ads Manager writes a byte-order mark
+    data["results"], added = merge_results(data.get("results", []), rows)
+    if added:
+        save(store, slug, data, now)
+    say(f"{slug}: read {len(rows)} result row(s) from {path} ({skipped} skipped: no ad name or no spend), {added} new; the store holds {len(data['results'])}")
+    say(f"{slug}: columns read: " + ", ".join(f"{k} <- '{v}'" for k, v in sorted(info.get("columns", {}).items())) + (f"; currency {info['currency']}" if info.get("currency") else "; currency not named in the export")
+        + (f"; NOT in the export (left missing, never made up): {', '.join(info['missing'])}" if info.get("missing") else "; every figure column was found"))
+    for line in memory_lines(brand_memory(data["results"]))[:12]:
+        say(f"{slug}: memory (REAL results from the export): {line}")
+    return len(rows)
 
 
 def run_learn(args, store, now):
@@ -398,15 +523,12 @@ def run_learn(args, store, now):
         return code
     data = load(store, args.brand)
     if args.action == "import":
-        path = Path(args.file or f"imports/{args.brand}-ad-results.csv")
+        path = Path(args.file or import_path(args.brand))
         if not path.is_file():
-            print(f"{args.brand}: no results file at {path}. The results intake is dormant plumbing: nothing asks for it and no export is needed (Stage 6 learns from public engagement: learn --action engagement / retention / public)")
+            print(f"{args.brand}: no results file at {path}. The results intake is READY (it was dormant plumbing until 22 Dec 2026) and nothing is needed until you have a real Meta Ads Manager export: "
+                  f"upload it to {import_path(args.brand)} in GitHub; the next Collect reads it by itself (or run learn --action import). Until then Stage 6 learns from public engagement and ad run duration (a resonance proxy, not performance)")
             return 1
-        rows, skipped = parse_results_csv(path.read_text(encoding="utf-8", errors="replace"))
-        data["results"], added = merge_results(data.get("results", []), rows)
-        save(store, args.brand, data, now)
-        print(f"{args.brand}: read {len(rows)} result row(s) from {path} ({skipped} skipped: no ad name or no spend), {added} new; the store holds {len(data['results'])}")
-        return 0 if rows else 1
+        return 0 if import_results(store, args.brand, path, now) else 1
     if args.action == "public":                                                      # F26: Stage 6 on public signal only, saved for the briefs
         got = public_learning(store, args.brand)
         print(f"{args.brand}: {got['label']}")
@@ -468,6 +590,13 @@ def run_learn(args, store, now):
         if got.get("points", 0) >= 3:
             store.write_extra(args.brand, "youtube_retention", dict({k: v for k, v in got.items() if k != "lines"}, at=now, file=path.name, lines=got["lines"]))
         return 0 if got.get("points", 0) >= 3 else 1
+    if Path(import_path(args.brand)).is_file():                                                     # ANSWERS-9: an export the owner uploaded is read by the next Collect by itself (never twice: the same rows add nothing)
+        try:
+            import_results(store, args.brand, import_path(args.brand), now, say=lambda line: print(line))
+        except Exception as exc:                                                                    # noqa: BLE001 - a bad file never stops the engagement step
+            print(f"{args.brand}: the Ads Manager export at {import_path(args.brand)} could not be read ({exc.__class__.__name__}: {str(exc)[:120]}); nothing was imported")
+    else:
+        print(f"{args.brand}: Stage 6 real results: no Meta Ads Manager export at {import_path(args.brand)} (READY for one; until then the lesson is the resonance proxy, not performance)")
     collected = [i for rec in store.read_collected(args.brand) for i in rec.get("items", [])]
     ads = [i for i in collected if i.get("source") == "meta_ads"]
     posts = [i for i in collected if i.get("source") in ("facebook", "instagram", "tiktok")]
@@ -478,7 +607,10 @@ def run_learn(args, store, now):
     page_level = page_signal(ads, posts, own_keys=own_keys)
     for line in lines:
         print(f"{args.brand}: {line}")
-    store.write_extra(args.brand, "engagement", {"at": now, "ads": cov.get("ads"), "matched": cov.get("matched"), "share": cov.get("share"), "by_basis": dict(__import__("collections").Counter(m.get("basis", "text") for m in matches)), "page_level": page_level[:40], "own_keys": sorted(own_keys), "lines": lines[:40]})
+    rd = run_duration(ads, own_keys)                                                              # ANSWERS-9: ad run duration, the second public signal (a resonance proxy, not performance)
+    for line in run_duration_lines(rd):
+        print(f"{args.brand}: {line}")
+    store.write_extra(args.brand, "engagement", {"at": now, "ads": cov.get("ads"), "matched": cov.get("matched"), "share": cov.get("share"), "by_basis": dict(__import__("collections").Counter(m.get("basis", "text") for m in matches)), "page_level": page_level[:40], "own_keys": sorted(own_keys), "lines": lines[:40], "run_duration": rd})
     print(f"{args.brand}: saved to data/{args.brand}/extras/engagement.json")
     pub = public_learning(store, args.brand)                                          # F26: the public-signal lesson is refreshed with every engagement run
     for line in pub["lines"]:
@@ -521,7 +653,7 @@ def stage6_lines(slug, before, cov, matches, posts, page_level, before_lesson, a
     ads, matched = int(cov.get("ads") or 0), int(cov.get("matched") or 0)
     delta = (matched - int(b_matched)) if b_matched is not None else None
     own = sum(1 for p in page_level if isinstance(p, dict) and p.get("own"))
-    return [f"{slug}: Stage 6 (public engagement, a proxy): coverage before: {was}; after: {matched} of {ads} ads matched" + (f" ({delta:+d})" if delta is not None else "") + f"; matched by {', '.join(f'{k} {v}' for k, v in sorted(bases.items())) or 'no basis (0 matched)'}",
+    return [f"{slug}: Stage 6 (public engagement and ad run duration: a resonance proxy, not performance): coverage before: {was}; after: {matched} of {ads} ads matched" + (f" ({delta:+d})" if delta is not None else "") + f"; matched by {', '.join(f'{k} {v}' for k, v in sorted(bases.items())) or 'no basis (0 matched)'}",
             f"{slug}: Stage 6 signal: {len(posts)} public post(s) to match against ({', '.join(f'{k} {v}' for k, v in sorted(by_source.items())) or 'none: 0 from facebook, instagram, tiktok'}); {len(page_level)} Page(s) compared, own Page found: {'yes' if own else 'no'}",
             f"{slug}: Stage 6 what learning changed: " + ("no lesson lines before or after (explicit zero)" if not before_lesson and not after_lesson else "the lesson lines are the same as the last run" if before_lesson == after_lesson else f"the lesson changed ({len(before_lesson)} line(s) before, {len(after_lesson)} now)")]
 

@@ -62,7 +62,7 @@ class IdeaBankSettings:
     save_videos: bool = True
     image_max_mb: int = 15
     video_max_mb: int = 80
-    claude_monthly_calls: int = 300
+    claude_monthly_calls: int = 600                                                       # ANSWERS-13b: owner approved 600 a month (was 300) on 2026-12-22
     min_relevance: int = 50
     fetch_videos: bool = True
     max_per_technique: int = 2
@@ -172,16 +172,80 @@ def load_settings(path="research.yaml"):
 # a shared budget for Claude calls (scoring, planning, reviewing, briefs)
 # ---------------------------------------------------------------------------------------------------------------------
 
+def _stop_why(budget):
+    """ANSWERS-13: the plain line for a Claude stop: which limit hit first (the call allowance or a dollar cap)."""
+    why = getattr(budget, "stop_reason", lambda: "")()
+    return why or f"the monthly Claude limit ({getattr(budget, 'cap', '?')} calls) is reached"
+
+
+def _stop_tail(budget):
+    """ANSWERS-13: the same line, worded to follow 'the monthly ' (the daily dollar cap is said as such)."""
+    why = _stop_why(budget)
+    return why[len("the monthly "):] if why.startswith("the monthly ") else "Claude limits leave room, but " + why
+
+
 class ClaudeBudget:
     """Claude calls made by these features in a calendar month, counted in data/_shared/claude_usage.json."""
 
+    REGISTRY_PATH = "ai_providers.yaml"                                                   # ANSWERS-13: where the dollar caps (budgets.monthly_usd / daily_usd) are read
+
     def __init__(self, store, now, monthly_cap):
         self.store, self.month, self.cap = store, now[:7], monthly_cap
+        self.now = now
         usage = store.read_claude_usage()
         self.used = int(usage.get(self.month, 0)) if isinstance(usage.get(self.month, 0), int) else 0
 
+    def dollars(self):
+        """ANSWERS-13: (spent this month, monthly cap, spent today, daily cap) in dollars, read from the AI usage ledger (data/_shared/ai_usage.json) and ai_providers.yaml budgets; None when either cannot be read."""
+        try:
+            from pathlib import Path as _P
+            from .ai import registry as _reg
+            from .ai import usage as _usage
+            data_dir = getattr(self.store, "data_dir", None)
+            if data_dir is None:
+                return None
+            led = _usage.UsageLedger(_P(data_dir) / "_shared" / "ai_usage.json")
+            reg = _reg.load_registry(self.REGISTRY_PATH)
+            return float(led.spend(self.now, month=True)), float(reg.monthly_usd), float(led.spend(self.now)), float(reg.daily_usd)
+        except Exception:                                                                 # noqa: BLE001 - the call count still holds when the dollar figures cannot be read
+            return None
+
+    def dollar_stop(self):
+        """ANSWERS-13: the dollar cap that is reached ('' when none is): the monthly cap first, then the daily one."""
+        d = self.dollars()
+        if not d:
+            return ""
+        spent_m, cap_m, spent_d, cap_d = d
+        if cap_m > 0 and spent_m >= cap_m:
+            return f"the monthly Claude dollar cap (${cap_m:.2f}, ai_providers.yaml budgets.monthly_usd) is reached: ${spent_m:.2f} spent this month"
+        if cap_d > 0 and spent_d >= cap_d:
+            return f"the daily Claude dollar cap (${cap_d:.2f}, ai_providers.yaml budgets.daily_usd) is reached: ${spent_d:.2f} spent today"
+        return ""
+
+    def stop_reason(self):
+        """ANSWERS-13: why no Claude call is allowed now, in one plain line (whichever limit hit first), or ''."""
+        if self.cap - self.used <= 0:
+            return f"the monthly Claude limit ({self.cap} calls) is reached"                    # the call allowance (research.yaml ideabank.claude_monthly_calls); the wording the summaries always used
+        return self.dollar_stop()
+
+    def lines(self):
+        """ANSWERS-13: the allowance line for a summary: calls and dollars, used and left, and which limit stops Claude when it runs out."""
+        out = [f"Claude allowance this month ({self.month}): calls {self.used} of {self.cap} used, {max(0, self.cap - self.used)} left (research.yaml ideabank.claude_monthly_calls)"]
+        d = self.dollars()
+        if d:
+            spent_m, cap_m, spent_d, cap_d = d
+            out.append(f"Claude dollars: ${spent_m:.2f} of ${cap_m:.2f} this month, ${max(0.0, cap_m - spent_m):.2f} left; ${spent_d:.2f} of ${cap_d:.2f} today (ai_providers.yaml budgets)")
+        else:
+            out.append("Claude dollars: could not be read in this run (the call allowance above still applies; the router still refuses a call that would cross the dollar caps)")
+        why = self.stop_reason()
+        out.append(f"Claude STOPPED: {why}; the free pool keeps answering and nothing more is charged to Claude" if why
+                   else "Claude allowance: both limits have room; whichever runs out first stops Claude cleanly with its own line (the free pool keeps answering)")
+        return out
+
     @property
     def left(self):
+        if self.dollar_stop():                                                            # ANSWERS-13: the dollar cap stops Claude too, whichever limit hits first
+            return 0
         return max(0, self.cap - self.used)
 
     def give_back(self, n=1):
@@ -1328,7 +1392,7 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
         claude_ok = budget.take()                                                              # F20 N12: the monthly Claude limit counts Claude calls ONLY. Collect #86 stopped Swoveralls' scoring on "the monthly Claude limit (300 calls)" although the free pool answers these batches first: every pool call had been counted against it
         can_pool = callable(getattr(claude, "for_job", None))                                  # a client with a free-pool lane can still answer when Claude's allowance is gone
         if not claude_ok and not can_pool:
-            lines.append(f"{len(todo) - start} item(s) left unscored: the monthly Claude limit ({budget.cap} calls) is reached")
+            lines.append(f"{len(todo) - start} item(s) left unscored: the monthly {_stop_tail(budget)}")          # ANSWERS-13: which limit stopped it
             break
         routed = hasattr(claude, "allow_claude")
         if routed:
@@ -1593,7 +1657,7 @@ def group_techniques(bank, claude, settings, budget):
     kept.sort(key=lambda it: (it["score"] or 0), reverse=True)
     kept = kept[:150]
     if not budget.take():
-        return 0, [f"techniques not compared: the monthly Claude limit ({budget.cap} calls) is reached"]
+        return 0, [f"techniques not compared: {_stop_why(budget)}"]          # ANSWERS-13
     try:
         groups = clean_groups(claude.json_task(TECHNIQUE_SYSTEM, "Items:\n" + "\n".join(_compact(it) for it in kept), max_tokens=2500), {it["id"] for it in kept})
     except ProviderError as exc:
@@ -1646,7 +1710,7 @@ def enrich_items(bank, claude, brand, store, settings, budget):
             lines.append(f"{len(todo) - start} item(s) wait for their hook line and first test: this run's limit of {settings.enrich_calls_per_run} calls is reached")
             break
         if not budget.take():
-            lines.append(f"{len(todo) - start} item(s) wait for their hook line and first test: the monthly Claude limit ({budget.cap} calls) is reached")
+            lines.append(f"{len(todo) - start} item(s) wait for their hook line and first test: {_stop_why(budget)}")          # ANSWERS-13
             break
         calls += 1
         batch = todo[start:start + settings.enrich_batch]
@@ -1710,7 +1774,7 @@ def review_visuals(bank, claude, settings, budget, load_picture):
         claude_ok = budget.take()
         pooled = hasattr(claude, "allow_claude")                                            # AUDIT-FIX C22: a routed client asks the free pool's vision models first, so the month's Claude count is no reason to stop
         if not claude_ok and not pooled:
-            lines.append(f"{len(todo) - start} item(s) wait for a look at their picture: the monthly Claude limit ({budget.cap} calls) is reached")
+            lines.append(f"{len(todo) - start} item(s) wait for a look at their picture: {_stop_why(budget)}")          # ANSWERS-13
             break
         if pooled:
             claude.allow_claude = claude_ok                                                 # Claude only while its allowance lasts; the pool either way
@@ -1994,12 +2058,16 @@ def read_decisions(worksheet, call=None):
         raise IdeaBankError("the Idea Bank tab has no idea_id and Decision columns; run the Sheets update first")
     i_id, i_dec = header.index("idea_id"), (header.index("decision") if "decision" in header else dec_cols[0])
     i_notes = header.index("notes") if "notes" in header else None
+    i_by = header.index("decided by") if "decided by" in header else None                  # ANSWERS-5: who decided (a person's name, or 'AI: <provider/model>'), read only when the tab has the column
     out = {}
     for row in values[1:]:
         idea_id = str(row[i_id]).strip() if len(row) > i_id else ""
         if re.fullmatch(r"IB-\d{4,}", idea_id):
             out[idea_id] = {"decision": normalise_decision(row[i_dec] if len(row) > i_dec else ""),
                             "notes": str(row[i_notes]).strip() if i_notes is not None and len(row) > i_notes else ""}
+            by = str(row[i_by] or "").strip() if i_by is not None and len(row) > i_by else ""
+            if by:
+                out[idea_id]["decided_by"] = by                                                    # ANSWERS-5: only when someone filled it, so a read without names is exactly as before
     return out
 
 

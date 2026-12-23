@@ -326,6 +326,9 @@ class Ledger:
         month = self.usage["months"].setdefault(self.month, {})
         month[name] = round(month.get(name, 0) + credits, 4)
         self.usage["lifetime"][name] = round(self.usage["lifetime"].get(name, 0) + credits, 4)
+        if name == "serper_dev":
+            from .providers import charge_serper_keys
+            charge_serper_keys(self.usage, self.month, credits)                                     # ANSWERS-4: the same credits recorded on the Serper key that spent them (the shared count above stays the one that stops searching)
         if name == "apify_items":
             self._charge_daily(credits)
             from . import apify_gateway as _gw                                        # FOLLOW-UP 54: the items also go to the feature that asked
@@ -342,8 +345,35 @@ class Ledger:
             del daily[old]
 
 
-def _allowance(name, caps, ledger, reported):
-    cap = caps[name]
+def key_count(provider):
+    """ANSWERS-4: how many keys stand behind a provider (a Serper key pool has several; everything else 1)."""
+    n = getattr(provider, "key_count", 1) if provider is not None else 1
+    return n if isinstance(n, int) and not isinstance(n, bool) and n >= 1 else 1
+
+
+_KEY_COUNTS = {}                                                                                   # ANSWERS-4: provider name -> keys behind it, set by bind_serper right before each allowance check
+
+
+def _scaled(cap, k):
+    """ANSWERS-4: research.yaml's caps are PER KEY: with k keys the combined cap is k times each (keep_free unchanged)."""
+    if k <= 1:
+        return cap
+    return Caps(monthly_cap=cap.monthly_cap * k, lifetime_cap=None if cap.lifetime_cap is None else cap.lifetime_cap * k, keep_free=cap.keep_free)
+
+
+def bind_serper(provider, ledger, caps):
+    """ANSWERS-4: let a Serper key pool choose its key by each key's own room in THIS ledger (the live count, also in a dry run), and record how many keys stand behind the provider for the allowance check."""
+    target = getattr(provider, "provider", provider)                                              # a CountedSearch wraps the pool
+    if getattr(target, "name", None):
+        _KEY_COUNTS[target.name] = key_count(target)
+    if hasattr(target, "usage_fn") and hasattr(target, "key_caps"):
+        target.usage_fn = lambda: ledger.usage
+        target.month = ledger.month
+        target.key_caps = caps.get("serper_dev")
+
+
+def _allowance(name, caps, ledger, reported, provider=None):
+    cap = _scaled(caps[name], key_count(provider) if provider is not None else _KEY_COUNTS.get(name, 1))          # ANSWERS-4: research.yaml's Serper caps are PER KEY, so the combined cap is the per-key cap times the keys set
     room = cap.monthly_cap - ledger.month_used(name)
     if cap.lifetime_cap is not None:
         room = min(room, cap.lifetime_cap - ledger.life_used(name))
@@ -405,11 +435,14 @@ class CountedSearch:
         cost = self.provider.cost(kind, depth)
         with _COUNTED_LOCK:
             ledger = self._ledger()
-            room = _allowance(name, self.caps, ledger, {})
+            room = _allowance(name, self.caps, ledger, {}, self.provider)                          # ANSWERS-4: the combined cap of every key set
+            bind_serper(self.provider, ledger, self.caps)
         if room < cost:
             cap = self.caps[name]
-            raise CapReached(f"{self.provider.label}: no credits left under the cap (this month {ledger.month_used(name):g} of {cap.monthly_cap:g}"
-                             + (f", lifetime {ledger.life_used(name):g} of {cap.lifetime_cap:g}" if cap.lifetime_cap is not None else "")
+            k = key_count(self.provider)
+            raise CapReached(f"{self.provider.label}: no credits left under the cap (this month {ledger.month_used(name):g} of {cap.monthly_cap * k:g}"
+                             + (f", lifetime {ledger.life_used(name):g} of {cap.lifetime_cap * k:g}" if cap.lifetime_cap is not None else "")
+                             + (f", {k} keys combined" if k > 1 else "")
                              + f"; research.yaml providers.{name}): the {self.feature} search was not made")
         try:
             results = self.provider.search(query, kind=kind, num=num, country=country, recency=recency, depth=depth)
@@ -486,6 +519,10 @@ class ResearchResult:
     ledger: object = None
     settings: object = None
     compare: list = field(default_factory=list)      # one entry per search run on several services
+    key_counts: dict = field(default_factory=dict)   # ANSWERS-4: provider -> keys behind it (a Serper key pool)
+    serper_keys: list = field(default_factory=list)  # ANSWERS-4: the Serper key NAMES set in this run
+    serper_skipped: dict = field(default_factory=dict)
+    serper_served: dict = field(default_factory=dict)
 
     @property
     def problems(self):
@@ -575,6 +612,7 @@ def run_research(brands, store, *, providers, settings, now, configs=None, dry_r
                     reasons.append(("paused", name, resting["message"]))
                     continue
                 provider = providers[name]
+                bind_serper(provider, ledger, settings.caps)                                          # ANSWERS-4: the key count and the pool's own ledger, before the allowance check
                 cost = provider.cost(q.kind, q.depth)
                 if _allowance(name, settings.caps, ledger, reported) < cost:
                     reasons.append(("budget", name, "no credits left under the cap"))
@@ -635,6 +673,12 @@ def run_research(brands, store, *, providers, settings, now, configs=None, dry_r
                 "deferred": len(report.deferred), "skipped": len(report.skipped),
                 "failed": len(report.failed), "credits": spent})
     result.reported = {k: v for k, v in reported.items() if v is not None}   # after this run
+    result.key_counts = {n: key_count(p) for n, p in providers.items() if key_count(p) > 1}         # ANSWERS-4
+    _sp = providers.get("serper_dev")
+    if _sp is not None:
+        result.serper_keys = [n for n, _ in getattr(_sp, "keys", ())] or [getattr(_sp, "key_name", None) or "SERPER_API_KEY"]
+        result.serper_skipped = dict(getattr(_sp, "skipped", {}) or {})
+        result.serper_served = dict(getattr(_sp, "served", {}) or {})
     return result
 
 
@@ -658,6 +702,7 @@ def _compare_one(q, key, providers, disabled, exhausted, settings, ledger, repor
             answers[name] = _urls(hit["results"])
             continue
         provider = providers[name]
+        bind_serper(provider, ledger, settings.caps)                                                  # ANSWERS-4
         cost = provider.cost(q.kind, q.depth)
         if _allowance(name, settings.caps, ledger, reported) < cost:
             failures[name] = "no credits left under the cap"
@@ -786,6 +831,7 @@ def check_providers(providers, store, settings, now):
                 row["problem"] = dead
                 row["code"] = dead_code
                 continue
+            bind_serper(provider, ledger, settings.caps)                                              # ANSWERS-4
             cost = provider.cost(kind)
             if _allowance(name, settings.caps, ledger, {}) < cost:
                 row["problem"] = "skipped: no credits left under your caps"
@@ -856,8 +902,12 @@ def format_research_report(result):
     lines.append(f"Credits used this month ({result.ledger.month}), against your caps:")
     for name in sorted(s.caps):
         cap = s.caps[name]
-        life = "" if cap.lifetime_cap is None else f"; lifetime {result.ledger.life_used(name):g}/{cap.lifetime_cap:g}"
-        lines.append(f"  {name}: {result.ledger.month_used(name):g}/{cap.monthly_cap:g}{life}")
+        k = (result.key_counts or {}).get(name, 1)                                                   # ANSWERS-4: a Serper key pool's caps are per key, summed
+        life = "" if cap.lifetime_cap is None else f"; lifetime {result.ledger.life_used(name):g}/{cap.lifetime_cap * k:g}"
+        lines.append(f"  {name}: {result.ledger.month_used(name):g}/{cap.monthly_cap * k:g}{life}" + (f" ({k} keys combined)" if k > 1 else ""))
+    if result.serper_keys:
+        from .providers import serper_key_lines
+        lines.extend("  " + ln for ln in serper_key_lines(result.ledger.usage, result.ledger.month, s.caps["serper_dev"], result.serper_keys, result.serper_skipped, result.serper_served))       # ANSWERS-4: per-key usage and dates
     if result.reported:
         lines.append("Provider-reported credits left: " + ", ".join(
             f"{k} {v:g}" for k, v in sorted(result.reported.items())))

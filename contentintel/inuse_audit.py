@@ -124,6 +124,11 @@ def lines(root="."):
 def main(argv=None):
     rows = audit(".")
     print("\n".join(lines(".") + lane_lines(".")))
+    try:                                                                                               # ANSWERS-21: every guard, its class and its default, where the run's switches are listed
+        from . import guards
+        print(guards.summary_line())
+    except Exception as exc:                                                                           # noqa: BLE001 - the guard line never stops the audit
+        print(f"guards: the guard list could not be printed ({exc.__class__.__name__}: {str(exc)[:120]})")
     return 0 if all(r[2].startswith("IN USE") for r in rows) and not any("IN THE CHAIN" in r[1] for r in lane_audit(".")) else 1
 
 

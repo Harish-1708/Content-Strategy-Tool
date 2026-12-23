@@ -158,7 +158,12 @@ def _skipped_names(args, slug):
     """Benchmark brands the owner set to skip in research.yaml (ads.benchmark_pages: Name: skip): they are never asked about as competitors."""
     from . import benchmarks as bench
     pages = ((_brand_yaml(args, slug).get("ads") or {}).get("benchmark_pages")) or {}
-    return {bench.norm_name(n): str(n) for n, v in pages.items() if str(v).strip().lower() in bench.SKIP_WORDS} if isinstance(pages, dict) else {}
+    out = {bench.norm_name(n): str(n) for n, v in pages.items() if str(v).strip().lower() in bench.SKIP_WORDS} if isinstance(pages, dict) else {}
+    from . import benchmark_check as _BC                                                       # ANSWERS-11: the benchmark checker's auto-skips (a wrong page: an agency, an ad platform's own page) are never asked about as competitors either
+    if _BC.check_fit_on(getattr(args, "research_config", "research.yaml")):
+        for key, (name, _why) in _BC.auto_skips(_BC.load_checks(getattr(args, "data_dir", "data"), slug)).items():
+            out.setdefault(key, name)
+    return out
 
 
 def apify_usage_line(lane, led):

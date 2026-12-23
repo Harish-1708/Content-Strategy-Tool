@@ -329,7 +329,7 @@ def plan_request(store, brand, claude, budget, settings, *, text, mode, ticked, 
     if claude is None:
         raise PlanError("planning needs the ANTHROPIC_API_KEY secret")
     if not budget.take():
-        raise PlanError(f"the monthly Claude limit ({budget.cap} calls) is reached")
+        raise PlanError(f"the monthly Claude limit ({budget.cap} calls) is reached" if not getattr(budget, "dollar_stop", lambda: "")() else budget.dollar_stop())          # ANSWERS-13: whichever limit hit first, said plainly
     request = {"id": store.next_request_id(brand.slug), "brand": brand.slug, "text": text, "created": now, "status": "planned",
                "tools_mode": mode, "allowed": allowed, "region": region or "worldwide", "apify_extra": bool(apify_extra),
                "formats": wanted_formats, "changes": [], "run": {}}

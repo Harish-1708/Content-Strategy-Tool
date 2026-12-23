@@ -321,7 +321,21 @@ class Store:
         return {"next": max(nxt, len(items) + 1), "items": items}
 
     def write_ideabank(self, slug, data):
-        return _atomic_write(self._brand_file(slug, "ideabank", "items.json"), data)
+        path = self._brand_file(slug, "ideabank", "items.json")
+        from . import guards                                                            # ANSWERS-21: the destructive-protection guard ideabank_no_shrink (ON by default; the owner can turn it off)
+        if guards.on("ideabank_no_shrink") and path.exists():
+            try:
+                saved = _read(path, {})
+            except ValueError:
+                saved = {}                                                              # an unreadable saved bank is already refused by read_ideabank (AUDIT-FIX C20); nothing here to compare
+            had = set((saved.get("items") or {}) if isinstance(saved, dict) and isinstance(saved.get("items"), dict) else {})
+            new_items = data.get("items") if isinstance(data, dict) and isinstance(data.get("items"), dict) else {}
+            lost = sorted(had - set(new_items))
+            if lost:                                                                    # no Idea Bank step deletes an item (a removed item keeps its row with state 'removed'), so a lost id means an empty or broken run
+                raise StoreError(f"NOT SAVED (guard ideabank_no_shrink, destructive-protection, ON): the Idea Bank of {slug} would lose {len(lost)} of its {len(had)} saved item(s) (for example "
+                                 f"{', '.join(lost[:5])}); an empty or failed run never overwrites a good Idea Bank. The saved bank is kept as it is. Turn the guard off in the Controls tab "
+                                 f"(services.guards.channels.ideabank_no_shrink) only if you really mean to drop them.")
+        return _atomic_write(path, data)
 
     def list_requests(self, slug):
         folder = self._brand_file(slug, "requests")

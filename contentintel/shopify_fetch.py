@@ -156,18 +156,31 @@ def handles_from_sitemap_xml(xml_text):
     return handles
 
 
+LAST_SITEMAP = {}                                                                                  # ANSWERS-20: what the last fetch_sitemap_handles() read (domain, child files, why it came back empty): the sync prints it
+
+
 def fetch_sitemap_handles(domain, get_text=None, *, sleep=time.sleep):
     """Collect product handles from the public sitemap (an independent completeness check)."""
     domain = _check_domain(domain)
     if get_text is None:
         def get_text(url):
             return http_get(url, None, sleep=sleep)
+    LAST_SITEMAP.clear()
+    LAST_SITEMAP.update(domain=domain, index_children=0, product_files=0, other_children=[], empty_why="")
     index_url = f"https://{domain}/sitemap.xml"
     index_text = get_text(index_url)
-    children = [loc for loc in _locs(index_text) if "sitemap_products" in loc]
+    locs = _locs(index_text)
+    children = [loc for loc in locs if "sitemap_products" in loc]                                # ANSWERS-20: only the product sitemaps; Shopify's newer sitemap_agentic_discovery.xml (now the FIRST child, 1 address) and the pages/collections/blogs files are not products
+    LAST_SITEMAP.update(index_children=len(locs), product_files=len(children),
+                        other_children=[x.rsplit("/", 1)[-1].split("?")[0] for x in locs if x not in children][:8])
     handles = []
     if not children:
         handles.extend(handles_from_sitemap_xml(index_text))
     for child in children:
         handles.extend(handles_from_sitemap_xml(get_text(child)))
+    if not handles:                                                                                    # ANSWERS-20: say WHY it is empty, so store-side and our side can be told apart
+        LAST_SITEMAP["empty_why"] = ("the sitemap index lists no product sitemap (sitemap_products_*.xml): store-side (the store publishes no product sitemap)" if locs and not children and not any("/products/" in x for x in locs)
+                                     else "the product sitemap file(s) list no /products/ address: store-side (the store's product sitemap is empty)" if children
+                                     else "the sitemap is empty: store-side")
+    LAST_SITEMAP["handles"] = len(set(handles))
     return sorted(set(handles))
