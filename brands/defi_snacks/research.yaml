@@ -30,6 +30,9 @@ auto:
 # with mode "seeds" to see them. Anything you write below is used FIRST, and the automatic ones are added.
 #
 # auto_seeds: false          # uncomment to stop the automatic seeds for this brand
+ads:
+  benchmark_pages:         # YOUR decision for a benchmark brand; automatic matching never overrides it.
+    "Bitsmith Agency, LLC": skip   # ANSWERS-11 (owner 2026-12-22): a marketing agency's page, not a snack brand: never followed (Ad Library, Facebook Page posts, competitors, Idea Bank)
 # ads:
 #   country: us              # two-letter code
 #   status: active           # all, active or inactive
