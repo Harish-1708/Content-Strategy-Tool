@@ -1,5 +1,5 @@
 {
-  "note": "set decision to apply (wrong brand: the file is rewritten, a copy of the original is kept next to it) or keep (a real competitor or inspiration mention: the file is left alone and no longer flagged)",
+  "note": "set decision to remove (wrong brand: ONLY the rows listed in row_ids/locations are taken out of the file, count-checked, a copy of the original is kept as the run's artifact) or keep (a real competitor or inspiration mention: the file is left alone and no longer flagged). apply (replace the other brand's name across the whole file) is refused by owner decision 2026-12-22 unless BRAND_FIX_ALLOW_WHOLE_FILE_APPLY is true",
   "proposals": [
     {
       "file": "defi_snacks/extras/observatory_aged_out.json",
@@ -7,7 +7,44 @@
       "term": "Swoveralls",
       "replace_with": "Defi Snacks",
       "snippet": "\"youtube search: IINDIEGOGO - Swoveralls 2.0 = Sweatpants + Overalls,",
-      "decision": "pending"
+      "decision": "remove",
+      "rows": 16,
+      "locations": [
+        "items[0]",
+        "items[1]",
+        "items[2]",
+        "items[3]",
+        "items[6]",
+        "items[7]",
+        "items[8]",
+        "items[9]",
+        "items[10]",
+        "items[11]",
+        "items[12]",
+        "items[13]",
+        "items[16]",
+        "items[17]",
+        "items[18]",
+        "items[19]"
+      ],
+      "row_ids": [
+        "0d94c364a37ae68b",
+        "eab4e306faa40e2f",
+        "91479775e55e1674",
+        "5da7fd43dd7e5f1f",
+        "a8b175a102d1ceab",
+        "46cbd0a87f9aac42",
+        "78575f4d3ce233ed",
+        "7f6d0fb3679765ee",
+        "cb59b0a38c7c92cb",
+        "cbc4805de24c1f29",
+        "5b21fe09db127a78",
+        "2eb950559b281bcb",
+        "28098de43f5ff457",
+        "ff5f5bbb0d68e62f",
+        "06db6b7983b078b1",
+        "5a43e89d20886a74"
+      ]
     },
     {
       "file": "defi_snacks/research/collected.jsonl",
@@ -15,7 +52,16 @@
       "term": "Swoveralls",
       "replace_with": "Defi Snacks",
       "snippet": "a\": \"agent_reach\", \"handle\": \"Swoveralls\", \"item_id\": \"agent_reach_res",
-      "decision": "pending"
+      "decision": "remove",
+      "rows": 2,
+      "locations": [
+        "line 12",
+        "line 13"
+      ],
+      "row_ids": [
+        "068210ddbe601556",
+        "27f635d9176cc363"
+      ]
     }
   ]
 }
