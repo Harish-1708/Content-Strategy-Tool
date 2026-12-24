@@ -286,5 +286,44 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-24T14:23:33Z",
+  "day": "2026-12-24",
+  "metrics": {
+   "kept": {
+    "taken": 48,
+    "kept": 13,
+    "examples": [
+     "Tasty Nutritious Snack Campaigns: ALOHA Launches the Delici…",
+     "A Royal Gown | ASMR Servant Roleplay (personal attention, m…",
+     "👗 Prom Dress Fitting 👗 ASMR ○ Measuring ○ Crinkling"
+    ]
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-24T13:21:23Z",
+  "day": "2026-12-24",
+  "metrics": {
+   "primary": {
+    "taken": 69,
+    "kept": 19,
+    "examples": [
+     "swoveralls: My favorite cozy pants #comfrt #cloudpants #lou…",
+     "duderobe: Still not over this set 😍😩 #boutique #coord #loun…",
+     "swoveralls: first time overalls wearer kinda nervous #overa…"
+    ]
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
  }
 ]
